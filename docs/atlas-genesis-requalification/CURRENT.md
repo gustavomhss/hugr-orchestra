@@ -110,3 +110,7 @@ The scoped plan `s4-hold-verification-08.json` records existing test identities 
 ## S4 new-source identity routing — 10
 
 All 68 previously unrouted groups (84 references) were located at the fixed product baseline, using nine complete pinned subtrees. The 32 identical groups (43 edges) are reuse candidates; only 36 changed groups (41 edges) need content-delta review. Zero missing paths. See `s4-new-source-routing-10.json`. Original digests and approval scopes remain intact; no new CI, semantic votes or bindings. Five defensive holds remain open.
+
+## S4 RAG Studio documentation deltas — 11
+
+Reviewed all eight changed RAG Studio guide/spec/contract/requirements/acceptance/planning sources. Their shared authored change is explicit opt-in embedding, independent maintenance passes, expanded revision/configuration/trace contracts and storage boundaries. The historical permanently-off claim remains historical. The updated documents also disagree in lifecycle status wording; resolve against implementation and owner receipts, not the docs alone. See `s4-rag-documentation-deltas-11.json`. Of the 36 changed groups/41 edges in routing 10, 8 groups/8 edges now have static delta notes; 28 groups/33 edges remain. No CI or independent approvals.

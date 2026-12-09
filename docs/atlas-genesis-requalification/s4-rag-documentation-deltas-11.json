@@ -1,0 +1,176 @@
+{
+  "schema": "genesis-s4-rag-documentation-deltas/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "routing": {
+    "commit": "8baa67ee863084ea99bec34359684083ebed3943",
+    "path": "docs/atlas-genesis-requalification/s4-new-source-routing-10.json",
+    "git_blob_sha": "03729c10ddfddf657588f37511a0806860d83535"
+  },
+  "counts": {
+    "reviewed_groups": 8,
+    "reviewed_edges": 8,
+    "remaining_changed_groups": 28,
+    "remaining_changed_edges": 33
+  },
+  "entries": [
+    {
+      "id": "S4-N-001",
+      "path": "docs/guides/rag-studio.md",
+      "historical_git_blob": "a0ca1ddfdc68f5731adec9ffec3767e711677cad",
+      "current_git_blob": "fde9ce4a903f42edd99b9376b17b10b803d3edb2",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 6,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 16,
+      "current_split_lines": 26,
+      "line_delta_count": 16,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Guide adds Files/Question/Maintain navigation and retained selection, explicitly named embedding model, model configuration, rank fusion, independent maintenance passes, persisted vectors outside .atlas, saved-question comparison and canonical folder behavior. Sent still means included in the prospective model block, not used by the model. Treat these as guide claims pending code and runtime evidence.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-N-002",
+      "path": "docs/specs/rag-studio/ACCEPTANCE.md",
+      "historical_git_blob": "896e861624738c0dfe3be9046c3f1d0f21639c1a",
+      "current_git_blob": "42434253d8a2a16be60c251f3e86490f00011f83",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 7,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 90,
+      "current_split_lines": 90,
+      "line_delta_count": 12,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "A65/A70/A83/A84/A87/A92 revise embedding from permanently off to off until named; naming does not write vectors, redo-numbers is distinct and requires call-time credentials for writes, other listed operations do not invoke embedding. These are acceptance criteria, not a fresh test receipt.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-N-003",
+      "path": "docs/specs/rag-studio/CONTRACT.md",
+      "historical_git_blob": "360f9450aca3f290bfe23b62e33defe96d805064",
+      "current_git_blob": "8de62c0f77cf44b846859545ae56a2fe786b8188",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 8,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 100,
+      "current_split_lines": 128,
+      "line_delta_count": 38,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Contract declares new pin 17a340bf in place of fb61d451; adds model/query model, dimension, numeric type, metric, sense and compare text; changes redo-numbers result contract. The advertised short contract hash is a declaration, not independently recomputed here. Validate schema/adapter parity before treating it as implemented.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-N-004",
+      "path": "docs/specs/rag-studio/DESIGN.md",
+      "historical_git_blob": "7b4a3106e78f68e85ccc399169d6ec0133c60fd8",
+      "current_git_blob": "d27dfeb5a4cb9263c91c0a6c7cbeb4a6fd9a96b6",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 9,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 149,
+      "current_split_lines": 149,
+      "line_delta_count": 6,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Design now permits explicitly named embedding on the admitted corpus only; naming alone writes no vector. Local storage separation, no .atlas vectors and explicit quantization/dimension decisions remain design constraints, not observed runtime facts.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-N-005",
+      "path": "docs/specs/rag-studio/REQUIREMENTS.md",
+      "historical_git_blob": "f5ee046630fc3382f101e30c31fb571d228d9e90",
+      "current_git_blob": "3891aec21b08303a9e26f133594272929ce6fd53",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 10,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 70,
+      "current_split_lines": 70,
+      "line_delta_count": 6,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Requirements point to contract 17a340bf, state studio is on dev and J01–J10 remain owner review, and revise R5 to opt-in embedding with bounded writes. Owner judgment is not established by CI; status differs from the captured SPEC/WAVE execution wording.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-N-006",
+      "path": "docs/specs/rag-studio/SPEC.md",
+      "historical_git_blob": "c15db58705bfc6cea2ddf5b4066de05ee8bc5701",
+      "current_git_blob": "15eadf8755ba1477397c27e5c8fbe1614aa65802",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 11,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 104,
+      "current_split_lines": 108,
+      "line_delta_count": 20,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Spec records opt-in embedding; expands revision/trace/pipeline/vector persistence shapes; allows single-field pipeline changes, comparison across one allowed field and saved question text; requires separate redo-numbers. It retains a 'Not started' header despite changed requirements status. Treat state wording as unresolved documentation drift, not product readiness.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-N-007",
+      "path": "docs/specs/rag-studio/WAVE.md",
+      "historical_git_blob": "ccb7439ad3a70b97793d4297aa497d1903448adb",
+      "current_git_blob": "9144a1962b1691649b5622fb98641514085545ed",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 12,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 50,
+      "current_split_lines": 50,
+      "line_delta_count": 6,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Wave replaces old contract references with 17a340bf while retaining not-dispatched wording. No fresh plan-check, conflict-map or execution result inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-N-008",
+      "path": "docs/specs/rag-studio/work-packages.md",
+      "historical_git_blob": "7271f50b79e77bd33a309f714f5f65bf5085b0d1",
+      "current_git_blob": "b698e11034017aaea5c8700252afa6d04147f090",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 13,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 52,
+      "current_split_lines": 52,
+      "line_delta_count": 4,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Work packages update the declared contract hash and preserve the rule that J-ids are owner decisions, not green tests. No new package completion is established.",
+      "semantic_admission": "PENDING"
+    }
+  ],
+  "shared_claim_delta": "Historical permanently-off embedding contract was replaced in documentation by explicit model opt-in, separate maintenance and revision/trace/configuration changes. Do not import these claims as implementation proof before checking the shared code and consumer schemas.",
+  "documentation_followup": "Reconcile inconsistent lifecycle/status wording across REQUIREMENTS, SPEC, WAVE and work-packages, using actual product and owner evidence. Preserve the historical versions.",
+  "limits": [
+    "Old/new Git blob IDs verified; full line differences inspected. This batch reviews documentation only. Current code, tests and schema consistency are not established by these notes.",
+    "No J1/J2, native binding, publication, activation, merge or CI executed."
+  ],
+  "state": "STATIC_DOC_DELTAS_PREPARED"
+}
