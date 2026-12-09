@@ -166,3 +166,15 @@ Guards and Atlas Guard passed on both product revisions. The original Claude cur
 | `8aec288` / [48405854847](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48405854847) | Combined Core delivery, exact context digest, settlement and runner conformance | Success. |
 
 The exact digest and subsequent no-replay assertion passed; Guards and Atlas Guard also passed on `8aec288`. The next capability cut wires the negotiated descriptor intersection into real host admission and guards optional runner ports for questions, native compaction, live steering, notifications and todos. It preserves the legacy Claude capability profile. A runtime descriptor is an observation supplied by an adapter, not a live negotiation implementation; real ACP negotiation, resume, post-hook obligations, metering and complete provider qualification remain separate gates. No new provider is enabled.
+
+
+## WP03/WP04 — capability boundary and full Claude regression
+
+| Revision / run | Scope | Result |
+| --- | --- | --- |
+| `906c426` / [48406816596](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48406816596) | Negotiated capability intersection, optional ports, conformance | Success. |
+| `906c426` / [48406820784](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48406820784) | Complete existing Claude adapter test directory on Linux, strict Omni | Success. |
+
+Guards and Atlas Guard passed. This is not complete release qualification: combined-head typechecks, Native Mode and product regressions, metering, generic account actions and real provider evidence remain required. WP05 begins with the isolated previously tested ACP transport only, without registering a new provider.
+
+The shared module owns ACP framing, exact session/option negotiation, cancellation and subprocess scope. Gemini retains its original public entrypoints and qualification fixtures. A separate neutral process fixture exercises a different fixed command. The dependency and guard checks must qualify the new module and lockfile. No new permission grant, credential store, or process manager.

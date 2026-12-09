@@ -2,7 +2,7 @@
 
 ## Purpose and ownership
 
-Gemini CLI harness integration for Plugin Mode. This module owns the ACP qualification transport and its scoped subprocess bridge. It does not register an execution host, install a vendor IDE, or authenticate accounts.
+Gemini CLI harness integration for Plugin Mode. This module owns the Gemini-specific ACP entrypoints, fixed CLI command and qualification fixtures. The shared engine-common package owns the ACP transport and scoped subprocess bridge. It does not register an execution host, install a vendor IDE, or authenticate accounts.
 
 ## Public entry points and consumers
 
@@ -12,7 +12,7 @@ Gemini CLI harness integration for Plugin Mode. This module owns the ACP qualifi
 
 ## Dependencies and boundaries
 
-Uses the already-pinned ACP SDK (0.21.0). The process bridge uses Orchestra’s approved process seam (`AppProcess`). No independent tool executor, credential store, or session runner.
+Uses the shared engine-common ACP transport (SDK 0.21.0). The SDK and Core remain direct dependencies for qualification fixtures. The process bridge uses Orchestra’s approved process seam (`AppProcess`). No independent tool executor, credential store, or session runner.
 
 ## Assets, schemas and generated files
 

@@ -1,0 +1,176 @@
+export * as AcpSession from "./acp-session"
+
+import {
+  ClientSideConnection,
+  PROTOCOL_VERSION,
+  RequestError,
+  ndJsonStream,
+  type McpServer,
+  type RequestPermissionRequest,
+  type RequestPermissionResponse,
+  type SessionNotification,
+  type SessionConfigOption,
+} from "@agentclientprotocol/sdk"
+
+/**
+ * Qualification transport for the vendor's documented ACP subprocess. The caller owns the byte streams
+ * and their process lifetime. Do not register this as an ExecutionHost until native tool enforcement is proven.
+ */
+export interface Options {
+  readonly input: ReadableStream<Uint8Array>
+  readonly output: WritableStream<Uint8Array>
+  readonly cwd: string
+  /** Adapter-owned diagnostic label, not a command or capability grant. */
+  readonly diagnosticName?: string
+  readonly mcpServers?: ReadonlyArray<McpServer>
+  readonly resumeID?: string
+  /** Exact values advertised by the vendor, never inferred from display names. */
+  readonly model?: string
+  readonly thoughtLevel?: string
+  readonly onUpdate: (notification: SessionNotification) => void
+}
+
+/** No client capability or permission grant is offered during transport qualification. */
+export function refusePermission(request: RequestPermissionRequest): RequestPermissionResponse {
+  const reject = request.options.find((option) => option.kind === "reject_once")
+  return { outcome: reject ? { outcome: "selected", optionId: reject.optionId } : { outcome: "cancelled" } }
+}
+
+/**
+ * One connection owns one conversation. Resume by its durable identity only, with no implicit history replay.
+ * Opening or prompting failures invalidate the connection; callers must not retry an ambiguous prompt.
+ */
+export async function open(options: Options) {
+  const label = options.diagnosticName ?? "ACP"
+  if (options.resumeID !== undefined && !options.resumeID.trim()) throw new Error(`${label} conversation ID is empty`)
+  let sessionID = options.resumeID
+  let active = false
+  let invalid = false
+  let opening = true
+  let cancellationRequested = false
+  const deny = () => Promise.reject(RequestError.methodNotFound("Unsupported client capability"))
+  const connection = new ClientSideConnection(
+    () => ({
+      requestPermission: async (request) => {
+        if (opening || request.sessionId !== sessionID || !active || invalid)
+          return { outcome: { outcome: "cancelled" } }
+        return refusePermission(request)
+      },
+      sessionUpdate: async (notification) => {
+        // Setup may send configuration updates. Do not publish replay/setup as a new response.
+        if (opening || invalid) return
+        if (notification.sessionId !== sessionID) {
+          invalid = true
+          return
+        }
+        try {
+          if (notification.update.sessionUpdate === "config_option_update")
+            verifySelection(notification.update.configOptions, options, label)
+          if (active) options.onUpdate(notification)
+        } catch {
+          invalid = true
+        }
+      },
+      readTextFile: deny,
+      writeTextFile: deny,
+      createTerminal: deny,
+      terminalOutput: deny,
+      waitForTerminalExit: deny,
+      killTerminal: deny,
+      releaseTerminal: deny,
+    }),
+    ndJsonStream(options.output, options.input),
+  )
+  void connection.closed.then(() => { invalid = true })
+  const initialized = await connection.initialize({
+    protocolVersion: PROTOCOL_VERSION,
+    clientCapabilities: {},
+    clientInfo: { name: "orchestra", title: "Orchestra", version: "0.0.0" },
+  })
+  if (initialized.protocolVersion !== PROTOCOL_VERSION) throw new Error(`Unsupported ${label} protocol version`)
+  const capabilities = initialized.agentCapabilities
+  const setup = { cwd: options.cwd, mcpServers: [...(options.mcpServers ?? [])] }
+  let config: ReadonlyArray<SessionConfigOption>
+  if (sessionID !== undefined) {
+    if (!capabilities?.sessionCapabilities?.resume) throw new Error(`${label} does not advertise session resume`)
+    const resumed = await connection.resumeSession({ ...setup, sessionId: sessionID })
+    config = resumed.configOptions ?? []
+  } else {
+    const created = await connection.newSession(setup)
+    if (typeof created.sessionId !== "string" || !created.sessionId.trim()) throw new Error(`${label} returned no session ID`)
+    sessionID = created.sessionId
+    config = created.configOptions ?? []
+  }
+  const id = sessionID
+  // Selecting the model can change the offered thinking levels. Use the full response to resolve the next option.
+  for (const [category, value] of selections(options)) {
+    const option = selector(config, category, value, label)
+    if (option.currentValue === value) continue
+    const selected = await connection.setSessionConfigOption({ sessionId: id, configId: option.id, value })
+    config = selected.configOptions
+    if (selector(config, category, value, label).currentValue !== value)
+      throw new Error(`${label} did not confirm the requested ${category}`)
+  }
+  verifySelection(config, options, label)
+  if (invalid) throw new Error(`${label} connection closed during setup`)
+  opening = false
+  return {
+    id,
+    capabilities,
+    configOptions: config,
+    closed: connection.closed,
+    async prompt(text: string) {
+      if (invalid || active) throw new Error(`${label} connection is unavailable or already prompting`)
+      active = true
+      try {
+        const result = await connection.prompt({ sessionId: id, prompt: [{ type: "text", text }] })
+        if (invalid) throw new Error(`${label} session update failed qualification`)
+        if (cancellationRequested && result.stopReason !== "cancelled")
+          throw new Error(`${label} completed after cancellation; outcome must be reconciled`)
+        // Cancellation never makes an ambiguous conversation eligible for another prompt.
+        if (result.stopReason === "cancelled") invalid = true
+        return result
+      } catch (error) {
+        invalid = true
+        throw error
+      } finally {
+        active = false
+      }
+    },
+    async cancel() {
+      if (!active || cancellationRequested) return
+      cancellationRequested = true
+      try {
+        await connection.cancel({ sessionId: id })
+      } catch (error) {
+        invalid = true
+        throw error
+      }
+    },
+  }
+}
+
+function selections(options: Options): ReadonlyArray<readonly ["model" | "thought_level", string]> {
+  return [
+    ...(options.model === undefined ? [] : [["model", options.model] as const]),
+    ...(options.thoughtLevel === undefined ? [] : [["thought_level", options.thoughtLevel] as const]),
+  ]
+}
+
+function selector(config: ReadonlyArray<SessionConfigOption>, category: "model" | "thought_level", value: string, label: string) {
+  const matches = config.filter((option) => option.category === category)
+  const selected = matches[0]
+  if (matches.length !== 1 || !selected || selected.type !== "select")
+    throw new Error(`${label} has no unambiguous ${category} selector`)
+  const values = selected.options.flatMap((option) => "options" in option ? option.options.map((item) => item.value) : [option.value])
+  if (!value.trim() || values.filter((item) => item === value).length !== 1)
+    throw new Error(`${label} does not offer the requested ${category}`)
+  return selected
+}
+
+function verifySelection(config: ReadonlyArray<SessionConfigOption>, options: Options, label: string) {
+  for (const [category, value] of selections(options)) {
+    if (selector(config, category, value, label).currentValue !== value)
+      throw new Error(`${label} did not confirm the requested ${category}`)
+  }
+}

@@ -16,6 +16,7 @@
   "dependencies": {
     "@agentclientprotocol/sdk": "0.21.0",
     "@orchestra/core": "workspace:*",
+    "@orchestra/engine-common": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

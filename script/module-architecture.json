@@ -180,6 +180,14 @@
       "exportsPolicy": "demanded",
       "sourceWildcards": {"./*": "./src/*.ts"}
     },
+    "engine-common": {
+      "layer": "product",
+      "status": "canonical",
+      "owner": "Plugin Mode maintainer",
+      "summary": "Shared ACP conversation and scoped subprocess transport for external execution hosts; fixture qualification only.",
+      "exportsPolicy": "demanded",
+      "sourceWildcards": { "./*": "./src/*.ts" }
+    },
     "engine-gemini": {
       "layer": "product",
       "status": "canonical",

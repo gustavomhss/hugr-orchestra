@@ -239,12 +239,28 @@
         "typescript": "catalog:",
       },
     },
+    "modules/engine-adapters/common": {
+      "name": "@orchestra/engine-common",
+      "version": "0.0.0",
+      "dependencies": {
+        "@agentclientprotocol/sdk": "0.21.0",
+        "@orchestra/core": "workspace:*",
+        "effect": "catalog:",
+      },
+      "devDependencies": {
+        "@tsconfig/bun": "catalog:",
+        "@types/bun": "catalog:",
+        "@typescript/native-preview": "catalog:",
+        "typescript": "catalog:",
+      },
+    },
     "modules/engine-adapters/gemini": {
       "name": "@orchestra/engine-gemini",
       "version": "0.0.0",
       "dependencies": {
         "@agentclientprotocol/sdk": "0.21.0",
         "@orchestra/core": "workspace:*",
+        "@orchestra/engine-common": "workspace:*",
         "effect": "catalog:",
       },
       "devDependencies": {
@@ -1588,6 +1604,8 @@
     "@orchestra/effect-sqlite-node": ["@orchestra/effect-sqlite-node@workspace:packages/effect-sqlite-node"],
 
     "@orchestra/engine-claude-code": ["@orchestra/engine-claude-code@workspace:modules/engine-adapters/claude-code"],
+
+    "@orchestra/engine-common": ["@orchestra/engine-common@workspace:modules/engine-adapters/common"],
 
     "@orchestra/engine-gemini": ["@orchestra/engine-gemini@workspace:modules/engine-adapters/gemini"],
 
