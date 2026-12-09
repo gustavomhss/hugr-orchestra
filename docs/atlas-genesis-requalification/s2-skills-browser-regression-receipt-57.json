@@ -1,0 +1,184 @@
+{
+  "schema": "genesis-s2-skills-browser-regression-receipt/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "workflow": {
+    "path": ".github/workflows/atlas-genesis-s2-skills-browser-verification.yml",
+    "git_blob_sha": "998231bb48d26f86d6f22a0d94d318bb0357abef",
+    "head_sha": "eb6d25188f6003527b3c976581c524583cf5383b",
+    "run_id": 48406849421,
+    "job_id": 148671350265,
+    "conclusion": "success",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/48406849421"
+  },
+  "artifact": {
+    "id": 16334648475,
+    "name": "genesis-s2-skills-browser-evidence",
+    "bytes": 6710,
+    "digest": "sha256:7cd80969c750951e99911dee60d91e7152fb35c2dd9a2b1621ba1c0563791555",
+    "expires_at": "2027-01-08T21:16:24Z",
+    "digest_correlated_with_upload_log": true,
+    "zip_independently_downloaded": false
+  },
+  "selection": {
+    "path": "packages/app-shell/e2e/orchestra/chapter-skills.spec.ts",
+    "git_blob_sha": "a06a9b81712453b789955398a9e3e924020b04ef",
+    "config": "packages/app-shell/e2e/orchestra/playwright.config.ts",
+    "config_git_blob": "98c130d1fc5ecf5d75e95e311b64fa96c18e916f",
+    "browser": "chromium",
+    "workers": 1,
+    "retries": 0,
+    "selected": 11
+  },
+  "stats": {
+    "startTime": "2026-12-09T21:15:31.403Z",
+    "duration": 52619.149,
+    "expected": 11,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "receipt": {
+    "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "workflow_head": "eb6d25188f6003527b3c976581c524583cf5383b",
+    "run_id": "48406849421",
+    "outcomes": {
+      "identity": "success",
+      "inventory": "success",
+      "setup": "success",
+      "chromium": "success",
+      "selection": "success",
+      "browser": "success"
+    },
+    "semantic_admission": "PENDING",
+    "new_judge_votes": 0,
+    "scope": "existing Skills UI browser suite with mocked HTTP; TUI inventory only; no provider calls, real legacy server, native activation or independent verdict"
+  },
+  "cumulative": {
+    "previous_pass": 60,
+    "additional_pass": 11,
+    "pass": 71,
+    "fail": 0
+  },
+  "hold_disposition": {
+    "CURRENT_SKILLS_OPERATIONAL_CONTRACT": {
+      "state": "FOCUSED_SERVICE_UI_AND_MOUNTED_BROWSER_FIXTURES_PASS",
+      "remaining": [
+        "Real legacy-server interoperability and production behavior",
+        "Independent semantic admission"
+      ]
+    }
+  },
+  "tui_inventory": {
+    "scope": "Exact baseline test-tree scan with heuristic candidates; a path/comment hit is not proof of mounting. Two additional E6 test files were verified by direct source read after inventory, including the fixture importing/mounting real Prompt.",
+    "candidate_tests": [
+      {
+        "path": "packages/tui/test/cli/cmd/tui/model-execution-consumer.test.tsx",
+        "git_blob_sha": "e6708d5ed42e320b8bc16f1e05485804a10affe0",
+        "imports_prompt_component": false,
+        "symbols": [
+          "beforeAdmission"
+        ],
+        "mounted_fixture": false
+      },
+      {
+        "path": "packages/tui/test/cli/cmd/tui/model-execution-context.test.tsx",
+        "git_blob_sha": "55cf1fb31b78a7f64ad9350eb5d1bd71bd6c0f62",
+        "imports_prompt_component": false,
+        "symbols": [],
+        "mounted_fixture": false
+      },
+      {
+        "path": "packages/tui/test/cli/tui/dialog-prompt.test.tsx",
+        "git_blob_sha": "126e3269a0e31d595e44d6ca27b70de73fcc27f4",
+        "imports_prompt_component": false,
+        "symbols": [
+          "testRender"
+        ],
+        "mounted_fixture": true
+      },
+      {
+        "path": "packages/tui/test/cli/tui/prompt-submit-race.test.ts",
+        "git_blob_sha": "fb85a7f5b1288b111be7ea2679003104f3092f0d",
+        "imports_prompt_component": true,
+        "symbols": [
+          "submitMirror"
+        ],
+        "mounted_fixture": false
+      },
+      {
+        "path": "packages/tui/test/prompt/display.test.ts",
+        "git_blob_sha": "6f56377a631c9958ebd683ae5cfa38e4da1691fc",
+        "imports_prompt_component": false,
+        "symbols": [],
+        "mounted_fixture": false
+      },
+      {
+        "path": "packages/tui/test/prompt/history.test.ts",
+        "git_blob_sha": "ebd3660d405570dfb052cb6871a8d9cb959a0156",
+        "imports_prompt_component": false,
+        "symbols": [],
+        "mounted_fixture": false
+      },
+      {
+        "path": "packages/tui/test/prompt/jsonl.test.ts",
+        "git_blob_sha": "e8afd4aefb99ee0e038766755105863b35b8c7cb",
+        "imports_prompt_component": false,
+        "symbols": [],
+        "mounted_fixture": false
+      },
+      {
+        "path": "packages/tui/test/prompt/local-attachment.test.ts",
+        "git_blob_sha": "fb86847d0b40e191f9fda1c4d4e5b706e87db453",
+        "imports_prompt_component": false,
+        "symbols": [],
+        "mounted_fixture": false
+      },
+      {
+        "path": "packages/tui/test/prompt/part.test.ts",
+        "git_blob_sha": "91bbc8e258a0e1b31ce898c9bf967ba19ea15a3c",
+        "imports_prompt_component": false,
+        "symbols": [],
+        "mounted_fixture": false
+      },
+      {
+        "path": "packages/tui/test/prompt/persistence.test.ts",
+        "git_blob_sha": "b67a5084c9762cb507450f965601f619ebc23af7",
+        "imports_prompt_component": false,
+        "symbols": [],
+        "mounted_fixture": false
+      },
+      {
+        "path": "packages/tui/test/prompt/traits.test.ts",
+        "git_blob_sha": "5bb7f0ae3b15c619f409539b7edb11dfa26bf710",
+        "imports_prompt_component": false,
+        "symbols": [],
+        "mounted_fixture": false
+      }
+    ],
+    "selected_next": [
+      {
+        "path": "packages/tui/test/cli/cmd/tui/model-execution-consumer.test.tsx",
+        "git_blob_sha": "e6708d5ed42e320b8bc16f1e05485804a10affe0"
+      },
+      {
+        "path": "packages/tui/test/cli/cmd/tui/model-execution-context.test.tsx",
+        "git_blob_sha": "55cf1fb31b78a7f64ad9350eb5d1bd71bd6c0f62"
+      }
+    ],
+    "fixture": {
+      "path": "packages/tui/test/cli/cmd/tui/model-execution-consumer.fixture.tsx",
+      "git_blob_sha": "d9a474e394163c81f63d872052e42b988087dc52",
+      "anchors": [
+        39,
+        165,
+        197
+      ],
+      "scope": "Production Prompt and real client/context providers mounted via testRender, controlled HTTP decisions and fixture state."
+    }
+  },
+  "limits": [
+    "Browser exercises actual built web UI with mocked HTTP responses, not a real legacy server or provider. No retries, failures, flaky or skipped cases. No semantic judgment, native binding or activation.",
+    "Existing frozen candidates and review transport are unchanged. TUI E6 test discovery is not execution proof."
+  ],
+  "state": "BROWSER_FIXTURES_PASS_NOT_ADMITTED"
+}
