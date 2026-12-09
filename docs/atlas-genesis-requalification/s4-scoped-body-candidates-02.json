@@ -1,0 +1,393 @@
+{
+  "schema": "genesis-s4-scoped-body-candidates/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "frozen_source_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "original_acceptance_ledger": {
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/l1-acceptance.json",
+    "git_blob_sha": "a0108c2f68c7af36a08c7ecc24cbcd510432f4cb",
+    "sha256": "d9b84707462391759ef6b3471fd48f3d9a19845df4bcc8465f24d9d6fb1cdafa"
+  },
+  "source_overlay": "docs/atlas-genesis-requalification/frozen-runtime-source-overlay.json",
+  "shared_delta_review": "docs/atlas-genesis-requalification/s4-frozen-runtime-shared-delta-01.md",
+  "delegated_source_evidence": [
+    {
+      "path": "modules/atlas/packages/adapter-io/src/ownership-evaluation-policy.ts",
+      "git_blob_sha": "7b89172973c13013704240be70ce66dbc691094e",
+      "scope": "evaluation context and operation/budget checks, not proof of deployed isolation"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/evaluation-manifest-binding.ts",
+      "git_blob_sha": "245aaaa6819395ace1b73b7c1a81fcd442bfc2e0",
+      "scope": "candidate/manifest and current-observation binding checks in pinned source"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/evaluation-rebuild.ts",
+      "git_blob_sha": "0b4cd068242e89c5780087ca1c5abe1e36581faf",
+      "scope": "separate evaluation preparation and finalization, not execution"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/evaluation-read-budget.ts",
+      "git_blob_sha": "5add31b2c957ed0ff28820ee01cf2e465d914f5c",
+      "scope": "bounded evaluation read/index/body accounting"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/genesis-evaluation-binding.ts",
+      "git_blob_sha": "ad50d66c644598af7769aa625471afdae236a981",
+      "scope": "exact evaluation decision envelope; structural validation is not independent judgment"
+    }
+  ],
+  "counts": {
+    "documents": 5,
+    "verified_original_bodies": 5,
+    "verified_distinct_historical_receipts": 6,
+    "changed_source_groups": 11,
+    "consumer_edges": 18,
+    "patch_spans": 19
+  },
+  "documents": [
+    {
+      "key": "S4:L1:ownership-boundaries",
+      "source_groups": [
+        "SRC-0496",
+        "SRC-0511"
+      ],
+      "original": {
+        "revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/body.md",
+        "sha256": "242de88e5cbb656b9752e231b2125e41733e449b19e6e887d1889830a1d5764c",
+        "git_blob_sha": "9a1c62e3f709832d7c45357e15e0bd5c4255c613",
+        "bytes": 17959
+      },
+      "historical_review_refs": [
+        {
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/judgments/runtime-v1/j1-response.json",
+          "sha256": "e65e76d921f605f502dfb0a8d92957e133939763ddba2374bcf3d07c600ea3a7",
+          "git_blob_sha": "b4bff1ec274cd14a3d1e7db71609ece1b9b8c9a3"
+        },
+        {
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/judgments/runtime-v1/j2-response.json",
+          "sha256": "436f7dc5a388cc1f096860e31c346bfd3a86e04bd65c51dd61b1bfcf85ed6076",
+          "git_blob_sha": "3f0c694b679528ccbe7f86a32bca5a9d74ad8cf1"
+        }
+      ],
+      "historical_review_scope": "Historical J1/J2 exact-body semantic reconfirmation is distinct from their historical runtime binding.",
+      "patch_policy": "EXACT_LINE_REPLACEMENT_ON_VERIFIED_ORIGINAL",
+      "changes": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "original": "Source pin B: `1cde2ff7a71bcf7aecb5d030917b577165135d38`.",
+          "replacement": "Historical B: `1cde2ff7a71bcf7aecb5d030917b577165135d38`; frozen F: `34da8aa2aa2685324894aa3f8c52cfcf6d525b12` (static)."
+        },
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "original": "| `OwnershipManifest` | Scope, entries mapping keys to artifact hashes, and partial roots mapping needs to entry keys. The type permits partial roots; the protocol separately requires completeness for a claimed selection. [T:72-78; P:29-34] |",
+          "replacement": "| `OwnershipManifest` | Scope, entries and partial need→key roots; claimed selection requires completeness. F adds distinct version-2 evaluation authority/candidate/generation and labels, not operational acceptance. [T:72-78; P:29-34; F/types.ts:80-109] |"
+        },
+        {
+          "start_line": 44,
+          "end_line": 44,
+          "original": "**Observed:** the default file path opens with read-only and, where available, `O_NOFOLLOW`/`O_NONBLOCK`; verifies the opened target is a file; reads chunks; closes the descriptor; and rejects more than 256,000 bytes. It compares path inode and size before/after the read, then returns `id({kind:\"ownership-source\",version:1,bytes:[...]})`. A read failure or post-read disappearance is unavailable, not corroborated absent. The 256,000-byte guard also applies after injected reads. [I:143-182]",
+          "replacement": "**Observed:** B reads read-only, with no-follow/nonblocking where available, checks file type/inode/size, closes the descriptor and hashes returned bytes via `id({kind:\"ownership-source\",version:1,bytes:[...]})`. B rejects over 256,000 bytes; F raises the default/injected observer bound to 2 MiB inclusive. Failures remain unavailable, not proved absent. [I:143-182; F/ownership-input.ts:9-10,174-184]"
+        }
+      ],
+      "candidate": {
+        "sha256": "f5ada7e701edaf956ba61542cc5879766609dc667c3c21258c35ca7f8bb75bda",
+        "bytes": 17946,
+        "preparation_ceiling": 18000,
+        "ceiling_scope": "historical 18,000-byte body cap",
+        "state": "DRAFT_NOT_JUDGED"
+      },
+      "review": {
+        "J1": "PENDING",
+        "J2": "PENDING",
+        "runtime_binding": "PENDING",
+        "activation": "NOT_AUTHORIZED"
+      }
+    },
+    {
+      "key": "S4:L1:atlas-engine",
+      "source_groups": [
+        "SRC-0495",
+        "SRC-0509",
+        "SRC-0510",
+        "SRC-0512"
+      ],
+      "original": {
+        "revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1b/atlas-engine.md",
+        "sha256": "c0d39faabe422adcfb5a6b4e67b0d105931d90661b695fbcaa7571187b4f103e",
+        "git_blob_sha": "43b593c9806daead7a6ed28d6cefac56d21387b7",
+        "bytes": 17987
+      },
+      "historical_review_refs": [
+        {
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/judgments/l1b/j1-response.md",
+          "sha256": "779cc784f066f637436868aabdd164f58a709b028b0d9843a30e81a92088e807",
+          "git_blob_sha": "6faedffbd0452bf648bc1bc8f20d7333cacbe860"
+        },
+        {
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/judgments/l1b/j2-response.md",
+          "sha256": "9bcfa61514f5edc728f17f4a3331efcd36d257e98fa1eab736db1b9914ce237d",
+          "git_blob_sha": "aca247b67db1cadef6325dea1c765f34b9077053"
+        }
+      ],
+      "historical_review_scope": "Historical L1B pair PASS covers exact body and static metadata-v2 correction; not current runtime acceptance.",
+      "patch_policy": "EXACT_LINE_REPLACEMENT_ON_VERIFIED_ORIGINAL",
+      "changes": [
+        {
+          "start_line": 5,
+          "end_line": 5,
+          "original": "Citation shorthand: `C/`, `K/`, `P/`, `I/`, `G/`, `N/`, `R/`, and `M/` expand respectively to `modules/atlas/packages/{contracts,kernel,persist,index,grounding,knowledge,retrieval,memory}/src/`. `A/` expands to `modules/atlas/packages/adapter-io/src/`; `H/` to `modules/atlas/harness/`. Line numbers refer to the pinned source. Package architecture layers are distinct from Genesis artifact layers.",
+          "replacement": "Citations C/K/P/I/G/N/R/M expand to `modules/atlas/packages/{contracts,kernel,persist,index,grounding,knowledge,retrieval,memory}/src/`; A to `adapter-io/src/`, H to `modules/atlas/harness/`. Historical lines refer to the pin above; F means frozen source `34da8aa2aa2685324894aa3f8c52cfcf6d525b12`. Package and Genesis layers differ."
+        },
+        {
+          "start_line": 49,
+          "end_line": 49,
+          "original": "Ownership values are separately strict: exact object keys, nonempty NFC text, 64-hex hashes, nonempty byte arrays with integer octets, unique criteria, at least two distinct semantic-review hashes, unique inputs/dependencies, and nonempty unique manifest roots/entries. Shape validation is useful but does not establish authority by itself. [N/ownership/shape.ts:13-76]",
+          "replacement": "Ownership shapes enforce exact keys, NFC text, hashes, octets, unique criteria, inputs/dependencies and roots/entries, and distinct review hashes. F adds v2 evaluation-only validators using the v1 payload checks plus required criteria and exactly two receipt reviews; shape alone establishes no authority. [N/ownership/shape.ts:13-76; F:80-111]"
+        },
+        {
+          "start_line": 51,
+          "end_line": 51,
+          "original": "The low-level ownership reader requires a scope and positive safe-integer byte budget and exactly one of need/key. It loads and re-hashes artifacts, results, contracts and receipts; requires supported results; checks review PASS, contract, input hash, result hash, exact criteria and distinct reviewers; and recursively checks dependency identities/cycles. Without historical mode, an undefined current input is unavailable and a mismatched version is changed. Historical mode permits inspecting the recorded past; it does not establish current validity. [N/ownership/read.ts:16,23-95,133-150]",
+          "replacement": "The reader requires scope, positive safe byte budget and one need/key; re-hashes objects, checks supported results, distinct PASS reviews bound to contract/input/result/criteria, dependency identities/cycles. Historical reads do not prove current validity; missing/mismatched current inputs are unavailable/changed. F validates evaluation context, exact identity and all required entries, keeping evaluation separate. [N/ownership/read.ts:16,23-95,133-150; F:25-92,114-116]"
+        },
+        {
+          "start_line": 53,
+          "end_line": 53,
+          "original": "Body reads enforce UTF-8 validity and byte bounds, supporting selected unique second-level headings outside fenced blocks. The index call reports `bodiesReturned: false` yet internally invokes full reading with a large budget to verify body identity. It therefore avoids returning bodies, not necessarily loading their bytes. This reader explicitly lacks publication authorization; the host must first resolve a published carrier under provenance and scope. [N/ownership/read.ts:99-130,133-179; A/ownership-access.ts:18-48]",
+          "replacement": "Reads check UTF-8, byte bounds and unique selected second-level headings outside fences. Index returns no bodies but internally reads for verification. F labels evaluation read/index results; the reader grants no publication authority. A host must select a scoped published carrier. [N/ownership/read.ts:99-130,133-179; A/ownership-access.ts:18-48; F/read.ts:161-171]"
+        },
+        {
+          "start_line": 55,
+          "end_line": 55,
+          "original": "Update planning validates the historical manifest, observes declared inputs with tri-state semantics, returns HOLD on unavailable observations, treats proved absence/version changes as change, propagates over declared dependencies and derives a topological frontier and unaffected set. It plans candidate work; it does not authorize arbitrary recipe execution or publication. Empty/unavailable/absent cannot be flattened without losing that safety distinction. [N/ownership/update-plan.ts:31-90]",
+          "replacement": "Update planning checks the manifest and tri-state inputs; unavailable HOLDs, proved absence/version changes propagate through dependencies to a topological frontier/unaffected set. F checks evaluation version/identity and labels the plan. Planning grants no recipe execution or publication authority. [N/ownership/update-plan.ts:31-90; F:40-78,117]"
+        }
+      ],
+      "candidate": {
+        "sha256": "6135e5f793702bc2fa13bf4cb2989281d758c25fb0dfb3ef7098d39ca70f8e77",
+        "bytes": 17474,
+        "preparation_ceiling": 18000,
+        "ceiling_scope": "historical 18,000-byte body cap",
+        "state": "DRAFT_NOT_JUDGED"
+      },
+      "review": {
+        "J1": "PENDING",
+        "J2": "PENDING",
+        "runtime_binding": "PENDING",
+        "activation": "NOT_AUTHORIZED"
+      }
+    },
+    {
+      "key": "S4:L1:atlas-host-genesis",
+      "source_groups": [
+        "SRC-0495",
+        "SRC-0496",
+        "SRC-0497",
+        "SRC-0509"
+      ],
+      "original": {
+        "revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1b/atlas-host-genesis.md",
+        "sha256": "97b3adc25e1a8754ebdbab0b27040403893e90d410df08a5c8f90520e3a0156d",
+        "git_blob_sha": "00d6c33271a0b92bf1fd9de86a3fdfb19fa82311",
+        "bytes": 17595
+      },
+      "historical_review_refs": [
+        {
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/judgments/l1b/j1-response.md",
+          "sha256": "779cc784f066f637436868aabdd164f58a709b028b0d9843a30e81a92088e807",
+          "git_blob_sha": "6faedffbd0452bf648bc1bc8f20d7333cacbe860"
+        },
+        {
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/judgments/l1b/j2-response.md",
+          "sha256": "9bcfa61514f5edc728f17f4a3331efcd36d257e98fa1eab736db1b9914ce237d",
+          "git_blob_sha": "aca247b67db1cadef6325dea1c765f34b9077053"
+        }
+      ],
+      "historical_review_scope": "Historical L1B pair PASS covers exact body and static metadata-v2 correction; no current execution or host enforcement inferred.",
+      "patch_policy": "EXACT_LINE_REPLACEMENT_ON_VERIFIED_ORIGINAL",
+      "changes": [
+        {
+          "start_line": 5,
+          "end_line": 5,
+          "original": "Citation prefixes `A/`, `G/`, `L/`, `T/`, `S/` expand to `modules/atlas/packages/{adapter-io,genesis,cli,tools,mcp-server}/src/`; `B/` means `modules/atlas/boundary/`; `N/` means `modules/atlas/packages/knowledge/src/`. All line citations refer to the fixed baseline. Engine functions and contracts are explained by `S4:L1:atlas-engine`; historical transport and artifact identity are separately covered by accepted `S4:L1:ownership-boundaries`.",
+          "replacement": "Prefixes A/G/L/T/S expand to `modules/atlas/packages/{adapter-io,genesis,cli,tools,mcp-server}/src/`, B to `modules/atlas/boundary/`, N to `modules/atlas/packages/knowledge/src/`. Citations use the historical pin unless F: frozen source `34da8aa2aa2685324894aa3f8c52cfcf6d525b12`. See `S4:L1:atlas-engine` and `S4:L1:ownership-boundaries`."
+        },
+        {
+          "start_line": 41,
+          "end_line": 41,
+          "original": "The host ownership accessor first searches a provenance-filtered projection for exactly one matching scoped advisory carrier with the required row tier, predicate slot and ownership claim/receipt. Retired carriers are skipped; no carrier is unpublished, multiple carriers are ambiguous. Only then does it invoke the low-level knowledge read/index operation. Storing artifact/result/review objects in the CAS is therefore insufficient to make them discoverable through the published door. [A/ownership-access.ts:18-48; N/ownership/read.ts:16,36-95]",
+          "replacement": "The host selects exactly one provenance-filtered scoped advisory carrier matching tier, slot and claim/receipt, skipping retired carriers; missing/ambiguous selection holds. CAS presence is not publication. F adds a separate evaluation carrier, verified evaluation context, manifest binding, budgets and labeled read/index. Evaluation is not operational publication. [A/ownership-access.ts:18-48; N/ownership/read.ts:16,36-95; F/access:24-72, policy:28-100, manifest binding:10-34]"
+        },
+        {
+          "start_line": 43,
+          "end_line": 43,
+          "original": "The host observer has three useful states: present with a version, absent only after corroborating a containing directory, and unavailable when observation cannot be justified. The older version callback loses the absent/unavailable distinction. It refuses `.atlas`/`.git` path segments, symlinks, and files over 256,000 bytes. These are observer constraints, not permission to remove such files from the S4 population. Input keys declare what is observed; transport SHA-256/Git-blob identities do not fabricate runtime kernel versions. [A/ownership-input.ts:21-190; S4:L1:ownership-boundaries]",
+          "replacement": "The host observer distinguishes present version, corroborated absence and unavailable; the older version callback loses the latter distinction. Historical input limit is 256,000 bytes; F raises it to inclusive 2 MiB, retaining path/symlink exclusions. Limits do not shrink coverage. Transport SHA-256/Git blob is not the runtime input version. [A/ownership-input.ts:21-190; F:9-10,174-184; S4:L1:ownership-boundaries]"
+        },
+        {
+          "start_line": 45,
+          "end_line": 45,
+          "original": "Rebuild uses `planOwnershipUpdate`, registered recipes and captured observations. It checks recipe identity/version, input/contract/predecessor declarations and complete membership; clones captured bytes/lists; and reobserves around work. Unavailable observations or missing mandatory input HOLD. It follows the affected topological order, can skip unchanged precise input/dependency hashes, invokes the registered recipe and evaluator, then reads the candidate graph again. An unchanged manifest returns a candidate with no calls. The result is a candidate, not activation. The source's default basis/evidence explicitly call its fixture recipe output “not semantic acceptance”; a supplied evaluator or pair of structurally valid reviews cannot be described as independent semantic judgment without evidence of that process. [A/ownership-rebuild.ts:1-300]",
+          "replacement": "Rebuild checks registered recipes, declared inputs/contracts/predecessors, complete membership, captured bytes/lists and observations around work. Missing required/unavailable inputs HOLD; affected topological work can reuse unchanged input/dependency hashes and rechecks the candidate graph. No-change can return without calls. F refuses v2 on ordinary rebuild and has a separate evaluation preparation/finalization path with new exact evidence; neither is activation. Fixture evaluator output and structural reviews do not establish independent judgment. [A/ownership-rebuild.ts:1-300; F:107-109; F/evaluation-rebuild.ts:51-228,232-282]"
+        }
+      ],
+      "candidate": {
+        "sha256": "a92e91a2bf14004c773e3c4ee6bf8d721852b9c44904593ec574334bd2f2e16f",
+        "bytes": 17024,
+        "preparation_ceiling": 18000,
+        "ceiling_scope": "historical 18,000-byte body cap",
+        "state": "DRAFT_NOT_JUDGED"
+      },
+      "review": {
+        "J1": "PENDING",
+        "J2": "PENDING",
+        "runtime_binding": "PENDING",
+        "activation": "NOT_AUTHORIZED"
+      }
+    },
+    {
+      "key": "S4:L1:coverage-governance",
+      "source_groups": [
+        "SRC-0008",
+        "SRC-0496"
+      ],
+      "original": {
+        "revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1b/coverage-governance.md",
+        "sha256": "201b5cc97ba7ae5b1148b98377a174ba3d00c8f4d9d521b4fadc6c1d69a03381",
+        "git_blob_sha": "cc92e66bd9036d099e9b227496a0503674fd61d2",
+        "bytes": 17988
+      },
+      "historical_review_refs": [
+        {
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/judgments/l1b/j1-response.md",
+          "sha256": "779cc784f066f637436868aabdd164f58a709b028b0d9843a30e81a92088e807",
+          "git_blob_sha": "6faedffbd0452bf648bc1bc8f20d7333cacbe860"
+        },
+        {
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/judgments/l1b/j2-response.md",
+          "sha256": "9bcfa61514f5edc728f17f4a3331efcd36d257e98fa1eab736db1b9914ce237d",
+          "git_blob_sha": "aca247b67db1cadef6325dea1c765f34b9077053"
+        }
+      ],
+      "historical_review_scope": "Historical L1B pair PASS includes the original 2,220-path population and metadata-v2; no reassignment or new observer receipt.",
+      "patch_policy": "EXACT_LINE_REPLACEMENT_ON_VERIFIED_ORIGINAL",
+      "changes": [
+        {
+          "start_line": 5,
+          "end_line": 5,
+          "original": "`coverage.json` contains one row per assigned path, including its Git blob, SHA-256, bytes, mode, classification, semantic group, inspection/depth reason, artifact keys and observer limits. `artifacts.json` contains the exact source register; every source line below is at the fixed source pin unless explicitly marked protocol. Prefixes: `AG/` = `script/atlas-genesis/`; `H/` = `modules/atlas/harness/`; `D/` = `modules/atlas/docs/`. ",
+          "replacement": "`coverage.json` records path/blob/SHA-256/bytes/mode, class/group, inspection depth, artifact keys and observer limits; `artifacts.json` is the source register. Lines use the historical pin unless F: frozen source `34da8aa2aa2685324894aa3f8c52cfcf6d525b12`. AG/H/D = `script/atlas-genesis/`, `modules/atlas/harness/`, `modules/atlas/docs/`."
+        },
+        {
+          "start_line": 25,
+          "end_line": 25,
+          "original": "The ownership observer refuses `.atlas`/`.git` segments, symlinks and file bodies larger than 256,000 bytes. A fixed-baseline Git capture can preserve such files even when that runtime observer cannot version them. These are eight preserved paths, not eight absent source inputs. [modules/atlas/packages/adapter-io/src/ownership-input.ts:21-190]",
+          "replacement": "Historical observer rejects excluded path segments, symlinks and files over 256,000 bytes; F raises the size bound to 2 MiB. The eight captured paths below remain in the historical population, not proved absent or now readable. [ownership-input.ts:21-190; F:9-10,174-184]"
+        },
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "original": "| Preserved path | Observer limitation |",
+          "replacement": "| Preserved path | Historical observer limitation |"
+        },
+        {
+          "start_line": 74,
+          "end_line": 74,
+          "original": "The other root workflows have separate jobs: `atlas-pilot` is a change-scoped ownership regression/mutation/boundary evidence lane; `atlas-guard` checks relevant PR changes against Own source anchors but being a required merge check is an external setting; `atlas-worklist` writes/upload stale-source worklists after dev pushes/dispatch and does not repair without a store. The nested release workflow declares itself draft, packs tarballs and has publishing explicitly disabled. No present branch-protection state, successful CI run or deployment is established by these YAML files. [.github/workflows/atlas-pilot.yml:1-38,146-164; .github/workflows/atlas-guard.yml:1-7,65-79; .github/workflows/atlas-worklist.yml:1-10,44-71; modules/atlas/.github/workflows/release.yml:1-44]",
+          "replacement": "`atlas-pilot` is the historical change-scoped regression lane; F adds evaluation/native/recovery/provenance tests, Bun typecheck, maintenance syntax and guard receipts (not executions). `atlas-guard` checks Own anchors; required status is external. `atlas-worklist` uploads stale worklists, not repairs without a store. Nested release is draft, tarballs only, publishing disabled. No live protection, CI or deployment inferred. [.github/workflows/{atlas-pilot,atlas-guard,atlas-worklist}.yml; F/pilot:7-12,31-53,171-180; modules/atlas/.github/workflows/release.yml:1-44]"
+        }
+      ],
+      "candidate": {
+        "sha256": "e19b15c7ccd22bf8121b7c5deb840230f1d46a30f45275f779c3c526c55b7e22",
+        "bytes": 17624,
+        "preparation_ceiling": 18000,
+        "ceiling_scope": "historical 18,000-byte body cap",
+        "state": "DRAFT_NOT_JUDGED"
+      },
+      "review": {
+        "J1": "PENDING",
+        "J2": "PENDING",
+        "runtime_binding": "PENDING",
+        "activation": "NOT_AUTHORIZED"
+      }
+    },
+    {
+      "key": "S4:L1:native-runtime-delta",
+      "source_groups": [
+        "SRC-0480",
+        "SRC-0489",
+        "SRC-0496",
+        "SRC-0503",
+        "SRC-0509",
+        "SRC-0511"
+      ],
+      "original": {
+        "revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/bodies/native-runtime-delta.md",
+        "sha256": "398f61ce3af0a5a72871a8c3c381e542815e857dcf20bde08d34550a2650a3a8",
+        "git_blob_sha": "22f9844d4b8ef46c338d191a6b13e68d0f59bab3",
+        "bytes": 11980
+      },
+      "historical_review_refs": [
+        {
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/judgments/runtime-r2/j1-response.json",
+          "sha256": "41bb6d10d26f188ca1fd55d28f45b0a765f82053ffa6ee4827968fb7edd876a5",
+          "git_blob_sha": "ba8c3b982b4c6ab4d69297595e7250b66dbbccca"
+        },
+        {
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/judgments/runtime-r2/j2-response.json",
+          "sha256": "61bdecc5a0793bedc8d135481133dd9f49bf4491b7ac17ce5c7e54eefc56e440",
+          "git_blob_sha": "36e8459d328892aa3ba51fab20c99e0d812b6364"
+        }
+      ],
+      "historical_review_scope": "Historical R2 pair PASS covers exact body and named corrected runtime controls only; new frozen-source claims and runtime binding are unjudged.",
+      "patch_policy": "EXACT_LINE_REPLACEMENT_ON_VERIFIED_ORIGINAL",
+      "changes": [
+        {
+          "start_line": 4,
+          "end_line": 9,
+          "original": "Este corpo descreve código novo da execução S4 e os limites dos seus controles.\nO adapter não existia no baseline `1cde2ff7a71bcf7aecb5d030917b577165135d38`.\nA primeira revisão remota informada pelo principal é\n`e3a8ab8cf56dbff1ee91272df51ffa398d882aa1`; o delta R1 recebe outro commit real\nantes da selagem. Os `source_refs` do pacote distinguem esses pins. Não atribuir\nas novas portas ao baseline, nem substituir os bytes do candidato v1 pelos de R1.",
+          "replacement": "Corpo histórico da execução S4/R1: o adapter não existia no baseline `1cde2ff7a71bcf7aecb5d030917b577165135d38`. V1: `e3a8ab8cf56dbff1ee91272df51ffa398d882aa1`; R1 tem pin próprio. F: `34da8aa2aa2685324894aa3f8c52cfcf6d525b12`, fonte congelada pelo manifesto Desktop `apps/cli/script/genesis/runtime.json`. Não substituir os recibos históricos por F."
+        },
+        {
+          "start_line": 20,
+          "end_line": 25,
+          "original": "O entrypoint é `modules/atlas/scripts/genesis-native.ts`. A implementação fica\nem `adapter-io/src/genesis-native.ts`; validação de formato, leitura limitada de\narquivos e binding estão nos módulos irmãos `genesis-native-format.ts`,\n`genesis-native-io.ts` e `genesis-native-binding.ts`. A alteração no barrel de\n`knowledge/src/index.ts` apenas exporta o predicado já existente\n`isOwnershipNeed`, evitando um segundo enum de necessidades.",
+          "replacement": "Entrypoint histórico `modules/atlas/scripts/genesis-native.ts`; adapter `genesis-native.ts`, formato/IO/binding nos irmãos `genesis-native-format.ts`, `genesis-native-io.ts`, `genesis-native-binding.ts`. O barrel exporta `isOwnershipNeed`, sem segundo enum. Em F, consultar a revisão congelada, não presumir esses paths no checkout atual."
+        },
+        {
+          "start_line": 177,
+          "end_line": 182,
+          "original": "Esta revisão trabalha com um pacote completo e um scope. Build dependencies\nexternas por `package_ref` e navegação para fora do pacote são explicitamente\nrecusadas. Arquivos de transporte/ref/corpo têm limite de 8 MiB; inputs vivos de\nfonte/receita/protocolo mantêm o limite existente de 256.000 bytes e as exclusões\nde `.git`, `.atlas` e symlinks. Entradas grandes, geradas ou de `.atlas` continuam\nna cobertura S4 com pendência explícita; não são apagadas do inventário para passar.",
+          "replacement": "Um pacote/scope; `package_ref` externo e navegação fora do pacote são recusados. Transporte/ref/corpo: 8 MiB; inputs de fonte/receita/protocolo: 256.000 bytes históricos, 2 MiB inclusivos em F, mesmas exclusões. Fontes grandes/geradas continuam na cobertura. F acrescenta tipos/leitura de avaliação separados da aceitação operacional. Nenhum teste ou binding novo é declarado."
+        }
+      ],
+      "candidate": {
+        "sha256": "7acadd510ac6d70d89d64943604e0b9b378c071991dec96b3107f2335730c8a6",
+        "bytes": 11662,
+        "preparation_ceiling": 12000,
+        "ceiling_scope": "conservative preparation ceiling, not an independently recovered protocol limit",
+        "state": "DRAFT_NOT_JUDGED"
+      },
+      "review": {
+        "J1": "PENDING",
+        "J2": "PENDING",
+        "runtime_binding": "PENDING",
+        "activation": "NOT_AUTHORIZED"
+      }
+    }
+  ],
+  "limits": [
+    "Patch original line ranges in descending order after checking the complete original SHA-256; verify candidate digest and byte count before sending. The original files remain immutable.",
+    "Historical acceptance stays bound to the original body, metadata and recorded scope; no new PASS is inferred. Candidate body scopes use F only for the frozen-source deltas; fresh source-ref/metadata binding and deployment evidence remain pending.",
+    "The earlier append-only native runtime draft remains recorded; use this compact alternative for body-size-constrained candidate preparation, not as an accepted replacement.",
+    "The native 12,000-byte ceiling is a conservative preparation choice; 18,000-byte L1B cap is recorded by the historical judges. No publication or activation authorized."
+  ],
+  "state": "FIVE_SCOPED_CANDIDATE_PATCHES_PREPARED"
+}

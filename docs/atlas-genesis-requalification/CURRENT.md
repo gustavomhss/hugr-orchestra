@@ -58,3 +58,8 @@ Next admission step: verify the completed exact-head artifact and its coverage, 
 
 - `s4-frozen-runtime-shared-delta-01.md` records complete static comparisons of all 11 changed pinned-source groups (18 edges, five S4 consumers), with old/new Git blob anchors checked against the frozen-source overlay. Nine exact Git groups (11 edges) retain their existing historical scope only.
 - Deduplicate the file-ceiling, evaluation-authority, and historical-workflow changes across consumers. The existing native-runtime addendum remains a candidate; remaining body-span matching, delegated evaluation policy/binding/rebuild review, independent J1/J2 and fresh native binding are still pending. This is source-delta preparation, not approval or production execution. No additional CI for this documentation-only batch.
+
+## S4 scoped body preparation — 02
+
+- `s4-scoped-body-candidates-02.json` contains five byte-anchored body patch candidates for the 18 affected edges, with original bodies and six distinct historical receipt payloads independently SHA-256 checked. All candidates meet the recorded/conservative preparation ceilings. Original bodies and receipts are untouched.
+- Shared delegated evaluation policy, manifest binding, rebuild, budget and binding source anchors are recorded with limited claims. The former append-only native-runtime draft is retained; prefer the compact patch candidate for the bounded body. No new J1/J2 judgment or fresh runtime binding has been issued. Next: materialize and verify source-reference metadata as one batch, then independent delta admission. No new CI triggered for this documentation-only cut.
