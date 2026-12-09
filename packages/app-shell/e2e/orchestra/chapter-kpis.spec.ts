@@ -438,6 +438,23 @@ test("at 700px Home keeps the project list and lays tiles in two columns without
       ),
     })),
   ).toEqual({ page: true, home: true })
+  await page.setViewportSize({ width: 390, height: 740 })
+  const first = rows(page).first()
+  const title = first.locator(".home-row-title > bdi")
+  await expect(title).toHaveAttribute("title", "Recorded session 1")
+  await expect(title).toHaveCSS("-webkit-line-clamp", "2")
+  await expect(first.locator(".home-live")).toBeVisible()
+  await expect.poll(() => first.evaluate((element) => {
+    const bounds = element.getBoundingClientRect()
+    const title = element.querySelector(".home-row-title > bdi")!.getBoundingClientRect()
+    const live = element.querySelector(".home-live")!.getBoundingClientRect()
+    return title.width > 0 && live.width > 0 &&
+      title.bottom <= live.top + 1 &&
+      [title, live].every((box) => box.left >= bounds.left - 1 && box.right <= bounds.right + 1)
+  })).toBe(true)
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+  await first.scrollIntoViewIfNeeded()
+  await page.screenshot({ path: test.info().outputPath("home-compact-sessions.png") })
 })
 
 test("no selected profile shows no KPIs and reads nothing", async ({ page }) => {
