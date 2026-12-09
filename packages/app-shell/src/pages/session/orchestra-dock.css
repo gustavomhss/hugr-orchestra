@@ -334,9 +334,7 @@
 .orchestra-dock-bar > .orchestra-dock-path {
   overflow-wrap: anywhere;
   white-space: normal;
-  flex-basis: 100%;
   padding-block: 4px;
-  order: 1;
 }
 .orchestra-dock-bar > :is(.orchestra-dock-back, .orchestra-dock-link) {
   max-inline-size: 100%;
@@ -371,6 +369,10 @@
   padding-inline-start: 8px;
 }
 @container dock-card (max-width: 320px) {
+  .orchestra-dock-bar > .orchestra-dock-path {
+    flex-basis: 100%;
+    order: 1;
+  }
   .orchestra-dock-tabs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

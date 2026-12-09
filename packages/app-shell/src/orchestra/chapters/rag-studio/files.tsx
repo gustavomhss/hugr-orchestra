@@ -83,6 +83,7 @@ export function Files(props: ChapterPageProps) {
     <section class="rag-section">
       <form
         class="rag-form"
+        aria-busy={state.busy}
         onSubmit={(event) => {
           event.preventDefault()
           const path = state.path.trim()
@@ -196,11 +197,11 @@ export function Files(props: ChapterPageProps) {
               )}
             </For>
           </div>
-          <section class="rag-evidence" aria-label={language.t("orchestra.ragStudio.cuts")}>
+          <section class="rag-evidence" aria-label={language.t("orchestra.ragStudio.cuts")} aria-busy={state.reader === "loading"}>
             <div class="rag-evidence-head">
               <h2>{language.t("orchestra.ragStudio.cuts")}</h2>
               <Show when={selected()}>
-                {(source) => <p class="rag-path" dir="ltr"><bdi>{source().path}</bdi></p>}
+                {(source) => <p class="rag-path" dir="ltr" title={source().path}><bdi>{source().path}</bdi></p>}
               </Show>
             </div>
             <Show when={state.reader === "idle"}>
@@ -218,7 +219,7 @@ export function Files(props: ChapterPageProps) {
               </div>
             </Show>
             <Show when={state.reader === "ready"}>
-              <Show when={state.text} fallback={<p class="rag-evidence-note">{language.t("orchestra.ragStudio.notRecorded")}</p>}>
+              <Show when={state.text} fallback={<p class="rag-evidence-note" role="status">{language.t("orchestra.ragStudio.notRecorded")}</p>}>
                 <SourceText text={state.text} cuts={state.cuts} />
               </Show>
             </Show>

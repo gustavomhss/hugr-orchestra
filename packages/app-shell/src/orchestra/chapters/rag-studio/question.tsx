@@ -95,6 +95,7 @@ export function Question(props: ChapterPageProps) {
       </ol>
       <form
         class="rag-form"
+        aria-busy={state.busy}
         onSubmit={(event) => {
           event.preventDefault()
           const text = state.text.trim()
@@ -231,7 +232,7 @@ export function Question(props: ChapterPageProps) {
                   {(status) => <MxBadge tone={statusTone(status())}>{language.t(statusKey(status()))}</MxBadge>}
                 </Show>
                 <Show when={sourcePane() === "recorded" && state.sourcePath}>
-                  <p class="rag-path" dir="ltr"><bdi>{state.sourcePath}</bdi></p>
+                  <p class="rag-path" dir="ltr" title={state.sourcePath}><bdi>{state.sourcePath}</bdi></p>
                 </Show>
               </div>
               <Switch>
@@ -242,7 +243,7 @@ export function Question(props: ChapterPageProps) {
                   <p class="rag-evidence-note" role="status">{language.t("orchestra.ragStudio.sourceUnavailable")}</p>
                 </Match>
                 <Match when={true}>
-                  <p class="rag-evidence-note">{language.t("orchestra.ragStudio.notRecorded")}</p>
+                  <p class="rag-evidence-note" role="status">{language.t("orchestra.ragStudio.notRecorded")}</p>
                 </Match>
               </Switch>
             </section>
@@ -264,7 +265,7 @@ export function Question(props: ChapterPageProps) {
                 <Show when={state.prompt}>
                   <details class="rag-trace-detail" open>
                     <summary>{language.t("orchestra.ragStudio.prompt")}</summary>
-                    <pre class="mx-log rag-source" dir="ltr" tabindex="0">{state.prompt}</pre>
+                    <pre class="mx-log rag-source" dir="ltr" tabindex="0" aria-label={language.t("orchestra.ragStudio.prompt")}>{state.prompt}</pre>
                   </details>
                 </Show>
                 <Show when={state.dropped.length > 0}>
@@ -279,7 +280,7 @@ export function Question(props: ChapterPageProps) {
                 </Show>
                 <dl class="rag-trace-revision">
                   <dt>{language.t("orchestra.ragStudio.revision")}</dt>
-                  <dd><bdi>{state.revisionId}</bdi></dd>
+                  <dd><bdi dir="ltr">{state.revisionId}</bdi></dd>
                 </dl>
               </div>
             </section>

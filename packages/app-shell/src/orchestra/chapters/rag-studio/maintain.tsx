@@ -188,7 +188,7 @@ export function Maintain(props: ChapterPageProps) {
       <Show when={roster.status === "ready"}>
         <div class="rag-columns rag-maintenance">
           <div class="rag-maintenance-ops">
-            <section class="rag-evidence rag-maintenance-pane" aria-labelledby="rag-passes">
+            <section class="rag-evidence rag-maintenance-pane" aria-labelledby="rag-passes" aria-busy={state.busy}>
               <h2 id="rag-passes">{language.t("orchestra.ragStudio.passes")}</h2>
               <Show when={roster.sources.length === 0}>
                 <div class="mx-empty" role="status">
@@ -300,7 +300,7 @@ export function Maintain(props: ChapterPageProps) {
               </Show>
 
             </section>
-            <section class="rag-evidence rag-maintenance-pane" aria-labelledby="rag-compare">
+            <section class="rag-evidence rag-maintenance-pane" aria-labelledby="rag-compare" aria-busy={state.busy}>
               <h2 id="rag-compare">{language.t("orchestra.ragStudio.compareSection")}</h2>
               <p class="mx-note">{language.t("orchestra.ragStudio.oneStage")}</p>
               <div class="rag-actions">
@@ -383,7 +383,7 @@ export function Maintain(props: ChapterPageProps) {
                 </p>
               </Show>
               <Show when={state.compared && state.rows.length === 0}>
-                <p class="mx-note">{language.t("orchestra.ragStudio.noQuestions")}</p>
+                <p class="mx-note" role="status">{language.t("orchestra.ragStudio.noQuestions")}</p>
               </Show>
               <Show when={state.rows.length > 0}>
                 <div class="mx-table rag-follow">
@@ -476,6 +476,7 @@ export function Maintain(props: ChapterPageProps) {
                   <label class="mx-field rag-k">
                     <input
                       value={state.k}
+                      dir="ltr"
                       inputmode="numeric"
                       autocomplete="off"
                       aria-label={language.t("orchestra.ragStudio.pieces")}
@@ -497,6 +498,7 @@ export function Maintain(props: ChapterPageProps) {
                   <label class="mx-field rag-span">
                     <input
                       value={state.embeddingModel}
+                      dir="ltr"
                       spellcheck={false}
                       autocomplete="off"
                       aria-label={language.t("orchestra.ragStudio.model")}
@@ -512,6 +514,7 @@ export function Maintain(props: ChapterPageProps) {
                   <label class="mx-field rag-span">
                     <input
                       value={state.queryModel}
+                      dir="ltr"
                       spellcheck={false}
                       autocomplete="off"
                       aria-label={language.t("orchestra.ragStudio.queryModel")}
@@ -559,6 +562,7 @@ export function Maintain(props: ChapterPageProps) {
                   <label class="mx-field rag-k">
                     <input
                       value={state.dimension}
+                      dir="ltr"
                       inputmode="numeric"
                       autocomplete="off"
                       aria-label={language.t("orchestra.ragStudio.dimension")}

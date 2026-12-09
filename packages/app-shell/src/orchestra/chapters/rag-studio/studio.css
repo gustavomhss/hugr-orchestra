@@ -615,3 +615,45 @@ button.rag-pick:focus-visible {
     margin-block-start: 4px;
   }
 }
+
+.rag-evidence-note[role="alert"] > .mx-btn {
+  max-inline-size: 100%;
+  min-block-size: 32px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.rag-result-head > bdi {
+  line-height: 1.6;
+}
+.rag-trace-detail[open] {
+  border-block-end: 1px solid var(--mx-line);
+  padding-block-end: 10px;
+}
+.rag-trace-detail > ul > li + li {
+  border-block-start: 1px solid var(--mx-line);
+  padding-block-start: 8px;
+}
+.rag-maintenance-pane .rag-follow [data-changed="true"] {
+  border-inline-start: 2px solid var(--mx-blue);
+  padding-inline-start: 10px;
+}
+.rag-maintenance-pane .rag-follow .mx-grow {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+@container rag-studio (max-width: 380px) {
+  .rag-evidence-note[role="alert"] > .mx-btn,
+  .rag-result-head > .mx-btn {
+    inline-size: 100%;
+    min-block-size: 36px;
+    justify-content: center;
+  }
+  .rag-maintenance-pane .rag-actions > .mx-btn,
+  .rag-stage > .mx-btn {
+    flex: 1 1 110px;
+    min-block-size: 36px;
+    justify-content: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
