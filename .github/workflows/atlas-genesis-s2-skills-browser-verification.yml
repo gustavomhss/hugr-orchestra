@@ -1,0 +1,132 @@
+name: Atlas Genesis S2 Skills browser verification
+on:
+  push:
+    branches: [genesis-requalification]
+    paths:
+      - '.github/workflows/atlas-genesis-s2-skills-browser-verification.yml'
+permissions:
+  contents: read
+concurrency:
+  group: atlas-genesis-s2-skills-browser-verification
+  cancel-in-progress: false
+jobs:
+  focused:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CI: "true"
+      ORCHESTRA_INHERIT_CREDENTIALS: "0"
+      ORCHESTRA_DISABLE_MODELS_FETCH: "true"
+      PLAYWRIGHT_NO_VIDEO: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: '96f273df8a5896e6aef0343b60d5a424ba5e2f66'
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Verify baseline and browser suite identities
+        id: identity
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = '96f273df8a5896e6aef0343b60d5a424ba5e2f66'
+          test "$(git rev-parse 'HEAD:packages/app-shell/e2e/orchestra/chapter-skills.spec.ts')" = 'a06a9b81712453b789955398a9e3e924020b04ef'
+          test "$(git rev-parse 'HEAD:packages/app-shell/e2e/orchestra/playwright.config.ts')" = '98c130d1fc5ecf5d75e95e311b64fa96c18e916f'
+          test "$(git rev-parse 'HEAD:packages/app-shell/playwright.config.ts')" = '588ed489cca8ec4d55f97d27c8b24dd5bb0b56bd'
+          test "$(git rev-parse 'HEAD:packages/app-shell/src/orchestra/chapters/skills.tsx')" = '5fdfb283d4221e4706d3a0420221cc8058c8f0aa'
+          test "$(git rev-parse 'HEAD:packages/app-shell/src/orchestra/chapters/skills-dialog.tsx')" = '26e54167dfd103a82f7a3964a537b58513d0d0ce'
+          mkdir -p "$RUNNER_TEMP/s2-skills-browser"
+          git rev-parse HEAD
+      - name: Inventory relevant TUI tests at exact source pin (no test execution)
+        id: tui_inventory
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, re, subprocess
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"]) / "s2-skills-browser"
+          paths = subprocess.check_output(["git", "ls-tree", "-r", "--name-only", "HEAD", "--", "packages/tui/test"], text=True).splitlines()
+          rows = []
+          for path in paths:
+              if not re.search(r"\.(?:test|spec)\.tsx?$", path):
+                  continue
+              data = Path(path).read_text(encoding="utf-8")
+              relevant = bool(re.search(r"prompt|admission|model.execution|session.destination|move", path, re.I))
+              symbols = [symbol for symbol in ("SessionAdmissionStep", "beforeAdmission", "admissionOwner", "makeModelExecutionQuery", "usePromptMove", "submitMirror", "testRender") if symbol in data]
+              component = bool(re.search(r"component/prompt(?:/index)?(?:[\x22\x27]|\.tsx)", data))
+              if relevant or component or any(symbol != "testRender" for symbol in symbols):
+                  rows.append({"path": path, "git_blob_sha": subprocess.check_output(["git", "rev-parse", "HEAD:" + path], text=True).strip(), "imports_prompt_component": component, "symbols": symbols, "mounted_fixture": "testRender" in symbols})
+          (root / "tui-test-inventory.json").write_text(json.dumps({"baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66", "total_test_files": sum(bool(re.search(r"\.(?:test|spec)\.tsx?$", p)) for p in paths), "candidate_tests": rows}, indent=2) + "\n")
+          print(json.dumps(rows))
+          PY
+      - name: Setup pinned Bun and dependencies
+        id: setup
+        uses: ./.github/actions/setup-bun
+      - name: Install Chromium
+        id: chromium
+        working-directory: packages/app-shell
+        run: bunx playwright install --with-deps chromium
+      - name: Verify exact Playwright selection
+        id: selection
+        working-directory: packages/app-shell
+        run: |
+          set -euo pipefail
+          bun run test:e2e:local --config=e2e/orchestra/playwright.config.ts e2e/orchestra/chapter-skills.spec.ts --project=chromium --list --reporter=json > "$RUNNER_TEMP/s2-skills-browser/selection.json"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          r = json.loads((Path(os.environ["RUNNER_TEMP"]) / "s2-skills-browser/selection.json").read_text())
+          specs = []
+          def visit(suites):
+              for s in suites:
+                  for spec in s.get("specs", []):
+                      specs.append((spec.get("file", s.get("file", "")), len(spec.get("tests", []))))
+                  visit(s.get("suites", []))
+          visit(r["suites"])
+          assert specs and all(f.replace("\\", "/").endswith("orchestra/chapter-skills.spec.ts") for f, _ in specs), specs
+          assert sum(n for _, n in specs) == 11, specs
+          print("Selected exactly 11 tests from chapter-skills.spec.ts")
+          PY
+      - name: Run existing mounted Skills browser cases (mocked HTTP)
+        id: browser
+        working-directory: packages/app-shell
+        run: |
+          set -euo pipefail
+          export PLAYWRIGHT_JSON_OUTPUT_FILE="$RUNNER_TEMP/s2-skills-browser/report.json"
+          bun run test:e2e:local --config=e2e/orchestra/playwright.config.ts e2e/orchestra/chapter-skills.spec.ts --project=chromium --workers=1 --retries=0 --trace=retain-on-failure --reporter=line,json 2>&1 | tee "$RUNNER_TEMP/s2-skills-browser/browser.log"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          r = json.loads((Path(os.environ["RUNNER_TEMP"]) / "s2-skills-browser/report.json").read_text())
+          stats = r["stats"]
+          assert stats["expected"] == 11 and stats["unexpected"] == stats["flaky"] == stats["skipped"] == 0, stats
+          print("S2_SKILLS_BROWSER_VERIFIED " + json.dumps(stats))
+          PY
+      - name: Record exact scope and outcome
+        if: always()
+        env:
+          IDENTITY: ${{ steps.identity.outcome }}
+          INVENTORY: ${{ steps.tui_inventory.outcome }}
+          SETUP: ${{ steps.setup.outcome }}
+          CHROMIUM: ${{ steps.chromium.outcome }}
+          SELECTION: ${{ steps.selection.outcome }}
+          BROWSER: ${{ steps.browser.outcome }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"]) / "s2-skills-browser"
+          root.mkdir(parents=True, exist_ok=True)
+          receipt = {"baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66", "workflow_head": os.environ["GITHUB_SHA"], "run_id": os.environ["GITHUB_RUN_ID"], "outcomes": {k.lower(): os.environ.get(k) for k in ("IDENTITY", "INVENTORY", "SETUP", "CHROMIUM", "SELECTION", "BROWSER")}, "semantic_admission": "PENDING", "new_judge_votes": 0, "scope": "existing Skills UI browser suite with mocked HTTP; TUI inventory only; no provider calls, real legacy server, native activation or independent verdict"}
+          (root / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          print("S2_SKILLS_BROWSER_RECEIPT " + json.dumps(receipt))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: genesis-s2-skills-browser-evidence
+          path: ${{ runner.temp }}/s2-skills-browser/
+          if-no-files-found: error
+          retention-days: 30
