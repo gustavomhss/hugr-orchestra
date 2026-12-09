@@ -126,3 +126,27 @@
   font-size: var(--orchestra-font-size-2xs);
   margin-inline: 0;
 }
+
+.zen-linux-heading {
+  flex-wrap: wrap;
+}
+.zen-linux-heading > button {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.zen-linux-heading > .zen-linux-open {
+  min-inline-size: min(76px, 100%);
+}
+.zen-browser-shell.is-sidebar-collapsed .zen-linux-heading > .zen-linux-open {
+  min-inline-size: 0;
+}
+.zen-linux-apps > li {
+  min-inline-size: 0;
+}
+.zen-linux p[role="alert"] {
+  color: var(--zen-error-text, var(--text-critical-base));
+  padding: 7px;
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--zen-error, var(--surface-base));
+}

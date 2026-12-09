@@ -48,7 +48,7 @@ export function LibraryPopover(props: {
         const current = items.findIndex((item) => item === document.activeElement)
         if (current >= 0 && current !== (event.shiftKey ? 0 : items.length - 1)) return
         event.preventDefault()
-        items[event.shiftKey ? items.length - 1 : 0]?.focus()
+        ;(items[event.shiftKey ? items.length - 1 : 0] ?? event.currentTarget).focus()
       }}
     >
       <div class="zen-library-title">{title()}</div>
@@ -58,17 +58,17 @@ export function LibraryPopover(props: {
           <>
             {props.entries.map((entry) => (
               <button type="button" onClick={() => props.onOpen(entry)}>
-                <span>{entry.title}</span>
-                <small>{new URL(entry.url).hostname}</small>
+                <span dir="auto" title={entry.title}>{entry.title}</span>
+                <small dir="ltr">{new URL(entry.url).hostname}</small>
               </button>
             ))}
-            {props.entries.length === 0 && <p>{t("appDock.browser.library.empty")}</p>}
+            {props.entries.length === 0 && <p role="status">{t("appDock.browser.library.empty")}</p>}
           </>
         }
       >
         {props.downloads.map((download) => (
           <div class="zen-download">
-            <span>{download.filename}</span>
+            <span dir="auto" title={download.filename}>{download.filename}</span>
             <small>
               {download.state === "progressing" && download.totalBytes > 0
                 ? `${Math.round((download.receivedBytes / download.totalBytes) * 100)}%`
@@ -85,7 +85,7 @@ export function LibraryPopover(props: {
             ) : null}
           </div>
         ))}
-        {props.downloads.length === 0 && <p>{t("appDock.browser.library.noDownloads")}</p>}
+        {props.downloads.length === 0 && <p role="status">{t("appDock.browser.library.noDownloads")}</p>}
       </Show>
     </div>
   )
@@ -110,12 +110,13 @@ export function FindBar(props: {
     >
       <input
         autofocus
+        dir="auto"
         value={props.text}
         onInput={(event) => props.onInput(event.currentTarget.value)}
         aria-label={t("appDock.browser.find.label")}
         placeholder={t("appDock.browser.find.label")}
       />
-      <span>{props.result ? `${props.result.activeMatchOrdinal}/${props.result.matches}` : ""}</span>
+      <span role="status" aria-live="polite" dir="ltr">{props.result ? `${props.result.activeMatchOrdinal}/${props.result.matches}` : ""}</span>
       <button type="button" aria-label={t("appDock.browser.find.previous")} onClick={() => props.onFind(false)}>
         &#8593;
       </button>

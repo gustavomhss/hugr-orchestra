@@ -1041,3 +1041,86 @@ input + .zen-tool-group {
     transition: none;
   }
 }
+
+/* Preserve the browser's native overlay geometry; refine the HTML controls around it. */
+.zen-library,
+.zen-findbar {
+  right: auto;
+  inset-inline-end: 6px;
+}
+.zen-library:focus-visible {
+  outline: 2px solid var(--zen-focus);
+  outline-offset: -2px;
+}
+.zen-library button {
+  min-block-size: 32px;
+}
+.zen-library button > span {
+  overflow-wrap: anywhere;
+}
+.zen-download + .zen-download {
+  border-block-start: 1px solid var(--zen-popover-border);
+}
+.zen-download .zen-open-button {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  height: auto;
+  min-block-size: 32px;
+}
+.zen-tab-crash > span {
+  flex: 1 1 140px;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.zen-tab-crash > .zen-open-button {
+  height: auto;
+  min-block-size: 32px;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.zen-tab-menu button {
+  min-block-size: 32px;
+  white-space: normal;
+}
+.zen-dock-modes button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.zen-dock-modes button > [data-component="icon"] {
+  flex: none;
+}
+@container app-dock (max-width: 460px) {
+  .zen-native-toolbar strong {
+    max-inline-size: 34%;
+  }
+  .zen-window-picker {
+    min-inline-size: 0;
+  }
+  .zen-library :is(button:not(.zen-open-button), .zen-download) {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .zen-library :is(button:not(.zen-open-button), .zen-download) > span {
+    flex-basis: 100%;
+  }
+  .zen-library small {
+    max-inline-size: 100%;
+    margin-inline-start: 0;
+  }
+}
+@media (pointer: coarse) {
+  .zen-tab-menu button,
+  .zen-library button,
+  .zen-dock-modes button {
+    min-block-size: 36px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zen-dock-modes button {
+    transition: none;
+  }
+}
