@@ -884,3 +884,44 @@
     justify-content: center;
   }
 }
+
+.fe-meeting-error {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+.fe-table {
+  scroll-padding-block: 8px;
+}
+.fe-table-row .fe-cell-main {
+  line-height: 1.55;
+}
+.fe-table-row .fe-cell-main time {
+  font-variant-numeric: tabular-nums;
+}
+.fe-table-row .fe-cell-badge {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.fe-table-row .fe-cell-badge .mx-badge {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@container flight-engineer (max-width: 560px) {
+  .fe-table-row .fe-num {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  .fe-table-row .fe-cell-main small {
+    line-height: 1.55;
+  }
+}
+@container flight-engineer (max-width: 420px) {
+  .fe-meeting-error > .mx-btn {
+    inline-size: 100%;
+    min-block-size: 36px;
+    justify-content: center;
+  }
+}

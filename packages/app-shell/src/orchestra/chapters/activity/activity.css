@@ -595,3 +595,36 @@
     scroll-margin-block-start: 12px;
   }
 }
+
+[data-mx-page="activity"] .activity-disk-details[open] {
+  padding: 10px 12px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-soft);
+}
+[data-mx-page="activity"] .activity-disk-details > ul {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  margin-block: 12px 0;
+  list-style: none;
+}
+[data-mx-page="activity"] .activity-disk-details > ul > li {
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-sm);
+  overflow-wrap: anywhere;
+}
+[data-mx-page="activity"] .activity-disk-details > ul > li > code {
+  color: var(--mx-strong);
+}
+[data-mx-page="activity"] .activity-table-scroll .activity-table th {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+[data-mx-page="activity"] .activity-table-scroll .activity-path > code {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}

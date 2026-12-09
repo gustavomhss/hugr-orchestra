@@ -22,8 +22,14 @@ export function MeetingList(props: { meetings: Meetings | undefined; flight: Ret
     next: undefined as string | null | undefined,
     loading: true,
     failed: false,
+    paging: false,
+    moreFailed: false,
   })
   const [typed, setTyped] = createSignal("")
+  const [revision, setRevision] = createSignal(0)
+  let requestVersion = 0
+  let pagination: AbortController | undefined
+  onCleanup(() => { requestVersion++; pagination?.abort() })
   let searchInput: HTMLInputElement | undefined
   const clearSearch = () => {
     setTyped("")
@@ -41,29 +47,42 @@ export function MeetingList(props: { meetings: Meetings | undefined; flight: Ret
     const source = props.meetings
     const query = store.query
     const person = store.person
+    revision()
+    const version = ++requestVersion
+    pagination?.abort()
+    pagination = undefined
     const abort = new AbortController()
     onCleanup(() => abort.abort())
-    if (!source) return setStore({ items: [], next: undefined, loading: false, failed: false })
-    setStore({ loading: true, failed: false })
+    if (!source) return setStore({ items: [], next: undefined, loading: false, failed: false, paging: false, moreFailed: false })
+    setStore({ loading: true, failed: false, paging: false, moreFailed: false, next: undefined })
     source
       .list({ query: query || undefined, person: person || undefined, limit: pageSize }, abort.signal)
-      .then((page) => setStore({ items: page.items, next: page.next, loading: false }))
-      .catch(() => !abort.signal.aborted && setStore({ loading: false, failed: true }))
+      .then((page) => {
+        if (!abort.signal.aborted && version === requestVersion) setStore({ items: page.items, next: page.next, loading: false })
+      })
+      .catch(() => { if (!abort.signal.aborted && version === requestVersion) setStore({ loading: false, failed: true }) })
   })
 
   const more = async () => {
     const source = props.meetings
     const cursor = store.next
-    if (!source || !cursor) return
-    setStore("loading", true)
+    if (!source || !cursor || store.loading || store.paging || typed() !== store.query) return
+    const version = requestVersion
+    const abort = new AbortController()
+    pagination = abort
+    setStore({ paging: true, moreFailed: false })
     await source
-      .list({ query: store.query || undefined, person: store.person || undefined, limit: pageSize, before: cursor })
-      .then((page) => setStore({ items: [...store.items, ...page.items], next: page.next, loading: false }))
-      .catch(() => setStore({ loading: false, failed: true }))
+      .list({ query: store.query || undefined, person: store.person || undefined, limit: pageSize, before: cursor }, abort.signal)
+      .then((page) => {
+        if (abort.signal.aborted || version !== requestVersion) return
+        const seen = new Set(store.items.map((item) => item.id))
+        setStore({ items: [...store.items, ...page.items.filter((item) => !seen.has(item.id))], next: page.next, paging: false })
+      })
+      .catch(() => { if (!abort.signal.aborted && version === requestVersion) setStore({ paging: false, moreFailed: true }) })
   }
 
   const now = Date.now()
-  const shown = createMemo(() => store.items.filter((item) => inTab(item, store.tab, now)))
+  const shown = createMemo(() => store.loading || typed() !== store.query ? [] : store.items.filter((item) => inTab(item, store.tab, now)))
   const people = createMemo(() => [...new Map(store.items.flatMap((item) => item.people).map((person) => [person.id, person])).values()])
   const when = (time: number) =>
     new Intl.DateTimeFormat(language.intl(), { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(time)
@@ -85,10 +104,17 @@ export function MeetingList(props: { meetings: Meetings | undefined; flight: Ret
           <input
             ref={searchInput}
             type="search"
+            dir="auto"
             placeholder={t("orchestra.flightEngineer.meetings.search")}
             aria-label={t("orchestra.flightEngineer.meetings.search")}
             value={typed()}
             onInput={(event) => setTyped(event.currentTarget.value)}
+            onKeyDown={(event) => {
+              if (event.key !== "Escape" || event.isComposing || !typed()) return
+              event.preventDefault()
+              event.stopPropagation()
+              clearSearch()
+            }}
           />
         </label>
         <Show when={typed()}>
@@ -102,22 +128,34 @@ export function MeetingList(props: { meetings: Meetings | undefined; flight: Ret
             onChange={(event) => setStore("person", event.currentTarget.value)}
           >
             <option value="">{t("orchestra.flightEngineer.meetings.anyone")}</option>
+            <Show when={store.person && !people().some((person) => person.id === store.person)}>
+              <option value={store.person} dir="auto">{store.person}</option>
+            </Show>
             <For each={people()}>{(person) => <option value={person.id} dir="auto">{person.name}</option>}</For>
           </select>
         </Show>
       </div>
 
       <Show when={props.meetings} fallback={<Note>{t("orchestra.flightEngineer.meetings.noProject")}</Note>}>
-        <Show when={!store.failed} fallback={<Note tone="bad">{t("orchestra.flightEngineer.meetings.failed")}</Note>}>
+        <Show when={!store.failed} fallback={<div class="fe-meeting-error" role="alert"><Note tone="bad">{t("orchestra.flightEngineer.meetings.failed")}</Note><button type="button" class="mx-btn" onClick={() => setRevision((value) => value + 1)}>{t("common.retry")}</button></div>}>
           <Show
             when={shown().length > 0}
             fallback={
               <p class="mx-empty" role="status">
-                {store.loading ? t("orchestra.flightEngineer.meetings.loading") : t("orchestra.flightEngineer.meetings.empty")}
+                {store.loading || typed() !== store.query ? t("orchestra.flightEngineer.meetings.loading") : t("orchestra.flightEngineer.meetings.empty")}
               </p>
             }
           >
-            <div class="mx-table fe-table" role="list" aria-label={t("orchestra.flightEngineer.meetings.title")}>
+            <div class="mx-table fe-table" role="list" aria-busy={store.paging} aria-label={t("orchestra.flightEngineer.meetings.title")} onKeyDown={(event) => {
+              if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return
+              if (!["ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) return
+              const rows = [...event.currentTarget.querySelectorAll<HTMLButtonElement>(".fe-table-row")]
+              const index = rows.findIndex((row) => row === document.activeElement)
+              if (index < 0) return
+              const next = event.key === "Home" ? 0 : event.key === "End" ? rows.length - 1 : Math.max(0, Math.min(rows.length - 1, index + (event.key === "ArrowDown" ? 1 : -1)))
+              event.preventDefault()
+              rows[next]?.focus()
+            }}>
               <div class="fe-table-head" aria-hidden="true">
                 <span>{t("orchestra.flightEngineer.meetings.col.meeting")}</span>
                 <span />
@@ -132,8 +170,8 @@ export function MeetingList(props: { meetings: Meetings | undefined; flight: Ret
                     <button type="button" class="fe-table-row" onClick={() => props.open(meeting.id)}>
                       <span class="fe-cell-main">
                         <strong dir="auto" title={meeting.title}>{meeting.title}</strong>
-                        <small>
-                          {when(num(meeting.startedAt))}
+                        <small title={meeting.people.map((person) => person.name).join(", ")}>
+                          <time dateTime={new Date(num(meeting.startedAt)).toISOString()}>{when(num(meeting.startedAt))}</time>
                           {meeting.people.length > 0 ? " · " : ""}<bdi>{meeting.people.map((person) => person.name).join(", ")}</bdi>
                         </small>
                       </span>
@@ -164,10 +202,11 @@ export function MeetingList(props: { meetings: Meetings | undefined; flight: Ret
                 }}
               </For>
             </div>
+            <Show when={store.moreFailed}><p class="mx-error" role="alert">{t("orchestra.flightEngineer.meetings.failed")}</p></Show>
             <Show when={store.next}>
               <div class="fe-more">
-                <button type="button" class="mx-btn" disabled={store.loading} onClick={() => void more()}>
-                  {t("orchestra.flightEngineer.meetings.more")}
+                <button type="button" class="mx-btn" disabled={store.loading || store.paging} aria-busy={store.paging} onClick={() => void more()}>
+                  {t(store.moreFailed ? "common.retry" : "orchestra.flightEngineer.meetings.more")}
                 </button>
               </div>
             </Show>

@@ -657,3 +657,14 @@ button.rag-pick:focus-visible {
     overflow-wrap: anywhere;
   }
 }
+
+.rag-source {
+  max-block-size: min(360px, 48dvh);
+  scroll-margin-block: 12px;
+}
+.rag-trace-detail .rag-source {
+  max-block-size: min(14rem, 40dvh);
+}
+@media (max-height: 480px) {
+  .rag-tabs { position: static; }
+}
