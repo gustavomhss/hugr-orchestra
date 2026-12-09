@@ -1,0 +1,3528 @@
+{
+  "schema": "genesis-s3-local-l2-intake/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "original_package": {
+    "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/native-package.v5r2-reviewed.json",
+    "git_blob_sha": "511d1c9bbe02556af1771a6a898ce8447b90b766"
+  },
+  "prior_head": "4188e23e99afca3bcc127c1e8110405fb9c5a878",
+  "routing": {
+    "path": "docs/atlas-genesis-requalification/s3-shared-source-routing-18.json",
+    "git_blob_sha": "77aa67d2bc6e6282a90105bc3812ec75c195422c"
+  },
+  "predecessor_intakes": [
+    {
+      "path": "docs/atlas-genesis-requalification/s3-relay-l1-intake-20.json",
+      "git_blob_sha": "586d39962538789465fb9ccbd28e0d144f51ce7f"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s3-maestro-integrations-l1-intake-25.json",
+      "git_blob_sha": "bfbb9aa9921ffab3302525a77a7f873651b4cc6b"
+    }
+  ],
+  "source_notes": [
+    {
+      "path": "docs/atlas-genesis-requalification/s3-locator-overlay-19.json",
+      "commit": "4188e23e99afca3bcc127c1e8110405fb9c5a878"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s3-relay-l1-intake-20.json",
+      "commit": "4188e23e99afca3bcc127c1e8110405fb9c5a878"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s3-maestro-seat-composition-deltas-21.json",
+      "commit": "4188e23e99afca3bcc127c1e8110405fb9c5a878"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s3-maestro-v2-coordination-deltas-22.json",
+      "commit": "4188e23e99afca3bcc127c1e8110405fb9c5a878"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s3-guides-specialist-integration-deltas-23.json",
+      "commit": "4188e23e99afca3bcc127c1e8110405fb9c5a878"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s3-runtime-integration-deltas-24.json",
+      "commit": "4188e23e99afca3bcc127c1e8110405fb9c5a878"
+    }
+  ],
+  "ceiling_recipe": {
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/producers/L2-v2/recipe.md",
+    "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+    "cap": 14000
+  },
+  "counts": {
+    "documents": 3,
+    "scoped_line_replacements": 31,
+    "build_edges": 5,
+    "source_reference_occurrences": 429,
+    "distinct_original_receipts_verified": 2,
+    "cumulative_s3_drafts": 6,
+    "remaining_s3_documents": 5
+  },
+  "documents": [
+    {
+      "key": "s3-l2-maestro",
+      "layer": 2,
+      "original": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/bodies/l2-maestro.md",
+        "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+        "git_blob_sha": "6d027986cab10b1769415da8d70b3ec0a24dadb8",
+        "sha256": "5907c7745c2533529d3039f9d8635f76bd98aeefaa5612b8594723341d258012",
+        "byte_length": 6979
+      },
+      "candidate": {
+        "path": "docs/atlas-genesis-requalification/review-intake-s3-26/l2-maestro.md",
+        "sha256": "20af201cf95e6ea7acff657d9f12731d77e6be5d909e9c6c2e7d8ddd0215638d",
+        "byte_length": 7281,
+        "preparation_ceiling": 14000
+      },
+      "build_dependencies": [
+        {
+          "key": "s3-l1-maestro",
+          "path": "docs/atlas-genesis-requalification/review-intake-s3-25/l1-maestro.md",
+          "sha256": "652118440362cc53e6878538a4492dcb7c45cd5678d33d41c3e0ee23b7bc29f3",
+          "state": "DRAFT_NOT_ADMITTED"
+        },
+        {
+          "key": "s3-l1-integrations",
+          "path": "docs/atlas-genesis-requalification/review-intake-s3-25/l1-integrations.md",
+          "sha256": "eb20b061db0aabce13ac5e08ad3229524bf5efe6c6ba7d9b210710151e16be39",
+          "state": "DRAFT_NOT_ADMITTED"
+        }
+      ],
+      "patches": [
+        {
+          "line": 3,
+          "original_sha256": "da10829f265261dde97040088f597f11b8c7b3253368bcea23771eae91593589",
+          "replacement_sha256": "b76cf8609d193e0b402f0e789a686699567e37ce55d88b56ef4ee934c8748b99",
+          "source_delta_ids": []
+        },
+        {
+          "line": 7,
+          "original_sha256": "f96b0778d5e370a0243977bdf05c751ea244d1f1afe50b501684a39d4ae96a70",
+          "replacement_sha256": "737ab1ce94162ea66ff3b9cea2c6f1acd6ba71729111f8f810aad3769900d02e",
+          "source_delta_ids": [
+            "S3-R-017",
+            "S3-R-018",
+            "S3-R-083",
+            "S3-R-088",
+            "S3-R-095",
+            "S3-R-117"
+          ]
+        },
+        {
+          "line": 9,
+          "original_sha256": "848b15f3264f0bb39dee7fc35c16be6ccecc7b3702d086d3aef28b5c9d5ce647",
+          "replacement_sha256": "76e14fed736ad65b99c91480da7d4b957644fe4fb7ffcb420b851f7c2cfe191b",
+          "source_delta_ids": [
+            "S3-R-099",
+            "S3-R-117",
+            "S3-R-250"
+          ]
+        },
+        {
+          "line": 26,
+          "original_sha256": "e5bed7a22188f95af1d030c2229c3d5a2d60efa9a30bd0c9be7df9856dfbacb1",
+          "replacement_sha256": "03ad13ab3b53e0e626ae2b9534895339f97a36df5353f5137c5942fc1254e18b",
+          "source_delta_ids": [
+            "S3-R-111"
+          ]
+        },
+        {
+          "line": 31,
+          "original_sha256": "c26a344ccf27a574f4bee250a9d61927db54fd8f69a3ec0e80ccae62e2e70fdf",
+          "replacement_sha256": "94077b9c98b460beb3b0b2c1cd94687d50bdc252f26609cd87e4774a3d80b006",
+          "source_delta_ids": [
+            "S3-R-075",
+            "S3-R-076",
+            "S3-R-105",
+            "S3-R-120"
+          ]
+        },
+        {
+          "line": 35,
+          "original_sha256": "698d0ea326e80289686c54d93a82b70f018ce65f858d0aa7e064bb46ac424183",
+          "replacement_sha256": "c82df01ac43d19f6a105daf673ed3081d6dd17164877d5c6e5914e6ef9721161",
+          "source_delta_ids": [
+            "S3-R-021",
+            "S3-R-023",
+            "S3-R-077",
+            "S3-R-099"
+          ]
+        },
+        {
+          "line": 39,
+          "original_sha256": "75bce29aedeb17afff85591ea8608bd12f384d167fa805cb333d04f3baddc314",
+          "replacement_sha256": "799371b7499d3109a6490af0963c5da768fc9a34f861041d62c82b3289695569",
+          "source_delta_ids": [
+            "S3-R-010",
+            "S3-R-087",
+            "S3-R-134"
+          ]
+        },
+        {
+          "line": 40,
+          "original_sha256": "d1ffde58e1c0a08970ea21ec09d13bde84419b5dfe61427f5acb0eb1310fb3c0",
+          "replacement_sha256": "c748fe0d600b6fb5a49f4156d3157c7aeb02a3f02886069ef64039c96d5020dc",
+          "source_delta_ids": [
+            "S3-R-009"
+          ]
+        },
+        {
+          "line": 58,
+          "original_sha256": "0ef861275a832e749c7c091cbb59a3f3793fb6fbb8a718115999fd0800614d60",
+          "replacement_sha256": "8aa000287d6ec2cd07b7fa74a29b2622174770979915aa07b165bf8634006e06",
+          "source_delta_ids": [
+            "S3-R-103",
+            "S3-R-246"
+          ]
+        },
+        {
+          "line": 60,
+          "original_sha256": "d19c94a1645867811a6a8746cb77d79f52c6d5116e83b8574a8590adda85784e",
+          "replacement_sha256": "5422eef522d5186dc59afd88015ec8c5616407d17ebc136786fa4306b0c19579",
+          "source_delta_ids": [
+            "S3-R-104",
+            "S3-R-127"
+          ]
+        }
+      ],
+      "source_reference_count": 160,
+      "source_routes": [
+        {
+          "id": "S3-R-001",
+          "route": "HISTORICAL_PROTOCOL_ONLY",
+          "indexes": [
+            1
+          ]
+        },
+        {
+          "id": "S3-R-002",
+          "route": "HISTORICAL_PROTOCOL_ONLY",
+          "indexes": [
+            2
+          ]
+        },
+        {
+          "id": "S3-R-003",
+          "route": "HISTORICAL_PROTOCOL_ONLY",
+          "indexes": [
+            3
+          ]
+        },
+        {
+          "id": "S3-R-004",
+          "route": "HISTORICAL_PROTOCOL_ONLY",
+          "indexes": [
+            4
+          ]
+        },
+        {
+          "id": "S3-R-005",
+          "route": "HISTORICAL_PROTOCOL_ONLY",
+          "indexes": [
+            0
+          ]
+        },
+        {
+          "id": "S3-R-006",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            5
+          ]
+        },
+        {
+          "id": "S3-R-008",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            6
+          ]
+        },
+        {
+          "id": "S3-R-009",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            7
+          ]
+        },
+        {
+          "id": "S3-R-010",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            8
+          ]
+        },
+        {
+          "id": "S3-R-011",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            9
+          ]
+        },
+        {
+          "id": "S3-R-012",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            10
+          ]
+        },
+        {
+          "id": "S3-R-013",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            11
+          ]
+        },
+        {
+          "id": "S3-R-014",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            12
+          ]
+        },
+        {
+          "id": "S3-R-016",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            13
+          ]
+        },
+        {
+          "id": "S3-R-017",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            14
+          ]
+        },
+        {
+          "id": "S3-R-018",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            15
+          ]
+        },
+        {
+          "id": "S3-R-019",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            16
+          ]
+        },
+        {
+          "id": "S3-R-021",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            18
+          ]
+        },
+        {
+          "id": "S3-R-022",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            19
+          ]
+        },
+        {
+          "id": "S3-R-023",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            17
+          ]
+        },
+        {
+          "id": "S3-R-024",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            20
+          ]
+        },
+        {
+          "id": "S3-R-025",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            21
+          ]
+        },
+        {
+          "id": "S3-R-026",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            22
+          ]
+        },
+        {
+          "id": "S3-R-027",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            23
+          ]
+        },
+        {
+          "id": "S3-R-028",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            24
+          ]
+        },
+        {
+          "id": "S3-R-029",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            25
+          ]
+        },
+        {
+          "id": "S3-R-030",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            26
+          ]
+        },
+        {
+          "id": "S3-R-031",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            27
+          ]
+        },
+        {
+          "id": "S3-R-032",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            28
+          ]
+        },
+        {
+          "id": "S3-R-033",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            29
+          ]
+        },
+        {
+          "id": "S3-R-034",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            30
+          ]
+        },
+        {
+          "id": "S3-R-035",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            31
+          ]
+        },
+        {
+          "id": "S3-R-036",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            32
+          ]
+        },
+        {
+          "id": "S3-R-037",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            33
+          ]
+        },
+        {
+          "id": "S3-R-038",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            34
+          ]
+        },
+        {
+          "id": "S3-R-039",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            35
+          ]
+        },
+        {
+          "id": "S3-R-040",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            36
+          ]
+        },
+        {
+          "id": "S3-R-041",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            37
+          ]
+        },
+        {
+          "id": "S3-R-042",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            38
+          ]
+        },
+        {
+          "id": "S3-R-043",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            39
+          ]
+        },
+        {
+          "id": "S3-R-044",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            40
+          ]
+        },
+        {
+          "id": "S3-R-045",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            41
+          ]
+        },
+        {
+          "id": "S3-R-046",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            42
+          ]
+        },
+        {
+          "id": "S3-R-047",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            43
+          ]
+        },
+        {
+          "id": "S3-R-048",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            44
+          ]
+        },
+        {
+          "id": "S3-R-049",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            46
+          ]
+        },
+        {
+          "id": "S3-R-050",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            45
+          ]
+        },
+        {
+          "id": "S3-R-051",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            47
+          ]
+        },
+        {
+          "id": "S3-R-052",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            48
+          ]
+        },
+        {
+          "id": "S3-R-053",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            49
+          ]
+        },
+        {
+          "id": "S3-R-054",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            50
+          ]
+        },
+        {
+          "id": "S3-R-055",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            51
+          ]
+        },
+        {
+          "id": "S3-R-056",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            52
+          ]
+        },
+        {
+          "id": "S3-R-057",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            53
+          ]
+        },
+        {
+          "id": "S3-R-058",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            54
+          ]
+        },
+        {
+          "id": "S3-R-059",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            55
+          ]
+        },
+        {
+          "id": "S3-R-060",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            56
+          ]
+        },
+        {
+          "id": "S3-R-061",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            57
+          ]
+        },
+        {
+          "id": "S3-R-062",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            58
+          ]
+        },
+        {
+          "id": "S3-R-063",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            59
+          ]
+        },
+        {
+          "id": "S3-R-064",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            61
+          ]
+        },
+        {
+          "id": "S3-R-065",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            60
+          ]
+        },
+        {
+          "id": "S3-R-066",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            62
+          ]
+        },
+        {
+          "id": "S3-R-067",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            63
+          ]
+        },
+        {
+          "id": "S3-R-068",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            64
+          ]
+        },
+        {
+          "id": "S3-R-069",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            65
+          ]
+        },
+        {
+          "id": "S3-R-070",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            66
+          ]
+        },
+        {
+          "id": "S3-R-071",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            67
+          ]
+        },
+        {
+          "id": "S3-R-072",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            68
+          ]
+        },
+        {
+          "id": "S3-R-073",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            70
+          ]
+        },
+        {
+          "id": "S3-R-074",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            71
+          ]
+        },
+        {
+          "id": "S3-R-075",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            72
+          ]
+        },
+        {
+          "id": "S3-R-076",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            69
+          ]
+        },
+        {
+          "id": "S3-R-077",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            73
+          ]
+        },
+        {
+          "id": "S3-R-078",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            74
+          ]
+        },
+        {
+          "id": "S3-R-079",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            75
+          ]
+        },
+        {
+          "id": "S3-R-080",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            76
+          ]
+        },
+        {
+          "id": "S3-R-081",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            77
+          ]
+        },
+        {
+          "id": "S3-R-082",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            78
+          ]
+        },
+        {
+          "id": "S3-R-083",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            79
+          ]
+        },
+        {
+          "id": "S3-R-084",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            80
+          ]
+        },
+        {
+          "id": "S3-R-085",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            81
+          ]
+        },
+        {
+          "id": "S3-R-086",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            82
+          ]
+        },
+        {
+          "id": "S3-R-087",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            83
+          ]
+        },
+        {
+          "id": "S3-R-088",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            84
+          ]
+        },
+        {
+          "id": "S3-R-089",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            85
+          ]
+        },
+        {
+          "id": "S3-R-090",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            86
+          ]
+        },
+        {
+          "id": "S3-R-091",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            87
+          ]
+        },
+        {
+          "id": "S3-R-092",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            88
+          ]
+        },
+        {
+          "id": "S3-R-093",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            89
+          ]
+        },
+        {
+          "id": "S3-R-094",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            90
+          ]
+        },
+        {
+          "id": "S3-R-095",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            91
+          ]
+        },
+        {
+          "id": "S3-R-096",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            92
+          ]
+        },
+        {
+          "id": "S3-R-097",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            93
+          ]
+        },
+        {
+          "id": "S3-R-098",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            94
+          ]
+        },
+        {
+          "id": "S3-R-099",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            95
+          ]
+        },
+        {
+          "id": "S3-R-100",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            96
+          ]
+        },
+        {
+          "id": "S3-R-101",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            97
+          ]
+        },
+        {
+          "id": "S3-R-102",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            98
+          ]
+        },
+        {
+          "id": "S3-R-103",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            99
+          ]
+        },
+        {
+          "id": "S3-R-104",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            100
+          ]
+        },
+        {
+          "id": "S3-R-105",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            101
+          ]
+        },
+        {
+          "id": "S3-R-106",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            102
+          ]
+        },
+        {
+          "id": "S3-R-107",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            103
+          ]
+        },
+        {
+          "id": "S3-R-108",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            104
+          ]
+        },
+        {
+          "id": "S3-R-109",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            105
+          ]
+        },
+        {
+          "id": "S3-R-110",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            106
+          ]
+        },
+        {
+          "id": "S3-R-111",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            107
+          ]
+        },
+        {
+          "id": "S3-R-112",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            108
+          ]
+        },
+        {
+          "id": "S3-R-113",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            109
+          ]
+        },
+        {
+          "id": "S3-R-114",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            110
+          ]
+        },
+        {
+          "id": "S3-R-115",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            111
+          ]
+        },
+        {
+          "id": "S3-R-116",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            112
+          ]
+        },
+        {
+          "id": "S3-R-117",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            113
+          ]
+        },
+        {
+          "id": "S3-R-118",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            114
+          ]
+        },
+        {
+          "id": "S3-R-119",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            115
+          ]
+        },
+        {
+          "id": "S3-R-120",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            116
+          ]
+        },
+        {
+          "id": "S3-R-121",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            117
+          ]
+        },
+        {
+          "id": "S3-R-122",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            118
+          ]
+        },
+        {
+          "id": "S3-R-123",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            119
+          ]
+        },
+        {
+          "id": "S3-R-124",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            120
+          ]
+        },
+        {
+          "id": "S3-R-125",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            121
+          ]
+        },
+        {
+          "id": "S3-R-126",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            122
+          ]
+        },
+        {
+          "id": "S3-R-127",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            123
+          ]
+        },
+        {
+          "id": "S3-R-128",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            124
+          ]
+        },
+        {
+          "id": "S3-R-129",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            125
+          ]
+        },
+        {
+          "id": "S3-R-130",
+          "route": "CURRENT_PATH_MISSING_FOLLOWUP",
+          "indexes": [
+            126
+          ]
+        },
+        {
+          "id": "S3-R-131",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            127
+          ]
+        },
+        {
+          "id": "S3-R-132",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            128
+          ]
+        },
+        {
+          "id": "S3-R-133",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            129
+          ]
+        },
+        {
+          "id": "S3-R-134",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            130
+          ]
+        },
+        {
+          "id": "S3-R-135",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            131
+          ]
+        },
+        {
+          "id": "S3-R-230",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            132
+          ]
+        },
+        {
+          "id": "S3-R-231",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            133
+          ]
+        },
+        {
+          "id": "S3-R-232",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            134
+          ]
+        },
+        {
+          "id": "S3-R-233",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            136
+          ]
+        },
+        {
+          "id": "S3-R-234",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            135
+          ]
+        },
+        {
+          "id": "S3-R-235",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            137
+          ]
+        },
+        {
+          "id": "S3-R-236",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            138
+          ]
+        },
+        {
+          "id": "S3-R-237",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            139
+          ]
+        },
+        {
+          "id": "S3-R-238",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            140
+          ]
+        },
+        {
+          "id": "S3-R-239",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            141
+          ]
+        },
+        {
+          "id": "S3-R-240",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            142
+          ]
+        },
+        {
+          "id": "S3-R-241",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            143
+          ]
+        },
+        {
+          "id": "S3-R-242",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            144
+          ]
+        },
+        {
+          "id": "S3-R-243",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            145
+          ]
+        },
+        {
+          "id": "S3-R-244",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            146
+          ]
+        },
+        {
+          "id": "S3-R-245",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            147
+          ]
+        },
+        {
+          "id": "S3-R-246",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            148
+          ]
+        },
+        {
+          "id": "S3-R-248",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            149
+          ]
+        },
+        {
+          "id": "S3-R-249",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            150
+          ]
+        },
+        {
+          "id": "S3-R-250",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            151
+          ]
+        },
+        {
+          "id": "S3-R-251",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            152
+          ]
+        },
+        {
+          "id": "S3-R-252",
+          "route": "EXACT_RELOCATION_CANDIDATE_SCOPED_TREE",
+          "indexes": [
+            153
+          ]
+        },
+        {
+          "id": "S3-R-253",
+          "route": "EXACT_RELOCATION_CANDIDATE_SCOPED_TREE",
+          "indexes": [
+            154
+          ]
+        },
+        {
+          "id": "S3-R-254",
+          "route": "EXACT_RELOCATION_CANDIDATE_SCOPED_TREE",
+          "indexes": [
+            155
+          ]
+        },
+        {
+          "id": "S3-R-255",
+          "route": "EXACT_RELOCATION_CANDIDATE_SCOPED_TREE",
+          "indexes": [
+            158
+          ]
+        },
+        {
+          "id": "S3-R-256",
+          "route": "CURRENT_PATH_MISSING_FOLLOWUP",
+          "indexes": [
+            159
+          ]
+        },
+        {
+          "id": "S3-R-257",
+          "route": "EXACT_RELOCATION_CANDIDATE_SCOPED_TREE",
+          "indexes": [
+            156
+          ]
+        },
+        {
+          "id": "S3-R-258",
+          "route": "EXACT_RELOCATION_CANDIDATE_SCOPED_TREE",
+          "indexes": [
+            157
+          ]
+        }
+      ],
+      "route_counts": {
+        "HISTORICAL_PROTOCOL_ONLY": 5,
+        "CURRENT_SOURCE_DELTA_REVIEW": 55,
+        "CURRENT_EXACT_REUSE_CANDIDATE": 92,
+        "CURRENT_PATH_MISSING_FOLLOWUP": 2,
+        "EXACT_RELOCATION_CANDIDATE_SCOPED_TREE": 6
+      },
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J1-L2-v2.json",
+          "sha256": "9f096355bf30ab98c259bab5e8bed75bc94febc3b0896a2c6b079d6b2c5724e3",
+          "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+          "git_blob_sha": "e906f8a710267bb64e502dbd843ea4de528414f2",
+          "scope": "ORIGINAL_L2_ALL_V2_BODIES_ONLY"
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J2-L2-v2.json",
+          "sha256": "4b24168d4033d6c5695f3e260b056558bdc1d3697cbee833547e6eb529470741",
+          "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+          "git_blob_sha": "9a41e8bcfad8e61c266b0c309a371b0d56ae0228",
+          "scope": "ORIGINAL_L2_ALL_V2_BODIES_ONLY"
+        }
+      ],
+      "semantic_admission": "PENDING",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "key": "s3-l2-relay",
+      "layer": 2,
+      "original": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/bodies/l2-relay.md",
+        "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+        "git_blob_sha": "a0ac19550eef9996ffd3d06561afda2c60272a1f",
+        "sha256": "ebeef855436f687189c081b5a47ade29a2e716b0284613daaa0515f32d333037",
+        "byte_length": 7235
+      },
+      "candidate": {
+        "path": "docs/atlas-genesis-requalification/review-intake-s3-26/l2-relay.md",
+        "sha256": "a14e1062cfd2a0c5e2bc0f5e1348715d1d600b05ebb8836e45006a9bd8eaba17",
+        "byte_length": 7877,
+        "preparation_ceiling": 14000
+      },
+      "build_dependencies": [
+        {
+          "key": "s3-l1-relay",
+          "path": "docs/atlas-genesis-requalification/review-intake-s3-20/l1-relay.md",
+          "sha256": "7a3a4be0ae01b0880a41326a97a9d6b1d45bd47657b00ffd1336541cb47285e0",
+          "state": "DRAFT_NOT_ADMITTED"
+        }
+      ],
+      "patches": [
+        {
+          "line": 3,
+          "original_sha256": "b621b04065d39607f6d47024c5e1d79046a9d2ad634de8b00592340acb0ddfac",
+          "replacement_sha256": "1555aa12a477eb404ad0399404bd0f93a36284489740e156da0d2eab88e69c41",
+          "source_delta_ids": []
+        },
+        {
+          "line": 29,
+          "original_sha256": "28e4135a5a1cb3bad97828c1f10f9fb51024e1940e4388803e9835178c7c71a8",
+          "replacement_sha256": "0c97e5bf10d27cfc04253c5517722a96c596a3dfaf1445059e1f10d2d7592d08",
+          "source_delta_ids": [
+            "S3-R-247"
+          ]
+        },
+        {
+          "line": 38,
+          "original_sha256": "f949f86efb91927e50478cb98a05e717c56eee0b1371b747fe4167f5923c935d",
+          "replacement_sha256": "4159d2404bc26252af01300421642593d822dcbbadab74bc8cdc3a358f7a2a64",
+          "source_delta_ids": [
+            "S3-R-020",
+            "S3-R-168",
+            "S3-R-169",
+            "S3-R-179"
+          ]
+        },
+        {
+          "line": 46,
+          "original_sha256": "b228862dd08bfab285d33f4c06409e154482c8d78406c62218107d3282e6eddb",
+          "replacement_sha256": "6722e1b3009cb2da764cd76ec5ab54179ae70b08582eb8343cd891ff2f0c906b",
+          "source_delta_ids": [
+            "S3-R-161",
+            "S3-R-177"
+          ]
+        },
+        {
+          "line": 56,
+          "original_sha256": "76f84eb73c8d8df4e22bd4b94639b81b65f77419c89efc8d64a9d31f7369d2a9",
+          "replacement_sha256": "5e6625b960532d9c1404a316a5c7805c27163bc2d6469e4186d1cbfb4478c30c",
+          "source_delta_ids": [
+            "S3-R-168",
+            "S3-R-179"
+          ]
+        },
+        {
+          "line": 58,
+          "original_sha256": "acda72e71aa8e7809513a087550f8f21f8924d759cc30e8694d4ba6ca7762b49",
+          "replacement_sha256": "5129cd759d692b2817781e35a2c7b32265742ff4c309c3a3717b3c35bdbe9cb9",
+          "source_delta_ids": [
+            "S3-R-007",
+            "S3-R-008"
+          ]
+        },
+        {
+          "line": 74,
+          "original_sha256": "4bca02dc0370333cd68a54e835ef8781f6df6423d26c0735c0373fa305c5ada8",
+          "replacement_sha256": "60d5a28f4d9fdde88b32158e142c5e8a35338d8beee60782fb558dc014204317",
+          "source_delta_ids": []
+        }
+      ],
+      "source_reference_count": 109,
+      "source_routes": [
+        {
+          "id": "S3-R-001",
+          "route": "HISTORICAL_PROTOCOL_ONLY",
+          "indexes": [
+            1
+          ]
+        },
+        {
+          "id": "S3-R-002",
+          "route": "HISTORICAL_PROTOCOL_ONLY",
+          "indexes": [
+            2
+          ]
+        },
+        {
+          "id": "S3-R-003",
+          "route": "HISTORICAL_PROTOCOL_ONLY",
+          "indexes": [
+            3
+          ]
+        },
+        {
+          "id": "S3-R-004",
+          "route": "HISTORICAL_PROTOCOL_ONLY",
+          "indexes": [
+            4
+          ]
+        },
+        {
+          "id": "S3-R-005",
+          "route": "HISTORICAL_PROTOCOL_ONLY",
+          "indexes": [
+            0
+          ]
+        },
+        {
+          "id": "S3-R-007",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            5
+          ]
+        },
+        {
+          "id": "S3-R-008",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            6
+          ]
+        },
+        {
+          "id": "S3-R-015",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            7
+          ]
+        },
+        {
+          "id": "S3-R-020",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            8
+          ]
+        },
+        {
+          "id": "S3-R-136",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            9
+          ]
+        },
+        {
+          "id": "S3-R-137",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            14
+          ]
+        },
+        {
+          "id": "S3-R-138",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            12
+          ]
+        },
+        {
+          "id": "S3-R-139",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            15
+          ]
+        },
+        {
+          "id": "S3-R-140",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            13
+          ]
+        },
+        {
+          "id": "S3-R-141",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            16
+          ]
+        },
+        {
+          "id": "S3-R-142",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            17
+          ]
+        },
+        {
+          "id": "S3-R-143",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            18
+          ]
+        },
+        {
+          "id": "S3-R-144",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            19
+          ]
+        },
+        {
+          "id": "S3-R-145",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            20
+          ]
+        },
+        {
+          "id": "S3-R-146",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            21
+          ]
+        },
+        {
+          "id": "S3-R-147",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            22
+          ]
+        },
+        {
+          "id": "S3-R-148",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            23
+          ]
+        },
+        {
+          "id": "S3-R-149",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            24
+          ]
+        },
+        {
+          "id": "S3-R-150",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            25
+          ]
+        },
+        {
+          "id": "S3-R-151",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            26
+          ]
+        },
+        {
+          "id": "S3-R-152",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            27
+          ]
+        },
+        {
+          "id": "S3-R-153",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            28
+          ]
+        },
+        {
+          "id": "S3-R-154",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            29
+          ]
+        },
+        {
+          "id": "S3-R-155",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            31
+          ]
+        },
+        {
+          "id": "S3-R-156",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            32
+          ]
+        },
+        {
+          "id": "S3-R-157",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            33
+          ]
+        },
+        {
+          "id": "S3-R-158",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            34
+          ]
+        },
+        {
+          "id": "S3-R-159",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            35
+          ]
+        },
+        {
+          "id": "S3-R-160",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            30
+          ]
+        },
+        {
+          "id": "S3-R-161",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            36
+          ]
+        },
+        {
+          "id": "S3-R-162",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            37
+          ]
+        },
+        {
+          "id": "S3-R-163",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            38
+          ]
+        },
+        {
+          "id": "S3-R-164",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            39
+          ]
+        },
+        {
+          "id": "S3-R-165",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            40
+          ]
+        },
+        {
+          "id": "S3-R-166",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            41
+          ]
+        },
+        {
+          "id": "S3-R-167",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            42
+          ]
+        },
+        {
+          "id": "S3-R-168",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            44
+          ]
+        },
+        {
+          "id": "S3-R-169",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            43
+          ]
+        },
+        {
+          "id": "S3-R-170",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            46
+          ]
+        },
+        {
+          "id": "S3-R-171",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            47
+          ]
+        },
+        {
+          "id": "S3-R-172",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            48
+          ]
+        },
+        {
+          "id": "S3-R-173",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            49
+          ]
+        },
+        {
+          "id": "S3-R-174",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            50
+          ]
+        },
+        {
+          "id": "S3-R-175",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            51
+          ]
+        },
+        {
+          "id": "S3-R-176",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            45
+          ]
+        },
+        {
+          "id": "S3-R-177",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            52
+          ]
+        },
+        {
+          "id": "S3-R-178",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            10
+          ]
+        },
+        {
+          "id": "S3-R-179",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            11
+          ]
+        },
+        {
+          "id": "S3-R-180",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            53
+          ]
+        },
+        {
+          "id": "S3-R-181",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            54
+          ]
+        },
+        {
+          "id": "S3-R-182",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            55
+          ]
+        },
+        {
+          "id": "S3-R-183",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            56
+          ]
+        },
+        {
+          "id": "S3-R-184",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            57
+          ]
+        },
+        {
+          "id": "S3-R-185",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            58
+          ]
+        },
+        {
+          "id": "S3-R-186",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            59
+          ]
+        },
+        {
+          "id": "S3-R-187",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            60
+          ]
+        },
+        {
+          "id": "S3-R-188",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            61
+          ]
+        },
+        {
+          "id": "S3-R-189",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            62
+          ]
+        },
+        {
+          "id": "S3-R-190",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            63
+          ]
+        },
+        {
+          "id": "S3-R-191",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            64
+          ]
+        },
+        {
+          "id": "S3-R-192",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            65
+          ]
+        },
+        {
+          "id": "S3-R-193",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            66
+          ]
+        },
+        {
+          "id": "S3-R-194",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            67
+          ]
+        },
+        {
+          "id": "S3-R-195",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            68
+          ]
+        },
+        {
+          "id": "S3-R-196",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            69
+          ]
+        },
+        {
+          "id": "S3-R-197",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            70
+          ]
+        },
+        {
+          "id": "S3-R-198",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            71
+          ]
+        },
+        {
+          "id": "S3-R-199",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            72
+          ]
+        },
+        {
+          "id": "S3-R-200",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            73
+          ]
+        },
+        {
+          "id": "S3-R-201",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            74
+          ]
+        },
+        {
+          "id": "S3-R-202",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            75
+          ]
+        },
+        {
+          "id": "S3-R-203",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            76
+          ]
+        },
+        {
+          "id": "S3-R-204",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            77
+          ]
+        },
+        {
+          "id": "S3-R-205",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            78
+          ]
+        },
+        {
+          "id": "S3-R-206",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            79
+          ]
+        },
+        {
+          "id": "S3-R-207",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            80
+          ]
+        },
+        {
+          "id": "S3-R-208",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            81
+          ]
+        },
+        {
+          "id": "S3-R-209",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            82
+          ]
+        },
+        {
+          "id": "S3-R-210",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            83
+          ]
+        },
+        {
+          "id": "S3-R-211",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            84
+          ]
+        },
+        {
+          "id": "S3-R-212",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            88
+          ]
+        },
+        {
+          "id": "S3-R-213",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            89
+          ]
+        },
+        {
+          "id": "S3-R-214",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            90
+          ]
+        },
+        {
+          "id": "S3-R-215",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            91
+          ]
+        },
+        {
+          "id": "S3-R-216",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            85
+          ]
+        },
+        {
+          "id": "S3-R-217",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            92
+          ]
+        },
+        {
+          "id": "S3-R-218",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            93
+          ]
+        },
+        {
+          "id": "S3-R-219",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            86
+          ]
+        },
+        {
+          "id": "S3-R-220",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            87
+          ]
+        },
+        {
+          "id": "S3-R-221",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            94
+          ]
+        },
+        {
+          "id": "S3-R-222",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            95
+          ]
+        },
+        {
+          "id": "S3-R-223",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            96
+          ]
+        },
+        {
+          "id": "S3-R-224",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            97
+          ]
+        },
+        {
+          "id": "S3-R-225",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            98
+          ]
+        },
+        {
+          "id": "S3-R-226",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            99
+          ]
+        },
+        {
+          "id": "S3-R-227",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            100
+          ]
+        },
+        {
+          "id": "S3-R-228",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            101
+          ]
+        },
+        {
+          "id": "S3-R-229",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            102
+          ]
+        },
+        {
+          "id": "S3-R-247",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            103
+          ]
+        },
+        {
+          "id": "S3-R-259",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            104
+          ]
+        },
+        {
+          "id": "S3-R-260",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            105
+          ]
+        },
+        {
+          "id": "S3-R-261",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            106
+          ]
+        },
+        {
+          "id": "S3-R-262",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            107
+          ]
+        },
+        {
+          "id": "S3-R-263",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            108
+          ]
+        }
+      ],
+      "route_counts": {
+        "HISTORICAL_PROTOCOL_ONLY": 5,
+        "CURRENT_SOURCE_DELTA_REVIEW": 9,
+        "CURRENT_EXACT_REUSE_CANDIDATE": 95
+      },
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J1-L2-v2.json",
+          "sha256": "9f096355bf30ab98c259bab5e8bed75bc94febc3b0896a2c6b079d6b2c5724e3",
+          "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+          "git_blob_sha": "e906f8a710267bb64e502dbd843ea4de528414f2",
+          "scope": "ORIGINAL_L2_ALL_V2_BODIES_ONLY"
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J2-L2-v2.json",
+          "sha256": "4b24168d4033d6c5695f3e260b056558bdc1d3697cbee833547e6eb529470741",
+          "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+          "git_blob_sha": "9a41e8bcfad8e61c266b0c309a371b0d56ae0228",
+          "scope": "ORIGINAL_L2_ALL_V2_BODIES_ONLY"
+        }
+      ],
+      "semantic_admission": "PENDING",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "key": "s3-l2-integrations",
+      "layer": 2,
+      "original": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/bodies/l2-integrations.md",
+        "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+        "git_blob_sha": "e797b8391ef9612a7f63325cc4c8ea647d9643ea",
+        "sha256": "90c2c94bf63580c676f88a7065fd3cadb4e6fd6332c99c9f9d9534d56086d259",
+        "byte_length": 6968
+      },
+      "candidate": {
+        "path": "docs/atlas-genesis-requalification/review-intake-s3-26/l2-integrations.md",
+        "sha256": "757d77be9f8fb5b9f5d9541e23eef86b71c088156f63a77148a83fbdb2521a26",
+        "byte_length": 8049,
+        "preparation_ceiling": 14000
+      },
+      "build_dependencies": [
+        {
+          "key": "s3-l1-maestro",
+          "path": "docs/atlas-genesis-requalification/review-intake-s3-25/l1-maestro.md",
+          "sha256": "652118440362cc53e6878538a4492dcb7c45cd5678d33d41c3e0ee23b7bc29f3",
+          "state": "DRAFT_NOT_ADMITTED"
+        },
+        {
+          "key": "s3-l1-integrations",
+          "path": "docs/atlas-genesis-requalification/review-intake-s3-25/l1-integrations.md",
+          "sha256": "eb20b061db0aabce13ac5e08ad3229524bf5efe6c6ba7d9b210710151e16be39",
+          "state": "DRAFT_NOT_ADMITTED"
+        }
+      ],
+      "patches": [
+        {
+          "line": 3,
+          "original_sha256": "735ddf4d5423d59dd9e9e5946c9aa41a207ebe4da17e3953e08f77275b68c91f",
+          "replacement_sha256": "812cd9b62632db44a607648c460c01a52cf1885045fbd0c1cc1fd940e2eb1fb0",
+          "source_delta_ids": []
+        },
+        {
+          "line": 19,
+          "original_sha256": "a55db1ee49756e9a5bc93760c6b37adea7ff5bff3237b73f3ff3e6cccf199c2d",
+          "replacement_sha256": "1d7332ad726aef4b6da466412e60e5b90556f080ef31a4cca9e2f9633868477d",
+          "source_delta_ids": [
+            "S3-R-050",
+            "S3-R-250"
+          ]
+        },
+        {
+          "line": 20,
+          "original_sha256": "397025d0954f1bd4fb2f35f34f283fcd3cd22121e436841a2078dd0b35b7d3dc",
+          "replacement_sha256": "0443691a6ac18d6cad973d52196cac9da40b3e65b6f36c276b357d51e4522c6d",
+          "source_delta_ids": [
+            "S3-R-028",
+            "S3-R-052"
+          ]
+        },
+        {
+          "line": 21,
+          "original_sha256": "e0bf3bb42a2ca496217cea4f5f71921cbaae582ca6afa08ed6715aca68a528f8",
+          "replacement_sha256": "db9b0b2a2f093919458d08c877a511b623851c0476b708ec85bf8bec2fd3e182",
+          "source_delta_ids": [
+            "S3-R-057"
+          ]
+        },
+        {
+          "line": 23,
+          "original_sha256": "b54ef98f62386629c9f8096c8da8096c608aec24c722bf8c5e48c7578991032d",
+          "replacement_sha256": "1d9fd18abf7607db6cd8e62bfe3bbeb2208ae8a30b18ee7e767c7e83a82f2b34",
+          "source_delta_ids": [
+            "S3-R-244",
+            "S3-R-246"
+          ]
+        },
+        {
+          "line": 24,
+          "original_sha256": "75b4da3584745a6d601ae7c50e64966069ddc0270f538c80e1f56c36b2f111cb",
+          "replacement_sha256": "271222133b30d350d1b6f99d32df7ee05467e1a27dd1b1b096e49374984d2d0b",
+          "source_delta_ids": [
+            "S3-R-057"
+          ]
+        },
+        {
+          "line": 28,
+          "original_sha256": "279e4aaf36505de16207726c88db8c2d33f2569bf0d0f2c70ffaf6ddeaf0c2bf",
+          "replacement_sha256": "c69be7343536c1a6f35b165c3003bb384ca763176647922aaf2f9517c126264e",
+          "source_delta_ids": [
+            "S3-R-050",
+            "S3-R-057",
+            "S3-R-250"
+          ]
+        },
+        {
+          "line": 32,
+          "original_sha256": "85359d3d90196073be26d9815714e108331d83bd8ce17f35ab8979c236dcf4e2",
+          "replacement_sha256": "f95536ee5b6591687748bd943d457b76f0cf7ad779758f01468a3d0bc304785b",
+          "source_delta_ids": [
+            "S3-R-006",
+            "S3-R-019",
+            "S3-R-039"
+          ]
+        },
+        {
+          "line": 37,
+          "original_sha256": "8ac46179db4e6a03595a3af1645407487459ce578cd959937be100fabbfe7a03",
+          "replacement_sha256": "eb2a1528b65fdbfb2de1d402f1ab6a562fdc9d496351dd8af5508bb67cf38a02",
+          "source_delta_ids": [
+            "S3-R-011"
+          ]
+        },
+        {
+          "line": 52,
+          "original_sha256": "1476e4d662e6bb557bfc5ae1d9ff36a990fa473e464cff58e11a3578f6b6c7cd",
+          "replacement_sha256": "efedfe38285ba4adf24e972a534c4db0d9f9627a8649ed194ec9de8af79099a0",
+          "source_delta_ids": [
+            "S3-R-077",
+            "S3-R-088",
+            "S3-R-095",
+            "S3-R-099",
+            "S3-R-032"
+          ]
+        },
+        {
+          "line": 65,
+          "original_sha256": "0f3ffe390d4ef3c3cd750bc71fe517abc674b623976f04cb6269c762e2ae7505",
+          "replacement_sha256": "451759950629fbf4a08ce893029c4e5cd9c93a18c09fc197dc23a6bd3e75a040",
+          "source_delta_ids": [
+            "S3-R-053",
+            "S3-R-055",
+            "S3-R-057"
+          ]
+        },
+        {
+          "line": 67,
+          "original_sha256": "76c304166d2876590494e92e368d0294229be193c3228a8b40b33bab0a638f11",
+          "replacement_sha256": "1655d916e36635ecd3c58b73c357486688649b35fb555050d570dbdfd3f9c77c",
+          "source_delta_ids": [
+            "S3-R-009",
+            "S3-R-239",
+            "S3-R-240",
+            "S3-R-241"
+          ]
+        },
+        {
+          "line": 73,
+          "original_sha256": "364eedc721090493941dde31d581f6a04d78c1406d2e34addbff69cd913bbb5a",
+          "replacement_sha256": "1e47f87b09058b0fff591f14111588e82bbefbd89bfd73d58d46948ad8d5c76a",
+          "source_delta_ids": [
+            "S3-R-075",
+            "S3-R-120"
+          ]
+        },
+        {
+          "line": 79,
+          "original_sha256": "4e9c4a0cd5583e37caf02e552b7ed3b435f56bb90da5e62a58c61673171a6d6e",
+          "replacement_sha256": "9622a4cfa153bb71560e1a51c72bdfcc4c85c50c655978da0c8d91e6903b1322",
+          "source_delta_ids": []
+        }
+      ],
+      "source_reference_count": 160,
+      "source_routes": [
+        {
+          "id": "S3-R-001",
+          "route": "HISTORICAL_PROTOCOL_ONLY",
+          "indexes": [
+            1
+          ]
+        },
+        {
+          "id": "S3-R-002",
+          "route": "HISTORICAL_PROTOCOL_ONLY",
+          "indexes": [
+            2
+          ]
+        },
+        {
+          "id": "S3-R-003",
+          "route": "HISTORICAL_PROTOCOL_ONLY",
+          "indexes": [
+            3
+          ]
+        },
+        {
+          "id": "S3-R-004",
+          "route": "HISTORICAL_PROTOCOL_ONLY",
+          "indexes": [
+            4
+          ]
+        },
+        {
+          "id": "S3-R-005",
+          "route": "HISTORICAL_PROTOCOL_ONLY",
+          "indexes": [
+            0
+          ]
+        },
+        {
+          "id": "S3-R-006",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            5
+          ]
+        },
+        {
+          "id": "S3-R-008",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            6
+          ]
+        },
+        {
+          "id": "S3-R-009",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            7
+          ]
+        },
+        {
+          "id": "S3-R-010",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            8
+          ]
+        },
+        {
+          "id": "S3-R-011",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            9
+          ]
+        },
+        {
+          "id": "S3-R-012",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            10
+          ]
+        },
+        {
+          "id": "S3-R-013",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            11
+          ]
+        },
+        {
+          "id": "S3-R-014",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            12
+          ]
+        },
+        {
+          "id": "S3-R-016",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            13
+          ]
+        },
+        {
+          "id": "S3-R-017",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            14
+          ]
+        },
+        {
+          "id": "S3-R-018",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            15
+          ]
+        },
+        {
+          "id": "S3-R-019",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            16
+          ]
+        },
+        {
+          "id": "S3-R-021",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            18
+          ]
+        },
+        {
+          "id": "S3-R-022",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            19
+          ]
+        },
+        {
+          "id": "S3-R-023",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            17
+          ]
+        },
+        {
+          "id": "S3-R-024",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            20
+          ]
+        },
+        {
+          "id": "S3-R-025",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            21
+          ]
+        },
+        {
+          "id": "S3-R-026",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            22
+          ]
+        },
+        {
+          "id": "S3-R-027",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            23
+          ]
+        },
+        {
+          "id": "S3-R-028",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            24
+          ]
+        },
+        {
+          "id": "S3-R-029",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            25
+          ]
+        },
+        {
+          "id": "S3-R-030",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            26
+          ]
+        },
+        {
+          "id": "S3-R-031",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            27
+          ]
+        },
+        {
+          "id": "S3-R-032",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            28
+          ]
+        },
+        {
+          "id": "S3-R-033",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            29
+          ]
+        },
+        {
+          "id": "S3-R-034",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            30
+          ]
+        },
+        {
+          "id": "S3-R-035",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            31
+          ]
+        },
+        {
+          "id": "S3-R-036",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            32
+          ]
+        },
+        {
+          "id": "S3-R-037",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            33
+          ]
+        },
+        {
+          "id": "S3-R-038",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            34
+          ]
+        },
+        {
+          "id": "S3-R-039",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            35
+          ]
+        },
+        {
+          "id": "S3-R-040",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            36
+          ]
+        },
+        {
+          "id": "S3-R-041",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            37
+          ]
+        },
+        {
+          "id": "S3-R-042",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            38
+          ]
+        },
+        {
+          "id": "S3-R-043",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            39
+          ]
+        },
+        {
+          "id": "S3-R-044",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            40
+          ]
+        },
+        {
+          "id": "S3-R-045",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            41
+          ]
+        },
+        {
+          "id": "S3-R-046",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            42
+          ]
+        },
+        {
+          "id": "S3-R-047",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            43
+          ]
+        },
+        {
+          "id": "S3-R-048",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            44
+          ]
+        },
+        {
+          "id": "S3-R-049",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            46
+          ]
+        },
+        {
+          "id": "S3-R-050",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            45
+          ]
+        },
+        {
+          "id": "S3-R-051",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            47
+          ]
+        },
+        {
+          "id": "S3-R-052",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            48
+          ]
+        },
+        {
+          "id": "S3-R-053",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            49
+          ]
+        },
+        {
+          "id": "S3-R-054",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            50
+          ]
+        },
+        {
+          "id": "S3-R-055",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            51
+          ]
+        },
+        {
+          "id": "S3-R-056",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            52
+          ]
+        },
+        {
+          "id": "S3-R-057",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            53
+          ]
+        },
+        {
+          "id": "S3-R-058",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            54
+          ]
+        },
+        {
+          "id": "S3-R-059",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            55
+          ]
+        },
+        {
+          "id": "S3-R-060",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            56
+          ]
+        },
+        {
+          "id": "S3-R-061",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            57
+          ]
+        },
+        {
+          "id": "S3-R-062",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            58
+          ]
+        },
+        {
+          "id": "S3-R-063",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            59
+          ]
+        },
+        {
+          "id": "S3-R-064",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            61
+          ]
+        },
+        {
+          "id": "S3-R-065",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            60
+          ]
+        },
+        {
+          "id": "S3-R-066",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            62
+          ]
+        },
+        {
+          "id": "S3-R-067",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            63
+          ]
+        },
+        {
+          "id": "S3-R-068",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            64
+          ]
+        },
+        {
+          "id": "S3-R-069",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            65
+          ]
+        },
+        {
+          "id": "S3-R-070",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            66
+          ]
+        },
+        {
+          "id": "S3-R-071",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            67
+          ]
+        },
+        {
+          "id": "S3-R-072",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            68
+          ]
+        },
+        {
+          "id": "S3-R-073",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            70
+          ]
+        },
+        {
+          "id": "S3-R-074",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            71
+          ]
+        },
+        {
+          "id": "S3-R-075",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            72
+          ]
+        },
+        {
+          "id": "S3-R-076",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            69
+          ]
+        },
+        {
+          "id": "S3-R-077",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            73
+          ]
+        },
+        {
+          "id": "S3-R-078",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            74
+          ]
+        },
+        {
+          "id": "S3-R-079",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            75
+          ]
+        },
+        {
+          "id": "S3-R-080",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            76
+          ]
+        },
+        {
+          "id": "S3-R-081",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            77
+          ]
+        },
+        {
+          "id": "S3-R-082",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            78
+          ]
+        },
+        {
+          "id": "S3-R-083",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            79
+          ]
+        },
+        {
+          "id": "S3-R-084",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            80
+          ]
+        },
+        {
+          "id": "S3-R-085",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            81
+          ]
+        },
+        {
+          "id": "S3-R-086",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            82
+          ]
+        },
+        {
+          "id": "S3-R-087",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            83
+          ]
+        },
+        {
+          "id": "S3-R-088",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            84
+          ]
+        },
+        {
+          "id": "S3-R-089",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            85
+          ]
+        },
+        {
+          "id": "S3-R-090",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            86
+          ]
+        },
+        {
+          "id": "S3-R-091",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            87
+          ]
+        },
+        {
+          "id": "S3-R-092",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            88
+          ]
+        },
+        {
+          "id": "S3-R-093",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            89
+          ]
+        },
+        {
+          "id": "S3-R-094",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            90
+          ]
+        },
+        {
+          "id": "S3-R-095",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            91
+          ]
+        },
+        {
+          "id": "S3-R-096",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            92
+          ]
+        },
+        {
+          "id": "S3-R-097",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            93
+          ]
+        },
+        {
+          "id": "S3-R-098",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            94
+          ]
+        },
+        {
+          "id": "S3-R-099",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            95
+          ]
+        },
+        {
+          "id": "S3-R-100",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            96
+          ]
+        },
+        {
+          "id": "S3-R-101",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            97
+          ]
+        },
+        {
+          "id": "S3-R-102",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            98
+          ]
+        },
+        {
+          "id": "S3-R-103",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            99
+          ]
+        },
+        {
+          "id": "S3-R-104",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            100
+          ]
+        },
+        {
+          "id": "S3-R-105",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            101
+          ]
+        },
+        {
+          "id": "S3-R-106",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            102
+          ]
+        },
+        {
+          "id": "S3-R-107",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            103
+          ]
+        },
+        {
+          "id": "S3-R-108",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            104
+          ]
+        },
+        {
+          "id": "S3-R-109",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            105
+          ]
+        },
+        {
+          "id": "S3-R-110",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            106
+          ]
+        },
+        {
+          "id": "S3-R-111",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            107
+          ]
+        },
+        {
+          "id": "S3-R-112",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            108
+          ]
+        },
+        {
+          "id": "S3-R-113",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            109
+          ]
+        },
+        {
+          "id": "S3-R-114",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            110
+          ]
+        },
+        {
+          "id": "S3-R-115",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            111
+          ]
+        },
+        {
+          "id": "S3-R-116",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            112
+          ]
+        },
+        {
+          "id": "S3-R-117",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            113
+          ]
+        },
+        {
+          "id": "S3-R-118",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            114
+          ]
+        },
+        {
+          "id": "S3-R-119",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            115
+          ]
+        },
+        {
+          "id": "S3-R-120",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            116
+          ]
+        },
+        {
+          "id": "S3-R-121",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            117
+          ]
+        },
+        {
+          "id": "S3-R-122",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            118
+          ]
+        },
+        {
+          "id": "S3-R-123",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            119
+          ]
+        },
+        {
+          "id": "S3-R-124",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            120
+          ]
+        },
+        {
+          "id": "S3-R-125",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            121
+          ]
+        },
+        {
+          "id": "S3-R-126",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            122
+          ]
+        },
+        {
+          "id": "S3-R-127",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            123
+          ]
+        },
+        {
+          "id": "S3-R-128",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            124
+          ]
+        },
+        {
+          "id": "S3-R-129",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            125
+          ]
+        },
+        {
+          "id": "S3-R-130",
+          "route": "CURRENT_PATH_MISSING_FOLLOWUP",
+          "indexes": [
+            126
+          ]
+        },
+        {
+          "id": "S3-R-131",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            127
+          ]
+        },
+        {
+          "id": "S3-R-132",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            128
+          ]
+        },
+        {
+          "id": "S3-R-133",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            129
+          ]
+        },
+        {
+          "id": "S3-R-134",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            130
+          ]
+        },
+        {
+          "id": "S3-R-135",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            131
+          ]
+        },
+        {
+          "id": "S3-R-230",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            132
+          ]
+        },
+        {
+          "id": "S3-R-231",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            133
+          ]
+        },
+        {
+          "id": "S3-R-232",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            134
+          ]
+        },
+        {
+          "id": "S3-R-233",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            136
+          ]
+        },
+        {
+          "id": "S3-R-234",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            135
+          ]
+        },
+        {
+          "id": "S3-R-235",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            137
+          ]
+        },
+        {
+          "id": "S3-R-236",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            138
+          ]
+        },
+        {
+          "id": "S3-R-237",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            139
+          ]
+        },
+        {
+          "id": "S3-R-238",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            140
+          ]
+        },
+        {
+          "id": "S3-R-239",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            141
+          ]
+        },
+        {
+          "id": "S3-R-240",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            142
+          ]
+        },
+        {
+          "id": "S3-R-241",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            143
+          ]
+        },
+        {
+          "id": "S3-R-242",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            144
+          ]
+        },
+        {
+          "id": "S3-R-243",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            145
+          ]
+        },
+        {
+          "id": "S3-R-244",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            146
+          ]
+        },
+        {
+          "id": "S3-R-245",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            147
+          ]
+        },
+        {
+          "id": "S3-R-246",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            148
+          ]
+        },
+        {
+          "id": "S3-R-248",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            149
+          ]
+        },
+        {
+          "id": "S3-R-249",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "indexes": [
+            150
+          ]
+        },
+        {
+          "id": "S3-R-250",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            151
+          ]
+        },
+        {
+          "id": "S3-R-251",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "indexes": [
+            152
+          ]
+        },
+        {
+          "id": "S3-R-252",
+          "route": "EXACT_RELOCATION_CANDIDATE_SCOPED_TREE",
+          "indexes": [
+            153
+          ]
+        },
+        {
+          "id": "S3-R-253",
+          "route": "EXACT_RELOCATION_CANDIDATE_SCOPED_TREE",
+          "indexes": [
+            154
+          ]
+        },
+        {
+          "id": "S3-R-254",
+          "route": "EXACT_RELOCATION_CANDIDATE_SCOPED_TREE",
+          "indexes": [
+            155
+          ]
+        },
+        {
+          "id": "S3-R-255",
+          "route": "EXACT_RELOCATION_CANDIDATE_SCOPED_TREE",
+          "indexes": [
+            158
+          ]
+        },
+        {
+          "id": "S3-R-256",
+          "route": "CURRENT_PATH_MISSING_FOLLOWUP",
+          "indexes": [
+            159
+          ]
+        },
+        {
+          "id": "S3-R-257",
+          "route": "EXACT_RELOCATION_CANDIDATE_SCOPED_TREE",
+          "indexes": [
+            156
+          ]
+        },
+        {
+          "id": "S3-R-258",
+          "route": "EXACT_RELOCATION_CANDIDATE_SCOPED_TREE",
+          "indexes": [
+            157
+          ]
+        }
+      ],
+      "route_counts": {
+        "HISTORICAL_PROTOCOL_ONLY": 5,
+        "CURRENT_SOURCE_DELTA_REVIEW": 55,
+        "CURRENT_EXACT_REUSE_CANDIDATE": 92,
+        "CURRENT_PATH_MISSING_FOLLOWUP": 2,
+        "EXACT_RELOCATION_CANDIDATE_SCOPED_TREE": 6
+      },
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J1-L2-v2.json",
+          "sha256": "9f096355bf30ab98c259bab5e8bed75bc94febc3b0896a2c6b079d6b2c5724e3",
+          "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+          "git_blob_sha": "e906f8a710267bb64e502dbd843ea4de528414f2",
+          "scope": "ORIGINAL_L2_ALL_V2_BODIES_ONLY"
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J2-L2-v2.json",
+          "sha256": "4b24168d4033d6c5695f3e260b056558bdc1d3697cbee833547e6eb529470741",
+          "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+          "git_blob_sha": "9a41e8bcfad8e61c266b0c309a371b0d56ae0228",
+          "scope": "ORIGINAL_L2_ALL_V2_BODIES_ONLY"
+        }
+      ],
+      "semantic_admission": "PENDING",
+      "runtime_binding": "PENDING"
+    }
+  ],
+  "limits": [
+    "Propagation of previous scoped static source notes; no fresh product behavior or exhaustive new code comparison claimed.",
+    "Historical upper-layer original prompt/response and original-package identity remain unavailable; historical decisions bind historical bodies only.",
+    "All new admissions require predecessor acceptance and two independent judges. Targeted/delegated runtime, missing current equivalence, installation and native bindings remain open."
+  ],
+  "state": "S3_L2_DRAFTS_PREPARED_NOT_ADMITTED"
+}
