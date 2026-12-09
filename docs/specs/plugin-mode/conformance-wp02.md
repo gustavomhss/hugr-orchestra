@@ -1,0 +1,46 @@
+# WP02 — conformance evidence and open obligations
+
+Status: in progress. No runtime implementation changes. The semantic authority is [contract v1](contract.md). This ledger records test scope and outcomes without treating negative baseline evidence as implementation success.
+
+## Evidence
+
+| Revision / run | Scope | Result |
+| --- | --- | --- |
+| `f65ba71` / [48364880406](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48364880406) | Existing hosted runner, MCP, routing and seven vendor-neutral cases | 23 pass, 0 fail; Omni positive control passed (3 spawns, 0 delegated). |
+| `099ebe7` / [48365349739](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48365349739) | Strict v1 acceptance against existing runtime | 2 pass, 5 fail. The five failures below are contract gaps, not accepted product behavior. |
+| `bac7cee` / [48372284047](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48372284047) | Extended vendor-neutral runner suite | Result pending at this cut. |
+| `bac7cee` / [48372294156](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48372294156) | Extended strict v1 and global config tests | Result pending at this cut. |
+| `bac7cee` / [48372301489](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48372301489) | Protocol configuration contract | Result pending at this cut. |
+
+Snapshots are based on the indicated product revision plus the CI request. An earlier strict-suite run failed to import the internal config schema; imports were corrected before the baseline result above. The initial red evidence is retained, not counted as an assertion result.
+
+## Proven baseline gaps (099ebe7)
+
+- Duplicate external engine ID is accepted rather than rejected.
+- Duplicate metadata namespace is accepted rather than rejected.
+- The reserved native sentinel can be registered as an external host.
+- Agent decoding rejects a valid new engine identity.
+- Current/legacy configuration test fails at the current schema on a valid new engine identity; the extended suite separates the two decoders.
+
+The positive controls passed: the current registry resolves four distinct fixture IDs, and malformed IDs are refused by the existing closed config enum. The latter is not yet proof of the target extensible grammar.
+
+## Coverage and exit obligations
+
+New suites: `packages/core/test/plugin-host-conformance.test.ts`, `packages/core/test/plugin-host-v1-acceptance.test.ts`, the added case in `packages/core/test/config/config-global.test.ts`, and `packages/protocol/test/plugin-host-config.test.ts`. The conformance fixture uses real Core runner and persistence; vendor behavior is simulated, never a real subscription entitlement or permission-enforcement claim.
+
+| Contract case | Coverage at this cut | Remaining obligation |
+| --- | --- | --- |
+| C01 | Existing mixed-provider child routing; missing host; strict identity/namespace/reserved-name/provider declaration assertions. | Implement strict registration, complete shared ancestry/selection cases and validate unknown host inheritance. |
+| C02 | Unavailable and missing hosts cannot promote input or fall back; added explicit model mismatch case. Existing Claude model/variant and account tests remain mandatory. | Qualified host availability and exact variant decisions across the shared descriptor and UI. |
+| C03 | One stream and persisted response; unmatched result negative control; added ordered reasoning/text case. | Adapter-boundary checks for missing terminal evidence and unsupported content; no success synthesized. |
+| C04 | Independent persisted host state; added same-session host switches and missing native receipt recovery hold. Existing runner port tests cover live steer/compaction/notify. | Shared delivery acknowledgment and compaction migration, malformed cursor and interrupted replay qualification. |
+| C05 | Native permission denial and single local settlement; added terminal turn and bounded governed-playbook gate. Existing authorization port tests cover roots/scope/hooks. | Common bridge conformance for actually enabled native tools and applicable pre/post enforcement; live provider proof later. |
+| C06 | Interruption releases stream while a second host continues. Existing isolated Gemini ACP/Omni tests cover setup, process death, cancel and peer exit. | Qualify reusable process lifecycle and cancellation at the adapter boundary; rerun existing transport fixtures after extraction. |
+| C07 | Orphan result fails; added duplicate local call cannot execute twice and missing native receipt hold. | Native call/result correlation under concurrent provider events and ambiguous handoff; no inferred authorization. |
+| C08 | Two fixture hosts and concurrent sessions; isolated state and availability; added same-session state namespaces and duplicate namespace assertion. | Composition roots and independent account status plus multi-host catalog behavior. |
+| C09 | Runtime admission rejects missing/unavailable hosts. Terminal materialization is exercised, but the new capability descriptor does not exist. | At descriptor boundary: documented-but-unqualified is unavailable; negotiated support can only narrow qualified support; absent or unknown capabilities stay unavailable; terminal tools are never exposed. Bind these assertions to the actual public port as it is introduced; do not invent a mock registry that passes by construction. |
+| C10 | Strict old/new identity decoding; added global settings read/write preservation; existing Claude/Native regressions retained. | Complete historical state/ID compatibility and generated contracts; no credential or unrelated editor migration. |
+| C11 | Added protocol patch/read schema assertions and malformed ID negative controls; global settings case. | Real client/server availability and exact model/variant chooser; generated contract synchronization and UI fixture validation. |
+| C12 | Registry positive control resolves four distinct fixture identities; strict new ID decoding. | The final fourth-adapter integration must exercise real composition, config, model selection and execution without vendor-specific Core/common changes. |
+
+No case above is waived. A passing fixture proves only the exercised contract behavior. The pre-extraction gate remains open while the expanded baseline is running and outstanding boundary assertions are not yet bound. Do not interpret this ledger as approval to enable Gemini/GLM or merge.

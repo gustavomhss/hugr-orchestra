@@ -1,6 +1,6 @@
 # Universal Plugin Mode — execution plan
 
-Status: WP00 and WP01 complete at the documentation/design gate; universal v1 semantic contract frozen. WP02 conformance is next. Product/runtime qualification remains pending. Approved direction: one universal plugin implementation, thin provider adapters, no provider IDE. This plan supersedes the earlier adapter-first sequence, not the existing runtime invariants.
+Status: WP00 and WP01 complete at the documentation/design gate; universal v1 semantic contract frozen. WP02 conformance is in progress; see the [evidence ledger](conformance-wp02.md). Product/runtime qualification remains pending. Approved direction: one universal plugin implementation, thin provider adapters, no provider IDE. This plan supersedes the earlier adapter-first sequence, not the existing runtime invariants.
 
 ## 1. Frozen baseline
 
