@@ -1,0 +1,491 @@
+{
+  "schema": "genesis-s2-layered-semantic-review-request/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "candidate_index": {
+    "path": "docs/atlas-genesis-requalification/s2-consolidated-candidate-set-51.json",
+    "commit": "eb087a831c7fa381de61933a5fe6d9158aa9667d",
+    "git_blob_sha": "63a8e9e935e367091adfefb990eaffa64af20a66"
+  },
+  "original_package": {
+    "commit": "d8420d53b4ad568b5e129ef47915fdef433fd3c5",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/native-package.json",
+    "git_blob_sha": "b869729c4a4e8bd817e8f987264ae2c579c9e992"
+  },
+  "review_requirements": {
+    "independent_real_executions_required": 2,
+    "judges": [
+      {
+        "role": "J1",
+        "scope": "fidelity, authority, exact delta, source provenance and preserved historical scope"
+      },
+      {
+        "role": "J2",
+        "scope": "completeness, section usability, ownership and dependency boundaries"
+      }
+    ],
+    "allowed_verdicts": [
+      "PASS",
+      "FIX_FIRST",
+      "REQUEST_EVIDENCE"
+    ],
+    "exact_candidate_identity_required": true,
+    "exact_scope_and_evidence_required": true,
+    "require_declared_predecessor_acceptance": true,
+    "original_receipts_are_not_new_votes": true,
+    "unverified_runtime_claims_must_remain_explicit": true,
+    "reserved_oracle_custody": "verify original contract oracle identity separately; do not include reserved oracle bytes in author-facing material"
+  },
+  "waves": [
+    {
+      "layer": 1,
+      "dispatch_status": "READY_FOR_TRANSPORT_PREPARATION",
+      "units": [
+        {
+          "key": "s2.l1.desktop-web",
+          "path": "docs/atlas-genesis-requalification/review-intake-s2-46/l1-desktop-web.md",
+          "sha256": "86496a0a8067d4eb8f4a6f484d7eade435bf6d4044a0e3e87974be4d85af389a",
+          "byte_length": 35934,
+          "predecessors": [],
+          "historical_review_refs": [
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/resume-l1/desktop-design-r2-j1.json",
+              "sha256": "af77c091d0ce15342402991674d041a77507843ae455780c4cbc49d5818b93a8",
+              "scope": "ORIGINAL_ONLY"
+            },
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/resume-l1/desktop-design-r2-j2.md",
+              "sha256": "44a86cb5541cb7d56bb949a09e42314bc8a61c311608cefda0d47bd416c9e7f0",
+              "scope": "ORIGINAL_ONLY"
+            }
+          ],
+          "review_scope": "Changed claims and affected dependency scope only; verify preservation of historical content, direct evidence, current limitations and useful sections. Do not rejudge unaffected historical claims or infer runtime guarantees.",
+          "new_decisions": []
+        },
+        {
+          "key": "s2.l1.app-session",
+          "path": "docs/atlas-genesis-requalification/review-intake-s2-47/l1-app-session.md",
+          "sha256": "8c1932cfc491335de2d4f4e65e0fe6a9dc719abdd306bdb523e78a94a50385f0",
+          "byte_length": 53495,
+          "predecessors": [],
+          "historical_review_refs": [
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/resume-l1/app-session-r3-j1.json",
+              "sha256": "7507d5d7b5a893750f7a341e930bfae5af9be4d1d08482d8bfdf41a0f3321e2e",
+              "scope": "ORIGINAL_ONLY"
+            },
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/resume-l1/app-session-r3-j2.json",
+              "sha256": "89e853a37f7001fd37cc612217d330db8e8a18a3497de48ccb56b2c178f3c0f4",
+              "scope": "ORIGINAL_ONLY"
+            }
+          ],
+          "review_scope": "Changed claims and affected dependency scope only; verify preservation of historical content, direct evidence, current limitations and useful sections. Do not rejudge unaffected historical claims or infer runtime guarantees.",
+          "new_decisions": []
+        },
+        {
+          "key": "s2.l1.design-tui",
+          "path": "docs/atlas-genesis-requalification/review-intake-s2-47/l1-design-tui.md",
+          "sha256": "5f35e02430b369ddb891e7ba3fa3acd4c4ebe4fbe482d237c8e189f09cd0a778",
+          "byte_length": 42684,
+          "predecessors": [],
+          "historical_review_refs": [
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/resume-l1/desktop-design-r2-j1.json",
+              "sha256": "af77c091d0ce15342402991674d041a77507843ae455780c4cbc49d5818b93a8",
+              "scope": "ORIGINAL_ONLY"
+            },
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/resume-l1/desktop-design-r2-j2.md",
+              "sha256": "44a86cb5541cb7d56bb949a09e42314bc8a61c311608cefda0d47bd416c9e7f0",
+              "scope": "ORIGINAL_ONLY"
+            }
+          ],
+          "review_scope": "Changed claims and affected dependency scope only; verify preservation of historical content, direct evidence, current limitations and useful sections. Do not rejudge unaffected historical claims or infer runtime guarantees.",
+          "new_decisions": []
+        }
+      ]
+    },
+    {
+      "layer": 2,
+      "dispatch_status": "WAIT_PREDECESSOR_ADMISSION",
+      "units": [
+        {
+          "key": "s2.l2.desktop-web",
+          "path": "docs/atlas-genesis-requalification/review-intake-s2-48/l2-desktop-web.md",
+          "sha256": "4b9a991b01b1a4a7e7091b27f8f3002716bec2579e9c86542ff0f1768b161206",
+          "byte_length": 23347,
+          "predecessors": [
+            {
+              "key": "s2.l1.desktop-web",
+              "sha256": "86496a0a8067d4eb8f4a6f484d7eade435bf6d4044a0e3e87974be4d85af389a"
+            }
+          ],
+          "historical_review_refs": [
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l2-r1/j1.json",
+              "sha256": "f4731133e7ca3bbfcb07dfdd995e15ebfcdaf116d13a7a37d6cb72f804a6b850",
+              "scope": "ORIGINAL_ONLY"
+            },
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l2-r1/j2.json",
+              "sha256": "bcd5a21c804ba5b572de28b645c60fcf23adc9ea63f2ca46684c48897d86bdfd",
+              "scope": "ORIGINAL_ONLY"
+            }
+          ],
+          "review_scope": "Changed claims and affected dependency scope only; verify preservation of historical content, direct evidence, current limitations and useful sections. Do not rejudge unaffected historical claims or infer runtime guarantees.",
+          "new_decisions": []
+        },
+        {
+          "key": "s2.l2.app-session",
+          "path": "docs/atlas-genesis-requalification/review-intake-s2-48/l2-app-session.md",
+          "sha256": "55407e5896bd74f952000b1d61974d2cf2938d96c8f58601813020d1c01b2420",
+          "byte_length": 30378,
+          "predecessors": [
+            {
+              "key": "s2.l1.app-session",
+              "sha256": "8c1932cfc491335de2d4f4e65e0fe6a9dc719abdd306bdb523e78a94a50385f0"
+            }
+          ],
+          "historical_review_refs": [
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l2-r1/j1.json",
+              "sha256": "f4731133e7ca3bbfcb07dfdd995e15ebfcdaf116d13a7a37d6cb72f804a6b850",
+              "scope": "ORIGINAL_ONLY"
+            },
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l2-r1/j2.json",
+              "sha256": "bcd5a21c804ba5b572de28b645c60fcf23adc9ea63f2ca46684c48897d86bdfd",
+              "scope": "ORIGINAL_ONLY"
+            }
+          ],
+          "review_scope": "Changed claims and affected dependency scope only; verify preservation of historical content, direct evidence, current limitations and useful sections. Do not rejudge unaffected historical claims or infer runtime guarantees.",
+          "new_decisions": []
+        },
+        {
+          "key": "s2.l2.design-tui",
+          "path": "docs/atlas-genesis-requalification/review-intake-s2-48/l2-design-tui.md",
+          "sha256": "1cfab01fc90da7df708af8999b16d6fb6f66f280f6a62a6a1bc19c46a5b523b3",
+          "byte_length": 25427,
+          "predecessors": [
+            {
+              "key": "s2.l1.design-tui",
+              "sha256": "5f35e02430b369ddb891e7ba3fa3acd4c4ebe4fbe482d237c8e189f09cd0a778"
+            }
+          ],
+          "historical_review_refs": [
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l2-r1/j1.json",
+              "sha256": "f4731133e7ca3bbfcb07dfdd995e15ebfcdaf116d13a7a37d6cb72f804a6b850",
+              "scope": "ORIGINAL_ONLY"
+            },
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l2-r1/j2.json",
+              "sha256": "bcd5a21c804ba5b572de28b645c60fcf23adc9ea63f2ca46684c48897d86bdfd",
+              "scope": "ORIGINAL_ONLY"
+            }
+          ],
+          "review_scope": "Changed claims and affected dependency scope only; verify preservation of historical content, direct evidence, current limitations and useful sections. Do not rejudge unaffected historical claims or infer runtime guarantees.",
+          "new_decisions": []
+        }
+      ]
+    },
+    {
+      "layer": 3,
+      "dispatch_status": "WAIT_PREDECESSOR_ADMISSION",
+      "units": [
+        {
+          "key": "s2.l3.desktop-web",
+          "path": "docs/atlas-genesis-requalification/review-intake-s2-49/l3-desktop-web.md",
+          "sha256": "0c6a89fd0690d413e35aa7e4b247c7a19cf45243c8ae9dc6593976b1e17d00f4",
+          "byte_length": 19720,
+          "predecessors": [
+            {
+              "key": "s2.l2.desktop-web",
+              "sha256": "4b9a991b01b1a4a7e7091b27f8f3002716bec2579e9c86542ff0f1768b161206"
+            },
+            {
+              "key": "s2.l2.app-session",
+              "sha256": "55407e5896bd74f952000b1d61974d2cf2938d96c8f58601813020d1c01b2420"
+            },
+            {
+              "key": "s2.l2.design-tui",
+              "sha256": "1cfab01fc90da7df708af8999b16d6fb6f66f280f6a62a6a1bc19c46a5b523b3"
+            }
+          ],
+          "historical_review_refs": [
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l3-r1/j1.json",
+              "sha256": "fdf53d507ac57bbb4b41529164a43a01dd657e65cf838f59fd200d99aef6ce9a",
+              "scope": "ORIGINAL_ONLY"
+            },
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l3-r1/j2.json",
+              "sha256": "ba1d64e8d2ec61f481ecabb82e62005933f9b55a50fbbac20acc8bd3f184b46c",
+              "scope": "ORIGINAL_ONLY"
+            }
+          ],
+          "review_scope": "Changed claims and affected dependency scope only; verify preservation of historical content, direct evidence, current limitations and useful sections. Do not rejudge unaffected historical claims or infer runtime guarantees.",
+          "new_decisions": []
+        },
+        {
+          "key": "s2.l3.app-session",
+          "path": "docs/atlas-genesis-requalification/review-intake-s2-49/l3-app-session.md",
+          "sha256": "9ec1e9906fa83c4c2ea643276fb9a5273a9ca5f6cbda5878e8537eb21ac687dc",
+          "byte_length": 20088,
+          "predecessors": [
+            {
+              "key": "s2.l2.app-session",
+              "sha256": "55407e5896bd74f952000b1d61974d2cf2938d96c8f58601813020d1c01b2420"
+            },
+            {
+              "key": "s2.l2.desktop-web",
+              "sha256": "4b9a991b01b1a4a7e7091b27f8f3002716bec2579e9c86542ff0f1768b161206"
+            },
+            {
+              "key": "s2.l2.design-tui",
+              "sha256": "1cfab01fc90da7df708af8999b16d6fb6f66f280f6a62a6a1bc19c46a5b523b3"
+            },
+            {
+              "key": "s2.l1.app-session",
+              "sha256": "8c1932cfc491335de2d4f4e65e0fe6a9dc719abdd306bdb523e78a94a50385f0"
+            }
+          ],
+          "historical_review_refs": [
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l3-r1/j1.json",
+              "sha256": "fdf53d507ac57bbb4b41529164a43a01dd657e65cf838f59fd200d99aef6ce9a",
+              "scope": "ORIGINAL_ONLY"
+            },
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l3-r1/j2.json",
+              "sha256": "ba1d64e8d2ec61f481ecabb82e62005933f9b55a50fbbac20acc8bd3f184b46c",
+              "scope": "ORIGINAL_ONLY"
+            }
+          ],
+          "review_scope": "Changed claims and affected dependency scope only; verify preservation of historical content, direct evidence, current limitations and useful sections. Do not rejudge unaffected historical claims or infer runtime guarantees.",
+          "new_decisions": []
+        },
+        {
+          "key": "s2.l3.design-tui",
+          "path": "docs/atlas-genesis-requalification/review-intake-s2-49/l3-design-tui.md",
+          "sha256": "c54c4ce8bb78d61ea1adb0272c9149f5e641f8d29733e9bb18c955305d3e4cb8",
+          "byte_length": 20409,
+          "predecessors": [
+            {
+              "key": "s2.l2.design-tui",
+              "sha256": "1cfab01fc90da7df708af8999b16d6fb6f66f280f6a62a6a1bc19c46a5b523b3"
+            },
+            {
+              "key": "s2.l2.app-session",
+              "sha256": "55407e5896bd74f952000b1d61974d2cf2938d96c8f58601813020d1c01b2420"
+            },
+            {
+              "key": "s2.l2.desktop-web",
+              "sha256": "4b9a991b01b1a4a7e7091b27f8f3002716bec2579e9c86542ff0f1768b161206"
+            }
+          ],
+          "historical_review_refs": [
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l3-r2/j1.json",
+              "sha256": "2a5102a2be7dc1acd065c75c75df6d558985a25ef15720221c792ec9b12f6741",
+              "scope": "ORIGINAL_ONLY"
+            },
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l3-r2/j2.json",
+              "sha256": "fc9edf21cf505d0b0e4fc535e68269e39e540ab2246d67e47bbdc376974f43e0",
+              "scope": "ORIGINAL_ONLY"
+            }
+          ],
+          "review_scope": "Changed claims and affected dependency scope only; verify preservation of historical content, direct evidence, current limitations and useful sections. Do not rejudge unaffected historical claims or infer runtime guarantees.",
+          "new_decisions": []
+        }
+      ]
+    },
+    {
+      "layer": 4,
+      "dispatch_status": "WAIT_PREDECESSOR_ADMISSION",
+      "units": [
+        {
+          "key": "s2.l4.desktop-web",
+          "path": "docs/atlas-genesis-requalification/review-intake-s2-50/l4-desktop-web.md",
+          "sha256": "42d3c73843bade66348392e11879c797bc9e1acdb46ea5b37d8be9bfe0b27c4d",
+          "byte_length": 14756,
+          "predecessors": [
+            {
+              "key": "s2.l1.desktop-web",
+              "sha256": "86496a0a8067d4eb8f4a6f484d7eade435bf6d4044a0e3e87974be4d85af389a"
+            },
+            {
+              "key": "s2.l3.desktop-web",
+              "sha256": "0c6a89fd0690d413e35aa7e4b247c7a19cf45243c8ae9dc6593976b1e17d00f4"
+            }
+          ],
+          "historical_review_refs": [
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l4-r1/j1.json",
+              "sha256": "f7ace34ba0721f1b3e24f7a54e9c7dc5f725676e32ea8a4fef3a735997bb1458",
+              "scope": "ORIGINAL_ONLY"
+            },
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l4-r1/j2.json",
+              "sha256": "14f52c0d412b4f9a7136aea25b4096e2a271ad7bb6458f9bfada2fa9adb42299",
+              "scope": "ORIGINAL_ONLY"
+            }
+          ],
+          "review_scope": "Changed claims and affected dependency scope only; verify preservation of historical content, direct evidence, current limitations and useful sections. Do not rejudge unaffected historical claims or infer runtime guarantees.",
+          "new_decisions": []
+        },
+        {
+          "key": "s2.l4.design-tui",
+          "path": "docs/atlas-genesis-requalification/review-intake-s2-50/l4-design-tui.md",
+          "sha256": "888722a072c503df1d376dedb5f0fabc9964aade43dcf39bdde2d22f23fd9419",
+          "byte_length": 15704,
+          "predecessors": [
+            {
+              "key": "s2.l3.design-tui",
+              "sha256": "c54c4ce8bb78d61ea1adb0272c9149f5e641f8d29733e9bb18c955305d3e4cb8"
+            },
+            {
+              "key": "s2.l3.app-session",
+              "sha256": "9ec1e9906fa83c4c2ea643276fb9a5273a9ca5f6cbda5878e8537eb21ac687dc"
+            },
+            {
+              "key": "s2.l3.desktop-web",
+              "sha256": "0c6a89fd0690d413e35aa7e4b247c7a19cf45243c8ae9dc6593976b1e17d00f4"
+            }
+          ],
+          "historical_review_refs": [
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l4-r1/j1.json",
+              "sha256": "f7ace34ba0721f1b3e24f7a54e9c7dc5f725676e32ea8a4fef3a735997bb1458",
+              "scope": "ORIGINAL_ONLY"
+            },
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l4-r1/j2.json",
+              "sha256": "14f52c0d412b4f9a7136aea25b4096e2a271ad7bb6458f9bfada2fa9adb42299",
+              "scope": "ORIGINAL_ONLY"
+            }
+          ],
+          "review_scope": "Changed claims and affected dependency scope only; verify preservation of historical content, direct evidence, current limitations and useful sections. Do not rejudge unaffected historical claims or infer runtime guarantees.",
+          "new_decisions": []
+        },
+        {
+          "key": "s2.l4.app-session",
+          "path": "docs/atlas-genesis-requalification/review-intake-s2-50/l4-app-session.md",
+          "sha256": "603beaa23a8e0046092901cf5029eacb9370be6e013854c39118831fb5d8c5d6",
+          "byte_length": 15476,
+          "predecessors": [
+            {
+              "key": "s2.l3.app-session",
+              "sha256": "9ec1e9906fa83c4c2ea643276fb9a5273a9ca5f6cbda5878e8537eb21ac687dc"
+            },
+            {
+              "key": "s2.l3.desktop-web",
+              "sha256": "0c6a89fd0690d413e35aa7e4b247c7a19cf45243c8ae9dc6593976b1e17d00f4"
+            },
+            {
+              "key": "s2.l3.design-tui",
+              "sha256": "c54c4ce8bb78d61ea1adb0272c9149f5e641f8d29733e9bb18c955305d3e4cb8"
+            },
+            {
+              "key": "s2.l2.app-session",
+              "sha256": "55407e5896bd74f952000b1d61974d2cf2938d96c8f58601813020d1c01b2420"
+            },
+            {
+              "key": "s2.l1.app-session",
+              "sha256": "8c1932cfc491335de2d4f4e65e0fe6a9dc719abdd306bdb523e78a94a50385f0"
+            }
+          ],
+          "historical_review_refs": [
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l4-r1/j1.json",
+              "sha256": "f7ace34ba0721f1b3e24f7a54e9c7dc5f725676e32ea8a4fef3a735997bb1458",
+              "scope": "ORIGINAL_ONLY"
+            },
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l4-r1/j2.json",
+              "sha256": "14f52c0d412b4f9a7136aea25b4096e2a271ad7bb6458f9bfada2fa9adb42299",
+              "scope": "ORIGINAL_ONLY"
+            }
+          ],
+          "review_scope": "Changed claims and affected dependency scope only; verify preservation of historical content, direct evidence, current limitations and useful sections. Do not rejudge unaffected historical claims or infer runtime guarantees.",
+          "new_decisions": []
+        },
+        {
+          "key": "s2.l4.entry",
+          "path": "docs/atlas-genesis-requalification/review-intake-s2-50/l4-entry.md",
+          "sha256": "fe07a6baa719849fc8fb6861aaefe94444d0b99f897b9868137f19d690f976b7",
+          "byte_length": 8611,
+          "predecessors": [
+            {
+              "key": "s2.l1.desktop-web",
+              "sha256": "86496a0a8067d4eb8f4a6f484d7eade435bf6d4044a0e3e87974be4d85af389a"
+            },
+            {
+              "key": "s2.l1.app-session",
+              "sha256": "8c1932cfc491335de2d4f4e65e0fe6a9dc719abdd306bdb523e78a94a50385f0"
+            },
+            {
+              "key": "s2.l1.design-tui",
+              "sha256": "5f35e02430b369ddb891e7ba3fa3acd4c4ebe4fbe482d237c8e189f09cd0a778"
+            },
+            {
+              "key": "s2.l2.desktop-web",
+              "sha256": "4b9a991b01b1a4a7e7091b27f8f3002716bec2579e9c86542ff0f1768b161206"
+            },
+            {
+              "key": "s2.l2.app-session",
+              "sha256": "55407e5896bd74f952000b1d61974d2cf2938d96c8f58601813020d1c01b2420"
+            },
+            {
+              "key": "s2.l2.design-tui",
+              "sha256": "1cfab01fc90da7df708af8999b16d6fb6f66f280f6a62a6a1bc19c46a5b523b3"
+            },
+            {
+              "key": "s2.l3.desktop-web",
+              "sha256": "0c6a89fd0690d413e35aa7e4b247c7a19cf45243c8ae9dc6593976b1e17d00f4"
+            },
+            {
+              "key": "s2.l3.app-session",
+              "sha256": "9ec1e9906fa83c4c2ea643276fb9a5273a9ca5f6cbda5878e8537eb21ac687dc"
+            },
+            {
+              "key": "s2.l3.design-tui",
+              "sha256": "c54c4ce8bb78d61ea1adb0272c9149f5e641f8d29733e9bb18c955305d3e4cb8"
+            }
+          ],
+          "historical_review_refs": [
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l4-r2/j1.json",
+              "sha256": "81e9685a5fdd63170aa8a5dfafe40bdfe9d8ad2ef36e2580b06ce68f45f7d817",
+              "scope": "ORIGINAL_ONLY"
+            },
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l4-r2/j2.json",
+              "sha256": "5fb4008812cbe7e5f384aaed31ad4fb8bbbd99b738754b2759c9cd2f7e5cdf7d",
+              "scope": "ORIGINAL_ONLY"
+            }
+          ],
+          "review_scope": "Changed claims and affected dependency scope only; verify preservation of historical content, direct evidence, current limitations and useful sections. Do not rejudge unaffected historical claims or infer runtime guarantees.",
+          "new_decisions": []
+        }
+      ]
+    }
+  ],
+  "open_holds": [
+    "CURRENT_SKILLS_OPERATIONAL_CONTRACT",
+    "CURRENT_TUI_ADMISSION_OPERATIONAL_CONTRACT",
+    "H_ONLY_TAURI_MIGRATION_EQUIVALENCE",
+    "H_ONLY_DRAWER_EQUIVALENCE",
+    "H_ONLY_HOME_BACKGROUND_OPEN_EQUIVALENCE",
+    "ALL_TARGETED_AND_DELEGATED_COMPARISON_LIMITS",
+    "CURRENT_NATIVE_BINDING_AND_CONSUMER_EVIDENCE"
+  ],
+  "limits": [
+    "Preparation only, no real judge dispatched. Later waves require predecessor acceptance, not just draft identity.",
+    "Historical body text and receipt hashes are preserved; candidate approval is not inherited.",
+    "Current source comparison is pinned, not a claim about moving dev. Exact note scope, targeted excerpts and three missing-equivalence holds remain explicit.",
+    "Native binding, publication, consumer validation and activation are distinct later gates."
+  ],
+  "state": "REQUEST_PREPARED_NOT_DISPATCHED"
+}
