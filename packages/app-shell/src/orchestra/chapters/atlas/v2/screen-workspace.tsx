@@ -236,7 +236,7 @@ export function AtlasScreenWorkspace(props: AtlasScreenWorkspaceProps) {
             <p role="status">{language.t("orchestra.atlas.v2.read.loading")}</p>
           </Show>
           <Show when={library.error || (!library.error && library()?.state === "unsupported")}>
-            <div class="atk-error">
+            <div class="atk-error" role="alert">
               <span>{language.t("orchestra.atlas.screens.savedInvalid")}</span>
               <Btn label={language.t("orchestra.atlas.v2.retry")} onClick={() => void refreshLibrary()} />
             </div>
@@ -330,6 +330,7 @@ export function AtlasScreenWorkspace(props: AtlasScreenWorkspaceProps) {
                   <Icon name="search" />
                   <input
                     type="search"
+                    dir="auto"
                     value={state.search}
                     placeholder={language.t("orchestra.atlas.screens.search")}
                     aria-label={language.t("orchestra.atlas.screens.search")}
@@ -419,7 +420,7 @@ export function AtlasScreenWorkspace(props: AtlasScreenWorkspaceProps) {
                 <dd>{mapping().coverage.resolved}</dd>
                 <dt>{language.t("orchestra.atlas.screens.sourceDigest")}</dt>
                 <dd>
-                  <code dir="ltr">{mapping().source.textDigest}</code>
+                  <code dir="ltr" title={mapping().source.textDigest}>{mapping().source.textDigest}</code>
                 </dd>
                 <dt>{language.t("orchestra.atlas.v2.read.manifest")}</dt>
                 <dd>
