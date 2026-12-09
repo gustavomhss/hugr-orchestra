@@ -1,0 +1,211 @@
+{
+  "schema": "genesis-s2-l1-independent-review-handoff/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "repository": "gustavomhss/hugr-orchestra",
+  "transport": {
+    "run_id": 48403165964,
+    "artifact_id": 16334016752,
+    "digest": "sha256:a9e9214f6b0c6acb158adedcacba241b91f9ea6f7834405ffcd3081d73349c48",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/48403165964/artifacts/16334016752"
+  },
+  "inputs": [
+    {
+      "path": "docs/atlas-genesis-requalification/s2-consolidated-candidate-set-51.json",
+      "git_blob_sha": "63a8e9e935e367091adfefb990eaffa64af20a66",
+      "commit": "eb6d25188f6003527b3c976581c524583cf5383b"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s2-semantic-review-request-52.json",
+      "git_blob_sha": "4cd3f118b927af0c6dc0552b1fb445e8dce9f179",
+      "commit": "eb6d25188f6003527b3c976581c524583cf5383b"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s2-semantic-review-transport-receipt-53.json",
+      "git_blob_sha": "40d33e9ea31c6378bd68f7f9f6a4d065d2c3afed",
+      "commit": "eb6d25188f6003527b3c976581c524583cf5383b"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s2-l1-operational-contract-supplement-54.json",
+      "git_blob_sha": "40ace7b05278c034cbc69c2916b9c4f048345462",
+      "commit": "eb6d25188f6003527b3c976581c524583cf5383b"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s2-hold-regression-receipt-55.json",
+      "git_blob_sha": "8f6d75a1756fe7edb2e24b4d08dfbe9a555b0395",
+      "commit": "eb6d25188f6003527b3c976581c524583cf5383b"
+    }
+  ],
+  "units": [
+    {
+      "key": "s2.l1.desktop-web",
+      "candidate": {
+        "commit": "0518d68071f07b45779967d0cf3eeda0691ca6e9",
+        "path": "docs/atlas-genesis-requalification/review-intake-s2-46/l1-desktop-web.md",
+        "sha256": "86496a0a8067d4eb8f4a6f484d7eade435bf6d4044a0e3e87974be4d85af389a",
+        "git_blob_sha": "90f1b7c4c95405d6950318cd19854658e9425417",
+        "byte_length": 35934
+      },
+      "historical_body_sha256": "757d20f85f8bd63ad68f1dc73ab408d26f8e8e129639bbda156c69dfed3cf338",
+      "source_intake": {
+        "path": "docs/atlas-genesis-requalification/s2-desktop-web-l1-intake-46.json",
+        "git_blob_sha": "aceb7de49ef158f6438dd2de38ae6848b30143c5"
+      },
+      "reference_count": 148,
+      "headings": [
+        "Scope and evidentiary status",
+        "1. Startup, readiness and shutdown",
+        "2. Windows, persistence and IPC authority",
+        "3. Host adapters, recovery and native integration",
+        "4. Dock browser ownership and page tools",
+        "5. Native Dock identity and uncertain outcomes",
+        "6. Linux runtime, access RPC and WSL",
+        "7. Live capture and overlay",
+        "8. Response files, executable resources and updates",
+        "9. Web, languages, media and historical evidence",
+        "Open evidence and maintenance consequences"
+      ],
+      "independent_decisions": {
+        "J1": null,
+        "J2": null
+      }
+    },
+    {
+      "key": "s2.l1.app-session",
+      "candidate": {
+        "commit": "0518d68071f07b45779967d0cf3eeda0691ca6e9",
+        "path": "docs/atlas-genesis-requalification/review-intake-s2-47/l1-app-session.md",
+        "sha256": "8c1932cfc491335de2d4f4e65e0fe6a9dc719abdd306bdb523e78a94a50385f0",
+        "git_blob_sha": "ea0d8f277b9f2eccb840db053ac8ba647e7ece7a",
+        "byte_length": 53495
+      },
+      "historical_body_sha256": "67a2787d0813738c8930a23253c9d185933cc228e997d530056cd4fa98b0b16e",
+      "source_intake": {
+        "path": "docs/atlas-genesis-requalification/s2-remaining-l1-intake-47.json",
+        "git_blob_sha": "f9f9c874cdf7fedd7eef18bb032ecf351ad75350"
+      },
+      "reference_count": 255,
+      "headings": [
+        "Scope, identity and depth",
+        "Authority, composition and identity",
+        "Transport, stream health and canonical recovery",
+        "Prompt admission and draft ownership",
+        "Requests, terminals and auxiliary lifetimes",
+        "Rendering, evidence and reusable utility contracts",
+        "Navigation, settings and feature-family disposition",
+        "Skills catalog, editing and ownership",
+        "Assets, localization and verification evidence"
+      ],
+      "independent_decisions": {
+        "J1": null,
+        "J2": null
+      }
+    },
+    {
+      "key": "s2.l1.design-tui",
+      "candidate": {
+        "commit": "0518d68071f07b45779967d0cf3eeda0691ca6e9",
+        "path": "docs/atlas-genesis-requalification/review-intake-s2-47/l1-design-tui.md",
+        "sha256": "5f35e02430b369ddb891e7ba3fa3acd4c4ebe4fbe482d237c8e189f09cd0a778",
+        "git_blob_sha": "c5047eec0b9f094dbd29464f1f66c2c475d23543",
+        "byte_length": 42684
+      },
+      "historical_body_sha256": "fefce66dcc6d6df262369be203b0b3d780a47c7f299a3a83100c16afe168b7da",
+      "source_intake": {
+        "path": "docs/atlas-genesis-requalification/s2-remaining-l1-intake-47.json",
+        "git_blob_sha": "f9f9c874cdf7fedd7eef18bb032ecf351ad75350"
+      },
+      "reference_count": 198,
+      "headings": [
+        "Scope and evidence strength",
+        "Terminal application",
+        "V2 session action boundary",
+        "Terminal interaction and supporting contracts",
+        "Browser UI library",
+        "Generation, assets and source ownership",
+        "Storybook, fixtures and design records",
+        "Remaining gaps and safe use of this evidence"
+      ],
+      "independent_decisions": {
+        "J1": null,
+        "J2": null
+      }
+    }
+  ],
+  "reviewers": [
+    {
+      "role": "J1",
+      "scope": "fidelity, authority, exact delta, source provenance and preserved historical scope",
+      "dispatch_state": "NOT_DISPATCHED",
+      "execution_id": null,
+      "required_units": [
+        "s2.l1.desktop-web",
+        "s2.l1.app-session",
+        "s2.l1.design-tui"
+      ]
+    },
+    {
+      "role": "J2",
+      "scope": "completeness, section usability, ownership and dependency boundaries",
+      "dispatch_state": "NOT_DISPATCHED",
+      "execution_id": null,
+      "required_units": [
+        "s2.l1.desktop-web",
+        "s2.l1.app-session",
+        "s2.l1.design-tui"
+      ]
+    }
+  ],
+  "instructions": [
+    "Each reviewer is an actual separate execution, using the same immutable evidence set, without consulting the other reviewer's new decisions.",
+    "Review only the three L1 units against exact candidate identity. Historical PASS receipts are context, not successor votes. Read each candidate's corresponding intake, direct source group evidence, P-scoped notes and remaining holds. Reuse unaffected historical evidence rather than rejudging everything.",
+    "Use supplement 54 and focused CI receipt 55 explicitly. The browser verification run is not part of this frozen input set until its outcome and evidence are received. Do not infer production or provider behavior from fixtures.",
+    "For each unit, identify reviewed sections and source/evidence IDs; state whether preserved H statements, P delta applicability, boundaries and explicit gaps are satisfactory. Mandatory issues must identify exact anchor, evidence and required correction. Use REQUEST_EVIDENCE for missing support. A PASS does not waive explicit remaining runtime gates or authorize publication.",
+    "Return visible review response bytes from the actual executor, preserving provenance and identity. Do not manufacture execution metadata, reuse old votes or let one execution speak for both roles."
+  ],
+  "response_contract": {
+    "reviewer_role": "J1 or J2",
+    "actual_execution_id": "Nonempty real executor identity/receipt; never invented",
+    "candidate_index_blob": "63a8e9e935e367091adfefb990eaffa64af20a66",
+    "review_inputs": "Exact paths and Git blobs, plus any separately supplied supplementary evidence",
+    "decisions": [
+      {
+        "key": "s2.l1.desktop-web",
+        "candidate_sha256": "86496a0a8067d4eb8f4a6f484d7eade435bf6d4044a0e3e87974be4d85af389a",
+        "verdict": "PASS | FIX_FIRST | REQUEST_EVIDENCE",
+        "scope": "Specific reviewed claims/sections and limits",
+        "evidence": "Exact source and evidence references",
+        "findings": "Concrete mandatory findings with anchors, or empty for PASS",
+        "remaining_gaps": "Explicit residual limitations"
+      },
+      {
+        "key": "s2.l1.app-session",
+        "candidate_sha256": "8c1932cfc491335de2d4f4e65e0fe6a9dc719abdd306bdb523e78a94a50385f0",
+        "verdict": "PASS | FIX_FIRST | REQUEST_EVIDENCE",
+        "scope": "Specific reviewed claims/sections and limits",
+        "evidence": "Exact source and evidence references",
+        "findings": "Concrete mandatory findings with anchors, or empty for PASS",
+        "remaining_gaps": "Explicit residual limitations"
+      },
+      {
+        "key": "s2.l1.design-tui",
+        "candidate_sha256": "5f35e02430b369ddb891e7ba3fa3acd4c4ebe4fbe482d237c8e189f09cd0a778",
+        "verdict": "PASS | FIX_FIRST | REQUEST_EVIDENCE",
+        "scope": "Specific reviewed claims/sections and limits",
+        "evidence": "Exact source and evidence references",
+        "findings": "Concrete mandatory findings with anchors, or empty for PASS",
+        "remaining_gaps": "Explicit residual limitations"
+      }
+    ],
+    "admission_rule": "Accept L1 only if both independent real executions each supply valid PASS for all three exact candidate identities, or re-freeze corrected candidates and obtain valid decisions. L2 remains blocked."
+  },
+  "pending_browser_run": {
+    "run_id": 48406849421,
+    "state": "IN_PROGRESS_NOT_EVIDENCE",
+    "workflow_head": "eb6d25188f6003527b3c976581c524583cf5383b"
+  },
+  "state": "HANDOFF_READY_NOT_DISPATCHED",
+  "limits": [
+    "This is a coordinator dispatch handoff, not a judgment or a new candidate.",
+    "No independent executor connected in this session. No product changes, publication, activation or later-wave dispatch."
+  ]
+}
