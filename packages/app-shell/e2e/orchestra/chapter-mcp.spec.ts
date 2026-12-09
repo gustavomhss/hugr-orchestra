@@ -106,8 +106,26 @@ test("mixed statuses, search, connection target, refresh, keyboard, and themes",
   await expect(row(page, "shared").getByRole("switch")).toBeChecked()
   await page.getByRole("searchbox").fill("no-such-server")
   await expect(page.getByRole("status")).toHaveText("No MCP servers match your search.")
-  await page.getByRole("searchbox").fill("")
+  await page.setViewportSize({ width: 390, height: 740 })
+  const search = page.getByRole("searchbox", { name: "Search MCP" })
+  const clear = page.locator(".mcp-clear-search")
+  await expect(clear).toBeVisible()
+  await expect.poll(() => clear.evaluate((button) => {
+    const toolbar = button.closest(".mx-toolbar")!
+    const bounds = toolbar.getBoundingClientRect()
+    const search = toolbar.querySelector("input")!.getBoundingClientRect()
+    const action = button.getBoundingClientRect()
+    return search.width >= 120 && action.width > 0 &&
+      [search, action].every((box) => box.left >= bounds.left - 1 && box.right <= bounds.right + 1)
+  })).toBe(true)
+  await clear.press("Enter")
+  await expect(search).toBeFocused()
+  await expect(search).toHaveValue("")
   await expect(page.locator("[data-mcp-name]")).toHaveCount(6)
+  await expect.poll(() => page.locator(".orchestra-mcp-card").evaluateAll((cards) =>
+    cards.every((card) => card.scrollWidth <= card.clientWidth + 1))).toBe(true)
+  await page.screenshot({ path: test.info().outputPath("mcp-compact.png"), animations: "disabled" })
+  await page.setViewportSize({ width: 1400, height: 900 })
   for (const card of await page.locator("[data-mcp-name]").all()) {
     await expect(card.locator(".mx-card-foot")).toHaveCSS("border-top-width", "1px")
   }
