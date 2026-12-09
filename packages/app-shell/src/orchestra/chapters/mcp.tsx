@@ -262,13 +262,13 @@ export default function McpPage(props: ChapterPageProps) {
                           </svg>
                         </span>
                         <h3>
-                          <bdi>{name}</bdi>
+                          <bdi title={name}>{name}</bdi>
                         </h3>
                       </div>
                       <Show when={card().endpoint}>
                         {(endpoint) => (
                           <p>
-                            <bdi>{endpoint()}</bdi>
+                            <bdi dir="ltr">{endpoint()}</bdi>
                           </p>
                         )}
                       </Show>
@@ -293,7 +293,7 @@ export default function McpPage(props: ChapterPageProps) {
                       </Show>
                       <Show when={actions.state.failures[name]}>
                         {(failure) => (
-                          <p role="alert" class="orchestra-mcp-detail">
+                          <p role="alert" class="orchestra-mcp-detail" dir="auto">
                             {language.t("orchestra.mcp.actionError", {
                               detail: failure().detail ?? language.t("common.requestFailed"),
                             })}
