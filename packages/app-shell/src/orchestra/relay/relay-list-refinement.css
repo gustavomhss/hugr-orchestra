@@ -747,3 +747,63 @@
     pointer-events: auto;
   }
 }
+
+/* Keep authored step prose readable and controls reachable without changing the plan or hook model. */
+.wf-plan .wf-step-text :is(strong, em),
+.wf-plan .wf-plan-phase-brief,
+.wf-plan .wf-plan-context-value:not(.file) {
+  unicode-bidi: plaintext;
+}
+.wf-plan .wf-plan-context-value.file {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: start;
+}
+.wf-plan .wf-step-checks {
+  overflow-wrap: anywhere;
+}
+.wf-rule .wf-rule-fields :is(input, select) {
+  max-inline-size: 100%;
+}
+@container wf-plan-column (max-width: 340px) {
+  .wf-plan[data-component="relay-plan"] .wf-step-main {
+    gap: 8px;
+    padding-inline: 10px;
+  }
+  .wf-plan-phase-head > .mx-field {
+    flex: 1 1 100%;
+    min-inline-size: 0;
+  }
+  .wf-plan-phase-head .wf-plan-phase-settings {
+    min-block-size: 36px;
+  }
+  .wf-plan[data-component="relay-plan"] .wf-step-body {
+    padding: 12px;
+  }
+  .wf-plan-context {
+    align-items: flex-start;
+  }
+  .wf-plan-context > .wf-ic {
+    align-self: center;
+  }
+}
+@container hook-rule (max-width: 340px) {
+  .wf-rule-event {
+    flex-wrap: wrap;
+  }
+  .wf-rule-event > .wf-pick-tile {
+    margin-block-start: 0;
+  }
+  .wf-rule-event > .wf-rule-fields {
+    flex-basis: 100%;
+  }
+  .wf-rule .wf-plan-empty {
+    padding: 24px 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wf-plan .wf-step,
+  .wf-rule .wf-step-tools {
+    transition: none;
+  }
+}
