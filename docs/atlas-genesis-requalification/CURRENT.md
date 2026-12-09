@@ -69,3 +69,16 @@ Next admission step: verify the completed exact-head artifact and its coverage, 
 - Materialized five draft bodies in `review-intake-s4/` and verified all original and candidate SHA-256 digests, byte ceilings and 19 exact line replacements. Cross-checked the exact 15-artifact historical package and original L1 acceptance ledger; reused six previously verified historical receipt bodies by exact ledger reference.
 - `s4-review-intake-03.json` records 20 frozen source groups (11 changed and rehashed, nine prior byte-identical Git blob anchors reused), all 29 exact original source-reference matches (18 changed, 11 exact), and five delegated source evidence files with recomputed SHA-256 digests. The other 128 source-reference occurrences in these five documents are outside this scoped intake; original input keys, dependencies, navigation and historical receipts remain intact. No full package or runtime binding is inferred.
 - Static mechanical validation completed through pinned Git reads, without starting CI. J1/J2 decisions remain pending; production publication and activation are prohibited. Use exact candidate body and intake identities for independent review.
+
+## S4 remaining reference routing — 04
+
+The 128 occurrences excluded from intake 03 are now routed across 96 deduplicated historical path/blob groups. Complete pinned Git subtrees were read for the product baseline and frozen runtime, with no truncated trees. Existing 29 intake edges are excluded, so the five-document source population is 157/157 accounted for (routing, not admission).
+
+| Route | Groups | Edges |
+|---|---:|---:|
+| CURRENT_SOURCE_DELTA_REVIEW | 23 | 34 |
+| CURRENT_EXACT_REUSE_CANDIDATE | 65 | 71 |
+| HISTORICAL_PROTOCOL_SCOPE_ONLY | 5 | 20 |
+| FROZEN_EXACT_CUSTODY_ONLY | 3 | 3 |
+
+See `s4-remaining-source-routing-04.json` for exact reference indexes, original commit/blob/digest, current and frozen locator evidence, and per-document counts. The historical protocol remains scoped to the original execution. Changed sources require delta review, not a blanket new semantic review. No CI, model review, binding, publication or activation executed in this batch.

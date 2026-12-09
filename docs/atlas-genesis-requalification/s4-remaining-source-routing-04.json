@@ -1,0 +1,2799 @@
+{
+  "schema": "genesis-s4-remaining-source-routing/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "frozen_source_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "prior_intake": {
+    "commit": "b5c3955235673a0be579aa40b0acdcac7fb47d96",
+    "path": "docs/atlas-genesis-requalification/s4-review-intake-03.json",
+    "git_blob_sha": "73d5a71eed6e86cd1177c4a9c603b2ee89fe5a0b"
+  },
+  "original_package": {
+    "commit": "1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/native-package.json",
+    "git_blob_sha": "2eea97b78066ff4f535e588cb9248286bb38fe38",
+    "sha256": "443caac944c273a6066927caddc7b275ef66c037b3125e42c0fe5b620aa6d69b",
+    "artifact_count": 15
+  },
+  "tree_receipts": [
+    {
+      "revision": "current",
+      "path": ".github",
+      "tree_sha": "b104925b6ae31fa3def57819c77e0ccb7af2b122",
+      "entries": 71,
+      "truncated": false
+    },
+    {
+      "revision": "frozen",
+      "path": ".github",
+      "tree_sha": "ba7b1f35f63ff4c2c9653dc71b9a3d69dda307a6",
+      "entries": 45,
+      "truncated": false
+    },
+    {
+      "revision": "current",
+      "path": ".orchestra",
+      "tree_sha": "47a91fcb89908d10472cef7859e0420822228c1e",
+      "entries": 186,
+      "truncated": false
+    },
+    {
+      "revision": "frozen",
+      "path": ".orchestra",
+      "tree_sha": "f856f94f6ee8dab5cb9d85962be1f0a5ea49935d",
+      "entries": 132,
+      "truncated": false
+    },
+    {
+      "revision": "current",
+      "path": "modules/atlas",
+      "tree_sha": "7a71a95c7202ed16c55465c6ae59e76b68865b7b",
+      "entries": 2902,
+      "truncated": false
+    },
+    {
+      "revision": "frozen",
+      "path": "modules/atlas",
+      "tree_sha": "63ac94843ec89d0825fc90521a291d02e355e0c6",
+      "entries": 2944,
+      "truncated": false
+    },
+    {
+      "revision": "both",
+      "path": "modules/continuity",
+      "tree_sha": "8e0b9abd313a2a03c7c38fc12dde92c955e4ca5e",
+      "entries": 20,
+      "truncated": false
+    },
+    {
+      "revision": "current",
+      "path": "script",
+      "tree_sha": "be37752d3a40359775e4f73ed1819f2aa77dcd16",
+      "entries": 156,
+      "truncated": false
+    },
+    {
+      "revision": "frozen",
+      "path": "script",
+      "tree_sha": "e6a88f72ed147d1d13e2780036e88918a2913775",
+      "entries": 222,
+      "truncated": false
+    },
+    {
+      "revision": "current",
+      "path": "specs",
+      "tree_sha": "c98e4a16ce59e87e07a446dcea463cf3ab10121b",
+      "entries": 170,
+      "truncated": false
+    },
+    {
+      "revision": "frozen",
+      "path": "specs",
+      "tree_sha": "d2f2e46d14ac84a9a5d998b1f290e5c320f3b1ed",
+      "entries": 170,
+      "truncated": false
+    }
+  ],
+  "root_agents": {
+    "current_git_blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+    "frozen_git_blob": "ef3b523b0c00aed722582b870c1919188edc4c4f"
+  },
+  "counts": {
+    "groups": 96,
+    "edges": 128,
+    "by_route": {
+      "CURRENT_SOURCE_DELTA_REVIEW": {
+        "groups": 23,
+        "edges": 34
+      },
+      "CURRENT_EXACT_REUSE_CANDIDATE": {
+        "groups": 65,
+        "edges": 71
+      },
+      "HISTORICAL_PROTOCOL_SCOPE_ONLY": {
+        "groups": 5,
+        "edges": 20
+      },
+      "FROZEN_EXACT_CUSTODY_ONLY": {
+        "groups": 3,
+        "edges": 3
+      }
+    },
+    "by_document": {
+      "S4:L1:atlas-host-genesis": {
+        "CURRENT_SOURCE_DELTA_REVIEW": 14,
+        "CURRENT_EXACT_REUSE_CANDIDATE": 21,
+        "HISTORICAL_PROTOCOL_SCOPE_ONLY": 5
+      },
+      "S4:L1:coverage-governance": {
+        "CURRENT_SOURCE_DELTA_REVIEW": 9,
+        "CURRENT_EXACT_REUSE_CANDIDATE": 12,
+        "HISTORICAL_PROTOCOL_SCOPE_ONLY": 5
+      },
+      "S4:L1:ownership-boundaries": {
+        "HISTORICAL_PROTOCOL_SCOPE_ONLY": 5,
+        "CURRENT_SOURCE_DELTA_REVIEW": 1,
+        "CURRENT_EXACT_REUSE_CANDIDATE": 1
+      },
+      "S4:L1:atlas-engine": {
+        "HISTORICAL_PROTOCOL_SCOPE_ONLY": 5,
+        "CURRENT_SOURCE_DELTA_REVIEW": 6,
+        "CURRENT_EXACT_REUSE_CANDIDATE": 35
+      },
+      "S4:L1:native-runtime-delta": {
+        "CURRENT_SOURCE_DELTA_REVIEW": 4,
+        "FROZEN_EXACT_CUSTODY_ONLY": 3,
+        "CURRENT_EXACT_REUSE_CANDIDATE": 2
+      }
+    }
+  },
+  "entries": [
+    {
+      "id": "S4-R-001",
+      "path": ".github/workflows/atlas-genesis.yml",
+      "historical_git_blob": "7415e40f8ab320e3f59be753b5ea8c7d82418429",
+      "historical_sha256": "92e55662c5c89c1536ab0b15e088b0234e28c96da3fb254359b1ef04f2f8cb85",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 0,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:coverage-governance",
+          "index": 0,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "CHANGED_GIT_BLOB",
+        "git_blob_sha": "8566db0455c17b138b7e80ffe1668c8bb18709d0",
+        "byte_length": 21646
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "7415e40f8ab320e3f59be753b5ea8c7d82418429",
+        "byte_length": 84400
+      },
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-002",
+      "path": ".github/workflows/atlas-guard.yml",
+      "historical_git_blob": "97c2738c447c8cdb37389da612566e716654cc3b",
+      "historical_sha256": "4c3c46ece2975bee6301f8865353edaf70f2dcf75df2a543b8fd8b733659dfd8",
+      "consumers": [
+        {
+          "key": "S4:L1:coverage-governance",
+          "index": 1,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "97c2738c447c8cdb37389da612566e716654cc3b",
+        "byte_length": 3512
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "97c2738c447c8cdb37389da612566e716654cc3b",
+        "byte_length": 3512
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-003",
+      "path": ".github/workflows/atlas-worklist.yml",
+      "historical_git_blob": "0d19e573c705b296d38de15e60224f4c182d4a1c",
+      "historical_sha256": "166939f3ae43d5275da41c520c840d5d577ba65f99ba963818f1e41b1d834ea7",
+      "consumers": [
+        {
+          "key": "S4:L1:coverage-governance",
+          "index": 3,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "0d19e573c705b296d38de15e60224f4c182d4a1c",
+        "byte_length": 2909
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "0d19e573c705b296d38de15e60224f4c182d4a1c",
+        "byte_length": 2909
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-004",
+      "path": ".orchestra/skills/atlas-maintenance/SKILL.md",
+      "historical_git_blob": "cc1f0fef978e0a0ca96b0388d90d55660a1f7f9e",
+      "historical_sha256": "947c9a4b4756c62a9c26bc413dabb8444af3d9462439099b2f2e29c47fc8bde5",
+      "consumers": [
+        {
+          "key": "S4:L1:coverage-governance",
+          "index": 4,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "CHANGED_GIT_BLOB",
+        "git_blob_sha": "cf5eca4b32fc7c6a82fc5f38a2054eff85cd90a4",
+        "byte_length": 26162
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "cc1f0fef978e0a0ca96b0388d90d55660a1f7f9e",
+        "byte_length": 24282
+      },
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-005",
+      "path": ".orchestra/skills/atlas-ownership/SKILL.md",
+      "historical_git_blob": "72654ea24028de8f86a569a30fa9e5552eca611f",
+      "historical_sha256": "f1b8a43bb73b45727a7d36cf6c46cf6d02cd2019f8ce73ff4ef15b6030fd303e",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 1,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:coverage-governance",
+          "index": 5,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "CHANGED_GIT_BLOB",
+        "git_blob_sha": "6296b5cd2fe4af9a3b36cb9b057d1a5abdba0f69",
+        "byte_length": 8837
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "72654ea24028de8f86a569a30fa9e5552eca611f",
+        "byte_length": 8668
+      },
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-006",
+      "path": ".orchestra/skills/atlas-usage/SKILL.md",
+      "historical_git_blob": "2b14ae2e4d74dd0f3f7785dd9c86f27905d3c0e3",
+      "historical_sha256": "5d010ffd2fb910dddfd7685820963ca310bd72d603d718c16f28ed1a090556d0",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 2,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "2b14ae2e4d74dd0f3f7785dd9c86f27905d3c0e3",
+        "byte_length": 4986
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "2b14ae2e4d74dd0f3f7785dd9c86f27905d3c0e3",
+        "byte_length": 4986
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-007",
+      "path": ".orchestra/skills/execute-genesis/references/fatia-4.md",
+      "historical_git_blob": "ec4698de9d693688a280d729d29b10cea02ef4ee",
+      "historical_sha256": "227c4c6067232d3cf0511a539a418e9a1b5ffd3c7f55fd089c5974fbe3a975da",
+      "consumers": [
+        {
+          "key": "S4:L1:ownership-boundaries",
+          "index": 8,
+          "historical_commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531"
+        },
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 1,
+          "historical_commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531"
+        },
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 4,
+          "historical_commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531"
+        },
+        {
+          "key": "S4:L1:coverage-governance",
+          "index": 7,
+          "historical_commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531"
+        }
+      ],
+      "current": {
+        "state": "ABSENT_AT_ORIGINAL_PATH"
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "ec4698de9d693688a280d729d29b10cea02ef4ee",
+        "byte_length": 4911
+      },
+      "route": "HISTORICAL_PROTOCOL_SCOPE_ONLY",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-008",
+      "path": ".orchestra/skills/execute-genesis/references/principles.md",
+      "historical_git_blob": "3b4122705ef4ae4bda66fe7b5be4c93d55d32765",
+      "historical_sha256": "f724520d864fff48e11951fa97d54a362517a863ef518bb7b3cb3606b01f3230",
+      "consumers": [
+        {
+          "key": "S4:L1:ownership-boundaries",
+          "index": 7,
+          "historical_commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531"
+        },
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 2,
+          "historical_commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531"
+        },
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 5,
+          "historical_commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531"
+        },
+        {
+          "key": "S4:L1:coverage-governance",
+          "index": 8,
+          "historical_commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531"
+        }
+      ],
+      "current": {
+        "state": "ABSENT_AT_ORIGINAL_PATH"
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "3b4122705ef4ae4bda66fe7b5be4c93d55d32765",
+        "byte_length": 6010
+      },
+      "route": "HISTORICAL_PROTOCOL_SCOPE_ONLY",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-009",
+      "path": ".orchestra/skills/execute-genesis/references/runtime.md",
+      "historical_git_blob": "0e0f1607003ff49946ed7a155c268b31239930e6",
+      "historical_sha256": "c0f9c2422eea54343b006a683e788844bfc8d165c905afea8226aef7e98f0237",
+      "consumers": [
+        {
+          "key": "S4:L1:ownership-boundaries",
+          "index": 6,
+          "historical_commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531"
+        },
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 3,
+          "historical_commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531"
+        },
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 6,
+          "historical_commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531"
+        },
+        {
+          "key": "S4:L1:coverage-governance",
+          "index": 9,
+          "historical_commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531"
+        }
+      ],
+      "current": {
+        "state": "ABSENT_AT_ORIGINAL_PATH"
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "0e0f1607003ff49946ed7a155c268b31239930e6",
+        "byte_length": 10217
+      },
+      "route": "HISTORICAL_PROTOCOL_SCOPE_ONLY",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-010",
+      "path": ".orchestra/skills/execute-genesis/references/transport.md",
+      "historical_git_blob": "e9a98619f3b0759ead0287fa54fe3ef2f22137d5",
+      "historical_sha256": "02dbf78b9eb76c894d07c9e498704d2260157b7b10d5e1d159a0fd1037e73e3c",
+      "consumers": [
+        {
+          "key": "S4:L1:ownership-boundaries",
+          "index": 5,
+          "historical_commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531"
+        },
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 4,
+          "historical_commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531"
+        },
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 7,
+          "historical_commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531"
+        },
+        {
+          "key": "S4:L1:coverage-governance",
+          "index": 10,
+          "historical_commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531"
+        }
+      ],
+      "current": {
+        "state": "ABSENT_AT_ORIGINAL_PATH"
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "e9a98619f3b0759ead0287fa54fe3ef2f22137d5",
+        "byte_length": 8478
+      },
+      "route": "HISTORICAL_PROTOCOL_SCOPE_ONLY",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-011",
+      "path": ".orchestra/skills/execute-genesis/SKILL.md",
+      "historical_git_blob": "852e1d66539be5df895ba4cdbd2f9ab6e2331877",
+      "historical_sha256": "f86523d16180ce06376c1635e1ee2f51f61bf80f620466fdd2cf9821ff720029",
+      "consumers": [
+        {
+          "key": "S4:L1:ownership-boundaries",
+          "index": 9,
+          "historical_commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531"
+        },
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 0,
+          "historical_commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531"
+        },
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 3,
+          "historical_commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531"
+        },
+        {
+          "key": "S4:L1:coverage-governance",
+          "index": 6,
+          "historical_commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531"
+        }
+      ],
+      "current": {
+        "state": "ABSENT_AT_ORIGINAL_PATH"
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "852e1d66539be5df895ba4cdbd2f9ab6e2331877",
+        "byte_length": 8143
+      },
+      "route": "HISTORICAL_PROTOCOL_SCOPE_ONLY",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-012",
+      "path": "AGENTS.md",
+      "historical_git_blob": "ef3b523b0c00aed722582b870c1919188edc4c4f",
+      "historical_sha256": "07acaefb95db4b07b4e76c4255f7d6e0ecc4c7466b46fbf6ec5e5cdf6cc01b4f",
+      "consumers": [
+        {
+          "key": "S4:L1:ownership-boundaries",
+          "index": 4,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 5,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 8,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:coverage-governance",
+          "index": 11,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "CHANGED_GIT_BLOB",
+        "git_blob_sha": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+        "byte_length": 16583
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "ef3b523b0c00aed722582b870c1919188edc4c4f",
+        "byte_length": 16501
+      },
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-013",
+      "path": "modules/atlas/.github/workflows/ci.yml",
+      "historical_git_blob": "f4932c5df0f548fd504cdd0d493ffbf53b3f8ef1",
+      "historical_sha256": "d46ff5f0c0231496dfd3d906aa64dd4a1a78885ee30437e49bec00cbb8663ece",
+      "consumers": [
+        {
+          "key": "S4:L1:coverage-governance",
+          "index": 12,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "f4932c5df0f548fd504cdd0d493ffbf53b3f8ef1",
+        "byte_length": 5588
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "f4932c5df0f548fd504cdd0d493ffbf53b3f8ef1",
+        "byte_length": 5588
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-014",
+      "path": "modules/atlas/.github/workflows/release.yml",
+      "historical_git_blob": "8d9e717c677bb61b49dbf4329348cdef124e5628",
+      "historical_sha256": "6ca6f52f522178e50836f41978e59ac2f00ade2d0f78a40d49dbd00cba47acfc",
+      "consumers": [
+        {
+          "key": "S4:L1:coverage-governance",
+          "index": 13,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "8d9e717c677bb61b49dbf4329348cdef124e5628",
+        "byte_length": 1767
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "8d9e717c677bb61b49dbf4329348cdef124e5628",
+        "byte_length": 1767
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-015",
+      "path": "modules/atlas/boundary/package.json",
+      "historical_git_blob": "055b46b9d32d765c3c2dc54468137d031bb3de90",
+      "historical_sha256": "66850f72af7afc962e030c3c5585a13c635507748cb43b9bbd4e2fe488d0f6bb",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 9,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "CHANGED_GIT_BLOB",
+        "git_blob_sha": "0f01473b2047421e61071f76f3e2704d4b79cbfa",
+        "byte_length": 1952
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "055b46b9d32d765c3c2dc54468137d031bb3de90",
+        "byte_length": 1773
+      },
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-016",
+      "path": "modules/atlas/boundary/script/build.ts",
+      "historical_git_blob": "df0a875e47e98e8803e00818d178166d0b1cb8dd",
+      "historical_sha256": "fd887babca14bcc1dc42d34238b299ebb01dad54a9e8a84d5a9617481e3ae53c",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 10,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:coverage-governance",
+          "index": 14,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "CHANGED_GIT_BLOB",
+        "git_blob_sha": "0511ae618cea7440676a242533b33a953e7b89cd",
+        "byte_length": 5542
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "df0a875e47e98e8803e00818d178166d0b1cb8dd",
+        "byte_length": 4743
+      },
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-017",
+      "path": "modules/atlas/docs/adr/ADR-0008-mining-writes-to-staging-not-to-knowledge.md",
+      "historical_git_blob": "381b022ae8283e06eaecb78236c08ad2f3ad737f",
+      "historical_sha256": "9190f0b7b3b25cfb75a4e2221408d8b472f8787c6de49cc0093d1658c87c2178",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 11,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:coverage-governance",
+          "index": 15,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "381b022ae8283e06eaecb78236c08ad2f3ad737f",
+        "byte_length": 7825
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "381b022ae8283e06eaecb78236c08ad2f3ad737f",
+        "byte_length": 7825
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-018",
+      "path": "modules/atlas/docs/adr/ADR-0011-the-model-is-an-operator-supplied-command.md",
+      "historical_git_blob": "50404b4af614f9aee1694c88e92aff6c3566264e",
+      "historical_sha256": "541f8322bfd05b0d4516ec58455008774004da6179d8a6654569b7b436f54677",
+      "consumers": [
+        {
+          "key": "S4:L1:coverage-governance",
+          "index": 16,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "50404b4af614f9aee1694c88e92aff6c3566264e",
+        "byte_length": 31403
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "50404b4af614f9aee1694c88e92aff6c3566264e",
+        "byte_length": 31403
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-019",
+      "path": "modules/atlas/docs/governance/policy-lock.md",
+      "historical_git_blob": "c1d43747cbcd2fa2e500243feeaa094056b6b9ba",
+      "historical_sha256": "8e134498dc3d042f9637ac390d423111c01e770b4011fea0eafd7ecd91abbfc8",
+      "consumers": [
+        {
+          "key": "S4:L1:coverage-governance",
+          "index": 17,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "c1d43747cbcd2fa2e500243feeaa094056b6b9ba",
+        "byte_length": 19982
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "c1d43747cbcd2fa2e500243feeaa094056b6b9ba",
+        "byte_length": 19982
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-020",
+      "path": "modules/atlas/harness/gates/reference-model-guard.mjs",
+      "historical_git_blob": "be637ec605dd4ff37a996f85a97fe27545cd3c1c",
+      "historical_sha256": "0e462c37c74813979e46237ac7ecf8ee5c2260f73c554c5c30400964fc2c69b4",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 6,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 12,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:coverage-governance",
+          "index": 19,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "CHANGED_GIT_BLOB",
+        "git_blob_sha": "0237dd4627ad3358ae197b17af3c036692a8b852",
+        "byte_length": 35632
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "be637ec605dd4ff37a996f85a97fe27545cd3c1c",
+        "byte_length": 34725
+      },
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-021",
+      "path": "modules/atlas/harness/README.md",
+      "historical_git_blob": "245d641672331e9f41b03f6f6d22e4e9e3e10871",
+      "historical_sha256": "5c55b34c8880aa2e6dabf1da13c9e0b9981824c54a8478366c89d2e287cb9fda",
+      "consumers": [
+        {
+          "key": "S4:L1:coverage-governance",
+          "index": 18,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "245d641672331e9f41b03f6f6d22e4e9e3e10871",
+        "byte_length": 4464
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "245d641672331e9f41b03f6f6d22e4e9e3e10871",
+        "byte_length": 4464
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-022",
+      "path": "modules/atlas/package.json",
+      "historical_git_blob": "49cf8584beca5e4c4a4a79e7f5e5468c506817d4",
+      "historical_sha256": "168380cb630bd0aba6a2504d6b207b449153e084c01785c6f76eb84fd667c605",
+      "consumers": [
+        {
+          "key": "S4:L1:ownership-boundaries",
+          "index": 3,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "49cf8584beca5e4c4a4a79e7f5e5468c506817d4",
+        "byte_length": 1670
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "49cf8584beca5e4c4a4a79e7f5e5468c506817d4",
+        "byte_length": 1670
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-023",
+      "path": "modules/atlas/packages/adapter-io/src/compose-runtime.ts",
+      "historical_git_blob": "e9c59d90819242087c1737108c2df689e1487f7f",
+      "historical_sha256": "a838d4205ff1999627fbb14b8a1de25b91c897255332bd50a95e12799e6fb6c1",
+      "consumers": [
+        {
+          "key": "S4:L1:native-runtime-delta",
+          "index": 15,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "CHANGED_GIT_BLOB",
+        "git_blob_sha": "2d2c7612d320f3674e456a09624ed5a526936b20",
+        "byte_length": 16530
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "e9c59d90819242087c1737108c2df689e1487f7f",
+        "byte_length": 16735
+      },
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-024",
+      "path": "modules/atlas/packages/adapter-io/src/compose.ts",
+      "historical_git_blob": "6a8dacf0b8956979a49665c415f803b911c53138",
+      "historical_sha256": "2791adce99eaab0cfb605780c7ead93d18e8dafc19bc520c2a79cd66900a3c3f",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 13,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "CHANGED_GIT_BLOB",
+        "git_blob_sha": "2f88d060633a31653f9a7d161e9f5ee16b72615d",
+        "byte_length": 44001
+      },
+      "frozen": {
+        "state": "CHANGED_GIT_BLOB",
+        "git_blob_sha": "0ad7dc7760331669e7084e0316f8d17e22f1eea1",
+        "byte_length": 44622
+      },
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-025",
+      "path": "modules/atlas/packages/adapter-io/src/genesis-native-format.ts",
+      "historical_git_blob": "b12538b8da1aaf75f5f25784704a07b700513c3b",
+      "historical_sha256": "fe68c090812df6c15fc2dab9d36ec79315e8198908bc7e8570859454da600e21",
+      "consumers": [
+        {
+          "key": "S4:L1:native-runtime-delta",
+          "index": 1,
+          "historical_commit": "9a2be7fa2d0d54b0000657a0060cb0a200e04bb0"
+        }
+      ],
+      "current": {
+        "state": "ABSENT_AT_ORIGINAL_PATH"
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "b12538b8da1aaf75f5f25784704a07b700513c3b",
+        "byte_length": 13356
+      },
+      "route": "FROZEN_EXACT_CUSTODY_ONLY",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-026",
+      "path": "modules/atlas/packages/adapter-io/src/governed-emit-incumbent.ts",
+      "historical_git_blob": "ea45ea398dc1070d3709dadb1e742dc68fbd34c9",
+      "historical_sha256": "c7b4d446e79a64c01f3d871b6b8f6f96579293e9ed593921524b8eed0d5e506e",
+      "consumers": [
+        {
+          "key": "S4:L1:native-runtime-delta",
+          "index": 14,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "ea45ea398dc1070d3709dadb1e742dc68fbd34c9",
+        "byte_length": 15148
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "ea45ea398dc1070d3709dadb1e742dc68fbd34c9",
+        "byte_length": 15148
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-027",
+      "path": "modules/atlas/packages/adapter-io/src/governed-emit.ts",
+      "historical_git_blob": "33030a006e33d2b970b27c7d0b344b2f24bcb842",
+      "historical_sha256": "100195cd37c3c245df2f9a2a5690293c61dc8c8ac6893042a752751a5cba7165",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 14,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:native-runtime-delta",
+          "index": 13,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "CHANGED_GIT_BLOB",
+        "git_blob_sha": "e058c26b500b71ec13a9ca8ef65017443bc4690e",
+        "byte_length": 31985
+      },
+      "frozen": {
+        "state": "CHANGED_GIT_BLOB",
+        "git_blob_sha": "4323013b646bbc8ea0d5f7d6cfae359b861606e9",
+        "byte_length": 33517
+      },
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-028",
+      "path": "modules/atlas/packages/adapter-io/src/knowledge-log.ts",
+      "historical_git_blob": "0cf513c3b6ab9dabc25a2d4b92959a163bf588ee",
+      "historical_sha256": "3ea8b76fa10fd4d067d422bd182f9d4cd8af0dfad7c65e41cb87f2e0ce2d4b07",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 7,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 15,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "CHANGED_GIT_BLOB",
+        "git_blob_sha": "84fc9b329f6902e2f93c5bf40b0f7b386efe6007",
+        "byte_length": 9220
+      },
+      "frozen": {
+        "state": "CHANGED_GIT_BLOB",
+        "git_blob_sha": "f5d073bf87c5120b5458bb8c0747ab8ca192ca19",
+        "byte_length": 8532
+      },
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-029",
+      "path": "modules/atlas/packages/adapter-io/src/knowledge-replay.ts",
+      "historical_git_blob": "c6d4314141dc0cf71e42e9dc70a91166f2e04d0d",
+      "historical_sha256": "11831d4ccca67ded07159ae048fc9680d7f76660e6547bd32b9d2e9df61a78a6",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 16,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "CHANGED_GIT_BLOB",
+        "git_blob_sha": "0e5d5ee349f44c37cfc9aca113559a81d2e6a90f",
+        "byte_length": 10393
+      },
+      "frozen": {
+        "state": "CHANGED_GIT_BLOB",
+        "git_blob_sha": "11fa9b0024d32b4fd3c4ab5b8e5bb820083107b0",
+        "byte_length": 6397
+      },
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-030",
+      "path": "modules/atlas/packages/adapter-io/src/memory-store.ts",
+      "historical_git_blob": "5a3ee6cf461f77f0f5f3fb3dc67228e45a3a906e",
+      "historical_sha256": "f2d811206fb05f70d8900780a03c62662f330608e3573840957eb237139d4cde",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 8,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 17,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "CHANGED_GIT_BLOB",
+        "git_blob_sha": "ca2936dfe6ebcee5b311bcf78a47f621ba5b3441",
+        "byte_length": 5096
+      },
+      "frozen": {
+        "state": "CHANGED_GIT_BLOB",
+        "git_blob_sha": "19af6ece51e52b589fbb82c3ed0a82cb2a83e487",
+        "byte_length": 4758
+      },
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-031",
+      "path": "modules/atlas/packages/adapter-io/src/model-config.ts",
+      "historical_git_blob": "f8f50af6cda19aab82b8abf21621d9d7faeb05aa",
+      "historical_sha256": "04fb3a30c01f4029cad39abcdb02854a31874b40b0badfc38db2b68dcb596ec9",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 18,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "f8f50af6cda19aab82b8abf21621d9d7faeb05aa",
+        "byte_length": 15027
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "f8f50af6cda19aab82b8abf21621d9d7faeb05aa",
+        "byte_length": 15027
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-032",
+      "path": "modules/atlas/packages/adapter-io/src/orientation-store.ts",
+      "historical_git_blob": "bf0e9b0323ec95c93283819fe8d3d2f4661c9088",
+      "historical_sha256": "27f97414f37bcb64e14170db03e9c5992c1a5b9a8f45d330679bcdd2a7bde51c",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 9,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 19,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "bf0e9b0323ec95c93283819fe8d3d2f4661c9088",
+        "byte_length": 5384
+      },
+      "frozen": {
+        "state": "CHANGED_GIT_BLOB",
+        "git_blob_sha": "ae33c751faeeb75a6125934572ab715e0b3aac22",
+        "byte_length": 5533
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-033",
+      "path": "modules/atlas/packages/adapter-io/src/policy.ts",
+      "historical_git_blob": "62a8c9d0179afea50fdb63ea46c7ef1b773a4e66",
+      "historical_sha256": "9f78c90f8a0b1ef89e0b5369487fa76ec1ffbd4644a5c889158c68f32b154000",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 23,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:native-runtime-delta",
+          "index": 16,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "62a8c9d0179afea50fdb63ea46c7ef1b773a4e66",
+        "byte_length": 18081
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "62a8c9d0179afea50fdb63ea46c7ef1b773a4e66",
+        "byte_length": 18081
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-034",
+      "path": "modules/atlas/packages/adapter-io/src/read-access.ts",
+      "historical_git_blob": "311b642473b15a5601503eced2256a6e5e3a5440",
+      "historical_sha256": "d02628dc0f7217cbb20da1d0c0b6e86bea9a90284f550702b0e987cfde011daa",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 24,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "311b642473b15a5601503eced2256a6e5e3a5440",
+        "byte_length": 13823
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "311b642473b15a5601503eced2256a6e5e3a5440",
+        "byte_length": 13823
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-035",
+      "path": "modules/atlas/packages/adapter-io/src/retrieval-model.ts",
+      "historical_git_blob": "16f8c5b0933c62c6f9269f7b9b69239821f62f05",
+      "historical_sha256": "03f766ca2212717c99ef4c9bc7e0d25b6c61938a86653914271c235546d92f30",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 25,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "16f8c5b0933c62c6f9269f7b9b69239821f62f05",
+        "byte_length": 8966
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "16f8c5b0933c62c6f9269f7b9b69239821f62f05",
+        "byte_length": 8966
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-036",
+      "path": "modules/atlas/packages/adapter-io/src/sidecar-commit.ts",
+      "historical_git_blob": "37049c8ebd8dba2c8b387ef4f459f66bf446fe64",
+      "historical_sha256": "89042790cf9b6065af58205887a565f1aa1208e977831ee1745d04118c815d9b",
+      "consumers": [
+        {
+          "key": "S4:L1:native-runtime-delta",
+          "index": 12,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "CHANGED_GIT_BLOB",
+        "git_blob_sha": "b2e63dbf6bc61e55a46c0c49a8eee4bfa33ec5de",
+        "byte_length": 30719
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "37049c8ebd8dba2c8b387ef4f459f66bf446fe64",
+        "byte_length": 29968
+      },
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-037",
+      "path": "modules/atlas/packages/adapter-io/src/store-provenance.ts",
+      "historical_git_blob": "6f7c46ecc16349553203a0c3da42d83cc6b0aaac",
+      "historical_sha256": "2641a60a83e8fba0a0e8e92efcd6c33eaf8cd6670fc28f954096f475f8bc2fbe",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 26,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "6f7c46ecc16349553203a0c3da42d83cc6b0aaac",
+        "byte_length": 13404
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "6f7c46ecc16349553203a0c3da42d83cc6b0aaac",
+        "byte_length": 13404
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-038",
+      "path": "modules/atlas/packages/adapter-io/src/store.ts",
+      "historical_git_blob": "8c71e53e0ff26165bed2cf3f147f913c05889d8a",
+      "historical_sha256": "839d474f68d471436ed9b4a20189f8fcedc815edac148d49559161a4ceff2c3c",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 27,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "CHANGED_GIT_BLOB",
+        "git_blob_sha": "0685c37ff7eef7e0af09896f214cf9a1e772251f",
+        "byte_length": 22165
+      },
+      "frozen": {
+        "state": "CHANGED_GIT_BLOB",
+        "git_blob_sha": "2679bc965f9a7e1724177b25e76fcddfa8509a10",
+        "byte_length": 22352
+      },
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-039",
+      "path": "modules/atlas/packages/adapter-io/test/genesis-native-recovery.test.ts",
+      "historical_git_blob": "6afce21027c84af72c2e9e02bdda3142933c43a4",
+      "historical_sha256": "8e33b9721ef0ea7b8979a696c9493c53d069483d727f64e327c4165341e7bcb4",
+      "consumers": [
+        {
+          "key": "S4:L1:native-runtime-delta",
+          "index": 2,
+          "historical_commit": "a3f224843321f2c18fb9532ef275411c6a0f617e"
+        }
+      ],
+      "current": {
+        "state": "ABSENT_AT_ORIGINAL_PATH"
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "6afce21027c84af72c2e9e02bdda3142933c43a4",
+        "byte_length": 23178
+      },
+      "route": "FROZEN_EXACT_CUSTODY_ONLY",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-040",
+      "path": "modules/atlas/packages/cli/src/bin.ts",
+      "historical_git_blob": "3c51b3406560baa3f36833e2c69e5297585df462",
+      "historical_sha256": "ef793b0a76b40abaa8cd1a8abcd6976e58762b6d748f002bd7a143012277f5c0",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 28,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "3c51b3406560baa3f36833e2c69e5297585df462",
+        "byte_length": 8192
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "3c51b3406560baa3f36833e2c69e5297585df462",
+        "byte_length": 8192
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-041",
+      "path": "modules/atlas/packages/cli/src/cli.ts",
+      "historical_git_blob": "ea25a553d10089e13737e10b981e1763e730afe4",
+      "historical_sha256": "cc2315114a071cfd20830c0e29d1530d8674b1a93c96085df31f7ab68ddd2ef9",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 29,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "ea25a553d10089e13737e10b981e1763e730afe4",
+        "byte_length": 41204
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "ea25a553d10089e13737e10b981e1763e730afe4",
+        "byte_length": 41204
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-042",
+      "path": "modules/atlas/packages/cli/src/mine-proposer.ts",
+      "historical_git_blob": "a492b8add89fb7fc7b6fb60f33150964ce98c54d",
+      "historical_sha256": "f530bfaeff0b0035bab63f94ff868becd417165dd4d0cce006bd9cd9864e0a9a",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 30,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "a492b8add89fb7fc7b6fb60f33150964ce98c54d",
+        "byte_length": 22857
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "a492b8add89fb7fc7b6fb60f33150964ce98c54d",
+        "byte_length": 22857
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-043",
+      "path": "modules/atlas/packages/cli/src/mine-staging.ts",
+      "historical_git_blob": "8d694dfccceab8d83eec024609525af28b7c7846",
+      "historical_sha256": "dd4fd24a16a4ac784fac235a95ea8489c45198711ded031da0680c38d8ec1c13",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 31,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "8d694dfccceab8d83eec024609525af28b7c7846",
+        "byte_length": 3476
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "8d694dfccceab8d83eec024609525af28b7c7846",
+        "byte_length": 3476
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-044",
+      "path": "modules/atlas/packages/contracts/src/index.ts",
+      "historical_git_blob": "d1b18f2a66e2e37b908cdb11d2cae8557dac8331",
+      "historical_sha256": "b7e712dfc1d4d923913dcc230a395d897a11562a92b62929bbcdcac2eb3e19c1",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 11,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "d1b18f2a66e2e37b908cdb11d2cae8557dac8331",
+        "byte_length": 409
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "d1b18f2a66e2e37b908cdb11d2cae8557dac8331",
+        "byte_length": 409
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-045",
+      "path": "modules/atlas/packages/contracts/src/status.ts",
+      "historical_git_blob": "d4426aea275a9ee5505f7f392d93fd1edd251641",
+      "historical_sha256": "d8ff443c2fb8dd6497177e1584d6597505a1986191b3d9370acdfbdb7b2dc1c8",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 12,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "d4426aea275a9ee5505f7f392d93fd1edd251641",
+        "byte_length": 512
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "d4426aea275a9ee5505f7f392d93fd1edd251641",
+        "byte_length": 512
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-046",
+      "path": "modules/atlas/packages/contracts/src/tier.ts",
+      "historical_git_blob": "ba94d9dfe1c05587a9782177f007523659071da5",
+      "historical_sha256": "36a932254863157061ffdb6991d33416c0c98973f82a92ea3727417f78740232",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 13,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "ba94d9dfe1c05587a9782177f007523659071da5",
+        "byte_length": 255
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "ba94d9dfe1c05587a9782177f007523659071da5",
+        "byte_length": 255
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-047",
+      "path": "modules/atlas/packages/genesis/src/admit-harness.ts",
+      "historical_git_blob": "d75280e5cf3e75c93a90a1db5075c558a9cdde3f",
+      "historical_sha256": "31a10ea9a5d69c6d1747ed5400401c1b0e21f7580de314f6e4b94813dd8a5dc5",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 32,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "d75280e5cf3e75c93a90a1db5075c558a9cdde3f",
+        "byte_length": 39829
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "d75280e5cf3e75c93a90a1db5075c558a9cdde3f",
+        "byte_length": 39829
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-048",
+      "path": "modules/atlas/packages/genesis/src/extract.ts",
+      "historical_git_blob": "38ac7bc9437713e32d1442b66928282421384768",
+      "historical_sha256": "4cfd8f06e0603a82bed4e9886f7efee685dd463ed09d53e6ee1deeda36bbaf3e",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 33,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "CHANGED_GIT_BLOB",
+        "git_blob_sha": "c75db0d612150c48e9d1b032347f6803adbc09f6",
+        "byte_length": 12283
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "38ac7bc9437713e32d1442b66928282421384768",
+        "byte_length": 12603
+      },
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-049",
+      "path": "modules/atlas/packages/genesis/src/run-controller.ts",
+      "historical_git_blob": "cbac32e400ff6a24ef78841704f7e367d053316b",
+      "historical_sha256": "4ffa9a6daac128d430be98885e5f733a0fe576e87d02165f792ee5fb9bb5c098",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 34,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "CHANGED_GIT_BLOB",
+        "git_blob_sha": "15cc7f94ab659e9528f85c1bf58c4d74cc5f39a0",
+        "byte_length": 20068
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "cbac32e400ff6a24ef78841704f7e367d053316b",
+        "byte_length": 20283
+      },
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-050",
+      "path": "modules/atlas/packages/genesis/src/seed.ts",
+      "historical_git_blob": "88653b3b2e6c191de03a46c442f3046c56172d26",
+      "historical_sha256": "ce5c6484e24e4f026a2363fcd811f90c45d5ea301fa26faa0f82ff3add18c66c",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 35,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "88653b3b2e6c191de03a46c442f3046c56172d26",
+        "byte_length": 8428
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "88653b3b2e6c191de03a46c442f3046c56172d26",
+        "byte_length": 8428
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-051",
+      "path": "modules/atlas/packages/grounding/src/drift.ts",
+      "historical_git_blob": "ae7f5eda9a7b777a3aa8e2e39dbbd97d499c77ab",
+      "historical_sha256": "cd8266bf9d23f6f026f66268cc521682a84e14135f56178599c47a17d6314ca4",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 14,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "ae7f5eda9a7b777a3aa8e2e39dbbd97d499c77ab",
+        "byte_length": 8244
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "ae7f5eda9a7b777a3aa8e2e39dbbd97d499c77ab",
+        "byte_length": 8244
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-052",
+      "path": "modules/atlas/packages/grounding/src/freshness.ts",
+      "historical_git_blob": "9bb38be70d611afcf240d18b2f1a6be04c8a623d",
+      "historical_sha256": "bfbfd207b741265c3a65224435ed19394e4fd251023d6ae8140d5f9e82074c8b",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 15,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "9bb38be70d611afcf240d18b2f1a6be04c8a623d",
+        "byte_length": 6898
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "9bb38be70d611afcf240d18b2f1a6be04c8a623d",
+        "byte_length": 6898
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-053",
+      "path": "modules/atlas/packages/grounding/src/gate.ts",
+      "historical_git_blob": "cb4dcd03de89de4e8f6ce5b9cfd7d708dd17ecd5",
+      "historical_sha256": "248dd37330af32de5352636a119f9b868cd63b168f231de88d997f196e8ffaa9",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 16,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "cb4dcd03de89de4e8f6ce5b9cfd7d708dd17ecd5",
+        "byte_length": 4822
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "cb4dcd03de89de4e8f6ce5b9cfd7d708dd17ecd5",
+        "byte_length": 4822
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-054",
+      "path": "modules/atlas/packages/index/src/build.ts",
+      "historical_git_blob": "b39412f769f79a18f15b800c280c26f978ed4d84",
+      "historical_sha256": "aa62bef2e9c4714ef122ce7f8ad6d844a50c6a995d4174425bbc3109a59dca9c",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 17,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "CHANGED_GIT_BLOB",
+        "git_blob_sha": "0d6312f5dc90b4220c62fae2525c4c6d681a1b17",
+        "byte_length": 19569
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "b39412f769f79a18f15b800c280c26f978ed4d84",
+        "byte_length": 18883
+      },
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-055",
+      "path": "modules/atlas/packages/index/src/coverage.ts",
+      "historical_git_blob": "565426fbc4836c16478e4877199bda338c7ded7f",
+      "historical_sha256": "3616426904eb724ae41723c99b20d8371c9ea407f09bd287aadeeb58d40a58a9",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 18,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "565426fbc4836c16478e4877199bda338c7ded7f",
+        "byte_length": 2865
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "565426fbc4836c16478e4877199bda338c7ded7f",
+        "byte_length": 2865
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-056",
+      "path": "modules/atlas/packages/index/src/depgraph.ts",
+      "historical_git_blob": "95ff89788be6b4ea84d2d2c38fdd4f2d9b78377e",
+      "historical_sha256": "1fdfc8ababd686e47fe70cf028e1f7b9950d080c014825e046bc4eb10e49fb45",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 19,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "95ff89788be6b4ea84d2d2c38fdd4f2d9b78377e",
+        "byte_length": 4476
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "95ff89788be6b4ea84d2d2c38fdd4f2d9b78377e",
+        "byte_length": 4476
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-057",
+      "path": "modules/atlas/packages/kernel/src/canonical.ts",
+      "historical_git_blob": "fefcf3b44c6bbebe4c23b47001fd25510f5a6fde",
+      "historical_sha256": "53239bdd1a7ccf81cae476d1d12d456215ec1f94b66f980e12f7c28d0574ef5f",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 20,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "fefcf3b44c6bbebe4c23b47001fd25510f5a6fde",
+        "byte_length": 6776
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "fefcf3b44c6bbebe4c23b47001fd25510f5a6fde",
+        "byte_length": 6776
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-058",
+      "path": "modules/atlas/packages/kernel/src/encoder.ts",
+      "historical_git_blob": "e6ab4f03ab3cc4c658a1455d555e1d868280cb67",
+      "historical_sha256": "9fe7d781f1d2e70614419483e4abb51ebf036fd0420baef332b77dce5e4c07ad",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 21,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "e6ab4f03ab3cc4c658a1455d555e1d868280cb67",
+        "byte_length": 1642
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "e6ab4f03ab3cc4c658a1455d555e1d868280cb67",
+        "byte_length": 1642
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-059",
+      "path": "modules/atlas/packages/kernel/src/fold.ts",
+      "historical_git_blob": "317e1f7cb418f83b5308930e20c22b43d86a8a45",
+      "historical_sha256": "edf68f876386e6208c240ea908a8e716e33966f1bba2a06ba17841090e60dee8",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 22,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "317e1f7cb418f83b5308930e20c22b43d86a8a45",
+        "byte_length": 11982
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "317e1f7cb418f83b5308930e20c22b43d86a8a45",
+        "byte_length": 11982
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-060",
+      "path": "modules/atlas/packages/kernel/src/log.ts",
+      "historical_git_blob": "9a1b26966183e069c33487754928e5b2ab2fc072",
+      "historical_sha256": "82d97746a125a5edfbe23687fff981c96d6b8e2f92fec871816a681594551651",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 23,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "9a1b26966183e069c33487754928e5b2ab2fc072",
+        "byte_length": 5320
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "9a1b26966183e069c33487754928e5b2ab2fc072",
+        "byte_length": 5320
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-061",
+      "path": "modules/atlas/packages/kernel/src/store.ts",
+      "historical_git_blob": "d6fe64685aba959528ab4706f752fad81b789841",
+      "historical_sha256": "7d07bc7c2cc3c2dab7b4af61956a3d9e693f039be9fa4a70e300c8a805c5dc9f",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 24,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "d6fe64685aba959528ab4706f752fad81b789841",
+        "byte_length": 2204
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "d6fe64685aba959528ab4706f752fad81b789841",
+        "byte_length": 2204
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-062",
+      "path": "modules/atlas/packages/knowledge/src/index.ts",
+      "historical_git_blob": "275102267ac1d26b1562772d1f20659a78d430e9",
+      "historical_sha256": "fdb95e936dc86471ccf565ae0da870921e8e09574e8ca151adee7f4a4132fb26",
+      "consumers": [
+        {
+          "key": "S4:L1:native-runtime-delta",
+          "index": 7,
+          "historical_commit": "e3a8ab8cf56dbff1ee91272df51ffa398d882aa1"
+        }
+      ],
+      "current": {
+        "state": "CHANGED_GIT_BLOB",
+        "git_blob_sha": "46624da628ba989ed3ea6786f88d339df40b8d02",
+        "byte_length": 5218
+      },
+      "frozen": {
+        "state": "CHANGED_GIT_BLOB",
+        "git_blob_sha": "b45a2a84b99f5866c1cb372440badb4b01d12ce9",
+        "byte_length": 5909
+      },
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-063",
+      "path": "modules/atlas/packages/knowledge/src/lifecycle/emit.ts",
+      "historical_git_blob": "c561aff8ec8d6911d945e1b28edb2002c9d814f3",
+      "historical_sha256": "7a4fb331460b8015a5dc230427c42b9777626dc698264335d3c6099203717990",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 25,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "c561aff8ec8d6911d945e1b28edb2002c9d814f3",
+        "byte_length": 4716
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "c561aff8ec8d6911d945e1b28edb2002c9d814f3",
+        "byte_length": 4716
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-064",
+      "path": "modules/atlas/packages/knowledge/src/lifecycle/status.ts",
+      "historical_git_blob": "30f8390ca617aac48cdc02e3d819eb3ec543d405",
+      "historical_sha256": "44a7eb3ef16839138356f6f3a448752f55bca5050d9ce8b42a705420cf6423c1",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 26,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "30f8390ca617aac48cdc02e3d819eb3ec543d405",
+        "byte_length": 5220
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "30f8390ca617aac48cdc02e3d819eb3ec543d405",
+        "byte_length": 5220
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-065",
+      "path": "modules/atlas/packages/knowledge/src/ratify/ratify.ts",
+      "historical_git_blob": "03f0305f096c8f5e412e82f7c876e062d5b7e7c7",
+      "historical_sha256": "c0afa0bed3f21548d6b99a10183d2cffa6161cb5fcbdf4aa6f6c7cee41dbc6a1",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 30,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 37,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "03f0305f096c8f5e412e82f7c876e062d5b7e7c7",
+        "byte_length": 10325
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "03f0305f096c8f5e412e82f7c876e062d5b7e7c7",
+        "byte_length": 10325
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-066",
+      "path": "modules/atlas/packages/knowledge/src/write/authz.ts",
+      "historical_git_blob": "3a30a2be040488cc1e359fb16df0ef9eee4e30f6",
+      "historical_sha256": "4a42cf1042f0a05b348c6c25962e5c0c14c113caf6461bb0e0d29e7ee20b99cf",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 31,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 38,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "3a30a2be040488cc1e359fb16df0ef9eee4e30f6",
+        "byte_length": 4815
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "3a30a2be040488cc1e359fb16df0ef9eee4e30f6",
+        "byte_length": 4815
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-067",
+      "path": "modules/atlas/packages/knowledge/src/write/router.ts",
+      "historical_git_blob": "9022c8d9fbf8009cc4d958215f6fab1a18ff6df1",
+      "historical_sha256": "0e6274c74bf48923b16da816b4bc2b6544c6c4da0a94c317a40011b55e06a77c",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 32,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "CHANGED_GIT_BLOB",
+        "git_blob_sha": "dc8ef79563c85c1c137518cc0ad6fc36bccd669e",
+        "byte_length": 30509
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "9022c8d9fbf8009cc4d958215f6fab1a18ff6df1",
+        "byte_length": 30611
+      },
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-068",
+      "path": "modules/atlas/packages/mcp-server/README.md",
+      "historical_git_blob": "e6a314a6362010c0ae3f82c1e8a105367308912b",
+      "historical_sha256": "4523c1fa7736b4ebff148993cf225b07fe9e043995202784bcbb66e43fa09475",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 39,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "e6a314a6362010c0ae3f82c1e8a105367308912b",
+        "byte_length": 1056
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "e6a314a6362010c0ae3f82c1e8a105367308912b",
+        "byte_length": 1056
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-069",
+      "path": "modules/atlas/packages/mcp-server/src/server.ts",
+      "historical_git_blob": "7c53b24ae381ad4ed9e4cd96f112d936eedd8e18",
+      "historical_sha256": "ca068371df248bb7a08eee8ecef9fc302a71af62aeefc85ed31021a6f131812c",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 40,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "7c53b24ae381ad4ed9e4cd96f112d936eedd8e18",
+        "byte_length": 19481
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "7c53b24ae381ad4ed9e4cd96f112d936eedd8e18",
+        "byte_length": 19481
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-070",
+      "path": "modules/atlas/packages/memory/src/awareness.ts",
+      "historical_git_blob": "1cb0e699913a3fc219a7b423a78b0074e6cc6a06",
+      "historical_sha256": "b0a58bf1d576c80c00970849c1a523bec5bff121c5931cc7411a640a75c331bc",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 33,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "1cb0e699913a3fc219a7b423a78b0074e6cc6a06",
+        "byte_length": 13499
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "1cb0e699913a3fc219a7b423a78b0074e6cc6a06",
+        "byte_length": 13499
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-071",
+      "path": "modules/atlas/packages/memory/src/inject.ts",
+      "historical_git_blob": "a09149a0f4c6ec512e036f1a912feb8ccadedcf8",
+      "historical_sha256": "1e79629a5837e8eee26f9efb1c49cdcffdc2af2fd80b215809885a8749b01c18",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 34,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "a09149a0f4c6ec512e036f1a912feb8ccadedcf8",
+        "byte_length": 10476
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "a09149a0f4c6ec512e036f1a912feb8ccadedcf8",
+        "byte_length": 10476
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-072",
+      "path": "modules/atlas/packages/memory/src/kinds.ts",
+      "historical_git_blob": "9037f3682c929264ba0b1dd740dc4abdaffc2aa6",
+      "historical_sha256": "8bcef2724e6813e5e4a0a89a0fe1e7a2a96ffcea75805d41b88285b075b6bcef",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 35,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "9037f3682c929264ba0b1dd740dc4abdaffc2aa6",
+        "byte_length": 6843
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "9037f3682c929264ba0b1dd740dc4abdaffc2aa6",
+        "byte_length": 6843
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-073",
+      "path": "modules/atlas/packages/memory/src/orient.ts",
+      "historical_git_blob": "d32464a9bef5054aedae0aad5657f187aaa51e9b",
+      "historical_sha256": "22332ab867cf4729d6000a9db454080a8b99d04ddd0fd4f0e4fa7c7c5664a7e5",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 36,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "d32464a9bef5054aedae0aad5657f187aaa51e9b",
+        "byte_length": 10186
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "d32464a9bef5054aedae0aad5657f187aaa51e9b",
+        "byte_length": 10186
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-074",
+      "path": "modules/atlas/packages/memory/src/portable.ts",
+      "historical_git_blob": "665d8e6b39658e470f1ddf0dbb41efedbc460a1b",
+      "historical_sha256": "c6eb18f310cfb2f24e18ad9c8215bf33c655c21055b1ac3f7760f9adbd78c1a9",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 37,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "665d8e6b39658e470f1ddf0dbb41efedbc460a1b",
+        "byte_length": 6295
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "665d8e6b39658e470f1ddf0dbb41efedbc460a1b",
+        "byte_length": 6295
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-075",
+      "path": "modules/atlas/packages/memory/src/rules.ts",
+      "historical_git_blob": "ec589cb70f06ee954d57e7960f7025de9b16117f",
+      "historical_sha256": "5be8ba64c7bf51ecf8436e7c6605da909691904fd329feebdfd8a43dbd25433f",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 38,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "ec589cb70f06ee954d57e7960f7025de9b16117f",
+        "byte_length": 18093
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "ec589cb70f06ee954d57e7960f7025de9b16117f",
+        "byte_length": 18093
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-076",
+      "path": "modules/atlas/packages/persist/src/reconstruct.ts",
+      "historical_git_blob": "eb6e99190e08ab55f56a2f6569a9f18b00dfb99d",
+      "historical_sha256": "30c0d67e808618c13163db1fe6f90c86c506792991da8a63ca6c42b860181626",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 39,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "eb6e99190e08ab55f56a2f6569a9f18b00dfb99d",
+        "byte_length": 8637
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "eb6e99190e08ab55f56a2f6569a9f18b00dfb99d",
+        "byte_length": 8637
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-077",
+      "path": "modules/atlas/packages/persist/src/scrub.ts",
+      "historical_git_blob": "914d063628e8095bd96d0cab6dab4d76b0533eeb",
+      "historical_sha256": "7b0546b71d861c65d205610be53a921ef37a3b0eff592b5c525efc577994de7b",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 40,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "914d063628e8095bd96d0cab6dab4d76b0533eeb",
+        "byte_length": 13393
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "914d063628e8095bd96d0cab6dab4d76b0533eeb",
+        "byte_length": 13393
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-078",
+      "path": "modules/atlas/packages/persist/src/source.ts",
+      "historical_git_blob": "43a349109b54db389d858f2f1d829b8624f3c842",
+      "historical_sha256": "6d67ec2847f685a739b2f0766bf6b10d02f80164466325e075635fc2efd46a4d",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 41,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "43a349109b54db389d858f2f1d829b8624f3c842",
+        "byte_length": 4555
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "43a349109b54db389d858f2f1d829b8624f3c842",
+        "byte_length": 4555
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-079",
+      "path": "modules/atlas/packages/persist/src/transcript-store.ts",
+      "historical_git_blob": "5683e9ce4ef960f029ea79a1e003981a5a07073b",
+      "historical_sha256": "92adb94687e72f76c9270cf65d2a68132eae305ccff7e60df876f3ccba2a350a",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 42,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "5683e9ce4ef960f029ea79a1e003981a5a07073b",
+        "byte_length": 6964
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "5683e9ce4ef960f029ea79a1e003981a5a07073b",
+        "byte_length": 6964
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-080",
+      "path": "modules/atlas/packages/retrieval/src/drop.ts",
+      "historical_git_blob": "af9bd743841bd390abfa7f876e427c0bf8d57fa0",
+      "historical_sha256": "8652ec197040884563108f0478961642e592fdfdc5d7e9f5a1c7a44edd73f850",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 43,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "af9bd743841bd390abfa7f876e427c0bf8d57fa0",
+        "byte_length": 11253
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "af9bd743841bd390abfa7f876e427c0bf8d57fa0",
+        "byte_length": 11253
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-081",
+      "path": "modules/atlas/packages/retrieval/src/host-context.ts",
+      "historical_git_blob": "6c60032a6049e5de89592d9b6aa483207c909598",
+      "historical_sha256": "c2a119e47de728839d10167cc8fd45bb74eb5502415f5b5162f56cae8d0c72ff",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 44,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "6c60032a6049e5de89592d9b6aa483207c909598",
+        "byte_length": 7677
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "6c60032a6049e5de89592d9b6aa483207c909598",
+        "byte_length": 7677
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-082",
+      "path": "modules/atlas/packages/retrieval/src/offatlas.ts",
+      "historical_git_blob": "db6ea4ada70ab03ef992b3014d6140b49869feed",
+      "historical_sha256": "452b892ebc55a2ba961d321ab2eafc8c64017d678ccfa550810c1077f432b1f0",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 45,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "db6ea4ada70ab03ef992b3014d6140b49869feed",
+        "byte_length": 4642
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "db6ea4ada70ab03ef992b3014d6140b49869feed",
+        "byte_length": 4642
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-083",
+      "path": "modules/atlas/packages/retrieval/src/own-artifact.ts",
+      "historical_git_blob": "45c4e72051a3557996c5c36f64beb9b8f0422fe5",
+      "historical_sha256": "af8160ca92f9d467bd3340dbfd2c9fec3bd18fdf54315794f2e50414b7b72e0e",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 46,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "45c4e72051a3557996c5c36f64beb9b8f0422fe5",
+        "byte_length": 15549
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "45c4e72051a3557996c5c36f64beb9b8f0422fe5",
+        "byte_length": 15549
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-084",
+      "path": "modules/atlas/packages/retrieval/src/own-snapshot.ts",
+      "historical_git_blob": "8affced0b807d94cb5776cc30cf69343e5abad2f",
+      "historical_sha256": "07c9256761297aa36cf99317b04899776875ec020e12c6410842e1f03cc3d4b3",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 47,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:coverage-governance",
+          "index": 21,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "8affced0b807d94cb5776cc30cf69343e5abad2f",
+        "byte_length": 10231
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "8affced0b807d94cb5776cc30cf69343e5abad2f",
+        "byte_length": 10231
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-085",
+      "path": "modules/atlas/packages/retrieval/src/own.ts",
+      "historical_git_blob": "081b09c0ca51426f8f78f0c6556cfc583a5dd54c",
+      "historical_sha256": "8847c04f67b4d453f352223e51467ef13abd8fa2191b36ebee8d4bbb6e12627d",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 48,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "081b09c0ca51426f8f78f0c6556cfc583a5dd54c",
+        "byte_length": 17742
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "081b09c0ca51426f8f78f0c6556cfc583a5dd54c",
+        "byte_length": 17742
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-086",
+      "path": "modules/atlas/packages/retrieval/src/pack.ts",
+      "historical_git_blob": "cdd16a9d7719b174fd36f9ff1994c9ed8ca3ca90",
+      "historical_sha256": "00e934967065ed6702c51f7969a27d375280aeef20346b0176471897f8b5a76c",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 49,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "cdd16a9d7719b174fd36f9ff1994c9ed8ca3ca90",
+        "byte_length": 12650
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "cdd16a9d7719b174fd36f9ff1994c9ed8ca3ca90",
+        "byte_length": 12650
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-087",
+      "path": "modules/atlas/packages/tools/src/bands.ts",
+      "historical_git_blob": "c93c44b7237669536b1146fad68ce32145772011",
+      "historical_sha256": "4c391b8b8aa2c6b0217b1b67929ab02dc46321b4c1159104b32c8fd82a588c45",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 41,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "c93c44b7237669536b1146fad68ce32145772011",
+        "byte_length": 6335
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "c93c44b7237669536b1146fad68ce32145772011",
+        "byte_length": 6335
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-088",
+      "path": "modules/atlas/packages/tools/src/handler.ts",
+      "historical_git_blob": "9b2f67a3e18dd0177074e3f18da4bc10d199c961",
+      "historical_sha256": "6cd8a7a9b60af4af8e1456e2e5340f6ff383daf707bc35fc6730dcfaa75d65bc",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 42,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "9b2f67a3e18dd0177074e3f18da4bc10d199c961",
+        "byte_length": 29307
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "9b2f67a3e18dd0177074e3f18da4bc10d199c961",
+        "byte_length": 29307
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-089",
+      "path": "modules/atlas/scripts/genesis-native.ts",
+      "historical_git_blob": "70ae6794086c73e8178e574c61fbe95739d45a6c",
+      "historical_sha256": "18dc473b79c9bf986f07677bdba728d38490e0df36e6a39763f3765f422af3ce",
+      "consumers": [
+        {
+          "key": "S4:L1:native-runtime-delta",
+          "index": 8,
+          "historical_commit": "e3a8ab8cf56dbff1ee91272df51ffa398d882aa1"
+        }
+      ],
+      "current": {
+        "state": "ABSENT_AT_ORIGINAL_PATH"
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "70ae6794086c73e8178e574c61fbe95739d45a6c",
+        "byte_length": 3004
+      },
+      "route": "FROZEN_EXACT_CUSTODY_ONLY",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-090",
+      "path": "modules/continuity/src/v2/archive.ts",
+      "historical_git_blob": "138ccd42749b0fa259b4fb8b1b81c08fdeddb608",
+      "historical_sha256": "c447789707162fff3876c2d04bbc202e7c147f0aa58be53126361a5f92d39c9e",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 44,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "138ccd42749b0fa259b4fb8b1b81c08fdeddb608",
+        "byte_length": 10672
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "138ccd42749b0fa259b4fb8b1b81c08fdeddb608",
+        "byte_length": 10672
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-091",
+      "path": "script/atlas-baseline.mjs",
+      "historical_git_blob": "a11a8f0e9fd73fc427f553aaa24ec735ef9db3a9",
+      "historical_sha256": "4031c509579d9136a15331da96fd1834e9d976592771ffdcc83b36011637053e",
+      "consumers": [
+        {
+          "key": "S4:L1:coverage-governance",
+          "index": 22,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "a11a8f0e9fd73fc427f553aaa24ec735ef9db3a9",
+        "byte_length": 1439
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "a11a8f0e9fd73fc427f553aaa24ec735ef9db3a9",
+        "byte_length": 1439
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-092",
+      "path": "script/atlas-genesis/judge.mjs",
+      "historical_git_blob": "644048161c51546b671c1a0386359f9c7091038d",
+      "historical_sha256": "3390b2ecf00d1cfb4f78337c4f41d53892d4d0caf0c11b1bead0b6f2dcc0e577",
+      "consumers": [
+        {
+          "key": "S4:L1:coverage-governance",
+          "index": 26,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "CHANGED_GIT_BLOB",
+        "git_blob_sha": "1a6ff5eb7c9eebea1a18c69c675cc6ad1c352356",
+        "byte_length": 16691
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "644048161c51546b671c1a0386359f9c7091038d",
+        "byte_length": 18909
+      },
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-093",
+      "path": "script/atlas-genesis/publish-plan.mjs",
+      "historical_git_blob": "407189d76f343b7721fb72266130ef52ce96ba84",
+      "historical_sha256": "e6fa446268c2351024f308708e0c6ee6ce3f25617ff06e6879a63149e67108c7",
+      "consumers": [
+        {
+          "key": "S4:L1:coverage-governance",
+          "index": 27,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "CHANGED_GIT_BLOB",
+        "git_blob_sha": "e664df44b5754b63883281a664c056fca02f549d",
+        "byte_length": 8916
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "407189d76f343b7721fb72266130ef52ce96ba84",
+        "byte_length": 12248
+      },
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-094",
+      "path": "script/atlas-genesis/secret-scan.mjs",
+      "historical_git_blob": "8da8d02b65063516d9a092af45a94d2828201bd8",
+      "historical_sha256": "b4a598b8bc458a6c0d4b895d56cb6d23504407eb059a1e682440d21a57ad6d33",
+      "consumers": [
+        {
+          "key": "S4:L1:coverage-governance",
+          "index": 29,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "CHANGED_GIT_BLOB",
+        "git_blob_sha": "09e153cbdb40c48ef74a7ff5d00e52a49b197f49",
+        "byte_length": 1521
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "8da8d02b65063516d9a092af45a94d2828201bd8",
+        "byte_length": 3054
+      },
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-095",
+      "path": "specs/atlas-ui/mock/extract.py",
+      "historical_git_blob": "73be43f720f83659d6cc8306f12f8b8e4ef197c0",
+      "historical_sha256": "48fce6c1d5f7a45b52be286095116c46ef198b814903868d9297674a337b27b3",
+      "consumers": [
+        {
+          "key": "S4:L1:coverage-governance",
+          "index": 31,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "73be43f720f83659d6cc8306f12f8b8e4ef197c0",
+        "byte_length": 7618
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "73be43f720f83659d6cc8306f12f8b8e4ef197c0",
+        "byte_length": 7618
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S4-R-096",
+      "path": "specs/atlas-ui/mock/README.md",
+      "historical_git_blob": "d9e1c78058494d400302e472cc6b79caa2f68a55",
+      "historical_sha256": "0fd2333efe409ce83e4907a54257c7907ce6e7224710c2c378395e075856b29b",
+      "consumers": [
+        {
+          "key": "S4:L1:coverage-governance",
+          "index": 30,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "d9e1c78058494d400302e472cc6b79caa2f68a55",
+        "byte_length": 4694
+      },
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "d9e1c78058494d400302e472cc6b79caa2f68a55",
+        "byte_length": 4694
+      },
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "semantic_acceptance": "ORIGINAL_SCOPE_ONLY",
+      "runtime_binding": "PENDING"
+    }
+  ],
+  "limits": [
+    "The prior intake covers 29 edges; this routing population is the other 128 occurrences in the same five documents, not all S4 documents.",
+    "Git blob equality reuses historical SHA-256 anchors without rereading unchanged file contents. Changed blobs require scoped content and dependency review; no byte-level semantic result is claimed.",
+    "Historical protocol references remain at their original commit and scope even if the corresponding path exists in another revision.",
+    "Absence is established only at the exact original path in the complete indexed subtree. It does not prove deleted content, absent runtime capability or absence of a successor elsewhere.",
+    "A frozen-source identity is custody, not a deployed implementation proof. No activation, new judgment, runtime binding or production publication is authorized."
+  ],
+  "state": "ROUTED_NOT_ADMITTED"
+}
