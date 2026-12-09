@@ -253,7 +253,7 @@ function ScheduleScreen(props: ChapterPageProps & { source: () => ScheduleSource
                   <p class="schedule-next">
                     <strong>{language.t("orchestra.schedule.next", { date: formats()(task.next, task.timezone) })}</strong>
                     <small>
-                      {task.timezone} · {runs(task.runs)}
+                      <bdi dir="ltr">{task.timezone}</bdi> · {runs(task.runs)}
                     </small>
                   </p>
                   <footer class="mx-card-foot">
@@ -302,7 +302,7 @@ function ScheduleScreen(props: ChapterPageProps & { source: () => ScheduleSource
                         </p>
                         <details>
                           <summary>{language.t("orchestra.schedule.failedDetails")}</summary>
-                          <pre class="mx-log" dir="ltr">
+                          <pre class="mx-log" dir="ltr" tabindex="0">
                             {last().error}
                           </pre>
                         </details>
@@ -351,11 +351,11 @@ function ScheduleScreen(props: ChapterPageProps & { source: () => ScheduleSource
                   >
                     <label class="mx-field">
                       <span>{language.t("orchestra.schedule.field.name")}</span>
-                      <input name="name" type="text" value={task?.name ?? ""} required />
+                      <input name="name" type="text" dir="auto" value={task?.name ?? ""} required />
                     </label>
                     <label class="mx-field">
                       <span>{language.t("orchestra.schedule.field.prompt")}</span>
-                      <textarea name="prompt" value={task?.prompt ?? ""} />
+                      <textarea name="prompt" dir="auto" value={task?.prompt ?? ""} />
                     </label>
                     <div class="mx-fields">
                       <label class="mx-field">
