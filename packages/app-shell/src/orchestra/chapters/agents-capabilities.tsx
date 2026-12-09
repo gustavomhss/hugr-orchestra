@@ -74,7 +74,7 @@ export function AgentMemoryPanel(props: {
               </dl>
               <Show
                 when={records().length}
-                fallback={<p class="mx-empty">{language.t("orchestra.agents.memory.none")}</p>}
+                fallback={<p class="mx-empty" role="status">{language.t("orchestra.agents.memory.none")}</p>}
               >
                 <ul class="agent-list agent-memory">
                   <For each={records()}>
@@ -93,7 +93,7 @@ export function AgentMemoryPanel(props: {
                         </span>
                         <span dir="auto">{record.text}</span>
                         <span class="agent-memory-meta">
-                          <Show when={record.scope}>{(scope) => <code>{scope()}</code>}</Show>
+                          <Show when={record.scope}>{(scope) => <code dir="ltr" title={scope()}>{scope()}</code>}</Show>
                           <Show when={date(record.at)}>
                             {(value) => <time datetime={record.at ?? undefined}>{value()}</time>}
                           </Show>
@@ -119,7 +119,7 @@ export function AgentMemoryPanel(props: {
           )}
         </Match>
         <Match when={true}>
-          <p class="mx-note">{language.t("orchestra.agents.memory.loading")}</p>
+          <p class="mx-note" role="status">{language.t("orchestra.agents.memory.loading")}</p>
         </Match>
       </Switch>
     </section>
