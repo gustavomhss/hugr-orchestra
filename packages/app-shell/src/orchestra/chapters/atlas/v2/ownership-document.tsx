@@ -96,7 +96,7 @@ export function AtlasOwnershipDocument(
               <li data-document-rule={rule.id}>
                 <span class="atv-rule-tier">{rule.tier}</span>
                 <div>
-                  <Show when={rule.factKey} fallback={<p class="atv-rule-claim">{rule.claim}</p>}>
+                  <Show when={rule.factKey} fallback={<p class="atv-rule-claim" dir="auto">{rule.claim}</p>}>
                     {(key) => (
                       <button type="button" class="atv-rule-link" onClick={() => props.onOpenFact(key())}>
                         <span class="atv-rule-claim" dir="auto">{rule.claim}</span>
@@ -326,7 +326,7 @@ export function AtlasOwnershipDocument(
                     </summary>
                     <dl>
                       <dt>{language.t("orchestra.atlas.knowledge.territory")}</dt>
-                      <dd>{territory().name}</dd>
+                      <dd dir="auto">{territory().name}</dd>
                       <dt>{language.t("orchestra.atlas.v2.territory.criticality")}</dt>
                       <dd>{territory().tier}</dd>
                     </dl>
