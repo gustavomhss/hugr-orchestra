@@ -54,7 +54,7 @@ export function Timeline(props: {
       <Show
         when={list().length > 0}
         fallback={
-          <div class="mx-empty">
+          <div class="mx-empty" role="status">
             <strong>{t("orchestra.board.timeline.none")}</strong>
           </div>
         }
@@ -119,6 +119,8 @@ export function Timeline(props: {
                         <button
                           type="button"
                           class="board-timeline-epic-name"
+                          dir="auto"
+                          title={bar.epic.title}
                           onClick={() => props.onEpic(bar.epic.number)}
                         >
                           {bar.epic.title}
@@ -217,7 +219,7 @@ export function Timeline(props: {
                             >
                               <Ring stage={issue.stage} />
                               <span class="board-id">{issue.ref}</span>
-                              <span class="board-timeline-issue-title" title={issue.title}>{issue.title}</span>
+                              <span class="board-timeline-issue-title" dir="auto" title={issue.title}>{issue.title}</span>
                             </button>
                             <div class="board-timeline-track">
                               <Show when={active()}>

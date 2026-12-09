@@ -98,7 +98,7 @@ export function Overview(props: {
       </Show>
       <Switch>
         <Match when={which() === "archived" && archived() === "failed"}>
-          <div class="mx-empty">
+          <div class="mx-empty" role="alert">
             <strong>{t("orchestra.board.overview.archivedFailed")}</strong>
             <button type="button" class="mx-btn" onClick={() => void loadArchived()}>
               {t("orchestra.board.retry")}
@@ -110,13 +110,13 @@ export function Overview(props: {
         </Match>
         {/* With nothing live the bar stays, so archived projects remain one click away. */}
         <Match when={which() !== "archived" && visible().length === 0}>
-          <div class="mx-empty">
+          <div class="mx-empty" role="status">
             <strong>{t("orchestra.board.empty.title")}</strong>
             <p>{t("orchestra.board.empty.body")}</p>
           </div>
         </Match>
         <Match when={shown().length === 0}>
-          <div class="mx-empty">
+          <div class="mx-empty" role="status">
             <strong>
               {which() === "archived" ? t("orchestra.board.overview.noneArchived") : t("orchestra.board.overview.none")}
             </strong>
@@ -141,6 +141,8 @@ export function Overview(props: {
                         <button
                           type="button"
                           class="board-overview-title"
+                          dir="auto"
+                          title={summary.project.name}
                           disabled={status() === "archived"}
                           aria-label={`${t("orchestra.board.overview.open")} ${summary.project.name}`}
                         >

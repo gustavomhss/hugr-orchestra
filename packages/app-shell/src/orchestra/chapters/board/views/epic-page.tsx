@@ -51,7 +51,7 @@ export function EpicPage(props: {
             {props.snapshot.project.name} · {t("orchestra.board.epic.eyebrow")}
           </div>
           <div class="board-title-row">
-            <h1 id="board-epic-title">{props.epic.title}</h1>
+            <h1 id="board-epic-title"><bdi>{props.epic.title}</bdi></h1>
             <span class="board-id board-epic-ref">{props.epic.ref}</span>
             <Show when={props.epic.status === "shipped"}>
               <MxBadge tone="good">{t("orchestra.board.forecast.done")}</MxBadge>
@@ -240,7 +240,7 @@ export function EpicPage(props: {
                         >
                           <Ring stage={item.on?.stage ?? "backlog"} />
                           <span class="board-id">{item.ref}</span>
-                          <span class="board-epic-item-title">{item.on?.title ?? item.ref}</span>
+                          <span class="board-epic-item-title" dir="auto">{item.on?.title ?? item.ref}</span>
                           <span class="board-quiet">{t("orchestra.board.epic.waitsFor", { ref: item.for.ref })}</span>
                         </button>
                       </li>
@@ -273,7 +273,7 @@ export function EpicPage(props: {
                             disabled={!issue()}
                             onClick={() => issue() && props.onOpen(issue()?.ref ?? "")}
                           >
-                            <span class="board-epic-item-title">{question.text}</span>
+                            <span class="board-epic-item-title" dir="auto">{question.text}</span>
                             <Show when={issue()}>{(item) => <span class="board-id">{item().ref}</span>}</Show>
                           </button>
                         </li>

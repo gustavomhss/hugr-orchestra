@@ -1030,6 +1030,9 @@ button.board-timeline-label:hover .board-timeline-issue-title {
   cursor: pointer;
 }
 
+.board-timeline-epic-name:focus-visible {
+  outline-offset: -2px;
+}
 .board-timeline-epic-name:hover {
   color: var(--mx-blue);
 }
@@ -1211,6 +1214,22 @@ button.board-timeline-label:hover .board-timeline-issue-title {
     display: none;
   }
 
+  .board-table-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .board-table-name {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  .board-table-note,
+  .board-table-asked {
+    max-inline-size: 100%;
+  }
   .board-table-bar-mini,
   .board-table-done {
     display: none;

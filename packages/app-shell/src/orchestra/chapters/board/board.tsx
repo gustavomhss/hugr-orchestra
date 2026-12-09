@@ -195,9 +195,9 @@ export default function Board() {
       >
         <span class="board-card-top">
           <span class="board-id">{props.issue.ref}</span>
-          <Show when={epic()}>{(title) => <span class="board-epic">{title()}</span>}</Show>
+          <Show when={epic()}>{(title) => <span class="board-epic" dir="auto" title={title()}>{title()}</span>}</Show>
         </span>
-        <span class="board-card-title">{props.issue.title}</span>
+        <span class="board-card-title" dir="auto" title={props.issue.title}>{props.issue.title}</span>
         <Show when={props.issue.stage === "building" && !props.issue.paused && progress().now}>
           {(now) => (
             <span class="board-now">
@@ -265,10 +265,10 @@ export default function Board() {
           <Ring stage="shipped" />
         </Show>
         <span class="board-row-text">
-          <span class="board-row-title" title={props.issue.title}>{props.issue.title}</span>
+          <span class="board-row-title" dir="auto" title={props.issue.title}>{props.issue.title}</span>
           <span class="board-row-meta">
             <span class="board-mono">{props.issue.prNumber ? `#${props.issue.prNumber}` : props.issue.ref}</span>
-            <Show when={props.issue.stage === "shipped" ? props.issue.seat : epic()}>{(text) => <span>{text()}</span>}</Show>
+            <Show when={props.issue.stage === "shipped" ? props.issue.seat : epic()}>{(text) => <span dir="auto" title={text()}>{text()}</span>}</Show>
             <Show when={props.issue.stage === "backlog" && props.issue.estimate}>
               <span class="board-size" aria-label={t("orchestra.board.estimate", { size: (props.issue.estimate ?? "").toUpperCase() })}>
                 {(props.issue.estimate ?? "").toUpperCase()}
@@ -486,7 +486,7 @@ export default function Board() {
                         </Show>
                       </div>
                       <div class="board-title-row">
-                        <h1 id="board-title">{snapshot().project.name}</h1>
+                        <h1 id="board-title"><bdi>{snapshot().project.name}</bdi></h1>
                         <Show when={store.projects?.find((item) => item.project.id === snapshot().project.id)}>
                           {(summary) => (
                             <span class="board-health" data-health={summary().health}>

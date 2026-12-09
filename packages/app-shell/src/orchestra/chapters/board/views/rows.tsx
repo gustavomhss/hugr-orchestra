@@ -64,12 +64,12 @@ function IssueRow(props: { snapshot: Snapshot; issue: Issue; focused?: string; o
         <span class="board-id">{props.issue.ref}</span>
       </span>
       <span class="board-table-title">
-        <span class="board-table-name" title={props.issue.title}>{props.issue.title}</span>
+        <span class="board-table-name" dir="auto" title={props.issue.title}>{props.issue.title}</span>
         <Switch>
           <Match when={open() && needsYou(props.snapshot, props.issue)}>
             <span class="board-table-asked">{t("orchestra.board.list.asked")}</span>
           </Match>
-          <Match when={open() && work().now}>{(now) => <span class="board-table-note">{now()}</span>}</Match>
+          <Match when={open() && work().now}>{(now) => <span class="board-table-note" dir="auto" title={now()}>{now()}</span>}</Match>
           <Match when={open() && after()}>
             {(ref) => (
               <span class="board-table-note">
