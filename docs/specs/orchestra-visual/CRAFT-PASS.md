@@ -932,3 +932,57 @@ Source-level implementation checkpoint only. Three atomic product commits were a
 Source-level implementation only. Two atomic product commits were applied to the existing campaign branch. Related declarations implementing one user-facing behavior are grouped, not counted separately. No manual CI dispatch, tests executed, rendered screenshots, new branch or merge. No changes to credential masking, authorization policies, grant/deny decisions, session recovery decisions or backend contracts. Keyboard interaction, authored reading direction, disclosure structure and presentation were refined. Regression qualification remains pending, including the changed disclosure hit targets, keyboard/focus behavior, provider form geometry, IME, typecheck, guardrails and visual/palette parity. This is a partial implementation checkpoint, not acceptance evidence.
 
 **New cadence progress: 561 / 1,000 implemented, 0 / 1,000 qualified; block 3: 61 / 250.**
+
+### Block 3 — continuation: file review, session context, general settings, Relay and Hooks
+
+| ID | Product refinement | Evidence commit | Evidence files (basename) |
+| --- | --- | --- | --- |
+| C0562 | File-search keyboard selection ignores composition and modified keystrokes instead of opening a file unexpectedly | `a52fd950` | `session-file-list-v2.tsx` |
+| C0563 | File search results preserve technical directory and filename direction | `a52fd950` | `session-file-list-v2.tsx` |
+| C0564 | File browser hides placeholder results during a new query and prevents stale keyboard selection | `a52fd950` | `session-file-browser-tab.tsx` |
+| C0565 | File browser distinguishes search failure from an empty result and offers retry | `a52fd950` | `session-file-browser-tab.tsx` |
+| C0566 | File browser project title preserves authored identity and full hover text | `a52fd950` | `session-file-browser-tab.tsx` |
+| C0567 | File browser empty preview announces its open-file guidance | `a52fd950` | `session-file-browser-tab.tsx` |
+| C0568 | Review search supports Escape to clear and associates the highlighted result with the filter input | `a52fd950` | `review-panel-v2.tsx` |
+| C0569 | Review sidebar distinguishes loading and empty search results in assistive navigation | `a52fd950` | `review-panel-v2.tsx` |
+| C0570 | Review detail loading is announced and failure text wraps within the reader | `a52fd950` | `review-panel-v2.tsx` |
+| C0571 | Session context statistics use a responsive grid with distinct label/value surfaces and readable numbers | `a52fd950` | `session-context-tab.tsx` |
+| C0572 | Session raw-message disclosure separates message role, technical ID and time without clipping the identity | `a52fd950` | `session-context-tab.tsx` |
+| C0573 | Session context breakdown uses a readable aligned legend with numeric values alongside the visual bar | `a52fd950` | `session-context-tab.tsx` |
+| C0574 | Session context breakdown exposes its existing estimation note rather than hiding it | `a52fd950` | `session-context-tab.tsx` |
+| C0575 | Session context system-prompt reader contains long content and preserves authored direction | `a52fd950` | `session-context-tab.tsx` |
+| C0576 | Session export heading and action wrap into the available reading width | `a52fd950` | `session-context-tab.tsx` |
+| C0577 | Open-in-app controls expose pending state and keep the app menu within the viewport with readable labels | `a52fd950` | `open-in-app-v2.tsx` |
+| C0578 | General live-key form fits narrow settings panels with balanced action targets and unchanged masking | `a52fd950` | `general.tsx`, `settings-v2.css` |
+| C0579 | Pinch-zoom settings distinguish pending state and present failure feedback within the row | `a52fd950` | `general.tsx`, `settings-v2.css` |
+| C0580 | Compact shell error retry retains an accessible action target | `a52fd950` | `settings-v2.css` |
+| C0581 | New-session composition adapts to short viewports without clipping the project controls | `a52fd950` | `new-session-view.tsx` |
+| C0582 | New-session project/workspace metadata wraps within the available header width | `a52fd950` | `new-session-view.tsx` |
+| C0583 | New-session provider guidance and dismiss control wrap within the viewport and expose visible keyboard focus | `a52fd950` | `new-session-view.tsx` |
+| C0584 | Relay execution list supports arrow, Home and End navigation with a single keyboard entry point | `8f800848` | `executions.tsx` |
+| C0585 | Relay execution list exposes full run identity and wraps authored run metadata | `8f800848` | `executions.tsx`, `relay.css` |
+| C0586 | Relay execution inventory and missing receipt states announce their availability | `8f800848` | `executions.tsx` |
+| C0587 | Relay execution selection indicator follows RTL reading direction | `8f800848` | `relay.css` |
+| C0588 | Relay receipt overflow menu exposes its expanded state | `8f800848` | `receipt.tsx` |
+| C0589 | Relay parked receipt preserves technical failing-check identifiers | `8f800848` | `receipt.tsx` |
+| C0590 | Relay failure and escalation notices expose appropriate alert/status semantics and preserve authored reason text | `8f800848` | `receipt.tsx`, `details-workflow.tsx` |
+| C0591 | Relay phase cards preserve full phase names and wrap long headings | `8f800848` | `receipt.tsx`, `relay.css` |
+| C0592 | Relay step reader separates technical step identifier from authored note | `8f800848` | `receipt.tsx` |
+| C0593 | Relay check evidence uses a bounded named keyboard-scrollable reader with separate technical ID and output surface | `8f800848` | `receipt.tsx`, `details-workflow.tsx`, `relay.css` |
+| C0594 | Relay audit distinguishes loading, missing and failed evidence and announces pending refresh | `8f800848` | `receipt.tsx` |
+| C0595 | Relay ledger export exposes pending state and announces export errors | `8f800848` | `receipt.tsx` |
+| C0596 | Relay step detail raw JSON has named keyboard-scrollable technical reader | `8f800848` | `details.tsx`, `relay.css` |
+| C0597 | Relay recorded sent input has a named keyboard-scrollable authored reader | `8f800848` | `details-workflow.tsx`, `relay.css` |
+| C0598 | Relay empty step detail announces its state | `8f800848` | `details.tsx` |
+| C0599 | Relay node rename preserves authored input direction and avoids blur during IME composition | `8f800848` | `details.tsx` |
+| C0600 | Relay waiting and failure icons retain their geometry next to long explanations | `8f800848` | `relay.css` |
+| C0601 | Relay compact execution filters and receipt actions use balanced reachable targets | `8f800848` | `relay.css` |
+| C0602 | Relay compact audit facts stack label above value while retaining the full step comparison table | `8f800848` | `relay.css` |
+| C0603 | Hook activity filter and names preserve authored direction without changing existing subject redaction | `8f800848` | `hook-activity.tsx` |
+| C0604 | Hook sample fields retain technical direction and result messages preserve authored direction | `8f800848` | `hook-activity.tsx` |
+| C0605 | Hook activity session action wraps, and navigation glyphs follow RTL reading direction | `8f800848` | `relay-hooks-refinement.css` |
+| C0606 | Hook activity compact filters and rows retain readable control space | `8f800848` | `relay-hooks-refinement.css` |
+
+Source-level implementation only. Two atomic product commits were applied to the existing campaign branch. Related declarations implementing one user-facing behavior are grouped. No manual CI dispatch, tests executed, screenshots inspected, branch creation or merge. Changes are confined to UI presentation, search state and keyboard navigation; no backend contracts, run verdicts, receipt data, grant decisions, credential masking, hook execution or subject redaction were changed. Pending qualification includes search error and stale-result journeys, virtualized keyboard selection, IME, compact layout, RTL, receipt evidence, typecheck, palette parity and guardrails. This remains an implementation checkpoint, not acceptance evidence.
+
+**New cadence progress: 606 / 1,000 implemented, 0 / 1,000 qualified; block 3: 106 / 250.** 144 refinements remain before the third owner checkpoint.
