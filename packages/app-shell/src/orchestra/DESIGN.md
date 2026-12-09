@@ -527,6 +527,10 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   long action labels wrap rather than displace their icons.
   Existing responsive Outline/Inspector panels, keyboard actions, validation, simulation and persistence
   contracts remain in force.
+- **Plugins.** Keep search and its recovery action reachable in compact widths, restoring input focus when
+  cleared. A positive behavior badge is reserved for instructions confirmed active by the server; locally saved
+  or enabled instructions retain a neutral state. Application receipts use the shared soft surface with a
+  wrapping message and a separate Retry action. Authored behavior descriptions keep their own direction.
 - **Focus.** A visible ring in `--orchestra-accent` on every interactive element (`hit-areas.spec.ts` pins it).
 - **Clipping.** Anything cut off gets a fade mask, never a hard edge.
 
