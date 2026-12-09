@@ -552,3 +552,31 @@
   .hk-order button[data-move="up"] { grid-column: 3; }
   .hk-order button[data-move="down"] { grid-column: 4; }
 }
+
+.hk-activity-time .hk-session-link {
+  min-block-size: 28px;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.hk-test-path .wf-ic:dir(rtl),
+.hk-activity-row .wf-actions .wf-ic:dir(rtl) {
+  transform: scaleX(-1);
+}
+@container hook-activity (max-width: 420px) {
+  .hk-activity-filters .hk-activity-hook {
+    inline-size: 100%;
+  }
+  .hk-activity-filters .wf-range > button {
+    flex: 1 1 108px;
+    min-block-size: 36px;
+    justify-content: center;
+    white-space: normal;
+  }
+  .hk-activity-filters > .mx-link {
+    min-block-size: 36px;
+  }
+  .hk-activity-row {
+    padding: 12px 10px;
+  }
+}

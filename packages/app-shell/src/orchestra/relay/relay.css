@@ -3069,3 +3069,91 @@ html[data-color-scheme="light"] .wf-editor {
   .wf-ndv .wf-kv dd { margin-block-end: 8px; }
   .wf-ndv-switcher { flex-wrap: wrap; }
 }
+
+/* Readable execution evidence without changing execution or audit semantics. */
+.wf-exec .wf-runs { container: relay-runs / inline-size; }
+.wf-receipt { container: relay-receipt / inline-size; }
+.wf-run small {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.wf-run[aria-selected="true"]:dir(rtl) {
+  box-shadow: inset -2px 0 var(--wf-run-accent);
+}
+.wf-phase b {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.wf-wait-head > .wf-ic,
+.wf-alert > .wf-ic {
+  flex: none;
+}
+.wf-alert > span {
+  min-inline-size: 0;
+  white-space: pre-wrap;
+}
+.wf-check-top > bdi {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.wf-check pre {
+  padding: 8px 10px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--mx-soft);
+}
+.wf-check pre:focus-visible,
+.wf-json-reader:focus-visible,
+.wf-sent-reader:focus-visible,
+.wf-receipt-inner .wf-steps:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+}
+.wf-json-reader,
+.wf-sent-reader {
+  max-block-size: min(360px, 52dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.wf-receipt-inner .wf-steps {
+  scroll-padding-inline: 12px;
+}
+.wf-receipt-inner .wf-steps > .mx-row.phase {
+  overflow-wrap: anywhere;
+}
+.wf-receipt-inner .wf-audit .mx-row > span {
+  overflow-wrap: anywhere;
+}
+@container relay-runs (max-width: 300px) {
+  .wf-runs-filter .wf-tab {
+    flex: 1 1 90px;
+    min-block-size: 32px;
+    justify-content: center;
+  }
+}
+@container relay-receipt (max-width: 420px) {
+  .wf-rhead-actions,
+  .wf-wait-foot {
+    inline-size: 100%;
+  }
+  .wf-rhead-actions > .mx-btn:not(.icon),
+  .wf-wait-foot > .mx-btn,
+  .wf-receipt-inner > .mx-toolbar > .mx-btn {
+    flex: 1 1 120px;
+    min-block-size: 36px;
+    justify-content: center;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .wf-receipt-inner .wf-audit .mx-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .wf-receipt-inner .wf-audit .mx-row > span:first-child {
+    inline-size: 100%;
+  }
+}
