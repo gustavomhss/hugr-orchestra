@@ -200,3 +200,64 @@
   scroll-padding-block: 12px;
   pointer-events: auto;
 }
+
+.integrations-binding-card {
+  gap: 12px;
+}
+.integrations-binding-identity,
+.integrations-dialog-identity {
+  display: block;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  padding: 9px 12px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--mx-soft);
+  color: var(--mx-strong);
+  font-size: var(--orchestra-font-size-sm);
+  line-height: 1.6;
+}
+.integrations-list .integrations-binding-actions {
+  display: grid;
+  gap: 6px;
+  padding: 0;
+  list-style: none;
+}
+.integrations-list .integrations-binding-actions > li {
+  margin: 0;
+  padding-inline-start: 10px;
+  border-inline-start: 2px solid var(--mx-line);
+  overflow-wrap: anywhere;
+}
+.integrations-binding-card > .mx-btn {
+  align-self: flex-start;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.integrations-fields textarea {
+  max-block-size: max(100px, 48dvh);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.integrations-select:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+}
+@container integrations-content (max-width: 420px) {
+  .integrations-section > .mx-btn,
+  .integrations-binding-card > .mx-btn {
+    inline-size: 100%;
+    min-block-size: 36px;
+    justify-content: center;
+  }
+}
+@media (max-width: 420px) {
+  .integrations-dialog .mx-dialog-foot > .mx-btn {
+    flex: 1 1 110px;
+    min-block-size: 36px;
+    justify-content: center;
+    text-align: center;
+  }
+}

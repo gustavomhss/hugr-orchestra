@@ -314,11 +314,11 @@ export function IntegrationsScreen(props: { model: Model; basic: boolean; profil
                 {(id) => {
                   const item = () => props.model.state.bindings.find((item) => item.sessionID === id)
                   return (
-                    <li class="mx-card" hidden={!item()}>
-                      <bdi dir="ltr">
+                    <li class="mx-card integrations-binding-card" hidden={!item()}>
+                      <bdi class="integrations-binding-identity" dir="ltr">
                         <code>{id}</code>
                       </bdi>
-                      <ul>
+                      <ul class="integrations-binding-actions">
                         <For each={item()?.actions ?? []}>
                           {(action) => (
                             <li>
