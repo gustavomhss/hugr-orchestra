@@ -173,7 +173,7 @@ export function ShortcutsEditor(props: { badge?: JSX.Element }) {
             {(row) => (
               <div class="mx-row" role="listitem" data-shortcut-id={row.id}>
                 <div class="mx-grow">
-                  <strong>{row.title}</strong>
+                  <strong dir="auto" title={row.title}>{row.title}</strong>
                   <small>{kind(row)}</small>
                 </div>
                 <span class="shortcuts-keys">
@@ -181,7 +181,7 @@ export function ShortcutsEditor(props: { badge?: JSX.Element }) {
                     when={labels(row.config).length}
                     fallback={<kbd class="mx-badge">{language.t("orchestra.shortcuts.unassigned")}</kbd>}
                   >
-                    <For each={labels(row.config)}>{(label) => <kbd class="mx-badge">{label}</kbd>}</For>
+                    <For each={labels(row.config)}>{(label) => <kbd class="mx-badge" dir="ltr">{label}</kbd>}</For>
                   </Show>
                 </span>
                 <button
@@ -274,6 +274,7 @@ function ShortcutDialog(props: {
               ref={field}
               name="binding"
               type="text"
+              dir="ltr"
               readOnly
               autofocus
               value={props.labels(draft()).join(", ")}
