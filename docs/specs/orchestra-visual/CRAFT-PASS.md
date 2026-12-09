@@ -178,4 +178,14 @@ Reviewed both light/dark desktop and 390px compact palette captures from artifac
 - `473c3816`: compact deep-match browser journeys additionally check 390px branch-count visibility, containment and placement below the label, in both themes.
 - `09c0f72a`: update the design contract.
 
-[Linux run 48199754038](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48199754038) pins `09c0f72ab9e485b4640047ef98e1dae82bd55853`; qualification of both capability suites, guardrails, palette parity and typechecks is pending. Existing accepted palette and Settings evidence remains recorded. Temporary workflow retained for the in-flight capability qualification; remove after reconciliation. No new product branch, no merge, no claim of 500 independent improvements.
+[Linux run 48199754038](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48199754038) pins `09c0f72ab9e485b4640047ef98e1dae82bd55853`; both jobs passed: 17 browser journeys (1.1m), 78 guardrails across 247 changed paths with zero findings/errors, app/E2E typecheck, canonical palette generation and 16 palette tests (100 assertions). Artifact 16235817839 contains rendered evidence; reviewed the compact Tools/Toolkit, 390px skill tree and desktop deep-match screenshots in both themes. Temporary workflow removed in `3768e905` after reconciliation. Existing accepted palette and Settings evidence remains recorded. No new product branch, no merge, no claim of 500 independent improvements.
+
+## Compact catalog density and Relay rule surfaces
+
+- `b757575e` and `afbed100`: reduce compact tool summary minimum from 112px to 78px; align identity without reducing type size; remove redundant tab-strip bottom margin; tighten Toolkit padding.
+- `12e05a18` + `d7fd4122`: browser geometry checks and design contract. [Linux run 48201784682](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48201784682), pinned to `d7fd4122cf03270b5e0823197f2b8b5ff032a79b`, passed four browser journeys (17.6s), guardrails (78 rules / 246 changed paths / zero findings), app/E2E typecheck, palette parity and 16 palette tests (100 assertions). Artifact 16236821760 contains the density captures, not yet manually reviewed.
+- `dfa10e9b` and `b19d48e0`: compact Hook order uses two grid rows, keeps full authored name and state visible and reserves 36px move controls; isolate direction without changing order semantics.
+- `36e75956`: bound compact rule conditions and translated action labels, retain 36px removal target alongside the input.
+- `00094511` + `6d990722`: test actual 390px condition geometry and a synthetic paused hook with a long name, asserting no writes during inspection; update design contract.
+
+[Linux run 48202242818](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48202242818) qualifies the Relay slice pinned to `6d9907226d44570dc47509e80ee380f989f50dfb`; outcome pending. Preserve workflow until reconciliation, then remove. No new product branch or merge; commit count is not a count of independent improvements.
