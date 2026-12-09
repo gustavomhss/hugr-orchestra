@@ -356,3 +356,48 @@
     min-block-size: min(180px, 40dvh);
   }
 }
+
+.orchestra-skills-grid .mx-card-foot {
+  border-block-start: 1px solid var(--mx-line);
+  padding-block-start: 12px;
+}
+.skills-reader-toolbar > :is(.mx-btn, .mx-link) {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@container skills-catalog (max-width: 360px) {
+  .orchestra-skills-grid .skills-card {
+    padding: 16px;
+  }
+  .orchestra-skills-grid .mx-card-foot > .mx-btn,
+  .skills-read-error > .mx-btn {
+    inline-size: 100%;
+    min-block-size: 36px;
+    justify-content: center;
+  }
+  .skills-opening {
+    inline-size: 100%;
+    text-align: center;
+  }
+  .skills-source-filter {
+    gap: 4px;
+    padding-inline: 6px;
+  }
+}
+@container skills-catalog (max-width: 260px) {
+  .skills-source-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 420px) {
+  .orchestra-skills-dialog .mx-dialog-foot > .mx-btn {
+    flex: 1 1 120px;
+    min-block-size: 36px;
+    justify-content: center;
+    text-align: center;
+  }
+  .skills-reader-source {
+    padding: 10px;
+  }
+}
