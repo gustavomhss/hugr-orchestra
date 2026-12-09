@@ -200,7 +200,7 @@ export function AtlasHomeWorkspace(props: {
           />
         </div>
         <Show when={saved.error}>
-          <p class="atn-muted">
+          <p class="atn-muted athome-recent-error" role="alert">
             {language.t("orchestra.atlas.home.recentError")}{" "}
             <Btn label={language.t("orchestra.atlas.v2.retry")} onClick={() => void refetch()} />
           </p>
@@ -215,7 +215,7 @@ export function AtlasHomeWorkspace(props: {
             each={recent()}
             fallback={
               <Show when={!saved.loading && !saved.error}>
-                <p class="atn-muted">{language.t("orchestra.atlas.home.noRecent")}</p>
+                <p class="atn-muted" role="status">{language.t("orchestra.atlas.home.noRecent")}</p>
               </Show>
             }
           >
