@@ -1360,3 +1360,86 @@ Source-level implementation checkpoint. Two atomic fast-forward product commits 
 Source-level implementation checkpoint. Three atomic fast-forward product commits were applied to the existing campaign branch. Related declarations supporting the same user-facing outcome are grouped. The corrective commit `13ec1dd1` is deliberately not counted: it prevents stale asynchronous mention and file-search selection and hardens an existing Board Escape target check. No manual CI dispatch, executed tests, rendered screenshots, branch creation or merge. Changes address setup/recovery presentation, status and focus, compact layouts, and Board detail/reading surfaces. Backend contracts, permission rules, credential masking, document sanitization, task decisions, and actual forecast calculations were not changed. The first-run card styling and error page layout are presentation choices requiring visual qualification. Pending consolidated qualification includes shared component typecheck, keyboard/IME, responsive dark/light and RTL, Dashboard and Claude sign-in journey, error recovery, Board focus/reader/forms, and guardrails. This remains an implementation checkpoint, not acceptance evidence.
 
 **New cadence progress: 926 / 1,000 implemented, 0 / 1,000 qualified; block 4: 176 / 250.** 74 refinements remain before the consolidated qualification gate.
+
+### Block 4 — completion: configuration catalogs and operations readers
+
+| ID | Product refinement | Evidence commit(s) | Evidence files (relative to chapters) |
+| --- | --- | --- | --- |
+| C0927 | Schedule search uses the active locale and supports Escape to clear the query without closing the surrounding surface | `c29bdf44`, `0564b398` | `schedule.tsx` |
+| C0928 | Schedule task cards preserve complete task identity and expose full prompts through bounded keyboard-scrollable readers | `c29bdf44`, `0564b398` | `schedule.tsx`, `schedule.css` |
+| C0929 | Schedule source errors preserve authored direction | `c29bdf44`, `0564b398` | `schedule.tsx` |
+| C0930 | Schedule task execution exposes its pending state | `c29bdf44`, `0564b398` | `schedule.tsx` |
+| C0931 | Schedule missed-run and prior-session evidence occupy distinct readable surfaces with reachable session actions | `c29bdf44`, `0564b398` | `schedule.tsx`, `schedule.css` |
+| C0932 | Schedule failed-run log has a named keyboard-readable region | `c29bdf44`, `0564b398` | `schedule.tsx` |
+| C0933 | Schedule prompt editor preserves a useful bounded resizable writing area | `c29bdf44`, `0564b398` | `schedule.tsx`, `schedule.css` |
+| C0934 | Schedule dialog exposes pending submission and retains complete validation errors | `c29bdf44`, `0564b398` | `schedule.tsx`, `schedule.css` |
+| C0935 | Schedule modal Escape does not close during IME composition | `c29bdf44`, `0564b398` | `schedule.tsx` |
+| C0936 | Workspace catalog exposes its loading state | `c29bdf44`, `0564b398` | `workspaces.tsx` |
+| C0937 | Workspace cards present a distinct technical path surface with complete workspace and branch identity | `c29bdf44`, `0564b398` | `workspaces.tsx`, `workspaces.css` |
+| C0938 | Workspace active card distinguishes its primary open-chat action | `c29bdf44`, `0564b398` | `workspaces.tsx` |
+| C0939 | Workspace failure recovery uses a reachable retry button | `c29bdf44`, `0564b398` | `workspaces.tsx`, `workspaces.css` |
+| C0940 | Workspace card metadata wraps and its action footer retains a separate visual boundary | `c29bdf44`, `0564b398` | `workspaces.css` |
+| C0941 | Plugins catalog search preserves authored direction and supports Escape to clear it | `c29bdf44`, `0564b398` | `plugins.tsx` |
+| C0942 | Plugins catalog no longer presents an earlier application receipt as current while a new settings set is being applied | `c29bdf44`, `0564b398` | `plugins.tsx` |
+| C0943 | Plugins cards expose complete descriptions in bounded keyboard-scrollable reading surfaces | `c29bdf44`, `0564b398` | `plugins.tsx`, `plugins.css` |
+| C0944 | Plugins configuration fields and dialog headings preserve authored direction | `c29bdf44`, `0564b398` | `plugins-dialog.tsx` |
+| C0945 | Plugins instructions editor retains a bounded resizable multiline editing area | `c29bdf44`, `0564b398` | `plugins-dialog.tsx`, `plugins.css` |
+| C0946 | Skills catalog supports clearing active filters even with matching results and Escape clears the search query | `c29bdf44`, `0564b398` | `skills.tsx`, `skills.css` |
+| C0947 | Skills inventory exposes refresh progress on its controls and retained result list | `c29bdf44`, `0564b398` | `skills.tsx` |
+| C0948 | Skills cards expose complete descriptions in bounded keyboard-scrollable readers | `c29bdf44`, `0564b398` | `skills.tsx`, `skills.css` |
+| C0949 | Skills reader and editor expose pending preview preparation and writes | `c29bdf44`, `0564b398` | `skills-dialog.tsx` |
+| C0950 | Skills editor preserves authored field direction and does not dismiss during IME composition | `c29bdf44`, `0564b398` | `skills-dialog.tsx` |
+| C0951 | Skills instructions editor preserves a useful minimum height and bounded multiline editing | `c29bdf44`, `0564b398` | `skills-dialog.tsx`, `skills.css` |
+| C0952 | Skills reader separates the authored summary from source content and preserves its reading direction | `c29bdf44`, `0564b398` | `skills-dialog.tsx`, `skills.css` |
+| C0953 | Skills exact-source reader retains a bounded scrollable area and visible scrollbar | `c29bdf44`, `0564b398` | `skills.css` |
+| C0954 | Lean search supports Escape without dismissing the surrounding history surface | `c29bdf44`, `0564b398` | `lean-view.tsx` |
+| C0955 | Lean table announces pending metrics refresh | `c29bdf44`, `0564b398` | `lean-view.tsx` |
+| C0956 | Lean expanded history retains visible selected-row hierarchy and full label identity | `c29bdf44`, `0564b398` | `lean-view.tsx`, `lean.css` |
+| C0957 | Lean long command evidence uses a bounded keyboard-scrollable reader and history Escape respects composition | `c29bdf44`, `0564b398` | `lean-detail.tsx`, `lean.css` |
+| C0958 | Flight Engineer meeting inventory rejects stale search and pagination results and prevents selection of previous-query records | `99fc8a6f`, `0564b398` | `flight-engineer/meetings.tsx` |
+| C0959 | Flight Engineer pagination preserves loaded meetings after a page failure and remains available when a local view has no matches | `99fc8a6f`, `0564b398` | `flight-engineer/meetings.tsx` |
+| C0960 | Flight Engineer person filter retains the selected identity when the current page lacks that person | `99fc8a6f`, `0564b398` | `flight-engineer/meetings.tsx` |
+| C0961 | Flight Engineer meeting search preserves authored input direction and supports Escape to clear it | `99fc8a6f`, `0564b398` | `flight-engineer/meetings.tsx` |
+| C0962 | Flight Engineer initial meeting inventory failure offers explicit retry | `99fc8a6f`, `0564b398` | `flight-engineer/meetings.tsx`, `flight-engineer/flight-engineer.css` |
+| C0963 | Flight Engineer meeting list supports arrow and Home/End keyboard navigation | `99fc8a6f`, `0564b398` | `flight-engineer/meetings.tsx` |
+| C0964 | Flight Engineer meeting metadata exposes machine-readable timestamps and full participant labels | `99fc8a6f`, `0564b398` | `flight-engineer/meetings.tsx` |
+| C0965 | Flight Engineer compact meeting rows preserve status labels and numeric metadata without clipping | `99fc8a6f`, `0564b398` | `flight-engineer/flight-engineer.css` |
+| C0966 | Activity Monitor filters preserve authored input direction and support Escape to clear the current tab filter | `99fc8a6f`, `0564b398` | `activity/page.tsx` |
+| C0967 | Activity Monitor disk table exposes a named keyboard-scrollable region | `99fc8a6f`, `0564b398` | `activity/disk.tsx` |
+| C0968 | Activity Monitor disk measurement paths preserve exact technical identity and wrap within the table | `99fc8a6f`, `0564b398` | `activity/disk.tsx`, `activity/activity.css` |
+| C0969 | Activity Monitor disk measurement issues use separate readable path/reason entries | `99fc8a6f`, `0564b398` | `activity/disk.tsx`, `activity/activity.css` |
+| C0970 | Activity Monitor external-cache table exposes a named keyboard-scrollable region | `99fc8a6f`, `0564b398` | `activity/external-caches.tsx` |
+| C0971 | Activity Monitor external-cache names and owners preserve authored identity | `99fc8a6f`, `0564b398` | `activity/external-caches.tsx` |
+| C0972 | Activity Monitor table headers wrap instead of forcing unnecessarily wide tracks | `99fc8a6f`, `0564b398` | `activity/activity.css` |
+| C0973 | RAG Studio retained source readers have context-specific accessible names | `99fc8a6f`, `0564b398` | `rag-studio/source-text.tsx`, `rag-studio/files.tsx`, `rag-studio/question.tsx` |
+| C0974 | RAG Studio source and trace readers adapt their height to short viewports | `99fc8a6f`, `0564b398` | `rag-studio/studio.css` |
+| C0975 | RAG Studio releases sticky navigation space in short windows | `99fc8a6f`, `0564b398` | `rag-studio/studio.css` |
+| C0976 | CI inventory search preserves authored input direction and supports Escape to clear the query | `bc5f6ae1` | `cicd.tsx` |
+| C0977 | CI pipeline card exposes pending stop state without changing execution behavior | `bc5f6ae1` | `cicd.tsx` |
+| C0978 | CI pipeline command preview preserves complete multiline text in a bounded keyboard-readable technical surface | `bc5f6ae1` | `cicd.tsx`, `cicd.css` |
+| C0979 | CI workflow inventory announces pending refresh | `bc5f6ae1` | `cicd.tsx` |
+| C0980 | CI workflow source preview exposes its exact path as a named reading region | `bc5f6ae1` | `cicd.tsx` |
+| C0981 | CI modal Escape respects IME composition | `bc5f6ae1` | `cicd-dialogs.tsx` |
+| C0982 | CI dialog and pipeline rename retain authored text direction | `bc5f6ae1` | `cicd-dialogs.tsx` |
+| C0983 | CI dialog errors preserve complete authored paragraphs | `bc5f6ae1` | `cicd-dialogs.tsx`, `cicd.css` |
+| C0984 | CI command editor retains a bounded resizable monospaced editing surface | `bc5f6ae1` | `cicd-dialogs.tsx`, `cicd.css` |
+| C0985 | CI live log follows output only while the reader remains at the tail and exposes a named scroll region | `bc5f6ae1` | `cicd-dialogs.tsx`, `cicd.css` |
+| C0986 | MCP search preserves authored input direction and supports Escape to clear it | `bc5f6ae1` | `mcp.tsx` |
+| C0987 | MCP inventory failure preserves complete authored diagnostic text | `bc5f6ae1` | `mcp.tsx`, `mcp.css` |
+| C0988 | MCP inventory exposes pending refresh | `bc5f6ae1` | `mcp.tsx` |
+| C0989 | MCP authentication pending message and existing cancel action occupy a distinct surface | `bc5f6ae1` | `mcp.tsx`, `mcp.css` |
+| C0990 | MCP tool inventory exposes a bounded keyboard-scrollable region with full technical tool names | `bc5f6ae1` | `mcp-dialogs.tsx`, `mcp.css` |
+| C0991 | Provider inventory search preserves authored input direction and supports Escape to clear it | `bc5f6ae1` | `providers-list.tsx` |
+| C0992 | Provider confirmation dialog exposes pending submission and authored heading identity | `bc5f6ae1` | `providers-dialogs.tsx` |
+| C0993 | Provider inventory and confirmation failure preserve readable authored paragraphs | `bc5f6ae1` | `providers-list.tsx`, `providers-dialogs.tsx`, `providers.css` |
+| C0994 | Guardrails distinguishes idle, unavailable and unchecked state feedback | `bc5f6ae1` | `guardrails/guardrails.tsx` |
+| C0995 | Guardrails failure evidence uses a bounded keyboard-scrollable reader | `bc5f6ae1` | `guardrails/guardrails.tsx`, `guardrails/guardrails.css` |
+| C0996 | Guardrails finding excerpt and rule samples expose separately named keyboard-scrollable regions | `bc5f6ae1` | `guardrails/guardrails.tsx`, `guardrails/guardrails.css` |
+| C0997 | Guardrails rule prose preserves authored direction and paragraphs | `bc5f6ae1` | `guardrails/guardrails.tsx`, `guardrails/guardrails.css` |
+| C0998 | Guardrails active rule filters have an explicit reset and Escape clears the search | `bc5f6ae1` | `guardrails/guardrails.tsx`, `guardrails/guardrails.css` |
+| C0999 | Guardrails navigation respects composing and modified keys and closing a compact rule restores search focus | `bc5f6ae1` | `guardrails/guardrails.tsx` |
+| C1000 | Guardrails compact detail surfaces retain more readable content and reachable actions and release sticky space in short windows | `bc5f6ae1` | `guardrails/guardrails.css` |
+
+Source-level implementation checkpoint. Four atomic product commits cover the previously unrecorded catalog/reader pass and its final operations refinement. Corrections to earlier changes in `0564b398` and the Lean status color restoration are not counted separately. No generated asset, documentation-only or CI change is counted. Backend contracts, execution policy, authorization, credential masking, and receipt/metric meanings are unchanged. Meeting list pagination and log-tail following are presentation/navigation behavior changes requiring regression qualification. The current source checkpoint has not yet passed typecheck, guardrails, palette generation or rendered visual checks.
+
+**New cadence progress: 1,000 / 1,000 implemented, 0 / 1,000 qualified; block 4: 250 / 250.** The owner-directed consolidated qualification gate may now start. No merge or release acceptance is asserted.
