@@ -1,0 +1,48 @@
+{
+  "schema": "genesis-s3-semantic-review-transport-receipt/v1",
+  "workflow_commit": "b72b5dbe4e68c60ff5bd049de1cd230e2270f7a1",
+  "run": {
+    "id": 48342939193,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/48342939193",
+    "job_id": 148442151083,
+    "conclusion": "success",
+    "head_sha": "b72b5dbe4e68c60ff5bd049de1cd230e2270f7a1"
+  },
+  "artifact": {
+    "id": 16302988661,
+    "name": "genesis-s3-semantic-review-transport",
+    "bytes": 3196277,
+    "sha256": "918d162ee52f55e932af5200a9a65cb1adcfaf25b34022183ad1c87b6d68cff6",
+    "verification": "GitHub artifact metadata and upload log agree; ZIP not independently downloaded"
+  },
+  "summary": {
+    "state": "TRANSPORT_VERIFIED_NOT_ADMITTED",
+    "candidate_index_commit": "7f1f1e1e5cdec468e5f112958bdcf33f73e8e00c",
+    "product_comparison_commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "semantic_admission": "PENDING",
+    "runtime_binding": "NOT_RUN",
+    "activation": "NOT_RUN",
+    "documents": 11,
+    "candidate_body_bytes": 140311,
+    "historical_source_groups": 263,
+    "source_reference_occurrences": 2030,
+    "current_source_groups": 257,
+    "changed_source_groups": 64,
+    "historical_only_current_equivalence_holds": 1,
+    "historical_review_receipts": 14,
+    "build_edges": 23,
+    "oracles": 7,
+    "entry_catalog_h2": 18,
+    "ready_for_independent_review": [
+      "L1"
+    ],
+    "later_waves": "WAIT_PREDECESSOR_ADMISSION",
+    "new_judge_votes": 0,
+    "deduplicated_objects": 446
+  },
+  "limits": [
+    "Transport success verifies assembly only. L1 is eligible for independent review; L2–L4 remain blocked by predecessor acceptance.",
+    "No new J1/J2 votes, native binding, publication, consumer use, activation, or current-source equivalence for historical-only hold."
+  ],
+  "state": "TRANSPORT_VERIFIED_NOT_ADMITTED"
+}
