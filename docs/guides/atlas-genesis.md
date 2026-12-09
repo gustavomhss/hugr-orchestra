@@ -196,4 +196,6 @@ The installer does not create approvals, change an active carrier generation, or
 unreviewed documents authoritative. The actual native reader must accept the relocated
 copy; a nonportable carrier/store is refused. Desktop's owned server discovers this registry
 by default; an explicitly configured `ORCHESTRA_ATLAS_GENESIS_CONFIG` still takes precedence.
-Use a stable standalone CLI install until Desktop's packaged companion is available.
+Desktop builds also carry their target-specific, manifest-pinned Genesis companion. The Desktop-owned CLI (`orchestra-<target>`, with `.exe` on Windows) can run the same install command; no separate standalone CLI is required. On Linux and Windows, the owned CLI is installed into the Desktop userData CLI cache when Desktop starts. On macOS, it is in the app's `Contents/Resources/cli` directory. Invoke the owned binary by its absolute path, followed by `genesis install-bundle` and the three absolute paths above.
+
+An installation made by the Desktop-owned CLI retains its verified reader with the private generation. The registry pins its SHA-256, so a Desktop update, app relocation or CLI cache cleanup cannot invalidate an otherwise readable generation. Reader tampering is refused before executing the governed read. This does not publish or activate an unapproved corpus.
