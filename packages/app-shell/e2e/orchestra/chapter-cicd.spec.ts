@@ -203,6 +203,15 @@ test("inventory and preview failures are recoverable", async ({ page }) => {
   await expect(page.locator('[data-slot="cicd-workflows"]').getByRole("alert")).toHaveText(
     "Could not load repository workflows.",
   )
+  const search = page.getByRole("textbox", { name: "Search CI/CD" })
+  await search.fill("missing-workflow")
+  await expect(page.locator('[data-slot="cicd-workflows"]').getByRole("alert")).toHaveText(
+    "Could not load repository workflows.",
+  )
+  await expect(page.locator('[data-mx-page="cicd"] .mx-empty')).toHaveCount(0)
+  await page.locator(".cicd-clear-search").press("Enter")
+  await expect(search).toBeFocused()
+  await expect(search).toHaveValue("")
   state.list = false
   await page.getByRole("button", { name: "Retry", exact: true }).click()
   await expect(workflowRows(page)).toHaveCount(2)
@@ -267,8 +276,24 @@ test("pipelines are created, validated, edited, searched, persisted per profile 
   await search.fill("release.yaml")
   await expect(card).toHaveCount(0)
   await expect(workflowRows(page).locator("strong")).toHaveText([".github/workflows/release.yaml"])
-  await search.fill("")
+  await search.fill("unmatched-inventory")
+  await expect(page.locator('[data-mx-page="cicd"] .mx-empty[role="status"]')).toHaveText("No matching results")
+  await page.setViewportSize({ width: 390, height: 740 })
+  const clear = page.locator(".cicd-clear-search")
+  await expect.poll(() => clear.evaluate((button) => {
+    const toolbar = button.closest(".mx-toolbar")!
+    const bounds = toolbar.getBoundingClientRect()
+    const input = toolbar.querySelector("input")!.getBoundingClientRect()
+    const action = button.getBoundingClientRect()
+    return input.width >= 120 && action.width > 0 &&
+      [input, action].every((box) => box.left >= bounds.left - 1 && box.right <= bounds.right + 1)
+  })).toBe(true)
+  await clear.press("Enter")
+  await expect(search).toBeFocused()
+  await expect(search).toHaveValue("")
   await expect(workflowRows(page)).toHaveCount(2)
+  await page.screenshot({ path: test.info().outputPath("cicd-compact-inventory.png") })
+  await page.setViewportSize({ width: 1440, height: 900 })
 
   await page.reload()
   await expect(card.locator(".mx-badge")).toHaveText(["Not run"])
