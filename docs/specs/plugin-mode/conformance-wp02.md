@@ -58,3 +58,20 @@ New suites: `packages/core/test/plugin-host-conformance.test.ts`, `packages/core
 | C12 | Registry positive control resolves four distinct fixture identities; strict new ID decoding. | The final fourth-adapter integration must exercise real composition, config, model selection and execution without vendor-specific Core/common changes. |
 
 No case above is waived. A passing fixture proves only the exercised contract behavior. The pre-extraction test specification and baseline receipts are complete. WP03 may implement the actual port and shared runtime against the strict assertions. All red assertions must be resolved, and the later real-adapter/conformance obligations remain explicit release gates. Do not interpret this ledger as approval to enable Gemini/GLM or merge.
+
+## WP03 — first implementation receipts
+
+| Revision / run | Scope | Result |
+| --- | --- | --- |
+| `9a54d4e` / [48392950542](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48392950542) | Registry, inherited selection and selected runner regressions | 38 pass, 0 fail; Omni 3 spawns, 0 delegated. Five registry red assertions and the missing inherited host assertion passed. Guards and Atlas Guard passed at this revision. |
+| `08ab88c` / [48393838497](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48393838497) | Core strict identity, current and legacy config, global settings and trust regression | 54 pass, 0 fail. All ten strict registry/identity assertions in the file passed. |
+| `08ab88c` / [48393847041](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48393847041) | Protocol identity wire round trip | 2 pass, 0 fail. |
+| `08ab88c` / [48393856853](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48393856853) | Official deterministic Client generation and generator/client checks | Qualified, artifact 16329926989; 1 outer test pass; 11 Omni spawns, 0 delegated. |
+| `08ab88c` / [48393864327](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48393864327) | Official deterministic config schema generation | Qualified, artifact 16330456455; 26 pass, 0 fail; 6 Omni spawns, 0 delegated. |
+| `2bb0e21` / [48394413287](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48394413287) | Capability intersection, mandatory admission, tool boundary and selected regressions | 38 pass, 0 fail; all six C09 assertions passed; 3 Omni spawns, 0 delegated. |
+
+Downloaded the official artifacts and verified every produced file against its provenance SHA-256. Only two generated files differed. Integrated their exact Git blobs at `2421464`: Client `packages/client/src/generated/types.ts` = `bd51ec839760071cdb2d54d6b0be110ac5773476`; config `schema/config.json` = `0b72c5aa56e0f505114a375b31fcd0b5f19ec708`. Other generated files unchanged. Generation was performed by the official producers on the identity revision, not hand-authored. The intervening capability commit did not modify protocol/schema/codegen inputs; final-head generated consistency and typecheck remain required.
+
+**Baseline target assertions:** 17 of the 20 previously red assertions now have passing receipts at their implementation revisions. The remaining three concern empty stream, missing terminal, and duplicate step start. This is not a measure of whole-product completion. Tests were scoped; full regression, typechecks, generic account/catalog composition, optional ports, per-runtime negotiation binding, shared delivery/ACP extraction and actual vendor qualification remain outstanding. Legacy Claude capability behavior is preserved as an explicit compatibility profile until its migration and qualification; new hosts require their own declared and qualified profile. The intersection helper is tested, but live negotiation is not yet integrated into a real new adapter.
+
+Current PR remains draft. Do not merge or enable a new provider based on these receipts.
