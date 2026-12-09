@@ -1,0 +1,702 @@
+{
+  "schema": "genesis-s3-maestro-seat-composition-deltas/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "routing": {
+    "commit": "0d54f87dc71fdac0a492f9c36a4c4f1b0d79089b",
+    "path": "docs/atlas-genesis-requalification/s3-shared-source-routing-18.json",
+    "git_blob_sha": "77aa67d2bc6e6282a90105bc3812ec75c195422c"
+  },
+  "prior_notes": {
+    "path": "docs/atlas-genesis-requalification/s3-relay-l1-intake-20.json",
+    "git_blob_sha": "586d39962538789465fb9ccbd28e0d144f51ce7f"
+  },
+  "counts": {
+    "reviewed_groups": 12,
+    "reviewed_edges": 100,
+    "cumulative_reviewed_groups": 21,
+    "cumulative_reviewed_edges": 167,
+    "remaining_changed_groups": 42,
+    "remaining_changed_edges": 339
+  },
+  "entries": [
+    {
+      "id": "S3-R-073",
+      "path": "modules/maestro/coordination/package.json",
+      "historical_git_blob": "97397b0bc609fcf842f654ecbad2f4dd66d8d8d4",
+      "current_git_blob": "32ed3832ad4fa45f62b065f30ef3b7eb61bc65f1",
+      "consumers": [
+        {
+          "key": "s3-l1-maestro",
+          "index": 19,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 70,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 70,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 73,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 73,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 73,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 73,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 73,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 54,
+      "new_split_lines": 55,
+      "line_delta_count": 3,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Manifest upgrades fast-xml-parser 5.7.3 to 5.12.0 and adds workspace dependency on engine-claude-code. No dependency install or compatibility test inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-075",
+      "path": "modules/maestro/coordination/playbooks/maestro-run/governed/SKILL.md",
+      "historical_git_blob": "445d4762380d71b8a69aeaf850b4ea23d0292ee9",
+      "current_git_blob": "21f3689603f0b986566af2f5d63bd85c22725b45",
+      "consumers": [
+        {
+          "key": "s3-l1-maestro",
+          "index": 21,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 72,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 72,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 75,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 75,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 75,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 75,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 75,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 129,
+      "new_split_lines": 161,
+      "line_delta_count": 48,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Governed playbook adds explicitly owner-requested local review-check preparation, separate from governed admission. Documents profile/tier selection, limited Deep support, scoped rereview, structured findings/routing/coverage/handoffs and owner-controlled disposition of unavailable lanes. Preserve not-examined/blocked distinctions. This is an authored contract; verify corresponding host paths and actual review receipts before asserting execution.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-076",
+      "path": "modules/maestro/coordination/README.md",
+      "historical_git_blob": "8f5371033cbd85f21898ee4e6e2ec98eba3010ad",
+      "current_git_blob": "6e5c80ad400e4aa811a90605a98b50a34600b542",
+      "consumers": [
+        {
+          "key": "s3-l1-maestro",
+          "index": 18,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 69,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 69,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 72,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 72,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 72,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 72,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 72,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 50,
+      "new_split_lines": 53,
+      "line_delta_count": 5,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "README documents Lucy's structured review-result/work-result and review-v2 receipts, catalog validation during packaging, review fan-out, scoped findings and severity constraints, and review-only profiles that do not produce a governed receipt. Invalid cards retain no verdict. Treat this as authored guidance; detailed implementation and compatibility evidence are still needed.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-077",
+      "path": "modules/maestro/coordination/script/seat.ts",
+      "historical_git_blob": "e9f2688d754f9e40173f022e15d2f9008bd653d6",
+      "current_git_blob": "0e51a272c0cb60832b95fea32a60c3334b1dac60",
+      "consumers": [
+        {
+          "key": "s3-l1-maestro",
+          "index": 22,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 73,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 73,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 76,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 76,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 76,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 76,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 76,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 183,
+      "new_split_lines": 183,
+      "line_delta_count": 2,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Seat generator resolves specialist source trees beneath modules/specialists/<id>, consistent with the previously verified Jimmy relocation; this change is a source locator, not proof of a successful build.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-082",
+      "path": "modules/maestro/coordination/src/playbook-content.ts",
+      "historical_git_blob": "396e6f586c07471a9b14d8b985043a4874d0c0dd",
+      "current_git_blob": "bb65a4d61108a42f89d8b5424757936efc480351",
+      "consumers": [
+        {
+          "key": "s3-l1-maestro",
+          "index": 27,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 78,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 78,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 81,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 81,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 81,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 81,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 81,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 45,
+      "new_split_lines": 54,
+      "line_delta_count": 13,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Playbook registry increases from five named roots to seven with maestro-modernization and maestro-skill-evaluation; adds diagnostics to declared tools and the modernization evidence-contract file to required content. Declared packaging scope only.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-083",
+      "path": "modules/maestro/coordination/src/roster.ts",
+      "historical_git_blob": "979ea02edc7ebe24c511d2511ca41518ec21df14",
+      "current_git_blob": "2ababb5d4e24f233c604cac12a6eefd631d5f6ce",
+      "consumers": [
+        {
+          "key": "s3-l1-maestro",
+          "index": 28,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l1-integrations",
+          "index": 49,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 79,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 79,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 82,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 82,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 82,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 82,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 82,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 243,
+      "new_split_lines": 253,
+      "line_delta_count": 10,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Roster grants non-review seats board proposals and movement requests while reserving board moves for Maestro in the documented contract; Lucy's review grants derive from the review-seat descriptor; Archie gains the hook-draft tool. The source declaration does not prove end-to-end authorization or actual availability.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-087",
+      "path": "modules/maestro/coordination/src/seat-skills-module.ts",
+      "historical_git_blob": "19f7786d82aa7043213a95a3e3e5eb8cb505d573",
+      "current_git_blob": "a3ed7947dbf9b8a632ca1deae91a0fc1e94c94b3",
+      "consumers": [
+        {
+          "key": "s3-l1-maestro",
+          "index": 32,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l1-integrations",
+          "index": 51,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 83,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 83,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 86,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 86,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 86,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 86,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 86,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 43,
+      "new_split_lines": 46,
+      "line_delta_count": 3,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Seat-skills build invokes ReviewCatalog.check for Lucy's embedded tree. This supplies the static call site behind the README's catalog-validation claim; no successful generated payload or exhaustive catalog semantics inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-088",
+      "path": "modules/maestro/coordination/src/seats/archie.ts",
+      "historical_git_blob": "82c7347a145df3858e83ca524d0837e546d0783f",
+      "current_git_blob": "af38c8c79a079aeaac76e3222f8447cbc222db8d",
+      "consumers": [
+        {
+          "key": "s3-l1-maestro",
+          "index": 33,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l1-integrations",
+          "index": 52,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 84,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 84,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 87,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 87,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 87,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 87,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 87,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 35,
+      "new_split_lines": 35,
+      "line_delta_count": 4,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Archie adds archie-hook to its skill list; role description includes unpublished event-hook/workflow drafts for owner review. The descriptor distinguishes drafting from publication, scope approval, dispatch and implementation.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-095",
+      "path": "modules/maestro/coordination/src/seats/lucy.ts",
+      "historical_git_blob": "8594fd48f16007aa116bb050358562dfb74d1d03",
+      "current_git_blob": "051fec44a1e7cff98ed82b2d4a4811b440769492",
+      "consumers": [
+        {
+          "key": "s3-l1-maestro",
+          "index": 40,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 91,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 91,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 94,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 94,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 94,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 94,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 94,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 21,
+      "new_split_lines": 34,
+      "line_delta_count": 27,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Lucy changes from the old empty skill list to four declared roots (lucy-review, lucy-lens, lucy-audit, team-stack), a structured review-result card, review-work-result-v1, strict resume and dedicated review marker. The descriptor states a read-only review/audit remit with confined verification, no self-review/delegation/install or merge authority. Do not equate an authored descriptor with verified runtime confinement.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-099",
+      "path": "modules/maestro/coordination/src/seats/seat.ts",
+      "historical_git_blob": "c75b784297a5f0fe35fbc62dbae235c3ea1b11a7",
+      "current_git_blob": "26aa339fe2a3630e9dfbd6a8b6786e8cdedf2e18",
+      "consumers": [
+        {
+          "key": "s3-l1-maestro",
+          "index": 43,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l1-integrations",
+          "index": 56,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 95,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 95,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 98,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 98,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 98,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 98,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 98,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 115,
+      "new_split_lines": 117,
+      "line_delta_count": 8,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Seat schema adds the review capability marker and restricts it to Lucy at definition validation. Skill root resolution uses the common modules/specialists layout. This does not establish every root is present in installed artifacts.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-133",
+      "path": "modules/maestro/coordination/test/roster.test.ts",
+      "historical_git_blob": "d9998fc04559f7e8db9f77bd2609894fa1962b4d",
+      "current_git_blob": "b962bf175f49e272236d3602822f65ded89fd628",
+      "consumers": [
+        {
+          "key": "s3-l1-maestro",
+          "index": 75,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 129,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 129,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 132,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 132,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 132,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 132,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 132,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 182,
+      "new_split_lines": 213,
+      "line_delta_count": 39,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Roster tests update Lucy's expected descriptor and add assertions for its declared review tools, preserved historical review profile, and non-review seat proposal/request boundaries. Authored regression expectations, not a completed run.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-134",
+      "path": "modules/maestro/coordination/test/seat-skills-build.test.ts",
+      "historical_git_blob": "9dc1d1750994a27d008fc19fe761f380c929eab0",
+      "current_git_blob": "fba5b0340cde3d5e72baff6ce5719b420abf029a",
+      "consumers": [
+        {
+          "key": "s3-l1-maestro",
+          "index": 76,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 130,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 130,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 133,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 133,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 133,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 133,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 133,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 278,
+      "new_split_lines": 275,
+      "line_delta_count": 7,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Seat-skills build tests add Lucy to Bun/Node cases and adopt the common specialist root convention. These changes describe intended regression coverage; no test execution inferred.",
+      "semantic_admission": "PENDING"
+    }
+  ],
+  "shared_claim_changes": [
+    "Lucy has a distinct review capability descriptor, structured result, four declared skill roots and an embedded catalog validation call site. Runtime review, receipt settlement and catalog details remain to be reviewed.",
+    "Archie now declares hook drafting for owner review. Do not confuse draft creation with authorization to publish/install.",
+    "All specialist skill roots use the common modules/specialists source convention; previous historical locators are preserved.",
+    "Governed playbook and review profile/tier/coverage contracts changed; current host implementation and evidence must support any stronger claims."
+  ],
+  "limits": [
+    "Old/new Git blobs verified for the 12 pairs and complete reported line differences reviewed. No product tests, installed runtime, provider or model invoked.",
+    "Test declarations and README claims are not new receipts. Existing historical body and original judgments remain intact. Semantic review and native binding remain pending."
+  ],
+  "state": "STATIC_SEAT_COMPOSITION_DELTAS_PREPARED"
+}

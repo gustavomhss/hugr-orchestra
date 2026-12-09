@@ -164,3 +164,7 @@ Six exact relocated Jimmy sources (48 edges) match their original SHA-256 after 
 ## S3 Relay source deltas and L1 successor — 20
 
 Reviewed nine changed source groups (67 reference occurrences) shared by the S3 Relay lane: guide/skill/catalog, Python LangGraph gate contracts, test export, Core Relay command environment boundary, and the terminal-only AGENTS delta. Prepared `review-intake-s3-20/l1-relay.md` (22466 bytes, cap 24000) with 12 scoped line replacements and SHA-256 7a3a4be0ae01b0880a41326a97a9d6b1d45bd47657b00ffd1336541cb47285e0. Both historical L1-B PASS receipts match the original body; neither applies to the successor. All 109 Relay L1 references are routed (95 exact reuse candidates, 5 protocol-only, 9 changed reviewed). Static source evidence is not behavioral verification. Remaining original-path S3 deltas: 54 groups / 439 occurrences. See `s3-relay-l1-intake-20.json`. No new CI, J1/J2, binding, or activation.
+
+## S3 Maestro seat composition deltas — 21
+
+Reviewed 12 shared source groups (100 reference occurrences) covering specialist root migration, seat descriptors, Lucy's new review capability/catalog check and structured result, Archie's hook-draft declaration, playbook additions and authored regression fixtures. See `s3-maestro-seat-composition-deltas-21.json`. Together with Relay intake 20, 21/63 original-path changed groups (167/506 edges) now have static notes, leaving 42 groups/339 edges. Runtime enforcement, generated package behavior and independent judgments remain separate. No new CI or product code mutation.
