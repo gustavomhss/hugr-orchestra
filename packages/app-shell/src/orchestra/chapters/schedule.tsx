@@ -72,6 +72,11 @@ function ScheduleScreen(props: ChapterPageProps & { source: () => ScheduleSource
   // Created once per screen: a source owns its timers and requests for as long as the screen is mounted.
   const source = props.source()
   const [state, setState] = createStore({ search: "", retrying: false })
+  let searchInput: HTMLInputElement | undefined
+  const clearSearch = () => {
+    setState("search", "")
+    searchInput?.focus()
+  }
   // A signal, not the store: a store merges a new dialog into the open one instead of replacing it.
   const [dialog, setDialog] = createSignal<Dialog>()
   const lifetime = { dialogs: 0, disposed: false }
@@ -183,12 +188,18 @@ function ScheduleScreen(props: ChapterPageProps & { source: () => ScheduleSource
     >
       <div class="mx-toolbar">
         <input
+          ref={searchInput}
           class="mx-search"
           value={state.search}
           placeholder={language.t("orchestra.schedule.search")}
           aria-label={language.t("orchestra.schedule.search")}
           onInput={(event) => setState("search", event.currentTarget.value)}
         />
+        <Show when={state.search}>
+          <button type="button" class="mx-btn schedule-clear-search" onClick={clearSearch}>
+            {language.t("common.clear")}
+          </button>
+        </Show>
         <MxBadge>
           <bdi>{profile()}</bdi>
         </MxBadge>
@@ -205,21 +216,21 @@ function ScheduleScreen(props: ChapterPageProps & { source: () => ScheduleSource
       </Show>
       <Switch>
         <Match when={source.status() === "loading"}>
-          <div class="mx-empty">{language.t("orchestra.schedule.loading")}</div>
+          <div class="mx-empty" role="status">{language.t("orchestra.schedule.loading")}</div>
         </Match>
         <Match when={source.status() === "error" && !stale()}>
-          <div class="mx-empty">
+          <div class="mx-empty" role="alert">
             {language.t("orchestra.schedule.loadError")} {retry()}
           </div>
         </Match>
         <Match when={source.tasks().length === 0}>
-          <div class="mx-empty">
+          <div class="mx-empty" role="status">
             <strong>{language.t("orchestra.schedule.empty")}</strong>
             {language.t("orchestra.schedule.emptyHint")}
           </div>
         </Match>
         <Match when={visible().length === 0}>
-          <div class="mx-empty">{language.t("orchestra.schedule.noMatches")}</div>
+          <div class="mx-empty" role="status">{language.t("orchestra.schedule.noMatches")}</div>
         </Match>
         <Match when={true}>
           <div class="mx-grid">
@@ -258,7 +269,7 @@ function ScheduleScreen(props: ChapterPageProps & { source: () => ScheduleSource
                         }
                       >
                         {language.t("orchestra.schedule.run")}
-                      </button>{" "}
+                      </button>
                       <button type="button" class="mx-btn" onClick={() => show({ type: "edit", id: task.id })}>
                         {language.t("orchestra.schedule.edit")}
                       </button>
