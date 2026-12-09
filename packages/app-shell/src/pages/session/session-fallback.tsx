@@ -32,8 +32,8 @@ export function SessionErrorFallback(props: {
   }
   if (isCurrentSessionNotFoundError(props.error, props.sessionID)) {
     return (
-      <div class="flex-1 min-h-0 overflow-hidden">
-        <div class="h-full px-6 pb-42 -mt-4 flex flex-col items-center justify-center text-center gap-4">
+      <div class="flex-1 min-h-0 min-w-0 overflow-y-auto overscroll-contain [scrollbar-width:thin]">
+        <div role="alert" class="min-h-full px-4 py-6 flex flex-col items-center justify-center-safe text-center gap-4">
           <div class="flex flex-col items-center gap-2">
             <div class="text-16-medium text-text max-w-md">{language.t("session.error.notFound")}</div>
             <div class="text-13-regular text-text-weak max-w-md">
@@ -42,15 +42,15 @@ export function SessionErrorFallback(props: {
           </div>
           <Show when={props.sessionID}>
             {(sessionID) => (
-              <div class="max-w-full flex flex-col items-center gap-1">
-                <div class="max-w-full text-11-regular text-text-faint break-all">{displayServer()}</div>
-                <code class="max-w-full rounded-[4px] px-1 py-0.5 font-mono text-xs font-medium leading-4 text-text-base break-all bg-[color-mix(in_oklch,var(--v2-text-text-base)_8%,transparent)]">
+              <div class="max-w-full min-w-0 flex flex-col items-center gap-2 rounded-md border border-border-weaker-base bg-surface-base p-3">
+                <div class="max-w-full text-11-regular text-text-faint [overflow-wrap:anywhere]" dir="auto">{displayServer()}</div>
+                <code dir="ltr" class="max-w-full rounded-[4px] px-1 py-0.5 font-mono text-xs font-medium leading-4 text-text-base break-all bg-[color-mix(in_oklch,var(--v2-text-text-base)_8%,transparent)]">
                   {sessionID()}
                 </code>
               </div>
             )}
           </Show>
-          <ButtonV2 variant="neutral" size="normal" icon="xmark-small" onClick={closeTab}>
+          <ButtonV2 variant="neutral" size="normal" icon="xmark-small" class="min-h-9 max-w-full whitespace-normal" onClick={closeTab}>
             {language.t("session.error.notFound.closeTab")}
           </ButtonV2>
         </div>
@@ -61,21 +61,21 @@ export function SessionErrorFallback(props: {
   if (props.onRetry) {
     console.error("Failed to load session", props.error)
     return (
-      <div class="flex-1 min-h-0 overflow-hidden">
+      <div class="flex-1 min-h-0 min-w-0 overflow-y-auto overscroll-contain [scrollbar-width:thin]">
         <div
           role="alert"
-          class="h-full px-6 pb-42 -mt-4 flex flex-col items-center justify-center text-center gap-4"
+          class="min-h-full px-4 py-6 flex flex-col items-center justify-center-safe text-center gap-4"
         >
           <div class="flex flex-col items-center gap-2">
             <div class="text-16-medium text-text max-w-md">{language.t("orchestra.chat.loadFailed.title")}</div>
             <div class="text-13-regular text-text-weak max-w-md">
               {language.t("orchestra.chat.loadFailed.description")}
             </div>
-            <div class="text-12-regular text-text-faint max-w-md break-words">
+            <div dir="auto" class="text-12-regular text-text-weak max-w-md w-full whitespace-pre-wrap [overflow-wrap:anywhere] rounded-md border border-border-weaker-base bg-surface-base p-3">
               {formatServerError(props.error, language.t)}
             </div>
           </div>
-          <ButtonV2 variant="neutral" size="normal" onClick={props.onRetry}>
+          <ButtonV2 variant="neutral" size="normal" class="min-h-9 max-w-full whitespace-normal" onClick={props.onRetry}>
             {language.t("orchestra.chat.loadFailed.retry")}
           </ButtonV2>
         </div>
@@ -91,9 +91,9 @@ export function SessionLoading() {
     <div
       role="status"
       data-session-layout="loading"
-      class="size-full flex-1 min-h-0 flex items-center justify-center gap-2 text-13-regular text-text-weak"
+      class="size-full flex-1 min-h-0 min-w-0 flex flex-wrap items-center justify-center gap-2 px-3 text-center text-13-regular text-text-weak"
     >
-      <Spinner class="size-4" />
+      <Spinner class="size-4 shrink-0" />
       <span>{language.t("common.loading")}</span>
     </div>
   )

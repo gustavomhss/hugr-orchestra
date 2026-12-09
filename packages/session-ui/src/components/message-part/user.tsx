@@ -225,7 +225,7 @@ export function UserMessageDisplay(props: {
                 </span>
               </Show>
               <Show when={metaTail()}>
-                <time data-slot="user-message-meta-tail" dateTime={typeof props.message.time?.created === "number" && Number.isFinite(props.message.time.created) ? new Date(props.message.time.created).toISOString() : undefined} class="text-12-regular text-text-weak cursor-default">
+                <time data-slot="user-message-meta-tail" datetime={typeof props.message.time?.created === "number" && Number.isFinite(props.message.time.created) ? new Date(props.message.time.created).toISOString() : undefined} class="text-12-regular text-text-weak cursor-default">
                   {metaTail()}
                 </time>
               </Show>
