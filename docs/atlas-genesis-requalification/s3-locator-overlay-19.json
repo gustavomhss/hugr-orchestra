@@ -1,0 +1,469 @@
+{
+  "schema": "genesis-s3-locator-overlay/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "routing": {
+    "commit": "6dc31d63c94398c855300c5cafad70b4deb0fb4e",
+    "path": "docs/atlas-genesis-requalification/s3-shared-source-routing-18.json",
+    "git_blob_sha": "77aa67d2bc6e6282a90105bc3812ec75c195422c"
+  },
+  "canonical_source_map": {
+    "path": "docs/architecture/source-paths.md",
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "git_blob_sha": "741b975c81e27684404caca417c78862a5ea9304",
+    "sha256": "58a82f2950e774cb601e44cced45e64ce8913069a698552e973d70ad0c693c98"
+  },
+  "counts": {
+    "groups": 8,
+    "edges": 64,
+    "exact_relocations": 6,
+    "changed_relocation_reviewed": 1,
+    "historical_only_with_current_equivalence_hold": 1,
+    "remaining_original_path_changed_groups": 63,
+    "remaining_original_path_changed_edges": 506
+  },
+  "entries": [
+    {
+      "id": "S3-R-252",
+      "historical_path": "packages/jimmy-specialist/CHARTER.md",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_sha256": "8d86e6f062bb98d298ef6acaaf55943e6e4c043e8015cfc9a0e17f638fe15a07",
+      "current_path": "modules/specialists/jimmy/CHARTER.md",
+      "current_commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "current_git_blob": "73b274763dcd564348cfdcaea6678abf333b3c7e",
+      "current_sha256": "8d86e6f062bb98d298ef6acaaf55943e6e4c043e8015cfc9a0e17f638fe15a07",
+      "byte_length": 3946,
+      "consumers": [
+        {
+          "key": "s3-l1-integrations",
+          "index": 78,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 153,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 153,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 251,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 251,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 251,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 251,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 251,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "route": "CANONICAL_EXACT_RELOCATION_VERIFIED",
+      "scope": "Byte identity plus source-paths mapping. Historical counts remain historical; live packaging and seat grant behavior not established."
+    },
+    {
+      "id": "S3-R-253",
+      "historical_path": "packages/jimmy-specialist/DELIVERY.md",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_sha256": "0e89f67a1a49343e5c977014532a10d843c80bd8477798324e8d3a413f5d1324",
+      "current_path": "modules/specialists/jimmy/DELIVERY.md",
+      "current_commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "current_git_blob": "370dd6238a711e2eb9dc9a39aeb7dafdd600ba18",
+      "current_sha256": "0e89f67a1a49343e5c977014532a10d843c80bd8477798324e8d3a413f5d1324",
+      "byte_length": 10930,
+      "consumers": [
+        {
+          "key": "s3-l1-integrations",
+          "index": 79,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 154,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 154,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 252,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 252,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 252,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 252,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 252,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "route": "CANONICAL_EXACT_RELOCATION_VERIFIED",
+      "scope": "Byte identity plus source-paths mapping. Historical counts remain historical; live packaging and seat grant behavior not established."
+    },
+    {
+      "id": "S3-R-254",
+      "historical_path": "packages/jimmy-specialist/HANDOFF.md",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_sha256": "6d0f960310b03c588f40672036a294dbe58f6bd421c946a4b1106a73cffc7185",
+      "current_path": "modules/specialists/jimmy/HANDOFF.md",
+      "current_commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "current_git_blob": "c0413068b140e8f94f8bf726c4402d0e21c4f76f",
+      "current_sha256": "6d0f960310b03c588f40672036a294dbe58f6bd421c946a4b1106a73cffc7185",
+      "byte_length": 11819,
+      "consumers": [
+        {
+          "key": "s3-l1-integrations",
+          "index": 80,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 155,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 155,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 253,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 253,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 253,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 253,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 253,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "route": "CANONICAL_EXACT_RELOCATION_VERIFIED",
+      "scope": "Byte identity plus source-paths mapping. Historical counts remain historical; live packaging and seat grant behavior not established."
+    },
+    {
+      "id": "S3-R-255",
+      "historical_path": "packages/jimmy-specialist/skills/jimmy-calibration/SKILL.md",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_sha256": "b351df7c9ada2eb83c707161b6c4aab55b3d1411f1ebdb4e027588cca9c557c8",
+      "current_path": "modules/specialists/jimmy/skills/jimmy-calibration/SKILL.md",
+      "current_commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "current_git_blob": "77823850be86ad39aa328bd93247f7d422d120f1",
+      "current_sha256": "b351df7c9ada2eb83c707161b6c4aab55b3d1411f1ebdb4e027588cca9c557c8",
+      "byte_length": 2983,
+      "consumers": [
+        {
+          "key": "s3-l1-integrations",
+          "index": 83,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 158,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 158,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 256,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 256,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 256,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 256,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 256,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "route": "CANONICAL_EXACT_RELOCATION_VERIFIED",
+      "scope": "Byte identity plus source-paths mapping. Historical counts remain historical; live packaging and seat grant behavior not established."
+    },
+    {
+      "id": "S3-R-257",
+      "historical_path": "packages/jimmy-specialist/STUDY-FAILURES.md",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_sha256": "7321c5a90c5f0fe77caf473117f5c8d87661e332f30cbb3ca149025b63672811",
+      "current_path": "modules/specialists/jimmy/STUDY-FAILURES.md",
+      "current_commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "current_git_blob": "8ee766381237c78c3132ade762d38db657c16a9f",
+      "current_sha256": "7321c5a90c5f0fe77caf473117f5c8d87661e332f30cbb3ca149025b63672811",
+      "byte_length": 4054,
+      "consumers": [
+        {
+          "key": "s3-l1-integrations",
+          "index": 81,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 156,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 156,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 254,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 254,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 254,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 254,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 254,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "route": "CANONICAL_EXACT_RELOCATION_VERIFIED",
+      "scope": "Byte identity plus source-paths mapping. Historical counts remain historical; live packaging and seat grant behavior not established."
+    },
+    {
+      "id": "S3-R-258",
+      "historical_path": "packages/jimmy-specialist/STUDY-LANE.md",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_sha256": "73e806b04ea83a8e70bb1e7e3376d00a2bd0d98de7e3e67aa5a89745854b8ed0",
+      "current_path": "modules/specialists/jimmy/STUDY-LANE.md",
+      "current_commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "current_git_blob": "bec351b63aa3b1f10f3f6c4142268177fbb7a930",
+      "current_sha256": "73e806b04ea83a8e70bb1e7e3376d00a2bd0d98de7e3e67aa5a89745854b8ed0",
+      "byte_length": 4075,
+      "consumers": [
+        {
+          "key": "s3-l1-integrations",
+          "index": 82,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 157,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 157,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 255,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 255,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 255,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 255,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 255,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "route": "CANONICAL_EXACT_RELOCATION_VERIFIED",
+      "scope": "Byte identity plus source-paths mapping. Historical counts remain historical; live packaging and seat grant behavior not established."
+    },
+    {
+      "id": "S3-R-256",
+      "historical_path": "packages/jimmy-specialist/skills/jimmy-web-research/SKILL.md",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_sha256": "f6da3ec8744d309ff1069654cf87898f11a6dcf9fa8f0ad6def608ba52be9dc3",
+      "current_path": "modules/specialists/jimmy/skills/jimmy-web-research/SKILL.md",
+      "current_commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "current_git_blob": "e54e5b48c551b4e26283337de5e48d3f94c7ce5a",
+      "current_sha256": "cbe40e764cfce53b8af9f64714bead55674bfdbf0ea9354be1e0a846ffd06650",
+      "byte_length": 2888,
+      "consumers": [
+        {
+          "key": "s3-l1-integrations",
+          "index": 84,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 159,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 159,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 257,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 257,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 257,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 257,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 257,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "route": "CANONICAL_RELOCATION_CHANGED_DELTA_REVIEWED",
+      "scope": "Adds one paragraph on preferring version-specific Microsoft Learn sources for Microsoft technologies; optional MCP preset only if advertised; native fallback and existing evidence permissions retained. No provider connection or tool grant inferred. Update the historical package locator and guidance only."
+    },
+    {
+      "id": "S3-R-130",
+      "historical_path": "modules/maestro/coordination/src/verification-plan.ts",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "23daf6704e07238576240da9bcb90f71bdf9c8ef",
+      "historical_sha256": "8e60c4df776de6b37b45a35d206bb9cd1dd316d10407642acaf2018feea5ba05",
+      "historical_byte_length": 3850,
+      "consumers": [
+        {
+          "key": "s3-l1-maestro",
+          "index": 73,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 126,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 126,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 129,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 129,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 129,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 129,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 129,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "current_path": null,
+      "route": "HISTORICAL_CUSTODY_VERIFIED_CURRENT_EQUIVALENCE_HOLD",
+      "scope": "Historical standalone verification-plan compiler is recoverable. Original path absent from complete Maestro subtree and no same-blob successor in the scoped current trees. The historical and current manifests do not declare this as a public export. Current review-fanout verification and workflow settlement are distinct observed components, not proven replacement. Retain historical citation and require a current source-backed verification contract before transferring any compiler guarantee."
+    }
+  ],
+  "review_notes": [
+    "Historical S3 L1 integrations lines 18 and 47 cite the old Jimmy package and two optional skills. Scope the package path to history; current source tree lives under modules/specialists/jimmy. Do not transplant historical population counts or assume grants from directory existence.",
+    "No literal verification-plan path/function mention found in the sampled seven dependent bodies. That does not prove no semantic dependency; preserve eight routed historical reference edges and hold current compiler equivalence."
+  ],
+  "state": "LOCATORS_DISPOSITION_RECORDED_NOT_ADMITTED"
+}

@@ -156,3 +156,7 @@ Continue independent recovery work in S3 rather than rerun S4. Original package 
 | EXACT_RELOCATION_CANDIDATE_SCOPED_TREE | 6 | 48 |
 
 See `s3-shared-source-routing-18.json`. Historical protocol and original decisions preserved; changed sources still require content/claim analysis, relocations require scoped meaning checks. No new CI or product mutation.
+
+## S3 locator disposition — 19
+
+Six exact relocated Jimmy sources (48 edges) match their original SHA-256 after reading the canonical paths. A seventh source (8 edges), jimmy-web-research, is a changed relocation: full comparison identifies one added Microsoft Learn guidance paragraph. Its use is conditional on advertised tools and does not expand permissions. The old verification-plan.ts (8 edges) has verified historical custody but no exact current successor in the inspected tree; no current equivalent contract is asserted. See `s3-locator-overlay-19.json`. Original package counts remain historical. All eight locator groups now have explicit dispositions; 63 original-path changed groups/506 edges remain for scoped delta review. No new CI, judgments, native binding or activation.
