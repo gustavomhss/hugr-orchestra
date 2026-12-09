@@ -118,3 +118,12 @@ Owner requested particular attention to Inbox appearance. The pass keeps the exi
 - `08ed8b86`: update the design contract.
 
 Qualification: source review only for these new changes; the new/extended tests, palette freshness, guards and typechecks have not been executed on this candidate. The previous focused green receipts do not transfer to this new product tree. No merge or independent 500-improvement completion claim.
+
+## Inbox keyboard continuity and short-panel containment — continued craft
+
+- `c8e35a98`: clearing filters returns focus to the search input; whitespace-only queries no longer mark an unfiltered empty list as filtered.
+- `3801fac1`: opening review moves focus to the confirmation heading, never the send action; returning to edit restores textarea focus with the existing draft. Microtasks verify the active item and composer before moving focus. Send behavior, recipient validation and provider calls remain unchanged.
+- `1c99f5dd`: empty/error content scrolls when constrained; the list footer and privacy icon do not collapse, and long recovery labels can wrap.
+- `c2cd9ed0`: extend compact dark/light journeys with keyboard review/edit/review and clear-filter focus/value assertions; retain the no-provider-write assertion.
+
+Qualification remains pending on the new product tree; this checkpoint records implementation and test changes, not executed test results.
