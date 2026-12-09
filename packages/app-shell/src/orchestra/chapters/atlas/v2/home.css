@@ -474,3 +474,42 @@ html[data-color-scheme="dark"] .athome-page {
   .athome-page { --athome-control: 44px; }
   .athome-start-actions .mx-btn { min-block-size: var(--athome-control); }
 }
+
+.athome-search > button:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+}
+.athome-read > button > .wf-ic {
+  flex: none;
+}
+.athome-recent-error {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+.athome-recent-error > .mx-btn {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@container atlas-home (max-width: 420px) {
+  .athome-start-actions > .mx-btn {
+    flex: 1 1 120px;
+    min-block-size: 36px;
+    justify-content: center;
+    text-align: center;
+  }
+  .athome-recent-error > .mx-btn {
+    inline-size: 100%;
+    min-block-size: 36px;
+    justify-content: center;
+  }
+  .athome-intent {
+    align-items: flex-start;
+  }
+  .athome-intent > .wf-ic {
+    align-self: center;
+  }
+}
