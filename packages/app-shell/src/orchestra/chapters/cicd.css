@@ -131,8 +131,19 @@
   flex: 1 1 180px;
   min-inline-size: 0;
 }
+.mx-page[data-mx-page="cicd"] .cicd-clear-search {
+  flex: none;
+  max-inline-size: 100%;
+  white-space: normal;
+}
 .mx-page[data-mx-page="cicd"] .mx-row {
   flex-wrap: wrap;
+}
+.mx-page[data-mx-page="cicd"] .mx-row > .mx-grow {
+  flex: 1 1 160px;
+}
+.mx-page[data-mx-page="cicd"] .mx-card-foot > div {
+  max-inline-size: 100%;
 }
 .mx-page[data-mx-page="cicd"] .mx-search::placeholder {
   color: var(--mx-dim);
