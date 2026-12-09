@@ -107,6 +107,37 @@
   color: var(--mx-dim);
   opacity: 1;
 }
+.ws-dialog .mx-dialog-head > div {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.ws-dialog .mx-dialog-head > button {
+  flex: none;
+}
+.ws-dialog .mx-dialog-body :is(.mx-field, .mx-field > input, .mx-field > select) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.ws-dialog .mx-dialog-body :is(.mx-note, .mx-error) {
+  overflow-wrap: anywhere;
+}
+.ws-dialog .mx-dialog-foot {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ws-dialog .mx-dialog-foot > .mx-btn {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 420px) {
+  .ws-dialog .mx-dialog-foot > .mx-btn {
+    flex: 1 1 120px;
+    min-block-size: 36px;
+    justify-content: center;
+    text-align: center;
+  }
+}
 .ws-dialog .ws-note {
   margin: 0;
   overflow-wrap: anywhere;
