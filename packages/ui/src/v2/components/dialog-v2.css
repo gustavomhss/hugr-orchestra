@@ -246,3 +246,24 @@
     padding-block: 12px;
   }
 }
+
+@media (max-width: 420px) {
+  [data-component="dialog-v2"] [data-slot="dialog-header"] {
+    padding-inline: 12px;
+  }
+  [data-component="dialog-v2"] [data-slot="dialog-footer"] {
+    padding-inline: 12px;
+  }
+  [data-component="dialog-v2"] [data-slot="dialog-footer"] > [data-component="button-v2"] {
+    flex: 1 1 108px;
+    min-block-size: 36px;
+  }
+}
+@media (pointer: coarse) {
+  [data-component="dialog-v2"] [data-slot="dialog-close-button"] {
+    inline-size: 32px;
+    block-size: 32px;
+    margin-block-start: 0;
+    margin-inline-end: 0;
+  }
+}

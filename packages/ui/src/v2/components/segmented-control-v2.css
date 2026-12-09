@@ -95,3 +95,24 @@
     transition: none;
   }
 }
+
+[data-slot="segmented-control-v2"] {
+  height: auto;
+  min-block-size: 28px;
+  align-items: stretch;
+}
+[data-slot="segmented-control-v2-item"] {
+  height: auto;
+  min-block-size: 28px;
+  padding-block: 3px;
+}
+[data-slot="segmented-control-v2-item-label"] {
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+@media (pointer: coarse) {
+  [data-slot="segmented-control-v2-item"] {
+    min-block-size: 36px;
+  }
+}

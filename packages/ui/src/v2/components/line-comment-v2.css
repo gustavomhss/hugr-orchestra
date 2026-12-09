@@ -292,3 +292,35 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+[data-component="line-comment-v2"] {
+  container: line-comment / inline-size;
+}
+[data-component="line-comment-v2"][data-variant="editor"] [data-slot="line-comment-v2-textarea"] {
+  max-block-size: max(100px, 48dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+[data-component="line-comment-v2"][data-variant="editor"] [data-slot="line-comment-v2-mention-list"] {
+  max-block-size: min(180px, 35dvh);
+}
+[data-component="line-comment-v2"][data-variant="display"] [data-slot="line-comment-v2-meta"] {
+  padding-block-start: 6px;
+  border-block-start: 1px solid var(--v2-border-border-muted);
+  inline-size: 100%;
+}
+@container line-comment (max-width: 280px) {
+  [data-component="line-comment-v2"][data-variant="editor"] [data-slot="line-comment-v2-footer-meta"] {
+    flex-basis: 100%;
+  }
+  [data-component="line-comment-v2"][data-variant="editor"] [data-slot="line-comment-v2-footer-actions"] {
+    inline-size: 100%;
+  }
+  [data-component="line-comment-v2"][data-variant="editor"] [data-slot="line-comment-v2-footer-actions"] > [data-component="button-v2"] {
+    flex: 1 1 96px;
+    block-size: auto;
+    min-block-size: 32px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

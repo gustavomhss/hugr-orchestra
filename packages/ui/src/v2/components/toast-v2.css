@@ -265,3 +265,18 @@
     max-height: min(420px, calc(100dvh - 64px));
   }
 }
+
+.toast-v2 :is([data-title], [data-description], [data-slot="toast-v2-title"], [data-slot="toast-v2-description"]) {
+  user-select: text;
+  -webkit-user-select: text;
+  unicode-bidi: plaintext;
+}
+@media (max-width: 380px) {
+  .toast-v2 [data-slot="toast-v2-actions"] > [data-component="button-v2"] {
+    flex: 1 1 90px;
+    min-block-size: 32px;
+  }
+  .toast-v2 [data-slot="toast-v2-header"] {
+    gap: 8px;
+  }
+}

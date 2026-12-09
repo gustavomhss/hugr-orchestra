@@ -338,3 +338,17 @@
     animation: none;
   }
 }
+
+[data-slot="select-v2-listbox"] [data-slot="menu-v2-item-content"] > bdi {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+[data-component="select-v2"] [data-slot="select-v2-value-text"] > bdi {
+  unicode-bidi: isolate;
+}
+@media (pointer: coarse) {
+  [data-slot="select-v2-listbox"] [data-component="menu-v2-item"] {
+    min-block-size: 36px;
+  }
+}
