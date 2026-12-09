@@ -47,7 +47,7 @@ const fixtureProfile: QualificationProfile = {
   qualified: ["stream", "cancel", "session-identity", "context-delivery", "resume", "orchestra-tools", "native-tools"],
 }
 
-export function fixture(profiles: Readonly<Record<string, QualificationProfile>> = {}) {
+export function fixture(profiles: Readonly<Record<string, QualificationProfile>> = {}, options?: { readonly scriptOwnsState?: boolean }) {
   const turns: { host: string; session: string; users: string[]; prior: unknown }[] = []
   const executions: string[] = []
   const approvals: PermissionV2.AssertInput[] = []
@@ -69,7 +69,7 @@ export function fixture(profiles: Readonly<Record<string, QualificationProfile>>
       const users = turn.history.flatMap((message) => message.type === "user" ? [message.text] : [])
       const prior = yield* turn.state.get
       turns.push({ host: id, session: turn.session.id, users, prior })
-      yield* turn.state.update(() => ({ id, seen: users.length }))
+      if (!options?.scriptOwnsState || !script) yield* turn.state.update(() => ({ id, seen: users.length }))
       return script ? script(id, turn) : response(id + ":" + users.at(-1))
     })),
   })

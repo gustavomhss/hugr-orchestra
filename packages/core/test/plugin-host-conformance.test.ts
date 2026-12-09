@@ -4,7 +4,7 @@ import { Database } from "@orchestra/core/database/database"
 import { SessionMessage } from "@orchestra/core/session/message"
 import { Prompt } from "@orchestra/core/session/prompt"
 import { SessionRecovery } from "@orchestra/core/session/recovery"
-import { ExecutionHost } from "@orchestra/core/session/runner"
+import { ExecutionHost, HostedDelivery } from "@orchestra/core/session/runner"
 import { SessionInputTable } from "@orchestra/core/session/sql"
 import { eq } from "drizzle-orm"
 import { Cause, Deferred, Effect, Exit, Fiber, Stream } from "effect"
@@ -264,3 +264,42 @@ describe("Plugin Mode universal runner conformance — existing port", () => {
     expect(f.native()).toEqual({ calls: 0, resolves: 0 })
   }))
 })
+
+
+// Use actual durable runner history and state ports; the scripted hosts choose when their transport acknowledged input.
+const deliveryFixture = fixture({}, { scriptOwnsState: true })
+deliveryFixture.it.effect("C04/C08: shared delivery cursor persists across real turns and stays isolated when switching hosts", () =>
+  Effect.gen(function* () {
+    const { sessions } = yield* deliveryFixture.setup
+    const seen: { host: string; pending: string[] }[] = []
+    deliveryFixture.setScript((id, turn) => Stream.unwrap(Effect.gen(function* () {
+      expect(turn.historyEntries).toBeDefined()
+      const delivery = HostedDelivery.select(turn, yield* turn.state.get)
+      const pending = delivery.pending.filter((message) => message.type === "user")
+      seen.push({ host: id, pending: pending.map((message) => message.text) })
+      yield* turn.state.update((value) => ({
+        ...delivery.acknowledge(value, [...delivery.pending, ...delivery.unsent].map((message) => message.id)),
+        nativeConversation: id,
+      }))
+      return response("acknowledged")
+    })))
+    yield* deliveryFixture.send(sessions, Harness.sessionID, "first")
+    const first = yield* deliveryFixture.metadata(Harness.sessionID)
+    expect(first?.[stateA]).toMatchObject({ nativeConversation: alpha, delivery: { version: 1, exceptions: [] } })
+    yield* deliveryFixture.send(sessions, Harness.sessionID, "second")
+    yield* sessions.switchAgent({ sessionID: Harness.sessionID, agent: seatB })
+    yield* deliveryFixture.send(sessions, Harness.sessionID, "third")
+    yield* sessions.switchAgent({ sessionID: Harness.sessionID, agent: seatA })
+    yield* deliveryFixture.send(sessions, Harness.sessionID, "fourth")
+    expect(seen).toEqual([
+      { host: alpha, pending: ["first"] },
+      { host: alpha, pending: ["second"] },
+      { host: beta, pending: ["first", "second", "third"] },
+      { host: alpha, pending: ["third", "fourth"] },
+    ])
+    const metadata = yield* deliveryFixture.metadata(Harness.sessionID)
+    expect(metadata?.[stateA]).toMatchObject({ nativeConversation: alpha, delivery: { version: 1, exceptions: [] } })
+    expect(metadata?.[stateB]).toMatchObject({ nativeConversation: beta, delivery: { version: 1, exceptions: [] } })
+    expect(deliveryFixture.native()).toEqual({ calls: 0, resolves: 0 })
+  }),
+)
