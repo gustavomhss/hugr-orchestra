@@ -92,7 +92,7 @@ export function AtlasSourceInspector(props: { source: AtlasSourceReference; mani
           when={props.manifest}
           fallback={<p class="atw-note">{language.t("orchestra.atlas.workspace.referenceMissing")}</p>}
         >
-          {(manifest) => <pre class="atw-code" tabindex="0">{JSON.stringify(manifest(), null, 2)}</pre>}
+          {(manifest) => <pre class="atw-code" dir="ltr" tabindex="0">{JSON.stringify(manifest(), null, 2)}</pre>}
         </Show>
       </Show>
       <details class="atv-identity atw-source-identity" data-source-identity>
