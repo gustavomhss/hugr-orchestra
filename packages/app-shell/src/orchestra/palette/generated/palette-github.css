@@ -2960,6 +2960,10 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] .orchestra-agen
 [data-orchestra-palette="github"] body:has(.plugins-dialog) [data-component="dialog-overlay"] {
   background: var(--mx-backdrop);
 }
+[data-orchestra-palette="github"] [data-mx-page="orchestra-plugins"] [data-slot="plugins-application"] {
+  border: 1px solid var(--mx-line);
+  background: var(--mx-soft);
+}
 /* orchestra/chapters/providers.css */
 [data-orchestra-palette="github"] .providers-route-label {
   color: var(--mx-dim);

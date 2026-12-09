@@ -2935,6 +2935,10 @@ html[data-orchestra-palette="graphite"][data-color-scheme] body[data-new-layout]
 [data-orchestra-palette="graphite"] body:has(.plugins-dialog) [data-component="dialog-overlay"] {
   background: var(--mx-backdrop);
 }
+[data-orchestra-palette="graphite"] [data-mx-page="orchestra-plugins"] [data-slot="plugins-application"] {
+  border: 1px solid var(--mx-line);
+  background: var(--mx-soft);
+}
 /* orchestra/chapters/providers.css */
 [data-orchestra-palette="graphite"] .providers-route-label {
   color: var(--mx-dim);
