@@ -492,3 +492,49 @@ Source-level implementation only. No manual CI dispatch, no executed tests, no r
 Source-level implementation only. No manual CI dispatch, executed tests, rendered acceptance, or real provider writes. Existing Inbox triage, composer confirmation, connection and credential masking behavior preserved. Pending compact/RTL keyboard journeys, app typecheck, guardrails and palette parity at consolidated qualification.
 
 **New cadence progress: 195 / 1,000 implemented, 0 / 1,000 qualified; block 1: 195 / 250.** 55 refinements remain before the first owner checkpoint.
+
+### Block 1 — continuation: Atlas memory, proposals, queries, screens, impact and review
+
+Evidence: the ten-file cumulative candidate `9208c45c853e59b2eec3f387615700f353e2c9ed` was checked against the previous ledger anchor; individual follow-up commits `33bf5c2c`, `68958023`, `127d9c0b` cover review, source inspector and ownership respectively. The file-level entries below refer to the pinned cumulative tree `127d9c0b92e36ba19c7468f48a9e46edaf14226d` under `packages/app-shell/src/orchestra/chapters/atlas/v2/`.
+
+| ID | Product refinement | Evidence files |
+| --- | --- | --- |
+| C0196 | Memory task search can be cleared while matching rows are still visible; focus returns to the input | `memory-workspace.tsx`, `knowledge-memory.css` |
+| C0197 | Memory read error text follows its authored direction | `memory-workspace.tsx` |
+| C0198 | Checkpoint reader preserves the reading direction of stopped, attempted, failed and lesson text | `memory-workspace.tsx` |
+| C0199 | Memory checkpoint disclosure keeps its chevron visible beside long labels | `knowledge-memory.css` |
+| C0200 | Checkpoint cards keep keyboard focus inside their boundary | `knowledge-memory.css` |
+| C0201 | Compact memory resume and proposal review actions use balanced reachable controls | `knowledge-memory.css` |
+| C0202 | Proposal import editor preserves JSON ordering and uses a bounded monospaced reading surface | `proposal-workspace.tsx`, `proposal.css` |
+| C0203 | Proposal import error follows authored direction | `proposal-workspace.tsx` |
+| C0204 | Proposal association input and mapping provenance retain exact technical direction | `proposal-workspace.tsx` |
+| C0205 | Missing proposal correspondences announce their empty state | `proposal-workspace.tsx` |
+| C0206 | Proposal navigation chevron follows RTL direction | `proposal.css` |
+| C0207 | Expanded mapping provenance is separated from its surrounding action area | `proposal.css` |
+| C0208 | Compact proposal element cards fit their scrolling reading width | `proposal.css` |
+| C0209 | Compact proposal source association keeps a reachable suggestion action | `proposal.css` |
+| C0210 | Query question editor follows the direction of authored input and bounds long drafts | `query-workspace.tsx`, `query-workspace.css` |
+| C0211 | Query plan action group announces the planning busy state | `query-workspace.tsx` |
+| C0212 | Compact query model selection receives its own full-width row | `query-workspace.css` |
+| C0213 | Compact query plan and result actions maintain balanced reachable targets | `query-workspace.css` |
+| C0214 | Compact empty query reader reduces excessive inset | `query-workspace.css` |
+| C0215 | Saved screen inventory failure is announced distinctly | `screen-workspace.tsx` |
+| C0216 | Screen catalog search follows authored text direction | `screen-workspace.tsx` |
+| C0217 | Compact screen source strip reserves a full-width provenance label without shrinking its icon | `screen-workspace.css` |
+| C0218 | Compact screen component and saved-map reading panels retain more usable content width | `screen-workspace.css` |
+| C0219 | Compact screen coverage and evidence distinguish consecutive label/value groups | `screen-workspace.css` |
+| C0220 | Impact comparison revision and scope inputs preserve technical direction | `impact-workspace.tsx` |
+| C0221 | Impact comparison failure and reason retain authored direction | `impact-workspace.tsx` |
+| C0222 | Impact revision comparison output retains exact technical reading order | `impact-workspace.tsx` |
+| C0223 | Impact search follows authored direction and filtered result count announces changes | `impact-workspace.tsx` |
+| C0224 | Impact error and witness identity disclosures have reachable targets and inset focus | `impact.css` |
+| C0225 | Compact impact witness records stack labels above values | `impact.css` |
+| C0226 | Compact impact witness source action uses a full-width target | `impact.css` |
+| C0227 | Compact impact summary distributes numeric values across balanced tracks | `impact.css` |
+| C0228 | Ratification cards preserve author identity and direction of fact claim and decision reason | `review-workspace.tsx` |
+| C0229 | Native manifest JSON reader preserves technical left-to-right ordering | `source-inspector.tsx` |
+| C0230 | Unlinked ownership claims and territory names preserve authored reading direction | `ownership-document.tsx` |
+
+Source-level implementation only. No CI dispatch, no executed tests or rendered acceptance. Follow-through to previous authored rule identity and already recorded screen identity is not counted again. Pending integrated typecheck, palette regeneration/parity, guardrails and responsive/RTL keyboard validation. No merge or branch creation.
+
+**New cadence progress: 230 / 1,000 implemented, 0 / 1,000 qualified; block 1: 230 / 250.** 20 refinements remain before the first owner checkpoint.
