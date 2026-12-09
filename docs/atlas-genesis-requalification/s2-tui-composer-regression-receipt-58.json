@@ -1,0 +1,154 @@
+{
+  "schema": "genesis-s2-tui-composer-regression-receipt/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "workflow": {
+    "path": ".github/workflows/atlas-genesis-s2-tui-composer-verification.yml",
+    "git_blob_sha": "cd7d895b4151230a830f138c2feda0d8c63dd2e1",
+    "head_sha": "41e76f80ff67c9438e167ad2ce66cb9aebaa5b02",
+    "run_id": 48407568883,
+    "job_id": 148673924630,
+    "conclusion": "success",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/48407568883"
+  },
+  "artifact": {
+    "id": 16336950239,
+    "name": "genesis-s2-tui-composer-evidence",
+    "bytes": 4300,
+    "digest": "sha256:b823da7accb1a6ed7b4f2f6f2a8d4cb576fb5d3493a7e542d3c9cac878e92f42",
+    "expires_at": "2027-01-08T21:19:03Z",
+    "digest_correlated_with_upload_log": true,
+    "zip_independently_downloaded": false
+  },
+  "selection": [
+    {
+      "path": "packages/tui/test/cli/cmd/tui/model-execution-consumer.test.tsx",
+      "git_blob_sha": "e6708d5ed42e320b8bc16f1e05485804a10affe0",
+      "counts": {
+        "pass": 42,
+        "fail": 0,
+        "skip": 0
+      },
+      "cases": [
+        "CONTROL E6 TUI generated SDK serializes draft lineage, authorization, Location and exact variant",
+        "CONTROL E6 TUI ordinary ready Prompt uses the actual adapter RPC order; draft=%s",
+        "CONTROL E6 TUI ordinary ready Prompt uses the actual adapter RPC order; draft=%s",
+        "E6 TUI fresh ordinary submit blocks unsupported before selection and retains editor",
+        "E6 TUI fresh ordinary submit blocks unavailable before selection and retains editor",
+        "E6 TUI fresh ordinary submit blocks transport before selection and retains editor",
+        "E6 TUI fresh ordinary submit blocks %s before selection and retains editor",
+        "E6 TUI fresh ordinary submit blocks %s before selection and retains editor",
+        "E6 TUI fresh ordinary submit blocks %s before selection and retains editor",
+        "E6 TUI a ready model row cannot authorize its unavailable exact variant",
+        "E6 TUI draft canonical context omits nonexistent UI parentID and blocks before creating a Session",
+        "E6 TUI explicit removed choice stays selected instead of silently choosing a supported catalog entry",
+        "E6 TUI one context query feeds all dialog rows and exposes unsupported model without enabling it",
+        "E6 TUI pending canonical answer cannot dispatch after Session ABA",
+        "E6 TUI pending canonical answer cannot dispatch after raw model",
+        "E6 TUI pending canonical answer cannot dispatch after variant",
+        "E6 TUI pending canonical answer cannot dispatch after reconnect",
+        "E6 TUI pending canonical answer cannot dispatch after disposal",
+        "E6 TUI pending canonical answer cannot dispatch after directory ABA",
+        "E6 TUI pending canonical answer cannot dispatch after server ABA",
+        "E6 TUI pending canonical answer cannot dispatch after credentials ABA",
+        "E6 TUI pending canonical answer cannot dispatch after agent",
+        "CONTROL E6 TUI shell is not blocked solely by unavailable model eligibility",
+        "E6 TUI absent raw choice does not install a catalog default while canonical selection is loading",
+        "E6 TUI classifies slash input in the actual checkout; draft=%s",
+        "E6 TUI classifies slash input in the actual checkout; draft=%s",
+        "E6 TUI sends unknown slash text as a prompt and skips command lookup for ordinary text",
+        "CONTROL E6 TUI ready known command preserves its actual selection RPC order",
+        "E6 TUI keeps the execution selection published by a slash command for the next prompt",
+        "E6 TUI unavailable known command requires a NEW canonical query before any selection or command RPC",
+        "E6 TUI checks the server's ready slash command execution override",
+        "E6 TUI checks the server's unavailable slash command execution override",
+        "E6 TUI releases a denied copy preflight and retries the prepared checkout",
+        "E6 TUI abandons an in-flight draft check when the selected destination changes",
+        "E6 TUI can select a canonical model missing from the legacy catalog after reconnect",
+        "E6 TUI stops before the model write when placement changes during the agent write",
+        "E6 TUI reconciles its own selection SSE before RPC receipts; concurrent model event=%s",
+        "E6 TUI reconciles its own selection SSE before RPC receipts; concurrent model event=%s",
+        "E6 TUI consumes the admitted draft after a model SSE during the prompt ACK; edited=%s",
+        "E6 TUI consumes the admitted draft after a model SSE during the prompt ACK; edited=%s",
+        "E6 TUI consumes a prompt receipt after the stream reconnects on the same binding",
+        "E6 TUI rendered selector keeps NEW A after A to B to A and a late old A response"
+      ]
+    },
+    {
+      "path": "packages/tui/test/cli/cmd/tui/model-execution-context.test.tsx",
+      "git_blob_sha": "55cf1fb31b78a7f64ad9350eb5d1bd71bd6c0f62",
+      "counts": {
+        "pass": 18,
+        "fail": 0,
+        "skip": 0
+      },
+      "cases": [
+        "E6 TUI uses a resumed Session's workspace for visual, semantic and admission checks",
+        "E6 TUI can choose a canonical model for a persisted checkout-local agent",
+        "E6 TUI model picker drops a late answer from the previous draft checkout",
+        "E6 TUI preserves a removed persisted model and agent even when the Session has no history",
+        "E6 TUI refreshes the same canonical ref after provider connection",
+        "E6 TUI refreshes the same canonical ref after provider options",
+        "E6 TUI refreshes the same canonical ref after agent engine",
+        "E6 TUI metadata context excludes raw choice and reconnect generations",
+        "E6 TUI a failed actual catalog bootstrap cannot publish a successful snapshot revision",
+        "E6 TUI metadata A to B to A invalidates a held admission before its ready reply returns",
+        "E6 TUI actual SDK scopes semantic catalog.updated refresh without reconnect or metadata delta",
+        "E6 TUI actual SDK scopes semantic integration.connection.updated refresh without reconnect or metadata delta",
+        "E6 TUI semantic native change aborts a held admission query before release and cannot POST",
+        "E6 TUI preserves configured and raw empty variant semantics in canonical and SDK requests: matching empty",
+        "E6 TUI preserves configured and raw empty variant semantics in canonical and SDK requests: different model",
+        "E6 TUI preserves configured and raw empty variant semantics in canonical and SDK requests: raw null",
+        "E6 TUI preserves configured and raw empty variant semantics in canonical and SDK requests: raw empty",
+        "E6 TUI explicit empty CLI variant reaches the actual setter and generated model payload unchanged"
+      ]
+    }
+  ],
+  "fixture": {
+    "path": "packages/tui/test/cli/cmd/tui/model-execution-consumer.fixture.tsx",
+    "git_blob_sha": "d9a474e394163c81f63d872052e42b988087dc52",
+    "anchors": [
+      39,
+      165,
+      197
+    ]
+  },
+  "receipt": {
+    "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "workflow_head": "41e76f80ff67c9438e167ad2ce66cb9aebaa5b02",
+    "run_id": "48407568883",
+    "outcomes": {
+      "identity": "success",
+      "setup": "success",
+      "native": "success",
+      "consumer": "success",
+      "context": "success",
+      "verification": "success"
+    },
+    "scope": "actual mounted Prompt, client and context consumption with controlled fixture HTTP decisions; not real provider execution, universal retry guarantee, independent verdict or native activation",
+    "semantic_admission": "PENDING",
+    "new_judge_votes": 0
+  },
+  "cumulative": {
+    "previous_pass": 71,
+    "additional_pass": 60,
+    "pass": 131,
+    "fail": 0
+  },
+  "hold_disposition": {
+    "CURRENT_TUI_ADMISSION_OPERATIONAL_CONTRACT": {
+      "state": "FOCUSED_MOUNTED_CONSUMER_AND_CONTEXT_REGRESSIONS_PASS",
+      "supported": [
+        "Actual Prompt with SDK/context providers; ready/denied model and variant paths; exact selection RPC order; stale owner/context rejection; prepared destination retry; controlled SSE selection and receipt handling; preservation of edited draft; same-binding reconnect and metadata refresh."
+      ],
+      "remaining": [
+        "Actual production server/provider outcomes, universal retry/exactly-once semantics, all untested failure cases",
+        "Independent semantic admission"
+      ]
+    }
+  },
+  "limits": [
+    "All assertions refer to existing tests using controlled fixture responses and mounted test renderer. No real provider calls or universal runtime guarantee.",
+    "Archive metadata and log digest agree; ZIP bytes not independently downloaded. No product code change, candidate revision, independent semantic verdict, native binding, publication or activation."
+  ],
+  "state": "MOUNTED_TUI_FIXTURES_PASS_NOT_ADMITTED"
+}
