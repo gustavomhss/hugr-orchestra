@@ -642,3 +642,34 @@
   overflow-wrap: anywhere;
   color: var(--mx-dim);
 }
+
+.ats-source-strip > .wf-ic {
+  flex: none;
+}
+.ats-browser nav > button {
+  scroll-margin-block: 4px;
+}
+.ats-evidence summary > .wf-ic,
+.ats-coverage > summary > .wf-ic {
+  flex: none;
+}
+@container atlas-frame (max-width: 420px) {
+  .ats-source-strip > div {
+    flex: 1 1 120px;
+  }
+  .ats-source-strip > span {
+    flex-basis: 100%;
+    margin-inline-start: 0;
+  }
+  .ats-saved {
+    padding: 14px;
+  }
+  .ats-component {
+    padding: 14px;
+    gap: 10px;
+  }
+  .ats-evidence dd + dt,
+  .ats-coverage dd + dt {
+    margin-block-start: 8px;
+  }
+}
