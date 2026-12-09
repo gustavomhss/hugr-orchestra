@@ -1,0 +1,343 @@
+{
+  "schema": "genesis-s2-l1-operational-contract-supplement/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "candidate_index": {
+    "path": "docs/atlas-genesis-requalification/s2-consolidated-candidate-set-51.json",
+    "git_blob_sha": "63a8e9e935e367091adfefb990eaffa64af20a66"
+  },
+  "transport_receipt": {
+    "path": "docs/atlas-genesis-requalification/s2-semantic-review-transport-receipt-53.json",
+    "run_id": 48403165964,
+    "artifact_id": 16334016752
+  },
+  "scope": "Coordinator source-evidence supplement for the two explicit operational-contract holds, not an independent judgment or a replacement of any frozen candidate.",
+  "source_refs": [
+    {
+      "id": "skills-data",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "path": "packages/app-shell/src/orchestra/chapters/skills-data.ts",
+      "git_blob_sha": "a2c48377fcec48abd0398c5f4937a4c6b551fe21",
+      "sha256": "cc784317bda249dd719ae76d0106c08d630a56c5fba54cf7d68c37d41b461aae",
+      "byte_length": 5841
+    },
+    {
+      "id": "skills-page",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "path": "packages/app-shell/src/orchestra/chapters/skills.tsx",
+      "git_blob_sha": "5fdfb283d4221e4706d3a0420221cc8058c8f0aa",
+      "sha256": "204ee07ce83d3375947794d931f7719d1a51147a24cefdb59af87e1fa84100fa",
+      "byte_length": 16907
+    },
+    {
+      "id": "skills-dialog",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "path": "packages/app-shell/src/orchestra/chapters/skills-dialog.tsx",
+      "git_blob_sha": "26e54167dfd103a82f7a3964a537b58513d0d0ce",
+      "sha256": "71f8818c7bd7ff91d2f6ae719268807f2ffc40f72ae7764c84243cf8952903cd",
+      "byte_length": 12695
+    },
+    {
+      "id": "skills-schema",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "path": "packages/schema/src/skill.ts",
+      "git_blob_sha": "32b8818b030402c63b9e5f49c11a92eff4aeebca",
+      "sha256": "656a7d847b2b1b4f4acd19c2a5fa02d26488fb5fbdc1ef3dd31eb76bc6801518",
+      "byte_length": 3260
+    },
+    {
+      "id": "skills-protocol",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "path": "packages/protocol/src/groups/skill.ts",
+      "git_blob_sha": "1308b16214d5ec7a0dfbed17bd4b9c196edc8ef2",
+      "sha256": "e116a972ed3b0bf73ef0e4274f50f583f710baade64bd46e6a10da988b0d8f90",
+      "byte_length": 3258
+    },
+    {
+      "id": "skills-handler",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "path": "packages/server/src/handlers/skill.ts",
+      "git_blob_sha": "be9cc483769452f5cb209d5712b674dd463fb613",
+      "sha256": "b3dcd830203b3f4bc08d76b733a908b68fa5cba5c5a6d0c9248e34a93372bb4e",
+      "byte_length": 2052
+    },
+    {
+      "id": "tui-actions",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "path": "packages/tui/src/context/session-actions.ts",
+      "git_blob_sha": "91d3219fb776f04ee170d1901840dff6bd0b76ee",
+      "sha256": "38df12f4ca2d04f0107f6571a546a71b9f7bce2c142f6d50cc92f190705f445b",
+      "byte_length": 4625
+    },
+    {
+      "id": "tui-prompt",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "path": "packages/tui/src/component/prompt/index.tsx",
+      "git_blob_sha": "dcbc2144b677f6c7c0889920ec6081ed59d04d32",
+      "sha256": "6a8f023fb5b2ead261d1f3c13e0d3498c55736f315937109f9fe15cb3e992a5b",
+      "byte_length": 62530
+    },
+    {
+      "id": "tui-actions-test",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "path": "packages/tui/test/context/session-actions.test.ts",
+      "git_blob_sha": "9d22d47f255e6a1c73a1ce2bfe40ce87c467a27a",
+      "sha256": "48423aa811be59b328fc29d306cca600f8aa9aaa91a96e1e53b832cb59e39e42",
+      "byte_length": 5839
+    }
+  ],
+  "records": [
+    {
+      "hold": "CURRENT_SKILLS_OPERATIONAL_CONTRACT",
+      "candidate": "s2.l1.app-session",
+      "candidate_sha256": "8c1932cfc491335de2d4f4e65e0fe6a9dc719abdd306bdb523e78a94a50385f0",
+      "historical_route_ids": [
+        "S2-R-319",
+        "S2-R-320",
+        "S2-R-321",
+        "S2-R-412",
+        "S2-R-420"
+      ],
+      "observations": [
+        {
+          "claim": "The wire schema separates Metadata from Info. Metadata has name, description, slash, internal, location and mtime; Info additionally contains content. The protocol declares location-scoped catalog, exact registered-name read (nullable), full-list compatibility, and save/remove. The UI decoder's metadata shape omits content and slash; its local optional fields and string location are not the same declared validation contract as the server's AbsolutePath/finite mtime types.",
+          "evidence": [
+            {
+              "source": "skills-schema",
+              "start_line": 19,
+              "end_line": 52,
+              "excerpt_sha256": "0dce9925f28ac1b6f65bb501751cb60d3eff9ef0ad4af6fef4331841ce01e2db"
+            },
+            {
+              "source": "skills-data",
+              "start_line": 12,
+              "end_line": 21,
+              "excerpt_sha256": "173450ad59a064d699aa9579378633a0d16deba7c59b50c38edc3d472e9f172c"
+            },
+            {
+              "source": "skills-protocol",
+              "start_line": 15,
+              "end_line": 86,
+              "excerpt_sha256": "4e24594c78fceda7d23686ed80d816a572b1191b535cde3c96ec8f98239d003b"
+            }
+          ]
+        },
+        {
+          "claim": "List loading tries the metadata route first and calls the legacy full list only when the current request rejects with status 404, 405 or 501 in Error.cause. The entire result is decoded before listing/sorting and warm-cache update; malformed content is not a fallback trigger. A failed refresh may retain previously ready metadata and expose its separate refresh failure.",
+          "evidence": [
+            {
+              "source": "skills-data",
+              "start_line": 42,
+              "end_line": 64,
+              "excerpt_sha256": "c998daad6bc0fc871ad5f4f49c201f1433216f687b431a378ff36857e489ecc7"
+            },
+            {
+              "source": "skills-page",
+              "start_line": 96,
+              "end_line": 116,
+              "excerpt_sha256": "4303f8e5d6ca4fb581697a7890dade4e4027cd436fcb66a18adcd72d5d6e44fb"
+            },
+            {
+              "source": "skills-page",
+              "start_line": 150,
+              "end_line": 173,
+              "excerpt_sha256": "aa89bfaa59569cc08efc2e4499b4b6088b07adc7ddf6bf26c5d513711a711488"
+            }
+          ]
+        },
+        {
+          "claim": "Opening a catalog row requests one full skill by name and location scope; the legacy path decodes the complete list and finds a name. The subsequent readSkill validates full content and requires exact equality of selected name and location. Null, absent or malformed content fails rather than opening a different row; no equality check against old mtime is declared. Opening/refreshing guards and the page abort signal bound this read path; an accepted result opens a keyed read dialog.",
+          "evidence": [
+            {
+              "source": "skills-data",
+              "start_line": 47,
+              "end_line": 54,
+              "excerpt_sha256": "8e2bebe1cb2ea91ee15df2d17eaaf8cf31c3437f6f643c27df251c8762f342ee"
+            },
+            {
+              "source": "skills-page",
+              "start_line": 118,
+              "end_line": 148,
+              "excerpt_sha256": "2d67b4695f8318e8a1d4c646d3a747d476042b20fc4184b2309896f512b81173"
+            }
+          ]
+        },
+        {
+          "claim": "The reader is a separate dialog state with a deliberate edit transition for locally editable entries. Its preview preparation can fall back to exact source instead of mounting Markdown. Busy state blocks repeat actions and user dismissal while a write is pending; disposal suppresses later UI work. This establishes source-level lifecycle rules, not actual rendering or authorization enforcement.",
+          "evidence": [
+            {
+              "source": "skills-dialog",
+              "start_line": 8,
+              "end_line": 91,
+              "excerpt_sha256": "613bc5e924318d0477a03d5540ad7c4032365433ab04f6723cddee744077a1aa"
+            },
+            {
+              "source": "skills-dialog",
+              "start_line": 119,
+              "end_line": 138,
+              "excerpt_sha256": "fef4a806e60cf5838a6fc916f27e15530f6f4f7541a1bef7ef06bcecf7aac0d0"
+            },
+            {
+              "source": "skills-dialog",
+              "start_line": 229,
+              "end_line": 295,
+              "excerpt_sha256": "15fe5e541fc63c1815cbf0d4ef8515a958a9ebf29c06a7e4dcab05ba7f676164"
+            },
+            {
+              "source": "skills-page",
+              "start_line": 393,
+              "end_line": 408,
+              "excerpt_sha256": "94de59f770564abb6a91b446249602982e7855ddeb15e792b58d3547da136bec"
+            }
+          ]
+        },
+        {
+          "claim": "Save sends the loaded full record's location and optional mtime on edit; Add omits both. The handler maps input.path to SkillV2 location and forwards mtime; write conflicts are separately mapped. Successful page-level save closes only the originating dialog, remembers returned location and reloads; read cancellation is not cancellation of an issued save/remove. UI access is a lexical classification, not proof of service-level filesystem enforcement.",
+          "evidence": [
+            {
+              "source": "skills-dialog",
+              "start_line": 72,
+              "end_line": 91,
+              "excerpt_sha256": "9cd68b65a5c4f89ed970084cffc01227191d3b5ba50a106dc26862d2eb55f768"
+            },
+            {
+              "source": "skills-page",
+              "start_line": 175,
+              "end_line": 214,
+              "excerpt_sha256": "950e5b828aea816fd0e88b0624a8f0d1246c2f7c96d03eef8dbec19302b28ee2"
+            },
+            {
+              "source": "skills-handler",
+              "start_line": 11,
+              "end_line": 45,
+              "excerpt_sha256": "933a28a790aa3726684b817122615ce80a8351b860932796ffc64dc75b16ec1d"
+            },
+            {
+              "source": "skills-handler",
+              "start_line": 45,
+              "end_line": 47,
+              "excerpt_sha256": "93f0fd5fc47fbc5bbb6a05660474d6d68b9062b4b9f3b0361dd709896d4cc47f"
+            }
+          ]
+        }
+      ],
+      "disposition": "The UI/schema/HTTP and handler portions of the hold are now grounded by direct current-source inspection. Keep underlying SkillV2 registration/filesystem ownership, real write conflict behavior, legacy-server interoperability and mounted reader/editor lifecycle unqualified.",
+      "independent_admission": "PENDING"
+    },
+    {
+      "hold": "CURRENT_TUI_ADMISSION_OPERATIONAL_CONTRACT",
+      "candidate": "s2.l1.design-tui",
+      "candidate_sha256": "5f35e02430b369ddb891e7ba3fa3acd4c4ebe4fbe482d237c8e189f09cd0a778",
+      "historical_route_ids": [
+        "S2-R-465",
+        "S2-R-446"
+      ],
+      "observations": [
+        {
+          "claim": "The action adapter declares an optional synchronous BeforeAdmission callback with four steps: agent, model, synthetic, admit. For normal prompt it calls the first two before their awaited selection requests, synthetic before the optional non-waking context request, and admit immediately before sending the prompt. Command uses agent, model, admit and has no synthetic step. The wrapper still does not expose an atomic transaction, an idempotency key, a transport cancellation option or rollback for already issued requests.",
+          "evidence": [
+            {
+              "source": "tui-actions",
+              "start_line": 6,
+              "end_line": 22,
+              "excerpt_sha256": "1560148bb3006d0269f9f76ccbbddcf0f5da47cbe8e9d16856a437b10659c75f"
+            },
+            {
+              "source": "tui-actions",
+              "start_line": 33,
+              "end_line": 62,
+              "excerpt_sha256": "9d838bc8444cd99a0fbe4d330b654e3284fdfca6bc44fd5f67847c7a7f9bbc07"
+            },
+            {
+              "source": "tui-actions",
+              "start_line": 72,
+              "end_line": 92,
+              "excerpt_sha256": "b51354c9eb9f9a543144bac4c811d8d5a3601819d19e4c98d693fe31bf7910af"
+            }
+          ]
+        },
+        {
+          "claim": "The mounted prompt implementation now captures the draft, prompt owner, context and selection. It checks the active binding and owner lifetime, and before each admission step rejects stale context or conflicting selection changes while distinguishing expected echoes of its own selection writes. The observation ends at admit; this guard prevents a later call when it throws, not settlement or reversal of earlier writes.",
+          "evidence": [
+            {
+              "source": "tui-prompt",
+              "start_line": 827,
+              "end_line": 875,
+              "excerpt_sha256": "af1b204aa95dc2a644a3bb5daffc735bf151cc6e58d336e748337035a1d2c764"
+            },
+            {
+              "source": "tui-prompt",
+              "start_line": 946,
+              "end_line": 984,
+              "excerpt_sha256": "9f44f4bd973721f57752afb5e087db9226082440618d3a7309426625ae55a22d"
+            }
+          ]
+        },
+        {
+          "claim": "Non-shell submission checks model execution at the relevant location; slash commands are resolved at that location. It fences destination preparation and session creation with current-owner checks. Preflight queries are disposed on owner departure. This is an authored client-side readiness/ownership path, not a server execution or race-proof receipt.",
+          "evidence": [
+            {
+              "source": "tui-prompt",
+              "start_line": 827,
+              "end_line": 875,
+              "excerpt_sha256": "af1b204aa95dc2a644a3bb5daffc735bf151cc6e58d336e748337035a1d2c764"
+            },
+            {
+              "source": "tui-prompt",
+              "start_line": 988,
+              "end_line": 1057,
+              "excerpt_sha256": "83b541f344c80a4edbaab6d348e5c68a43d494c3b4e5ec974df5083c47e85e6d"
+            }
+          ]
+        },
+        {
+          "claim": "The submission wrapper rejects overlapping calls and clears the in-flight state in finally. Unlike the historical early-clear interpretation, the normal prompt and command branches now await action success and require sameDraft before reaching shared history append, input clearing and navigation. Command/prompt failures return false before that tail. The shell branch deliberately starts a non-awaited action and the demo branch is separate; the normal admission statement must not be generalized to them. A returned success is not provider completion or a guarantee about a lost response.",
+          "evidence": [
+            {
+              "source": "tui-prompt",
+              "start_line": 876,
+              "end_line": 896,
+              "excerpt_sha256": "8d6497937c378bdfc8a2c8cab1a6d7dcfdfe3e25e540eff20d611d9e5557c673"
+            },
+            {
+              "source": "tui-prompt",
+              "start_line": 1060,
+              "end_line": 1156,
+              "excerpt_sha256": "02ece99f94cbfa75eac0dbc95267e18d81466fbdf924d33cdf78222ec3bb520c"
+            }
+          ]
+        },
+        {
+          "claim": "The adapter test is an authored real-client request recorder with a substituted transport. It specifies selection/context/prompt ordering, payload transformation, command ordering and absence of synthetic context when omitted. These cases do not demonstrate execution of the new guard or successful mounted integration.",
+          "evidence": [
+            {
+              "source": "tui-actions-test",
+              "start_line": 5,
+              "end_line": 27,
+              "excerpt_sha256": "e71346b886eb4094c7de4cb29473196863910629eb7e4f4fce7932e55083567d"
+            },
+            {
+              "source": "tui-actions-test",
+              "start_line": 46,
+              "end_line": 63,
+              "excerpt_sha256": "acdafe4f78005b8fb9d147c7ad939326e91de33c6461357b058067a1364b65da"
+            },
+            {
+              "source": "tui-actions-test",
+              "start_line": 88,
+              "end_line": 142,
+              "excerpt_sha256": "74f00a8e1b2fa33a8dd2ca437d164f547a0a7adc052f22a344919bc5e9d65909"
+            }
+          ]
+        }
+      ],
+      "disposition": "The adapter checkpoint contract and mounted composer clearing/ownership conditions have direct P evidence. Full delegated execution-query/destination/selection semantics, runtime race and failure behavior, exact retry/reconciliation, and actual provider results remain unqualified.",
+      "independent_admission": "PENDING"
+    }
+  ],
+  "limits": [
+    "Full pinned text re-read via GitHub connector; SHA-256 computed over the returned UTF-8 bytes, Git blob identity matched to prior read. Excerpt hashes use exact line ranges joined by LF without adding a terminal LF.",
+    "No product, fixture, CI or model execution in this round. No claim of source equivalence beyond the directly inspected boundaries. Existing artifact and all 13 candidates remain immutable.",
+    "This supplement must be provided explicitly to any reviewer using it. Candidate changes, if required by review, must be separately frozen and verified. The two independent reviewers are not connected/executed in this session; no votes have been issued."
+  ],
+  "state": "COORDINATOR_EVIDENCE_PREPARED_NOT_ADMITTED"
+}
