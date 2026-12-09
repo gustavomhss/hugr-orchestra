@@ -42,5 +42,6 @@ jobs:
             ${{ runner.temp }}/genesis-incremental/summary.json
             ${{ runner.temp }}/genesis-incremental/source-worklist.json
             ${{ runner.temp }}/genesis-incremental/document-worklist.json
+            ${{ runner.temp }}/genesis-incremental/preservation-evidence.json
           if-no-files-found: error
           retention-days: 30

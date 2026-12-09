@@ -5,6 +5,7 @@ Historical semantic evidence, current source deltas and runtime approval are
 separate dimensions. This program cannot approve or publish knowledge.
 """
 from __future__ import annotations
+import base64
 import collections
 import hashlib
 import io
@@ -289,6 +290,53 @@ def main(out):
     save(out / "summary.json",summary)
     save(out / "source-worklist.json",unit_list)
     save(out / "document-worklist.json",list(docs.values()))
+    # Collect the original exact receipts for the clean candidate population.
+    # These are evidence for a reviewer, never newly issued approvals.
+    preservation = {"schema":"genesis-preservation-evidence/v1","baseline":BASE,
+                    "body_set_sha256":BODY_SET,"documents":[],"receipts":{},"relocations":[]}
+    for identity, d in docs.items():
+        if d["route"] != "PRESERVE_BODY_CANDIDATE":
+            continue
+        item = specs[(d["lane"], d["key"])]
+        original = records[d["lane"]][d["key"]]
+        entry = {"identity":identity,"body":item["body"],"historical_result":original.get("historical_result"),
+                 "authority":item.get("authority"),"validity":item.get("validity"),"gaps":item.get("gaps",[]),
+                 "source_refs":item.get("source_refs",[]),"input_keys":item.get("input_keys",[]),
+                 "build_dependencies":item.get("build_dependencies",[]),"review_refs":[]}
+        for ref in item.get("semantic_review_refs", []):
+            raw, origin = locate(d["lane"], ref)
+            digest = ref["sha256"]
+            if raw is None or sha(raw) != digest:
+                raise RuntimeError("preservation receipt unavailable: " + identity)
+            preservation["receipts"].setdefault(digest,{"origin":origin,"base64":base64.b64encode(raw).decode("ascii")})
+            entry["review_refs"].append(ref)
+        preservation["documents"].append(entry)
+    for unit in unit_list:
+        if unit["status"] != "EXACT_GIT_RELOCATION_CANDIDATE":
+            continue
+        successor, = unit["same_git_blob_successors"]
+        data = read(BASE, successor)
+        actual = sha(data) if data is not None else None
+        if actual != unit["historical_sha256"]:
+            status = "SUCCESSOR_DIGEST_MISMATCH"
+        elif role(successor) != "PRODUCT_OR_OTHER_SOURCE":
+            status = "HISTORICAL_CAPTURE_NOT_ACTIVE_SUCCESSOR"
+        else:
+            status = "ACTIVE_PATH_BYTES_MATCH_PATH_SEMANTICS_PENDING"
+        original = read(BASE, unit["path"])
+        preservation["relocations"].append({
+            **unit,"successor":successor,"successor_sha256":actual,
+            "successor_git_blob":current_paths.get(successor),
+            "successor_bytes":len(data) if data is not None else None,
+            "original_path_exists":original is not None,
+            "original_current_text":original.decode("utf-8") if original is not None and len(original)<2048 else None,
+            "disposition":status})
+    preservation["counts"] = {
+        "documents":len(preservation["documents"]),
+        "distinct_receipts":len(preservation["receipts"]),
+        "relocations":dict(collections.Counter(x["disposition"] for x in preservation["relocations"])),
+        "affected_edges":dict(sum((collections.Counter({x["disposition"]:len(x["consumers"])}) for x in preservation["relocations"]),collections.Counter()))}
+    save(out / "preservation-evidence.json", preservation)
     print(json.dumps(summary,ensure_ascii=False))
 
 if __name__ == "__main__":
