@@ -57,6 +57,11 @@ export default function Skills(props: ChapterPageProps) {
   })
   // A signal, not a store field: setting a store path to an object merges into the previous object, so the keyed
   // dialog would not remount and the previous dialog's pending close event would clear the next one.
+  let searchInput: HTMLInputElement | undefined
+  const clearFilters = () => {
+    setState({ query: "", source: "all" })
+    searchInput?.focus()
+  }
   const [dialog, setDialog] = createSignal<SkillDialogState>()
   const close = (current: SkillDialogState) => {
     if (dialog() === current) setDialog(undefined)
@@ -233,6 +238,7 @@ export default function Skills(props: ChapterPageProps) {
       <div class="skills-catalog-toolbar">
         <div class="mx-toolbar">
           <input
+            ref={searchInput}
             class="mx-search"
             type="text"
             aria-label={language.t("orchestra.skills.search")}
@@ -295,7 +301,7 @@ export default function Skills(props: ChapterPageProps) {
           {message()}
         </p>
         <Show when={state.status === "ready" && state.skills.length && !filtered().length}>
-          <button type="button" class="mx-btn" onClick={() => setState({ query: "", source: "all" })}>
+          <button type="button" class="mx-btn" onClick={clearFilters}>
             {language.t("orchestra.skills.clearFilters")}
           </button>
         </Show>
@@ -323,7 +329,7 @@ export default function Skills(props: ChapterPageProps) {
                       <bdi>{skill.name}</bdi>
                     </h3>
                   </div>
-                  <p title={skill.description ?? undefined}>
+                  <p dir="auto" title={skill.description ?? undefined}>
                     {skill.description || language.t("orchestra.skills.noDescription")}
                   </p>
                   <div class="mx-meta">
