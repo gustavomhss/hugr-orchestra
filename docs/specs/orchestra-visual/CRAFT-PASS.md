@@ -1473,3 +1473,23 @@ Sampled the actual screenshot artifacts from run 48235395615: Agents/Dock/comman
 Linux run [48237843601](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48237843601) qualified Atlas on product revision `1712b4ed52acd6304352dc5a834bb05200cbc79d`: 17/17 passed. Both clear-filter placements and focus recovery passed in the actual production bundle. The Inbox/catalogs lane from [48237223900](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48237223900), pinned to `d6432185`, completed 46 passed and one skipped; no failing tests. Contracts and palette freshness passed on that revision. These observations complete the previously red scoped lanes on their respective revisions; no claim that every refinement has individually executed coverage. Sampled actual Atlas production screenshots (37 primary PNGs, artifact 16253442684) and Inbox/catalogs (42 primary PNGs, artifact 16251704766), including Atlas filtered-empty, recovery and true-empty states, Genesis reading at desktop and 390px, 200% CSS magnification, Inbox light/dark list and reader, compact confirmation, and catalogs. The sample was reviewed for visual containment and reachability, not exhaustive pixel acceptance.
 
 Merge preparation: preserve both parents `c14a33116397355ff285b365a87f80a3de4b2b4e` and `8a5e61a8f522f65f26165bf310a16da079474ad2` with common ancestor `40f57470e8e11c831d47afe42ebfbfceb477e501`. Exact recursive tree comparisons across the four shared subdirectories found 43 dev-side file changes with no overlapping divergent entries; dev-only subtrees are carried verbatim. Remove the transient qualification workflow from the product tree. The resulting integration candidate must be tested separately, with no automatic transfer of evidence from isolated candidate trees. No dev merge or release has been performed.
+
+
+### Integrated Linux qualification — green
+
+[Run 48239404389](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48239404389) executed the integrated product commit `15d4b8de82494998e294d5f583ada39a2b9b0223` (tree `bcb0614f46d2cfee4946551e6b9bca2fc0ac9a23`), with the temporary workflow on `11129e26d6952649ceecc2c458cf7d6885ec9abe`. All 10 jobs succeeded.
+
+| Gate | Job ID | Result |
+| --- | --- | --- |
+| Contracts | 148082463180 | 78 guard rules, 461 changed paths, zero gate findings, warnings or errors; shared UI, session UI, app/E2E and desktop typechecks passed; 34 tests passed |
+| Canonical palettes | 148082463426 | Regeneration clean, 16 tests passed |
+| Session/cockpit | 148082462769 | 46 passed |
+| Settings/providers | 148082463143 | 41 passed |
+| Agents/navigation | 148082463171 | 39 passed, including the concurrent focus ownership regression |
+| Inbox/catalogs | 148082463216 | 46 passed, one skipped |
+| Relay | 148082463233 | 44 passed |
+| Evidence/governance | 148082463298 | 54 passed |
+| Operations | 148082463361 | 40 passed |
+| Atlas production | 148082463458 | 17 passed |
+
+Total: 377 passing test executions across these lanes, one skipped, zero failed. This is integrated scoped qualification, not a claim of exhaustive product testing, individual test coverage of each of the 1,000 ledger entries, or a release. The temporary workflow is removed in the cleanup commit; the only other difference from the tested product is this evidence-only ledger update. The PR and its required checks remain the final integration authority.
