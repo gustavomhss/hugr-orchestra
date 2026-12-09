@@ -730,6 +730,7 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
 }
 .inbox-list-foot {
   display: flex;
+  flex: none;
   min-inline-size: 0;
   overflow-wrap: anywhere;
   align-items: center;
@@ -739,6 +740,9 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
   border-block-start: 1px solid var(--mx-line);
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-xs);
+}
+.inbox-list-foot > [data-component="icon"] {
+  flex: none;
 }
 .inbox-item {
   min-inline-size: 0;
@@ -1053,10 +1057,14 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
   flex: 1;
   min-inline-size: 0;
   min-block-size: 0;
+  box-sizing: border-box;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
   overflow-wrap: anywhere;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: safe center;
   gap: 12px;
   padding: 64px 28px;
   text-align: center;
@@ -1084,6 +1092,9 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
 .inbox-empty[data-state="loading"] .inbox-empty-mark {
   color: var(--mx-dim);
 }
+.inbox-empty > :is(h2, p, button) {
+  flex: none;
+}
 .inbox-empty h2 {
   margin: 0;
   max-inline-size: 100%;
@@ -1106,6 +1117,8 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
 }
 .inbox-empty.small > .inbox-button {
   margin-block-start: 4px;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .inbox-idle {
   background: var(--mx-soft);
