@@ -312,8 +312,8 @@ export function DialogSelectDirectoryV2(props: DialogSelectDirectoryV2Props) {
           background: var(--v2-overlay-simple-overlay-hover) !important;
         }
         button[data-type="item"]:focus-visible {
-          outline: none !important;
-          box-shadow: none !important;
+          outline: 2px solid var(--v2-border-border-focus) !important;
+          outline-offset: -2px !important;
         }
         [data-file-tree-virtualized-scroll] {
           overscroll-behavior: contain;
@@ -401,7 +401,7 @@ export function DialogSelectDirectoryV2(props: DialogSelectDirectoryV2Props) {
                     onPointerMove={() => setActiveSuggestion(index())}
                     onClick={() => chooseSuggestion(suggestion)}
                   >
-                    <bdi dir="auto">
+                    <bdi dir="ltr">
                       {displayPickerPath(suggestion.absolute, input(), home())}
                       {suggestion.type === "directory" ? "/" : ""}
                     </bdi>
@@ -439,7 +439,7 @@ export function DialogSelectDirectoryV2(props: DialogSelectDirectoryV2Props) {
           </Show>
         </div>
         <div class="directory-picker-v2-selection" title={policy.result(root(), selected(), rootValid())}>
-          <bdi dir="auto">{policy.result(root(), selected(), rootValid())}</bdi>
+          <bdi dir="ltr">{policy.result(root(), selected(), rootValid())}</bdi>
         </div>
       </DialogBody>
       <DialogFooter>
