@@ -32,9 +32,17 @@
   display: flex;
   flex: 0 1 auto;
   flex-wrap: wrap;
+  min-inline-size: 0;
   max-inline-size: 100%;
   align-items: center;
   gap: 4px;
+}
+
+.directory-picker-v2-actions > button {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .directory-picker-v2-suggestions {
@@ -139,6 +147,8 @@
 .directory-picker-v2-selection {
   min-inline-size: 0;
   max-block-size: 48px;
+  scroll-padding-block: 4px;
+  overscroll-behavior: contain;
   overflow-y: auto;
   scrollbar-width: thin;
   flex-shrink: 0;
