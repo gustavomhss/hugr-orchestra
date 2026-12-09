@@ -10,6 +10,16 @@
   stroke-linejoin: round;
 }
 
+[data-mx-page="orchestra-mcp"] .mx-toolbar .mx-search {
+  flex: 1 1 160px;
+}
+[data-mx-page="orchestra-mcp"] .mcp-clear-search {
+  flex: none;
+}
+[data-mx-page="orchestra-mcp"] .mx-toolbar > .mx-badge {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
 .orchestra-mcp-card h3 {
   min-inline-size: 0;
   overflow-wrap: anywhere;
@@ -33,6 +43,9 @@
 }
 .orchestra-mcp-card[aria-busy="true"] .mx-card-foot .mx-toggle {
   cursor: progress;
+}
+.orchestra-mcp-card .mx-card-foot > [role="switch"] {
+  flex: none;
 }
 .orchestra-mcp-card .mx-card-foot > div {
   display: flex;
@@ -61,6 +74,11 @@
   overflow-wrap: anywhere;
 }
 
+.orchestra-mcp-message > .mx-btn {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
 .orchestra-mcp-message p {
   overflow-wrap: anywhere;
   line-height: 1.6;
