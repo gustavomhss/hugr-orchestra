@@ -127,3 +127,15 @@ Qualification: source review only for these new changes; the new/extended tests,
 - `c2cd9ed0`: extend compact dark/light journeys with keyboard review/edit/review and clear-filter focus/value assertions; retain the no-provider-write assertion.
 
 Qualification remains pending on the new product tree; this checkpoint records implementation and test changes, not executed test results.
+
+## Inbox qualification and next surface pass
+
+The accumulated Inbox changes at `12c478835ae8c27035c7650057234292ac8aadff` passed Linux [run 48195416370](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48195416370). Checkout verified that exact product commit. Guardrails: 78 rules, 236 changed paths, zero gate/warn findings and errors. App and E2E typechecks passed. Canonical generation produced no diff; all 16 palette tests passed (100 assertions). The six Inbox browser journeys passed without retries in 22.2 seconds; PNG artifact 16234560553 was uploaded. The screenshots have not been manually inspected in this continuation. The temporary qualification workflow was removed at `ce99b1f5`.
+
+Next surface pass (not included in the Inbox qualification):
+
+- `c7be7d77`: Activity Monitor — inset keyboard focus for scrollable tables, bounded details, filter controls and Docker action labels; preserve checkbox geometry and wrap recovery labels.
+- `717ddaef` + `75db5cca`: Command Palette — reserve the inline reading budget for command/session names and filenames, cap secondary descriptions and directory prefixes, retain full labels on hover; compact stacked descriptions may use the full width.
+- `1efacf02`: update design contract for both surfaces.
+
+These new surface changes are source-reviewed but not yet CI-qualified or visually accepted. No full matrix, merge, or claim of 500 completed improvements.
