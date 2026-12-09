@@ -51,6 +51,11 @@ export default function Cicd(props: ChapterPageProps) {
   const abort = new AbortController()
   onCleanup(() => abort.abort())
   const [query, setQuery] = createSignal("")
+  let searchInput: HTMLInputElement | undefined
+  const clearSearch = () => {
+    setQuery("")
+    searchInput?.focus()
+  }
   // A signal, not a store, so a dialog's close handler can compare by identity.
   const [dialog, setDialog] = createSignal<Dialog>()
   const closeDialog = (current: Dialog) => () => {
@@ -156,12 +161,18 @@ export default function Cicd(props: ChapterPageProps) {
     >
       <div class="mx-toolbar">
         <input
+          ref={searchInput}
           class="mx-search"
           placeholder={language.t("orchestra.cicd.search")}
           aria-label={language.t("orchestra.cicd.searchLabel")}
           value={query()}
           onInput={(event) => setQuery(event.currentTarget.value)}
         />
+        <Show when={query()}>
+          <button type="button" class="mx-btn cicd-clear-search" onClick={clearSearch}>
+            {language.t("common.clear")}
+          </button>
+        </Show>
         <MxBadge>
           <bdi>{profile()}</bdi>
         </MxBadge>
@@ -169,10 +180,12 @@ export default function Cicd(props: ChapterPageProps) {
       <Show
         when={pipelines.list().length}
         fallback={
-          <div class="mx-empty">
-            <strong>{language.t("orchestra.cicd.none")}</strong>
-            {language.t("orchestra.cicd.noneHint")}
-          </div>
+          <Show when={!query().trim()}>
+            <div class="mx-empty" role="status">
+              <strong>{language.t("orchestra.cicd.none")}</strong>
+              {language.t("orchestra.cicd.noneHint")}
+            </div>
+          </Show>
         }
       >
         <div class="mx-grid">
@@ -183,7 +196,7 @@ export default function Cicd(props: ChapterPageProps) {
                   <span class="mx-mark">
                     <PipelineMark />
                   </span>
-                  <h3>{item.name}</h3>
+                  <h3><bdi>{item.name}</bdi></h3>
                 </div>
                 <p dir="ltr">{item.command}</p>
                 <div class="mx-meta">
@@ -228,12 +241,11 @@ export default function Cicd(props: ChapterPageProps) {
                               ? "orchestra.cicd.stop"
                               : "orchestra.cicd.run",
                       )}
-                    </button>{" "}
+                    </button>
                     <button type="button" class="mx-btn" onClick={() => setDialog({ type: "logs", id: item.id })}>
                       {language.t("orchestra.cicd.logs")}
                     </button>
                     <Show when={item.status === "failed" || item.status === "error"}>
-                      {" "}
                       <button type="button" class="mx-btn primary" onClick={() => askMaestro(item.id)}>
                         {language.t("orchestra.cicd.askMaestro")}
                       </button>
@@ -248,7 +260,11 @@ export default function Cicd(props: ChapterPageProps) {
           </For>
         </div>
       </Show>
-      <Show when={!query().trim() || workflows().length}>
+      <Show when={query().trim() && !cards().length && !inventory.loading &&
+        (inventory()?.status === "ready" || inventory()?.status === "empty") && !workflows().length}>
+        <div class="mx-empty" role="status">{language.t("prompt.popover.emptyResults")}</div>
+      </Show>
+      <Show when={!query().trim() || inventory.loading || inventory()?.status !== "ready" || workflows().length}>
         <h3 class="mx-section">{language.t("orchestra.cicd.workflows")}</h3>
         <div class="mx-table" data-slot="cicd-workflows">
           <Switch>
