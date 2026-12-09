@@ -76,7 +76,7 @@ export function LeanDetail(props: LeanViewProps & { itemID: LeanCoverage.ItemID;
                 <For each={data().executions}>
                   {(execution) => (
                     <li data-lean-execution={execution.callID}>
-                      <code>{execution.command}</code>
+                      <code dir="ltr">{execution.command}</code>
                       <Show when={execution.commandTruncated}>
                         <span class="mx-badge">{language.t("lean.page.commandTruncated")}</span>
                       </Show>
