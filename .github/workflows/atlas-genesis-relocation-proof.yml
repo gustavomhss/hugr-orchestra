@@ -30,7 +30,7 @@ jobs:
           github-token: ${{ github.token }}
           repository: ${{ github.repository }}
           run-id: 48164631227
-          artifact-ids: 16217123512
+          name: genesis-review-corpus
           path: ${{ runner.temp }}/original-corpus
       - name: Verify locator overlay and scope boundaries
         run: python3 docs/atlas-genesis-requalification/relocation-overlay.py "$RUNNER_TEMP/verified-cut" "$RUNNER_TEMP/original-corpus" "$RUNNER_TEMP/relocation-proof"

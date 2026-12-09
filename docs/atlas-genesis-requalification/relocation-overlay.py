@@ -149,6 +149,37 @@ def main(evidence_dir,corpus_dir,out):
                                                "current_path":b,"current_sha256":sha(after),"state":"IDENTICAL_BYTES" if before==after else "CHANGED_BYTES"})
         row["dependent_claims"]="DELTA_REVIEW_REQUIRED" if any(x["state"]=="CHANGED_BYTES" for x in row["dependency_witnesses"]) else "RETAIN_RECORDED_SCOPE_ONLY"
         entries.append(row)
+    # One previously missing file has a changed but explicitly inspected
+    # successor. Keep it separate from the exact-byte relocation population.
+    worklist=exact(evidence_dir/"source-worklist.json","bbad6db86d9a65d214fed39a2cfdd3328b23742651442daaa83cf0ca5c256112")
+    unit=next(r for r in worklist if r["id"]=="SRC-1108")
+    historical=require(COMPARISON,unit["path"])
+    new_path="modules/specialists/jimmy/skills/jimmy-web-research/SKILL.md"
+    current=require(BASE,new_path)
+    if unit["status"]!="CURRENT_SOURCE_MISSING" or sha(historical)!=unit["historical_sha256"] or read(BASE,unit["path"]) is not None:
+        raise RuntimeError("changed-move historical anchor mismatch")
+    if oid(COMPARISON,unit["path"])!="250c39cf6a16f44713a37780aa9b21f7fd8682b3" or oid(BASE,new_path)!="e54e5b48c551b4e26283337de5e48d3f94c7ce5a":
+        raise RuntimeError("changed-move blob mismatch")
+    old_parts=historical.decode().split("\n\n")
+    additions=[p for p in current.decode().split("\n\n") if p not in old_parts]
+    if len(additions)!=1 or current.decode().replace(additions[0]+"\n\n","")!=historical.decode():
+        raise RuntimeError("changed-move is not the inspected insertion-only delta")
+    impacted=[]
+    for identity in unit["consumers"]:
+        d=documents[identity]
+        if not any(r["path"]==unit["path"] and r["historical_sha256"]==unit["historical_sha256"] for r in d["source_refs"]):
+            raise RuntimeError("changed-move consumer mismatch")
+        impacted.append({"identity":identity,"body_sha256":d["body_sha256"]})
+    if len(impacted)!=8: raise RuntimeError("unexpected changed-move edges")
+    changed_move={"schema":"genesis-changed-relocation-delta/v1","baseline":BASE,"id":unit["id"],
+        "historical_path":unit["path"],"historical_commit":COMPARISON,"historical_sha256":sha(historical),
+        "current_path":new_path,"current_sha256":sha(current),"current_git_blob":oid(BASE,new_path),
+        "added_paragraph":additions[0],"consumers":impacted,
+        "proposed_current_claim":"The source adds guidance to use version-matched Microsoft Learn references for Microsoft technologies and an optional advertised Microsoft Learn MCP preset. Its use remains conditional on the host-advertised tools and does not extend permissions. The existing evidence-retention guidance remains.",
+        "limits":["This establishes the authored skill text, not installed skill discovery or an active MCP connection.",
+                  "Unchanged historical paragraphs retain only their original recorded scope.",
+                  "The eight consumer edges share one source delta, not eight independent new approvals."],
+        "state":"SCOPED_DELTA_REVIEW_PENDING","semantic_approval":"NOT_RUN","runtime_binding":"PENDING","publication":"NOT_AUTHORIZED"}
     counts=collections.Counter(r["locator_status"] for r in entries)
     active=[r for r in entries if r["current_locator"]]
     if len(entries)!=22 or len(active)!=16 or sum(len(r["consumers"]) for r in active)!=61 or counts["HISTORICAL_CAPTURE_ONLY"]!=6:
@@ -168,5 +199,6 @@ def main(evidence_dir,corpus_dir,out):
             "publication":"NOT_AUTHORIZED"}
     out.mkdir(parents=True,exist_ok=True)
     (out/"relocation-overlay-01.json").write_text(json.dumps(result,indent=2,ensure_ascii=False,sort_keys=True)+"\n",encoding="utf-8")
-    print(json.dumps(result["counts"]))
+    (out/"changed-relocation-SRC-1108.json").write_text(json.dumps(changed_move,indent=2,ensure_ascii=False,sort_keys=True)+"\n",encoding="utf-8")
+    print(json.dumps({**result["counts"],"changed_move_candidates":1,"changed_move_edges":len(impacted)}))
 if __name__=="__main__": main(*map(pathlib.Path,sys.argv[1:]))
