@@ -1,4 +1,4 @@
-name: Craft focused regression requalification
+name: Craft catalog and Atlas requalification
 on:
   push:
     branches: [orchestra-craft-pass]
@@ -12,11 +12,11 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: 5e7f8f341849bc85167b1d22edbec6eb166e79bb
+          ref: d6432185de46e42aaa5abfe5d409fe438c9dcf7b
           fetch-depth: 0
           persist-credentials: false
       - name: Assert pinned product candidate
-        run: test "$(git rev-parse HEAD)" = 5e7f8f341849bc85167b1d22edbec6eb166e79bb
+        run: test "$(git rev-parse HEAD)" = d6432185de46e42aaa5abfe5d409fe438c9dcf7b
       - uses: ./.github/actions/setup-bun
       - name: Guardrails
         run: bun run check:guards --base origin/dev
@@ -42,11 +42,11 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: 5e7f8f341849bc85167b1d22edbec6eb166e79bb
+          ref: d6432185de46e42aaa5abfe5d409fe438c9dcf7b
           fetch-depth: 0
           persist-credentials: false
       - name: Assert pinned product candidate
-        run: test "$(git rev-parse HEAD)" = 5e7f8f341849bc85167b1d22edbec6eb166e79bb
+        run: test "$(git rev-parse HEAD)" = d6432185de46e42aaa5abfe5d409fe438c9dcf7b
       - uses: ./.github/actions/setup-bun
       - name: Regenerate canonical palettes and retain diff
         working-directory: packages/app-shell
@@ -65,7 +65,7 @@ jobs:
           path: ${{ runner.temp }}/craft-palette.patch
           if-no-files-found: warn
           retention-days: 7
-  shell-session:
+  inbox-catalogs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -75,113 +75,23 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: 5e7f8f341849bc85167b1d22edbec6eb166e79bb
+          ref: d6432185de46e42aaa5abfe5d409fe438c9dcf7b
           fetch-depth: 0
           persist-credentials: false
       - name: Assert pinned product candidate
-        run: test "$(git rev-parse HEAD)" = 5e7f8f341849bc85167b1d22edbec6eb166e79bb
+        run: test "$(git rev-parse HEAD)" = d6432185de46e42aaa5abfe5d409fe438c9dcf7b
       - uses: ./.github/actions/setup-bun
       - uses: ./.github/actions/ripgrep
       - name: Install Chromium and dependencies
         working-directory: packages/app-shell
         run: bunx playwright install --with-deps chromium
-      - name: shell-session regression journeys
+      - name: inbox-catalogs regression journeys
         working-directory: packages/app-shell
-        run: bun run test:e2e:local e2e/orchestra/compact-navigation.spec.ts e2e/orchestra/compact-navigation-direction.spec.ts e2e/orchestra/session-cockpit.spec.ts e2e/orchestra/chat-session.spec.ts e2e/orchestra/cockpit-review.spec.ts e2e/orchestra/live-overlay-layout.spec.ts --retries 0
+        run: bun run test:e2e:local e2e/orchestra/chapter-inbox.spec.ts e2e/orchestra/inbox-craft.spec.ts e2e/orchestra/chapter-schedule.spec.ts e2e/orchestra/chapter-workspaces.spec.ts e2e/orchestra/chapter-plugins.spec.ts e2e/orchestra/chapter-skills.spec.ts --retries 0
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: craft-shell-session
-          path: packages/app-shell/e2e/test-results
-          if-no-files-found: warn
-          retention-days: 7
-  settings-controls:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    env:
-      CI: 'true'
-      PLAYWRIGHT_NO_VIDEO: '1'
-      ORCHESTRA_DISABLE_RIPGREP_DOWNLOAD: '1'
-    steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
-        with:
-          ref: 5e7f8f341849bc85167b1d22edbec6eb166e79bb
-          fetch-depth: 0
-          persist-credentials: false
-      - name: Assert pinned product candidate
-        run: test "$(git rev-parse HEAD)" = 5e7f8f341849bc85167b1d22edbec6eb166e79bb
-      - uses: ./.github/actions/setup-bun
-      - uses: ./.github/actions/ripgrep
-      - name: Install Chromium and dependencies
-        working-directory: packages/app-shell
-        run: bunx playwright install --with-deps chromium
-      - name: settings-controls regression journeys
-        working-directory: packages/app-shell
-        run: bun run test:e2e:local e2e/orchestra/chapter-settings.spec.ts e2e/orchestra/chapter-providers.spec.ts e2e/orchestra/chapter-mcp.spec.ts e2e/orchestra/chapter-shortcuts.spec.ts e2e/orchestra/chapter-env.spec.ts e2e/orchestra/segmented-direction.spec.ts --retries 0
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
-        with:
-          name: craft-settings-controls
-          path: packages/app-shell/e2e/test-results
-          if-no-files-found: warn
-          retention-days: 7
-  agents-navigation:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    env:
-      CI: 'true'
-      PLAYWRIGHT_NO_VIDEO: '1'
-      ORCHESTRA_DISABLE_RIPGREP_DOWNLOAD: '1'
-    steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
-        with:
-          ref: 5e7f8f341849bc85167b1d22edbec6eb166e79bb
-          fetch-depth: 0
-          persist-credentials: false
-      - name: Assert pinned product candidate
-        run: test "$(git rev-parse HEAD)" = 5e7f8f341849bc85167b1d22edbec6eb166e79bb
-      - uses: ./.github/actions/setup-bun
-      - uses: ./.github/actions/ripgrep
-      - name: Install Chromium and dependencies
-        working-directory: packages/app-shell
-        run: bunx playwright install --with-deps chromium
-      - name: agents-navigation regression journeys
-        working-directory: packages/app-shell
-        run: bun run test:e2e:local e2e/orchestra/chapter-agents.spec.ts e2e/orchestra/visual-adversarial.spec.ts e2e/orchestra/command-palette-craft.spec.ts e2e/orchestra/chapter-dock.spec.ts e2e/orchestra/maestro-workspace-navigation.spec.ts --retries 0
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
-        with:
-          name: craft-agents-navigation
-          path: packages/app-shell/e2e/test-results
-          if-no-files-found: warn
-          retention-days: 7
-  operations:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    env:
-      CI: 'true'
-      PLAYWRIGHT_NO_VIDEO: '1'
-      ORCHESTRA_DISABLE_RIPGREP_DOWNLOAD: '1'
-    steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
-        with:
-          ref: 5e7f8f341849bc85167b1d22edbec6eb166e79bb
-          fetch-depth: 0
-          persist-credentials: false
-      - name: Assert pinned product candidate
-        run: test "$(git rev-parse HEAD)" = 5e7f8f341849bc85167b1d22edbec6eb166e79bb
-      - uses: ./.github/actions/setup-bun
-      - uses: ./.github/actions/ripgrep
-      - name: Install Chromium and dependencies
-        working-directory: packages/app-shell
-        run: bunx playwright install --with-deps chromium
-      - name: operations regression journeys
-        working-directory: packages/app-shell
-        run: bun run test:e2e:local e2e/orchestra/chapter-kpis.spec.ts e2e/orchestra/chapter-monitor.spec.ts e2e/orchestra/chapter-cicd.spec.ts e2e/orchestra/rag-cockpit.spec.ts e2e/orchestra/board-document.spec.ts e2e/orchestra/board-write-status.spec.ts --retries 0
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
-        with:
-          name: craft-operations
+          name: craft-inbox-catalogs
           path: packages/app-shell/e2e/test-results
           if-no-files-found: warn
           retention-days: 7
@@ -196,11 +106,11 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: 5e7f8f341849bc85167b1d22edbec6eb166e79bb
+          ref: d6432185de46e42aaa5abfe5d409fe438c9dcf7b
           fetch-depth: 0
           persist-credentials: false
       - name: Assert pinned product candidate
-        run: test "$(git rev-parse HEAD)" = 5e7f8f341849bc85167b1d22edbec6eb166e79bb
+        run: test "$(git rev-parse HEAD)" = d6432185de46e42aaa5abfe5d409fe438c9dcf7b
       - uses: ./.github/actions/setup-bun
       - uses: ./.github/actions/ripgrep
       - name: Install Chromium and dependencies
