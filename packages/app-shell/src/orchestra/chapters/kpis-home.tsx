@@ -72,22 +72,22 @@ function NoProjectHome(props: { home: HomeController }) {
 function ChooseProjectHome(props: { home: HomeController }) {
   const language = useLanguage()
   return (
-    <section class="orchestra-home-dashboard" data-component="orchestra-kpis-empty">
+    <section class="orchestra-home-dashboard" data-component="orchestra-kpis-empty" aria-labelledby="orchestra-home-empty-title">
       <div class="home-inner">
         <header class="home-mast">
           <div>
             <div class="home-kicker">{language.t("orchestra.home.eyebrowEmpty")}</div>
-            <h1>
+            <h1 id="orchestra-home-empty-title">
               {language.t("orchestra.home.titleLead")}
               <br />
               <span>{language.t("orchestra.home.titleTail")}</span>
             </h1>
           </div>
         </header>
-        <p class="home-status">{language.t("orchestra.home.empty")}</p>
+        <p class="home-status" role="status">{language.t("orchestra.home.empty")}</p>
         <Show when={props.home.server.focused()}>
           {(conn) => (
-            <ButtonV2 class="mt-3" variant="contrast" icon="plus" onClick={() => props.home.project.choose(conn())}>
+            <ButtonV2 class="mt-3 min-h-9 max-w-full whitespace-normal" variant="contrast" icon="plus" onClick={() => props.home.project.choose(conn())}>
               {language.t("command.project.open")}
             </ButtonV2>
           )}

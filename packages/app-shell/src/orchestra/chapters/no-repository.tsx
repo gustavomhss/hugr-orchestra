@@ -15,9 +15,9 @@ export function NoRepository(props: { server: ServerConnection.Any; title: strin
       <span class="mx-mark" aria-hidden="true">
         <Icon name="branch" />
       </span>
-      <strong>{props.title}</strong>
-      <p>{props.hint}</p>
-      <button type="button" class="mx-btn primary" onClick={() => home.project.choose(props.server)}>
+      <strong dir="auto" class="[overflow-wrap:anywhere]">{props.title}</strong>
+      <p dir="auto" class="max-w-prose whitespace-pre-wrap [overflow-wrap:anywhere]">{props.hint}</p>
+      <button type="button" class="mx-btn primary min-h-9 max-w-full whitespace-normal" onClick={() => home.project.choose(props.server)}>
         {language.t("command.project.open")}
       </button>
     </div>

@@ -122,7 +122,7 @@ export function ClaudeModeSection() {
         {language.t("orchestra.providers.claudeMode.description")}
       </p>
       <div class="mx-table">
-        <div class="mx-row">
+        <div class="mx-row" aria-busy={state.engine !== undefined}>
           <div class="mx-grow">
             <strong>{language.t("orchestra.providers.claudeMode.engine")}</strong>
           </div>
@@ -145,10 +145,10 @@ export function ClaudeModeSection() {
             </select>
           </label>
         </div>
-        <div class="mx-row" data-providers-claude-account>
+        <div class="mx-row" data-providers-claude-account aria-busy={!state.loaded}>
           <div class="mx-grow">
             <strong>{language.t("orchestra.providers.claudeMode.account")}</strong>
-            <small>
+            <small dir="auto" role="status">
               {state.account?.signedIn
                 ? account()
                 : language.t(
@@ -177,6 +177,7 @@ export function ClaudeModeSection() {
         <Show when={state.signing}>
           <form
             class="mx-row providers-claude-signin"
+            aria-busy={state.sending}
             onSubmit={(event) => {
               event.preventDefault()
               void submit()
@@ -194,6 +195,7 @@ export function ClaudeModeSection() {
                 <span>{language.t("orchestra.providers.claudeMode.code")}</span>
                 <input
                   autocomplete="off"
+                  dir="ltr"
                   spellcheck={false}
                   value={state.code}
                   onInput={(event) => setState("code", event.currentTarget.value)}
@@ -211,7 +213,7 @@ export function ClaudeModeSection() {
         <Show when={state.error}>
           {(message) => (
             <div class="mx-row">
-              <p class="mx-error providers-claude-error" role="alert">
+              <p class="mx-error providers-claude-error" role="alert" dir="auto">
                 {message()}
               </p>
             </div>

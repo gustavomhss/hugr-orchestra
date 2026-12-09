@@ -602,3 +602,40 @@ button.home-row:active:where(:not(:disabled, [aria-disabled="true"])) {
 html[data-color-scheme="light"] .orchestra-home-dashboard {
   color-scheme: light;
 }
+
+/* Keep the dashboard's real data, labels and actions readable inside split windows. */
+.home-kpi-label { margin: 0; }
+.home-kpi-foot > span:last-child {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  overflow: visible;
+  line-height: 1.5;
+}
+.home-list-state {
+  margin: 0;
+  padding: 18px;
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-sm);
+  line-height: 1.6;
+}
+.home-foot > span:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+.home-foot button {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@container home-content (max-width: 460px) {
+  .home-range { inline-size: 100%; }
+  .home-range > button { flex: 1 1 72px; }
+  .home-block-head { padding-inline: 12px; }
+  .home-block-head > button { min-block-size: 36px; max-inline-size: 100%; white-space: normal; }
+  .home-foot > span:last-child { inline-size: 100%; }
+  .home-foot > span:last-child > button { flex: 1 1 120px; min-block-size: 36px; }
+  .home-foot-separator { display: none; }
+}

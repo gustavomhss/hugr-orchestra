@@ -503,11 +503,11 @@ export function KpiDashboard(props: {
           <For each={tiles()}>
             {(tile) => (
               <article class="home-kpi" data-tile={tile.id}>
-                <div class="home-kpi-label">{tile.label}</div>
+                <h2 class="home-kpi-label">{tile.label}</h2>
                 <Show
                   when={tile.value}
                   fallback={
-                    <div class="home-kpi-value" data-state={tile.state}>
+                    <div class="home-kpi-value" data-state={tile.state} role={tile.state === "error" ? "status" : undefined}>
                       {stateText(tile.state)}
                     </div>
                   }
@@ -529,7 +529,7 @@ export function KpiDashboard(props: {
                       </span>
                     )}
                   </Show>
-                  <span title={tile.note || undefined}>{tile.note}</span>
+                  <span dir="auto" title={tile.note || undefined}>{tile.note}</span>
                 </div>
                 <div class="home-bars" aria-hidden="true">
                   <For each={tile.bars}>{(height) => <i style={{ height: `${height}%` }} />}</For>
@@ -566,6 +566,9 @@ export function KpiDashboard(props: {
               </button>
             </header>
             <div class="home-rows" id="orchestra-home-session-rows">
+              <Show when={activity().status === "loading" && !sessions().length}>
+                <p class="home-list-state" role="status">{language.t("orchestra.home.loading")}</p>
+              </Show>
               <Show when={exportable() && sessions().length === 0}>
                 <div class="home-first">
                   <strong>{language.t("orchestra.home.sessionsEmpty")}</strong>
@@ -591,8 +594,8 @@ export function KpiDashboard(props: {
                           <span class="home-live">{language.t("orchestra.home.running")}</span>
                         </Show>
                       </div>
-                      <div class="home-row-sub" title={sessionSub(session)}>{sessionSub(session)}</div>
-                      <div class="home-track">
+                      <div class="home-row-sub" dir="auto" title={sessionSub(session)}>{sessionSub(session)}</div>
+                      <div class="home-track" aria-hidden="true">
                         <i
                           style={{
                             width: `${Math.round((session.tokens / peak(sessions().map((item) => item.tokens))) * 100)}%`,
@@ -618,6 +621,9 @@ export function KpiDashboard(props: {
               </button>
             </header>
             <div class="home-rows">
+              <Show when={activity().status === "loading" && !models().length}>
+                <p class="home-list-state" role="status">{language.t("orchestra.home.loading")}</p>
+              </Show>
               <Show when={exportable() && models().length === 0}>
                 <div class="home-first">
                   <strong>{language.t("orchestra.home.modelsEmpty")}</strong>
@@ -631,10 +637,10 @@ export function KpiDashboard(props: {
                       <div class="home-row-title">
                         <span class="home-chip">
                           <i aria-hidden="true" />
-                          <bdi>{model.modelID}</bdi>
+                          <bdi dir="ltr" title={`${model.providerID}/${model.modelID}`}>{model.modelID}</bdi>
                         </span>
                       </div>
-                      <div class="home-track">
+                      <div class="home-track" aria-hidden="true">
                         <i
                           style={{
                             width: `${Math.round((model.tokens / peak(models().map((item) => item.tokens))) * 100)}%`,
@@ -658,7 +664,7 @@ export function KpiDashboard(props: {
             <button type="button" disabled={!exportable()} onClick={exportCsv}>
               {language.t("orchestra.home.export")}
             </button>
-            {" · "}
+            <span aria-hidden="true" class="home-foot-separator">{" · "}</span>
             <button type="button" onClick={props.openProviders}>
               {language.t("orchestra.home.configure")}
             </button>
