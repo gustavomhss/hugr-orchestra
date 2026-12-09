@@ -170,6 +170,29 @@
 
 [data-slot="settings-v2-row-control"] [data-component="text-input-v2"] {
   width: 100%;
+  min-inline-size: 0;
+}
+
+[data-slot="settings-v2-row-control"] > [data-action="settings-shell-error"] {
+  display: flex;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px 12px;
+  text-align: end;
+}
+
+[data-action="settings-shell-error"] > span {
+  min-inline-size: 0;
+  flex: 1 1 140px;
+  overflow-wrap: anywhere;
+}
+
+[data-action="settings-shell-error"] > [data-component="button-v2"] {
+  flex: none;
+  max-inline-size: 100%;
 }
 
 [data-component="dialog-v2"][data-variant="settings"] [data-component="select-v2-root"] {
@@ -348,12 +371,14 @@
 .settings-v2-models-group-label {
   display: flex;
   min-inline-size: 0;
+  max-inline-size: 100%;
   align-items: center;
   gap: 8px;
   overflow-wrap: anywhere;
 }
 
 .settings-v2-models .settings-v2-section-title {
+  min-inline-size: 0;
   padding-bottom: 0;
   font-size: 13px;
   font-weight: 530;
@@ -406,6 +431,8 @@
 }
 
 .settings-v2-models-status-filter {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
   color: var(--v2-text-text-base);
 }
 
@@ -519,6 +546,8 @@
 }
 
 .settings-v2-servers-status-filter {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
   color: var(--v2-text-text-base);
 }
 
@@ -584,6 +613,10 @@
   .settings-v2-tab-header--stacked > .settings-v2-tab-header-row,
   .settings-v2-servers-header .settings-v2-tab-header-row { flex-wrap: wrap; }
   .settings-v2-servers-actions { margin-inline-start: auto; }
+  [data-slot="settings-v2-row-control"] > [data-action="settings-shell-error"] {
+    inline-size: 100%;
+    text-align: start;
+  }
   .settings-v2-models [data-slot="settings-v2-row-control"] > div {
     flex-wrap: wrap;
     min-inline-size: 0;
