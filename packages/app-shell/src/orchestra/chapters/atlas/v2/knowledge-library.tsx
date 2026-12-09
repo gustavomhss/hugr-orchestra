@@ -168,7 +168,6 @@ export function AtlasKnowledgeLibrary(props: AtlasKnowledgeViewProps) {
                 <option value="T2">{language.t("orchestra.atlas.workspace.factAuthoritySuggestion")}</option>
               </select>
             </label>
-
           </div>
         </details>
         <Show when={unavailable()}>
