@@ -336,3 +336,25 @@
   outline: 2px solid var(--orchestra-accent);
   outline-offset: 2px;
 }
+
+.board-document-markdown :is(h1, h2, h3, h4, h5, h6) {
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+.board-document-markdown th {
+  background: var(--mx-soft);
+  color: var(--mx-strong);
+  font-weight: 600;
+  text-align: start;
+}
+.board-document-markdown a:focus-visible,
+.board-document-markdown summary:focus-visible {
+  outline: 2px solid var(--orchestra-accent);
+  outline-offset: 2px;
+  border-radius: var(--orchestra-radius-xs);
+}
+.board-document-markdown summary {
+  cursor: pointer;
+  line-height: 1.5;
+  padding-block: 6px;
+}

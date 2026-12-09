@@ -1745,3 +1745,57 @@ textarea.board-input {
     transform: translateY(-6px) scale(0.98);
   }
 }
+
+.board-input:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+}
+.board-inbox .board-ask-options > li {
+  min-inline-size: 0;
+}
+.board-inbox .board-ask-options .board-option {
+  min-block-size: 36px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+.board-inbox .board-option > kbd {
+  flex: none;
+}
+.board-inbox-done > summary {
+  min-block-size: 36px;
+  border-radius: var(--orchestra-radius-sm);
+}
+.board-inbox-done > summary:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+}
+.board-activity-end {
+  flex-wrap: wrap;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+@container (max-width: 420px) {
+  .board-inbox .board-add {
+    flex-wrap: wrap;
+  }
+  .board-inbox-draft {
+    flex: 1 1 100%;
+  }
+  .board-inbox .board-add > .mx-link {
+    min-block-size: 36px;
+  }
+  .board-activity-end {
+    flex-shrink: 1;
+    gap: 6px 10px;
+  }
+  .board-replay-track {
+    min-inline-size: 0;
+    flex-basis: 100%;
+  }
+}
+@media (max-height: 480px) {
+  .board-inbox-side {
+    position: static;
+  }
+}
