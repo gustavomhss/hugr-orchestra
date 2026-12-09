@@ -69,7 +69,7 @@ export function TrailView(props: { trail: Trail; branch: string | null }) {
                     ? t("orchestra.board.pr.closed")
                     : t("orchestra.board.pr.open")}
               </span>
-              <span class="board-trail-title">{trail().pr.title}</span>
+              <span class="board-trail-title" dir="auto">{trail().pr.title}</span>
             </div>
             <div class="board-trail-facts">
               <span>
@@ -93,7 +93,7 @@ export function TrailView(props: { trail: Trail; branch: string | null }) {
                   {(commit) => (
                     <li>
                       <span class="board-mono">{commit.hash.slice(0, 7)}</span>
-                      <span class="board-commit-message">{commit.message}</span>
+                      <span class="board-commit-message" dir="auto" title={commit.message}>{commit.message}</span>
                       <Seat seat={commit.seat} />
                     </li>
                   )}

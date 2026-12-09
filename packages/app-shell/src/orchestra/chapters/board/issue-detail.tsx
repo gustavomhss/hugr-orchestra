@@ -120,7 +120,7 @@ export function IssueDetail(props: {
               </svg>
             </button>
           </div>
-          <h2 id="board-detail-title">{issue().title}</h2>
+          <h2 id="board-detail-title"><bdi>{issue().title}</bdi></h2>
           <Show
             when={unproven(
               issue(),

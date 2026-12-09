@@ -33,8 +33,8 @@ export function Intake(props: {
         </span>
         <span class="board-quiet">{t("orchestra.board.day", { day: age(card.issue, Date.now()) })}</span>
       </span>
-      <span class="board-card-title">{card.issue.title}</span>
-      <Show when={card.issue.body.trim()}>{(body) => <span class="board-quiet board-intake-body">{body()}</span>}</Show>
+      <span class="board-card-title" dir="auto" title={card.issue.title}>{card.issue.title}</span>
+      <Show when={card.issue.body.trim()}>{(body) => <span class="board-quiet board-intake-body" dir="auto" title={body()}>{body()}</span>}</Show>
       <span class="board-intake-actions">
         <button type="button" class="mx-btn" disabled={props.busy} onClick={() => props.onAccept(card.issue.number)}>
           {t("orchestra.board.intake.accept")}

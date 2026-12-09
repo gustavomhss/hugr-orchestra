@@ -248,7 +248,7 @@ export function MoneyPanel(props: {
               {(card) => (
                 <button type="button" class="money-card" data-flagged={card.flagged} onClick={() => props.onCard(card.ref)}>
                   <span class="board-id">{card.ref}</span>
-                  <span class="money-card-title">{props.cardTitle(card.issue)}</span>
+                  <span class="money-card-title" dir="auto" title={props.cardTitle(card.issue)}>{props.cardTitle(card.issue)}</span>
                   <Amount value={card.usd === 0 && card.models.kind === "not-metered" ? card.models : { kind: "usd", usd: card.usd }} />
                   <Show when={card.flagged && card.epicMedianUsd !== null}>
                     <span class="money-quiet money-card-note">

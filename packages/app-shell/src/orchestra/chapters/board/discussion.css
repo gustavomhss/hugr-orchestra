@@ -163,8 +163,9 @@
   font-size: var(--orchestra-font-size-md);
   font-weight: 600;
 }
-.board-discussion-record-meta > span,
-.board-discussion-comment header > span {
+.board-discussion-record-meta > :is(span, bdi),
+.board-discussion-comment header > :is(span, bdi),
+.board-discussion-reader-head > bdi {
   min-inline-size: 0;
   overflow-wrap: anywhere;
 }
@@ -276,7 +277,9 @@
 .board-discussion-reader-head > button {
   flex-basis: 100%;
   text-align: start;
-  min-block-size: 28px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-block-size: 36px;
   padding-block: 6px;
 }
 .board-discussion-reader-head b {
@@ -307,13 +310,14 @@
 .board-discussion-document pre {
   max-inline-size: 100%;
   overflow-x: auto;
+  overscroll-behavior-inline: contain;
   scrollbar-width: thin;
 }
 .board-discussion-source { white-space: pre-wrap; margin: 0; }
 .board-document-markdown > :first-child { margin-block-start: 0; }
 .board-document-markdown > :last-child { margin-block-end: 0; }
 .board-document-markdown a { color: var(--orchestra-accent); text-decoration: underline; text-underline-offset: 3px; }
-.board-document-markdown table { display: block; max-inline-size: 100%; overflow-x: auto; border-collapse: collapse; }
+.board-document-markdown table { display: block; max-inline-size: 100%; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; border-collapse: collapse; }
 .board-document-markdown th,
 .board-document-markdown td { padding: 6px 10px; border: 1px solid var(--mx-line); }
 .board-discussion-document code {

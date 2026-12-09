@@ -449,6 +449,8 @@
 }
 
 .board-col-head b {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   font-family: var(--mx-emphasis);
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -944,8 +946,12 @@
 
 .board-meta > span {
   display: inline-flex;
+  min-inline-size: 0;
+  max-inline-size: 100%;
   align-items: center;
+  flex-wrap: wrap;
   gap: 6px;
+  overflow-wrap: anywhere;
 }
 
 .board-body {
@@ -1105,6 +1111,8 @@
 }
 
 .board-trail-title {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   color: var(--mx-strong);
 }
 
@@ -1461,7 +1469,19 @@ textarea.board-input {
 
 .board-intake-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
+  min-inline-size: 0;
+}
+.board-intake-actions > .mx-btn {
+  flex: 1 1 90px;
+  min-block-size: 34px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  text-align: center;
+  justify-content: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .board-intake-theme:active:where(:not(:disabled, [aria-disabled="true"])),
@@ -1672,6 +1692,7 @@ textarea.board-input {
   overscroll-behavior-inline: contain;
   margin: 0;
   padding: 0 24px 0 0;
+  scroll-padding-inline: 8px 32px;
   list-style: none;
   color: var(--orchestra-muted);
   font-size: var(--orchestra-font-size-xs);
@@ -1694,6 +1715,10 @@ textarea.board-input {
   white-space: nowrap;
 }
 
+.board-replay-events:focus-within {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
 .board-replay-events .board-option[aria-current="step"] {
   color: var(--mx-strong);
 }
