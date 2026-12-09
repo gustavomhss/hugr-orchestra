@@ -30,7 +30,7 @@ export function DialogArchivedSessions(props: { directory: string }) {
   const visible = () => history()?.sessions.filter((session) => !state.restored.includes(session.id)) ?? []
   return (
     <Dialog title={language.t("session.archived.title")} description={language.t("session.archived.description")}>
-      <div class="px-3 pb-3 flex flex-col gap-2">
+      <div class="px-3 pb-3 flex min-h-0 max-h-[60dvh] flex-col gap-2 overflow-y-auto overscroll-contain">
         <Show when={history.loading}><p role="status">{language.t("orchestra.chat.archived.loading")}</p></Show>
         <Show when={history()?.error}>
           <p role="alert">{language.t("session.archived.loadFailed")}</p>
@@ -40,8 +40,8 @@ export function DialogArchivedSessions(props: { directory: string }) {
           <p role="status">{language.t("session.archived.empty")}</p>
         </Show>
         <For each={visible()}>{(session) => (
-          <div class="flex items-center gap-2" data-session-id={session.id}>
-            <span class="flex-1 min-w-0 truncate"><bdi dir="auto">{sessionTitle(session.title)}</bdi></span>
+          <div class="flex min-w-0 flex-wrap items-center gap-2 rounded-md border border-v2-border-border-muted p-2" data-session-id={session.id}>
+            <span class="flex-1 min-w-[min(100%,10rem)] break-words text-start" title={sessionTitle(session.title)}><bdi dir="auto">{sessionTitle(session.title)}</bdi></span>
             <Button disabled={actions.busy(session.id) || !actions.restorable()} onClick={() => {
               void actions.restore(session.id, session).then((restored) => {
                 if (!restored) return

@@ -118,8 +118,8 @@ export const DialogFork: Component = () => {
       >
         {(item) => (
           <div class="w-full flex items-center gap-2">
-            <span class="truncate flex-1 min-w-0 text-left font-normal">{item.text}</span>
-            <span class="text-text-weak shrink-0 font-normal">{item.time}</span>
+            <span class="truncate flex-1 min-w-0 text-start font-normal" dir="auto" title={item.text}>{item.text}</span>
+            <span class="text-text-weak min-w-0 max-w-[35%] truncate font-normal tabular-nums" title={item.time}>{item.time}</span>
           </div>
         )}
       </List>
