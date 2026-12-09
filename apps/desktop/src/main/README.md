@@ -12,7 +12,7 @@
 ## Dependencies and boundaries
 
 - The main process may import core (a Node app); the renderer uses `@orchestra/app`.
-- `deep-links.ts` queues links until a registered renderer is ready. An unavailable or untrusted target leaves its batch pending, and renderer death or cross-document navigation clears readiness. Successful IPC submission is not a durable acknowledgement from the renderer. Log arrival counts, not URL payloads.
+- `deep-links.ts` queues bounded admitted links until a trusted registered renderer is ready. Main retains one in-flight batch with a process-lifetime delivery ID; successful IPC submission alone does not clear it. Only an acknowledgement of the exact delivery ID by its owning trusted renderer clears the batch. An unavailable target, renderer death or cross-document navigation clears readiness and retains work for redelivery. Delivery is at-least-once after renderer failure within the main process lifetime, not cross-process exactly-once. Log arrival counts, not URL payloads.
 
 ## Assets, schemas and generated files
 
