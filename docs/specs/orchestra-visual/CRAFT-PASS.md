@@ -667,3 +667,42 @@ Source-level implementation only. Agent configuration values, permission choices
 Both product commits were applied as atomic fast-forwards to the existing campaign branch. These are source-level changes, not qualification. No manual CI dispatch, executed tests, screenshots inspected, new branch or merge. Existing native browser overlays and backend operations, browser permission decisions, server connection behavior and profile selection contracts are preserved; keyboard navigation and presentation changed only. Pending native Dock visual/keyboard regression, compact/RTL, typecheck, guardrails, and canonical palette regeneration/parity at consolidated qualification.
 
 **New cadence progress: 332 / 1,000 implemented, 0 / 1,000 qualified; block 2: 82 / 250.** 168 refinements remain before the second owner checkpoint.
+
+### Block 2 — continuation: everyday dialogs and legacy selectors
+
+| ID | Product refinement | Evidence commit | Evidence file |
+| --- | --- | --- | --- |
+| C0333 | Archived sessions list bounds vertical scrolling to the dialog | `2c461b23` | `dialog-archived-sessions.tsx` |
+| C0334 | Archived sessions give restore actions and session labels separate wrapping row space | `2c461b23` | `dialog-archived-sessions.tsx` |
+| C0335 | Archived session names remain readable in full with authored direction | `2c461b23` | `dialog-archived-sessions.tsx` |
+| C0336 | Project edit dialog adapts scrolling to dynamic viewport height | `2c461b23` | `dialog-edit-project-v2.tsx` |
+| C0337 | Project name editor follows authored input direction | `2c461b23` | `dialog-edit-project-v2.tsx` |
+| C0338 | Project avatar edit overlay reveals on keyboard focus as well as pointer hover | `2c461b23` | `dialog-edit-project-v2.tsx` |
+| C0339 | Project avatar guidance wraps with readable line spacing beside the preview | `2c461b23` | `dialog-edit-project-v2.tsx` |
+| C0340 | Project color choices wrap without clipping at narrow widths | `2c461b23` | `dialog-edit-project-v2.tsx` |
+| C0341 | Fork message selection preserves authored direction and full hover text | `2c461b23` | `dialog-fork.tsx` |
+| C0342 | Fork timestamps retain bounded width and tabular numeric alignment | `2c461b23` | `dialog-fork.tsx` |
+| C0343 | Legacy file picker preserves technical path direction while prioritizing filenames over long directories | `2c461b23` | `dialog-select-file.tsx` |
+| C0344 | Legacy command picker keeps title and description contained with full hover identity | `2c461b23` | `dialog-select-file.tsx` |
+| C0345 | Legacy session picker preserves authored title and bounded timestamp metadata | `2c461b23` | `dialog-select-file.tsx` |
+| C0346 | Unpaid model dialog adapts viewport height and contains overscroll | `2c461b23` | `dialog-select-model-unpaid-v2.tsx` |
+| C0347 | Unpaid model provider labels wrap with authored direction | `2c461b23` | `dialog-select-model-unpaid-v2.tsx` |
+| C0348 | Unpaid model choices and provider expansion expose visible keyboard focus | `2c461b23` | `dialog-select-model-unpaid-v2.tsx` |
+| C0349 | Manage models search reserves clear-button space and restores input focus after clearing | `2c461b23` | `dialog-manage-models.tsx` |
+| C0350 | Manage models loading and empty states expose status semantics | `2c461b23` | `dialog-manage-models.tsx` |
+| C0351 | Manage models empty search state isolates the authored search term | `2c461b23` | `dialog-manage-models.tsx` |
+| C0352 | Manage models provider and model titles preserve authored label direction | `2c461b23` | `dialog-manage-models.tsx` |
+| C0353 | MCP selector name and status can wrap while keeping the toggle reachable | `2c461b23` | `dialog-select-mcp.tsx` |
+| C0354 | MCP selector error details preserve authored direction and full hover text | `2c461b23` | `dialog-select-mcp.tsx` |
+| C0355 | Model selector popover is bounded by the viewport | `2c461b23` | `dialog-select-model.tsx` |
+| C0356 | Model selector search provides visible inset focus, an accessible label and authored query direction | `2c461b23` | `dialog-select-model.tsx` |
+| C0357 | Model selector clear action exposes keyboard focus and restores it to the input | `2c461b23` | `dialog-select-model.tsx` |
+| C0358 | Model selector no-results state announces status and accommodates longer translated text | `2c461b23` | `dialog-select-model.tsx` |
+| C0359 | Model selector provider and model rows preserve authored direction and full hover identity | `2c461b23` | `dialog-select-model.tsx` |
+| C0360 | Model selector unavailable-model identity and refusal text remain inspectable with logical alignment | `2c461b23` | `dialog-select-model.tsx` |
+| C0361 | Legacy model list unavailable technical model identifier preserves exact reading direction | `2c461b23` | `dialog-select-model-list.tsx` |
+| C0362 | Legacy model list names and refusal metadata preserve hover identity and logical alignment | `2c461b23` | `dialog-select-model-list.tsx` |
+
+Source-level implementation only. Existing restore, project edit, fork, file selection, model selection and MCP toggle operations are unchanged. Fixed-height virtualized model rows retain their geometry. No manual CI dispatch, tests executed, rendered acceptance, new branch or merge. Pending responsive/RTL, keyboard and selector regression journeys, typecheck, guardrails and canonical palette regeneration/parity at the consolidated gate.
+
+**New cadence progress: 362 / 1,000 implemented, 0 / 1,000 qualified; block 2: 112 / 250.** 138 refinements remain before the second owner checkpoint.
