@@ -142,3 +142,30 @@ body:has(.plugins-dialog) [data-component="dialog-overlay"] {
     padding: 12px 16px;
   }
 }
+
+[data-mx-page="orchestra-plugins"] > .mx-inner {
+  container: plugin-catalog / inline-size;
+}
+[data-mx-page="orchestra-plugins"] .mx-card-foot {
+  border-block-start: 1px solid var(--mx-line);
+}
+@container plugin-catalog (max-width: 420px) {
+  [data-mx-page="orchestra-plugins"] .mx-card-foot > .mx-btn {
+    flex: 1 1 auto;
+    min-block-size: 36px;
+    justify-content: center;
+  }
+  [data-mx-page="orchestra-plugins"] [data-slot="plugins-sync-retry"] {
+    flex: 1 1 100%;
+    min-block-size: 36px;
+    justify-content: center;
+  }
+}
+@media (max-width: 420px) {
+  .plugins-dialog .mx-dialog-foot > .mx-btn {
+    flex: 1 1 120px;
+    min-block-size: 36px;
+    justify-content: center;
+    text-align: center;
+  }
+}
