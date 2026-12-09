@@ -1,0 +1,259 @@
+{
+  "schema": "genesis-s4-persisted-candidate-verification/v1",
+  "verified_commit": "e66fdeec0cadfade90a4a99fba7eb27de59c5b68",
+  "verified_tree": "bfb4e807c3576f3c9da1b19cfbcaaee580c3e06d",
+  "candidate_index": {
+    "path": "docs/atlas-genesis-requalification/s4-candidate-set-16.json",
+    "git_blob_sha": "38f512beb3989bdf41f147132814ea01a4048ef4",
+    "sha256": "4cac62d41fef98dff8ad0d7a4eeffe386ef5ec77aaa76b7922633a51673d2f83"
+  },
+  "original_package": {
+    "commit": "1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/native-package.json",
+    "git_blob_sha": "2eea97b78066ff4f535e588cb9248286bb38fe38",
+    "sha256": "443caac944c273a6066927caddc7b275ef66c037b3125e42c0fe5b620aa6d69b"
+  },
+  "counts": {
+    "documents": 15,
+    "bytes": 163479,
+    "build_edges": 37,
+    "duplicate_h2": 0,
+    "size_overflow": 0,
+    "distinct_holds": 10
+  },
+  "documents": [
+    {
+      "key": "S4:L1:ownership-boundaries",
+      "git_blob_sha": "cab16a8f9025fc204b6d8766a754599e84132a0a",
+      "path": "docs/atlas-genesis-requalification/review-intake-s4-07/ownership-boundaries.md",
+      "sha256": "db820beb5092fb7781c4fb9ab1bcb05dc1fffcb1bcf4544747327f59e0874b45",
+      "byte_length": 17982,
+      "preparation_ceiling": 18000,
+      "holds": []
+    },
+    {
+      "key": "S4:L1:atlas-engine",
+      "git_blob_sha": "7c9fa5f4c20aea3891e3f0750d04150368560b9e",
+      "path": "docs/atlas-genesis-requalification/review-intake-s4-07/atlas-engine.md",
+      "sha256": "49016c7791088fa8d8b2028f945457f28fb69129138b7af96e2f55713e834c99",
+      "byte_length": 17208,
+      "preparation_ceiling": 18000,
+      "holds": []
+    },
+    {
+      "key": "S4:L1:atlas-host-genesis",
+      "git_blob_sha": "31a90054039d8b69776de3a8e6ba33cd4de55f3d",
+      "path": "docs/atlas-genesis-requalification/review-intake-s4-07/atlas-host-genesis.md",
+      "sha256": "0d0f985f1f1ce022893f1eba0d85681d0e392e45851d545154eb6f4c4c5b9673",
+      "byte_length": 16135,
+      "preparation_ceiling": 18000,
+      "holds": [
+        "S4-R-027",
+        "S4-R-048"
+      ]
+    },
+    {
+      "key": "S4:L1:continuity-rag",
+      "git_blob_sha": "78dc9017b4d55933f80642c5b363500f197e8ef2",
+      "path": "docs/atlas-genesis-requalification/review-intake-s4-14/continuity-rag.md",
+      "sha256": "a47af4f351fee335c7da3110cbcebe6d795a9093c4ab5ce9a479e42df1669943",
+      "byte_length": 15188,
+      "preparation_ceiling": 18000,
+      "holds": [
+        "RAG_TRACE_LINKAGE_UNVERIFIED",
+        "RAG_REVISION_REPRODUCIBILITY_UNVERIFIED",
+        "RAG_PROVIDER_AND_STORAGE_EXECUTION_UNVERIFIED"
+      ]
+    },
+    {
+      "key": "S4:L1:coverage-governance",
+      "git_blob_sha": "d14459f3280e2b0cb9f2974d8b9512f3b84fbdb8",
+      "path": "docs/atlas-genesis-requalification/review-intake-s4-07/coverage-governance.md",
+      "sha256": "47e2be8a405e4f6690bee1a2d2cca6edba3184e356b5240b2e14e7d3ba2a55c2",
+      "byte_length": 16708,
+      "preparation_ceiling": 18000,
+      "holds": [
+        "S4-R-092",
+        "S4-R-093",
+        "S4-R-094"
+      ]
+    },
+    {
+      "key": "S4:L1:host-boundaries",
+      "git_blob_sha": "552ebfae72ec18dd0a9b93fc8552343724e4f7df",
+      "path": "docs/atlas-genesis-requalification/review-intake-s4-14/host-boundaries.md",
+      "sha256": "00b77e0e036ee438dbe240c7195e35323bda714405815bb2fc5b159b8e65dd22",
+      "byte_length": 10356,
+      "preparation_ceiling": 12000,
+      "holds": [
+        "S4-R-048",
+        "RAG_TRACE_LINKAGE_UNVERIFIED",
+        "RAG_HOST_TRANSACTION_SCOPE_UNVERIFIED",
+        "TARGETED_SESSION_REVIEW_SCOPE"
+      ]
+    },
+    {
+      "key": "S4:L1:native-runtime-delta",
+      "git_blob_sha": "f8dfe254a64e4a0767aaaad5b0adbcf8c5e79b80",
+      "path": "docs/atlas-genesis-requalification/review-intake-s4-07/native-runtime-delta.md",
+      "sha256": "de1216d2bf8ecae53eb662ca12cbea3cf94d89f39f8f367f0979f150c6081a06",
+      "byte_length": 11943,
+      "preparation_ceiling": 12000,
+      "holds": [
+        "S4-R-027"
+      ]
+    },
+    {
+      "key": "S4:L2:atlas-system",
+      "git_blob_sha": "1a11f38109252563e7db4a710019c1c782127069",
+      "path": "docs/atlas-genesis-requalification/review-intake-s4-15/atlas-system.md",
+      "sha256": "ef0f1bd7db5e68f30199b883e842d40c0d56703103210d73a15c3c2ab2381b3c",
+      "byte_length": 7119,
+      "preparation_ceiling": 8000,
+      "holds": [
+        "RAG_HOST_TRANSACTION_SCOPE_UNVERIFIED",
+        "RAG_TRACE_LINKAGE_UNVERIFIED",
+        "S4-R-027",
+        "S4-R-048",
+        "TARGETED_SESSION_REVIEW_SCOPE"
+      ]
+    },
+    {
+      "key": "S4:L2:genesis-governance",
+      "git_blob_sha": "5c56e5ba2c5742f9edcf867aa4b89e22d68291ef",
+      "path": "docs/atlas-genesis-requalification/review-intake-s4-15/genesis-governance.md",
+      "sha256": "c8842c93405c0b009845a1e23442d489f827e7371848371756ad32dd119419f3",
+      "byte_length": 7528,
+      "preparation_ceiling": 8000,
+      "holds": [
+        "S4-R-027",
+        "S4-R-048",
+        "S4-R-092",
+        "S4-R-093",
+        "S4-R-094"
+      ]
+    },
+    {
+      "key": "S4:L2:continuity-rag-operations",
+      "git_blob_sha": "a78ed9ced91d68e22409707321cfe2679c194083",
+      "path": "docs/atlas-genesis-requalification/review-intake-s4-15/continuity-rag-operations.md",
+      "sha256": "4cdbc4020277b7481f1748d334785807ca87ad2fa14926aa95f2447f0d3a7cc2",
+      "byte_length": 6510,
+      "preparation_ceiling": 8000,
+      "holds": [
+        "RAG_HOST_TRANSACTION_SCOPE_UNVERIFIED",
+        "RAG_PROVIDER_AND_STORAGE_EXECUTION_UNVERIFIED",
+        "RAG_REVISION_REPRODUCIBILITY_UNVERIFIED",
+        "RAG_TRACE_LINKAGE_UNVERIFIED",
+        "S4-R-048",
+        "TARGETED_SESSION_REVIEW_SCOPE"
+      ]
+    },
+    {
+      "key": "S4:L3:system-flows",
+      "git_blob_sha": "7a06ea6cc78f3870fa62e87d381472637b770bc5",
+      "path": "docs/atlas-genesis-requalification/review-intake-s4-15/system-flows.md",
+      "sha256": "998123b0f888c9c14b7b6c505b49b3710b223ed8d73d65c67c37fc77e58ab268",
+      "byte_length": 8466,
+      "preparation_ceiling": 9000,
+      "holds": [
+        "RAG_HOST_TRANSACTION_SCOPE_UNVERIFIED",
+        "RAG_PROVIDER_AND_STORAGE_EXECUTION_UNVERIFIED",
+        "RAG_REVISION_REPRODUCIBILITY_UNVERIFIED",
+        "RAG_TRACE_LINKAGE_UNVERIFIED",
+        "S4-R-027",
+        "S4-R-048",
+        "S4-R-092",
+        "S4-R-093",
+        "S4-R-094",
+        "TARGETED_SESSION_REVIEW_SCOPE"
+      ]
+    },
+    {
+      "key": "S4:L4:entry",
+      "git_blob_sha": "22b13ffd658a78bf0ef97ea6d7be67835b78216f",
+      "path": "docs/atlas-genesis-requalification/review-intake-s4-16/entry.md",
+      "sha256": "527878c4cdf97c8cbf5b925aac3ac60e360ca103248dba35eec6cae1306e6f42",
+      "byte_length": 4509,
+      "preparation_ceiling": 5000,
+      "holds": [
+        "RAG_HOST_TRANSACTION_SCOPE_UNVERIFIED",
+        "RAG_PROVIDER_AND_STORAGE_EXECUTION_UNVERIFIED",
+        "RAG_REVISION_REPRODUCIBILITY_UNVERIFIED",
+        "RAG_TRACE_LINKAGE_UNVERIFIED",
+        "S4-R-027",
+        "S4-R-048",
+        "S4-R-092",
+        "S4-R-093",
+        "S4-R-094",
+        "TARGETED_SESSION_REVIEW_SCOPE"
+      ]
+    },
+    {
+      "key": "S4:L4:ownership",
+      "git_blob_sha": "07b5957fdc2f99a45f4546d6d225bd1ae7886927",
+      "path": "docs/atlas-genesis-requalification/review-intake-s4-16/ownership.md",
+      "sha256": "96f220606c4b8efe493b5cf845f3415767f40f143a0a7aede7f25ab5dfddf7a2",
+      "byte_length": 8254,
+      "preparation_ceiling": 9500,
+      "holds": [
+        "RAG_HOST_TRANSACTION_SCOPE_UNVERIFIED",
+        "RAG_PROVIDER_AND_STORAGE_EXECUTION_UNVERIFIED",
+        "RAG_REVISION_REPRODUCIBILITY_UNVERIFIED",
+        "RAG_TRACE_LINKAGE_UNVERIFIED",
+        "S4-R-027",
+        "S4-R-048",
+        "S4-R-092",
+        "S4-R-093",
+        "S4-R-094",
+        "TARGETED_SESSION_REVIEW_SCOPE"
+      ]
+    },
+    {
+      "key": "S4:L4:maintenance",
+      "git_blob_sha": "01a723f966443a85f34409d7bee8f5edf5edeca1",
+      "path": "docs/atlas-genesis-requalification/review-intake-s4-16/maintenance.md",
+      "sha256": "7dc0d765e24c8a872f498806ba718a6678407a6cc3b1765d6267dbfcd7b59fb5",
+      "byte_length": 7856,
+      "preparation_ceiling": 9500,
+      "holds": [
+        "RAG_HOST_TRANSACTION_SCOPE_UNVERIFIED",
+        "RAG_PROVIDER_AND_STORAGE_EXECUTION_UNVERIFIED",
+        "RAG_REVISION_REPRODUCIBILITY_UNVERIFIED",
+        "RAG_TRACE_LINKAGE_UNVERIFIED",
+        "S4-R-027",
+        "S4-R-048",
+        "S4-R-092",
+        "S4-R-093",
+        "S4-R-094",
+        "TARGETED_SESSION_REVIEW_SCOPE"
+      ]
+    },
+    {
+      "key": "S4:L4:operational",
+      "git_blob_sha": "95fa3fd611cfbd6ab623680ae5248a79b533d3e3",
+      "path": "docs/atlas-genesis-requalification/review-intake-s4-16/operational.md",
+      "sha256": "35ff5a80a8467e89cda6ddf1143d1032ccfeb7096b0b751d6323f170e5509186",
+      "byte_length": 7717,
+      "preparation_ceiling": 9500,
+      "holds": [
+        "RAG_HOST_TRANSACTION_SCOPE_UNVERIFIED",
+        "RAG_PROVIDER_AND_STORAGE_EXECUTION_UNVERIFIED",
+        "RAG_REVISION_REPRODUCIBILITY_UNVERIFIED",
+        "RAG_TRACE_LINKAGE_UNVERIFIED",
+        "S4-R-027",
+        "S4-R-048",
+        "S4-R-092",
+        "S4-R-093",
+        "S4-R-094",
+        "TARGETED_SESSION_REVIEW_SCOPE"
+      ]
+    }
+  ],
+  "checks": [
+    "Fetched every persisted body at exact commit; recomputed UTF-8 SHA-256 and bytes; matched index and ceilings.",
+    "Checked original package keys/layers and original body digest anchors, exact dependency order and successor body references, topological order and inherited holds.",
+    "No duplicate H2 heading in any body."
+  ],
+  "state": "MECHANICALLY_VERIFIED_NOT_ADMITTED"
+}

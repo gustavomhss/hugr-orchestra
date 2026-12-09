@@ -1,0 +1,42 @@
+name: Atlas Genesis S4 review transport
+on:
+  push:
+    branches: [genesis-requalification]
+    paths:
+      - 'docs/atlas-genesis-requalification/build-s4-review-transport.py'
+      - '.github/workflows/atlas-genesis-s4-review-transport.yml'
+permissions:
+  contents: read
+jobs:
+  assemble:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 1
+      - name: Fetch pinned historical, product and frozen source commits
+        run: |
+          git fetch --no-tags --depth 1 origin \
+            e66fdeec0cadfade90a4a99fba7eb27de59c5b68 \
+            1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db \
+            96f273df8a5896e6aef0343b60d5a424ba5e2f66 \
+            34da8aa2aa2685324894aa3f8c52cfcf6d525b12 \
+            1cde2ff7a71bcf7aecb5d030917b577165135d38 \
+            ee2521a5b966bd505cc95bd1c733e09e12f33531 \
+            9a2be7fa2d0d54b0000657a0060cb0a200e04bb0 \
+            a3f224843321f2c18fb9532ef275411c6a0f617e \
+            e3a8ab8cf56dbff1ee91272df51ffa398d882aa1 \
+            8a041ca66982dcc2b89aaed46ebe347cb3de57db \
+            47eaa5322102910289cb56e2e07e9d3536ba1926 \
+            c4a2992369f2309cbb5ffb8f166abbd7c3b81a4c \
+            1b5a4801acfae03969f78ee766ca6f0b7d0f9013
+      - name: Assemble complete review transport without executing product code
+        run: python3 docs/atlas-genesis-requalification/build-s4-review-transport.py "$RUNNER_TEMP/s4-review-transport"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: genesis-s4-semantic-review-transport
+          path: ${{ runner.temp }}/s4-review-transport/
+          if-no-files-found: error
+          retention-days: 30

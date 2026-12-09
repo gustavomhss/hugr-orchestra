@@ -1,0 +1,228 @@
+{
+  "schema": "genesis-s4-semantic-review-transport/v1",
+  "candidate_commit": "e66fdeec0cadfade90a4a99fba7eb27de59c5b68",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "frozen_runtime": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "protocol": {
+    "path": ".orchestra/skills/execute-genesis/SKILL.md",
+    "commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+    "git_blob_sha": "852e1d66539be5df895ba4cdbd2f9ab6e2331877"
+  },
+  "waves": [
+    {
+      "layer": "L1",
+      "keys": [
+        "S4:L1:ownership-boundaries",
+        "S4:L1:atlas-engine",
+        "S4:L1:atlas-host-genesis",
+        "S4:L1:continuity-rag",
+        "S4:L1:coverage-governance",
+        "S4:L1:host-boundaries",
+        "S4:L1:native-runtime-delta"
+      ],
+      "status": "PREPARED_FOR_INDEPENDENT_JUDGES",
+      "oracles": [
+        "l1a.json",
+        "l1b.json",
+        "l1-boundary.json",
+        "runtime.json",
+        "runtime-controls.json"
+      ]
+    },
+    {
+      "layer": "L2",
+      "keys": [
+        "S4:L2:atlas-system",
+        "S4:L2:genesis-governance",
+        "S4:L2:continuity-rag-operations"
+      ],
+      "status": "WAIT_FOR_PREDECESSOR_ACCEPTANCE",
+      "oracles": [
+        "l2.json"
+      ]
+    },
+    {
+      "layer": "L3",
+      "keys": [
+        "S4:L3:system-flows"
+      ],
+      "status": "WAIT_FOR_PREDECESSOR_ACCEPTANCE",
+      "oracles": [
+        "l3.json"
+      ]
+    },
+    {
+      "layer": "L4",
+      "keys": [
+        "S4:L4:entry",
+        "S4:L4:ownership",
+        "S4:L4:maintenance",
+        "S4:L4:operational"
+      ],
+      "status": "WAIT_FOR_PREDECESSOR_ACCEPTANCE",
+      "oracles": [
+        "l4.json"
+      ]
+    }
+  ],
+  "holds": [
+    {
+      "id": "RAG_HOST_TRANSACTION_SCOPE_UNVERIFIED",
+      "affected_keys": [
+        "S4:L1:host-boundaries",
+        "S4:L2:atlas-system",
+        "S4:L2:continuity-rag-operations",
+        "S4:L3:system-flows",
+        "S4:L4:entry",
+        "S4:L4:ownership",
+        "S4:L4:maintenance",
+        "S4:L4:operational"
+      ],
+      "kind": "PRODUCT_BEHAVIOR_EVIDENCE_GAP",
+      "disposition": "OPEN; judge scoped truthful claim; do not claim behavioral closure. Runtime/publication remains separately gated."
+    },
+    {
+      "id": "RAG_PROVIDER_AND_STORAGE_EXECUTION_UNVERIFIED",
+      "affected_keys": [
+        "S4:L1:continuity-rag",
+        "S4:L2:continuity-rag-operations",
+        "S4:L3:system-flows",
+        "S4:L4:entry",
+        "S4:L4:ownership",
+        "S4:L4:maintenance",
+        "S4:L4:operational"
+      ],
+      "kind": "PRODUCT_BEHAVIOR_EVIDENCE_GAP",
+      "disposition": "OPEN; judge scoped truthful claim; do not claim behavioral closure. Runtime/publication remains separately gated."
+    },
+    {
+      "id": "RAG_REVISION_REPRODUCIBILITY_UNVERIFIED",
+      "affected_keys": [
+        "S4:L1:continuity-rag",
+        "S4:L2:continuity-rag-operations",
+        "S4:L3:system-flows",
+        "S4:L4:entry",
+        "S4:L4:ownership",
+        "S4:L4:maintenance",
+        "S4:L4:operational"
+      ],
+      "kind": "PRODUCT_BEHAVIOR_EVIDENCE_GAP",
+      "disposition": "OPEN; judge scoped truthful claim; do not claim behavioral closure. Runtime/publication remains separately gated."
+    },
+    {
+      "id": "RAG_TRACE_LINKAGE_UNVERIFIED",
+      "affected_keys": [
+        "S4:L1:continuity-rag",
+        "S4:L1:host-boundaries",
+        "S4:L2:atlas-system",
+        "S4:L2:continuity-rag-operations",
+        "S4:L3:system-flows",
+        "S4:L4:entry",
+        "S4:L4:ownership",
+        "S4:L4:maintenance",
+        "S4:L4:operational"
+      ],
+      "kind": "PRODUCT_BEHAVIOR_EVIDENCE_GAP",
+      "disposition": "OPEN; judge scoped truthful claim; do not claim behavioral closure. Runtime/publication remains separately gated."
+    },
+    {
+      "id": "S4-R-027",
+      "affected_keys": [
+        "S4:L1:atlas-host-genesis",
+        "S4:L1:native-runtime-delta",
+        "S4:L2:atlas-system",
+        "S4:L2:genesis-governance",
+        "S4:L3:system-flows",
+        "S4:L4:entry",
+        "S4:L4:ownership",
+        "S4:L4:maintenance",
+        "S4:L4:operational"
+      ],
+      "kind": "CURRENT_CONTRACT_EQUIVALENCE_GAP",
+      "disposition": "OPEN; judge scoped truthful claim; do not claim behavioral closure. Runtime/publication remains separately gated."
+    },
+    {
+      "id": "S4-R-048",
+      "affected_keys": [
+        "S4:L1:atlas-host-genesis",
+        "S4:L1:host-boundaries",
+        "S4:L2:atlas-system",
+        "S4:L2:genesis-governance",
+        "S4:L2:continuity-rag-operations",
+        "S4:L3:system-flows",
+        "S4:L4:entry",
+        "S4:L4:ownership",
+        "S4:L4:maintenance",
+        "S4:L4:operational"
+      ],
+      "kind": "CURRENT_CONTRACT_EQUIVALENCE_GAP",
+      "disposition": "OPEN; judge scoped truthful claim; do not claim behavioral closure. Runtime/publication remains separately gated."
+    },
+    {
+      "id": "S4-R-092",
+      "affected_keys": [
+        "S4:L1:coverage-governance",
+        "S4:L2:genesis-governance",
+        "S4:L3:system-flows",
+        "S4:L4:entry",
+        "S4:L4:ownership",
+        "S4:L4:maintenance",
+        "S4:L4:operational"
+      ],
+      "kind": "CURRENT_CONTRACT_EQUIVALENCE_GAP",
+      "disposition": "OPEN; judge scoped truthful claim; do not claim behavioral closure. Runtime/publication remains separately gated."
+    },
+    {
+      "id": "S4-R-093",
+      "affected_keys": [
+        "S4:L1:coverage-governance",
+        "S4:L2:genesis-governance",
+        "S4:L3:system-flows",
+        "S4:L4:entry",
+        "S4:L4:ownership",
+        "S4:L4:maintenance",
+        "S4:L4:operational"
+      ],
+      "kind": "CURRENT_CONTRACT_EQUIVALENCE_GAP",
+      "disposition": "OPEN; judge scoped truthful claim; do not claim behavioral closure. Runtime/publication remains separately gated."
+    },
+    {
+      "id": "S4-R-094",
+      "affected_keys": [
+        "S4:L1:coverage-governance",
+        "S4:L2:genesis-governance",
+        "S4:L3:system-flows",
+        "S4:L4:entry",
+        "S4:L4:ownership",
+        "S4:L4:maintenance",
+        "S4:L4:operational"
+      ],
+      "kind": "CURRENT_CONTRACT_EQUIVALENCE_GAP",
+      "disposition": "OPEN; judge scoped truthful claim; do not claim behavioral closure. Runtime/publication remains separately gated."
+    },
+    {
+      "id": "TARGETED_SESSION_REVIEW_SCOPE",
+      "affected_keys": [
+        "S4:L1:host-boundaries",
+        "S4:L2:atlas-system",
+        "S4:L2:continuity-rag-operations",
+        "S4:L3:system-flows",
+        "S4:L4:entry",
+        "S4:L4:ownership",
+        "S4:L4:maintenance",
+        "S4:L4:operational"
+      ],
+      "kind": "SCOPE_LIMIT",
+      "disposition": "OPEN; judge scoped truthful claim; do not claim behavioral closure. Runtime/publication remains separately gated."
+    }
+  ],
+  "review_policy": {
+    "judges_required": 2,
+    "independent_of_author": true,
+    "session_ids": "NOT_DISPATCHED",
+    "preserve_original_receipts": true,
+    "no_native_binding_without_actual_decisions": true,
+    "scope": "Judge deltas against fixed original mandatory criteria and literal evidence, preserving explicit historical/frozen/current boundaries. A truthful limited claim is not automatically blocked by an unrelated product gap; only actual judges may decide semantic sufficiency. No automatic acceptance or waiver of runtime obligations."
+  },
+  "state": "TRANSPORT_PREPARED_NOT_DISPATCHED"
+}
