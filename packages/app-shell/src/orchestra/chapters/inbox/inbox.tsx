@@ -58,6 +58,7 @@ export default function Inbox(props: ChapterPageProps) {
     revision: 0,
   })
   const visible = createMemo(() => shown(store.items, store.view, store.source, store.query, store.kind))
+  const filtered = () => store.query.trim().length > 0 || store.source !== "all"
   const counts = createMemo(() => ({
     all: shown(store.items, store.view, store.source, store.query).length,
     message: shown(store.items, store.view, store.source, store.query, "message").length,
@@ -128,6 +129,7 @@ export default function Inbox(props: ChapterPageProps) {
     return act(run[action], "triaged")
   }
 
+  let searchInput: HTMLInputElement | undefined
   let workspace: HTMLDivElement | undefined
   const choose = (id: string) => {
     setStore({ selected: id, confirmation: undefined, composing: undefined, feedback: undefined })
@@ -232,6 +234,7 @@ export default function Inbox(props: ChapterPageProps) {
                 <label class="inbox-search">
                   <Icon name="magnifying-glass" size="small" />
                   <input
+                    ref={searchInput}
                     type="search"
                     placeholder={t("orchestra.inbox.search")}
                     aria-label={t("orchestra.inbox.search")}
@@ -317,13 +320,13 @@ export default function Inbox(props: ChapterPageProps) {
                   <Show
                     when={visible().length > 0}
                     fallback={
-                      <div class="inbox-empty small" role="status" data-state={store.loading ? "loading" : store.query || store.source !== "all" ? "filtered" : "empty"}>
+                      <div class="inbox-empty small" role="status" data-state={store.loading ? "loading" : filtered() ? "filtered" : "empty"}>
                         <span class="inbox-empty-mark" aria-hidden="true"><InboxMark /></span>
                         <h2>
                           {t(
                             store.loading
                               ? "orchestra.inbox.loading"
-                              : store.query || store.source !== "all"
+                              : filtered()
                                 ? "orchestra.inbox.noMatches"
                                 : "orchestra.inbox.empty",
                           )}
@@ -331,16 +334,19 @@ export default function Inbox(props: ChapterPageProps) {
                         <Show when={!store.loading}>
                           <p>
                             {t(
-                              store.query || store.source !== "all"
+                              filtered()
                                 ? "orchestra.inbox.noMatchesBody"
                                 : "orchestra.inbox.emptyBody",
                             )}
                           </p>
-                          <Show when={store.query || store.source !== "all"}>
+                          <Show when={filtered()}>
                             <button
                               type="button"
                               class="inbox-button"
-                              onClick={() => setStore({ source: "all", query: "" })}
+                              onClick={() => {
+                                setStore({ source: "all", query: "" })
+                                searchInput?.focus()
+                              }}
                             >
                               {t("orchestra.inbox.clearFilters")}
                             </button>
