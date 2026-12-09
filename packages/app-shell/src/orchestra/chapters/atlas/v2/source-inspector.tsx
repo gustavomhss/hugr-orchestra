@@ -39,7 +39,7 @@ export function AtlasSourceInspector(props: { source: AtlasSourceReference; mani
     <article class="atv-source-reader" data-atlas-v2="source-reader">
       <header>
         <span class="atw-eyebrow">{language.t("orchestra.atlas.workspace.reference")}</span>
-        <h2 class="atw-source-title">{source().path?.split("/").at(-1) || source().label}</h2>
+        <h2 class="atw-source-title" dir="auto" title={source().path || source().label}>{source().path?.split("/").at(-1) || source().label}</h2>
         <p class="atv-source-revision">
           {language.t("orchestra.atlas.v2.read.revision")}
           <code>{revision().length > 16 ? `${revision().slice(0, 12)}…` : revision()}</code>
@@ -77,7 +77,7 @@ export function AtlasSourceInspector(props: { source: AtlasSourceReference; mani
           <Show when={!sourceFile.loading && !sourceFile.error && sourceFile()}>
             {(file) =>
               file().type === "text" ? (
-                <pre class="atw-code" tabindex="0" aria-label={language.t("orchestra.atlas.workspace.currentFile")}>
+                <pre class="atw-code" dir="ltr" tabindex="0" aria-label={language.t("orchestra.atlas.workspace.currentFile")}>
                   {file().content}
                 </pre>
               ) : (

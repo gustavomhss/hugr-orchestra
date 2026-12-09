@@ -56,7 +56,7 @@ export function ExplorerRelations(props: {
         <Show when={origin}><ExplorerWireSwatch origin={id} signature={props.wireStyles?.get(id)} /></Show>
         {label(id)}
       </strong>
-      <code>{props.nodes.get(id)?.path ?? id}</code>
+      <code dir="ltr" title={props.nodes.get(id)?.path ?? id}>{props.nodes.get(id)?.path ?? id}</code>
       <Icon name="arrow" />
     </button>
   )
@@ -151,9 +151,9 @@ export function ExplorerRelations(props: {
                       <strong>{label(edge.to)}</strong>
                     </span>
                     <span class="atv-relation-row-paths">
-                      <code>{props.nodes.get(edge.from)?.path ?? edge.from}</code>
+                      <code dir="ltr">{props.nodes.get(edge.from)?.path ?? edge.from}</code>
                       <Icon name="arrow" />
-                      <code>{props.nodes.get(edge.to)?.path ?? edge.to}</code>
+                      <code dir="ltr">{props.nodes.get(edge.to)?.path ?? edge.to}</code>
                     </span>
                     <small>
                       {language.t(
@@ -312,10 +312,10 @@ export function ExplorerObjectRelations(props: {
                   )}
                 </small>
                 <span>
-                  <strong>{props.nodes.get(entry.other)?.title ?? entry.other}</strong>
+                  <strong dir="auto" title={props.nodes.get(entry.other)?.title ?? entry.other}>{props.nodes.get(entry.other)?.title ?? entry.other}</strong>
                   <Icon name="arrow" />
                 </span>
-                <code>{props.nodes.get(entry.other)?.path ?? entry.other}</code>
+                <code dir="ltr">{props.nodes.get(entry.other)?.path ?? entry.other}</code>
               </button>
             )}
           </For>
