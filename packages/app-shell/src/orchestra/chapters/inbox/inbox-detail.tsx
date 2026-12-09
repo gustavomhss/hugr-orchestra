@@ -40,6 +40,7 @@ export function InboxDetail(props: {
   const api = () => props.api
   const act = props.act
   const triage = props.triage
+  let composeArea: HTMLDivElement | undefined
   return (
     <section class="inbox-item" id="inbox-item" aria-label={item.actor} data-kind={itemKind(item)}>
       <div class="inbox-item-toolbar">
@@ -149,12 +150,12 @@ export function InboxDetail(props: {
         <Show
           when={store.composing !== item.id}
           fallback={
-            <div class="inbox-composer">
+            <div class="inbox-composer" ref={composeArea}>
               <Show
                 when={!store.confirmation}
                 fallback={
                   <div class="inbox-confirmation">
-                    <h3>{t("orchestra.inbox.confirmTitle")}</h3>
+                    <h3 tabindex="-1">{t("orchestra.inbox.confirmTitle")}</h3>
                     <dl>
                       <dt>{t("orchestra.inbox.to")}</dt>
                       <dd><bdi dir="auto">{item.source === "mail" ? item.actor : store.confirmation?.thread}</bdi></dd>
@@ -169,7 +170,13 @@ export function InboxDetail(props: {
                         type="button"
                         class="inbox-button"
                         disabled={store.busy}
-                        onClick={() => setStore("confirmation", undefined)}
+                        onClick={() => {
+                          setStore("confirmation", undefined)
+                          queueMicrotask(() => {
+                            if (composeArea?.isConnected && store.composing === item.id && !store.confirmation)
+                              composeArea.querySelector("textarea")?.focus()
+                          })
+                        }}
                       >
                         {t("orchestra.inbox.edit")}
                       </button>
@@ -253,13 +260,17 @@ export function InboxDetail(props: {
                       type="button"
                       class="inbox-button primary"
                       disabled={store.busy || !store.drafts[item.id]?.trim()}
-                      onClick={() =>
+                      onClick={() => {
                         setStore("confirmation", {
                           id: item.id,
                           text: store.drafts[item.id] ?? "",
                           thread: item.threadId,
                         })
-                      }
+                        queueMicrotask(() => {
+                          if (composeArea?.isConnected && store.confirmation?.id === item.id && store.confirmation.thread === item.threadId)
+                            composeArea.querySelector<HTMLHeadingElement>(".inbox-confirmation h3")?.focus()
+                        })
+                      }}
                     >
                       {t(
                         replyKind(item.source) === "comment"
