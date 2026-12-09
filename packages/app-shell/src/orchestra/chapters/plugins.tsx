@@ -38,6 +38,11 @@ export default function PluginsPage(props: ChapterPageProps) {
   const directory = createMemo(() => behaviorProfileDirectory(serverSync().data.project, props.directory))
   const store = createMemo(() => llmBehaviors(platform, serverSDK().scope, directory()))
   const [state, setState] = createStore({ query: "" })
+  let searchInput: HTMLInputElement | undefined
+  const clearSearch = () => {
+    setState("query", "")
+    searchInput?.focus()
+  }
   // The server keeps the profile's active set and applies it to every turn of the profile's sessions; until it accepts the set this page shows, enabled behaviors are saved, not active.
   const [server, setServer] = createSignal<"supported" | "unsupported" | "failed">()
   const applied = () => server() === "supported"
@@ -146,12 +151,18 @@ export default function PluginsPage(props: ChapterPageProps) {
     >
       <div class="mx-toolbar">
         <input
+          ref={searchInput}
           class="mx-search"
           placeholder={language.t("orchestra.plugins.search")}
           aria-label={language.t("orchestra.plugins.searchLabel")}
           value={state.query}
           onInput={(event) => setState("query", event.currentTarget.value)}
         />
+        <Show when={state.query}>
+          <button type="button" class="mx-btn plugins-clear-search" onClick={clearSearch}>
+            {language.t("common.clear")}
+          </button>
+        </Show>
         <MxBadge>
           <bdi>{profile()}</bdi>
         </MxBadge>
@@ -191,11 +202,11 @@ export default function PluginsPage(props: ChapterPageProps) {
                       <bdi>{labels.name(behavior)}</bdi>
                     </h3>
                   </div>
-                  <p>{labels.description(behavior)}</p>
+                  <p dir="auto">{labels.description(behavior)}</p>
                   <div class="mx-meta">
                     <MxBadge>{labels.kind}</MxBadge>
                     <MxBadge>{behavior.intensity ? labels.intensity(behavior.intensity) : labels.custom}</MxBadge>
-                    <MxBadge tone={behavior.enabled && sendsInstructions(behavior) ? "good" : undefined}>
+                    <MxBadge tone={applied() && behavior.enabled && sendsInstructions(behavior) ? "good" : undefined}>
                       {labels.status(behavior)}
                     </MxBadge>
                   </div>
@@ -218,7 +229,7 @@ export default function PluginsPage(props: ChapterPageProps) {
       <Show when={note()}>
         {(key) => (
           <p class="mx-note" data-slot="plugins-application">
-            {language.t(key())}
+            <span aria-live="polite">{language.t(key())}</span>
             <Show when={server() === "failed"}>
               <button type="button" class="mx-btn" data-slot="plugins-sync-retry" onClick={() => setAttempt((count) => count + 1)}>
                 {language.t("orchestra.plugins.syncRetry")}
