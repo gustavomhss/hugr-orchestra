@@ -1,0 +1,191 @@
+{
+  "schema": "genesis-s4-current-source-delta-notes/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "route_manifest": {
+    "commit": "0c3aa79be9d9a55597a019b0ac96f99ba77df271",
+    "path": "docs/atlas-genesis-requalification/s4-remaining-source-routing-04.json",
+    "git_blob_sha": "f0f01950dead69bb14bd33d58c118adc29a3a750"
+  },
+  "counts": {
+    "groups": 7,
+    "edges": 13,
+    "complete_text_comparisons": 6,
+    "structural_workflow_comparisons": 1,
+    "remaining_groups_without_notes": 16,
+    "remaining_edges_without_notes": 21
+  },
+  "entries": [
+    {
+      "id": "S4-R-001",
+      "path": ".github/workflows/atlas-genesis.yml",
+      "historical": "7415e40f8ab320e3f59be753b5ea8c7d82418429",
+      "current": "8566db0455c17b138b7e80ffe1668c8bb18709d0",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 0,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:coverage-governance",
+          "index": 0,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "depth": "STRUCTURAL_DELTA_REVIEW",
+      "note": "Historical workflow had six jobs (fresh-index, adapter-probe, evaluate-corpus, rejudge, mine, publish) and fifteen dispatch inputs. Current baseline declares mine/publish and three inputs (budget, arms, publish). Current definition stages candidates, builds indexes and retains sampled judgment and publish-patch steps. The model adapter changed. Do not transplant the old specialized workflow modes, line numbers, concurrency or executed-result claims to the current file. Other successor workflows and exact judge/publish helpers still need review.",
+      "consumer_followup": [
+        "atlas-host-genesis line 65: keep the historical workflow citation scoped to the captured allowlist; do not equate it with present dispatch options.",
+        "coverage-governance lines 64,70,72: distinguish historical judge/publish and current workflow shape; defer precise current gate semantics to helper review."
+      ],
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-R-004",
+      "path": ".orchestra/skills/atlas-maintenance/SKILL.md",
+      "historical": "cc1f0fef978e0a0ca96b0388d90d55660a1f7f9e",
+      "current": "cf5eca4b32fc7c6a82fc5f38a2054eff85cd90a4",
+      "consumers": [
+        {
+          "key": "S4:L1:coverage-governance",
+          "index": 4,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "depth": "COMPLETE_TEXT_DELTA_REVIEW",
+      "note": "Maintenance skill adds joint Memory/review decision receipts to the documented layout, distinguishes ordinary append logs from single-proposal receipts, describes first-winner retry semantics and normal merge for joint receipt conflicts. It also updates the named model invocation and replaces obsolete standalone Atlas test dispatch guidance with a registered hosted test route. These are authored instructions, not proof of deployed behavior or test execution.",
+      "consumer_followup": [
+        "coverage-governance line 84: qualify the old description of raw Memory replay as historical; current skill documents additional joint receipts. Confirm implementation before current behavioral claims."
+      ],
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-R-005",
+      "path": ".orchestra/skills/atlas-ownership/SKILL.md",
+      "historical": "72654ea24028de8f86a569a30fa9e5552eca611f",
+      "current": "6296b5cd2fe4af9a3b36cb9b057d1a5abdba0f69",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 1,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:coverage-governance",
+          "index": 5,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "depth": "COMPLETE_TEXT_DELTA_REVIEW",
+      "note": "Two lines changed: corrected MCP-server source path and clarified that the tracked policy belongs to a user's repository rather than this source repository. The historical ownership claim does not establish a live installed policy, permissions or enforcement.",
+      "consumer_followup": [
+        "atlas-host-genesis line 33: preserve the historical folder/authentication distinction; no change to cited log behavior inferred from the skill.",
+        "coverage-governance line 84: distinguish authored policy guidance from deployed policy."
+      ],
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-R-012",
+      "path": "AGENTS.md",
+      "historical": "ef3b523b0c00aed722582b870c1919188edc4c4f",
+      "current": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+      "consumers": [
+        {
+          "key": "S4:L1:ownership-boundaries",
+          "index": 4,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 5,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 8,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:coverage-governance",
+          "index": 11,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "depth": "COMPLETE_TEXT_DELTA_REVIEW",
+      "note": "Single changed instruction at line 192 concerns terminal WebSocket attachment buffering and detach lifecycle, not the Atlas ownership or Genesis protocol. Keep the historical AGENTS citation and its exact hash. No affected S4 ownership claim identified from this change alone; original execution scope only.",
+      "consumer_followup": [
+        "All four consumers: retain original AGENTS evidence, do not replace the historical digest. No new runtime claim or semantic judgment."
+      ],
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-R-015",
+      "path": "modules/atlas/boundary/package.json",
+      "historical": "055b46b9d32d765c3c2dc54468137d031bb3de90",
+      "current": "0f01473b2047421e61071f76f3e2704d4b79cbfa",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 9,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "depth": "COMPLETE_TEXT_DELTA_REVIEW",
+      "note": "Boundary package declares an additional genesis-knowledge export and adds the catalog TypeScript dev dependency. The export declaration is not proof that the bundle was built, distributed or consumed.",
+      "consumer_followup": [
+        "atlas-host-genesis: include new declared entry only as static current package evidence alongside the builder change."
+      ],
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-R-016",
+      "path": "modules/atlas/boundary/script/build.ts",
+      "historical": "df0a875e47e98e8803e00818d178166d0b1cb8dd",
+      "current": "0511ae618cea7440676a242533b33a953e7b89cd",
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 10,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:coverage-governance",
+          "index": 14,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "depth": "COMPLETE_TEXT_DELTA_REVIEW",
+      "note": "Builder declares ten entries instead of nine, adding genesis-knowledge. Builds now run sequentially, the surface declaration output is split, and check mode accumulates missing/stale output diagnostics with byte comparison and digests. No actual build or parity check was executed. Do not infer an exact current generated-file count without enumerating the split output.",
+      "consumer_followup": [
+        "atlas-host-genesis: boundary description should distinguish historical bundled entries and current declared genesis-knowledge entry.",
+        "coverage-governance line 80: retain 18 outputs as a historical count, describe the current ten-entry builder and split declarations separately."
+      ],
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-R-062",
+      "path": "modules/atlas/packages/knowledge/src/index.ts",
+      "historical": "275102267ac1d26b1562772d1f20659a78d430e9",
+      "current": "46624da628ba989ed3ea6786f88d339df40b8d02",
+      "consumers": [
+        {
+          "key": "S4:L1:native-runtime-delta",
+          "index": 7,
+          "historical_commit": "e3a8ab8cf56dbff1ee91272df51ffa398d882aa1"
+        }
+      ],
+      "depth": "COMPLETE_TEXT_DELTA_REVIEW",
+      "note": "Current knowledge barrel removes five ownership re-export declarations (read/index, update plan, related types, shape exports and wildcard types). This is not evidence that ownership is absent from the separately frozen runtime. Keep original native adapter/barrel claims explicitly tied to the historical source revision and verify the frozen export surface before asserting its current behavior.",
+      "consumer_followup": [
+        "native-runtime-delta line 15: qualify isOwnershipNeed as a historical barrel export; current checkout no longer exports it from that barrel. Runtime pin and executable binding remain distinct."
+      ],
+      "semantic_admission": "PENDING"
+    }
+  ],
+  "limits": [
+    "Old/new source blobs checked against route manifest. Workflow comparison is structural, not exhaustive gate/helper semantic review.",
+    "Consumer line references are draft intake-03 locations. Notes are not edits to the five exact intake bodies; no historical receipt or candidate was overwritten.",
+    "No CI, J1/J2 vote, runtime binding, publication or activation performed."
+  ],
+  "state": "STATIC_NOTES_PREPARED"
+}

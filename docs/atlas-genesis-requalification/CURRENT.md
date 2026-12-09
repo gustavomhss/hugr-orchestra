@@ -82,3 +82,7 @@ The 128 occurrences excluded from intake 03 are now routed across 96 deduplicate
 | FROZEN_EXACT_CUSTODY_ONLY | 3 | 3 |
 
 See `s4-remaining-source-routing-04.json` for exact reference indexes, original commit/blob/digest, current and frozen locator evidence, and per-document counts. The historical protocol remains scoped to the original execution. Changed sources require delta review, not a blanket new semantic review. No CI, model review, binding, publication or activation executed in this batch.
+
+## S4 shared current-source delta notes — 05
+
+Recorded static delta notes for seven of the 23 changed current-source groups (13 of 34 affected references): six complete old/new text comparisons and one structural workflow comparison. The main corrections are historical workflow scope, joint Memory decision receipt documentation, policy provenance, new boundary entry/split declarations and the removed current-checkout knowledge barrel exports. The exact original and intake-03 candidate bodies remain unchanged. Sixteen current-source groups (21 edges) have not yet received delta notes; further helper/consumer review is needed before admission. See `s4-current-source-delta-notes-05.json`. No new CI or judgments.
