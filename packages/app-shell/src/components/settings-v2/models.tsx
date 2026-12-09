@@ -63,12 +63,14 @@ export const SettingsModelsV2: Component<{
     },
   })
 
+  let searchInput: HTMLInputElement | undefined
   return (
     <>
       <div class="settings-v2-tab-header settings-v2-tab-header--stacked">
         <h2 class="settings-v2-tab-title">{language.t("settings.models.title")}</h2>
         <div class="settings-v2-tab-search">
           <TextInputV2
+            ref={searchInput}
             type="search"
             appearance="base"
             value={list.filter()}
@@ -88,7 +90,10 @@ export const SettingsModelsV2: Component<{
               class="settings-v2-tab-search-clear"
               icon={<IconV2 name="close" size="large" class="text-v2-icon-icon-muted" />}
               aria-label={language.t("common.clear")}
-              onClick={() => list.clear()}
+              onClick={() => {
+                list.clear()
+                searchInput?.focus()
+              }}
             />
           </Show>
         </div>
@@ -98,7 +103,7 @@ export const SettingsModelsV2: Component<{
         <Show
           when={!list.grouped.loading}
           fallback={
-            <div class="settings-v2-models-status">
+            <div class="settings-v2-models-status" role="status">
               {language.t("common.loading")}
               {language.t("common.loading.ellipsis")}
             </div>
@@ -107,7 +112,7 @@ export const SettingsModelsV2: Component<{
           <Show
             when={list.flat().length > 0}
             fallback={
-              <div class="settings-v2-models-status">
+              <div class="settings-v2-models-status" role="status">
                 <Show
                   when={list.filter() || !providersReady()}
                   fallback={
