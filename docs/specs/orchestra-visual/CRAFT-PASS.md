@@ -401,3 +401,51 @@ Source-level changes committed to the existing branch; no CI dispatched, no test
 Static source review only; no runtime or visual acceptance, no CI dispatch, no merge. Changes affect presentation and responsive geometry, not Activity Monitor data or action behavior. Qualification remains pending at the consolidated 1,000 gate.
 
 **New cadence progress: 131 / 1,000 implemented, 0 / 1,000 qualified; block 1: 131 / 250.** 119 refinements remain before the first owner checkpoint.
+
+### Block 1 — continuation: CI/CD, ENV, Shortcuts, Schedule, Providers, Plugins, MCP and Skills
+
+| ID | Product refinement | Evidence commit |
+| --- | --- | --- |
+| C0132 | CI/CD pipeline failure messages respect authored direction | `0e17de86` |
+| C0133 | Workflow paths retain technical direction and full hover identity | `0e17de86` |
+| C0134 | Pipeline action area receives a distinct divider and compact balanced controls | `6df988de` |
+| C0135 | Compact workflow source/retry rows keep a full-width action target | `6df988de` |
+| C0136 | CI source/log focus indicator remains inside the scroll boundary | `6df988de` |
+| C0137 | Masked ENV source reader gains bounded keyboard-scrollable preview and inset focus | `62e2587e`, `347ea124` |
+| C0138 | ENV visible value text wraps within its row; masking is unchanged | `347ea124` |
+| C0139 | Very narrow ENV inventory stacks actions instead of squeezing three targets | `347ea124` |
+| C0140 | ENV editor footer maintains balanced compact targets | `347ea124` |
+| C0141 | Shortcut command identity respects authored direction and retains full hover text | `1f67fba4` |
+| C0142 | Shortcut key combinations retain technical ordering and capture input uses mono typography | `1f67fba4`, `7d78312d` |
+| C0143 | Very narrow shortcut rows stack Edit below the key combination | `7d78312d` |
+| C0144 | Shortcut editor footer maintains balanced compact targets | `7d78312d` |
+| C0145 | Schedule task name and prompt editor follow the direction of authored input | `0733f765` |
+| C0146 | Schedule timezone identifier is isolated from surrounding localized metadata | `0733f765` |
+| C0147 | Failed schedule run log becomes bounded and keyboard scrollable | `0733f765`, `f4adff1f` |
+| C0148 | Failed run disclosure and log have visible inset focus | `f4adff1f` |
+| C0149 | Schedule card run/edit actions retain reachable compact sizes | `f4adff1f` |
+| C0150 | Schedule editor footer maintains balanced compact targets | `f4adff1f` |
+| C0151 | Provider card and popular row preserve full name and authored note direction | `b674f6e2` |
+| C0152 | Empty popular provider inventory announces its state | `b674f6e2` |
+| C0153 | Provider cards retain compact grouped actions with a clear footer separator | `cdb51f78` |
+| C0154 | Popular provider rows reserve identity room and stack compact Connect target | `cdb51f78` |
+| C0155 | Provider disconnect dialog footer maintains balanced compact targets | `cdb51f78` |
+| C0156 | Empty plugin inventory announces its state | `5dc9e853` |
+| C0157 | Plugin card configure action remains distinct from toggle and reachable in compact cards | `1b6fc76b` |
+| C0158 | Plugin application retry uses a full-width compact target | `1b6fc76b` |
+| C0159 | Plugin editor footer maintains balanced compact targets | `1b6fc76b` |
+| C0160 | MCP technical endpoint preserves left-to-right ordering | `89eaf7d9` |
+| C0161 | MCP action error respects authored direction | `89eaf7d9` |
+| C0162 | MCP card configuration/tools and retry actions remain reachable at compact widths | `ca341c51` |
+| C0163 | MCP authentication cancellation has a dedicated compact target | `ca341c51` |
+| C0164 | MCP dialog footer maintains balanced compact targets | `ca341c51` |
+| C0165 | Skill catalog exposes busy state on the exact skill being opened | `b4114582` |
+| C0166 | Skill cards retain a distinct action region and compact reading targets | `3e3c6be8` |
+| C0167 | Skill reader toolbar bounds and wraps long control labels | `3e3c6be8` |
+| C0168 | Skill source filter adapts to a single column at very narrow catalog widths | `3e3c6be8` |
+| C0169 | Skill opening status and retry remain visible in compact cards | `3e3c6be8` |
+| C0170 | Skill editor footer and source input retain compact reading room | `3e3c6be8` |
+
+Source-level implementation only; no manual CI dispatch, no executed tests or rendered acceptance. Existing command execution, secret masking, authentication, schedule writes, and provider/skill operations remain unchanged. Hover-only follow-through and redundant declarations do not count independently. Pending compact/RTL keyboard checks, guardrails, typecheck and canonical palette regeneration/parity at the consolidated gate.
+
+**New cadence progress: 170 / 1,000 implemented, 0 / 1,000 qualified; block 1: 170 / 250.** 80 refinements remain before the first owner checkpoint.
