@@ -54,3 +54,44 @@
   .actions-page .detail-source .source-footer .wf-kv { grid-template-columns: minmax(0, 1fr); gap: 5px; }
   .actions-page .detail-source .source-footer .wf-kv dd { margin-block-end: 7px; }
 }
+
+.actions-page .detail-source .source-editor {
+  max-block-size: max(280px, 72dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.actions-page .detail-source .source-draft-status {
+  padding: 10px 12px;
+  border-inline-start: 2px solid var(--actions-warm);
+  border-radius: var(--orchestra-radius-xs);
+  background: var(--actions-soft);
+}
+.actions-page .detail-source .source-discard-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.actions-page .detail-source .source-discard-confirm > p {
+  flex: 1 1 100%;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.actions-page .detail-source .source-footer > ul {
+  display: grid;
+  gap: 6px;
+  padding-inline-start: 18px;
+  overflow-wrap: anywhere;
+}
+@container actions-main (max-width: 440px) {
+  .actions-page .detail-source .source-toolbar > div > .mx-btn,
+  .actions-page .detail-source .source-toolbar form > .mx-btn,
+  .actions-page .detail-source .source-discard-confirm > .mx-btn {
+    flex: 1 1 110px;
+    min-block-size: 36px;
+    justify-content: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

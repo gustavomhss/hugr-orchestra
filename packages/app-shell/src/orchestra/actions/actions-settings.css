@@ -29,3 +29,23 @@
 .actions-page .ar-settings .ar-setting-card .mx-card-foot { margin-block-start: auto; padding-block-start: 14px; }
 .actions-page .ar-settings .ar-setting-card .mx-card-foot > small { flex: 1 1 160px; }
 .actions-page .ar-settings .capability > span:first-child { flex: 1 1 120px; min-inline-size: 0; overflow-wrap: anywhere; }
+
+.actions-page .ar-settings .settings-details[open] {
+  padding-block-end: 8px;
+  border-block-end: 1px solid var(--actions-line);
+}
+.actions-page .ar-settings .settings-details li {
+  line-height: 1.65;
+}
+@container actions-main (max-width: 440px) {
+  .actions-page .ar-settings .ar-setting-card .ar-facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .actions-page .ar-settings .ar-facts dd + dt {
+    margin-block-start: 8px;
+  }
+  .actions-page .ar-settings .settings-actions {
+    inline-size: 100%;
+  }
+}

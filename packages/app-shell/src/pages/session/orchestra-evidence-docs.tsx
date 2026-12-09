@@ -50,7 +50,7 @@ export function OrchestraEvidenceDocs(props: {
             <Match when={root()?.error}>
               {(error) => (
                 <div class="orchestra-dock-note" role="alert">
-                  <span>{error()}</span>
+                  <span dir="auto">{error()}</span>
                   <button type="button" onClick={() => void file.tree.refresh("")}>
                     {language.t("orchestra.dock.retry")}
                   </button>
@@ -99,7 +99,7 @@ export function OrchestraEvidenceDocs(props: {
 function DocumentEntry(props: { node: FileNode; onOpen: (path: string) => void }) {
   return (
     <li>
-      <button type="button" class="orchestra-docs-entry" onClick={() => props.onOpen(props.node.path)}>
+      <button type="button" class="orchestra-docs-entry" title={props.node.path} onClick={() => props.onOpen(props.node.path)}>
         <Icon name="open-file" size="small" />
         <bdi dir="ltr">{props.node.name}</bdi>
       </button>
@@ -120,15 +120,15 @@ function DocumentFolder(props: { node: FileNode; onOpen: (path: string) => void 
   })
   return (
     <li>
-      <button type="button" class="orchestra-docs-entry" aria-expanded={open()} onClick={() => setOpen(!open())}>
+      <button type="button" class="orchestra-docs-entry" title={props.node.path} aria-expanded={open()} onClick={() => setOpen(!open())}>
         <Icon name={open() ? "chevron-down" : "chevron-right"} size="small" />
-        <span>{props.node.name}</span>
+        <bdi dir="ltr">{props.node.name}</bdi>
       </button>
       <Show when={open()}>
         <Show when={file.tree.state(props.node.path)?.error}>
           {(error) => (
             <div class="orchestra-dock-note" role="alert">
-              <span>{error()}</span>
+              <span dir="auto">{error()}</span>
               <button type="button" onClick={() => void file.tree.refresh(props.node.path)}>
                 {language.t("orchestra.dock.retry")}
               </button>
@@ -182,7 +182,7 @@ function DocumentView(props: { path: string; onOpen: (path: string) => void }) {
           <Match when={state()?.error}>
             {(error) => (
               <div class="orchestra-dock-note" role="alert">
-                <span>{error()}</span>
+                <span dir="auto">{error()}</span>
                 <button type="button" onClick={() => void file.load(props.path, { force: true })}>
                   {language.t("orchestra.dock.retry")}
                 </button>
@@ -190,13 +190,13 @@ function DocumentView(props: { path: string; onOpen: (path: string) => void }) {
             )}
           </Match>
           <Match when={state()?.content?.type === "binary"}>
-            <p class="orchestra-dock-note">{language.t("session.files.binaryContent")}</p>
+            <p class="orchestra-dock-note" role="status">{language.t("session.files.binaryContent")}</p>
           </Match>
           <Match when={state()?.loaded && markdown()}>
             <Markdown text={state()?.content?.content ?? ""} cacheKey={`${workspaceKey()}:dock-doc:${props.path}`} />
           </Match>
           <Match when={state()?.loaded}>
-            <pre dir="ltr">{state()?.content?.content ?? ""}</pre>
+            <pre dir="ltr" tabIndex={0} aria-label={props.path}>{state()?.content?.content ?? ""}</pre>
           </Match>
           <Match when={true}>
             <p class="orchestra-dock-note" role="status">

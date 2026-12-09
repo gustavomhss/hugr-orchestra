@@ -324,3 +324,69 @@
   font: 12px / 18px var(--font-family-mono);
   white-space: pre-wrap;
 }
+
+.orchestra-dock-card {
+  container: dock-card / inline-size;
+}
+.orchestra-dock-bar {
+  flex-wrap: wrap;
+}
+.orchestra-dock-bar > .orchestra-dock-path {
+  overflow-wrap: anywhere;
+  white-space: normal;
+  flex-basis: 100%;
+  padding-block: 4px;
+  order: 1;
+}
+.orchestra-dock-bar > :is(.orchestra-dock-back, .orchestra-dock-link) {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.orchestra-docs-entry > [data-component="icon"] {
+  flex: none;
+}
+.orchestra-docs-entry > bdi {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.orchestra-docs-document pre {
+  padding: 10px;
+  border: 1px solid var(--orchestra-session-rule, var(--border-weaker-base));
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--orchestra-context-background, var(--surface-base));
+  overflow: auto;
+  max-block-size: min(360px, 55dvh);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.orchestra-docs-document :is(pre, a):focus-visible {
+  outline: 2px solid var(--orchestra-accent, var(--text-strong));
+  outline-offset: -2px;
+}
+.orchestra-docs-list .orchestra-docs-list {
+  border-inline-start: 1px solid var(--orchestra-session-rule, var(--border-weaker-base));
+  margin-inline-start: 9px;
+  padding-inline-start: 8px;
+}
+@container dock-card (max-width: 320px) {
+  .orchestra-dock-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .orchestra-dock-tabs [role="tab"] {
+    min-block-size: 32px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.4;
+  }
+  .orchestra-dock-bar > :is(.orchestra-dock-back, .orchestra-dock-link) {
+    flex: 1 1 90px;
+    min-block-size: 32px;
+    justify-content: center;
+  }
+  .orchestra-dock-note > button {
+    inline-size: 100%;
+    min-block-size: 32px;
+  }
+}

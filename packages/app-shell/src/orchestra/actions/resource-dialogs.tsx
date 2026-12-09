@@ -112,7 +112,7 @@ function Modal(p: { props: ViewProps; state: () => State; dialog: ResourceDialog
         </span>
         <div>
           <div class="ad-eyebrow">{headerLabel(p.state().binding?.provider.kind, t)}</div>
-          <h2 id={`${id}-title`}>{title(p.dialog, target(), t)}</h2>
+          <h2 id={`${id}-title`} dir="auto">{title(p.dialog, target(), t)}</h2>
           <p id={`${id}-context`}>{context(p.dialog, target(), p.state().binding?.provider.kind, t)}</p>
         </div>
         <button type="button" class="mx-btn icon" disabled={p.state().submitting} aria-label={t("orchestra.actions.closeDialog")} onClick={() => close(true)}>
@@ -161,7 +161,7 @@ function nativePolicyFields(p: { resource?: Actions.Resource; state: State; t: T
     <Group title={p.t("orchestra.actions.nativePolicy")}>
       <Show when={p.state.binding?.provider.kind === "github"}><Field t={p.t} label={p.t("orchestra.actions.execution")} name="policy" value={policy.value} select={[{ value: "Project default", label: p.t("orchestra.actions.policyProjectDefault") }, { value: "Restricted to approved actions", label: p.t("orchestra.actions.policyRestricted") }]} required disabled={p.disabled} /></Show>
       <Show when={!policy.value || p.state.binding?.provider.kind !== "github"}><p class="mx-note">{p.t(p.state.binding?.provider.kind === "gitlab" || policy.unavailable ? "orchestra.actions.unavailable" : "orchestra.actions.unknown")}</p></Show>
-      <Show when={policy.settings}>{(settings) => <details><summary>{p.t("orchestra.actions.definition")}</summary><pre dir="ltr">{JSON.stringify(settings(), null, 2)}</pre></details>}</Show>
+      <Show when={policy.settings}>{(settings) => <details><summary>{p.t("orchestra.actions.definition")}</summary><pre dir="ltr" tabIndex={0} aria-label={p.t("orchestra.actions.definition")}>{JSON.stringify(settings(), null, 2)}</pre></details>}</Show>
     </Group>
     <Note t={p.t} title={p.t("orchestra.actions.nativePolicy")} text={p.t("orchestra.actions.nativePolicyDetail")} glyph="lock" />
   </>

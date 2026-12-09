@@ -51,3 +51,49 @@
   .actions-page .detail-logs .log-toolbar input { inline-size: 100%; }
   .actions-page .actions-detail .detail-heading .heading-actions { justify-content: flex-start; }
 }
+
+.actions-page .log-line {
+  min-inline-size: 0;
+}
+.actions-page .log-line > span {
+  position: sticky;
+  inset-inline-start: 0;
+  background: var(--actions-raised);
+  border-inline-end: 1px solid var(--actions-line);
+  padding-inline-end: 8px;
+}
+.actions-page .log-output {
+  scroll-padding: 8px;
+}
+.actions-page .detail-job-row .detail-row-actions > .mx-btn,
+.actions-page .detail-artifact-row .detail-row-actions > .mx-btn {
+  min-block-size: 32px;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+@container actions-main (max-width: 440px) {
+  .actions-page .detail-logs .log-toolbar input {
+    flex-basis: 100%;
+  }
+  .actions-page .detail-logs .log-toolbar > .mx-btn {
+    flex: 1 1 115px;
+    min-block-size: 36px;
+    justify-content: center;
+  }
+  .actions-page :is(.detail-job-row, .detail-artifact-row) .detail-row-actions {
+    inline-size: 100%;
+  }
+  .actions-page :is(.detail-job-row, .detail-artifact-row) .detail-row-actions > .mx-btn {
+    flex: 1 1 100px;
+    min-block-size: 36px;
+    justify-content: center;
+  }
+  .actions-page .log-line {
+    gap: 8px;
+    padding-inline: 10px;
+  }
+  .actions-page .log-line > span {
+    inline-size: 5ch;
+  }
+}

@@ -181,9 +181,9 @@ export function Settings(props: ViewProps) {
         <article class="mx-card ar-setting-card">
           <div class="mx-card-top"><span class="mx-mark ar-mark"><Mark name="read" /></span><h3>{props.t("orchestra.actions.settings.connection")}</h3>
             <Show when={selected()}><span class={`mx-badge ${connection().state === "available" ? "good" : connection().state === "unavailable" ? "warm" : ""}`}>{props.t(connection().label)}</span></Show></div>
-          <Show when={props.model.state.bindings.status === "loading"}><p class="mx-note">{props.t("orchestra.actions.loading")}</p></Show>
+          <Show when={props.model.state.bindings.status === "loading"}><p class="mx-note" role="status">{props.t("orchestra.actions.loading")}</p></Show>
           <Show when={props.model.state.bindings.status === "error"}><p class="mx-error" role="alert">{props.t(props.model.state.bindings.error?.message ?? "orchestra.actions.unavailable")}</p></Show>
-          <Show when={props.model.state.bindings.status === "ready" && bindings().length === 0}><p class="mx-empty">{props.t("orchestra.actions.noConnection")}</p></Show>
+          <Show when={props.model.state.bindings.status === "ready" && bindings().length === 0}><p class="mx-empty" role="status">{props.t("orchestra.actions.noConnection")}</p></Show>
           <Show when={bindings().length > 0}>
             <label class="mx-field"><span>{props.t("orchestra.actions.provider")}</span><select disabled={view.pending || props.model.state.submitting} value={selected()?.id ?? ""} onChange={select}>
               <option value="">{props.t("orchestra.actions.default")}</option>
@@ -218,7 +218,7 @@ export function Settings(props: ViewProps) {
         <article class="mx-card ar-setting-card">
           <div class="mx-card-top"><span class="mx-mark ar-mark"><Mark name="verify" /></span><h3>{props.t("orchestra.actions.settings.capabilities")}</h3>
             <Show when={access() === "orchestra.actions.settings.writeAccess"}><span class="mx-badge good">{props.t("orchestra.actions.settings.writeAccess")}</span></Show></div>
-          <Show when={props.model.state.capabilities.status === "loading"}><p class="mx-note">{props.t("orchestra.actions.loading")}</p></Show>
+          <Show when={props.model.state.capabilities.status === "loading"}><p class="mx-note" role="status">{props.t("orchestra.actions.loading")}</p></Show>
           <Show when={props.model.state.capabilities.status === "error"}><p class="mx-error" role="alert">{props.t(props.model.state.capabilities.error?.message ?? "orchestra.actions.unavailable")}</p></Show>
           <div class="ar-capabilities"><For each={capabilityRows()}>{(row) => {
             const state = () => capability(row.requirements).state
@@ -232,7 +232,7 @@ export function Settings(props: ViewProps) {
         <article class="mx-card ar-setting-card">
           <div class="mx-card-top"><span class="mx-mark ar-mark"><Mark name="write" /></span><h3>{props.t("orchestra.actions.settings.policy")}</h3>
             <Show when={policy()?.scope}>{(scope) => <span class="mx-badge"><bdi dir="auto">{scope()}</bdi></span>}</Show></div>
-          <Show when={props.model.state.resources.status === "loading"}><p class="mx-note">{props.t("orchestra.actions.loading")}</p></Show>
+          <Show when={props.model.state.resources.status === "loading"}><p class="mx-note" role="status">{props.t("orchestra.actions.loading")}</p></Show>
           <Show when={props.model.state.resources.status === "error"}><p class="mx-error" role="alert">{props.t(props.model.state.resources.error?.message ?? "orchestra.actions.unavailable")}</p></Show>
           <dl class="wf-kv ar-facts">
             <dt>{props.t("orchestra.actions.retention")}</dt><dd>{localPolicy().retentionDays === undefined ? props.t("orchestra.actions.unknown") : <>{localPolicy().retentionDays} {props.t("orchestra.actions.settings.days")}</>}</dd>
@@ -243,7 +243,7 @@ export function Settings(props: ViewProps) {
         </article>
         <article class="mx-card ar-setting-card">
           <div class="mx-card-top"><span class="mx-mark ar-mark"><Mark name="command" /></span><h3>{props.t("orchestra.actions.nativePolicy")}</h3></div>
-          <Show when={props.model.state.resources.status === "loading"}><p class="mx-note">{props.t("orchestra.actions.loading")}</p></Show>
+          <Show when={props.model.state.resources.status === "loading"}><p class="mx-note" role="status">{props.t("orchestra.actions.loading")}</p></Show>
           <Show when={props.model.state.resources.status === "error"}><p class="mx-error" role="alert">{props.t(props.model.state.resources.error?.message ?? "orchestra.actions.unavailable")}</p></Show>
           <dl class="wf-kv ar-facts">
             <dt>{props.t("orchestra.actions.execution")}</dt><dd>{selected()?.provider.kind === "gitlab" || nativePolicy().unavailable ? props.t("orchestra.actions.unavailable") : nativePolicy().value === "Project default" ? props.t("orchestra.actions.policyProjectDefault") : nativePolicy().value === "Restricted to approved actions" ? props.t("orchestra.actions.policyRestricted") : props.t("orchestra.actions.unknown")}</dd>

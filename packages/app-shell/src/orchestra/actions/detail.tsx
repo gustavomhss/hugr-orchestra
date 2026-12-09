@@ -128,7 +128,7 @@ function RunHeader(props: { props: ViewProps; run: Actions.Run }) {
         }
         // A select lists recent attempts; a long retry history falls back to the bounded number input.
         return <label class="execution-history run-attempt">{t("orchestra.actions.attempt")}
-          <Show when={latest() <= 50} fallback={<input type="number" min={1} max={latest()} step={1} value={attempt() ?? latest()} onChange={(event) => choose(event.currentTarget.value)} />}>
+          <Show when={latest() <= 50} fallback={<input type="number" dir="ltr" min={1} max={latest()} step={1} value={attempt() ?? latest()} onChange={(event) => choose(event.currentTarget.value)} />}>
             <select onChange={(event) => choose(event.currentTarget.value)}><For each={Array.from({ length: latest() }, (_, index) => latest() - index)}>{(number) =>
               <option value={number} selected={number === (attempt() ?? latest())}>{t("orchestra.actions.attemptOption", { number })}</option>}</For></select>
           </Show>
@@ -204,7 +204,7 @@ function JobSteps(props: { props: ViewProps; job: Actions.Job }) {
   const provider = createMemo(() => props.props.model.state.binding?.provider.kind)
   const allowed = (kind: "job.retry" | "job.play") => props.job.bindingID === props.props.model.state.binding?.id
     && canRequestAction(props.props.model.state, { kind, target: { jobID: props.job.id, runID: props.job.runID }, expected: { attempt: props.job.attempt } })
-  return <div class="collection-section"><h2>{props.props.t("orchestra.actions.steps")}</h2><Show when={props.job.steps.length} fallback={<p>{props.props.t("orchestra.actions.noSteps")}</p>}><div class="mx-table"><For each={props.job.steps.slice(0, 100)}>{(step) => <div class="mx-row"><span class="mx-grow"><bdi title={step.name}>{step.name}</bdi><small>{stamp(step.startedAt)} · {stamp(step.finishedAt)}</small></span><Status status={step.status} conclusion={step.conclusion} t={props.props.t} /></div>}</For></div></Show><div class="mx-card-foot"><button type="button" class="mx-btn" disabled={!allowed("job.retry")} onClick={() => props.props.model.dialog({ kind: "jobRetry", jobID: props.job.id })}>{props.props.t("orchestra.actions.retryJob")}</button><Show when={provider() === "gitlab"}><button type="button" class="mx-btn" disabled={!allowed("job.play")} onClick={() => props.props.model.dialog({ kind: "jobPlay", jobID: props.job.id })}>{props.props.t("orchestra.actions.play")}</button></Show></div></div>
+  return <div class="collection-section"><h2>{props.props.t("orchestra.actions.steps")}</h2><Show when={props.job.steps.length} fallback={<p role="status">{props.props.t("orchestra.actions.noSteps")}</p>}><div class="mx-table"><For each={props.job.steps.slice(0, 100)}>{(step) => <div class="mx-row"><span class="mx-grow"><bdi title={step.name}>{step.name}</bdi><small>{stamp(step.startedAt)} · {stamp(step.finishedAt)}</small></span><Status status={step.status} conclusion={step.conclusion} t={props.props.t} /></div>}</For></div></Show><div class="mx-card-foot"><button type="button" class="mx-btn" disabled={!allowed("job.retry")} onClick={() => props.props.model.dialog({ kind: "jobRetry", jobID: props.job.id })}>{props.props.t("orchestra.actions.retryJob")}</button><Show when={provider() === "gitlab"}><button type="button" class="mx-btn" disabled={!allowed("job.play")} onClick={() => props.props.model.dialog({ kind: "jobPlay", jobID: props.job.id })}>{props.props.t("orchestra.actions.play")}</button></Show></div></div>
 }
 
 function JobList(props: { props: ViewProps; runID: string }) {
@@ -249,7 +249,7 @@ function runLabel(run: Actions.Run, t: ViewProps["t"]) {
 }
 
 function Tabs(props: { props: ViewProps; tabs: readonly ("graph" | "jobs" | "logs" | "artifacts" | "source")[]; counts: Partial<Record<"graph" | "jobs" | "logs" | "artifacts" | "source", number>> }) {
-  return <nav class="wf-tabs" role="tablist" aria-label={props.props.t("orchestra.actions.runViews")} onKeyDown={tabKeydown}><For each={props.tabs}>{(tab) => <button type="button" role="tab" class="mx-btn" aria-selected={props.props.model.state.route.tab === tab}
+  return <nav class="wf-tabs" role="tablist" aria-label={props.props.t("orchestra.actions.runViews")} onKeyDown={tabKeydown}><For each={props.tabs}>{(tab) => <button type="button" role="tab" class="mx-btn" aria-selected={(props.props.model.state.route.tab ?? props.tabs[0]) === tab}
     tabindex={(props.props.model.state.route.tab ?? props.tabs[0]) === tab ? 0 : -1} aria-label={props.counts[tab] === undefined ? undefined : `${tabLabel(props.props.t, tab)} ${props.counts[tab]}`} onClick={() => props.props.model.navigate({ ...props.props.model.state.route, tab })}>
     {tabLabel(props.props.t, tab)}<Show when={props.counts[tab] !== undefined}><span class="wf-count">{props.counts[tab]}</span></Show>
   </button>}</For></nav>
