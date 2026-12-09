@@ -261,4 +261,12 @@
   .command-palette-v2-description {
     max-inline-size: 100%;
   }
+
+  .command-palette-v2-title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
 }
