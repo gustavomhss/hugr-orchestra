@@ -1632,3 +1632,38 @@ body[data-new-layout] [data-orchestra-menu="session"] [data-danger] [data-slot="
   }
 
 }
+
+/* Session-specific controls retain their content at narrow widths and high magnification. */
+body[data-new-layout] [data-orchestra-menu="session"] {
+  min-inline-size: min(180px, calc(100vw - 24px));
+  max-inline-size: calc(100vw - 24px);
+  box-sizing: border-box;
+}
+body[data-new-layout] [data-orchestra-menu="session"] [data-slot="menu-v2-item-content"] {
+  min-inline-size: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+body[data-new-layout] [data-orchestra-menu="session"] [data-component="menu-v2-item"] {
+  min-block-size: 32px;
+}
+body[data-new-layout] [data-session-layout="surface"] [data-slot="permission-patterns"] code {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+@media (min-width: 768px) {
+  body[data-new-layout] [data-session-layout="surface"]
+    [data-component="session-prompt-dock"] [data-component="button-v2"]:focus-visible {
+    outline: 2px solid var(--orchestra-accent);
+    outline-offset: -2px;
+  }
+  body[data-new-layout] [data-session-layout="surface"]
+    [data-slot="session-side-panel-open-file"] [data-component="icon-button-v2"]:focus-visible,
+  body[data-new-layout] [data-session-layout="surface"]
+    .session-review-v2-sidebar-toggle-slot button:focus-visible {
+    outline: 2px solid var(--orchestra-accent);
+    outline-offset: -2px;
+  }
+}
