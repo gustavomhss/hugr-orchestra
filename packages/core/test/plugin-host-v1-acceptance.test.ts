@@ -26,6 +26,16 @@ describe("Plugin Mode v1 target acceptance — pre-extraction", () => {
   test("C01: the native sentinel cannot register an external host", () => {
     expect(() => ExecutionHost.of([host("orchestra", "stateA")])).toThrow()
   })
+  test("C01: malformed host IDs and reserved or unsafe metadata namespaces cannot register", () => {
+    for (const id of ["", "Uppercase", "fixture/bad", "fixture bad", "x".repeat(65)])
+      expect(() => ExecutionHost.of([host(id, "stateA")])).toThrow()
+    for (const key of ["", "a.b", "a[0]", "scope"])
+      expect(() => ExecutionHost.of([host("fixture-a", key)])).toThrow()
+  })
+  test("C01: a new host cannot omit its provider identity", () => {
+    const { providerID: _providerID, ...incomplete } = host("fixture-a", "stateA")
+    expect(() => ExecutionHost.of([incomplete])).toThrow()
+  })
   test("C01/C12: registry accepts four distinct provider-neutral identities without core edits", () => {
     const entries = ["fixture-a", "fixture-b", "fixture-c", "fixture-d"].map((id, index) => host(id, "fixture" + index))
     const registry = ExecutionHost.of(entries)
@@ -38,11 +48,14 @@ describe("Plugin Mode v1 target acceptance — pre-extraction", () => {
     for (const engine of ["orchestra", "claude-code", "fixture-d"])
       expect(decode({ ...base, engine }).engine).toBe(engine)
   })
-  test("C10/C12: current and legacy config schemas decode a fourth engine", () => {
+  test("C10/C12: current config schema decodes a fourth engine", () => {
     for (const engine of ["orchestra", "claude-code", "fixture-d"]) {
       expect(Schema.decodeUnknownSync(ConfigAgent.Info)({ engine }).engine).toBe(engine)
-      expect(Schema.decodeUnknownSync(ConfigUpgradeAgent.Info)({ engine }).engine).toBe(engine)
     }
+  })
+  test("C10/C12: legacy config schema decodes a fourth engine without discarding the identity", () => {
+    for (const engine of ["orchestra", "claude-code", "fixture-d"])
+      expect(Schema.decodeUnknownSync(ConfigUpgradeAgent.Info)({ engine }).engine).toBe(engine)
   })
   test("C01 negative control: malformed engine IDs cannot decode as selections", () => {
     const decode = Schema.decodeUnknownSync(ConfigAgent.Info)
