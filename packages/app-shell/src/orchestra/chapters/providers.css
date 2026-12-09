@@ -1,4 +1,24 @@
 /* Providers screen additions to the shared mock kit (kit.css). */
+.providers-toolbar .mx-search {
+  flex: 1 1 160px;
+  max-inline-size: 100%;
+}
+.providers-clear-search {
+  flex: none;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.providers-toolbar > .mx-badge {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.providers-message > .mx-btn {
+  flex: none;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .providers-route > .mx-field {
   max-inline-size: 300px;
 }
@@ -41,6 +61,7 @@
 }
 .mx-card[data-provider-id] .mx-card-foot > div {
   display: flex;
+  max-inline-size: 100%;
   flex-wrap: wrap;
   align-items: center;
   min-inline-size: 0;
@@ -54,6 +75,11 @@
 }
 .mx-row[data-provider-id] {
   flex-wrap: wrap;
+  min-inline-size: 0;
+}
+.mx-row[data-provider-id] > .mx-grow {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 
 /* Mock `.mx-dialog form` and its close icon for the Disconnect question; the dialog stack's layer ignores
