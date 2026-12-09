@@ -1,0 +1,765 @@
+{
+  "schema": "genesis-legacy-ownership-custody/v1",
+  "historical_revision": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+  "current_baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "historical_ledger_path": "script/rename-ledger.ts",
+  "historical_ledger_blob": "e3b4e74249e0321edf6e1e0729344dba9f2b49e1",
+  "archive_scope_registry_blob": "a4af0a2664f5c0b90d52cdc4be4d24ab1af388c6",
+  "counts": {
+    "historical_records": 62,
+    "distinct_expected_content_digests": 35,
+    "resolved_historical_git_objects": 62,
+    "absent_at_original_paths": 62,
+    "covered_by_current_archive_scope_registry": 0,
+    "fresh_byte_hashes_verified": 0,
+    "external_custody_verified": 0
+  },
+  "limits": [
+    "Exactly the original frozenResearch entries, not the 190-body S1–S5 inventory; earlier count of 63 included the type declaration.",
+    "Historical source paths were enumerated at their already known pinned revision; no search for additional historical commits.",
+    "Current original-path absence follows from complete design directory listing and absent first path component.",
+    "Historical Git object metadata and previously declared SHA-256 are not a fresh SHA-256 verification. No deletion, recovery, or external absence inferred.",
+    "The checked-in scope registry and docs/archives/README.md do not identify a dedicated recovery receipt for this population; no owner-retained external location was inspected."
+  ],
+  "entries": [
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-operational-supplement.md",
+      "expected_sha256": "88f0c0a3cdde2ffe69ecbf7a36db5dd086647c1cc9f59019879bc705cb6934db",
+      "historical_git_object": {
+        "sha": "ed73cdf7eb66f4aa23b10273e19ffa5705804dc1",
+        "size": 8060
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-plan.md",
+      "expected_sha256": "6164db5c520fd86f12f36b0165bae8cd5b4091a62d7b80596b77774f9a26d697",
+      "historical_git_object": {
+        "sha": "b45a73f17c34341097a8c8725a1df6260cd273b5",
+        "size": 28267
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-prompts/common.md",
+      "expected_sha256": "232a8051ca30a0a58082ab3e4116a81a2083d31cb66190aa880105314058ceee",
+      "historical_git_object": {
+        "sha": "ec10d01be3371e8c3a334a177a3e743f9f45cf28",
+        "size": 7287,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-prompts/legacy-ownership.md",
+      "expected_sha256": "3c959e9e324d3588de4ba03f901b119be230ef5313b4929d5d07a90acd4db274",
+      "historical_git_object": {
+        "sha": "dafa2dfce48eac5f96be8cd89402ba568c27d0a6",
+        "size": 3006,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-prompts/legacy-skill.md",
+      "expected_sha256": "c289fbf068017aaaec34c31bba5a7eac69bc0ecd74f67bd20991805c0b86a691",
+      "historical_git_object": {
+        "sha": "776f009ad8e8ebeeb698d2dbd5a32e7563ca01b9",
+        "size": 3121,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-prompts/opencode-1.md",
+      "expected_sha256": "5971fbbfa7b970ebbf737b684c84d652527753d66dc08adc55427b323656d252",
+      "historical_git_object": {
+        "sha": "7ec51767efc062af102486bdb70e9897fa362480",
+        "size": 2499,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-prompts/opencode-2.md",
+      "expected_sha256": "9f9bcf8333617fa6c61060371450140fa99e542ec883ec83a51c98ab930cd415",
+      "historical_git_object": {
+        "sha": "ab7fd4d9d395a037b06dc7f7f6306e137402b91b",
+        "size": 3434,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/layer-1/L1-review-manifest-v3.json",
+      "expected_sha256": "d7d823df7c1ff0b20f1dbb6be169746b22a2d78fa32601c4d02c9dacbfc77341",
+      "historical_git_object": {
+        "sha": "11b71e954273824f1a4f0d4477b67f821f4b2e0f",
+        "size": 11782,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/layer-1/four-receipts.json",
+      "expected_sha256": "f615524aa09c04364551ddb1de01aca24120761bc09840c20a9c945fc31e45e1",
+      "historical_git_object": {
+        "sha": "0a7f823b1e166ebd4ee1db20908e815f772de7bd",
+        "size": 9416,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/layer-4-sol/README.md",
+      "expected_sha256": "6a5b68d95a6f289e6423c7a08304c8969475fa6f44274a79bbda4742e4f4e18d",
+      "historical_git_object": {
+        "sha": "3b229e9bac69383370a3645c1c100e305c3dcf0d",
+        "size": 4846,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/layer-4-sol/operational-supplement-v1.body.md",
+      "expected_sha256": "88f0c0a3cdde2ffe69ecbf7a36db5dd086647c1cc9f59019879bc705cb6934db",
+      "historical_git_object": {
+        "sha": "ed73cdf7eb66f4aa23b10273e19ffa5705804dc1",
+        "size": 8060,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/cold-consumer.py.txt",
+      "expected_sha256": "fd2f8b25ffe1900feff7671cfa180e21583f117c1f2fea2b10d5e33d3573670f",
+      "historical_git_object": {
+        "sha": "2db924164ffe3cccf2bb869252a9d51a2e68fb13",
+        "size": 9612,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-E1-entry.atlas-call.json",
+      "expected_sha256": "b1136d4ebea73c0dd5394884b1f5b69f8ffd817bcd34fbe0ad3c8b16135ab901",
+      "historical_git_object": {
+        "sha": "80f3786e77a732307821b83b8193c2eb24ab3324",
+        "size": 16134,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-E1-turn-1.atlas-call.json",
+      "expected_sha256": "d4d69ac08a2035525a5fdd3ef3f6aeb06373c08d1b80834d19f0c0106064f2a2",
+      "historical_git_object": {
+        "sha": "27a0f03f41362cc632350608ba48eaaa8c46f8bc",
+        "size": 5061,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-E1-turn-2.atlas-call.json",
+      "expected_sha256": "78511cb8c1efed10e509cf0723604ed3c185821cb2c7c4060e050330da879ff0",
+      "historical_git_object": {
+        "sha": "2a02b00e04fd6e40660f34f48240cd38291bb4a3",
+        "size": 24179,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-E2-entry.atlas-call.json",
+      "expected_sha256": "b1136d4ebea73c0dd5394884b1f5b69f8ffd817bcd34fbe0ad3c8b16135ab901",
+      "historical_git_object": {
+        "sha": "80f3786e77a732307821b83b8193c2eb24ab3324",
+        "size": 16134,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-E2-turn-1.atlas-call.json",
+      "expected_sha256": "d4d69ac08a2035525a5fdd3ef3f6aeb06373c08d1b80834d19f0c0106064f2a2",
+      "historical_git_object": {
+        "sha": "27a0f03f41362cc632350608ba48eaaa8c46f8bc",
+        "size": 5061,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-E2-turn-2.atlas-call.json",
+      "expected_sha256": "1dafe62c551ac1a88ee637e9f0f0a30926acc1c466c87a9f3bc8751a93981046",
+      "historical_git_object": {
+        "sha": "339eee9feb0872778e2ef1beb458981951e2b060",
+        "size": 12566,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-H1-entry.atlas-call.json",
+      "expected_sha256": "b1136d4ebea73c0dd5394884b1f5b69f8ffd817bcd34fbe0ad3c8b16135ab901",
+      "historical_git_object": {
+        "sha": "80f3786e77a732307821b83b8193c2eb24ab3324",
+        "size": 16134,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-H1-turn-1.atlas-call.json",
+      "expected_sha256": "4d1b05b8d4a3af6445891bde82b3c2616cbcd5f2b71f81ab00337546c270cd70",
+      "historical_git_object": {
+        "sha": "6b637e2402589194648a3ddc3565f658920a9c54",
+        "size": 14133,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-H1-turn-2.atlas-call.json",
+      "expected_sha256": "5c238a2ccc0457d5eeb97cc98f009916104589b1f265eb4aff87ef3bf92c2451",
+      "historical_git_object": {
+        "sha": "31c0e8abf8e6b8ef66efae291396b2c694c055e8",
+        "size": 22450,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-H2-entry.atlas-call.json",
+      "expected_sha256": "b1136d4ebea73c0dd5394884b1f5b69f8ffd817bcd34fbe0ad3c8b16135ab901",
+      "historical_git_object": {
+        "sha": "80f3786e77a732307821b83b8193c2eb24ab3324",
+        "size": 16134,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-H3-entry.atlas-call.json",
+      "expected_sha256": "b1136d4ebea73c0dd5394884b1f5b69f8ffd817bcd34fbe0ad3c8b16135ab901",
+      "historical_git_object": {
+        "sha": "80f3786e77a732307821b83b8193c2eb24ab3324",
+        "size": 16134,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-v2/N2-result.json",
+      "expected_sha256": "44fc93ba68e8a7d459f3c9bc30203631543f755ba6a15a683476da6ef26d9468",
+      "historical_git_object": {
+        "sha": "22ffd4ebcc2fd90ed1ead91a8a52a1e42b60db0c",
+        "size": 41719,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-v2/consumer-v2-N1-entry.atlas-call.json",
+      "expected_sha256": "b1136d4ebea73c0dd5394884b1f5b69f8ffd817bcd34fbe0ad3c8b16135ab901",
+      "historical_git_object": {
+        "sha": "80f3786e77a732307821b83b8193c2eb24ab3324",
+        "size": 16134,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-v2/consumer-v2-N1-turn-1.atlas-call.json",
+      "expected_sha256": "d4d69ac08a2035525a5fdd3ef3f6aeb06373c08d1b80834d19f0c0106064f2a2",
+      "historical_git_object": {
+        "sha": "27a0f03f41362cc632350608ba48eaaa8c46f8bc",
+        "size": 5061,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-v2/consumer-v2-N1-turn-2.atlas-call.json",
+      "expected_sha256": "78511cb8c1efed10e509cf0723604ed3c185821cb2c7c4060e050330da879ff0",
+      "historical_git_object": {
+        "sha": "2a02b00e04fd6e40660f34f48240cd38291bb4a3",
+        "size": 24179,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-v2/consumer-v2-N2-entry.atlas-call.json",
+      "expected_sha256": "b1136d4ebea73c0dd5394884b1f5b69f8ffd817bcd34fbe0ad3c8b16135ab901",
+      "historical_git_object": {
+        "sha": "80f3786e77a732307821b83b8193c2eb24ab3324",
+        "size": 16134,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-v2/consumer-v2-N2-turn-1.atlas-call.json",
+      "expected_sha256": "46e06180c0f0d48ce05fb70a11b802ddc9cc42fe62a5bbfe8c748f215ae5f7bd",
+      "historical_git_object": {
+        "sha": "7e5ed1f2764e092c8c555c5e321881d496b8a301",
+        "size": 6107,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-v2/consumer-v2-N2-turn-2.atlas-call.json",
+      "expected_sha256": "90fefb62e19dff3848cb78d7fad89a9bdbd9c035ca73fb3652c43ee762b344f0",
+      "historical_git_object": {
+        "sha": "7d1858f2eb6ccbcdb765faad74c7094875292019",
+        "size": 9996,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-v2/consumer-v2-N3-entry.atlas-call.json",
+      "expected_sha256": "b1136d4ebea73c0dd5394884b1f5b69f8ffd817bcd34fbe0ad3c8b16135ab901",
+      "historical_git_object": {
+        "sha": "80f3786e77a732307821b83b8193c2eb24ab3324",
+        "size": 16134,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-v2/consumer-v2-N3-turn-1.atlas-call.json",
+      "expected_sha256": "e2e600798b6f5cd95f628a5e064e1f0a447e874fc3f21e57452a58410e6b2eef",
+      "historical_git_object": {
+        "sha": "c07dc745b5988598a2a49cdab16d9c892924d38a",
+        "size": 3446,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-v2/consumer-v2-N3-turn-2.atlas-call.json",
+      "expected_sha256": "9c7340a12957db6028372aa689dc761e491d5dba36380d816563b293f5bbccb0",
+      "historical_git_object": {
+        "sha": "a287a030ccb1504de4cfea09984019415b7f06d1",
+        "size": 13155,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-v2/consumer-v2-R1-entry.atlas-call.json",
+      "expected_sha256": "b1136d4ebea73c0dd5394884b1f5b69f8ffd817bcd34fbe0ad3c8b16135ab901",
+      "historical_git_object": {
+        "sha": "80f3786e77a732307821b83b8193c2eb24ab3324",
+        "size": 16134,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-v2/consumer-v2-R1-turn-1.atlas-call.json",
+      "expected_sha256": "dfe7dd946edb6b20e224815c714f5fbb855013fb8052222967856f2816a86719",
+      "historical_git_object": {
+        "sha": "822f601d0df7795ea72aa2502c7c194c9499f236",
+        "size": 17230,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-v2/consumer-v2-R1-turn-2.atlas-call.json",
+      "expected_sha256": "78511cb8c1efed10e509cf0723604ed3c185821cb2c7c4060e050330da879ff0",
+      "historical_git_object": {
+        "sha": "2a02b00e04fd6e40660f34f48240cd38291bb4a3",
+        "size": 24179,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-v2/consumer-v2-R1-turn-3.atlas-call.json",
+      "expected_sha256": "5c238a2ccc0457d5eeb97cc98f009916104589b1f265eb4aff87ef3bf92c2451",
+      "historical_git_object": {
+        "sha": "31c0e8abf8e6b8ef66efae291396b2c694c055e8",
+        "size": 22450,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-v2/consumer-v2-R2-entry.atlas-call.json",
+      "expected_sha256": "b1136d4ebea73c0dd5394884b1f5b69f8ffd817bcd34fbe0ad3c8b16135ab901",
+      "historical_git_object": {
+        "sha": "80f3786e77a732307821b83b8193c2eb24ab3324",
+        "size": 16134,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-v2/consumer-v2-R2-turn-1.atlas-call.json",
+      "expected_sha256": "dfe7dd946edb6b20e224815c714f5fbb855013fb8052222967856f2816a86719",
+      "historical_git_object": {
+        "sha": "822f601d0df7795ea72aa2502c7c194c9499f236",
+        "size": 17230,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-v2/consumer-v2-R3-entry.atlas-call.json",
+      "expected_sha256": "b1136d4ebea73c0dd5394884b1f5b69f8ffd817bcd34fbe0ad3c8b16135ab901",
+      "historical_git_object": {
+        "sha": "80f3786e77a732307821b83b8193c2eb24ab3324",
+        "size": 16134,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-v2/consumer-v2-R3-turn-1.atlas-call.json",
+      "expected_sha256": "4d1b05b8d4a3af6445891bde82b3c2616cbcd5f2b71f81ab00337546c270cd70",
+      "historical_git_object": {
+        "sha": "6b637e2402589194648a3ddc3565f658920a9c54",
+        "size": 14133,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-v3/consumer-v3-T1-entry.atlas-call.json",
+      "expected_sha256": "c99808e0acc3dc159b472a760c5cb4f0cb448d22c4ab2adb80aaba229775256b",
+      "historical_git_object": {
+        "sha": "9c062e7fadf6b59f6569dd41674bc566bae1e984",
+        "size": 16126,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-v3/consumer-v3-T1-turn-1.atlas-call.json",
+      "expected_sha256": "e385b41e0ebbfd3dd9dfa1cd070f707683029207b4a398f4f663b5bb419f60bb",
+      "historical_git_object": {
+        "sha": "300a201aa4f32bd63f4e58938c9661b7bb69bc56",
+        "size": 22937,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-v3/consumer-v3-T2-entry.atlas-call.json",
+      "expected_sha256": "c99808e0acc3dc159b472a760c5cb4f0cb448d22c4ab2adb80aaba229775256b",
+      "historical_git_object": {
+        "sha": "9c062e7fadf6b59f6569dd41674bc566bae1e984",
+        "size": 16126,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-v3/consumer-v3-T2-turn-1.atlas-call.json",
+      "expected_sha256": "e385b41e0ebbfd3dd9dfa1cd070f707683029207b4a398f4f663b5bb419f60bb",
+      "historical_git_object": {
+        "sha": "300a201aa4f32bd63f4e58938c9661b7bb69bc56",
+        "size": 22937,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-v3/consumer-v3-U1-entry.atlas-call.json",
+      "expected_sha256": "c99808e0acc3dc159b472a760c5cb4f0cb448d22c4ab2adb80aaba229775256b",
+      "historical_git_object": {
+        "sha": "9c062e7fadf6b59f6569dd41674bc566bae1e984",
+        "size": 16126,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-v3/consumer-v3-U1-turn-1.atlas-call.json",
+      "expected_sha256": "e385b41e0ebbfd3dd9dfa1cd070f707683029207b4a398f4f663b5bb419f60bb",
+      "historical_git_object": {
+        "sha": "300a201aa4f32bd63f4e58938c9661b7bb69bc56",
+        "size": 22937,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-v3/consumer-v3-U1-turn-2.atlas-call.json",
+      "expected_sha256": "fe0b9efb1e74a1ce7f43b9422376a4a5a1847130c2d7eb586e88acb8e4e60637",
+      "historical_git_object": {
+        "sha": "da2a0bbe959e14605f6a52244cb20c0c4b6f836f",
+        "size": 12558,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-v3/consumer-v3-U2-entry.atlas-call.json",
+      "expected_sha256": "c99808e0acc3dc159b472a760c5cb4f0cb448d22c4ab2adb80aaba229775256b",
+      "historical_git_object": {
+        "sha": "9c062e7fadf6b59f6569dd41674bc566bae1e984",
+        "size": 16126,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-v3/consumer-v3-U2-turn-1.atlas-call.json",
+      "expected_sha256": "e385b41e0ebbfd3dd9dfa1cd070f707683029207b4a398f4f663b5bb419f60bb",
+      "historical_git_object": {
+        "sha": "300a201aa4f32bd63f4e58938c9661b7bb69bc56",
+        "size": 22937,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-v3/consumer-v3-U3-entry.atlas-call.json",
+      "expected_sha256": "c99808e0acc3dc159b472a760c5cb4f0cb448d22c4ab2adb80aaba229775256b",
+      "historical_git_object": {
+        "sha": "9c062e7fadf6b59f6569dd41674bc566bae1e984",
+        "size": 16126,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-v3/consumer-v3-U3-turn-1.atlas-call.json",
+      "expected_sha256": "a467d8592275d64a3e532e5df7292f7f5a1dcf1c402af4f4d61d5d01a10eefcb",
+      "historical_git_object": {
+        "sha": "c4a7d8e8b296860a1b790e79a38a835dd11ee40f",
+        "size": 5053,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-v3/consumer-v3-U3-turn-2.atlas-call.json",
+      "expected_sha256": "fe0b9efb1e74a1ce7f43b9422376a4a5a1847130c2d7eb586e88acb8e4e60637",
+      "historical_git_object": {
+        "sha": "da2a0bbe959e14605f6a52244cb20c0c4b6f836f",
+        "size": 12558,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-v3/prepare-native-v1.json",
+      "expected_sha256": "6028fc26e84c1d109e7cc47d78fceb9c5f6b470abbb7993f2451301976dec85e",
+      "historical_git_object": {
+        "sha": "8723ef2f7257a581b4747e0b7469d28f129fef8b",
+        "size": 23940,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-v3/prepare-native-v2.json",
+      "expected_sha256": "c46e86db21777d8e8250027c894e84958ee7bf093ce2b998781751f9f0a2b395",
+      "historical_git_object": {
+        "sha": "46dadb48fa528cfdec0ec4db7e012f17eea374bf",
+        "size": 23940,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-v3/provenance-revision/source-corrected-operational-supplement-v1.body.md",
+      "expected_sha256": "abffba16ff229e19e933d577c32a452b8bcd0be82691d358d9144ff6a531777c",
+      "historical_git_object": {
+        "sha": "b144304e5e5a77f31ca7d7704eea0654f0530a9e",
+        "size": 8521,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-v3/publication-native-v1.json",
+      "expected_sha256": "137fab6c7e048a7b2a245f602808d96e11fb2637c2360f1f33c61d75e3936c2e",
+      "historical_git_object": {
+        "sha": "95e51316ac4df405d0e165057e5661ed9b07f632",
+        "size": 897,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/consumer-v3/source-corrected-operational-supplement-v1.body.md",
+      "expected_sha256": "abffba16ff229e19e933d577c32a452b8bcd0be82691d358d9144ff6a531777c",
+      "historical_git_object": {
+        "sha": "b144304e5e5a77f31ca7d7704eea0654f0530a9e",
+        "size": 8521,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-results/runtime-pilot/final-validation/integrated-snapshot-v1.json",
+      "expected_sha256": "ae1cbcf97acaea5c92600f594080771075655e00edf4405e5c4a2b37f9cb0053",
+      "historical_git_object": {
+        "sha": "5e35c9438b5e908618e56881f70aac0a06db2dc9",
+        "size": 32740,
+        "mode": "100644"
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-seats.md",
+      "expected_sha256": "5c7754fb9fb17c4626947fe233209091f0f48e99ef53f2609de16112d52250c1",
+      "historical_git_object": {
+        "sha": "9d59733348a0f999b73ffad47d89160501001ec5",
+        "size": 14360
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-ownership-slice.md",
+      "expected_sha256": "4f90c9d85cbbf6bd1e95b7f273b6f69ab306f331acff1ce27ba4b2b1e01a1b88",
+      "historical_git_object": {
+        "sha": "92ab2bf9dcc6cf8c806c529557091f754601c7d0",
+        "size": 19961
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-recovery-worklist.md",
+      "expected_sha256": "fd139e2b16a611f6865b176b270f563264b0233e416800cfdb53c11feb265e49",
+      "historical_git_object": {
+        "sha": "322e11e5722b55404a661cabf0a8791cc24a45b9",
+        "size": 169854
+      },
+      "current_assigned_path": "ABSENT",
+      "fresh_content_sha256": "NOT_RUN",
+      "durable_external_custody": "NOT_VERIFIED"
+    }
+  ]
+}
