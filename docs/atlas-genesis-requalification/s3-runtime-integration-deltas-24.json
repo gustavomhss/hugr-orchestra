@@ -1,0 +1,1027 @@
+{
+  "schema": "genesis-s3-runtime-integration-deltas/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "routing": {
+    "commit": "4efeb32ddd7c0a29ff56167d243153374598ef21",
+    "path": "docs/atlas-genesis-requalification/s3-shared-source-routing-18.json",
+    "git_blob_sha": "77aa67d2bc6e6282a90105bc3812ec75c195422c"
+  },
+  "prior_notes": [
+    {
+      "path": "docs/atlas-genesis-requalification/s3-relay-l1-intake-20.json",
+      "git_blob_sha": "586d39962538789465fb9ccbd28e0d144f51ce7f"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s3-maestro-seat-composition-deltas-21.json",
+      "git_blob_sha": "20a5e70857cbe9d7fa2f56c31d8448bfa7b93b55"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s3-maestro-v2-coordination-deltas-22.json",
+      "git_blob_sha": "68db38b2a50f9f0ceaed4e428c1aee935b99d47c"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s3-guides-specialist-integration-deltas-23.json",
+      "git_blob_sha": "df5b957bc9d791cf5c2dfeabd9532bb5a38548bf"
+    }
+  ],
+  "counts": {
+    "reviewed_groups": 18,
+    "reviewed_edges": 146,
+    "complete_reported_text_diffs": 15,
+    "targeted_text_diffs": 3,
+    "cumulative_reviewed_groups": 63,
+    "cumulative_reviewed_edges": 506,
+    "remaining_changed_groups_without_notes": 0,
+    "remaining_changed_edges_without_notes": 0
+  },
+  "entries": [
+    {
+      "id": "S3-R-009",
+      "path": "apps/cli/script/build.ts",
+      "historical_git_blob": "a5066b1fe295a10c5463e33f4a256fb3dab32cc4",
+      "current_git_blob": "1356ee5f7a85c502b68ff47761d167e9e9c6f16d",
+      "consumers": [
+        {
+          "key": "s3-l1-maestro",
+          "index": 1,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 7,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 7,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 8,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 8,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 8,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 8,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 8,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 265,
+      "new_split_lines": 302,
+      "line_delta_count": 43,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "CLI build adds frozen-install input verification, explicit document-worker compilation, a Linux activity-custody binary build and the Genesis companion build for each target, with package metadata declaring the companion. Static build recipe only; no binary or installation verified here.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-010",
+      "path": "apps/cli/script/packaged-skills.ts",
+      "historical_git_blob": "72e362c649c1a88d83ee2adca9b5bd1acedde217",
+      "current_git_blob": "7b6aa98ff6fa5b97034cb3bab52dbaedd2186194",
+      "consumers": [
+        {
+          "key": "s3-l1-maestro",
+          "index": 2,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 8,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 8,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 9,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 9,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 9,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 9,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 9,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 23,
+      "new_split_lines": 25,
+      "line_delta_count": 2,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Packaged-skills script adds a main-mode digest output. This is a declared verification entry point, not a measurement of installed skill availability.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-011",
+      "path": "apps/cli/src/commands/handlers/serve.ts",
+      "historical_git_blob": "f11a2c92019d75847eac7b87d0b762cf944e7c93",
+      "current_git_blob": "5c4cec5049392368370113859e6380ffca68697b",
+      "consumers": [
+        {
+          "key": "s3-l1-integrations",
+          "index": 2,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 9,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 9,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 10,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 10,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 10,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 10,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 10,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 136,
+      "new_split_lines": 11,
+      "line_delta_count": 137,
+      "scope": "TARGETED_DELTA_COMPARISON",
+      "note": "Serve command is reduced to a wrapper importing serveForever from a separate serve-runtime module. The old inline composition is not the current authoritative locator. The delegated runtime must be inspected before transferring historical server-lifecycle claims; reported diff was truncated.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-039",
+      "path": "modules/app-dock/src/application-tools.ts",
+      "historical_git_blob": "c9ba94b8da4cb68d4c95b2c9f3fc80176a068f59",
+      "current_git_blob": "6e48c349757694eac4830226a252a611bcd7d3a1",
+      "consumers": [
+        {
+          "key": "s3-l1-integrations",
+          "index": 24,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 35,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 35,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 38,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 38,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 38,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 38,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 38,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 195,
+      "new_split_lines": 223,
+      "line_delta_count": 44,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Dock tool registration defers input schema construction and introduces a structured output with text and file attachments. Model output includes typed file content; unsupported attachment forms fail. Corroborates the guide's separate media path, not successful screenshot capture, history replay or engine compatibility.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-049",
+      "path": "modules/engine-adapters/claude-code/package.json",
+      "historical_git_blob": "59b5371069b1bda0e5304453d5ad588b4bd8360a",
+      "current_git_blob": "6d01691f6d9879e3eaaede46293cffa91b56012a",
+      "consumers": [
+        {
+          "key": "s3-l1-integrations",
+          "index": 35,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 46,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 46,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 49,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 49,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 49,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 49,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 49,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 36,
+      "new_split_lines": 37,
+      "line_delta_count": 1,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Claude Code adapter adds the catalog-version drizzle-orm dependency. Declaration only; no installation or compatibility proof.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-050",
+      "path": "modules/engine-adapters/claude-code/README.md",
+      "historical_git_blob": "32476597cc07a6dec9bd75db9625d2f00481eb6e",
+      "current_git_blob": "111123be6912dd354673f00a9cd3a54cd9e69643",
+      "consumers": [
+        {
+          "key": "s3-l1-integrations",
+          "index": 34,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 45,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 45,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 48,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 48,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 48,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 48,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 48,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 49,
+      "new_split_lines": 51,
+      "line_delta_count": 2,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "README documents describeModel eligibility before execution, exact enabled model identities and host-supported options. A ready decision is structural availability rather than a successful provider call. This is an authored contract.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-052",
+      "path": "modules/engine-adapters/claude-code/src/host/options.ts",
+      "historical_git_blob": "1396356d4f998a87becb1474ab3e272544b2f82b",
+      "current_git_blob": "ea77bc068e38949d62cac42e053754863b4483f0",
+      "consumers": [
+        {
+          "key": "s3-l1-integrations",
+          "index": 37,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 48,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 48,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 51,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 51,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 51,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 51,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 51,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 114,
+      "new_split_lines": 219,
+      "line_delta_count": 107,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Host options centralize project-only settings, instruction deduplication settings, tool mappings, and runtime guidance for the hosted engine. Guidance distinguishes native built-ins, Orchestra extensions and authority boundaries. These declarations do not prove effective policy enforcement, instruction deduplication or provider behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-053",
+      "path": "modules/engine-adapters/claude-code/src/sdk.ts",
+      "historical_git_blob": "41aee3049016ffd91e29000580c19b0fa7898c8d",
+      "current_git_blob": "e2da0f5185cae9976d301eda43d24bcb41070813",
+      "consumers": [
+        {
+          "key": "s3-l1-integrations",
+          "index": 38,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 49,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 49,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 52,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 52,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 52,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 52,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 52,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 106,
+      "new_split_lines": 111,
+      "line_delta_count": 11,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "SDK service switches to lazy import of the Claude agent SDK and permits asynchronous query creation. Callers must handle the changed lifecycle; no startup benchmark or installed SDK execution inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-055",
+      "path": "modules/engine-adapters/claude-code/src/v2/account.ts",
+      "historical_git_blob": "cf86e1118f4e1dcb38bd9c1c90483fa66d78ba10",
+      "current_git_blob": "20d3c6862385686ff73a04e84ebd69b02bc805a9",
+      "consumers": [
+        {
+          "key": "s3-l1-integrations",
+          "index": 40,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 51,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 51,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 54,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 54,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 54,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 54,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 54,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 149,
+      "new_split_lines": 154,
+      "line_delta_count": 115,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Account service changes to serialized status acquisition with cache expiry and generation-aware invalidation. Query acquisition and cleanup are adapted to the async SDK; interruption is treated separately from unavailable status. Static implementation, not proof of authentication, cancellation or process cleanup in production.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-057",
+      "path": "modules/engine-adapters/claude-code/src/v2/host.ts",
+      "historical_git_blob": "fa5708ad05b2e77d7b08074cf6b84f031e274b96",
+      "current_git_blob": "9f06ca75d22022dd40a018bba1142d9e739291c1",
+      "consumers": [
+        {
+          "key": "s3-l1-maestro",
+          "index": 8,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l1-integrations",
+          "index": 42,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 53,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 53,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 56,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 56,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 56,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 56,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 56,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 693,
+      "new_split_lines": 733,
+      "line_delta_count": 460,
+      "scope": "TARGETED_DELTA_COMPARISON",
+      "note": "Claude host reorganizes event/context/delivery and hook handling into helpers, adds bounded governed-session tracking and explicit model eligibility using the account service. Declares scoped host-tool handling. Only targeted portions of the large diff were inspected; do not infer preservation of all historical behavior or complete scope enforcement.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-068",
+      "path": "modules/maestro/arsenal/src/index.ts",
+      "historical_git_blob": "98022f003dcb7166d3b9067730043bf4796eed88",
+      "current_git_blob": "f7eaa2a877f3ce2fe55da51b515293d012f3b2c0",
+      "consumers": [
+        {
+          "key": "s3-l1-maestro",
+          "index": 13,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 64,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 64,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 67,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 67,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 67,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 67,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 67,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 15,
+      "new_split_lines": 19,
+      "line_delta_count": 4,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Arsenal exports a lazily loaded protected-preferences snapshot entrypoint. Export presence does not establish authorization or runtime availability.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-239",
+      "path": "packages/core/src/backend-toolkit/index.ts",
+      "historical_git_blob": "e5c8e61d202f8a79a5b967d5abc467a97b58f4a3",
+      "current_git_blob": "d306e93b5cce001f3cb0b81aedf101bb2c07f2bd",
+      "consumers": [
+        {
+          "key": "s3-l1-integrations",
+          "index": 69,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 141,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 141,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 238,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 238,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 238,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 238,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 238,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 280,
+      "new_split_lines": 315,
+      "line_delta_count": 41,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Backend toolkit extends native artifact preparation and readiness to include pinned notice files. Named engines receive explicit environment composition. Distinguish declared install/readiness checks from a completed installation, license compliance determination or sandbox proof.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-240",
+      "path": "packages/core/src/backend-toolkit/manifest.ts",
+      "historical_git_blob": "d756770cd4679a9c3c983703b2f7deae8ea1cced",
+      "current_git_blob": "c66f148dbd479224344492c766b42c28eb600708",
+      "consumers": [
+        {
+          "key": "s3-l1-integrations",
+          "index": 70,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 142,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 142,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 239,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 239,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 239,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 239,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 239,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 124,
+      "new_split_lines": 135,
+      "line_delta_count": 19,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Toolkit manifest adopts shared runtime pin/floor shapes and adds optional native notice descriptors with integrity and archive-member metadata. Schema support is not proof of target availability or verified installed notice bytes.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-241",
+      "path": "packages/core/src/backend-toolkit/target.ts",
+      "historical_git_blob": "38c19f508bf3c5ab49fdfb0e10b60d762cf9a457",
+      "current_git_blob": "53156eea160d269cda6cb8506058c509a3e9984b",
+      "consumers": [
+        {
+          "key": "s3-l1-integrations",
+          "index": 71,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 143,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 143,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 240,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 240,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 240,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 240,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 240,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 139,
+      "new_split_lines": 152,
+      "line_delta_count": 19,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Target detection adds actual macOS product-version information for minor-version floors, with an explicit unavailable outcome when needed. Target type widens to include win32-arm64; this does not prove artifacts exist or run on that target.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-244",
+      "path": "packages/core/src/mcp.ts",
+      "historical_git_blob": "3d2203cb152ef733ca3b7d3231a302416a1f394b",
+      "current_git_blob": "3ce04a17e7c2afa30408d87dafbd235e6c1dafea",
+      "consumers": [
+        {
+          "key": "s3-l1-integrations",
+          "index": 73,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 146,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 146,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 243,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 243,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 243,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 243,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 243,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 892,
+      "new_split_lines": 957,
+      "line_delta_count": 521,
+      "scope": "TARGETED_DELTA_COMPARISON",
+      "note": "MCP service changes authority-aware registration and effective tool identity, tracks scoped lifecycle state, and declares connected-prompt lookup separately from discovery. The inspected changes indicate a new identity/registration contract; the large diff was truncated, so OAuth, lifecycle, and permission correctness are not established.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-246",
+      "path": "packages/core/src/permission.ts",
+      "historical_git_blob": "2e3d29d3f1ec1fe805d21af091029721c9fa738e",
+      "current_git_blob": "033e26389c2a4fe9e0d58548995f6dc9db941aa2",
+      "consumers": [
+        {
+          "key": "s3-l1-maestro",
+          "index": 85,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l1-integrations",
+          "index": 90,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 148,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 148,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 245,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 245,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 245,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 245,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 245,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 368,
+      "new_split_lines": 390,
+      "line_delta_count": 28,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Permission service composes agent and session policy and rechecks current effective policy before settling a positive permission response. Explicit blocked/declined outcomes remain distinct. No concurrency or complete authorization guarantee follows from this static delta.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-250",
+      "path": "packages/core/src/session/runner/execution-host.ts",
+      "historical_git_blob": "c0d2b18d120a1b3380d8bab3ba5405cdc8f70e1e",
+      "current_git_blob": "af4da8c6d5f97d7412405e3e5eec02d516eca62c",
+      "consumers": [
+        {
+          "key": "s3-l1-integrations",
+          "index": 77,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 151,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 151,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 249,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 249,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 249,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 249,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 249,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 192,
+      "new_split_lines": 269,
+      "line_delta_count": 131,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Execution-host interface expands instruction/history delivery, terminal and scoped execution, hosted settlement, and explicit model eligibility. Engine resolution now handles invalid ancestry, and metadata updates target one key with serialized local callbacks. These are interface/implementation changes, not proof of full hosted execution or persistence concurrency.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-251",
+      "path": "packages/core/src/tool/maestro-arsenal.ts",
+      "historical_git_blob": "84283f5af5ab599479b8185694f67c9a7142545c",
+      "current_git_blob": "ede688716964f7d9d6efc1743c7268eb927af7b8",
+      "consumers": [
+        {
+          "key": "s3-l1-maestro",
+          "index": 79,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 152,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 152,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 250,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 250,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 250,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 250,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 250,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 668,
+      "new_split_lines": 690,
+      "line_delta_count": 30,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Arsenal integration adds a trusted-host registration path with authorization revalidation for protected document operations and separate profile loading. This is a defensive boundary change; do not infer broader permission or runtime security guarantees.",
+      "semantic_admission": "PENDING"
+    }
+  ],
+  "limits": [
+    "All 18 old/new Git blob pairs matched the routing manifest. Fifteen complete reported text diffs and three targeted comparisons of truncated diffs were reviewed. All 63 changed original-path groups now have notes, not exhaustive semantic verification.",
+    "Delegated serve runtime, Claude host helpers and MCP lifecycle remain limited by the targeted scope. Static build recipes, descriptors and permission checks are not behavioral proof.",
+    "No product code changed, new CI, model, independent judgment, binding, publication or activation."
+  ],
+  "state": "ALL_S3_CHANGED_ORIGINAL_PATH_GROUPS_HAVE_NOTES_ADMISSION_PENDING"
+}
