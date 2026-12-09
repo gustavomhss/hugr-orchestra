@@ -16,16 +16,16 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: 616bd5d999653d83cccf5289eddb6a4534f54b14
+          ref: 6a4802491ddd6e77a9d79f643163f28f59df3de1
           fetch-depth: 0
           persist-credentials: false
-      - run: test "$(git rev-parse HEAD)" = 616bd5d999653d83cccf5289eddb6a4534f54b14
+      - run: test "$(git rev-parse HEAD)" = 6a4802491ddd6e77a9d79f643163f28f59df3de1
       - uses: ./.github/actions/setup-bun
       - uses: ./.github/actions/ripgrep
       - name: Install Chromium and dependencies
         working-directory: packages/app-shell
         run: bunx playwright install --with-deps chromium
-      - name: Palette journeys through Extensions
+      - name: Palette compact title geometry
         working-directory: packages/app-shell
         run: bun run test:e2e:local e2e/orchestra/command-palette-craft.spec.ts --retries 0
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -35,45 +35,16 @@ jobs:
           path: packages/app-shell/e2e/test-results
           if-no-files-found: warn
           retention-days: 3
-  settings:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    env:
-      CI: 'true'
-      PLAYWRIGHT_NO_VIDEO: '1'
-      ORCHESTRA_DISABLE_RIPGREP_DOWNLOAD: '1'
-    steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
-        with:
-          ref: 616bd5d999653d83cccf5289eddb6a4534f54b14
-          fetch-depth: 0
-          persist-credentials: false
-      - run: test "$(git rev-parse HEAD)" = 616bd5d999653d83cccf5289eddb6a4534f54b14
-      - uses: ./.github/actions/setup-bun
-      - uses: ./.github/actions/ripgrep
-      - name: Install Chromium and dependencies
-        working-directory: packages/app-shell
-        run: bunx playwright install --with-deps chromium
-      - name: Compact recovery and server search journeys
-        working-directory: packages/app-shell
-        run: bun run test:e2e:local e2e/orchestra/chapter-settings.spec.ts --grep 'malformed shell list|Servers restores search focus' --retries 0
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
-        with:
-          name: settings-recheck
-          path: packages/app-shell/e2e/test-results
-          if-no-files-found: warn
-          retention-days: 3
   contracts:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: 616bd5d999653d83cccf5289eddb6a4534f54b14
+          ref: 6a4802491ddd6e77a9d79f643163f28f59df3de1
           fetch-depth: 0
           persist-credentials: false
-      - run: test "$(git rev-parse HEAD)" = 616bd5d999653d83cccf5289eddb6a4534f54b14
+      - run: test "$(git rev-parse HEAD)" = 6a4802491ddd6e77a9d79f643163f28f59df3de1
       - uses: ./.github/actions/setup-bun
       - run: bun run check:guards --base origin/dev
       - name: App and E2E typecheck
