@@ -241,11 +241,16 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   passive model rows do not, and the last row has no redundant bottom divider. Running status must not force
   its session title outside the available width. Ranking cards align at the top and size independently to
   their visible rows, rather than stretching a short model list to match a longer session list.
+  On narrow Home surfaces, session titles have up to two lines, running state occupies its own space,
+  metadata wraps and exact titles remain available on hover. Model identity is direction-isolated; period
+  controls and retry targets retain their readable size.
 - **Lean summary.** Four equal tiles (`repeat(4, minmax(0, 1fr))`, gap 24px, top aligned), each value 3xl in
   `--mx-strong` with -0.04em tracking; no divider between tiles. Narrow metrics containers use two columns,
   then one, instead of compressing values. Its empty state is `.mx-empty` stripped of its
   well (no border, fill or shadow) because it already sits in a card. Execution savings keep readable xs labels
-  and emphasized tabular values; the command remains monospace. Table highlights follow the actual row action.
+  and emphasized tabular values; commands remain monospace and LTR. Clear filters restores search focus,
+  table focus stays inset and the history reading column fits the available compact container, rather than the
+  full width of a horizontally scrolling table. Table highlights follow the actual row action.
 - **Activity monitor.** Keep the sticky filter and tab strip in a single rounded frame, align numerical readings
   with tabular figures and keep worktree identity, paths and metadata on a consistent reading rhythm.
   Scrollable tables draw keyboard focus inside the frame; expanded details and translated recovery/filter labels
@@ -540,6 +545,9 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   long action labels wrap rather than displace their icons.
   Existing responsive Outline/Inspector panels, keyboard actions, validation, simulation and persistence
   contracts remain in force.
+- **Integrations.** Account/provider labels lead, with a separate exact LTR technical ID and unchanged
+  pressed/verification semantics. Action groups wrap, including authorization Cancel/Apply, and compact
+  controls retain 36px minimum targets. Dialog headers contain long titles without clipping the close action.
 - **Plugins.** Keep search and its recovery action reachable in compact widths, restoring input focus when
   cleared. A positive behavior badge is reserved for instructions confirmed active by the server; locally saved
   or enabled instructions retain a neutral state. Application receipts use the shared soft surface with a
