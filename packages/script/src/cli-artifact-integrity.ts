@@ -6,7 +6,7 @@ import { join, resolve } from "node:path"
 export type CliArtifactManifest = {
   schema: 1
   version: string
-  artifacts: ReadonlyArray<{ target: string; file: string; sha256: string }>
+  artifacts: ReadonlyArray<{ target: string; file: string; sha256: string; genesisSha256?: string }>
 }
 
 export function nativeCliTarget(platform: string, arch: string): string {
@@ -44,7 +44,8 @@ export async function readCliManifest(directory: string): Promise<CliArtifactMan
         !/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(entry.file) ||
         entry.file === "manifest.json" ||
         typeof entry.sha256 !== "string" ||
-        !/^[a-f0-9]{64}$/.test(entry.sha256)
+        !/^[a-f0-9]{64}$/.test(entry.sha256) ||
+        (entry.genesisSha256 !== undefined && (typeof entry.genesisSha256 !== "string" || !/^[a-f0-9]{64}$/.test(entry.genesisSha256)))
       )
         throw new Error("Invalid CLI artifact target/file/digest")
       if (targets.has(entry.target) || files.has(entry.file.toLowerCase()))
@@ -102,4 +103,25 @@ async function withCliFile<A>(directory: string, file: string, read: (handle: Fi
       return read(handle)
     })
     .finally(() => handle.close())
+}
+
+export function genesisExecutableName(target: string) {
+  return target.startsWith("windows-") ? "orchestra-genesis.exe" : "orchestra-genesis"
+}
+
+/** The parent CLI manifest pins the companion's signed bytes and the nested manifest pins its placement. */
+export async function verifyGenesisArtifact(directory: string, target: string, version: string) {
+  const parent = await readCliManifest(directory)
+  const artifact = parent.artifacts.find((entry) => entry.target === target)
+  if (parent.version !== version || !artifact?.genesisSha256)
+    throw new Error(`Genesis companion missing or version mismatch: ${target}`)
+  const root = join(directory, `genesis-${target}`)
+  const manifest = await readCliManifest(root)
+  if (manifest.artifacts.length !== 1) throw new Error(`Genesis companion manifest must select one target: ${target}`)
+  const verified = await verifyCliArtifact(root, target, {
+    file: genesisExecutableName(target),
+    sha256: artifact.genesisSha256,
+    version,
+  })
+  return { ...verified, sha256: artifact.genesisSha256 }
 }

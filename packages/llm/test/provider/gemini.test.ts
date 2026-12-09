@@ -545,7 +545,7 @@ describe("Gemini route", () => {
   it.effect("leaves total usage undefined when component counts are missing", () =>
     Effect.gen(function* () {
       const response = yield* LLMClient.generate(request).pipe(
-        Effect.provide(fixedResponse(sseEvents({ usageMetadata: { thoughtsTokenCount: 1 } }))),
+        Effect.provide(fixedResponse(sseEvents({ candidates: [{ finishReason: "STOP" }], usageMetadata: { thoughtsTokenCount: 1 } }))),
       )
 
       expect(response.usage).toMatchObject({ reasoningTokens: 1 })

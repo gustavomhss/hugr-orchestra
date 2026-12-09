@@ -169,3 +169,33 @@ selects one project and uses the same carrier and mount request as the native `g
 Atlas verifies the active generation and builds its search results from the content-addressed manifests,
 approved bodies and review receipts. Update the generation and request together when switching generations.
 The Atlas refresh control reads the newly selected generation.
+
+### Install an already governed bundle for Desktop
+
+A portable bundle is an operator-approved directory with exactly three entries:
+`bundle.json`, `carrier/`, and `stores/`. The stores are five directories named
+`orchestra.s1`, `orchestra.interfaces`, `orchestra.s3.agents`,
+`atlas-continuity-rag-genesis`, and `s5-isolated-20261129`. Preserve their
+native Atlas state and any source data needed for native verification. The manifest has
+`schema: "orchestra-atlas-genesis-bundle/v1"`, the approved `generation`, and five
+`mounts` (each containing only the `scope`, `manifest` and `candidate` identities).
+The installer generates absolute mount paths itself; the bundle must not contain a reader executable.
+
+From an installed standalone CLI that includes its Genesis companion:
+
+```sh
+orchestra genesis install-bundle /absolute/project /absolute/bundle /absolute/desktop/userData
+```
+
+Use the existing Electron userData directory for the installed Desktop channel.
+The command copies the bundle into an isolated directory, reads the generation and every
+document through the governed reader, and atomically replaces only the selected project's
+entry in `atlas-genesis/registry.json` under userData after verification succeeds.
+A failed install leaves the prior registry untouched. Previous bundles are retained.
+The installer does not create approvals, change an active carrier generation, or make
+unreviewed documents authoritative. The actual native reader must accept the relocated
+copy; a nonportable carrier/store is refused. Desktop's owned server discovers this registry
+by default; an explicitly configured `ORCHESTRA_ATLAS_GENESIS_CONFIG` still takes precedence.
+Desktop builds also carry their target-specific, manifest-pinned Genesis companion. The Desktop-owned CLI (`orchestra-<target>`, with `.exe` on Windows) can run the same install command; no separate standalone CLI is required. On Linux and Windows, the owned CLI is installed into the Desktop userData CLI cache when Desktop starts. On macOS, it is in the app's `Contents/Resources/cli` directory. Invoke the owned binary by its absolute path, followed by `genesis install-bundle` and the three absolute paths above.
+
+An installation made by the Desktop-owned CLI retains its verified reader with the private generation. The registry pins its SHA-256, so a Desktop update, app relocation or CLI cache cleanup cannot invalidate an otherwise readable generation. Reader tampering is refused before executing the governed read. This does not publish or activate an unapproved corpus.

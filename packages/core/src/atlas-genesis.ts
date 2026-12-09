@@ -1,4 +1,4 @@
-import { realpath } from "node:fs/promises"
+import { lstat, realpath } from "node:fs/promises"
 import { basename, isAbsolute } from "node:path"
 import { readGenesisJSON, readGenesisKnowledge } from "@orchestra/atlas-boundary/genesis-knowledge"
 import {
@@ -12,6 +12,8 @@ import { ChildProcess } from "effect/unstable/process"
 import { Unavailable } from "./atlas"
 import { Flag } from "./flag/flag"
 import type { AppProcess } from "./process"
+import { installGenesisBundle, type GenesisBundleInstall } from "./atlas-genesis-bundle"
+import { verifyGenesisReaderDigest } from "./atlas-genesis-reader"
 
 const AbsolutePath = Schema.String.check(Schema.makeFilter(isAbsolute))
 const Configuration = Schema.Struct({
@@ -19,9 +21,10 @@ const Configuration = Schema.Struct({
   generation: AtlasGenesisDigest,
   carrier: AbsolutePath,
   executable: AbsolutePath,
+  executableSha256: Schema.optional(AtlasGenesisDigest),
   request: AbsolutePath,
 })
-type GenesisConfiguration = typeof Configuration.Type
+export type GenesisConfiguration = typeof Configuration.Type
 
 const ConfigurationRegistry = Schema.Struct({
   schema: Schema.Literal("orchestra-atlas-genesis-registry/v1"),
@@ -48,10 +51,18 @@ export const resolveAtlasGenesisConfiguration = Effect.fn("Atlas.genesisConfigur
   project: string,
   configurationFile = Flag.ORCHESTRA_ATLAS_GENESIS_CONFIG,
 ) {
-  if (!configurationFile || !isAbsolute(configurationFile)) return undefined
-  const raw = yield* Effect.promise(() => readGenesisJSON(configurationFile, 64 * 1024).catch(() => undefined))
+  if (!configurationFile) return undefined
+  if (!isAbsolute(configurationFile))
+    return yield* new Unavailable({ message: "Invalid Genesis reader configuration path" })
+  const raw = yield* Effect.tryPromise(async () => {
+    const exists = await lstat(configurationFile).then(() => true, (error: NodeJS.ErrnoException) => {
+      if (error.code === "ENOENT") return false
+      throw error
+    })
+    return exists ? { value: await readGenesisJSON(configurationFile, 64 * 1024) } : undefined
+  }).pipe(Effect.mapError(() => new Unavailable({ message: "Invalid Genesis reader configuration" })))
   if (raw === undefined) return undefined
-  const decoded = yield* decodeConfigurationFile(raw).pipe(
+  const decoded = yield* decodeConfigurationFile(raw.value).pipe(
     Effect.mapError(() => new Unavailable({ message: "Invalid Genesis reader configuration" })),
   )
   const requestedProject = yield* Effect.promise(() => realpath(project).catch(() => undefined))
@@ -78,6 +89,12 @@ const readGeneration = Effect.fn("Atlas.readGenesisGeneration")(function* (
     return yield* new Unavailable({ message: "Invalid Genesis reader executable" })
   }
 
+  if (configuration.executableSha256 !== undefined) {
+    const digest = configuration.executableSha256
+    yield* Effect.tryPromise(() => verifyGenesisReaderDigest(configuration.executable, digest)).pipe(
+      Effect.mapError(() => new Unavailable({ message: "Genesis reader failed integrity verification" })),
+    )
+  }
   // Only the operator's configuration supplies paths. This route can execute only the governed read operation.
   const result = yield* processes.run(
     ChildProcess.make(configuration.executable, ["generation-read", configuration.carrier, configuration.request], {
@@ -116,7 +133,13 @@ export const readAtlasGenesisKnowledge = Effect.fn("Atlas.genesisKnowledge")(fun
 ): Effect.fn.Return<typeof AtlasGenesisKnowledgeResult.Type, Unavailable> {
   const configuration = yield* resolveAtlasGenesisConfiguration(project)
   if (!configuration) return { kind: "not-configured" }
+  return yield* readConfiguredGenesisKnowledge(configuration, processes)
+})
 
+export const readConfiguredGenesisKnowledge = Effect.fn("Atlas.configuredGenesisKnowledge")(function* (
+  configuration: GenesisConfiguration,
+  processes: AppProcess.Interface,
+): Effect.fn.Return<typeof AtlasGenesisKnowledge.Type, Unavailable> {
   const request = yield* Effect.tryPromise(() => readGenesisJSON(configuration.request, 8 * 1024 * 1024)).pipe(
     Effect.flatMap(decodeRequest),
     Effect.mapError(() => new Unavailable({ message: "Invalid Genesis generation request" })),
@@ -127,3 +150,10 @@ export const readAtlasGenesisKnowledge = Effect.fn("Atlas.genesisKnowledge")(fun
     Effect.mapError(() => new Unavailable({ message: "Genesis knowledge failed verification against the active generation" })),
   )
 })
+
+/** Explicit operator install. The same governed reader used by Desktop must accept the private copy before the registry changes. */
+export function installAtlasGenesisBundle(input: GenesisBundleInstall, processes: AppProcess.Interface) {
+  return installGenesisBundle(input, async (configuration) => {
+    await Effect.runPromise(readConfiguredGenesisKnowledge(configuration, processes))
+  }, (raw) => Effect.runPromise(Schema.decodeUnknownEffect(ConfigurationRegistry)(raw)))
+}

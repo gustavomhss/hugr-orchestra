@@ -14,6 +14,7 @@ import {
   verifyCliArtifact,
 } from "../src/main/cli-artifacts"
 import type { CliArtifactManifest } from "../src/main/cli-artifacts"
+import { genesisExecutableName, verifyGenesisArtifact } from "../src/main/genesis-artifact"
 
 export function desktopCliTargets(platform: string, arch: string) {
   return [nativeCliTarget(platform, arch), ...(platform === "win32" ? ["linux-arm64", "linux-x64-baseline"] : [])]
@@ -25,8 +26,8 @@ export async function stageCliArtifacts(input: {
   directory: string
   version: string
   targets: readonly string[]
-  /** Signs a staged executable: the CLI itself, or the rg it ships. */
-  sign?: (path: string, target: string, kind: "cli" | "ripgrep") => Promise<void>
+  /** Signs a staged executable: the CLI, its Genesis companion, or its rg. */
+  sign?: (path: string, target: string, kind: "cli" | "ripgrep" | "genesis") => Promise<void>
   /** Checks a signed rg's code signature (cli-artifacts.ts signatureCheck); without one a signed rg is refused. */
   signature?: (file: string, target: string) => Promise<boolean>
   /** "required" for a target whose rg `sign` must have signed (cli-artifacts.ts ripgrepSigning). */
@@ -124,8 +125,34 @@ export async function stageCliArtifacts(input: {
           signed: input.signing?.(target),
         })
       }
+      // A companion is a compiled, target-specific executable, not knowledge data.
+      // Retain its canonical basename inside a target directory, with an independent hash
+      // bound to the parent manifest. Refuse a missing or modified prebuilt companion.
+      const genesisName = genesisExecutableName(target)
+      const genesisRoot = join(staging, `genesis-${target}`)
+      await mkdir(genesisRoot)
+      const genesisPath = join(genesisRoot, genesisName)
+      const genesisSource = input.prebuilt === undefined
+        ? join(source, "bin", genesisName)
+        : (await verifyGenesisArtifact(input.prebuilt, target, input.version)).path
+      if (!(await lstat(genesisSource)).isFile() ||
+        (input.prebuilt === undefined && await realpath(genesisSource) !== join(await realpath(source), "bin", genesisName)))
+        throw new Error(`Genesis companion must be a confined regular file: ${target}`)
+      await copyFile(genesisSource, genesisPath)
+      if (incoming && createHash("sha256").update(await readFile(genesisPath)).digest("hex") !== incoming.genesisSha256)
+        throw new Error(`Genesis companion prebuilt digest mismatch: ${target}`)
+      if (!target.startsWith("windows-")) await chmod(genesisPath, 0o755)
+      await input.sign?.(genesisPath, target, "genesis")
+      const genesisSha256 = createHash("sha256").update(await readFile(genesisPath)).digest("hex")
+      const genesisManifest: CliArtifactManifest = {
+        schema: 1, version: input.version,
+        artifacts: [{ target, file: genesisName, sha256: genesisSha256 }],
+      }
+      await writeFile(join(genesisRoot, "manifest.json"), JSON.stringify(genesisManifest, null, 2) + "\n")
+
       await input.sign?.(path, target, "cli")
       return {
+        genesisSha256,
         target,
         file,
         sha256: createHash("sha256")
@@ -140,7 +167,9 @@ export async function stageCliArtifacts(input: {
       const artifacts = results.flatMap((result) => (result.status === "fulfilled" ? [result.value] : []))
       const manifest: CliArtifactManifest = { schema: 1, version: input.version, artifacts }
       await writeFile(join(staging, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n")
-      await Promise.all(artifacts.map((entry) => verifyCliArtifact(staging, entry.target)))
+      await Promise.all(artifacts.flatMap((entry) => [
+        verifyCliArtifact(staging, entry.target), verifyGenesisArtifact(staging, entry.target, input.version),
+      ]))
       // Validate all new bytes before replacing the previous resource tree.
       const previous = `${staging}-previous`
       const moved = await renameDirectory(input.directory, previous).then(

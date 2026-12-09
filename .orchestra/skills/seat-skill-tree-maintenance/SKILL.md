@@ -24,6 +24,7 @@ Maestro itself (prompt, roster, dispatch, board, playbooks): `maestro-ownership`
 - A node is a directory with a `SKILL.md`. Its frontmatter `name` is its path joined with `-`, for example
   `backend-implement-stack-python-fastapi`.
 - The roots are exactly the seat's `skills` entries, each starting with `<id>-` (or `team-` in the team tree).
+- Flattened node names must be unique: for example, sibling `a-b` and descendant `a/b` cannot coexist under one root. Frontmatter uses the same data-only parser and metadata checks as runtime discovery; executable languages are refused before parsing.
 - Depth: at most four directories from the root down, the root included. At most 10 children per node.
 - Every node below a root has non-empty `when` and `not-when`. The parent's "Next level" index is generated from
   them by the `skill` tool (`packages/core/src/tool/skill.ts`); never write an index by hand.

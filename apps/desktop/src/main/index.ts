@@ -84,9 +84,9 @@ let server: { stop: () => Promise<void> } | null = null
 let stopping: Promise<void> | undefined
 const startup = { windowsRestored: false, windows: undefined as typeof import("./windows") | undefined }
 
-const deepLinks = createDeepLinkDelivery(process.argv, (target, urls) => {
+const deepLinks = createDeepLinkDelivery(process.argv, (target, delivery) => {
   const win = BrowserWindow.getAllWindows().find((window) => window.webContents.id === target)
-  if (win && !win.isDestroyed()) startup.windows?.sendDeepLinks(win, urls)
+  return !!win && startup.windows?.sendDeepLinks(win, delivery) === true
 })
 
 function useEnvProxy() {
@@ -109,7 +109,8 @@ function useSystemCertificates() {
 function emitDeepLinks(urls: string[]) {
   if (urls.length === 0) return
   const win = startup.windows?.getLastFocusedWindow()
-  deepLinks.enqueue(urls, win?.webContents.id)
+  const rejected = deepLinks.enqueue(urls, win?.webContents.id)
+  if (rejected) logger.warn("Deep links rejected by admission limits", { count: rejected })
 }
 
 async function killSidecar() {
@@ -180,6 +181,7 @@ const main = Effect.gen(function* () {
   }
   initializeOldLayoutEligibility(app.getPath("userData"))
   logger = initLogging()
+  if (deepLinks.initialRejected) logger.warn("Initial deep links rejected by admission limits", { count: deepLinks.initialRejected })
   logger.log("app starting", {
     version: app.getVersion(),
     packaged: app.isPackaged,
@@ -267,7 +269,7 @@ const main = Effect.gen(function* () {
   app.on("second-instance", (_event: Event, argv: string[]) => {
     const urls = argv.filter((arg: string) => arg.startsWith("orchestra://"))
     if (urls.length) {
-      logger.log("deep link received via second-instance", { urls })
+      logger.log("deep link received via second-instance", { count: urls.length })
       emitDeepLinks(urls)
     }
     const windows = startup.windows
@@ -282,14 +284,15 @@ const main = Effect.gen(function* () {
 
   app.on("open-url", (event: Event, url: string) => {
     event.preventDefault()
-    logger.log("deep link received via open-url", { url })
+    logger.log("deep link received via open-url")
     emitDeepLinks([url])
   })
   app.on("browser-window-created", (_event, win) => {
     const id = win.webContents.id
-    win.webContents.on("did-start-navigation", (_event, _url, _inPlace, mainFrame) => {
-      if (mainFrame) deepLinks.pause(id)
+    win.webContents.on("did-start-navigation", (_event, _url, inPlace, mainFrame) => {
+      if (mainFrame && !inPlace) deepLinks.pause(id)
     })
+    win.webContents.on("render-process-gone", () => deepLinks.pause(id))
     win.on("closed", () => deepLinks.pause(id))
   })
 
@@ -544,7 +547,15 @@ const main = Effect.gen(function* () {
   })
   shutdown.live = liveOwner
   app.once("will-quit", liveLoop.destroy)
-  registerLiveTray({ loop: liveLoop })
+  registerLiveTray({
+    loop: liveLoop,
+    open: (url) => {
+      const win = getLastFocusedWindow()
+      if (!win) return
+      revealWindow(win)
+      emitDeepLinks([url])
+    },
+  })
   // Windows can end an OS session without waiting for renderer flushing. Keep those draft writes synchronous.
   const draftStorage = process.platform === "darwin" ? undefined : yield* Effect.promise(() => import("./draft-store"))
   if (shutdown.promise) return
@@ -564,6 +575,7 @@ const main = Effect.gen(function* () {
       (e) => Effect.runPromise(e),
     ),
     consumeInitialDeepLinks: (target) => deepLinks.consume(target),
+    acknowledgeDeepLinks: (target, id) => deepLinks.acknowledge(target, id),
     getDefaultServerUrl: () => getDefaultServerUrl(),
     setDefaultServerUrl: (url) => setDefaultServerUrl(url),
     isFirstLaunchOnboardingPending,

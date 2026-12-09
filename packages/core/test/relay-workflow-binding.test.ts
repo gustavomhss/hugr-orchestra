@@ -428,6 +428,62 @@ describe("host-acquired publication binding", () => {
   }))
 })
 
+describe("required acceptance control identities", () => {
+  it.live("author criterion IDs cannot suppress mandatory final host checks", () => Effect.gen(function* () {
+    const f = yield* fixture
+    const graph = yield* AuthoringGraph.project("Acceptance ID collision", {
+      work_packages: [
+        { id: "implement", instructions: "Implement.", checklist: [
+          { id: "package-verification", cmd: "true" },
+          { id: "package-verification-host-1", cmd: "true" },
+        ] },
+        { id: "finish", instructions: "Finish.", checklist: [
+          { id: "cold-review", cmd: "true" },
+          { id: "cold-review-host-1", cmd: "true" },
+        ] },
+      ],
+    })
+    const draft = yield* f.store.save({ body: graph })
+    yield* f.store.publish(draft.id, draft.versionId)
+    const input = { ...f.input, documentID: draft.id }
+    const plain = yield* RelayWorkflowBinding.acquire(input)
+    const acceptance = [
+      { id: "package-verification", host_check: "package-verification" },
+      { id: "cold-review", host_check: "cold-review" },
+    ]
+    const port = { ...f.port, acceptance }
+    const acquired = yield* RelayWorkflowBinding.acquire({ ...input, port })
+    const last = acquired.sprint.work_packages.at(-1)?.checklist
+    expect(last).toEqual([
+      ...(plain.sprint.work_packages.at(-1)?.checklist ?? []),
+      { id: "package-verification-host-2", host_check: "package-verification" },
+      { id: "cold-review-host-2", host_check: "cold-review" },
+    ])
+    expect(acquired.sprint.work_packages.slice(0, -1)).toEqual(plain.sprint.work_packages.slice(0, -1))
+    const ids = acquired.sprint.work_packages.flatMap((wp) => wp.checklist ?? []).map((control) => control.id)
+    expect(new Set(ids).size).toBe(ids.length)
+    expect(RelayWorkflowBinding.attach(acquired.sprint, acceptance)).toBe(acquired.sprint)
+    expect(yield* RelayWorkflowBinding.revalidate(port, acquired.definition)).toEqual(acquired)
+    expect((yield* RelayWorkflowBinding.catalog(port)).find((row) => row.id === draft.id)?.sprint).toEqual(acquired.sprint)
+    expect(acquired.definition.materialization.digest).not.toBe(plain.definition.materialization.digest)
+  }))
+
+  it.live("an earlier real host check cannot stand in for the required final check", () => Effect.sync(() => {
+    const acceptance = [{ id: "cold-review", host_check: "cold-review" }]
+    const sprint = { work_packages: [
+      { id: "earlier", checklist: acceptance },
+      { id: "finish", checklist: [{ id: "finish", cmd: "true" }] },
+    ] }
+    const attached = RelayWorkflowBinding.attach(sprint, acceptance)
+    expect(attached.work_packages[0]).toEqual(sprint.work_packages[0])
+    expect(attached.work_packages[1]?.checklist).toEqual([
+      ...sprint.work_packages[1]!.checklist,
+      { id: "cold-review-host-1", host_check: "cold-review" },
+    ])
+    expect(RelayWorkflowBinding.attach(attached, acceptance)).toBe(attached)
+  }))
+})
+
 describe("workflow catalog and publish admission", () => {
   it.live("lists published workflows with what acquisition binds, and why the others cannot run", () => Effect.gen(function* () {
     const f = yield* fixture

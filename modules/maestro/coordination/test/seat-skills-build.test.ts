@@ -96,6 +96,38 @@ describe("seat skill packaging", () => {
     expect(() => SeatSkillContent.validate("cold", { [entry]: text }, skills)).toThrow("Invalid seat skill frontmatter: cold/cold-review")
   })
 
+  for (const language of ["javascript", "js"]) {
+    test(`seat and playbook packaging rejects ${language} frontmatter before evaluation`, () => {
+      const key = `ORCHESTRA_SEAT_PACKAGING_SENTINEL_${crypto.randomUUID()}`
+      const content = `---${language}\n(process.env[${JSON.stringify(key)}] = "executed", {name: "cold-review"})\n---\nBody`
+      const result = (() => {
+        try {
+          SeatSkillContent.validate("cold", { [entry]: content }, skills)
+          return "accepted"
+        } catch (error) {
+          return error instanceof Error ? error.message : String(error)
+        }
+      })()
+      const sentinel = process.env[key]
+      delete process.env[key]
+      expect(sentinel).toBeUndefined()
+      expect(result).toBe("Invalid seat skill frontmatter: cold/cold-review")
+    })
+  }
+
+  test("rejects two physical nodes with the same flattened skill name", () => {
+    expect(() => SeatSkillContent.validate("cold", {
+      ...tree(),
+      "cold-review/a-b/SKILL.md": node("cold-review-a-b"),
+    }, skills)).toThrow("Duplicate seat skill name: cold/cold-review-a-b")
+  })
+
+  test("rejects metadata the runtime would silently drop", () => {
+    expect(() => SeatSkillContent.validate("cold", {
+      [entry]: "---\nname: cold-review\nslash: invalid\n---\nBody",
+    }, skills)).toThrow("Invalid seat skill frontmatter: cold/cold-review")
+  })
+
   test("runtime-supported optional description and sanitization stay accepted; wrong names fail", () => {
     expect(() => SeatSkillContent.validate("cold", { [entry]: "---\nname: cold-review\n---\n" }, skills)).not.toThrow()
     expect(() => SeatSkillContent.validate("cold", { [entry]: valid }, skills)).not.toThrow()
