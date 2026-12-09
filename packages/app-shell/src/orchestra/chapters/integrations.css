@@ -69,8 +69,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   justify-items: start;
-  flex-wrap: wrap;
-  justify-content: flex-start;
+  align-content: start;
   gap: 6px 10px;
   text-align: start;
   line-height: 1.5;
