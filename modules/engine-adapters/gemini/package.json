@@ -6,14 +6,17 @@
   "type": "module",
   "license": "MIT",
   "exports": {
-    "./session": "./src/session.ts"
+    "./session": "./src/session.ts",
+    "./process": "./src/process.ts"
   },
   "scripts": {
     "test": "bun test --timeout 30000",
     "typecheck": "tsgo --noEmit"
   },
   "dependencies": {
-    "@agentclientprotocol/sdk": "0.21.0"
+    "@agentclientprotocol/sdk": "0.21.0",
+    "@orchestra/core": "workspace:*",
+    "effect": "catalog:"
   },
   "devDependencies": {
     "@tsconfig/bun": "catalog:",

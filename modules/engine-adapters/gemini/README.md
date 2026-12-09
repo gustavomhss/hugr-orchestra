@@ -2,16 +2,17 @@
 
 ## Purpose and ownership
 
-Gemini CLI harness integration for Plugin Mode. This module currently owns the ACP qualification transport. It does not register an execution host, install a vendor IDE, start subprocesses, or authenticate accounts.
+Gemini CLI harness integration for Plugin Mode. This module owns the ACP qualification transport and its scoped subprocess bridge. It does not register an execution host, install a vendor IDE, or authenticate accounts.
 
 ## Public entry points and consumers
 
 - `./session`: one-conversation ACP transport over caller-owned byte streams, exact model/thought-level selection and cancellation.
+- `./process`: scoped ACP subprocess qualification via `AppProcess` with Omni required, no shell and a fixed `acp` argument.
 - No production consumers until the qualification gates in the [Plugin Mode contract](../../../docs/specs/plugin-mode/contract.md) are met.
 
 ## Dependencies and boundaries
 
-Uses the already-pinned ACP SDK (0.21.0). The actual process owner will use Orchestra's approved process seam. No independent tool executor, credential store, or session runner.
+Uses the already-pinned ACP SDK (0.21.0). The process bridge uses Orchestra’s approved process seam (`AppProcess`). No independent tool executor, credential store, or session runner.
 
 ## Assets, schemas and generated files
 
@@ -23,12 +24,12 @@ The connection returns the exact native session ID, to be persisted by its futur
 
 ## Commands
 
-- `bun run test:ci engine-gemini test/session.test.ts --os linux` from repository root.
+- `bun run test:ci engine-gemini test/session.test.ts test/process.test.ts --os linux` from repository root.
 - `bun typecheck` in this directory.
 
 ## Contracts and verification limits
 
-Fixture-only qualification: real SDK client/agent connections over in-memory byte streams. The client never grants permissions or offers its filesystem/terminal APIs. Native vendor tools may still act without a client permission request. Therefore this is not a sandbox or an enabled product adapter.
+Fixture-only qualification: real SDK connections over in-memory byte streams and an actual managed local subprocess. The client never grants permissions or offers its filesystem/terminal APIs. Native vendor tools may still act without a client permission request. Therefore this is not a sandbox or an enabled product adapter.
 
 Google documents that hook failures may be ignored. Do not claim fail-closed enforcement until live tests establish an independent deny-by-default boundary covering missing hooks, crashes, timeouts, provider settings, and final turns. Authentication, MCP execution, tool/event mapping, model selection, cancellation and resume still need live provider evidence.
 

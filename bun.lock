@@ -244,6 +244,8 @@
       "version": "0.0.0",
       "dependencies": {
         "@agentclientprotocol/sdk": "0.21.0",
+        "@orchestra/core": "workspace:*",
+        "effect": "catalog:",
       },
       "devDependencies": {
         "@tsconfig/bun": "catalog:",
