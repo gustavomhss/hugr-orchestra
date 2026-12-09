@@ -53,12 +53,14 @@ export function AgentsRoster(props: {
   const pages = () => Math.max(1, Math.ceil(roster().length / PAGE_SIZE))
   const page = () => Math.min(state.page, pages() - 1)
   const visible = createMemo(() => roster().slice(page() * PAGE_SIZE, (page() + 1) * PAGE_SIZE))
+  let searchInput: HTMLInputElement | undefined
   return (
     <nav class="agents-roster" aria-label={language.t("orchestra.agents.directory")}>
       <div class="agents-roster-controls">
         <label class="agents-search">
           <AgentIcon name="search" />
           <input
+            ref={(element) => { searchInput = element }}
             type="search"
             aria-label={language.t("orchestra.agents.search")}
             placeholder={language.t("orchestra.agents.search")}
@@ -85,12 +87,15 @@ export function AgentsRoster(props: {
           <button
             type="button"
             class="mx-link agents-clear"
-            onClick={() => setState({ search: "", filter: "all", page: 0 })}
+            onClick={() => {
+              setState({ search: "", filter: "all", page: 0 })
+              searchInput?.focus()
+            }}
           >
             {language.t("orchestra.agents.clearFilters")}
           </button>
         </Show>
-        <p class="sr-only" role="status" aria-live="polite">
+        <p class="agents-range" role="status" aria-live="polite">
           {language.t("orchestra.agents.page.range", {
             start: roster().length ? page() * PAGE_SIZE + 1 : 0,
             end: Math.min((page() + 1) * PAGE_SIZE, roster().length),
@@ -134,7 +139,7 @@ export function AgentsRoster(props: {
                     <AgentPortrait agent={item.agent} class="agent-avatar" working={props.working?.(item.agent)} />
                     <span class="agent-row-body">
                       <span class="agent-row-title">
-                        <bdi id={id}>
+                        <bdi id={id} title={isMaestro(item.agent) ? language.t("orchestra.nav.maestro") : item.agent.name}>
                           {isMaestro(item.agent) ? language.t("orchestra.nav.maestro") : item.agent.name}
                         </bdi>
                         <AgentIcon name="chevron" />
