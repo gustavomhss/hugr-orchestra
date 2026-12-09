@@ -1,0 +1,140 @@
+{
+  "schema": "genesis-authored-record-patches/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "patches": [
+    {
+      "key": "omni393.surface.records-03",
+      "pointer": [
+        14
+      ],
+      "body_sha256_before": "a6eb39b4f881ce0566b76865e42d467a113858d9502bf66213a77644273e5c2f",
+      "path": "native/omni/bindings/node/test/worker-host.mjs",
+      "source_sha256_before": "b563c0c760c00f1261212865a7aad567d6aee1f7b2a17d000ebdc777f105692c",
+      "current_git_blob": "51ce6951a50e1904d0d10c48ade53d9d8e86fdb6",
+      "fields": {
+        "purpose": "Isolate worker termination in a subprocess so parent tests can observe host termination and process lifecycle.",
+        "behavior": [
+          "Main environment loads the binding and completes a fixture command. Live and idle modes retain the original worker report, termination and pre-host-exit liveness observations.",
+          "The new pending-run branch starts a separate main-owned control run, waits for a worker pending-run report and samples both process groups before and after terminating the worker.",
+          "It emits separate worker and main-control observations, including whether the main run is still pending and the worker termination duration. Finally it aborts its own main control, checks that the control reports ABORTED, and removes its temporary directory."
+        ],
+        "contracts": [
+          "The observations precede the main control's cleanup and host exit. A successful fixture run is not a statement that the calling hardening suite passed.",
+          "The source distinguishes worker termination from cleanup of a separate main-owned control."
+        ],
+        "dependencies": [
+          "worker.mjs",
+          "pidlog.mjs",
+          "runner/os.mjs",
+          "support.mjs",
+          "Node-compatible Worker and filesystem APIs."
+        ],
+        "failures_or_limits": [
+          "Invalid worker readiness and an unexpected main control cleanup outcome throw. The historical Bun crash comment is background, not current execution evidence."
+        ],
+        "gaps": [
+          "The parent hardening suite's assertions, helper semantics and actual runtime results require separate evidence."
+        ]
+      },
+      "evidence_ranges": [
+        [
+          9,
+          35
+        ],
+        [
+          37,
+          57
+        ],
+        [
+          58,
+          81
+        ]
+      ]
+    },
+    {
+      "key": "omni393.surface.records-03",
+      "pointer": [
+        15
+      ],
+      "body_sha256_before": "a6eb39b4f881ce0566b76865e42d467a113858d9502bf66213a77644273e5c2f",
+      "path": "native/omni/bindings/node/test/worker.mjs",
+      "source_sha256_before": "600d63cdea5056a05e4662686608822c5c97f41a8a31fbc6efd7db5330893849",
+      "current_git_blob": "26dc91c42092236c751b2f8f68b47d6529c79212",
+      "fields": {
+        "purpose": "Load the binding in a worker and report its idle, live-tree or pending-run state to the host.",
+        "behavior": [
+          "Completes the from-worker fixture run before selecting the mode.",
+          "The new pending-run mode starts an asynchronous fixture run, tracks whether its promise settles and reports the observed process identities only while the run remains pending.",
+          "Live mode retains the original spawned-tree report; idle mode retains the empty process list."
+        ],
+        "contracts": [
+          "The worker reports readiness or pending state; the host owns termination and later observation. A report alone does not prove cleanup."
+        ],
+        "dependencies": [
+          "worker-host.mjs",
+          "markers.mjs",
+          "pidlog.mjs",
+          "support.mjs",
+          "Native fixture and public binding."
+        ],
+        "failures_or_limits": [
+          "A pending-run promise that settles before the report causes an error. No worker environment was executed in this review."
+        ],
+        "gaps": [
+          "The actual process cleanup outcome and parent assertions are outside the supplied source."
+        ]
+      },
+      "evidence_ranges": [
+        [
+          5,
+          18
+        ],
+        [
+          19,
+          25
+        ]
+      ]
+    },
+    {
+      "key": "omni393.validation.records-10.shard-02-delta",
+      "pointer": [
+        "patched_records",
+        3,
+        "candidate"
+      ],
+      "body_sha256_before": "dcc40c4640f6712988f89ae10e06cfa0e42eb19f31ab3ea453caa4c538eeb528",
+      "path": "native/omni/qa/workloads/shells.json",
+      "source_sha256_before": "c16fd18e38092cdb13d9184b71af1cb28d038f7cb9adaede38785dab93ed6861",
+      "current_git_blob": "2bfb094dbe43a6b907f4a31a264444585b8ad6a0",
+      "fields": {
+        "purpose": "Defines six interactive shell/REPL fixtures and their authored anti-echo output and optional interruption markers.",
+        "behavior": [
+          "The six shell/REPL entries, platform scopes, prompt and exit expectations are retained.",
+          "The fixture description now allows an interrupted marker before prompt recovery. The Python entry changes its long command to catch KeyboardInterrupt and print a dedicated interruption marker; the other five entries retain their prior fields.",
+          "The Python 3.14 explanation is stated fixture intent, not a measured interpreter outcome."
+        ],
+        "contracts": [
+          "The Python entry declares interrupted=QA_PYTHON_INTERRUPTED. Its presence in the fixture does not establish that any driver enforces the marker.",
+          "The other interactive programs retain their authored marker and prompt sequence."
+        ],
+        "dependencies": [],
+        "failures_or_limits": [
+          "Driver matching, installed shell versions and actual interruption behavior remain unverified; runtime is NOT_RUN."
+        ],
+        "gaps": [
+          "Driver source and observed execution are not established by this configuration."
+        ]
+      },
+      "evidence_ranges": [
+        [
+          1,
+          3
+        ],
+        [
+          70,
+          84
+        ]
+      ]
+    }
+  ]
+}

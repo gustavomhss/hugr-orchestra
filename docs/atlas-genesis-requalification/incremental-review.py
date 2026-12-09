@@ -337,6 +337,8 @@ def main(out):
         "relocations":dict(collections.Counter(x["disposition"] for x in preservation["relocations"])),
         "affected_edges":dict(sum((collections.Counter({x["disposition"]:len(x["consumers"])}) for x in preservation["relocations"]),collections.Counter()))}
     save(out / "preservation-evidence.json", preservation)
+    from delta_batch import run as run_delta_batch
+    run_delta_batch(out, records, specs, state, unit_list, paths_by_blob)
     print(json.dumps(summary,ensure_ascii=False))
 
 if __name__ == "__main__":

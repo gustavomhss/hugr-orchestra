@@ -4,6 +4,8 @@ on:
     branches: [genesis-requalification]
     paths:
       - 'docs/atlas-genesis-requalification/incremental-review.py'
+      - 'docs/atlas-genesis-requalification/delta_batch.py'
+      - 'docs/atlas-genesis-requalification/record-patches-02.json'
       - '.github/workflows/atlas-genesis-incremental-review.yml'
 permissions:
   contents: read
@@ -43,5 +45,9 @@ jobs:
             ${{ runner.temp }}/genesis-incremental/source-worklist.json
             ${{ runner.temp }}/genesis-incremental/document-worklist.json
             ${{ runner.temp }}/genesis-incremental/preservation-evidence.json
+            ${{ runner.temp }}/genesis-incremental/custody-delta.json
+            ${{ runner.temp }}/genesis-incremental/omni-record-deltas.json
+            ${{ runner.temp }}/genesis-incremental/record-candidates.json
+            ${{ runner.temp }}/genesis-incremental/delta-batch-summary.json
           if-no-files-found: error
           retention-days: 30
