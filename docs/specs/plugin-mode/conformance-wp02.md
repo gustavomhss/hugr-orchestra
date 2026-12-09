@@ -82,10 +82,10 @@ Current PR remains draft. Do not merge or enable a new provider based on these r
 | --- | --- | --- |
 | `deea5f6` / [48396113659](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48396113659) | Core hosted stream boundary and native/hosted regression suite (10 files) | 83 pass, 3 fail. All previously red terminal assertions and the expanded malformed-stream cases passed. Three legacy authorization-port fixtures emitted tool receipts before their step start. |
 | `deea5f6` / [48396119945](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48396119945) | Selected Claude host, delivery, governed gate, model eligibility and SDK lifecycle regressions | 49 pass, 0 fail. |
-| `3c5ea4a` / [48396550876](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48396550876) | Corrected Core authorization-port fixture ordering | Result pending at this cut. |
+| `3c5ea4a` / [48396550876](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48396550876) | Corrected Core authorization-port fixture ordering | 11 pass, 0 fail; Omni 2 spawns, 0 delegated. All three previously failing fixtures now pass. |
 
 The runner-owned validator applies only to the external host stream, not events durably emitted by the existing runner-owned execution ports. It requires one valid start and matching step finish; a provisional finish is released only on clean source completion. It preserves explicit provider errors, rejects malformed or truncated normal streams as typed invalid-provider-output failures, and allows a valid empty step. The native provider stream is unchanged.
 
 The fixture correction moves simulated receipts inside the declared step without changing the calls, permission decisions, after-hook assertions or expected effects. No compatibility exemption was added to the production validator.
 
-All twenty originally red target assertions now have passing receipts on their respective implementation revisions. This is not final combined-head qualification. The focused port rerun, full typecheck and all remaining WP03–WP08 obligations are still release gates.
+All twenty originally red target assertions now have passing receipts on their respective implementation revisions. This is not final combined-head qualification. The focused port rerun passed. The full typecheck, combined-head regression and remaining WP03–WP08 obligations are still release gates.
