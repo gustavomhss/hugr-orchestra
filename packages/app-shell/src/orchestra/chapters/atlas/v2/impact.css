@@ -220,10 +220,13 @@
   margin-block-start: 24px;
 }
 .ati-toolbar label:first-child {
-  flex: 0 0 240px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  flex: 0 1 240px;
 }
 .ati-toolbar label:nth-child(2) {
-  flex: 1;
+  min-inline-size: 0;
+  flex: 1 1 180px;
   max-inline-size: 420px;
 }
 .ati-toolbar > span {
@@ -466,7 +469,12 @@
   font-size: var(--orchestra-font-size-sm);
   line-height: 1.6;
 }
+.ati-diff pre:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+}
 .ati-diff pre {
+  scroll-padding: 12px;
   margin: 0;
   padding: 18px 0;
   max-block-size: min(600px, 60dvh);
@@ -490,7 +498,13 @@
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
 }
+.ati-history-read > summary:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+  border-radius: var(--orchestra-radius-md);
+}
 .ati-history-read > summary {
+  min-inline-size: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 4px 12px;

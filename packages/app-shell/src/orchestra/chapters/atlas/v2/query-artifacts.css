@@ -84,7 +84,9 @@
     align-items: stretch;
   }
   .atq-saved-row > .mx-btn {
-    align-self: flex-end;
+    align-self: stretch;
+    justify-content: center;
+    min-block-size: 36px;
     max-inline-size: 100%;
   }
 }

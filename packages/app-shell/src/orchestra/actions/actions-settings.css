@@ -18,10 +18,11 @@
 .actions-page .ar-settings .settings-details > summary:focus-visible { outline: 2px solid var(--actions-blue); outline-offset: -2px; }
 .actions-page .ar-settings .settings-details .ar-facts { margin-block: 12px 0; }
 .actions-page .ar-settings .settings-details ul { display: grid; gap: 6px; margin: 10px 0 0; padding-inline-start: 16px; color: var(--actions-dim); overflow-wrap: anywhere; line-height: 1.55; }
-.actions-page .ar-settings .settings-details pre { overscroll-behavior: contain; scrollbar-width: thin; max-block-size: min(240px, 45dvh); overflow: auto; margin-block-start: 10px; font: 11px/1.5 var(--mx-mono, monospace); }
+.actions-page .ar-settings .settings-details pre:focus-visible { outline: 2px solid var(--actions-blue); outline-offset: -2px; }
+.actions-page .ar-settings .settings-details pre { scroll-padding: 10px; overscroll-behavior: contain; scrollbar-width: thin; max-block-size: min(240px, 45dvh); overflow: auto; margin-block-start: 10px; font: 11px/1.5 var(--mx-mono, monospace); }
 @media (max-width: 720px) {
   .actions-page .ar-settings .settings-actions { margin-inline-start: 0; }
-  .actions-page .ar-settings .settings-actions > .mx-btn { max-inline-size: 100%; white-space: normal; }
+  .actions-page .ar-settings .settings-actions > .mx-btn { flex: 1 1 120px; min-block-size: 34px; max-inline-size: 100%; white-space: normal; overflow-wrap: anywhere; }
 }
 
 /* Align connection-card footers and capability labels. */

@@ -187,7 +187,7 @@ export function Settings(props: ViewProps) {
           <Show when={bindings().length > 0}>
             <label class="mx-field"><span>{props.t("orchestra.actions.provider")}</span><select disabled={view.pending || props.model.state.submitting} value={selected()?.id ?? ""} onChange={select}>
               <option value="">{props.t("orchestra.actions.default")}</option>
-              <For each={bindings()}>{(binding) => <option value={binding.id}>{providerLabel(binding)} · {binding.projectPath} · {binding.provider.hostname}{bindings().some((other) => other.id !== binding.id && other.projectPath === binding.projectPath && other.provider.hostname === binding.provider.hostname) ? ` (${binding.remote})` : ""}</option>}</For>
+              <For each={bindings()}>{(binding) => <option value={binding.id} dir="auto">{providerLabel(binding)} · {binding.projectPath} · {binding.provider.hostname}{bindings().some((other) => other.id !== binding.id && other.projectPath === binding.projectPath && other.provider.hostname === binding.provider.hostname) ? ` (${binding.remote})` : ""}</option>}</For>
             </select></label>
           </Show>
           <Show when={selected()}>{(binding) => <>
@@ -249,7 +249,7 @@ export function Settings(props: ViewProps) {
             <dt>{props.t("orchestra.actions.execution")}</dt><dd>{selected()?.provider.kind === "gitlab" || nativePolicy().unavailable ? props.t("orchestra.actions.unavailable") : nativePolicy().value === "Project default" ? props.t("orchestra.actions.policyProjectDefault") : nativePolicy().value === "Restricted to approved actions" ? props.t("orchestra.actions.policyRestricted") : props.t("orchestra.actions.unknown")}</dd>
             <dt>{props.t("orchestra.actions.scope")}</dt><dd><bdi dir="auto">{policy()?.scope ?? props.t("orchestra.actions.unknown")}</bdi></dd>
           </dl>
-          <Show when={nativePolicy().settings}>{(settings) => <details class="settings-details"><summary>{props.t("orchestra.actions.definition")}</summary><pre dir="ltr">{JSON.stringify(settings(), null, 2)}</pre></details>}</Show>
+          <Show when={nativePolicy().settings}>{(settings) => <details class="settings-details"><summary>{props.t("orchestra.actions.definition")}</summary><pre dir="ltr" tabindex="0">{JSON.stringify(settings(), null, 2)}</pre></details>}</Show>
           <p>{props.t("orchestra.actions.nativePolicyDetail")}</p>
           <div class="mx-card-foot"><span></span><button class="mx-btn" type="button" disabled={!canConfigureNativePolicy(props.model.state) || view.pending} onClick={(event) => editPolicy(event, "native")}>{props.t("orchestra.actions.settings.editNative")}</button></div>
         </article>
