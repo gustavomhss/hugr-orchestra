@@ -214,7 +214,7 @@ export default function Cicd(props: ChapterPageProps) {
                 </div>
                 <Show when={pipelines.stopping(item.id)?.error}>
                   {(error) => (
-                    <p class="mx-error" role="alert">
+                    <p class="mx-error" role="alert" dir="auto">
                       {error()}
                     </p>
                   )}
@@ -295,8 +295,8 @@ export default function Cicd(props: ChapterPageProps) {
                 {(path) => (
                   <div class="mx-row" data-mx-card>
                     <div class="mx-grow">
-                      <strong dir="ltr">
-                        <bdi>{path}</bdi>
+                      <strong dir="ltr" title={path}>
+                        <bdi dir="ltr">{path}</bdi>
                       </strong>
                       <small>{kind(path)}</small>
                     </div>
