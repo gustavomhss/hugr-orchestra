@@ -986,3 +986,68 @@ Source-level implementation only. Two atomic product commits were applied to the
 Source-level implementation only. Two atomic product commits were applied to the existing campaign branch. Related declarations implementing one user-facing behavior are grouped. No manual CI dispatch, tests executed, screenshots inspected, branch creation or merge. Changes are confined to UI presentation, search state and keyboard navigation; no backend contracts, run verdicts, receipt data, grant decisions, credential masking, hook execution or subject redaction were changed. Pending qualification includes search error and stale-result journeys, virtualized keyboard selection, IME, compact layout, RTL, receipt evidence, typecheck, palette parity and guardrails. This remains an implementation checkpoint, not acceptance evidence.
 
 **New cadence progress: 606 / 1,000 implemented, 0 / 1,000 qualified; block 3: 106 / 250.** 144 refinements remain before the third owner checkpoint.
+
+### Block 3 — continuation: shared session readers, routed settings and status popovers
+
+| ID | Product refinement | Evidence commit | Evidence files (basename) |
+| --- | --- | --- | --- |
+| C0607 | Clickable attachment cards expose keyboard activation and an actual focus target | `7735d790` | `attachment-card-v2.tsx` |
+| C0608 | Attachment titles preserve authored reading direction and full hover identity | `7735d790` | `attachment-card-v2.tsx` |
+| C0609 | Attachment cards expose pressed feedback and contain long subtitle text | `7735d790` | `attachment-card-v2.css` |
+| C0610 | Comment attachments expose exact source path and line identity with technical reading direction | `7735d790` | `comment-card-v2.tsx` |
+| C0611 | Comment attachment tooltips contain long content within the viewport | `7735d790` | `comment-card-v2.tsx` |
+| C0612 | File search control is bounded by the viewport and allows the search field to shrink | `7735d790` | `file-search.tsx` |
+| C0613 | File search input has an accessible name, authored direction and visible keyboard focus | `7735d790` | `file-search.tsx` |
+| C0614 | File search does not forward keystrokes during IME composition | `7735d790` | `file-search.tsx` |
+| C0615 | File search match count is announced and uses a compact numeric gutter | `7735d790` | `file-search.tsx` |
+| C0616 | File search previous, next and close buttons retain visible keyboard focus | `7735d790` | `file-search.tsx` |
+| C0617 | Session retry replaces a hover-only truncated message with an expandable bounded reader | `7735d790` | `session-retry.tsx` |
+| C0618 | Session retry icon and countdown retain stable reading geometry alongside long explanations | `7735d790` | `session-retry.tsx` |
+| C0619 | Read inspection source, baseline, representation and Git evidence retain technical reading direction | `7735d790` | `read-inspection-card.tsx` |
+| C0620 | Read inspection expanded source and range disclosures distinguish technical details from their headings | `7735d790` | `read-inspection.css` |
+| C0621 | Read inspection raw output retains its visible inset keyboard focus | `7735d790` | `read-inspection.css` |
+| C0622 | Read inspection delivery status has a distinct evidence surface with verified-complete indication | `7735d790` | `read-inspection-card.tsx`, `read-inspection.css` |
+| C0623 | Read inspection continuation/replay commands occupy separate bounded rows from their copy actions | `7735d790` | `read-inspection-card.tsx`, `read-inspection.css` |
+| C0624 | Compact read inspection facts retain a consistent label/value boundary and reachable copy targets | `7735d790` | `read-inspection.css` |
+| C0625 | Review empty changes state is announced | `7735d790` | `session-review-empty-changes-v2.tsx` |
+| C0626 | Review initialization action exposes its pending state | `7735d790` | `session-review-empty-no-git-v2.tsx` |
+| C0627 | Review empty screens retain reachable content and actions in short viewports | `7735d790` | `session-review-v2.css` |
+| C0628 | Tool error cards preserve authored reading direction and wrap full title/subtitle instead of clipping | `7735d790` | `tool-error-card-v2.tsx`, `tool-error-card-v2.css` |
+| C0629 | Tool error expanded evidence occupies a distinct readable bordered surface | `7735d790` | `tool-error-card-v2.css` |
+| C0630 | Tool error disclosure chevron follows RTL reading direction | `7735d790` | `tool-error-card-v2.css` |
+| C0631 | Routed settings sections have named regions associated with their headings | `81384588` | `settings-sec.tsx` |
+| C0632 | Saved permission resources retain exact technical identity within a distinct bounded surface | `81384588` | `saved-permissions-section.tsx`, `settings-view.css` |
+| C0633 | Saved permission removal shows which row is pending and prevents concurrent removal from obscuring it | `81384588` | `saved-permissions-section.tsx` |
+| C0634 | Trusted project paths retain exact technical identity and wrap within their row | `81384588` | `trust-section.tsx`, `settings-view.css` |
+| C0635 | Trusted project revoke action exposes the affected pending row and refreshing inventory | `81384588` | `trust-section.tsx` |
+| C0636 | Routed model catalog distinguishes loading/empty/filter-empty states | `81384588` | `settings-view.tsx` |
+| C0637 | Routed model search follows authored direction and complete model identity is available on hover | `81384588` | `settings-view.tsx` |
+| C0638 | Routed model catalog rows retain readable identity and wrapping default-model actions | `81384588` | `settings-view.tsx`, `settings-view.css` |
+| C0639 | Routed agent catalog keeps agent names and descriptions inspectable and preserves model identity | `81384588` | `capabilities-section.tsx`, `settings-view.css` |
+| C0640 | Routed agent and MCP catalog empty/loading states are announced | `81384588` | `capabilities-section.tsx` |
+| C0641 | Routed agent open-chat action exposes its pending state | `81384588` | `capabilities-section.tsx` |
+| C0642 | Routed MCP cards preserve endpoint/error direction and full service name | `81384588` | `capabilities-section.tsx` |
+| C0643 | Routed MCP card exposes pending connection state | `81384588` | `capabilities-section.tsx` |
+| C0644 | Routed agent and MCP cards wrap status metadata and retain balanced compact footer actions | `81384588` | `settings-view.css` |
+| C0645 | Compact settings navigation uses balanced tracks, stacking at ultra-narrow widths | `81384588` | `settings-view.css` |
+| C0646 | Compact permission selectors retain equal-width reachable targets separate from their descriptions | `81384588` | `settings-view.css` |
+| C0647 | Compact saved permission and trust rows retain full-width action targets | `81384588` | `settings-view.css` |
+| C0648 | Short settings viewports release sticky navigation to preserve reading room | `81384588` | `settings-view.css` |
+| C0649 | Service status popovers fit their bounded viewport and their inventories contain scrolling | `7b4301d4` | `status-popover-body.tsx`, `status-popover.tsx` |
+| C0650 | Server status rows retain keyboard focus indication and identify the active server | `7b4301d4` | `status-popover-body.tsx` |
+| C0651 | Server status management action accommodates long labels | `7b4301d4` | `status-popover-body.tsx` |
+| C0652 | MCP and LSP status inventories announce empty states | `7b4301d4` | `status-popover-body.tsx` |
+| C0653 | MCP status row exposes a single named switch rather than nesting a switch in a button | `7b4301d4` | `status-popover-body.tsx` |
+| C0654 | MCP status inventory exposes pending service state and disables unavailable concurrent toggles | `7b4301d4` | `status-popover-body.tsx` |
+| C0655 | MCP and LSP status names and authentication guidance wrap without obscuring the controls | `7b4301d4` | `status-popover-body.tsx` |
+| C0656 | Shared server tooltip bounds long server identity and version within the viewport | `7b4301d4` | `server-row.tsx` |
+| C0657 | Shared server rows preserve authored name and technical version direction | `7b4301d4` | `server-row.tsx` |
+| C0658 | Server credential summary wraps username text without changing password masking | `7b4301d4` | `server-row.tsx` |
+| C0659 | Retained research result distinguishes terminal and unverified states from answer prose | `7b4301d4` | `research-result.tsx` |
+| C0660 | Retained research limitations have a distinct reading treatment without changing their content | `7b4301d4` | `research-result.tsx` |
+| C0661 | Research document choices retain reachable targets and identify the pending selection | `7b4301d4` | `research-result.tsx` |
+| C0662 | Research selected document has a bounded-width reading surface and distinct heading | `7b4301d4` | `research-result.tsx` |
+
+Source-level implementation checkpoint. Three atomic fast-forward product commits were applied to the existing campaign branch. Related declarations supporting the same user-facing outcome are grouped. The follow-through correction in `7b4301d4` keeps the read-inspection copy live region mounted and is not counted separately. No manual CI dispatch, tests executed, rendered screenshots, new branch or merge. Existing backend contracts, read receipt verification, research provenance, credential masking, permission semantics and authorization rules remain unchanged. UI activation and pending-state handling changed in attachment cards, file search, saved permission removal and the MCP status switch. Pending qualification includes shared session components, virtualized retry disclosures, keyboard/IME, compact/RTL, provider and service status, responsive settings, typecheck, palette parity and guardrails. Counts describe implemented refinements, not acceptance evidence.
+
+**New cadence progress: 662 / 1,000 implemented, 0 / 1,000 qualified; block 3: 162 / 250.** 88 refinements remain before the third owner checkpoint.
