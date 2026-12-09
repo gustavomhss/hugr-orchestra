@@ -52,7 +52,7 @@ export function EpicPage(props: {
           </div>
           <div class="board-title-row">
             <h1 id="board-epic-title"><bdi>{props.epic.title}</bdi></h1>
-            <span class="board-id board-epic-ref">{props.epic.ref}</span>
+            <bdi class="board-id board-epic-ref" dir="ltr">{props.epic.ref}</bdi>
             <Show when={props.epic.status === "shipped"}>
               <MxBadge tone="good">{t("orchestra.board.forecast.done")}</MxBadge>
             </Show>
@@ -85,7 +85,7 @@ export function EpicPage(props: {
           <div class="board-epic-main" onKeyDown={(event) => walk(event, props.peek, props.onOpen)}>
             <section class="board-brief" aria-label={t("orchestra.board.brief")}>
               <Show when={props.epic.goal}>
-                <p>{props.epic.goal}</p>
+                <p dir="auto">{props.epic.goal}</p>
               </Show>
               <div class="board-metric">
                 <span class="board-bar" aria-hidden="true">
@@ -112,7 +112,7 @@ export function EpicPage(props: {
             <Show
               when={plan().total > 0}
               fallback={
-                <div class="mx-empty">
+                <div class="mx-empty" role="status">
                   <strong>{t("orchestra.board.epic.empty")}</strong>
                 </div>
               }
@@ -239,8 +239,8 @@ export function EpicPage(props: {
                           onClick={() => props.onOpen(item.on?.ref ?? item.ref)}
                         >
                           <Ring stage={item.on?.stage ?? "backlog"} />
-                          <span class="board-id">{item.ref}</span>
-                          <span class="board-epic-item-title" dir="auto">{item.on?.title ?? item.ref}</span>
+                          <bdi class="board-id" dir="ltr">{item.ref}</bdi>
+                          <span class="board-epic-item-title" dir="auto" title={item.on?.title ?? item.ref}>{item.on?.title ?? item.ref}</span>
                           <span class="board-quiet">{t("orchestra.board.epic.waitsFor", { ref: item.for.ref })}</span>
                         </button>
                       </li>
@@ -273,8 +273,8 @@ export function EpicPage(props: {
                             disabled={!issue()}
                             onClick={() => issue() && props.onOpen(issue()?.ref ?? "")}
                           >
-                            <span class="board-epic-item-title" dir="auto">{question.text}</span>
-                            <Show when={issue()}>{(item) => <span class="board-id">{item().ref}</span>}</Show>
+                            <span class="board-epic-item-title" dir="auto" title={question.text}>{question.text}</span>
+                            <Show when={issue()}>{(item) => <bdi class="board-id" dir="ltr">{item().ref}</bdi>}</Show>
                           </button>
                         </li>
                       )

@@ -1250,3 +1250,77 @@ button.board-timeline-label:hover .board-timeline-issue-title {
 @media (prefers-reduced-motion: reduce) {
   .board-chevron { transition: none; }
 }
+
+/* Keep compact issue identity visible without reintroducing all hidden desktop columns. */
+.board-table-compact-meta {
+  display: none;
+}
+.board-overview-goal {
+  white-space: pre-wrap;
+}
+.board-overview-row:focus-within {
+  border-color: var(--mx-rim);
+}
+.board-overview-end > .mx-btn {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.board-filter > bdi {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.board-table-epic {
+  max-inline-size: 100%;
+}
+.board-timeline-scroll {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  scroll-padding-inline: 12px;
+  border-radius: var(--orchestra-radius-lg);
+}
+.board-timeline-scroll:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+}
+.board-timeline-chart {
+  min-inline-size: 760px;
+}
+.board-timeline-row {
+  padding-inline: 0 24px;
+}
+.board-timeline-label > .board-ring,
+.board-timeline-label > .board-timeline-toggle {
+  flex: none;
+}
+.board-epic-item-title {
+  overflow-wrap: anywhere;
+  min-inline-size: 0;
+}
+@container (max-width: 640px) {
+  .board-table-compact-meta {
+    display: flex;
+    min-inline-size: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 6px;
+    font-size: var(--orchestra-font-size-xs);
+    color: var(--mx-dim);
+    line-height: 1.5;
+  }
+  .board-table-row {
+    gap: 8px;
+    padding-inline: 10px;
+  }
+  .board-overview-end > .mx-btn,
+  .board-segments > button {
+    min-block-size: 36px;
+    white-space: normal;
+  }
+  .board-timeline-chart {
+    --board-timeline-label: 180px;
+  }
+}
