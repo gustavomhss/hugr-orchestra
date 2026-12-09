@@ -23,6 +23,12 @@ An adapter must preserve the following:
 5. Project-scoped permissions, tool scope, Relay contracts, Context Epoch delivery, Atlas and the durable session transcript retain their existing semantics. Unknown or unavailable capabilities are explicit. Preserve native model/API execution and existing Claude behavior.
 6. Vendor-specific state is isolated by a stable host state key. Use explicit conversation identity for resume, never the latest unrelated session.
 
+## Routing
+
+A host declares its provider identity in `ExecutionHost.Interface.providerID`. The runner, contextual model eligibility and child task model selection use that same descriptor. An explicit engine stays explicit; an inherited engine only applies along a chain of compatible model providers. A different provider uses the native route, and a missing registered host is not silently replaced at execution. Existing Claude embeddings that predate the descriptor retain the Anthropic identity. New product adapters must declare theirs explicitly.
+
+The selection of subscription-backed candidates does not assert that a vendor accepts a specific request: the execution host's `describeModel` and actual authentication remain authoritative. No Gemini or GLM engine is registered by this change.
+
 ## Sequence and acceptance gates
 
 | Phase | Scope | Exit gate |

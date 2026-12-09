@@ -140,7 +140,8 @@ const layer = Layer.effect(
       return session
     })
 
-    const engineOf = ExecutionHost.engineOf(agents, store)
+    const hosts = yield* ExecutionHost.Service
+    const engineOf = ExecutionHost.engineOf(agents, store, hosts)
 
     const getContext = Effect.fn("SessionRunner.getContext")(function* (sessionID: SessionSchema.ID) {
       return yield* store.context(sessionID)
@@ -285,7 +286,7 @@ const layer = Layer.effect(
         agent: agent.id,
         model: {
           id: model ? ModelV2.ID.make(model.id) : (modelRef?.id ?? ModelV2.ID.make("default")),
-          providerID: model ? ProviderV2.ID.make(model.provider) : (modelRef?.providerID ?? ProviderV2.ID.make("anthropic")),
+          providerID: model ? ProviderV2.ID.make(model.provider) : (modelRef?.providerID ?? ExecutionHost.providerFor(host?.id, hosts) ?? ProviderV2.ID.make("unknown")),
           ...(modelVariant === undefined ? {} : { variant: modelVariant }),
         },
         snapshot: startSnapshot,
@@ -728,6 +729,7 @@ export const node = makeLocationNode({
     ReadToolFileSystem.node,
     SessionRunnerModel.node,
     ModelExecution.node,
+    ExecutionHost.node,
     SessionSubagentModels.node,
     SessionStore.node,
     Location.node,

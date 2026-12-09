@@ -12,6 +12,7 @@ import { createHash, randomUUID } from "node:crypto"
 import path from "node:path"
 import { ClaudeCodeAccount } from "@orchestra/core/claude-code-account"
 import { ModelExecutionOptions } from "@orchestra/core/model-execution-options"
+import { ProviderV2 } from "@orchestra/core/provider"
 import { ClaudeHostOptions } from "../host/options"
 import { ClaudeCodeSDK } from "../sdk"
 import { ClaudeCodeTranscript } from "../transcript"
@@ -114,13 +115,14 @@ export const make = Effect.gen(function* () {
   return {
     id: ID,
     stateKey: STATE_KEY,
+    providerID: ProviderV2.ID.anthropic,
     describeModel: Effect.fn("ClaudeCodeHost.describeModel")(function* (
       input: Parameters<ExecutionHost.Interface["describeModel"]>[0],
     ) {
       if (input.ref) {
         const model = input.model
         if (
-          input.ref.providerID !== "anthropic" ||
+          input.ref.providerID !== ProviderV2.ID.anthropic ||
           !model ||
           model.providerID !== input.ref.providerID ||
           model.id !== input.ref.id

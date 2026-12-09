@@ -149,7 +149,7 @@ export const layer = Layer.effect(
             agent: agent.id,
             model: ref,
             parentID,
-          }).pipe(
+          }, hosts).pipe(
             Effect.mapError((error) => new ContextError({
               reason: error instanceof SessionSubagentModels.InvalidChainError
                 ? "invalid-session-chain"

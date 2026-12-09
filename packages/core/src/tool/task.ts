@@ -18,7 +18,7 @@ import { Location } from "../location"
 import { ModelV2 } from "../model"
 import { PermissionV2 } from "../permission"
 import { Project } from "../project"
-import { ProviderV2 } from "../provider"
+import type { ProviderV2 } from "../provider"
 import { ProjectCopy } from "../project/copy"
 import { AbsolutePath } from "../schema"
 import { SessionV2 } from "../session"
@@ -98,7 +98,12 @@ const layer = Layer.effectDiscard(
     const background = yield* TaskBackground.Service
     const projects = yield* Project.Service
     const copies = yield* ProjectCopy.Service
-    const engineOf = ExecutionHost.engineOf(agents, store)
+    const hosts = yield* ExecutionHost.Service
+    const engineOf = ExecutionHost.engineOf(agents, store, hosts)
+    const targetEngine = Effect.fnUntraced(function* (target: AgentV2.Info, parent: SessionSchema.Info) {
+      if (target.engine) return target.engine === "orchestra" ? undefined : target.engine
+      return yield* engineOf(parent).pipe(Effect.mapError((error) => new ToolFailure({ message: error.message })))
+    })
     // Governance fields are recorded with the call, so the recorded input decodes with this same schema.
     const taskInput = Schema.Struct({ ...Input.fields, ...governance.input })
     const decodeCalled = Schema.decodeUnknownOption(taskInput)
@@ -136,15 +141,15 @@ const layer = Layer.effectDiscard(
           const existing = yield* store.get(childID)
           if (input.task_id && !existing)
             return yield* new ToolFailure({ message: `Task child not found: ${input.task_id}` })
-          // As the runner decides: a seat that names no engine runs a Claude model on its lead's execution host.
-          const hosted = target.engine
-            ? target.engine !== "orchestra"
-            : (yield* engineOf(parent).pipe(Effect.mapError((error) => new ToolFailure({ message: error.message })))) !== undefined
-          const model = yield* resolveModel(catalog, policy, context, target, input.model, existing, hosted)
+          const engine = yield* targetEngine(target, parent)
+          const provider = ExecutionHost.providerFor(engine, hosts)
+          const model = yield* resolveModel(catalog, policy, context, target, input.model, existing, provider)
           const revalidateTarget = Effect.fnUntraced(function* (child: SessionSchema.Info | undefined) {
             const current = yield* requireTarget(agents, input.subagent_type)
-            const selected = yield* resolveModel(catalog, policy, context, current, input.model, child, hosted)
-            if (!sameModel(selected, model))
+            const currentParent = yield* requireParent(store, location, context, decodeCalled, called)
+            const currentEngine = yield* targetEngine(current, currentParent)
+            const selected = yield* resolveModel(catalog, policy, context, current, input.model, child, ExecutionHost.providerFor(currentEngine, hosts))
+            if (currentEngine !== engine || !sameModel(selected, model))
               return yield* new ToolFailure({ message: `Task target model changed after authorization: ${target.id}` })
           })
           if (existing) {
@@ -344,6 +349,7 @@ export const node: LayerNode.Node<never, never, typeof Node.tags.values.location
     PermissionV2.node,
     globalSessions,
     SessionStore.node,
+    ExecutionHost.node,
     captureGlobal(SessionExecution.Service),
     EventV2.node,
     SessionSubagentModels.node,
@@ -381,24 +387,28 @@ const resolveModel = Effect.fn("TaskTool.resolveModel")(function* (
   target: AgentV2.Info,
   explicit: string | undefined,
   child: SessionSchema.Info | undefined,
-  hosted: boolean,
+  hostedProvider: ProviderV2.ID | undefined,
 ) {
   if (explicit !== undefined && (explicit.indexOf("/") <= 0 || explicit.endsWith("/")))
     return yield* new ToolFailure({ message: `Invalid task model identity: ${explicit}` })
   const parsed = explicit === undefined ? undefined : ModelV2.parse(explicit)
   const named = parsed ? { providerID: parsed.providerID, id: parsed.modelID } : target.model
   const listed = yield* catalog.model.available()
-  // An execution host holds its own sign-in, so a hosted child's Anthropic models need no API connection.
-  const anthropic = hosted ? yield* catalog.provider.get(ProviderV2.ID.anthropic) : undefined
-  const signedIn = anthropic && !anthropic.disabled
+  // A host holds its own sign-in; only its declared provider gets subscription-backed candidates.
+  const provider = hostedProvider ? yield* catalog.provider.get(hostedProvider) : undefined
+  const hosted = provider && !provider.disabled
     ? (yield* catalog.model.all()).filter(
         (model) =>
-          model.providerID === ProviderV2.ID.anthropic &&
+          model.providerID === hostedProvider &&
           model.enabled &&
           !listed.some((item) => item.providerID === model.providerID && item.id === model.id),
       )
     : []
-  const available = [...listed, ...signedIn].filter(SessionRunnerModel.supported)
+  // An explicit hosted seat cannot silently switch to a different provider's native API.
+  const explicitHost = target.engine !== undefined && target.engine !== "orchestra"
+  const available = [...listed, ...hosted].filter(
+    (model) => (!explicitHost || model.providerID === hostedProvider) && SessionRunnerModel.supported(model),
+  )
   const ceilings = yield* policy.forChild(context.sessionID)
   const candidate = child?.model ?? named
   if (child && !child.model)

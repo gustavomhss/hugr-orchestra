@@ -180,6 +180,8 @@ export interface Steer {
 export interface Interface {
   readonly id: string
   readonly stateKey: string
+  /** Provider whose models this host can inherit and expose without an API connection. */
+  readonly providerID?: ProviderV2.ID
   readonly describeModel: (input: {
     readonly ref?: ModelV2.Ref
     readonly model?: ModelV2.Info
@@ -208,13 +210,19 @@ export const of = (hosts: ReadonlyArray<Interface>) =>
 
 export const node = makeLocationNode({ service: Service, layer, deps: [] })
 
+/** Existing Claude embeddings predate the provider descriptor; keep their original routing identity. */
+export function providerFor(engine: string | undefined, hosts?: Registry): ProviderV2.ID | undefined {
+  if (!engine) return undefined
+  return hosts?.get(engine)?.providerID ?? (engine === "claude-code" ? ProviderV2.ID.anthropic : undefined)
+}
+
 /**
- * A Session's engine: its agent's own, else the engine its parent Session ran on, so a seat a Claude-mode lead
- * dispatches on a Claude model runs on Claude Code too. A child on another provider's model runs on Orchestra's
- * own loop, as in normal mode. `orchestra` names no host.
+ * Explicit engines win. Otherwise inherit the first ancestor's engine only if every intervening recorded model
+ * belongs to its declared provider. A different provider starts a native branch; an unknown host is not silently
+ * replaced by the native loop. `orchestra` names no host.
  */
-export function engineOf(agents: AgentV2.Interface, store: SessionStore.Interface) {
-  return (session: SessionSchema.Info) => engineForSelection(agents, store, session)
+export function engineOf(agents: AgentV2.Interface, store: SessionStore.Interface, hosts?: Registry) {
+  return (session: SessionSchema.Info) => engineForSelection(agents, store, session, hosts)
 }
 
 export const engineForSelection = Effect.fn("ExecutionHost.engineForSelection")(function* (
@@ -226,13 +234,20 @@ export const engineForSelection = Effect.fn("ExecutionHost.engineForSelection")(
     readonly model?: ModelV2.Ref
     readonly parentID?: SessionSchema.ID
   },
+  hosts?: Registry,
 ) {
   const seen = new Set(input.id ? [input.id] : [])
+  const providers = new Set<ProviderV2.ID>()
   let current = input
   while (true) {
     const own = (yield* agents.select(current.agent)).info?.engine
-    if (own) return own === "orchestra" ? undefined : own
-    if (current.model && current.model.providerID !== ProviderV2.ID.anthropic) return
+    if (own) {
+      if (own === "orchestra") return
+      const provider = providerFor(own, hosts)
+      return provider && [...providers].some((id) => id !== provider) ? undefined : own
+    }
+    if (current.model) providers.add(current.model.providerID)
+    if (providers.size > 1) return
     const parentID = current.parentID
     if (!parentID) return
     const sessionID = input.id ?? input.parentID ?? parentID
