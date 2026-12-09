@@ -128,7 +128,7 @@ export const SettingsModelsV2: Component<{
                     {language.t(providersReady() ? "dialog.model.empty" : "orchestra.settings.models.loading")}
                   </span>
                   <Show when={list.filter()}>
-                    <span class="settings-v2-models-status-filter">&quot;{list.filter()}&quot;</span>
+                    <span class="settings-v2-models-status-filter">&quot;<bdi>{list.filter()}</bdi>&quot;</span>
                   </Show>
                 </Show>
               </div>
@@ -180,7 +180,7 @@ export const SettingsModelsV2: Component<{
                             height={PROVIDER_ICON_SIZE}
                             class="settings-v2-models-provider-icon shrink-0"
                           />
-                          <span class="settings-v2-section-title">{group.items[0].provider.name}</span>
+                          <span class="settings-v2-section-title"><bdi>{group.items[0].provider.name}</bdi></span>
                         </span>
                       </button>
                     </h3>
@@ -190,7 +190,7 @@ export const SettingsModelsV2: Component<{
                           {(item) => {
                             const key = { providerID: item.provider.id, modelID: item.id }
                             return (
-                              <SettingsRowV2 title={item.name} description="">
+                              <SettingsRowV2 title={<bdi>{item.name}</bdi>} description="">
                                 <div class="flex items-center gap-3">
                                   <Show
                                     when={defaults.isDefault(key)}
