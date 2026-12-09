@@ -190,7 +190,7 @@ function ScheduleScreen(props: ChapterPageProps & { source: () => ScheduleSource
         <input
           ref={searchInput}
           class="mx-search"
-          type="search"
+          type="text"
           dir="auto"
           value={state.search}
           placeholder={language.t("orchestra.schedule.search")}

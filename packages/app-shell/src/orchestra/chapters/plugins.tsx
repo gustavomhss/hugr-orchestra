@@ -154,7 +154,7 @@ export default function PluginsPage(props: ChapterPageProps) {
         <input
           ref={searchInput}
           class="mx-search"
-          type="search"
+          type="text"
           dir="auto"
           placeholder={language.t("orchestra.plugins.search")}
           aria-label={language.t("orchestra.plugins.searchLabel")}

@@ -240,7 +240,7 @@ export default function Skills(props: ChapterPageProps) {
           <input
             ref={searchInput}
             class="mx-search"
-            type="search"
+            type="text"
             dir="auto"
             aria-label={language.t("orchestra.skills.search")}
             placeholder={language.t("orchestra.skills.search")}
