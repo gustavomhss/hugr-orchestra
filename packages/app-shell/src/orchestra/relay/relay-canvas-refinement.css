@@ -961,3 +961,21 @@
     transform: none !important;
   }
 }
+
+.wf-ctx {
+  scrollbar-width: thin;
+  scroll-padding-block: 4px;
+}
+.wf-ctx button {
+  line-height: 1.5;
+}
+.wf-banner > .wf-ic,
+.wf-banner > .wf-dot {
+  flex: none;
+}
+.wf-banner > small {
+  white-space: normal;
+}
+@media (pointer: coarse) {
+  .wf-ctx button { min-block-size: 36px; }
+}

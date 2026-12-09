@@ -1,4 +1,4 @@
-import { createSignal, type JSX, onCleanup, onMount, Show } from "solid-js"
+import { createSignal, createUniqueId, type JSX, onCleanup, onMount, Show } from "solid-js"
 import { showToast } from "@/utils/toast"
 import { type RelayDocument, type RelayKind, writeFailure } from "./client"
 import { useDraftScope } from "./drafts"
@@ -46,6 +46,7 @@ export function EditorHead(props: {
   const [menu, setMenu] = createSignal<HTMLElement>()
   const [issuesAnchor, setIssuesAnchor] = createSignal<HTMLElement>()
   let nameInput!: HTMLInputElement
+  const reasonID = `wf-publish-reason-${createUniqueId()}`
   const workflow = () => props.kind === "workflow"
   const library = () => relayPath.library(props.kind)
   const libraryName = () => copy.t(workflow() ? "orchestra.workflows.title" : "orchestra.hooks.title")
@@ -99,6 +100,7 @@ export function EditorHead(props: {
             <input
               ref={nameInput}
               class="wf-name"
+              dir="auto"
               value={props.name}
               readOnly={props.readOnly}
               size={Math.max(8, props.name.length)}
@@ -111,6 +113,7 @@ export function EditorHead(props: {
                 event.currentTarget.value = props.name
               }}
               onKeyDown={(event) => {
+                if (event.isComposing || event.keyCode === 229) return
                 if (event.key === "Enter") event.currentTarget.blur()
                 if (event.key !== "Escape") return
                 event.preventDefault()
@@ -124,7 +127,7 @@ export function EditorHead(props: {
                 <HeadBadge document={props.document} />
               </Show>
               <Show when={!workflow()}>
-                <span class="wf-install">
+                <span class="wf-install" aria-busy={!!props.installBusy}>
                   <Show
                     when={props.installKnown !== false}
                     fallback={<span>{copy.t("orchestra.workflows.hookState.unknown")}</span>}
@@ -166,6 +169,7 @@ export function EditorHead(props: {
               type="button"
               class="wf-issues"
               aria-haspopup="menu"
+              aria-expanded={!!issuesAnchor()}
               onClick={(event) => setIssuesAnchor(event.currentTarget)}
             >
               <Ic name="warn" />
@@ -184,7 +188,7 @@ export function EditorHead(props: {
           </Show>
           <Show when={publishReason()}>
             {(reason) => (
-              <span class="wf-publish-reason" id="wf-publish-reason" title={reason()}>
+              <span class="wf-publish-reason" id={reasonID} title={reason()}>
                 {reason()}
               </span>
             )}
@@ -192,7 +196,7 @@ export function EditorHead(props: {
           <button
             type="button"
             class={props.canPublish ? "mx-btn primary" : "mx-btn"}
-            aria-describedby={publishReason() ? "wf-publish-reason" : undefined}
+            aria-describedby={publishReason() ? reasonID : undefined}
             title={publishReason()}
             disabled={!props.canPublish}
             onPointerDown={publishWithRename}
@@ -224,6 +228,7 @@ export function EditorHead(props: {
             type="button"
             class="mx-btn icon"
             aria-haspopup="menu"
+            aria-expanded={!!menu()}
             aria-label={copy.t("orchestra.workflows.editor.more")}
             onClick={(event) => setMenu(event.currentTarget)}
           >
@@ -400,12 +405,13 @@ export function SaveStatus(props: {
       // Autosave cycles saving/saved constantly; only a failure is worth announcing.
       aria-live={props.save.state === "error" || props.save.state === "conflict" ? "polite" : "off"}
       data-save={props.save.state}
+      aria-busy={busy()}
       data-reason={props.save.reason}
     >
       <Show when={props.save.state === "conflict"}>
         {copy.t("orchestra.workflows.editor.conflict")}
         <Show when={reason()}>
-          <span class="wf-save-error">{reason()}</span>
+          <span class="wf-save-error" dir="auto">{reason()}</span>
         </Show>
         <Show when={scope}>
           <button
@@ -437,7 +443,7 @@ export function SaveStatus(props: {
       </Show>
       <Show when={props.save.state === "error" && props.save.reason !== "missing"}>
         <span>{copy.t("orchestra.workflows.editor.saveFailed")}</span>
-        <span class="wf-save-error">{reason()}</span>
+        <span class="wf-save-error" dir="auto">{reason()}</span>
         <Show when={props.onRetry}>
           <button type="button" class="mx-link" disabled={busy()} onClick={props.onRetry}>
             {copy.t("orchestra.workflows.retry")}

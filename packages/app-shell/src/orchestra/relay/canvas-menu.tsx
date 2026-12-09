@@ -33,7 +33,7 @@ export function NodeMenu(props: {
     }
     document.addEventListener("pointerdown", press, true)
     window.addEventListener("keydown", key, true)
-    queueMicrotask(() => menu.querySelector<HTMLButtonElement>("button:not(:disabled)")?.focus())
+    queueMicrotask(() => (menu.querySelector<HTMLButtonElement>("button:not(:disabled)") ?? menu).focus())
     onCleanup(() => {
       document.removeEventListener("pointerdown", press, true)
       window.removeEventListener("keydown", key, true)
@@ -44,16 +44,20 @@ export function NodeMenu(props: {
       ref={menu}
       class="wf-ctx"
       role="menu"
+      tabIndex={-1}
       aria-label={props.label}
       style={{ left: `${props.x}px`, top: `${props.y}px` }}
       onKeyDown={(event) => {
         // The editor's own keys (Enter opens the selected node) must not act on a focused menu item.
         event.stopPropagation()
-        if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return
-        event.preventDefault()
+        if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return
+        if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return
         const items = [...event.currentTarget.querySelectorAll<HTMLButtonElement>("button:not(:disabled)")]
+        if (!items.length) return
+        event.preventDefault()
         const current = items.findIndex((item) => item === document.activeElement)
-        items.at((current + (event.key === "ArrowDown" ? 1 : -1)) % items.length)?.focus()
+        const next = event.key === "Home" ? 0 : event.key === "End" ? items.length - 1 : current < 0 ? (event.key === "ArrowDown" ? 0 : items.length - 1) : (current + (event.key === "ArrowDown" ? 1 : -1) + items.length) % items.length
+        items[next]?.focus()
       }}
       onFocusOut={(event) => {
         const to = event.relatedTarget
@@ -65,6 +69,7 @@ export function NodeMenu(props: {
           <button
             type="button"
             role="menuitem"
+            dir="auto"
             class={item.danger ? "danger" : ""}
             title={item.title}
             disabled={item.disabled}
