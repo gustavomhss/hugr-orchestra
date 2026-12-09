@@ -216,7 +216,7 @@
 .agent-tool-card[open] > summary .agent-resource-preview {
   display: none;
 }
-.agent-tool-card[open] > summary > .agent-resource-disclosure {
+.agent-resource-browser .agent-tool-card[open] > summary > .agent-resource-disclosure {
   transform: rotate(90deg);
 }
 .agent-resource-body {
@@ -246,8 +246,9 @@
 }
 .agent-engine-heading {
   display: grid;
+  min-inline-size: 0;
   grid-template-columns: var(--agent-resource-mark-size) minmax(0, 1fr);
-  align-items: center;
+  align-items: start;
   gap: var(--agent-resource-meta-gap);
 }
 .agent-engine-role {
@@ -257,6 +258,7 @@
 }
 .agent-engine-status {
   grid-column: 2;
+  align-self: start;
   justify-self: start;
   min-inline-size: 0;
   max-inline-size: 100%;
@@ -310,6 +312,9 @@
 .agent-engine-upstream a > span {
   min-inline-size: 0;
   overflow-wrap: anywhere;
+}
+.agent-engine-upstream a > .agents-ic {
+  flex: none;
 }
 .agent-engine-upstream a:hover {
   text-decoration: underline;
