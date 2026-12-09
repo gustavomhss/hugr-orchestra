@@ -896,3 +896,20 @@ body[data-new-layout]
 body[data-new-layout] .command-palette-v2-search [data-component="text-input-v2"] [data-slot="text-input-v2-input"] {
   font-size: var(--orchestra-font-size-lg);
 }
+
+.orchestra-profile-menu .orchestra-profile-item-name {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.orchestra-profile-menu .orchestra-profile-item > [data-component="icon"] {
+  flex: none;
+}
+.orchestra-profile-menu .orchestra-profile-item {
+  min-block-size: 32px;
+}
+@media (pointer: coarse) {
+  .orchestra-profile-menu .orchestra-profile-item {
+    min-block-size: 36px;
+  }
+}

@@ -128,3 +128,15 @@
     animation: none;
   }
 }
+
+[data-component="session-tab-popover"] [data-slot="row"] {
+  border-block-start: 1px solid var(--v2-border-border-muted);
+  padding-block-start: 8px;
+}
+[data-component="session-tab-popover"] [data-slot="detail"] {
+  font-family: var(--mx-mono, var(--font-family-mono));
+  line-height: 1.6;
+}
+[data-component="session-tab-popover"] [data-slot="header"] {
+  min-inline-size: 0;
+}

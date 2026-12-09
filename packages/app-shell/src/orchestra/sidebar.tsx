@@ -538,7 +538,7 @@ export function OrchestraSidebar(props: {
                   aria-hidden="true"
                 />
                 <span class="orchestra-profile-text">
-                  <strong id="orchestra-profile-name">
+                  <strong id="orchestra-profile-name" title={profileName() ?? language.t("orchestra.profile.empty")}>
                     <bdi>{profileName() ?? language.t("orchestra.profile.empty")}</bdi>
                   </strong>
                   <small dir={profile().project ? "ltr" : "auto"} title={profile().project?.worktree}>
@@ -598,7 +598,7 @@ export function OrchestraSidebar(props: {
                                   afterProfileClose(() => selectProject(group.conn, project()))
                                 }}
                               >
-                                <DropdownMenu.ItemLabel class="orchestra-profile-item-name">
+                                <DropdownMenu.ItemLabel class="orchestra-profile-item-name" title={displayName(project())}>
                                   <bdi>{displayName(project())}</bdi>
                                 </DropdownMenu.ItemLabel>
                                 <DropdownMenu.ItemIndicator>

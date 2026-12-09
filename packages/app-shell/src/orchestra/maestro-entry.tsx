@@ -20,12 +20,13 @@ export default function MaestroEntry(props: {
   onDraft?: () => void
 }) {
   const language = useLanguage()
+  let searchInput: HTMLInputElement | undefined
   return (
     <section class="mx-page maestro-entry" aria-label={language.t("orchestra.governance.title")}>
       <div class="mx-inner maestro-entry-inner">
         <header class="mx-heading maestro-entry-heading">
           <div class="maestro-entry-title">
-            <div class="mx-eyebrow" dir="auto">
+            <div class="mx-eyebrow" dir="auto" title={props.scope}>
               {props.scope}
             </div>
             <h1>{language.t("orchestra.governance.title")}</h1>
@@ -53,13 +54,23 @@ export default function MaestroEntry(props: {
             <label class="mx-search maestro-entry-search">
               <Icon name="magnifying-glass" size="small" />
               <input
+                ref={(element) => { searchInput = element }}
                 type="search"
+                dir="auto"
                 aria-label={language.t("orchestra.governance.entry.search")}
                 placeholder={language.t("orchestra.governance.entry.search")}
                 value={props.query}
                 onInput={(event) => props.onQuery(event.currentTarget.value)}
               />
             </label>
+            <Show when={props.query.trim()}>
+              <button type="button" class="mx-btn maestro-entry-clear" onClick={() => {
+                props.onQuery("")
+                searchInput?.focus()
+              }}>
+                {language.t("common.clear")}
+              </button>
+            </Show>
           </div>
           <div class="maestro-entry-conversations" aria-busy={props.loading}>
             <Show
@@ -96,8 +107,8 @@ export default function MaestroEntry(props: {
                             <Icon name="bubble-5" size="small" />
                           </span>
                           <span class="maestro-conversation-content">
-                            <strong dir="auto">{entry.title}</strong>
-                            <span dir="auto">{entry.description ?? entry.directory}</span>
+                            <strong dir="auto" title={entry.title}>{entry.title}</strong>
+                            <span dir={entry.description ? "auto" : "ltr"} title={entry.description ?? entry.directory}>{entry.description ?? entry.directory}</span>
                           </span>
                           <Show
                             when={entry.updated !== undefined && Number.isFinite(new Date(entry.updated).getTime())}

@@ -111,7 +111,7 @@ export function ConnectionRecovery(props: {
           </Show>
         </div>
         <Show when={state.logsError}>
-          <p role="alert">{state.logsError}</p>
+          <p role="alert" dir="auto">{state.logsError}</p>
         </Show>
       </div>
       <div class="flex flex-wrap gap-2 justify-center">
@@ -135,7 +135,7 @@ export function ConnectionRecovery(props: {
         </Button>
       </div>
       <Show when={state.open}>
-        <form class="recovery-form flex flex-col gap-3" onSubmit={submit}>
+        <form class="recovery-form flex flex-col gap-3" aria-busy={state.busy} onSubmit={submit}>
           <For each={fields}>
             {(field) => (
               <label class="flex flex-col gap-1 text-text-base">
@@ -143,6 +143,7 @@ export function ConnectionRecovery(props: {
                 <input
                   class="rounded-md bg-surface-base p-2 text-text-strong"
                   type={field === "password" ? "password" : "text"}
+                  dir={field === "name" || field === "username" ? "auto" : "ltr"}
                   value={state[field]}
                   disabled={state.busy}
                   autocomplete={field === "password" ? "current-password" : field === "username" ? "username" : "off"}
@@ -152,7 +153,7 @@ export function ConnectionRecovery(props: {
             )}
           </For>
           <Show when={state.error}>
-            <p role="alert">{state.error}</p>
+            <p role="alert" dir="auto">{state.error}</p>
           </Show>
           <div class="flex flex-wrap gap-2 justify-end">
             <Button

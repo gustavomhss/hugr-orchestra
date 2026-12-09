@@ -36,3 +36,16 @@
 .orchestra-mobile-navigation .orchestra-sidebar > .orchestra-navigation-toggle {
   display: flex;
 }
+
+.orchestra-mobile-navigation .orchestra-navigation {
+  padding-block-end: 16px;
+  scroll-padding-block-end: 16px;
+}
+@media (max-height: 480px) {
+  .orchestra-mobile-navigation .orchestra-sidebar > .orchestra-brand {
+    padding-block: 4px 8px;
+  }
+  .orchestra-mobile-navigation .orchestra-sidebar-foot {
+    padding-block-start: 6px;
+  }
+}

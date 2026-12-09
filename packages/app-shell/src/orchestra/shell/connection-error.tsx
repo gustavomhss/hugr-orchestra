@@ -41,7 +41,7 @@ export function ConnectionError(props: {
           <bdi class="text-text-strong font-medium">{name()}</bdi>
           {unreachable()[1]}
         </p>
-        <p class="mt-1 text-12-regular text-text-weak">{language.t("app.server.retrying")}</p>
+        <p class="mt-1 text-12-regular text-text-weak" role="status">{language.t("app.server.retrying")}</p>
       </div>
       <Show when={others().length > 0}>
         <div class="shrink-0 flex flex-col gap-2 w-full max-w-sm">
@@ -56,7 +56,7 @@ export function ConnectionError(props: {
                     class="connection-server flex items-center gap-3 w-full px-3 py-2 rounded-md hover:bg-surface-raised-base-hover transition-colors"
                     onClick={() => props.onServerSelected?.(key)}
                   >
-                    <bdi class="text-14-regular text-text-strong min-w-0">{serverName(conn)}</bdi>
+                    <bdi class="text-14-regular text-text-strong min-w-0" title={serverName(conn)}>{serverName(conn)}</bdi>
                   </button>
                 )
               }}
