@@ -324,13 +324,15 @@ export function AtlasProposalWorkspace(props: {
               <span>{language.t("orchestra.atlas.narrative.proposal.importLabel")}</span>
               <textarea
                 value={state.input}
+                dir="ltr"
+                spellcheck={false}
                 maxlength="2000000"
                 onInput={(event) => setState("input", event.currentTarget.value)}
               />
             </label>
             <p class="atn-muted">{language.t("orchestra.atlas.narrative.proposal.importHint")}</p>
             <Show when={state.error}>
-              <p class="atw-error" role="alert">
+              <p class="atw-error" role="alert" dir="auto">
                 {state.error}
               </p>
             </Show>
@@ -590,7 +592,7 @@ export function AtlasProposalWorkspace(props: {
                       </div>
                       <For
                         each={mappings()}
-                        fallback={<p class="atn-empty">{language.t("orchestra.atlas.narrative.proposal.noMapping")}</p>}
+                        fallback={<p class="atn-empty" role="status">{language.t("orchestra.atlas.narrative.proposal.noMapping")}</p>}
                       >
                         {({ mapping, index }) => (
                           <section class="atp-mapping" data-state={mapping.state}>
@@ -655,8 +657,8 @@ export function AtlasProposalWorkspace(props: {
                             </div>
                             <details class="atp-mapping-origin">
                               <summary>{language.t("orchestra.atlas.narrative.origin")}</summary>
-                              <code>{mapping.manifestId}</code>
-                              <code>{mapping.sourceRef}</code>
+                              <code dir="ltr" title={mapping.manifestId}>{mapping.manifestId}</code>
+                              <code dir="ltr" title={mapping.sourceRef}>{mapping.sourceRef}</code>
                             </details>
                           </section>
                         )}
@@ -666,6 +668,7 @@ export function AtlasProposalWorkspace(props: {
                           <span>{language.t("orchestra.atlas.narrative.proposal.associateSource")}</span>
                           <input
                             value={state.mapping}
+                            dir="ltr"
                             list="atlas-proposal-sources"
                             placeholder={language.t("orchestra.atlas.narrative.proposal.sourcePlaceholder")}
                             onInput={(event) => setState("mapping", event.currentTarget.value)}
