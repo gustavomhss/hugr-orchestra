@@ -1,6 +1,6 @@
 # Plugin Mode — external execution harness contract
 
-Status: approved direction; initial migration retains the existing Claude Code host. Gemini and GLM are not supported until their adapters pass qualification.
+Status: approved product direction; shared architecture and contract revision pending WP01. The [universal execution plan](execution-plan.md) now governs sequencing and acceptance. Gemini and GLM remain unavailable until qualified.
 
 ## Product vocabulary
 
@@ -12,7 +12,7 @@ Status: approved direction; initial migration retains the existing Claude Code h
 
 Use `ExecutionHost.Interface` and `ExecutionHost.Turn` in [the V2 runner](../../../packages/core/src/session/runner/execution-host.ts). Do not create a parallel session runner, transcript store, authorization stack, or per-vendor orchestration system.
 
-Each adapter owns the vendor-specific process lifecycle, protocol/event translation, native tool mapping, documented hook/MCP transport, account status, exact model/variant eligibility, and resume identity. The runner owns durable input admission, event persistence, Orchestra tool execution, scoped authorization, steers, memory and Session ownership.
+The runner owns durable input admission, event persistence, Orchestra tool execution, scoped authorization, steers, memory and Session ownership. Shared hosted policy and reusable transports will be extracted only where justified by the ownership inventory. Each adapter owns vendor-specific protocol/event translation, native tool mapping, documented extension interfaces, official authentication, model/variant eligibility and native resume identity. The existing runner port remains canonical.
 
 An adapter must preserve the following:
 
@@ -31,12 +31,7 @@ The selection of subscription-backed candidates does not assert that a vendor ac
 
 ## Sequence and acceptance gates
 
-| Phase | Scope | Exit gate |
-| --- | --- | --- |
-| 1 | Rename user-facing Claude mode to Plugin Mode, keep Claude Code as the supported host, document common contract and share provider-independent policy | Existing Claude host and UI regression tests, no config or session migration |
-| 2 | Generalize hosted model/child routing and host composition only where a second host requires it | Mixed native/hosted parent-child routing, exact eligibility, missing host refusal, no silent fallback |
-| 3 | Gemini host via official standalone CLI, subject to vendor-supported subscription and policy qualification | Streaming/replay, login and account status, MCP, tool gate, cancellation, scope and billing refusal; real subscription smoke test |
-| 4 | GLM host via an officially supported harness | Same conformance gates, independently verified |
+The previous adapter-first sequence is superseded by the [universal execution plan](execution-plan.md): inventory, contract, conformance, shared extraction, Claude migration, shared ACP transport, Gemini, GLM, then final qualification. Existing code and CI evidence remain preserved at the plan's frozen baseline.
 
 The existing Claude design is preserved in [the Claude meta-harness specification](../claude-mode/meta-harness.md).
 
