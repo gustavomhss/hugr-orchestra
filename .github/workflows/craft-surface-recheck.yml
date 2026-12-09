@@ -1,5 +1,11 @@
 name: Craft focused regression requalification
 on:
+  push:
+    branches: [orchestra-craft-pass]
+    paths: [.github/workflows/craft-surface-recheck.yml]
+permissions:
+  contents: read
+jobs:
   contracts:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
