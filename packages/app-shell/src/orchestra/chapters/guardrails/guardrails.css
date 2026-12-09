@@ -101,6 +101,9 @@
 /* Native selects lose the platform chrome; the label draws the chevron. */
 .gr-select-field {
   position: relative;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
   display: grid;
   gap: 4px;
   font-size: var(--orchestra-font-size-2xs);
@@ -449,7 +452,7 @@
 }
 
 .gr-base {
-  flex: 0 0 auto;
+  flex: 0 1 auto;
   min-inline-size: 0;
   max-inline-size: 100%;
   overflow: hidden;
@@ -772,6 +775,7 @@
 }
 
 .gr-excerpt {
+  min-inline-size: 0;
   margin: 0;
   display: grid;
   gap: 6px;
@@ -946,6 +950,7 @@
 
 .gr-search {
   position: relative;
+  min-inline-size: 0;
   display: flex;
   flex: 1 1 240px;
   max-inline-size: 360px;
@@ -1004,6 +1009,8 @@
 
 /* A fixed chip column, so ids and the message under them line up down the list. */
 .gr-rule {
+  min-inline-size: 0;
+  box-sizing: border-box;
   display: grid;
   grid-template-columns: 76px minmax(0, 1fr);
   align-items: center;
@@ -1016,7 +1023,7 @@
   background: transparent;
   color: inherit;
   font: inherit;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   transition: background var(--orchestra-duration-fast) var(--orchestra-ease-out);
 }
@@ -1094,6 +1101,12 @@
 
 .gr-samples pre {
   overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+}
+.gr-excerpt pre:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
 }
 
 /* Samples are code: one line per sample, scrolled sideways rather than rewrapped mid-token. */
@@ -1161,7 +1174,7 @@
   background: transparent;
   color: inherit;
   font: inherit;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
 }
 
@@ -1237,6 +1250,25 @@
 
   .gr-status-actions {
     grid-column: 1 / -1;
+  }
+  .gr-status-actions > .mx-btn {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    min-block-size: 36px;
+    flex: 1 1 120px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    justify-content: center;
+  }
+  .gr-filters .gr-search {
+    flex-basis: 100%;
+    max-inline-size: 100%;
+  }
+  .gr-filters .gr-select-field {
+    flex: 1 1 96px;
+  }
+  .gr-back {
+    min-block-size: 36px;
   }
 }
 

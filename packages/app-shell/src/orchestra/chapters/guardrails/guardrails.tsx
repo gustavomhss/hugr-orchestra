@@ -450,7 +450,7 @@ export default function Guardrails(props: { directory: string; scenario?: Source
           {(excerpt) => (
             <figure class="gr-excerpt">
               <figcaption>{t("orchestra.guardrails.inChange")}</figcaption>
-              <pre dir="ltr">
+              <pre dir="ltr" tabindex="0">
                 <Show when={detail.finding.line !== null}>
                   <span class="gr-excerpt-line" aria-hidden="true">
                     {detail.finding.line}
@@ -465,7 +465,7 @@ export default function Guardrails(props: { directory: string; scenario?: Source
             </figure>
           )}
         </Show>
-        <p class="gr-message">{detail.finding.message}</p>
+        <p class="gr-message" dir="auto">{detail.finding.message}</p>
         <h4 class="gr-label">{t("orchestra.guardrails.way.title")}</h4>
         <ol class="gr-way">
           <li>
@@ -527,8 +527,8 @@ export default function Guardrails(props: { directory: string; scenario?: Source
               >
                 <span class="gr-fired-top">
                   <Chip severity={item.severity} />
-                  <span class="gr-name">{ruleName(item.rule)}</span>
-                  <code class="gr-id" dir="ltr">{item.rule}</code>
+                  <span class="gr-name" dir="auto" title={ruleName(item.rule)}>{ruleName(item.rule)}</span>
+                  <code class="gr-id" dir="ltr" title={item.rule}>{item.rule}</code>
                   <span class="wf-count">{item.count}</span>
                 </span>
                 <small>{rule(item.rule)?.summary || rule(item.rule)?.message}</small>
@@ -590,15 +590,15 @@ export default function Guardrails(props: { directory: string; scenario?: Source
                                   >
                                     <span class="gr-row-top">
                                       <Chip severity={finding().severity} />
-                                      <span class="gr-name">{ruleName(finding().rule)}</span>
-                                      <code class="gr-id" dir="ltr">{finding().rule}</code>
+                                      <span class="gr-name" dir="auto" title={ruleName(finding().rule)}>{ruleName(finding().rule)}</span>
+                                      <code class="gr-id" dir="ltr" title={finding().rule}>{finding().rule}</code>
                                       <span class="gr-row-line">
                                         {finding().line === null
                                           ? t("orchestra.guardrails.wholeFile")
                                           : t("orchestra.guardrails.line", { line: finding().line ?? 0 })}
                                       </span>
                                     </span>
-                                    <span class="gr-row-message">{finding().message}</span>
+                                    <span class="gr-row-message" dir="auto" title={finding().message}>{finding().message}</span>
                                   </button>
                                 )}
                               </Show>
@@ -737,11 +737,11 @@ export default function Guardrails(props: { directory: string; scenario?: Source
       <Show
         when={ruleCount()}
         fallback={
-          <div class="mx-empty">
+          <div class="mx-empty" role="status">
             <strong>{t(rules().length ? "orchestra.guardrails.rules.none" : "orchestra.guardrails.rules.nothing")}</strong>
             <p>{t(rules().length ? "orchestra.guardrails.rules.noneBody" : "orchestra.guardrails.rules.nothingBody")}</p>
             <Show when={rules().length}>
-              <button type="button" class="mx-btn" onClick={() => setStore("filter", { ...anyFilter })}>{t("orchestra.guardrails.rules.clear")}</button>
+              <button type="button" class="mx-btn" onClick={() => { setStore("filter", { ...anyFilter }); elements.search?.focus() }}>{t("orchestra.guardrails.rules.clear")}</button>
             </Show>
           </div>
         }
@@ -766,9 +766,9 @@ export default function Guardrails(props: { directory: string; scenario?: Source
                             onClick={() => setStore("rule", item.id)}
                           >
                             <Chip severity={item.severity} />
-                            <span class="gr-name">{ruleName(item.id)}</span>
-                            <code class="gr-id" dir="ltr">{item.id}</code>
-                            <span>{item.message}</span>
+                            <span class="gr-name" dir="auto" title={ruleName(item.id)}>{ruleName(item.id)}</span>
+                            <code class="gr-id" dir="ltr" title={item.id}>{item.id}</code>
+                            <span dir="auto" title={item.message}>{item.message}</span>
                           </button>
                         </li>
                       )}
