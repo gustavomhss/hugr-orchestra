@@ -1,0 +1,478 @@
+{
+  "schema": "genesis-frozen-runtime-source-overlay/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "runtime_manifest": "apps/cli/script/genesis/runtime.json",
+  "runtime_manifest_git_blob": "5055a4707262ebdbf23f64595c472761de4d502f",
+  "counts": {
+    "source_groups": 20,
+    "exact": 9,
+    "changed": 11,
+    "s4_edges": 29,
+    "direct_exact": 2
+  },
+  "entries": [
+    {
+      "id": "SRC-0008",
+      "historical": {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": ".github/workflows/atlas-pilot.yml",
+        "git_blob_sha": "faa85f4d265a85fa0ace743fb86433a1e8730318",
+        "sha256": "4933b81381b91a6732a6be5fc243c98f93ea0da74c6a9fe0645a990fb7fbaba0"
+      },
+      "frozen_source": {
+        "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+        "path": ".github/workflows/atlas-pilot.yml",
+        "git_blob_sha": "e4a3036ffecd684d52c70a4c8cd346be9601e5c3"
+      },
+      "scope": "S4 source references only",
+      "consumers": [
+        "S4:L1:coverage-governance"
+      ],
+      "source_status": "CHANGED_GIT_BLOB_AT_RUNTIME_PIN",
+      "classification": "PINNED_SOURCE_DELTA_REVIEW_REQUIRED",
+      "semantic_approval": "UNCHANGED_HISTORICAL_SCOPE_ONLY",
+      "live_binding": "PENDING"
+    },
+    {
+      "id": "SRC-0479",
+      "historical": {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/atlas/docs/design/genesis-g3-recovery-contract.md",
+        "git_blob_sha": "508998c46060ffcd5eaeecdec6b068155c2b4999",
+        "sha256": "dc230ac5d0cdeaa5e4434b79f13ab6e849fbc6b9270b2b47316d30d4e957f9c4"
+      },
+      "frozen_source": {
+        "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+        "path": "modules/atlas/docs/design/genesis-g3-recovery-contract.md",
+        "git_blob_sha": "508998c46060ffcd5eaeecdec6b068155c2b4999"
+      },
+      "scope": "S4 source references only",
+      "consumers": [
+        "S4:L1:native-runtime-delta"
+      ],
+      "source_status": "EXACT_GIT_BLOB_AT_RUNTIME_PIN",
+      "classification": "EXACT_HISTORICAL_SOURCE_AT_RUNTIME_PIN_NOT_DEPLOYMENT_PROOF",
+      "semantic_approval": "UNCHANGED_HISTORICAL_SCOPE_ONLY",
+      "live_binding": "PENDING"
+    },
+    {
+      "id": "SRC-0480",
+      "historical": {
+        "commit": "e3a8ab8cf56dbff1ee91272df51ffa398d882aa1",
+        "path": "modules/atlas/docs/design/genesis-native-runtime.md",
+        "git_blob_sha": "18eee085d4afc46e0c2179a5cc60a1e8f90b5127",
+        "sha256": "b8a59c5e23e21137e6b3eb74144dd7bf273ddce683e7e2b2eb5d8db56d4132ec"
+      },
+      "frozen_source": {
+        "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+        "path": "modules/atlas/docs/design/genesis-native-runtime.md",
+        "git_blob_sha": "c9939b8b2755fda6bfc2493fe0cfb8382f94a34d"
+      },
+      "scope": "S4 source references only",
+      "consumers": [
+        "S4:L1:native-runtime-delta"
+      ],
+      "source_status": "CHANGED_GIT_BLOB_AT_RUNTIME_PIN",
+      "classification": "PINNED_SOURCE_DELTA_REVIEW_REQUIRED",
+      "semantic_approval": "UNCHANGED_HISTORICAL_SCOPE_ONLY",
+      "live_binding": "PENDING"
+    },
+    {
+      "id": "SRC-0481",
+      "historical": {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/atlas/docs/design/genesis-ownership-plan.md",
+        "git_blob_sha": "b45a73f17c34341097a8c8725a1df6260cd273b5",
+        "sha256": "6164db5c520fd86f12f36b0165bae8cd5b4091a62d7b80596b77774f9a26d697"
+      },
+      "frozen_source": {
+        "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+        "path": "modules/atlas/docs/design/genesis-ownership-plan.md",
+        "git_blob_sha": "b45a73f17c34341097a8c8725a1df6260cd273b5"
+      },
+      "scope": "S4 source references only",
+      "consumers": [
+        "S4:L1:native-runtime-delta"
+      ],
+      "source_status": "EXACT_GIT_BLOB_AT_RUNTIME_PIN",
+      "classification": "EXACT_HISTORICAL_SOURCE_AT_RUNTIME_PIN_NOT_DEPLOYMENT_PROOF",
+      "semantic_approval": "UNCHANGED_HISTORICAL_SCOPE_ONLY",
+      "live_binding": "PENDING"
+    },
+    {
+      "id": "SRC-0486",
+      "historical": {
+        "commit": "9a2be7fa2d0d54b0000657a0060cb0a200e04bb0",
+        "path": "modules/atlas/packages/adapter-io/src/genesis-native-binding.ts",
+        "git_blob_sha": "64d29d3e67dea3bb826be5960a5b9bbf6719edc0",
+        "sha256": "ef424a0b5bdb9590f48b8b21b418de1aa033189578790c0bb93a92e1c1d38021"
+      },
+      "frozen_source": {
+        "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+        "path": "modules/atlas/packages/adapter-io/src/genesis-native-binding.ts",
+        "git_blob_sha": "64d29d3e67dea3bb826be5960a5b9bbf6719edc0",
+        "implementation_manifest_key": "binding",
+        "sha256": "ef424a0b5bdb9590f48b8b21b418de1aa033189578790c0bb93a92e1c1d38021"
+      },
+      "scope": "S4 source references only",
+      "consumers": [
+        "S4:L1:native-runtime-delta"
+      ],
+      "source_status": "EXACT_GIT_BLOB_AT_RUNTIME_PIN",
+      "classification": "EXACT_MANIFEST_BOUND_IMPLEMENTATION_SOURCE",
+      "semantic_approval": "UNCHANGED_HISTORICAL_SCOPE_ONLY",
+      "live_binding": "PENDING"
+    },
+    {
+      "id": "SRC-0488",
+      "historical": {
+        "commit": "e3a8ab8cf56dbff1ee91272df51ffa398d882aa1",
+        "path": "modules/atlas/packages/adapter-io/src/genesis-native-io.ts",
+        "git_blob_sha": "01a218ede3f71ef585fd280bc183e545f2a94321",
+        "sha256": "04d04c1ad64d5f8f916d5416df650d23e13aba997ad19baf78e6ec32e9397983"
+      },
+      "frozen_source": {
+        "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+        "path": "modules/atlas/packages/adapter-io/src/genesis-native-io.ts",
+        "git_blob_sha": "01a218ede3f71ef585fd280bc183e545f2a94321",
+        "implementation_manifest_key": "io",
+        "sha256": "04d04c1ad64d5f8f916d5416df650d23e13aba997ad19baf78e6ec32e9397983"
+      },
+      "scope": "S4 source references only",
+      "consumers": [
+        "S4:L1:native-runtime-delta"
+      ],
+      "source_status": "EXACT_GIT_BLOB_AT_RUNTIME_PIN",
+      "classification": "EXACT_MANIFEST_BOUND_IMPLEMENTATION_SOURCE",
+      "semantic_approval": "UNCHANGED_HISTORICAL_SCOPE_ONLY",
+      "live_binding": "PENDING"
+    },
+    {
+      "id": "SRC-0489",
+      "historical": {
+        "commit": "e3a8ab8cf56dbff1ee91272df51ffa398d882aa1",
+        "path": "modules/atlas/packages/adapter-io/src/genesis-native.ts",
+        "git_blob_sha": "f89413ad102fba2d2d56fbf65da14c4d7e5b6c90",
+        "sha256": "bb6b0c2bbcb8bc20f804344c9015c3f19dac86a3f60264ccb50fe023308de312"
+      },
+      "frozen_source": {
+        "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+        "path": "modules/atlas/packages/adapter-io/src/genesis-native.ts",
+        "git_blob_sha": "187610f59758e185a8889412b9058b75eb6e62ca",
+        "implementation_manifest_key": "adapter",
+        "sha256": "07c8103ef3809ff6d91e8678fa4193e397706a93f7705fc990aaa29d32d44a84"
+      },
+      "scope": "S4 source references only",
+      "consumers": [
+        "S4:L1:native-runtime-delta"
+      ],
+      "source_status": "CHANGED_GIT_BLOB_AT_RUNTIME_PIN",
+      "classification": "MANIFEST_BOUND_IMPLEMENTATION_DELTA",
+      "semantic_approval": "UNCHANGED_HISTORICAL_SCOPE_ONLY",
+      "live_binding": "PENDING"
+    },
+    {
+      "id": "SRC-0495",
+      "historical": {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/atlas/packages/adapter-io/src/ownership-access.ts",
+        "git_blob_sha": "90c2f289b15916acf4764b67fa4c3903ec440c4e",
+        "sha256": "722070af827077f75f438d81747174037671aabc7128ddc869e538f290f99271"
+      },
+      "frozen_source": {
+        "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+        "path": "modules/atlas/packages/adapter-io/src/ownership-access.ts",
+        "git_blob_sha": "d1fbb41a7c009f9a0709ba29af601d6424c2c008"
+      },
+      "scope": "S4 source references only",
+      "consumers": [
+        "S4:L1:atlas-engine",
+        "S4:L1:atlas-host-genesis"
+      ],
+      "source_status": "CHANGED_GIT_BLOB_AT_RUNTIME_PIN",
+      "classification": "PINNED_SOURCE_DELTA_REVIEW_REQUIRED",
+      "semantic_approval": "UNCHANGED_HISTORICAL_SCOPE_ONLY",
+      "live_binding": "PENDING"
+    },
+    {
+      "id": "SRC-0496",
+      "historical": {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/atlas/packages/adapter-io/src/ownership-input.ts",
+        "git_blob_sha": "c6afd6a35071a2487a1168cea5ed1ad26379c376",
+        "sha256": "71c14819e60f81482c34f3fd84b47a08a972bcba5b19914e3b95d5a78161bc78"
+      },
+      "frozen_source": {
+        "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+        "path": "modules/atlas/packages/adapter-io/src/ownership-input.ts",
+        "git_blob_sha": "ef317aab980f42601ce78269fcfba10649f06735"
+      },
+      "scope": "S4 source references only",
+      "consumers": [
+        "S4:L1:ownership-boundaries",
+        "S4:L1:atlas-host-genesis",
+        "S4:L1:coverage-governance",
+        "S4:L1:native-runtime-delta"
+      ],
+      "source_status": "CHANGED_GIT_BLOB_AT_RUNTIME_PIN",
+      "classification": "PINNED_SOURCE_DELTA_REVIEW_REQUIRED",
+      "semantic_approval": "UNCHANGED_HISTORICAL_SCOPE_ONLY",
+      "live_binding": "PENDING"
+    },
+    {
+      "id": "SRC-0497",
+      "historical": {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/atlas/packages/adapter-io/src/ownership-rebuild.ts",
+        "git_blob_sha": "233c007b97aa32a7714712a6ddcf05bf9d04b029",
+        "sha256": "83d3228e62d4f1ecbb027971a5263d39a0fa7fb78424f818e4d0cf07879583fa"
+      },
+      "frozen_source": {
+        "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+        "path": "modules/atlas/packages/adapter-io/src/ownership-rebuild.ts",
+        "git_blob_sha": "fb443280dddb74d4d0b5df307449179e022a781a"
+      },
+      "scope": "S4 source references only",
+      "consumers": [
+        "S4:L1:atlas-host-genesis"
+      ],
+      "source_status": "CHANGED_GIT_BLOB_AT_RUNTIME_PIN",
+      "classification": "PINNED_SOURCE_DELTA_REVIEW_REQUIRED",
+      "semantic_approval": "UNCHANGED_HISTORICAL_SCOPE_ONLY",
+      "live_binding": "PENDING"
+    },
+    {
+      "id": "SRC-0503",
+      "historical": {
+        "commit": "e3a8ab8cf56dbff1ee91272df51ffa398d882aa1",
+        "path": "modules/atlas/packages/adapter-io/test/genesis-native.test.ts",
+        "git_blob_sha": "6d23739f9e83abf47bef3f3bd9b4932085d84e18",
+        "sha256": "d0997dd5d07cd178eedb912af64623456f01fcfc7b467fa5f8c324db7018e665"
+      },
+      "frozen_source": {
+        "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+        "path": "modules/atlas/packages/adapter-io/test/genesis-native.test.ts",
+        "git_blob_sha": "fcb6b787dce85bb275d1b8772e7afd34718b0d5c"
+      },
+      "scope": "S4 source references only",
+      "consumers": [
+        "S4:L1:native-runtime-delta"
+      ],
+      "source_status": "CHANGED_GIT_BLOB_AT_RUNTIME_PIN",
+      "classification": "PINNED_SOURCE_DELTA_REVIEW_REQUIRED",
+      "semantic_approval": "UNCHANGED_HISTORICAL_SCOPE_ONLY",
+      "live_binding": "PENDING"
+    },
+    {
+      "id": "SRC-0509",
+      "historical": {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/atlas/packages/knowledge/src/ownership/read.ts",
+        "git_blob_sha": "952593d8371224614bfac7c1bca7c3f3808ddcb3",
+        "sha256": "2f0183c0e9e7c57eee19cbae881bf9463aecdd7686d3c12d5c3542f76825cb15"
+      },
+      "frozen_source": {
+        "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+        "path": "modules/atlas/packages/knowledge/src/ownership/read.ts",
+        "git_blob_sha": "1d5fcd0fa67fe4532c9531b3184750144914b523"
+      },
+      "scope": "S4 source references only",
+      "consumers": [
+        "S4:L1:atlas-engine",
+        "S4:L1:atlas-host-genesis",
+        "S4:L1:native-runtime-delta"
+      ],
+      "source_status": "CHANGED_GIT_BLOB_AT_RUNTIME_PIN",
+      "classification": "PINNED_SOURCE_DELTA_REVIEW_REQUIRED",
+      "semantic_approval": "UNCHANGED_HISTORICAL_SCOPE_ONLY",
+      "live_binding": "PENDING"
+    },
+    {
+      "id": "SRC-0510",
+      "historical": {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/atlas/packages/knowledge/src/ownership/shape.ts",
+        "git_blob_sha": "5be28ef3965192347e07deccbc79e7d7b1d1f24a",
+        "sha256": "d70930329d856cfa6dec54e8678e4a6200a388203c7a81c86aa1a3bcf453c338"
+      },
+      "frozen_source": {
+        "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+        "path": "modules/atlas/packages/knowledge/src/ownership/shape.ts",
+        "git_blob_sha": "33c5f414ac4264a42b013cc51dca6f07c56e57bb"
+      },
+      "scope": "S4 source references only",
+      "consumers": [
+        "S4:L1:atlas-engine"
+      ],
+      "source_status": "CHANGED_GIT_BLOB_AT_RUNTIME_PIN",
+      "classification": "PINNED_SOURCE_DELTA_REVIEW_REQUIRED",
+      "semantic_approval": "UNCHANGED_HISTORICAL_SCOPE_ONLY",
+      "live_binding": "PENDING"
+    },
+    {
+      "id": "SRC-0511",
+      "historical": {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/atlas/packages/knowledge/src/ownership/types.ts",
+        "git_blob_sha": "05cb2ae05d296764ce2e786d07b28b36d7428cb7",
+        "sha256": "ae9928471713857e5a07b11df1090db7bb16a65f9f9e0b045a4ff4760c8f2302"
+      },
+      "frozen_source": {
+        "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+        "path": "modules/atlas/packages/knowledge/src/ownership/types.ts",
+        "git_blob_sha": "75e76c32c51e88cced872308e6e183fd05792bc5"
+      },
+      "scope": "S4 source references only",
+      "consumers": [
+        "S4:L1:ownership-boundaries",
+        "S4:L1:native-runtime-delta"
+      ],
+      "source_status": "CHANGED_GIT_BLOB_AT_RUNTIME_PIN",
+      "classification": "PINNED_SOURCE_DELTA_REVIEW_REQUIRED",
+      "semantic_approval": "UNCHANGED_HISTORICAL_SCOPE_ONLY",
+      "live_binding": "PENDING"
+    },
+    {
+      "id": "SRC-0512",
+      "historical": {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/atlas/packages/knowledge/src/ownership/update-plan.ts",
+        "git_blob_sha": "a0aeefe85adf859ac7dbcaddbacf33b8e99878d7",
+        "sha256": "4b181d2720a002dbb65891a27e2c9769d0f8b3bd5d32458efd9c6edc517ac4bb"
+      },
+      "frozen_source": {
+        "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+        "path": "modules/atlas/packages/knowledge/src/ownership/update-plan.ts",
+        "git_blob_sha": "57ce1df66cf335a68b40d30aea497488d6f8215c"
+      },
+      "scope": "S4 source references only",
+      "consumers": [
+        "S4:L1:atlas-engine"
+      ],
+      "source_status": "CHANGED_GIT_BLOB_AT_RUNTIME_PIN",
+      "classification": "PINNED_SOURCE_DELTA_REVIEW_REQUIRED",
+      "semantic_approval": "UNCHANGED_HISTORICAL_SCOPE_ONLY",
+      "live_binding": "PENDING"
+    },
+    {
+      "id": "SRC-0515",
+      "historical": {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/atlas/scripts/ownership-pilot.ts",
+        "git_blob_sha": "6d560596653d640b86f1f0111119340d47dce689",
+        "sha256": "3a6b64409f63129e271c098b5aaedc14fa8f6ed6dfc32d7b261e37d14d90c100"
+      },
+      "frozen_source": {
+        "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+        "path": "modules/atlas/scripts/ownership-pilot.ts",
+        "git_blob_sha": "6d560596653d640b86f1f0111119340d47dce689"
+      },
+      "scope": "S4 source references only",
+      "consumers": [
+        "S4:L1:ownership-boundaries",
+        "S4:L1:atlas-host-genesis",
+        "S4:L1:native-runtime-delta"
+      ],
+      "source_status": "EXACT_GIT_BLOB_AT_RUNTIME_PIN",
+      "classification": "EXACT_HISTORICAL_SOURCE_AT_RUNTIME_PIN_NOT_DEPLOYMENT_PROOF",
+      "semantic_approval": "UNCHANGED_HISTORICAL_SCOPE_ONLY",
+      "live_binding": "PENDING"
+    },
+    {
+      "id": "SRC-1238",
+      "historical": {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "script/atlas-genesis/checkpoint-continuation-policy.mjs",
+        "git_blob_sha": "b34bea0c179d8417ca9a0682b44d538f7bd58af4",
+        "sha256": "0aecf95170acd5daaf86ff94a1eb21651e7d2bcc9f6e528725b82daa223375b6"
+      },
+      "frozen_source": {
+        "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+        "path": "script/atlas-genesis/checkpoint-continuation-policy.mjs",
+        "git_blob_sha": "b34bea0c179d8417ca9a0682b44d538f7bd58af4"
+      },
+      "scope": "S4 source references only",
+      "consumers": [
+        "S4:L1:coverage-governance"
+      ],
+      "source_status": "EXACT_GIT_BLOB_AT_RUNTIME_PIN",
+      "classification": "EXACT_HISTORICAL_SOURCE_AT_RUNTIME_PIN_NOT_DEPLOYMENT_PROOF",
+      "semantic_approval": "UNCHANGED_HISTORICAL_SCOPE_ONLY",
+      "live_binding": "PENDING"
+    },
+    {
+      "id": "SRC-1239",
+      "historical": {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "script/atlas-genesis/checkpoint.mjs",
+        "git_blob_sha": "a1180f6c594722f27eba2b2a8f169c22902b7d61",
+        "sha256": "5c30d134060915b32c0ae467b7ee5e6c7234202efe8e9aeac8979bef2ae257f7"
+      },
+      "frozen_source": {
+        "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+        "path": "script/atlas-genesis/checkpoint.mjs",
+        "git_blob_sha": "a1180f6c594722f27eba2b2a8f169c22902b7d61"
+      },
+      "scope": "S4 source references only",
+      "consumers": [
+        "S4:L1:coverage-governance"
+      ],
+      "source_status": "EXACT_GIT_BLOB_AT_RUNTIME_PIN",
+      "classification": "EXACT_HISTORICAL_SOURCE_AT_RUNTIME_PIN_NOT_DEPLOYMENT_PROOF",
+      "semantic_approval": "UNCHANGED_HISTORICAL_SCOPE_ONLY",
+      "live_binding": "PENDING"
+    },
+    {
+      "id": "SRC-1240",
+      "historical": {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "script/atlas-genesis/index-reuse.mjs",
+        "git_blob_sha": "b58a71d463f30507c6e7fad90a8a45c0f003c0f3",
+        "sha256": "7d7fb629e4ccecd44e90be9283a64fd188a33aa1abdb6d8ccec1f0914163130a"
+      },
+      "frozen_source": {
+        "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+        "path": "script/atlas-genesis/index-reuse.mjs",
+        "git_blob_sha": "b58a71d463f30507c6e7fad90a8a45c0f003c0f3"
+      },
+      "scope": "S4 source references only",
+      "consumers": [
+        "S4:L1:coverage-governance"
+      ],
+      "source_status": "EXACT_GIT_BLOB_AT_RUNTIME_PIN",
+      "classification": "EXACT_HISTORICAL_SOURCE_AT_RUNTIME_PIN_NOT_DEPLOYMENT_PROOF",
+      "semantic_approval": "UNCHANGED_HISTORICAL_SCOPE_ONLY",
+      "live_binding": "PENDING"
+    },
+    {
+      "id": "SRC-1243",
+      "historical": {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "script/atlas-genesis/realdata-evaluate.mjs",
+        "git_blob_sha": "9b56095bbd580b3d549fe4c160bbee52535bcc19",
+        "sha256": "b838625fcf6eb1c050b01f76d37caed9b3e76eabfefb1aa95a087688f6da12ac"
+      },
+      "frozen_source": {
+        "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+        "path": "script/atlas-genesis/realdata-evaluate.mjs",
+        "git_blob_sha": "9b56095bbd580b3d549fe4c160bbee52535bcc19"
+      },
+      "scope": "S4 source references only",
+      "consumers": [
+        "S4:L1:coverage-governance"
+      ],
+      "source_status": "EXACT_GIT_BLOB_AT_RUNTIME_PIN",
+      "classification": "EXACT_HISTORICAL_SOURCE_AT_RUNTIME_PIN_NOT_DEPLOYMENT_PROOF",
+      "semantic_approval": "UNCHANGED_HISTORICAL_SCOPE_ONLY",
+      "live_binding": "PENDING"
+    }
+  ],
+  "limits": [
+    "Exact Git object at frozen revision resolves the historical source locator only. Only explicit manifest implementation digests attest the named implementation sources.",
+    "No inference that old pilot workflows or docs are deployed. Changed objects retain pending delta review.",
+    "S4 consumers only. Additional cross-lane references must be reconciled independently.",
+    "No new judgment, binding, activation or CI execution."
+  ],
+  "publication": "NOT_AUTHORIZED"
+}

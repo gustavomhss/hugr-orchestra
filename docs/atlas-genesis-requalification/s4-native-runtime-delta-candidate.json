@@ -1,0 +1,49 @@
+{
+  "schema": "genesis-scoped-document-delta/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "scope": "atlas-continuity-rag-genesis",
+  "key": "S4:L1:native-runtime-delta",
+  "body_sha256_before": "398f61ce3af0a5a72871a8c3c381e542815e857dcf20bde08d34550a2650a3a8",
+  "body_bytes_before": 11980,
+  "body_policy": "APPEND_ONLY_PRESERVE_HISTORICAL_TEXT",
+  "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "implementation_manifest_sha256": "a50c7acae33c01ba9eab5dfe95f847fcaa5501d0d3a73857171f398dd2529675",
+  "append_markdown": "\n## Adendo de compatibilidade — runtime congelado no Desktop (08/12/2026)\n\nO documento acima preserva as condições e limites da execução histórica S4/R1. A distribuição corrente, no baseline `96f273df8a5896e6aef0343b60d5a424ba5e2f66`, seleciona um runtime separado pelo manifesto `apps/cli/script/genesis/runtime.json`, que nomeia a revisão `34da8aa2aa2685324894aa3f8c52cfcf6d525b12` e o SHA-256 do bundle `a50c7acae33c01ba9eab5dfe95f847fcaa5501d0d3a73857171f398dd2529675`. A ausência dos módulos originais na árvore atual não implica perda da implementação: os caminhos devem ser consultados na revisão congelada, não apresentados como arquivos atuais do checkout.\n\nNo adapter congelado, a leitura de referências de fonte e a leitura de inputs `file:` passam a usar a constante exportada `ownershipInputMaxBytes`, em vez do literal histórico de 256.000 bytes. A revisão congelada define a constante como `2 * 1024 * 1024` (2 MiB). Essa alteração amplia o teto das duas chamadas e da observação de ownership; não converte arquivo indisponível em input aceito, nem demonstra qualificação de um arquivo específico. O limite histórico indicado acima continua correto para a revisão a que se refere.\n\nO manifesto atual conserva os mesmos digests das implementações de binding e IO citadas pelo documento histórico. O digest do adapter é diferente. Os demais arquivos encontrados na revisão congelada não devem ser tratados automaticamente como bytes comprovadamente incorporados ao executável, nem como evidência de execução atual.\n\nA distribuição Desktop já dispõe de instalação por projeto e de reader nativo fixado ao manifesto de distribuição. Os testes sintéticos de instalação não são recibos de publicação dos 190 documentos reais. Preparação, binding independente, publicação, seleção da geração e leitura pelo consumidor continuam portas distintas. Este adendo é candidato de revisão; nenhum novo parecer ou binding foi emitido.\n",
+  "evidence": [
+    {
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "path": "apps/cli/script/genesis/runtime.json",
+      "git_blob_sha": "5055a4707262ebdbf23f64595c472761de4d502f",
+      "source_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "implementation": {
+        "adapter": "07c8103ef3809ff6d91e8678fa4193e397706a93f7705fc990aaa29d32d44a84",
+        "format": "fe68c090812df6c15fc2dab9d36ec79315e8198908bc7e8570859454da600e21",
+        "io": "04d04c1ad64d5f8f916d5416df650d23e13aba997ad19baf78e6ec32e9397983",
+        "binding": "ef424a0b5bdb9590f48b8b21b418de1aa033189578790c0bb93a92e1c1d38021"
+      }
+    },
+    {
+      "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "path": "modules/atlas/packages/adapter-io/src/genesis-native.ts",
+      "git_blob_sha": "187610f59758e185a8889412b9058b75eb6e62ca",
+      "sha256": "07c8103ef3809ff6d91e8678fa4193e397706a93f7705fc990aaa29d32d44a84",
+      "lines": [
+        10,
+        57,
+        67
+      ]
+    },
+    {
+      "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "path": "modules/atlas/packages/adapter-io/src/ownership-input.ts",
+      "git_blob_sha": "ef317aab980f42601ce78269fcfba10649f06735",
+      "lines": [
+        10,
+        174,
+        184
+      ]
+    }
+  ],
+  "state": "CANDIDATE_NOT_JUDGED",
+  "publication": "NOT_AUTHORIZED"
+}
