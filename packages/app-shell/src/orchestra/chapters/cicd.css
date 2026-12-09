@@ -165,3 +165,30 @@
   outline: 2px solid var(--mx-blue);
   outline-offset: 1px;
 }
+
+/* Keep pipeline actions and source rows reachable in narrow embedded panels. */
+.mx-page[data-mx-page="cicd"] > .mx-inner {
+  container: cicd-inventory / inline-size;
+}
+.mx-page[data-mx-page="cicd"] .mx-card-foot {
+  border-block-start: 1px solid var(--mx-line);
+}
+@container cicd-inventory (max-width: 440px) {
+  .mx-page[data-mx-page="cicd"] .mx-card-foot > div {
+    flex: 1 1 100%;
+  }
+  .mx-page[data-mx-page="cicd"] .mx-card-foot .mx-btn {
+    flex: 1 1 112px;
+    min-block-size: 36px;
+    text-align: center;
+    justify-content: center;
+  }
+  .mx-page[data-mx-page="cicd"] [data-slot="cicd-workflows"] .mx-row > .mx-btn {
+    flex: 1 1 100%;
+    min-block-size: 36px;
+    justify-content: center;
+  }
+}
+.cicd-dialog .mx-log:focus-visible {
+  outline-offset: -2px;
+}
