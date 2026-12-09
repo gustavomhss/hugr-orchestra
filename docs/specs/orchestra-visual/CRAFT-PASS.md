@@ -139,3 +139,12 @@ Next surface pass (not included in the Inbox qualification):
 - `1efacf02`: update design contract for both surfaces.
 
 These new surface changes are source-reviewed but not yet CI-qualified or visually accepted. No full matrix, merge, or claim of 500 completed improvements.
+
+## Activity Monitor, Command Palette and directory picker — follow-through
+
+- `4d977326`: extend the actual Monitor browser journey with keyboard disclosure and compact worktree table/evidence geometry.
+- `8037b48e` + `34eaaecb`: populate the existing compact-navigation fixture and cover Command Palette session result identity, long project metadata, desktop/compact geometry and keyboard close in both themes.
+- [Linux run 48196335589](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48196335589), pinned to `34eaaecbf5215a876d6486c1167912a2365c1eb8`: DOM job 147936997072 passed 25 tests in three files, 602 assertions; no Omni behavior exercised. Contracts job 147936997579 passed app/E2E typecheck, 78 guardrails across 240 changed paths with zero findings/errors, canonical palette generation and 16 palette tests (100 assertions). Browser job 147936997578 is still in progress at this checkpoint; do not claim visual acceptance yet.
+- `0fc16c4d` + `cdff55b2`: retain the complete absolute directory path on hover, isolate authored direction, announce loading/failure with status/alert semantics, and bound compact navigation controls and selection scrolling.
+- `d2eb1817` + `44a8b924`: extend the actual picker fixture with clipped long-path selection and update the design contract.
+- [Linux run 48196607931](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48196607931) qualifies the directory changes at `44a8b9242167374e96d43b79dbdd5d57d35accf0`; currently in progress. The temporary workflow remains on the campaign branch until qualification is reconciled, then remove it. No new product branch, no full-matrix or merge assertion, no 500-improvement completion claim.
