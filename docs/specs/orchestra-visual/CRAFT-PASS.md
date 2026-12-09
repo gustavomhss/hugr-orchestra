@@ -862,3 +862,73 @@ Source-level implementation only. The Board decision-option CSS was further scop
 Source-level implementation checkpoint only. Three atomic product commits were applied to the existing craft branch. The follow-through correction in `e9ea4c9a` confines the separate Dock path row to the compact pane and is not counted again. Grouped declarations supporting the same user-facing refinement count once; counts are implementation entries rather than a test or visual acceptance count. No manual CI dispatch, executed tests, rendered screenshots, new branch or merge. Functional logic for artifact and process operations, PR creation, provider actions, source publication, and RAG storage and pipeline settings remains unchanged. The second implementation block is complete; qualification, including typecheck, palette parity, guardrails, compact/RTL, keyboard and visual regression checks, remains pending for the owner-directed consolidated gate.
 
 **New cadence progress: 500 / 1,000 implemented, 0 / 1,000 qualified; block 2: 250 / 250.** Block 3 starts at C0501.
+
+### Block 3 — continuation: Composer docks, recovery, provider onboarding and selectors
+
+| ID | Product refinement | Evidence commit | Evidence files (basename) |
+| --- | --- | --- | --- |
+| C0501 | Follow-up dock exposes one keyboard-operable disclosure instead of nested interactive controls | `2614945e` | `session-followup-dock.tsx` |
+| C0502 | Collapsed follow-up preview preserves authored direction and full hover identity | `2614945e` | `session-followup-dock.tsx` |
+| C0503 | Follow-up inventory has bounded scrolling and readable scroll affordance | `2614945e` | `session-followup-dock.tsx` |
+| C0504 | Queued follow-up rows wrap the full message and retain separated action space | `2614945e` | `session-followup-dock.tsx` |
+| C0505 | Follow-up sending state identifies the affected message and inventory | `2614945e` | `session-followup-dock.tsx` |
+| C0506 | Revert dock exposes one keyboard-operable disclosure instead of nested interactive controls | `2614945e` | `session-revert-dock.tsx` |
+| C0507 | Collapsed restore preview preserves authored direction and full hover identity | `2614945e` | `session-revert-dock.tsx` |
+| C0508 | Restore inventory preserves full message text, wraps actions and separates rows | `2614945e` | `session-revert-dock.tsx` |
+| C0509 | Restore inventory contains scrolling and exposes the active restore state | `2614945e` | `session-revert-dock.tsx` |
+| C0510 | Todo dock exposes a single keyboard-operable disclosure with expanded-state semantics | `2614945e` | `session-todo-dock.tsx` |
+| C0511 | Todo dock preview preserves authored direction and complete hover text | `2614945e` | `session-todo-dock.tsx` |
+| C0512 | Todo inventory retains scroll affordance and contains scrolling | `2614945e` | `session-todo-dock.tsx` |
+| C0513 | Agent question text and option descriptions preserve authored reading direction | `2614945e` | `session-question-dock.tsx` |
+| C0514 | Agent question progress exposes the current step to assistive reading | `2614945e` | `session-question-dock.tsx` |
+| C0515 | Agent question dock exposes the collapsed/expanded and submitting states | `2614945e` | `session-question-dock.tsx` |
+| C0516 | Custom question answer editor has a named field and authored reading direction | `2614945e` | `session-question-dock.tsx` |
+| C0517 | Custom question answer editing does not submit Enter while an IME composition is active | `2614945e` | `session-question-dock.tsx` |
+| C0518 | Permission reply controls expose the responding state without changing grant decisions | `2614945e` | `session-permission-dock.tsx` |
+| C0519 | Permission hook prose and exact requested pattern identities retain appropriate reading direction | `2614945e` | `session-permission-dock.tsx` |
+| C0520 | Execution recovery card contains long content and exposes pending recovery state | `2614945e` | `execution-recovery-notice.tsx` |
+| C0521 | Execution recovery load failure and retry wrap without pushing controls outside the card | `2614945e` | `execution-recovery-notice.tsx` |
+| C0522 | Execution recovery attempt disclosure retains visible keyboard focus and a separate exact identifier surface | `2614945e` | `execution-recovery-notice.tsx` |
+| C0523 | Execution recovery tool receipts distinguish tool identity, call reference and readable evidence | `2614945e` | `execution-recovery-notice.tsx` |
+| C0524 | Execution recovery evidence and note inputs preserve authored direction and visible focus | `2614945e` | `execution-recovery-notice.tsx` |
+| C0525 | Execution recovery resolution actions wrap and retain keyboard focus and target height | `2614945e` | `execution-recovery-notice.tsx` |
+| C0526 | Reviewed execution records separate the note and consecutive tool receipts | `2614945e` | `execution-recovery-notice.tsx` |
+| C0527 | Session history recovery distinguishes failure from ongoing recovery and retains a reachable retry | `2614945e` | `history-recovery-notice.tsx` |
+| C0528 | Timeline error cards preserve paragraph breaks and wrap long text and recovery action labels | `2614945e` | `timeline-error-row.tsx` |
+| C0529 | Timeline diff expansion controls reference the actual controlled list | `2614945e` | `timeline-diff-summary-row.tsx` |
+| C0530 | Timeline diff filenames and directories preserve exact technical ordering and full hover identity | `2614945e` | `timeline-diff-summary-row.tsx` |
+| C0531 | Shared confirmation footer accommodates long action labels at compact widths | `2614945e` | `dialog-confirm-choice.tsx` |
+| C0532 | Provider picker keyboard navigation scrolls the focused result into view | `9eab31a8` | `dialog-connect-provider.tsx` |
+| C0533 | Provider picker Enter respects composition and pending state and does not duplicate native button activation | `9eab31a8` | `dialog-connect-provider.tsx` |
+| C0534 | Provider picker search field has a named input and authored direction | `9eab31a8` | `dialog-connect-provider.tsx` |
+| C0535 | Provider inventory contains scrolling with a visible scrollbar | `9eab31a8` | `dialog-connect-provider.tsx` |
+| C0536 | Provider inventory rows wrap complete provider names and expose a distinct keyboard focus ring | `9eab31a8` | `dialog-connect-provider.tsx` |
+| C0537 | Provider group headings and empty inventory remain readable and the empty state is announced | `9eab31a8` | `dialog-connect-provider.tsx` |
+| C0538 | Provider authentication method choices distinguish title from hint and retain visible focus | `9eab31a8` | `dialog-connect-provider.tsx` |
+| C0539 | Provider key form exposes its pending submission state | `9eab31a8` | `dialog-connect-provider.tsx` |
+| C0540 | Provider connection label and authorization-code inputs preserve appropriate authored and technical direction | `9eab31a8` | `dialog-connect-provider.tsx` |
+| C0541 | Provider connection failures wrap and retain authored direction | `9eab31a8` | `dialog-connect-provider.tsx` |
+| C0542 | Provider sign-in waiting and progress states are announced | `9eab31a8` | `dialog-connect-provider.tsx` |
+| C0543 | Provider connection content scrolls within the available dialog height and accommodates a wrapping heading | `9eab31a8` | `dialog-connect-provider.tsx` |
+| C0544 | Custom provider form contains scrolling within the dynamic viewport | `9eab31a8` | `dialog-custom-provider.tsx` |
+| C0545 | Custom provider form exposes pending save state | `9eab31a8` | `dialog-custom-provider.tsx` |
+| C0546 | Custom provider ID, model ID, URL and header name preserve technical reading direction | `9eab31a8` | `dialog-custom-provider.tsx` |
+| C0547 | Custom provider and model display-name editors preserve authored reading direction | `9eab31a8` | `dialog-custom-provider.tsx` |
+| C0548 | Custom provider model and header entries use bounded wrapping rows with distinct visual boundaries | `9eab31a8` | `dialog-custom-provider.tsx` |
+| C0549 | Custom provider submit action remains reachable at compact widths | `9eab31a8` | `dialog-custom-provider.tsx` |
+| C0550 | Model tooltip displays complete values in an aligned responsive label/value grid | `9eab31a8` | `model-tooltip.tsx` |
+| C0551 | Legacy model tooltip wraps long content within the viewport | `9eab31a8` | `model-tooltip.tsx` |
+| C0552 | Model tooltip context limit uses the active locale for number formatting | `9eab31a8` | `model-tooltip.tsx` |
+| C0553 | Prompt project picker bounds its menu and list scrolling to the available viewport | `9eab31a8` | `prompt-project-selector.tsx` |
+| C0554 | Prompt project search and clear controls expose their keyboard focus and search identity | `9eab31a8` | `prompt-project-selector.tsx` |
+| C0555 | Prompt project server headings and selected project labels preserve readable authored identity | `9eab31a8` | `prompt-project-selector.tsx` |
+| C0556 | Prompt workspace picker bounds its existing-workspace submenu and exposes complete workspace paths | `9eab31a8` | `prompt-workspace-selector.tsx` |
+| C0557 | Prompt Git status retains exact branch reading direction and hover identity | `9eab31a8` | `prompt-workspace-selector.tsx` |
+| C0558 | Server edit form preserves appropriate technical URL and authored label direction | `9eab31a8` | `dialog-select-server.tsx` |
+| C0559 | Server form credential fields wrap into available columns without changing their masking | `9eab31a8` | `dialog-select-server.tsx` |
+| C0560 | Server list action column reserves less space while retaining its target | `9eab31a8` | `dialog-select-server.tsx` |
+| C0561 | Subagent model picker preserves full provider/model identity and wraps availability explanations | `9eab31a8` | `subagent-model-picker.tsx` |
+
+Source-level implementation only. Two atomic product commits were applied to the existing campaign branch. Related declarations implementing one user-facing behavior are grouped, not counted separately. No manual CI dispatch, tests executed, rendered screenshots, new branch or merge. No changes to credential masking, authorization policies, grant/deny decisions, session recovery decisions or backend contracts. Keyboard interaction, authored reading direction, disclosure structure and presentation were refined. Regression qualification remains pending, including the changed disclosure hit targets, keyboard/focus behavior, provider form geometry, IME, typecheck, guardrails and visual/palette parity. This is a partial implementation checkpoint, not acceptance evidence.
+
+**New cadence progress: 561 / 1,000 implemented, 0 / 1,000 qualified; block 3: 61 / 250.**
