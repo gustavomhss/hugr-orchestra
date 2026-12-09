@@ -155,3 +155,14 @@ Guards and Atlas Guard passed on both product revisions. The original Claude cur
 | `4adc903` / [48405164187](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48405164187) | Core shared context and conformance | Failure: one baseline deduplication assertion failed after an asymmetric hash matcher was used on the state reused by the next call. The digest assertion now checks the exact independently computed SHA-256 and the no-replay assertion is unchanged. Retest required; do not mark Core green. |
 
 `882ab0e` extracts turn-local native decision deduplication and once-only post-execution settlement into `HostedToolSettlement`. Existing Claude policy, actual authorization, native call pairing, hook envelope translation, and runner execution ports remain unchanged. The shared helper requires stable adapter-qualified identities; the Claude-specific fallback correlation is not generalized to new transports. Added standalone negative/concurrent controls and retained the real Claude SDK-seam tests. Both the new settlement and corrected context regression must be qualified before closing this cut.
+
+
+### Settlement and context regression closure
+
+| Revision / run | Scope | Result |
+| --- | --- | --- |
+| `882ab0e` / [48405661751](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48405661751) | Common settlement, conformance, boundaries and hosted ports | Success. |
+| `882ab0e` / [48405666764](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48405666764) | Claude native callback, gate, host and delivery regression | Success. |
+| `8aec288` / [48405854847](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48405854847) | Combined Core delivery, exact context digest, settlement and runner conformance | Success. |
+
+The exact digest and subsequent no-replay assertion passed; Guards and Atlas Guard also passed on `8aec288`. The next capability cut wires the negotiated descriptor intersection into real host admission and guards optional runner ports for questions, native compaction, live steering, notifications and todos. It preserves the legacy Claude capability profile. A runtime descriptor is an observation supplied by an adapter, not a live negotiation implementation; real ACP negotiation, resume, post-hook obligations, metering and complete provider qualification remain separate gates. No new provider is enabled.

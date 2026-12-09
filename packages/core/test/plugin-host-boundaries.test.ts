@@ -40,6 +40,15 @@ describe("Plugin Mode C09 — qualification intersection", () => {
     expect(enabled(undefined, "stream", full)).toBe(false)
     const unknown = "fixture-unknown-capability"
     expect(enabled({ documented: [unknown], qualified: [unknown] }, unknown, [unknown])).toBe(false)
+    const host: ExecutionHost.Interface = {
+      id: "fixture-intersection", stateKey: "fixtureIntersection",
+      capabilities: { documented: full, qualified: required },
+      negotiatedCapabilities: full,
+      describeModel: () => Effect.succeed({ status: "ready" }),
+      stream: () => Stream.empty,
+    }
+    expect(ExecutionHost.qualified(host)).toBe(true)
+    expect(ExecutionHost.supports(host, "native-tools")).toBe(false)
   })
 })
 
@@ -80,6 +89,63 @@ describe("Plugin Mode C09 — real runner admission and tool boundary", () => {
     expect(qualified.executions).toEqual([])
     expect(qualified.approvals).toEqual([])
     expect(qualified.native()).toEqual({ calls: 0, resolves: 0 })
+  }))
+})
+
+const optional = [...full, "questions", "live-steering", "native-compaction", "background-notifications", "todos"] as const
+const narrowed = fixture({
+  [alpha]: { documented: optional, qualified: optional },
+  [beta]: { documented: optional, qualified: optional },
+}, { negotiated: { [alpha]: ["stream", "session-identity", "context-delivery"], [beta]: required } })
+
+describe("Plugin Mode C09 — negotiated runtime descriptor and optional ports", () => {
+  narrowed.it.effect("missing negotiated mandatory capability refuses admission even with a qualified static profile", () => Effect.gen(function* () {
+    const { sessions } = yield* narrowed.setup
+    expect(ExecutionHost.qualified(narrowed.hosts[0]!)).toBe(false)
+    expect(yield* ExecutionHost.status(narrowed.registry, alpha)).toMatchObject({ qualification: "unqualified" })
+    const id = SessionMessage.ID.make("msg_negotiated_missing_cancel")
+    yield* sessions.prompt({ sessionID: Harness.sessionID, id, prompt: Prompt.make({ text: "retain negotiated input" }), resume: false })
+    expect(Exit.isFailure(yield* sessions.resume(Harness.sessionID).pipe(Effect.exit))).toBe(true)
+    expect(narrowed.turns).toHaveLength(0)
+    const { db } = yield* Database.Service
+    const input = yield* db.select().from(SessionInputTable).where(eq(SessionInputTable.id, id)).get().pipe(Effect.orDie)
+    expect(input?.promoted_seq).toBeNull()
+    expect(narrowed.native()).toEqual({ calls: 0, resolves: 0 })
+  }))
+
+  narrowed.it.effect("a negotiated text-only host cannot use unnegotiated optional ports", () => Effect.gen(function* () {
+    const { sessions } = yield* narrowed.setup
+    const host = narrowed.hosts[1]!
+    expect(ExecutionHost.qualified(host)).toBe(true)
+    for (const capability of ["orchestra-tools", "native-tools", "questions", "live-steering", "native-compaction", "background-notifications", "todos"] as const)
+      expect(ExecutionHost.supports(host, capability)).toBe(false)
+    narrowed.setScript((_id, turn) => Stream.unwrap(Effect.gen(function* () {
+      expect(turn.tools).toEqual([])
+      expect(yield* turn.steers.pipe(Stream.runCollect)).toEqual([])
+      const refused = [
+        yield* turn.question({ callID: "not-qualified", questions: [] }).pipe(Effect.exit),
+        yield* turn.memory.recall.pipe(Effect.exit),
+        yield* turn.memory.archive({ summary: "must not persist", trigger: "auto", nativeSessionID: "fixture" }).pipe(Effect.exit),
+        yield* turn.consumed("msg_not_delivered").pipe(Effect.exit),
+        yield* turn.notify({ id: "msg_unqualified_notification", text: "must not admit" }).pipe(Effect.exit),
+        yield* turn.todos([{ content: "must not write", status: "pending", priority: "medium" }]).pipe(Effect.exit),
+      ]
+      for (const result of refused) {
+        expect(Exit.isFailure(result)).toBe(true)
+        if (Exit.isFailure(result)) expect(String(Cause.squash(result.cause))).toContain("has no qualified")
+      }
+      return response("text only")
+    })))
+    yield* narrowed.send(sessions, Harness.otherSessionID, "allowed text")
+    expect(narrowed.turns).toHaveLength(1)
+    expect(narrowed.executions).toEqual([])
+    expect(narrowed.approvals).toEqual([])
+    const messages = yield* sessions.messages({ sessionID: Harness.otherSessionID })
+    expect(messages.filter((message) => message.type === "synthetic")).toEqual([])
+    const { db } = yield* Database.Service
+    const notification = yield* db.select().from(SessionInputTable).where(eq(SessionInputTable.id, SessionMessage.ID.make("msg_unqualified_notification"))).get().pipe(Effect.orDie)
+    expect(notification).toBeUndefined()
+    expect(narrowed.native()).toEqual({ calls: 0, resolves: 0 })
   }))
 })
 

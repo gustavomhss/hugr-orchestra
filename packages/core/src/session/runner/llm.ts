@@ -422,12 +422,14 @@ const layer = Layer.effect(
               ...(scoped ? { scope: scoped.scope } : {}),
               execute,
               authorize,
-              question: (input) => questions.ask({ sessionID: session.id, questions: input.questions }),
-              memory,
-              steers,
-              consumed: (id) => Effect.sync(() => void liveSteers.delete(id)),
-              notify,
-              todos: (list) => SessionTodo.write(db, events, { sessionID: session.id, todos: list }),
+              ...ExecutionHost.optionalPorts(host, {
+                question: (input) => questions.ask({ sessionID: session.id, questions: input.questions }),
+                memory,
+                steers,
+                consumed: (id) => Effect.sync(() => void liveSteers.delete(id)),
+                notify,
+                todos: (list) => SessionTodo.write(db, events, { sessionID: session.id, todos: list }),
+              }),
               state: ExecutionHost.state(db, session.id, host.stateKey),
             })
           : Stream.die("SessionRunner: no provider for this turn")

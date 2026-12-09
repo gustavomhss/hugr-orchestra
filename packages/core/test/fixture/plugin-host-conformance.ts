@@ -47,7 +47,10 @@ const fixtureProfile: QualificationProfile = {
   qualified: ["stream", "cancel", "session-identity", "context-delivery", "resume", "orchestra-tools", "native-tools"],
 }
 
-export function fixture(profiles: Readonly<Record<string, QualificationProfile>> = {}, options?: { readonly scriptOwnsState?: boolean }) {
+export function fixture(profiles: Readonly<Record<string, QualificationProfile>> = {}, options?: {
+  readonly scriptOwnsState?: boolean
+  readonly negotiated?: Readonly<Record<string, ReadonlyArray<string>>>
+}) {
   const turns: { host: string; session: string; users: string[]; prior: unknown }[] = []
   const executions: string[] = []
   const approvals: PermissionV2.AssertInput[] = []
@@ -60,6 +63,7 @@ export function fixture(profiles: Readonly<Record<string, QualificationProfile>>
     stateKey,
     providerID,
     capabilities: profiles[id] ?? fixtureProfile,
+    ...(options?.negotiated?.[id] !== undefined ? { negotiatedCapabilities: options.negotiated[id] } : {}),
     describeModel: ({ ref }) => Effect.succeed(
       denied.has(id) ? { status: "unavailable", reason: "host-unavailable" } as const :
         ref && ref.providerID !== providerID ? { status: "unsupported", reason: "host-model-unsupported" } as const :

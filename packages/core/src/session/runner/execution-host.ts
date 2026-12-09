@@ -4,7 +4,7 @@ import type { LLMError, LLMEvent, ToolDefinition } from "@orchestra/llm"
 import { Agent } from "@orchestra/schema/agent"
 import { ModelExecution } from "@orchestra/schema/model-execution"
 import { eq, sql } from "drizzle-orm"
-import { Cause, Context, Effect, Layer, Schema, Semaphore, type Stream } from "effect"
+import { Cause, Context, Effect, Layer, Schema, Semaphore, Stream } from "effect"
 import type { AgentV2 } from "../../agent"
 import type { Database } from "../../database/database"
 import { makeLocationNode } from "../../effect/app-node"
@@ -202,7 +202,8 @@ export function capabilityEnabled(
 ): boolean {
   return knownCapabilities.has(capability) && Array.isArray(profile?.documented) &&
     Array.isArray(profile?.qualified) && profile.documented.includes(capability) &&
-    profile.qualified.includes(capability) && (negotiated === undefined || negotiated.includes(capability))
+    profile.qualified.includes(capability) &&
+    (negotiated === undefined || Array.isArray(negotiated) && negotiated.includes(capability))
 }
 
 // Compatibility for the already shipped Claude host and legacy embeddings only. New adapters must
@@ -218,7 +219,11 @@ const legacyClaudeCapabilities: QualificationProfile = {
 
 export function supports(host: Interface | undefined, capability: Capability): boolean {
   if (!host) return false
-  return capabilityEnabled(host.capabilities ?? (host.id === "claude-code" ? legacyClaudeCapabilities : undefined), capability)
+  return capabilityEnabled(
+    host.capabilities ?? (host.id === "claude-code" ? legacyClaudeCapabilities : undefined),
+    capability,
+    host.negotiatedCapabilities,
+  )
 }
 
 export function qualified(host: Interface): boolean {
@@ -246,6 +251,11 @@ export interface Interface {
   readonly providerID?: ProviderV2.ID
   /** Missing qualification is unavailable, except for the existing Claude compatibility profile. */
   readonly capabilities?: QualificationProfile
+  /**
+   * Adapter-owned runtime capability observation, when a transport negotiates one. It can only narrow the
+   * documented/qualified set. Undefined preserves non-negotiating SDKs and legacy embeddings.
+   */
+  readonly negotiatedCapabilities?: ReadonlyArray<string>
   /** Optional for existing embeddings. Absence means unknown, not signed out. */
   readonly account?: AccountPort
   readonly describeModel: (input: {
@@ -253,6 +263,27 @@ export interface Interface {
     readonly model?: ModelV2.Info
   }) => Effect.Effect<Decision>
   readonly stream: (turn: Turn) => Stream.Stream<LLMEvent, LLMError>
+}
+
+type OptionalTurnPorts = Pick<Turn, "question" | "memory" | "steers" | "consumed" | "notify" | "todos">
+
+/** Preserve the shape of legacy Turn ports while refusing operations outside this host's qualified capabilities. */
+export function optionalPorts(host: Interface, ports: OptionalTurnPorts): OptionalTurnPorts {
+  const unavailable = (capability: Capability) =>
+    Effect.die(new Error(`Execution host ${host.id} has no qualified ${capability} capability`))
+  const steering = supports(host, "live-steering")
+  return {
+    question: supports(host, "questions") ? ports.question : () => unavailable("questions"),
+    memory: supports(host, "native-compaction") ? ports.memory : {
+      recall: unavailable("native-compaction"),
+      archive: () => unavailable("native-compaction"),
+    },
+    // No subscription means steers remain in the ordinary durable inbox rather than being promoted live.
+    steers: steering ? ports.steers : Stream.empty,
+    consumed: steering ? ports.consumed : () => unavailable("live-steering"),
+    notify: supports(host, "background-notifications") ? ports.notify : () => unavailable("background-notifications"),
+    todos: supports(host, "todos") ? ports.todos : () => unavailable("todos"),
+  }
 }
 
 export type Decision =
