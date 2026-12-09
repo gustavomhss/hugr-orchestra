@@ -133,6 +133,7 @@ export function AtlasKnowledgeLibrary(props: AtlasKnowledgeViewProps) {
             <Icon name="search" />
             <input
               type="search"
+              dir="auto"
               ref={(element) => (controls.search = element)}
               value={props.route.query.factSearch ?? ""}
               placeholder={language.t("orchestra.atlas.knowledge.search")}
@@ -140,6 +141,9 @@ export function AtlasKnowledgeLibrary(props: AtlasKnowledgeViewProps) {
               onInput={(event) => change({ factSearch: event.currentTarget.value })}
             />
           </label>
+          <Show when={filtered()}>
+            <Btn label={language.t("orchestra.atlas.v2.filter.clear")} onClick={clearFilters} />
+          </Show>
         </div>
         <details class="atk-library-filters" data-atlas-fact-filters>
           <summary>
@@ -164,16 +168,11 @@ export function AtlasKnowledgeLibrary(props: AtlasKnowledgeViewProps) {
                 <option value="T2">{language.t("orchestra.atlas.workspace.factAuthoritySuggestion")}</option>
               </select>
             </label>
-            <Show when={filtered()}>
-              <Btn
-                label={language.t("orchestra.atlas.v2.filter.clear")}
-                onClick={clearFilters}
-              />
-            </Show>
+
           </div>
         </details>
         <Show when={unavailable()}>
-          <p class="atk-notice">
+          <p class="atk-notice" role="status">
             <Icon name="info" />
             {language.t("orchestra.atlas.knowledge.partial")}
           </p>

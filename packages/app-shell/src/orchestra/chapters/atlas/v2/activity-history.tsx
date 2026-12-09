@@ -181,7 +181,7 @@ export function AtlasNativeHistory(props: {
                             </summary>
                             <dl class="atw-source-data">
                               <dt>{language.t("orchestra.atlas.activity.recordIdentity")}</dt>
-                              <dd><code>{record.eventId}</code></dd>
+                              <dd><code dir="ltr">{record.eventId}</code></dd>
                               <Show when={(delivery?.links ?? record.refs)?.length}>
                                 <dt>{language.t("orchestra.atlas.activity.recordReferences")}</dt>
                                 <dd><For each={delivery?.links ?? record.refs}>{(ref) => <code>{ref}</code>}</For></dd>
@@ -219,23 +219,23 @@ export function AtlasNativeHistory(props: {
                   </span>
                   <div class="atk-event-copy">
                     <header>
-                      <h4>{record.label || language.t("orchestra.atlas.knowledge.projectOrientation")}</h4>
+                      <h4 dir="auto">{record.label || language.t("orchestra.atlas.knowledge.projectOrientation")}</h4>
                       <span class="atk-state">
                         {language.t("orchestra.atlas.knowledge.sequence", { sequence: record.seq })}
                       </span>
                     </header>
                     <Show when={record.channel}>
-                      <span class="atk-state">{record.channel}</span>
+                      <span class="atk-state" dir="auto">{record.channel}</span>
                     </Show>
                     <details class="atk-event-evidence">
                       <summary>
                         {language.t("orchestra.atlas.knowledge.origin")}
                         <Icon name="chev" />
                       </summary>
-                      <code>{record.eventId}</code>
+                      <code dir="ltr">{record.eventId}</code>
                       <Show when={record.supersedes.length}>
                         <p>{language.t("orchestra.atlas.knowledge.supersedesRecords")}</p>
-                        <For each={record.supersedes}>{(id) => <code>{id}</code>}</For>
+                        <For each={record.supersedes}>{(id) => <code dir="ltr">{id}</code>}</For>
                       </Show>
                     </details>
                   </div>

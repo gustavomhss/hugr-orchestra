@@ -259,6 +259,7 @@ export function AtlasMemoryWorkspace(
                     <Icon name="search" />
                     <input
                       type="search"
+                      dir="auto"
                       ref={(element) => (elements.search = element)}
                       value={search()}
                       onInput={(event) => atlas.setQuery({ memorySearch: event.currentTarget.value }, true)}
@@ -324,8 +325,8 @@ export function AtlasMemoryWorkspace(
                             <Icon name="history" />
                           </span>
                           <span>
-                            <strong>{entry.taskId}</strong>
-                            <p>
+                            <strong dir="ltr" title={entry.taskId}>{entry.taskId}</strong>
+                            <p dir="auto">
                               {entry.match?.text || entry.latest.stoppedAt || language.t("orchestra.atlas.workspace.unknown")}
                             </p>
                             <small>
@@ -382,7 +383,7 @@ export function AtlasMemoryWorkspace(
                           <header>
                             <span class="atv-eyebrow">{memberName(member())}</span>
                             <h2 id="atk-memory-task-title" tabIndex={-1} ref={(element) => (elements.title = element)}>
-                              {entry().taskId}
+                              <bdi dir="ltr">{entry().taskId}</bdi>
                             </h2>
                             <Show when={selected().record}>
                               {(record) => (
@@ -432,7 +433,7 @@ export function AtlasMemoryWorkspace(
                                         </strong>
                                       </span>
                                       <p>{record.stoppedAt || language.t("orchestra.atlas.workspace.unknown")}</p>
-                                      <code>{record.ref || language.t("orchestra.atlas.knowledge.referenceMissing")}</code>
+                                      <code dir="auto" title={record.ref || undefined}>{record.ref || language.t("orchestra.atlas.knowledge.referenceMissing")}</code>
                                     </button>
                                   )}
                                 </For>

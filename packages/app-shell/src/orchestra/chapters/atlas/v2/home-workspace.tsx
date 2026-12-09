@@ -73,6 +73,7 @@ export function AtlasHomeWorkspace(props: {
         >
           <Icon name="search" />
           <input
+            dir="auto"
             aria-label={language.t(canSearchKnowledge() ? "orchestra.atlas.home.searchLibrary" : "orchestra.atlas.home.search")}
             aria-describedby={searchHintId}
             placeholder={language.t(
@@ -224,8 +225,8 @@ export function AtlasHomeWorkspace(props: {
                 onClick={() => atlas.go(investigationHref(props.route, "queries", { saved: entry.artifactId }))}
               >
                 <Icon name="search" />
-                <strong>{entry.title}</strong>
-                <code>{entry.artifactId.slice(0, 10)}</code>
+                <strong dir="auto" title={entry.title}>{entry.title}</strong>
+                <code dir="ltr" title={entry.artifactId}>{entry.artifactId.slice(0, 10)}</code>
                 <Icon name="arrow" />
               </button>
             )}
