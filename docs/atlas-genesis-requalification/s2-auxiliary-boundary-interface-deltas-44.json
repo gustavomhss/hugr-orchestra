@@ -1,0 +1,426 @@
+{
+  "schema": "genesis-s2-auxiliary-boundary-interface-deltas/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "routing": {
+    "commit": "0b9c54245e68135e646454625bc8b470e7a68e49",
+    "path": "docs/atlas-genesis-requalification/s2-shared-source-routing-32.json",
+    "git_blob_sha": "02c42654f09020e0a027cb42af46cbe2511ff89a"
+  },
+  "previous_notes": {
+    "path": "docs/atlas-genesis-requalification/s2-native-live-dock-interface-deltas-43.json",
+    "git_blob_sha": "c0a80dd43b119fa201957c5a61621b4659ec2134"
+  },
+  "counts": {
+    "reviewed_groups": 19,
+    "reviewed_edges": 22,
+    "complete_comparisons": 16,
+    "targeted_comparisons": 3,
+    "cumulative_groups_with_notes": 193,
+    "cumulative_edges_with_notes": 277,
+    "remaining_groups_without_notes": 0,
+    "remaining_edges_without_notes": 0
+  },
+  "entries": [
+    {
+      "id": "S2-R-161",
+      "path": "apps/storybook/package.json",
+      "historical_git_blob": "61a8b2cfa27ff15cc6a5bf113273fa6cb67ae98c",
+      "current_git_blob": "b3642921b65a2abd5e0420aa57e86b9de9996f09",
+      "consumers": [
+        {
+          "key": "s2.l1.design-tui",
+          "index": 20,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l4.design-tui",
+          "index": 8,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 32,
+      "new_split_lines": 33,
+      "line_delta_count": 1,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Storybook declares an app-shell workspace dependency.",
+      "claim_routing": "Dependency declaration only; no successful build, story or visual acceptance.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-206",
+      "path": "packages/app-shell/e2e/performance/README.md",
+      "historical_git_blob": "3dc91bf649d85e62cfde139e1b0004aa5250d3f7",
+      "current_git_blob": "4c5dcef02ca98f1aec19e848211000a7d9a09f42",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 24,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 80,
+      "new_split_lines": 105,
+      "line_delta_count": 25,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Performance README adds explicit shared streaming-fixture qualification, fixed workloads, consumer suites, teardown ownership and raw evidence requirements.",
+      "claim_routing": "Authored benchmark methodology only. Passing, comparable measurements and complete metrics require actual runs.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-208",
+      "path": "packages/app-shell/e2e/utils/mock-server.ts",
+      "historical_git_blob": "fc4180a210ceb7c7bc1dc86459df2b4fc273e253",
+      "current_git_blob": "655ef9413414afab45c141cae0840d90ba19e955",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 26,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 756,
+      "new_split_lines": 767,
+      "line_delta_count": 131,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Mock server adds a model-execution response seam and location-scoped file lookup, extracts catalog fixture construction and preserves an omitted session model rather than inventing one.",
+      "claim_routing": "Targeted fixture comparison; fake readiness and mocked API are not production authority, behavior or successful tests.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-210",
+      "path": "packages/app-shell/package.json",
+      "historical_git_blob": "eb09ebc7c07ed519482aeafdd5e592bf8223a269",
+      "current_git_blob": "9887de101e55c95bee392ea98e6776a3b3bcfc0f",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 28,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l4.app-session",
+          "index": 7,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 108,
+      "new_split_lines": 119,
+      "line_delta_count": 19,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "App-shell manifest expands public exports and workspace dependencies, adds E2E typecheck and benchmark-transport test lanes and changes browser runner invocation.",
+      "claim_routing": "Packaging/dependency and test declarations only; verify built exports, runtime linkage and actual CI.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-211",
+      "path": "packages/app-shell/playwright.config.ts",
+      "historical_git_blob": "ce5b03e26a20cc5cbd22960777b079353e613099",
+      "current_git_blob": "588ed489cca8ec4d55f97d27c8b24dd5bb0b56bd",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 29,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 53,
+      "new_split_lines": 54,
+      "line_delta_count": 5,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Playwright configuration separates channel-specific cases, excludes compliance from this configuration, and adds flaky reporting.",
+      "claim_routing": "Runner selection is not executed coverage; compliance and channel qualification need distinct receipts.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-239",
+      "path": "packages/app-shell/src/components/settings-v2/view/saved-permissions-section.tsx",
+      "historical_git_blob": "b34b2ba2f712a2f077b33a703c734a200d654098",
+      "current_git_blob": "d5a3223640140098b3123f2fef7f3cec9f757c07",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 56,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 82,
+      "new_split_lines": 96,
+      "line_delta_count": 22,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Saved-permissions Settings view distinguishes unsettled loading from retained rows, exposes load retry and improves status/action labeling.",
+      "claim_routing": "Presentation and resource lifecycle only; no effective permission, removal or accessibility proof.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-240",
+      "path": "packages/app-shell/src/components/settings-v2/view/trust-section.tsx",
+      "historical_git_blob": "dea347b69490267f44dd95c07c66d28faa78bf7b",
+      "current_git_blob": "75d340b3572bd38054b06704eb5c6ff40958cdc1",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 57,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 82,
+      "new_split_lines": 85,
+      "line_delta_count": 5,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Trust Settings view avoids reading an unsettled resource and uses its latest settled value.",
+      "claim_routing": "Verify loading/refetch and actual trust operation behavior independently.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-246",
+      "path": "packages/app-shell/src/context/file.tsx",
+      "historical_git_blob": "f601b84e2cd25de713cad888e046912d29de8c06",
+      "current_git_blob": "9a4a609a6dd68cd7ed8e40bb0850fca48d35ae80",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 63,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 301,
+      "new_split_lines": 296,
+      "line_delta_count": 39,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "File context delegates pending reads to a file-load queue, passes force-read intent, retains directory-scope guards and exposes normalized directory handling.",
+      "claim_routing": "Inspect queue semantics and current owner behavior before claiming exact deduplication or refresh equivalence.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-252",
+      "path": "packages/app-shell/src/context/layout.tsx",
+      "historical_git_blob": "b6225247e0951ed85a8b0febc32204fdbd1f69fb",
+      "current_git_blob": "f11315362c1db18b470265084f58c08dfecf5449",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 69,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 1015,
+      "new_split_lines": 1028,
+      "line_delta_count": 17,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Layout introduces selection-change guards with continuation and explicit successful/refused selection outcomes.",
+      "claim_routing": "Static composition corroborates guarded project/server navigation; verify continuation ownership and actual dirty-draft preservation.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-256",
+      "path": "packages/app-shell/src/context/permission-auto-respond.test.ts",
+      "historical_git_blob": "e50c6bb815e44f8ab3610faa9fa8eed4facfc393",
+      "current_git_blob": "aacbd2b63c4820948b61184e50ab044e3f1c6911",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 73,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 158,
+      "new_split_lines": 158,
+      "line_delta_count": 10,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Permission regression declarations extend owner-reply cases across auto-accept scopes.",
+      "claim_routing": "Authored tests only; no execution or enforcement assurance.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-257",
+      "path": "packages/app-shell/src/context/permission-auto-respond.ts",
+      "historical_git_blob": "69467b52d16de89b8b431cde1aea62cda7671b01",
+      "current_git_blob": "61bcfea732f995559eed57786656c3cb84f458f6",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 74,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l2.app-session",
+          "index": 27,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 70,
+      "new_split_lines": 65,
+      "line_delta_count": 9,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Auto-response helper delegates owner-reply classification to the shared Permission schema rather than a narrower local classifier.",
+      "claim_routing": "Static helper change; verify shared policy and server-side enforcement independently.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-258",
+      "path": "packages/app-shell/src/context/permission.tsx",
+      "historical_git_blob": "21d3eab36da0b6be4c2d84ddbe148b2b9f092c91",
+      "current_git_blob": "532ad32bdd7357e5485ae51e8f935a288705f16b",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 75,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 467,
+      "new_split_lines": 486,
+      "line_delta_count": 73,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Permission context adds visible pending-list failure reporting and delegates failed reply and enable-time pending reconciliation to dedicated helpers.",
+      "claim_routing": "Targeted comparison; inspect omitted paths and delegated current-owner/failure semantics. No successful reply or effective authorization inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-347",
+      "path": "packages/app-shell/src/pages/session/composer/session-permission-dock.tsx",
+      "historical_git_blob": "d5b1c898991bce9dfefa2afc16660e9945ec48c1",
+      "current_git_blob": "008a85e1ace721fa8ed63d9cfc969e815fca95df",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 164,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 139,
+      "new_split_lines": 143,
+      "line_delta_count": 6,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Composer permission display adds a distinct pattern-scope label.",
+      "claim_routing": "Presentation only; label is not the effective policy.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-348",
+      "path": "packages/app-shell/src/pages/session/composer/session-permission-scope.ts",
+      "historical_git_blob": "f3d54b1172d33b0509be6a011c935be1b837bbf8",
+      "current_git_blob": "ecda191469eacdc9c36b8aabb7777411cb81629a",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 165,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 7,
+      "new_split_lines": 11,
+      "line_delta_count": 6,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Permission scope classification distinguishes exact, pattern and general scopes while recognizing literal resources.",
+      "claim_routing": "Static presentation classifier; verify shared policy semantics and consumers independently.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-542",
+      "path": "packages/ui/src/components/dialog.tsx",
+      "historical_git_blob": "981e3f45d74f0ddab5d8e726f8c23bb1d63de4a8",
+      "current_git_blob": "9dd4253b38f0359166fe27ebbe6367fc8c39b9ae",
+      "consumers": [
+        {
+          "key": "s2.l1.design-tui",
+          "index": 145,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 73,
+      "new_split_lines": 73,
+      "line_delta_count": 2,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Shared dialog description removes its inline negative left margin.",
+      "claim_routing": "Style change only; no visual or accessibility acceptance.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-574",
+      "path": "packages/ui/src/styles/index.css",
+      "historical_git_blob": "729e19cd33d532cd7e54c9a6c795dc708d436f01",
+      "current_git_blob": "3871c45ac5223d358b7f79c7dd641cb1f8a22447",
+      "consumers": [
+        {
+          "key": "s2.l1.design-tui",
+          "index": 177,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 54,
+      "new_split_lines": 53,
+      "line_delta_count": 1,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "UI global stylesheet removes the direct typewriter stylesheet import.",
+      "claim_routing": "Import inventory only; inspect replacement/consumer and built rendering before concluding behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-592",
+      "path": "script/boundary-ledger.json",
+      "historical_git_blob": "f23792773a529eea729526f4eff5ef6fb3e6bac7",
+      "current_git_blob": "046955d4b9cdd4a5e628876ee021d8cfc5cef348",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 252,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 569,
+      "new_split_lines": 4,
+      "line_delta_count": 567,
+      "scope": "COMPLETE_STRUCTURED_JSON_COMPARISON",
+      "note": "Boundary ledger changes from 94 declared exceptions to an empty entries array; both full JSON objects were parsed and pinned blob identities checked.",
+      "claim_routing": "Zero recorded exceptions is not a successful boundary scan; verify current checker and CI before asserting zero violations.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-594",
+      "path": "script/module-architecture.json",
+      "historical_git_blob": "c189ab9762c33d19c72f2a9ffa683c0985d09448",
+      "current_git_blob": "da3afb71903b5e667525d4c7cc351e9e45324609",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 253,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 536,
+      "new_split_lines": 685,
+      "line_delta_count": 159,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Module architecture manifest adds dependency-boundary rules and runner metadata, adjusts platform module declarations and records specialist path/README ownership updates.",
+      "claim_routing": "Targeted comparison; omitted architecture declarations and actual checker enforcement remain open. No successful architecture audit inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-596",
+      "path": "script/spawn-allowlist.json",
+      "historical_git_blob": "532e0a09e7ca43777ec6f9792f9429bb73148348",
+      "current_git_blob": "1425bc822c0a8094f659c933a68a7ed8fb55d7b4",
+      "consumers": [
+        {
+          "key": "s2.l1.design-tui",
+          "index": 197,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 72,
+      "new_split_lines": 72,
+      "line_delta_count": 2,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Spawn allowlist records a script relocation to its package-owned source path.",
+      "claim_routing": "Locator change only; no claim of policy enforcement or runtime execution.",
+      "semantic_admission": "PENDING"
+    }
+  ],
+  "limits": [
+    "All 19 historical/current Git blob identities matched pinned routing. 16 complete comparisons (including one complete structured JSON check) and 3 targeted line-difference inspections; omitted and delegated implementations remain open.",
+    "An empty architecture exception ledger is not proof of zero violations. Test configuration, mock responses, presentation classifications and declared boundaries are not production evidence or actual CI.",
+    "All changed-source groups now have first-pass notes; this is not complete semantic qualification. No product edits, CI, independent votes, native binding or publication."
+  ],
+  "state": "STATIC_AUXILIARY_BOUNDARY_INTERFACE_DELTAS_PREPARED"
+}
