@@ -188,4 +188,14 @@ Reviewed both light/dark desktop and 390px compact palette captures from artifac
 - `36e75956`: bound compact rule conditions and translated action labels, retain 36px removal target alongside the input.
 - `00094511` + `6d990722`: test actual 390px condition geometry and a synthetic paused hook with a long name, asserting no writes during inspection; update design contract.
 
-[Linux run 48202242818](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48202242818) qualifies the Relay slice pinned to `6d9907226d44570dc47509e80ee380f989f50dfb`; outcome pending. Preserve workflow until reconciliation, then remove. No new product branch or merge; commit count is not a count of independent improvements.
+[Linux run 48202242818](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48202242818) qualifies the Relay slice pinned to `6d9907226d44570dc47509e80ee380f989f50dfb`; contracts passed, but all three new compact browser checks failed on control geometry (two condition rows and the hook order row). The shared `.wf-scope .mx-btn.icon` width rule was more specific than the new compact selectors. The failed run is retained as evidence; the correction is not qualified yet. No new product branch or merge; commit count is not a count of independent improvements.
+
+## Plugins craft and Relay geometry correction
+
+- `4551ec1b`: clear Plugins search with focus restoration, isolate authored descriptions, reserve the positive badge for server-confirmed active behavior, and announce application status politely. No change to storage or synchronization behavior.
+- `4ba3f2c8`: compact search, profile labels, card control containment, application receipt and retry presentation, compact dialog padding.
+- `bf779e70`: exercise compact search clearing and failed-sync receipt geometry; assert the unsupported-server Enabled state is not green.
+- `a8030732` + `7520bf28`: scope compact Relay icon rules above the shared icon width; enforce 36px inline size and minimum, with the rule removal control stretched to its input row. `89321fbb` retains existing containment assertions and adds direct computed-width checks.
+- `f582d0ea`: update Plugins design contract.
+
+[Linux run 48202871135](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48202871135) pins `f582d0ea79a133363bb78c012e0f142cdbcc9f34`, with three focused Relay journeys, three focused Plugins journeys, contracts and canonical palette checks. Pending qualification. Preserve the temporary workflow until reconciliation, then remove. Same branch; no merge and no claim of a completed 500-improvement block.
