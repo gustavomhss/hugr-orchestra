@@ -95,6 +95,11 @@ export default function McpPage(props: ChapterPageProps) {
     search: "",
     dialog: undefined as { type: "edit" | "tools" | "remove"; name?: string } | undefined,
   })
+  let searchInput: HTMLInputElement | undefined
+  const clearSearch = () => {
+    setState("search", "")
+    searchInput?.focus()
+  }
   const profile = createMemo(() => {
     const project = global
       .ensureServerCtx(props.server)
@@ -183,6 +188,7 @@ export default function McpPage(props: ChapterPageProps) {
     >
       <div class="mx-toolbar">
         <input
+          ref={searchInput}
           class="mx-search"
           type="search"
           placeholder={language.t("orchestra.mcp.searchPlaceholder")}
@@ -190,6 +196,11 @@ export default function McpPage(props: ChapterPageProps) {
           value={state.search}
           onInput={(event) => setState("search", event.currentTarget.value)}
         />
+        <Show when={state.search}>
+          <button type="button" class="mx-btn mcp-clear-search" onClick={clearSearch}>
+            {language.t("common.clear")}
+          </button>
+        </Show>
         <MxBadge>
           <bdi title={props.directory}>{profile()}</bdi>
         </MxBadge>
@@ -278,7 +289,7 @@ export default function McpPage(props: ChapterPageProps) {
                         </Show>
                       </div>
                       <Show when={mcpError(card().status)}>
-                        {(detail) => <p class="orchestra-mcp-detail">{detail()}</p>}
+                        {(detail) => <p class="orchestra-mcp-detail" dir="auto">{detail()}</p>}
                       </Show>
                       <Show when={actions.state.failures[name]}>
                         {(failure) => (
@@ -307,7 +318,7 @@ export default function McpPage(props: ChapterPageProps) {
                         <div>
                           <button type="button" class="mx-btn" onClick={() => open({ type: "edit", name })}>
                             {language.t("orchestra.mcp.configure")}
-                          </button>{" "}
+                          </button>
                           <button type="button" class="mx-btn" onClick={() => open({ type: "tools", name })}>
                             {language.t("orchestra.mcp.tools")}
                           </button>
