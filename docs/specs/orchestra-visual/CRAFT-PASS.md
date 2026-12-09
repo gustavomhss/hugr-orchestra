@@ -227,4 +227,26 @@ Reviewed both light/dark desktop and 390px compact palette captures from artifac
 - `d80c9082`, `e0a7c559`, `e93d6cce`: extend existing synthetic browser journeys with 390px geometry, search recovery, CI failure visibility and existing privacy/no-write checks.
 - `f0c02ecd`: update design contract.
 
-[Linux run 48206603482](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48206603482) pins `f0c02ecdee7f6f362b113284888c273443731bdd` for focused CI inventory, Shortcuts, ENV and contract jobs. Outcome pending; reconcile and remove the temporary workflow after qualification. No new branch or merge. No claim of 500 independent product improvements.
+[Linux run 48206603482](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48206603482) pins `f0c02ecdee7f6f362b113284888c273443731bdd` for focused CI inventory, Shortcuts, ENV and contract jobs. All four jobs passed: CI inventory 2/2 (25.7s), Shortcuts 1/1 (13.4s), ENV 2/2 (16.7s), app/E2E typecheck, 78 guardrails across 259 changed paths with zero findings/errors, canonical palette generation with no diff, and 16 palette tests (100 assertions). Artifacts 16237853104, 16238243648 and 16238298424 hold fixture browser evidence. Temporary workflow removed in `08f37f9e` after the owner changed the validation cadence. No new branch or merge.
+
+## Consolidated craft cadence — 1,000 refinements
+
+Owner direction: do not dispatch CI on every refinement round. Accumulate 1,000 independent product refinements, then qualify the consolidated candidate. Continue on this branch. The last focused qualified product anchor is `f0c02ecdee7f6f362b113284888c273443731bdd`; start a separate refinement ledger for the new cadence. Count a coherent user-visible improvement once, irrespective of the number of files/commits it needs. Do not count tests, documentation, CI housekeeping, refactors with no user-visible effect, or individual CSS declarations. Implemented does not mean qualified. Keep the exact scope, commit and pending verification recorded; no merge or visual acceptance yet.
+
+### Round 1 — Home, Lean and Integrations
+
+| ID | Product refinement | Evidence commits |
+| --- | --- | --- |
+| C0001 | Session title identity, full hover title, two-line compact title and live status separation | `bc13fba0`, `e31066fe` |
+| C0002 | Home session expansion control references its controlled list | `bc13fba0` |
+| C0003 | Model identifier direction isolation and long label containment | `bc13fba0`, `e31066fe` |
+| C0004 | Home compact KPI foot, period controls, retry and first-run text containment | `e31066fe` |
+| C0005 | Lean category/search reset restores input focus without modifying metrics or settings | `2499a6de` |
+| C0006 | Lean history command direction, bounded reading width and inset table focus | `a67c4130`, `3c2a1f66` |
+| C0007 | Integration account/target display identity separated from exact technical reference | `038317a2`, `b1cccaa6` |
+| C0008 | Integration authorization and compact action groups use balanced reachable controls | `038317a2`, `b1cccaa6` |
+| C0009 | Integration dialog header and recovery-message containment | `b1cccaa6` |
+
+Tests added/extended, not run: Home compact session journey `f90e9839`; Lean DOM filter recovery `49b20ef5`; Integrations DOM identity/selection `dfe37d61`. CSS cleanup `c3c16dd2` and design contract `bbdd82cb` excluded from the count. Palette parity and full visual/functional acceptance remain pending until the consolidated gate. No changes to Lean metrics, integration credentials, account selection semantics or Home activity calculations.
+
+**New cadence progress: 9 / 1,000 implemented, 0 / 1,000 qualified.**
