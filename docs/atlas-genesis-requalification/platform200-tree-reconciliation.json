@@ -1,0 +1,3018 @@
+{
+  "schema": "genesis-platform200-tree-reconciliation/v1",
+  "historical_revision": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "historical_manifest_sha256": "293392e28b20da40124af6ed710f3fb29fc6f208446ff966448617562c4e8c1d",
+  "historical_ordered_git_hashes_sha256": "b878928575711941fb8defc30a9ed9face5b10ef328ad75d863742fe2763faa3",
+  "assigned_paths_sha256": "87b27e391d91a7371e5266ecbda370576032b7e125467d0a744b0585dea40e6f",
+  "counts": {
+    "IDENTICAL_GIT_OBJECT": 135,
+    "CHANGED_GIT_OBJECT": 64,
+    "MISSING_ASSIGNED_PATH": 1
+  },
+  "entries": [
+    {
+      "id": "P001",
+      "path": ".claude/skills/orchestra-design-system/SKILL.md",
+      "historical": {
+        "git_blob_sha": "ee1c5f77b226bf9af98322a112975267a758e201",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "ee1c5f77b226bf9af98322a112975267a758e201",
+        "mode": "100644",
+        "type": "blob",
+        "size": 3411
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P002",
+      "path": ".claude/skills/orchestra-visual-qa/SKILL.md",
+      "historical": {
+        "git_blob_sha": "ccbed690b5a7177d6b548b13c709e6d3a4c9e6c5",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "ccbed690b5a7177d6b548b13c709e6d3a4c9e6c5",
+        "mode": "100644",
+        "type": "blob",
+        "size": 8015
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P003",
+      "path": ".claude/skills/orchestra-visual-qa/scripts/aa.ts",
+      "historical": {
+        "git_blob_sha": "3580e97e8cd6ad528482b7ccfa053f2f221f0cd5",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "3580e97e8cd6ad528482b7ccfa053f2f221f0cd5",
+        "mode": "100644",
+        "type": "blob",
+        "size": 749
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P004",
+      "path": ".claude/skills/orchestra-visual-qa/scripts/bands.js",
+      "historical": {
+        "git_blob_sha": "ca8b60241eccde95d375c0fd7f09c00bc78bda74",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "ca8b60241eccde95d375c0fd7f09c00bc78bda74",
+        "mode": "100644",
+        "type": "blob",
+        "size": 1258
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P005",
+      "path": ".claude/skills/orchestra-visual-qa/scripts/cdp.ts",
+      "historical": {
+        "git_blob_sha": "fecb87bff555d4f460cba6c946e4dd721cb15c87",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "fecb87bff555d4f460cba6c946e4dd721cb15c87",
+        "mode": "100644",
+        "type": "blob",
+        "size": 1404
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P006",
+      "path": ".claude/skills/orchestra-visual-qa/scripts/fix-aa.ts",
+      "historical": {
+        "git_blob_sha": "4fea7a4093f3594f1aaf0349771a857ae36d58db",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "4fea7a4093f3594f1aaf0349771a857ae36d58db",
+        "mode": "100644",
+        "type": "blob",
+        "size": 1365
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P007",
+      "path": ".claude/skills/orchestra-visual-qa/scripts/inject.ts",
+      "historical": {
+        "git_blob_sha": "4703c5690d7b065ec7286866ee0560e73ac017b7",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "4703c5690d7b065ec7286866ee0560e73ac017b7",
+        "mode": "100644",
+        "type": "blob",
+        "size": 466
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P008",
+      "path": ".claude/skills/orchestra-visual-qa/scripts/lits.py",
+      "historical": {
+        "git_blob_sha": "f6f3a0ca102f59b22fc069eed7ce084ee0327b9c",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "f6f3a0ca102f59b22fc069eed7ce084ee0327b9c",
+        "mode": "100644",
+        "type": "blob",
+        "size": 557
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P009",
+      "path": ".claude/skills/orchestra-visual-qa/scripts/motion.py",
+      "historical": {
+        "git_blob_sha": "da0d669965aef4b6a5c04dd7a609f805bb536b65",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "da0d669965aef4b6a5c04dd7a609f805bb536b65",
+        "mode": "100644",
+        "type": "blob",
+        "size": 1373
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P010",
+      "path": ".claude/skills/orchestra-visual-qa/scripts/sheet.py",
+      "historical": {
+        "git_blob_sha": "8f94370e554d70236c4bdd40ffe947f746c480d2",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "8f94370e554d70236c4bdd40ffe947f746c480d2",
+        "mode": "100644",
+        "type": "blob",
+        "size": 262
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P011",
+      "path": ".dockerignore",
+      "historical": {
+        "git_blob_sha": "487e9eb94ae2a3df6f55310fe6225f5e63f66bb2",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "487e9eb94ae2a3df6f55310fe6225f5e63f66bb2",
+        "mode": "100644",
+        "type": "blob",
+        "size": 117
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P012",
+      "path": ".editorconfig",
+      "historical": {
+        "git_blob_sha": "aada95f26a8221428758ea0b22f886f3e5a8da8b",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "aada95f26a8221428758ea0b22f886f3e5a8da8b",
+        "mode": "100644",
+        "type": "blob",
+        "size": 136
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P013",
+      "path": ".gitattributes",
+      "historical": {
+        "git_blob_sha": "ab990df12bf47e70e5033bdeecb0db030b391902",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "572d935fb59c1fdc4c26d08567eb694b21209ca0",
+        "mode": "100644",
+        "type": "blob",
+        "size": 3653
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P014",
+      "path": ".github/TEAM_MEMBERS",
+      "historical": {
+        "git_blob_sha": "5268ff59ddc8b11a0c61f9041ebbec959298c7d4",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "5268ff59ddc8b11a0c61f9041ebbec959298c7d4",
+        "mode": "100644",
+        "type": "blob",
+        "size": 211
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P015",
+      "path": ".github/actions/apple-signing/action.yml",
+      "historical": {
+        "git_blob_sha": "7578e1f849972d689229c1563d4a5402494e24a6",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "7578e1f849972d689229c1563d4a5402494e24a6",
+        "mode": "100644",
+        "type": "blob",
+        "size": 2948
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P016",
+      "path": ".github/actions/omni-binaries/action.yml",
+      "historical": {
+        "git_blob_sha": "26e6b752b0383fbd4b55afa5b026240a447562bf",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "40bf3cbeb3db9b08d42eb5c0d7a209539ee5c234",
+        "mode": "100644",
+        "type": "blob",
+        "size": 4849
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P017",
+      "path": ".github/actions/previous-pass/action.yml",
+      "historical": {
+        "git_blob_sha": "38adb400c7e72cffd31470bb778a0ca1db3b884d",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "4c452af68251be4322ec9012fa9132af7fe27930",
+        "mode": "100644",
+        "type": "blob",
+        "size": 3073
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P018",
+      "path": ".github/actions/ripgrep/action.yml",
+      "historical": {
+        "git_blob_sha": "7c63713ca98e75672489d16f9dc5e68f00311f23",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "4f175d6f305a699fe3ad43382e31f88f328d1643",
+        "mode": "100644",
+        "type": "blob",
+        "size": 5600
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P019",
+      "path": ".github/actions/setup-bun/action.yml",
+      "historical": {
+        "git_blob_sha": "e2cda5b54676d4d1c35785aaef7aa69d66944597",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+        "mode": "100644",
+        "type": "blob",
+        "size": 8850
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P020",
+      "path": ".github/dependabot.yml",
+      "historical": {
+        "git_blob_sha": "27e4fba42bf1864ece8b13de0156cfcbbfd94697",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "27e4fba42bf1864ece8b13de0156cfcbbfd94697",
+        "mode": "100644",
+        "type": "blob",
+        "size": 508
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P021",
+      "path": ".github/pull_request_template.md",
+      "historical": {
+        "git_blob_sha": "393bf90518e9c82e8ffccededc3b823b7a90500f",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "393bf90518e9c82e8ffccededc3b823b7a90500f",
+        "mode": "100644",
+        "type": "blob",
+        "size": 846
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P022",
+      "path": ".github/workflows/artifact-native.yml",
+      "historical": {
+        "git_blob_sha": "d18645ea4a9888998d188ea7012542b1bd310818",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "52a992f10d41f6255669e74d72ce2f85dbbab268",
+        "mode": "100644",
+        "type": "blob",
+        "size": 5499
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P023",
+      "path": ".github/workflows/cache-warm.yml",
+      "historical": {
+        "git_blob_sha": "83f0e5ce8770244765fe08bf6131ed2f7075adcb",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "1a6d74d4405bf1c975c69f73303ece60a6d7e268",
+        "mode": "100644",
+        "type": "blob",
+        "size": 4454
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P024",
+      "path": ".github/workflows/codeql.yml",
+      "historical": {
+        "git_blob_sha": "d8c1a08d61ccaea0c46416cea1e2acf6018c7fa3",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "d8c1a08d61ccaea0c46416cea1e2acf6018c7fa3",
+        "mode": "100644",
+        "type": "blob",
+        "size": 823
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P025",
+      "path": ".github/workflows/distribution-bundle.yml",
+      "historical": {
+        "git_blob_sha": "9ff7ba447f6da199891615d43756498bd9e99eb6",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "36ef61283126b3365122466b16f3e53be634cfa5",
+        "mode": "100644",
+        "type": "blob",
+        "size": 15540
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P026",
+      "path": ".github/workflows/native.yml",
+      "historical": {
+        "git_blob_sha": "32f6a5a5e1707b670ed599f5d6ef383685ea4bf6",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "32f6a5a5e1707b670ed599f5d6ef383685ea4bf6",
+        "mode": "100644",
+        "type": "blob",
+        "size": 9409
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P027",
+      "path": ".github/workflows/nix-distribution.yml",
+      "historical": {
+        "git_blob_sha": "f46f9c6db20067a495eff609e2c544ceb5efe401",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "f46f9c6db20067a495eff609e2c544ceb5efe401",
+        "mode": "100644",
+        "type": "blob",
+        "size": 11138
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P028",
+      "path": ".github/workflows/nix-eval.yml",
+      "historical": {
+        "git_blob_sha": "a2bbeb479158cde6911ec966a4dd0151edd771ae",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "6217a77cf7df8151e7a58ce0793352bffb030d92",
+        "mode": "100644",
+        "type": "blob",
+        "size": 2581
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P029",
+      "path": ".github/workflows/omni-artifacts-proof.yml",
+      "historical": {
+        "git_blob_sha": "2d6a1d943df3537fc76597338b16e812ac7ba89f",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "2d6a1d943df3537fc76597338b16e812ac7ba89f",
+        "mode": "100644",
+        "type": "blob",
+        "size": 384
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P030",
+      "path": ".github/workflows/omni-artifacts.yml",
+      "historical": {
+        "git_blob_sha": "474b13ec132053b9dd0b5d089af315d77d5ee530",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "18a8ca1985d402490fdb1e0f0a09589dffc13e9b",
+        "mode": "100644",
+        "type": "blob",
+        "size": 13676
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P031",
+      "path": ".github/workflows/omni-cli-smoke.yml",
+      "historical": {
+        "git_blob_sha": "b7b15805daca8acf8fb3aac68b258e1fe46484e4",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "221380026c308013d0100007b330af7d6f52fd95",
+        "mode": "100644",
+        "type": "blob",
+        "size": 8268
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P032",
+      "path": ".github/workflows/omni-delivery-campaign.yml",
+      "historical": {
+        "git_blob_sha": "2135e4899c1795a6d42bfd571b5b66f3a6705e36",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "2135e4899c1795a6d42bfd571b5b66f3a6705e36",
+        "mode": "100644",
+        "type": "blob",
+        "size": 3557
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P033",
+      "path": ".github/workflows/omni-desktop-smoke.yml",
+      "historical": {
+        "git_blob_sha": "15e8dc5aab45b33d0d6f7ae505b5551cd4a78e5f",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "fb6dbbca68f52b918cb70b51397e021ee650aa8d",
+        "mode": "100644",
+        "type": "blob",
+        "size": 26444
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P034",
+      "path": ".github/workflows/omni-mirror.yml",
+      "historical": {
+        "git_blob_sha": "b224f2ff544394bf914495b7efcfd27a7869af3e",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "a5f49902f668f8722b56b695687bfcc6eba34e78",
+        "mode": "100644",
+        "type": "blob",
+        "size": 3242
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P035",
+      "path": ".github/workflows/omni.yml",
+      "historical": {
+        "git_blob_sha": "f3bc81db7c1c6230f3b79a0f8acd444aea5633b0",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "ff7eff3b088b8f3b2f962ad312744484e6600fba",
+        "mode": "100644",
+        "type": "blob",
+        "size": 14307
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P036",
+      "path": ".github/workflows/release-cli.yml",
+      "historical": {
+        "git_blob_sha": "84d12627da5287bea983a759ef4c9553213f2265",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "3bcf31782b5606a1bd6ae1a54a4cfb5bcbcec4ef",
+        "mode": "100644",
+        "type": "blob",
+        "size": 16396
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P037",
+      "path": ".github/workflows/release-desktop.yml",
+      "historical": {
+        "git_blob_sha": "538cefa7dc28af5f16cb5e82f813863988c65d77",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "2e3e57e55b48ec8d876f548384d8854f3e45336a",
+        "mode": "100644",
+        "type": "blob",
+        "size": 28426
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P038",
+      "path": ".github/workflows/runtime-products.yml",
+      "historical": {
+        "git_blob_sha": "564d04d8ace6251cf4525568f04ea7fcd69fafdd",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "addecfa96a6fea01ed9cf85cab4007ca546e66d2",
+        "mode": "100644",
+        "type": "blob",
+        "size": 12950
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P039",
+      "path": ".github/workflows/test.yml",
+      "historical": {
+        "git_blob_sha": "93862b55ca3408729bb07c0d7cac51946217e444",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "ee11c5cada267630482741772f89f3dde8be85de",
+        "mode": "100644",
+        "type": "blob",
+        "size": 49593
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P040",
+      "path": ".github/workflows/toolkit-arm.yml",
+      "historical": {
+        "git_blob_sha": "4d77478cdf64a738d302ff53fc77d3223dcad1b5",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "4d77478cdf64a738d302ff53fc77d3223dcad1b5",
+        "mode": "100644",
+        "type": "blob",
+        "size": 8778
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P041",
+      "path": ".github/workflows/tree-sitter-artifacts.yml",
+      "historical": {
+        "git_blob_sha": "6dfab4d4d65d1a74e962614c1d4cee8f9a936b76",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "3740eb2ac709c4905fc76b1063907a05ac33e389",
+        "mode": "100644",
+        "type": "blob",
+        "size": 3340
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P042",
+      "path": ".github/workflows/typecheck.yml",
+      "historical": {
+        "git_blob_sha": "a5e4bd4142940291b9e0e5853b4f3ad4536d5411",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "3659bb5cffb928341ad392359202440746643bbf",
+        "mode": "100644",
+        "type": "blob",
+        "size": 2542
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P043",
+      "path": ".gitignore",
+      "historical": {
+        "git_blob_sha": "f87b0cd6e00813278e36474cf332bae735394518",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "f87b0cd6e00813278e36474cf332bae735394518",
+        "mode": "100644",
+        "type": "blob",
+        "size": 1037
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P044",
+      "path": ".gitleaksignore",
+      "historical": {
+        "git_blob_sha": "cc01a286fb70faa6d30cf42b60de097e3ffe4c1d",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "cc01a286fb70faa6d30cf42b60de097e3ffe4c1d",
+        "mode": "100644",
+        "type": "blob",
+        "size": 506
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P045",
+      "path": ".orchestra/.gitignore",
+      "historical": {
+        "git_blob_sha": "c072cfe070993e55dccceb038cae99aabe8cbf3b",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "c072cfe070993e55dccceb038cae99aabe8cbf3b",
+        "mode": "100644",
+        "type": "blob",
+        "size": 82
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P046",
+      "path": ".orchestra/ci.json",
+      "historical": {
+        "git_blob_sha": "f5b3ede980cec671af3401ee8d9e41380f0c6253",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "4f2906d2c07bc45d83e24a35674ffdab7f3fb0f2",
+        "mode": "100644",
+        "type": "blob",
+        "size": 759
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P047",
+      "path": ".orchestra/command/ai-deps.md",
+      "historical": {
+        "git_blob_sha": "5a50c22749c387a3d2d43e4d7134b15cdbe3cc98",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "5a50c22749c387a3d2d43e4d7134b15cdbe3cc98",
+        "mode": "100644",
+        "type": "blob",
+        "size": 1029
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P048",
+      "path": ".orchestra/command/commit.md",
+      "historical": {
+        "git_blob_sha": "5fb08dfbe6f34a7c43db5c6d241f018644a967be",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "5fb08dfbe6f34a7c43db5c6d241f018644a967be",
+        "mode": "100644",
+        "type": "blob",
+        "size": 547
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P049",
+      "path": ".orchestra/command/learn.md",
+      "historical": {
+        "git_blob_sha": "fe4965a5887e0e1c175f0b3d5961f343353eb9e4",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "fe4965a5887e0e1c175f0b3d5961f343353eb9e4",
+        "mode": "100644",
+        "type": "blob",
+        "size": 1628
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P050",
+      "path": ".orchestra/command/rmslop.md",
+      "historical": {
+        "git_blob_sha": "02c9fc0844a7010572352e6f29efa97a965c6ee0",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "02c9fc0844a7010572352e6f29efa97a965c6ee0",
+        "mode": "100644",
+        "type": "blob",
+        "size": 576
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P051",
+      "path": ".orchestra/command/spellcheck.md",
+      "historical": {
+        "git_blob_sha": "0abf23c4fd090d5350a65b2ffe406b3e5e4b3a80",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "0abf23c4fd090d5350a65b2ffe406b3e5e4b3a80",
+        "mode": "100644",
+        "type": "blob",
+        "size": 204
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P052",
+      "path": ".orchestra/command/translate.md",
+      "historical": {
+        "git_blob_sha": "64df08d6c1049ae6eb255a9935f333ef5a8ce71b",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "64df08d6c1049ae6eb255a9935f333ef5a8ce71b",
+        "mode": "100644",
+        "type": "blob",
+        "size": 773
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P053",
+      "path": ".orchestra/env.d.ts",
+      "historical": {
+        "git_blob_sha": "f2b13a934c43620d93061017edf65f12122dc0a0",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "f2b13a934c43620d93061017edf65f12122dc0a0",
+        "mode": "100644",
+        "type": "blob",
+        "size": 76
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P054",
+      "path": ".orchestra/orchestra.jsonc",
+      "historical": {
+        "git_blob_sha": "9421004e51e5b007a7d291fa24ed94c14e1f156d",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "9421004e51e5b007a7d291fa24ed94c14e1f156d",
+        "mode": "100644",
+        "type": "blob",
+        "size": 469
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P055",
+      "path": ".orchestra/plugins/smoke-theme.json",
+      "historical": {
+        "git_blob_sha": "dfe73305d2d8cfaaec14691c5fc0471d0a3a67ec",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "dfe73305d2d8cfaaec14691c5fc0471d0a3a67ec",
+        "mode": "100644",
+        "type": "blob",
+        "size": 4278
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P056",
+      "path": ".orchestra/plugins/tui-smoke.tsx",
+      "historical": {
+        "git_blob_sha": "d45fc50b3db8dc8e67218c269eb6c44f16c6a429",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "d45fc50b3db8dc8e67218c269eb6c44f16c6a429",
+        "mode": "100644",
+        "type": "blob",
+        "size": 31255
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P057",
+      "path": ".orchestra/skills/vcs-maintenance/SKILL.md",
+      "historical": {
+        "git_blob_sha": "1031f1840484ee904c286b426050aee67bb57350",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "1031f1840484ee904c286b426050aee67bb57350",
+        "mode": "100644",
+        "type": "blob",
+        "size": 2267
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P058",
+      "path": ".orchestra/skills/windows-test-portability/SKILL.md",
+      "historical": {
+        "git_blob_sha": "0f7955bb52127ebcf6b84e66bde9cec7b861150b",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "292932ef192404c5125af8fc5e260bb68e710465",
+        "mode": "100644",
+        "type": "blob",
+        "size": 8441
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P059",
+      "path": ".oxlintrc.json",
+      "historical": {
+        "git_blob_sha": "4dce1ec7a1dcd8f9837d9f0b047bda69769ce414",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "4dce1ec7a1dcd8f9837d9f0b047bda69769ce414",
+        "mode": "100644",
+        "type": "blob",
+        "size": 2077
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P060",
+      "path": ".prettierignore",
+      "historical": {
+        "git_blob_sha": "dc65965b09963d0c3409d1accf4408d1139f84a5",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "dc65965b09963d0c3409d1accf4408d1139f84a5",
+        "mode": "100644",
+        "type": "blob",
+        "size": 679
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P061",
+      "path": ".sh",
+      "historical": {
+        "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "mode": "100644",
+        "type": "blob",
+        "size": 0
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P062",
+      "path": ".vscode/launch.example.json",
+      "historical": {
+        "git_blob_sha": "744ce92aabfdafa29799f26f0a247b754cad1ad8",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "744ce92aabfdafa29799f26f0a247b754cad1ad8",
+        "mode": "100644",
+        "type": "blob",
+        "size": 184
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P063",
+      "path": ".vscode/settings.example.json",
+      "historical": {
+        "git_blob_sha": "05bbf7fe11c12f09097dd23a4cafbf70ff56c183",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "05bbf7fe11c12f09097dd23a4cafbf70ff56c183",
+        "mode": "100644",
+        "type": "blob",
+        "size": 53
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P064",
+      "path": ".zed/settings.json",
+      "historical": {
+        "git_blob_sha": "a3a5e1e2b219b4e8389b1d0f43ba3d3aba55c6e3",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "a3a5e1e2b219b4e8389b1d0f43ba3d3aba55c6e3",
+        "mode": "100644",
+        "type": "blob",
+        "size": 169
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P065",
+      "path": "CHANGELOG.md",
+      "historical": {
+        "git_blob_sha": "1a7d0ab88e4cc04bd3830fc3ad41cfa00657319c",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "44f70c2cf4238c02ba440096a75253737316aa60",
+        "mode": "100644",
+        "type": "blob",
+        "size": 18670
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P066",
+      "path": "CONTEXT.md",
+      "historical": {
+        "git_blob_sha": "06d6824458dcaf9e207dcabe4dcdff126617dd48",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "06d6824458dcaf9e207dcabe4dcdff126617dd48",
+        "mode": "100644",
+        "type": "blob",
+        "size": 32758
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P067",
+      "path": "CONTRIBUTING.md",
+      "historical": {
+        "git_blob_sha": "a2e75315cf33e7618a05717a161fa63fc402dd86",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "05497ee62d60acb7544749b8ce17ffb79c0cc923",
+        "mode": "100644",
+        "type": "blob",
+        "size": 13138
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P068",
+      "path": "LICENSE",
+      "historical": {
+        "git_blob_sha": "8503aa75d211d2106ccf9ff44bbdf3248744b860",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "8503aa75d211d2106ccf9ff44bbdf3248744b860",
+        "mode": "100644",
+        "type": "blob",
+        "size": 1111
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P069",
+      "path": "NOTICE",
+      "historical": {
+        "git_blob_sha": "c6241d2c1d7bd91496600b620eef8ac11999d0de",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "c6241d2c1d7bd91496600b620eef8ac11999d0de",
+        "mode": "100644",
+        "type": "blob",
+        "size": 267
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P070",
+      "path": "README.md",
+      "historical": {
+        "git_blob_sha": "16e36fecddd898e1eeac5f33371088a9c4ec07df",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "d803ab2b07aa57af5fe7f8fb1ffa3020c4a2d6d7",
+        "mode": "100644",
+        "type": "blob",
+        "size": 8825
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P071",
+      "path": "SECURITY.md",
+      "historical": {
+        "git_blob_sha": "a8ce7932938b93a3a6685cfc3fa8b5cdc5123baa",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "a8ce7932938b93a3a6685cfc3fa8b5cdc5123baa",
+        "mode": "100644",
+        "type": "blob",
+        "size": 3900
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P072",
+      "path": "bun.lock",
+      "historical": {
+        "git_blob_sha": "6139ce6e65ec428fc3ef92f0787be0d8b32db6e3",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "5c32b20707d94637fe3cc0867d403975b82afbbd",
+        "mode": "100644",
+        "type": "blob",
+        "size": 498233
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P073",
+      "path": "bunfig.toml",
+      "historical": {
+        "git_blob_sha": "c506ff57c4bf3fa3a6bd3501b8ce2fc29122accb",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "c506ff57c4bf3fa3a6bd3501b8ce2fc29122accb",
+        "mode": "100644",
+        "type": "blob",
+        "size": 1024
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P074",
+      "path": "docs/architecture/module-scaffold-exit.md",
+      "historical": {
+        "git_blob_sha": "a7cd9f546cc796f3180b79a7820c0cfae8971447",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "a7cd9f546cc796f3180b79a7820c0cfae8971447",
+        "mode": "100644",
+        "type": "blob",
+        "size": 1954
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P075",
+      "path": "docs/architecture/monolith-map.md",
+      "historical": {
+        "git_blob_sha": "d06cafc23fac3c113661e8cc80b1d9fead7c01aa",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "d06cafc23fac3c113661e8cc80b1d9fead7c01aa",
+        "mode": "100644",
+        "type": "blob",
+        "size": 33949
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P076",
+      "path": "docs/architecture/phase-plans/70-80-source.md",
+      "historical": {
+        "git_blob_sha": "97e5ee07b55a84a15cd5f9f5ece80920e2e55b45",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "97e5ee07b55a84a15cd5f9f5ece80920e2e55b45",
+        "mode": "100644",
+        "type": "blob",
+        "size": 94781
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P077",
+      "path": "docs/architecture/phase-plans/70-90-briefs/FAC-CORE-CLI.md",
+      "historical": {
+        "git_blob_sha": "5e51e5b687c154824e9efb003a59c7550f8bc1f4",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "5e51e5b687c154824e9efb003a59c7550f8bc1f4",
+        "mode": "100644",
+        "type": "blob",
+        "size": 4317
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P078",
+      "path": "docs/architecture/phase-plans/70-90-briefs/RB-BLOCKS.md",
+      "historical": {
+        "git_blob_sha": "4e36e30ccf77cef73a60c6615027e328698e98b4",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "4e36e30ccf77cef73a60c6615027e328698e98b4",
+        "mode": "100644",
+        "type": "blob",
+        "size": 5190
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P079",
+      "path": "docs/architecture/phase-plans/70-90-briefs/RD-TOOLKIT.md",
+      "historical": {
+        "git_blob_sha": "31fcaf47a871384ed32e3b9e901323763f543f06",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "31fcaf47a871384ed32e3b9e901323763f543f06",
+        "mode": "100644",
+        "type": "blob",
+        "size": 4805
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P080",
+      "path": "docs/architecture/phase-plans/70-90-briefs/README.md",
+      "historical": {
+        "git_blob_sha": "8ee22e913a19e7dacdfd248af54ebbfe9102b22d",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "8ee22e913a19e7dacdfd248af54ebbfe9102b22d",
+        "mode": "100644",
+        "type": "blob",
+        "size": 1650
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P081",
+      "path": "docs/architecture/phase-plans/70-90-briefs/REN-TEETH.md",
+      "historical": {
+        "git_blob_sha": "a61d03697509ab1d5d8694e975f518d16329f869",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "a61d03697509ab1d5d8694e975f518d16329f869",
+        "mode": "100644",
+        "type": "blob",
+        "size": 4924
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P082",
+      "path": "docs/architecture/phase-plans/70-90-briefs/RN-SCRIPT.md",
+      "historical": {
+        "git_blob_sha": "d51e434709c494e96dcc0a687066df27e5b85ccd",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "d51e434709c494e96dcc0a687066df27e5b85ccd",
+        "mode": "100644",
+        "type": "blob",
+        "size": 4995
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P083",
+      "path": "docs/architecture/phase-plans/70-90.md",
+      "historical": {
+        "git_blob_sha": "f340d61b1edf002cb49d9123ee0421252267b4aa",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "f340d61b1edf002cb49d9123ee0421252267b4aa",
+        "mode": "100644",
+        "type": "blob",
+        "size": 78527
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P084",
+      "path": "docs/architecture/phase-plans/70c/edges.py",
+      "historical": {
+        "git_blob_sha": "3b9b7a038de4bef72dfbd11f164cf4dcf42853e4",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "3b9b7a038de4bef72dfbd11f164cf4dcf42853e4",
+        "mode": "100644",
+        "type": "blob",
+        "size": 2760
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P085",
+      "path": "docs/architecture/phase-plans/70c/plan-b1c.md",
+      "historical": {
+        "git_blob_sha": "ed482c638a957540f2bc2e44a2e428ad07fe5386",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "ed482c638a957540f2bc2e44a2e428ad07fe5386",
+        "mode": "100644",
+        "type": "blob",
+        "size": 45774
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P086",
+      "path": "docs/architecture/phase-plans/70c/plan.md",
+      "historical": {
+        "git_blob_sha": "a8a9dd1516885987c8fa8103d29b4718278fadae",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "a8a9dd1516885987c8fa8103d29b4718278fadae",
+        "mode": "100644",
+        "type": "blob",
+        "size": 61558
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P087",
+      "path": "docs/architecture/phase-plans/70c/r11-map.md",
+      "historical": {
+        "git_blob_sha": "c8dea65d31e434b22b999d4184a2dabbfee10401",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "c8dea65d31e434b22b999d4184a2dabbfee10401",
+        "mode": "100644",
+        "type": "blob",
+        "size": 7932
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P088",
+      "path": "docs/architecture/phase-plans/70c/v2-route-inventory.md",
+      "historical": {
+        "git_blob_sha": "de1bfc6182005d3b6c8c50815600c2ed68a70913",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "de1bfc6182005d3b6c8c50815600c2ed68a70913",
+        "mode": "100644",
+        "type": "blob",
+        "size": 6058
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P089",
+      "path": "docs/architecture/phase-plans/70c/w1-rules.md",
+      "historical": {
+        "git_blob_sha": "a3e1fcb2ef79f3b5baba53da14ebf02fea2ef29e",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "a3e1fcb2ef79f3b5baba53da14ebf02fea2ef29e",
+        "mode": "100644",
+        "type": "blob",
+        "size": 2523
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P090",
+      "path": "docs/architecture/phase-plans/80-90-source.md",
+      "historical": {
+        "git_blob_sha": "97681fcc8053bba2307e85cf244050baeb2ed889",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "97681fcc8053bba2307e85cf244050baeb2ed889",
+        "mode": "100644",
+        "type": "blob",
+        "size": 67328
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P091",
+      "path": "docs/architecture/phase-plans/convergence.md",
+      "historical": {
+        "git_blob_sha": "5408a9104f34474e2fa173f41089de4667471e3f",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "5408a9104f34474e2fa173f41089de4667471e3f",
+        "mode": "100644",
+        "type": "blob",
+        "size": 40725
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P092",
+      "path": "docs/architecture/restructure-plan.md",
+      "historical": {
+        "git_blob_sha": "04f2cf81056797514188017a6b4335c9a3468419",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "6e5620781eef67a3cc68480b75cda178fb17d32e",
+        "mode": "100644",
+        "type": "blob",
+        "size": 117094
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P093",
+      "path": "docs/archives/README.md",
+      "historical": {
+        "git_blob_sha": "1fb495eab264450ee3c0d4935277ae66405a2a0b",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "d0a4e15ca4b8a8889f7c855089a44c45c2553b32",
+        "mode": "100644",
+        "type": "blob",
+        "size": 5535
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P094",
+      "path": "docs/archives/actions-parity.json",
+      "historical": {
+        "git_blob_sha": "e522f83097c81563b58d8c5b8ec16e9ab153ed1a",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "e522f83097c81563b58d8c5b8ec16e9ab153ed1a",
+        "mode": "100644",
+        "type": "blob",
+        "size": 983
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P095",
+      "path": "docs/archives/backend-evidence.json",
+      "historical": {
+        "git_blob_sha": "83621ff3da2133986203e24053ad02ab8b549621",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "83621ff3da2133986203e24053ad02ab8b549621",
+        "mode": "100644",
+        "type": "blob",
+        "size": 1004
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P096",
+      "path": "docs/archives/visual-evidence.json",
+      "historical": {
+        "git_blob_sha": "86228a7e720da21a38d5a0fc3f1d16e9e49c14b1",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "86228a7e720da21a38d5a0fc3f1d16e9e49c14b1",
+        "mode": "100644",
+        "type": "blob",
+        "size": 1137
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P097",
+      "path": "docs/archives/visual-handoff.json",
+      "historical": {
+        "git_blob_sha": "900f7254ab3498114d80b913ad5865eaf08d17be",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "900f7254ab3498114d80b913ad5865eaf08d17be",
+        "mode": "100644",
+        "type": "blob",
+        "size": 1578
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P098",
+      "path": "docs/guides/README.md",
+      "historical": {
+        "git_blob_sha": "783edb92da8d64af84ea991f4d132a0bfb90f2f1",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "c7bd344e0f4b8614d43ad505777b5d1b98768ee0",
+        "mode": "100644",
+        "type": "blob",
+        "size": 2948
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P099",
+      "path": "docs/guides/architecture.md",
+      "historical": {
+        "git_blob_sha": "f9791f2055663c866ed4d2c70b6ff568ab72a947",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "44c50d3056a4d3eabe990a1e4651b72333d6a674",
+        "mode": "100644",
+        "type": "blob",
+        "size": 7467
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P100",
+      "path": "docs/guides/environment.md",
+      "historical": {
+        "git_blob_sha": "3c9dd8068f73c9a21b35728f603f35da68f81157",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "4b36e395cfbde6371da1008e19bcafef8ebd0d5c",
+        "mode": "100644",
+        "type": "blob",
+        "size": 4999
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P101",
+      "path": "docs/guides/getting-started.md",
+      "historical": {
+        "git_blob_sha": "008f60ac8a07a532f809589e9943b796faf31156",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "eea3db80e27d1a05e84f1c7647e5ee8e54edd41a",
+        "mode": "100644",
+        "type": "blob",
+        "size": 4190
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P102",
+      "path": "docs/guides/omni.md",
+      "historical": {
+        "git_blob_sha": "bfaf9807bf5d42a4f6c6096ab19342e2b6d8fd9d",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "a2821502b2a64b422c2d0fb3ea09157dac1ffa2e",
+        "mode": "100644",
+        "type": "blob",
+        "size": 4439
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P103",
+      "path": "docs/guides/workspaces.md",
+      "historical": {
+        "git_blob_sha": "05cfa98531ea2a0b954191c1e761db7273fb438e",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "228a9a153ba6d804ed3ae2ad4410f65b4224ff59",
+        "mode": "100644",
+        "type": "blob",
+        "size": 3349
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P104",
+      "path": "docs/specs/distribution/CONTRACT.md",
+      "historical": {
+        "git_blob_sha": "df848cf1fb73e28f8f1ecf4a6f62c6e750f65b18",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "df848cf1fb73e28f8f1ecf4a6f62c6e750f65b18",
+        "mode": "100644",
+        "type": "blob",
+        "size": 7348
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P105",
+      "path": "docs/specs/distribution/EVIDENCE.md",
+      "historical": {
+        "git_blob_sha": "32f4e0dd7a2dc61e4c46e6c3895c555416ebc406",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "284a1465319377b3ad3c08d523d2454066de63df",
+        "mode": "100644",
+        "type": "blob",
+        "size": 28131
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P106",
+      "path": "docs/specs/distribution/STACK.md",
+      "historical": {
+        "git_blob_sha": "3f926209343ab1671db9483036937c4c656cadd2",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "3f926209343ab1671db9483036937c4c656cadd2",
+        "mode": "100644",
+        "type": "blob",
+        "size": 6271
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P107",
+      "path": "godfile-waivers.json",
+      "historical": {
+        "git_blob_sha": "2a7a3269086a5d6e3d3d4b29f96c88d67afaaf5f",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "e306ad62fe4cf3d5a787ac49a33b5e3c991fbdcd",
+        "mode": "100644",
+        "type": "blob",
+        "size": 22000
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P108",
+      "path": "nix/W5-readiness.md",
+      "historical": {
+        "git_blob_sha": "a71142ffbbb2a7e84d776629dfbb935e0c2b2adc",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "a71142ffbbb2a7e84d776629dfbb935e0c2b2adc",
+        "mode": "100644",
+        "type": "blob",
+        "size": 15471
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P109",
+      "path": "nix/check-distribution.sh",
+      "historical": {
+        "git_blob_sha": "6256c3936ff1fe82957148185fa7fc3126b7b18c",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "6256c3936ff1fe82957148185fa7fc3126b7b18c",
+        "mode": "100644",
+        "type": "blob",
+        "size": 9490
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P110",
+      "path": "nix/desktop.nix",
+      "historical": {
+        "git_blob_sha": "371416b8276a4c62fdbb46ef0dac252fc0f73a24",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "e2aabfd7f6f47298673ad3e0dea9762f42742ad6",
+        "mode": "100644",
+        "type": "blob",
+        "size": 8597
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P111",
+      "path": "nix/hashes.json",
+      "historical": {
+        "git_blob_sha": "607d5185634b1cc095ba3aff98ed53df8c2c348b",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "607d5185634b1cc095ba3aff98ed53df8c2c348b",
+        "mode": "100644",
+        "type": "blob",
+        "size": 330
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P112",
+      "path": "nix/orchestra.nix",
+      "historical": {
+        "git_blob_sha": "bbf2776ab8e0a4c163b4ed9b6baf41fb6482b0a0",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "0a5e08329fecf93cc7450adde4370241f1f2b173",
+        "mode": "100644",
+        "type": "blob",
+        "size": 11043
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P113",
+      "path": "nix/scripts/archive-distribution-evidence.py",
+      "historical": {
+        "git_blob_sha": "af3fbe890d19985a903cbe9089ca487657b74be6",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "af3fbe890d19985a903cbe9089ca487657b74be6",
+        "mode": "100644",
+        "type": "blob",
+        "size": 3793
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P114",
+      "path": "nix/scripts/canonicalize-node-modules.ts",
+      "historical": {
+        "git_blob_sha": "7997a3cd2325751c3e581089af094e3e1478a35e",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "7997a3cd2325751c3e581089af094e3e1478a35e",
+        "mode": "100644",
+        "type": "blob",
+        "size": 2738
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P115",
+      "path": "nix/scripts/complete-distribution.py",
+      "historical": {
+        "git_blob_sha": "4c548a7a46241e97251d6f57a712b8c21f78c8f4",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "4c548a7a46241e97251d6f57a712b8c21f78c8f4",
+        "mode": "100644",
+        "type": "blob",
+        "size": 19359
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P116",
+      "path": "nix/scripts/control-ledger.ts",
+      "historical": {
+        "git_blob_sha": "57270aa933470c3fd7786cce40af1cd8b1e41e69",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "15e8f99ae0c664025c900f5724b793bb2b790381",
+        "mode": "100644",
+        "type": "blob",
+        "size": 60
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P117",
+      "path": "nix/scripts/dependency_measurement.py",
+      "historical": {
+        "git_blob_sha": "e5b59122e48b47d3876dde0386224a7259eb0fbb",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "e5b59122e48b47d3876dde0386224a7259eb0fbb",
+        "mode": "100644",
+        "type": "blob",
+        "size": 16826
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P118",
+      "path": "nix/scripts/normalize-bun-binaries.ts",
+      "historical": {
+        "git_blob_sha": "978ab325b7bb70c951a9b7559634e9435527916a",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "978ab325b7bb70c951a9b7559634e9435527916a",
+        "mode": "100644",
+        "type": "blob",
+        "size": 3370
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P119",
+      "path": "nix/scripts/prepare-bun-template.py",
+      "historical": {
+        "git_blob_sha": "c290a3adde45f03995a60503133d4cc0f6b7dcba",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "c290a3adde45f03995a60503133d4cc0f6b7dcba",
+        "mode": "100644",
+        "type": "blob",
+        "size": 3229
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P120",
+      "path": "nix/scripts/probe-dependency-measurement.py",
+      "historical": {
+        "git_blob_sha": "dd17fbbc260357f6e0abf453d459e8421ad83401",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "dd17fbbc260357f6e0abf453d459e8421ad83401",
+        "mode": "100644",
+        "type": "blob",
+        "size": 17302
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P121",
+      "path": "nix/scripts/probe-distribution-completion.py",
+      "historical": {
+        "git_blob_sha": "16170dcd4ea3ed3e4d99fddae590e986a41d122d",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "16170dcd4ea3ed3e4d99fddae590e986a41d122d",
+        "mode": "100644",
+        "type": "blob",
+        "size": 13446
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P122",
+      "path": "nix/scripts/probe-distribution.ts",
+      "historical": {
+        "git_blob_sha": "5c55ab30734758b9d6b789fcf6a61d35688ca31a",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "5c55ab30734758b9d6b789fcf6a61d35688ca31a",
+        "mode": "100644",
+        "type": "blob",
+        "size": 13631
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P123",
+      "path": "nix/scripts/prune-desktop-addons.py",
+      "historical": {
+        "git_blob_sha": "82d3b28f712600d54b2d5a918af146d27d26ad90",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "82d3b28f712600d54b2d5a918af146d27d26ad90",
+        "mode": "100644",
+        "type": "blob",
+        "size": 3655
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P124",
+      "path": "nix/scripts/prune-foreign-prebuilds.py",
+      "historical": {
+        "git_blob_sha": "b64cff65fbbf94ffae29ec6bb17404615dd0c73d",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "b64cff65fbbf94ffae29ec6bb17404615dd0c73d",
+        "mode": "100644",
+        "type": "blob",
+        "size": 2259
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P125",
+      "path": "nix/scripts/repair-host-prebuilds.py",
+      "historical": {
+        "git_blob_sha": "81744cd065c612ce3ded7ff86a10adcb697ff443",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "81744cd065c612ce3ded7ff86a10adcb697ff443",
+        "mode": "100644",
+        "type": "blob",
+        "size": 6717
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P126",
+      "path": "nix/scripts/verify-distribution.ts",
+      "historical": {
+        "git_blob_sha": "dea1c13145a27881c776bc4723668d3e57733723",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "dea1c13145a27881c776bc4723668d3e57733723",
+        "mode": "100644",
+        "type": "blob",
+        "size": 20376
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P127",
+      "path": "nix/scripts/workspace-config.ts",
+      "historical": {
+        "git_blob_sha": "e6f3f3755d8a0b475706b3821eee4344d5f67c2e",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "81fe535f0186ee812e2ed9b26e0e3a0f611a2ff3",
+        "mode": "100644",
+        "type": "blob",
+        "size": 830
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P128",
+      "path": "nix/scripts/workspace-paths.json",
+      "historical": {
+        "git_blob_sha": "a24806009ed52ae6d5dca551f2d231d743f8a494",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "a24806009ed52ae6d5dca551f2d231d743f8a494",
+        "mode": "100644",
+        "type": "blob",
+        "size": 189
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P129",
+      "path": "nix/test_toolchain_metadata.py",
+      "historical": {
+        "git_blob_sha": "6efb6aace8a8a237c4955b2db815998819ccef56",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "6efb6aace8a8a237c4955b2db815998819ccef56",
+        "mode": "100644",
+        "type": "blob",
+        "size": 4680
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P130",
+      "path": "packages/script/bunfig.toml",
+      "historical": {
+        "git_blob_sha": "6a7a84a36a8a7ca8625c92217cf090743d8a42d2",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "6a7a84a36a8a7ca8625c92217cf090743d8a42d2",
+        "mode": "100644",
+        "type": "blob",
+        "size": 48
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P131",
+      "path": "packages/script/src/index.test.ts",
+      "historical": {
+        "git_blob_sha": "073516071d51cdf81fb9507ba447c281a026c7a5",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "073516071d51cdf81fb9507ba447c281a026c7a5",
+        "mode": "100644",
+        "type": "blob",
+        "size": 7051
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P132",
+      "path": "packages/script/src/index.ts",
+      "historical": {
+        "git_blob_sha": "a60535a8dd8937035d9c40ab93926da44943f621",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "a60535a8dd8937035d9c40ab93926da44943f621",
+        "mode": "100644",
+        "type": "blob",
+        "size": 2953
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P133",
+      "path": "packages/script/src/omni.ts",
+      "historical": {
+        "git_blob_sha": "559a7cec19bfa9c2dac18eaf3280ca9e3db93eee",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "559a7cec19bfa9c2dac18eaf3280ca9e3db93eee",
+        "mode": "100644",
+        "type": "blob",
+        "size": 7549
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P134",
+      "path": "packages/script/src/spawn-imports.ts",
+      "historical": {
+        "git_blob_sha": "42d087c33f314523c0a4fb3e4731d39f60e2f907",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "42d087c33f314523c0a4fb3e4731d39f60e2f907",
+        "mode": "100644",
+        "type": "blob",
+        "size": 1803
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P135",
+      "path": "packages/script/src/tree-sitter-prebuilds-cli.ts",
+      "historical": {
+        "git_blob_sha": "8c93953b717da950fa125a24bcbb81e0b06088d3",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "8c93953b717da950fa125a24bcbb81e0b06088d3",
+        "mode": "100644",
+        "type": "blob",
+        "size": 1069
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P136",
+      "path": "packages/script/src/tree-sitter-prebuilds.test.ts",
+      "historical": {
+        "git_blob_sha": "6ac7dea31e97817b9ecb0cf81141b69c46e30dac",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "6ac7dea31e97817b9ecb0cf81141b69c46e30dac",
+        "mode": "100644",
+        "type": "blob",
+        "size": 24657
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P137",
+      "path": "packages/script/src/tree-sitter-prebuilds.ts",
+      "historical": {
+        "git_blob_sha": "94e9e8f5d393ed27b5e177dc5fc6ba8277954322",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "2255d11d67fa10d05088ac4061436de6e0b42138",
+        "mode": "100644",
+        "type": "blob",
+        "size": 21398
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P138",
+      "path": "packages/script/test/archive-inventory.test.ts",
+      "historical": {
+        "git_blob_sha": "e6ddba89bc298813229fb470eba9e268746f2cd9",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "bb38874a63342781515c696605b08d7a908a0144",
+        "mode": "100644",
+        "type": "blob",
+        "size": 4347
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P139",
+      "path": "packages/script/test/atlas-baseline.test.ts",
+      "historical": {
+        "git_blob_sha": "558d0ec0a5bf71a187b23e81063f84af274e3edf",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "558d0ec0a5bf71a187b23e81063f84af274e3edf",
+        "mode": "100644",
+        "type": "blob",
+        "size": 3388
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P140",
+      "path": "packages/script/test/build-preflight.test.ts",
+      "historical": {
+        "git_blob_sha": "dcf998f4ff3b76683a0ec7d1c4fde2c8be15822b",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "dcf998f4ff3b76683a0ec7d1c4fde2c8be15822b",
+        "mode": "100644",
+        "type": "blob",
+        "size": 3693
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P141",
+      "path": "packages/script/test/check-spawn-imports.test.ts",
+      "historical": {
+        "git_blob_sha": "6c00aa1007b381496457bab49abcb8beaa5890a9",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "6c00aa1007b381496457bab49abcb8beaa5890a9",
+        "mode": "100644",
+        "type": "blob",
+        "size": 1377
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P142",
+      "path": "packages/script/test/control-ledger.test.ts",
+      "historical": {
+        "git_blob_sha": "7991831063b132e6cc1b33f05d4eaa571ae8ca0c",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "4f6e2a1492470ca4b05699b0db27418251eb08f5",
+        "mode": "100644",
+        "type": "blob",
+        "size": 1817
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P143",
+      "path": "packages/script/test/dependency-inputs.test.ts",
+      "historical": {
+        "git_blob_sha": "0bd9d1cbfe56b7d3d3893d5bfcd0a03716ce06e1",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "0bd9d1cbfe56b7d3d3893d5bfcd0a03716ce06e1",
+        "mode": "100644",
+        "type": "blob",
+        "size": 6628
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P144",
+      "path": "packages/script/test/module-boundaries.test.ts",
+      "historical": {
+        "git_blob_sha": "5c0c4cdedb969d461386938d0313fab79c2f4163",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "1e7b493258e6ad3dcbb6ce923c1507dcbd7b8b8e",
+        "mode": "100644",
+        "type": "blob",
+        "size": 41437
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P145",
+      "path": "packages/script/test/move-relink.test.ts",
+      "historical": {
+        "git_blob_sha": "fd7b79525dfdef51ceaac9cb4faf8b8c2fc67fea",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "fd7b79525dfdef51ceaac9cb4faf8b8c2fc67fea",
+        "mode": "100644",
+        "type": "blob",
+        "size": 11904
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P146",
+      "path": "packages/script/test/omni-artifact-exec-bit.test.ts",
+      "historical": {
+        "git_blob_sha": "d8a57659b275ef44afd382b3dff4ca361e757fb9",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "d8a57659b275ef44afd382b3dff4ca361e757fb9",
+        "mode": "100644",
+        "type": "blob",
+        "size": 5814
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P147",
+      "path": "packages/script/test/omni-history-checkout.test.ts",
+      "historical": {
+        "git_blob_sha": "0cda1e5f10333c7df296a97ad512c32655d04d67",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "0cda1e5f10333c7df296a97ad512c32655d04d67",
+        "mode": "100644",
+        "type": "blob",
+        "size": 2649
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P148",
+      "path": "packages/script/test/omni-mirror.test.ts",
+      "historical": {
+        "git_blob_sha": "54b0cab0204755fa09eed52af679cdf8e6fc44e6",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "54b0cab0204755fa09eed52af679cdf8e6fc44e6",
+        "mode": "100644",
+        "type": "blob",
+        "size": 8584
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P149",
+      "path": "packages/script/test/recovery-bundle.test.ts",
+      "historical": {
+        "git_blob_sha": "b96aafd8e126fe6504b62c57fc1e448ca7619a8a",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "e7101f88c36aaef3d10f2b45e6d6939435428eba",
+        "mode": "100644",
+        "type": "blob",
+        "size": 18383
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P150",
+      "path": "packages/script/test/resource-paths.test.ts",
+      "historical": {
+        "git_blob_sha": "414e49fddad99a401f4d703957dfb364b780368f",
+        "mode": "100644"
+      },
+      "current": null,
+      "status": "MISSING_ASSIGNED_PATH"
+    },
+    {
+      "id": "P151",
+      "path": "packages/script/test/workspace-config.test.ts",
+      "historical": {
+        "git_blob_sha": "2e0fae78e3404aba59fce93d6f6f2597713fd767",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "ad9355c242a74869afea15e0f6b699d1b81bde96",
+        "mode": "100644",
+        "type": "blob",
+        "size": 4529
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P152",
+      "path": "packages/script/tsconfig.json",
+      "historical": {
+        "git_blob_sha": "6aca2bc06666998ebbc6102fe9ba755948f2195a",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "6aca2bc06666998ebbc6102fe9ba755948f2195a",
+        "mode": "100644",
+        "type": "blob",
+        "size": 626
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P153",
+      "path": "patches/@ai-sdk%2Famazon-bedrock@4.0.166.patch",
+      "historical": {
+        "git_blob_sha": "388b306daaba1473556e9f538a63f20904fdaf10",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "388b306daaba1473556e9f538a63f20904fdaf10",
+        "mode": "100644",
+        "type": "blob",
+        "size": 7458
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P154",
+      "path": "patches/@ai-sdk%2Fanthropic@3.0.111.patch",
+      "historical": {
+        "git_blob_sha": "82003f9c2088ee1add1c71cdfda788fe61bc68f7",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "82003f9c2088ee1add1c71cdfda788fe61bc68f7",
+        "mode": "100644",
+        "type": "blob",
+        "size": 28016
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P155",
+      "path": "patches/@ai-sdk%2Fgoogle@3.0.73.patch",
+      "historical": {
+        "git_blob_sha": "400b4e277691ce40ebe9a8465c5a0353dd1e721b",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "400b4e277691ce40ebe9a8465c5a0353dd1e721b",
+        "mode": "100644",
+        "type": "blob",
+        "size": 2763
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P156",
+      "path": "patches/@ai-sdk%2Fgroq@3.0.31.patch",
+      "historical": {
+        "git_blob_sha": "f26a4bedfa202c8bac0f3ada23684997ffa9eba0",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "f26a4bedfa202c8bac0f3ada23684997ffa9eba0",
+        "mode": "100644",
+        "type": "blob",
+        "size": 3302
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P157",
+      "path": "patches/@ai-sdk%2Fmistral@3.0.51.patch",
+      "historical": {
+        "git_blob_sha": "f76ed1c126e2077fcccd0357cb5308bae698b0e7",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "f76ed1c126e2077fcccd0357cb5308bae698b0e7",
+        "mode": "100644",
+        "type": "blob",
+        "size": 27768
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P158",
+      "path": "patches/@ai-sdk%2Fopenai-compatible@2.0.41.patch",
+      "historical": {
+        "git_blob_sha": "9f03ec95732a5a73235b2c5e7af29ba1ae09f5be",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "9f03ec95732a5a73235b2c5e7af29ba1ae09f5be",
+        "mode": "100644",
+        "type": "blob",
+        "size": 1768
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P159",
+      "path": "patches/@ai-sdk%2Fxai@3.0.102.patch",
+      "historical": {
+        "git_blob_sha": "1ea20de9cd996abcf18f4709de17e7a97c01e603",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "1ea20de9cd996abcf18f4709de17e7a97c01e603",
+        "mode": "100644",
+        "type": "blob",
+        "size": 13285
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P160",
+      "path": "patches/@dnd-kit%2Fdom@0.5.0.patch",
+      "historical": {
+        "git_blob_sha": "7c56793f9ad53954f83fb4632dfbe8552f85ad94",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "7c56793f9ad53954f83fb4632dfbe8552f85ad94",
+        "mode": "100644",
+        "type": "blob",
+        "size": 724
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P161",
+      "path": "patches/@modelcontextprotocol%2Fsdk@1.32.0.patch",
+      "historical": {
+        "git_blob_sha": "cced46f315c677fbdd27987e3e649437ea2f764e",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "cced46f315c677fbdd27987e3e649437ea2f764e",
+        "mode": "100644",
+        "type": "blob",
+        "size": 32450
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P162",
+      "path": "patches/@npmcli%2Fagent@4.0.2.patch",
+      "historical": {
+        "git_blob_sha": "a3506a90e3df9ef4ce4e86427bf0f9f1b5ec1517",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "a3506a90e3df9ef4ce4e86427bf0f9f1b5ec1517",
+        "mode": "100644",
+        "type": "blob",
+        "size": 418
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P163",
+      "path": "patches/@opentui%2Fcore@0.4.5.patch",
+      "historical": {
+        "git_blob_sha": "daac4054af59347e6e13cca96cb0663ac248a229",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "daac4054af59347e6e13cca96cb0663ac248a229",
+        "mode": "100644",
+        "type": "blob",
+        "size": 8250
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P164",
+      "path": "patches/@pierre%2Ftrees@1.0.0-beta.4.patch",
+      "historical": {
+        "git_blob_sha": "b9db9cbf790f17166349526cc9a9578dc3a9b0d0",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "b9db9cbf790f17166349526cc9a9578dc3a9b0d0",
+        "mode": "100644",
+        "type": "blob",
+        "size": 5108
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P165",
+      "path": "patches/@silvia-odwyer%2Fphoton-node@0.3.4.patch",
+      "historical": {
+        "git_blob_sha": "32f4787f84c26fa4a0d0a06b58299c2d0f0e7fcd",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "32f4787f84c26fa4a0d0a06b58299c2d0f0e7fcd",
+        "mode": "100644",
+        "type": "blob",
+        "size": 12220
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P166",
+      "path": "patches/@standard-community%2Fstandard-openapi@0.2.9.patch",
+      "historical": {
+        "git_blob_sha": "2ac5af09ab74839ca8d7e06377d7c67d526c2fa7",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "2ac5af09ab74839ca8d7e06377d7c67d526c2fa7",
+        "mode": "100644",
+        "type": "blob",
+        "size": 696
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P167",
+      "path": "patches/@tanstack%2Fvirtual-core@3.17.3.patch",
+      "historical": {
+        "git_blob_sha": "2450d4234b484a741f198e063881a5fcd1b86416",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "2450d4234b484a741f198e063881a5fcd1b86416",
+        "mode": "100644",
+        "type": "blob",
+        "size": 4717
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P168",
+      "path": "patches/effect@4.0.0-beta.83.patch",
+      "historical": {
+        "git_blob_sha": "6e4042f9f7952c794973e22c35fc9be34f99d349",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "fb031b1a9ba196c399860df652a393942a4650f2",
+        "mode": "100644",
+        "type": "blob",
+        "size": 8044
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P169",
+      "path": "patches/gcp-metadata@8.1.2.patch",
+      "historical": {
+        "git_blob_sha": "8b7667e29aba027e8776128b198d954b643c38cd",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "8b7667e29aba027e8776128b198d954b643c38cd",
+        "mode": "100644",
+        "type": "blob",
+        "size": 625
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P170",
+      "path": "patches/pacote@21.5.0.patch",
+      "historical": {
+        "git_blob_sha": "a681e1c2a938452a5de0baffc9809d641fbf0e55",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "a681e1c2a938452a5de0baffc9809d641fbf0e55",
+        "mode": "100644",
+        "type": "blob",
+        "size": 896
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P171",
+      "path": "patches/solid-js@1.9.10.patch",
+      "historical": {
+        "git_blob_sha": "0571d5c8c670e195971139b39356115d26620671",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "0571d5c8c670e195971139b39356115d26620671",
+        "mode": "100644",
+        "type": "blob",
+        "size": 7438
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P172",
+      "path": "patches/tree-sitter@0.25.0.patch",
+      "historical": {
+        "git_blob_sha": "3e658b0cd239be44c16d9fe475112e3e5b8609de",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "3e658b0cd239be44c16d9fe475112e3e5b8609de",
+        "mode": "100644",
+        "type": "blob",
+        "size": 910
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P173",
+      "path": "perf/test-suite.md",
+      "historical": {
+        "git_blob_sha": "d48d5d0a3291a809c5094fa5c462c0269aa11162",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "13431efda72d29798a4dc93622d575d8d85e2138",
+        "mode": "100644",
+        "type": "blob",
+        "size": 20563
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P174",
+      "path": "script/archive-inventory.ts",
+      "historical": {
+        "git_blob_sha": "fbebe3ab34381245627a0889f49db7ebffc3c285",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "5fc9b306f76e19655882487d2008d11bded849f2",
+        "mode": "100644",
+        "type": "blob",
+        "size": 392
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P175",
+      "path": "script/archive-scopes.json",
+      "historical": {
+        "git_blob_sha": "87f4bb358fea2695c816e72464bdab316b869622",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "a4af0a2664f5c0b90d52cdc4be4d24ab1af388c6",
+        "mode": "100644",
+        "type": "blob",
+        "size": 1256
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P176",
+      "path": "script/artifact-native-workspace.mjs",
+      "historical": {
+        "git_blob_sha": "94b2bffe7960109a99c6dc9a17bf60c892c6ec23",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "94b2bffe7960109a99c6dc9a17bf60c892c6ec23",
+        "mode": "100644",
+        "type": "blob",
+        "size": 1706
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P177",
+      "path": "script/boundary-ledger.json",
+      "historical": {
+        "git_blob_sha": "f23792773a529eea729526f4eff5ef6fb3e6bac7",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "046955d4b9cdd4a5e628876ee021d8cfc5cef348",
+        "mode": "100644",
+        "type": "blob",
+        "size": 20
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P178",
+      "path": "script/check-module-boundaries.ts",
+      "historical": {
+        "git_blob_sha": "6137ac1694389e890b0dacf5702bb5f49757742d",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "ae32818ca2917a7cee35e1cc20f60be57acb1ff1",
+        "mode": "100644",
+        "type": "blob",
+        "size": 442
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P179",
+      "path": "script/check-ripgrep-pins.ts",
+      "historical": {
+        "git_blob_sha": "f3e79b0973476829802dbbde176b5f0674edf8b6",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "2e0fbb6cb5b455b5f813007bb96bb49808916670",
+        "mode": "100644",
+        "type": "blob",
+        "size": 3318
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P180",
+      "path": "script/check-spawn-imports.ts",
+      "historical": {
+        "git_blob_sha": "2dbd447ee433f34bf4d0d02e6299bbb44357df86",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "2dbd447ee433f34bf4d0d02e6299bbb44357df86",
+        "mode": "100644",
+        "type": "blob",
+        "size": 3571
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P181",
+      "path": "script/compat-facade.ts",
+      "historical": {
+        "git_blob_sha": "823040195602f31aa68ae2622abec30cad4a4cac",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "823040195602f31aa68ae2622abec30cad4a4cac",
+        "mode": "100644",
+        "type": "blob",
+        "size": 3716
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P182",
+      "path": "script/distribution-deno.ts",
+      "historical": {
+        "git_blob_sha": "e12ea0129b1526838c1f151c749fdd9988fe7d51",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "548905a3d36199e4ce7c07284789125ae2b00605",
+        "mode": "100644",
+        "type": "blob",
+        "size": 434
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P183",
+      "path": "script/explicit-exports.ts",
+      "historical": {
+        "git_blob_sha": "374fb06293689c7f762b485ae9abc36194110783",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "2150cc8ef4f561a153abfc0f3e438fc941d1a59c",
+        "mode": "100644",
+        "type": "blob",
+        "size": 6512
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P184",
+      "path": "script/format.ts",
+      "historical": {
+        "git_blob_sha": "996de9ad04a41b06ae0d12cd311d733ec9541665",
+        "mode": "100755"
+      },
+      "current": {
+        "sha": "996de9ad04a41b06ae0d12cd311d733ec9541665",
+        "mode": "100755",
+        "type": "blob",
+        "size": 98
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P185",
+      "path": "script/generate.ts",
+      "historical": {
+        "git_blob_sha": "60308900ce20c10784bd6c34ad75d2e10f693058",
+        "mode": "100755"
+      },
+      "current": {
+        "sha": "60308900ce20c10784bd6c34ad75d2e10f693058",
+        "mode": "100755",
+        "type": "blob",
+        "size": 123
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P186",
+      "path": "script/godfile.ts",
+      "historical": {
+        "git_blob_sha": "ca6fdf432b991b0eba10b4acd4657a0c511b0497",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "2118b1a67fc7f60aae41cefbaf28e6218a61375d",
+        "mode": "100644",
+        "type": "blob",
+        "size": 765
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P187",
+      "path": "script/module-architecture.json",
+      "historical": {
+        "git_blob_sha": "c189ab9762c33d19c72f2a9ffa683c0985d09448",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "da3afb71903b5e667525d4c7cc351e9e45324609",
+        "mode": "100644",
+        "type": "blob",
+        "size": 32026
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P188",
+      "path": "script/module-architecture.ts",
+      "historical": {
+        "git_blob_sha": "358b19f280d47cb70f7eb70263aa43b30e9c04a0",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "8ad70802416801325677f9d1e9d8a2ba28651a6a",
+        "mode": "100644",
+        "type": "blob",
+        "size": 62
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P189",
+      "path": "script/module-readme.ts",
+      "historical": {
+        "git_blob_sha": "3751e06303e8044ae6bdaa35005173f00d135857",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "3751e06303e8044ae6bdaa35005173f00d135857",
+        "mode": "100644",
+        "type": "blob",
+        "size": 2182
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P190",
+      "path": "script/monolith-inventory.ts",
+      "historical": {
+        "git_blob_sha": "1a508ed56a1a9c1a038a815efd3f168a51a641b8",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "93352552e0ef86b5505c849fbff4ffb26ab3008b",
+        "mode": "100644",
+        "type": "blob",
+        "size": 509
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P191",
+      "path": "script/move-relink.ts",
+      "historical": {
+        "git_blob_sha": "776013fe1ed193c6a03f495be63ed280769d23fe",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "776013fe1ed193c6a03f495be63ed280769d23fe",
+        "mode": "100644",
+        "type": "blob",
+        "size": 15843
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P192",
+      "path": "script/omni-mirror.sh",
+      "historical": {
+        "git_blob_sha": "2057c6977efad5625a0360875004d30eacf2719a",
+        "mode": "100755"
+      },
+      "current": {
+        "sha": "2057c6977efad5625a0360875004d30eacf2719a",
+        "mode": "100755",
+        "type": "blob",
+        "size": 6219
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P193",
+      "path": "script/recovery-bundle.ts",
+      "historical": {
+        "git_blob_sha": "62be21abf9f2742f00eec7851e516a7afae1bd37",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "ca8173d67b478d9ba17a328ebd87fe7660ecfbb1",
+        "mode": "100644",
+        "type": "blob",
+        "size": 58
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P194",
+      "path": "script/recovery-publication.ts",
+      "historical": {
+        "git_blob_sha": "39db6701b8cb134fa13e6995c9581e5c03f18a5a",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "6c2ae68e7f4d1f3c6c2fcecbd6e1c17702736448",
+        "mode": "100644",
+        "type": "blob",
+        "size": 63
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P195",
+      "path": "script/rename-ledger.ts",
+      "historical": {
+        "git_blob_sha": "e3b4e74249e0321edf6e1e0729344dba9f2b49e1",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "518e75c7504cc3e29537dafca96ba8fa15508770",
+        "mode": "100644",
+        "type": "blob",
+        "size": 56
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P196",
+      "path": "script/sign-windows.ps1",
+      "historical": {
+        "git_blob_sha": "ebcf2795f625f3b7175c025d9c26d0dce53c31e9",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "ebcf2795f625f3b7175c025d9c26d0dce53c31e9",
+        "mode": "100644",
+        "type": "blob",
+        "size": 2753
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P197",
+      "path": "script/spawn-allowlist.json",
+      "historical": {
+        "git_blob_sha": "532e0a09e7ca43777ec6f9792f9429bb73148348",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "1425bc822c0a8094f659c933a68a7ed8fb55d7b4",
+        "mode": "100644",
+        "type": "blob",
+        "size": 4997
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    },
+    {
+      "id": "P198",
+      "path": "script/upgrade-opentui.ts",
+      "historical": {
+        "git_blob_sha": "f8e49b648ecdb5f12ff69094f5ac0c36fb8d7dbc",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "f8e49b648ecdb5f12ff69094f5ac0c36fb8d7dbc",
+        "mode": "100644",
+        "type": "blob",
+        "size": 5751
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P199",
+      "path": "tsconfig.json",
+      "historical": {
+        "git_blob_sha": "65fa6c7f31c11e2a1ff643ea263f97815c6bac5d",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "65fa6c7f31c11e2a1ff643ea263f97815c6bac5d",
+        "mode": "100644",
+        "type": "blob",
+        "size": 126
+      },
+      "status": "IDENTICAL_GIT_OBJECT"
+    },
+    {
+      "id": "P200",
+      "path": "turbo.json",
+      "historical": {
+        "git_blob_sha": "c375d67bc4b2738991a62994d3a81e01cdc7c639",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "b9e56e9b6dc293c9c87f691d0ca956a6799c3039",
+        "mode": "100644",
+        "type": "blob",
+        "size": 9876
+      },
+      "status": "CHANGED_GIT_OBJECT"
+    }
+  ],
+  "limits": [
+    "All 200 original assigned paths reconciled by immutable Git tree metadata.",
+    "Identical object means same Git blob and mode, not independent semantic acceptance.",
+    "Changed and missing entries require fresh body/source review and SHA-256 capture before runtime binding."
+  ],
+  "J1": "PENDING",
+  "J2": "PENDING",
+  "publication": "NOT_AUTHORIZED"
+}
