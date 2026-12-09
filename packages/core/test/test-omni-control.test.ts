@@ -141,6 +141,7 @@ const sidecarWorkflow = ".github/workflows/omni.yml"
 const activityWorkflow = ".github/workflows/omni-desktop-smoke.yml"
 const atlasRuntimeWorkflow = ".github/workflows/atlas-runtime-checks.yml"
 const atlasGenesisWorkflow = ".github/workflows/atlas-genesis-bundle.yml"
+const atlasGenesisNativeWorkflow = ".github/workflows/atlas-genesis-desktop-native.yml"
 // Copied log data, recognized only at this path with every original byte intact; never an environment authorization.
 const scopeReceipt = {
   path: "docs/specs/atlas-2/execution/evidence/r21-native-quality-review.json",
@@ -158,6 +159,7 @@ const mentions: Record<string, string> = {
   [activityWorkflow]: "the focused Activity Monitor Stop and Move proof runs declaring Core tests (pinned below)",
   [atlasRuntimeWorkflow]: "the focused Atlas runtime and npm entrypoint proof declares enabled native spawning (pinned below)",
   [atlasGenesisWorkflow]: "the focused Genesis registry and portable-install proof declares only its selected tests (pinned below)",
+  [atlasGenesisNativeWorkflow]: "the focused unsigned Desktop Genesis packaging and companion proof declares its scope (pinned below)",
   "turbo.json": "globalEnv keys cached turbo results by the scope (pinned below)",
   ".github/workflows/distribution-bundle.yml": "native qualification requires suite-wide spawns; focused ABI steps declare (pinned below)",
   "apps/cli/test/fixture/distribution-musl/bootstrap.sh": "strict owned musl guest runs its declaring test (pinned below)",
@@ -179,6 +181,7 @@ const ALLOWED_ASSIGNMENTS = {
   [activityWorkflow]: { ORCHESTRA_OMNI_CONTROL: "declared" },
   [atlasRuntimeWorkflow]: { ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "1", ORCHESTRA_OMNI_CONTROL: "declared" },
   [atlasGenesisWorkflow]: { ORCHESTRA_OMNI_CONTROL: "declared" },
+  [atlasGenesisNativeWorkflow]: { ORCHESTRA_OMNI_CONTROL: "declared" },
   "apps/cli/test/fixture/distribution-musl/bootstrap.sh": {
     ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "strict",
     ORCHESTRA_OMNI_CONTROL: "declared",
@@ -281,6 +284,16 @@ test("native scope and strict-mode mutations of real source fail by exact path",
     [atlasGenesisWorkflow, "test/atlas-genesis-bundle.test.ts", "test/other.test.ts", "OMNI_GENESIS_SCOPE"],
     [atlasGenesisWorkflow, "          (cd modules/atlas/boundary && bun test test/genesis-knowledge.test.ts)\n", "", "OMNI_GENESIS_SCOPE"],
     [atlasGenesisWorkflow, "      ORCHESTRA_OMNI_CONTROL: declared\n", "      ORCHESTRA_OMNI_CONTROL: declared\n      ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: \"0\"\n", "OMNI_GENESIS_SCOPE"],
+    [atlasGenesisWorkflow, "          (cd apps/desktop && bun test scripts/cli-staging.test.ts)\n", "", "OMNI_GENESIS_SCOPE"],
+    [atlasGenesisWorkflow, "          (cd apps/cli && bun test test/genesis-generation-companion.test.ts test/attach-genesis-artifacts.test.ts)\n", "", "OMNI_GENESIS_SCOPE"],
+    [atlasGenesisNativeWorkflow, "ORCHESTRA_OMNI_CONTROL: declared", "ORCHESTRA_OMNI_CONTROL: suite", "OMNI_GENESIS_NATIVE_SCOPE"],
+    [atlasGenesisNativeWorkflow, "ORCHESTRA_OMNI_CONTROL: declared", "ORCHESTRA_OMNI_CONTROL: off", "OMNI_GENESIS_NATIVE_SCOPE"],
+    [atlasGenesisNativeWorkflow, "  packaged-linux:\n", "  other-job:\n", "OMNI_GENESIS_NATIVE_SCOPE"],
+    [atlasGenesisNativeWorkflow, "      - name: Prove packaged and installed Genesis companion\n", "      - name: Prove packaged and installed Genesis companion\n        if: false\n", "OMNI_GENESIS_NATIVE_SCOPE"],
+    [atlasGenesisNativeWorkflow, "      - name: Build actual unsigned Desktop package\n", "      - name: Build actual unsigned Desktop package\n        continue-on-error: true\n", "OMNI_GENESIS_NATIVE_SCOPE"],
+    [atlasGenesisNativeWorkflow, "run: bun test/omni-smoke/genesis.ts", "run: echo skipped", "OMNI_GENESIS_NATIVE_SCOPE"],
+    [atlasGenesisNativeWorkflow, "run: bun test/omni-smoke/build.ts", "run: echo skipped", "OMNI_GENESIS_NATIVE_SCOPE"],
+    [atlasGenesisNativeWorkflow, "      ORCHESTRA_OMNI_CONTROL: declared\n", "      ORCHESTRA_OMNI_CONTROL: declared\n      ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: \"0\"\n", "OMNI_GENESIS_NATIVE_SCOPE"],
     ...["suite", "off"].map((value) => [musl, "ORCHESTRA_OMNI_CONTROL=declared", `ORCHESTRA_OMNI_CONTROL=${value}`, "OMNI_MUSL_ASSIGNMENTS"]),
     [musl, "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER=strict", "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER=1", "OMNI_MUSL_ASSIGNMENTS"],
     [musl, "bun test --preload /proof/source/script/test-omni-control.ts", "bun test", "OMNI_MUSL_COMMAND"],
@@ -372,7 +385,7 @@ test("only the exact mandatory historical receipt is classified as log data", ()
   const sources = Object.fromEntries(Object.keys(mentions).map((file) => [file, readFileSync(path.join(root, file), "utf8")]))
   const receipt = readFileSync(path.join(root, scopeReceipt.path), "latin1")
   sources[scopeReceipt.path] = receipt
-  expect(Object.keys(inspectScopeSources(sources))).toHaveLength(21)
+  expect(Object.keys(inspectScopeSources(sources))).toHaveLength(22)
   expect(inspectScopeSources(sources)[scopeReceipt.path]).toBeUndefined()
   const missing = { ...sources }
   delete missing[scopeReceipt.path]
@@ -560,6 +573,8 @@ function inspectNativeAssignments(sources: Record<string, string>, guest: string
       genesisRuns[0]?.run?.trim() === [
         "(cd packages/core && bun test test/atlas-genesis-configuration.test.ts test/atlas-genesis-bundle.test.ts)",
         "(cd modules/atlas/boundary && bun test test/genesis-knowledge.test.ts)",
+        "(cd apps/desktop && bun test scripts/cli-staging.test.ts)",
+        "(cd apps/cli && bun test test/genesis-generation-companion.test.ts test/attach-genesis-artifacts.test.ts)",
       ].join("\n") &&
       genesisRuns[1]?.name === "Typecheck affected workspaces" &&
       genesisRuns[1]?.run?.trim() === [
@@ -568,6 +583,25 @@ function inspectNativeAssignments(sources: Record<string, string>, guest: string
         "bun run --cwd apps/desktop typecheck",
       ].join("\n"),
     `OMNI_GENESIS_SCOPE: ${atlasGenesisWorkflow}`,
+  )
+  const nativeGenesis = YAML.parse(sources[atlasGenesisNativeWorkflow]) as typeof genesis
+  const nativeJob = nativeGenesis?.jobs?.["packaged-linux"]
+  const nativeSteps = nativeJob?.steps ?? []
+  const nativeRuns = nativeSteps.filter((step) => step.run !== undefined)
+  requireScope(
+    nativeJob?.env?.ORCHESTRA_OMNI_CONTROL === ALLOWED_ASSIGNMENTS[atlasGenesisNativeWorkflow].ORCHESTRA_OMNI_CONTROL &&
+      sources[atlasGenesisNativeWorkflow].match(scopeVariable)?.length === 1 && !sources[atlasGenesisNativeWorkflow].match(spawnerVariable) &&
+      nativeGenesis.env === undefined && nativeGenesis.defaults === undefined &&
+      nativeJob["runs-on"] === "ubuntu-24.04" && nativeJob.if === undefined &&
+      nativeJob["continue-on-error"] === undefined && nativeJob.defaults === undefined &&
+      Object.keys(nativeGenesis.jobs ?? {}).length === 1 && nativeSteps.length === 6 && nativeRuns.length === 2 &&
+      nativeRuns.every((step) => step.if === undefined && step["continue-on-error"] === undefined && step.shell === undefined && step.env === undefined &&
+        (step as { "working-directory"?: string })["working-directory"] === "apps/desktop") &&
+      nativeRuns[0]?.name === "Build actual unsigned Desktop package" &&
+      nativeRuns[0]?.run === "bun test/omni-smoke/build.ts" &&
+      nativeRuns[1]?.name === "Prove packaged and installed Genesis companion" &&
+      nativeRuns[1]?.run === "bun test/omni-smoke/genesis.ts",
+    `OMNI_GENESIS_NATIVE_SCOPE: ${atlasGenesisNativeWorkflow}`,
   )
   const workflow = ".github/workflows/distribution-bundle.yml"
   const bundle = YAML.parse(sources[workflow]) as {
