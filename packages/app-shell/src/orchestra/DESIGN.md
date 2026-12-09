@@ -248,6 +248,8 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   and emphasized tabular values; the command remains monospace. Table highlights follow the actual row action.
 - **Activity monitor.** Keep the sticky filter and tab strip in a single rounded frame, align numerical readings
   with tabular figures and keep worktree identity, paths and metadata on a consistent reading rhythm.
+  Scrollable tables draw keyboard focus inside the frame; expanded details and translated recovery/filter labels
+  wrap within their own regions, while checkbox controls retain their size.
 - **Cards.** No footer divider. Empty states never sit in a hero-number slot. `.mx-card` is a flat
   `--mx-raised` fill with `--mx-card-shadow` (a 1px contact shadow plus a soft 22px drop). Hover
   or focus inside firms the border to `--mx-rim` and swaps the drop for `--mx-pop-shadow`; cards never move.
@@ -289,7 +291,10 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   layers are hidden from assistive technology. A custom scrollbar fits its actual track, never intercepts
   input while invisible, remains available on touch, and respects reduced-motion keyboard scrolling.
 - **Search and transient surfaces.** The command palette uses a shared 8px search/results inset, 12px group
-  headings, compact metadata, and 36px-minimum result rows. Directory suggestions retain at least 28px per row.
+  headings, compact metadata, and 36px-minimum result rows. Inline descriptions use at most 42% of their text
+  group, and file directories at most 38% of the path group, preserving space for the actual command or filename.
+  Complete labels and file paths remain available on hover; stacked compact descriptions may use the full width.
+  Directory suggestions retain at least 28px per row.
   Session tab previews distinguish the primary title from 12px project/path/server metadata. The compact
   navigation drawer has the existing overlay elevation, without adding a new material.
 - **Maestro.** A workspace inside the session frame at `?view=maestro`, with the shell navigation available.
