@@ -558,13 +558,14 @@ export function KpiDashboard(props: {
               <button
                 type="button"
                 aria-expanded={state.expanded}
+                aria-controls="orchestra-home-session-rows"
                 disabled={ranked().length <= 5}
                 onClick={() => setState("expanded", (value) => !value)}
               >
                 {language.t(state.expanded ? "orchestra.home.viewTop" : "orchestra.home.viewAll")}
               </button>
             </header>
-            <div class="home-rows">
+            <div class="home-rows" id="orchestra-home-session-rows">
               <Show when={exportable() && sessions().length === 0}>
                 <div class="home-first">
                   <strong>{language.t("orchestra.home.sessionsEmpty")}</strong>
@@ -585,12 +586,12 @@ export function KpiDashboard(props: {
                   >
                     <div>
                       <div class="home-row-title">
-                        <bdi>{props.title(session.id, session.title)}</bdi>
+                        <bdi title={props.title(session.id, session.title)}>{props.title(session.id, session.title)}</bdi>
                         <Show when={props.running(session.id)}>
                           <span class="home-live">{language.t("orchestra.home.running")}</span>
                         </Show>
                       </div>
-                      <div class="home-row-sub">{sessionSub(session)}</div>
+                      <div class="home-row-sub" title={sessionSub(session)}>{sessionSub(session)}</div>
                       <div class="home-track">
                         <i
                           style={{
@@ -629,8 +630,8 @@ export function KpiDashboard(props: {
                     <div>
                       <div class="home-row-title">
                         <span class="home-chip">
-                          <i />
-                          {model.modelID}
+                          <i aria-hidden="true" />
+                          <bdi>{model.modelID}</bdi>
                         </span>
                       </div>
                       <div class="home-track">
