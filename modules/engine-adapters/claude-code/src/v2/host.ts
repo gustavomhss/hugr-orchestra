@@ -31,14 +31,13 @@ export const STATE_KEY = "claudeCode"
 export const MCP_SERVER = ClaudeHostOptions.MCP_SERVER
 const MCP_PREFIX = `mcp__${MCP_SERVER}__`
 
-const GOVERNED_PLAYBOOK = "maestro-run-governed"
+const GOVERNED_PLAYBOOK = ExecutionHost.GOVERNED_PLAYBOOK
 const GOVERNED_DENIAL = `Load the ${GOVERNED_PLAYBOOK} playbook with \`mcp__${MCP_SERVER}__skill\` before governed Maestro tools.`
 /**
  * How many sessions' loaded governed playbooks one host remembers. The host has no signal for a session ending, so the
  * oldest is let go past this; its session just loads the playbook again (the gate fails closed).
  */
-export const GOVERNED_SESSIONS = 256
-const isGoverned = (name: string) => name.startsWith("maestro_") && !name.startsWith("maestro_arsenal_") && name !== "maestro_workflows"
+export const GOVERNED_SESSIONS = ExecutionHost.GOVERNED_SESSIONS
 
 const EFFORTS = ["low", "medium", "high", "xhigh", "max"] as const
 const SUBAGENTS_REFUSED = "Dispatch a seat with `mcp__orchestra__task`: Orchestra runs it as its own Session."
@@ -111,13 +110,7 @@ export const make = Effect.gen(function* () {
   const tails = new Map<string, { readonly done: Promise<void> }>()
   // Session ids whose governed playbook has loaded: a governed tool is refused until its session has one. It outlives a
   // turn (each turn is a new Claude Code process on the same session) but belongs to this host, not to the process.
-  const governed = new Set<string>()
-  const governedLoad = (sessionID: string) => {
-    governed.delete(sessionID)
-    governed.add(sessionID)
-    const oldest = governed.values().next().value
-    if (governed.size > GOVERNED_SESSIONS && oldest !== undefined) governed.delete(oldest)
-  }
+  const governed = ExecutionHost.governedPlaybookGate()
   return {
     id: ID,
     stateKey: STATE_KEY,
@@ -230,7 +223,7 @@ export const make = Effect.gen(function* () {
                 if (tool === SKILL && outside(tool)) return { allow: false, reason: OUTSIDE_SCOPE }
                 if (tool.startsWith(MCP_PREFIX)) {
                   const name = tool.slice(MCP_PREFIX.length)
-                  if (isGoverned(name) && !governed.has(turn.session.id)) return { allow: false, reason: GOVERNED_DENIAL }
+                  if (!governed.allows(turn.session.id, name)) return { allow: false, reason: GOVERNED_DENIAL }
                   if (!learned.has(toolUseID)) {
                     learned.add(toolUseID)
                     unclaimed.push({ id: toolUseID, name, key: pairKey(name, input) })
@@ -359,7 +352,7 @@ export const make = Effect.gen(function* () {
           // The reasoning picker's level, when it is one Claude Code accepts.
           const effort = EFFORTS.find((level) => level === turn.model?.variant)
           const mcp = served.length
-            ? yield* Effect.promise(() => server(served, claim, turn.execute, () => governedLoad(turn.session.id)))
+            ? yield* Effect.promise(() => server(served, claim, turn.execute, () => governed.markLoaded(turn.session.id)))
             : undefined
           const lifetime = ClaudeCodeSDK.processLifetime({
             cwd: turn.session.location.directory,
