@@ -405,6 +405,9 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   have a hairline; Workspace selection uses an accent rim in addition to the actual Active badge.
   Schedule groups the next run and timezone/history in one recessed reading region. Skill source filters
   share one frame, and selected source remains the only pressed filter.
+  At catalog widths up to 600px, Skill source filters use two equal columns and a 36px minimum target.
+  Clearing Skill filters or MCP search restores focus to the existing search field. MCP card actions, retry
+  buttons and profile identity remain bounded; authored skill descriptions and MCP error detail retain their direction.
 - **Knowledge and workflow reading.** Atlas source identity, fact and relationship readers retain the
   existing map geometry; labels, long source paths, evidence and saved-query controls use bounded reading
   columns and the shared emphasis face. Genesis and reading-library lists keep their source identity and
