@@ -473,3 +473,22 @@ Source-level implementation only; no manual CI dispatch, no executed tests or re
 Source-level implementation only. No manual CI dispatch, no executed tests, no rendered acceptance. Directory selection, connection validation, credential fields, server actions and model visibility semantics remain unchanged; default-status failure is no longer hidden by the filtered inventory. Pending compact/RTL keyboard, directory shadow-tree focus, typecheck, guardrails, and canonical palette regeneration/parity at consolidated qualification.
 
 **New cadence progress: 185 / 1,000 implemented, 0 / 1,000 qualified; block 1: 185 / 250.** 65 refinements remain before the first owner checkpoint.
+
+### Block 1 — continuation: Inbox
+
+| ID | Product refinement | Evidence commit |
+| --- | --- | --- |
+| C0186 | Inbox search preserves authored text direction | `2b14531a` |
+| C0187 | Inbox connection fields preserve technical reading direction without altering password masking | `05b65d7b` |
+| C0188 | Reader context label wraps without shrinking its semantic icon | `a8aea579` |
+| C0189 | Source directory keyboard focus ring stays inside the clipped scroll area | `a8aea579` |
+| C0190 | Source catalog arrow follows the reading direction | `a8aea579` |
+| C0191 | Very narrow source directory stacks account status below identity and reduces form inset | `a8aea579` |
+| C0192 | Very narrow Inbox filter layout reserves a separate status row | `a8aea579` |
+| C0193 | Very narrow reply confirmation renders each recipient/thread label and value in sequence | `a8aea579` |
+| C0194 | Very narrow inbox rows prioritize sender identity above type and unread status | `a8aea579` |
+| C0195 | Short reader viewport releases sticky toolbar space for message content | `a8aea579` |
+
+Source-level implementation only. No manual CI dispatch, executed tests, rendered acceptance, or real provider writes. Existing Inbox triage, composer confirmation, connection and credential masking behavior preserved. Pending compact/RTL keyboard journeys, app typecheck, guardrails and palette parity at consolidated qualification.
+
+**New cadence progress: 195 / 1,000 implemented, 0 / 1,000 qualified; block 1: 195 / 250.** 55 refinements remain before the first owner checkpoint.
