@@ -1,0 +1,440 @@
+{
+  "schema": "genesis-s2-maintenance-guide-deltas/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "routing": {
+    "commit": "ae9b0ef9451055927e379666cad0cd1fadde5c5c",
+    "path": "docs/atlas-genesis-requalification/s2-shared-source-routing-32.json",
+    "git_blob_sha": "02c42654f09020e0a027cb42af46cbe2511ff89a"
+  },
+  "counts": {
+    "reviewed_groups": 16,
+    "reviewed_edges": 35,
+    "cumulative_groups_with_notes": 17,
+    "cumulative_edges_with_notes": 48,
+    "remaining_groups_without_notes": 176,
+    "remaining_edges_without_notes": 229
+  },
+  "entries": [
+    {
+      "id": "S2-R-004",
+      "path": ".orchestra/skills/agent-avatars-maintenance/SKILL.md",
+      "historical_git_blob": "416a9701bd441815c3dcb239a78dd758875add18",
+      "current_git_blob": "005c2bb3417e325643f969b192c42376740534bd",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l2.app-session",
+          "index": 4,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 29,
+      "new_split_lines": 29,
+      "line_delta_count": 2,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Avatar maintenance renames schema references AgentFile.fields to AgentFile.Input/Info; documented representation and bound unchanged.",
+      "claim_routing": "Update schema locator only; actual validation remains to be checked.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-005",
+      "path": ".orchestra/skills/agent-screen-maintenance/SKILL.md",
+      "historical_git_blob": "a24017fc867e367890e4212b28dcc5bb443abced",
+      "current_git_blob": "533eda60eb52e883485f1f1b4871a21e7ac2e595",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 1,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l2.app-session",
+          "index": 5,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l4.app-session",
+          "index": 6,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 42,
+      "new_split_lines": 87,
+      "line_delta_count": 65,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Agent directory/profile replaces cards and flat tabs; declares responsive navigation, unified draft, guarded departure, lifecycle ownership from server facts, native specialist read-only permissions, revision-aware create/restore, ordered rules, scoped detail/cache queries, deferred Memory, model compatibility, and focus. Test inventory expanded.",
+      "claim_routing": "Distinct UI, lifecycle, editing, loading, and permission claims require implementation and tests. No inferred concurrency, readiness or authorization.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-007",
+      "path": ".orchestra/skills/desktop-startup-maintenance/SKILL.md",
+      "historical_git_blob": "ba3d5859d9109e104687f628bc3e96ad5e616d07",
+      "current_git_blob": "deca06135201ad200c30891ac23102857ece0296",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 1,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l2.desktop-web",
+          "index": 4,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l3.desktop-web",
+          "index": 4,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l4.desktop-web",
+          "index": 8,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 48,
+      "new_split_lines": 94,
+      "line_delta_count": 54,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Startup maintenance adds main/renderer sequencing, lazy preload, deferred housekeeping, health/reconnect, conservative cache cleanup and packaging, event ordering, content-digest config caching, metadata-first skills with legacy compatibility, IPC validation and coalesced writes.",
+      "claim_routing": "Separate launch, cache, health, event, skill, storage and defensive IPC claims; cited tests/timings are not new executions. Verify code and behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-008",
+      "path": ".orchestra/skills/hugr-composer-maintenance/SKILL.md",
+      "historical_git_blob": "25f9546997e80eb9d28877dfe52df6b3d2455f56",
+      "current_git_blob": "41ab930ca51b5e6013fbca9c014417de0ec14aae",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 2,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l2.app-session",
+          "index": 6,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 35,
+      "new_split_lines": 35,
+      "line_delta_count": 2,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Composer maintenance description names config/seat selection and missing-tools diagnosis; no other content delta.",
+      "claim_routing": "Trigger and navigation clarification only; no installed/granted capability inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-010",
+      "path": ".orchestra/skills/rtl-aware-development/SKILL.md",
+      "historical_git_blob": "3cdb0104fe2711f27a58967aaf63f3ea48ede33e",
+      "current_git_blob": "5aef73be23dfb863ec7226a09cca501fd2412666",
+      "consumers": [
+        {
+          "key": "s2.l1.design-tui",
+          "index": 3,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l2.design-tui",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l3.design-tui",
+          "index": 8,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l4.design-tui",
+          "index": 4,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 64,
+      "new_split_lines": 65,
+      "line_delta_count": 1,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "RTL maintenance locates persisted horizontal offsets in layout-scroll.ts and links layout maintenance.",
+      "claim_routing": "Update owner/locator; check scroll restoration and RTL behavior independently.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-179",
+      "path": "docs/guides/agent-avatars.md",
+      "historical_git_blob": "f5a2e1387f799fedb9b22285b5b9b6d2b99c4c48",
+      "current_git_blob": "c21b873595aeb982d480ed9e9f551454379f009b",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 13,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 33,
+      "new_split_lines": 32,
+      "line_delta_count": 9,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Avatar guide changes cards to directory rows and configuration/avatar entry; removes portrait glow description and distinguishes identity from activity, which may be unknown.",
+      "claim_routing": "Do not transfer old glow or navigation to P; verify actual presentation/activity.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-180",
+      "path": "docs/guides/agent-screen.md",
+      "historical_git_blob": "67d0aae6cd0d13cf001b04211cabf8ae223a1201",
+      "current_git_blob": "20972c878f9cbaf602d4f14e936b2be2abbb3040",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 14,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 35,
+      "new_split_lines": 99,
+      "line_delta_count": 116,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Agent guide replaces roster cards with searchable directory/read-first profile, data-backed filters, overview/configuration/capabilities, dirty and failure handling, create/remove/restore, capability search and deferred memory. Distinguishes inherited instructions, default limits, model issues, runtime restrictions and native ownership.",
+      "claim_routing": "Propagate only after checking current components/server contracts. No inferred concurrency, policy enforcement or readiness.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-183",
+      "path": "docs/guides/desktop-startup.md",
+      "historical_git_blob": "ec75a75b0a9745fac769e62e578110345a73d287",
+      "current_git_blob": "d1a07754db6fcfa4e2867511b7c02aeed2fcee34",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 144,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 22,
+      "new_split_lines": 34,
+      "line_delta_count": 14,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Desktop startup guide adds incompatible-database handling, restart/backoff, joined shutdown/cancellation, supervisor failure distinction, cache retention and debug-map policy, early paint/preload and initial health reuse.",
+      "claim_routing": "Update authored expectations; implementation, packaged state and timing unverified.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-181",
+      "path": "docs/guides/app-error-messages.md",
+      "historical_git_blob": "75b9372308589ef6df1fee86c9052bbb98aafd53",
+      "current_git_blob": "f6413032c3be8f6a64d21853a2d2ca09ec6ed3b5",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 143,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 17,
+      "new_split_lines": 19,
+      "line_delta_count": 4,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Error guide renames Local pipelines; adds best-effort reconnect refresh retaining last-known status on failure and conversation-switch admission retaining original draft until destination history is ready.",
+      "claim_routing": "Distinguish recovery, refresh and success; verify recovery and history admission.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-182",
+      "path": "docs/guides/appearance.md",
+      "historical_git_blob": "9b3d7f1447b2e284c914de3b556c765f96d43592",
+      "current_git_blob": "e0848aaca5818c0304e09b00651273098735d281",
+      "consumers": [
+        {
+          "key": "s2.l1.design-tui",
+          "index": 24,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 37,
+      "new_split_lines": 39,
+      "line_delta_count": 2,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Appearance guide adds General settings link only.",
+      "claim_routing": "Navigation change only.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-186",
+      "path": "docs/guides/hugr-composer.md",
+      "historical_git_blob": "7f8037db327cf7b7f1025d5f1ce1164529554416",
+      "current_git_blob": "86ca7ae02fa98a90f4ac25bacc3e368a5d4e5675",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 16,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 45,
+      "new_split_lines": 51,
+      "line_delta_count": 20,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Composer guide replaces failing remote package installation with pinned source installer and distinguishes kit audit from generated-application acceptance; adds draft-scoped workspace restoration, retry and default behavior.",
+      "claim_routing": "Linux verification is historical attribution; verify current setup and UI behavior. No generated-service production qualification inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-187",
+      "path": "docs/guides/instructions-and-tui.md",
+      "historical_git_blob": "a5566a4d4c180a9de21e2f69379e30ed21415d73",
+      "current_git_blob": "cc51e49103bf934ea2527664005a6060a926b8cb",
+      "consumers": [
+        {
+          "key": "s2.l1.design-tui",
+          "index": 25,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 33,
+      "new_split_lines": 37,
+      "line_delta_count": 4,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Instructions/TUI guide documents separate MCP startup/request timeouts with per-server overrides; headless continue traverses Session pages and retains permission decisions during retry, with cancellation/stream cleanup.",
+      "claim_routing": "Verify CLI and config contracts; no retry correctness or execution inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-189",
+      "path": "docs/guides/settings.md",
+      "historical_git_blob": "b6a07d33af61921934d0b3d30703094aafb20f9a",
+      "current_git_blob": "e3c2542bfe5c046b0c2f6a1343ec1aa96c0b3b7b",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 17,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 29,
+      "new_split_lines": 98,
+      "line_delta_count": 73,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Settings guide expands General, server connections, shortcuts, Providers, Models, Permissions, Agents and MCP. Distinguishes saved local connections from remote listener config, provider connection from model visibility/default, and saved decisions from rules; describes defensive transport policy.",
+      "claim_routing": "Guide only: verify actual screens and contracts. Older card/only-Maestro Open Chat terminology needs reconciliation with new agent-directory guide.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-198",
+      "path": "docs/specs/projects-board/CONTRACT.md",
+      "historical_git_blob": "b9b5d82c70c37bb54974222c22d7f13d0b0d3061",
+      "current_git_blob": "c4925bfd1a3f65fcf81e248db1ad37eac1d9c734",
+      "consumers": [
+        {
+          "key": "s2.l1.design-tui",
+          "index": 33,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 362,
+      "new_split_lines": 365,
+      "line_delta_count": 11,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Board contract revises exclusive plan creation into Maestro ownership plus owner issue proposals and non-review seat proposals/movement requests; introduces issue creation and execution-history surfaces.",
+      "claim_routing": "Reconcile with source-backed API and seat behavior; authored authority is not runtime evidence.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-201",
+      "path": "docs/specs/tui-package.md",
+      "historical_git_blob": "09c64516d27b7249f94a8f9f216b5e18f0aa18c7",
+      "current_git_blob": "0c099287818813d1f451e0f0779fb2f0047c04eb",
+      "consumers": [
+        {
+          "key": "s2.l1.design-tui",
+          "index": 36,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 642,
+      "new_split_lines": 644,
+      "line_delta_count": 2,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "TUI spec marks old monolith references historical and points to canonical source map.",
+      "claim_routing": "Locator/provenance only.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-202",
+      "path": "packages/app-shell/AGENTS.md",
+      "historical_git_blob": "a2bbdc5cb79a2fa1fc6bbcfea72c96e0d29130fe",
+      "current_git_blob": "a9ed3dc797d2756089a032e75bc0ab77256b3a03",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 147,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l1.app-session",
+          "index": 19,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l2.desktop-web",
+          "index": 3,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l2.app-session",
+          "index": 1,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l3.desktop-web",
+          "index": 3,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l3.app-session",
+          "index": 1,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l3.design-tui",
+          "index": 9,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l4.desktop-web",
+          "index": 3,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l4.design-tui",
+          "index": 2,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l4.app-session",
+          "index": 1,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 50,
+      "new_split_lines": 57,
+      "line_delta_count": 7,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "App-shell AGENTS adds explicit user-action error handling, justified best-effort reads, localized errors and visible retry for failed resources.",
+      "claim_routing": "Authored requirement, not proof of implementation or completed tests.",
+      "semantic_admission": "PENDING"
+    }
+  ],
+  "limits": [
+    "All 16 old/new Git blob identities verified during comparison and complete line differences inspected. Documentation, skills and specifications are authored requirements, not proof of current enforcement, installed behavior or completed tests.",
+    "Use affected-claim routes to verify implementation and preserve historical scope. Settings agent-card terminology versus new directory/profile guidance is a reconciliation hold.",
+    "AGENTS reuse from batch 33 counted once. No product code, CI, new J1/J2, binding, publication or activation."
+  ],
+  "state": "STATIC_DOCUMENTATION_DELTAS_PREPARED"
+}
