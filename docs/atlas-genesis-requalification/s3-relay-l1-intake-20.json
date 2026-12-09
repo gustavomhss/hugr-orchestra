@@ -1,0 +1,1303 @@
+{
+  "schema": "genesis-s3-relay-l1-intake/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "original_package": {
+    "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/native-package.v5r2-reviewed.json",
+    "git_blob_sha": "511d1c9bbe02556af1771a6a898ce8447b90b766"
+  },
+  "routing": {
+    "commit": "974f7e507545af2d2ccdc5f5c23ba75c08413ed0",
+    "path": "docs/atlas-genesis-requalification/s3-shared-source-routing-18.json",
+    "git_blob_sha": "77aa67d2bc6e6282a90105bc3812ec75c195422c"
+  },
+  "counts": {
+    "reviewed_source_groups": 9,
+    "reviewed_source_edges": 67,
+    "remaining_source_groups": 54,
+    "remaining_source_edges": 439,
+    "relay_l1_sources": 109,
+    "relay_l1_exact": 95,
+    "relay_l1_protocol": 5,
+    "relay_l1_changed": 9,
+    "changed_line_spans": 12
+  },
+  "entries": [
+    {
+      "id": "S3-R-007",
+      "path": ".orchestra/skills/relay-usage/SKILL.md",
+      "historical_git_blob": "3e3d51a8cec8c14af6f838cac96fb024564caf2b",
+      "current_git_blob": "a971c26cdf17054a889bb05a9101f99d031b9a4e",
+      "consumers": [
+        {
+          "key": "s3-l1-relay",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-relay",
+          "index": 5,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 6,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 6,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 6,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 6,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 6,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 63,
+      "new_split_lines": 65,
+      "line_delta_count": 8,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Skill updates phase description locator, step tool scoping helper and adds Archie-authored inactive hook drafting guidance; owner review/publication/install remain separate. Authored conditions and permission claims require the actual installed host, not just a skill file.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-008",
+      "path": "AGENTS.md",
+      "historical_git_blob": "ef3b523b0c00aed722582b870c1919188edc4c4f",
+      "current_git_blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+      "consumers": [
+        {
+          "key": "s3-l1-maestro",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l1-relay",
+          "index": 1,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l1-integrations",
+          "index": 1,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 6,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-relay",
+          "index": 6,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 6,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 7,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 7,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 7,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 7,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 7,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 224,
+      "new_split_lines": 224,
+      "line_delta_count": 2,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Only terminal WebSocket backpressure/attachment guidance changed. It does not change the historical Relay contract. Reuse this source delta for Maestro/integrations rather than rereviewing.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-020",
+      "path": "docs/guides/relay.md",
+      "historical_git_blob": "197ef196b8449e1ff21d28b17db54160af663fb7",
+      "current_git_blob": "a0bd93c626b1d3a5d0a9c282e95ecc0f003f2f72",
+      "consumers": [
+        {
+          "key": "s3-l1-relay",
+          "index": 3,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-relay",
+          "index": 8,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 19,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 19,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 19,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 19,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 19,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 97,
+      "new_split_lines": 101,
+      "line_delta_count": 4,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Guide adds Python LangGraph approval-topology preflight guidance and separates Python's contract from native workflow controls.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-161",
+      "path": "modules/relay/docs/skills.json",
+      "historical_git_blob": "b1ed9415a0cc0f1c1fb229706f3555250b255ca0",
+      "current_git_blob": "9a38804a6a9f88f9a22ef0c3c74df503516c972e",
+      "consumers": [
+        {
+          "key": "s3-l1-relay",
+          "index": 31,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-relay",
+          "index": 36,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 162,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 162,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 162,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 162,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 162,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 33,
+      "new_split_lines": 33,
+      "line_delta_count": 2,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Skill catalog expands declared Python routing/approval/cache regression test membership by nine test files. Test names are not execution receipts.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-168",
+      "path": "modules/relay/lib/orchestra_relay/__init__.py",
+      "historical_git_blob": "d281b8bc0c3154bf33a21bca7ad9f528e3676e4d",
+      "current_git_blob": "ce45b19eb5ace86e89622058cd76b9de4e415919",
+      "consumers": [
+        {
+          "key": "s3-l1-relay",
+          "index": 39,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-relay",
+          "index": 44,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 170,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 170,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 170,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 170,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 170,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 260,
+      "new_split_lines": 284,
+      "line_delta_count": 36,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Python gated setup preflights requested gates and calls a dedicated route guard before graph mutation. Approval-specific topology validation is expanded; do not infer universal enforcement or native ARM/CLI equivalence.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-169",
+      "path": "modules/relay/lib/orchestra_relay/README.md",
+      "historical_git_blob": "5f4c202ffb8aaf911422b73aea8ab08e57f92dcf",
+      "current_git_blob": "1e6f48baf325fa79fd440dc45a45f59005c5d8a9",
+      "consumers": [
+        {
+          "key": "s3-l1-relay",
+          "index": 38,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-relay",
+          "index": 43,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 169,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 169,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 169,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 169,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 169,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 58,
+      "new_split_lines": 64,
+      "line_delta_count": 8,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Python README documents preflight, dynamic control-output validation and policy-specific cache identity. It distinguishes check-only support and preserves the limits of prior effects, external approval and separate native workflow behavior. These are authored claims, not a test receipt.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-177",
+      "path": "modules/relay/package.json",
+      "historical_git_blob": "c7145670d8f79d2db91eb8545af5361bc04549f1",
+      "current_git_blob": "6365d9a29d5d708a8286b63afed8971674277d90",
+      "consumers": [
+        {
+          "key": "s3-l1-relay",
+          "index": 47,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-relay",
+          "index": 52,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 178,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 178,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 178,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 178,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 178,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 50,
+      "new_split_lines": 51,
+      "line_delta_count": 3,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Package adds a test arm-harness export; the diff does not add a production runtime entry.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-179",
+      "path": "modules/relay/SPEC.md",
+      "historical_git_blob": "2144a0ed82da6f1472c426aecf3022762bfff4e7",
+      "current_git_blob": "4c5d2715bd94a28222bb8a4637b60548dc623e5c",
+      "consumers": [
+        {
+          "key": "s3-l1-relay",
+          "index": 6,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-relay",
+          "index": 11,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 137,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 137,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 137,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 137,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 137,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 469,
+      "new_split_lines": 490,
+      "line_delta_count": 21,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "SPEC adds the Python topology/runtime guard and cache-isolation contract, explicitly separate from authenticated or native workflow approval. No new execution proof.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-247",
+      "path": "packages/core/src/relay.ts",
+      "historical_git_blob": "25fb509203f933a2e8b0f311c3fc8f9476d53e16",
+      "current_git_blob": "958478f8bb3c3dfbaca62ddb545001a3aac0182b",
+      "consumers": [
+        {
+          "key": "s3-l1-relay",
+          "index": 98,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-relay",
+          "index": 103,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 246,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 246,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 246,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 246,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 246,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 630,
+      "new_split_lines": 630,
+      "line_delta_count": 6,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Core Relay passes explicit command environment to its sandbox boundary in two call sites; comment distinguishes command params from permission grants. Scope is a defensive boundary change; complete sandbox behavior and environment isolation require separate evidence.",
+      "semantic_admission": "PENDING"
+    }
+  ],
+  "additional_current_locators": [
+    {
+      "path": "modules/relay/lib/orchestra_relay/_routing.py",
+      "git_blob_sha": "2deffba3d0e62035cf0cd79344e0aa31748a8279",
+      "depth": "LOCATOR_AND_DECLARATIONS_ONLY"
+    },
+    {
+      "path": "modules/maestro/coordination/src/v2/tools/hook-draft.ts",
+      "git_blob_sha": "88f3bb79962473cdd8b42d5e393f991ecbb3178c",
+      "depth": "LOCATOR_AND_DECLARATIONS_ONLY"
+    },
+    {
+      "path": "packages/core/src/session/runner/step-tools.ts",
+      "git_blob_sha": "63144397ec11f3d0860a2ddfbea0653f3259614e",
+      "depth": "LOCATOR_AND_DECLARATIONS_ONLY"
+    }
+  ],
+  "document": {
+    "key": "s3-l1-relay",
+    "original": {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/bodies/l1-relay.md",
+      "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+      "git_blob_sha": "3b9788cb4cf709f80f663364cf4ca5874b9a8c8d",
+      "encoding": "utf-8",
+      "byte_length": 23932,
+      "sha256": "369d2610ba4507a0950bd16cfce045dede276b67dee05f5d0086ef9ea503ffcb"
+    },
+    "candidate": {
+      "path": "docs/atlas-genesis-requalification/review-intake-s3-20/l1-relay.md",
+      "sha256": "7a3a4be0ae01b0880a41326a97a9d6b1d45bd47657b00ffd1336541cb47285e0",
+      "byte_length": 22466,
+      "preparation_ceiling": 24000
+    },
+    "historical_review_refs": [
+      {
+        "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/judgments/J1-L1-B-v2.json",
+        "sha256": "e5a2d69f618dbc35adc3a635a57c480be497a738b0ab7306249d2364f0de38bc",
+        "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+        "git_blob_sha": "66d784313facbd2f0dcb184f199e587ac41cd8ed",
+        "scope": "ORIGINAL_L1B_BODY_ONLY"
+      },
+      {
+        "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/judgments/J2-L1-B-v2.json",
+        "sha256": "5e6ea8916baeeae4aad90a058937f337605955ec44a989ef9a0622ab3c1efc77",
+        "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+        "git_blob_sha": "b5c14a568600c64e1c599c7fad30bbc74239d202",
+        "scope": "ORIGINAL_L1B_BODY_ONLY"
+      }
+    ],
+    "patches": [
+      {
+        "line": 3,
+        "original_sha256": "33c4c07758925b7019e2f6f48b4099840669b447a534c52c5e915c65108146ed",
+        "replacement_sha256": "c48787b3cdef6cb8f256f4d64168f4938ce9bb82dc262fe065801f9e6f8c0eb3",
+        "source_delta_ids": []
+      },
+      {
+        "line": 13,
+        "original_sha256": "1dd456fb479ee92130a781fdc7708964835412ca9e102d3c13992d7ee106c009",
+        "replacement_sha256": "5f21b6b014a07e1cc6af853fc957c20e2a10e1ae08245bdc547cb7fd16ceaf45",
+        "source_delta_ids": [
+          "S3-R-177"
+        ]
+      },
+      {
+        "line": 15,
+        "original_sha256": "e46bcbbb7009a8e323f3ede5defbf95c3bc9add824e8555025d182313267567a",
+        "replacement_sha256": "659429a419b0a988c1097810eb68de49429a354aac565b619d5ee530ae76470d",
+        "source_delta_ids": [
+          "S3-R-168",
+          "S3-R-169"
+        ]
+      },
+      {
+        "line": 42,
+        "original_sha256": "88f15f89f90a80ce2e57bd82e5388e2ba05585a32524bf12b7a0fbbeba2e9e37",
+        "replacement_sha256": "5f5723717d3336a69b4729e5600883ce12223618378f893dcd05f8a01c9752d9",
+        "source_delta_ids": [
+          "S3-R-161"
+        ]
+      },
+      {
+        "line": 45,
+        "original_sha256": "62bebd8cac2ec5e4f09c3087d280a60db0c4aff210c8edeae133d9ead37a3d15",
+        "replacement_sha256": "3ce2e94a2ec283332f18ce528cf9d0c61f3d12ebd47f25ae1c35b24c6529c8db",
+        "source_delta_ids": [
+          "S3-R-161"
+        ]
+      },
+      {
+        "line": 75,
+        "original_sha256": "cd6cd61177c272e1eff69a87d65bf9c77c2cc744204dc6dfa7157e095afd564c",
+        "replacement_sha256": "bacc4452bb690e9e8d7bc2d06e8fed2ac02c55c71b551eb06799ba609e0b49b3",
+        "source_delta_ids": [
+          "S3-R-247"
+        ]
+      },
+      {
+        "line": 104,
+        "original_sha256": "06f46f1a230145d26d6c4e17f6d7ec8230259c45bf99b56f9d224f0c267d5c31",
+        "replacement_sha256": "e754b1df72d34c2dff18fe70ee2ff1bf4161539adccbcb36a2030b00c72386b4",
+        "source_delta_ids": [
+          "S3-R-007"
+        ]
+      },
+      {
+        "line": 106,
+        "original_sha256": "3856850b6f658a5dbdf99c4c6cae2f81f3919db72ed0d695020808be57a940dc",
+        "replacement_sha256": "9834ee9310c10cd80a3f455dca746d74a777201d4d00519ceffb0820420937a8",
+        "source_delta_ids": [
+          "S3-R-007"
+        ]
+      },
+      {
+        "line": 114,
+        "original_sha256": "55bb4a9d6e8ffe61180fb0d391764477bc04e805ca784604eaa03d1ebf095f6f",
+        "replacement_sha256": "5a076d452ffd7dc27094a0490c9b881e6871aede3fc95be1854335fa103ba225",
+        "source_delta_ids": [
+          "S3-R-020",
+          "S3-R-168",
+          "S3-R-169",
+          "S3-R-179"
+        ]
+      },
+      {
+        "line": 118,
+        "original_sha256": "4edf38eb16c14487522d8c65be87623770def4596687f4881d3a90793a252aa3",
+        "replacement_sha256": "55460110daa48c0a73084fe2e07498ec859b5a6d9209a02e7992cf6bcf88a3ba",
+        "source_delta_ids": []
+      },
+      {
+        "line": 122,
+        "original_sha256": "a8e016a99217b6e35a299bb6cb12a441bf84663e5a12334cfde4b64eff03d83e",
+        "replacement_sha256": "77898eba51f0e0db8ab65ad192000857dd9c130e6ff9af3602c799cbe1569c7a",
+        "source_delta_ids": [
+          "S3-R-008"
+        ]
+      },
+      {
+        "line": 124,
+        "original_sha256": "3b545f17fb1790d53e18c14c4e3317f7eaf3f47a433e3468355da681c0107649",
+        "replacement_sha256": "21ee9b930985dae61d5083e75d201f9935e6a544ab8575fbbd70b287efbedf45",
+        "source_delta_ids": []
+      }
+    ],
+    "original_source_refs": [
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": ".orchestra/skills/relay-usage/SKILL.md",
+        "git_blob_sha": "3e3d51a8cec8c14af6f838cac96fb024564caf2b",
+        "sha256": "40cbc1c22bdc6ac70602951aee927067a74312494289d28f5c2e3da1c38e3352"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "AGENTS.md",
+        "git_blob_sha": "ef3b523b0c00aed722582b870c1919188edc4c4f",
+        "sha256": "07acaefb95db4b07b4e76c4255f7d6e0ecc4c7466b46fbf6ec5e5cdf6cc01b4f"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "docs/architecture/phase-plans/70-90-briefs/EXP-RELAY.md",
+        "git_blob_sha": "220418f99cf1f7c603241cd39bea36153b6f2c38",
+        "sha256": "01895f0d764136bce7dbf8bea0647f8b8f73a1e79f53e1312e1aab1c8f2ce9fc"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "docs/guides/relay.md",
+        "git_blob_sha": "197ef196b8449e1ff21d28b17db54160af663fb7",
+        "sha256": "b44c2b031f92ac226637c1079771604a5aa2ad3301e1d01b5f3d10651a19c130"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/AGENTS.md",
+        "git_blob_sha": "8b48d7183c2872fb0a2fb8ba9ea41f715c31f74b",
+        "sha256": "02d23e86df2695b0acaa8bffa338554025ce8777d104167febee7c937f9dd32a"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/README.md",
+        "git_blob_sha": "cd560185711063570400578596daa387f98c841f",
+        "sha256": "7db61c7076b66cc627ce8769e0bb2b0932b9259d82778ed306871349fc4cb981"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/SPEC.md",
+        "git_blob_sha": "2144a0ed82da6f1472c426aecf3022762bfff4e7",
+        "sha256": "890eda5a19aeaab567add78f77a6d91d1cd3f6ad78f8abaa3305a1fa44a65465"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/benchmark/METHODOLOGY.md",
+        "git_blob_sha": "8c998b08507dde0e9656ac2d1e5cec5e01b8eea2",
+        "sha256": "ad537bf339c8f339de5f34e426d2642d18f765f548e8546da59ad7f59bcce676"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/benchmark/RESULTS.md",
+        "git_blob_sha": "10450b569ec6ead40888501aaf7e1d91a926b2ed",
+        "sha256": "86349805d996740bf039d2bc79b25a2e92c0a4d2d5be2bff3774f9a9804c4a3b"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/benchmark/judge.py",
+        "git_blob_sha": "5bffc670b41a269ed2b33f8897b6b32f4e79c7eb",
+        "sha256": "bf0d96cbc9efee59225b1e8211d88ffaa5116fa112aa81257f8830ed61c3db75"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/benchmark/relay_hook.sh",
+        "git_blob_sha": "5a6b194845b495e0c1fa4fc1fdb63a8b7aee34b5",
+        "sha256": "484812f2627faa3407f24ea0f6ebf1fddec85e2b708c6ea203278ad186f8fc6c"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/benchmark/verify_ledger.py",
+        "git_blob_sha": "e023c2f565857817d7ffc7b5bfdf9e8d3d17e27d",
+        "sha256": "ce7fe19291da6b468679883db9372882062833cae3be4edd1e037c58fff9c45c"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/bin/check-docs.py",
+        "git_blob_sha": "bca2ecb796f7fb4d2a304bbb8fb824f5edcc1c3c",
+        "sha256": "1e8fafd7aa82bf73ef876c952b2fb1f853d14e216a80c631396d1ec69463568e"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/bin/gen-doc-index.py",
+        "git_blob_sha": "7ca165da69ddfc80648447d04b5bea85d22f856a",
+        "sha256": "6de360d4ddae63133de9f3e02eb027890fb7f4015ecae5dfca8460752a1d98ef"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/bin/relay",
+        "git_blob_sha": "9bd0fd92e53692d50792f3eefaac02b009639f6b",
+        "sha256": "81b1cca267d535c47dcd04399ff877c1625a316d94427904a76857dbfa3cfbff"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/bin/relay-arm-hook.sh",
+        "git_blob_sha": "47ee501545ac184bd36d302bdf211b9902425bfa",
+        "sha256": "3ac92ae05e25d6fe2ac32754b18127a5c0a6dec3d8ff5063300b21b3c41bb264"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/bin/relay-autodecompose.py",
+        "git_blob_sha": "93db7530be6be45efdc597d168f75f386671651c",
+        "sha256": "d4f56297db9079909f68cb50bcc73d0bc14a3fbde693e8c1aa1f8302ee23ab0e"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/bin/relay-corpus.py",
+        "git_blob_sha": "276758497c6c26986c35b39423dd4093abebb026",
+        "sha256": "dbdfb1e3991a2a1203db0b43c814974d678d925253f5db709dae8a359024f90c"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/bin/relay-daemon.py",
+        "git_blob_sha": "4b260632ba29d6ffb8335d1c6a54c5fac8ccbb93",
+        "sha256": "ec22116e2aedec1f9fa93a8f65777923415668659d04c1218fcedcb1296d6068"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/bin/relay-dash.py",
+        "git_blob_sha": "c92b38f7fb8f025e92e2e73d7d974ae7cecc657b",
+        "sha256": "85980e80dbd34244b144075c64e2ea58016d3dd658e89a65eef277c76f1b0914"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/bin/relay-gate",
+        "git_blob_sha": "bc8af089e72d3d03b014fe134de170b9b638010d",
+        "sha256": "c57aabbff29c47683988948145dd71cd1d33e2cf5accd457750241cc66c008f8"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/bin/relay-note",
+        "git_blob_sha": "0186e8177ed4dce707bd6d838d9769a81970149a",
+        "sha256": "5c8dc07c16a5229303d5a7db97d429c7fe983a90e1f156d47453dc18421abb33"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/bin/relay-policy.py",
+        "git_blob_sha": "4961bd9dff8bcd3505ab51cbce3ba22fbed6a149",
+        "sha256": "a5656335c095647a1be2dff49a937e4312dd303caafb2e1eb054b4db9d1f78ab"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/bin/relay-profile.py",
+        "git_blob_sha": "8140765c3a47a6eff04946993023fea7c64baf2b",
+        "sha256": "7ecc3bbd48fef23f7b0fac03f83e2b8c67334945e41a4af384d629566d5da5d9"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/bin/relay-spec.py",
+        "git_blob_sha": "4e02a8d38e9626526ad0ed23878ac8edc72e087c",
+        "sha256": "0c551fca206a37bd306a55494845336651cd46105d8a9fd06e5858561df8f6dd"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/docs/README.md",
+        "git_blob_sha": "fa8980e7120b06923798294d14c2cde1fce1c980",
+        "sha256": "c35f42a175300250751863ad5226fe5fce8d05cc26c6f03463a8b341f01f4536"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/docs/authoring-api.md",
+        "git_blob_sha": "f0da178fa8c90ed245ea99da75f97c12b5b04d13",
+        "sha256": "f7fdebe391e6d77a6115e4356c6d8e88e9e9d5a1fdb43f7b42dd33538654712a"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/docs/daemon.md",
+        "git_blob_sha": "791238b7e4dbe36b0990555d9cfa45f5e7ad8bf7",
+        "sha256": "071849dc2cec2f85f03c93d560c0f536c3523217ff0e9c87653bd55d2b386d25"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/docs/guardrails.md",
+        "git_blob_sha": "85bba4463a4cfd454f8ae36a8587229c35baf930",
+        "sha256": "5b937c4b0b24d0133dd702f53bf0b37225432b0a8a24f50be3aa7229341b2a91"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/docs/profiles.md",
+        "git_blob_sha": "a9984b3f5e6d5fe5a50271cd5a76d187383f92bb",
+        "sha256": "2f4959f7c8bdc509ebe4043c3a631a6d8829bd62cd5ea58bc8a93fc8ce284083"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/docs/python-runtime-disposition.md",
+        "git_blob_sha": "a37c974b39fa287b6b4e4908f10babbb3e286ed4",
+        "sha256": "376d1df692702d2c0330c7307e9c4865d125447bffb7d721459abfb19046eecc"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/docs/skills.json",
+        "git_blob_sha": "b1ed9415a0cc0f1c1fb229706f3555250b255ca0",
+        "sha256": "22a894b625cb1e80c46d875dd0522e8736cdcd9de5ef9aadd7a0f40501b7c7bf"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/docs/skills/relay-blast-radius/SKILL.md",
+        "git_blob_sha": "6f5ab43cb27aba20dc025fb1097ac09907f447b2",
+        "sha256": "9fc1138491e9bbf9b9da0d6118ee2db91d59e87b33d54fb5d7832153e7549404"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/docs/skills/relay-integration/SKILL.md",
+        "git_blob_sha": "9948103548db3396fdc49738740e96115ff4b2d6",
+        "sha256": "67602443d4834ab66f090df5c2711f3983a741aa6190848e2311883a0f93302e"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/docs/skills/relay-maintenance/SKILL.md",
+        "git_blob_sha": "6eb3fe8b94ae3c8fba14d3f781323cd47aec8da8",
+        "sha256": "714ddde66e3e7046c10be48c03554cb10cae966404426a9b34365ae20bd93ad1"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/docs/skills/relay-ownership/SKILL.md",
+        "git_blob_sha": "05cf3ccc83042274c53f47e80e6c25a6149c447c",
+        "sha256": "7be97798d0e82dae9f80c95a86caf4f9aa9ed87fdf96c41166719fb2be025967"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/docs/spec-library.md",
+        "git_blob_sha": "bf63dc74bf5d199e37736ce71cf2c76b4f9b974a",
+        "sha256": "94e911803777672f89ee02b0b0603204b104567b14c54250cbc2263c0573769c"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/docs/trace-corpus.md",
+        "git_blob_sha": "e5937b034aeb1f97aece4424bddd327b533626ab",
+        "sha256": "8c8ad754faee2fcca5326bbe367b2b93e8508d99ace7356c1ad13b933be9e8bf"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/lib/orchestra_relay/README.md",
+        "git_blob_sha": "5f4c202ffb8aaf911422b73aea8ab08e57f92dcf",
+        "sha256": "ba379e85148eb40bf3c1b0edc65d6ed5b9efc24dcc4d97077b3fd0959e4eddf5"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/lib/orchestra_relay/__init__.py",
+        "git_blob_sha": "d281b8bc0c3154bf33a21bca7ad9f528e3676e4d",
+        "sha256": "c059e339cf0d434c806dceccbd0d2da71b49ec70eabc52b39835de6d8fb91e65"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/lib/relay-gate.sh",
+        "git_blob_sha": "b918826055297aef90ad44fd4d4d67ceffef1cb9",
+        "sha256": "06b731c1378130e55acb324c3e8e10c8818cd446530ba017cbc64cbe56494247"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/lib/relay_authoring/__init__.py",
+        "git_blob_sha": "e4c331fd10fc13714d9e760422cbd07d23aee6bb",
+        "sha256": "e6e40854a7269b7b457bf4e914b06fb7e2a6966c87a57a377a89a3b200d86cad"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/lib/relay_authoring/config.py",
+        "git_blob_sha": "fb171c7d920b26fd4219f44eb5c280efd1df8b05",
+        "sha256": "cf0146ca49ab8025429449eae3659f546b6f6892a93f1f54e187980e7c4eac73"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/lib/relay_authoring/graph.py",
+        "git_blob_sha": "31a10443c542e75e44642abfe263f271a0b80357",
+        "sha256": "c674fcb716c3fb61c4fb1d51de1ec0e66d0de5edd8ecfafeb3d8d032a89d662d"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/lib/relay_authoring/hooks.py",
+        "git_blob_sha": "81d4cda4e8302b478549817e7ec31d1577889839",
+        "sha256": "c4094bd9564ec0826b61216fe45faa6326cf5794c71275f82579e847b3e481be"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/lib/relay_authoring/skills.py",
+        "git_blob_sha": "9d6bea9abd70941c0fce75fda765b0771bf971cf",
+        "sha256": "e6b14467633c5a9278e31f39650e5c61d0d216ae78639e6e0eb7325242b911ac"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/lib/relay_authoring/store.py",
+        "git_blob_sha": "6ec6879ed5da6608009dddb09a74ae927f6369e4",
+        "sha256": "68a38b0b6bf0074fa659cda938b49c4886b7333e3cf80f39a37924c9152bc11c"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/package.json",
+        "git_blob_sha": "c7145670d8f79d2db91eb8545af5361bc04549f1",
+        "sha256": "932b3b1432e0e8b210540025ac72fad4fce71c7f67185fa3c8c735af96fb3f1f"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/src/arm/cost.ts",
+        "git_blob_sha": "e531915e7db7d2e5c56b43a15a45940323d62a5a",
+        "sha256": "038c03b4fcb881189d9d240f41c4316dffdaf5fe0cbc75b5775a27f9609c98ae"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/src/arm/create.ts",
+        "git_blob_sha": "c7362eb0cd9fa8920cc80e7125dce60ba191c043",
+        "sha256": "8a47e591f018f0c646f0c08c0cbad98b1ddeb5a0f718e137793a7d0c2f7fa6eb"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/src/arm/evaluate.ts",
+        "git_blob_sha": "3e4675d89217e12c1b852f7bc50ff49c3aa59983",
+        "sha256": "a404c11fc270299ecc76def0fb40ad4ff2a146f4dc817a030394d33f4e0b064c"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/src/arm/load.ts",
+        "git_blob_sha": "ff3cd23053b334e35c09da1e0c3ae020868cd4e1",
+        "sha256": "53107833ee5d2eda1b7d12a3886ac50518654a7c1e080cca31b2570d2671c909"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/src/arm/round.ts",
+        "git_blob_sha": "2986a545b724f842d784022d997e42848457905c",
+        "sha256": "3506270cfa878b9f464043d3e130fd4029c4fd84db24b4085233eb885560f4d6"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/src/arm/settlement.ts",
+        "git_blob_sha": "5a2c95f1b902a76f63c4b7620112875bc63fa46f",
+        "sha256": "dc2491de96dbfcc334ad57355addcf9db9506f1ddf83de61afa5d70b31dd39d7"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/src/arm/state.ts",
+        "git_blob_sha": "fbd6be395cc87d0d81069154cd78caca90db95fc",
+        "sha256": "76b4b052742577148a292f30eeabcc21487cbf13d0b4b679a544211518d5df63"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/src/audit.ts",
+        "git_blob_sha": "75a97f45b5b5c7cb52110de2206b68457c524e92",
+        "sha256": "3261c023115c5b642a136328faa824e10289d412207c877f07596a37ce5b8e47"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/src/authoring/graph.ts",
+        "git_blob_sha": "fe28dc0e99c38e7b68171bc60bcc74090e9fc403",
+        "sha256": "01a041604a146c14e38abefad463e5624193a2166cf11b7a3772ec34f1a06632"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/src/authoring/hook.ts",
+        "git_blob_sha": "d031bf2183642435eb0c725f2bfe3c1fc208050c",
+        "sha256": "a441e02ca6f537e1ff3aafc2e4050b3a04e93b244b0e86da2763717a611c561a"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/src/authoring/lint.ts",
+        "git_blob_sha": "42f63de687d5714f872b818f248321f48d101c6f",
+        "sha256": "55045c9f6c434e4746dbcaa0c39b4503793c22cac65ff65975758b8c0d6f4cfd"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/src/authoring/sqlite.bun.ts",
+        "git_blob_sha": "cb17c4431fee279275af333dcd2becec4cbf6b2f",
+        "sha256": "eb8f702b48cfb021f9157fd0568084f3a8c06ff5a561e8268ddf1203947608b9"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/src/authoring/sqlite.node.ts",
+        "git_blob_sha": "6f156dd865fe2f1f4c4bcb40933a8ea73edab6d7",
+        "sha256": "e2836e85d1143e52e14c0e47a66a8c9c5e6bc0ce40026dcce453599e1bf0a2a2"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/src/authoring/sqlite.ts",
+        "git_blob_sha": "b01b3bdc9e3e4314253c78002674175a67086aac",
+        "sha256": "97bb5cb79bc7b4087cb05c9f418356ce338450f6664410f9ae2d82d7a1bf793a"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/src/authoring/store.ts",
+        "git_blob_sha": "b11d17cd55ffa69a307130a31ab44d01ac7e477d",
+        "sha256": "b1b7fa4d0abd6ce815d0451b495f8fd570c5f90c896dacd52581a67986f38d76"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/src/gate/check.ts",
+        "git_blob_sha": "ae7b181d02028405ef5177893961a401ae48adc1",
+        "sha256": "cd02636c6b82d44bf6af342af1b76ce1351d90aac350513fc2bf8619722073a4"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/src/gate/control.ts",
+        "git_blob_sha": "094077ca84e3b394c32e813402feb8ae63272892",
+        "sha256": "71d27c1b7189edc2038198ac0dfdb5b9155eb5224a2d413bd00ec4e43373567d"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/src/gate/diff.ts",
+        "git_blob_sha": "037de05fe04dcbfa20432851ef3812646082e846",
+        "sha256": "03c9abef88c009db124c22e776113f2f2b77d495698a0aa5a4d1110f46007aab"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/src/gate/shell.ts",
+        "git_blob_sha": "75a56f2a566a49673ee8974882b04e57bde23fc5",
+        "sha256": "485f740fcbb07a05e7ef1cc81d34da84fd4f2ad34f7da10c905421802ce7c625"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/src/hook/evaluate.ts",
+        "git_blob_sha": "f7c6324e5b192d4c325ab666c88b16dbdd18c62e",
+        "sha256": "0bbb9c0b04de4708669032d2eaacd8bea890467cd37137d3ede25c57e52aeb8a"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/src/hook/glob.ts",
+        "git_blob_sha": "bdb5938d2da6757ab53322c7f3774ec07716a346",
+        "sha256": "22338c12f91c24d3b85176d1bb28bec5b3fb353ba69344a7d58f41bf2bc27fcb"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/src/index.ts",
+        "git_blob_sha": "461f63455b40279addc37f25eaeae09e64d1f4ac",
+        "sha256": "0369055504d462bee40eca0e87ad536e46bb70421ae9f473b63852b27daa79a5"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/src/json.ts",
+        "git_blob_sha": "90cfe08b9a65eec684b495ffa61e6d141c44f735",
+        "sha256": "00f04fd3fac058a1fb5f0ef4682107d902cab0ec6277fc531b7b76d533a6aaf0"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/src/judge/api.ts",
+        "git_blob_sha": "713970c7a3693bb5f40bdd501b072c3bd282399a",
+        "sha256": "f38a74d092dd293a08e46512922520bbfc2e8f788ed64da208e3f01fb8ed8ff0"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/src/judge/ballot.ts",
+        "git_blob_sha": "3d9aaaa2a31cc5a27239af5d977d836921363e46",
+        "sha256": "a79f2c77afb6b55921aaa2d30a356ee05e05caa60c6c0cdccd781cea48237d06"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/src/judge/config.ts",
+        "git_blob_sha": "f767ad933f9ac746f73993c43da6335a56d173a4",
+        "sha256": "b82ab3f3271c0220421fdeaac9eae28583b4e14e557a9db7bfac6c089510bcd4"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/src/judge/stub.ts",
+        "git_blob_sha": "1eec63be0adc9415d62d2ab8a346bec1cf71f051",
+        "sha256": "db327435fe34a8db057cf6c561f0fcc41ed48d7eac8bee40e8a9cbc11eb2463c"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/src/ledger/chain.ts",
+        "git_blob_sha": "f1c1094f32f2cefb09f0fda54f41a66687e10d77",
+        "sha256": "83cd5868140a99d9f0af7200308229245a32a87cdd055645337f69ce10cbf5e9"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/src/ledger/read.ts",
+        "git_blob_sha": "324518fd188963e1a458cfd0b7295d2352fa0c68",
+        "sha256": "dd00ca5f9dec4e54183fed3d7891d52e9b3c1b5ffad2cbcbb5c9004f6734ac5c"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/src/ledger/verify.ts",
+        "git_blob_sha": "9071d2e61cc0bc8f72d9657d5185735b23330810",
+        "sha256": "6588510a5183fe8c43ebd077a3e970f1297cccac5780676da05de46b640656f9"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/test/contracts.test.ts",
+        "git_blob_sha": "c2de1eae34c9d1f23cb0399b4632cfb3f0ee1521",
+        "sha256": "74ce2449c8a6bab3f720c68b91cf4786c3c51b4ffb72617518b713fcbaa60eda"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/test/external.test.ts",
+        "git_blob_sha": "bb06ecfab7bc8b206b0a52b85a7daeb3dfdf4087",
+        "sha256": "21a1920f5acb955d9ca8ac81fe6b8cf8df313a41afa0ed632c91a091391b2dfd"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/test/golden/FORMAT.md",
+        "git_blob_sha": "4dd5746d77c8b44700196abc926817b2eb218e07",
+        "sha256": "7ecc189e195b66aeebbee6b39db711f67d77d6d834d06be0c8589c540aeb8ef4"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/test/golden/ORACLE",
+        "git_blob_sha": "f87182faea5fa50c1a2e1e9aaa177fda2cc27420",
+        "sha256": "f5383a963002ad1dd7238ec8795c36ed98659bbedfb9d2dc76fa26cefa8e65cd"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/test/golden/PARITY-EXCEPTIONS.md",
+        "git_blob_sha": "6b59cc560f5634738358e61c94781293ccb06052",
+        "sha256": "fbf8153fa74d8697e0258acde5fd9cea1d7d3a56f89f76a78409e8d1894b011a"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/test/golden/arm/GENERATOR.json",
+        "git_blob_sha": "d462a95c4cd4d2c96766e2153738627ca032e3ba",
+        "sha256": "80599ea76421a5b1a6f3f707bd2b5d14bd0e49a61b4676b4bd6669dc07a51ea2"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/test/golden/audit/GENERATOR.json",
+        "git_blob_sha": "aa8b605bf616ba70123b49365a592a75a3d22480",
+        "sha256": "08882e4c691e27ec3442305f41b4a192c23060f1b458659d574387b7a3be3397"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/test/golden/authoring/GENERATOR.json",
+        "git_blob_sha": "c10ae30a1f30d8e01c2c79f510b3f8293e0d88b6",
+        "sha256": "d024f8aab74df00169f6fa321ec72f8d9e1e772d5ee55becc2cf93e0bd5455e6"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/test/golden/check/GENERATOR.json",
+        "git_blob_sha": "0995c72de3c8063d5ec7872b91ce1967a4761198",
+        "sha256": "3902a7b46d2f9e859aeb504b28643d4bc9a8b43c4a43d6062cf526b17039a343"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/test/golden/judge/GENERATOR.json",
+        "git_blob_sha": "dc582172bad6174a904668f7e85921cfcf13d528",
+        "sha256": "4bbbbbf54f5e51c0604c1cc7625200d3811a77592dce97d79b1872feea353d9f"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/test/golden/ledger/GENERATOR.json",
+        "git_blob_sha": "54fbdc8d785182914852cb33e8c0e3b05c34b631",
+        "sha256": "5c609c602b5f63deffa7da1405099c1d781840e43cb312028163c4e009be4fb5"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/test/runtime.test.ts",
+        "git_blob_sha": "9d18c0d79f85d9470ba1e13b8c2511360f031005",
+        "sha256": "2232583b6494ca9e34985e3183bd4b5ac468833e165238dba46dd5f4d9a5a7a4"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/tools/criterion",
+        "git_blob_sha": "62838612baebae5787e00c57961bd2b5b8fdc0bd",
+        "sha256": "d3476c224aceb4233b6f1eb802589c6a53f7459321be38d986492c7094762038"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/tools/design/design-check",
+        "git_blob_sha": "87ef47dff35129e8e68ba2f6d68f19c0f8c55eaa",
+        "sha256": "05ca3d723712a23645273b0bfd1739b458961e9dd25254146cbe90ca2daab60b"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/tools/edd/plan-check",
+        "git_blob_sha": "8bfd9f9500b46737f1e60f9a933677cdb6571787",
+        "sha256": "6304cb574a88a9e3b59d6abc8e9e4ddced7d76794160436c8ec1775770564daa"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/tools/edd/plan-graph",
+        "git_blob_sha": "af0dca21914a79817c6be8ac5d4f9495cb971ab3",
+        "sha256": "b4f615b1411bf20c07c699f604704037464e2fb79538c88ff6fcb19c30138ab2"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/tools/research/replay-evidence",
+        "git_blob_sha": "b7f61c94f8329c0e2fa21fb71ff2247586dd64cb",
+        "sha256": "90a6b5ccaa0368faec07733dbeb9c91df526eefae749f75dae7472dd235ee64e"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/tools/research/research-capture",
+        "git_blob_sha": "4b1b3eaf16c861ab66709dea8c6ecd7f08057378",
+        "sha256": "93ce4037ddf7868c8fdf3e166df509a8d1012be118fbb1099c721335968ada05"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/tools/research/research-check",
+        "git_blob_sha": "1babc4889167a6e7e92fd9cefead3ca5d31b35e7",
+        "sha256": "1524b1024d91cd745c11fff697c1dbc23cf9e76e3c71c346e500b1af426426e1"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "modules/relay/tools/spec/spec-check",
+        "git_blob_sha": "14cdf9e471fc024553e7b3b6ec2f7e37c313b947",
+        "sha256": "1cdeed5d79836ba07a0adf5f224c988134016cb43cabba3db78030befbc6de97"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "packages/core/src/relay.ts",
+        "git_blob_sha": "25fb509203f933a2e8b0f311c3fc8f9476d53e16",
+        "sha256": "446774386bf8020528bdc2138a066fd9dc4b214d3288dc069cb5da9d3cef2b2a"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "packages/schema/src/relay-sprint.ts",
+        "git_blob_sha": "ef5f26e66e7e45db4b018a98bd33107fe34cfeca",
+        "sha256": "27a4d8fd186535ba617e23d3f41430de0ae90b48b54a79b843fc1a7546b599f6"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "packages/server/src/handlers/relay-document.ts",
+        "git_blob_sha": "de7ff959ced8b2d0b4a2947add0f1a9600ffc845",
+        "sha256": "d0e7a217e76134cdd4699cf28fc1c5d4c792546326bc3450ad0602317643c889"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "packages/server/src/relay-documents.ts",
+        "git_blob_sha": "5554b1dc72906ecfc1f55462c2e4e8bf2dcce724",
+        "sha256": "96141f654abd839de54f9668ded3efb2982c58b78929fe857c9247f257cafc0a"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "specs/relay-langgraph/EXPERIENCE.md",
+        "git_blob_sha": "606ea9e71b5bef7af47cb0dfbad26237269e71d1",
+        "sha256": "ecaa29ae01dd9b7ae40da19405e8e0e32ecf0cf3f714cbd9798f0d32fb4be4fb"
+      },
+      {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "specs/relay-langgraph/PLAN.md",
+        "git_blob_sha": "a762a884e451273373aa8a365ba5c781477368a8",
+        "sha256": "e0373479df55c956659a23779ccd09dde43910ac35efb6c861124a323f198a3b"
+      },
+      {
+        "commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+        "path": ".orchestra/skills/execute-genesis/SKILL.md",
+        "git_blob_sha": "852e1d66539be5df895ba4cdbd2f9ab6e2331877",
+        "sha256": "f86523d16180ce06376c1635e1ee2f51f61bf80f620466fdd2cf9821ff720029"
+      },
+      {
+        "commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+        "path": ".orchestra/skills/execute-genesis/references/fatia-3.md",
+        "git_blob_sha": "c9ed9ba1de32d4a60af8177103cf66745d51e2ab",
+        "sha256": "6cb2f61b7e5351b09de55e56e09c2a12943fcfe6b1ea5a5841a660e486f3fcb9"
+      },
+      {
+        "commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+        "path": ".orchestra/skills/execute-genesis/references/orchestration.md",
+        "git_blob_sha": "4ffd37ea0015eb1d7529e23a2762aa2cec3dc8ac",
+        "sha256": "b9c6b6cb8b67b4ff546c99aa62041657482a74f11822514e37e2dbbc755cbbcb"
+      },
+      {
+        "commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+        "path": ".orchestra/skills/execute-genesis/references/principles.md",
+        "git_blob_sha": "3b4122705ef4ae4bda66fe7b5be4c93d55d32765",
+        "sha256": "f724520d864fff48e11951fa97d54a362517a863ef518bb7b3cb3606b01f3230"
+      },
+      {
+        "commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+        "path": ".orchestra/skills/execute-genesis/references/transport.md",
+        "git_blob_sha": "e9a98619f3b0759ead0287fa54fe3ef2f22137d5",
+        "sha256": "02dbf78b9eb76c894d07c9e498704d2260157b7b10d5e1d159a0fd1037e73e3c"
+      }
+    ],
+    "build_dependencies": [],
+    "holds": [
+      "RELAY_PYTHON_GUARD_BEHAVIOR_UNVERIFIED",
+      "RELAY_HOOK_AND_STEP_TOOL_HOST_EXECUTION_UNVERIFIED",
+      "RELAY_COMMAND_ENVIRONMENT_BOUNDARY_EXECUTION_UNVERIFIED"
+    ],
+    "admission": "PENDING"
+  },
+  "limits": [
+    "All nine changed source Git blob pairs verified, complete text diffs reviewed. The three extra implementation locators are not exhaustive inspection. 95 exact-blob references reuse routing evidence, not new semantic approval.",
+    "Historic population counts, receipts and body remain unchanged. P changes are scoped, static, and not a full product qualification.",
+    "No new independent judges, product tests, CI, binding, publication, activation or merge."
+  ],
+  "state": "RELAY_L1_DRAFT_PREPARED_NOT_ADMITTED"
+}
