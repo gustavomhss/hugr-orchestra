@@ -75,6 +75,9 @@
 
 [data-mx-page="activity"] #activity-panel .mx-empty .mx-btn {
   margin-block-start: 8px;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 [data-mx-page="activity"] #activity-panel .mx-empty .mx-btn + .mx-btn {
@@ -156,8 +159,15 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
+}
+
+[data-mx-page="activity"] :is(.activity-technical, .activity-history) > input {
+  flex: none;
 }
 
 [data-mx-page="activity"] .activity-coverage {
@@ -175,8 +185,14 @@
   overflow-x: auto;
   scrollbar-width: thin;
   overscroll-behavior-inline: contain;
+  scroll-padding-inline: 8px;
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-lg);
+}
+
+[data-mx-page="activity"] .activity-table-scroll:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
 }
 
 [data-mx-page="activity"] .activity-table {
@@ -274,7 +290,14 @@
 }
 
 [data-mx-page="activity"] .activity-table details[open] {
+  min-inline-size: 0;
   max-inline-size: 36ch;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+[data-mx-page="activity"] .activity-table details[open] > :not(summary) {
+  min-inline-size: 0;
   white-space: normal;
   overflow-wrap: anywhere;
 }
@@ -422,6 +445,15 @@
   flex-wrap: wrap;
   gap: 8px;
   margin-inline-start: auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+[data-mx-page="activity"] .activity-docker-actions > .mx-btn {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 [data-mx-page="activity"] .activity-docker-table {
