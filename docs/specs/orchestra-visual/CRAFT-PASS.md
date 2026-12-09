@@ -250,3 +250,118 @@ Owner direction: do not dispatch CI on every refinement round. Accumulate 1,000 
 Tests added/extended, not run: Home compact session journey `f90e9839`; Lean DOM filter recovery `49b20ef5`; Integrations DOM identity/selection `dfe37d61`. CSS cleanup `c3c16dd2` and design contract `bbdd82cb` excluded from the count. Palette parity and full visual/functional acceptance remain pending until the consolidated gate. No changes to Lean metrics, integration credentials, account selection semantics or Home activity calculations.
 
 **New cadence progress: 9 / 1,000 implemented, 0 / 1,000 qualified.**
+
+### Block 1 (250) — continued implementation checkpoint
+
+Owner checkpoints: 250, 500, 750 and 1,000. No CI dispatch before the consolidated 1,000 gate. This checkpoint is an **incomplete first block**, not a claim that a 250 block passed. The ledger records discrete user-facing changes per surface; follow-up corrections, tests, generated assets and docs are not counted again.
+
+| ID | Product refinement | Evidence commit |
+| --- | --- | --- |
+| C0010 | Kanban issue and epic identities preserve full authored titles and text direction | `7a611069` |
+| C0011 | Work-row primary and secondary identities preserve their authored direction and exact titles | `7a611069` |
+| C0012 | Project heading isolates authored project identity | `7a611069` |
+| C0013 | Compact issue list stacks metadata and permits a two-line issue title | `7a611069` |
+| C0014 | Timeline epic and issue identities remain readable with exact hover titles and inset focus | `7a611069` |
+| C0015 | Empty timeline announces its state | `7a611069` |
+| C0016 | Overview project identity retains full title and natural direction | `7a611069` |
+| C0017 | Overview distinguishes archived failure and empty states for assistive reading | `7a611069` |
+| C0018 | Epic reader preserves authored headings, dependency names and question text | `7a611069` |
+| C0019 | Intake rows retain authored title and full body identity | `2285ed57` |
+| C0020 | Compact intake actions wrap and retain usable targets | `2285ed57` |
+| C0021 | Pull-request trail preserves authored title direction and wrapping | `2285ed57` |
+| C0022 | Commit trail exposes the complete commit message on hover | `2285ed57` |
+| C0023 | Discussion records and reader isolate author identities | `2285ed57` |
+| C0024 | Discussion reader Back control and nested document scrolling remain contained | `2285ed57` |
+| C0025 | Issue detail heading isolates authored issue identity | `2285ed57` |
+| C0026 | Cost card retains its full authored title | `2285ed57` |
+| C0027 | Lane heading wraps instead of displacing the count | `2285ed57` |
+| C0028 | Issue metadata wraps without pushing row actions away | `2285ed57` |
+| C0029 | Replay timeline retains focused content without fade clipping | `2285ed57` |
+| C0030 | Meeting search can be cleared with focus returned to the search field | `ac2248da` |
+| C0031 | Meeting title and participant identity remain readable across scripts | `ac2248da` |
+| C0032 | Compact meeting inventory replaces horizontal overflow with labelled duration and answer fields | `ac2248da` |
+| C0033 | Review item prose and asserter identity preserve natural reading direction | `ac2248da` |
+| C0034 | Quote text wraps while its timestamp stays visible | `ac2248da` |
+| C0035 | Compact transcript moves utterance text below its metadata | `ac2248da` |
+| C0036 | Selected microphone and model labels isolate authored identity | `ac2248da` |
+| C0037 | Audio meter heading wraps instead of displacing readings | `ac2248da` |
+| C0038 | Settings switch retains its control size while labels wrap | `ac2248da` |
+| C0039 | Receipt reads as a single label/value column in narrow layouts | `ac2248da` |
+| C0040 | Compact review-item controls move below content and retain readable targets | `ac2248da` |
+| C0041 | Consent and permission dialog controls wrap within the modal | `ac2248da` |
+| C0042 | Recovery actions use balanced compact targets | `ac2248da` |
+| C0043 | Source path input and inventory directory identities remain precise | `70864cff` |
+| C0044 | RAG empty and unavailable evidence states are announced | `70864cff` |
+| C0045 | Question and passage text preserve authored direction | `70864cff` |
+| C0046 | Result heading reserves space for the readable title | `70864cff` |
+| C0047 | Compact source removal has a dedicated row and reachable target | `70864cff` |
+| C0048 | Compact RAG forms preserve submit targets | `70864cff` |
+| C0049 | Trace disclosures retain keyboard focus and target size | `70864cff` |
+| C0050 | Source reader preserves scroll containment and inset focus | `70864cff` |
+| C0051 | Maintenance source identities and segmented actions remain readable | `70864cff` |
+| C0052 | Finding rows expose exact identities and messages | `d55ddaca` |
+| C0053 | Finding excerpts retain keyboard access and visible focus | `d55ddaca` |
+| C0054 | Rule filter clearing restores search focus | `d55ddaca` |
+| C0055 | Rule catalogue identities and messages preserve full authored text | `d55ddaca` |
+| C0056 | Finding file path can shrink within its row without losing access to full identity | `d55ddaca` |
+| C0057 | Compact Guardrails filters wrap within the surface | `d55ddaca` |
+| C0058 | Verdict and recovery controls remain reachable in compact rows | `d55ddaca` |
+| C0059 | Rule review text uses logical reading alignment | `d55ddaca` |
+| C0060 | Atlas Home search respects authored query direction | `12f89456` |
+| C0061 | Recent queries expose full titles and exact saved identifiers | `12f89456` |
+| C0062 | Fact rows preserve authored claims and full source paths | `12f89456` |
+| C0063 | Memory task list preserves task identity and authored summaries | `12f89456` |
+| C0064 | Memory detail and checkpoint references preserve exact identity | `12f89456` |
+| C0065 | Memory PR history separates authored prose from technical IDs and announces empty history | `12f89456` |
+| C0066 | Remembered rules preserve authored direction and scope identity | `12f89456` |
+| C0067 | Orientation evidence preserves readable labels and exact event references | `12f89456` |
+| C0068 | Activity member and technical task/session filters preserve readable direction | `12f89456` |
+| C0069 | Activity events separate authored reason/outcome from technical evidence references | `12f89456` |
+| C0070 | Commit change rows preserve complete subject and SHA identity | `12f89456` |
+| C0071 | Fact filter clearing is reachable beside the search field rather than inside a collapsed disclosure | `12f89456` |
+| C0072 | Partial projection notice announces its state | `12f89456` |
+| C0073 | Proposal starter, draft and saved list preserve full authored identity and empty state | `e315f7cd` |
+| C0074 | Proposal element reader preserves headings, intent, criteria and relation direction | `e315f7cd` |
+| C0075 | Proposal mapping exposes exact object identity | `e315f7cd` |
+| C0076 | Saved query list and rename field preserve authored identity | `e315f7cd` |
+| C0077 | Query model picker preserves authored labels | `e315f7cd` |
+| C0078 | Impact subject groups preserve scope and exact reference identity | `e315f7cd` |
+| C0079 | Empty impact history announces its state | `e315f7cd` |
+| C0080 | Impact patch reader retains keyboard access, exact direction and visible focus | `e315f7cd` |
+| C0081 | Saved screen mapping identities and rename field preserve full authored identity | `e315f7cd` |
+| C0082 | Empty screen mapping inventory announces its state | `e315f7cd` |
+| C0083 | Screen source/capture reading retains keyboard focus and exact path identity | `e315f7cd` |
+| C0084 | Review's applied commit retains its complete reference | `e315f7cd` |
+| C0085 | Ownership child navigation preserves titles and full paths | `1353bc3b` |
+| C0086 | Ownership scope and context target preserve exact identity | `1353bc3b` |
+| C0087 | Ownership document separates authored summary/rules from technical identifiers | `1353bc3b` |
+| C0088 | Owner and policy labels isolate authored identities | `1353bc3b` |
+| C0089 | Source inspector preserves full path/title, contained code reading and inset focus | `1353bc3b` |
+| C0090 | Fact detail preserves authored claim, anchor and source SHA identity | `1353bc3b` |
+| C0091 | Fact patch can receive keyboard focus | `1353bc3b` |
+| C0092 | Exploration path identity preserves authored name and hover title | `1353bc3b` |
+| C0093 | Relationship endpoints retain exact readable identities | `1353bc3b` |
+| C0094 | Related object rows preserve title and path identity | `1353bc3b` |
+| C0095 | Read context preserves authored coverage/claims and exact source identity | `1353bc3b` |
+| C0096 | Compact Home recent queries retain visible artifact metadata instead of hiding it | `8bb599c5` |
+| C0097 | Compact PR history keeps title and technical ID on separate aligned tracks | `8bb599c5` |
+| C0098 | Proposal horizontal element list preserves focus visibility while scrolling | `8bb599c5` |
+| C0099 | Proposal mapping origin disclosure retains a larger target and native marker | `8bb599c5` |
+| C0100 | Query result action group wraps without displacing readable context | `8bb599c5` |
+| C0101 | Screen coverage and code disclosures retain usable targets and wrap their labels | `8bb599c5` |
+| C0102 | Atlas unavailable-state recovery buttons remain within narrow readers | `124b835d` |
+| C0103 | Impact history disclosure retains inset keyboard focus | `124b835d` |
+| C0104 | Impact filter controls shrink within the toolbar | `124b835d` |
+| C0105 | Saved query actions stretch into a reachable compact row | `124b835d` |
+| C0106 | Actions library and run filters respect authored search and option direction | `124b835d` |
+| C0107 | Workflow source path exposes exact identity on hover | `124b835d` |
+| C0108 | Actions run list exposes full title and commit identity | `124b835d` |
+| C0109 | Run detail exposes complete commit reference beside abbreviated SHA | `124b835d` |
+| C0110 | Job step rows retain complete authored title | `124b835d` |
+| C0111 | Actions settings provider choices preserve authored label direction | `124b835d` |
+| C0112 | Native settings JSON reader retains keyboard access and inset scroll focus | `124b835d` |
+| C0113 | Compact Actions settings controls use balanced wrapped targets | `124b835d` |
+
+Follow-up containment, native disclosure marker and filter de-duplication corrections in `8bb599c5`, `124b835d` and `8aec1fd8` also complete C0061/C0065/C0071/C0080/C0083/C0089/C0099; these corrections are not additional entries. Regression assertions extended in `145a605b` (Atlas fact filter recovery at desktop/390px, Board exact list/timeline identity and Actions path identity). Static source/context checks and atomic branch updates completed; no CI or local tests were run. Rendered dark/light, compact/RTL, keyboard and interaction acceptance, app typecheck, guardrails, canonical palette generation/parity, and the consolidated regression gate remain pending. Preserve the branch and verify the integrated candidate at the owner cadence.
+
+**New cadence progress: 113 / 1,000 implemented, 0 / 1,000 qualified; block 1: 113 / 250.** 137 refinements remain before the first owner checkpoint.

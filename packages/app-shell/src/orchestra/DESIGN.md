@@ -726,3 +726,8 @@ do not establish usability.
   compact window sizes, with long localized text, keyboard focus, selected and disabled states, and reduced
   motion. Compare original captures before accepting material, spacing or layout changes; exercise scrolling,
   modal actions and browser/native-view bounds. Static CSS review alone is not a rendered acceptance.
+
+
+### Consolidated compact reading refinements
+
+Keep the authored identity in its reading direction while preserving technical IDs, paths and code as exact LTR references. When a compact layout truncates primary identity, expose the complete value without replacing the accessible name. Prefer a second metadata row over hiding identifying information or forcing horizontal scrolling. Flight Engineer meeting records at compact width retain explicit duration and answer labels; review controls and receipts stay below readable content. Board intake, timeline, discussion, RAG evidence, Guardrails filters and Actions settings keep their existing contracts and reachable controls. Atlas recent queries retain saved identifiers at compact width; memory PR headers, proposal selection lists, source/patch readers and mapping disclosures preserve independent identity and focus. Fact filter clearing remains next to its search field and restores focus, with no duplicate Clear in the empty state. Preserve native disclosure markers. The owner-set checkpoints are 250/500/750/1,000 actual refinements, with consolidated CI at 1,000; static implementation records are not rendered acceptance.
