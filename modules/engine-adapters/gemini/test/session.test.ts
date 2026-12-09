@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import { AgentSideConnection, PROTOCOL_VERSION, ndJsonStream, type Agent, type SessionConfigOption, type SessionNotification } from "@agentclientprotocol/sdk"
 import { GeminiSession } from "../src/session"
+import { AcpOutput } from "@orchestra/engine-common/acp-output"
 
 function fixture(options: {
   resume?: boolean
@@ -10,6 +11,8 @@ function fixture(options: {
   config?: boolean
   ignoreSelection?: boolean
   drift?: boolean
+  thought?: boolean
+  unsupported?: boolean
   cancel?: "cancelled" | "end_turn"
 } = {}) {
   const toAgent = new TransformStream<Uint8Array, Uint8Array>()
@@ -86,6 +89,14 @@ function fixture(options: {
           ],
         })
         decisions.push(permission)
+        if (options.thought) await connection.sessionUpdate({
+          sessionId: params.sessionId,
+          update: { sessionUpdate: "agent_thought_chunk", content: { type: "text", text: "fixture thought" } },
+        })
+        if (options.unsupported) await connection.sessionUpdate({
+          sessionId: params.sessionId,
+          update: { sessionUpdate: "agent_message_chunk", content: { type: "image", data: "AA==", mimeType: "image/png" } },
+        })
         await connection.sessionUpdate({
           sessionId: options.foreign ? "unrelated" : params.sessionId,
           update: { sessionUpdate: "agent_message_chunk", content: { type: "text", text: "hello" } },
@@ -99,14 +110,15 @@ function fixture(options: {
     }),
     ndJsonStream(toClient.writable, toAgent.readable),
   )
-  const open = (resumeID?: string, selection: { model?: string; thoughtLevel?: string } = {}) =>
+  const open = (resumeID?: string, selection: { model?: string; thoughtLevel?: string } = {},
+    observe?: (update: SessionNotification) => void) =>
     GeminiSession.open({
       input: toClient.readable,
       output: toAgent.writable,
       cwd: "/fixture/project",
       resumeID,
       ...selection,
-      onUpdate: (update) => updates.push(update),
+      onUpdate: (update) => { updates.push(update); observe?.(update) },
     })
   return { open, peer, identity, requests, updates, decisions, entered: entered.promise }
 }
@@ -225,4 +237,39 @@ describe("Gemini ACP qualification transport", () => {
       options: [{ optionId: "allow", kind: "allow_once", name: "Allow once" }],
     })).toEqual({ outcome: { outcome: "cancelled" } })
   })
+})
+
+
+test("the actual ACP peer feeds canonical ordered output through the shared text projector", async () => {
+  const f = fixture({ thought: true })
+  const events: unknown[] = []
+  const output = AcpOutput.make({ sessionID: f.identity, blockPrefix: "gemini-fixture", emit: (event) => events.push(event) })
+  const session = await f.open(undefined, {}, output.update)
+  const reply = await session.prompt("qualification")
+  output.finish(reply.stopReason)
+  expect(events).toEqual([
+    { type: "step-start", index: 0 },
+    { type: "reasoning-start", id: "gemini-fixture:1" },
+    { type: "reasoning-delta", id: "gemini-fixture:1", text: "fixture thought" },
+    { type: "reasoning-end", id: "gemini-fixture:1" },
+    { type: "text-start", id: "gemini-fixture:2" },
+    { type: "text-delta", id: "gemini-fixture:2", text: "hello" },
+    { type: "text-end", id: "gemini-fixture:2" },
+    { type: "step-finish", index: 0, reason: "stop", usage: undefined },
+  ])
+  expect(f.decisions).toEqual([{ outcome: { outcome: "selected", optionId: "deny" } }])
+})
+
+test("an unsupported ACP chunk invalidates both the projection and the actual transport without replay", async () => {
+  const f = fixture({ thought: true, unsupported: true })
+  const events: unknown[] = []
+  const output = AcpOutput.make({ sessionID: f.identity, blockPrefix: "gemini-failure", emit: (event) => events.push(event) })
+  const session = await f.open(undefined, {}, output.update)
+  await expect(session.prompt("qualification")).rejects.toThrow("failed qualification")
+  output.fail("transport failed")
+  expect(events).toContainEqual(expect.objectContaining({ type: "provider-error", retryable: false }))
+  expect(events).not.toContainEqual(expect.objectContaining({ type: "step-finish" }))
+  expect(events).not.toContainEqual(expect.objectContaining({ type: "text-delta" }))
+  await expect(session.prompt("retry")).rejects.toThrow("unavailable")
+  expect(f.requests.filter((request) => request.method === "prompt")).toHaveLength(1)
 })

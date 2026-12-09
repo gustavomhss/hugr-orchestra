@@ -7,7 +7,8 @@
   "license": "MIT",
   "exports": {
     "./acp-session": "./src/acp-session.ts",
-    "./acp-process": "./src/acp-process.ts"
+    "./acp-process": "./src/acp-process.ts",
+    "./acp-output": "./src/acp-output.ts"
   },
   "scripts": {
     "test": "bun test --timeout 30000",
@@ -16,6 +17,7 @@
   "dependencies": {
     "@agentclientprotocol/sdk": "0.21.0",
     "@orchestra/core": "workspace:*",
+    "@orchestra/llm": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

@@ -8,7 +8,8 @@ Shared ACP transport for Plugin Mode: connection negotiation, exact session resu
 
 - `./acp-session`: one native conversation over caller-owned byte streams; the adapter chooses exact model/thought-level values and receives native notifications.
 - `./acp-process`: one scoped subprocess, with a resolved executable, fixed trusted arguments and caller-owned environment.
-- Gemini uses both through its existing entrypoints; no provider is enabled by this module.
+- `./acp-output`: text/reasoning qualification projection to canonical LLM events; unsupported content or native tool observations fail qualification. No inferred usage or tool settlement.
+- Gemini uses the transport through its existing entrypoints; its scripted peer also exercises the shared projection. No provider is enabled by this module.
 
 ## Dependencies and boundaries
 
@@ -20,7 +21,7 @@ Durable native identity belongs to the adapter. Resume requires the exact record
 
 ## Commands
 
-- `bun run test:ci engine-common test/process.test.ts --os linux`
+- `bun run test:ci engine-common test/process.test.ts test/acp-output.test.ts --os linux`
 - `bun run test:ci engine-gemini test/session.test.ts test/process.test.ts --os linux`
 - `bun typecheck` in this directory.
 

@@ -178,3 +178,13 @@ The exact digest and subsequent no-replay assertion passed; Guards and Atlas Gua
 Guards and Atlas Guard passed. This is not complete release qualification: combined-head typechecks, Native Mode and product regressions, metering, generic account actions and real provider evidence remain required. WP05 begins with the isolated previously tested ACP transport only, without registering a new provider.
 
 The shared module owns ACP framing, exact session/option negotiation, cancellation and subprocess scope. Gemini retains its original public entrypoints and qualification fixtures. A separate neutral process fixture exercises a different fixed command. The dependency and guard checks must qualify the new module and lockfile. No new permission grant, credential store, or process manager.
+
+
+## WP05 — ACP shared transport qualification
+
+| Revision / run | Scope | Result |
+| --- | --- | --- |
+| `2308064` / [48408714305](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48408714305) | Shared ACP process scope using the independent neutral peer | Success. |
+| `2308064` / [48408719663](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48408719663) | All existing Gemini ACP session/process fixtures through the new common module | Success. |
+
+Guards and Atlas Guard passed. The next cut projects text/reasoning and terminal responses to existing LLM events; it rejects unsupported updates instead of pretending that native tool notifications constitute authorized execution. Existing Gemini peer fixtures exercise this same projection. No live vendor account, model identity mapping, entitlement, native tool boundary, or ExecutionHost registration is qualified by these tests. Google's current official ACP reference and changelog are recorded in the Gemini module README.

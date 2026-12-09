@@ -44,3 +44,9 @@ Google documents that hook failures may be ignored. Do not claim fail-closed enf
 - Legacy and compatibility: none
 - Enforced by `bun run check:boundaries`; exceptions in `script/boundary-ledger.json`.
 <!-- module-contract:end -->
+
+## Standalone CLI evidence (2026-12-09)
+
+The official [ACP CLI reference](https://antigravity.google/docs/cli/acp/) documents the standalone stdio subprocess and cached Google sign-in; the [ACP integration reference](https://antigravity.google/docs/ide/extensions/acp/) documents exact model/thinking options, explicit resume, and the rule that previously allowed or denied operations need not prompt. The [CLI changelog](https://antigravity.google/docs/changelog/?tab=cli) records ACP support beginning in 1.5.0 and lifecycle fixes in 1.5.1 (2026-11-05). Treat those as documented observations, not a qualified installed version or a subscription receipt. Do not use an IDE, skip-permissions flag, or API-key fallback for Plugin Mode.
+
+The current transport refuses requested permissions and the text projection refuses unsupported content and native tool observations. Neither establishes pre-execution enforcement for vendor-native tools; they must not be advertised as such. An authenticated real-harness test remains blocked pending independent enforcement and a version-bound entitlement check. No model prompt is submitted against a real account in CI.
