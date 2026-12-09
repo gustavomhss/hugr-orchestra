@@ -1,6 +1,6 @@
 # Models and engines
 
-Which model providers Orchestra can use and how they are routed, plus Claude mode, which runs Orchestra on Claude Code with your Claude subscription. Read this when choosing or connecting a model.
+Which model providers Orchestra can use and how they are routed, plus Plugin Mode, which runs Orchestra through a supported external harness. Claude Code is the currently supported harness. Read this when choosing or connecting a model.
 
 ## Concurrent requests
 
@@ -116,9 +116,9 @@ For native HTTP provider calls, including title and compaction requests, reading
 
 This limit begins when the response body is consumed after headers; it is not a connection or header deadline and does not apply to WebSocket or hosted engine iterators such as Claude mode. Developers using a custom `httpJson` transport can set `idleTimeout` on its input or via `.with(...)` to another Effect duration, or `false` to disable it and retain owner-controlled cancellation.
 
-## Claude mode
+## Plugin Mode
 
-Runs an agent's turns inside Claude Code, on your Claude subscription. Turn it on in Settings › Providers › Claude mode. Claude Code signs in with your own account (`claude auth login --claudeai`); Orchestra stores no Claude credential.
+Native Mode uses Orchestra's own model loop. Plugin Mode runs an agent's turns inside a supported external harness without using the provider's IDE. Currently, this means Claude Code on your Claude subscription. Choose it in Settings › Providers › Plugin Mode. Claude Code signs in with your own account (`claude auth login --claudeai`); Orchestra stores no Claude credential.
 
 <img src="../images/readme/settings-providers-claude-mode.png" alt="Settings, Providers, Claude mode: the switch that runs agents through Claude Code and the sign-in status of the local Claude Code.">
 
@@ -137,4 +137,4 @@ Orchestra keeps its rules by treating Claude Code as an execution host for one p
 | Seats stay real sessions | Agent and Task are refused, so a seat is dispatched with `mcp__orchestra__task` and becomes an Orchestra session. SendMessage, ListAgents, RemoteTrigger and PushNotification are refused too. A child seat runs on Claude Code only with a Claude model; otherwise on Orchestra's own loop. |
 | Billing passed through | A billing refusal is shown word for word and never retried. Cost comes from Claude Code's own total. Each turn starts one Claude Code process. |
 
-See the [Claude mode guide](claude-mode.md).
+See the [Plugin Mode: Claude Code guide](claude-mode.md) and the [host contract](../specs/plugin-mode/contract.md).
