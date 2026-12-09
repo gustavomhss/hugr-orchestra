@@ -1,0 +1,44 @@
+{
+  "schema": "genesis-s4-semantic-review-transport-receipt/v1",
+  "workflow_commit": "55a752c9384634d6dd2d7f15dc97f4368152788c",
+  "candidate_commit": "e66fdeec0cadfade90a4a99fba7eb27de59c5b68",
+  "run": {
+    "id": 48232647864,
+    "job_id": 148060050650,
+    "attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/48232647864"
+  },
+  "artifact": {
+    "id": 16250309449,
+    "name": "genesis-s4-semantic-review-transport",
+    "size_bytes": 1754104,
+    "reported_zip_sha256": "c03a113cf7eff27bfcdd40490302adb6c286d73e98ffcc5dc73962174df1df55",
+    "expired": false,
+    "digest_scope": "GITHUB_ARTIFACT_METADATA_NOT_INDEPENDENT_DOWNLOAD"
+  },
+  "observed_summary": {
+    "documents": 15,
+    "body_bytes": 163479,
+    "source_reference_occurrences": 311,
+    "distinct_original_source_identities": 212,
+    "source_delta_groups": 70,
+    "verified_delta_groups": 70,
+    "deduplicated_objects": 293,
+    "errors": [],
+    "state": "TRANSPORT_VERIFIED_NOT_ADMITTED"
+  },
+  "admission": {
+    "J1": "NOT_DISPATCHED",
+    "J2": "NOT_DISPATCHED",
+    "runtime_binding": "PENDING",
+    "publication": "NOT_AUTHORIZED",
+    "activation": "NOT_RUN"
+  },
+  "limits": [
+    "Verified completed job, log summary and published artifact metadata. No separate ZIP download performed in this turn.",
+    "Transport integrity is not semantic sufficiency. Independent judges must actually receive the bounded complete evidence and issue their own decisions."
+  ],
+  "state": "TRANSPORT_GREEN_READY_FOR_L1_DISPATCH"
+}

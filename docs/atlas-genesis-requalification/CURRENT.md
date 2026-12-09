@@ -140,3 +140,19 @@ Prepared four L4 root drafts in `review-intake-s4-16/`, 48 scoped replacements, 
 Independently re-read the 15 stored drafts at `e66fdeec0cadfade90a4a99fba7eb27de59c5b68`: 163,479 UTF-8 bytes, exact SHA-256/caps, original artifact keys/layers, 37 ordered build edges, correct transitive holds, no duplicate H2. See `s4-persisted-candidate-verification-17.json`. Ten open evidence/contract limits are routed separately from semantic review; a truthful scoped description is not a claim of product execution. The original protocol requires two real independent judges, which are not available in this session. No judge identity or vote was fabricated.
 
 `s4-semantic-review-request-17.json` records four layered waves; only L1 may be dispatched before predecessor acceptance. A single read-only CI assembles full original/candidate bodies, literal source/body deltas, original receipts/oracles and evidence objects, with 311 original source occurrences and 70 changed-source groups checked at exact pins. This is transport verification, not model execution, native binding, publication, or activation. The workflow executes only the assembly script, not product code.
+
+## S4 review transport receipt and S3 independent work — 18
+
+S4 transport [run 48232647864](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48232647864) completed SUCCESS; artifact 16250309449 (1,754,104 bytes, reported SHA-256 c03a113cf7eff27bfcdd40490302adb6c286d73e98ffcc5dc73962174df1df55). Log confirms 15 bodies, 163,479 bytes, 311 reference occurrences, 212 distinct original identities, 70/70 changed groups, 293 deduplicated objects and zero errors. See `s4-semantic-review-transport-receipt-18.json`. Digest is artifact metadata, not an independent download. S4 is ready for actual L1 reviewers, not admitted; no J1/J2 available here.
+
+Continue independent recovery work in S3 rather than rerun S4. Original package has 11 documents, 2,030 source occurrences reduced to 263 shared source identities and 23 declared build edges. Compared the exact baseline via 17 nontruncated subtrees, root AGENTS and absent Jimmy package locator.
+
+| Route | Groups | Occurrences |
+|---|---:|---:|
+| HISTORICAL_PROTOCOL_ONLY | 5 | 55 |
+| CURRENT_SOURCE_DELTA_REVIEW | 63 | 506 |
+| CURRENT_EXACT_REUSE_CANDIDATE | 187 | 1405 |
+| CURRENT_PATH_MISSING_FOLLOWUP | 2 | 16 |
+| EXACT_RELOCATION_CANDIDATE_SCOPED_TREE | 6 | 48 |
+
+See `s3-shared-source-routing-18.json`. Historical protocol and original decisions preserved; changed sources still require content/claim analysis, relocations require scoped meaning checks. No new CI or product mutation.
