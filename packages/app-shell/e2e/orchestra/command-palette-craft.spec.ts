@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test"
-import { setupCompactNavigation } from "./compact-navigation.fixture"
+import { expandAdvanced, setupCompactNavigation } from "./compact-navigation.fixture"
 
 test.use({ viewport: { width: 1440, height: 900 }, serviceWorkers: "block" })
 
@@ -22,6 +22,7 @@ for (const scheme of ["dark", "light"] as const) {
       }],
     })
     await page.goto("/")
+    await expandAdvanced(page)
     const trigger = page.locator('[data-component="orchestra-sidebar"]').getByRole("button", { name: "Search", exact: true })
     await expect(trigger).toBeEnabled()
     await trigger.click()
