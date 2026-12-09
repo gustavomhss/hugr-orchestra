@@ -117,9 +117,10 @@ export function SkillDialog(props: {
       class="mx-dialog orchestra-skills-dialog"
       data-mode={reading ? "read" : "edit"}
       aria-labelledby="orchestra-skills-dialog-title"
+      aria-busy={state.busy || (reading && !state.ready)}
       // A Kobalte layer behind this native modal can swallow Escape, so the top layer handles it first.
       on:keydown={(event) => {
-        if (event.key !== "Escape" || event.defaultPrevented) return
+        if (event.key !== "Escape" || event.defaultPrevented || event.isComposing) return
         event.preventDefault()
         dismiss()
       }}
@@ -159,7 +160,7 @@ export function SkillDialog(props: {
           fallback={
             <form autocomplete="off" onSubmit={submit}>
               <div class="mx-dialog-body">
-                <p class="mx-error" role="alert" hidden={!state.error}>
+                <p class="mx-error" role="alert" dir="auto" hidden={!state.error}>
                   {state.error}
                 </p>
                 <Show
@@ -171,6 +172,7 @@ export function SkillDialog(props: {
                     <input
                       name="name"
                       type="text"
+                      dir="auto"
                       value={skill?.name ?? ""}
                       required
                       readOnly={!editable || state.busy}
@@ -181,6 +183,7 @@ export function SkillDialog(props: {
                     <input
                       name="description"
                       type="text"
+                      dir="auto"
                       value={skill?.description ?? ""}
                       required
                       readOnly={!editable || state.busy}
@@ -190,9 +193,11 @@ export function SkillDialog(props: {
                     <span>{language.t("orchestra.skills.content")}</span>
                     <textarea
                       name="instructions"
+                      class="skills-instructions-editor"
+                      dir="auto"
                       value={skill?.content ?? ""}
                       readOnly={!editable || state.busy}
-                      rows={Math.min(16, (skill?.content ?? "").split("\n").length)}
+                      rows={Math.max(6, Math.min(16, (skill?.content ?? "").split("\n").length))}
                     />
                   </label>
                   <Show when={props.state.type === "edit" && editable && skill}>
@@ -251,7 +256,7 @@ export function SkillDialog(props: {
           </div>
           <div class="mx-dialog-body skills-reader-body">
             <Show when={skill?.description}>
-              <p class="skills-reader-summary">{skill?.description}</p>
+              <p class="skills-reader-summary" dir="auto">{skill?.description}</p>
             </Show>
             <Show
               when={state.ready}
@@ -267,7 +272,7 @@ export function SkillDialog(props: {
               <Show
                 when={state.view === "source" || state.sourceOnly}
                 fallback={
-                  <article class="skills-reader-content" aria-label={language.t("orchestra.skills.content")}>
+                  <article class="skills-reader-content" dir="auto" aria-label={language.t("orchestra.skills.content")}>
                     <Markdown text={skill?.content ?? ""} />
                   </article>
                 }

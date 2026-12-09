@@ -48,11 +48,14 @@
 .wf-lrow.hk .mx-grow > strong {
   font-size: var(--orchestra-font-size-lg);
   line-height: 1.4;
+  font-family: var(--mx-emphasis);
+  overflow-wrap: anywhere;
 }
 .wf-lrow.hk .mx-grow > small {
   max-inline-size: 66ch;
   font-size: var(--orchestra-font-size-sm);
   line-height: 1.55;
+  overflow-wrap: anywhere;
 }
 .wf-lrow.hk .wf-badges {
   align-self: start;
@@ -82,6 +85,7 @@
   margin: 0;
   line-height: 1.55;
   overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
 }
 .hk-state small.hk-stale {
   display: flex;
@@ -99,6 +103,7 @@
 }
 .hk-template-heading {
   margin-block-start: 36px;
+  min-inline-size: 0;
 }
 .wf-tpl-grid.hk-templates {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -118,6 +123,7 @@
   margin-block-start: 4px;
   font-size: var(--orchestra-font-size-lg);
   line-height: 1.45;
+  font-family: var(--mx-emphasis);
 }
 .hk-templates .mx-mark {
   flex: none;
@@ -139,6 +145,8 @@
 .hk-empty > p {
   max-inline-size: 58ch;
   margin-inline: auto;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
 }
 
 .hk-query-status {
@@ -153,6 +161,8 @@
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
   line-height: 1.6;
+  flex-wrap: wrap;
+  min-inline-size: 0;
 }
 .hk-query-status > .wf-ic {
   flex: none;
@@ -164,10 +174,11 @@
   overflow-wrap: anywhere;
 }
 .hk-query-status > .mx-btn {
-  flex: none;
+  flex: 0 1 auto;
   max-inline-size: 100%;
   white-space: normal;
   overflow-wrap: anywhere;
+  min-inline-size: 0;
 }
 .hk-query-status.mx-error {
   border-color: color-mix(in srgb, var(--mx-bad) 26%, transparent);
@@ -213,6 +224,7 @@
   margin-block-start: 6px;
 }
 .hk-order {
+  container: hook-order / inline-size;
   display: grid;
   gap: 8px;
   margin: 0;
@@ -230,6 +242,12 @@
   border-radius: var(--orchestra-radius-md);
   background: var(--mx-raised);
   min-inline-size: 0;
+}
+.hk-order li > .mx-badge {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .hk-order li:focus-within {
   border-color: var(--mx-rim);
@@ -503,3 +521,62 @@
 .hk-test-path { min-inline-size: 0; }
 .hk-test-result-head > div { flex: 1; }
 .hk-order .mx-btn { flex: none; }
+@container hook-order (max-width: 400px) {
+  .hk-order li {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr) 36px 36px;
+    gap: 8px;
+    padding: 10px;
+  }
+  .hk-order-n {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+  }
+  .hk-order-name {
+    grid-column: 2 / -1;
+    grid-row: 1;
+  }
+  .hk-order li > .mx-badge {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+  }
+  .hk-order button.mx-btn.icon[data-move] {
+    box-sizing: border-box;
+    inline-size: 36px;
+    min-inline-size: 36px;
+    min-block-size: 36px;
+    grid-row: 2;
+  }
+  .hk-order button[data-move="up"] { grid-column: 3; }
+  .hk-order button[data-move="down"] { grid-column: 4; }
+}
+
+.hk-activity-time .hk-session-link {
+  min-block-size: 28px;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.hk-test-path .wf-ic:dir(rtl),
+.hk-activity-row .wf-actions .wf-ic:dir(rtl) {
+  transform: scaleX(-1);
+}
+@container hook-activity (max-width: 420px) {
+  .hk-activity-filters .hk-activity-hook {
+    inline-size: 100%;
+  }
+  .hk-activity-filters .wf-range > button {
+    flex: 1 1 108px;
+    min-block-size: 36px;
+    justify-content: center;
+    white-space: normal;
+  }
+  .hk-activity-filters > .mx-link {
+    min-block-size: 36px;
+  }
+  .hk-activity-row {
+    padding: 12px 10px;
+  }
+}

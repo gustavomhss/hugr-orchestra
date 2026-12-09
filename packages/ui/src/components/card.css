@@ -47,6 +47,7 @@
     inline-size: 2px;
     border-radius: 2px;
     background-color: var(--card-accent);
+    pointer-events: none;
   }
 
   :where([data-card="title"], [data-slot="card-title"]) {
@@ -61,6 +62,7 @@
     align-items: flex-start;
     min-inline-size: 0;
     gap: var(--card-gap);
+    line-height: 1.45;
   }
 
   :where([data-slot="card-title"]) [data-component="icon"] {
@@ -71,8 +73,9 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: var(--card-icon);
-    height: var(--card-icon);
+    inline-size: var(--card-icon);
+    block-size: var(--card-icon);
+    margin-block-start: 2px;
     flex: 0 0 auto;
   }
 
@@ -88,6 +91,7 @@
 
   :where([data-card="description"], [data-slot="card-description"]) {
     color: var(--v2-text-text-muted);
+    line-height: 1.6;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
     word-break: break-word;
@@ -96,6 +100,7 @@
   :where([data-card="actions"], [data-slot="card-actions"]) {
     padding-inline-start: var(--card-indent);
     min-inline-size: 0;
+    max-inline-size: 100%;
   }
 }
 

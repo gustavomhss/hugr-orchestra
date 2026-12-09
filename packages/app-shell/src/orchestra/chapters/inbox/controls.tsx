@@ -19,7 +19,7 @@ export function InboxPreferences(props: { value: typeof defaults; change: SetSto
   const t = language.t
   const dialog = useDialog()
   return (
-    <DialogV2 fit containerClass="mx-dialog inbox-dialog">
+    <DialogV2 fit containerClass="mx-dialog inbox-dialog inbox-preferences">
       <DialogHeader>
         <div>
           <Dialog.Title>{t("orchestra.inbox.customize")}</Dialog.Title>
@@ -89,18 +89,20 @@ export function InboxPreferences(props: { value: typeof defaults; change: SetSto
 export function AccountSourceList(props: {
   status: () => readonly { source: string; connected: boolean; state?: string }[]
   loading: () => boolean
+  unavailable?: () => boolean
   pressed: (source: string) => boolean
   busy: boolean
   choose: (source: (typeof accounts)[number]) => void
 }) {
   return (
-    <div class="inbox-account-list">
+    <div class="inbox-account-list" aria-busy={props.loading()}>
       <For each={accounts}>
         {(source) => (
           <AccountSourceRow
             source={source}
             status={props.status}
             loading={props.loading}
+            unavailable={props.unavailable}
             pressed={props.pressed(source)}
             busy={props.busy}
             choose={() => props.choose(source)}
@@ -115,6 +117,7 @@ export function AccountSourceRow(props: {
   source: string
   status: () => readonly { source: string; connected: boolean; state?: string }[]
   loading: () => boolean
+  unavailable?: () => boolean
   pressed: boolean
   busy: boolean
   choose: () => void
@@ -127,16 +130,18 @@ export function AccountSourceRow(props: {
     <button type="button" aria-pressed={props.pressed} disabled={props.busy} onClick={() => props.choose()}>
       <SourceMark source={props.source as Source} />
       <strong>{t(`orchestra.inbox.source.${props.source as Source}`)}</strong>
-      <Show when={failed()}>
-        <span role="alert">{t("orchestra.inbox.acquisitionFailed")}</span>
-      </Show>
-      <Show when={account()?.connected && !failed()}>
-        <Icon name="check" size="small" />
-        <span>{t("orchestra.inbox.stored")}</span>
-      </Show>
-      <Show when={!props.loading() && !account()?.connected}>
-        <span>{t("orchestra.inbox.notConnected")}</span>
-      </Show>
+      <span class="inbox-account-status" data-state={failed() ? "failed" : account()?.connected ? "connected" : props.loading() ? "loading" : props.unavailable?.() ? "unavailable" : "disconnected"}>
+        <Show when={failed()}>
+          <span role="alert">{t("orchestra.inbox.acquisitionFailed")}</span>
+        </Show>
+        <Show when={account()?.connected && !failed()}>
+          <Icon name="check" size="small" />
+          <span>{t("orchestra.inbox.stored")}</span>
+        </Show>
+        <Show when={!props.loading() && !props.unavailable?.() && !account()?.connected}>
+          <span>{t("orchestra.inbox.notConnected")}</span>
+        </Show>
+      </span>
     </button>
   )
 }
@@ -169,10 +174,15 @@ export function InboxConnections(props: {
   })
   const loadAccounts = () => {
     if (props.preview || controller.signal.aborted) return
+    setStore("loading", true)
     return props.api
       .accounts({ location: { directory: props.directory } }, { signal: controller.signal })
-      .then((result) => !controller.signal.aborted && setStore({ status: result.data, loading: false }))
-      .catch(() => !controller.signal.aborted && setStore("unavailable", true))
+      .then((result) => !controller.signal.aborted && setStore({ status: result.data, loading: false, unavailable: false }))
+      .catch((error: unknown) => {
+        if (controller.signal.aborted) return
+        console.error(error)
+        setStore({ loading: false, unavailable: true })
+      })
   }
   onMount(() => void loadAccounts())
 
@@ -207,7 +217,7 @@ export function InboxConnections(props: {
   }
 
   return (
-    <DialogV2 fit containerClass={`mx-dialog inbox-dialog${props.preview ? " inbox-catalog-dialog" : ""}`}>
+    <DialogV2 fit size={props.preview ? "normal" : "x-large"} containerClass={`mx-dialog inbox-dialog${props.preview ? " inbox-catalog-dialog" : " inbox-sources-dialog"}`}>
       <DialogHeader>
         <div>
           <Dialog.Title>{t("orchestra.inbox.sources")}</Dialog.Title>
@@ -258,112 +268,133 @@ export function InboxConnections(props: {
             local={props.local === true}
             connected={props.connected}
           />
-          <Show when={store.unavailable}>
-            <p role="alert">{t("orchestra.inbox.accountsFailed")}</p>
-          </Show>
-          <AccountSourceList
-            status={() => store.status}
-            loading={() => store.loading}
-            pressed={(source) => store.source === source}
-            busy={store.busy}
-            choose={(source) => setStore({ source, token: "", site: "", failed: false })}
-          />
-          <form id="inbox-connect" class="inbox-connect" autocomplete="off" onSubmit={(event) => void connect(event)}>
-            <Show when={store.source === "mail" || store.source === "calendar"}>
-              <label class="mx-field">
-                <span>{t("orchestra.inbox.account")}</span>
-                <select
-                  disabled={store.busy}
-                  value={store.account}
-                  onChange={(event) => setStore("account", event.currentTarget.value as "gmail" | "outlook")}
-                >
-                  <option value="gmail">
-                    {t(store.source === "calendar" ? "orchestra.inbox.googleCalendar" : "orchestra.inbox.gmail")}
-                  </option>
-                  <option value="outlook">{t("orchestra.inbox.outlook")}</option>
-                </select>
-              </label>
-            </Show>
-            <Show when={store.source === "jira"}>
-              <label class="mx-field">
-                <span>{t("orchestra.inbox.email")}</span>
-                <input
-                  type="email"
-                  required
-                  disabled={store.busy}
-                  value={store.email}
-                  onInput={(event) => setStore("email", event.currentTarget.value)}
-                />
-              </label>
-            </Show>
-            <label class="mx-field">
-              <span>
-                {t(
-                  store.source === "linear"
-                    ? "orchestra.inbox.linearKey"
-                    : store.source === "discord"
-                      ? "orchestra.inbox.discordToken"
-                      : "orchestra.inbox.token",
-                )}
-              </span>
-              <input
-                type="password"
-                required
-                disabled={store.busy}
-                value={store.token}
-                onInput={(event) => setStore("token", event.currentTarget.value)}
+          <div class="inbox-source-workbench">
+            <div class="inbox-source-directory">
+              <Show when={store.unavailable}>
+                <div class="inbox-account-error">
+                  <p role="alert">{t("orchestra.inbox.accountsFailed")}</p>
+                  <button type="button" class="mx-btn" disabled={store.loading || store.busy} onClick={() => void loadAccounts()}>
+                    {t("orchestra.inbox.retry")}
+                  </button>
+                </div>
+              </Show>
+              <AccountSourceList
+                status={() => store.status}
+                loading={() => store.loading}
+                unavailable={() => store.unavailable}
+                pressed={(source) => store.source === source}
+                busy={store.busy}
+                choose={(source) => setStore({ source, token: "", site: "", failed: false })}
               />
-            </label>
-            <Show when={store.source === "jira" || store.source === "gitlab"}>
-              <label class="mx-field">
-                <span>{t(store.source === "gitlab" ? "orchestra.inbox.gitlabSite" : "orchestra.inbox.site")}</span>
-                <input
-                  type="url"
-                  required={store.source === "jira"}
-                  disabled={store.busy}
-                  value={store.site}
-                  onInput={(event) => setStore("site", event.currentTarget.value)}
-                />
-              </label>
-            </Show>
-            <Show when={store.failed}>
-              <p role="alert">{t("orchestra.inbox.connectFailed")}</p>
-            </Show>
-          </form>
-          <Show
-            when={
-              store.status.some((item) => item.source === store.source && item.connected) &&
-              (store.source === "github" ||
-                store.source === "linear" ||
-                store.source === "mail" ||
-                store.source === "teams" ||
-                store.source === "discord" ||
-                store.source === "gitlab" ||
-                store.source === "trello" ||
-                store.source === "sentry" ||
-                store.source === "pagerduty" ||
-                store.source === "calendar")
-                ? store.source
-                : undefined
-            }
-            keyed
-          >
-            {(source) => (
-              <Show when={store.connectionRevision + 1} keyed>
-                {(_revision) => (
-                  <WorkConnection
-                    source={source}
-                    api={props.api}
-                    directory={props.directory}
-                    synced={() => {
-                      props.connected()
-                      void loadAccounts()
-                    }}
+            </div>
+            <div class="inbox-source-reader">
+              <form id="inbox-connect" class="inbox-connect" autocomplete="off" aria-busy={store.busy} onSubmit={(event) => void connect(event)}>
+                <h3 class="inbox-connect-heading">
+                  <SourceMark source={store.source} />
+                  {t(`orchestra.inbox.source.${store.source}`)}
+                </h3>
+                <Show when={store.source === "mail" || store.source === "calendar"}>
+                  <label class="mx-field">
+                    <span>{t("orchestra.inbox.account")}</span>
+                    <select
+                      disabled={store.busy}
+                      value={store.account}
+                      onChange={(event) => setStore("account", event.currentTarget.value as "gmail" | "outlook")}
+                    >
+                      <option value="gmail">
+                        {t(store.source === "calendar" ? "orchestra.inbox.googleCalendar" : "orchestra.inbox.gmail")}
+                      </option>
+                      <option value="outlook">{t("orchestra.inbox.outlook")}</option>
+                    </select>
+                  </label>
+                </Show>
+                <Show when={store.source === "jira"}>
+                  <label class="mx-field">
+                    <span>{t("orchestra.inbox.email")}</span>
+                    <input
+                      type="email"
+                      dir="ltr"
+                      spellcheck={false}
+                      required
+                      disabled={store.busy}
+                      value={store.email}
+                      onInput={(event) => setStore("email", event.currentTarget.value)}
+                    />
+                  </label>
+                </Show>
+                <label class="mx-field">
+                  <span>
+                    {t(
+                      store.source === "linear"
+                        ? "orchestra.inbox.linearKey"
+                        : store.source === "discord"
+                          ? "orchestra.inbox.discordToken"
+                          : "orchestra.inbox.token",
+                    )}
+                  </span>
+                  <input
+                    type="password"
+                    dir="ltr"
+                    required
+                    disabled={store.busy}
+                    value={store.token}
+                    onInput={(event) => setStore("token", event.currentTarget.value)}
                   />
+                </label>
+                <Show when={store.source === "jira" || store.source === "gitlab"}>
+                  <label class="mx-field">
+                    <span>{t(store.source === "gitlab" ? "orchestra.inbox.gitlabSite" : "orchestra.inbox.site")}</span>
+                    <input
+                      type="url"
+                      dir="ltr"
+                      spellcheck={false}
+                      required={store.source === "jira"}
+                      disabled={store.busy}
+                      value={store.site}
+                      onInput={(event) => setStore("site", event.currentTarget.value)}
+                    />
+                  </label>
+                </Show>
+                <Show when={store.failed}>
+                  <p role="alert">{t("orchestra.inbox.connectFailed")}</p>
+                </Show>
+              </form>
+              <Show
+                when={
+                  store.status.some((item) => item.source === store.source && item.connected) &&
+                  (store.source === "github" ||
+                    store.source === "linear" ||
+                    store.source === "mail" ||
+                    store.source === "teams" ||
+                    store.source === "discord" ||
+                    store.source === "gitlab" ||
+                    store.source === "trello" ||
+                    store.source === "sentry" ||
+                    store.source === "pagerduty" ||
+                    store.source === "calendar")
+                    ? store.source
+                    : undefined
+                }
+                keyed
+              >
+                {(source) => (
+                  <Show when={store.connectionRevision + 1} keyed>
+                    {(_revision) => (
+                      <WorkConnection
+                        source={source}
+                        api={props.api}
+                        directory={props.directory}
+                        synced={() => {
+                          props.connected()
+                          void loadAccounts()
+                        }}
+                      />
+                    )}
+                  </Show>
                 )}
               </Show>
-            )}
-          </Show>
+            </div>
+          </div>
           <FeedConnections api={props.api} directory={props.directory} synced={props.connected} />
           <A class="inbox-text-link" href="/orchestra/integrations" onClick={() => dialog.close()}>
             {t("orchestra.inbox.botBindings")} <Icon name="arrow-right" size="small" />

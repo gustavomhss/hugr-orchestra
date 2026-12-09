@@ -17,7 +17,7 @@ Everything an agent can call: the built-in file, shell and web tools, Maestro's 
 | `team_message` | Channel between Maestro and the meeting copilot |
 | `context_recall`, `context_compact`, `lean_recall` | [Continuity](context.md#context-continuity) and [Lean](context.md#lean) recall |
 
-Every tool result goes through safety inspection and the size bound before the model sees it.
+Every tool result goes through safety inspection and the size bound before the model sees it. In a session, tool and error details retain their distinct status markers and wrap long output. Copy controls appear on keyboard focus or hover, and remain visible on touch devices that have no hover.
 
 Fallback file-name search refreshes its cached file and directory list on a search after two seconds, waits for the refresh, and may report an indexing failure.
 

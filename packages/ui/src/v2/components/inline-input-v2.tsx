@@ -72,7 +72,7 @@ export function InlineInputV2(props: InlineInputV2Props) {
           input?.focus()
         }}
       >
-        <span data-slot="inline-input-v2-prefix-text">{local.prefix}</span>
+        <span data-slot="inline-input-v2-prefix-text" dir="auto" title={typeof local.prefix === "string" ? local.prefix : undefined}>{local.prefix}</span>
       </div>
       <div data-slot="inline-input-v2-divider" aria-hidden="true" />
       <div data-slot="inline-input-v2-field">
@@ -86,7 +86,7 @@ export function InlineInputV2(props: InlineInputV2Props) {
             }}
             type={inputProps.type ?? "text"}
             disabled={local.disabled}
-            aria-invalid={local.invalid ? true : undefined}
+            aria-invalid={local.invalid ? true : inputProps["aria-invalid"]}
             data-slot="inline-input-v2-input"
           />
         </div>

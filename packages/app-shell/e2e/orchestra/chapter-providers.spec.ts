@@ -82,6 +82,32 @@ test("v2: error and retry, server route, confirmed credential removal, key and p
   await chapter.getByRole("button", { name: "Try again" }).click()
   const cards = chapter.locator(".mx-card")
   await expect(cards).toHaveCount(3)
+  const search = chapter.locator(".providers-toolbar input")
+  await search.fill("OpenRouter")
+  await expect(cards).toHaveCount(0)
+  await expect(chapter.locator("[data-providers-popular] .mx-row").filter({ hasText: "OpenRouter" })).toBeVisible()
+  await expect(chapter.locator(".mx-empty[role=status]")).toHaveCount(0)
+  await search.fill("unmatched-provider-inventory")
+  await expect(chapter.locator(".mx-empty[role=status]")).toBeVisible()
+  await page.setViewportSize({ width: 390, height: 740 })
+  const clear = chapter.locator(".providers-clear-search")
+  await expect(clear).toBeVisible()
+  await expect.poll(() => clear.evaluate((button) => {
+    const toolbar = button.closest(".providers-toolbar")!
+    const bounds = toolbar.getBoundingClientRect()
+    const input = toolbar.querySelector("input")!.getBoundingClientRect()
+    const action = button.getBoundingClientRect()
+    return input.width >= 120 && action.width > 0 &&
+      [input, action].every((box) => box.left >= bounds.left - 1 && box.right <= bounds.right + 1)
+  })).toBe(true)
+  await clear.press("Enter")
+  await expect(search).toBeFocused()
+  await expect(search).toHaveValue("")
+  await expect(cards).toHaveCount(3)
+  await expect.poll(() => cards.evaluateAll((items) =>
+    items.every((card) => card.scrollWidth <= card.clientWidth + 1))).toBe(true)
+  await page.screenshot({ path: test.info().outputPath("providers-compact.png") })
+  await page.setViewportSize({ width: 1440, height: 900 })
 
   await expect(chapter.getByRole("combobox", { name: "Route for new turns" })).toHaveCount(0)
   await expect(chapter.locator("[data-providers-route-server]")).toHaveText(

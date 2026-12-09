@@ -196,7 +196,7 @@ export function SubagentModelPicker(props: {
           filterKeys={["provider.name", "name", "id"]}
           sortBy={(a, b) => a.name.localeCompare(b.name)}
           groupBy={(x) => x.provider.id}
-          groupHeader={(group) => <span>{group.items[0]?.provider.name}</span>}
+          groupHeader={(group) => <span dir="auto" title={group.items[0]?.provider.name}>{group.items[0]?.provider.name}</span>}
           itemWrapper={(item, node) => (
             <Tooltip
               class="w-full"
@@ -237,11 +237,11 @@ export function SubagentModelPicker(props: {
         >
           {(item) => (
             <div class="w-full flex items-center gap-x-2 text-13-regular">
-              <span class="truncate">
-                <bdi>{item.name}</bdi>
+              <span class="min-w-0 break-words [overflow-wrap:anywhere]">
+                <bdi title={item.name}>{item.name}</bdi>
                 <Show when={modelUnavailable(item.model)}>
                   {(issue) => (
-                    <span class="block text-12-regular text-text-weak">
+                    <span class="block text-12-regular text-text-weak leading-relaxed">
                       {language.t(`orchestra.agents.model.${issue()}`, { model: item.id })}
                     </span>
                   )}

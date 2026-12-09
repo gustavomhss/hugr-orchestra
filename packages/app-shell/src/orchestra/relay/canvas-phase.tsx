@@ -43,6 +43,7 @@ export function PhaseHead(props: {
           }}
           onKeyDown={(event) => {
             event.stopPropagation()
+            if (event.isComposing || event.keyCode === 229) return
             if (event.key === "Enter") props.onCommit(event.currentTarget.value)
             if (event.key !== "Escape") return
             event.preventDefault()

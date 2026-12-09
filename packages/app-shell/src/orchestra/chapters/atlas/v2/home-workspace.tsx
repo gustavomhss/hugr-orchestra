@@ -73,6 +73,7 @@ export function AtlasHomeWorkspace(props: {
         >
           <Icon name="search" />
           <input
+            dir="auto"
             aria-label={language.t(canSearchKnowledge() ? "orchestra.atlas.home.searchLibrary" : "orchestra.atlas.home.search")}
             aria-describedby={searchHintId}
             placeholder={language.t(
@@ -199,7 +200,7 @@ export function AtlasHomeWorkspace(props: {
           />
         </div>
         <Show when={saved.error}>
-          <p class="atn-muted">
+          <p class="atn-muted athome-recent-error" role="alert">
             {language.t("orchestra.atlas.home.recentError")}{" "}
             <Btn label={language.t("orchestra.atlas.v2.retry")} onClick={() => void refetch()} />
           </p>
@@ -214,7 +215,7 @@ export function AtlasHomeWorkspace(props: {
             each={recent()}
             fallback={
               <Show when={!saved.loading && !saved.error}>
-                <p class="atn-muted">{language.t("orchestra.atlas.home.noRecent")}</p>
+                <p class="atn-muted" role="status">{language.t("orchestra.atlas.home.noRecent")}</p>
               </Show>
             }
           >
@@ -224,8 +225,8 @@ export function AtlasHomeWorkspace(props: {
                 onClick={() => atlas.go(investigationHref(props.route, "queries", { saved: entry.artifactId }))}
               >
                 <Icon name="search" />
-                <strong>{entry.title}</strong>
-                <code>{entry.artifactId.slice(0, 10)}</code>
+                <strong dir="auto" title={entry.title}>{entry.title}</strong>
+                <code dir="ltr" title={entry.artifactId}>{entry.artifactId.slice(0, 10)}</code>
                 <Icon name="arrow" />
               </button>
             )}

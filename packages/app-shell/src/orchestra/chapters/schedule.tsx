@@ -72,6 +72,11 @@ function ScheduleScreen(props: ChapterPageProps & { source: () => ScheduleSource
   // Created once per screen: a source owns its timers and requests for as long as the screen is mounted.
   const source = props.source()
   const [state, setState] = createStore({ search: "", retrying: false })
+  let searchInput: HTMLInputElement | undefined
+  const clearSearch = () => {
+    setState("search", "")
+    searchInput?.focus()
+  }
   // A signal, not the store: a store merges a new dialog into the open one instead of replacing it.
   const [dialog, setDialog] = createSignal<Dialog>()
   const lifetime = { dialogs: 0, disposed: false }
@@ -89,12 +94,12 @@ function ScheduleScreen(props: ChapterPageProps & { source: () => ScheduleSource
   const status = (task: ScheduleItem) =>
     language.t(task.enabled ? "orchestra.schedule.status.enabled" : "orchestra.schedule.status.paused")
   const visible = createMemo(() => {
-    const query = state.search.trim().toLowerCase()
+    const query = state.search.trim().toLocaleLowerCase(language.intl())
     if (!query) return source.tasks()
     return source
       .tasks()
       .filter((task) =>
-        [task.name, task.prompt, cadence(task), status(task)].some((text) => text.toLowerCase().includes(query)),
+        [task.name, task.prompt, cadence(task), status(task)].some((text) => text.toLocaleLowerCase(language.intl()).includes(query)),
       )
   })
   // Slots are shown in the task's own zone, the one that anchors its daily and weekly runs.
@@ -183,18 +188,32 @@ function ScheduleScreen(props: ChapterPageProps & { source: () => ScheduleSource
     >
       <div class="mx-toolbar">
         <input
+          ref={searchInput}
           class="mx-search"
+          type="text"
+          dir="auto"
           value={state.search}
           placeholder={language.t("orchestra.schedule.search")}
           aria-label={language.t("orchestra.schedule.search")}
           onInput={(event) => setState("search", event.currentTarget.value)}
+          onKeyDown={(event) => {
+            if (event.key !== "Escape" || event.isComposing || !state.search) return
+            event.preventDefault()
+            event.stopPropagation()
+            clearSearch()
+          }}
         />
+        <Show when={state.search}>
+          <button type="button" class="mx-btn schedule-clear-search" onClick={clearSearch}>
+            {language.t("common.clear")}
+          </button>
+        </Show>
         <MxBadge>
           <bdi>{profile()}</bdi>
         </MxBadge>
       </div>
       <Show when={source.error()}>
-        <p class="mx-error" role="alert">
+        <p class="mx-error" role="alert" dir="auto">
           {source.error()}
         </p>
       </Show>
@@ -205,45 +224,44 @@ function ScheduleScreen(props: ChapterPageProps & { source: () => ScheduleSource
       </Show>
       <Switch>
         <Match when={source.status() === "loading"}>
-          <div class="mx-empty">{language.t("orchestra.schedule.loading")}</div>
+          <div class="mx-empty" role="status">{language.t("orchestra.schedule.loading")}</div>
         </Match>
         <Match when={source.status() === "error" && !stale()}>
-          <div class="mx-empty">
+          <div class="mx-empty" role="alert">
             {language.t("orchestra.schedule.loadError")} {retry()}
           </div>
         </Match>
         <Match when={source.tasks().length === 0}>
-          <div class="mx-empty">
+          <div class="mx-empty" role="status">
             <strong>{language.t("orchestra.schedule.empty")}</strong>
             {language.t("orchestra.schedule.emptyHint")}
           </div>
         </Match>
         <Match when={visible().length === 0}>
-          <div class="mx-empty">{language.t("orchestra.schedule.noMatches")}</div>
+          <div class="mx-empty" role="status">{language.t("orchestra.schedule.noMatches")}</div>
         </Match>
         <Match when={true}>
           <div class="mx-grid">
             <For each={visible()}>
               {(task) => (
-                <article class="mx-card" aria-labelledby={`schedule-${task.id}`}>
+                <article class="mx-card" aria-labelledby={`schedule-${task.id}`} aria-busy={source.running(task.id)}>
                   <div class="mx-card-top">
                     <span class="mx-mark">
                       <ClockIcon />
                     </span>
                     <h3 id={`schedule-${task.id}`}>
-                      <bdi>{task.name}</bdi>
+                      <bdi title={task.name}>{task.name}</bdi>
                     </h3>
                   </div>
-                  <p>{task.prompt}</p>
+                  <p class="schedule-task-prompt" dir="auto" tabIndex={0} aria-label={language.t("orchestra.schedule.field.prompt")}>{task.prompt}</p>
                   <div class="mx-meta">
                     <MxBadge>{cadence(task)}</MxBadge>
                     <MxBadge tone={task.enabled ? "good" : undefined}>{status(task)}</MxBadge>
                   </div>
-                  <p>
-                    {language.t("orchestra.schedule.next", { date: formats()(task.next, task.timezone) })}
-                    <br />
+                  <p class="schedule-next">
+                    <strong>{language.t("orchestra.schedule.next", { date: formats()(task.next, task.timezone) })}</strong>
                     <small>
-                      {task.timezone} · {runs(task.runs)}
+                      <bdi dir="ltr">{task.timezone}</bdi> · {runs(task.runs)}
                     </small>
                   </p>
                   <footer class="mx-card-foot">
@@ -252,6 +270,7 @@ function ScheduleScreen(props: ChapterPageProps & { source: () => ScheduleSource
                         type="button"
                         class="mx-btn"
                         disabled={source.running(task.id)}
+                        aria-busy={source.running(task.id)}
                         onClick={() =>
                           void source.run(task.id).then((sessionID) => {
                             if (sessionID && !lifetime.disposed) openSession(sessionID)
@@ -259,7 +278,7 @@ function ScheduleScreen(props: ChapterPageProps & { source: () => ScheduleSource
                         }
                       >
                         {language.t("orchestra.schedule.run")}
-                      </button>{" "}
+                      </button>
                       <button type="button" class="mx-btn" onClick={() => show({ type: "edit", id: task.id })}>
                         {language.t("orchestra.schedule.edit")}
                       </button>
@@ -277,7 +296,7 @@ function ScheduleScreen(props: ChapterPageProps & { source: () => ScheduleSource
                   </footer>
                   <Show when={task.missed}>
                     {(missed) => (
-                      <p class="mx-note schedule-missed">
+                      <p class="mx-note schedule-missed" role="status">
                         {language.t("orchestra.schedule.missed", { date: formats()(missed(), task.timezone) })}
                       </p>
                     )}
@@ -292,7 +311,7 @@ function ScheduleScreen(props: ChapterPageProps & { source: () => ScheduleSource
                         </p>
                         <details>
                           <summary>{language.t("orchestra.schedule.failedDetails")}</summary>
-                          <pre class="mx-log" dir="ltr">
+                          <pre class="mx-log" dir="auto" tabindex="0" role="region" aria-label={language.t("orchestra.schedule.failedDetails")}>
                             {last().error}
                           </pre>
                         </details>
@@ -301,7 +320,7 @@ function ScheduleScreen(props: ChapterPageProps & { source: () => ScheduleSource
                   </Show>
                   <Show when={task.last?.outcome === "started" && task.last}>
                     {(last) => (
-                      <p class="mx-note">
+                      <p class="mx-note schedule-last">
                         {language.t("orchestra.schedule.last", {
                           date: new Date(last().time).toLocaleString(language.intl()),
                         })}{" "}
@@ -341,11 +360,11 @@ function ScheduleScreen(props: ChapterPageProps & { source: () => ScheduleSource
                   >
                     <label class="mx-field">
                       <span>{language.t("orchestra.schedule.field.name")}</span>
-                      <input name="name" type="text" value={task?.name ?? ""} required />
+                      <input name="name" type="text" dir="auto" value={task?.name ?? ""} required />
                     </label>
                     <label class="mx-field">
                       <span>{language.t("orchestra.schedule.field.prompt")}</span>
-                      <textarea name="prompt" value={task?.prompt ?? ""} />
+                      <textarea class="schedule-prompt-editor" name="prompt" dir="auto" value={task?.prompt ?? ""} />
                     </label>
                     <div class="mx-fields">
                       <label class="mx-field">
@@ -441,10 +460,11 @@ function ScheduleDialog(props: {
       ref={dialog}
       class="mx-dialog schedule-dialog"
       aria-labelledby={id}
+      aria-busy={pending()}
       // A Kobalte layer behind this modal (a navigation tooltip still open or animating out) takes Escape on the
       // document and cancels the native close. The modal is the top layer, so it takes Escape first.
       on:keydown={(event) => {
-        if (event.key !== "Escape" || event.defaultPrevented) return
+        if (event.key !== "Escape" || event.defaultPrevented || event.isComposing) return
         event.preventDefault()
         dialog.close()
       }}
@@ -479,7 +499,7 @@ function ScheduleDialog(props: {
           </button>
         </header>
         <div class="mx-dialog-body">
-          <p class="mx-error" role="alert" hidden={!error()}>
+          <p class="mx-error" role="alert" dir="auto" hidden={!error()}>
             {error()}
           </p>
           {props.children}

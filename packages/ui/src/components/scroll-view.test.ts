@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { canScrollKey, scrollKey, scrollTopFromThumbPointer } from "./scroll-view"
+import { canScrollKey, scrollKey, scrollThumbMetrics, scrollTopFromThumbPointer } from "./scroll-view"
 
 describe("scrollKey", () => {
   test("maps plain navigation keys", () => {
@@ -86,5 +86,27 @@ describe("scrollTopFromThumbPointer", () => {
     // track usable = 400 - 16 - 40 = 344; thumbTop = 400 - 100 - 8 = 292
     // maxScroll = 8000 - 800 = 7200 → 292/344 * 7200
     expect(scrollTopFromThumbPointer(input)).toBeCloseTo((292 / 344) * 7200)
+  })
+})
+
+describe("scrollThumbMetrics", () => {
+  test("preserves the existing normal-track thumb geometry", () => {
+    expect(scrollThumbMetrics({ scrollTop: 2_700, scrollHeight: 6_000, clientHeight: 600, trackHeight: 600 }))
+      .toEqual({ height: 58.400000000000006, top: 270.8 })
+  })
+
+  test("leaves real thumb travel even when the track is shorter than its preferred minimum", () => {
+    const input = { scrollHeight: 400, clientHeight: 40, trackHeight: 40 }
+    expect(scrollThumbMetrics({ ...input, scrollTop: 0 })).toEqual({ height: 12, top: 8 })
+    expect(scrollThumbMetrics({ ...input, scrollTop: 360 })).toEqual({ height: 12, top: 20 })
+    expect(scrollTopFromThumbPointer({ pointer: 20, viewportTop: 0, grabOffset: 0, clientHeight: 40, scrollHeight: 400, thumbHeight: 12 })).toBe(360)
+  })
+
+  test("omits impossible tracks and clamps overscroll", () => {
+    expect(scrollThumbMetrics({ scrollTop: 0, scrollHeight: 500, clientHeight: 100, trackHeight: 16 })).toBeUndefined()
+    expect(scrollThumbMetrics({ scrollTop: 0, scrollHeight: 100, clientHeight: 100, trackHeight: 100 })).toBeUndefined()
+    const input = { scrollHeight: 400, clientHeight: 40, trackHeight: 40 }
+    expect(scrollThumbMetrics({ ...input, scrollTop: -100 })?.top).toBe(8)
+    expect(scrollThumbMetrics({ ...input, scrollTop: 1000 })?.top).toBe(20)
   })
 })

@@ -6,27 +6,27 @@
 .actions-page .actions-dialog::backdrop { background: var(--mx-backdrop); -webkit-backdrop-filter: var(--orchestra-scrim-filter); backdrop-filter: var(--orchestra-scrim-filter); }
 
 /* Header: provider/scope eyebrow, title, close glyph. */
-.actions-page .actions-dialog .dialog-head h2 { margin: 0; font: 600 var(--orchestra-font-size-2xl)/1.35 var(--mx-emphasis); letter-spacing: -.02em; overflow-wrap: anywhere; }
-.actions-page .actions-dialog .ad-eyebrow { overflow-wrap: anywhere; margin-block-end: 5px; color: var(--actions-dim); font-size: var(--orchestra-font-size-2xs); line-height: 1.5; }
+.actions-page .actions-dialog .dialog-head h2 { margin: 0; font: 600 var(--orchestra-font-size-2xl)/1.35 var(--mx-emphasis); letter-spacing: -.02em; overflow-wrap: anywhere; text-wrap: balance; }
+.actions-page .actions-dialog .ad-eyebrow { overflow-wrap: anywhere; margin-block-end: 5px; color: var(--actions-dim); font-size: var(--orchestra-font-size-2xs); line-height: 1.5; font-weight: 600; letter-spacing: 0.04em; }
 .actions-page .actions-dialog .ad-mark { flex: none; }
 .actions-page .actions-dialog .mx-btn.icon { inline-size: 30px; flex: none; padding: 0; }
 /* The resource dialogs' close glyph; relay.css sizes button glyphs at 14px, the mock at 16px. */
 .actions-page .actions-dialog .mx-btn.icon .wf-ic { inline-size: 16px; block-size: 16px; }
 
 /* Fields. */
-.actions-page .actions-dialog .ad-group legend { max-inline-size: 100%; overflow-wrap: anywhere; padding: 0; color: var(--actions-strong); font-weight: 500; }
-.actions-page .actions-dialog .mx-field > :is(span, label) { color: var(--actions-dim); font-size: var(--orchestra-font-size-sm); line-height: 1.5; overflow-wrap: anywhere; }
+.actions-page .actions-dialog .ad-group legend { max-inline-size: 100%; overflow-wrap: anywhere; padding: 0; color: var(--actions-strong); font-weight: 500; font-family: var(--mx-emphasis); line-height: 1.45; }
+.actions-page .actions-dialog .mx-field > :is(span, label) { color: var(--actions-dim); font-size: var(--orchestra-font-size-sm); line-height: 1.5; overflow-wrap: anywhere; font-weight: 500; }
 .actions-page .actions-dialog .ad-required { margin-inline-start: 4px; color: var(--actions-dim); }
 /* Scope-catalog alerts keep their own colour. */
-.actions-page .actions-dialog .mx-field small:not([role="alert"]) { overflow-wrap: anywhere; color: var(--actions-dim); }
-.actions-page .actions-dialog .mx-field .ad-code { font-family: var(--mx-mono); font-size: var(--orchestra-font-size-xs); }
+.actions-page .actions-dialog .mx-field small:not([role="alert"]) { overflow-wrap: anywhere; color: var(--actions-dim); line-height: 1.5; }
+.actions-page .actions-dialog .mx-field .ad-code { font-family: var(--mx-mono); font-size: var(--orchestra-font-size-xs); line-height: 1.6; }
 .actions-page .actions-dialog .mx-field :is(input, select, textarea):focus-visible { outline: 2px solid var(--actions-blue); outline-offset: 2px; }
 
 /* Checkbox: label and hint stack beside the box. */
 /* Only the resource forms' Check component renders `.check-field`. */
-.actions-page .actions-dialog .check-field { min-inline-size: 0; display: flex; }
+.actions-page .actions-dialog .check-field { min-inline-size: 0; display: flex; align-items: flex-start; line-height: 1.5; }
 .actions-page .actions-dialog .check-field input[type="checkbox"] { flex: none; margin: 3px 0 0; }
-.actions-page .actions-dialog .check-field > span { display: flex; min-inline-size: 0; flex-direction: column; gap: 3px; }
+.actions-page .actions-dialog .check-field > span { display: flex; min-inline-size: 0; flex-direction: column; gap: 3px; overflow-wrap: anywhere; }
 .actions-page .actions-dialog .check-field strong { overflow-wrap: anywhere; color: var(--actions-strong); font-size: var(--orchestra-font-size-sm); font-weight: 500; }
 .actions-page .actions-dialog .check-field small { overflow-wrap: anywhere; color: var(--actions-dim); font-size: var(--orchestra-font-size-xs); line-height: 1.6; }
 .actions-page .actions-dialog .ad-disabled strong { color: var(--actions-dim); }
@@ -60,3 +60,42 @@
 /* Keep modal actions and error feedback in view. */
 .actions-page .actions-dialog .mx-dialog-foot { flex: none; }
 .actions-page .actions-dialog .mx-dialog-foot > .ad-error { flex: 1 1 160px; }
+
+.actions-page .actions-dialog .ad-group details > summary {
+  min-block-size: 32px;
+  padding-block: 6px;
+  border-radius: var(--orchestra-radius-sm);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.actions-page .actions-dialog .ad-group details > pre {
+  max-block-size: min(300px, 46dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 10px;
+  border: 1px solid var(--actions-line);
+  border-radius: var(--orchestra-radius-sm);
+}
+.actions-page .actions-dialog .ad-group details > :is(summary, pre):focus-visible {
+  outline: 2px solid var(--actions-blue);
+  outline-offset: -2px;
+}
+.actions-page .actions-dialog .ad-review-context {
+  min-inline-size: 0;
+  padding: 12px;
+  border: 1px solid var(--actions-line);
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--actions-soft);
+}
+@media (max-width: 420px) {
+  .actions-page .actions-dialog .mx-dialog-foot > .ad-footer-actions {
+    flex: 1 1 100%;
+  }
+  .actions-page .actions-dialog .ad-footer-actions > .mx-btn {
+    flex: 1 1 110px;
+    min-block-size: 36px;
+    justify-content: center;
+    white-space: normal;
+  }
+}

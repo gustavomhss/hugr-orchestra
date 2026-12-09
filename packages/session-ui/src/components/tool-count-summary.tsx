@@ -14,7 +14,7 @@ export function AnimatedCountList(props: { items: CountItem[]; fallback?: string
 
   return (
     <span data-component="tool-count-summary" class={props.class}>
-      <span data-slot="tool-count-summary-empty" data-active={showEmpty() ? "true" : "false"}>
+      <span data-slot="tool-count-summary-empty" data-active={showEmpty() ? "true" : "false"} aria-hidden={!showEmpty()}>
         <span data-slot="tool-count-summary-empty-inner">{fallback()}</span>
       </span>
 
@@ -30,10 +30,10 @@ export function AnimatedCountList(props: { items: CountItem[]; fallback?: string
 
           return (
             <>
-              <span data-slot="tool-count-summary-prefix" data-active={active() && hasPrev() ? "true" : "false"}>
+              <span data-slot="tool-count-summary-prefix" data-active={active() && hasPrev() ? "true" : "false"} aria-hidden={!(active() && hasPrev())}>
                 ,
               </span>
-              <span data-slot="tool-count-summary-item" data-active={active() ? "true" : "false"}>
+              <span data-slot="tool-count-summary-item" data-active={active() ? "true" : "false"} aria-hidden={!active()}>
                 <span data-slot="tool-count-summary-item-inner">
                   <AnimatedCountLabel plural={item().key} count={Math.max(0, Math.round(item().count))} />
                 </span>

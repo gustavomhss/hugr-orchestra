@@ -174,18 +174,20 @@ export function CustomProviderForm(props: { autofocus?: boolean } = {}) {
   }
 
   return (
-    <div class="flex flex-col gap-6 px-2.5 pb-3 overflow-y-auto max-h-[60vh]">
+    <div class="flex min-w-0 flex-col gap-6 px-2.5 pb-3 overflow-y-auto overscroll-contain max-h-[60dvh] scroll-py-3 [scrollbar-width:thin]">
       <div class="px-2.5 flex gap-4 items-center">
         <ProviderIcon id="synthetic" class="size-5 shrink-0 icon-strong-base" />
         <div class="text-16-medium text-text-strong">{language.t("provider.custom.title")}</div>
       </div>
 
-      <form onSubmit={save} class="px-2.5 pb-6 flex flex-col gap-6">
+      <form onSubmit={save} aria-busy={saveMutation.isPending} class="px-2.5 pb-6 flex min-w-0 flex-col gap-6">
         <p class="text-14-regular text-text-base">{language.t("provider.custom.description")}</p>
 
         <div class="flex flex-col gap-4">
           <TextField
             autofocus={props.autofocus ?? true}
+            dir="ltr"
+            spellcheck={false}
             label={language.t("provider.custom.field.providerID.label")}
             placeholder={language.t("provider.custom.field.providerID.placeholder")}
             description={language.t("provider.custom.field.providerID.description")}
@@ -195,6 +197,7 @@ export function CustomProviderForm(props: { autofocus?: boolean } = {}) {
             error={form.err.providerID}
           />
           <TextField
+            dir="auto"
             label={language.t("provider.custom.field.name.label")}
             placeholder={language.t("provider.custom.field.name.placeholder")}
             value={form.name}
@@ -203,6 +206,8 @@ export function CustomProviderForm(props: { autofocus?: boolean } = {}) {
             error={form.err.name}
           />
           <TextField
+            dir="ltr"
+            spellcheck={false}
             label={language.t("provider.custom.field.baseURL.label")}
             placeholder={language.t("provider.custom.field.baseURL.placeholder")}
             value={form.baseURL}
@@ -224,9 +229,11 @@ export function CustomProviderForm(props: { autofocus?: boolean } = {}) {
           <label class="text-12-medium text-text-weak">{language.t("provider.custom.models.label")}</label>
           <For each={form.models}>
             {(m, i) => (
-              <div class="flex gap-2 items-start" data-row={m.row}>
-                <div class="flex-1">
+              <div class="flex flex-wrap gap-2 items-start rounded-md border border-border-weaker-base p-2" data-row={m.row}>
+                <div class="flex-[1_1_8rem] min-w-0">
                   <TextField
+                    dir="ltr"
+                    spellcheck={false}
                     label={language.t("provider.custom.models.id.label")}
                     hideLabel
                     placeholder={language.t("provider.custom.models.id.placeholder")}
@@ -236,8 +243,9 @@ export function CustomProviderForm(props: { autofocus?: boolean } = {}) {
                     error={m.err.id}
                   />
                 </div>
-                <div class="flex-1">
+                <div class="flex-[1_1_8rem] min-w-0">
                   <TextField
+                    dir="auto"
                     label={language.t("provider.custom.models.name.label")}
                     hideLabel
                     placeholder={language.t("provider.custom.models.name.placeholder")}
@@ -251,7 +259,7 @@ export function CustomProviderForm(props: { autofocus?: boolean } = {}) {
                   type="button"
                   icon="trash"
                   variant="ghost"
-                  class="mt-1.5"
+                  class="mt-1.5 shrink-0"
                   onClick={() => removeModel(i())}
                   disabled={form.models.length <= 1}
                   aria-label={language.t("provider.custom.models.remove")}
@@ -268,9 +276,11 @@ export function CustomProviderForm(props: { autofocus?: boolean } = {}) {
           <label class="text-12-medium text-text-weak">{language.t("provider.custom.headers.label")}</label>
           <For each={form.headers}>
             {(h, i) => (
-              <div class="flex gap-2 items-start" data-row={h.row}>
-                <div class="flex-1">
+              <div class="flex flex-wrap gap-2 items-start rounded-md border border-border-weaker-base p-2" data-row={h.row}>
+                <div class="flex-[1_1_8rem] min-w-0">
                   <TextField
+                    dir="ltr"
+                    spellcheck={false}
                     label={language.t("provider.custom.headers.key.label")}
                     hideLabel
                     placeholder={language.t("provider.custom.headers.key.placeholder")}
@@ -280,7 +290,7 @@ export function CustomProviderForm(props: { autofocus?: boolean } = {}) {
                     error={h.err.key}
                   />
                 </div>
-                <div class="flex-1">
+                <div class="flex-[1_1_8rem] min-w-0">
                   <TextField
                     // Header values are usually credentials (Authorization: Bearer ...), so they stay masked.
                     type="password"
@@ -298,7 +308,7 @@ export function CustomProviderForm(props: { autofocus?: boolean } = {}) {
                   type="button"
                   icon="trash"
                   variant="ghost"
-                  class="mt-1.5"
+                  class="mt-1.5 shrink-0"
                   onClick={() => removeHeader(i())}
                   disabled={form.headers.length <= 1}
                   aria-label={language.t("provider.custom.headers.remove")}
@@ -313,7 +323,7 @@ export function CustomProviderForm(props: { autofocus?: boolean } = {}) {
         </div>
 
         <Button
-          class="w-auto self-start"
+          class="w-full min-h-9 self-stretch whitespace-normal"
           type="submit"
           size="large"
           variant="primary"

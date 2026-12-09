@@ -1,4 +1,4 @@
-import { createMemo, For, Show } from "solid-js"
+import { createMemo, createUniqueId, For, Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import { Dynamic } from "solid-js/web"
 import { Accordion } from "@orchestra/ui/accordion"
@@ -14,6 +14,7 @@ import type { SummaryDiff } from "./rows"
 export function TimelineDiffSummaryRow(props: { diffs: SummaryDiff[] }) {
   const language = useLanguage()
   const maxFiles = 10
+  const contentID = createUniqueId()
   const [state, setState] = createStore({
     showAll: false,
     expanded: [] as string[],
@@ -38,6 +39,7 @@ export function TimelineDiffSummaryRow(props: { diffs: SummaryDiff[] }) {
           <button
             type="button"
             aria-expanded={showAll()}
+            aria-controls={contentID}
             class="focus-visible:opacity-100!"
             data-slot="session-turn-diffs-toggle"
             onClick={() => setState("showAll", !showAll())}
@@ -46,7 +48,7 @@ export function TimelineDiffSummaryRow(props: { diffs: SummaryDiff[] }) {
           </button>
         </Show>
       </div>
-      <div data-component="session-turn-diffs-content">
+      <div data-component="session-turn-diffs-content" id={contentID}>
         <Accordion
           multiple
           style={{ "--sticky-accordion-offset": "44px" }}
@@ -62,9 +64,9 @@ export function TimelineDiffSummaryRow(props: { diffs: SummaryDiff[] }) {
                   <StickyAccordionHeader>
                     <Accordion.Trigger>
                       <div data-slot="session-turn-diff-trigger">
-                        <span data-slot="session-turn-diff-path">
+                        <span data-slot="session-turn-diff-path" dir="ltr" title={diff.file}>
                           <Show when={diff.file.includes("/")}>
-                            <span data-slot="session-turn-diff-directory">{`\u202A${getDirectory(diff.file)}\u202C`}</span>
+                            <span data-slot="session-turn-diff-directory">{getDirectory(diff.file)}</span>
                           </Show>
                           <span data-slot="session-turn-diff-filename">{getFilename(diff.file)}</span>
                         </span>
@@ -94,6 +96,7 @@ export function TimelineDiffSummaryRow(props: { diffs: SummaryDiff[] }) {
             type="button"
             class="w-full text-start"
             aria-expanded={false}
+            aria-controls={contentID}
             data-slot="session-turn-diffs-more"
             onClick={() => setState("showAll", true)}
           >

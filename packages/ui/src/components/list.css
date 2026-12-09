@@ -32,6 +32,8 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+  min-inline-size: 0;
+  min-block-size: 0;
   overflow: hidden;
   /*padding: 0 12px;*/
 
@@ -41,7 +43,8 @@
     align-items: center;
     gap: 8px;
     align-self: stretch;
-    margin-bottom: 4px;
+    margin-block-end: 4px;
+    min-inline-size: 0;
 
     > [data-component="icon-button"] {
       width: 24px;
@@ -105,6 +108,7 @@
     > [data-component="icon-button"] {
       width: 20px;
       height: 20px;
+      flex: none;
       background-color: transparent;
       opacity: 0.5;
       transition: opacity 0.15s ease;
@@ -184,6 +188,7 @@
         flex-wrap: wrap;
         text-align: center;
         color: var(--text-weak);
+        overflow-wrap: anywhere;
 
         /* text-14-regular */
         font-family: var(--font-family-sans);
@@ -207,13 +212,16 @@
       flex-direction: column;
 
       &:last-child {
-        padding-bottom: 12px;
+        padding-block-end: 12px;
       }
 
       [data-slot="list-header"] {
         display: flex;
         z-index: 10;
-        padding: 8px 12px 8px 8px;
+        padding-block: 8px;
+        padding-inline: 8px 12px;
+        gap: 8px;
+        min-inline-size: 0;
         justify-content: space-between;
         align-items: center;
         align-self: stretch;
@@ -259,10 +267,12 @@
           display: flex;
           position: relative;
           width: 100%;
-          padding: 6px 8px 6px 8px;
+          padding: 6px 8px;
+          min-inline-size: 0;
+          box-sizing: border-box;
           align-items: center;
           color: var(--text-strong);
-          scroll-margin-top: 28px;
+          scroll-margin-block-start: 28px;
 
           /* text-14-medium */
           font-family: var(--font-family-sans);
@@ -295,7 +305,7 @@
 
           [data-slot="list-item-extra-icon"] {
             color: var(--icon-base);
-            margin-left: -4px;
+            margin-inline-start: -4px;
           }
 
           [data-slot="list-item-divider"] {
@@ -323,7 +333,7 @@
               color: var(--icon-strong-base) !important;
             }
           }
-          &:active {
+          &:active:where(:not([data-disabled], [aria-disabled="true"])) {
             background: var(--surface-raised-base-active);
           }
           &:focus-visible {
@@ -361,4 +371,17 @@
 /* Search moves focus logically through aria-activedescendant; keep that row visible too. */
 [data-component="list"]:has([data-slot="list-search"] :focus-visible) [data-slot="list-scroll"] {
   mask: none;
+}
+
+/* The group header's decorative fade must not obscure a focused row or an active descendant. */
+[data-component="list"]:has(:focus-visible) [data-slot="list-header"]::after {
+  opacity: 0;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-component="list"] :is([data-slot="list-search-wrapper"], [data-slot="list-search"]) > [data-component="icon-button"],
+  [data-component="list"] [data-slot="list-header"]::after {
+    transition: none;
+  }
 }

@@ -304,7 +304,7 @@ export function AppsPanel(
                   {/* Manifest writes replace these options; mark the selection on each one so the
                     select does not fall back to the first profile. */}
                   {state.profiles.map((item) => (
-                    <option value={item.id} selected={item.id === state.profile}>
+                    <option value={item.id} dir="auto" selected={item.id === state.profile}>
                       {item.name}
                     </option>
                   ))}
@@ -324,6 +324,7 @@ export function AppsPanel(
             <form class="zen-profile-form" onSubmit={createProfile}>
               <input
                 autofocus
+                dir="auto"
                 value={view.profileDraft}
                 onInput={(event) => setView("profileDraft", event.currentTarget.value)}
                 placeholder={t("appDock.browser.profile.placeholder")}
@@ -513,7 +514,7 @@ export function AppsPanel(
             </div>
           </form>
           {state.error && (
-            <div class="zen-error" role="alert" aria-live="assertive">
+            <div class="zen-error" role="alert" dir="auto" aria-live="assertive">
               {state.error}
             </div>
           )}
@@ -581,7 +582,7 @@ export function AppsPanel(
             {api ? (
               props.placeholder
             ) : (
-              <div class="mx-empty">
+              <div class="mx-empty" role="note">
                 <strong>{t("appDock.browser.unavailable.title")}</strong>
                 <p>{t("appDock.browser.unavailable.description")}</p>
               </div>
@@ -593,7 +594,7 @@ export function AppsPanel(
               !state.active &&
               !activeLinux() &&
               (state.tabs.length > 0 || !(props.compact || "placeholder" in props)) && (
-                <div class="mx-empty">
+                <div class="mx-empty" role="status">
                   <strong>{t("appDock.browser.title")}</strong>
                   <p>{t("appDock.browser.empty")}</p>
                 </div>

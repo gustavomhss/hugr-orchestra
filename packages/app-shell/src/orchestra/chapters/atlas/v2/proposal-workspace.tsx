@@ -324,13 +324,15 @@ export function AtlasProposalWorkspace(props: {
               <span>{language.t("orchestra.atlas.narrative.proposal.importLabel")}</span>
               <textarea
                 value={state.input}
+                dir="ltr"
+                spellcheck={false}
                 maxlength="2000000"
                 onInput={(event) => setState("input", event.currentTarget.value)}
               />
             </label>
             <p class="atn-muted">{language.t("orchestra.atlas.narrative.proposal.importHint")}</p>
             <Show when={state.error}>
-              <p class="atw-error" role="alert">
+              <p class="atw-error" role="alert" dir="auto">
                 {state.error}
               </p>
             </Show>
@@ -348,7 +350,7 @@ export function AtlasProposalWorkspace(props: {
               <button type="button" class="atn-guide" onClick={() => choose("atlas-read-contract")}>
                 <span class="atn-ordinal">01</span>
                 <span>
-                  <strong>{value().title}</strong>
+                  <strong dir="auto" title={value().title}>{value().title}</strong>
                   <small>{language.t("orchestra.atlas.narrative.proposal.starterDescription")}</small>
                 </span>
                 <Icon name="arrow" />
@@ -366,7 +368,7 @@ export function AtlasProposalWorkspace(props: {
                 <button type="button" class="atn-guide" onClick={() => choose(id)}>
                   <Icon name="stack" />
                   <span>
-                    <strong>{entry.document.title}</strong>
+                    <strong dir="auto" title={entry.document.title}>{entry.document.title}</strong>
                     <small>{language.t("orchestra.atlas.narrative.unsaved")}</small>
                   </span>
                   <Icon name="arrow" />
@@ -396,7 +398,7 @@ export function AtlasProposalWorkspace(props: {
             each={saved()}
             fallback={
               <Show when={!collection.loading && !collection.error}>
-                <p class="atn-empty">{language.t("orchestra.atlas.narrative.proposal.empty")}</p>
+                <p class="atn-empty" role="status">{language.t("orchestra.atlas.narrative.proposal.empty")}</p>
               </Show>
             }
           >
@@ -404,8 +406,8 @@ export function AtlasProposalWorkspace(props: {
               <button type="button" class="atn-guide" onClick={() => choose(entry.artifactId)}>
                 <Icon name="relations" />
                 <span>
-                  <strong>{entry.title}</strong>
-                  <code>{entry.artifactId.slice(0, 16)}</code>
+                  <strong dir="auto" title={entry.title}>{entry.title}</strong>
+                  <code dir="ltr" title={entry.artifactId}>{entry.artifactId.slice(0, 16)}</code>
                 </span>
                 <Icon name="arrow" />
               </button>
@@ -430,7 +432,7 @@ export function AtlasProposalWorkspace(props: {
                 <span class="atw-eyebrow">
                   {value().version} · {value().owner}
                 </span>
-                <h1>{value().title}</h1>
+                <h1><bdi>{value().title}</bdi></h1>
                 <p>{language.t("orchestra.atlas.narrative.proposal.comparisonNote")}</p>
               </div>
               <div class="atn-actions">
@@ -502,7 +504,7 @@ export function AtlasProposalWorkspace(props: {
                     >
                       <span class="atn-ordinal">{String(ordinal() + 1).padStart(2, "0")}</span>
                       <div>
-                        <strong>{item.title}</strong>
+                        <strong dir="auto" title={item.title}>{item.title}</strong>
                         <span class="atp-status" data-state={proposalStatus(value(), item.id)}>
                           {language.t(`orchestra.atlas.narrative.proposal.status.${proposalStatus(value(), item.id)}`)}
                         </span>
@@ -529,8 +531,8 @@ export function AtlasProposalWorkspace(props: {
                 {(item) => (
                   <article class="atp-detail">
                     <span class="atw-eyebrow">{language.t("orchestra.atlas.narrative.proposal.planned")}</span>
-                    <h2>{item().title}</h2>
-                    <p>{item().intent}</p>
+                    <h2><bdi>{item().title}</bdi></h2>
+                    <p dir="auto">{item().intent}</p>
                     <h3>{language.t("orchestra.atlas.narrative.proposal.criteria")}</h3>
                     <p class="atp-review-note">
                       {language.t("orchestra.atlas.narrative.proposal.reviewDeclarationNote")}
@@ -549,7 +551,7 @@ export function AtlasProposalWorkspace(props: {
                                   : "minusc"
                               }
                             />
-                            <span>{criterion.text}</span>
+                            <span dir="auto">{criterion.text}</span>
                           </li>
                         )}
                       </For>
@@ -569,7 +571,7 @@ export function AtlasProposalWorkspace(props: {
                               }
                             >
                               <Icon name="relations" />
-                              <span>{relation.label}</span>
+                              <span dir="auto">{relation.label}</span>
                               <strong>
                                 {
                                   value().elements.find(
@@ -590,13 +592,13 @@ export function AtlasProposalWorkspace(props: {
                       </div>
                       <For
                         each={mappings()}
-                        fallback={<p class="atn-empty">{language.t("orchestra.atlas.narrative.proposal.noMapping")}</p>}
+                        fallback={<p class="atn-empty" role="status">{language.t("orchestra.atlas.narrative.proposal.noMapping")}</p>}
                       >
                         {({ mapping, index }) => (
                           <section class="atp-mapping" data-state={mapping.state}>
                             <header>
                               <Icon name="code" />
-                              <code>{mapping.objectId}</code>
+                              <code dir="ltr" title={mapping.objectId}>{mapping.objectId}</code>
                               <span class="atp-status">
                                 {language.t(
                                   mapping.state === "accepted"
@@ -655,8 +657,8 @@ export function AtlasProposalWorkspace(props: {
                             </div>
                             <details class="atp-mapping-origin">
                               <summary>{language.t("orchestra.atlas.narrative.origin")}</summary>
-                              <code>{mapping.manifestId}</code>
-                              <code>{mapping.sourceRef}</code>
+                              <code dir="ltr" title={mapping.manifestId}>{mapping.manifestId}</code>
+                              <code dir="ltr" title={mapping.sourceRef}>{mapping.sourceRef}</code>
                             </details>
                           </section>
                         )}
@@ -666,6 +668,7 @@ export function AtlasProposalWorkspace(props: {
                           <span>{language.t("orchestra.atlas.narrative.proposal.associateSource")}</span>
                           <input
                             value={state.mapping}
+                            dir="ltr"
                             list="atlas-proposal-sources"
                             placeholder={language.t("orchestra.atlas.narrative.proposal.sourcePlaceholder")}
                             onInput={(event) => setState("mapping", event.currentTarget.value)}

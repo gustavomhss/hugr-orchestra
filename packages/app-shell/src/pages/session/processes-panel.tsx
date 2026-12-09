@@ -44,7 +44,7 @@ function ProcessRow(props: { item: SessionProcess; stop?: ProcessStop; onStop: (
           >
             <bdi dir="ltr">{item().title}</bdi>
           </div>
-          <div data-slot="process-meta" class="text-12-regular text-text-weak mt-[3px] truncate tabular-nums">
+          <div data-slot="process-meta" class="text-12-regular text-text-weak mt-[3px] break-words tabular-nums">
             <bdi dir="ltr" class="text-12-mono">
               {language.t("orchestra.processes.pid", { pid: item().pid })}
             </bdi>
@@ -71,7 +71,7 @@ function ProcessRow(props: { item: SessionProcess; stop?: ProcessStop; onStop: (
             data-slot="process-stop-status"
             data-status={stop()}
             role={stop() === "failed" ? "alert" : "status"}
-            class="text-12-regular flex items-center gap-2"
+            class="text-12-regular flex flex-wrap items-center gap-2 break-words"
             style={{ color: stop() === "failed" ? "var(--v2-state-fg-danger)" : "var(--text-weak)" }}
           >
             <span>
@@ -87,13 +87,14 @@ function ProcessRow(props: { item: SessionProcess; stop?: ProcessStop; onStop: (
       </Show>
       <Show
         when={tail()}
-        fallback={<p class="text-12-regular text-text-weaker">{language.t("orchestra.processes.noOutput")}</p>}
+        fallback={<p class="text-12-regular text-text-weaker" role="status">{language.t("orchestra.processes.noOutput")}</p>}
       >
         <pre
           data-slot="process-output"
           aria-label={language.t("orchestra.processes.output")}
           tabIndex={0}
-          class="text-12-mono text-text-weak max-h-48 overflow-auto whitespace-pre-wrap break-all rounded bg-background-base px-2 py-1"
+          dir="ltr"
+          class="text-12-mono text-text-weak max-h-48 min-w-0 overflow-auto overscroll-contain whitespace-pre-wrap break-words rounded bg-background-base px-2 py-2 leading-relaxed focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-v2-border-border-focus"
         >
           {tail()}
         </pre>

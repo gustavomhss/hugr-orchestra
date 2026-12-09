@@ -72,8 +72,8 @@ export function AtlasOwnershipDocument(
             <button type="button" class="atv-related-object" onClick={() => props.onSelect(node.id)}>
               <span>
                 <NodeKind node={node} />
-                <strong>{node.title}</strong>
-                <code>{node.path}</code>
+                <strong dir="auto" title={node.title}>{node.title}</strong>
+                <code dir="ltr" title={node.path}>{node.path}</code>
               </span>
               <Icon name="arrow" />
             </button>
@@ -96,10 +96,10 @@ export function AtlasOwnershipDocument(
               <li data-document-rule={rule.id}>
                 <span class="atv-rule-tier">{rule.tier}</span>
                 <div>
-                  <Show when={rule.factKey} fallback={<p class="atv-rule-claim">{rule.claim}</p>}>
+                  <Show when={rule.factKey} fallback={<p class="atv-rule-claim" dir="auto">{rule.claim}</p>}>
                     {(key) => (
                       <button type="button" class="atv-rule-link" onClick={() => props.onOpenFact(key())}>
-                        <span class="atv-rule-claim">{rule.claim}</span>
+                        <span class="atv-rule-claim" dir="auto">{rule.claim}</span>
                         <Icon name="arrow" />
                       </button>
                     )}
@@ -132,7 +132,7 @@ export function AtlasOwnershipDocument(
             <div class="atv-ownership-identity">
               <div class="atv-ownership-target">
                 <NodeKind node={props.scope} />
-                <h2 ref={scopeHeading} tabIndex={-1}>{props.scope.title}</h2>
+                <h2 ref={scopeHeading} tabIndex={-1}><bdi>{props.scope.title}</bdi></h2>
               </div>
               <Show when={props.contextTarget}>
                 {(target) => <p class="atv-ownership-reading-target" data-ownership-context-target={target().id}>
@@ -143,11 +143,11 @@ export function AtlasOwnershipDocument(
               </Show>
               <details class="atv-ownership-scope-details">
                 <summary>{language.t("orchestra.atlas.ownership.document.scopeDetails")}</summary>
-                <code class="atv-ownership-path">{props.scope.path}</code>
+                <code class="atv-ownership-path" dir="ltr" title={props.scope.path}>{props.scope.path}</code>
                 <Show when={props.contextTarget}>
                   {(target) => <div class="atv-ownership-context-detail">
                     <span>{language.t("orchestra.atlas.v2.prepare.target")}</span>
-                    <code>{target().id}</code>
+                    <code dir="ltr">{target().id}</code>
                     <Show when={props.onUseContextTarget && target().id !== props.scope.id}>
                       <Btn icon="pin" label={language.t("orchestra.atlas.v2.prepare.use")} onClick={() => {
                         props.onUseContextTarget?.()
@@ -230,7 +230,7 @@ export function AtlasOwnershipDocument(
               {(document) => (
                 <>
                   <Show when={document().summary && !summaryIsScope(document().summary)}>
-                    <p class="atv-document-lead">{document().summary}</p>
+                    <p class="atv-document-lead" dir="auto">{document().summary}</p>
                   </Show>
                   <Show when={document().summary && !summaryIsScope(document().summary) ? document().source : undefined}>
                     {(source) => <div class="atv-document-source">
@@ -241,7 +241,7 @@ export function AtlasOwnershipDocument(
                     <details class="atv-document-origin">
                       <summary>{language.t("orchestra.atlas.ownership.document.origin")}</summary>
                       <Show when={summaryIsScope(document().summary)}>
-                        <code class="atv-document-unit" data-document-unit>{document().summary}</code>
+                        <code class="atv-document-unit" data-document-unit dir="ltr">{document().summary}</code>
                       </Show>
                       <Show when={!document().summary}>
                         <p class="atv-muted">{language.t("orchestra.atlas.v2.document.noSummary")}</p>
@@ -285,9 +285,9 @@ export function AtlasOwnershipDocument(
                       <For each={document().unlinkedAdvisory}>
                         {(rule) => (
                           <div class="atw-unlinked-advisory">
-                            <p>{rule.claim}</p>
+                            <p dir="auto">{rule.claim}</p>
                             <p class="atv-note">{language.t("orchestra.atlas.workspace.unlinkedAdvisory")}</p>
-                            <code>{rule.id}</code>
+                            <code dir="ltr">{rule.id}</code>
                           </div>
                         )}
                       </For>
@@ -310,7 +310,7 @@ export function AtlasOwnershipDocument(
               <For each={props.owners} fallback={<p class="atv-muted">{language.t("orchestra.atlas.v2.owner.missing")}</p>}>
                 {(owner) => (
                   <div class="atk-owner-declaration">
-                    <strong>{owner.name}</strong>
+                    <strong><bdi>{owner.name}</bdi></strong>
                     <Show when={owner.source}>
                       {(source) => <SourceLink source={source()} onOpen={props.onOpenSource} />}
                     </Show>
@@ -326,7 +326,7 @@ export function AtlasOwnershipDocument(
                     </summary>
                     <dl>
                       <dt>{language.t("orchestra.atlas.knowledge.territory")}</dt>
-                      <dd>{territory().name}</dd>
+                      <dd dir="auto">{territory().name}</dd>
                       <dt>{language.t("orchestra.atlas.v2.territory.criticality")}</dt>
                       <dd>{territory().tier}</dd>
                     </dl>
@@ -347,7 +347,7 @@ export function AtlasOwnershipDocument(
               >
                 {(policy) => (
                   <div class="atk-owner-declaration">
-                    <strong>{policy().label}</strong>
+                    <strong><bdi>{policy().label}</bdi></strong>
                     <Show when={policy().source}>
                       {(source) => <SourceLink source={source()} onOpen={props.onOpenSource} />}
                     </Show>

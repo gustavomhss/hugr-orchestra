@@ -179,9 +179,11 @@ html[data-color-scheme="light"] body[data-new-layout] {
   max-block-size: calc(100dvh - 66px);
   flex-direction: column;
   margin: 0;
+  min-inline-size: 0;
 }
 .wf-scope .mx-dialog-foot {
   align-items: center;
+  min-inline-size: 0;
 }
 @media (max-height: 480px) {
   .wf-scope dialog.mx-dialog:where(:has(> form):not(.wf-ndv)) {
@@ -191,7 +193,9 @@ html[data-color-scheme="light"] body[data-new-layout] {
     max-block-size: calc(100dvh - 26px);
     overflow-y: auto;
     scroll-padding-block: 12px;
-  }
+    scrollbar-width: thin;
+    overscroll-behavior: contain;
+}
   .wf-scope dialog.mx-dialog:where(:not(.wf-ndv)) > form > .mx-dialog-body {
     flex: none;
     overflow: visible;
@@ -251,6 +255,9 @@ html[data-color-scheme="light"] body[data-new-layout] {
   color: var(--orchestra-muted);
   font-size: var(--orchestra-font-size-2xs);
   font-variant-numeric: tabular-nums;
+  box-sizing: border-box;
+  flex: none;
+  line-height: 1.25;
 }
 .wf-range button[aria-pressed="true"] .wf-count,
 .wf-range button[aria-selected="true"] .wf-count,
@@ -357,6 +364,8 @@ html[data-color-scheme="light"] body[data-new-layout] {
   margin: 0;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-xs);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 .wf-lhead,
 .wf-lrow {
@@ -377,6 +386,8 @@ html[data-color-scheme="light"] body[data-new-layout] {
 .wf-lrow {
   cursor: pointer;
   transition: background-color var(--orchestra-duration-fast) var(--orchestra-ease-out);
+  min-inline-size: 0;
+  box-sizing: border-box;
 }
 .wf-lrow:hover {
   background: var(--mx-soft);
@@ -401,6 +412,8 @@ html[data-color-scheme="light"] body[data-new-layout] {
   display: flex;
   justify-content: flex-end;
   gap: 6px;
+  flex-wrap: wrap;
+  min-inline-size: 0;
 }
 .wf-badges {
   display: flex;
@@ -412,6 +425,7 @@ html[data-color-scheme="light"] body[data-new-layout] {
   justify-self: start;
   max-inline-size: 100%;
   white-space: normal;
+  overflow-wrap: anywhere;
 }
 /* The library: the Updated column needs only a short time, and a narrow window gives the name that room back. */
 .wf-lhead.wf-lib,
@@ -433,10 +447,13 @@ html[data-color-scheme="light"] body[data-new-layout] {
 .wf-lib .wf-lrow .mx-grow > strong {
   font-size: var(--orchestra-font-size-lg);
   line-height: 1.4;
+  font-family: var(--mx-emphasis);
+  overflow-wrap: anywhere;
 }
 .wf-lib .wf-lrow .mx-grow > small {
   font-size: var(--orchestra-font-size-sm);
   line-height: 1.55;
+  overflow-wrap: anywhere;
 }
 @container workflow-library (max-width: 820px) {
   .wf-lhead.wf-lib,
@@ -542,6 +559,7 @@ html[data-color-scheme="light"] body[data-new-layout] {
 .wf-last small {
   margin-block-start: 2px;
   line-height: 1.5;
+  font-variant-numeric: tabular-nums;
 }
 .mx-row small.wf-oneline {
   overflow: hidden;
@@ -706,6 +724,7 @@ html[data-color-scheme="light"] .wf-editor {
   flex: none;
   padding: 8px 14px 8px 12px;
   border-block-end: 1px solid var(--mx-line);
+  min-inline-size: 0;
 }
 .wf-save-row .wf-save-error {
   max-inline-size: none;
@@ -723,6 +742,7 @@ html[data-color-scheme="light"] .wf-editor {
   align-items: flex-start;
   gap: 6px;
   min-inline-size: 0;
+  max-inline-size: 100%;
 }
 .wf-heading-meta {
   display: flex;
@@ -732,6 +752,8 @@ html[data-color-scheme="light"] .wf-editor {
   padding-inline-start: 6px;
   min-inline-size: 0;
   overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
 }
 .wf-name {
   min-inline-size: 0;
@@ -755,7 +777,9 @@ html[data-color-scheme="light"] .wf-editor {
   background: var(--mx-raised);
 }
 .wf-head .mx-badge {
-  white-space: nowrap;
+  white-space: normal;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
 }
 .wf-badge-compact {
   display: none;
@@ -802,6 +826,7 @@ html[data-color-scheme="light"] .wf-editor {
 .wf-save-error {
   max-inline-size: 24em;
   overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 .wf-issues {
   display: inline-flex;
@@ -860,6 +885,7 @@ html[data-color-scheme="light"] .wf-editor {
   cursor: pointer;
   min-inline-size: 0;
   overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 .wf-dialog-switch small {
   display: block;
@@ -904,6 +930,8 @@ html[data-color-scheme="light"] .wf-editor {
 .wf-notice strong {
   display: block;
   overflow-wrap: anywhere;
+  font-family: var(--mx-emphasis);
+  line-height: 1.45;
 }
 .wf-stage {
   position: relative;
@@ -930,6 +958,7 @@ html[data-color-scheme="light"] .wf-editor {
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
+  scroll-padding-block: 4px;
 }
 .wf-pop.issues button {
   white-space: normal;
@@ -1165,17 +1194,19 @@ html[data-color-scheme="light"] .wf-editor {
   line-height: 1.3;
   letter-spacing: -0.025em;
   overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 .wf-ndv-title p {
   margin: 0 0 4px;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-xs);
-  line-height: 1.4;
+  line-height: 1.5;
   overflow-wrap: anywhere;
 }
 .wf-ndv-title code {
   font-family: var(--mx-mono);
   overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 .wf-ndv-nav {
   display: flex;
@@ -1297,6 +1328,7 @@ html[data-color-scheme="light"] .wf-editor {
   line-height: 1.4;
   padding-block: 2px;
   overflow-wrap: anywhere;
+  box-sizing: border-box;
 }
 .wf-seg button {
   block-size: 22px;
@@ -1377,6 +1409,9 @@ html[data-color-scheme="light"] .wf-editor {
 }
 .wf-check-top .mx-badge {
   margin-inline-start: auto;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .wf-check pre {
   margin: 7px 0 0;
@@ -1394,13 +1429,14 @@ html[data-color-scheme="light"] .wf-editor {
 }
 .wf-col-empty {
   padding: 26px 14px;
-  border: 1px dashed var(--mx-line);
+  border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-lg);
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
   line-height: 1.6;
   text-align: center;
   overflow-wrap: anywhere;
+  background: var(--mx-soft);
 }
 .wf-col-empty .mx-btn {
   margin-block-start: 12px;
@@ -1416,6 +1452,7 @@ html[data-color-scheme="light"] .wf-editor {
   flex-wrap: wrap;
   min-inline-size: 0;
   overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 .wf-ctl-list {
   display: grid;
@@ -1449,6 +1486,7 @@ html[data-color-scheme="light"] .wf-editor {
   outline: 0;
   min-inline-size: 0;
   box-sizing: border-box;
+  caret-color: currentColor;
 }
 /* The AI criterion is plain words, not code. */
 .wf-ctl textarea {
@@ -1462,6 +1500,7 @@ html[data-color-scheme="light"] .wf-editor {
 .wf-ctl input.cmd {
   block-size: 32px;
   padding: 0 10px;
+  font-variant-numeric: tabular-nums;
 }
 .wf-ctl textarea {
   padding: 8px 10px;
@@ -1493,6 +1532,7 @@ html[data-color-scheme="light"] .wf-editor {
   min-inline-size: 0;
   max-inline-size: 100%;
   overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 .wf-ctl-foot > span {
   flex-basis: 100%;
@@ -1500,6 +1540,8 @@ html[data-color-scheme="light"] .wf-editor {
 }
 .wf-ctl .mx-error {
   margin: 8px 0 0;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
 }
 .wf-ctl input.prose {
   block-size: 28px;
@@ -1545,6 +1587,8 @@ html[data-color-scheme="light"] .wf-editor {
   cursor: pointer;
   min-inline-size: 0;
   overflow-wrap: anywhere;
+  box-sizing: border-box;
+  line-height: 1.5;
 }
 .wf-proto > button:focus-visible {
   outline: 2px solid var(--mx-blue);
@@ -1554,6 +1598,7 @@ html[data-color-scheme="light"] .wf-editor {
   font-family: var(--mx-emphasis);
   font-weight: 600;
   min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 .wf-proto > button small {
   margin-inline-start: auto;
@@ -1561,12 +1606,14 @@ html[data-color-scheme="light"] .wf-editor {
   font: var(--orchestra-font-size-2xs) var(--mx-mono);
   min-inline-size: 0;
   overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 .wf-proto > button .wf-ic {
   inline-size: 12px;
   block-size: 12px;
   color: var(--mx-dim);
   transition: transform var(--orchestra-duration-fast) var(--orchestra-ease-out);
+  flex: none;
 }
 .wf-proto > button[aria-expanded="true"] .wf-ic {
   transform: rotate(90deg);
@@ -1586,6 +1633,8 @@ html[data-color-scheme="light"] .wf-editor {
   resize: vertical;
   box-sizing: border-box;
   max-inline-size: 100%;
+  caret-color: currentColor;
+  scrollbar-width: thin;
 }
 .wf-proto textarea:focus {
   border-color: var(--mx-blue);
@@ -1622,6 +1671,7 @@ html[data-color-scheme="light"] .wf-editor {
 }
 .wf-ndv .mx-field textarea.prose {
   font: var(--orchestra-font-size-sm) / 1.6 var(--mx-sans);
+  scrollbar-width: thin;
 }
 /* A step's MCP servers, one switch each. */
 .wf-tools {
@@ -1637,6 +1687,7 @@ html[data-color-scheme="light"] .wf-editor {
   color: var(--mx-strong);
   min-inline-size: 0;
   overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 /* Without run data the parameters stand alone, in a dialog sized for one column. */
 .wf-ndv.single {
@@ -1653,6 +1704,7 @@ html[data-color-scheme="light"] .wf-editor {
   margin-block-start: 26px;
   padding-block-start: 18px;
   border-block-start: 1px solid var(--mx-line);
+  min-inline-size: 0;
 }
 .wf-note {
   margin: 0 0 10px;
@@ -1758,6 +1810,8 @@ html[data-color-scheme="light"] .wf-editor {
   font-size: var(--orchestra-font-size-xs);
   text-overflow: ellipsis;
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
 }
 .wf-receipt {
   min-inline-size: 0;
@@ -1766,6 +1820,7 @@ html[data-color-scheme="light"] .wf-editor {
   scrollbar-width: thin;
   scrollbar-color: var(--mx-line) transparent;
   overscroll-behavior: contain;
+  scroll-padding-block: 12px;
 }
 .wf-receipt-inner {
   max-inline-size: 880px;
@@ -1858,6 +1913,8 @@ html[data-color-scheme="light"] .wf-editor {
   resize: vertical;
   box-sizing: border-box;
   min-inline-size: 0;
+  caret-color: currentColor;
+  scrollbar-width: thin;
 }
 .wf-wait-body textarea:focus {
   border-color: var(--mx-blue);
@@ -1878,6 +1935,7 @@ html[data-color-scheme="light"] .wf-editor {
   font-size: var(--orchestra-font-size-xs);
   min-inline-size: 0;
   overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 .wf-wait-foot small.bad {
   color: var(--mx-bad);
@@ -1930,6 +1988,7 @@ html[data-color-scheme="light"] .wf-editor {
   font-size: var(--orchestra-font-size-xs);
   overflow-wrap: anywhere;
   line-height: 1.5;
+  font-variant-numeric: tabular-nums;
 }
 .wf-steps .mx-row {
   display: grid;
@@ -1952,10 +2011,13 @@ html[data-color-scheme="light"] .wf-editor {
 }
 .wf-steps .mx-row strong {
   font-size: var(--orchestra-font-size-sm);
+  font-family: var(--mx-emphasis);
+  overflow-wrap: anywhere;
 }
 .wf-steps .mx-row small {
   margin-block-start: 2px;
   font: var(--orchestra-font-size-2xs) var(--mx-mono);
+  line-height: 1.5;
 }
 .wf-steps .num {
   color: var(--mx-strong);
@@ -1981,6 +2043,7 @@ html[data-color-scheme="light"] .wf-editor {
   font-size: var(--orchestra-font-size-2xs);
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  line-height: 1.5;
 }
 .wf-steps .wf-step-detail {
   display: block;
@@ -1989,6 +2052,7 @@ html[data-color-scheme="light"] .wf-editor {
 }
 .wf-audit .mx-row {
   padding: 10px 15px;
+  align-items: baseline;
 }
 .wf-audit .mx-row span:first-child {
   inline-size: min(150px, 35%);
@@ -1997,6 +2061,7 @@ html[data-color-scheme="light"] .wf-editor {
   font-size: var(--orchestra-font-size-sm);
   min-inline-size: 0;
   overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 .wf-audit .mx-row span:last-child {
   color: var(--mx-strong);
@@ -2014,10 +2079,14 @@ html[data-color-scheme="light"] .wf-editor {
   padding: 8px 0;
   font-size: var(--orchestra-font-size-sm);
   color: var(--mx-strong);
+  line-height: 1.5;
 }
 .wf-keys .mx-row span:last-child {
   margin-inline-start: auto;
   color: var(--mx-dim);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  min-inline-size: 0;
 }
 .wf-keys .mx-row:nth-child(-n + 2) {
   border-block-start: 0;
@@ -2110,6 +2179,7 @@ html[data-color-scheme="light"] .wf-editor {
   block-size: 2px;
   border-radius: var(--orchestra-radius-full);
   background: currentColor;
+  flex: none;
 }
 .wf-viewbar {
   display: flex;
@@ -2205,11 +2275,15 @@ html[data-color-scheme="light"] .wf-editor {
   display: block;
   color: var(--mx-strong);
   font: 600 var(--orchestra-font-size-sm) var(--mx-emphasis);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 .wf-step-text small {
   display: block;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-xs);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 .wf-plan-empty {
   display: flex;
@@ -2220,10 +2294,13 @@ html[data-color-scheme="light"] .wf-editor {
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
   text-align: center;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 .wf-plan-empty strong {
   color: var(--mx-strong);
   font: 600 var(--orchestra-font-size-md) var(--mx-emphasis);
+  line-height: 1.45;
 }
 .wf-plan-empty .mx-btn {
   margin-block-start: 8px;
@@ -2370,12 +2447,14 @@ html[data-color-scheme="light"] .wf-editor {
   display: flex;
   gap: 2px;
   opacity: 0;
+  pointer-events: none;
   transition: opacity var(--orchestra-duration-fast) var(--orchestra-ease-out);
 }
 .wf-step:hover .wf-step-tools,
 .wf-step.open .wf-step-tools,
-.wf-step-tools:focus-within {
+.wf-step:focus-within .wf-step-tools {
   opacity: 1;
+  pointer-events: auto;
 }
 /* Row tools are quiet icons: no fill or hairline until the pointer is on one. */
 .wf-step-tools .mx-btn:not(.danger, :hover, :focus-visible) {
@@ -2457,10 +2536,13 @@ html[data-color-scheme="light"] .wf-editor {
   gap: 2px;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-xs);
+  line-height: 1.5;
 }
 .wf-plan-loose header strong {
   color: var(--mx-warm);
   font-size: var(--orchestra-font-size-sm);
+  font-family: var(--mx-emphasis);
+  overflow-wrap: anywhere;
 }
 .wf-plan-foot {
   display: flex;
@@ -2473,6 +2555,9 @@ html[data-color-scheme="light"] .wf-editor {
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-xs);
   cursor: pointer;
+  border-radius: var(--orchestra-radius-sm);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 .wf-ctl-more[open] summary {
   margin-block-end: 6px;
@@ -2481,10 +2566,12 @@ html[data-color-scheme="light"] .wf-editor {
 .wf-file-row {
   display: flex;
   gap: 6px;
+  min-inline-size: 0;
 }
 .wf-file-row input {
   flex: 1;
   min-inline-size: 0;
+  caret-color: currentColor;
 }
 /* The context a step receives, edited in place: each piece is a note or a project file. */
 .wf-attach {
@@ -2628,6 +2715,9 @@ html[data-color-scheme="light"] .wf-editor {
   font-size: var(--orchestra-font-size-sm);
   text-align: start;
   cursor: pointer;
+  min-inline-size: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
 }
 .wf-outline-row > button:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--mx-soft);
@@ -2747,6 +2837,8 @@ html[data-color-scheme="light"] .wf-editor {
 }
 .wf-recv h4 small {
   font-weight: 400;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 .wf-recv pre,
 .wf-recv code {
@@ -2776,6 +2868,7 @@ html[data-color-scheme="light"] .wf-editor {
 .wf-recv small {
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-xs);
+  line-height: 1.5;
 }
 .wf-ready,
 .wf-findings {
@@ -2818,11 +2911,14 @@ html[data-color-scheme="light"] .wf-editor {
 .wf-findings li strong {
   font-weight: 500;
   line-height: 1.5;
+  font-family: var(--mx-emphasis);
+  overflow-wrap: anywhere;
 }
 .wf-findings li small {
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-xs);
   line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 .wf-findings li .mx-btn {
   align-self: flex-start;
@@ -2865,6 +2961,8 @@ html[data-color-scheme="light"] .wf-editor {
 }
 .wf-trial-note {
   color: var(--mx-dim);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 .wf-trial-verdict {
   color: var(--mx-bad);
@@ -2877,6 +2975,9 @@ html[data-color-scheme="light"] .wf-editor {
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-xs);
   cursor: pointer;
+  border-radius: var(--orchestra-radius-sm);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 .wf-trial-output pre {
   max-block-size: min(200px, 40dvh);
@@ -2967,4 +3068,171 @@ html[data-color-scheme="light"] .wf-editor {
   .wf-ndv .wf-kv { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .wf-ndv .wf-kv dd { margin-block-end: 8px; }
   .wf-ndv-switcher { flex-wrap: wrap; }
+}
+
+/* Readable execution evidence without changing execution or audit semantics. */
+.wf-exec .wf-runs { container: relay-runs / inline-size; }
+.wf-receipt { container: relay-receipt / inline-size; }
+.wf-run small {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.wf-run[aria-selected="true"]:dir(rtl) {
+  box-shadow: inset -2px 0 var(--wf-run-accent);
+}
+.wf-phase b {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.wf-wait-head > .wf-ic,
+.wf-alert > .wf-ic {
+  flex: none;
+}
+.wf-alert > span {
+  min-inline-size: 0;
+  white-space: pre-wrap;
+}
+.wf-check-top > bdi {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.wf-check pre {
+  padding: 8px 10px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--mx-soft);
+}
+.wf-check pre:focus-visible,
+.wf-json-reader:focus-visible,
+.wf-sent-reader:focus-visible,
+.wf-receipt-inner .wf-steps:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+}
+.wf-json-reader,
+.wf-sent-reader {
+  max-block-size: min(360px, 52dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.wf-receipt-inner .wf-steps {
+  scroll-padding-inline: 12px;
+}
+.wf-receipt-inner .wf-steps > .mx-row.phase {
+  overflow-wrap: anywhere;
+}
+.wf-receipt-inner .wf-audit .mx-row > span {
+  overflow-wrap: anywhere;
+}
+@container relay-runs (max-width: 300px) {
+  .wf-runs-filter .wf-tab {
+    flex: 1 1 90px;
+    min-block-size: 32px;
+    justify-content: center;
+  }
+}
+@container relay-receipt (max-width: 420px) {
+  .wf-rhead-actions,
+  .wf-wait-foot {
+    inline-size: 100%;
+  }
+  .wf-rhead-actions > .mx-btn:not(.icon),
+  .wf-wait-foot > .mx-btn,
+  .wf-receipt-inner > .mx-toolbar > .mx-btn {
+    flex: 1 1 120px;
+    min-block-size: 36px;
+    justify-content: center;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .wf-receipt-inner .wf-audit .mx-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .wf-receipt-inner .wf-audit .mx-row > span:first-child {
+    inline-size: 100%;
+  }
+}
+
+/* Keep the existing graph geometry and Relay contracts intact. */
+.wf-drawer .wf-drawer-group:not(:first-child) {
+  margin-block-start: 6px;
+  border-block-start: 1px solid var(--mx-line);
+}
+.wf-drawer-head > .mx-btn {
+  flex: none;
+}
+.wf-drawer .wf-pick[aria-selected="true"] {
+  box-shadow: inset 2px 0 var(--mx-blue);
+}
+.wf-drawer .wf-pick[aria-selected="true"]:dir(rtl) {
+  box-shadow: inset -2px 0 var(--mx-blue);
+}
+.wf-save-error {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.wf-save-row .mx-link {
+  min-block-size: 28px;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.wf-instructions,
+.wf-import-definition {
+  max-block-size: max(160px, 48dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.wf-import-definition {
+  font-family: var(--mx-mono);
+  line-height: 1.6;
+}
+[data-slot="relay-import-errors"] {
+  max-block-size: min(240px, 36dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding-inline-start: 24px;
+  overflow-wrap: anywhere;
+}
+[data-slot="relay-import-errors"] > li + li {
+  margin-block-start: 8px;
+}
+.wf-keys .mx-row > span:first-child {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.wf-keys kbd {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 560px) {
+  .wf-keys {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wf-keys .mx-row:nth-child(2) {
+    border-block-start: 1px solid var(--mx-line);
+  }
+}
+@container relay-details (max-width: 420px) {
+  .wf-attach > .mx-btn {
+    flex: 1 1 120px;
+    min-block-size: 36px;
+    white-space: normal;
+    justify-content: center;
+  }
+}
+@media (max-height: 460px) {
+  .wf-drawer-head { padding-block: 10px 8px; }
+  .wf-drawer-foot { padding-block: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wf-drawer { animation: none; }
 }

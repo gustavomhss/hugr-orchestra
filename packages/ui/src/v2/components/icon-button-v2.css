@@ -15,7 +15,7 @@
   user-select: none;
   outline: none;
   padding: 0;
-  cursor: default;
+  cursor: pointer;
 }
 
 [data-component="icon-button-v2"]:focus {

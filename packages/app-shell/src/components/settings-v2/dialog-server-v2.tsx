@@ -81,7 +81,7 @@ export const DialogServerV2: Component<{
               onKeyDown={keyDown}
             />
             <Show when={controller.formError()}>
-              <span id={`${id}-error`} role="alert" class="settings-v2-server-dialog-error">
+              <span id={`${id}-error`} role="alert" dir="auto" class="settings-v2-server-dialog-error">
                 {controller.formError()}
               </span>
             </Show>

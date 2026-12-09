@@ -1179,6 +1179,7 @@ export function MessageTimeline(props: MessageTimelineProps) {
                     <button
                       type="button"
                       data-slot="session-title-parent"
+                      dir="auto"
                       class="min-w-0 max-w-[40%] truncate pl-2 text-[13px] font-[530] leading-4 tracking-[-0.04px] text-v2-text-text-faint transition-colors hover:text-v2-text-text-muted"
                       onClick={navigateParent}
                     >
@@ -1198,6 +1199,7 @@ export function MessageTimeline(props: MessageTimelineProps) {
                       fallback={
                         <h1
                           data-slot="session-title-child"
+                          dir="auto"
                           classList={{
                             "truncate text-[13px] font-[530] leading-4 tracking-[-0.04px] text-v2-text-text-base": true,
                             "w-fit rounded-[6px] px-2 py-1 hover:bg-v2-overlay-simple-overlay-hover": true,
@@ -1213,6 +1215,7 @@ export function MessageTimeline(props: MessageTimelineProps) {
                           titleRef = el
                         }}
                         data-slot="session-title-child"
+                        dir="auto"
                         value={title.draft}
                         disabled={titleMutation.isPending}
                         classList={{
@@ -1242,7 +1245,7 @@ export function MessageTimeline(props: MessageTimelineProps) {
                   </Show>
                 </div>
                 <Show when={!parentID() && sessionBrief()}>
-                  {(brief) => <p data-slot="session-title-brief">{brief()}</p>}
+                  {(brief) => <p data-slot="session-title-brief" dir="auto">{brief()}</p>}
                 </Show>
               </div>
               <Show when={sessionID()} keyed>

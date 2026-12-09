@@ -254,6 +254,7 @@ export function AtlasImpactWorkspace(props: {
           <span>{language.t("orchestra.atlas.impact.base")}</span>
           <input
             value={state.base}
+            dir="ltr"
             disabled={state.loading}
             placeholder={language.t("orchestra.atlas.impact.basePlaceholder")}
             onInput={(event) => setState("base", event.currentTarget.value)}
@@ -264,6 +265,7 @@ export function AtlasImpactWorkspace(props: {
           <span>{language.t("orchestra.atlas.impact.head")}</span>
           <input
             value={state.head}
+            dir="ltr"
             disabled={state.loading}
             onInput={(event) => setState("head", event.currentTarget.value)}
           />
@@ -273,6 +275,7 @@ export function AtlasImpactWorkspace(props: {
           <input
             aria-label={language.t("orchestra.atlas.impact.scope")}
             value={state.scope}
+            dir="ltr"
             disabled={state.loading}
             list="atlas-impact-scopes"
             onInput={(event) => setState("scope", event.currentTarget.value)}
@@ -336,11 +339,11 @@ export function AtlasImpactWorkspace(props: {
       </Show>
       <Show when={state.error}>
         <div class="ati-error" role="alert">
-          <p>{state.error}</p>
+          <p dir="auto">{state.error}</p>
           <Show when={state.reason}>
             <details>
               <summary>{language.t("orchestra.atlas.host.reason")}</summary>
-              <code>{state.reason}</code>
+              <code dir="auto">{state.reason}</code>
             </details>
           </Show>
         </div>
@@ -357,12 +360,12 @@ export function AtlasImpactWorkspace(props: {
               <div>
                 <span class="atw-eyebrow">{language.t("orchestra.atlas.impact.result")}</span>
                 <div class="ati-revisions">
-                  <code title={result().revisions.base}>{result().revisions.base.slice(0, 10)}</code>
+                  <code dir="ltr" title={result().revisions.base}>{result().revisions.base.slice(0, 10)}</code>
                   <Icon name="arrow" />
-                  <code title={result().revisions.head}>{result().revisions.head.slice(0, 10)}</code>
+                  <code dir="ltr" title={result().revisions.head}>{result().revisions.head.slice(0, 10)}</code>
                 </div>
                 <p class="atn-muted" data-atlas-comparison-result-scope>
-                  {language.t("orchestra.atlas.impact.scope")}: <code>{props.route.query.impactScope ?? "."}</code>
+                  {language.t("orchestra.atlas.impact.scope")}: <code dir="ltr">{props.route.query.impactScope ?? "."}</code>
                 </p>
               </div>
               <div class="ati-summary-group">
@@ -522,12 +525,13 @@ export function AtlasImpactWorkspace(props: {
                 <span>{language.t("orchestra.atlas.impact.search")}</span>
                 <input
                   value={state.search}
+                  dir="auto"
                   onInput={(event) =>
                     setState({ search: event.currentTarget.value, selected: "", detail: "reason", limit: 40 })
                   }
                 />
               </label>
-              <span>
+              <span role="status">
                 {language.t("orchestra.atlas.impact.showing", {
                   shown: Math.min(state.limit, shown().length),
                   total: groups().length,
@@ -542,7 +546,7 @@ export function AtlasImpactWorkspace(props: {
                     each={shown().slice(0, state.limit)}
                     fallback={
                       <div role="listitem">
-                        <p class="atn-empty">
+                        <p class="atn-empty" role="status">
                           {language.t(
                             groups().length ? "orchestra.atlas.impact.noMatch" : "orchestra.atlas.impact.empty",
                           )}
@@ -579,8 +583,8 @@ export function AtlasImpactWorkspace(props: {
                             }
                           />
                           <span>
-                            <strong>{subjectLabel(group.kind, group.ref)}</strong>
-                            <code>{group.ref}</code>
+                            <strong dir="auto" title={subjectLabel(group.kind, group.ref)}>{subjectLabel(group.kind, group.ref)}</strong>
+                            <code dir="ltr" title={group.ref}>{group.ref}</code>
                             <Show when={group.kind !== "code" && group.kind !== "fact"}>
                               <small>{language.t(`orchestra.atlas.impact.kind.${group.kind}`)}</small>
                             </Show>
@@ -747,7 +751,7 @@ export function AtlasImpactWorkspace(props: {
                           <Show when={patch().truncated}>
                             <p class="atn-origin-note">{language.t("orchestra.atlas.impact.diffTruncated")}</p>
                           </Show>
-                          <pre>{patch().patch}</pre>
+                          <pre dir="ltr" tabindex="0">{patch().patch}</pre>
                         </div>
                       )}
                     </Show>

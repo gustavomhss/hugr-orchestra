@@ -211,7 +211,7 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
 | Nav icon | 16×16px |
 | Sidebar active item | gradient fill, 1px inset rim, 3×(row−16px) rounded accent pill inset 3px from the start edge (logical, so RTL follows) |
 | Sidebar list | scrolls between the fixed brand and profile card; 8px fade at the top edge, 16px at the bottom, never a hard cut. Padding moved from 16px bottom only to 8px top and 16px bottom, and the 2px top margin on the nav list is gone |
-| Home scroll area | 16px fade at the bottom edge, so cards under the fold at 1280×800 never end in a hard cut |
+| Home scroll area | 16px fade at the bottom edge when Home owns the scroll; no mask when the compact shell owns it |
 | No-repository empty state | a chapter that needs git (Workspaces) shows a `.mx-empty` with a 32px `.mx-mark` branch icon in place of the generic dot, a title, one hint line and an "Open project" button; no action initializes a repository |
 | WIP chip and page seal | shown only in dev builds, through `showWip` (`import.meta.env.DEV`); production hides both while the `wip: true` flags stay. The isolated dev app shows them |
 | WIP chip (light) | `rgba(28,46,65,.05)` fill, ink `#4f3a14` |
@@ -236,10 +236,25 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   never Unicode arrows or box glyphs. Star toggles and the A-/A+ zoom stay text. Browser fields use the shared
   sans face, with monospace reserved for counters and exact technical values. Active browser tabs retain their
   full bounds with an inset rim; popovers and the find field fit the local panel without changing native view offsets.
+- **Home metrics.** Keep chart baselines aligned within each grid row, even when a note wraps. Give dashboard
+  header and footer actions a 28px minimum height. Only actionable session rows receive hover/pressed feedback;
+  passive model rows do not, and the last row has no redundant bottom divider. Running status must not force
+  its session title outside the available width. Ranking cards align at the top and size independently to
+  their visible rows, rather than stretching a short model list to match a longer session list.
+  On narrow Home surfaces, session titles have up to two lines, running state occupies its own space,
+  metadata wraps and exact titles remain available on hover. Model identity is direction-isolated; period
+  controls and retry targets retain their readable size.
 - **Lean summary.** Four equal tiles (`repeat(4, minmax(0, 1fr))`, gap 24px, top aligned), each value 3xl in
   `--mx-strong` with -0.04em tracking; no divider between tiles. Narrow metrics containers use two columns,
   then one, instead of compressing values. Its empty state is `.mx-empty` stripped of its
-  well (no border, fill or shadow) because it already sits in a card.
+  well (no border, fill or shadow) because it already sits in a card. Execution savings keep readable xs labels
+  and emphasized tabular values; commands remain monospace and LTR. Clear filters restores search focus,
+  table focus stays inset and the history reading column fits the available compact container, rather than the
+  full width of a horizontally scrolling table. Table highlights follow the actual row action.
+- **Activity monitor.** Keep the sticky filter and tab strip in a single rounded frame, align numerical readings
+  with tabular figures and keep worktree identity, paths and metadata on a consistent reading rhythm.
+  Scrollable tables draw keyboard focus inside the frame; expanded details and translated recovery/filter labels
+  wrap within their own regions, while checkbox controls retain their size.
 - **Cards.** No footer divider. Empty states never sit in a hero-number slot. `.mx-card` is a flat
   `--mx-raised` fill with `--mx-card-shadow` (a 1px contact shadow plus a soft 22px drop). Hover
   or focus inside firms the border to `--mx-rim` and swaps the drop for `--mx-pop-shadow`; cards never move.
@@ -259,8 +274,39 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   `header.mx-heading` holding a `div` with `.mx-eyebrow`, the h1 and the sentence, then the action. The eyebrow
   appears once per view: a breadcrumb shows only on contextual pages, never above a chapter's own eyebrow.
 - **Sidebar overflow.** The chapter list scrolls under a fade mask (8px top, 32px bottom) with matching block
-  padding, so no entry is clipped flat against the chrome. Composer chips (28px) name a mode in one word; the full
-  sentence lives in the picker.
+  padding, so no entry is clipped flat against the chrome. The decorative mask is disabled while keyboard
+  focus is inside the navigation, and bottom padding matches the 32px fade. Composer chips (28px) name a mode in one word; the full
+  sentence lives in the picker. Composer text and its placeholder stay inside the editor grid; accessory
+  icons do not shrink. Evidence receipts keep tabular numbers, bounded action labels and their existing
+  inset-only elevation in virtual rows. Review segments distinguish selection through weight as well as fill.
+- **Session reading.** Copy, task and file review actions keep their existing allocated space and become
+  visible without hover on touch devices; keyboard focus also reveals them. Reduced-motion mode disables
+  their decorative transitions. Composer attachment removal is visible on touch, on card hover or keyboard
+  focus; focus also suppresses the attachment scroll fades. Markdown tables and code blocks expose thin native scrolling and remain
+  inside the reading column. A code copy control mounts exactly one icon for idle, success or failure,
+  retains the same frame, and cannot intercept clicks while invisible. Session title and brief resolve
+  their own direction, as does the Composer placeholder, without flipping the surrounding layout.
+  The desktop brief aligns to the conversation's leading edge even when its authored text runs in the opposite direction.
+  Timeline fades yield to keyboard focus. Error copy controls, attachments, diagnostic locations and task labels use
+  direction-aware spacing. Long diagnostic text and question labels wrap without compressing their icons.
+  The Read inspection card uses its own available width for the metadata grid. Question and permission
+  controls wrap in the footer instead of clipping; keep the actual request/reply contracts unchanged.
+  Animated tool counts stay within their digit track even during rapid updates and snap to the correct
+  number with reduced motion. The numeric order is isolated from RTL layout, and inactive animation
+  layers are hidden from assistive technology. A custom scrollbar fits its actual track, never intercepts
+  input while invisible, remains available on touch, and respects reduced-motion keyboard scrolling.
+- **Search and transient surfaces.** The command palette uses a shared 8px search/results inset, 12px group
+  headings, compact metadata, and 36px-minimum result rows. Inline descriptions use at most 42% of their text
+  group, and file directories at most 38% of the path group, preserving space for the actual command or filename.
+  Complete labels and file paths remain available on hover; stacked compact descriptions may use the full width.
+  At viewport widths up to 640px, compact command/session titles may occupy two 16px lines before clipping;
+  secondary descriptions remain one line, and the complete result identity remains available on hover.
+  Directory suggestions retain at least 28px per row. Clipped suggestions retain the complete absolute path on
+  hover, authored path direction stays isolated, and the current selection wraps within its own scroll region.
+  Compact navigation controls wrap without forcing the directory picker wider; loading and failure states use
+  their respective accessible status and alert semantics.
+  Session tab previews distinguish the primary title from 12px project/path/server metadata. The compact
+  navigation drawer has the existing overlay elevation, without adding a new material.
 - **Maestro.** A workspace inside the session frame at `?view=maestro`, with the shell navigation available.
   Its header pairs the 48px official portrait with the conversation title and a single primary Back to chat action.
   Session details stay in a secondary popover. Work, Plan, Reviews and Decisions share one 10px-radius surface;
@@ -272,20 +318,41 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   kit's 1020px column, eyebrow, 4xl title and description, regular `.mx-btn` controls, `.mx-search` and `.mx-card`.
   Its card footer has no divider or independent fill. Within the session workspace, tabs, list headings and the
   reader share 20px inner gutters; controls use the kit's 30px height and sm radius. Session details use float glass.
+  Reader titles use a 1.3 line height, reasons use a quiet rounded inset with a leading rule, and timestamps use
+  tabular figures. Disclosure summaries keep an inset focus outline and avoid clipping long evidence labels.
 - **Agents.** Preserve the approved dark desktop directory composition. Below its split-layout breakpoint,
   a profile replaces the directory with one Back action and the project context. The 56px portrait, 20px name,
   role and ownership form one identity block. Four configuration facts use two columns where space permits;
   capabilities follow in compact groups on the same 20px column gap and content gutters. Light mode uses the
   shared text and card-shadow tokens. Only an explicitly opened profile is marked as the current route;
-  the default desktop preview uses a separate visual selection without claiming navigation state.
+  the default desktop preview uses a separate visual selection without claiming navigation state. Compact roster
+  rows use 10px vertical padding and 2px internal text gaps while retaining 40px portraits and existing type.
+  Compact profile tabs leave 16px before the next content group. Selected tabs use
+  stronger type, metadata wraps within its column, and long capability tags and prompt content stay bounded.
 - **Capability catalogs.** Tools and Toolkit use compact, bounded cards inside the existing profile surface,
   with shared lg radius, content fills and card shadows; there is no extra glass layer. A tool’s exact identifier
   and short purpose lead, and an explicit disclosure reveals the full description. Toolkit separates identity,
   observed installation state and metadata, with filtering by the role returned by the server. Skill trees use
   separate packaged/catalog groups and visible parent/child indentation; descriptions and loading conditions open
-  on demand. Search retains matching ancestors. Content wraps in compact windows, focus stays inside the surface,
+  on demand. Search retains matching ancestors. Active inventory filters carry stronger type, while long error
+  actions, translated filters and result counts wrap. Nested skill indentation becomes tighter in the compact profile.
+  At profile widths up to 440px, child counts remain visible below branch labels rather than competing for title
+  width. Tools disclosure chevrons mirror closed in RTL and point down when expanded in either direction;
+  Toolkit identity, status and link icons retain their own alignment.
+  At resource widths up to 620px, tool summaries use a 78px minimum and 14px vertical padding, with full
+  expansion still available; Toolkit cards use 16px padding. The compact capability panel uses a single
+  16px gap after its tab strip, not a second redundant bottom margin. Content wraps in compact windows, focus stays inside the surface,
   and no origin, installed state or runtime readiness is inferred from an opaque tool name. The Skills library
   uses the same card rhythm and source filters, with a reading view before editing and exact source available.
+  Directory identities and skill headings use the emphasis face, with wrapped metadata and consistent counts.
+  The RAG source inventory and Guardrails findings retain their existing scroll owners and virtual row sizes;
+  source and error descriptions wrap, and financial receipts emphasize amounts with tabular figures.
+  Guardrails filename cells preserve the basename before the directory, with ellipsis for unusually long
+  basenames; the full path remains in its existing title. Rule paths and approval tags wrap within the card.
+  RAG trace metadata and Activity Docker provenance cap the label column at 45% to keep the value readable;
+  RAG trace metadata stacks below 380px and compact form actions wrap. Lean item labels and preserve badges
+  may wrap without displacing numeric columns or changing their values.
+  Wallpaper and palette pickers use the same selected-tile treatment and bounded labels.
 - **Dialogs.** Float glass over the scrim, radius xl, title 2xl. The head is flat, the foot a
   `--mx-soft` wash, and the frame sits on `--mx-shadow` with no glint. The head's close icon is a 28px rounded
   square (radius sm, `--mx-dim`, `--mx-soft` on hover), so its focus ring is not a tight box around the glyph.
@@ -293,31 +360,140 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   and action rows wrap without clipping. Avoid fading actual form fields at scroll boundaries. Direct native
   dialogs and simple editors, including Agents, Actions and Relay, support a single scroll flow in very short
   viewports. Shared V2 dialog frames are bounded by viewport dimensions.
-  Actions uses the standard 2xl dialog title and xl radius; Inbox's catalog drops columns earlier rather than
-  squeezing source labels. Preserve each dialog's existing close, submit and focus-return behavior.
+  Actions uses the standard 2xl dialog title and xl radius; dialog legends, detail tabs, library filters and
+  execution metadata follow the shared emphasis and reading scales. Inbox's catalog drops columns earlier
+  rather than squeezing source labels. Preserve each dialog's existing close, submit and focus-return behavior.
 - **Control feedback.** Enabled secondary controls use the shared pressed overlay or inset depth rather than
   translating their box. Selected colors and status markers remain distinguishable; disabled actions do not
   gain an interactive hover. Use the shared accent focus ring, drawn inward on clipped collection rows and
-  compact menus. Preserve primary fills and readable labels while pressing. No new material or palette.
+  compact menus. Preserve primary fills and readable labels while pressing. Shared toolbar and empty-state
+  actions wrap long labels without squeezing their icons; disabled toggles and menu items share the same
+  feedback for native and ARIA-disabled states. Legacy menus and select options use a 28px minimum row,
+  bounded scrolling and readable secondary descriptions. Legacy button icons retain their intrinsic size,
+  secondary presses use inset depth, and progress labels and numerical values have separate emphasis.
+  Dialogs, popovers and notifications keep long copy and close controls inside their available width.
+  V2 model menus and file-tree rows retain their 28px virtual row contract; tree icons keep their intrinsic
+  width and selection gains an inset rim rather than a geometry change. Filtered file results prioritize the
+  filename over its directory; even a filename longer than the available row truncates within its reading
+  width. Full paths remain available on hover. Row insets follow the interface direction, while the path
+  itself preserves its directory/filename order and isolates each text segment. File-tree chevrons and resize
+  affordances respect reduced motion. Tab close actions share hover, pressed, disabled and keyboard
+  feedback; the tab strip's decorative rule never intercepts a pointer. Line-comment editors use a
+  direction-isolated path in mention suggestions, bounded scroll, and a visible input caret. Mention rows preserve
+  filename emphasis and expose the full path on hover. Environment-key rows preserve their compact geometry and
+  expose the complete key on hover; values never appear in hover titles.
+  Settings uses the same solid reading plane as operational tables: permission descriptions remain readable,
+  the selected section has an inset rim, and long server descriptions and model search statuses wrap.
+  Clearing the server or model search restores focus to the existing input. Server names and usernames isolate
+  their own text direction. Recovery messages wrap beside a nonshrinking retry button, and search status
+  announcements remain available to assistive technology.
+  Review's sidebar scroll fades yield to keyboard focus; its empty views use viewport-bounded bottom
+  spacing. The Open file preview uses a 24px icon, a 14px emphasized title and a 13px secondary instruction
+  within the actual preview width, without remounting or resizing the file-tree sidebar. V2 tool errors retain a leading rule in either reading direction, and long error details wrap.
+  Titlebar fades never obscure keyboard focus. Legacy tab wrappers also keep an inward focus outline,
+  and their sticky fades yield while a tab is keyboard-focused. Project and user avatars keep the
+  original frame and return to a grapheme-aware initial if an image fails; the unread dot and its
+  knockout use the inline-end corner in either direction. Progress rings and text reveals respect
+  reduced motion, while text shimmer remains legible with system forced colors. Legacy context menus,
+  dropdowns, popovers and hover cards also disable entrance/exit animations under reduced motion.
+  Expanded context submenus retain their keyboard outline. Sticky list-header fades yield to focused descendants.
+  Read-only, invalid and disabled legacy fields keep their own interaction feedback; inline editing retains a visible
+  keyboard outline. Indeterminate progress follows the reading direction, with motion removed when requested.
+  Segmented arrow keys follow the visual direction, skip disabled options, and move focus without changing selection.
+  Desktop menus bound their width to the viewport, wrap translated labels and shortcut text, and use logical
+  spacing for submenu arrows and shortcut columns. No new global palette or shell material.
+- **Operational reading planes.** CI/CD, MCP, Schedule, Workspaces, Skills and Providers cards use a local
+  mix of 65% modal and 35% raised fill; CI/CD, ENV, Shortcuts and Providers tables use the same fill and
+  existing card shadow. This keeps details legible over wallpaper, without changing Atlas or Relay canvas
+  geometry or adding another blur. The embedded CI/CD page has a smaller local heading, a 24px gap before
+  its repository workflow section, a separate source table and monospace commands. Filtered CI inventory
+  keeps loading and read failures visible and announces an empty result only after both result sources are known.
+  CI/CD, ENV and Shortcuts Clear actions restore the input focus. At inventory widths up to 420px,
+  ENV keys and masked values have a full identity row above three equal 36px-minimum action targets;
+  Shortcut labels similarly occupy a full row, followed by wrapping keycaps and a 36px-minimum Edit control.
+  These layout changes do not modify keybindings, environment value masking or pipeline execution. MCP action footers
+  have a hairline; Workspace selection uses an accent rim in addition to the actual Active badge.
+  Schedule groups the next run and timezone/history in one recessed reading region; task search restores
+  focus when cleared, and loading, empty and failure states announce their actual meaning. Recorded run
+  details keep their own scroll region. Providers search covers connected and popular results without a
+  contradictory empty state, with a reachable Clear action across both the chapter and Settings.
+  Compact Workspaces cards use equal 36px-minimum action targets, stacking only below 260px of catalog width.
+  Skill source filters
+  share one frame, and selected source remains the only pressed filter.
+  At catalog widths up to 600px, Skill source filters use two equal columns and a 36px minimum target.
+  Clearing Skill filters or MCP search restores focus to the existing search field. MCP card actions, retry
+  buttons and profile identity remain bounded; authored skill descriptions and MCP error detail retain their direction.
+- **Knowledge and workflow reading.** Atlas source identity, fact and relationship readers retain the
+  existing map geometry; labels, long source paths, evidence and saved-query controls use bounded reading
+  columns and the shared emphasis face. Genesis and reading-library lists keep their source identity and
+  selected filter distinguishable. Actions source tools and resource metadata use the same reading scale.
+  Source actions and long workflow labels remain contained, including in compact views; job inspector metadata
+  uses bounded label columns so the recorded value remains readable.
+  Relay receipts, findings, authoring disclosures and key/value tables keep readable titles, wrapped
+  evidence and tabular numbers. Empty editor columns use a quiet solid border instead of a dashed frame.
+  Dock's native view geometry remains unchanged; menu text, error copy and field carets follow the
+  same reading and feedback rules.
+- **Reading direction and focus.** Agent descriptions resolve their direction from their own text, matching
+  profile content; the directory retains the surrounding navigation direction. Home and Agent scroll
+  fades are disabled while a keyboard-focused descendant is present, so the decoration cannot hide focus.
 - **Row actions.** In a dense list (Flight Engineer meeting detail) a row's text actions fade in on hover or
   focus-within through opacity. They stay in the DOM and keyboard reachable, and stay visible on devices without
-  hover. A state chip never repeats the value a segmented control on the same row already shows.
+  hover. Relay's concealed step actions also stay keyboard reachable but do not intercept pointer input until revealed.
+  A state chip never repeats the value a segmented control on the same row already shows.
+- **Board reading.** Lane counts and receipts use tabular figures. Project tiles may shrink below 280px in narrow
+  containers, while issue headers and actions retain wrapping labels. The issue action menu uses the shared
+  popover elevation and a bounded scroll region. Execution totals use xl emphasis; discussion dates, excerpts
+  and document tables remain subordinate to the author's identity and content. Discussion metadata wraps,
+  budget amounts keep a bounded column, proof and settings fields do not expand their containing sheets,
+  and execution tabs wrap long labels without pushing the issue panel beyond its available width.
+- **Flight Engineer.** Selected meeting navigation is emphasized without new colors. Permission options keep a
+  clear selected/disabled distinction, elapsed time and audio readings use tabular figures, and destructive
+  recovery confirmation uses a quiet inset frame distinct from routine actions. Long settings and receipt values
+  wrap rather than displacing controls. Permission legends and keycaps remain bounded by the available width.
+  Recording-state colors and actions remain unchanged. The desktop live overlay retains its 600px width and 52px
+  header: long meeting titles truncate before fixed controls, and long answers, errors, owners and follow-up text
+  wrap inside the reading plane. Quick actions and error controls wrap without squeezing their icons. The disconnected
+  server screen uses shared buttons, a bounded recovery form, direction-isolated server names and visible keyboard focus.
 - **Inbox.** A standalone primary destination at `/orchestra/inbox`, not a meeting tab. The chapter column is
-  at most 1240px, with 40px top / 28px bottom padding. One split surface: a 380px attention list, a single hairline,
-  and an item/action pane with 32px padding. At 1000px container width the list is 320px and pane padding 24px;
-  below 740px show either list or selected item with a back action. Rows use 18px padding (12px compact), source
-  marks 22px and person initials 42px. The item pane shows only the ingested snippet, never conversation history.
+  at most 1240px, with 28px top / 24px bottom padding. Labeled Customize and Sources actions belong to the page header.
+  One framed workbench contains the navigation, search/filter row, a 380px attention list and the reader, separated
+  by hairlines. At 1000px container width the list is 320px and pane padding 24px; below 740px the three view
+  choices all fit, search spans its own row, and the list or selected reader appears. An opened compact reader
+  hides the navigation controls until Back returns to the list. Opening moves keyboard focus to Back only when
+  the originating row is hidden; returning restores focus to that row. The reader toolbar stays visible while reading.
+  Attention rows are inset, with 12px block padding (8px compact), a 36px leading identity and a quiet selected
+  fill/rim. Messages use circular initials and a small provider mark; notifications use a square provider well.
+  The detail header uses a 42px identity, the reader is capped at 760px and body copy at 68ch.
+  The item pane shows only the ingested snippet, never conversation history.
   Everything / Messages / Notifications are event-kind filters; Needs you / All items is an independent attention
   filter. A provider can contribute both kinds. Contacts are neither messages nor notifications. Tab counts follow
-  source and search filters. Messages foreground the person, circular initials and the reply. Notifications foreground
+  source and search filters. Active filters use stronger type; previews use line clamping rather than a horizontal
+  fade so text remains readable in either direction. Metadata uses tabular figures and source labels wrap.
+  The sender remains a single ellipsized line with its complete name available on hover. Subjects occupy at most
+  two list lines, with the full subject on hover and in the reader. Sender names,
+  authored snippets, titles and confirmation values isolate their own direction. Translated view labels may wrap
+  within the view group; the compact layout has three equal columns, with wrapping labels above a shared
+  counter baseline. Loading, empty, filtered and error states use one restrained icon well and heading rhythm.
+  Confirmation labels occupy at most 35% of the metadata grid. The search field owns the compact filter row.
+  The next-move panel is a quiet inset card; the primary action occupies the first full row in compact reading,
+  with balanced secondary actions below. Composer and confirmation use separate heading, text and action regions.
+  Compact composer actions use the same two-column rhythm with a full-width review action, full-width edit/send
+  confirmation actions and an inset full-width origin-draft action. At 320px container width or less the action grid
+  stacks; compact action targets are at least 40px tall. The privacy mark retains its size next to wrapping text.
+  Messages foreground the person, circular initials and the reply. Notifications foreground
   the event title (24px), affected work, a square 42px event mark, and one contextual primary action: review PR/MR,
   inspect checks/pipeline, open issue/card/decision/deliverable, view release, or watch video. The source-aware primary
   action can also be an item-id handoff for a known commitment; the Board, channel updates, calendar and contact doors
   never offer a handoff. The source catalog is at most 780px, in three columns (two below 640px, one below 420px),
   grouped into conversations, work, updates and external contacts. Each card describes provider capabilities and
   restrictions; choosing a preview card filters samples, never connects an account.
-  Quick actions, preferred next move, density and previews are local presentation preferences; credentials live
-  behind Sources, not on the inbox canvas. Reply opens a composer, review freezes text and recipient, and only a
+  Quick actions, preferred next move, density and previews are local presentation preferences, grouped into
+  quiet settings panels. Credentials live behind Sources, not on the inbox canvas. Source rows keep observed
+  connection states separate from identity. The 920px Sources workbench pairs the scrollable provider directory
+  with the selected credential and collection configuration. Below 650px of dialog space the two columns stack
+  and the directory has a shorter scroll window. A failed status read is not evidence of disconnection;
+  an explicit Retry reloads the observed account status without changing credentials. Reply opens a composer,
+  review freezes text and recipient, and only a
   second explicit click sends. No fabricated priorities, timestamps, unread counts or connected-source claims.
   `?preview=inbox` is development-only: fixtures and richer event metadata do not extend the storage/API contract;
   preview sends, drafts and triage never call inbox routes. Newly proposed integrations remain mock-only.
@@ -362,8 +538,20 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   for an observed running step. Idle nodes, historical outcomes and wires do not imply execution; reduced
   motion disables all Relay canvas transitions and animations, including pseudo-elements.
   List uses the existing content material, visible context on its receiving step, compact goal/retry settings,
-  quiet phase divisions and When/If/Then rule sections. Existing responsive Outline/Inspector panels,
-  keyboard actions, validation, simulation and persistence contracts remain in force.
+  quiet phase divisions and When/If/Then rule sections. Plan step headings use the emphasis face; budgets
+  and step metadata use tabular figures, while long context and hook-status actions wrap inside the card.
+  Compact hook ordering dedicates the first row to the ordinal and full name, with state and 36px move controls
+  in the second row. Compact rule conditions retain a 36px removal control aligned with the editable pattern;
+  long action labels wrap rather than displace their icons.
+  Existing responsive Outline/Inspector panels, keyboard actions, validation, simulation and persistence
+  contracts remain in force.
+- **Integrations.** Account/provider labels lead, with a separate exact LTR technical ID and unchanged
+  pressed/verification semantics. Action groups wrap, including authorization Cancel/Apply, and compact
+  controls retain 36px minimum targets. Dialog headers contain long titles without clipping the close action.
+- **Plugins.** Keep search and its recovery action reachable in compact widths, restoring input focus when
+  cleared. A positive behavior badge is reserved for instructions confirmed active by the server; locally saved
+  or enabled instructions retain a neutral state. Application receipts use the shared soft surface with a
+  wrapping message and a separate Retry action. Authored behavior descriptions keep their own direction.
 - **Focus.** A visible ring in `--orchestra-accent` on every interactive element (`hit-areas.spec.ts` pins it).
 - **Clipping.** Anything cut off gets a fade mask, never a hard edge.
 
@@ -389,6 +577,12 @@ badges while ordinary authority labels remain text. Activity uses quiet chips on
 Icon wells use the shared soft face and an inset hairline. Search uses one clear focus outline around the
 control; clipped evidence disclosures draw their ring inward. Preserve the existing map geometry, viewport
 breakpoints, semantic identities and action order. No decorative glows, new palette or nested glass.
+
+The next reading pass gives primary headings and fact/checkpoint identities the shared emphasis face,
+keeps metadata on a 1.4–1.5 line-height scale, and uses tabular figures for counts. Long source references,
+translation text, filters, scope disclosures and review controls stay inside their available reading width.
+Provenance entries use a quiet rounded inset; authoring dialogs keep the existing dimensions and focus trap.
+No map node, port, route, camera, or persistence geometry is changed.
 The micro-polish pass makes enabled Knowledge, Memory and Screens controls acknowledge a pointer press
 with the existing pressed overlay; persistent selection keeps its depth and remains tied to the selected
 record. Full-width task, dependency and saved-reading rows use an inward keyboard focus ring. None of
@@ -412,7 +606,11 @@ explicit disclosure. A short display name never replaces an object's full identi
 
 Overview, guided paths, proposals and query workspaces share the frame gutter. Secondary reading groups
 use the existing 24px section rhythm, with 12px path/status metadata. Discovery headings use the shared
-font-size roles and adapt to the Atlas container. Scrollable step and proposal navigation draws focus inside
+font-size roles and adapt to the Atlas container. Genesis evidence labels take at most 42% of the metadata grid;
+its compact layout stacks labels over values. Question actions and answer details wrap without reducing checkbox size.
+Screens use adaptive directory columns with a 200px preferred minimum, a full-width empty state, and bounded scrolling.
+The perspective bar retains horizontal navigation, but no individual translated label exceeds its visible width.
+Scrollable step and proposal navigation draws focus inside
 the selected row's bounds. Result recovery keeps search focus and the investigation identity; an empty
 fact collection offers no filter reset until a filter is active.
 
@@ -528,3 +726,8 @@ do not establish usability.
   compact window sizes, with long localized text, keyboard focus, selected and disabled states, and reduced
   motion. Compare original captures before accepting material, spacing or layout changes; exercise scrolling,
   modal actions and browser/native-view bounds. Static CSS review alone is not a rendered acceptance.
+
+
+### Consolidated compact reading refinements
+
+Keep the authored identity in its reading direction while preserving technical IDs, paths and code as exact LTR references. When a compact layout truncates primary identity, expose the complete value without replacing the accessible name. Prefer a second metadata row over hiding identifying information or forcing horizontal scrolling. Flight Engineer meeting records at compact width retain explicit duration and answer labels; review controls and receipts stay below readable content. Board intake, timeline, discussion, RAG evidence, Guardrails filters and Actions settings keep their existing contracts and reachable controls. Atlas recent queries retain saved identifiers at compact width; memory PR headers, proposal selection lists, source/patch readers and mapping disclosures preserve independent identity and focus. Fact filter clearing remains next to its search field and restores focus, with no duplicate Clear in the empty state. Preserve native disclosure markers. The owner-set checkpoints are 250/500/750/1,000 actual refinements, with consolidated CI at 1,000; static implementation records are not rendered acceptance.

@@ -75,11 +75,11 @@ export function ReadInspectionCard(props: { value: unknown; status?: string; err
           <>
             <dl>
               <dt>{i18n.t("ui.readInspection.source")}</dt>
-              <dd><bdi>{read().source.resource}</bdi><details><summary><code>{read().source.kind}</code></summary><code>{read().source.canonical}</code></details></dd>
+              <dd><bdi>{read().source.resource}</bdi><details><summary><code dir="ltr">{read().source.kind}</code></summary><code dir="ltr">{read().source.canonical}</code></details></dd>
               <dt>{i18n.t("ui.readInspection.revision")}</dt>
               <dd><code dir="ltr">{digest()}</code></dd>
               <dt>{i18n.t("ui.readInspection.representation")}</dt>
-              <dd><code>{read().representation}</code></dd>
+              <dd><code dir="ltr">{read().representation}</code></dd>
               <dt>{i18n.t("ui.readInspection.requested")}</dt>
               <dd><code dir="ltr">{read().requested}</code></dd>
               <Show when={read().scope}>{(scope) => <>
@@ -104,14 +104,14 @@ export function ReadInspectionCard(props: { value: unknown; status?: string; err
               </>}</Show>
               <Show when={read().baseline}>{(base) => <>
                 <dt>{i18n.t("ui.readInspection.baseline")}</dt>
-                <dd><code>{base().id}</code><br /><code>{base().scope}</code></dd>
+                <dd><code dir="ltr">{base().id}</code><br /><code dir="ltr">{base().scope}</code></dd>
               </>}</Show>
               <Show when={read().changes}>{(changes) => <>
                 <dt>{i18n.t("ui.readInspection.changes")}</dt>
                 <dd>
                   <p>{i18n.t(changes().missing ? "ui.readInspection.missing" : changes().unchanged ? "ui.readInspection.unchanged" : "ui.readInspection.changed")}</p>
-                  <code>{changes().baseline}</code>
-                  <p><code>{changes().scope}</code></p>
+                  <code dir="ltr">{changes().baseline}</code>
+                  <p><code dir="ltr">{changes().scope}</code></p>
                   <p dir="ltr"><code>{changes().before}</code> → <code>{changes().after}</code></p>
                   <p>{i18n.t("ui.readInspection.lengths", { before: changes().beforeLength, after: changes().afterLength })}</p>
                 </dd>
@@ -127,10 +127,10 @@ export function ReadInspectionCard(props: { value: unknown; status?: string; err
               </Show>
               <Show when={read().git}>{(git) => <>
                 <dt>{i18n.t("ui.readInspection.git")}</dt>
-                <dd><code>{git().revision}</code><br /><code>{git().kind} {git().object}</code><br /><bdi>{git().path}</bdi></dd>
+                <dd><code dir="ltr">{git().revision}</code><br /><code dir="ltr">{git().kind} {git().object}</code><br /><bdi dir="ltr">{git().path}</bdi></dd>
               </>}</Show>
             </dl>
-            <p role="status" data-slot="read-delivery-status">
+            <p role="status" data-slot="read-delivery-status" data-verified={read().delivered.verified} data-complete={read().delivered.complete}>
               {i18n.t(!read().delivered.verified ? "ui.readInspection.deliveryUnverified" : read().delivered.complete ? "ui.readInspection.pageComplete" : "ui.readInspection.pagePartial")}
               <Show when={read().more}> {i18n.t("ui.readInspection.more")}</Show>
             </p>
@@ -142,7 +142,7 @@ export function ReadInspectionCard(props: { value: unknown; status?: string; err
                 {(action) => <Show when={action.ref} keyed>{(ref) => (
                   <div>
                     <span>{i18n.t(action.label)}</span>
-                    <code>{"read(" + JSON.stringify({ ref }) + ")"}</code>
+                    <code dir="ltr">{"read(" + JSON.stringify({ ref }) + ")"}</code>
                     <Button type="button" size="small" onClick={() => void copyCall(ref)}
                       aria-label={i18n.t(action.copyLabel)}>
                       {i18n.t("ui.message.copy")}

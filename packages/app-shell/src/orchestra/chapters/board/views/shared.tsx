@@ -64,13 +64,15 @@ export function walk(
   peek: string | undefined,
   onOpen: (ref: string) => void,
 ) {
-  if (event.metaKey || event.ctrlKey || event.altKey) return
+  if (event.defaultPrevented || event.isComposing || event.metaKey || event.ctrlKey || event.altKey) return
+  if (event.target instanceof HTMLElement && (event.target.isContentEditable || event.target.closest("input, textarea, select, [role=menu], [role=listbox], [role=tablist]"))) return
   const key = event.key.length === 1 ? event.key.toLowerCase() : event.key
   const delta = key === "j" || key === "ArrowDown" ? 1 : key === "k" || key === "ArrowUp" ? -1 : 0
-  if (delta === 0) return
-  const rows = [...event.currentTarget.querySelectorAll<HTMLElement>("[data-ref]")]
+  if (delta === 0 && key !== "Home" && key !== "End") return
+  const rows = [...event.currentTarget.querySelectorAll<HTMLButtonElement>(".board-table-row[data-ref]:not(:disabled)")]
   const index = rows.findIndex((row) => row === document.activeElement)
-  const next = rows[index === -1 ? 0 : Math.min(rows.length - 1, Math.max(0, index + delta))]
+  if (index === -1 && delta === 0) return
+  const next = rows[key === "Home" ? 0 : key === "End" ? rows.length - 1 : index === -1 ? 0 : Math.min(rows.length - 1, Math.max(0, index + delta))]
   if (!next) return
   event.preventDefault()
   event.stopPropagation()

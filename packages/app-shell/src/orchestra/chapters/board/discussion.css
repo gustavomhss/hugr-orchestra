@@ -36,8 +36,14 @@
 
 .board-discussion-channels button {
   display: inline-flex;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
   align-items: center;
   gap: 6px;
+  min-block-size: 32px;
   padding: 6px 0;
   border: 0;
   background: transparent;
@@ -57,6 +63,7 @@
 }
 
 .board-discussion-channels button > span {
+  flex: none;
   padding: 1px 5px;
   border-radius: var(--orchestra-radius-xs);
   background: var(--mx-soft);
@@ -69,6 +76,8 @@
 .board-discussion-latest {
   color: var(--orchestra-muted);
   font-size: var(--orchestra-font-size-xs);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .board-discussion-list {
@@ -89,6 +98,8 @@
   align-items: start;
   gap: 10px;
   inline-size: 100%;
+  min-inline-size: 0;
+  box-sizing: border-box;
   padding: 12px 10px;
   border: 1px solid transparent;
   border-radius: var(--orchestra-radius-md);
@@ -115,6 +126,7 @@
   block-size: var(--discussion-icon-size);
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-sm);
+  background: var(--mx-soft);
   color: var(--orchestra-muted);
 }
 .board-discussion-glyph svg {
@@ -139,6 +151,7 @@
   flex-wrap: wrap;
   gap: 4px 8px;
   font-size: var(--orchestra-font-size-xs);
+  line-height: 1.5;
   color: var(--orchestra-muted);
 }
 
@@ -150,7 +163,15 @@
   font-size: var(--orchestra-font-size-md);
   font-weight: 600;
 }
+.board-discussion-record-meta > :is(span, bdi),
+.board-discussion-comment header > :is(span, bdi),
+.board-discussion-reader-head > bdi {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
 .board-discussion-record-meta time {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   margin-inline-start: auto;
   font-variant-numeric: tabular-nums;
 }
@@ -172,6 +193,13 @@
 .board-discussion-arrow {
   align-self: center;
   color: var(--orchestra-muted);
+}
+.board-discussion-arrow:dir(rtl) {
+  transform: scaleX(-1);
+}
+.board-discussion-record:hover:where(:not(:disabled, [aria-disabled="true"])) .board-discussion-arrow,
+.board-discussion-record:focus-visible .board-discussion-arrow {
+  color: var(--orchestra-accent);
 }
 .board-discussion-comment {
   display: grid;
@@ -227,6 +255,8 @@
   margin: 0;
   color: var(--orchestra-muted);
   font-size: var(--orchestra-font-size-sm);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 .board-discussion-reader {
   min-inline-size: 0;
@@ -247,7 +277,9 @@
 .board-discussion-reader-head > button {
   flex-basis: 100%;
   text-align: start;
-  min-block-size: 28px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-block-size: 36px;
   padding-block: 6px;
 }
 .board-discussion-reader-head b {
@@ -257,13 +289,17 @@
   font-size: var(--orchestra-font-size-md);
 }
 .board-discussion-reader-head time {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
 }
 .board-discussion-document {
   max-block-size: min(var(--discussion-reader-height), 55dvh);
   min-inline-size: 0;
   overflow: auto;
   overscroll-behavior: contain;
+  scrollbar-width: thin;
   scrollbar-gutter: stable;
   padding: 16px;
   color: var(--orchestra-body);
@@ -274,12 +310,14 @@
 .board-discussion-document pre {
   max-inline-size: 100%;
   overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
 }
 .board-discussion-source { white-space: pre-wrap; margin: 0; }
 .board-document-markdown > :first-child { margin-block-start: 0; }
 .board-document-markdown > :last-child { margin-block-end: 0; }
-.board-document-markdown a { color: var(--orchestra-accent); text-decoration: underline; }
-.board-document-markdown table { display: block; max-inline-size: 100%; overflow-x: auto; border-collapse: collapse; }
+.board-document-markdown a { color: var(--orchestra-accent); text-decoration: underline; text-underline-offset: 3px; }
+.board-document-markdown table { display: block; max-inline-size: 100%; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; border-collapse: collapse; }
 .board-document-markdown th,
 .board-document-markdown td { padding: 6px 10px; border: 1px solid var(--mx-line); }
 .board-discussion-document code {
@@ -297,4 +335,26 @@
 .board-discussion-document:focus-visible {
   outline: 2px solid var(--orchestra-accent);
   outline-offset: 2px;
+}
+
+.board-document-markdown :is(h1, h2, h3, h4, h5, h6) {
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+.board-document-markdown th {
+  background: var(--mx-soft);
+  color: var(--mx-strong);
+  font-weight: 600;
+  text-align: start;
+}
+.board-document-markdown a:focus-visible,
+.board-document-markdown summary:focus-visible {
+  outline: 2px solid var(--orchestra-accent);
+  outline-offset: 2px;
+  border-radius: var(--orchestra-radius-xs);
+}
+.board-document-markdown summary {
+  cursor: pointer;
+  line-height: 1.5;
+  padding-block: 6px;
 }

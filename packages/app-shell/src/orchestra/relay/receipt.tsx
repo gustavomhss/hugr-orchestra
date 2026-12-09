@@ -132,6 +132,7 @@ export function Receipt(props: {
             type="button"
             class="mx-btn icon"
             aria-haspopup="menu"
+            aria-expanded={!!menu()}
             aria-label={copy.t("orchestra.workflows.receipt.more", { id: runHandle(props.run.runID) })}
             onClick={(event) => setMenu(event.currentTarget)}
           >
@@ -157,7 +158,7 @@ export function Receipt(props: {
                 {(item, index) => (
                   <>
                     <Show when={index() > 0}> </Show>
-                    <code>{item}</code>
+                    <code dir="ltr">{item}</code>
                   </>
                 )}
               </For>
@@ -188,7 +189,7 @@ export function Receipt(props: {
         </section>
       </Show>
       <Show when={props.run.status === "failed" || props.run.status === "cancelled"}>
-        <div class="wf-alert">
+        <div class="wf-alert" role="alert">
           <Ic name="warn" />
           <span>
             <Show when={at()}>
@@ -196,7 +197,7 @@ export function Receipt(props: {
                 {copy.t("orchestra.workflows.receipt.stopped", { step: at()!.name })}
               </b>{" "}
             </Show>
-            {props.run.reason ?? copy.t("orchestra.workflows.receipt.noReason")}
+            <bdi>{props.run.reason ?? copy.t("orchestra.workflows.receipt.noReason")}</bdi>
           </span>
         </div>
       </Show>
@@ -206,7 +207,7 @@ export function Receipt(props: {
             {(item) => (
               <div class={`wf-phase ${item.tone}`}>
                 <div class="bar" />
-                <b>{item.phase.name}</b>
+                <b dir="auto" title={item.phase.name}>{item.phase.name}</b>
                 <small>{item.label}</small>
               </div>
             )}
@@ -244,13 +245,13 @@ export function Receipt(props: {
             return (
               <>
                 <Show when={!external() && (index() === 0 || phaseOf(props.flow, order()[index() - 1].id) !== phase())}>
-                  <div class="mx-row phase">{phase()?.name ?? copy.t("orchestra.workflows.receipt.noPhase")}</div>
+                  <div class="mx-row phase" dir="auto">{phase()?.name ?? copy.t("orchestra.workflows.receipt.noPhase")}</div>
                 </Show>
                 <div class="mx-row" classList={{ hl: highlight() }} data-step={node.id}>
                   <span class={`wf-dot ${STEP_TONE[status()]}`} />
                   <div class="mx-grow">
-                    <strong>{node.name}</strong>
-                    <small>{[external() ? undefined : node.id, result()?.note].filter(Boolean).join(" · ")}</small>
+                    <strong dir="auto">{node.name}</strong>
+                    <small><Show when={!external()}><bdi dir="ltr">{node.id}</bdi></Show><Show when={result()?.note}>{(note) => <>{external() ? "" : " · "}<bdi>{note()}</bdi></>}</Show></small>
                   </div>
                   <span class={`mx-badge ${badgeTone(STEP_TONE[status()])}`}>
                     {copy.t(`orchestra.workflows.verdict.${status()}`)}
@@ -287,7 +288,7 @@ export function Receipt(props: {
                         {(check) => (
                           <div class="wf-check" classList={{ bad: check.verdict === "fail" }}>
                             <div class="wf-check-top">
-                              {check.id}
+                              <bdi dir="ltr">{check.id}</bdi>
                               <span
                                 class={`mx-badge ${check.verdict === "pass" ? "good" : check.verdict === "fail" ? "bad" : ""}`}
                               >
@@ -295,7 +296,7 @@ export function Receipt(props: {
                               </span>
                             </div>
                             <Show when={check.output}>
-                              <pre>{check.output}</pre>
+                              <pre dir="auto" tabIndex={0} aria-label={check.id}>{check.output}</pre>
                             </Show>
                           </div>
                         )}
@@ -321,7 +322,7 @@ export function Receipt(props: {
       <Show
         when={audit.data?.rows.length}
         fallback={
-          <p class="mx-empty" style={{ padding: "18px" }}>
+          <p class="mx-empty" role={audit.isError ? "alert" : "status"} style={{ padding: "18px" }}>
             {props.run.status === "running"
               ? copy.t("orchestra.workflows.receipt.auditOpen")
               : audit.isError
@@ -337,7 +338,7 @@ export function Receipt(props: {
             {(row) => (
               <div class="mx-row">
                 <span>{row.label}</span>
-                <span>{row.value}</span>
+                <span dir="auto">{row.value}</span>
               </div>
             )}
           </For>
@@ -348,17 +349,18 @@ export function Receipt(props: {
           type="button"
           class="mx-btn"
           disabled={props.run.status === "running" || audit.isFetching}
+          aria-busy={audit.isFetching}
           onClick={() => void audit.refetch()}
         >
           <Ic name="history" />
           {copy.t("orchestra.workflows.receipt.refreshAudit")}
         </button>
-        <button type="button" class="mx-btn" disabled={ledger.busy()} onClick={() => void download()}>
+        <button type="button" class="mx-btn" disabled={ledger.busy()} aria-busy={ledger.busy()} onClick={() => void download()}>
           <Ic name="download" />
           {copy.t("orchestra.workflows.receipt.ledger")}
         </button>
         <Show when={ledger.error()}>
-          <span class="mx-error" style={{ margin: "0" }}>
+          <span class="mx-error" role="alert" dir="auto" style={{ margin: "0" }}>
             {ledger.error()}
           </span>
         </Show>

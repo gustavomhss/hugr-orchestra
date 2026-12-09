@@ -551,7 +551,7 @@ export const SettingsGeneralV2: Component<{
             title={language.t("settings.general.row.pinchZoom.title")}
             description={language.t("settings.general.row.pinchZoom.description")}
           >
-            <div data-action="settings-pinch-zoom">
+            <div data-action="settings-pinch-zoom" aria-busy={pinchBusy()}>
               <Switch
                 hideLabel
                 checked={pinch() === true}
@@ -713,16 +713,18 @@ function LiveSeatSection(props: { seat: LiveSeatPlatform }) {
           description={language.t(keySaved() === true ? "settings.live.key.saved" : "settings.live.key.missing")}
         >
           <form
-            class="flex w-80 items-center gap-2"
+            class="flex w-full max-w-80 min-w-0 flex-wrap items-center gap-2"
+            aria-busy={busy()}
             data-action="settings-live-key"
             onSubmit={(event) => {
               event.preventDefault()
               if (key().trim()) saveKey(key().trim())
             }}
           >
-            <div class="min-w-0 flex-1">
+            <div class="min-w-0 flex-[1_1_10rem]">
               <TextInputV2
                 type="password"
+                dir="ltr"
                 appearance="base"
                 value={key()}
                 onInput={(event) => setKey(event.currentTarget.value)}

@@ -88,7 +88,7 @@ export function AgentProfile(props: {
           </div>
         </dl>
         <Show when={props.modelIssue}>
-          <p class="agent-config-issue" role="status">
+          <p class="agent-config-issue" role="status" dir="auto">
             {props.modelIssue}
           </p>
         </Show>
@@ -152,7 +152,7 @@ export function AgentPromptEditor(props: {
         onInput={(event) => props.onChange(event.currentTarget.value)}
       />
       <div class="agent-prompt-foot">
-        <span class="mx-note">
+        <span class="mx-note agent-prompt-size">
           {language.t("orchestra.agents.prompt.size", {
             words: props.system.trim().split(/\s+/).filter(Boolean).length.toLocaleString(language.intl()),
             chars: props.system.length.toLocaleString(language.intl()),

@@ -51,7 +51,7 @@ export function ShellSubmessage(props: { text: string; animate?: boolean }) {
   })
 
   return (
-    <span data-component="shell-submessage" dir="ltr">
+    <span data-component="shell-submessage" dir="ltr" title={props.text}>
       <span ref={widthRef} data-slot="shell-submessage-width" style={{ width: props.animate ? "0px" : undefined }}>
         <span data-slot="basic-tool-tool-subtitle">
           <span
@@ -94,10 +94,10 @@ export function DiagnosticsDisplay(props: { diagnostics: Diagnostic[] }): JSX.El
           {(diagnostic) => (
             <div data-slot="diagnostic">
               <span data-slot="diagnostic-label">{i18n.t("ui.messagePart.diagnostic.error")}</span>
-              <span data-slot="diagnostic-location">
+              <span data-slot="diagnostic-location" dir="ltr">
                 [{diagnostic.range.start.line + 1}:{diagnostic.range.start.character + 1}]
               </span>
-              <span data-slot="diagnostic-message">{diagnostic.message}</span>
+              <span data-slot="diagnostic-message" dir="auto" title={diagnostic.message}>{diagnostic.message}</span>
             </div>
           )}
         </For>

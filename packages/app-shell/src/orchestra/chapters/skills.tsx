@@ -57,6 +57,11 @@ export default function Skills(props: ChapterPageProps) {
   })
   // A signal, not a store field: setting a store path to an object merges into the previous object, so the keyed
   // dialog would not remount and the previous dialog's pending close event would clear the next one.
+  let searchInput: HTMLInputElement | undefined
+  const clearFilters = () => {
+    setState({ query: "", source: "all" })
+    searchInput?.focus()
+  }
   const [dialog, setDialog] = createSignal<SkillDialogState>()
   const close = (current: SkillDialogState) => {
     if (dialog() === current) setDialog(undefined)
@@ -233,14 +238,25 @@ export default function Skills(props: ChapterPageProps) {
       <div class="skills-catalog-toolbar">
         <div class="mx-toolbar">
           <input
+            ref={searchInput}
             class="mx-search"
             type="text"
+            dir="auto"
             aria-label={language.t("orchestra.skills.search")}
             placeholder={language.t("orchestra.skills.search")}
             value={state.query}
             disabled={state.status !== "ready"}
             onInput={(event) => setState("query", event.currentTarget.value)}
+            onKeyDown={(event) => {
+              if (event.key !== "Escape" || event.isComposing || !state.query) return
+              event.preventDefault()
+              event.stopPropagation()
+              setState("query", "")
+            }}
           />
+          <Show when={state.query || state.source !== "all"}>
+            <button type="button" class="mx-btn skills-clear-filters" onClick={clearFilters}>{language.t("orchestra.skills.clearFilters")}</button>
+          </Show>
           <MxBadge>
             <bdi>{profile()}</bdi>
           </MxBadge>
@@ -249,6 +265,7 @@ export default function Skills(props: ChapterPageProps) {
               type="button"
               class="mx-btn"
               disabled={state.refreshing || !!state.opening}
+              aria-busy={state.refreshing}
               onClick={() => refresh(true)}
             >
               {language.t(state.refreshing ? "orchestra.skills.reloading" : "orchestra.skills.reload")}
@@ -256,7 +273,7 @@ export default function Skills(props: ChapterPageProps) {
           </Show>
         </div>
         <Show when={state.refreshFailure}>
-          <p class="mx-error" role="alert">
+          <p class="mx-error" role="alert" dir="auto">
             {withServerReason(language.t("orchestra.skills.refreshError"), state.refreshFailure)}
           </p>
         </Show>
@@ -295,7 +312,7 @@ export default function Skills(props: ChapterPageProps) {
           {message()}
         </p>
         <Show when={state.status === "ready" && state.skills.length && !filtered().length}>
-          <button type="button" class="mx-btn" onClick={() => setState({ query: "", source: "all" })}>
+          <button type="button" class="mx-btn" onClick={clearFilters}>
             {language.t("orchestra.skills.clearFilters")}
           </button>
         </Show>
@@ -306,13 +323,13 @@ export default function Skills(props: ChapterPageProps) {
         </button>
       </Show>
       <Show when={state.status === "ready" && filtered().length}>
-        <ul class="mx-grid orchestra-skills-grid" aria-label={language.t("orchestra.skills.catalog")}>
+        <ul class="mx-grid orchestra-skills-grid" aria-label={language.t("orchestra.skills.catalog")} aria-busy={state.refreshing}>
           <For each={filtered()}>
             {(skill) => {
               const source = () => skillSource(skill.location, props.directory)
               const access = () => skillAccess(skill.location, props.directory)
               return (
-                <li class="mx-card skills-card" data-skill-location={skill.location}>
+                <li class="mx-card skills-card" data-skill-location={skill.location} aria-busy={state.opening === skill.location}>
                   <div class="mx-card-top">
                     <span class="mx-mark">
                       <svg class="orchestra-skills-ic" viewBox="0 0 16 16" aria-hidden="true">
@@ -320,10 +337,10 @@ export default function Skills(props: ChapterPageProps) {
                       </svg>
                     </span>
                     <h3>
-                      <bdi>{skill.name}</bdi>
+                      <bdi title={skill.name}>{skill.name}</bdi>
                     </h3>
                   </div>
-                  <p title={skill.description ?? undefined}>
+                  <p class="skills-card-description" dir="auto" tabIndex={0} title={skill.description ?? undefined}>
                     {skill.description || language.t("orchestra.skills.noDescription")}
                   </p>
                   <div class="mx-meta">

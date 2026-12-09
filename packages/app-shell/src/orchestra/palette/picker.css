@@ -9,8 +9,9 @@
   display: flex;
   min-inline-size: 0;
   flex-direction: column;
-  gap: 7px;
+  gap: 6px;
   padding: 5px 5px 7px;
+  box-sizing: border-box;
   border: 1px solid var(--orchestra-border-muted);
   border-radius: var(--orchestra-radius-md);
   background: transparent;
@@ -29,6 +30,7 @@
 
 .orchestra-palettes [role="radio"][aria-checked="true"] {
   border-color: var(--orchestra-accent);
+  background: var(--orchestra-overlay-hover);
   box-shadow: inset 0 0 0 1px var(--orchestra-accent);
   color: var(--orchestra-text);
 }
@@ -43,6 +45,7 @@
 
 .orchestra-palettes [data-slot="preview"] {
   display: flex;
+  min-inline-size: 0;
   block-size: 52px;
   overflow: hidden;
   border: 1px solid var(--orchestra-border-muted);
@@ -68,6 +71,7 @@
   border: 1px solid var(--swatch-border);
   border-radius: var(--orchestra-radius-sm);
   background: var(--swatch-glass);
+  box-shadow: inset 0 0 0 1px var(--swatch-border);
 }
 
 .orchestra-palettes [data-slot="glass"] i {
@@ -95,6 +99,7 @@
   min-inline-size: 0;
   padding-inline: 2px;
   overflow-wrap: anywhere;
+  line-height: 1.4;
 }
 
 /* The picker spans its Settings row: title and description above, swatches below. */

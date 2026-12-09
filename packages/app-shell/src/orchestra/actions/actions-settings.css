@@ -1,30 +1,51 @@
 /* Actions connection settings and schedules, matched to the approved Actions mock. */
-.actions-page .ar-settings .ar-head h1 { margin: 0; font: 600 var(--orchestra-font-size-xl)/1.35 var(--mx-emphasis, sans-serif); overflow-wrap: anywhere; }
+.actions-page .ar-settings .ar-head h1 { margin: 0; font: 600 var(--orchestra-font-size-xl)/1.35 var(--mx-emphasis, sans-serif); overflow-wrap: anywhere; text-wrap: balance; }
 .actions-page .ar-settings .settings-grid { align-items: stretch; }
 .actions-page .ar-settings .ar-setting-card { min-inline-size: 0; display: flex; flex-direction: column; }
 .actions-page .ar-settings .ar-setting-card .mx-card-top { flex-wrap: wrap; gap: 10px; }
-.actions-page .ar-settings .ar-setting-card h3 { overflow-wrap: anywhere; flex: 1; min-inline-size: 0; margin: 0; font-size: var(--orchestra-font-size-lg); line-height: 1.45; }
-.actions-page .ar-settings .ar-setting-card .mx-card-top > .mx-badge { flex: 0 1 auto; max-inline-size: 100%; }
+.actions-page .ar-settings .ar-setting-card h3 { overflow-wrap: anywhere; flex: 1; min-inline-size: 0; margin: 0; font-size: var(--orchestra-font-size-lg); line-height: 1.45; font-family: var(--mx-emphasis); }
+.actions-page .ar-settings .ar-setting-card .mx-card-top > .mx-badge { flex: 0 1 auto; max-inline-size: 100%; min-inline-size: 0; overflow-wrap: anywhere; }
 .actions-page .ar-settings .ar-setting-card .mx-field { grid-template-columns: minmax(0, 1fr); display: grid; gap: 7px; margin-block: 16px 0; }
-.actions-page .ar-settings .ar-setting-card .mx-field > span { overflow-wrap: anywhere; font-size: var(--orchestra-font-size-xs); }
-.actions-page .ar-settings .ar-setting-card .mx-field select { inline-size: 100%; min-inline-size: 0; padding-inline: 10px; }
+.actions-page .ar-settings .ar-setting-card .mx-field > span { overflow-wrap: anywhere; font-size: var(--orchestra-font-size-xs); line-height: 1.5; font-weight: 500; }
+.actions-page .ar-settings .ar-setting-card .mx-field select { inline-size: 100%; min-inline-size: 0; padding-inline: 10px; cursor: pointer; }
 .actions-page .ar-settings .capability { align-items: center; flex-wrap: wrap; }
 .actions-page .ar-settings .mx-badge.warm { color: var(--actions-warm); }
 .actions-page .ar-settings .mx-card-foot > small { min-inline-size: 0; overflow-wrap: anywhere; color: var(--actions-dim); font-size: var(--orchestra-font-size-xs); line-height: 1.6; }
 .actions-page .ar-settings .settings-actions { min-inline-size: 0; display: flex; flex-wrap: wrap; gap: 8px; margin-inline-start: auto; }
-.actions-page .ar-settings .settings-details { font-size: var(--orchestra-font-size-xs); }
+.actions-page .ar-settings .settings-details { font-size: var(--orchestra-font-size-xs); line-height: 1.6; overflow-wrap: anywhere; }
 .actions-page .ar-settings .settings-details > summary { color: var(--actions-dim); cursor: pointer; padding-block: 6px; min-block-size: 30px; line-height: 1.5; }
 .actions-page .ar-settings .settings-details > summary:hover { color: var(--actions-strong); }
 .actions-page .ar-settings .settings-details > summary:focus-visible { outline: 2px solid var(--actions-blue); outline-offset: -2px; }
 .actions-page .ar-settings .settings-details .ar-facts { margin-block: 12px 0; }
 .actions-page .ar-settings .settings-details ul { display: grid; gap: 6px; margin: 10px 0 0; padding-inline-start: 16px; color: var(--actions-dim); overflow-wrap: anywhere; line-height: 1.55; }
-.actions-page .ar-settings .settings-details pre { overscroll-behavior: contain; scrollbar-width: thin; max-block-size: min(240px, 45dvh); overflow: auto; margin-block-start: 10px; font: 11px/1.5 var(--mx-mono, monospace); }
+.actions-page .ar-settings .settings-details pre:focus-visible { outline: 2px solid var(--actions-blue); outline-offset: -2px; }
+.actions-page .ar-settings .settings-details pre { scroll-padding: 10px; overscroll-behavior: contain; scrollbar-width: thin; max-block-size: min(240px, 45dvh); overflow: auto; margin-block-start: 10px; font: 11px/1.5 var(--mx-mono, monospace); }
 @media (max-width: 720px) {
   .actions-page .ar-settings .settings-actions { margin-inline-start: 0; }
-  .actions-page .ar-settings .settings-actions > .mx-btn { max-inline-size: 100%; white-space: normal; }
+  .actions-page .ar-settings .settings-actions > .mx-btn { flex: 1 1 120px; min-block-size: 34px; max-inline-size: 100%; white-space: normal; overflow-wrap: anywhere; }
 }
 
 /* Align connection-card footers and capability labels. */
 .actions-page .ar-settings .ar-setting-card .mx-card-foot { margin-block-start: auto; padding-block-start: 14px; }
 .actions-page .ar-settings .ar-setting-card .mx-card-foot > small { flex: 1 1 160px; }
 .actions-page .ar-settings .capability > span:first-child { flex: 1 1 120px; min-inline-size: 0; overflow-wrap: anywhere; }
+
+.actions-page .ar-settings .settings-details[open] {
+  padding-block-end: 8px;
+  border-block-end: 1px solid var(--actions-line);
+}
+.actions-page .ar-settings .settings-details li {
+  line-height: 1.65;
+}
+@container actions-main (max-width: 440px) {
+  .actions-page .ar-settings .ar-setting-card .ar-facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .actions-page .ar-settings .ar-facts dd + dt {
+    margin-block-start: 8px;
+  }
+  .actions-page .ar-settings .settings-actions {
+    inline-size: 100%;
+  }
+}

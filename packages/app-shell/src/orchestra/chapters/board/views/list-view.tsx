@@ -51,7 +51,7 @@ export function ListView(props: {
                 <Show when={item.id.startsWith("seat:")}>
                   <Seat seat={item.label} />
                 </Show>
-                {item.label}
+                <bdi>{item.label}</bdi>
                 <span class="board-filter-count">{filtered(props.snapshot, item.id).length}</span>
               </button>
             )}
@@ -85,7 +85,7 @@ export function ListView(props: {
         </div>
         <Show
           when={rows().length > 0}
-          fallback={<p class="board-table-empty board-quiet">{t("orchestra.board.list.empty")}</p>}
+          fallback={<p class="board-table-empty board-quiet" role="status">{t("orchestra.board.list.empty")}</p>}
         >
           <Show
             when={grouping() === "epic"}
@@ -129,11 +129,13 @@ export function ListView(props: {
                           <button
                             type="button"
                             class="board-table-group-name board-table-epic"
+                            dir="auto"
+                            title={epic().title}
                             onClick={() => props.onEpic(epic().number)}
                           >
                             {epic().title}
                           </button>
-                          <span class="board-id">{epic().ref}</span>
+                          <bdi class="board-id" dir="ltr">{epic().ref}</bdi>
                         </>
                       )}
                     </Show>

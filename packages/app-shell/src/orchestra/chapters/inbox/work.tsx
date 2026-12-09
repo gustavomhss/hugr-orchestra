@@ -22,7 +22,7 @@ export function WorkConnection(props: {
   onMount(() => void model.load())
   onCleanup(() => model.dispose())
   return (
-    <section class="inbox-work-source">
+    <section class="inbox-work-source" aria-busy={store.busy}>
       <h3>{language.t(`orchestra.inbox.source.${props.source}`)}</h3>
       <p>
         {language.t(
@@ -55,6 +55,8 @@ export function WorkConnection(props: {
           <span>{language.t("orchestra.inbox.githubRepositories")}</span>
           <textarea
             rows={3}
+            dir="ltr"
+            spellcheck={false}
             disabled={store.busy}
             value={store.repositories}
             onInput={(event) => model.repositories(event.currentTarget.value)}
@@ -90,7 +92,7 @@ export function WorkConnection(props: {
             {(id) => (
               <label>
                 <input type="checkbox" checked onChange={(event) => model.select(id, event.currentTarget.checked)} />
-                {id}
+                <bdi dir="ltr">{id}</bdi>
               </label>
             )}
           </For>
@@ -102,7 +104,7 @@ export function WorkConnection(props: {
                   checked={store.communication?.selected.includes(choice.id)}
                   onChange={(event) => model.select(choice.id, event.currentTarget.checked)}
                 />
-                {choice.name}
+                <bdi dir="auto">{choice.name}</bdi>
               </label>
             )}
           </For>
@@ -130,6 +132,8 @@ export function WorkConnection(props: {
           <span>{language.t("orchestra.inbox.gitlabProjects")}</span>
           <textarea
             rows={3}
+            dir="ltr"
+            spellcheck={false}
             disabled={store.busy}
             value={store.repositories}
             onInput={(event) => model.repositories(event.currentTarget.value)}
@@ -160,7 +164,7 @@ export function WorkConnection(props: {
                       checked={configuration().selected.includes(id)}
                       onChange={(event) => model.selectCalendar(id, event.currentTarget.checked)}
                     />
-                    <span>{store.calendars?.find((calendar) => calendar.id === id)?.name ?? id}</span>
+                    <bdi dir="auto">{store.calendars?.find((calendar) => calendar.id === id)?.name ?? id}</bdi>
                   </label>
                 )}
               </For>
@@ -182,6 +186,8 @@ export function WorkConnection(props: {
             <span>{language.t("orchestra.inbox.sentryOrganization")}</span>
             <input
               disabled={store.busy}
+              dir="ltr"
+              spellcheck={false}
               value={store.notification?.organization ?? ""}
               onInput={(event) => model.sentry("organization", event.currentTarget.value)}
             />
@@ -190,6 +196,8 @@ export function WorkConnection(props: {
             <span>{language.t("orchestra.inbox.sentryEnvironment")}</span>
             <input
               disabled={store.busy}
+              dir="ltr"
+              spellcheck={false}
               value={store.notification?.environment ?? ""}
               onInput={(event) => model.sentry("environment", event.currentTarget.value)}
             />
@@ -218,6 +226,8 @@ export function WorkConnection(props: {
           </span>
           <textarea
             rows={3}
+            dir="ltr"
+            spellcheck={false}
             disabled={store.busy}
             value={store.repositories}
             onInput={(event) => model.repositories(event.currentTarget.value)}
@@ -261,7 +271,7 @@ export function WorkConnection(props: {
       <Show when={store.account?.retryAt}>
         {(at) => (
           <p role="status">
-            {language.t("orchestra.inbox.slackRetryAt", { time: new Date(at()).toLocaleTimeString() })}
+            {language.t("orchestra.inbox.slackRetryAt", { time: new Date(at()).toLocaleTimeString(language.intl()) })}
           </p>
         )}
       </Show>

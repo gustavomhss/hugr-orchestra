@@ -1,4 +1,24 @@
 /* Providers screen additions to the shared mock kit (kit.css). */
+.providers-toolbar .mx-search {
+  flex: 1 1 160px;
+  max-inline-size: 100%;
+}
+.providers-clear-search {
+  flex: none;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.providers-toolbar > .mx-badge {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.providers-message > .mx-btn {
+  flex: none;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .providers-route > .mx-field {
   max-inline-size: 300px;
 }
@@ -9,6 +29,8 @@
   display: block;
   margin-block-end: 7px;
   font-size: var(--orchestra-font-size-sm);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
 }
 .providers-route-label + .mx-note {
@@ -39,7 +61,9 @@
 }
 .mx-card[data-provider-id] .mx-card-foot > div {
   display: flex;
+  max-inline-size: 100%;
   flex-wrap: wrap;
+  align-items: center;
   min-inline-size: 0;
   gap: 6px;
 }
@@ -51,6 +75,11 @@
 }
 .mx-row[data-provider-id] {
   flex-wrap: wrap;
+  min-inline-size: 0;
+}
+.mx-row[data-provider-id] > .mx-grow {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 
 /* Mock `.mx-dialog form` and its close icon for the Disconnect question; the dialog stack's layer ignores
@@ -109,4 +138,82 @@
 }
 .providers-claude-error {
   margin: 0;
+}
+
+/* The list is reused inside Settings, so use its own width instead of the window width. */
+.mx-grid:has(> .mx-card[data-provider-id]),
+[data-providers-popular] {
+  container: provider-inventory / inline-size;
+}
+.mx-card[data-provider-id] .mx-card-foot {
+  border-block-start: 1px solid var(--mx-line);
+}
+[data-providers-popular] .mx-row > .mx-grow {
+  flex: 1 1 144px;
+}
+@container provider-inventory (max-width: 420px) {
+  .mx-card[data-provider-id] .mx-card-foot > div {
+    flex: 1 1 100%;
+  }
+  .mx-card[data-provider-id] .mx-card-foot .mx-btn {
+    flex: 1 1 120px;
+    min-block-size: 36px;
+    justify-content: center;
+    text-align: center;
+  }
+  [data-providers-popular] .mx-row > .mx-btn {
+    flex: 1 1 100%;
+    min-block-size: 36px;
+    justify-content: center;
+  }
+}
+@media (max-width: 420px) {
+  .providers-dialog .mx-dialog-foot > .mx-btn {
+    flex: 1 1 120px;
+    min-block-size: 36px;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+.providers-claude .mx-grow {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.providers-claude-signin {
+  background: var(--mx-soft);
+}
+.providers-claude-signin .mx-link {
+  min-block-size: 28px;
+  max-inline-size: 100%;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.providers-claude-error {
+  inline-size: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+@container provider-inventory (max-width: 420px) {
+  .providers-claude .mx-row > .mx-grow,
+  .providers-claude-engine {
+    flex-basis: 100%;
+    inline-size: 100%;
+  }
+  .providers-claude .mx-row > .mx-btn {
+    flex: 1 1 110px;
+    min-block-size: 36px;
+    justify-content: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+.providers-message > span,
+.providers-dialog .mx-error {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
 }

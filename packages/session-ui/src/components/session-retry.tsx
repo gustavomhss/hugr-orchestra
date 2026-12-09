@@ -2,7 +2,6 @@ import { createEffect, createMemo, createSignal, on, onCleanup, Show } from "sol
 import type { SessionStatusEvent } from "@orchestra/schema/session-status-event"
 import { useI18n } from "@orchestra/ui/context/i18n"
 import { Card } from "@orchestra/ui/card"
-import { Tooltip } from "@orchestra/ui/tooltip"
 import { Spinner } from "@orchestra/ui/spinner"
 
 type SessionStatus = typeof SessionStatusEvent.Info.Encoded
@@ -57,16 +56,15 @@ export function SessionRetry(props: { status: SessionStatus; show?: boolean }) {
       <div data-slot="session-turn-retry">
         <Card variant="error" class="error-card">
           <div class="flex items-start gap-2">
-            <Spinner class="size-4 mt-0.5" />
-            <div class="min-w-0">
-              <Show when={truncated()} fallback={<div data-slot="session-turn-retry-message">{message()}</div>}>
-                <Tooltip value={retry()?.message ?? ""} placement="top">
-                  <div data-slot="session-turn-retry-message" class="cursor-help truncate">
-                    {message()}
-                  </div>
-                </Tooltip>
+            <Spinner class="size-4 shrink-0 mt-0.5" />
+            <div class="min-w-0 flex-1 [overflow-wrap:anywhere]">
+              <Show when={truncated()} fallback={<div data-slot="session-turn-retry-message" dir="auto">{message()}</div>}>
+                <details class="min-w-0">
+                  <summary data-slot="session-turn-retry-message" dir="auto" class="cursor-pointer rounded-sm whitespace-normal focus-visible:outline-2 focus-visible:outline-border-interactive-base">{message()}</summary>
+                  <div dir="auto" class="mt-2 max-h-48 overflow-auto overscroll-contain whitespace-pre-wrap break-words rounded-md border border-border-weaker-base p-2 text-12-regular" tabIndex={0}>{retry()?.message}</div>
+                </details>
               </Show>
-              <Show when={info()}>{(line) => <div data-slot="session-turn-retry-info">{line()}</div>}</Show>
+              <Show when={info()}>{(line) => <div data-slot="session-turn-retry-info" class="tabular-nums" dir="auto">{line()}</div>}</Show>
             </div>
           </div>
         </Card>

@@ -1,4 +1,4 @@
-import { createMemo, createSignal, For, Show } from "solid-js"
+import { createMemo, createSignal, createUniqueId, For, Show } from "solid-js"
 import { useLocation } from "@solidjs/router"
 import { rememberDocument } from "./cache"
 import { createAction } from "./dialogs"
@@ -18,6 +18,7 @@ export function ImportWorkflowDialog(props: {
   const action = createAction(useLocation())
   const [text, setText] = createSignal("")
   const [unreadable, setUnreadable] = createSignal(false)
+  const errorID = `relay-import-errors-${createUniqueId()}`
   const parsed = createMemo(() => (text().trim() ? parseWorkflowFile(text(), copy.t) : undefined))
   const errors = () => {
     const result = parsed()
@@ -86,11 +87,14 @@ export function ImportWorkflowDialog(props: {
         <span>{copy.t("orchestra.workflows.import.paste")}</span>
         <textarea
           name="definition"
+          class="wf-import-definition"
+          dir="ltr"
           rows="10"
           spellcheck={false}
           disabled={action.busy()}
           value={text()}
           aria-invalid={errors().length > 0}
+          aria-describedby={errors().length ? errorID : undefined}
           onInput={(event) => {
             setUnreadable(false)
             setText(event.currentTarget.value)
@@ -104,13 +108,13 @@ export function ImportWorkflowDialog(props: {
         </p>
       </Show>
       <Show when={errors().length}>
-        <ul class="mx-error" role="alert" data-slot="relay-import-errors" style={{ margin: "14px 0 0" }}>
-          <For each={errors()}>{(message) => <li>{message}</li>}</For>
+        <ul class="mx-error" id={errorID} role="alert" data-slot="relay-import-errors" style={{ margin: "14px 0 0" }}>
+          <For each={errors()}>{(message) => <li dir="auto">{message}</li>}</For>
         </ul>
       </Show>
       <Show when={action.error()}>
         <p class="mx-error" role="alert" style={{ margin: "14px 0 0" }}>
-          {action.error()}
+          <bdi>{action.error()}</bdi>
         </p>
       </Show>
     </RelayDialog>

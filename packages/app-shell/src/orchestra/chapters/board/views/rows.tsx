@@ -57,23 +57,25 @@ function IssueRow(props: { snapshot: Snapshot; issue: Issue; focused?: string; o
       classList={{ "board-open": props.focused === props.issue.ref }}
       data-ref={props.issue.ref}
       data-stage={props.issue.stage}
+      aria-current={props.focused === props.issue.ref ? "true" : undefined}
       onClick={() => props.onOpen(props.issue.ref)}
     >
       <span class="board-table-id">
         <Ring stage={props.issue.stage} />
-        <span class="board-id">{props.issue.ref}</span>
+        <bdi class="board-id" dir="ltr">{props.issue.ref}</bdi>
       </span>
       <span class="board-table-title">
-        <span class="board-table-name" title={props.issue.title}>{props.issue.title}</span>
+        <span class="board-table-compact-meta"><Ring stage={props.issue.stage} /><bdi class="board-id" dir="ltr">{props.issue.ref}</bdi><span>{t(stageKey[props.issue.stage])}</span></span>
+        <span class="board-table-name" dir="auto" title={props.issue.title}>{props.issue.title}</span>
         <Switch>
           <Match when={open() && needsYou(props.snapshot, props.issue)}>
             <span class="board-table-asked">{t("orchestra.board.list.asked")}</span>
           </Match>
-          <Match when={open() && work().now}>{(now) => <span class="board-table-note">{now()}</span>}</Match>
+          <Match when={open() && work().now}>{(now) => <span class="board-table-note" dir="auto" title={now()}>{now()}</span>}</Match>
           <Match when={open() && after()}>
             {(ref) => (
               <span class="board-table-note">
-                {t("orchestra.board.after")} <span class="board-mono">{ref()}</span>
+                {t("orchestra.board.after")} <bdi class="board-mono" dir="ltr">{ref()}</bdi>
               </span>
             )}
           </Match>
@@ -121,7 +123,7 @@ function IssueRow(props: { snapshot: Snapshot; issue: Issue; focused?: string; o
       <span class="board-count">
         {days() === 0 ? t("orchestra.board.list.today") : language.plural("orchestra.board.list.age", days())}
       </span>
-      <span class="board-count board-mono">{props.issue.prNumber ? `#${props.issue.prNumber}` : ""}</span>
+      <span class="board-count board-mono" dir="ltr">{props.issue.prNumber ? `#${props.issue.prNumber}` : ""}</span>
     </button>
   )
 }

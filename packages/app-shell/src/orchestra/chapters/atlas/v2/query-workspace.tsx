@@ -499,6 +499,7 @@ export function AtlasQueryWorkspace(props: {
                   <span>{language.t("orchestra.atlas.query.question")}</span>
                   <textarea
                     ref={questionField}
+                    dir="auto"
                     rows="3"
                     value={state.prompt}
                     placeholder={language.t("orchestra.atlas.query.questionPlaceholder")}
@@ -513,7 +514,7 @@ export function AtlasQueryWorkspace(props: {
                     }}
                   />
                 </label>
-                <div class="atq-assistant-actions">
+                <div class="atq-assistant-actions" aria-busy={state.planning}>
                   <label class="atv-field">
                     <span>{language.t("orchestra.atlas.sheets.delegate.model")}</span>
                     <select
@@ -526,7 +527,7 @@ export function AtlasQueryWorkspace(props: {
                       </Show>
                       <For each={choices()}>
                         {(model) => (
-                          <option value={`${model.provider.id}/${model.id}`}>
+                          <option value={`${model.provider.id}/${model.id}`} dir="auto">
                             {model.provider.name} · {model.name}
                           </option>
                         )}

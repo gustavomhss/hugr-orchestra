@@ -19,7 +19,7 @@ export function FileSearchBar(props: {
   return (
     <Portal>
       <div
-        class="fixed z-50 flex h-8 items-center gap-2 rounded-md border border-border-base bg-background-base px-3 shadow-md"
+        class="fixed z-50 flex min-h-8 max-w-[calc(100vw-16px)] items-center gap-1.5 rounded-md border border-border-base bg-background-base px-2 py-1 shadow-md"
         style={{
           top: `${props.pos().top}px`,
           right: `${props.pos().right}px`,
@@ -29,19 +29,22 @@ export function FileSearchBar(props: {
         <Icon name="magnifying-glass" size="small" class="text-text-weak shrink-0" />
         <input
           ref={props.setInput}
+          type="search"
+          dir="auto"
+          aria-label={i18n.t("ui.fileSearch.placeholder")}
           placeholder={i18n.t("ui.fileSearch.placeholder")}
           value={props.query()}
-          class="w-40 bg-transparent outline-none text-14-regular text-text-strong placeholder:text-text-weak"
+          class="w-40 min-w-0 flex-1 rounded-sm bg-transparent text-14-regular text-text-strong placeholder:text-text-weak focus-visible:outline-2 focus-visible:outline-border-interactive-base"
           onInput={(e) => props.onInput(e.currentTarget.value)}
-          onKeyDown={(e) => props.onKeyDown(e as KeyboardEvent)}
+          onKeyDown={(e) => { if (!e.isComposing) props.onKeyDown(e as KeyboardEvent) }}
         />
-        <div class="shrink-0 text-12-regular text-text-weak tabular-nums text-right" style={{ width: "10ch" }}>
+        <div role="status" dir="ltr" class="shrink-0 text-12-regular text-text-weak tabular-nums text-end" style={{ "min-inline-size": "4ch" }}>
           {props.count() ? `${props.index() + 1}/${props.count()}` : "0/0"}
         </div>
         <div class="flex items-center">
           <button
             type="button"
-            class="size-6 grid place-items-center rounded text-text-weak hover:bg-surface-base-hover hover:text-text-strong disabled:opacity-40 disabled:pointer-events-none"
+            class="size-6 shrink-0 grid place-items-center rounded text-text-weak hover:bg-surface-base-hover hover:text-text-strong focus-visible:outline-2 focus-visible:outline-border-interactive-base focus-visible:outline-offset-[-2px] disabled:opacity-40 disabled:pointer-events-none"
             disabled={props.count() === 0}
             aria-label={i18n.t("ui.fileSearch.previousMatch")}
             onClick={props.onPrev}
@@ -50,7 +53,7 @@ export function FileSearchBar(props: {
           </button>
           <button
             type="button"
-            class="size-6 grid place-items-center rounded text-text-weak hover:bg-surface-base-hover hover:text-text-strong disabled:opacity-40 disabled:pointer-events-none"
+            class="size-6 shrink-0 grid place-items-center rounded text-text-weak hover:bg-surface-base-hover hover:text-text-strong focus-visible:outline-2 focus-visible:outline-border-interactive-base focus-visible:outline-offset-[-2px] disabled:opacity-40 disabled:pointer-events-none"
             disabled={props.count() === 0}
             aria-label={i18n.t("ui.fileSearch.nextMatch")}
             onClick={props.onNext}
@@ -60,7 +63,7 @@ export function FileSearchBar(props: {
         </div>
         <button
           type="button"
-          class="size-6 grid place-items-center rounded text-text-weak hover:bg-surface-base-hover hover:text-text-strong"
+          class="size-6 shrink-0 grid place-items-center rounded text-text-weak hover:bg-surface-base-hover hover:text-text-strong focus-visible:outline-2 focus-visible:outline-border-interactive-base focus-visible:outline-offset-[-2px]"
           aria-label={i18n.t("ui.fileSearch.close")}
           onClick={props.onClose}
         >

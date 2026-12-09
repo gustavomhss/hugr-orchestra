@@ -93,11 +93,30 @@ for (const scheme of ["dark", "light"] as const) {
     await expect(chapter.locator(".mx-card h3")).toHaveText(["Server A repository", "one", "two"])
     await expect(card(page, root).locator(".mx-badge")).toHaveText(["local", "Active"])
     await expect(card(page, root).locator(".mx-badge.good")).toHaveText("Active")
+    await expect(card(page, root)).toHaveAttribute("data-active", "true")
     for (const sandbox of sandboxes)
       await expect(card(page, sandbox).locator(".mx-badge")).toHaveText(["sandbox", "Idle"])
+    const activeRim = await card(page, root).evaluate((element) => getComputedStyle(element).borderBlockStartColor)
+    const idleRim = await card(page, sandboxes[0]).evaluate((element) => getComputedStyle(element).borderBlockStartColor)
+    expect(activeRim).not.toBe(idleRim)
     await expect(card(page, root).locator(".mx-card-foot .mx-btn")).toHaveText(["Open Chat", "Configure"])
     await expect(card(page, sandboxes[0]).locator(".mx-card-foot .mx-btn")).toHaveText(["Use workspace", "Configure"])
     await page.screenshot({ path: test.info().outputPath(`${scheme}.png`), animations: "disabled" })
+    await page.setViewportSize({ width: 390, height: 740 })
+    const footer = card(page, root).locator(".mx-card-foot")
+    await expect(footer).toHaveCSS("display", "grid")
+    await expect.poll(() => footer.evaluate((element) => {
+      const bounds = element.getBoundingClientRect()
+      const buttons = Array.from(element.querySelectorAll("button"), (button) => button.getBoundingClientRect())
+      return buttons.length === 2 && buttons.every((box) =>
+        box.height >= 36 && box.left >= bounds.left - 1 && box.right <= bounds.right + 1) &&
+        Math.abs(buttons[0]!.width - buttons[1]!.width) <= 1
+    })).toBe(true)
+    await expect.poll(() => chapter.locator(".mx-card").evaluateAll((cards) =>
+      cards.every((card) => card.scrollWidth <= card.clientWidth + 1))).toBe(true)
+    await page.screenshot({ path: test.info().outputPath(`${scheme}-compact.png`), animations: "disabled" })
+    expect(writes(mock.requests)).toEqual([])
+    await page.setViewportSize({ width: 1440, height: 900 })
 
     await card(page, sandboxes[0]).getByRole("button", { name: "Use workspace", exact: true }).click()
     await expect(page).toHaveURL(/\/new-session\?draftId=[^&]+$/)

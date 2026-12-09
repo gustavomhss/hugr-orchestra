@@ -64,6 +64,7 @@
 
         > :where(div, h2) {
           min-width: 0;
+          max-inline-size: 100%;
           overflow-wrap: anywhere;
         }
 
@@ -100,7 +101,7 @@
           user-select: none;
           font-weight: 530;
           font-size: 15px;
-          line-height: 20px;
+          line-height: 1.4;
           letter-spacing: -0.13px;
           color: var(--v2-text-text-base);
           font-variation-settings: "slnt" 0;
@@ -115,7 +116,7 @@
           user-select: none;
           font-weight: 440;
           font-size: 13px;
-          line-height: 20px;
+          line-height: 1.6;
           letter-spacing: -0.04px;
           color: var(--v2-text-text-muted);
           font-variation-settings: "slnt" 0;
@@ -147,6 +148,11 @@
           &:focus-visible {
             outline: 2px solid var(--v2-border-border-focus);
             outline-offset: -2px;
+          }
+
+          &:is(:disabled, [aria-disabled="true"]) {
+            cursor: not-allowed;
+            opacity: 0.5;
           }
         }
 
@@ -238,5 +244,26 @@
   }
   [data-component="dialog-v2"] :is([data-slot="dialog-header"], [data-slot="dialog-footer"]) {
     padding-block: 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  [data-component="dialog-v2"] [data-slot="dialog-header"] {
+    padding-inline: 12px;
+  }
+  [data-component="dialog-v2"] [data-slot="dialog-footer"] {
+    padding-inline: 12px;
+  }
+  [data-component="dialog-v2"] [data-slot="dialog-footer"] > [data-component="button-v2"] {
+    flex: 1 1 108px;
+    min-block-size: 36px;
+  }
+}
+@media (pointer: coarse) {
+  [data-component="dialog-v2"] [data-slot="dialog-close-button"] {
+    inline-size: 32px;
+    block-size: 32px;
+    margin-block-start: 0;
+    margin-inline-end: 0;
   }
 }

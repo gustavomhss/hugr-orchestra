@@ -59,7 +59,7 @@ export function SessionPermissionDock(props: {
           <Button variant="ghost" size="normal" data-action="prompt-stop-run" onClick={() => props.onStop()}>
             {language.t("orchestra.chat.stop")}
           </Button>
-          <div data-slot="permission-footer-actions">
+          <div data-slot="permission-footer-actions" aria-busy={props.responding}>
             <Button variant="ghost" size="normal" onClick={() => props.onDecide("reject")} disabled={props.responding}>
               {language.t("ui.permission.deny")}
             </Button>
@@ -92,7 +92,7 @@ export function SessionPermissionDock(props: {
       <Show when={hookMessage()}>
         <div data-slot="permission-row">
           <span data-slot="permission-spacer" aria-hidden="true" />
-          <div data-slot="permission-hint">{hookMessage()}</div>
+          <div data-slot="permission-hint" dir="auto">{hookMessage()}</div>
         </div>
       </Show>
 
@@ -112,7 +112,7 @@ export function SessionPermissionDock(props: {
             <div data-slot="permission-patterns">
               <For each={props.request.patterns}>
                 {(pattern) => (
-                  <code class="text-12-regular text-text-base break-all whitespace-pre-wrap">{pattern}</code>
+                  <code dir="ltr" class="text-12-regular text-text-base whitespace-pre-wrap [overflow-wrap:anywhere]">{pattern}</code>
                 )}
               </For>
             </div>

@@ -74,11 +74,11 @@ export function AtlasChangeIntent(props: {
   }
 
   return (
-    <section class="ati-intent" data-atlas-v2="change-intent">
+    <section class="ati-intent" data-atlas-v2="change-intent" aria-busy={state.loading}>
       <header>
         <div>
           <span class="atw-eyebrow">{language.t("orchestra.atlas.impact.intentTitle")}</span>
-          <h2>{current()?.declaration.title ?? language.t("orchestra.atlas.impact.associateIntent")}</h2>
+          <h2 dir="auto">{current()?.declaration.title ?? language.t("orchestra.atlas.impact.associateIntent")}</h2>
           <p>{language.t("orchestra.atlas.impact.intentDescription")}</p>
         </div>
         <Show when={!current()}>
@@ -108,18 +108,18 @@ export function AtlasChangeIntent(props: {
           <details class="ati-intent-declaration">
             <summary>
               {language.t("orchestra.atlas.impact.intentOrigin")}
-              <code>{association().declaration.contractRevision}</code>
+              <code dir="ltr">{association().declaration.contractRevision}</code>
               <Icon name="chev" />
             </summary>
             <div class="ati-intent-source">
               <Icon name="fact" />
               <div>
                 <strong>{language.t("orchestra.atlas.impact.intentOrigin")}</strong>
-                <code>{association().source.path}</code>
+                <code dir="ltr">{association().source.path}</code>
                 <details>
                   <summary>{language.t("orchestra.atlas.narrative.origin")}</summary>
-                  <code>{association().source.digestAlgorithm}</code>
-                  <code>{association().source.textDigest}</code>
+                  <code dir="ltr">{association().source.digestAlgorithm}</code>
+                  <code dir="ltr">{association().source.textDigest}</code>
                 </details>
               </div>
               <Btn
@@ -128,15 +128,15 @@ export function AtlasChangeIntent(props: {
                 onClick={openDeclaration}
               />
             </div>
-            <p class="ati-intent-purpose">{association().declaration.purpose}</p>
+            <p class="ati-intent-purpose" dir="auto">{association().declaration.purpose}</p>
             <div class="ati-intent-packages">
               <For each={workPackages()}>
                 {(wp) => (
                   <details>
                     <summary>
                       <span>
-                        <code>{wp.id}</code>
-                        <strong>{wp.title}</strong>
+                        <code dir="ltr">{wp.id}</code>
+                        <strong dir="auto">{wp.title}</strong>
                       </span>
                       <small>
                         {language.t("orchestra.atlas.impact.intentObjectCount", { count: wp.objects.length })}
@@ -144,7 +144,7 @@ export function AtlasChangeIntent(props: {
                       <Icon name="chev" />
                     </summary>
                     <div class="ati-intent-package-body">
-                      <p>{wp.intent}</p>
+                      <p dir="auto">{wp.intent}</p>
                       <Show when={wp.objects.length}>
                         <ul>
                           <For each={wp.objects.slice(0, state.limits[wp.id] ?? 20)}>
@@ -165,7 +165,7 @@ export function AtlasChangeIntent(props: {
                                 />
                                 <div>
                                   <small>{language.t(`orchestra.atlas.impact.kind.${object.kind}`)}</small>
-                                  <code>{object.path}</code>
+                                  <code dir="ltr">{object.path}</code>
                                   <Show when={object.id !== object.path}>
                                     <small>
                                       {props.report.orientations?.find((entry) => entry.id === object.id)?.nativeId ??

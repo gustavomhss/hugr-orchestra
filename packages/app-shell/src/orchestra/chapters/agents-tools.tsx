@@ -56,6 +56,7 @@ export function AgentToolsPanel(props: { detail?: AgentDetail; detailFailed?: bo
                         input.element = element
                       }}
                       type="search"
+                      dir="auto"
                       value={state.search}
                       aria-label={language.t("orchestra.agents.searchTools")}
                       placeholder={language.t("orchestra.agents.searchTools")}
@@ -97,7 +98,7 @@ export function AgentToolsPanel(props: { detail?: AgentDetail; detailFailed?: bo
                               <AgentIcon name="tools" />
                             </span>
                             <span class="agent-resource-identity">
-                              <code class="agent-resource-name" dir="auto">
+                              <code class="agent-resource-name" dir="ltr" title={tool.name}>
                                 {tool.name}
                               </code>
                               <span class="agent-resource-preview" dir="auto">
@@ -206,6 +207,7 @@ export function AgentToolkit(props: { detail?: AgentDetail; detailFailed?: boole
                         input.element = element
                       }}
                       type="search"
+                      dir="auto"
                       value={state.search}
                       aria-label={language.t("orchestra.agents.searchToolkit")}
                       placeholder={language.t("orchestra.agents.searchToolkit")}
@@ -264,7 +266,7 @@ export function AgentToolkit(props: { detail?: AgentDetail; detailFailed?: boole
                             </span>
                             <div class="agent-resource-identity">
                               <h3 class="agent-resource-name">
-                                <code dir="auto">{engine.id}</code>
+                                <code dir="ltr" title={engine.id}>{engine.id}</code>
                               </h3>
                               <span class="agent-engine-role">
                                 {language.t(`orchestra.agents.toolkit.role.${engine.role}`)}
@@ -285,13 +287,13 @@ export function AgentToolkit(props: { detail?: AgentDetail; detailFailed?: boole
                             <div>
                               <dt>{language.t("orchestra.agents.toolkitBrowser.version")}</dt>
                               <dd>
-                                <code dir="auto">{engine.version}</code>
+                                <code dir="ltr" title={engine.version}>{engine.version}</code>
                               </dd>
                             </div>
                             <div>
                               <dt>{language.t("orchestra.agents.toolkitBrowser.license")}</dt>
                               <dd>
-                                <code dir="auto">{engine.license}</code>
+                                <code dir="ltr">{engine.license}</code>
                               </dd>
                             </div>
                             <div class="agent-engine-upstream">
@@ -309,7 +311,7 @@ export function AgentToolkit(props: { detail?: AgentDetail; detailFailed?: boole
                                       name: engine.id,
                                     })}
                                   >
-                                    <span dir="auto">{engine.upstream}</span>
+                                    <span dir="ltr">{engine.upstream}</span>
                                     <AgentIcon name="arrow" />
                                   </a>
                                 </Show>

@@ -29,6 +29,7 @@ export function InboxDetail(props: {
   primary: Preference
   act: (run: () => Promise<unknown>, feedback: "saved" | "sent" | "triaged") => Promise<void>
   triage: (action: Action, id: string) => unknown
+  onBack: () => void
 }) {
   const t = useLanguage().t
   const item = props.item
@@ -39,13 +40,14 @@ export function InboxDetail(props: {
   const api = () => props.api
   const act = props.act
   const triage = props.triage
+  let composeArea: HTMLDivElement | undefined
   return (
-    <section class="inbox-item" id="inbox-item" aria-label={item.actor} data-kind={itemKind(item)}>
+    <section class="inbox-item" id="inbox-item" aria-label={item.actor} data-kind={itemKind(item)} aria-busy={store.busy}>
       <div class="inbox-item-toolbar">
         <button
           type="button"
           class="inbox-button inbox-back"
-          onClick={() => setStore({ selected: undefined, confirmation: undefined })}
+          onClick={props.onBack}
         >
           <Icon name="arrow-left" size="small" />
           {t("orchestra.inbox.back")}
@@ -124,9 +126,9 @@ export function InboxDetail(props: {
             </span>
           </Show>
           <div>
-            <h2>{item.actor}</h2>
+            <h2><bdi dir="auto">{item.actor}</bdi></h2>
             <p>
-              {item.context ?? t("orchestra.inbox.via", { source: t(`orchestra.inbox.source.${item.source}`) })}
+              <bdi dir="auto">{item.context ?? t("orchestra.inbox.via", { source: t(`orchestra.inbox.source.${item.source}`) })}</bdi>
             </p>
           </div>
         </header>
@@ -134,10 +136,10 @@ export function InboxDetail(props: {
           <span class="inbox-detail-notice">{t(`orchestra.inbox.notice.${item.notice}`)}</span>
         </Show>
         <Show when={item.title}>
-          <h3 class="inbox-item-title">{item.title}</h3>
+          <h3 class="inbox-item-title" dir="auto">{item.title}</h3>
         </Show>
-        <p class="inbox-message">
-          {item.source === "whatsapp" ? t("orchestra.inbox.whatsappBody") : item.snippet}
+        <p class="inbox-message" dir="auto">
+          <bdi dir="auto">{item.source === "whatsapp" ? t("orchestra.inbox.whatsappBody") : item.snippet}</bdi>
         </p>
         <Show when={item.personId || item.commitmentId}>
           <div class="inbox-context">
@@ -148,29 +150,33 @@ export function InboxDetail(props: {
         <Show
           when={store.composing !== item.id}
           fallback={
-            <div class="inbox-composer">
+            <div class="inbox-composer" ref={composeArea} aria-busy={store.busy}>
               <Show
                 when={!store.confirmation}
                 fallback={
                   <div class="inbox-confirmation">
-                    <h3>{t("orchestra.inbox.confirmTitle")}</h3>
+                    <h3 tabindex="-1">{t("orchestra.inbox.confirmTitle")}</h3>
                     <dl>
                       <dt>{t("orchestra.inbox.to")}</dt>
-                      <dd>{item.source === "mail" ? item.actor : store.confirmation?.thread}</dd>
-                    </dl>
-                    <Show when={item.source === "mail"}>
-                      <dl>
+                      <dd><bdi dir="auto">{item.source === "mail" ? item.actor : store.confirmation?.thread}</bdi></dd>
+                      <Show when={item.source === "mail"}>
                         <dt>{t("orchestra.inbox.thread")}</dt>
-                        <dd>{store.confirmation?.thread}</dd>
-                      </dl>
-                    </Show>
-                    <p class="inbox-confirm-text">{store.confirmation?.text}</p>
+                        <dd><bdi dir="auto">{store.confirmation?.thread}</bdi></dd>
+                      </Show>
+                    </dl>
+                    <p class="inbox-confirm-text" dir="auto" tabindex="0" role="region" aria-label={t("orchestra.inbox.confirmTitle")}><bdi dir="auto">{store.confirmation?.text}</bdi></p>
                     <div class="inbox-composer-actions">
                       <button
                         type="button"
                         class="inbox-button"
                         disabled={store.busy}
-                        onClick={() => setStore("confirmation", undefined)}
+                        onClick={() => {
+                          setStore("confirmation", undefined)
+                          queueMicrotask(() => {
+                            if (composeArea?.isConnected && store.composing === item.id && !store.confirmation)
+                              composeArea.querySelector("textarea")?.focus()
+                          })
+                        }}
                       >
                         {t("orchestra.inbox.edit")}
                       </button>
@@ -215,6 +221,7 @@ export function InboxDetail(props: {
                 </label>
                 <textarea
                   id={`reply-${item.id}`}
+                  dir="auto"
                   autofocus
                   value={store.drafts[item.id] ?? ""}
                   placeholder={t("orchestra.inbox.placeholder")}
@@ -253,13 +260,17 @@ export function InboxDetail(props: {
                       type="button"
                       class="inbox-button primary"
                       disabled={store.busy || !store.drafts[item.id]?.trim()}
-                      onClick={() =>
+                      onClick={() => {
                         setStore("confirmation", {
                           id: item.id,
                           text: store.drafts[item.id] ?? "",
                           thread: item.threadId,
                         })
-                      }
+                        queueMicrotask(() => {
+                          if (composeArea?.isConnected && store.confirmation?.id === item.id && store.confirmation.thread === item.threadId)
+                            composeArea.querySelector<HTMLHeadingElement>(".inbox-confirmation h3")?.focus()
+                        })
+                      }}
                     >
                       {t(
                         replyKind(item.source) === "comment"

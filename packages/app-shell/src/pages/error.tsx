@@ -226,6 +226,7 @@ export const ErrorPage: Component<ErrorPageProps> = (props) => {
   let recordedFatalError: Promise<void> | undefined
   const [store, setStore] = createStore({
     actionError: undefined as string | undefined,
+    exporting: false,
   })
 
   function ensureFatalErrorRecorded() {
@@ -273,24 +274,26 @@ export const ErrorPage: Component<ErrorPageProps> = (props) => {
 
   async function exportDebugLogs() {
     const exportLogs = platform.exportDebugLogs
-    if (!exportLogs) return
+    if (!exportLogs || store.exporting) return
+    setStore("exporting", true)
     await ensureFatalErrorRecorded()
       .then(() => exportLogs())
       .then(() => setStore("actionError", undefined))
       .catch((err) => {
         setStore("actionError", formatError(err, language.t))
       })
+      .finally(() => setStore("exporting", false))
   }
 
   return (
     <div
-      class="relative flex-1 h-screen w-screen min-h-0 flex flex-col items-center justify-center font-sans"
+      class="relative flex-1 h-dvh w-full min-h-0 min-w-0 overflow-y-auto overscroll-contain font-sans [scrollbar-width:thin]"
       data-tauri-drag-region
     >
-      <div class="w-2/3 max-w-3xl flex flex-col items-center justify-center gap-8">
-        <HugrSplash class="w-58.5 opacity-12 shrink-0" />
+      <section aria-labelledby="fatal-error-title" class="mx-auto min-h-full w-full max-w-3xl flex flex-col items-center justify-center gap-5 px-4 py-6 sm:px-8">
+        <HugrSplash class="w-44 max-w-[50vw] opacity-12 shrink-0 [@media(max-height:500px)]:w-28" />
         <div class="flex flex-col items-center gap-2 text-center">
-          <h1 class="text-lg font-medium text-text-strong">{language.t("error.page.title")}</h1>
+          <h1 id="fatal-error-title" class="text-lg font-medium text-text-strong [overflow-wrap:anywhere]">{language.t("error.page.title")}</h1>
           <p class="text-sm text-text-weak">{language.t(errorDescriptionKey(props.error))}</p>
         </div>
         <TextField
@@ -298,16 +301,17 @@ export const ErrorPage: Component<ErrorPageProps> = (props) => {
           readOnly
           copyable
           multiline
-          class="max-h-96 w-full font-mono text-xs no-scrollbar"
+          dir="ltr"
+          class="max-h-[min(384px,40dvh)] w-full min-w-0 font-mono text-xs [scrollbar-width:thin]"
           label={language.t("error.page.details.label")}
           hideLabel
         />
-        <div class="flex flex-row items-center justify-center gap-3 flex-wrap max-w-64">
-          <Button size="large" onClick={platform.restart}>
+        <div class="flex w-full max-w-lg flex-wrap items-center justify-center gap-2">
+          <Button size="large" class="min-h-9 max-w-full whitespace-normal" onClick={platform.restart}>
             {language.t("error.page.action.restart")}
           </Button>
           <Show when={platform.platform === "desktop" && platform.exportDebugLogs}>
-            <Button size="large" variant="ghost" onClick={exportDebugLogs}>
+            <Button size="large" variant="ghost" class="min-h-9 max-w-full whitespace-normal" disabled={store.exporting} aria-busy={store.exporting} onClick={exportDebugLogs}>
               {language.t("error.page.action.exportLogs")}
             </Button>
           </Show>
@@ -318,6 +322,7 @@ export const ErrorPage: Component<ErrorPageProps> = (props) => {
                 <Button
                   size="large"
                   disabled={reported()}
+                  class="min-h-9 max-w-full whitespace-normal"
                   onClick={() => {
                     Sentry.captureException(props.error)
                     setReported(true)
@@ -335,6 +340,7 @@ export const ErrorPage: Component<ErrorPageProps> = (props) => {
                   size="large"
                   variant="ghost"
                   onClick={checkForUpdates}
+                  aria-busy={["checking", "downloading", "installing"].includes(platform.updater?.state().status ?? "")}
                   disabled={["checking", "downloading", "installing"].includes(platform.updater?.state().status ?? "")}
                 >
                   {platform.updater?.state().status === "checking"
@@ -363,14 +369,14 @@ export const ErrorPage: Component<ErrorPageProps> = (props) => {
           </Show>
         </div>
         <Show when={store.actionError}>
-          {(message) => <p class="text-xs text-text-danger-base text-center max-w-2xl">{message()}</p>}
+          {(message) => <p role="alert" dir="auto" class="w-full max-w-2xl rounded-md border border-border-weaker-base bg-surface-base p-3 text-xs text-text-danger-base whitespace-pre-wrap [overflow-wrap:anywhere]">{message()}</p>}
         </Show>
         <Show when={platform.version}>
           {(version) => (
             <p class="text-xs text-text-weak">{language.t("error.page.version", { version: version() })}</p>
           )}
         </Show>
-      </div>
+      </section>
     </div>
   )
 }

@@ -9,8 +9,8 @@ import {
 } from "./atlas-v2-corpus.fixture"
 import { captureAtlasLayoutExperiment } from "./atlas-v2-layout.fixture"
 
-// Separate B06 experiment so an ELK failure cannot interrupt B08's twelve product captures.
-test("Atlas BASE compares the current spatial layout with ELK @production-channel", async ({
+// Camera comparison v2 is independent of B08 captures and does not replace the historical B06 receipt.
+test("Atlas compares current camera-world layout with ELK @production-channel", async ({
   browser,
   baseURL,
 }, testInfo) => {
@@ -56,7 +56,21 @@ test("Atlas BASE compares the current spatial layout with ELK @production-channe
     await expect(explorer.locator("[data-presentation]")).toHaveAttribute("data-presentation", "map")
     await expect(explorer.locator("details[data-coverage]")).toHaveAttribute("data-coverage", "partial")
     const select = explorer.locator(`article[data-node-id="${ATLAS_CORPUS_ANCHOR}"] button.atv-node-select`)
+    // The map owns its camera; locator.click's implicit DOM scroll must not
+    // move the viewport away from that camera. Reveal the object via the
+    // supported focus path before delivering a real pointer activation.
+    const viewport = explorer.locator('.atv-canvas-scroll[data-presentation="map"]')
+    await expect(viewport).toHaveAttribute("data-ready", "true")
     await expect(select).toBeEnabled()
+    await select.focus()
+    await expect(select).toBeFocused()
+    await expect(select).toBeInViewport({ ratio: 1 })
+    await expect.poll(() => select.evaluate((button) => {
+      const rect = button.getBoundingClientRect()
+      const target = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2)
+      const viewport = button.closest(".atv-canvas-scroll")!
+      return { exposed: !!target && button.contains(target), left: viewport.scrollLeft, top: viewport.scrollTop }
+    })).toEqual({ exposed: true, left: 0, top: 0 })
     await select.click()
     const inspector = explorer.locator('[data-atlas-v2="inspector"]')
     await expect(inspector).toHaveAttribute("data-selected-id", ATLAS_CORPUS_ANCHOR)
@@ -78,16 +92,16 @@ test("Atlas BASE compares the current spatial layout with ELK @production-channe
       ),
     ).toEqual([])
     expect(errors).toEqual([])
-    const manifest = testInfo.outputPath("atlas-v2-layout-manifest.json")
+    const manifest = testInfo.outputPath("atlas-v2-camera-layout-manifest.json")
     await writeFile(
       manifest,
       JSON.stringify(
         {
-          schemaVersion: 1,
-          contract: "AT2-R1",
-          purpose: "B06 bounded engine comparison, independent of B08 product captures",
+          schemaVersion: 2,
+          contract: "AT2-R1 / camera layout diagnostic v2",
+          purpose: "Bounded camera-world engine comparison, independent of B06 historical acceptance and B08 product captures",
           status: "MEASURED_PENDING_REVIEW",
-          baseGate: "PENDING",
+          baseGate: "NOT_REASSESSED",
           producedAt: new Date().toISOString(),
           runtime: { node: process.version, browser: browser.version(), bundle: testInfo.config.metadata.bundle },
           provenance: corpus.provenance,
@@ -101,7 +115,7 @@ test("Atlas BASE compares the current spatial layout with ELK @production-channe
         2,
       ) + "\n",
     )
-    await testInfo.attach("Atlas B06 native corpus and bounded layout experiment", {
+    await testInfo.attach("Atlas native corpus and bounded camera layout experiment v2", {
       path: manifest,
       contentType: "application/json",
     })

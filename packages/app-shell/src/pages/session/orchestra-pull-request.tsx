@@ -154,7 +154,7 @@ export function OrchestraPullRequest(props: { sessionID?: string; files: () => P
                       <fieldset class="orchestra-pr-fields" disabled={state.busy}>
                         <label class="mx-field">
                           <span>{language.t("orchestra.chat.pr.titleField")}</span>
-                          <input name="title" required value={state.proposal.title} onInput={field("title")} />
+                          <input name="title" dir="auto" required value={state.proposal.title} onInput={field("title")} />
                         </label>
                         <div class="mx-fields">
                           <label class="mx-field">
@@ -170,6 +170,7 @@ export function OrchestraPullRequest(props: { sessionID?: string; files: () => P
                           <span>{language.t("orchestra.chat.pr.body")}</span>
                           <textarea
                             name="description"
+                            dir="auto"
                             value={state.proposal.description}
                             onInput={field("description")}
                           />
@@ -179,11 +180,11 @@ export function OrchestraPullRequest(props: { sessionID?: string; files: () => P
                     <Match when={state.created}>
                       {(created) => (
                         <>
-                          <h3 class="orchestra-pr-heading">{state.proposal.title}</h3>
+                          <h3 class="orchestra-pr-heading" dir="auto">{state.proposal.title}</h3>
                           <p class="mx-note" role="status">
                             {language.t("orchestra.chat.pr.created")}{" "}
                             <ExternalLink href={created().url} class="mx-link" data-action="pr-open">
-                              {created().url}
+                              <bdi dir="ltr">{created().url}</bdi>
                             </ExternalLink>
                           </p>
                         </>
@@ -192,8 +193,8 @@ export function OrchestraPullRequest(props: { sessionID?: string; files: () => P
                     <Match when={state.failure}>
                       {(failure) => (
                         <>
-                          <h3 class="orchestra-pr-heading">{state.proposal.title}</h3>
-                          <pre class="mx-log">{state.proposal.description}</pre>
+                          <h3 class="orchestra-pr-heading" dir="auto">{state.proposal.title}</h3>
+                          <pre class="mx-log" dir="auto" tabIndex={0} aria-label={language.t("orchestra.chat.pr.body")}>{state.proposal.description}</pre>
                           <p class="mx-note" role="status" data-reason={failure().reason}>
                             {reason(failure())}
                           </p>

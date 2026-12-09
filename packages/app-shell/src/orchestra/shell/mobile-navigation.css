@@ -1,5 +1,7 @@
 .orchestra-mobile-navigation-trigger {
   inline-size: 32px;
+  min-inline-size: 32px;
+  align-items: center;
   justify-content: center;
 }
 .orchestra-mobile-navigation-overlay {
@@ -17,10 +19,12 @@
   padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px);
   background: var(--v2-background-bg-base);
   border-inline-end: 1px solid var(--orchestra-border);
+  box-shadow: var(--mx-shadow, var(--v2-elevation-overlay));
   box-sizing: border-box;
   overflow: hidden;
   min-block-size: 0;
   max-inline-size: 100%;
+  overscroll-behavior: contain;
 }
 .orchestra-mobile-navigation .orchestra-sidebar {
   display: flex;
@@ -31,4 +35,17 @@
 }
 .orchestra-mobile-navigation .orchestra-sidebar > .orchestra-navigation-toggle {
   display: flex;
+}
+
+.orchestra-mobile-navigation .orchestra-navigation {
+  padding-block-end: 16px;
+  scroll-padding-block-end: 16px;
+}
+@media (max-height: 480px) {
+  .orchestra-mobile-navigation .orchestra-sidebar > .orchestra-brand {
+    padding-block: 4px 8px;
+  }
+  .orchestra-mobile-navigation .orchestra-sidebar-foot {
+    padding-block-start: 6px;
+  }
 }

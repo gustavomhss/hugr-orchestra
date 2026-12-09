@@ -5,8 +5,10 @@
   min-block-size: 34px;
   min-inline-size: 0;
   max-block-size: 100%;
-  gap: 3px;
+  gap: 4px;
   overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
   padding-block-start: 6px;
   border-block-start: 1px solid var(--border-weak);
   font-size: var(--orchestra-font-size-sm);
@@ -14,8 +16,9 @@
 
 .zen-linux-heading {
   display: flex;
+  min-inline-size: 0;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
 }
 
 .zen-linux button {
@@ -28,6 +31,7 @@
   background: transparent;
   color: var(--text-strong);
   font: inherit;
+  line-height: 1.45;
   text-align: start;
   cursor: pointer;
 }
@@ -74,6 +78,8 @@
 
 .zen-linux-detail,
 .zen-linux p {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   color: var(--text-weak);
   font-size: var(--orchestra-font-size-xs);
 }
@@ -81,6 +87,8 @@
 .zen-linux-apps {
   margin: 0;
   padding: 0;
+  display: grid;
+  gap: 2px;
   list-style: none;
 }
 
@@ -110,11 +118,35 @@
 
 .zen-browser-shell.is-sidebar-collapsed .zen-linux-apps button {
   text-align: center;
-  padding-inline: 0;
+  padding-inline: 2px;
   font-weight: 600;
 }
 
 .zen-browser-shell.is-sidebar-collapsed .zen-linux p {
   font-size: var(--orchestra-font-size-2xs);
   margin-inline: 0;
+}
+
+.zen-linux-heading {
+  flex-wrap: wrap;
+}
+.zen-linux-heading > button {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.zen-linux-heading > .zen-linux-open {
+  min-inline-size: min(76px, 100%);
+}
+.zen-browser-shell.is-sidebar-collapsed .zen-linux-heading > .zen-linux-open {
+  min-inline-size: 0;
+}
+.zen-linux-apps > li {
+  min-inline-size: 0;
+}
+.zen-linux p[role="alert"] {
+  color: var(--zen-error-text, var(--text-critical-base));
+  padding: 7px;
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--zen-error, var(--surface-base));
 }

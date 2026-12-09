@@ -31,6 +31,9 @@
   }
 
   /* Headings: Sized by level, distinguished by color and spacing */
+  :is(h1, h2, h3, h4, h5, h6) {
+    overflow-wrap: anywhere;
+  }
   h1 {
     font-size: 17px;
     color: var(--v2-text-text-base);
@@ -90,7 +93,13 @@
 
   a:hover {
     text-decoration: underline;
-    text-underline-offset: 2px;
+    text-underline-offset: 3px;
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--v2-border-border-focus);
+    outline-offset: 2px;
+    border-radius: 2px;
   }
 
   /* Lists */
@@ -137,7 +146,7 @@
 
   li > p + p {
     display: block;
-    margin-top: 0.5rem;
+    margin-block-start: 0.5rem;
   }
 
   li::marker {
@@ -158,9 +167,9 @@
 
   /* Blockquotes */
   blockquote {
-    border-inline-start: 0.5px solid var(--v2-border-border-base);
+    border-inline-start: 2px solid var(--v2-border-border-base);
     margin: 1rem 0;
-    padding-inline-start: 0.5rem;
+    padding-inline-start: 0.75rem;
     color: var(--v2-text-text-muted);
     font-style: normal;
   }
@@ -203,52 +212,34 @@
 
   [data-slot="markdown-copy-button"] {
     position: absolute;
-    top: 4px;
+    inset-block-start: 4px;
     inset-inline-end: 4px;
     opacity: 0;
+    pointer-events: none;
     transition: opacity 0.15s ease;
     z-index: 1;
   }
 
   [data-component="markdown-code"]:hover [data-slot="markdown-copy-button"],
-  [data-slot="markdown-copy-button"]:focus-within {
+  [data-slot="markdown-copy-button"]:focus-within,
+  [data-slot="markdown-copy-button"]:is([data-copied="true"], [data-failed="true"]) {
     opacity: 1;
+    pointer-events: auto;
   }
 
-  [data-slot="markdown-copy-button"] [data-check-icon] {
-    display: none;
-  }
-
-  [data-slot="markdown-copy-button"] [data-fail-icon] {
-    display: none;
-  }
-
-  [data-slot="markdown-copy-button"][data-copied="true"] [data-copy-icon],
-  [data-slot="markdown-copy-button"][data-failed="true"] [data-copy-icon] {
-    display: none;
-  }
-
-  [data-slot="markdown-copy-button"][data-failed="true"] {
-    opacity: 1;
-  }
-
-  [data-slot="markdown-copy-button"][data-failed="true"] [data-fail-icon] {
-    display: inline-flex;
-  }
-
-  [data-slot="markdown-copy-button"][data-copied="true"] [data-check-icon] {
-    display: inline-flex;
+  /* Exactly one icon is mounted by MarkdownCopyButton. Keep the feedback
+     readable over the code and keep its 28px frame stable across all states. */
+  [data-slot="markdown-copy-button"] [data-component="icon-button-v2"] {
+    background-color: var(--v2-background-bg-layer-01);
+    box-shadow: inset 0 0 0 0.5px var(--v2-border-border-muted);
   }
 
   pre {
     margin-top: 12px;
     margin-bottom: 24px;
     overflow: auto;
-
-    scrollbar-width: none;
-    &::-webkit-scrollbar {
-      display: none;
-    }
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
   }
 
   :not(pre) > code {
@@ -288,6 +279,8 @@
     font-size: var(--font-size-base);
     display: block;
     overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
   }
 
   th,
@@ -297,17 +290,19 @@
     padding: 12px;
     text-align: start;
     vertical-align: top;
+    overflow-wrap: anywhere;
   }
 
   th {
     color: var(--v2-text-text-base);
     font-weight: var(--font-weight-medium);
     border-bottom: 0.5px solid var(--v2-border-border-base);
+    background: var(--v2-background-bg-layer-01);
   }
 
   /* Images */
   img {
-    max-width: 100%;
+    max-inline-size: 100%;
     height: auto;
     border-radius: 4px;
     margin: 1.5rem 0;
@@ -317,6 +312,19 @@
 
 [data-component="markdown"] > * {
   unicode-bidi: plaintext;
+}
+
+@media (hover: none) {
+  [data-component="markdown"] [data-slot="markdown-copy-button"] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-component="markdown"] [data-slot="markdown-copy-button"] {
+    transition: none;
+  }
 }
 
 body[data-new-layout] [data-component="markdown"] {

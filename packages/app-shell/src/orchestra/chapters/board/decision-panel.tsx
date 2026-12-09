@@ -47,7 +47,7 @@ export function DecisionsPanel(props: {
           </p>
         </Match>
         <Match when={props.decisions && props.decisions.length === 0}>
-          <p class="board-quiet">{t("orchestra.decisions.empty")}</p>
+          <p class="board-quiet" role="status">{t("orchestra.decisions.empty")}</p>
         </Match>
         <Match when={props.decisions}>
           <div class="money-decisions" ref={list}>
@@ -71,12 +71,12 @@ export function DecisionsPanel(props: {
                       <span class="board-chip">{t("orchestra.decisions.overturned")}</span>
                     </Show>
                   </header>
-                  <h3>{row.decision.question}</h3>
+                  <h3 dir="auto">{row.decision.question}</h3>
                   <ul class="money-options" aria-label={t("orchestra.decisions.options")}>
                     <For each={row.decision.options}>
                       {(option) => (
                         <li data-chosen={option.id === row.decision.chosen} data-recommended={option.id === row.decision.recommended}>
-                          <span>{option.label}</span>
+                          <span dir="auto">{option.label}</span>
                           <Show when={option.id === row.decision.recommended}>
                             <em>{t("orchestra.decisions.recommended")}</em>
                           </Show>
@@ -85,14 +85,14 @@ export function DecisionsPanel(props: {
                     </For>
                   </ul>
                   <p class="money-answer">
-                    <span class="money-quiet">{t("orchestra.decisions.answer")}</span> <b>{row.decision.chosenLabel}</b>
+                    <span class="money-quiet">{t("orchestra.decisions.answer")}</span> <b><bdi>{row.decision.chosenLabel}</bdi></b>
                     <Show when={row.decision.text}>{(text) => <> · {text()}</>}</Show>
                   </p>
                   <Show when={against(row.decision)}>
                     <p class="board-held-note">{t("orchestra.decisions.against")}</p>
                   </Show>
                   <p class="money-answer">
-                    <span class="money-quiet">{t("orchestra.decisions.outcome")}</span> {row.decision.outcome}
+                    <span class="money-quiet">{t("orchestra.decisions.outcome")}</span> <bdi>{row.decision.outcome}</bdi>
                   </p>
                   <Show when={row.replaces}>
                     {(old) => (
@@ -137,19 +137,19 @@ export function DecisionsPanel(props: {
                                   checked={pick() === option.id}
                                   onChange={() => setPick(option.id)}
                                 />
-                                <span>{label(row.decision, option.id)}</span>
-                                <span class="money-quiet">{option.consequence}</span>
+                                <span class="money-option-label" dir="auto">{label(row.decision, option.id)}</span>
+                                <span class="money-quiet money-option-consequence" dir="auto">{option.consequence}</span>
                               </label>
                             )}
                           </For>
                         </fieldset>
                         <label class="money-field">
                           <span>{t("orchestra.decisions.overturn.text")}</span>
-                          <input class="board-input" value={why()} onInput={(event) => setWhy(event.currentTarget.value)} />
+                          <input class="board-input" dir="auto" value={why()} onInput={(event) => setWhy(event.currentTarget.value)} />
                         </label>
                         <Show when={failure()}>
                           {(error) => (
-                            <p class="mx-error" role="alert">
+                            <p class="mx-error" role="alert" dir="auto">
                               {error()}
                             </p>
                           )}
@@ -171,7 +171,7 @@ export function DecisionsPanel(props: {
           </div>
         </Match>
         <Match when={true}>
-          <p class="board-quiet board-loading">{t("orchestra.board.loading")}</p>
+          <p class="board-quiet board-loading" role="status">{t("orchestra.board.loading")}</p>
         </Match>
       </Switch>
     </Sheet>

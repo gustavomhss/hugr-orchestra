@@ -25,9 +25,11 @@
     }
     [data-slot="session-review-v2-sidebar-header"] {
       padding-block: 8px;
+      min-inline-size: 0;
     }
     [data-slot="session-review-v2-sidebar-tree"] .scroll-view__viewport {
       padding-block-end: 8px;
+      scroll-padding-block: 4px 8px;
     }
     [data-slot="session-review-v2-preview"] {
       margin-block-start: 10px;
@@ -39,6 +41,7 @@
       flex-wrap: wrap;
       padding-block: 6px;
       gap: 6px;
+      min-inline-size: 0;
     }
     .session-review-v2-toolbar-group--segments {
       gap: 8px;
@@ -48,6 +51,7 @@
     }
     [data-slot="session-review-v2-file-title"] {
       overflow: hidden;
+      min-inline-size: 0;
     }
     [data-slot="session-review-v2-file-name"] {
       flex: 0 1 auto;
@@ -115,6 +119,7 @@
   body[data-new-layout] [data-slot="orchestra-review-views"] button[data-active] {
     background: var(--orchestra-surface-active);
     color: var(--orchestra-text);
+    font-weight: 560;
   }
 
   body[data-new-layout] [data-slot="orchestra-review-views"] button:active:where(:not(:disabled, [aria-disabled="true"])) {
@@ -135,6 +140,7 @@
 
   body[data-new-layout] [data-slot="orchestra-review-mode"] {
     min-inline-size: 0;
+    max-inline-size: 100%;
     margin-inline-start: auto;
   }
 }
@@ -225,10 +231,14 @@ html[data-color-scheme="light"] .orchestra-pr-dialog {
 .orchestra-pr-dialog .mx-log {
   margin: 0 0 12px;
   white-space: pre-wrap;
+  line-height: 1.6;
+  scrollbar-width: thin;
 }
 
 .orchestra-pr-dialog .mx-note {
   margin: 0 0 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
 /* The fieldset only disables the fields while the request runs; the fields keep the mock's layout. */
@@ -265,5 +275,39 @@ html[data-color-scheme="light"] .orchestra-pr-dialog {
   body[data-new-layout] [data-session-tab="files"] > :last-child {
     flex: 1;
     min-block-size: 0;
+  }
+}
+
+.orchestra-pr-dialog .mx-dialog-head > div {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.orchestra-pr-dialog .mx-dialog-head > .mx-link {
+  flex: none;
+}
+.orchestra-pr-dialog textarea {
+  min-block-size: 120px;
+  max-block-size: max(120px, 44dvh);
+  resize: vertical;
+}
+.orchestra-pr-dialog .mx-log {
+  max-block-size: min(360px, 46dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+.orchestra-pr-dialog .mx-log:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+}
+@media (max-width: 440px) {
+  .orchestra-pr-dialog .mx-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .orchestra-pr-dialog .mx-dialog-foot > .mx-btn {
+    flex: 1 1 112px;
+    min-block-size: 36px;
+    justify-content: center;
+    text-align: center;
   }
 }

@@ -1,6 +1,15 @@
 /* Shortcuts screen additions to the shared kit: a row may carry several key combinations, the
    mock's `.ic` close glyph, and the mock dialog inside the app's dialog layer (the dialog-v2
    container defaults would otherwise win on size and paint). */
+.shortcuts-toolbar .mx-search {
+  flex: 1 1 160px;
+}
+.shortcuts-clear-search {
+  flex: none;
+}
+.shortcuts-table {
+  container: shortcut-inventory / inline-size;
+}
 .shortcuts-keys {
   display: inline-flex;
   flex: 0 1 auto;
@@ -24,6 +33,34 @@
   overflow-wrap: anywhere;
 }
 
+.shortcuts-keys > kbd {
+  min-block-size: 22px;
+  padding-inline: 7px;
+  font-family: var(--mx-mono);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  box-shadow: inset 0 -1px 0 var(--mx-line);
+}
+[data-mx-page="orchestra-shortcuts"] [data-shortcut-id] .mx-grow {
+  min-inline-size: 0;
+}
+@container shortcut-inventory (max-width: 420px) {
+  .shortcuts-table [data-shortcut-id].mx-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+  .shortcuts-table [data-shortcut-id].mx-row > .mx-grow {
+    grid-column: 1 / -1;
+  }
+  .shortcuts-table .shortcuts-keys {
+    justify-content: flex-start;
+    align-items: center;
+  }
+  .shortcuts-table [data-shortcut-id].mx-row > .mx-btn {
+    min-block-size: 36px;
+  }
+}
 .shortcuts-ic {
   inline-size: 16px;
   block-size: 16px;
@@ -72,4 +109,29 @@
 body:has(.shortcuts-dialog) [data-component="dialog-overlay"] {
   background: var(--mx-backdrop);
   backdrop-filter: var(--orchestra-scrim-filter);
+}
+
+.shortcuts-dialog input[name="binding"] {
+  font-family: var(--mx-mono);
+  font-variant-numeric: tabular-nums;
+}
+.shortcuts-dialog input[name="binding"]:focus-visible {
+  outline-offset: 2px;
+}
+@container shortcut-inventory (max-width: 260px) {
+  .shortcuts-table [data-shortcut-id].mx-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .shortcuts-table [data-shortcut-id].mx-row > .mx-btn {
+    inline-size: 100%;
+    justify-content: center;
+  }
+}
+@media (max-width: 420px) {
+  .shortcuts-dialog .mx-dialog-foot > .mx-btn {
+    flex: 1 1 120px;
+    min-block-size: 36px;
+    justify-content: center;
+    text-align: center;
+  }
 }

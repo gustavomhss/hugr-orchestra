@@ -2,6 +2,42 @@
 .mx-page[data-mx-page="cicd"] {
   --cicd-accent: var(--orchestra-accent);
 }
+/* The Actions heading already names the parent context. The embedded chapter is a local section. */
+.actions-page [data-mx-page="cicd"] > .mx-inner {
+  inline-size: 100%;
+  max-inline-size: 1020px;
+  padding-block: 20px 32px;
+}
+.actions-page [data-mx-page="cicd"] .mx-heading h1 {
+  font-size: var(--orchestra-font-size-2xl);
+  line-height: 1.35;
+}
+.actions-page [data-mx-page="cicd"] .mx-heading {
+  margin-block-end: 18px;
+}
+.actions-page [data-mx-page="cicd"] .mx-search {
+  font-size: var(--orchestra-font-size-sm);
+}
+.actions-page [data-mx-page="cicd"] .mx-section {
+  margin-block: 24px 10px;
+  font-size: var(--orchestra-font-size-lg);
+  line-height: 1.4;
+}
+.actions-page [data-mx-page="cicd"] .mx-card > p:not(.mx-error) {
+  margin-block: 10px 12px;
+  font-family: var(--mx-mono);
+  font-size: var(--orchestra-font-size-xs);
+  line-height: 1.6;
+}
+.actions-page [data-mx-page="cicd"] .mx-inner > .mx-note {
+  margin-block-start: 16px;
+}
+[data-mx-page="cicd"] [data-slot="cicd-workflows"] .mx-row strong {
+  font-family: var(--mx-mono);
+  font-weight: 500;
+  font-size: var(--orchestra-font-size-sm);
+  line-height: 1.5;
+}
 
 /* Mock `.ic`: 16-unit stroke icons. */
 .cicd-ic {
@@ -43,7 +79,9 @@
   overflow-wrap: anywhere;
   gap: 9px;
   align-items: center;
+  min-block-size: 36px;
   padding: 8px 10px;
+  line-height: 1.5;
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-sm);
   color: var(--mx-strong);
@@ -61,6 +99,10 @@
 
 .cicd-choice:has(input:not(:disabled)):hover {
   background: var(--orchestra-overlay-hover);
+}
+.cicd-choice:has(input:disabled) {
+  cursor: not-allowed;
+  opacity: 0.6;
 }
 .cicd-choice:has(input:checked) {
   border-color: var(--mx-blue);
@@ -89,8 +131,19 @@
   flex: 1 1 180px;
   min-inline-size: 0;
 }
+.mx-page[data-mx-page="cicd"] .cicd-clear-search {
+  flex: none;
+  max-inline-size: 100%;
+  white-space: normal;
+}
 .mx-page[data-mx-page="cicd"] .mx-row {
   flex-wrap: wrap;
+}
+.mx-page[data-mx-page="cicd"] .mx-row > .mx-grow {
+  flex: 1 1 160px;
+}
+.mx-page[data-mx-page="cicd"] .mx-card-foot > div {
+  max-inline-size: 100%;
 }
 .mx-page[data-mx-page="cicd"] .mx-search::placeholder {
   color: var(--mx-dim);
@@ -111,4 +164,70 @@
 .mx-page[data-mx-page="cicd"] .mx-search:focus-visible {
   outline: 2px solid var(--mx-blue);
   outline-offset: 1px;
+}
+
+/* Keep pipeline actions and source rows reachable in narrow embedded panels. */
+.mx-page[data-mx-page="cicd"] > .mx-inner {
+  container: cicd-inventory / inline-size;
+}
+.mx-page[data-mx-page="cicd"] .mx-card-foot {
+  border-block-start: 1px solid var(--mx-line);
+}
+@container cicd-inventory (max-width: 440px) {
+  .mx-page[data-mx-page="cicd"] .mx-card-foot > div {
+    flex: 1 1 100%;
+  }
+  .mx-page[data-mx-page="cicd"] .mx-card-foot .mx-btn {
+    flex: 1 1 112px;
+    min-block-size: 36px;
+    text-align: center;
+    justify-content: center;
+  }
+  .mx-page[data-mx-page="cicd"] [data-slot="cicd-workflows"] .mx-row > .mx-btn {
+    flex: 1 1 100%;
+    min-block-size: 36px;
+    justify-content: center;
+  }
+}
+.cicd-dialog .mx-log:focus-visible {
+  outline-offset: -2px;
+}
+
+.mx-page[data-mx-page="cicd"] .cicd-command-preview {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  min-inline-size: 0;
+  max-block-size: 9rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--mx-soft);
+  color: var(--mx-strong);
+  font: var(--orchestra-font-size-sm) / 1.6 var(--mx-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.mx-page[data-mx-page="cicd"] .cicd-command-preview:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+}
+.cicd-dialog .cicd-command-editor {
+  min-block-size: 120px;
+  max-block-size: max(140px, 42dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  resize: vertical;
+  font-family: var(--mx-mono);
+}
+.cicd-dialog .mx-error {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+.cicd-dialog [data-slot="cicd-log"] {
+  max-block-size: min(420px, 52dvh);
+  overflow: auto;
 }

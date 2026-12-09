@@ -86,21 +86,22 @@ export function ResearchResult(props: { value: unknown; sessionID?: string }) {
         <section
           data-component="research-result"
           aria-labelledby={`${documentID}-terminal`}
+          class="min-w-0 [overflow-wrap:anywhere]"
           style={{ "padding-block": "0.75rem", "text-align": "start" }}
         >
-          <p id={`${documentID}-terminal`} dir="auto">
+          <p id={`${documentID}-terminal`} dir="auto" class="rounded-md border border-border-weaker-base bg-surface-base px-3 py-2 font-medium">
             {i18n.t(`ui.research.terminal.${value().terminal.reason}`)}
           </p>
-          <Show when={card()} fallback={<p dir="auto">{i18n.t("ui.research.unverified")}</p>}>
+          <Show when={card()} fallback={<p role="status" dir="auto" class="rounded-md border border-border-weaker-base px-3 py-2 text-text-weak">{i18n.t("ui.research.unverified")}</p>}>
             {(answer) => (
               <>
                 <p dir="auto">{i18n.t(`ui.research.sufficiency.${answer().sufficiency}`)}</p>
                 <Markdown text={answer().answer} />
-                <For each={answer().limitations}>{(limit) => <p dir="auto">{limit}</p>}</For>
+                <For each={answer().limitations}>{(limit) => <p dir="auto" class="border-s-2 border-border-weaker-base ps-3 leading-relaxed text-text-weak">{limit}</p>}</For>
               </>
             )}
           </Show>
-          <div style={{ display: "flex", "flex-wrap": "wrap", gap: "0.5rem" }}>
+          <div class="min-w-0" style={{ display: "flex", "flex-wrap": "wrap", gap: "0.5rem" }}>
             <For each={documents()}>
               {(receipt) => (
                 <Button
@@ -109,6 +110,7 @@ export function ResearchResult(props: { value: unknown; sessionID?: string }) {
                   disabled={!canOpen(receipt) || (isSelected(receipt) && state.pending)}
                   aria-controls={documentID}
                   aria-pressed={isSelected(receipt)}
+                  aria-busy={isSelected(receipt) && state.pending}
                   onClick={() => void open(receipt)}
                   style={{
                     "white-space": "normal",
@@ -116,7 +118,7 @@ export function ResearchResult(props: { value: unknown; sessionID?: string }) {
                     "max-inline-size": "100%",
                     "overflow-wrap": "anywhere",
                     "block-size": "auto",
-                    "min-block-size": "1.5rem",
+                    "min-block-size": "2rem",
                     "padding-block": "0.125rem",
                   }}
                 >
@@ -131,6 +133,7 @@ export function ResearchResult(props: { value: unknown; sessionID?: string }) {
           </p>
           <div
             id={documentID}
+            classList={{ "min-w-0 rounded-md border border-border-weaker-base p-3": !!selected() }}
             role={selected() ? "region" : undefined}
             aria-labelledby={selected() ? `${documentID}-title` : undefined}
             aria-busy={!!selected() && state.pending}
@@ -138,7 +141,7 @@ export function ResearchResult(props: { value: unknown; sessionID?: string }) {
             <Show when={selected()}>
               {(receipt) => (
                 <>
-                  <h3 id={`${documentID}-title`} dir="auto">
+                  <h3 id={`${documentID}-title`} dir="auto" class="mb-3 border-b border-border-weaker-base pb-2 font-medium">
                     {receipt().title}
                   </h3>
                   <Show when={state.document !== undefined}>

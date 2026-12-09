@@ -83,12 +83,14 @@ export function IntegrationsScreen(props: { model: Model; basic: boolean; profil
               <input name="bearer" type="password" dir="ltr" required autocomplete="off" disabled={disabled()} />
             </label>
             <p class="mx-note">{language.t("orchestra.integrations.authHint")}</p>
-            <button type="submit" class="mx-btn" disabled={disabled()}>
-              {language.t("orchestra.integrations.applyAuth")}
-            </button>
-            <button type="button" class="mx-btn" onClick={() => auth.current?.reset()}>
-              {language.t("orchestra.integrations.cancel")}
-            </button>
+            <div class="integrations-controls integrations-auth-actions">
+              <button type="button" class="mx-btn" onClick={() => auth.current?.reset()}>
+                {language.t("orchestra.integrations.cancel")}
+              </button>
+              <button type="submit" class="mx-btn" disabled={disabled()}>
+                {language.t("orchestra.integrations.applyAuth")}
+              </button>
+            </div>
           </form>
         </Show>
         <div class="integrations-controls">
@@ -177,11 +179,13 @@ export function IntegrationsScreen(props: { model: Model; basic: boolean; profil
                       void props.model.select({ ...current, connection: { ...current.connection } })
                     }}
                   >
-                    <bdi>{item()?.connection.provider}</bdi>
-                    <Show when={item()?.label}>
-                      <bdi>{item()?.label}</bdi>
-                    </Show>
-                    <bdi dir="ltr">
+                    <span class="integrations-select-identity">
+                      <bdi>{item()?.connection.provider}</bdi>
+                      <Show when={item()?.label}>
+                        <bdi class="integrations-account-label">{item()?.label}</bdi>
+                      </Show>
+                    </span>
+                    <bdi class="integrations-select-id" dir="ltr" title={id}>
                       <code>{id}</code>
                     </bdi>
                   </button>
@@ -249,8 +253,8 @@ export function IntegrationsScreen(props: { model: Model; basic: boolean; profil
                           void props.model.selectTarget({ target: { ...current.target } })
                         }}
                       >
-                        <bdi>{item()?.target.environment}</bdi>
-                        <bdi dir="ltr">
+                        <span class="integrations-select-identity"><bdi>{item()?.target.environment}</bdi></span>
+                        <bdi class="integrations-select-id" dir="ltr" title={id}>
                           <code>{id}</code>
                         </bdi>
                       </button>
@@ -310,11 +314,11 @@ export function IntegrationsScreen(props: { model: Model; basic: boolean; profil
                 {(id) => {
                   const item = () => props.model.state.bindings.find((item) => item.sessionID === id)
                   return (
-                    <li class="mx-card" hidden={!item()}>
-                      <bdi dir="ltr">
+                    <li class="mx-card integrations-binding-card" hidden={!item()}>
+                      <bdi class="integrations-binding-identity" dir="ltr">
                         <code>{id}</code>
                       </bdi>
-                      <ul>
+                      <ul class="integrations-binding-actions">
                         <For each={item()?.actions ?? []}>
                           {(action) => (
                             <li>

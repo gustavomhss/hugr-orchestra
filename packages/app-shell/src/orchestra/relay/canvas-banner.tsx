@@ -29,7 +29,7 @@ export function canvasBanner(props: BannerProps, copy: ReturnType<typeof useRela
     return (
       <div class="wf-banner">
         <Ic name="test" />
-        <span>{copy.t("orchestra.hooks.canvas.test", { label: props.test.label, result: props.test.result })}</span>
+        <span role="status" dir="auto" title={props.test.label}>{copy.t("orchestra.hooks.canvas.test", { label: props.test.label, result: props.test.result })}</span>
         <small>{copy.t("orchestra.hooks.canvas.graphOnly")}</small>
         <button type="button" class="mx-btn" onClick={props.onClearTest}>
           {copy.t("orchestra.hooks.canvas.clear")}
@@ -59,10 +59,10 @@ export function canvasBanner(props: BannerProps, copy: ReturnType<typeof useRela
             })
     return (
       <div class="wf-banner" classList={{ warm: run.status === "parked" }}>
-        <span class={`wf-dot ${RUN_TONE[run.status]}`} />
-        <span>{text}</span>
+        <span class={`wf-dot ${RUN_TONE[run.status]}`} aria-hidden="true" />
+        <span role="status" title={text}>{text}</span>
         <Show when={!viewing && run.version !== undefined && run.version !== props.document.versionCounter}>
-          <small>v{run.version}</small>
+          <small dir="ltr">v{run.version}</small>
         </Show>
         <button
           type="button"
@@ -90,8 +90,8 @@ export function canvasBanner(props: BannerProps, copy: ReturnType<typeof useRela
     const current = installed.version === props.document.activeVersionId
     return (
       <div class="wf-banner" classList={{ warm: !current }}>
-        <span class={`wf-dot ${current ? "good" : "warm"}`} />
-        <span>
+        <span class={`wf-dot ${current ? "good" : "warm"}`} aria-hidden="true" />
+        <span dir="auto" role="status">
           {[
             installed.unpublished
               ? copy.t("orchestra.hooks.canvas.installedUnpublished", { profile: props.profile })

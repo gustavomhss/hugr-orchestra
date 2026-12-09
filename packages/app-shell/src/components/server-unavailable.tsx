@@ -8,10 +8,10 @@ import { ServerConnection, useServer } from "@/context/server"
 export function ServerUnavailable(props: { onRetry: () => void }) {
   const language = useLanguage()
   return (
-    <div role="alert" data-slot="server-unavailable" class="size-full flex-1 min-h-0 flex items-center justify-center">
-      <div class="px-6 flex flex-col items-center justify-center text-center gap-4">
-        <div class="text-16-medium text-text max-w-md">{language.t("error.serverSDK.noServerAvailable")}</div>
-        <ButtonV2 variant="neutral" size="normal" onClick={props.onRetry}>
+    <div role="alert" data-slot="server-unavailable" class="size-full flex-1 min-h-0 min-w-0 overflow-y-auto overscroll-contain [scrollbar-width:thin]">
+      <div class="min-h-full px-4 py-6 flex flex-col items-center justify-center text-center gap-4">
+        <div class="text-16-medium text-text max-w-md [overflow-wrap:anywhere]">{language.t("error.serverSDK.noServerAvailable")}</div>
+        <ButtonV2 variant="neutral" size="normal" class="min-h-9 max-w-full whitespace-normal" onClick={props.onRetry}>
           {language.t("orchestra.chat.loadFailed.retry")}
         </ButtonV2>
       </div>

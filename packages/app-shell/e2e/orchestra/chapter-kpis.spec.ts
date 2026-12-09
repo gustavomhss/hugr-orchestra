@@ -145,6 +145,29 @@ for (const scheme of ["dark", "light"] as const) {
     const models = home(page).locator('[data-component="home-model-row"]')
     expect(await models.locator(".home-chip").allTextContents()).toEqual(["gpt", "sonnet"])
     expect(await models.locator(".home-row-value").allTextContents()).toEqual(["1.2M", "600k"])
+    // Chart baselines should stay aligned even when notes or translated labels wrap.
+    const charts = await home(page).locator(".home-kpi").evaluateAll((tiles) =>
+      tiles.map((tile) => ({
+        top: tile.getBoundingClientRect().top,
+        bottom: tile.querySelector(".home-bars")!.getBoundingClientRect().bottom,
+      })),
+    )
+    for (const chart of charts) {
+      for (const peer of charts.filter((candidate) => Math.abs(candidate.top - chart.top) < 0.5)) {
+        expect(Math.abs(chart.bottom - peer.bottom)).toBeLessThan(0.5)
+      }
+    }
+    const model = models.first()
+    const passiveBackground = await model.evaluate((element) => getComputedStyle(element).backgroundColor)
+    await model.hover()
+    expect(await model.evaluate((element) => getComputedStyle(element).backgroundColor)).toBe(passiveBackground)
+    await expect(models.last()).toHaveCSS("border-bottom-width", "0px")
+    const rankingBottomGap = await models.last().evaluate((element) => {
+      const card = element.closest(".home-block")!
+      return card.getBoundingClientRect().bottom - element.getBoundingClientRect().bottom
+    })
+    expect(rankingBottomGap).toBeGreaterThanOrEqual(0)
+    expect(rankingBottomGap).toBeLessThanOrEqual(2)
     expect(requests.map((url) => [url.origin, url.pathname, url.searchParams.get("location[directory]")])).toEqual([
       [serverA, "/api/activity/session", directory],
     ])
@@ -415,6 +438,23 @@ test("at 700px Home keeps the project list and lays tiles in two columns without
       ),
     })),
   ).toEqual({ page: true, home: true })
+  await page.setViewportSize({ width: 390, height: 740 })
+  const first = rows(page).first()
+  const title = first.locator(".home-row-title > bdi")
+  await expect(title).toHaveAttribute("title", "Recorded session 1")
+  await expect(title).toHaveCSS("-webkit-line-clamp", "2")
+  await expect(first.locator(".home-live")).toBeVisible()
+  await expect.poll(() => first.evaluate((element) => {
+    const bounds = element.getBoundingClientRect()
+    const title = element.querySelector(".home-row-title > bdi")!.getBoundingClientRect()
+    const live = element.querySelector(".home-live")!.getBoundingClientRect()
+    return title.width > 0 && live.width > 0 &&
+      title.bottom <= live.top + 1 &&
+      [title, live].every((box) => box.left >= bounds.left - 1 && box.right <= bounds.right + 1)
+  })).toBe(true)
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+  await first.scrollIntoViewIfNeeded()
+  await page.screenshot({ path: test.info().outputPath("home-compact-sessions.png") })
 })
 
 test("no selected profile shows no KPIs and reads nothing", async ({ page }) => {

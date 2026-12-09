@@ -48,7 +48,7 @@ export function Logs(props: ViewProps) {
               <div class="log-title"><strong><bdi>{job()?.name ?? props.t("orchestra.actions.noLog")}</bdi></strong>
                 <small><Show when={job()}>{(item) => <><bdi>{runnerLabel(item(), props.t)}</bdi><span aria-hidden="true"> · </span>
                   <span>{jobDuration(item())}</span></>}</Show></small></div>
-              <input type="search" class="mx-search" value={view.query} maxlength={512} placeholder={props.t("orchestra.actions.searchLog")}
+              <input type="search" dir="auto" class="mx-search" value={view.query} maxlength={512} placeholder={props.t("orchestra.actions.searchLog")}
                 aria-label={props.t("orchestra.actions.searchLog")} onInput={(event) => setView("query", event.currentTarget.value)} />
               <button type="button" class="mx-btn" disabled={!readable() || state.log.status === "loading"}
                 onClick={() => { const item = job(); if (item) void props.model.previewLog(item.id) }}>
@@ -68,7 +68,7 @@ export function Logs(props: ViewProps) {
               <Match when={state.log.status === "ready"}>
                 <Show when={state.logTruncated || lines().length > 400}><p class="provider-note" role="status">{props.t("orchestra.actions.logTruncated")}</p></Show>
                 <Show when={lines().length} fallback={<Empty title={props.t("orchestra.actions.noMatches")} />}>
-                  <div class="log-output" dir="ltr" tabindex="0" aria-label={props.t("orchestra.actions.logs")}>
+                  <div class="log-output" dir="ltr" tabindex="0" role="region" aria-label={props.t("orchestra.actions.logs")}>
                     <For each={lines().slice(0, 400)}>{(line) => <div class="log-line" classList={{ error: /✕|exit code [1-9]\d*/.test(line.text) }}>
                       <span aria-hidden="true">{line.number}</span><code>{line.text}</code>
                     </div>}</For>
@@ -89,7 +89,7 @@ export function Artifacts(props: ViewProps) {
   const items = createMemo(() => { const value = run(); return value ? runArtifacts(state, value.id) : [] })
   return <section class="actions-detail detail-artifacts" aria-label={props.t("orchestra.actions.artifacts")}>
     <div class="detail-list-heading"><div><h2>{props.t("orchestra.actions.artifacts")}</h2><small>{props.t("orchestra.actions.artifacts.detail")}</small></div>
-      <span class="mx-badge">{props.t("orchestra.actions.outputs", { count: items().length })}</span></div>
+      <span class="mx-badge" role="status">{props.t("orchestra.actions.outputs", { count: items().length })}</span></div>
     <Switch>
       <Match when={state.artifacts.status === "loading" || state.run.status === "loading"}><Empty title={props.t("orchestra.actions.loading")} busy /></Match>
       <Match when={state.artifacts.status === "error" || state.run.status === "error"}>
@@ -134,7 +134,7 @@ export function ArtifactRow(props: ViewProps & { item: Actions.Resource }) {
   }
   return <div class="mx-row detail-artifact-row">
     <span class="mx-mark"><Icon name="box" /></span>
-    <div class="mx-grow"><strong><bdi>{props.item.name}</bdi></strong>
+    <div class="mx-grow"><strong><bdi title={props.item.name}>{props.item.name}</bdi></strong>
       <small>{props.t("orchestra.actions.runMetadata", { run: owner(), size: size(), expiry: expiry() })}</small></div>
     <span class="mx-badge" classList={{ good: available() }}>{props.t(expired() ? "orchestra.actions.expired" : available() ? "orchestra.actions.available" : "orchestra.actions.unavailable")}</span>
     <div class="detail-row-actions">

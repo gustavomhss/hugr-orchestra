@@ -38,6 +38,8 @@
 .atq-flow-preview strong {
   color: var(--mx-strong);
   font-weight: 500;
+  font-family: var(--mx-emphasis);
+  line-height: 1.5;
 }
 .atq-flow-preview code {
   font-size: var(--orchestra-font-size-xs);
@@ -53,12 +55,14 @@
 .atq-saved-row > .atq-saved-entry {
   flex: 1;
   min-inline-size: 0;
+  max-inline-size: 100%;
 }
 .atq-lineage > .mx-btn,
 .atq-saved-row > .mx-btn {
   max-inline-size: 100%;
   white-space: normal;
   overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 .atq-artifact-controls > .atw-error {
   margin: 0 var(--atw-gutter) 18px;
@@ -80,7 +84,9 @@
     align-items: stretch;
   }
   .atq-saved-row > .mx-btn {
-    align-self: flex-end;
+    align-self: stretch;
+    justify-content: center;
+    min-block-size: 36px;
     max-inline-size: 100%;
   }
 }
