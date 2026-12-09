@@ -122,3 +122,14 @@ The next account cut adds an engine-keyed safe observation to the actual registr
 Verified every generated file against its SHA-256 manifest; both generator passes and installed outputs matched. Integrated only the three differing files at `2b5d1e2`, with the exact generated Git blob IDs: Promise client `d433619c6707876c389565dbc549927f9e971f4f`, Effect client `d1c430e0a2eae9e4b94f1d23c8d19b42f5f354cb`, types `f8459a4cac5d850b5e8972314c47392a3a5b6b39`. Guards and Atlas Guard passed on the account and HTTP source cuts. Nix and final-head typecheck remain pending.
 
 UI discovery now consumes the generated client, refuses unqualified/unavailable choices and preserves an explicitly configured missing host without converting it to Native Mode. The legacy Claude sign-in action remains provider-specific and is not proof of generalized login routing or entitlement. The new selector is qualified only after the targeted app and actual Client HTTP regressions pass.
+
+
+## WP03 — registry-backed selector and concurrent visual campaign reconciliation
+
+| Revision / run | Scope | Result |
+| --- | --- | --- |
+| `7af012e` / [48402269900](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48402269900) | App unit tests, discovery and engine identity preservation | Success. |
+| `7af012e` / [48402281112](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48402281112) | Real HTTP, generated Promise/Effect client and exerciser | Success. |
+| `7af012e` / [48402275345](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48402275345) | Production Chromium provider chapter | 4 passed, 2 failed. Both failures reported enabled for DOM options containing the native disabled attribute; correct assertions to the browser's actual HTMLOptionElement.disabled property, retaining all engine-write and sign-in assertions. Retest required. |
+
+The concurrent visual campaign #1977 advanced `dev` from `8a5e61a` to `77b5043`. Compared complete changed directory trees, finding four shared files: provider browser spec, agent profile, Claude mode section and providers list. Merge candidate `d74f17b` contains both parents, exactly the original 80 plugin paths relative to the new dev base, with 76 unchanged plugin blob identities and four deliberately combined files. All other dev paths remain untouched. The original visual search assertions, accessibility refinements and provider layout changes are preserved. The PR was verified mergeable at this merge commit; final combined-head qualification remains pending.

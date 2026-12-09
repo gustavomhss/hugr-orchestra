@@ -245,7 +245,8 @@ test("v2: Claude mode engine write and sign-in states", async ({ page }) => {
   await expect(section.getByRole("heading", { name: "Plugin Mode" })).toBeVisible()
   const engine = section.getByRole("combobox", { name: "Maestro execution mode" })
   await expect(engine).toHaveValue("orchestra")
-  await expect(engine.locator('option[value="claude-code"]')).toBeDisabled()
+  // Native HTMLOptionElement.disabled is the browser selection gate, not the combobox's accessibility state.
+  await expect(engine.locator('option[value="claude-code"]')).toHaveJSProperty("disabled", true)
   expect(patches(mock)).toEqual([])
 
   // Claude Code opens the browser itself, so the app must not open the fallback URL on its own.
@@ -273,7 +274,7 @@ test("v2: Claude mode engine write and sign-in states", async ({ page }) => {
   await section.getByLabel("Paste the code from the sign-in page").fill(" abc#state ")
   await submit.click()
   await expect(section.getByText("Signed in as me@example.com · Max")).toBeVisible()
-  await expect(engine.locator('option[value="claude-code"]')).toBeEnabled()
+  await expect(engine.locator('option[value="claude-code"]')).toHaveJSProperty("disabled", false)
   await engine.selectOption("claude-code")
   await expect.poll(() => patches(mock).at(-1)).toEqual({ agents: { maestro: { engine: "claude-code" } } })
   await expect(engine).toHaveValue("claude-code")
@@ -307,7 +308,9 @@ test("v2: plugin selector uses registered hosts and preserves an unavailable con
   const engine = page.locator("[data-providers-claude-mode]").getByRole("combobox", { name: "Maestro execution mode" })
   await expect(engine).toHaveValue("missing-engine")
   await expect(engine.locator('option[value="missing-engine"]')).toContainText("Not registered")
-  await expect(engine.locator('option[value="fixture-unqualified"]')).toBeDisabled()
+  await expect(engine.locator('option[value="fixture-unqualified"]')).toHaveJSProperty("disabled", true)
+  await expect(engine.locator('option[value="fixture-ready"]')).toHaveJSProperty("disabled", false)
+  await expect(engine.locator('option[value="missing-engine"]')).toHaveJSProperty("disabled", true)
   await expect(engine.locator('option[value="claude-code"]')).toHaveCount(0)
   expect(patches(mock)).toEqual([])
   await engine.selectOption("fixture-ready")
