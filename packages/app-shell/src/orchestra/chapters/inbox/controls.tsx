@@ -288,7 +288,7 @@ export function InboxConnections(props: {
               />
             </div>
             <div class="inbox-source-reader">
-              <form id="inbox-connect" class="inbox-connect" autocomplete="off" onSubmit={(event) => void connect(event)}>
+              <form id="inbox-connect" class="inbox-connect" autocomplete="off" aria-busy={store.busy} onSubmit={(event) => void connect(event)}>
                 <h3 class="inbox-connect-heading">
                   <SourceMark source={store.source} />
                   {t(`orchestra.inbox.source.${store.source}`)}
@@ -314,6 +314,7 @@ export function InboxConnections(props: {
                     <input
                       type="email"
                       dir="ltr"
+                      spellcheck={false}
                       required
                       disabled={store.busy}
                       value={store.email}
@@ -346,6 +347,7 @@ export function InboxConnections(props: {
                     <input
                       type="url"
                       dir="ltr"
+                      spellcheck={false}
                       required={store.source === "jira"}
                       disabled={store.busy}
                       value={store.site}

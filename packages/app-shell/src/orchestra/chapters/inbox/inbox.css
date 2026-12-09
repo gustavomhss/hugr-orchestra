@@ -1637,3 +1637,113 @@ html[data-color-scheme] body[data-new-layout] [data-component="dialog-v2"] [data
     position: static;
   }
 }
+
+/* Reader and connection details remain usable without changing acquisition or send behavior. */
+.inbox-filter-summary {
+  display: flex;
+  justify-content: flex-end;
+  padding: 4px var(--inbox-row-padding) 8px;
+  border-block-end: 1px solid var(--mx-line);
+}
+.inbox-filter-summary > .inbox-button {
+  min-block-size: 30px;
+  white-space: normal;
+}
+.inbox-list {
+  scroll-padding-block: 8px;
+}
+.inbox-item {
+  scroll-padding-block: 56px 12px;
+}
+.inbox-item-title {
+  text-wrap: pretty;
+  max-inline-size: 50ch;
+}
+.inbox-confirmation .inbox-confirm-text {
+  max-block-size: min(360px, 46dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scroll-padding-block: 8px;
+}
+.inbox-confirmation .inbox-confirm-text:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+}
+.inbox-composer textarea {
+  max-block-size: max(140px, 46dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.inbox-work-source {
+  min-inline-size: 0;
+}
+.inbox-work-source .inbox-feed-card {
+  padding: 14px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-soft);
+  gap: 8px;
+}
+.inbox-feed-card > h4 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.inbox-work-source fieldset,
+.inbox-slack-scope fieldset {
+  min-inline-size: 0;
+  max-block-size: min(260px, 42dvh);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scroll-padding-block: 8px;
+}
+.inbox-work-source fieldset label,
+.inbox-slack-scope fieldset label {
+  align-items: flex-start;
+  border-radius: var(--orchestra-radius-sm);
+  padding: 4px;
+}
+.inbox-work-source fieldset label:focus-within,
+.inbox-slack-scope fieldset label:focus-within {
+  background: var(--mx-soft);
+  outline: 1px solid var(--mx-rim);
+}
+.inbox-work-source fieldset label > input,
+.inbox-slack-scope fieldset label > input {
+  flex: none;
+  margin-block-start: 3px;
+}
+.inbox-work-source fieldset label > bdi,
+.inbox-slack-scope fieldset label > bdi {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.inbox-work-source :is(p[role="alert"], .inbox-slack-scope p[role="alert"]) {
+  padding: 8px 10px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-sm);
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+.inbox-slack-scope .inbox-work-actions > .mx-btn {
+  margin: 0;
+}
+@container inbox-sources (max-width: 440px) {
+  .inbox-work-source .inbox-work-actions > .mx-btn,
+  .inbox-slack-scope .inbox-work-actions > .mx-btn {
+    flex: 1 1 110px;
+    min-block-size: 36px;
+    justify-content: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+@container inbox (max-width: 420px) {
+  .inbox-filter-summary > .inbox-button {
+    inline-size: 100%;
+    min-block-size: 36px;
+    justify-content: center;
+  }
+}

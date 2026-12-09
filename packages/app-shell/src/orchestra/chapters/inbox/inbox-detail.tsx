@@ -42,7 +42,7 @@ export function InboxDetail(props: {
   const triage = props.triage
   let composeArea: HTMLDivElement | undefined
   return (
-    <section class="inbox-item" id="inbox-item" aria-label={item.actor} data-kind={itemKind(item)}>
+    <section class="inbox-item" id="inbox-item" aria-label={item.actor} data-kind={itemKind(item)} aria-busy={store.busy}>
       <div class="inbox-item-toolbar">
         <button
           type="button"
@@ -136,9 +136,9 @@ export function InboxDetail(props: {
           <span class="inbox-detail-notice">{t(`orchestra.inbox.notice.${item.notice}`)}</span>
         </Show>
         <Show when={item.title}>
-          <h3 class="inbox-item-title"><bdi dir="auto">{item.title}</bdi></h3>
+          <h3 class="inbox-item-title" dir="auto">{item.title}</h3>
         </Show>
-        <p class="inbox-message">
+        <p class="inbox-message" dir="auto">
           <bdi dir="auto">{item.source === "whatsapp" ? t("orchestra.inbox.whatsappBody") : item.snippet}</bdi>
         </p>
         <Show when={item.personId || item.commitmentId}>
@@ -150,7 +150,7 @@ export function InboxDetail(props: {
         <Show
           when={store.composing !== item.id}
           fallback={
-            <div class="inbox-composer" ref={composeArea}>
+            <div class="inbox-composer" ref={composeArea} aria-busy={store.busy}>
               <Show
                 when={!store.confirmation}
                 fallback={
@@ -164,7 +164,7 @@ export function InboxDetail(props: {
                         <dd><bdi dir="auto">{store.confirmation?.thread}</bdi></dd>
                       </Show>
                     </dl>
-                    <p class="inbox-confirm-text"><bdi dir="auto">{store.confirmation?.text}</bdi></p>
+                    <p class="inbox-confirm-text" dir="auto" tabindex="0" role="region" aria-label={t("orchestra.inbox.confirmTitle")}><bdi dir="auto">{store.confirmation?.text}</bdi></p>
                     <div class="inbox-composer-actions">
                       <button
                         type="button"

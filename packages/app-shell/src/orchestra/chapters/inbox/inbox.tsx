@@ -59,6 +59,10 @@ export default function Inbox(props: ChapterPageProps) {
   })
   const visible = createMemo(() => shown(store.items, store.view, store.source, store.query, store.kind))
   const filtered = () => store.query.trim().length > 0 || store.source !== "all"
+  const clearFilters = () => {
+    setStore({ source: "all", query: "", confirmation: undefined })
+    searchInput?.focus()
+  }
   const counts = createMemo(() => ({
     all: shown(store.items, store.view, store.source, store.query).length,
     message: shown(store.items, store.view, store.source, store.query, "message").length,
@@ -147,6 +151,7 @@ export default function Inbox(props: ChapterPageProps) {
       if (!workspace?.isConnected || store.selected) return
       const row = [...workspace.querySelectorAll<HTMLButtonElement>(".inbox-row")].find((button) => button.dataset.itemId === id)
       if (row?.getClientRects().length) row.focus()
+      else searchInput?.focus()
     })
   }
 
@@ -241,6 +246,12 @@ export default function Inbox(props: ChapterPageProps) {
                     aria-label={t("orchestra.inbox.search")}
                     value={store.query}
                     onInput={(event) => setStore({ query: event.currentTarget.value, confirmation: undefined })}
+                    onKeyDown={(event) => {
+                      if (event.key !== "Escape" || event.isComposing || !store.query) return
+                      event.preventDefault()
+                      event.stopPropagation()
+                      setStore({ query: "", confirmation: undefined })
+                    }}
                   />
                 </label>
                 <select
@@ -283,6 +294,11 @@ export default function Inbox(props: ChapterPageProps) {
                 </button>
               </div>
             </div>
+            <Show when={filtered() && visible().length > 0}>
+              <div class="inbox-filter-summary">
+                <button type="button" class="inbox-button" onClick={clearFilters}>{t("orchestra.inbox.clearFilters")}</button>
+              </div>
+            </Show>
             <Show when={store.feedback}>
               {(feedback) => (
                 <div
@@ -304,7 +320,7 @@ export default function Inbox(props: ChapterPageProps) {
               <div class="inbox-list-pane">
                 <div class="inbox-list-heading">
                   <span>{t(`orchestra.inbox.kind.${store.kind}`)}</span>
-                  <span>{visible().length}</span>
+                  <span role="status">{visible().length.toLocaleString(language.intl())}</span>
                 </div>
                 <Show
                   when={!store.failed}
@@ -344,10 +360,7 @@ export default function Inbox(props: ChapterPageProps) {
                             <button
                               type="button"
                               class="inbox-button"
-                              onClick={() => {
-                                setStore({ source: "all", query: "" })
-                                searchInput?.focus()
-                              }}
+                              onClick={clearFilters}
                             >
                               {t("orchestra.inbox.clearFilters")}
                             </button>
@@ -356,7 +369,16 @@ export default function Inbox(props: ChapterPageProps) {
                       </div>
                     }
                   >
-                    <div class="inbox-list" role="list" aria-label={t("orchestra.inbox.title")}>
+                    <div class="inbox-list" role="list" aria-label={t("orchestra.inbox.title")} onKeyDown={(event) => {
+                      if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey || event.altKey || store.busy) return
+                      if (!["ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) return
+                      const rows = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>(".inbox-row:not(:disabled)"))
+                      const active = rows.indexOf(event.target as HTMLButtonElement)
+                      if (active < 0) return
+                      const index = event.key === "Home" ? 0 : event.key === "End" ? rows.length - 1 : Math.max(0, Math.min(rows.length - 1, active + (event.key === "ArrowDown" ? 1 : -1)))
+                      event.preventDefault()
+                      rows[index]?.focus()
+                    }}>
                       <For each={visible()}>
                         {(item) => (
                           <div role="listitem">
@@ -445,7 +467,7 @@ export default function Inbox(props: ChapterPageProps) {
                 when={selected()}
                 keyed
                 fallback={
-                  <div class="inbox-empty inbox-idle">
+                  <div class="inbox-empty inbox-idle" role="status">
                     <span class="inbox-empty-mark" aria-hidden="true"><InboxMark /></span>
                     <h2>{t("orchestra.inbox.select")}</h2>
                     <p>{t("orchestra.inbox.selectBody")}</p>
