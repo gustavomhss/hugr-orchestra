@@ -158,6 +158,8 @@
 }
 .fe-choice {
   display: flex;
+  min-inline-size: 0;
+  box-sizing: border-box;
   align-items: flex-start;
   gap: 12px;
   padding: 12px 14px;
@@ -275,6 +277,15 @@
   }
   .fe-perms li > span:not(.mx-badge) {
     flex-basis: calc(100% - 44px);
+  }
+  .fe-perms li > .mx-btn {
+    min-block-size: 36px;
+    max-inline-size: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .fe-choice {
+    padding: 10px 12px;
   }
 }
 

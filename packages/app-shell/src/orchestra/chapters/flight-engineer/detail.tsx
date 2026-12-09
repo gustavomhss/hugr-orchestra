@@ -196,9 +196,9 @@ export function MeetingDetail(props: { meetings: Meetings | undefined; id: strin
   const row = (item: Item, extra?: JSX.Element, tag?: JSX.Element, trail?: string) => (
     <li class="fe-item" data-status={item.status}>
       <div class="fe-item-main">
-        <p>{item.text}</p>
+        <p dir="auto">{item.text}</p>
         <div class="fe-item-meta">
-          <span>{trail ? `${who(item.asserter)} · ${trail}` : who(item.asserter)}</span>
+          <bdi>{trail ? `${who(item.asserter)} · ${trail}` : who(item.asserter)}</bdi>
           {tag}
           <Show when={item.status !== "claimed"}>
             <MxBadge tone={item.status === "confirmed" ? "good" : "bad"}>
@@ -213,10 +213,11 @@ export function MeetingDetail(props: { meetings: Meetings | undefined; id: strin
         </div>
         <Show when={item.quote}>
           <blockquote class="fe-quote">
-            <Show when={jumpable(item)} fallback={<span>{item.quote}</span>}>
+            <Show when={jumpable(item)} fallback={<span dir="auto">{item.quote}</span>}>
               <button
                 type="button"
                 class="fe-jump"
+                dir="auto"
                 onClick={() => jump(item)}
                 title={t("orchestra.flightEngineer.detail.jump")}
               >
@@ -582,7 +583,7 @@ export function MeetingDetail(props: { meetings: Meetings | undefined; id: strin
                                     : "orchestra.flightEngineer.them",
                                 )}
                               </strong>
-                              <span>{segment.text}</span>
+                              <span dir="auto">{segment.text}</span>
                             </li>
                           )}
                         </For>

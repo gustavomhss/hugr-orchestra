@@ -52,6 +52,9 @@
   border-radius: var(--orchestra-radius-md);
   background: var(--mx-soft);
 }
-.fe-recovery-actions .mx-btn { max-inline-size: 100%; white-space: normal; overflow-wrap: anywhere; }
+.fe-recovery-actions .mx-btn { max-inline-size: 100%; white-space: normal; overflow-wrap: anywhere; min-block-size: 34px; }
 .fe-recovery-item time { color: var(--mx-dim); font-variant-numeric: tabular-nums; font-size: var(--orchestra-font-size-sm); }
 .fe-recovery-item > h3 { font-size: var(--orchestra-font-size-lg); }
+@container flight-engineer (max-width: 420px) {
+  .fe-recovery-actions > .mx-btn { flex: 1 1 120px; justify-content: center; text-align: center; }
+}

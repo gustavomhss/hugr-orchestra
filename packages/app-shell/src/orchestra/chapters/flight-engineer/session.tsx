@@ -118,7 +118,7 @@ function Readiness(props: { flight: Flight; value: LiveReadiness; openSettings: 
         <span class="fe-ico"><Glyph name="microphone" /></span>
         <div class="mx-grow">
           <strong>{t("orchestra.flightEngineer.microphone")}</strong>
-          <small>{props.value.microphone?.label ?? t("orchestra.flightEngineer.microphone.none")}</small>
+          <small><bdi>{props.value.microphone?.label ?? t("orchestra.flightEngineer.microphone.none")}</bdi></small>
         </div>
         {source("microphone", true)}
       </div>
@@ -156,7 +156,7 @@ function Readiness(props: { flight: Flight; value: LiveReadiness; openSettings: 
         <span class="fe-ico"><Glyph name="model" /></span>
         <div class="mx-grow">
           <strong>{t("orchestra.flightEngineer.model")}</strong>
-          <small>{props.value.answerModel?.id ?? t("orchestra.flightEngineer.model.default")}</small>
+          <small><bdi>{props.value.answerModel?.id ?? t("orchestra.flightEngineer.model.default")}</bdi></small>
         </div>
         <Switch>
           <Match when={props.value.answerModel?.reachable === false}>

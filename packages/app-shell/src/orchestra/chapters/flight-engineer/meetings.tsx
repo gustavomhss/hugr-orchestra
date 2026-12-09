@@ -24,6 +24,11 @@ export function MeetingList(props: { meetings: Meetings | undefined; flight: Ret
     failed: false,
   })
   const [typed, setTyped] = createSignal("")
+  let searchInput: HTMLInputElement | undefined
+  const clearSearch = () => {
+    setTyped("")
+    searchInput?.focus()
+  }
 
   // Typing waits a beat so every key press is not a request.
   createEffect(() => {
@@ -78,6 +83,7 @@ export function MeetingList(props: { meetings: Meetings | undefined; flight: Ret
         <label class="fe-search">
           <Glyph name="search" />
           <input
+            ref={searchInput}
             type="search"
             placeholder={t("orchestra.flightEngineer.meetings.search")}
             aria-label={t("orchestra.flightEngineer.meetings.search")}
@@ -85,6 +91,9 @@ export function MeetingList(props: { meetings: Meetings | undefined; flight: Ret
             onInput={(event) => setTyped(event.currentTarget.value)}
           />
         </label>
+        <Show when={typed()}>
+          <button type="button" class="mx-btn fe-clear-search" onClick={clearSearch}>{t("common.clear")}</button>
+        </Show>
         <Show when={people().length > 0 || store.person}>
           <select
             class="fe-select"
@@ -93,7 +102,7 @@ export function MeetingList(props: { meetings: Meetings | undefined; flight: Ret
             onChange={(event) => setStore("person", event.currentTarget.value)}
           >
             <option value="">{t("orchestra.flightEngineer.meetings.anyone")}</option>
-            <For each={people()}>{(person) => <option value={person.id}>{person.name}</option>}</For>
+            <For each={people()}>{(person) => <option value={person.id} dir="auto">{person.name}</option>}</For>
           </select>
         </Show>
       </div>
@@ -122,10 +131,10 @@ export function MeetingList(props: { meetings: Meetings | undefined; flight: Ret
                     <div role="listitem" class="fe-table-item">
                     <button type="button" class="fe-table-row" onClick={() => props.open(meeting.id)}>
                       <span class="fe-cell-main">
-                        <strong>{meeting.title}</strong>
+                        <strong dir="auto" title={meeting.title}>{meeting.title}</strong>
                         <small>
                           {when(num(meeting.startedAt))}
-                          {meeting.people.length > 0 ? ` · ${meeting.people.map((person) => person.name).join(", ")}` : ""}
+                          {meeting.people.length > 0 ? " · " : ""}<bdi>{meeting.people.map((person) => person.name).join(", ")}</bdi>
                         </small>
                       </span>
                       <span class="fe-cell-badge">
@@ -140,6 +149,7 @@ export function MeetingList(props: { meetings: Meetings | undefined; flight: Ret
                         </Show>
                       </span>
                       <span class="fe-num">
+                        <span class="fe-cell-label">{t("orchestra.flightEngineer.meetings.col.length")}</span>
                         <Show
                           when={status() === "recording"}
                           fallback={t("orchestra.flightEngineer.minutes", { count: minutes(meeting) ?? 0 })}
@@ -147,7 +157,7 @@ export function MeetingList(props: { meetings: Meetings | undefined; flight: Ret
                           {props.flight.store.run.running ? clock(props.flight.elapsed()) : "—"}
                         </Show>
                       </span>
-                      <span class="fe-num">{num(meeting.counts.answers)}</span>
+                      <span class="fe-num"><span class="fe-cell-label">{t("orchestra.flightEngineer.meetings.col.answers")}</span>{num(meeting.counts.answers)}</span>
                     </button>
                     </div>
                   )
