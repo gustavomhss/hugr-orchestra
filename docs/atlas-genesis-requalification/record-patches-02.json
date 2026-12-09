@@ -630,6 +630,1082 @@
           44
         ]
       ]
+    },
+    {
+      "key": "omni393.core.records-15",
+      "pointer": [
+        6
+      ],
+      "body_sha256_before": "f5d7e37cc57affd635ca40d6233ae81b7c5aa9feeca23534f5ecae993d048e45",
+      "path": "native/omni/crates/omni-supervisor/tests/unix_host.rs",
+      "source_sha256_before": "8cab6fdac4c0b6d712cb0a67b6ae621cdb6e80df118905b66acc3027f7ada447",
+      "current_git_blob": "e7b211a71ae2160ee7cbd4eab32537c54dd7d954",
+      "evidence_ranges": [
+        [
+          40,
+          87
+        ],
+        [
+          127,
+          146
+        ],
+        [
+          154,
+          191
+        ],
+        [
+          208,
+          228
+        ],
+        [
+          280,
+          300
+        ]
+      ],
+      "fields": {},
+      "append_fields": {
+        "contracts": [
+          "The held-channel Linux test without pidfd now expects INFO_OBSERVE rather than zero capability bits. This is a test assertion, not an observed capability receipt."
+        ]
+      }
+    },
+    {
+      "key": "omni393.validation.records-01",
+      "pointer": [
+        6
+      ],
+      "body_sha256_before": "d69b75ae1fe732178e183c1851be09ee5e709687dcf0f74e80e4754dc926686f",
+      "path": "native/omni/campaign/isolated-user.ts",
+      "source_sha256_before": "bdb43a50041054debf05e8994eb59180d85ae9e12282b9581b6acdbd6df150e6",
+      "current_git_blob": "dd09aec5771e47204bf9afb8de5119fae4c3814e",
+      "evidence_ranges": [
+        [
+          21,
+          23
+        ],
+        [
+          35,
+          46
+        ],
+        [
+          51,
+          59
+        ]
+      ],
+      "fields": {},
+      "append_fields": {
+        "behavior": [
+          "The setup no longer explicitly sets ORCHESTRA_PURE. Its removal does not establish the resulting mode without the consuming configuration logic."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-16",
+      "pointer": [
+        0
+      ],
+      "body_sha256_before": "a74a6da56ebd74bfa859653bc0b5755cdf7fd3513054faf99ffe1a05d25ad0a1",
+      "path": "native/omni/crates/omni-supervisor/tests/unix_spawn.rs",
+      "source_sha256_before": "0bc8b449477402d18b0361e43af9db3c85986d4718a95ea860ddca3f3559d6e1",
+      "current_git_blob": "8447d8b9ec9e11b13bd4865b6276e97bf7a62281",
+      "evidence_ranges": [
+        [
+          41,
+          74
+        ],
+        [
+          127,
+          172
+        ],
+        [
+          175,
+          207
+        ],
+        [
+          210,
+          237
+        ]
+      ],
+      "fields": {},
+      "append_fields": {
+        "contracts": [
+          "The macOS Ready fixture adds INFO_FOOTPRINT to the host-watch expectation; the final expected capability value includes INFO_OBSERVE. These are declared assertions, not a platform run."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-01",
+      "pointer": [
+        3
+      ],
+      "body_sha256_before": "88d3b68a0f9744b2351d7930c5e4cdfe0b7db86d6c8a2d7a2597a0f8c18aac34",
+      "path": "native/omni/crates/hugr-omni/src/api/mod.rs",
+      "source_sha256_before": "9230d7ea1770092ea26abd04ae43abbd60bf2753ada2c230a71e563ae9ea3b5c",
+      "current_git_blob": "3303fd0f7a2128f943d9f311c933731e4f0d8595",
+      "evidence_ranges": [
+        [
+          1,
+          13
+        ]
+      ],
+      "fields": {},
+      "field_edits": [
+        {
+          "field": "behavior",
+          "index": 0,
+          "before": "Reexports Command, process child handles, stream/line readers, public value types and CancellationToken.",
+          "after": "Reexports Command, process child handles, stream/line readers, public value types (now including MemoryLimit) and CancellationToken."
+        }
+      ]
+    },
+    {
+      "key": "omni393.core.records-16",
+      "pointer": [
+        1
+      ],
+      "body_sha256_before": "a74a6da56ebd74bfa859653bc0b5755cdf7fd3513054faf99ffe1a05d25ad0a1",
+      "path": "native/omni/crates/omni-supervisor/tests/unix_stop/inventory.rs",
+      "source_sha256_before": "765a3522b070fa6b3d9ca2f4e0970b781ac33f4085464b2f1825defc09072ad5",
+      "current_git_blob": "c5a5b9cf2eaaf9a4b048c4f5ac62d99fed67511f",
+      "evidence_ranges": [
+        [
+          16,
+          52
+        ],
+        [
+          58,
+          69
+        ],
+        [
+          77,
+          99
+        ],
+        [
+          107,
+          119
+        ]
+      ],
+      "fields": {},
+      "field_edits": [
+        {
+          "field": "behavior",
+          "index": 2,
+          "before": "Denies pidfd syscalls and requires zero capability bits while session-rechecked fallback still stops other groups.",
+          "after": "The Linux no-pidfd test expects INFO_OBSERVE, without either pidfd capability, while retaining the historical stop assertions."
+        }
+      ]
+    },
+    {
+      "key": "omni393.core.records-14",
+      "pointer": [
+        2
+      ],
+      "body_sha256_before": "49a1af8e737ce66f7f37490a03998f48a0110c582d02a78bcba51f59387818a9",
+      "path": "native/omni/crates/omni-supervisor/src/windows/tests/mod.rs",
+      "source_sha256_before": "0cfa1d9ba7102ca70e1e952a8d3730595eb7516d4ce8d2418d287e6b6bfc6504",
+      "current_git_blob": "4f46ecb02806d63aa1065f5e9ae17e9cd997a6bd",
+      "evidence_ranges": [
+        [
+          21,
+          32
+        ],
+        [
+          158,
+          164
+        ],
+        [
+          220,
+          255
+        ],
+        [
+          258,
+          297
+        ],
+        [
+          299,
+          331
+        ],
+        [
+          334,
+          373
+        ]
+      ],
+      "fields": {},
+      "field_edits": [
+        {
+          "field": "contracts",
+          "index": 0,
+          "before": "The fixture owner loop uses production step/enforce paths and native children, but bypasses the named-pipe transport.",
+          "after": "The fixture owner loop exercises the native owner-loop path, now calling step_until with the test's deadline at the changed wait site; it bypasses the named-pipe transport."
+        }
+      ],
+      "append_fields": {
+        "dependencies": [
+          "Declares additional cohort_admission, observe, root_watch and selective_stop test modules. Their contents and results are separate evidence."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-07",
+      "pointer": [
+        8
+      ],
+      "body_sha256_before": "1ea62bd5a74a8e5230ac3c1d0ac7478c03f8bb22bdf0d7f11dbc5e3be2e94c25",
+      "path": "native/omni/crates/hugr-omni/src/process/tests/mod.rs",
+      "source_sha256_before": "3856df2bcb4affe3fba3dab40648dbfd8b96a82d6eb1b4250ff86c8c06929192",
+      "current_git_blob": "ff99ec0ab19c78488b5f1028adda045b8856848d",
+      "evidence_ranges": [
+        [
+          9,
+          16
+        ],
+        [
+          55,
+          86
+        ],
+        [
+          113,
+          119
+        ],
+        [
+          230,
+          250
+        ],
+        [
+          275,
+          282
+        ]
+      ],
+      "fields": {},
+      "append_fields": {
+        "behavior": [
+          "Registers an additional Linux-only inventory test module and passes the prepared Spec by value to client::spawn. Neither change is a fresh test result."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-17",
+      "pointer": [
+        2
+      ],
+      "body_sha256_before": "2ed4ab54ae8170d7eb959383e51783ade600d0e9b9916657e197fa76232f8615",
+      "path": "native/omni/crates/omni-supervisor/tests/windows_host.rs",
+      "source_sha256_before": "81776d964516c23d41e666df186f0177aeabe920e7a6df1db214ee15d881a90a",
+      "current_git_blob": "0abb2c095315201f2d610b7ab93f5628b1c5697d",
+      "evidence_ranges": [
+        [
+          21,
+          27
+        ],
+        [
+          63,
+          116
+        ],
+        [
+          127,
+          133
+        ],
+        [
+          164,
+          208
+        ],
+        [
+          264,
+          284
+        ],
+        [
+          325,
+          374
+        ]
+      ],
+      "fields": {},
+      "append_fields": {
+        "contracts": [
+          "The exact Ready expectation now includes INFO_OBSERVE and INFO_SELECTIVE_STOP alongside INFO_PIDFD_HOST. This is static evidence of the fixture expectation only."
+        ]
+      }
+    },
+    {
+      "key": "omni393.surface.records-05",
+      "pointer": [
+        5
+      ],
+      "body_sha256_before": "83b0331825e7edf1341ad364f376d37752f64f8b562a90f339739584dedc9e85",
+      "path": "native/omni/scripts/skill-check/foreign.txt",
+      "source_sha256_before": "f05fd542bfa4d35ee0d8bcd6b887c15db4d963ccc612ad36581f4c4f83da0ac1",
+      "current_git_blob": "df012c079607e8914e332563fa8211c640787141",
+      "evidence_ranges": [
+        [
+          1,
+          16
+        ],
+        [
+          24,
+          43
+        ]
+      ],
+      "fields": {},
+      "append_fields": {
+        "behavior": [
+          "Adds two context-only identifiers: PROCESSOR_ARCHITECTURE and HUGR_SDK_PROOF, with their documented external ownership."
+        ]
+      }
+    },
+    {
+      "key": "omni393.surface.records-06",
+      "pointer": [
+        9
+      ],
+      "body_sha256_before": "ac0ec015d859c34ff062c00384ce82904db84e7524650a6b0ce8c63d178be7e7",
+      "path": "native/omni/skills/omni-processes/references/windows.md",
+      "source_sha256_before": "652a317b2ba518a544957eb73b1c80d62b65c1576d3d636fced177c9035e0e0d",
+      "current_git_blob": "30091e9e1b30fefabb7c6f43258453cdfb388679",
+      "evidence_ranges": [
+        [
+          10,
+          20
+        ],
+        [
+          27,
+          31
+        ],
+        [
+          37,
+          64
+        ]
+      ],
+      "fields": {},
+      "append_fields": {
+        "behavior": [
+          "The guide now explicitly allows an OS-supplied PROCESSOR_ARCHITECTURE=ARM64 in a clean native Windows ARM64 environment and states that PATH remains absent unless supplied. This is documented behavior, not a platform observation."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-06",
+      "pointer": [
+        11
+      ],
+      "body_sha256_before": "875f5ca4644377acdfa957bd48562d58fbdcd1020b73966f423fb4fc67204752",
+      "path": "native/omni/crates/hugr-omni/src/process/mod.rs",
+      "source_sha256_before": "2573e21fdf20f5e1087ddcc00a34abf534f5fe487cf3c84bbed6e20b0b28aa15",
+      "current_git_blob": "9e467431cddd18b8307eadd78374141b2e1948af",
+      "evidence_ranges": [
+        [
+          9,
+          15
+        ],
+        [
+          18,
+          55
+        ]
+      ],
+      "fields": {},
+      "field_edits": [
+        {
+          "field": "behavior",
+          "index": 0,
+          "before": "Exports Child/PipeChild/PtyChild and routes internal spawn/run functions to their modules.",
+          "after": "Exports Child/PipeChild/PtyChild and RunHandle, routes internal spawn entrypoints, and reexports run_owned. The ordinary run wrapper awaits run_owned with an empty handle callback."
+        },
+        {
+          "field": "failures_or_limits",
+          "index": 0,
+          "before": "This module sets defaults but performs no spawn, memory sampling or timeout work.",
+          "after": "This module declares defaults and delegates run execution; it contains no independent spawn, memory-sampling or timeout implementation."
+        }
+      ],
+      "append_fields": {
+        "contracts": [
+          "The ordinary run entrypoint does not bind custody; the new owned path is a separate entrypoint. Its implementation requires its own evidence."
+        ]
+      }
+    },
+    {
+      "key": "omni393.surface.records-02",
+      "pointer": [
+        4
+      ],
+      "body_sha256_before": "6ecfbeef25b85aa3a5efb05c76c31530e390e83e685ae706693f4693c996c0df",
+      "path": "native/omni/bindings/node/src/error.rs",
+      "source_sha256_before": "bd4c1f097e3fc05a85b5ba1bffb02bc8480bbc59191977294cbb01fd21431fed",
+      "current_git_blob": "5a1adefecec566b3fabc81482db6282a62b8e050",
+      "evidence_ranges": [
+        [
+          25,
+          36
+        ],
+        [
+          42,
+          61
+        ],
+        [
+          71,
+          95
+        ],
+        [
+          98,
+          122
+        ]
+      ],
+      "fields": {},
+      "append_fields": {
+        "contracts": [
+          "configure_default delegates an installed-platform default hint to supervisor_default; the source documents that this hint cannot override explicit configuration or a previously started supervisor. Public configure remains explicit."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-14",
+      "pointer": [
+        3
+      ],
+      "body_sha256_before": "49a1af8e737ce66f7f37490a03998f48a0110c582d02a78bcba51f59387818a9",
+      "path": "native/omni/crates/omni-supervisor/src/windows/tree.rs",
+      "source_sha256_before": "dc0e46bd0a4efbf1f273b2a11743a71bc921da79eed66cd9d2da6f0627161f4c",
+      "current_git_blob": "f5c2c7e710dc4f04db81e4284bda91e3473559e5",
+      "evidence_ranges": [
+        [
+          75,
+          112
+        ],
+        [
+          126,
+          158
+        ],
+        [
+          168,
+          206
+        ],
+        [
+          234,
+          239
+        ]
+      ],
+      "fields": {},
+      "append_fields": {
+        "behavior": [
+          "The inventory Job-handle lookup now has an inventory_job helper. List delegates to it and preserves the error for a live tree missing its Job handle. The changed code does not establish new settlement behavior."
+        ]
+      }
+    },
+    {
+      "key": "omni393.surface.records-02",
+      "pointer": [
+        6
+      ],
+      "body_sha256_before": "6ecfbeef25b85aa3a5efb05c76c31530e390e83e685ae706693f4693c996c0df",
+      "path": "native/omni/bindings/node/src/run.rs",
+      "source_sha256_before": "f4874a43cf1cd3f4a3d619fdf1c02f0289f3ef6d391ef7f857c81d578f7ed2e4",
+      "current_git_blob": "749b9992b1ae335f6b0dac9c55cc0d54b2b563e5",
+      "evidence_ranges": [
+        [
+          4,
+          32
+        ]
+      ],
+      "fields": {},
+      "field_edits": [
+        {
+          "field": "behavior",
+          "index": 1,
+          "before": "Awaits cmd.run() through exec::promise and converts successful RunOutput with convert::run_result.",
+          "after": "Obtains the environment's optional ownership registry, awaits binding::run_owned, adds the run handle when that registry exists, and bridges the future through exec::promise and convert::run_result."
+        }
+      ],
+      "append_fields": {
+        "dependencies": [
+          "Core binding::run_owned and the binding's error::owned registry accessor. Registry teardown behavior is established outside this file."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-08",
+      "pointer": [
+        9
+      ],
+      "body_sha256_before": "71a5233928ea5aa4eadd749a55b40510e83c881629eb004edcee24034b0b940c",
+      "path": "native/omni/crates/hugr-omni/src/types.rs",
+      "source_sha256_before": "628de2e6808a85d1ea6d006eac2f80ac8d105a8f1b057b7e792ddb41ef1fa3f0",
+      "current_git_blob": "085c40b63bb1bfb18298f4fbc8cacccd9333278e",
+      "evidence_ranges": [
+        [
+          42,
+          57
+        ],
+        [
+          96,
+          145
+        ],
+        [
+          160,
+          169
+        ]
+      ],
+      "fields": {},
+      "append_fields": {
+        "contracts": [
+          "The public MemoryLimit value records tree identity, resident-byte sum, configured limit and Unix-millisecond sample time. Exit.memory_limit is optional and documented as present only when the sample wins the termination cause. The data type does not itself establish measurement accuracy or termination execution."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-11",
+      "pointer": [
+        3
+      ],
+      "body_sha256_before": "ce1d0e756f05e8b577685d87921b77cd438d2ab80a051a033940c6e4dc6316d7",
+      "path": "native/omni/crates/omni-supervisor/src/windows/channel.rs",
+      "source_sha256_before": "189e298e11a79d865fccc1e3c8269ed27352c75084f0e8bc597db6b851955ce5",
+      "current_git_blob": "dcf17e5563506d8076da7b3bccd810c7c095ff71",
+      "evidence_ranges": [
+        [
+          19,
+          54
+        ],
+        [
+          74,
+          110
+        ],
+        [
+          113,
+          128
+        ],
+        [
+          185,
+          202
+        ]
+      ],
+      "fields": {},
+      "field_edits": [
+        {
+          "field": "behavior",
+          "index": 1,
+          "before": "Decodes only Spawn, Go, Stop, Resize, List and Release; malformed input, wrong message direction or read failure posts HostGone.",
+          "after": "The accepted request-kind list now includes observation and selective-control messages in addition to the original lifecycle kinds; the malformed-input and wrong-direction handling is unchanged in this delta."
+        }
+      ],
+      "append_fields": {
+        "contracts": [
+          "The helper stack constant remains 64 KiB. The revised comment explains that inventory buffers are heap-allocated; it is not a stack-usage measurement."
+        ]
+      }
+    },
+    {
+      "key": "omni393.validation.records-10.shard-01-unchanged",
+      "pointer": [
+        9
+      ],
+      "body_sha256_before": "c7e3285d0a78ef2c9616287d6be87219a58669166490270db60536c29b9eadc6",
+      "path": "native/omni/qa/src/setup.rs",
+      "source_sha256_before": "63d7b7f7ecb96515ce910d2c87dcb3b8a7d4dfdaa821290bc8af1474236e17d8",
+      "current_git_blob": "61c69eca56b47775a2b394424fc0c815da90f207",
+      "evidence_ranges": [
+        [
+          2,
+          8
+        ],
+        [
+          40,
+          45
+        ],
+        [
+          56,
+          63
+        ],
+        [
+          80,
+          86
+        ],
+        [
+          144,
+          151
+        ]
+      ],
+      "fields": {},
+      "append_fields": {
+        "behavior": [
+          "Declares SOAK_TASK_WITHIN as ten seconds and makes the existing INJECT constant visible within the parent module. The constant declaration is not evidence that a runner enforced the bound."
+        ]
+      }
+    },
+    {
+      "key": "omni393.validation.records-10.shard-01-unchanged",
+      "pointer": [
+        3
+      ],
+      "body_sha256_before": "c7e3285d0a78ef2c9616287d6be87219a58669166490270db60536c29b9eadc6",
+      "path": "native/omni/qa/src/rust/misbehave.rs",
+      "source_sha256_before": "e48b620964cd6e86485628c0885ceddbf67a92069bfbce0ce19adfa11e9a1421",
+      "current_git_blob": "d8de94b3fb2dbd8a26ddf616a08a325fb160c395",
+      "evidence_ranges": [
+        [
+          11,
+          19
+        ],
+        [
+          32,
+          42
+        ],
+        [
+          59,
+          67
+        ],
+        [
+          200,
+          213
+        ]
+      ],
+      "fields": {},
+      "append_fields": {
+        "contracts": [
+          "On Windows the synchronous Git setup now assigns null standard streams, documenting separation from the runner's oracle channels. This does not establish test execution or an OS sandbox."
+        ]
+      }
+    },
+    {
+      "key": "omni393.validation.records-09.shard-01-delta",
+      "pointer": [
+        "patched_records",
+        1,
+        "candidate"
+      ],
+      "body_sha256_before": "606d90993e1e195f1dc3eeff2a3d47fa7872178b91b751a5560573541b82bf98",
+      "path": "native/omni/qa/src/oracle/mod.rs",
+      "source_sha256_before": "a5bc9693d9f367b96ba7251ffabd1257362f5f12cd06d73e5a48113403e98353",
+      "current_git_blob": "b851ab467ba29b7b799050c64eb384f784671fc0",
+      "evidence_ranges": [
+        [
+          33,
+          72
+        ],
+        [
+          81,
+          101
+        ],
+        [
+          156,
+          198
+        ],
+        [
+          200,
+          233
+        ],
+        [
+          235,
+          271
+        ]
+      ],
+      "fields": {},
+      "append_fields": {
+        "contracts": [
+          "Declares a 45-second console setup bound. prepares_console selects the Windows Omni QA-A through QA-E cases; requires_console additionally covers the Windows Omni K6 case. These helpers declare selection policy, not successful console verification."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-10",
+      "pointer": [
+        2
+      ],
+      "body_sha256_before": "816ac497d4b973b82464f729a269f07c467e68bc868a8e018025852ecf340e6e",
+      "path": "native/omni/crates/hugr-omni/tests/teeth.rs",
+      "source_sha256_before": "c60f4c582fe6fed3f5fdd1934dacafe38eb5431e0d02ae46017e8b8dc3aec7d3",
+      "current_git_blob": "28b978174cb3d74f83dad1d9db533da4ecacb3fe",
+      "evidence_ranges": [
+        [
+          13,
+          35
+        ],
+        [
+          39,
+          66
+        ],
+        [
+          112,
+          127
+        ],
+        [
+          131,
+          155
+        ]
+      ],
+      "fields": {},
+      "append_fields": {
+        "behavior": [
+          "Adds source-level assertions for absent and architecture-specific scenario selectors, including rejection of malformed or unsupported selectors. Existing pending-ledger and regex assertions are not changed by this addition."
+        ]
+      }
+    },
+    {
+      "key": "omni393.validation.records-10.shard-01-unchanged",
+      "pointer": [
+        2
+      ],
+      "body_sha256_before": "c7e3285d0a78ef2c9616287d6be87219a58669166490270db60536c29b9eadc6",
+      "path": "native/omni/qa/src/rust/ask.rs",
+      "source_sha256_before": "615a0f4311e5070e0944db0fd0ffe2bc7b2546d5910c8c4ea4729d2ffeb84932",
+      "current_git_blob": "43f168c0545b62dc52560e2f980e58279d3f5cb7",
+      "evidence_ranges": [
+        [
+          10,
+          18
+        ],
+        [
+          40,
+          43
+        ],
+        [
+          60,
+          64
+        ],
+        [
+          69,
+          82
+        ]
+      ],
+      "fields": {},
+      "append_fields": {
+        "behavior": [
+          "Adds pin_console, which submits a Root and a duration converted to milliseconds through the existing request/response channel. The server-side verification and actual result remain outside this file."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-11",
+      "pointer": [
+        4
+      ],
+      "body_sha256_before": "ce1d0e756f05e8b577685d87921b77cd438d2ab80a051a033940c6e4dc6316d7",
+      "path": "native/omni/crates/omni-supervisor/src/windows/cmdline.rs",
+      "source_sha256_before": "ac85ea6b31eaf833784937a6283c4a94a7c93802d4dc3dcf608106185cdbd375",
+      "current_git_blob": "d6d0c31c7a3f1f5b53f5241694804d73715152a5",
+      "evidence_ranges": [
+        [
+          23,
+          46
+        ],
+        [
+          75,
+          96
+        ],
+        [
+          138,
+          167
+        ],
+        [
+          169,
+          229
+        ]
+      ],
+      "fields": {},
+      "append_fields": {
+        "behavior": [
+          "wide now delegates decoding to append_wide, which writes into caller-owned storage and includes an ASCII fast path. Invalid input still returns None; the comment requires callers to discard incomplete output. No speedup measurement is asserted."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-03",
+      "pointer": [
+        5
+      ],
+      "body_sha256_before": "8ab72d5a47eeac42eaca7bfc0b2a43af3d4a466c07f90fd35c71048f299f6b4e",
+      "path": "native/omni/crates/hugr-omni/src/client/tests/ledger.rs",
+      "source_sha256_before": "050f3ee5eed754e937b2172cb449b87fe28f72d393eb36959aaaaa27e9abdaf0",
+      "current_git_blob": "3a7f4242ccfa620ba0d2c6b4f85186296b1fa4c8",
+      "evidence_ranges": [
+        [
+          70,
+          85
+        ],
+        [
+          122,
+          132
+        ],
+        [
+          146,
+          152
+        ],
+        [
+          187,
+          198
+        ],
+        [
+          231,
+          240
+        ]
+      ],
+      "fields": {},
+      "append_fields": {
+        "behavior": [
+          "Three fixture calls to spawn_on now consume Spec by value. The corresponding resource-ledger assertions are unchanged in the inspected delta."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-08",
+      "pointer": [
+        1
+      ],
+      "body_sha256_before": "71a5233928ea5aa4eadd749a55b40510e83c881629eb004edcee24034b0b940c",
+      "path": "native/omni/crates/hugr-omni/src/spawn/mod.rs",
+      "source_sha256_before": "c32798524c01df631f5b1519e9747fa096fe10565e409ff1591291de19dbed46",
+      "current_git_blob": "a0cf583b7d1ab91aa3855bfb133accd5dfe547b4",
+      "evidence_ranges": [
+        [
+          43,
+          49
+        ],
+        [
+          65,
+          81
+        ],
+        [
+          85,
+          91
+        ],
+        [
+          107,
+          130
+        ]
+      ],
+      "fields": {},
+      "append_fields": {
+        "behavior": [
+          "Request and Spec now carry member_isolation, defaulting to false in Request::new and copied during prepare. This source establishes data propagation only; enforcement is defined elsewhere."
+        ]
+      }
+    },
+    {
+      "key": "omni393.surface.records-07",
+      "pointer": [
+        6
+      ],
+      "body_sha256_before": "365df93bcee0dc1f5017782cfec6dc737e4f2406b9ce6f98f75b82f0bc215fcb",
+      "path": "native/omni/docs/guide/recipes.md",
+      "source_sha256_before": "b4550162df4d1c7f649b33e5b7f66e3add230110d235afa95bbe05354c16ea59",
+      "current_git_blob": "4b6fdd89df779846c6537558c2209083b8204dca",
+      "evidence_ranges": [
+        [
+          8,
+          17
+        ],
+        [
+          53,
+          58
+        ],
+        [
+          89,
+          92
+        ],
+        [
+          177,
+          185
+        ],
+        [
+          191,
+          197
+        ],
+        [
+          247,
+          251
+        ],
+        [
+          303,
+          317
+        ],
+        [
+          323,
+          344
+        ],
+        [
+          382,
+          392
+        ]
+      ],
+      "fields": {},
+      "append_fields": {
+        "behavior": [
+          "The revised environment recipe explicitly documents the SystemRoot exception and possible OS-supplied PROCESSOR_ARCHITECTURE on native Windows ARM64. The example now claims GREETING is set and PATH absent, not that GREETING is the only variable."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-04",
+      "pointer": [
+        0
+      ],
+      "body_sha256_before": "755803f84794922bcbeab91ab1fc9535b78eac04c4b0ab86bcf277b96114e819",
+      "path": "native/omni/crates/hugr-omni/src/client/tests/mod.rs",
+      "source_sha256_before": "be1dddc959730e0b3d2317aa897e8a41d8c002d2f760d4e16f69087dd5be26e6",
+      "current_git_blob": "b06c93ac57590aef20d052f5c66892a495fd95c1",
+      "evidence_ranges": [
+        [
+          2,
+          8
+        ],
+        [
+          14,
+          26
+        ],
+        [
+          38,
+          59
+        ],
+        [
+          61,
+          67
+        ],
+        [
+          94,
+          108
+        ],
+        [
+          172,
+          178
+        ],
+        [
+          233,
+          250
+        ]
+      ],
+      "fields": {},
+      "append_fields": {
+        "behavior": [
+          "The test module adds batch, tree_id and Windows-only windows_release submodules. The Ready fixture now advertises INFO_OBSERVE, Spec defaults member_isolation to false, and the spawn helper consumes Spec by value. The added modules require separate execution evidence."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-08",
+      "pointer": [
+        6
+      ],
+      "body_sha256_before": "71a5233928ea5aa4eadd749a55b40510e83c881629eb004edcee24034b0b940c",
+      "path": "native/omni/crates/hugr-omni/src/spawn/tests/resolve.rs",
+      "source_sha256_before": "ee601172ade26f24925084a71381acc925ef49a79fde6f21332cff658f54c889",
+      "current_git_blob": "e10a2b70b2c2333be7a35c313cdaef913b18eef6",
+      "evidence_ranges": [
+        [
+          105,
+          131
+        ],
+        [
+          142,
+          180
+        ],
+        [
+          216,
+          231
+        ]
+      ],
+      "fields": {},
+      "append_fields": {
+        "behavior": [
+          "Adds a fake-filesystem regression test for resolution precedence when an executable name already has an extension: the test checks the as-written and PATHEXT candidates within a directory before advancing to the next PATH directory. These are asserted probe orders, not a real launch result."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-05",
+      "pointer": [
+        4
+      ],
+      "body_sha256_before": "2e1caa9eab8be2675a8090c14bf4ebf37443d63bdb957c56ece2ffacdcd2a0d4",
+      "path": "native/omni/crates/hugr-omni/src/io/queue/reader.rs",
+      "source_sha256_before": "db465d28936949115fa735abc2dbb5a8078736f2434aa62102954121e0b611e9",
+      "current_git_blob": "026dcbe38b43a7936b8e034016faa954b8ce724f",
+      "evidence_ranges": [
+        [
+          1,
+          44
+        ]
+      ],
+      "fields": {
+        "purpose": "Feeds each output source into Shared using cached blocking reader jobs and a startup handshake for terminal sources."
+      },
+      "field_edits": [
+        {
+          "field": "behavior",
+          "index": 0,
+          "before": "Creates a small-stack named reader and allocates a 64 KiB buffer on heap; terminal start waits for the worker startup signal.",
+          "after": "Delegates each reader job to cache::start and retains the heap buffer in pump. Nonterminal sources return from cache::start directly; a terminal waits for the startup signal before returning."
+        }
+      ],
+      "append_fields": {
+        "dependencies": [
+          "reader/cache.rs owns reader job scheduling; this module alone does not establish the cache's resource bounds."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-04",
+      "pointer": [
+        7
+      ],
+      "body_sha256_before": "755803f84794922bcbeab91ab1fc9535b78eac04c4b0ab86bcf277b96114e819",
+      "path": "native/omni/crates/hugr-omni/src/error/messages/w04.rs",
+      "source_sha256_before": "354028ad6d11b50af5d2f156f683179ebc01014cd7844d13f36f4486aa7d3f2e",
+      "current_git_blob": "dfe159f5e2d42a84d7a85c2d4d93d3c330936f94",
+      "evidence_ranges": [
+        [
+          70,
+          125
+        ],
+        [
+          135,
+          144
+        ]
+      ],
+      "fields": {},
+      "append_fields": {
+        "behavior": [
+          "Adds Io-error constructors for unavailable, pending and timed-out observation or selective-control requests. The selective-control timeout explicitly reports that its effect is unknown; the constructors alone establish no control outcome."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-03",
+      "pointer": [
+        2
+      ],
+      "body_sha256_before": "8ab72d5a47eeac42eaca7bfc0b2a43af3d4a466c07f90fd35c71048f299f6b4e",
+      "path": "native/omni/crates/hugr-omni/src/client/tests/frames.rs",
+      "source_sha256_before": "d1ac04f4c86e7b349bf8b993335df4a90a312436c9420a9b0e20992d7e7048f6",
+      "current_git_blob": "7a896bef3f59d03e85900e0df1766d0fb003d623",
+      "evidence_ranges": [
+        [
+          13,
+          19
+        ],
+        [
+          33,
+          39
+        ],
+        [
+          67,
+          86
+        ],
+        [
+          89,
+          95
+        ],
+        [
+          122,
+          144
+        ],
+        [
+          155,
+          169
+        ]
+      ],
+      "fields": {},
+      "append_fields": {
+        "behavior": [
+          "The changed spawn_on calls consume Spec by value. The frame-correlation and failure assertions remain unchanged in the inspected source delta."
+        ]
+      }
     }
   ]
 }
