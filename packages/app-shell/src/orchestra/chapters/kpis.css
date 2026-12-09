@@ -57,6 +57,9 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
+.home-mast > div:first-child {
+  min-inline-size: 0;
+}
 .home-mast h1 {
   margin: 9px 0 0;
   overflow-wrap: anywhere;
@@ -192,6 +195,7 @@
 }
 /* A long note wraps to two lines before it is cut; the full text is in the span's tooltip. */
 .home-kpi-foot > span:last-child {
+  overflow-wrap: anywhere;
   display: -webkit-box;
   min-inline-size: 0;
   overflow: hidden;
@@ -249,6 +253,11 @@
   color: var(--orchestra-danger);
 }
 .home-status button {
+  min-block-size: 32px;
+  padding: 4px 8px;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  border-radius: var(--orchestra-radius-sm);
   border: 0;
   background: transparent;
   color: var(--orchestra-accent);
@@ -394,6 +403,10 @@ button.home-row:active:where(:not(:disabled, [aria-disabled="true"])) {
   white-space: normal;
   overflow-wrap: anywhere;
 }
+.home-chip > bdi {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
 .home-chip i {
   flex: none;
   width: 5px;
@@ -457,7 +470,8 @@ button.home-row:active:where(:not(:disabled, [aria-disabled="true"])) {
   font-weight: 600;
 }
 .home-first span {
-  max-width: 46ch;
+  max-inline-size: min(100%, 46ch);
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
   line-height: 1.5;
@@ -531,6 +545,37 @@ button.home-row:active:where(:not(:disabled, [aria-disabled="true"])) {
   .home-row {
     grid-template-columns: minmax(0, 1fr);
     gap: 4px;
+  }
+  .home-row-title {
+    flex-wrap: wrap;
+    white-space: normal;
+    gap: 5px 9px;
+  }
+  .home-row-title > bdi {
+    display: -webkit-box;
+    flex: 1 1 100%;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow-wrap: anywhere;
+  }
+  .home-row-sub {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .home-live {
+    max-inline-size: 100%;
+  }
+  .home-kpi-foot {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+  .home-delta {
+    min-inline-size: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .home-range button {
+    min-block-size: 34px;
   }
   .home-row-value {
     justify-self: end;
