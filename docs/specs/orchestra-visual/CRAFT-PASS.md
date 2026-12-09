@@ -1295,3 +1295,68 @@ Source-level implementation checkpoint. Two atomic fast-forward product commits 
 Source-level implementation checkpoint. Two atomic fast-forward product commits were applied to the existing craft branch. Related declarations supporting one user-facing behavior are grouped. No manual CI dispatch, executed tests, rendered screenshots, branch creation or merge. Changes address search and focus behavior, presentation, status semantics, authored and technical text direction and compact control geometry. Graph positions, execution semantics, checklist validation, publish/permission rules, project lifecycle rules and forecast calculations were not changed. The timeline now uses a horizontal scroll surface with a minimum chart width of 760px; this is an explicit presentation choice for compact windows and requires visual qualification. Pending consolidated qualification includes Relay editor and menu keyboard paths, shared controls, Board narrow layouts, timeline and RTL, typecheck, visual/token parity and guardrails. This is an implementation checkpoint, not acceptance evidence.
 
 **New cadence progress: 870 / 1,000 implemented, 0 / 1,000 qualified; block 4: 120 / 250.** 130 refinements remain before the consolidated qualification gate.
+
+### Block 4 — continuation: Home, recovery, Claude mode and Board issue detail
+
+| ID | Product refinement | Evidence commit | Evidence files (relative paths) |
+| --- | --- | --- | --- |
+| C0871 | Home first-run folder step has a distinct responsive setup card, named heading and readable trust guidance | `d6f0347f` | `chapters/home-start.tsx` |
+| C0872 | Home first-run folder action is unavailable without a resolved server and explains that state | `d6f0347f` | `chapters/home-start.tsx` |
+| C0873 | Home first-run provider navigation has a visible keyboard focus treatment and reachable target | `d6f0347f` | `chapters/home-start.tsx` |
+| C0874 | Home project-selection fallback has a named section, announced guidance and reachable project action | `d6f0347f` | `chapters/kpis-home.tsx` |
+| C0875 | Home KPI cards expose their metric names as headings | `d6f0347f` | `chapters/kpis.tsx`, `chapters/kpis.css` |
+| C0876 | Home KPI read-error value exposes status semantics | `d6f0347f` | `chapters/kpis.tsx` |
+| C0877 | Home KPI explanatory notes preserve authored direction and no longer have a two-line reading limit | `d6f0347f` | `chapters/kpis.tsx`, `chapters/kpis.css` |
+| C0878 | Home session and model inventories show a distinct loading row when no data is available yet | `d6f0347f` | `chapters/kpis.tsx`, `chapters/kpis.css` |
+| C0879 | Home session row metadata preserves authored reading direction | `d6f0347f` | `chapters/kpis.tsx` |
+| C0880 | Home model usage retains full provider/model identity and technical reading direction | `d6f0347f` | `chapters/kpis.tsx` |
+| C0881 | Home usage tracks are decorative alongside the numeric values | `d6f0347f` | `chapters/kpis.tsx` |
+| C0882 | Home compact period selector retains balanced control widths | `d6f0347f` | `chapters/kpis.css` |
+| C0883 | Home compact inventory headers retain readable actions and more space for their labels | `d6f0347f` | `chapters/kpis.css` |
+| C0884 | Home dashboard footer wraps its export and configuration actions as a balanced compact group | `d6f0347f` | `chapters/kpis.tsx`, `chapters/kpis.css` |
+| C0885 | Repository-required fallback preserves authored guidance, wraps long content and retains its folder action | `d6f0347f` | `chapters/no-repository.tsx` |
+| C0886 | Claude engine selection and account check expose their respective pending states | `d6f0347f` | `chapters/claude-mode.tsx` |
+| C0887 | Claude account status announces changes and preserves authored account identity | `d6f0347f` | `chapters/claude-mode.tsx` |
+| C0888 | Claude sign-in form exposes pending submission and retains technical code input direction | `d6f0347f` | `chapters/claude-mode.tsx` |
+| C0889 | Claude sign-in fallback has a distinct surface and wrapping browser action | `d6f0347f` | `chapters/providers.css` |
+| C0890 | Claude provider failure preserves complete authored error text | `d6f0347f` | `chapters/claude-mode.tsx`, `chapters/providers.css` |
+| C0891 | Claude provider account and engine rows stack in narrow panels with reachable action targets | `d6f0347f` | `chapters/providers.css` |
+| C0892 | Fatal-error recovery fits short viewports using a scrollable surface and compact decorative mark | `d6f0347f` | `pages/error.tsx` |
+| C0893 | Fatal-error detail reader has a bounded technical text area with visible scrollbar | `d6f0347f` | `pages/error.tsx` |
+| C0894 | Fatal-error recovery action group uses wrapping labels within the available content width | `d6f0347f` | `pages/error.tsx` |
+| C0895 | Fatal-error log export indicates pending state and avoids repeated simultaneous export requests | `d6f0347f` | `pages/error.tsx` |
+| C0896 | Fatal-error update check exposes its existing busy state | `d6f0347f` | `pages/error.tsx` |
+| C0897 | Fatal-error action failure has a distinct announced surface that preserves complete authored error text | `d6f0347f` | `pages/error.tsx` |
+| C0898 | Server-unavailable recovery keeps its message and retry action accessible in short or narrow windows | `d6f0347f` | `components/server-unavailable.tsx` |
+| C0899 | Board issue detail exposes pending operations | `e3a9549b` | `chapters/board/issue-detail.tsx` |
+| C0900 | Board issue detail retains exact issue identity in technical reading order | `e3a9549b` | `chapters/board/issue-detail.tsx` |
+| C0901 | Board issue action disclosure respects handled keys and IME composition | `e3a9549b` | `chapters/board/issue-detail.tsx` |
+| C0902 | Board issue failure and unavailable execution evidence expose distinct authored feedback | `e3a9549b` | `chapters/board/issue-detail.tsx` |
+| C0903 | Board issue questions, answer labels and consequences preserve authored reading direction | `e3a9549b` | `chapters/board/issue-detail.tsx` |
+| C0904 | Board issue answer choices accommodate complete multiline consequences with reachable targets | `e3a9549b` | `chapters/board/issue-detail.css` |
+| C0905 | Board issue answer draft and description fallback preserve authored direction | `e3a9549b` | `chapters/board/issue-detail.tsx` |
+| C0906 | Board active plan step exposes current-step semantics and stronger visual hierarchy | `e3a9549b` | `chapters/board/issue-detail.tsx`, `chapters/board/issue-detail.css` |
+| C0907 | Board plan titles and active-step commentary preserve authored direction and paragraph boundaries | `e3a9549b` | `chapters/board/issue-detail.tsx`, `chapters/board/issue-detail.css` |
+| C0908 | Board issue attachments have separate compact surfaces retaining file label and kind identity | `e3a9549b` | `chapters/board/issue-detail.tsx`, `chapters/board/issue-detail.css` |
+| C0909 | Board issue attachment form has a distinct reading surface and pending state without changing secret masking | `e3a9549b` | `chapters/board/issue-detail.tsx`, `chapters/board/issue-detail.css` |
+| C0910 | Board conversation composer exposes pending state and uses a bounded resizable authored text editor | `e3a9549b` | `chapters/board/issue-detail.tsx`, `chapters/board/issue-detail.css` |
+| C0911 | Board issue detail compact attachment and composer actions have balanced wrapping targets | `e3a9549b` | `chapters/board/issue-detail.css` |
+| C0912 | Board issue action popup uses the available compact width and retains a reachable action target | `e3a9549b` | `chapters/board/issue-detail.css` |
+| C0913 | Board keyboard navigation respects composing or previously handled keys and focused menu/list controls | `e3a9549b` | `chapters/board/board.tsx` |
+| C0914 | Board intake exposes pending operations and localized changing inventory counts | `e3a9549b` | `chapters/board/intake.tsx` |
+| C0915 | Board intake theme controls preserve authored labels and retain visible keyboard focus and compact geometry | `e3a9549b` | `chapters/board/intake.tsx`, `chapters/board/board.css` |
+| C0916 | Board intake card grid no longer enforces a minimum track wider than the viewport | `e3a9549b` | `chapters/board/board.css` |
+| C0917 | Board intake card excerpt retains an additional readable line and wrapping long words | `e3a9549b` | `chapters/board/board.css` |
+| C0918 | Board compact intake actions and policy explanation occupy readable rows | `e3a9549b` | `chapters/board/board.css` |
+| C0919 | Board Git trail distinguishes unavailable and failed states and preserves diagnostic paragraphs | `e3a9549b` | `chapters/board/trail.tsx`, `chapters/board/board.css` |
+| C0920 | Board Git trail exposes exact PR, branch and revision identity including complete hover hashes | `e3a9549b` | `chapters/board/trail.tsx` |
+| C0921 | Board Git trail facts and commit entries wrap without displacing their evidence labels | `e3a9549b` | `chapters/board/board.css` |
+| C0922 | Board discussion announces absent records and preserves authored author direction | `e3a9549b` | `chapters/board/discussion.tsx` |
+| C0923 | Board discussion reader Escape respects handled events and composition | `e3a9549b` | `chapters/board/discussion.tsx` |
+| C0924 | Board rendered document and plain-text fallback preserve authored reading direction without changing sanitization | `e3a9549b` | `chapters/board/document.tsx` |
+| C0925 | Board write failure notice preserves technical issue identity and authored error direction | `e3a9549b` | `chapters/board/write-status.tsx` |
+| C0926 | Board sheet restores focus to the opener when dismissal otherwise drops it onto the page | `e3a9549b` | `chapters/board/sheet.tsx` |
+
+Source-level implementation checkpoint. Three atomic fast-forward product commits were applied to the existing campaign branch. Related declarations supporting the same user-facing outcome are grouped. The corrective commit `13ec1dd1` is deliberately not counted: it prevents stale asynchronous mention and file-search selection and hardens an existing Board Escape target check. No manual CI dispatch, executed tests, rendered screenshots, branch creation or merge. Changes address setup/recovery presentation, status and focus, compact layouts, and Board detail/reading surfaces. Backend contracts, permission rules, credential masking, document sanitization, task decisions, and actual forecast calculations were not changed. The first-run card styling and error page layout are presentation choices requiring visual qualification. Pending consolidated qualification includes shared component typecheck, keyboard/IME, responsive dark/light and RTL, Dashboard and Claude sign-in journey, error recovery, Board focus/reader/forms, and guardrails. This remains an implementation checkpoint, not acceptance evidence.
+
+**New cadence progress: 926 / 1,000 implemented, 0 / 1,000 qualified; block 4: 176 / 250.** 74 refinements remain before the consolidated qualification gate.
