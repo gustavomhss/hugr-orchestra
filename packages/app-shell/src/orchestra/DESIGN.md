@@ -371,6 +371,9 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   expose the complete key on hover; values never appear in hover titles.
   Settings uses the same solid reading plane as operational tables: permission descriptions remain readable,
   the selected section has an inset rim, and long server descriptions and model search statuses wrap.
+  Clearing the server or model search restores focus to the existing input. Server names and usernames isolate
+  their own text direction. Recovery messages wrap beside a nonshrinking retry button, and search status
+  announcements remain available to assistive technology.
   Review's sidebar scroll fades yield to keyboard focus; its empty views use viewport-bounded bottom
   spacing. The Open file preview uses a 24px icon, a 14px emphasized title and a 13px secondary instruction
   within the actual preview width, without remounting or resizing the file-tree sidebar. V2 tool errors retain a leading rule in either reading direction, and long error details wrap.
