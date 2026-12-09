@@ -159,4 +159,13 @@ The second palette-only attempt [48196868259](https://github.com/gustavomhss/hug
 - `99e35e30`: cover compact shell-error geometry and server-search recovery with a second synthetic local server; no actual server is connected.
 - `616bd5d9`: update design contract. 
 
-[Linux run 48197599763](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48197599763) qualifies `616bd5d999653d83cccf5289eddb6a4534f54b14`: corrected palette journeys, two focused Settings browser journeys, guards, typechecks and palettes. Qualification has not been confirmed; remove the temporary workflow after all outcomes are reconciled. No new branch, no merge, no claim of 500 independent improvements.
+[Linux run 48197599763](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48197599763) qualifies `616bd5d999653d83cccf5289eddb6a4534f54b14`: corrected palette journeys, two focused Settings browser journeys, guards, typechecks and palettes. All three jobs passed: 2 palette browser journeys, 2 Settings browser journeys, app/E2E typecheck, 78 guardrails across 245 changed paths with no findings or errors, canonical palette generation and 16 palette tests (100 assertions). Palette artifact 16233583429 contains four rendered captures; Settings artifact 16233539294 contains the test report, not a visual capture. No new branch, no merge, no claim of 500 independent improvements.
+
+## Rendered review and compact palette follow-through
+
+Reviewed both light/dark desktop and 390px compact palette captures from artifact 16233583429. The primary session title was still truncated early on compact widths despite the previous geometry checks passing. Reviewed the five compact Inbox states in both themes (list, empty, reader, compose and confirmation) from artifact 16234560553; sampled reading and action hierarchy remained coherent. These are synthetic fixture screenshots, not live-provider acceptance.
+
+- `1f657603`: give command/session titles up to two lines at compact widths, preserving desktop single-line density, secondary metadata and full hover identity.
+- `e9437bd7`: retain prior containment checks, require the long compact title to render at two 16px lines and use a recent synthetic timestamp instead of an epoch date.
+- `6a480249`: update the design contract.
+- [Linux run 48199014650](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48199014650) is pinned to `6a4802491ddd6e77a9d79f643163f28f59df3de1`. Palette browser and contract requalification are in progress at this checkpoint; no new visual acceptance or merge is asserted. Remove the temporary workflow after qualification is reconciled.
