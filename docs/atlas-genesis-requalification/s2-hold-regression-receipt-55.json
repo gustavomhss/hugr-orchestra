@@ -1,0 +1,177 @@
+{
+  "schema": "genesis-s2-hold-regression-receipt/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "workflow": {
+    "path": ".github/workflows/atlas-genesis-s2-hold-verification.yml",
+    "git_blob_sha": "4f4c539eba7670dddbed0ca29243e23c4f3dd21d",
+    "head_sha": "f60b3968643af0033184f747b6b3cb56f5d9555c",
+    "run_id": 48405830661,
+    "job_id": 148667695765,
+    "conclusion": "success",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/48405830661"
+  },
+  "artifact": {
+    "id": 16335997317,
+    "name": "genesis-s2-hold-regression-evidence",
+    "bytes": 3660,
+    "digest": "sha256:519e81d4c3f3bf175df1529f37015db8d7fb44ef7183a7b8d5bf2b169c5fece3",
+    "expires_at": "2027-01-08T21:10:02Z",
+    "digest_correlated_with_upload_log": true,
+    "zip_independently_downloaded": false
+  },
+  "receipt": {
+    "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "workflow_head": "f60b3968643af0033184f747b6b3cb56f5d9555c",
+    "run_id": "48405830661",
+    "outcomes": {
+      "identity": "success",
+      "setup": "success",
+      "native": "success",
+      "skill_core": "success",
+      "skill_ui": "success",
+      "tui": "success"
+    },
+    "semantic_admission": "PENDING",
+    "new_judge_votes": 0,
+    "scope": "existing focused synthetic/unit regression tests; not mounted end-to-end admission, independent judgment, publication or runtime binding"
+  },
+  "suites": [
+    {
+      "group": "skill_core",
+      "paths": [
+        [
+          "packages/core/test/skill.test.ts",
+          "6b4dc8c2c61e2b3d2e1cc2c08f6a306b679b2911"
+        ],
+        [
+          "packages/core/test/skill/file.test.ts",
+          "860996a0fc3ccb4978c4478c8ac7a83c60ffee91"
+        ]
+      ],
+      "pass": 18,
+      "fail": 0,
+      "cases": [
+        "SkillV2 > catalog omits body bytes while exact-name reads preserve the full registered skill",
+        "SkillV2 > reuses loaded skills until reload refreshes external directory edits",
+        "SkillV2 > does not revive a disposed source cache when the same directory is registered again",
+        "SkillV2 > refreshes cached project skills after create, edit and remove",
+        "SkillV2 > does not let an old in-flight directory read refill the cache after save",
+        "SkillV2 > does not let an old in-flight directory read refill the cache after reload",
+        "SkillV2 > registers sources and resolves later source precedence",
+        "SkillV2 > a reserved source keeps its skill names against every other source",
+        "SkillV2 > loads URL sources and filters skills for agents",
+        "SkillV2 > narrows the listing to a Session's scope and never widens the agent's grant",
+        "SkillV2 > lists only a skill tree's root and indexes each node's children when it loads",
+        "SkillV2 writes > creates a project skill and keeps a body that starts with front-matter fences",
+        "SkillV2 writes > rewrites a registered project skill in place, keeping other front matter",
+        "SkillV2 writes > refuses a stale modification time and leaves the file alone",
+        "SkillV2 writes > rejects taken names, existing files and invalid input",
+        "SkillV2 writes > keeps built-in, global, governed, unregistered and missing skills out of reach",
+        "SkillV2 writes > refuses targets that resolve through a symbolic link",
+        "SkillV2 writes > removes a skill file and only an emptied skill folder"
+      ],
+      "proves": "Existing synthetic SkillV2 service and project file mutation regressions, source precedence, catalog/read split, stale cache fencing and declared read-only boundaries, within test fixtures only."
+    },
+    {
+      "group": "skill_ui",
+      "paths": [
+        [
+          "packages/app-shell/src/orchestra/chapters/skills-data.test.ts",
+          "eedf8667e87f0f8bb76308edecf42ff2b256f153"
+        ]
+      ],
+      "pass": 23,
+      "fail": 0,
+      "cases": [
+        "skills catalog > filters names ignoring case and surrounding whitespace",
+        "skills catalog > filters optional descriptions",
+        "skills catalog > filters exact locations",
+        "skills catalog > returns no entries for an unmatched query",
+        "skills catalog > returns every entry for a blank query",
+        "skill source > marks built-in skills as built in",
+        "skill source > marks files inside the profile directory as project skills",
+        "skill source > does not treat a sibling directory sharing the prefix as the project",
+        "skill source > orders project, then global, then built-in, then by name",
+        "skill access > allows edits only in the project's own skill folders",
+        "skill access > keeps Atlas-governed skills read-only",
+        "skill access > keeps project skills outside the skill folders read-only",
+        "skill access > keeps global and built-in skills read-only",
+        "skill write errors > reads the error body",
+        "skill write errors > returns nothing for bodies without a message",
+        "skills reply > metadata catalogs do not require or retain instruction bodies, including legacy replies",
+        "skills reply > a lazy body must match the selected registered name and location",
+        "skills reply > split-route reads do not call the legacy list on success",
+        "skills reply > only unsupported routes fall back to a legacy full list",
+        "skills reply > reads catalogs, with or without descriptions and times",
+        "skills reply > rejects a malformed catalog so the page shows its error instead of crashing in render",
+        "internal skills > only the internal flag the server reports hides a skill",
+        "listed skills > a skill tree lists its root, never its nodes or an internal skill"
+      ],
+      "proves": "Decoder, metadata/identity, lexical access classification, source filtering and fallback rules exercised by unit fixtures; not mounted Skills page/editor or real legacy-server interoperability."
+    },
+    {
+      "group": "tui",
+      "paths": [
+        [
+          "packages/tui/test/context/session-actions.test.ts",
+          "9d22d47f255e6a1c73a1ce2bfe40ce87c467a27a"
+        ],
+        [
+          "packages/tui/test/cli/cmd/tui/sync-live-hydration.test.tsx",
+          "8f6c267cc85a1a23a2dc83d4f319303239d0a787"
+        ]
+      ],
+      "pass": 19,
+      "fail": 0,
+      "cases": [
+        "interrupt, compact, shell, revert and unrevert hit the V2 session routes",
+        "command selects the agent and model, then maps file parts to V2 files",
+        "create places the Session in the given directory with the chosen agent and model",
+        "prompt selects agent and model, admits editor context without waking, then sends the prompt",
+        "prompt without editor context sends no synthetic input",
+        "reply answers the permission request on the V2 route",
+        "real SSE connection control observes greeting, offline and reconnect on one mounted TUI",
+        "a mounted fully synced Session reloads history and status after a real SSE reconnect",
+        "V2 history hydrates into the message store and the Session diff",
+        "live V2 events stream into the projected content",
+        "stale Session hydration does not overwrite live message content",
+        "events for Sessions that were never synced are not projected",
+        "a failed message read retries and keeps live content received during the failed hydration",
+        "bootstrap hydrates pending requests into the active SyncProvider store",
+        "a reply while pending requests are being rehydrated fences the stale snapshot",
+        "auto mode replies to hydrated permissions once and keeps questions available",
+        "rehydration clears settled requests for a child absent from the current Session list",
+        "live events after an empty failed hydration remain available to the retry",
+        "opening a Session hydrates pending child requests from each known family Location"
+      ],
+      "proves": "V2 client request recording and controlled mounted sync/hydration with loopback SSE and mocked/session fixture state; not end-to-end prompt guard, exact retry semantics or provider results."
+    }
+  ],
+  "total": {
+    "files": 5,
+    "pass": 60,
+    "fail": 0
+  },
+  "holds": {
+    "CURRENT_SKILLS_OPERATIONAL_CONTRACT": {
+      "state": "PARTIAL_BEHAVIORAL_EVIDENCE_VERIFIED",
+      "remaining": [
+        "Actual Skills page/editor lifecycle and current-to-legacy server interoperability",
+        "Independent candidate semantics"
+      ]
+    },
+    "CURRENT_TUI_ADMISSION_OPERATIONAL_CONTRACT": {
+      "state": "PARTIAL_BEHAVIORAL_EVIDENCE_VERIFIED",
+      "remaining": [
+        "Mounted prompt admission checkpoint guard and race/failure behavior",
+        "Delegated execution/destination selection and exact retry semantics",
+        "Independent candidate semantics"
+      ]
+    }
+  },
+  "limits": [
+    "Existing regression tests only at frozen baseline. No product edits, models or external provider calls. Omni positive control is explicitly not applicable for these focused core tests.",
+    "CI success is not independent semantic acceptance, production validation, publication or activation. All candidate bodies and transport 53 remain unchanged."
+  ],
+  "state": "FOCUSED_REGRESSION_PASS_NOT_ADMITTED"
+}
