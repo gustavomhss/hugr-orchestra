@@ -141,6 +141,26 @@ export interface Authorization {
 
 export const TERMINAL_TOOLS = "Tools are disabled after the maximum agent steps. Finish with a final response."
 
+/** Shared hosted-execution policy. Each host owns its own bounded set of loaded governed playbooks. */
+export const GOVERNED_PLAYBOOK = "maestro-run-governed"
+export const GOVERNED_SESSIONS = 256
+
+export function governedPlaybookGate() {
+  const loaded = new Set<string>()
+  return {
+    allows(sessionID: string, tool: string) {
+      const governed = tool.startsWith("maestro_") && !tool.startsWith("maestro_arsenal_") && tool !== "maestro_workflows"
+      return !governed || loaded.has(sessionID)
+    },
+    markLoaded(sessionID: string) {
+      loaded.delete(sessionID)
+      loaded.add(sessionID)
+      const oldest = loaded.values().next().value
+      if (loaded.size > GOVERNED_SESSIONS && oldest !== undefined) loaded.delete(oldest)
+    },
+  }
+}
+
 /** A steer promoted into the Session while the turn ran. */
 export interface Steer {
   /** The promoted user message's id. */
