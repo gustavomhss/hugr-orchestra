@@ -141,7 +141,7 @@ export function AtlasKnowledgeLibrary(props: AtlasKnowledgeViewProps) {
               onInput={(event) => change({ factSearch: event.currentTarget.value })}
             />
           </label>
-          <Show when={filtered() && rows().length > 0}>
+          <Show when={filtered()}>
             <Btn label={language.t("orchestra.atlas.v2.filter.clear")} onClick={clearFilters} />
           </Show>
         </div>
