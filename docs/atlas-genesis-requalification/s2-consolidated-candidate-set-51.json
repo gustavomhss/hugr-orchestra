@@ -1640,7 +1640,23 @@
   ],
   "limits": [
     "Verified persisted bytes, reconstruction of original bodies, direct draft dependency identity, section budgets and entry heading resolution at the pinned commit. Historical review payload verification is carried forward from per-layer intake receipts; no new semantic decision.",
-    "Source-route and original build-graph reconciliation to the shared routing ledger is a separate final check before transport. No actual independent-review dispatch, CI, runtime binding, publication or activation."
+    "Ordered original build graph and every source-route occurrence reconciled against pinned shared routing and source-note coverage. No actual independent-review dispatch, CI, runtime binding, publication or activation."
   ],
-  "state": "ALL_13_S2_CANDIDATES_MECHANICALLY_VERIFIED_NOT_ADMITTED"
+  "state": "ALL_13_S2_CANDIDATES_MECHANICALLY_VERIFIED_NOT_ADMITTED",
+  "routing_reconciliation": {
+    "verified_commit": "0518d68071f07b45779967d0cf3eeda0691ca6e9",
+    "original_routing": {
+      "path": "docs/atlas-genesis-requalification/s2-shared-source-routing-32.json",
+      "git_blob_sha": "02c42654f09020e0a027cb42af46cbe2511ff89a"
+    },
+    "source_note_coverage": {
+      "path": "docs/atlas-genesis-requalification/s2-source-note-coverage-45.json",
+      "git_blob_sha": "7561b96742afdfb443adec9529abc10a7a90b754"
+    },
+    "documents": 13,
+    "ordered_build_edges": 32,
+    "reference_occurrences": 756,
+    "source_groups": 596,
+    "state": "VERIFIED"
+  }
 }
