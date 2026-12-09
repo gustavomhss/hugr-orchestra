@@ -1,0 +1,75 @@
+# Fronteiras do host: Session, RAG e Atlas
+
+**Evidência estática.** H: `1cde2ff7a71bcf7aecb5d030917b577165135d38`; protocolo `ee2521a5b966bd505cc95bd1c733e09e12f33531`. P: `96f273df8a5896e6aef0343b60d5a424ba5e2f66`. O censo histórico de 2.220 caminhos e 12 externos não muda. Código, inferência e intenção são distintos; sem aceite ou execução deste sucessor.
+
+## Localizadores
+
+Linhas H salvo prefixo P/. `artifact-v2.json`/`source-provenance-v2.json` vinculam evidência histórica; manifesto do sucessor vincula deltas P.
+
+| Sigla | Caminho exato ou prefixo |
+|---|---|
+| S | `packages/core/src/session.ts` |
+| C | `packages/core/src/session/compaction.ts` |
+| L | `packages/core/src/session/runner/llm.ts` |
+| I | `packages/core/src/session/runner/index.ts` |
+| P | `packages/core/package.json` |
+| D | `packages/core/src/rag-studio/sql.ts` |
+| RS | `packages/server/src/handlers/rag-studio-session.ts` |
+| RH | `packages/server/src/handlers/rag-studio.ts` |
+| RP | `packages/protocol/src/groups/rag-studio.ts` |
+| RT | `packages/schema/src/rag-studio.ts` |
+| AH | `packages/server/src/handlers/atlas.ts` |
+| AC | `packages/core/src/atlas.ts` |
+| V/ | `modules/continuity/src/v2/` |
+| R/ | `modules/rag-studio/src/` |
+| A/ | `modules/atlas/packages/adapter-io/src/` |
+| B/ | `modules/atlas/boundary/` |
+| M | `modules/atlas/packages/cli/src/surface-mine.ts` |
+
+## 1. Session → runner → compaction/Continuity
+
+**Finalidade e admissão.** Registro, execução e contexto são distintos. H: `Session.prompt` aplica hooks, preserva identidade repetida, admite entrada e pode disparar `resume`; aceitação não é conclusão. `compact` exige exclusividade. P adiciona coordenação de arquivamento e erros explícitos de busy, recovery e execução indisponível; não prova recuperação. [H S:290–355,491–518,667–687; I:24–47; P S:489–496; I:14–22]
+
+**Sequência histórica.** Runner verifica Location/governança antes de promover entradas, deriva ferramentas, transforma/compacta antes do stream normal e pode repetir iteração; overflow tem recuperação delimitada. Publica chamada antes do efeito, uso/custo antes de afterStep. P reorganiza contexto hosted e registra tentativa/dispatch antes de compactação/provider, com autorização e escopo separados. Revisão P é direcionada, não prova do ciclo inteiro. [H L:185–272,289–357,449–564,588–642; P L:151–155,190–195,230–267,348–354,586–589]
+
+**Persistência e transformação.** H consulta mensagens/eventos e delega contexto ao Store. Compactação publica Started/Ended e limita resumo; prompt não garante fidelidade. P retira membro antigo `context` da interface Session e distingue resumo vazio/falha/interrupção de Ended; auto depende da configuração. Projetor, crash e recuperação integral não foram demonstrados. [H S:435–489,749–764; C:17–60,108–179,197–275; P C:267–359,373–382]
+
+**Default:** `SessionCompaction.node` combina compact/compactIfNeeded/compactAfterOverflow com transform identidade e afterStep inerte em H e P. [H C:277–329; P C:431–432]
+
+**Ligação com Continuity.** `V/index.ts:3–17` declara a substituição e ferramentas (exports P:340–357), sem demonstrar instalação global. Habilitada, a estratégia arquiva conteúdo antes de persistir máscaras e exige recall disponível para mascarar. A sumarização em segundo plano descarta resultado se o contexto mudou e limita falhas consecutivas. Os gatilhos dependem do modelo e da última entrada guardados pelos hooks. [V/strategy.ts:122–180,183–300]
+
+O recall autoriza a ferramenta e chama `SessionHistory.loadAll` com a sessão do contexto; a API não recebe outra sessão. Distingue busca sem resultado, referência ausente e arquivo indisponível; pagina em UTF-16 com limite de bytes. O arquivo local usa `<data>/continuity/<sha256(sessionID)>`, índice, Markdown por hash e máscaras em `memory.json`. Exportação ao repositório é função separada, com opção `commit`, sem execução demonstrada. [V/tools.ts:22–55,77–152,154–219,248–286; V/archive.ts:76–177]
+
+**Outros caminhos H.** Engine hospedada usa histórico sem os hooks normais de compactação; memory.archive emite evento sintético. afterStep isolado não comprova arquivo Continuity. generate não usa o ciclo de ferramentas; compact manual resolve modelo. P introduz contexto hosted e `createHostedMemory`; reavaliar seus helpers antes de herdar as garantias H. [H L:231–272,358–383,427–448,559–564,684–717; I:33–39; V/strategy.ts:257–300; P L:151–155,348–354]
+
+**Manutenção:** S para admissão; L para governança/hooks; C para orçamento/resumo; V para recall/arquivo. Checklist H não substitui fluxo; P delega recuperação e Memory a helpers próprios, ainda não qualificados integralmente.
+
+## 2. HTTP RAG → Store por requisição → SQLite
+
+**Contrato.** RP declara rotas por Location. RH traduz erro rejected em recusa; H RT fixa embedding=false. P RT adiciona modelo, query, dimensão, tipo numérico, métrica, sense, texto de comparação e no_key. K/dimensão são inteiros no schema; não inferir validação completa. `setPipeline` nomeia modelo e altera hash; `enableEmbedding` legado ainda recusa. [H RP:9–155; RH:32–47; RT:48–70,178–182; P RT:23–48,78–83,122,181,197–200; R/revision.ts:68–88; R/embed-off.ts]
+
+**Ciclo e dados.** H RS carrega Store por Location, relê arquivos, roda noteBytes/operação e regrava tabelas. P canonicaliza Location e adota aliases; fora de repo distingue raiz placeholder; carrega/salva configuração, revisão/modelo e vetores, além de fontes/chunks/perguntas/traces. SQL vetor usa chunk/model e índice de Location; fontes guardam caminho/hash/status, chunks texto/offset. [H RS:18–134,139–275; D:6–81; P RS:24–178,191–291,294–459; D:44,81–96]
+
+**Inferência:** leitura pode atualizar/regravar dados. O ciclo explícito RS não demonstra transação abrangente ou isolamento de concorrência, alias e migração. SQLite é destino, não recibo de atomicidade.
+
+**Admissão.** H extrai antes do gate; P `admitFile` canonicaliza antes de extrair, depois chama admit. Gate separa projeto/Location/permissão externa; não inferir ausência de leitura prévia ou autorização completa. [H RH:55–63; R/admit.ts:4–28; P RS:183–188; R/context.ts:19–80]
+
+Bytes novos podem marcar fonte unread e excluir chunks stale. H falha de leitura não prova invalidação; P ainda precisa de recibo de indisponibilidade e permissão para declarar equivalência. Não confundir ausência, mudança e busca vazia. [H RS:77–99; R/reparse.ts:4–14; R/search.ts:4–26; P RS:79,176]
+
+**Ligação de identidade.** H e P: ask grava por revisionId, proof procura questionId; RS salva traces de perguntas, sem demonstrar conversão. P aloca rev/q disponíveis no Store reidratado e há teste declarado de preservação de IDs; isso corrige a causa local H no código, não comprova isolamento entre Locations ou concorrência. [H R/ask.ts:29; R/trace.ts:3–6; R/proof.ts:4–25; D:34–70; P R/ask.ts:38; R/context.ts:252–260; RS:428–436; modules/rag-studio/test/proof.test.ts:143–165]
+
+Persistir members não torna busca histórica: usa fontes/chunks vivos. P ask/compare podem usar pipeline atual, não prova de reprodução. RH injeta encoder de integração configurada; sem chamada real aqui. Manter trace/identidade/autoridade, transação, schema e configuração vinculados. [R/search.ts:4–26; P R/ask.ts:21–31; R/compare.ts:32–59; RH:42–46,117–148]
+
+## 3. Atlas host → pacote boundary → origens de domínio
+
+**Entrada efetiva.** H Core depende do boundary; AH resolve Location, AC abre a raiz, traduz exceção em Unavailable; ausência de .atlas é empty, não erro. P AC passa projectId/accessContextId e expõe verifyRead; AH acrescenta workspace/query/impact/Genesis por contexto de projeto. A origem captura manifest/operation/catalog e usa índice identificado na verificação; não prova execução empacotada. [H AC:103–147; AH:19–37; A/surface/index.ts:136–159; P AC:121–136; AH:46–137; A/surface/index.ts:163–176,188–245]
+
+H AC importa surface/mine; B exporta gerados e mapeia suas origens com --check. P adiciona genesis-knowledge, builds seriais e declarações divididas. Ausência de caller interno não exclui host; paridade e build do bundle não foram provados aqui. [H AC:5–34; B/package.json:23–29; B/script/build.ts:16–19,29–81; P B/script/build.ts:9–32,77–103]
+
+**Modelos e autoridade H.** AH chama modelo fora de Session; sessionID descritivo não prova hooks/permissões/arquivo. AC grava resposta drafted com modelo/motivo; origem não cria proposta desse rascunho. Resposta humana ainda exige decisão e runtime. P review encaminha expectedHash opcional; efeito concorrente não verificado. [H AH:40–71; AC:248–279; A/review-answer.ts:61–86; A/surface/review.ts:134–174; P A/surface/review.ts:141–144]
+
+A origem resolve o ator por `ATLAS_ACTOR` ou git user.email e o chama de declaração, não autenticação. Territórios exigem token de ratificador e um ratificador específico para T0; a resposta manda comprometer o catálogo. Essas regras de domínio não demonstram autenticação HTTP. O middleware global, a instalação das rotas e a resolução de Location não foram capturados; não se conclui nem acesso anônimo nem autorização completa. [A/surface/review.ts:200–254; AH:19–37,73–114]
+
+**Mineração e setup.** H AC usa dois passes advisory em torno de chamadas concorrentes; staging não é promoção nem snapshot imutável. P M passa claim/abstenção ao parser, não a coleção H; compatibilidade integral pendente (S4-R-048). P AC resolve Node gerenciado para TS e Bun para Python, com indisponibilidade explícita; não comprova ferramenta instalada/índice produzido. [H AC:318–341,152–196; M:1–7,43–86; P M:76–79; AC:181–244]
+
+**Manutenção:** AH para rotas/modelos; AC para raiz, falhas e processos; origens Atlas para revisão/mineração; B para empacotamento. A unidade sustenta essas ligações estáticas, preservando lacunas de composição, atomicidade, autenticação e paridade. Aceite independente e vinculação em runtime permanecem pendentes; este corpo não confere autoridade para publicar ou ratificar.

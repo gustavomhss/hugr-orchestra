@@ -1,0 +1,916 @@
+{
+  "schema": "genesis-s4-continuity-host-l1-intake/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "original_package": {
+    "commit": "1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/native-package.json",
+    "git_blob_sha": "2eea97b78066ff4f535e588cb9248286bb38fe38",
+    "sha256": "443caac944c273a6066927caddc7b275ef66c037b3125e42c0fe5b620aa6d69b"
+  },
+  "source_notes": [
+    {
+      "path": "docs/atlas-genesis-requalification/s4-rag-documentation-deltas-11.json",
+      "git_blob_sha": "24b842898cb2173aafa71d068a3ac32d2d629946"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s4-rag-core-deltas-12.json",
+      "git_blob_sha": "e700c610a0b95120dac940cdd544e3dcdb729179"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s4-host-rag-integration-deltas-13.json",
+      "git_blob_sha": "d7d01bfab5df4f32d7223e8a43ddd8fedb0fa738"
+    }
+  ],
+  "counts": {
+    "documents": 2,
+    "patch_spans": 31,
+    "distinct_historical_receipts": 4,
+    "cumulative_l1_candidates": 7,
+    "remaining_s4_bodies": 8
+  },
+  "documents": [
+    {
+      "key": "S4:L1:continuity-rag",
+      "original": {
+        "commit": "1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1b/continuity-rag.md",
+        "git_blob_sha": "3ad6a26291bcec638cc0ae4458ee467b889243f6",
+        "sha256": "2a286b2570b9967c1e78ee14b671f333957a6a54c97427dc24feaec7ccab5b38",
+        "byte_length": 17429
+      },
+      "candidate": {
+        "path": "docs/atlas-genesis-requalification/review-intake-s4-14/continuity-rag.md",
+        "sha256": "a47af4f351fee335c7da3110cbcebe6d795a9093c4ab5ce9a479e42df1669943",
+        "byte_length": 15188,
+        "preparation_ceiling": 18000
+      },
+      "patches": [
+        {
+          "line": 3,
+          "original_sha256": "0098317a3322d336bad50e6663616e739a01f659e497aa60ce542e6f1ffcdbb2",
+          "replacement_sha256": "3f289304147479d4449d47b428c4a672f15142b487815bf0ee6c4ff5ea3c3aaa",
+          "source_note_ids": []
+        },
+        {
+          "line": 15,
+          "original_sha256": "ef9be9897b5f4dc1156bd11c734c83347c8cf83cf18fa1993fa9908c9183c6f9",
+          "replacement_sha256": "2293525407a7fcd6000e1ad34e3be7ba573a8261e4bf5aede0b8d8910954fdd3",
+          "source_note_ids": [
+            "S4-N-010",
+            "S4-N-011",
+            "S4-R-016"
+          ]
+        },
+        {
+          "line": 23,
+          "original_sha256": "dca4893e8b245dc11baa109aa200d220aa49af9adc155e0f2ced3945186582ad",
+          "replacement_sha256": "e525f9025582f00f19ae0665edd3a6aeb065990b37db5e67c4bda30c9bcf0aba",
+          "source_note_ids": []
+        },
+        {
+          "line": 25,
+          "original_sha256": "33b0c5ac6f244c6d6fe8575be3112bd9cd05419d30308af0b7ce241c730d4a6f",
+          "replacement_sha256": "7303f4871b4cdb192eef3376c74b32b2b49cc728cd8b2f3d80f6d213a2a7861b",
+          "source_note_ids": [
+            "S4-N-031",
+            "S4-N-032",
+            "S4-N-040"
+          ]
+        },
+        {
+          "line": 27,
+          "original_sha256": "1a52e19ab405dc375565d9555539c1dfe6366721a1c797c821e28e9002910d65",
+          "replacement_sha256": "1720623076ebef842f54511ff07cd6c872cf2d53e6dcf1746599d9a6c079ddd6",
+          "source_note_ids": [
+            "S4-N-036"
+          ]
+        },
+        {
+          "line": 31,
+          "original_sha256": "b0db3d68689695769cc32cbe1a36649f52887c36937829a6817859ae6f5f59a3",
+          "replacement_sha256": "960ca848c483df3e8dc6c0fbc6df14aa96c932186d67f7532f8c025c53f86842",
+          "source_note_ids": [
+            "S4-N-050"
+          ]
+        },
+        {
+          "line": 33,
+          "original_sha256": "51861451b55528cf55ba3b177df788230f26908887434f89742b07158e78fe3a",
+          "replacement_sha256": "90b4d67c259559593bf9af1a851057f94117bcff444af4ad60c4ca7e8caf27cd",
+          "source_note_ids": [
+            "S4-N-034",
+            "S4-N-049"
+          ]
+        },
+        {
+          "line": 35,
+          "original_sha256": "9c31acf102d689930eda1451d0541c348852f57bca6bc929ed9c9ad236b9db0b",
+          "replacement_sha256": "54759f33483aa3b142cef930fecd2d7223ab648585bddf311789e57968e6503d",
+          "source_note_ids": [
+            "S4-N-035"
+          ]
+        },
+        {
+          "line": 37,
+          "original_sha256": "a4f0d505bc5223b7ffa03839c1c8c2ebf7aa8de8a6f82434c805fa5c64105b06",
+          "replacement_sha256": "f93a120b85f2b565e68c8d6cf192ba99d2b962c88e7ada64bdd941b0f29c45d6",
+          "source_note_ids": [
+            "S4-N-036",
+            "S4-N-044",
+            "S4-N-050"
+          ]
+        },
+        {
+          "line": 42,
+          "original_sha256": "ed123879e3fd998e93cc8efd67b199ba74c858bfb20f51004798853c549b3531",
+          "replacement_sha256": "e5b037bfeb8b84de1b6a0a3763ea99f98f268dc18191774748e31642ad08a5cf",
+          "source_note_ids": [
+            "S4-N-054",
+            "S4-N-056"
+          ]
+        },
+        {
+          "line": 43,
+          "original_sha256": "aac5dfb606ba878bb0204251bf23db4ab61a80dfe0ab07566e4583c31b0fdefc",
+          "replacement_sha256": "e4f222205dcc7a1b85b71e43ee9b7e147f0fdb5e75bfad10f580c9990c825c15",
+          "source_note_ids": [
+            "S4-N-001",
+            "S4-N-002",
+            "S4-N-003",
+            "S4-N-004",
+            "S4-N-005",
+            "S4-N-006",
+            "S4-N-007",
+            "S4-N-008"
+          ]
+        },
+        {
+          "line": 44,
+          "original_sha256": "cd3696d4d9e59f1e6e4916a0af6d0784de491492788eec5605b22c24f3c939a0",
+          "replacement_sha256": "d39d0ed7311c0ec31f560083711613b9c23aa0943745f019676313361a741f75",
+          "source_note_ids": []
+        }
+      ],
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/judgments/l1b/j1-response.md",
+          "sha256": "779cc784f066f637436868aabdd164f58a709b028b0d9843a30e81a92088e807",
+          "commit": "1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db",
+          "git_blob_sha": "6faedffbd0452bf648bc1bc8f20d7333cacbe860",
+          "scope": "ORIGINAL_BODY_AND_METADATA_ONLY"
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/judgments/l1b/j2-response.md",
+          "sha256": "9bcfa61514f5edc728f17f4a3331efcd36d257e98fa1eab736db1b9914ce237d",
+          "commit": "1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db",
+          "git_blob_sha": "aca247b67db1cadef6325dea1c765f34b9077053",
+          "scope": "ORIGINAL_BODY_AND_METADATA_ONLY"
+        }
+      ],
+      "source_reference_routes": [
+        {
+          "index": 0,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-011",
+          "route": "HISTORICAL_PROTOCOL_SCOPE_ONLY"
+        },
+        {
+          "index": 1,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-007",
+          "route": "HISTORICAL_PROTOCOL_SCOPE_ONLY"
+        },
+        {
+          "index": 2,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-008",
+          "route": "HISTORICAL_PROTOCOL_SCOPE_ONLY"
+        },
+        {
+          "index": 3,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-009",
+          "route": "HISTORICAL_PROTOCOL_SCOPE_ONLY"
+        },
+        {
+          "index": 4,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-010",
+          "route": "HISTORICAL_PROTOCOL_SCOPE_ONLY"
+        },
+        {
+          "index": 5,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-012",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "index": 6,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-001"
+        },
+        {
+          "index": 7,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-002"
+        },
+        {
+          "index": 8,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-003"
+        },
+        {
+          "index": 9,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-004"
+        },
+        {
+          "index": 10,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-005"
+        },
+        {
+          "index": 11,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-006"
+        },
+        {
+          "index": 12,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-007"
+        },
+        {
+          "index": 13,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-008"
+        },
+        {
+          "index": 14,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-015",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "index": 15,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-016",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "index": 16,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-009"
+        },
+        {
+          "index": 17,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-010"
+        },
+        {
+          "index": 18,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-011"
+        },
+        {
+          "index": 19,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-012"
+        },
+        {
+          "index": 20,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-017"
+        },
+        {
+          "index": 21,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-018"
+        },
+        {
+          "index": 22,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-077",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "index": 23,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-020"
+        },
+        {
+          "index": 24,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-019"
+        },
+        {
+          "index": 25,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-021"
+        },
+        {
+          "index": 26,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-022"
+        },
+        {
+          "index": 27,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-023"
+        },
+        {
+          "index": 28,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-090",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "index": 29,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-024"
+        },
+        {
+          "index": 30,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-025"
+        },
+        {
+          "index": 31,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-026"
+        },
+        {
+          "index": 32,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-027"
+        },
+        {
+          "index": 33,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-028"
+        },
+        {
+          "index": 34,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-029"
+        },
+        {
+          "index": 35,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-030"
+        },
+        {
+          "index": 36,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-032"
+        },
+        {
+          "index": 37,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-031"
+        },
+        {
+          "index": 38,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-033"
+        },
+        {
+          "index": 39,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-034"
+        },
+        {
+          "index": 40,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-035"
+        },
+        {
+          "index": 41,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-036"
+        },
+        {
+          "index": 42,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-037"
+        },
+        {
+          "index": 43,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-038"
+        },
+        {
+          "index": 44,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-039"
+        },
+        {
+          "index": 45,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-040"
+        },
+        {
+          "index": 46,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-041"
+        },
+        {
+          "index": 47,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-042"
+        },
+        {
+          "index": 48,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-043"
+        },
+        {
+          "index": 49,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-044"
+        },
+        {
+          "index": 50,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-045"
+        },
+        {
+          "index": 51,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-046"
+        },
+        {
+          "index": 52,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-047"
+        },
+        {
+          "index": 53,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-048"
+        },
+        {
+          "index": 54,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-049"
+        },
+        {
+          "index": 55,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-050"
+        },
+        {
+          "index": 56,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-051"
+        },
+        {
+          "index": 57,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-052"
+        },
+        {
+          "index": 58,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-053"
+        },
+        {
+          "index": 59,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-054"
+        },
+        {
+          "index": 60,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-055"
+        },
+        {
+          "index": 61,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-056"
+        }
+      ],
+      "review": {
+        "J1": "PENDING",
+        "J2": "PENDING",
+        "runtime_binding": "PENDING",
+        "publication": "NOT_AUTHORIZED"
+      },
+      "holds": [
+        "RAG_TRACE_LINKAGE_UNVERIFIED",
+        "RAG_REVISION_REPRODUCIBILITY_UNVERIFIED",
+        "RAG_PROVIDER_AND_STORAGE_EXECUTION_UNVERIFIED"
+      ]
+    },
+    {
+      "key": "S4:L1:host-boundaries",
+      "original": {
+        "commit": "1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1-boundary/body-v2.md",
+        "git_blob_sha": "b73f8975a72ccaf0955f136581fbdefc276a7640",
+        "sha256": "53a5fbc410f54421c80a73b51dd96b88f46edba9898f115083be051ee815d22a",
+        "byte_length": 11972
+      },
+      "candidate": {
+        "path": "docs/atlas-genesis-requalification/review-intake-s4-14/host-boundaries.md",
+        "sha256": "00b77e0e036ee438dbe240c7195e35323bda714405815bb2fc5b159b8e65dd22",
+        "byte_length": 10356,
+        "preparation_ceiling": 12000
+      },
+      "patches": [
+        {
+          "line": 3,
+          "original_sha256": "baead1cdf3e2db15648b6f489cdc2a3f2ce243cb5ce49295f7654a4e4a8c4b91",
+          "replacement_sha256": "9fbd3407ed7269193ff0e2a58b9faab83d03e70980d1a11a4e5537cbd0593a3a",
+          "source_note_ids": []
+        },
+        {
+          "line": 7,
+          "original_sha256": "22642cf941d805522009f511083b52d85f00239354f6d83a2ee4bf6b31f7b7c6",
+          "replacement_sha256": "06b8613ff32198d088b59e813c3c78e230e88ee054b2920db1446b957df14a31",
+          "source_note_ids": []
+        },
+        {
+          "line": 31,
+          "original_sha256": "d4c86f731803377e4e27838d571f10a25300ab57f0ca911e6ca761be59059b7d",
+          "replacement_sha256": "a8e0879521ff8a204ad660ba846020c3abf2acab0054f854a52cd24d57d819b5",
+          "source_note_ids": [
+            "S4-N-060",
+            "S4-N-062"
+          ]
+        },
+        {
+          "line": 33,
+          "original_sha256": "743c4b7dfb0041afd334ebadbbe6aa2c234fb649666a0c4e55222fb14a5be7c1",
+          "replacement_sha256": "3f4e4c0ce1da52e3365fbeb66f0d952aebeeac42b1f0dd0dec0eb8440d250594",
+          "source_note_ids": [
+            "S4-N-063"
+          ]
+        },
+        {
+          "line": 35,
+          "original_sha256": "6e5cac9ef421e3111aeb74d6d41bacb9998bcde29950d5a7c6de13e389865789",
+          "replacement_sha256": "3a379c53617c79fb02437a079edcbe53dd03fd635005215dd097efe35f9655a6",
+          "source_note_ids": [
+            "S4-N-060",
+            "S4-N-061"
+          ]
+        },
+        {
+          "line": 37,
+          "original_sha256": "5034ec75979c6ce882e18092f7e23abc7448db9a3a680fe18476c53809a50d56",
+          "replacement_sha256": "7abe8f4850fa64012286b061a293a5e00b10c1777577bdb9d14e3db1af67251b",
+          "source_note_ids": [
+            "S4-N-061"
+          ]
+        },
+        {
+          "line": 43,
+          "original_sha256": "85d177ad846b97022ba922b539512bea6e05603d344bad0f72bb6d8fb778dd7f",
+          "replacement_sha256": "5bf81203dc1565469b93a7c0c642df88d6d753ddd2845ee0f1ccc36c2b22cafd",
+          "source_note_ids": [
+            "S4-N-063"
+          ]
+        },
+        {
+          "line": 45,
+          "original_sha256": "36a831a667813e8736d04e9e6dc812550de9a6f32a623c70d3b56973320bb6ee",
+          "replacement_sha256": "e71863346e6b0a8bc48b20c84c961666d40c3fb749ad04a01d8eaa361361f823",
+          "source_note_ids": []
+        },
+        {
+          "line": 49,
+          "original_sha256": "af00fc5b87d3b9fd60d0d703a783770ede408779e0dffe70f5127c22a68f9abe",
+          "replacement_sha256": "4b070ba83332dd2db77027a406c603adee54f014efd882c3aff8bb99a1b37d39",
+          "source_note_ids": [
+            "S4-N-064",
+            "S4-N-065",
+            "S4-N-050"
+          ]
+        },
+        {
+          "line": 51,
+          "original_sha256": "d4e303e5d2e6f0f4b0cd2a0122eddf84b3936889937b0cdcb67a466fec3c9d9b",
+          "replacement_sha256": "efefb35c543ec73e730892630aa81fdcf35fed66f39e27b005a7c3801eab14be",
+          "source_note_ids": [
+            "S4-N-059",
+            "S4-N-067"
+          ]
+        },
+        {
+          "line": 53,
+          "original_sha256": "0d91d0ef61e5c894186f89fb447cb6f9b8123335ca7c2bdc6492447f1da2facf",
+          "replacement_sha256": "5e3296d27c580b5274f15db467a22c754e8003d10c6d2e45dbfbe856d4581a65",
+          "source_note_ids": [
+            "S4-N-067"
+          ]
+        },
+        {
+          "line": 55,
+          "original_sha256": "5a0d99c1241169ae565e7d91f9b7f114b9c564464cc645d6b4be471d85bb6d7a",
+          "replacement_sha256": "95f93c6ba7816227034757fea80d9e5cbf98db6dfa8d50b04f653c5e9db37bb7",
+          "source_note_ids": [
+            "S4-N-036",
+            "S4-N-067",
+            "S4-N-068"
+          ]
+        },
+        {
+          "line": 57,
+          "original_sha256": "690a2f7b9f7231fe2a60f5a9ffc3807547ed76174536a6f0306723ec6c210ebf",
+          "replacement_sha256": "2f97ef87007887199690729084f7307ec041c6fa3db6233853773df9e8a71a29",
+          "source_note_ids": [
+            "S4-N-067"
+          ]
+        },
+        {
+          "line": 59,
+          "original_sha256": "66335ebc771722e7a9253da34b8638877a6052417567e66322a563f821bce981",
+          "replacement_sha256": "7a9fbf5815321abaee1941c26322e5001dee5a0eaf88fc3745bb595242602daa",
+          "source_note_ids": [
+            "S4-N-034",
+            "S4-N-036",
+            "S4-N-056",
+            "S4-N-067"
+          ]
+        },
+        {
+          "line": 61,
+          "original_sha256": "2e68de3d09574f68f022d7de143a9f09bd8e6bcc1331b651856c3a3560103058",
+          "replacement_sha256": "58ee479498ea1d82b08327d9a8539a7640a57098f27c68f675fc88631d80fd1a",
+          "source_note_ids": [
+            "S4-N-035",
+            "S4-N-068"
+          ]
+        },
+        {
+          "line": 65,
+          "original_sha256": "c945813608dae6f720f21c411c28a79f36240a51cb6624a23c5bbea7b7f474f0",
+          "replacement_sha256": "ce4c49241580f7e155e0a0ac1f002f02721eeeccec289db468fb9e8036385ff8",
+          "source_note_ids": [
+            "S4-N-057",
+            "S4-N-058",
+            "S4-N-014",
+            "S4-N-066"
+          ]
+        },
+        {
+          "line": 67,
+          "original_sha256": "259d6cef3af769f41a563904d8a3ec662c621296810a4900bb9304482c2c3469",
+          "replacement_sha256": "02c6e90f9b62ad7f024e992082d6c7a053492e076d9b90e9913aadfa3f0d020c",
+          "source_note_ids": [
+            "S4-R-015",
+            "S4-R-016",
+            "S4-R-020"
+          ]
+        },
+        {
+          "line": 69,
+          "original_sha256": "e3de779b2e58af1d09423fb30a17f8915f6378ae2dcb95c59c68fabe7228d2ea",
+          "replacement_sha256": "ada2e5bd1123bc4d2abeff0fee367b976007438334d074fe0bf8ac2431f8d32b",
+          "source_note_ids": [
+            "S4-N-015"
+          ]
+        },
+        {
+          "line": 73,
+          "original_sha256": "161469b2c11e2c1e243e67cfbc4eccfdc726ab4199cf81c6b745bf5e4af88484",
+          "replacement_sha256": "0c0e1c471cc8c5196f3447825c6a9e878cb7fc86e4dce5f852854d96c956dd8c",
+          "source_note_ids": [
+            "S4-N-016",
+            "S4-N-058"
+          ]
+        }
+      ],
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/judgments/l1-boundary/j1-response-v2.json",
+          "sha256": "424c8d13ce680b1522e5970ea99f4a049c975899ddf9fcbd48bea397009a0d49",
+          "commit": "1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db",
+          "git_blob_sha": "5d45df5e7ada3989faea80bc5638a1a654d732b1",
+          "scope": "ORIGINAL_BODY_AND_METADATA_ONLY"
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/judgments/l1-boundary/j2-response-v2.json",
+          "sha256": "33e8b837a0cda76bda59a4f972e62c3ec7beefad98c53db1c913e39ff6c36845",
+          "commit": "1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db",
+          "git_blob_sha": "792cce242f9b12143c1ada2063db078da8494c2d",
+          "scope": "ORIGINAL_BODY_AND_METADATA_ONLY"
+        }
+      ],
+      "source_reference_routes": [
+        {
+          "index": 0,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-011",
+          "route": "HISTORICAL_PROTOCOL_SCOPE_ONLY"
+        },
+        {
+          "index": 1,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-007",
+          "route": "HISTORICAL_PROTOCOL_SCOPE_ONLY"
+        },
+        {
+          "index": 2,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-008",
+          "route": "HISTORICAL_PROTOCOL_SCOPE_ONLY"
+        },
+        {
+          "index": 3,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-009",
+          "route": "HISTORICAL_PROTOCOL_SCOPE_ONLY"
+        },
+        {
+          "index": 4,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-010",
+          "route": "HISTORICAL_PROTOCOL_SCOPE_ONLY"
+        },
+        {
+          "index": 5,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-012",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "index": 6,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-015",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "index": 7,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-016",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "index": 8,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-013"
+        },
+        {
+          "index": 9,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-014"
+        },
+        {
+          "index": 10,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-015"
+        },
+        {
+          "index": 11,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-016"
+        },
+        {
+          "index": 12,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-090",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "index": 13,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-024"
+        },
+        {
+          "index": 14,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-026"
+        },
+        {
+          "index": 15,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-027"
+        },
+        {
+          "index": 16,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-033"
+        },
+        {
+          "index": 17,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-034"
+        },
+        {
+          "index": 18,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-036"
+        },
+        {
+          "index": 19,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-038"
+        },
+        {
+          "index": 20,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-046"
+        },
+        {
+          "index": 21,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-048"
+        },
+        {
+          "index": 22,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-050"
+        },
+        {
+          "index": 23,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-051"
+        },
+        {
+          "index": 24,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-053"
+        },
+        {
+          "index": 25,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-057"
+        },
+        {
+          "index": 26,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-058"
+        },
+        {
+          "index": 27,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-059"
+        },
+        {
+          "index": 28,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-060"
+        },
+        {
+          "index": 29,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-061"
+        },
+        {
+          "index": 30,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-062"
+        },
+        {
+          "index": 31,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-063"
+        },
+        {
+          "index": 32,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-064"
+        },
+        {
+          "index": 33,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-065"
+        },
+        {
+          "index": 34,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-066"
+        },
+        {
+          "index": 35,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-067"
+        },
+        {
+          "index": 36,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-068"
+        }
+      ],
+      "review": {
+        "J1": "PENDING",
+        "J2": "PENDING",
+        "runtime_binding": "PENDING",
+        "publication": "NOT_AUTHORIZED"
+      },
+      "holds": [
+        "S4-R-048",
+        "RAG_TRACE_LINKAGE_UNVERIFIED",
+        "RAG_HOST_TRANSACTION_SCOPE_UNVERIFIED",
+        "TARGETED_SESSION_REVIEW_SCOPE"
+      ]
+    }
+  ],
+  "limits": [
+    "Two scoped L1 successors; original body and receipt SHA-256 checked, unchanged lines retained exactly, historical caps respected. Current comparisons are pinned to P and are not fresh execution evidence.",
+    "Targeted Session and Atlas surface notes do not establish exhaustive implementation coverage. New holds identify unresolved evidence boundaries, not executed regression results.",
+    "Historical acceptance remains bound to original body/metadata. No J1/J2, native binding, publication, activation or CI."
+  ],
+  "state": "TWO_L1_SUCCESSORS_PREPARED_NOT_ADMITTED"
+}
