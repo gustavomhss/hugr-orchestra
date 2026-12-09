@@ -114,3 +114,7 @@ All 68 previously unrouted groups (84 references) were located at the fixed prod
 ## S4 RAG Studio documentation deltas — 11
 
 Reviewed all eight changed RAG Studio guide/spec/contract/requirements/acceptance/planning sources. Their shared authored change is explicit opt-in embedding, independent maintenance passes, expanded revision/configuration/trace contracts and storage boundaries. The historical permanently-off claim remains historical. The updated documents also disagree in lifecycle status wording; resolve against implementation and owner receipts, not the docs alone. See `s4-rag-documentation-deltas-11.json`. Of the 36 changed groups/41 edges in routing 10, 8 groups/8 edges now have static delta notes; 28 groups/33 edges remain. No CI or independent approvals.
+
+## S4 RAG Studio implementation deltas — 12
+
+Compared nine more changed source groups (14 reference occurrences), including package/README, ask, compare, context, exports, maintenance passes, report and revision. Inspected the supporting embedding and type modules at the fixed baseline. The implementation corroborates explicit named embedding, separate vector maintenance, lexical/vector rank fusion, sense reporting and expanded pipeline identity. It does not by itself establish complete provider, host persistence, reproducibility or UI behavior. Of routing 10's 36 changed groups/41 edges, 17 groups/22 edges now have static notes; 19 groups/19 edges remain. See `s4-rag-core-deltas-12.json`. No additional CI or independent approvals.

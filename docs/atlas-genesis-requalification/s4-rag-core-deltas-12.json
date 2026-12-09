@@ -1,0 +1,232 @@
+{
+  "schema": "genesis-s4-rag-core-deltas/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "routing": {
+    "commit": "f69c952d3b581b191a08c83485b23777d73a362d",
+    "path": "docs/atlas-genesis-requalification/s4-new-source-routing-10.json",
+    "git_blob_sha": "03729c10ddfddf657588f37511a0806860d83535"
+  },
+  "counts": {
+    "reviewed_groups": 9,
+    "reviewed_edges": 14,
+    "cumulative_reviewed_groups": 17,
+    "cumulative_reviewed_edges": 22,
+    "remaining_changed_groups": 19,
+    "remaining_changed_edges": 19
+  },
+  "entries": [
+    {
+      "id": "S4-N-031",
+      "path": "modules/rag-studio/package.json",
+      "historical_git_blob": "f2cfc26cc9cabfc01c78160ea04ac6216733ff62",
+      "current_git_blob": "420603033b4159579b36d926e72d5d61d10328fc",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 37,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 25,
+      "current_split_lines": 26,
+      "line_delta_count": 1,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Package adds a declared Bun test command with timeout. This is a test entrypoint declaration, not an execution result.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-N-032",
+      "path": "modules/rag-studio/README.md",
+      "historical_git_blob": "243550615fbd9c1f34f18eb215c47f0c0a38b6d6",
+      "current_git_blob": "aee5b1f3b6f12e2f998f1a7b82f4ecd28bdf7a0d",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 36,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 49,
+      "current_split_lines": 51,
+      "line_delta_count": 8,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "README aligns exports with the index barrel and extract subpath, identifies six automatic test files and the Linux libs admission route, updates contract reference to 17a340bf and explicitly separates automated tests from manual UI QA. These are authored claims, not test or UI receipts.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-N-034",
+      "path": "modules/rag-studio/src/ask.ts",
+      "historical_git_blob": "629f9ae2cda44f9a936e864d9f8f3148a362cc3c",
+      "current_git_blob": "70bac8222b60402871242f4fd7032862eaf0f9cb",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 39,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 17,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 42,
+      "current_split_lines": 52,
+      "line_delta_count": 12,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "ask retains lexical search with the selected boundary, calls the embedding fusion function with the location, query and pipeline, then filters fused results by stored text containing the question. Adds sense reporting. Do not claim semantic-only retrieval or actual model use from the presence of fusion.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-N-035",
+      "path": "modules/rag-studio/src/compare.ts",
+      "historical_git_blob": "dc11b1ef55693955335c61b386dcca88410fd1e8",
+      "current_git_blob": "1dc57e70b1e98e9de84117a3469c3ace169d59d8",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 40,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L2:continuity-rag-operations",
+          "index": 3,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 52,
+      "current_split_lines": 103,
+      "line_delta_count": 93,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Comparison now accepts embeddingModel among five comparison fields and requires exactly one differing listed field plus matching snapshots/proof set. Embedding comparison requires available vectors and fused retrieval, and returns the saved question text alongside span-change flags. The current comparison uses the stored revision's embedding model and the location's current pipeline; independent verification of configuration reproducibility is still needed. Presence of one vector does not establish full vector coverage.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-N-036",
+      "path": "modules/rag-studio/src/context.ts",
+      "historical_git_blob": "0fdf7227c4118e336c60ebabf8f0c509f04e5a9c",
+      "current_git_blob": "d9d6618c9b7facac2e43d5c581d3afea4a35b2d1",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 41,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 18,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 257,
+      "current_split_lines": 332,
+      "line_delta_count": 99,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Context adds platform-aware path placement based on existing filesystem ancestors, optional project root, embedding-related pipeline defaults and an in-memory vector store by chunk/model. Revision/question ID allocation avoids reuse when state is restored. Removing a chunk removes its associated vectors. This is static context/store evidence, not proof of complete host persistence or filesystem behavior on every platform.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-N-040",
+      "path": "modules/rag-studio/src/index.ts",
+      "historical_git_blob": "65a2a882349415d4ebe57d166b1d335cc1d580d7",
+      "current_git_blob": "6901da34b99beeee182dea2e025d9a809a9e1825",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 45,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 16,
+      "current_split_lines": 18,
+      "line_delta_count": 4,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "The public barrel adds canonical/placed path helpers and withEncoder/Encoder exports. Export presence does not establish a live provider or working host integration.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-N-044",
+      "path": "modules/rag-studio/src/passes.ts",
+      "historical_git_blob": "0589151c893026cc8dd806b176a1c5d0c5d916f9",
+      "current_git_blob": "3b82b61974ab08a15c9f93484de2ee1d88f31163",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 49,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 18,
+      "current_split_lines": 19,
+      "line_delta_count": 5,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Maintenance dispatch delegates redo_numbers to the new embedding module and admits no_key as a distinct result. Other pass dispatch remains separate. No maintenance execution was performed.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-N-049",
+      "path": "modules/rag-studio/src/report.ts",
+      "historical_git_blob": "68043ac7f176889b7007d39cbb2a622cde07531a",
+      "current_git_blob": "06e0bebdf182838b164921dbc0510b79f4aa275f",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 54,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 35,
+      "current_split_lines": 37,
+      "line_delta_count": 2,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Question result construction propagates sense state into the report. The state is not evidence that an answering model consumed or used a retrieved passage.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-N-050",
+      "path": "modules/rag-studio/src/revision.ts",
+      "historical_git_blob": "e7354836a52a5c3f2c4bc76655268a9077d745d1",
+      "current_git_blob": "781188fcd77b6e846fd92f2fe43d8ccbb944c8e2",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 55,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 22,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L2:continuity-rag-operations",
+          "index": 2,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 80,
+      "current_split_lines": 105,
+      "line_delta_count": 35,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Pipeline updates now support embedding/query model, dimension, numeric type and metric; embedding becomes true for a nonempty named model. Pipeline hash includes those settings and stored revisions retain embeddingModel. Naming a model updates configuration, not vectors. The persisted revision record and host schema need further reconciliation before asserting complete historical configuration reproducibility.",
+      "semantic_admission": "PENDING"
+    }
+  ],
+  "additional_static_evidence": [
+    {
+      "path": "modules/rag-studio/src/embed.ts",
+      "git_blob_sha": "ad6583657ee0f1c8c7b40febea33708b7fbbeaef",
+      "note": "Explicitly named embedding model and injected encoder gate redo-numbers; missing source/model is not_applicable, missing encoder is no_key. Fusion falls back to lexical results with off/missing sense when appropriate and combines lexical and vector ranks when available. Scope and freshness filters are present in retrieval. Complete encoder-result validation, revision identity, persistence, and provider integration remain to be checked before semantic admission."
+    },
+    {
+      "path": "modules/rag-studio/src/types.ts",
+      "git_blob_sha": "e77355941b73b8deaef0e133e791929405eefbbd",
+      "note": "Defines pipeline configuration, numeric types, metrics and off/missing/fused sense. This corroborates the new documented vocabulary, not end-to-end behavior."
+    }
+  ],
+  "limits": [
+    "The nine routed old/new Git blob pairs were verified and complete line differences inspected. Two supporting current files were inspected separately and do not inflate the routed group count.",
+    "No live model, remote provider, test execution or CI was used. Host storage, protocol/schema, and test changes remain open. No new independent judgment, binding, publication or activation."
+  ],
+  "state": "STATIC_RAG_CORE_DELTAS_PREPARED"
+}
