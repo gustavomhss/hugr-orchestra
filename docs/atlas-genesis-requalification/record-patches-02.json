@@ -2457,6 +2457,716 @@
           "The second Windows warmup includes a console preparation check within that task budget; measured soak tasks retain the ordinary path. These are implementation conditions, not execution receipts."
         ]
       }
+    },
+    {
+      "key": "omni393.validation.records-04",
+      "pointer": [
+        6
+      ],
+      "body_sha256_before": "ad3cbc5367ee02d294df6fdc7bbc563b980935ae7052dcab5d13aaf7b3255ea6",
+      "path": "native/omni/crates/omni-fixture/src/main.rs",
+      "source_sha256_before": "e2ee2d882962c46edc2ef064c78544454654c18e876548fd0a5c7b75dd84aa7a",
+      "current_git_blob": "5777954b1631d4c392c690be9551300056aa3ece",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "append_fields": {
+        "behavior": [
+          "Adds test-only execution cases for the new descendant-memory scenario, delegating the parent fixture work and recording readiness in the child. This describes an authored fixture, not observed containment behavior."
+        ]
+      }
+    },
+    {
+      "key": "omni393.validation.records-04",
+      "pointer": [
+        8
+      ],
+      "body_sha256_before": "ad3cbc5367ee02d294df6fdc7bbc563b980935ae7052dcab5d13aaf7b3255ea6",
+      "path": "native/omni/crates/omni-fixture/src/parse.rs",
+      "source_sha256_before": "0249841687970bd76afcdcebbcfc52a9c0e39b5b12d51a9941b21c5e6d9c6388",
+      "current_git_blob": "5fa1950aff100c830f882f9d7b2597ce20991d0d",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "append_fields": {
+        "behavior": [
+          "The typed step enumeration and parser now include the paired descendant-memory fixture cases. Both require two unsigned numeric values; malformed input is rejected."
+        ],
+        "contracts": [
+          "These remain fixture-only inputs; their presence is not a production API or a passing test result."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-04",
+      "pointer": [
+        3
+      ],
+      "body_sha256_before": "755803f84794922bcbeab91ab1fc9535b78eac04c4b0ab86bcf277b96114e819",
+      "path": "native/omni/crates/hugr-omni/src/client/unix.rs",
+      "source_sha256_before": "f67a2e5957d19bf0847cf1aaa71538f28174366e5fb2372df3275c46bbe514e8",
+      "current_git_blob": "20b8242f63470a797d95f925e051c25d537c4c5c",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "append_fields": {
+        "behavior": [
+          "Adds a Linux remote-channel construction path distinguished by a remote flag. The channel's ownership classification now prevents treating a remotely supplied connection as an owned local supervisor for termination."
+        ],
+        "contracts": [
+          "The connection establishment and peer authority contract live outside this file; the remote marker alone establishes neither."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-11",
+      "pointer": [
+        2
+      ],
+      "body_sha256_before": "ce1d0e756f05e8b577685d87921b77cd438d2ab80a051a033940c6e4dc6316d7",
+      "path": "native/omni/crates/omni-supervisor/src/windows/boot.rs",
+      "source_sha256_before": "6e3e1f672704477dc08f938d27077d169b071736a3f4b7acbe2f04f809c73a80",
+      "current_git_blob": "6330163acf6b0385b43b14ea314013249c243bda",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "append_fields": {
+        "behavior": [
+          "Ready now declares observation and selective-control support in addition to the host watch. The process-handle wait is factored into a shared wait-and-publish helper."
+        ],
+        "contracts": [
+          "Capability bits are declarations; they are not a platform execution or authority receipt."
+        ]
+      }
+    },
+    {
+      "key": "omni393.validation.records-04",
+      "pointer": [
+        5
+      ],
+      "body_sha256_before": "ad3cbc5367ee02d294df6fdc7bbc563b980935ae7052dcab5d13aaf7b3255ea6",
+      "path": "native/omni/crates/omni-fixture/src/descend.rs",
+      "source_sha256_before": "9d059c28946102ec8b2b43d650b7b3df23b00bc3ce10f048ffc4faaa49dc59b3",
+      "current_git_blob": "d3e58ef2f437a6f9656f5ad7d3f5425ba1d425dd",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "append_fields": {
+        "behavior": [
+          "Adds a bounded descendant-memory fixture with a separate readiness handshake. Missing readiness output or an unexpected marker fails the fixture."
+        ],
+        "contracts": [
+          "Test-only scenario construction is not evidence that production containment, resource enforcement or teardown passed."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-03",
+      "pointer": [
+        0
+      ],
+      "body_sha256_before": "8ab72d5a47eeac42eaca7bfc0b2a43af3d4a466c07f90fd35c71048f299f6b4e",
+      "path": "native/omni/crates/hugr-omni/src/client/tests/channel.rs",
+      "source_sha256_before": "802334de8e41783596f092fbf6dcbc6b7592b8f91b1714e6122a78c81b95e88b",
+      "current_git_blob": "1a6b389d9bd3fab3daeb406d13fb11448d7b8a69",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "append_fields": {
+        "behavior": [
+          "The five changed fixture call sites now consume Spec by value. The correlation and queue assertions themselves are unchanged in this delta."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-15",
+      "pointer": [
+        4
+      ],
+      "body_sha256_before": "f5d7e37cc57affd635ca40d6233ae81b7c5aa9feeca23534f5ecae993d048e45",
+      "path": "native/omni/crates/omni-supervisor/tests/common/os.rs",
+      "source_sha256_before": "422bae2aca5a19a7864b21b70ba24a3ba3c646ea6ecef64f83d8048b5feb06a4",
+      "current_git_blob": "dbfa35f36f6c2c5a7fe5ce8dcd11018b35def21d",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "field_edits": [
+        {
+          "field": "behavior",
+          "index": 0,
+          "before": "Linux liveness examines all tasks when a thread-group leader is a zombie; missing process/thread files mean gone while unreadable state panics.",
+          "after": "Linux liveness examines the tasks of a zombie leader. The shared process-gone predicate now handles both missing-file and ESRCH outcomes during enumeration and stat reads; other errors still panic."
+        }
+      ],
+      "append_fields": {
+        "contracts": [
+          "This is the test oracle's handling of disappearing processes, not a product liveness measurement."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-13",
+      "pointer": [
+        5
+      ],
+      "body_sha256_before": "733d9a8b7b097715214b70d4e38a9e96f6ff160cf56d79ea0eb9a9347c6005ee",
+      "path": "native/omni/crates/omni-supervisor/src/windows/queues.rs",
+      "source_sha256_before": "c06e7c51d4a9b6dbe1eb945d60da664afa36bf3bfa7546f8e1b4c528928b2677",
+      "current_git_blob": "ea4edcc9830c98ec2dd4dcb2b04f8d646efcd840",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "field_edits": [
+        {
+          "field": "behavior",
+          "index": 1,
+          "before": "Admission elsewhere counts 1024 outstanding replies/Stop waiters; capacity additionally reserves one Exited per 4096 trees plus Ready.",
+          "after": "Admission elsewhere counts frames not yet written, Stop waiters and the pending observation against the existing reply budget; capacity still reserves unsolicited Exited notifications and Ready."
+        },
+        {
+          "field": "contracts",
+          "index": 0,
+          "before": "Events rely on one root-exit and bounded settle notifications per tree for their construction bound.",
+          "after": "Events rely on bounded root-exit and settle notifications per tree and at most one completion per pending observation."
+        }
+      ],
+      "append_fields": {
+        "behavior": [
+          "An Observed event carries the result from the observation worker after it drops its handles. Actual admission and completion are enforced by the owner loop, not this queue declaration alone."
+        ]
+      }
+    },
+    {
+      "key": "omni393.validation.records-09.shard-01-unchanged",
+      "pointer": [
+        8
+      ],
+      "body_sha256_before": "b1e1e3875e073a8d4ed5ad902218414fff1946763b8296012dca2ff0336fa7db",
+      "path": "native/omni/qa/src/oracle/windows.rs",
+      "source_sha256_before": "23cd63d727d7c21c3e4792d22b4f968b601c1c6bae90c75c486dfe5929f0a52e",
+      "current_git_blob": "a70595ff8764c50b6574a78a116bba049b87d4ee",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "field_edits": [
+        {
+          "field": "contracts",
+          "index": 0,
+          "before": "PowerShell runs NoLogo/NoProfile/NonInteractive through the shared 30-second tool bound.",
+          "after": "The helper selects pwsh.exe for native ARM64 and powershell.exe otherwise. Ordinary queries retain the shared tool bound; the new console identity check uses the lesser of its remaining deadline and that bound."
+        }
+      ],
+      "append_fields": {
+        "behavior": [
+          "Adds a console identity verification helper that requires the expected process identity and system console image while the process handle remains owned."
+        ],
+        "gaps": [
+          "No native Windows run or console verification receipt was produced."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-04",
+      "pointer": [
+        1
+      ],
+      "body_sha256_before": "755803f84794922bcbeab91ab1fc9535b78eac04c4b0ab86bcf277b96114e819",
+      "path": "native/omni/crates/hugr-omni/src/client/tests/unix.rs",
+      "source_sha256_before": "d546253fd3fe64a11a80d529dcaa845e196ea764ae7556b62ea7868c3d3c208e",
+      "current_git_blob": "ee1f2fb584befdf09d488b60ec4118d0cf8749de",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "append_fields": {
+        "behavior": [
+          "Changed spawn fixtures now transfer Spec by value; descriptor, fork-refusal and round-trip latency assertions remain as authored."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-08",
+      "pointer": [
+        3
+      ],
+      "body_sha256_before": "71a5233928ea5aa4eadd749a55b40510e83c881629eb004edcee24034b0b940c",
+      "path": "native/omni/crates/hugr-omni/src/spawn/resolve.rs",
+      "source_sha256_before": "15ee82093eb3c3dee7b3e5950c87b1a67ef5931675e261edecb3a15dbd1ad0d4",
+      "current_git_blob": "c9c3530d3a84af22cf1c26be529a194e04bd543f",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "append_fields": {
+        "behavior": [
+          "Candidate enumeration is lazy: extension parsing and construction of suffixed candidates are deferred until needed, while the as-written candidate retains precedence within each base path. No latency improvement is measured."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-06",
+      "pointer": [
+        7
+      ],
+      "body_sha256_before": "875f5ca4644377acdfa957bd48562d58fbdcd1020b73966f423fb4fc67204752",
+      "path": "native/omni/crates/hugr-omni/src/process/deadline.rs",
+      "source_sha256_before": "c3cfcde9a00472067ec5582740c4e6d4c49f1a087d2bb95dd3cd28b6435cc437",
+      "current_git_blob": "b78e5febe3910a156dcf9b282a79f3e408e3ca89",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "field_edits": [
+        {
+          "field": "failures_or_limits",
+          "index": 0,
+          "before": "Inventory error ends enforcement just like lost supervisor; a recoverable incomplete inventory can therefore cease the linger watch. The same limitation is explicitly acknowledged in source.",
+          "after": "The old all-errors-stop limitation is superseded: retryable inventory failures retain enforcement, while terminal failures end it. This distinction does not itself demonstrate successful eventual process observation."
+        }
+      ],
+      "append_fields": {
+        "behavior": [
+          "Both initial settlement and lingering use the classified inventory result; a retryable failure keeps the original deadline or cancellation token active."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-03",
+      "pointer": [
+        7
+      ],
+      "body_sha256_before": "8ab72d5a47eeac42eaca7bfc0b2a43af3d4a466c07f90fd35c71048f299f6b4e",
+      "path": "native/omni/crates/hugr-omni/src/client/tests/lookup.rs",
+      "source_sha256_before": "be493983913ebce1dce8bf22f7dac77e6c6a7d09788721aec8948b00641147a8",
+      "current_git_blob": "c37c44fbf8209a7bdee4f034820c0f7475ac6b53",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "append_fields": {
+        "behavior": [
+          "Adds a Windows fixture distinguishing implicit module-directory lookup from explicit supervisor selection. New private-slot assertions establish the intended priority of explicit configuration, environment and package hints, including no late default after startup."
+        ],
+        "contracts": [
+          "These are source-level fixture expectations; no ACL or runtime-start qualification follows."
+        ]
+      }
+    },
+    {
+      "key": "omni393.surface.records-05",
+      "pointer": [
+        12
+      ],
+      "body_sha256_before": "83b0331825e7edf1341ad364f376d37752f64f8b562a90f339739584dedc9e85",
+      "path": "native/omni/scripts/surface-check/surface.test.mjs",
+      "source_sha256_before": "028c0d670e87065c36c9d35be94ab079655f5f1d3d8dfd1df77da32056a33c8d",
+      "current_git_blob": "4f1bcdf877d0fd531c479c9ac567947f42484abe",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "append_fields": {
+        "behavior": [
+          "The clean miniature source now includes the real package-name helper. Added controls distinguish its one admitted local dependency edge from unexpected imports, denied behavior, or a missing helper."
+        ],
+        "contracts": [
+          "The new assertions exercise the revised contributor-drift boundary; they do not prove adversarial completeness or successful test execution."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-13",
+      "pointer": [
+        6
+      ],
+      "body_sha256_before": "733d9a8b7b097715214b70d4e38a9e96f6ff160cf56d79ea0eb9a9347c6005ee",
+      "path": "native/omni/crates/omni-supervisor/src/windows/spawn.rs",
+      "source_sha256_before": "ac7f586d6d930371128ab570e7abdb65137b5f3f4b040b42ff627963fbf62ed2",
+      "current_git_blob": "7b6e39940dc7c68efea1b3cc98f8ef8c9d364426",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "field_edits": [
+        {
+          "field": "behavior",
+          "index": 2,
+          "before": "Builds a double-NUL environment block with ASCII-case sorting, creates/watches a Job before the root, and optionally creates ConPTY before CreateProcessW.",
+          "after": "Delegates environment block acquisition to the new EnvMemo helper, creates/watches a Job before the root, and optionally creates ConPTY before CreateProcessW."
+        },
+        {
+          "field": "failures_or_limits",
+          "index": 0,
+          "before": "Environment sorting here folds only ASCII, whereas the host environment name helper folds BMP letters; equivalence for non-ASCII names is not established. Transferred-handle ownership assumes a cooperating authenticated host, not arbitrary valid pipe-handle numbers.",
+          "after": "The former inline environment block implementation moved into a delegated module; its current sorting and cache behavior need separate evidence. Transferred-handle ownership still assumes a cooperating authenticated host."
+        }
+      ],
+      "append_fields": {
+        "dependencies": [
+          "spawn/env.rs now owns environment block construction and reuse."
+        ]
+      }
+    },
+    {
+      "key": "omni393.surface.records-05",
+      "pointer": [
+        7
+      ],
+      "body_sha256_before": "83b0331825e7edf1341ad364f376d37752f64f8b562a90f339739584dedc9e85",
+      "path": "native/omni/scripts/surface-check/binding.mjs",
+      "source_sha256_before": "a35a1ed20be3057603c1b49a84d4f95dcd9c0f7c101cb825a044b819772a71b2",
+      "current_git_blob": "89b6210200b7a911956ed16ee95ec1fbe7220f51",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "field_edits": [
+        {
+          "field": "behavior",
+          "index": 0,
+          "before": "Raw-scans index.js and Rust sources for listed process/timer/engine spellings, refuses local/computed JS imports and non-Rust binding source files.",
+          "after": "Raw-scans index.js, npm-names.cjs and the Rust binding sources for listed process/timer/engine spellings. It recognizes one narrowly declared checked local dependency and refuses other local or computed imports and unsupported binding source files."
+        }
+      ],
+      "append_fields": {
+        "contracts": [
+          "Both JavaScript files are scanned; the new dependency is not an uninspected exemption. Static contributor-drift checks remain distinct from runtime security or semantic proof."
+        ]
+      }
+    },
+    {
+      "key": "omni393.validation.records-09.shard-01-unchanged",
+      "pointer": [
+        3
+      ],
+      "body_sha256_before": "b1e1e3875e073a8d4ed5ad902218414fff1946763b8296012dca2ff0336fa7db",
+      "path": "native/omni/qa/src/oracle/tests.rs",
+      "source_sha256_before": "7810fe083288440fe5531a942175a72417be41b6342f6351e06c243aed7a7052",
+      "current_git_blob": "0756de0cac96e8f1c5b0487c728dec2c59bfe345",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "append_fields": {
+        "behavior": [
+          "Adds synthetic cases for unresolved parent links with birth-window constraints, and for console identity scope, ambiguity and reuse."
+        ],
+        "contracts": [
+          "These assertions require identity-specific treatment and preserve the distinction between a synthetic table and an observed operating-system result."
+        ]
+      }
+    },
+    {
+      "key": "omni393.surface.records-02",
+      "pointer": [
+        3
+      ],
+      "body_sha256_before": "6ecfbeef25b85aa3a5efb05c76c31530e390e83e685ae706693f4693c996c0df",
+      "path": "native/omni/bindings/node/src/convert.rs",
+      "source_sha256_before": "e9a497070f842e76158619d667c90e2645a3cb5da2477916fe6e6adda8cfc43b",
+      "current_git_blob": "5acdeafb4d0445b59302a5cc282cf50c7c431469",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "append_fields": {
+        "behavior": [
+          "Reads the optional memberIsolation flag and exposes a cloned native cancellation token. Adds observation conversion and nullable memory-limit fields to Exit and RunResult.",
+          "Memory-limit receipt conversion omits samples whose numeric fields exceed JavaScript's safe integer range; the separate observed footprint field uses the ordinary numeric conversion."
+        ],
+        "contracts": [
+          "The conversion does not certify the authority, completeness or correctness of the underlying observations."
+        ]
+      }
+    },
+    {
+      "key": "omni393.validation.records-09.shard-01-unchanged",
+      "pointer": [
+        2
+      ],
+      "body_sha256_before": "b1e1e3875e073a8d4ed5ad902218414fff1946763b8296012dca2ff0336fa7db",
+      "path": "native/omni/qa/src/oracle/rules.rs",
+      "source_sha256_before": "f777b88e7166782449632b05e1de85f25de8f9e6bae64ab07f163fb1f67cf7da",
+      "current_git_blob": "824c7c04b7e23b6e8558cfe4ea3d778f1e544b79",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "append_fields": {
+        "behavior": [
+          "The Windows history now records the verified console identity and tracks a changed supervisor generation. The Windows classification excludes only the recognized private console; unresolved parent-link classification also checks the accepted root birth window."
+        ],
+        "contracts": [
+          "The console identity verification is delegated; this classifier alone does not prove the actual console or any cleanup outcome."
+        ]
+      }
+    },
+    {
+      "key": "omni393.validation.records-08",
+      "pointer": [
+        4
+      ],
+      "body_sha256_before": "f61814e58448e18a355ddb2e503edcb53e82aaaff538feaafc9e97daabccbea3",
+      "path": "native/omni/qa/node/arm.mjs",
+      "source_sha256_before": "42a4226deb030640e2cdc0b480485548d8e8b894e4a88c0c9bf5c4caf9a98f4e",
+      "current_git_blob": "78d9023146379a399791abfbfc1009f029a1e9b7",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "field_edits": [
+        {
+          "field": "behavior",
+          "index": 0,
+          "before": "omniRun collects raw bytes and normalizes ABORTED/OUTPUT_LIMIT partial results; spawn records pid plus creation window and PTY uses 100x30.",
+          "after": "omniRun retains raw-byte and partial-result handling. Its reason mapping now includes memory_exceeded and rejects unknown reasons. Spawn still records pid and creation window; PTY delegates streaming to the new terminal helper."
+        }
+      ],
+      "append_fields": {
+        "behavior": [
+          "The binding is loaded relative to the QA module. PTY reads, writes, waits and optional rendered-prompt checks use TerminalStream, while the ordinary pipe iterator path is retained."
+        ],
+        "dependencies": [
+          "terminal-stream.mjs owns the new terminal observation path."
+        ]
+      }
+    },
+    {
+      "key": "omni393.validation.records-09.shard-01-unchanged",
+      "pointer": [
+        7
+      ],
+      "body_sha256_before": "b1e1e3875e073a8d4ed5ad902218414fff1946763b8296012dca2ff0336fa7db",
+      "path": "native/omni/qa/src/oracle/watch.rs",
+      "source_sha256_before": "086de22b1a8b97514734e7b60fbd8ddeef700ddfde7a61df8fff723654db2be8",
+      "current_git_blob": "19a2850cb6e81245354fb4bb219ca5c2a900fcc4",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "append_fields": {
+        "behavior": [
+          "The runner can require a separate console identity handshake. Requests for Check/Final fail if the required console verification is unavailable; pinning checks identity within the supplied deadline before recording the result."
+        ],
+        "contracts": [
+          "The opt-in handshake is distinct from the ordinary snapshot path, and unsupported platforms or disabled handshake requests are refused. No oracle run is claimed."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-08",
+      "pointer": [
+        0
+      ],
+      "body_sha256_before": "71a5233928ea5aa4eadd749a55b40510e83c881629eb004edcee24034b0b940c",
+      "path": "native/omni/crates/hugr-omni/src/spawn/env.rs",
+      "source_sha256_before": "e1a692ac4d9eb10c28784b1b110c5cfc0dc93c7dca27d9fd86dc90a7114d05c6",
+      "current_git_blob": "d063518e01755dfdec0a0c31a24fd4652110f38a",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "field_edits": [
+        {
+          "field": "behavior",
+          "index": 1,
+          "before": "Each override removes every equivalent name then optionally inserts its new value; no interpolation is performed.",
+          "after": "Each override retains last-operation-wins semantics, including removals. Clean Unix merging and the Windows path now collect final replacements by exact or folded name respectively, restoring final-assignment order. Unchanged inherited entries retain order and multiplicity; no interpolation is performed."
+        }
+      ],
+      "append_fields": {
+        "behavior": [
+          "Clean Unix avoids reading the inherited environment. The Windows clean path preserves the normalized SystemRoot value only if no override touched that name. The implementation change does not establish a performance benchmark."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-13",
+      "pointer": [
+        2
+      ],
+      "body_sha256_before": "733d9a8b7b097715214b70d4e38a9e96f6ff160cf56d79ea0eb9a9347c6005ee",
+      "path": "native/omni/crates/omni-supervisor/src/windows/job.rs",
+      "source_sha256_before": "8b2bceb35bed81ee335dff9a418527552d91c939f916cb491c8fc99aa5b56369",
+      "current_git_blob": "1dfa4b3ceed1da83dd1d4abbf09ac083539635b3",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "append_fields": {
+        "behavior": [
+          "Factors PID list queries into a complete/incomplete result and introduces a separate bounded observation query that rejects an incomplete set instead of returning a partial success."
+        ],
+        "contracts": [
+          "The new bounded path is distinct from the ordinary retrying membership listing; caller policy determines which is used."
+        ]
+      }
+    },
+    {
+      "key": "omni393.surface.records-02",
+      "pointer": [
+        7
+      ],
+      "body_sha256_before": "6ecfbeef25b85aa3a5efb05c76c31530e390e83e685ae706693f4693c996c0df",
+      "path": "native/omni/bindings/node/src/teardown.rs",
+      "source_sha256_before": "9498de25483615db7acaaf074b366771d85568dd955c240dfc39034c085562b5",
+      "current_git_blob": "572b2180000c50b971a925706ac40e243ee7e814",
+      "fields": {
+        "purpose": "Request bounded cleanup for spawned children and pending runs owned by the ending JS environment."
+      },
+      "evidence_mode": "retain_exact_and_current_diff",
+      "field_edits": [
+        {
+          "field": "behavior",
+          "index": 0,
+          "before": "Owned keeps Weak child references, pruning dead entries when adding a child.",
+          "after": "Owned stores weak child references and non-owning RunHandles; each registration prunes expired entries of its own kind."
+        },
+        {
+          "field": "behavior",
+          "index": 1,
+          "before": "stop_all drains and upgrades live children, schedules zero-grace stops on the binding executor and waits for completion signals until one shared five-second deadline.",
+          "after": "stop_all drains child and pending-run registrations, schedules child and run cleanup on the binding executor, and waits against one shared five-second deadline established before scheduling."
+        }
+      ],
+      "append_fields": {
+        "dependencies": [
+          "Core RunHandle supplies liveness and cleanup for pending runs."
+        ],
+        "contracts": [
+          "The registry is not the owner of the child's state machine; completing the wait is not proof of successful OS reaping."
+        ]
+      }
+    },
+    {
+      "key": "omni393.validation.records-10.shard-01-unchanged",
+      "pointer": [
+        0
+      ],
+      "body_sha256_before": "c7e3285d0a78ef2c9616287d6be87219a58669166490270db60536c29b9eadc6",
+      "path": "native/omni/qa/src/rust/arm.rs",
+      "source_sha256_before": "f803f1462b50f0e5add8d9d173145776be409250931fedb77d3deefbaa73df67",
+      "current_git_blob": "bbed088a18023a587118c8c906519da1013dbccf",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "field_edits": [
+        {
+          "field": "failures_or_limits",
+          "index": 0,
+          "before": "The local How mapping covers exit/signal/killed/timeout/aborted plus output limit; memory-exceeded workloads are not represented.",
+          "after": "The local How mapping now also recognizes MemoryExceeded. Mapping an outcome does not establish workload coverage or observed enforcement."
+        }
+      ],
+      "append_fields": {
+        "behavior": [
+          "Rust QA terminal operations use a new terminal helper for PTY dimensions, output, writes and bounded waits. Nonterminal operation remains on the ordinary child path."
+        ],
+        "dependencies": [
+          "arm/prompt.rs and arm/terminal.rs implement the new terminal-specific path."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-07",
+      "pointer": [
+        0
+      ],
+      "body_sha256_before": "1ea62bd5a74a8e5230ac3c1d0ac7478c03f8bb22bdf0d7f11dbc5e3be2e94c25",
+      "path": "native/omni/crates/hugr-omni/src/process/run.rs",
+      "source_sha256_before": "7e6ea694a726ae0c56af9a76ec38b2e8008770c32ba4caf1f6cd6fd370f4b53a",
+      "current_git_blob": "3e12e650ae002d1f30d5b64c6e01aa35b5a67f61",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "append_fields": {
+        "behavior": [
+          "The core entrypoint is now run_owned; the callback observes the acquired child before feed or asynchronous driving. Spawn receives the native collection budget so early output has the same capacity before collection is claimed.",
+          "When Timeout or Aborted supersedes the result cause, the exit memory-limit sample is cleared. The finish-rule tests are now in a separate test module."
+        ],
+        "contracts": [
+          "The ownership callback does not replace the run state machine or prove cleanup. No new test or runtime execution was observed."
+        ]
+      }
+    },
+    {
+      "key": "omni393.validation.records-08",
+      "pointer": [
+        7
+      ],
+      "body_sha256_before": "f61814e58448e18a355ddb2e503edcb53e82aaaff538feaafc9e97daabccbea3",
+      "path": "native/omni/qa/node/runner.mjs",
+      "source_sha256_before": "9efd689bceb0a7f04b3e549fe339d8c1cceac40c73403130d61b4aa78a1d9e6b",
+      "current_git_blob": "afe1aa1c7769b0ec3cad76168471ebd053c8af55",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "field_edits": [
+        {
+          "field": "behavior",
+          "index": 2,
+          "before": "Oracle answers match request ids with a 90000-ms timeout; records include hung/fail/unobserved, orphan/incomplete, stop timing and lost bytes.",
+          "after": "Oracle answers match request IDs and use the requested deadline, defaulting to 90000 ms. The console handshake has a separate 45000-ms budget. Task records retain hung/fail/unobserved, orphan/incomplete, stop timing and lost-byte fields."
+        }
+      ],
+      "append_fields": {
+        "behavior": [
+          "A common task-context helper now serves ordinary workloads and a separate console-preparation fixture. The latter requires one recorded fixture identity, a verified oracle response and successful fixture exit before reporting completion."
+        ],
+        "contracts": [
+          "This is a harness requirement, not an executed console or workload qualification."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-08",
+      "pointer": [
+        5
+      ],
+      "body_sha256_before": "71a5233928ea5aa4eadd749a55b40510e83c881629eb004edcee24034b0b940c",
+      "path": "native/omni/crates/hugr-omni/src/spawn/tests.rs",
+      "source_sha256_before": "81ab6f59abe62985b5e2090ac952b284b7600f3fa088b538b3197548fe12562b",
+      "current_git_blob": "84b41c221d65b40ba26a82a9cd70c49c69a8ed30",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "field_edits": [
+        {
+          "field": "behavior",
+          "index": 0,
+          "before": "Verifies ordered override/removal, clean-env SystemRoot retention, case-sensitive Unix versus UTF-16-unit Windows names including lone surrogates and nonexpanding folds.",
+          "after": "The environment-specific tests are delegated to a separate environment test module. This file no longer contains their individual assertions; the new module must be inspected for those claims."
+        }
+      ],
+      "append_fields": {
+        "dependencies": [
+          "spawn/tests/environment.rs is the current home of environment-rule assertions; the existing resolve module retains resolution tests."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-06",
+      "pointer": [
+        10
+      ],
+      "body_sha256_before": "875f5ca4644377acdfa957bd48562d58fbdcd1020b73966f423fb4fc67204752",
+      "path": "native/omni/crates/hugr-omni/src/process/memory.rs",
+      "source_sha256_before": "7933963d860d697ccd3895899499257fa593eb20033be9867362fc8e8190d6d6",
+      "current_git_blob": "d60c37816722c7d049f24dd8ab4ed9d2da6c3653",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "field_edits": [
+        {
+          "field": "behavior",
+          "index": 2,
+          "before": "RSS strictly above cap sends zero-grace MemoryExceeded and ends the watch; weak ownership releases on child drop.",
+          "after": "RSS strictly above cap requests immediate memory-limit termination and ends the watch. An optional receipt sample is formed only when its attributable sum also exceeds the cap and a valid timestamp is available; the weak watch does not retain a dropped child."
+        },
+        {
+          "field": "failures_or_limits",
+          "index": 0,
+          "before": "No hard allocation limit: short peaks may be missed; inventory/sample failure ends the watch. Escaped descendants are killed only through cooperating jail lifetime.",
+          "after": "This remains sampled enforcement, not a hard allocation limit. Short peaks may be missed; retryable inventory or worker failures skip the sample and retry, while terminal inventory failure ends the watch. Receipt attribution and actual cleanup remain distinct."
+        }
+      ],
+      "append_fields": {
+        "contracts": [
+          "On Linux the optional receipt uses verified member identity observations around the sample and a checked member sum; the existing broader watchdog total is unchanged. On other platforms the receipt uses the sampled total. These are source-level conditions, not measurement accuracy or runtime proof."
+        ]
+      }
+    },
+    {
+      "key": "omni393.surface.records-04",
+      "pointer": [
+        12
+      ],
+      "body_sha256_before": "7fc0069c42671bd8c3d6f09fdd587970aaac9b294be9acac19ff30989f0f0a7e",
+      "path": "native/omni/scripts/readme-check/check.mjs",
+      "source_sha256_before": "242ce05c11f5692f3f12159fa80ad3a84b5a4a8794c971f6d0e34fc0488985f8",
+      "current_git_blob": "a0cc53ff7b0d336670e0fc2aef64aeda22d32aea",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "field_edits": [
+        {
+          "field": "behavior",
+          "index": 1,
+          "before": "Strictly parses root/repo/timeout/static flags, validates fences against the workspace repository URL and runs blocks only if static violations are absent.",
+          "after": "Strictly parses the same flags, validates fences and checks service-block classification. Runtime mode requires applicable service execution receipts before running portable blocks; a validation error prevents execution."
+        },
+        {
+          "field": "behavior",
+          "index": 2,
+          "before": "Reports runnable counts, text/TOML exclusions and each exact prerelease install line left unexecuted.",
+          "after": "Reports applicable runnable counts, verified service receipts, OS-specific N/A service recipes, text/TOML exclusions and the exact prerelease install lines left unexecuted."
+        }
+      ],
+      "append_fields": {
+        "contracts": [
+          "Linux service recipes are qualified by their dedicated controlled execution receipts; on macOS/Windows those recipes are N/A rather than passing executions. Portable examples remain separate. No such run is established by reading this coordinator."
+        ],
+        "dependencies": [
+          "readme-check/service.mjs owns the service classification, planning and receipt checks."
+        ]
+      }
     }
   ]
 }

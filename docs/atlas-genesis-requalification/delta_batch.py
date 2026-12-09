@@ -280,10 +280,37 @@ def run(out, recovered, specs, state, units, paths_by_blob):
             candidate[field]=values
         for field, additions in patch.get("append_fields",{}).items():
             candidate[field]=list(candidate.get(field,[]))+additions
+        if patch.get("evidence_mode") == "retain_exact_and_current_diff":
+            historical, _ = exact(patch["path"], patch["source_sha256_before"],
+                                  refs[(patch["path"],patch["source_sha256_before"])],
+                                  before["git_blob_sha"])
+            if historical is None or sha(historical) != patch["source_sha256_before"]:
+                raise RuntimeError("historical source unavailable: "+key)
+            old_lines=historical.decode("utf-8").splitlines()
+            evidence={}
+            for e in before.get("evidence",[]):
+                if not isinstance(e,dict):
+                    continue
+                matches=matching_ranges(lines,e.get("quote"))
+                old_range=(e.get("start_line"),e.get("end_line"))
+                match=old_range if old_range in matches else matches[0] if len(matches)==1 else None
+                if match is not None:
+                    evidence[match]=line_evidence(lines,*match)
+            # Include current context for every changed hunk. All excerpts are
+            # taken from the pinned current bytes, never from the diff text.
+            matcher=difflib.SequenceMatcher(None,old_lines,lines,autojunk=False)
+            for group in matcher.get_grouped_opcodes(3):
+                start,end=group[0][3],group[-1][4]
+                if start<end:
+                    evidence[(start+1,end)]=line_evidence(lines,start+1,end)
+            if not evidence:
+                raise RuntimeError("no current evidence: "+key)
+            current_evidence=[evidence[r] for r in sorted(evidence)]
+        else:
+            current_evidence=[line_evidence(lines,*span) for span in patch["evidence_ranges"]]
         candidate.update(git_blob_sha=patch["current_git_blob"],source_sha256=sha(current),
                          source_bytes=len(current),line_count=len(lines),
-                         evidence=[line_evidence(lines,*span) for span in patch["evidence_ranges"]],
-                         runtime_status="NOT_RUN")
+                         evidence=current_evidence,runtime_status="NOT_RUN")
         candidates.append({"key":key,"pointer":list(pointer),"body_sha256_before":doc["body_sha256"],
                            "historical_record":before,"replacement":candidate,
                            "scope":"ONLY_THIS_RECORD","fresh_semantic_decision":"NOT_RUN"})
