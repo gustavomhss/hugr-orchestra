@@ -172,3 +172,7 @@ Reviewed 12 shared source groups (100 reference occurrences) covering specialist
 ## S3 Maestro V2 coordination deltas — 22
 
 Reviewed eight shared source groups (65 reference occurrences): Atlas context reader, conductor reservation and budget accounting, structured governance review assembly, current-evidence validation, seat materialization, composition and research/review descriptions, and extracted workflow transfer. See `s3-maestro-v2-coordination-deltas-22.json`. Three supporting modules are indexed as declaration-level evidence only. Combined with intakes 20–21, 29/63 original-path changed groups (232/506 edges) now have static notes; 34 groups/274 edges remain. No new CI, J1/J2, binding, or activation.
+
+## S3 guide and specialist documentation deltas — 23
+
+Reviewed 16 source groups (128 reference occurrences), including Maestro and coordination guides, Dock documentation, Claude mode meta-harness, seat framework, backend/upstream historical path corrections, shared team skill navigation and capability provenance. The source comparisons are complete at the fixed pins; authored contracts remain distinct from implementation and actual execution. Combined with batches 20–22, 45/63 original-path changed groups (360/506 edges) have notes. The remaining 18 groups/146 edges concentrate on CLI packaging, engine adapters, Dock and Core host code. See `s3-guides-specialist-integration-deltas-23.json`. Historical bodies/receipts remain unchanged. No new CI, J1/J2, binding or activation.

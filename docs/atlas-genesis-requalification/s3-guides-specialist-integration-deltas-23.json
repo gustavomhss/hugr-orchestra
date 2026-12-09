@@ -1,0 +1,995 @@
+{
+  "schema": "genesis-s3-guides-specialist-integration-deltas/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "routing": {
+    "commit": "2e4356694cc78275a98dac823e801ed535f556dd",
+    "path": "docs/atlas-genesis-requalification/s3-shared-source-routing-18.json",
+    "git_blob_sha": "77aa67d2bc6e6282a90105bc3812ec75c195422c"
+  },
+  "prior_notes": [
+    {
+      "path": "docs/atlas-genesis-requalification/s3-relay-l1-intake-20.json",
+      "git_blob_sha": "586d39962538789465fb9ccbd28e0d144f51ce7f"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s3-maestro-seat-composition-deltas-21.json",
+      "git_blob_sha": "20a5e70857cbe9d7fa2f56c31d8448bfa7b93b55"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s3-maestro-v2-coordination-deltas-22.json",
+      "git_blob_sha": "68db38b2a50f9f0ceaed4e428c1aee935b99d47c"
+    }
+  ],
+  "counts": {
+    "reviewed_groups": 16,
+    "reviewed_edges": 128,
+    "cumulative_reviewed_groups": 45,
+    "cumulative_reviewed_edges": 360,
+    "remaining_changed_groups": 18,
+    "remaining_changed_edges": 146
+  },
+  "entries": [
+    {
+      "id": "S3-R-006",
+      "path": ".orchestra/skills/mcp-dock-servers-maintenance/SKILL.md",
+      "historical_git_blob": "8f0f9bfcc2c3565c6f62baab7d3b44a89f352711",
+      "current_git_blob": "6ff21feccf59f6bed48e0588f7ff4e5a1dff4adc",
+      "consumers": [
+        {
+          "key": "s3-l1-integrations",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 5,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 5,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 5,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 5,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 5,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 5,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 5,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 45,
+      "new_split_lines": 76,
+      "line_delta_count": 35,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Maintenance skill clarifies AppDockTools composition naming, browser/native ownership and the declared RPC operation families. It distinguishes backend-specific contracts and operation inventory from grants, retains separate browser/Linux boundaries and states that cancellation is not a grant. Treat as maintained documentation; actual backend dispatch and enforcement need code/behavior evidence.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-017",
+      "path": "docs/guides/coordination.md",
+      "historical_git_blob": "bdfdf06f66d07a113a6459ccec281e85c198b9c6",
+      "current_git_blob": "17dacbb0c83cdcd802f55d96252c89c1028f9d61",
+      "consumers": [
+        {
+          "key": "s3-l1-maestro",
+          "index": 4,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 14,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 14,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 16,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 16,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 16,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 16,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 16,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 49,
+      "new_split_lines": 51,
+      "line_delta_count": 4,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Coordination guide revises board responsibilities: owner and non-review seats can propose issues; Maestro updates the plan and moves issues; non-review seats request moves. Undo remains append-only. Adds issue-reading guide link. The declaration agrees with the earlier roster delta but does not prove all mutation entrypoints enforce it.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-018",
+      "path": "docs/guides/maestro.md",
+      "historical_git_blob": "c5cd426ee265b00e85e924c5f3bbc2b3f40e1cba",
+      "current_git_blob": "04188ab62796be92c6b24b3b7288e23838cc221e",
+      "consumers": [
+        {
+          "key": "s3-l1-maestro",
+          "index": 5,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 15,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 15,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 17,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 17,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 17,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 17,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 17,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 91,
+      "new_split_lines": 152,
+      "line_delta_count": 77,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Maestro guide adds conductor reservation accounting, four governance workspace views and historical-record semantics, freshness/retry and unused workflow-step transfer rules, review and Archie hook-draft journeys, independent engagement reports, modernization evidence packets, skill evaluation and diagnostics. Distinguishes recorded evidence from current authority and release/install status. Several claims refer to newly introduced implementation outside the original source population; do not convert this guide into execution evidence.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-019",
+      "path": "docs/guides/mcp-dock-servers.md",
+      "historical_git_blob": "d58aa3ed3a04e01c135bb19bb62e06c551f3c683",
+      "current_git_blob": "35df7562f9d2e567f8cba4f1eefb7c8dec7a34bb",
+      "consumers": [
+        {
+          "key": "s3-l1-integrations",
+          "index": 7,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 16,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 16,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 18,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 18,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 18,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 18,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 18,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 42,
+      "new_split_lines": 54,
+      "line_delta_count": 12,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Dock guide adds a separate permission-gated browser screenshot capability delivering a typed image result retained in session history rather than text-encoded media. It documents model/engine compatibility and existing size/error handling. Existing accessibility-tree tools remain separate. Verify actual media and permission behavior independently.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-021",
+      "path": "docs/specs/backend-specialist/acceptance.md",
+      "historical_git_blob": "745c6add585efbe478c28747af3407293de43b03",
+      "current_git_blob": "e6be7b62cd05072c68ac19a33c68fe30ebe8db1e",
+      "consumers": [
+        {
+          "key": "s3-l1-integrations",
+          "index": 9,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 18,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 18,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 21,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 21,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 21,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 21,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 21,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 91,
+      "new_split_lines": 93,
+      "line_delta_count": 2,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Adds a note that removed V1 packages/orchestra paths retain historical source context. Current navigation uses the source-path map; historical line numbers are not current locators. This is documentation provenance clarification, not a product behavior change.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-023",
+      "path": "docs/specs/backend-specialist/README.md",
+      "historical_git_blob": "a784501b844de6b851e8c573e0e417394ffb1f35",
+      "current_git_blob": "671805a5610561123a0348ae9740ae490ae36ef3",
+      "consumers": [
+        {
+          "key": "s3-l1-integrations",
+          "index": 8,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 17,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 17,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 20,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 20,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 20,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 20,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 20,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 310,
+      "new_split_lines": 312,
+      "line_delta_count": 10,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Backend specialist README clarifies V1 monolith provenance and updates proposed naming and native roster/task locators to packages/core and modules/maestro/coordination. Proposal status and historical lines remain historical; locator correction does not certify implementation.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-024",
+      "path": "docs/specs/backend-specialist/research/README.md",
+      "historical_git_blob": "750a0f5a0fb1e1b180d237663017e6b5c3d72acd",
+      "current_git_blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+      "consumers": [
+        {
+          "key": "s3-l1-integrations",
+          "index": 11,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 20,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 20,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 23,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 23,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 23,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 23,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 23,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 252,
+      "new_split_lines": 254,
+      "line_delta_count": 2,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Adds a note that removed V1 packages/orchestra paths retain historical source context. Current navigation uses the source-path map; historical line numbers are not current locators. This is documentation provenance clarification, not a product behavior change.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-025",
+      "path": "docs/specs/backend-specialist/session-handoff.md",
+      "historical_git_blob": "07cf370be0539030b11c93093099d1cad558a0f8",
+      "current_git_blob": "1c46a3493de2762c4fdb37fb2d05cfcc60f55670",
+      "consumers": [
+        {
+          "key": "s3-l1-integrations",
+          "index": 12,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 21,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 21,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 24,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 24,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 24,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 24,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 24,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 90,
+      "new_split_lines": 92,
+      "line_delta_count": 2,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Adds a note that removed V1 packages/orchestra paths retain historical source context. Current navigation uses the source-path map; historical line numbers are not current locators. This is documentation provenance clarification, not a product behavior change.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-027",
+      "path": "docs/specs/claude-mode-onboarding/UI-MAP.md",
+      "historical_git_blob": "c92dafc5349dfa310e89275115ed536dcd13f7e5",
+      "current_git_blob": "747db224ef1b2f59e66add1c2606ef990dbe4411",
+      "consumers": [
+        {
+          "key": "s3-l1-integrations",
+          "index": 14,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 23,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 23,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 26,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 26,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 26,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 26,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 26,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 128,
+      "new_split_lines": 130,
+      "line_delta_count": 2,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Adds a note that removed V1 packages/orchestra paths retain historical source context. Current navigation uses the source-path map; historical line numbers are not current locators. This is documentation provenance clarification, not a product behavior change.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-028",
+      "path": "docs/specs/claude-mode/meta-harness.md",
+      "historical_git_blob": "3803d48b112b127460ed1ac77adde34849a669d7",
+      "current_git_blob": "e9c8fc8720d2dc464b10a3c2b255aa8ad9f2856d",
+      "consumers": [
+        {
+          "key": "s3-l1-integrations",
+          "index": 15,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 24,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 24,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 27,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 27,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 27,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 27,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 27,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 108,
+      "new_split_lines": 130,
+      "line_delta_count": 30,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Claude meta-harness specification expands instruction-source/Context Epoch treatment, Maestro runtime guidance, host authorization and Relay hook settlement descriptions. It distinguishes native engine settings, native result handling, Orchestra-tool-only Lean processing and Claude-owned shell execution. Preserve the authored-versus-observed distinction: verify host adapter, SDK and runner changes before asserting exact behavior, coverage or tool confinement.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-032",
+      "path": "docs/specs/seat-framework/README.md",
+      "historical_git_blob": "67c2cefb21ad554cb4aed12051bba00a15a36a3e",
+      "current_git_blob": "a6a066345df275d614929b5bde2bc7571dde4e53",
+      "consumers": [
+        {
+          "key": "s3-l1-maestro",
+          "index": 7,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 28,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 28,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 31,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 31,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 31,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 31,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 31,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 66,
+      "new_split_lines": 79,
+      "line_delta_count": 19,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Seat framework specification adopts the common specialist source layout, distinguishes Jimmy research from Lucy review descriptors and describes scoped child Sessions, skill/tool narrowing, budgets and structured deviations. Review scratch isolation and per-engine enforcement are authored contracts needing implementation and actual test evidence. Do not transfer a description of a review child to all Sessions.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-034",
+      "path": "docs/specs/upstream-specialist/NAMING-CORRECTION.md",
+      "historical_git_blob": "8f7559d131dc6be60c6a20b179ed2f8649077926",
+      "current_git_blob": "fe2cfeb43311bef6429eecca25d20476b615d3da",
+      "consumers": [
+        {
+          "key": "s3-l1-integrations",
+          "index": 19,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 30,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 30,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 33,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 33,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 33,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 33,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 33,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 69,
+      "new_split_lines": 71,
+      "line_delta_count": 2,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Adds a note that removed V1 packages/orchestra paths retain historical source context. Current navigation uses the source-path map; historical line numbers are not current locators. This is documentation provenance clarification, not a product behavior change.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-035",
+      "path": "docs/specs/upstream-specialist/runtime-handoff.md",
+      "historical_git_blob": "06d1803c0286d5a14435f5412ed118387dba3d64",
+      "current_git_blob": "150f5c4cde9af7c9352a4a97d23ff4d3327a0309",
+      "consumers": [
+        {
+          "key": "s3-l1-integrations",
+          "index": 20,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 31,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 31,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 34,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 34,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 34,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 34,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 34,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 66,
+      "new_split_lines": 68,
+      "line_delta_count": 2,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Adds a note that removed V1 packages/orchestra paths retain historical source context. Current navigation uses the source-path map; historical line numbers are not current locators. This is documentation provenance clarification, not a product behavior change.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-036",
+      "path": "docs/specs/upstream-specialist/v2-arsenal-handoff.md",
+      "historical_git_blob": "1456058c1b6548509259de8111c741f28be63a02",
+      "current_git_blob": "87abc6131c704e91bbd9ea051758a53af437fa97",
+      "consumers": [
+        {
+          "key": "s3-l1-integrations",
+          "index": 21,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 32,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 32,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 35,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 35,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 35,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 35,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 35,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 72,
+      "new_split_lines": 74,
+      "line_delta_count": 2,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Adds a note that removed V1 packages/orchestra paths retain historical source context. Current navigation uses the source-path map; historical line numbers are not current locators. This is documentation provenance clarification, not a product behavior change.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-237",
+      "path": "modules/specialists/team/skills/team-stack/SKILL.md",
+      "historical_git_blob": "c9ec00a6ca8576164b221039e0d375d46681f325",
+      "current_git_blob": "72157338dec214387a7ff6df99e5b44648e45b22",
+      "consumers": [
+        {
+          "key": "s3-l1-integrations",
+          "index": 67,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 139,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 139,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 236,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 236,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 236,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 236,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 236,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 12,
+      "new_split_lines": 15,
+      "line_delta_count": 3,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Shared team-stack skill adds navigation to SQL and compiled-language leaves for relevant assigned components. It expressly does not grant build or installation authority. A documented link is not proof of a packaged skill grant.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-242",
+      "path": "packages/core/src/capability/service/PROVENANCE.md",
+      "historical_git_blob": "e7bbd558e031db60f157e6dd5622975072c4e4c6",
+      "current_git_blob": "535273391a9ee16e418664be0a5c98851cc4732c",
+      "consumers": [
+        {
+          "key": "s3-l1-integrations",
+          "index": 72,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 144,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 144,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 241,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 241,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 241,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 241,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 241,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 22,
+      "new_split_lines": 22,
+      "line_delta_count": 4,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Capability service provenance changes two historical capability-assets path references from packages to modules, including license notice locator. Preserve the stated provenance baseline; do not treat corrected paths as new authorship or license verification.",
+      "semantic_admission": "PENDING"
+    }
+  ],
+  "remaining": [
+    {
+      "id": "S3-R-009",
+      "path": "apps/cli/script/build.ts",
+      "edges": 8
+    },
+    {
+      "id": "S3-R-010",
+      "path": "apps/cli/script/packaged-skills.ts",
+      "edges": 8
+    },
+    {
+      "id": "S3-R-011",
+      "path": "apps/cli/src/commands/handlers/serve.ts",
+      "edges": 8
+    },
+    {
+      "id": "S3-R-039",
+      "path": "modules/app-dock/src/application-tools.ts",
+      "edges": 8
+    },
+    {
+      "id": "S3-R-049",
+      "path": "modules/engine-adapters/claude-code/package.json",
+      "edges": 8
+    },
+    {
+      "id": "S3-R-050",
+      "path": "modules/engine-adapters/claude-code/README.md",
+      "edges": 8
+    },
+    {
+      "id": "S3-R-052",
+      "path": "modules/engine-adapters/claude-code/src/host/options.ts",
+      "edges": 8
+    },
+    {
+      "id": "S3-R-053",
+      "path": "modules/engine-adapters/claude-code/src/sdk.ts",
+      "edges": 8
+    },
+    {
+      "id": "S3-R-055",
+      "path": "modules/engine-adapters/claude-code/src/v2/account.ts",
+      "edges": 8
+    },
+    {
+      "id": "S3-R-057",
+      "path": "modules/engine-adapters/claude-code/src/v2/host.ts",
+      "edges": 9
+    },
+    {
+      "id": "S3-R-068",
+      "path": "modules/maestro/arsenal/src/index.ts",
+      "edges": 8
+    },
+    {
+      "id": "S3-R-239",
+      "path": "packages/core/src/backend-toolkit/index.ts",
+      "edges": 8
+    },
+    {
+      "id": "S3-R-240",
+      "path": "packages/core/src/backend-toolkit/manifest.ts",
+      "edges": 8
+    },
+    {
+      "id": "S3-R-241",
+      "path": "packages/core/src/backend-toolkit/target.ts",
+      "edges": 8
+    },
+    {
+      "id": "S3-R-244",
+      "path": "packages/core/src/mcp.ts",
+      "edges": 8
+    },
+    {
+      "id": "S3-R-246",
+      "path": "packages/core/src/permission.ts",
+      "edges": 9
+    },
+    {
+      "id": "S3-R-250",
+      "path": "packages/core/src/session/runner/execution-host.ts",
+      "edges": 8
+    },
+    {
+      "id": "S3-R-251",
+      "path": "packages/core/src/tool/maestro-arsenal.ts",
+      "edges": 8
+    }
+  ],
+  "limits": [
+    "All 16 old/new Git blob pairs matched and all reported line differences were inspected without truncation. Authored guide/specification/skill changes are not behavioral tests.",
+    "Historical path corrections are not product changes; source navigation, native tool grants and packaged runtime availability must not be conflated.",
+    "No product code changed, new CI, model, independent judgment, binding, publication or activation."
+  ],
+  "state": "STATIC_DOCUMENTATION_DELTAS_PREPARED"
+}
