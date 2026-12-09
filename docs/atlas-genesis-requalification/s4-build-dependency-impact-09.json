@@ -1,0 +1,2417 @@
+{
+  "schema": "genesis-s4-build-dependency-impact/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "original_package": {
+    "commit": "1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/native-package.json",
+    "git_blob_sha": "2eea97b78066ff4f535e588cb9248286bb38fe38"
+  },
+  "successor_intake": {
+    "commit": "a6bf6d112fbfc4ff62c41b05bca969e27d0f56f7",
+    "path": "docs/atlas-genesis-requalification/s4-successor-review-intake-07.json",
+    "git_blob_sha": "fa4fae47c2f8fa71ad8a9a750e058211877800d2"
+  },
+  "previous_routing": {
+    "path": "docs/atlas-genesis-requalification/s4-remaining-source-routing-04.json",
+    "git_blob_sha": "f0f01950dead69bb14bd33d58c118adc29a3a750"
+  },
+  "counts": {
+    "documents": 15,
+    "already_prepared": 5,
+    "remaining_documents": 10,
+    "build_dependency_edges": 37,
+    "downstream_of_prepared": 7,
+    "affected_by_open_holds": 10,
+    "remaining_source_edges": 154,
+    "reuse_prior_routing_edges": 24,
+    "historical_custody_edges": 46,
+    "new_source_edges": 84,
+    "new_distinct_source_groups": 68
+  },
+  "documents": [
+    {
+      "key": "S4:L1:ownership-boundaries",
+      "layer": 1,
+      "original_body_sha256": "242de88e5cbb656b9752e231b2125e41733e449b19e6e887d1889830a1d5764c",
+      "original_body_bytes": 17959,
+      "direct_build_dependencies": [],
+      "transitive_build_dependencies": [],
+      "prepared_candidate_ancestors": [],
+      "holds": [],
+      "source_ref_count": 10,
+      "source_reference_routes": [],
+      "state": "EXISTING_SUCCESSOR_PENDING_ADMISSION"
+    },
+    {
+      "key": "S4:L1:atlas-engine",
+      "layer": 1,
+      "original_body_sha256": "c0d39faabe422adcfb5a6b4e67b0d105931d90661b695fbcaa7571187b4f103e",
+      "original_body_bytes": 17987,
+      "direct_build_dependencies": [],
+      "transitive_build_dependencies": [],
+      "prepared_candidate_ancestors": [],
+      "holds": [],
+      "source_ref_count": 50,
+      "source_reference_routes": [],
+      "state": "EXISTING_SUCCESSOR_PENDING_ADMISSION"
+    },
+    {
+      "key": "S4:L1:atlas-host-genesis",
+      "layer": 1,
+      "original_body_sha256": "97b3adc25e1a8754ebdbab0b27040403893e90d410df08a5c8f90520e3a0156d",
+      "original_body_bytes": 17595,
+      "direct_build_dependencies": [],
+      "transitive_build_dependencies": [],
+      "prepared_candidate_ancestors": [],
+      "holds": [
+        "S4-R-027",
+        "S4-R-048"
+      ],
+      "source_ref_count": 45,
+      "source_reference_routes": [],
+      "state": "EXISTING_SUCCESSOR_PENDING_ADMISSION"
+    },
+    {
+      "key": "S4:L1:continuity-rag",
+      "layer": 1,
+      "original_body_sha256": "2a286b2570b9967c1e78ee14b671f333957a6a54c97427dc24feaec7ccab5b38",
+      "original_body_bytes": 17429,
+      "direct_build_dependencies": [],
+      "transitive_build_dependencies": [],
+      "prepared_candidate_ancestors": [],
+      "holds": [],
+      "source_ref_count": 62,
+      "source_reference_routes": [
+        {
+          "index": 0,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-011",
+          "route": "HISTORICAL_PROTOCOL_SCOPE_ONLY"
+        },
+        {
+          "index": 1,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-007",
+          "route": "HISTORICAL_PROTOCOL_SCOPE_ONLY"
+        },
+        {
+          "index": 2,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-008",
+          "route": "HISTORICAL_PROTOCOL_SCOPE_ONLY"
+        },
+        {
+          "index": 3,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-009",
+          "route": "HISTORICAL_PROTOCOL_SCOPE_ONLY"
+        },
+        {
+          "index": 4,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-010",
+          "route": "HISTORICAL_PROTOCOL_SCOPE_ONLY"
+        },
+        {
+          "index": 5,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-012",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "index": 6,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-001"
+        },
+        {
+          "index": 7,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-002"
+        },
+        {
+          "index": 8,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-003"
+        },
+        {
+          "index": 9,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-004"
+        },
+        {
+          "index": 10,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-005"
+        },
+        {
+          "index": 11,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-006"
+        },
+        {
+          "index": 12,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-007"
+        },
+        {
+          "index": 13,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-008"
+        },
+        {
+          "index": 14,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-015",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "index": 15,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-016",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "index": 16,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-009"
+        },
+        {
+          "index": 17,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-010"
+        },
+        {
+          "index": 18,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-011"
+        },
+        {
+          "index": 19,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-012"
+        },
+        {
+          "index": 20,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-017"
+        },
+        {
+          "index": 21,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-018"
+        },
+        {
+          "index": 22,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-077",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "index": 23,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-020"
+        },
+        {
+          "index": 24,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-019"
+        },
+        {
+          "index": 25,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-021"
+        },
+        {
+          "index": 26,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-022"
+        },
+        {
+          "index": 27,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-023"
+        },
+        {
+          "index": 28,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-090",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "index": 29,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-024"
+        },
+        {
+          "index": 30,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-025"
+        },
+        {
+          "index": 31,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-026"
+        },
+        {
+          "index": 32,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-027"
+        },
+        {
+          "index": 33,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-028"
+        },
+        {
+          "index": 34,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-029"
+        },
+        {
+          "index": 35,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-030"
+        },
+        {
+          "index": 36,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-032"
+        },
+        {
+          "index": 37,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-031"
+        },
+        {
+          "index": 38,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-033"
+        },
+        {
+          "index": 39,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-034"
+        },
+        {
+          "index": 40,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-035"
+        },
+        {
+          "index": 41,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-036"
+        },
+        {
+          "index": 42,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-037"
+        },
+        {
+          "index": 43,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-038"
+        },
+        {
+          "index": 44,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-039"
+        },
+        {
+          "index": 45,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-040"
+        },
+        {
+          "index": 46,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-041"
+        },
+        {
+          "index": 47,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-042"
+        },
+        {
+          "index": 48,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-043"
+        },
+        {
+          "index": 49,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-044"
+        },
+        {
+          "index": 50,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-045"
+        },
+        {
+          "index": 51,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-046"
+        },
+        {
+          "index": 52,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-047"
+        },
+        {
+          "index": 53,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-048"
+        },
+        {
+          "index": 54,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-049"
+        },
+        {
+          "index": 55,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-050"
+        },
+        {
+          "index": 56,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-051"
+        },
+        {
+          "index": 57,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-052"
+        },
+        {
+          "index": 58,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-053"
+        },
+        {
+          "index": 59,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-054"
+        },
+        {
+          "index": 60,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-055"
+        },
+        {
+          "index": 61,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-056"
+        }
+      ],
+      "state": "DIRECT_SOURCE_REVIEW_REQUIRED"
+    },
+    {
+      "key": "S4:L1:coverage-governance",
+      "layer": 1,
+      "original_body_sha256": "201b5cc97ba7ae5b1148b98377a174ba3d00c8f4d9d521b4fadc6c1d69a03381",
+      "original_body_bytes": 17988,
+      "direct_build_dependencies": [],
+      "transitive_build_dependencies": [],
+      "prepared_candidate_ancestors": [],
+      "holds": [
+        "S4-R-092",
+        "S4-R-093",
+        "S4-R-094"
+      ],
+      "source_ref_count": 32,
+      "source_reference_routes": [],
+      "state": "EXISTING_SUCCESSOR_PENDING_ADMISSION"
+    },
+    {
+      "key": "S4:L1:host-boundaries",
+      "layer": 1,
+      "original_body_sha256": "53a5fbc410f54421c80a73b51dd96b88f46edba9898f115083be051ee815d22a",
+      "original_body_bytes": 11972,
+      "direct_build_dependencies": [],
+      "transitive_build_dependencies": [],
+      "prepared_candidate_ancestors": [],
+      "holds": [],
+      "source_ref_count": 37,
+      "source_reference_routes": [
+        {
+          "index": 0,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-011",
+          "route": "HISTORICAL_PROTOCOL_SCOPE_ONLY"
+        },
+        {
+          "index": 1,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-007",
+          "route": "HISTORICAL_PROTOCOL_SCOPE_ONLY"
+        },
+        {
+          "index": 2,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-008",
+          "route": "HISTORICAL_PROTOCOL_SCOPE_ONLY"
+        },
+        {
+          "index": 3,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-009",
+          "route": "HISTORICAL_PROTOCOL_SCOPE_ONLY"
+        },
+        {
+          "index": 4,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-010",
+          "route": "HISTORICAL_PROTOCOL_SCOPE_ONLY"
+        },
+        {
+          "index": 5,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-012",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "index": 6,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-015",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "index": 7,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-016",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "index": 8,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-013"
+        },
+        {
+          "index": 9,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-014"
+        },
+        {
+          "index": 10,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-015"
+        },
+        {
+          "index": 11,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-016"
+        },
+        {
+          "index": 12,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-090",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "index": 13,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-024"
+        },
+        {
+          "index": 14,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-026"
+        },
+        {
+          "index": 15,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-027"
+        },
+        {
+          "index": 16,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-033"
+        },
+        {
+          "index": 17,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-034"
+        },
+        {
+          "index": 18,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-036"
+        },
+        {
+          "index": 19,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-038"
+        },
+        {
+          "index": 20,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-046"
+        },
+        {
+          "index": 21,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-048"
+        },
+        {
+          "index": 22,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-050"
+        },
+        {
+          "index": 23,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-051"
+        },
+        {
+          "index": 24,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-053"
+        },
+        {
+          "index": 25,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-057"
+        },
+        {
+          "index": 26,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-058"
+        },
+        {
+          "index": 27,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-059"
+        },
+        {
+          "index": 28,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-060"
+        },
+        {
+          "index": 29,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-061"
+        },
+        {
+          "index": 30,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-062"
+        },
+        {
+          "index": 31,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-063"
+        },
+        {
+          "index": 32,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-064"
+        },
+        {
+          "index": 33,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-065"
+        },
+        {
+          "index": 34,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-066"
+        },
+        {
+          "index": 35,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-067"
+        },
+        {
+          "index": 36,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-068"
+        }
+      ],
+      "state": "DIRECT_SOURCE_REVIEW_REQUIRED"
+    },
+    {
+      "key": "S4:L1:native-runtime-delta",
+      "layer": 1,
+      "original_body_sha256": "398f61ce3af0a5a72871a8c3c381e542815e857dcf20bde08d34550a2650a3a8",
+      "original_body_bytes": 11980,
+      "direct_build_dependencies": [],
+      "transitive_build_dependencies": [],
+      "prepared_candidate_ancestors": [],
+      "holds": [
+        "S4-R-027"
+      ],
+      "source_ref_count": 20,
+      "source_reference_routes": [],
+      "state": "EXISTING_SUCCESSOR_PENDING_ADMISSION"
+    },
+    {
+      "key": "S4:L2:atlas-system",
+      "layer": 2,
+      "original_body_sha256": "cc061470d976df7253db34d5ffebd4310de0bb7f4d3866723ed0746a5a99bbbc",
+      "original_body_bytes": 7954,
+      "direct_build_dependencies": [
+        "S4:L1:ownership-boundaries",
+        "S4:L1:atlas-engine",
+        "S4:L1:atlas-host-genesis",
+        "S4:L1:native-runtime-delta",
+        "S4:L1:host-boundaries"
+      ],
+      "transitive_build_dependencies": [
+        "S4:L1:atlas-engine",
+        "S4:L1:atlas-host-genesis",
+        "S4:L1:host-boundaries",
+        "S4:L1:native-runtime-delta",
+        "S4:L1:ownership-boundaries"
+      ],
+      "prepared_candidate_ancestors": [
+        "S4:L1:atlas-engine",
+        "S4:L1:atlas-host-genesis",
+        "S4:L1:native-runtime-delta",
+        "S4:L1:ownership-boundaries"
+      ],
+      "holds": [
+        "S4-R-027",
+        "S4-R-048"
+      ],
+      "source_ref_count": 6,
+      "source_reference_routes": [
+        {
+          "index": 0,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "8a041ca66982dcc2b89aaed46ebe347cb3de57db",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/body.md",
+          "git_blob_sha": "9a1c62e3f709832d7c45357e15e0bd5c4255c613",
+          "sha256": "242de88e5cbb656b9752e231b2125e41733e449b19e6e887d1889830a1d5764c"
+        },
+        {
+          "index": 1,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "8a041ca66982dcc2b89aaed46ebe347cb3de57db",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1b/atlas-engine.md",
+          "git_blob_sha": "43b593c9806daead7a6ed28d6cefac56d21387b7",
+          "sha256": "c0d39faabe422adcfb5a6b4e67b0d105931d90661b695fbcaa7571187b4f103e"
+        },
+        {
+          "index": 2,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "8a041ca66982dcc2b89aaed46ebe347cb3de57db",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1b/atlas-host-genesis.md",
+          "git_blob_sha": "00d6c33271a0b92bf1fd9de86a3fdfb19fa82311",
+          "sha256": "97b3adc25e1a8754ebdbab0b27040403893e90d410df08a5c8f90520e3a0156d"
+        },
+        {
+          "index": 3,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "8a041ca66982dcc2b89aaed46ebe347cb3de57db",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/bodies/native-runtime-delta.md",
+          "git_blob_sha": "22f9844d4b8ef46c338d191a6b13e68d0f59bab3",
+          "sha256": "398f61ce3af0a5a72871a8c3c381e542815e857dcf20bde08d34550a2650a3a8"
+        },
+        {
+          "index": 4,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "8a041ca66982dcc2b89aaed46ebe347cb3de57db",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1-boundary/body-v2.md",
+          "git_blob_sha": "b73f8975a72ccaf0955f136581fbdefc276a7640",
+          "sha256": "53a5fbc410f54421c80a73b51dd96b88f46edba9898f115083be051ee815d22a"
+        },
+        {
+          "index": 5,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "8a041ca66982dcc2b89aaed46ebe347cb3de57db",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/runtime/ci-r2b/receipt.json",
+          "git_blob_sha": "f8f310ed16db4258007a7e28e9f954da04125bf6",
+          "sha256": "56358fb679b28f9f06b15f6c06959058c5aa9a65aec13674fb148b964586f330"
+        }
+      ],
+      "state": "DEPENDENCY_DELTA_REVIEW_REQUIRED"
+    },
+    {
+      "key": "S4:L2:genesis-governance",
+      "layer": 2,
+      "original_body_sha256": "87bee6742868daeb15f91f46c3b330896f97ada068b7b492b6c158205a13ab01",
+      "original_body_bytes": 7971,
+      "direct_build_dependencies": [
+        "S4:L1:ownership-boundaries",
+        "S4:L1:atlas-host-genesis",
+        "S4:L1:coverage-governance",
+        "S4:L1:native-runtime-delta"
+      ],
+      "transitive_build_dependencies": [
+        "S4:L1:atlas-host-genesis",
+        "S4:L1:coverage-governance",
+        "S4:L1:native-runtime-delta",
+        "S4:L1:ownership-boundaries"
+      ],
+      "prepared_candidate_ancestors": [
+        "S4:L1:atlas-host-genesis",
+        "S4:L1:coverage-governance",
+        "S4:L1:native-runtime-delta",
+        "S4:L1:ownership-boundaries"
+      ],
+      "holds": [
+        "S4-R-027",
+        "S4-R-048",
+        "S4-R-092",
+        "S4-R-093",
+        "S4-R-094"
+      ],
+      "source_ref_count": 6,
+      "source_reference_routes": [
+        {
+          "index": 0,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "8a041ca66982dcc2b89aaed46ebe347cb3de57db",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/body.md",
+          "git_blob_sha": "9a1c62e3f709832d7c45357e15e0bd5c4255c613",
+          "sha256": "242de88e5cbb656b9752e231b2125e41733e449b19e6e887d1889830a1d5764c"
+        },
+        {
+          "index": 1,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "8a041ca66982dcc2b89aaed46ebe347cb3de57db",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1b/atlas-host-genesis.md",
+          "git_blob_sha": "00d6c33271a0b92bf1fd9de86a3fdfb19fa82311",
+          "sha256": "97b3adc25e1a8754ebdbab0b27040403893e90d410df08a5c8f90520e3a0156d"
+        },
+        {
+          "index": 2,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "8a041ca66982dcc2b89aaed46ebe347cb3de57db",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1b/coverage-governance.md",
+          "git_blob_sha": "cc92e66bd9036d099e9b227496a0503674fd61d2",
+          "sha256": "201b5cc97ba7ae5b1148b98377a174ba3d00c8f4d9d521b4fadc6c1d69a03381"
+        },
+        {
+          "index": 3,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "8a041ca66982dcc2b89aaed46ebe347cb3de57db",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/bodies/native-runtime-delta.md",
+          "git_blob_sha": "22f9844d4b8ef46c338d191a6b13e68d0f59bab3",
+          "sha256": "398f61ce3af0a5a72871a8c3c381e542815e857dcf20bde08d34550a2650a3a8"
+        },
+        {
+          "index": 4,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "8a041ca66982dcc2b89aaed46ebe347cb3de57db",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/runtime/ci-r2b/receipt.json",
+          "git_blob_sha": "f8f310ed16db4258007a7e28e9f954da04125bf6",
+          "sha256": "56358fb679b28f9f06b15f6c06959058c5aa9a65aec13674fb148b964586f330"
+        },
+        {
+          "index": 5,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "8a041ca66982dcc2b89aaed46ebe347cb3de57db",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/runtime-release.json",
+          "git_blob_sha": "9344e06b86a1913178e101a640bae3c7f8252e11",
+          "sha256": "6e59f5ba8690fe7574d7e12f960aab120e20c942413c827a07d3bbf80d3cd38a"
+        }
+      ],
+      "state": "DEPENDENCY_DELTA_REVIEW_REQUIRED"
+    },
+    {
+      "key": "S4:L2:continuity-rag-operations",
+      "layer": 2,
+      "original_body_sha256": "4ed332b190be9bcbbd19a7360461b29bce836fb704015077978926376ae5bd2e",
+      "original_body_bytes": 7949,
+      "direct_build_dependencies": [
+        "S4:L1:continuity-rag",
+        "S4:L1:host-boundaries"
+      ],
+      "transitive_build_dependencies": [
+        "S4:L1:continuity-rag",
+        "S4:L1:host-boundaries"
+      ],
+      "prepared_candidate_ancestors": [],
+      "holds": [],
+      "source_ref_count": 4,
+      "source_reference_routes": [
+        {
+          "index": 0,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "8a041ca66982dcc2b89aaed46ebe347cb3de57db",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1b/continuity-rag.md",
+          "git_blob_sha": "3ad6a26291bcec638cc0ae4458ee467b889243f6",
+          "sha256": "2a286b2570b9967c1e78ee14b671f333957a6a54c97427dc24feaec7ccab5b38"
+        },
+        {
+          "index": 1,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "8a041ca66982dcc2b89aaed46ebe347cb3de57db",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1-boundary/body-v2.md",
+          "git_blob_sha": "b73f8975a72ccaf0955f136581fbdefc276a7640",
+          "sha256": "53a5fbc410f54421c80a73b51dd96b88f46edba9898f115083be051ee815d22a"
+        },
+        {
+          "index": 2,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-050"
+        },
+        {
+          "index": 3,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-035"
+        }
+      ],
+      "state": "DIRECT_SOURCE_REVIEW_REQUIRED"
+    },
+    {
+      "key": "S4:L3:system-flows",
+      "layer": 3,
+      "original_body_sha256": "0648bf048642fcfb7f04df594bcd4a0877635acb2d363431e739bcd66ea973e7",
+      "original_body_bytes": 8995,
+      "direct_build_dependencies": [
+        "S4:L2:atlas-system",
+        "S4:L2:continuity-rag-operations",
+        "S4:L2:genesis-governance",
+        "S4:L1:atlas-host-genesis",
+        "S4:L1:native-runtime-delta",
+        "S4:L1:host-boundaries"
+      ],
+      "transitive_build_dependencies": [
+        "S4:L1:atlas-engine",
+        "S4:L1:atlas-host-genesis",
+        "S4:L1:continuity-rag",
+        "S4:L1:coverage-governance",
+        "S4:L1:host-boundaries",
+        "S4:L1:native-runtime-delta",
+        "S4:L1:ownership-boundaries",
+        "S4:L2:atlas-system",
+        "S4:L2:continuity-rag-operations",
+        "S4:L2:genesis-governance"
+      ],
+      "prepared_candidate_ancestors": [
+        "S4:L1:atlas-engine",
+        "S4:L1:atlas-host-genesis",
+        "S4:L1:coverage-governance",
+        "S4:L1:native-runtime-delta",
+        "S4:L1:ownership-boundaries"
+      ],
+      "holds": [
+        "S4-R-027",
+        "S4-R-048",
+        "S4-R-092",
+        "S4-R-093",
+        "S4-R-094"
+      ],
+      "source_ref_count": 6,
+      "source_reference_routes": [
+        {
+          "index": 0,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "47eaa5322102910289cb56e2e07e9d3536ba1926",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l2a/atlas-system.md",
+          "git_blob_sha": "9e0320056c12bba1ff8b2b26a90f797c92fe5f3f",
+          "sha256": "cc061470d976df7253db34d5ffebd4310de0bb7f4d3866723ed0746a5a99bbbc"
+        },
+        {
+          "index": 1,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "47eaa5322102910289cb56e2e07e9d3536ba1926",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l2b/continuity-rag-operations-v2.md",
+          "git_blob_sha": "ced7ae43342f5461a52666f455cb74d348e3270b",
+          "sha256": "4ed332b190be9bcbbd19a7360461b29bce836fb704015077978926376ae5bd2e"
+        },
+        {
+          "index": 2,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "47eaa5322102910289cb56e2e07e9d3536ba1926",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l2a/genesis-governance-v2.md",
+          "git_blob_sha": "dd0a52ada6bbeec778721bf948e9a613573d2f64",
+          "sha256": "87bee6742868daeb15f91f46c3b330896f97ada068b7b492b6c158205a13ab01"
+        },
+        {
+          "index": 3,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "47eaa5322102910289cb56e2e07e9d3536ba1926",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1b/atlas-host-genesis.md",
+          "git_blob_sha": "00d6c33271a0b92bf1fd9de86a3fdfb19fa82311",
+          "sha256": "97b3adc25e1a8754ebdbab0b27040403893e90d410df08a5c8f90520e3a0156d"
+        },
+        {
+          "index": 4,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "47eaa5322102910289cb56e2e07e9d3536ba1926",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/bodies/native-runtime-delta.md",
+          "git_blob_sha": "22f9844d4b8ef46c338d191a6b13e68d0f59bab3",
+          "sha256": "398f61ce3af0a5a72871a8c3c381e542815e857dcf20bde08d34550a2650a3a8"
+        },
+        {
+          "index": 5,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "47eaa5322102910289cb56e2e07e9d3536ba1926",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1-boundary/body-v2.md",
+          "git_blob_sha": "b73f8975a72ccaf0955f136581fbdefc276a7640",
+          "sha256": "53a5fbc410f54421c80a73b51dd96b88f46edba9898f115083be051ee815d22a"
+        }
+      ],
+      "state": "DEPENDENCY_DELTA_REVIEW_REQUIRED"
+    },
+    {
+      "key": "S4:L4:entry",
+      "layer": 4,
+      "original_body_sha256": "ebcb68aba0c3ae5d5f7581c6b3ad7e0c6a6769af1bee1d425cadf4ecae4969c8",
+      "original_body_bytes": 4921,
+      "direct_build_dependencies": [
+        "S4:L1:native-runtime-delta",
+        "S4:L2:atlas-system",
+        "S4:L3:system-flows"
+      ],
+      "transitive_build_dependencies": [
+        "S4:L1:atlas-engine",
+        "S4:L1:atlas-host-genesis",
+        "S4:L1:continuity-rag",
+        "S4:L1:coverage-governance",
+        "S4:L1:host-boundaries",
+        "S4:L1:native-runtime-delta",
+        "S4:L1:ownership-boundaries",
+        "S4:L2:atlas-system",
+        "S4:L2:continuity-rag-operations",
+        "S4:L2:genesis-governance",
+        "S4:L3:system-flows"
+      ],
+      "prepared_candidate_ancestors": [
+        "S4:L1:atlas-engine",
+        "S4:L1:atlas-host-genesis",
+        "S4:L1:coverage-governance",
+        "S4:L1:native-runtime-delta",
+        "S4:L1:ownership-boundaries"
+      ],
+      "holds": [
+        "S4-R-027",
+        "S4-R-048",
+        "S4-R-092",
+        "S4-R-093",
+        "S4-R-094"
+      ],
+      "source_ref_count": 5,
+      "source_reference_routes": [
+        {
+          "index": 0,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "c4a2992369f2309cbb5ffb8f166abbd7c3b81a4c",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/bodies/native-runtime-delta.md",
+          "git_blob_sha": "22f9844d4b8ef46c338d191a6b13e68d0f59bab3",
+          "sha256": "398f61ce3af0a5a72871a8c3c381e542815e857dcf20bde08d34550a2650a3a8"
+        },
+        {
+          "index": 1,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "c4a2992369f2309cbb5ffb8f166abbd7c3b81a4c",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l2a/atlas-system.md",
+          "git_blob_sha": "9e0320056c12bba1ff8b2b26a90f797c92fe5f3f",
+          "sha256": "cc061470d976df7253db34d5ffebd4310de0bb7f4d3866723ed0746a5a99bbbc"
+        },
+        {
+          "index": 2,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "c4a2992369f2309cbb5ffb8f166abbd7c3b81a4c",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l3/system-flows-v3.md",
+          "git_blob_sha": "b6201604037118ff8cc69a010db73709b284ffa0",
+          "sha256": "0648bf048642fcfb7f04df594bcd4a0877635acb2d363431e739bcd66ea973e7"
+        },
+        {
+          "index": 3,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-089",
+          "route": "FROZEN_EXACT_CUSTODY_ONLY"
+        },
+        {
+          "index": 4,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-025",
+          "route": "FROZEN_EXACT_CUSTODY_ONLY"
+        }
+      ],
+      "state": "DEPENDENCY_DELTA_REVIEW_REQUIRED"
+    },
+    {
+      "key": "S4:L4:ownership",
+      "layer": 4,
+      "original_body_sha256": "fdae8ea1d976abce4681ac8587d5ca8f54ceb6b381e1078592e6c2e5b8ed5e73",
+      "original_body_bytes": 9489,
+      "direct_build_dependencies": [
+        "S4:L1:host-boundaries",
+        "S4:L1:native-runtime-delta",
+        "S4:L2:atlas-system",
+        "S4:L2:continuity-rag-operations",
+        "S4:L3:system-flows"
+      ],
+      "transitive_build_dependencies": [
+        "S4:L1:atlas-engine",
+        "S4:L1:atlas-host-genesis",
+        "S4:L1:continuity-rag",
+        "S4:L1:coverage-governance",
+        "S4:L1:host-boundaries",
+        "S4:L1:native-runtime-delta",
+        "S4:L1:ownership-boundaries",
+        "S4:L2:atlas-system",
+        "S4:L2:continuity-rag-operations",
+        "S4:L2:genesis-governance",
+        "S4:L3:system-flows"
+      ],
+      "prepared_candidate_ancestors": [
+        "S4:L1:atlas-engine",
+        "S4:L1:atlas-host-genesis",
+        "S4:L1:coverage-governance",
+        "S4:L1:native-runtime-delta",
+        "S4:L1:ownership-boundaries"
+      ],
+      "holds": [
+        "S4-R-027",
+        "S4-R-048",
+        "S4-R-092",
+        "S4-R-093",
+        "S4-R-094"
+      ],
+      "source_ref_count": 6,
+      "source_reference_routes": [
+        {
+          "index": 0,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "c4a2992369f2309cbb5ffb8f166abbd7c3b81a4c",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1-boundary/body-v2.md",
+          "git_blob_sha": "b73f8975a72ccaf0955f136581fbdefc276a7640",
+          "sha256": "53a5fbc410f54421c80a73b51dd96b88f46edba9898f115083be051ee815d22a"
+        },
+        {
+          "index": 1,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "c4a2992369f2309cbb5ffb8f166abbd7c3b81a4c",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/bodies/native-runtime-delta.md",
+          "git_blob_sha": "22f9844d4b8ef46c338d191a6b13e68d0f59bab3",
+          "sha256": "398f61ce3af0a5a72871a8c3c381e542815e857dcf20bde08d34550a2650a3a8"
+        },
+        {
+          "index": 2,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "c4a2992369f2309cbb5ffb8f166abbd7c3b81a4c",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l2a/atlas-system.md",
+          "git_blob_sha": "9e0320056c12bba1ff8b2b26a90f797c92fe5f3f",
+          "sha256": "cc061470d976df7253db34d5ffebd4310de0bb7f4d3866723ed0746a5a99bbbc"
+        },
+        {
+          "index": 3,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "c4a2992369f2309cbb5ffb8f166abbd7c3b81a4c",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l2b/continuity-rag-operations-v2.md",
+          "git_blob_sha": "ced7ae43342f5461a52666f455cb74d348e3270b",
+          "sha256": "4ed332b190be9bcbbd19a7360461b29bce836fb704015077978926376ae5bd2e"
+        },
+        {
+          "index": 4,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "c4a2992369f2309cbb5ffb8f166abbd7c3b81a4c",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l3/system-flows-v3.md",
+          "git_blob_sha": "b6201604037118ff8cc69a010db73709b284ffa0",
+          "sha256": "0648bf048642fcfb7f04df594bcd4a0877635acb2d363431e739bcd66ea973e7"
+        },
+        {
+          "index": 5,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-022"
+        }
+      ],
+      "state": "DEPENDENCY_DELTA_REVIEW_REQUIRED"
+    },
+    {
+      "key": "S4:L4:maintenance",
+      "layer": 4,
+      "original_body_sha256": "5d9da13538cfc032b61947395d1aa7aa44dafed50327adaf1deafc64856505be",
+      "original_body_bytes": 9478,
+      "direct_build_dependencies": [
+        "S4:L1:atlas-host-genesis",
+        "S4:L1:native-runtime-delta",
+        "S4:L2:atlas-system",
+        "S4:L2:genesis-governance",
+        "S4:L2:continuity-rag-operations",
+        "S4:L3:system-flows"
+      ],
+      "transitive_build_dependencies": [
+        "S4:L1:atlas-engine",
+        "S4:L1:atlas-host-genesis",
+        "S4:L1:continuity-rag",
+        "S4:L1:coverage-governance",
+        "S4:L1:host-boundaries",
+        "S4:L1:native-runtime-delta",
+        "S4:L1:ownership-boundaries",
+        "S4:L2:atlas-system",
+        "S4:L2:continuity-rag-operations",
+        "S4:L2:genesis-governance",
+        "S4:L3:system-flows"
+      ],
+      "prepared_candidate_ancestors": [
+        "S4:L1:atlas-engine",
+        "S4:L1:atlas-host-genesis",
+        "S4:L1:coverage-governance",
+        "S4:L1:native-runtime-delta",
+        "S4:L1:ownership-boundaries"
+      ],
+      "holds": [
+        "S4-R-027",
+        "S4-R-048",
+        "S4-R-092",
+        "S4-R-093",
+        "S4-R-094"
+      ],
+      "source_ref_count": 11,
+      "source_reference_routes": [
+        {
+          "index": 0,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "c4a2992369f2309cbb5ffb8f166abbd7c3b81a4c",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1b/atlas-host-genesis.md",
+          "git_blob_sha": "00d6c33271a0b92bf1fd9de86a3fdfb19fa82311",
+          "sha256": "97b3adc25e1a8754ebdbab0b27040403893e90d410df08a5c8f90520e3a0156d"
+        },
+        {
+          "index": 1,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "c4a2992369f2309cbb5ffb8f166abbd7c3b81a4c",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/bodies/native-runtime-delta.md",
+          "git_blob_sha": "22f9844d4b8ef46c338d191a6b13e68d0f59bab3",
+          "sha256": "398f61ce3af0a5a72871a8c3c381e542815e857dcf20bde08d34550a2650a3a8"
+        },
+        {
+          "index": 2,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "c4a2992369f2309cbb5ffb8f166abbd7c3b81a4c",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l2a/atlas-system.md",
+          "git_blob_sha": "9e0320056c12bba1ff8b2b26a90f797c92fe5f3f",
+          "sha256": "cc061470d976df7253db34d5ffebd4310de0bb7f4d3866723ed0746a5a99bbbc"
+        },
+        {
+          "index": 3,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "c4a2992369f2309cbb5ffb8f166abbd7c3b81a4c",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l2a/genesis-governance-v2.md",
+          "git_blob_sha": "dd0a52ada6bbeec778721bf948e9a613573d2f64",
+          "sha256": "87bee6742868daeb15f91f46c3b330896f97ada068b7b492b6c158205a13ab01"
+        },
+        {
+          "index": 4,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "c4a2992369f2309cbb5ffb8f166abbd7c3b81a4c",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l2b/continuity-rag-operations-v2.md",
+          "git_blob_sha": "ced7ae43342f5461a52666f455cb74d348e3270b",
+          "sha256": "4ed332b190be9bcbbd19a7360461b29bce836fb704015077978926376ae5bd2e"
+        },
+        {
+          "index": 5,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "c4a2992369f2309cbb5ffb8f166abbd7c3b81a4c",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l3/system-flows-v3.md",
+          "git_blob_sha": "b6201604037118ff8cc69a010db73709b284ffa0",
+          "sha256": "0648bf048642fcfb7f04df594bcd4a0877635acb2d363431e739bcd66ea973e7"
+        },
+        {
+          "index": 6,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-089",
+          "route": "FROZEN_EXACT_CUSTODY_ONLY"
+        },
+        {
+          "index": 7,
+          "kind": "UNROUTED_SHARED_SOURCE",
+          "group_id": "S4-N-022"
+        },
+        {
+          "index": 8,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "c4a2992369f2309cbb5ffb8f166abbd7c3b81a4c",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/runtime/maintenance-operation.mjs",
+          "git_blob_sha": "2eb786c3cf96387e0e48d7c558d0d56bdc5dd8f5",
+          "sha256": "a6a579e6a3978daa9a67f01bce06fda56172334b0e34323e787cba4d5ab9f27f"
+        },
+        {
+          "index": 9,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "c4a2992369f2309cbb5ffb8f166abbd7c3b81a4c",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/maintenance-driver/usage.md",
+          "git_blob_sha": "aaa09f3d853b75603d72c21f82cf1ac748f5d91e",
+          "sha256": "6213c40fd0abdaba119390dd84249c81d0cb69a6343f8fc141c3c6126570ecf4"
+        },
+        {
+          "index": 10,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "c4a2992369f2309cbb5ffb8f166abbd7c3b81a4c",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/ci-c1/receipt.json",
+          "git_blob_sha": "0ee155087d64e8e686e0a7be54af65985be5bb56",
+          "sha256": "0e5ab3de3e3eff58fda61020dc4f3ec6b2c67007ecc3b42c7d81a7e97654ca0c"
+        }
+      ],
+      "state": "DEPENDENCY_DELTA_REVIEW_REQUIRED"
+    },
+    {
+      "key": "S4:L4:operational",
+      "layer": 4,
+      "original_body_sha256": "d61c8697ecfe193a4caa9334dc80410952805b68140e20d734c34b7576cf6ee7",
+      "original_body_bytes": 9481,
+      "direct_build_dependencies": [
+        "S4:L1:ownership-boundaries",
+        "S4:L1:atlas-host-genesis",
+        "S4:L1:native-runtime-delta",
+        "S4:L2:atlas-system",
+        "S4:L2:genesis-governance",
+        "S4:L3:system-flows"
+      ],
+      "transitive_build_dependencies": [
+        "S4:L1:atlas-engine",
+        "S4:L1:atlas-host-genesis",
+        "S4:L1:continuity-rag",
+        "S4:L1:coverage-governance",
+        "S4:L1:host-boundaries",
+        "S4:L1:native-runtime-delta",
+        "S4:L1:ownership-boundaries",
+        "S4:L2:atlas-system",
+        "S4:L2:continuity-rag-operations",
+        "S4:L2:genesis-governance",
+        "S4:L3:system-flows"
+      ],
+      "prepared_candidate_ancestors": [
+        "S4:L1:atlas-engine",
+        "S4:L1:atlas-host-genesis",
+        "S4:L1:coverage-governance",
+        "S4:L1:native-runtime-delta",
+        "S4:L1:ownership-boundaries"
+      ],
+      "holds": [
+        "S4-R-027",
+        "S4-R-048",
+        "S4-R-092",
+        "S4-R-093",
+        "S4-R-094"
+      ],
+      "source_ref_count": 11,
+      "source_reference_routes": [
+        {
+          "index": 0,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "c4a2992369f2309cbb5ffb8f166abbd7c3b81a4c",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/body.md",
+          "git_blob_sha": "9a1c62e3f709832d7c45357e15e0bd5c4255c613",
+          "sha256": "242de88e5cbb656b9752e231b2125e41733e449b19e6e887d1889830a1d5764c"
+        },
+        {
+          "index": 1,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "c4a2992369f2309cbb5ffb8f166abbd7c3b81a4c",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1b/atlas-host-genesis.md",
+          "git_blob_sha": "00d6c33271a0b92bf1fd9de86a3fdfb19fa82311",
+          "sha256": "97b3adc25e1a8754ebdbab0b27040403893e90d410df08a5c8f90520e3a0156d"
+        },
+        {
+          "index": 2,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "c4a2992369f2309cbb5ffb8f166abbd7c3b81a4c",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/bodies/native-runtime-delta.md",
+          "git_blob_sha": "22f9844d4b8ef46c338d191a6b13e68d0f59bab3",
+          "sha256": "398f61ce3af0a5a72871a8c3c381e542815e857dcf20bde08d34550a2650a3a8"
+        },
+        {
+          "index": 3,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "c4a2992369f2309cbb5ffb8f166abbd7c3b81a4c",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l2a/atlas-system.md",
+          "git_blob_sha": "9e0320056c12bba1ff8b2b26a90f797c92fe5f3f",
+          "sha256": "cc061470d976df7253db34d5ffebd4310de0bb7f4d3866723ed0746a5a99bbbc"
+        },
+        {
+          "index": 4,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "c4a2992369f2309cbb5ffb8f166abbd7c3b81a4c",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l2a/genesis-governance-v2.md",
+          "git_blob_sha": "dd0a52ada6bbeec778721bf948e9a613573d2f64",
+          "sha256": "87bee6742868daeb15f91f46c3b330896f97ada068b7b492b6c158205a13ab01"
+        },
+        {
+          "index": 5,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "c4a2992369f2309cbb5ffb8f166abbd7c3b81a4c",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l3/system-flows-v3.md",
+          "git_blob_sha": "b6201604037118ff8cc69a010db73709b284ffa0",
+          "sha256": "0648bf048642fcfb7f04df594bcd4a0877635acb2d363431e739bcd66ea973e7"
+        },
+        {
+          "index": 6,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-089",
+          "route": "FROZEN_EXACT_CUSTODY_ONLY"
+        },
+        {
+          "index": 7,
+          "kind": "REUSE_PRIOR_SOURCE_ROUTING_ONLY",
+          "prior_id": "S4-R-025",
+          "route": "FROZEN_EXACT_CUSTODY_ONLY"
+        },
+        {
+          "index": 8,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "c4a2992369f2309cbb5ffb8f166abbd7c3b81a4c",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/runtime/maintenance-operation.mjs",
+          "git_blob_sha": "2eb786c3cf96387e0e48d7c558d0d56bdc5dd8f5",
+          "sha256": "a6a579e6a3978daa9a67f01bce06fda56172334b0e34323e787cba4d5ab9f27f"
+        },
+        {
+          "index": 9,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "c4a2992369f2309cbb5ffb8f166abbd7c3b81a4c",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/maintenance-driver/usage.md",
+          "git_blob_sha": "aaa09f3d853b75603d72c21f82cf1ac748f5d91e",
+          "sha256": "6213c40fd0abdaba119390dd84249c81d0cb69a6343f8fc141c3c6126570ecf4"
+        },
+        {
+          "index": 10,
+          "kind": "HISTORICAL_CUSTODY_OR_PROTOCOL_ONLY",
+          "commit": "c4a2992369f2309cbb5ffb8f166abbd7c3b81a4c",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/ci-c1/receipt.json",
+          "git_blob_sha": "0ee155087d64e8e686e0a7be54af65985be5bb56",
+          "sha256": "0e5ab3de3e3eff58fda61020dc4f3ec6b2c67007ecc3b42c7d81a7e97654ca0c"
+        }
+      ],
+      "state": "DEPENDENCY_DELTA_REVIEW_REQUIRED"
+    }
+  ],
+  "new_source_groups": [
+    {
+      "id": "S4-N-001",
+      "path": "docs/guides/rag-studio.md",
+      "historical_git_blob": "a0ca1ddfdc68f5731adec9ffec3767e711677cad",
+      "historical_sha256": "acc567aeab0397965cc7ef048a666ffd07631b830ad44cb2b7ec2974a0713cfa",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 6,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-002",
+      "path": "docs/specs/rag-studio/ACCEPTANCE.md",
+      "historical_git_blob": "896e861624738c0dfe3be9046c3f1d0f21639c1a",
+      "historical_sha256": "4d1e01abb25b8b0ddbab0c5cda9384aae0b470d8fb06637ec7b11ee1e0a05315",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 7,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-003",
+      "path": "docs/specs/rag-studio/CONTRACT.md",
+      "historical_git_blob": "360f9450aca3f290bfe23b62e33defe96d805064",
+      "historical_sha256": "c88ddcb1a00d27e6a29b92afb20b428b7dca29350eea7312fd6aa2eb67d4f52e",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 8,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-004",
+      "path": "docs/specs/rag-studio/DESIGN.md",
+      "historical_git_blob": "7b4a3106e78f68e85ccc399169d6ec0133c60fd8",
+      "historical_sha256": "38e058e302732aa65daaa31a20f2e0723b10278cba7a7907951d67a99c21bead",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 9,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-005",
+      "path": "docs/specs/rag-studio/REQUIREMENTS.md",
+      "historical_git_blob": "f5ee046630fc3382f101e30c31fb571d228d9e90",
+      "historical_sha256": "566eb3d7935b139b4422e569aa3494d87311d4b4b0b67f4018545ae467094a45",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 10,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-006",
+      "path": "docs/specs/rag-studio/SPEC.md",
+      "historical_git_blob": "c15db58705bfc6cea2ddf5b4066de05ee8bc5701",
+      "historical_sha256": "58d6ee79e20bcc10bdc8d312571dcd48b1aef49594a6302ff9983448e22fdadc",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 11,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-007",
+      "path": "docs/specs/rag-studio/WAVE.md",
+      "historical_git_blob": "ccb7439ad3a70b97793d4297aa497d1903448adb",
+      "historical_sha256": "0534955e3f32bf588eaa6fc1a8085e8e263967af367dccc2db56e23013b15577",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 12,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-008",
+      "path": "docs/specs/rag-studio/work-packages.md",
+      "historical_git_blob": "7271f50b79e77bd33a309f714f5f65bf5085b0d1",
+      "historical_sha256": "76cfc21a34cc785ab0b41c9f00bcce71f5226de87957e1ccdf0860fbf148ba0e",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 13,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-009",
+      "path": "modules/atlas/packages/adapter-io/src/context-log.ts",
+      "historical_git_blob": "1b0a9d09854e612f2271a6cc289fad307cd7b2da",
+      "historical_sha256": "b1960b9f9230f8bf44a594a37e64900ded64ad0accf94ce9f4cd63d4d736cc9c",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 16,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-010",
+      "path": "modules/atlas/packages/adapter-io/src/durable-log.ts",
+      "historical_git_blob": "3f9a3bbfc381692d8b9bdae51d8a6564e050fdae",
+      "historical_sha256": "8eddcd47971e4d5e717f03d2753edd45f0feba9400dd922e51e737162b7f34b5",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 17,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-011",
+      "path": "modules/atlas/packages/adapter-io/src/layout.ts",
+      "historical_git_blob": "39c5b2a24ccdfe051846dc75c50496eebe1e8839",
+      "historical_sha256": "686c591c2a19c391d35cea5857dc773dfa57c4cc3ce6509f3a02f2ec9fa99d72",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 18,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-012",
+      "path": "modules/atlas/packages/adapter-io/src/repo-visibility.ts",
+      "historical_git_blob": "ea4b43772a976e9a2ae55cb46770d7811726a501",
+      "historical_sha256": "f513da7f05ac4b65805aa200b8d0963b389faeb5769a91c73b95d58ea50d9e31",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 19,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-013",
+      "path": "modules/atlas/packages/adapter-io/src/review-answer.ts",
+      "historical_git_blob": "cbfe58cd0d65307d91cb5171981f330a97ffd89b",
+      "historical_sha256": "d9f6d00a5abf557c3861ba24ed03c46961de8c1466588dc9c297584a59acade5",
+      "consumers": [
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 8,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-014",
+      "path": "modules/atlas/packages/adapter-io/src/surface/index.ts",
+      "historical_git_blob": "cf531a1cba71737a453ef43a4d8b0af9c5914189",
+      "historical_sha256": "8560562009ce02522725630941c9fbd05dadceea64d09728ec32398641e8885f",
+      "consumers": [
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 9,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-015",
+      "path": "modules/atlas/packages/adapter-io/src/surface/review.ts",
+      "historical_git_blob": "7767aba8e29f78962c25dae5934328c24548de99",
+      "historical_sha256": "b7e922af1b3df0613ef997539157067dbf9ed45e2581ae1a821bd7490e212fe9",
+      "consumers": [
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 10,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-016",
+      "path": "modules/atlas/packages/cli/src/surface-mine.ts",
+      "historical_git_blob": "634b50b31754c9597865557ede58ad63c8b7d254",
+      "historical_sha256": "03e7a1007a0858a4023bc715b3b74191686b7d6bc2af6f45fbb050da17deace1",
+      "consumers": [
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 11,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-017",
+      "path": "modules/atlas/packages/persist/src/scrub-scan.ts",
+      "historical_git_blob": "a5997105c9556f3fd99b32d6c5243d0c8c7be52d",
+      "historical_sha256": "ba3db37c8924196e5f128c4fe53c5df24fb0e0bdd6e4ca6f6bdf3dd6ce1d4a5c",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 20,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-018",
+      "path": "modules/atlas/packages/persist/src/scrub-shapes.ts",
+      "historical_git_blob": "bad24a937b269c8679f5220bff6dd07c59541f14",
+      "historical_sha256": "bcd776dceda68d391a8d98902fa628cbbc3b706bf2e692042b4d0aed8c0a047f",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 21,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-019",
+      "path": "modules/continuity/package.json",
+      "historical_git_blob": "bb466f5945a5cbe08473925bbf9f2eb351abe8e3",
+      "historical_sha256": "f81d4c7950311726334b06e1726d97da3b92749bcbcb3a94748fd023c626efbe",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 24,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-020",
+      "path": "modules/continuity/README.md",
+      "historical_git_blob": "b88849de23124fe819fd63d73325856eae5f3bfe",
+      "historical_sha256": "b1d1b9e3ddd3c7e4f521ed1fcfe88865b9030da4f7c32c3a2d94f1f333774ba2",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 23,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-021",
+      "path": "modules/continuity/src/archive-search.ts",
+      "historical_git_blob": "c90e61bd3d2e7afc9f4bc48105143cfc9f2eda31",
+      "historical_sha256": "8d85fe6fda2c47a243307f25d279120bf473d81393194864d8fd5d94f2b610f8",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 25,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-022",
+      "path": "modules/continuity/src/masking-rules.ts",
+      "historical_git_blob": "9b79f34f071c3748dca0b1eed1d9173fe05bc97f",
+      "historical_sha256": "39b0c3ec61242f6d37846e4b419f3aa98349573a37304d6aff69c9a894358ab2",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 26,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L4:ownership",
+          "index": 5,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L4:maintenance",
+          "index": 7,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-023",
+      "path": "modules/continuity/src/v2/alias.ts",
+      "historical_git_blob": "28ec09bedff87b22126c9005762ef91ad194212f",
+      "historical_sha256": "b687eba96722bcfddb01d381865d82c477e960a6564691a823f1c7488990bde3",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 27,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-024",
+      "path": "modules/continuity/src/v2/index.ts",
+      "historical_git_blob": "89e51c378a048c9b48e70da78c6e2479ebb0f96d",
+      "historical_sha256": "8389f6d19d977e4403d2acc9c5e74c37b56ea3eb405bc03ae0a48751a6a53430",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 29,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 13,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-025",
+      "path": "modules/continuity/src/v2/masking.ts",
+      "historical_git_blob": "88baf55f7ec6ccd34f9ef7fdb1770fdb9d0b9928",
+      "historical_sha256": "661fede4e33ded28f660993632f6b99cde26b5678cb0eb6079c989e14692acc3",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 30,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-026",
+      "path": "modules/continuity/src/v2/strategy.ts",
+      "historical_git_blob": "95a8648eb828779cfcedbc32868fb178bcf03876",
+      "historical_sha256": "94ca1f1c82a0238132654d04f368a461d379c469253ad7be93ab41dd1c095121",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 31,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 14,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-027",
+      "path": "modules/continuity/src/v2/tools.ts",
+      "historical_git_blob": "eca80f15d3c970659a0138cc0e82ad3914186429",
+      "historical_sha256": "86e9f6677a2e3fa088cefeb85150e7b98befbd5a781a83da57a906985af086df",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 32,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 15,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-028",
+      "path": "modules/continuity/test/v2-maintenance.test.ts",
+      "historical_git_blob": "2b87cb547a1500a994c6b65ddae71067011f1f0d",
+      "historical_sha256": "779520c5718f4db703b845d509be3c57bcf42c1a5e9b17b3ffe2ae6e3e1e6dd7",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 33,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-029",
+      "path": "modules/continuity/test/v2-strategy.test.ts",
+      "historical_git_blob": "14b58009328d608b8b217e70db33f5dc9b3d5646",
+      "historical_sha256": "294bcfcc0129ad05a7dbc6d72cae7c42fd58664d0f055bf510525e7555b9e3c9",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 34,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-030",
+      "path": "modules/continuity/test/v2-tools.test.ts",
+      "historical_git_blob": "209c4e2d1db7efb730d89f666a6c22857b04eab0",
+      "historical_sha256": "6fefe07d8706cefd75e62223d8df668c512009c02fa00e4a7de8d6d36f03c3f3",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 35,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-031",
+      "path": "modules/rag-studio/package.json",
+      "historical_git_blob": "f2cfc26cc9cabfc01c78160ea04ac6216733ff62",
+      "historical_sha256": "07b99e3ef5b6d04707491e14185797902d0c1f6e34c773b2ca2d5fc52458d0f7",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 37,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-032",
+      "path": "modules/rag-studio/README.md",
+      "historical_git_blob": "243550615fbd9c1f34f18eb215c47f0c0a38b6d6",
+      "historical_sha256": "216bbf5ec6ebb921fb56bbe6b348f26a78655f735c4aa0600c9033971c9f863d",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 36,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-033",
+      "path": "modules/rag-studio/src/admit.ts",
+      "historical_git_blob": "30d3beb66b79c99a18acb949ac2436d3458855ed",
+      "historical_sha256": "1ea61a8352cc98d7fb6c2d51b6d20f1e59d7b99e37a06b453a8f1f5265661b06",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 38,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 16,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-034",
+      "path": "modules/rag-studio/src/ask.ts",
+      "historical_git_blob": "629f9ae2cda44f9a936e864d9f8f3148a362cc3c",
+      "historical_sha256": "73abef79077e73cbfbe9679d3e4662178c06ab94b67d7e1454f31bc1f20fe7f7",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 39,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 17,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-035",
+      "path": "modules/rag-studio/src/compare.ts",
+      "historical_git_blob": "dc11b1ef55693955335c61b386dcca88410fd1e8",
+      "historical_sha256": "e4e1cbaa7e3174a72baf06a762dc591d63789047b7a5a9b3639bc23d6ce34825",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 40,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L2:continuity-rag-operations",
+          "index": 3,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-036",
+      "path": "modules/rag-studio/src/context.ts",
+      "historical_git_blob": "0fdf7227c4118e336c60ebabf8f0c509f04e5a9c",
+      "historical_sha256": "f6d07d8da485a0e8119ec982b9a39b1ddfcf908673888c74f48ad69120fd17b6",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 41,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 18,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-037",
+      "path": "modules/rag-studio/src/embed-off.ts",
+      "historical_git_blob": "fcfd29073ae0b2055179172ef840dedd4e7b88e8",
+      "historical_sha256": "4b1ee32e29cd713ecf13ef7905a770f045530b05ba7f7bdcc1fbb1e9ed3715ba",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 42,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-038",
+      "path": "modules/rag-studio/src/extract.ts",
+      "historical_git_blob": "f1eaafe9993154469b5c0fae4697424ceabdc297",
+      "historical_sha256": "b45b137f1a23432385312a6f5132a0622e68a31a83652c4a3efb69043f98a8d8",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 43,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 19,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-039",
+      "path": "modules/rag-studio/src/guard.ts",
+      "historical_git_blob": "a6be72a98f7ccab6745fe196657332258c490047",
+      "historical_sha256": "c1276e7628a49457ff8fb4343a6ae2c6d7bbf75e3082a2f9c50a9e3fc9f7660a",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 44,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-040",
+      "path": "modules/rag-studio/src/index.ts",
+      "historical_git_blob": "65a2a882349415d4ebe57d166b1d335cc1d580d7",
+      "historical_sha256": "703788df0a8690f4adc75ec4543cf0849d0a187687ed47fc60c7a1cec552066a",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 45,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-041",
+      "path": "modules/rag-studio/src/lights.ts",
+      "historical_git_blob": "844e4cec7fadd18708333242fc0369b2b4c9a0af",
+      "historical_sha256": "6b17d707c5f89f9510bd43f50d5b85dd4a4eac929769d208ca98feb5f6530b01",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 46,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-042",
+      "path": "modules/rag-studio/src/orphan.ts",
+      "historical_git_blob": "225917473e42b9dd1f8466228a4e545f53e9e4e4",
+      "historical_sha256": "3f42247b482a9802ca6e3b0c1dfab2d7cd8266bb8a15bc23eaa3a18df31bd563",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 47,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-043",
+      "path": "modules/rag-studio/src/parse.ts",
+      "historical_git_blob": "9afa0c9ffe73d8673b69cb35c6c9de9ec51c4b8f",
+      "historical_sha256": "dce01779f55bf89d58999ec3089c50f0205cdc3629668f9c7553dc9228237109",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 48,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-044",
+      "path": "modules/rag-studio/src/passes.ts",
+      "historical_git_blob": "0589151c893026cc8dd806b176a1c5d0c5d916f9",
+      "historical_sha256": "1537a96d6089a1ba52e5fc1584b9222536ea0a103efa887e82f689cd4d8ec589",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 49,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-045",
+      "path": "modules/rag-studio/src/prompt.ts",
+      "historical_git_blob": "2cb61aee913092de9a5452124b8682028f84bdbb",
+      "historical_sha256": "f2da0aa3b213596d59872fb75ade9c7abc517666f48e17d74665ed55ad5b73ad",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 50,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-046",
+      "path": "modules/rag-studio/src/proof.ts",
+      "historical_git_blob": "c5f37d7d6d096378146f7e32c82512399d21b8ec",
+      "historical_sha256": "f1d6f9b4d3407b19e80fc1705c4d4b829a4af79fe24b26ec65b6bd9cb9dbf622",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 51,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 20,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-047",
+      "path": "modules/rag-studio/src/rechunk.ts",
+      "historical_git_blob": "445a40cc7e85eb74d0302f96bd1dc0683f4054a7",
+      "historical_sha256": "63fac5e3c275b44df9b30625340a5b0d2bc3df30cf874f7109fb953a4313cb66",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 52,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-048",
+      "path": "modules/rag-studio/src/reparse.ts",
+      "historical_git_blob": "353768de7b40ffcd835a9eaea101771962d00421",
+      "historical_sha256": "3b378c3cad88e9916449cd99672be4259a5926fe6c8c2b197f39bffba709a6cc",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 53,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 21,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-049",
+      "path": "modules/rag-studio/src/report.ts",
+      "historical_git_blob": "68043ac7f176889b7007d39cbb2a622cde07531a",
+      "historical_sha256": "4e9f7605c1cd4edd7796c823d4ff514323fb2cf336979fbd8bdbf3d2749a4291",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 54,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-050",
+      "path": "modules/rag-studio/src/revision.ts",
+      "historical_git_blob": "e7354836a52a5c3f2c4bc76655268a9077d745d1",
+      "historical_sha256": "7504cbd394fb556bf6f07c64a43a64486e8132f7445dc1a6bd378f2be9d22ab0",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 55,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 22,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L2:continuity-rag-operations",
+          "index": 2,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-051",
+      "path": "modules/rag-studio/src/search.ts",
+      "historical_git_blob": "8fa79755fcaeb8d16f3099e1265ab868cb70aaec",
+      "historical_sha256": "d0021c6ef9f5747ea9f61664cfa2f0c0ad8a77373582b0195393b9bbfe395843",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 56,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 23,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-052",
+      "path": "modules/rag-studio/src/span.ts",
+      "historical_git_blob": "cca79e521803cd96af3b3936dfe75a9bcf6c52ce",
+      "historical_sha256": "55db2c7eccc86b5440e7a6098e9779beeff82b3197b69dbb49fa67c9685ec464",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 57,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-053",
+      "path": "modules/rag-studio/src/trace.ts",
+      "historical_git_blob": "39c42039f59f3b0b947b45afbcb8cb9844ebe4ff",
+      "historical_sha256": "4f5f20b9522b900a3170cf8258c163074816dc5042c7d5db7ed0cd32d28f0c33",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 58,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 24,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-054",
+      "path": "modules/rag-studio/test/acceptance.test.ts",
+      "historical_git_blob": "967ca5e8007f235d9b5de8dc1bee95185ebd2139",
+      "historical_sha256": "03538a53af035fdf50a3100a86a2f8ef5370db0c93b05e6d002866350618a719",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 59,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-055",
+      "path": "modules/rag-studio/test/parse.test.ts",
+      "historical_git_blob": "de78364ab6fb2819891fd6411285e7227680c766",
+      "historical_sha256": "b1565329f132f7944737efae026a98b33251f40abdd5e5eecd750397be2151e8",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 60,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-056",
+      "path": "modules/rag-studio/test/proof.test.ts",
+      "historical_git_blob": "65ef6587ffd164840e6eef4f59cb10687df069be",
+      "historical_sha256": "3a764006d0b4acd5d12cfd3f1d9d7a8ab9099fe5a4f7c88f93f6a867b1029196",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 61,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-057",
+      "path": "packages/core/package.json",
+      "historical_git_blob": "8ee8ebb666051c9b5ee0fcd4a54bceb3a2cb3c43",
+      "historical_sha256": "1c58faa263c2bb931b9789722342645e94cb30f0b91613b9093aa2ed422c8385",
+      "consumers": [
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 25,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-058",
+      "path": "packages/core/src/atlas.ts",
+      "historical_git_blob": "f6718654785fb155e1bb1b2acb7e9985478b983b",
+      "historical_sha256": "4a80f71532a9766f0cfaa67e4a4474ae4d49dbe30a811033ce57a1fb9c58bec4",
+      "consumers": [
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 26,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-059",
+      "path": "packages/core/src/rag-studio/sql.ts",
+      "historical_git_blob": "214ab3375acc34072ee74c3123501c80615bf488",
+      "historical_sha256": "e6c3580d95d86b307624fe8c58b5790f3a07ce17ed20e5cbe851b44667c7add9",
+      "consumers": [
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 27,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-060",
+      "path": "packages/core/src/session.ts",
+      "historical_git_blob": "402a192a69bcad6a4b08c695657e24ff5e335f93",
+      "historical_sha256": "d8c38d46bc6b78ec23d7dae7525fa2ad4c4f07f3f6b5963248e0a0e96d1fbe58",
+      "consumers": [
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 28,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-061",
+      "path": "packages/core/src/session/compaction.ts",
+      "historical_git_blob": "26f09bdbf2f5908199270ad5e4d24f520dee548f",
+      "historical_sha256": "d6becda5c14c0679b6d5bf509a04631309518bd0ca0ba35d1b6f7e8296266d84",
+      "consumers": [
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 29,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-062",
+      "path": "packages/core/src/session/runner/index.ts",
+      "historical_git_blob": "6da5d89f1fb9528d1d1bb53ac4a72d3aa3506845",
+      "historical_sha256": "08188f1e93d6b49e27f1b02d227516f6b2cd61f8ebc2f831ab8e6903685af109",
+      "consumers": [
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 30,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-063",
+      "path": "packages/core/src/session/runner/llm.ts",
+      "historical_git_blob": "c3ad8d87a58923d40797d38a77ff65367bbe66b6",
+      "historical_sha256": "03b1068354e6bc049f2f30125f413f2b2a966817ac59e69e98bce561c87305c7",
+      "consumers": [
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 31,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-064",
+      "path": "packages/protocol/src/groups/rag-studio.ts",
+      "historical_git_blob": "d0abf2ac581e1e560e6cc3769bdf6b5afd51ea36",
+      "historical_sha256": "765710e476d9aad6c06abcd7b9b610e34e57a57b0e1ede116a33b64b7151da10",
+      "consumers": [
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 32,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-065",
+      "path": "packages/schema/src/rag-studio.ts",
+      "historical_git_blob": "b553ee9dc72cbb7d87ff01eba7cb7608a5ab89df",
+      "historical_sha256": "948d52ca2c846da8059bb297a8e564aa82e5cec5dc1edf97906eb010f71b9918",
+      "consumers": [
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 33,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-066",
+      "path": "packages/server/src/handlers/atlas.ts",
+      "historical_git_blob": "692afb828dc5c896339adfebbb5e33ef39876347",
+      "historical_sha256": "5eacbbeeea4ae154b77523f0f3bb14bd6921816ad4ebbb7ee5145050ab874267",
+      "consumers": [
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 34,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-067",
+      "path": "packages/server/src/handlers/rag-studio-session.ts",
+      "historical_git_blob": "42a0cb7a6250df1edc566fa0409dde0463f29639",
+      "historical_sha256": "bd3250e5604650f6f80133d3f4e5c86653eaf1f42eddb40799f40afe22aab94b",
+      "consumers": [
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 35,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    },
+    {
+      "id": "S4-N-068",
+      "path": "packages/server/src/handlers/rag-studio.ts",
+      "historical_git_blob": "b91a9e061bb8f818a34756ea7e26e9f27dace4a7",
+      "historical_sha256": "3a3143d5b3243ac78bc87bd5f9dbb56ae9ab080730dd9ac7060700809de4ef0e",
+      "consumers": [
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 36,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "state": "ROUTING_PENDING"
+    }
+  ],
+  "limits": [
+    "Exact original same-package build graph only, not runtime behavior. Navigation is not treated as a build dependency.",
+    "An existing source route is reused as evidence routing, not new semantic acceptance. Historical custody/protocol references retain original authority and require exact scope checks. New source groups are not yet compared.",
+    "Transitive holds are routing obligations, not a demand for blanket fresh semantic rejudgment. Review affected claims only, then bind exact successor identities.",
+    "No current native binding, publication or activation."
+  ],
+  "state": "DEPENDENCY_IMPACT_MAPPED"
+}

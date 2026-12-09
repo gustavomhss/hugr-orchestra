@@ -1,0 +1,104 @@
+{
+  "schema": "genesis-s4-hold-verification-receipt/v1",
+  "plan": {
+    "commit": "a6bf6d112fbfc4ff62c41b05bca969e27d0f56f7",
+    "path": "docs/atlas-genesis-requalification/s4-hold-verification-08.json",
+    "git_blob_sha": "e2e8edb9c2fc0208c207d4bd4c61e0914883de88"
+  },
+  "product_revision": "8a5e61a8f522f65f26165bf310a16da079474ad2",
+  "run": {
+    "id": 48223255006,
+    "job_id": 148028487202,
+    "attempt": 1,
+    "head_sha": "a6bf6d112fbfc4ff62c41b05bca969e27d0f56f7",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/48223255006"
+  },
+  "observed": {
+    "checkout": "8a5e61a8",
+    "identity_verification": "success",
+    "dependency_install": "success",
+    "typecheck": "success",
+    "atlas_unit": {
+      "files": 6,
+      "passed": 60,
+      "failed": 0
+    },
+    "node_test": {
+      "files": 2,
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "scanner_syntax": "success",
+    "total_tests_passed": 78,
+    "total_tests_failed": 0
+  },
+  "holds": [
+    {
+      "id": "S4-R-027",
+      "topic": "governed emission",
+      "hold": "VERIFY_EQUIVALENT_GOVERNANCE_AND_CLAIM_EVIDENCE_BEFORE_CURRENT_ADMISSION",
+      "existing_test_files": [
+        "modules/atlas/packages/adapter-io/test/governed-emit.test.ts",
+        "modules/atlas/packages/adapter-io/test/governed-emit-incumbent.test.ts",
+        "modules/atlas/packages/adapter-io/test/governed-emit-shape-gate.test.ts",
+        "modules/atlas/packages/adapter-io/test/knowledge-publication.test.ts"
+      ],
+      "status": "EXISTING_REGRESSION_GREEN_EQUIVALENCE_HOLD_OPEN",
+      "coverage_limit": "Existing regression tests establish only their asserted scope; not proof of historical-contract equivalence.",
+      "receipt_scope": "Existing pinned regression files passed; no independent semantic judgment or proof of historical-contract equivalence"
+    },
+    {
+      "id": "S4-R-048",
+      "topic": "proposal extraction contract",
+      "hold": "VERIFY_CURRENT_PROPOSER_ADAPTER_AND_REPORTING_CONTRACT",
+      "existing_test_files": [
+        "modules/atlas/packages/genesis/test/extract-answer-malformed.test.ts",
+        "modules/atlas/packages/cli/test/mine-proposer-identity.test.ts"
+      ],
+      "status": "EXISTING_REGRESSION_GREEN_EQUIVALENCE_HOLD_OPEN",
+      "coverage_limit": "Existing regression tests establish only their asserted scope; not proof of historical-contract equivalence.",
+      "receipt_scope": "Existing pinned regression files passed; no independent semantic judgment or proof of historical-contract equivalence"
+    },
+    {
+      "id": "S4-R-092",
+      "topic": "sampled judgment evidence",
+      "hold": "REVIEW_EXACT_CLAIM_EVIDENCE_AND_INDEPENDENT_JUDGMENT",
+      "existing_test_files": [
+        "script/atlas-genesis/judge.test.mjs"
+      ],
+      "status": "EXISTING_REGRESSION_GREEN_EQUIVALENCE_HOLD_OPEN",
+      "coverage_limit": "Existing regression tests establish only their asserted scope; not proof of historical-contract equivalence.",
+      "receipt_scope": "Existing pinned regression files passed; no independent semantic judgment or proof of historical-contract equivalence"
+    },
+    {
+      "id": "S4-R-093",
+      "topic": "publication planning evidence",
+      "hold": "REQUIRE_EXACT_JUDGE_TO_STAGED_EVIDENCE_AND_OUTPUT_VALIDATION",
+      "existing_test_files": [
+        "script/atlas-genesis/publish-plan.test.mjs"
+      ],
+      "status": "EXISTING_REGRESSION_GREEN_EQUIVALENCE_HOLD_OPEN",
+      "coverage_limit": "Existing regression tests establish only their asserted scope; not proof of historical-contract equivalence.",
+      "receipt_scope": "Existing pinned regression files passed; no independent semantic judgment or proof of historical-contract equivalence"
+    },
+    {
+      "id": "S4-R-094",
+      "topic": "artifact credential scan",
+      "hold": "REQUIRE_FAIL_CLOSED_ARTIFACT_SCAN_VERIFICATION",
+      "existing_test_files": [],
+      "status": "SYNTAX_VERIFIED_BEHAVIORAL_HOLD_OPEN",
+      "coverage_limit": "No dedicated current regression suite located in the indexed script tree; syntax-only check is not behavioral closure.",
+      "receipt_scope": "node --check succeeded; no behavioral scan receipt"
+    }
+  ],
+  "limits": [
+    "Observed completed job and log summary on the exact pinned product checkout.",
+    "No new J1/J2 or current native binding. All five equivalence/behavioral holds remain open. No claim beyond the selected test assertions.",
+    "No additional CI started."
+  ],
+  "state": "FOCUSED_CI_GREEN_SCOPE_RETAINED"
+}
