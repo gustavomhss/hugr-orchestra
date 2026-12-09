@@ -103,6 +103,8 @@ export const endpointNames = {
   "integration.attempt.complete": "attemptComplete",
   "integration.attempt.cancel": "attemptCancel",
   "integration.disconnect": "disconnect",
+  "provider.executionHosts.list": "executionHosts",
+  "provider.executionHosts.status": "executionHostStatus",
   "provider.claudeCode.account": "claudeCodeAccount",
   "provider.claudeCode.login": "claudeCodeLogin",
   "provider.claudeCode.loginCode": "claudeCodeLoginCode",

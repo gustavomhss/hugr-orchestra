@@ -647,3 +647,35 @@ it.live("API E6 wire: Core facade reuses all canonical schemas and Protocol adve
     untouched()
   }),
 )
+
+
+it.live("Plugin Mode status wire: real Location registry, isolated host observations, and no execution", () =>
+  Effect.gen(function* () {
+    const fixture = yield* ModelExecutionFixture.setup
+    const before = yield* fixture.snapshot()
+    const wire = yield* Effect.promise(() => import("@orchestra/schema/model-execution"))
+    const registered = [
+      { id: "claude-code", registration: "registered", providerID: "anthropic", qualification: "qualified",
+        account: { installation: "installed", authentication: "signed-in" }, login: "supported" },
+      { id: "wire-unqualified", registration: "registered", providerID: "anthropic", qualification: "unqualified",
+        account: { installation: "unknown", authentication: "unknown" }, login: "unsupported" },
+    ]
+    const list = yield* fixture.request("/api/provider/execution-hosts/status")
+    expect(list.status).toBe(200)
+    const decoded = yield* json(list).pipe(Effect.flatMap(Schema.decodeUnknownEffect(Location.response(wire.ModelExecution.HostStatusList))))
+    expect(decoded.location.directory).toBe(fixture.directory)
+    expect(decoded.data).toEqual(registered)
+    for (const expected of [...registered, { id: "fixture-missing", registration: "unregistered" }]) {
+      const result = yield* fixture.request(`/api/provider/execution-hosts/${expected.id}/status`)
+      expect(result.status).toBe(200)
+      expect(yield* json(result)).toMatchObject({ location: { directory: fixture.directory }, data: expected })
+    }
+    const invalid = yield* fixture.request("/api/provider/execution-hosts/Bad%20Engine/status")
+    expect(invalid.status).toBe(400)
+    const legacy = yield* fixture.request("/api/provider/claude-code/account")
+    expect(legacy.status).toBe(200)
+    expect(yield* json(legacy)).toEqual({ signedIn: false })
+    expect(yield* fixture.snapshot()).toEqual(before)
+    untouched()
+  }),
+)

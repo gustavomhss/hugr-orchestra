@@ -2,6 +2,8 @@ export * as ModelExecution from "./model-execution"
 
 import { Schema } from "effect"
 import { Model } from "./model"
+import { Agent } from "./agent"
+import { Provider } from "./provider"
 import { Session } from "./session"
 import { optional } from "./schema"
 
@@ -55,3 +57,29 @@ export const Response = Schema.Struct({ models: Schema.Array(Entry), selection: 
   identifier: "ModelExecution.Response",
 })
 export interface Response extends Schema.Schema.Type<typeof Response> {}
+
+/** Safe observations from the registered execution host, not a model readiness or entitlement claim. */
+export const HostAccountObservation = Schema.Struct({
+  installation: Schema.Literals(["installed", "uninstalled", "unknown"]),
+  authentication: Schema.Literals(["signed-in", "signed-out", "unknown", "not-applicable"]),
+}).annotate({ identifier: "ExecutionHost.AccountObservation" })
+export type HostAccountObservation = typeof HostAccountObservation.Type
+
+export const HostLoginSupport = Schema.Literals(["supported", "unsupported", "unknown"])
+export type HostLoginSupport = typeof HostLoginSupport.Type
+
+export const HostStatus = Schema.Union([
+  Schema.Struct({ id: Agent.EngineID, registration: Schema.Literal("unregistered") }),
+  Schema.Struct({
+    id: Agent.EngineID,
+    registration: Schema.Literal("registered"),
+    providerID: Provider.ID.pipe(optional),
+    qualification: Schema.Literals(["qualified", "unqualified"]),
+    account: HostAccountObservation,
+    login: HostLoginSupport,
+  }),
+]).annotate({ identifier: "ExecutionHost.Status" })
+export type HostStatus = typeof HostStatus.Type
+
+/** Null is a legacy registry without enumeration; an empty array means there are no registered hosts. */
+export const HostStatusList = Schema.NullOr(Schema.Array(HostStatus)).annotate({ identifier: "ExecutionHost.StatusList" })

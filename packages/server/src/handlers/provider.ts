@@ -1,5 +1,6 @@
 import { Catalog } from "@orchestra/core/catalog"
 import { ClaudeCodeAccount } from "@orchestra/core/claude-code-account"
+import { ExecutionHost } from "@orchestra/core/session/runner"
 import { Effect } from "effect"
 import { HttpApiBuilder } from "effect/unstable/httpapi"
 import { Api } from "../api"
@@ -20,6 +21,20 @@ export const ProviderHandler = HttpApiBuilder.group(Api, "server.provider", (han
             const extra = yield* additional(catalog)
             return [...available, ...extra.filter((provider) => !available.some((item) => item.id === provider.id))]
           }))
+        }),
+      )
+      .handle(
+        "provider.executionHosts.list",
+        Effect.fn(function* () {
+          const hosts = yield* ExecutionHost.Service
+          return yield* response(ExecutionHost.statuses(hosts).pipe(Effect.map((value) => value ?? null)))
+        }),
+      )
+      .handle(
+        "provider.executionHosts.status",
+        Effect.fn(function* (ctx) {
+          const hosts = yield* ExecutionHost.Service
+          return yield* response(ExecutionHost.status(hosts, ctx.params.engine))
         }),
       )
       .handle(

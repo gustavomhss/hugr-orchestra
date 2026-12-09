@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test"
 import { Schema } from "effect"
+import { ModelExecution } from "@orchestra/schema/model-execution"
 import { ConfigPatch, ConfigSettings } from "../src/groups/config"
 
 describe("Plugin Mode v1 configuration wire contract", () => {
@@ -20,4 +21,16 @@ describe("Plugin Mode v1 configuration wire contract", () => {
       expect(() => Schema.decodeUnknownSync(ConfigSettings)({ agents, disabledProviders: [], permissions: [] })).toThrow()
     }
   })
+})
+
+
+test("C08/C11: account status wire keeps unknown, unavailable, and unregistered distinct", () => {
+  const registered = { id: "fixture-host", registration: "registered", providerID: "anthropic",
+    qualification: "unqualified", account: { installation: "installed", authentication: "unknown" }, login: "unsupported" }
+  const missing = { id: "fixture-missing", registration: "unregistered" }
+  expect(Schema.decodeUnknownSync(ModelExecution.HostStatusList)([registered, missing])).toEqual([registered, missing])
+  expect(Schema.decodeUnknownSync(ModelExecution.HostStatusList)(null)).toBeNull()
+  expect(Schema.decodeUnknownSync(ModelExecution.HostStatusList)([])).toEqual([])
+  expect(() => Schema.decodeUnknownSync(ModelExecution.HostStatus)({ ...registered, id: "bad/engine" })).toThrow()
+  expect(() => Schema.decodeUnknownSync(ModelExecution.HostStatus)({ ...registered, account: { installation: "installed", authentication: "ready" } })).toThrow()
 })

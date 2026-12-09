@@ -3,6 +3,7 @@ export * as ModelExecutionFixture from "./model-execution-fixture"
 import { NodeHttpServer, NodeServices } from "@effect/platform-node"
 import { AgentV2 } from "@orchestra/core/agent"
 import { Catalog } from "@orchestra/core/catalog"
+import { ClaudeCodeAccount } from "@orchestra/core/claude-code-account"
 import { CommandV2 } from "@orchestra/core/command"
 import { Database } from "@orchestra/core/database/database"
 import { Credential } from "@orchestra/core/credential"
@@ -30,6 +31,7 @@ import { Tool } from "@orchestra/core/tool/tool"
 import { tmpdir } from "@orchestra/core/test/fixture/tmpdir"
 import { testEffect } from "@orchestra/core/test/lib/effect"
 import { ModelGroup } from "@orchestra/protocol/groups/model"
+import { ProviderGroup } from "@orchestra/protocol/groups/provider"
 import { Authorization } from "@orchestra/protocol/middleware/authorization"
 import { SchemaErrorMiddleware } from "@orchestra/protocol/middleware/schema-error"
 import { Context, Deferred, Effect, Layer, Option, Schema, Stream } from "effect"
@@ -39,6 +41,7 @@ import { mkdir, realpath } from "node:fs/promises"
 import path from "node:path"
 import { ServerAuth } from "../src/auth"
 import { ModelHandler } from "../src/handlers/model"
+import { ProviderHandler } from "../src/handlers/provider"
 import { LocationMiddleware, layer } from "../src/location"
 import { authorizationLayer } from "../src/middleware/authorization"
 import { schemaErrorLayer } from "../src/middleware/schema-error"
@@ -63,6 +66,7 @@ const hosts = Layer.succeed(
     {
       id: "claude-code",
       stateKey: "wireFixture",
+      account: { observe: Effect.succeed({ installation: "installed", authentication: "signed-in" }), login: "supported" },
       // This fixture declares a registered host's answer. Actual Claude eligibility was verified in its own package.
       describeModel: () =>
         Effect.suspend((): Effect.Effect<ExecutionHost.Decision> => {
@@ -86,6 +90,14 @@ const hosts = Layer.succeed(
             return Stream.die("No execution during eligibility")
           }),
         ),
+    },
+    {
+      id: "wire-unqualified",
+      stateKey: "wireUnqualified",
+      providerID: ProviderV2.ID.anthropic,
+      account: { observe: Effect.die("Fictitious account probe failure"), login: "unsupported" },
+      describeModel: () => Effect.die("Account discovery must not assess model eligibility"),
+      stream: () => Stream.die("Account discovery must not execute a model"),
     },
   ]),
 )
@@ -194,6 +206,7 @@ const services = Layer.unwrap(
     return AppNodeBuilder.build(
       LayerNode.group([
         Database.node,
+        ClaudeCodeAccount.node,
         Credential.node,
         Global.node,
         LocationServiceMap.node,
@@ -238,10 +251,12 @@ const currentLocation = Layer.effect(
 const routes = HttpApiBuilder.layer(
   HttpApi.make("server")
     .add(ModelGroup.middleware(LocationMiddleware))
+    .add(ProviderGroup.middleware(LocationMiddleware))
     .middleware(Authorization)
     .middleware(SchemaErrorMiddleware),
 ).pipe(
   Layer.provide(ModelHandler),
+  Layer.provide(ProviderHandler),
   Layer.provide(currentLocation),
   Layer.provide(schemaErrorLayer),
   Layer.provide(authorizationLayer),

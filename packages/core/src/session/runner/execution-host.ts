@@ -2,6 +2,7 @@ export * as ExecutionHost from "./execution-host"
 
 import type { LLMError, LLMEvent, ToolDefinition } from "@orchestra/llm"
 import { Agent } from "@orchestra/schema/agent"
+import { ModelExecution } from "@orchestra/schema/model-execution"
 import { eq, sql } from "drizzle-orm"
 import { Cause, Context, Effect, Layer, Schema, Semaphore, type Stream } from "effect"
 import type { AgentV2 } from "../../agent"
@@ -225,10 +226,7 @@ export function qualified(host: Interface): boolean {
 }
 
 /** Installation and authentication are independent observations, not model admission or billing proof. */
-export interface AccountObservation {
-  readonly installation: "installed" | "uninstalled" | "unknown"
-  readonly authentication: "signed-in" | "signed-out" | "unknown" | "not-applicable"
-}
+export type AccountObservation = ModelExecution.HostAccountObservation
 
 export const UNKNOWN_ACCOUNT: AccountObservation = { installation: "unknown", authentication: "unknown" }
 
@@ -236,19 +234,10 @@ export interface AccountPort {
   /** Provider-owned, credential-free observation. Do not submit a model prompt. */
   readonly observe: Effect.Effect<AccountObservation>
   /** Whether the registered adapter implements an official sign-in action; not an entitlement claim. */
-  readonly login: "supported" | "unsupported" | "unknown"
+  readonly login: ModelExecution.HostLoginSupport
 }
 
-export type Status =
-  | { readonly id: string; readonly registration: "unregistered" }
-  | {
-      readonly id: string
-      readonly registration: "registered"
-      readonly providerID?: ProviderV2.ID
-      readonly qualification: "qualified" | "unqualified"
-      readonly account: AccountObservation
-      readonly login: AccountPort["login"]
-    }
+export type Status = ModelExecution.HostStatus
 
 export interface Interface {
   readonly id: string

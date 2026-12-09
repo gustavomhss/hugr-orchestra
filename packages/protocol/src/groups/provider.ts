@@ -1,4 +1,6 @@
 import { Provider } from "@orchestra/schema/provider"
+import { Agent } from "@orchestra/schema/agent"
+import { ModelExecution } from "@orchestra/schema/model-execution"
 import { Location } from "@orchestra/schema/location"
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, OpenApi } from "effect/unstable/httpapi"
@@ -42,6 +44,33 @@ export const ProviderGroup = HttpApiGroup.make("server.provider")
           description: "Retrieve a single AI provider so clients can inspect its availability and endpoint settings.",
         }),
       ),
+  )
+  .add(
+    HttpApiEndpoint.get("provider.executionHosts.list", "/api/provider/execution-hosts/status", {
+      query: LocationQuery,
+      success: Location.response(ModelExecution.HostStatusList),
+      error: ServiceUnavailableError,
+    })
+      .annotateMerge(locationQueryOpenApi)
+      .annotateMerge(OpenApi.annotations({
+        identifier: "v2.provider.executionHosts.list",
+        summary: "List execution host status",
+        description: "Read registered harness observations in this Location. Null means a legacy registry cannot enumerate hosts.",
+      })),
+  )
+  .add(
+    HttpApiEndpoint.get("provider.executionHosts.status", "/api/provider/execution-hosts/:engine/status", {
+      params: { engine: Agent.EngineID },
+      query: LocationQuery,
+      success: Location.response(ModelExecution.HostStatus),
+      error: ServiceUnavailableError,
+    })
+      .annotateMerge(locationQueryOpenApi)
+      .annotateMerge(OpenApi.annotations({
+        identifier: "v2.provider.executionHosts.status",
+        summary: "Get execution host status",
+        description: "Observe one engine by its registered identity, without exposing credentials or asserting model readiness.",
+      })),
   )
   .add(
     HttpApiEndpoint.get("provider.claudeCode.account", "/api/provider/claude-code/account", {
