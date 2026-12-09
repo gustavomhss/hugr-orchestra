@@ -1,0 +1,397 @@
+{
+  "schema": "genesis-s4-host-and-rag-integration-deltas/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "routing": {
+    "commit": "7930fce34b73ba5dddbcb331493ba05155841953",
+    "path": "docs/atlas-genesis-requalification/s4-new-source-routing-10.json",
+    "git_blob_sha": "03729c10ddfddf657588f37511a0806860d83535"
+  },
+  "prior_notes": [
+    {
+      "path": "docs/atlas-genesis-requalification/s4-rag-documentation-deltas-11.json",
+      "git_blob_sha": "24b842898cb2173aafa71d068a3ac32d2d629946"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s4-rag-core-deltas-12.json",
+      "git_blob_sha": "e700c610a0b95120dac940cdd544e3dcdb729179"
+    }
+  ],
+  "counts": {
+    "reviewed_groups": 19,
+    "reviewed_edges": 19,
+    "complete_text_comparisons": 15,
+    "targeted_comparisons": 4,
+    "cumulative_reviewed_groups": 36,
+    "cumulative_reviewed_edges": 41,
+    "remaining_groups_without_notes": 0
+  },
+  "entries": [
+    {
+      "id": "S4-N-010",
+      "path": "modules/atlas/packages/adapter-io/src/durable-log.ts",
+      "historical_git_blob": "3f9a3bbfc381692d8b9bdae51d8a6564e050fdae",
+      "current_git_blob": "8e52ed39b0dc8f4521b820c6d8d81885ffe528d5",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 17,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 202,
+      "current_split_lines": 214,
+      "line_delta_count": 18,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Durable-log append accepts an optional durability mode and performs a synchronized append in that mode; ordinary append remains separate. The implementation is static evidence, not a crash-consistency test or proof of recovery in production.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-N-011",
+      "path": "modules/atlas/packages/adapter-io/src/layout.ts",
+      "historical_git_blob": "39c5b2a24ccdfe051846dc75c50496eebe1e8839",
+      "current_git_blob": "55bc37ad571003ae95f60568f3c30062470464b8",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 18,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 78,
+      "current_split_lines": 84,
+      "line_delta_count": 10,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Layout adds the dedicated joint Memory decision receipt directory and centralizes the blobs directory helper. Ordinary append-log shard names and individual proposal receipt identities are distinguished. Preserve historical paths in original citations.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-N-014",
+      "path": "modules/atlas/packages/adapter-io/src/surface/index.ts",
+      "historical_git_blob": "cf531a1cba71737a453ef43a4d8b0af9c5914189",
+      "current_git_blob": "d26683785f39cd4953f0ab7d2bc1d151bed2ca71",
+      "consumers": [
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 9,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 277,
+      "current_split_lines": 351,
+      "line_delta_count": 110,
+      "scope": "TARGETED_DELTA_COMPARISON",
+      "note": "Atlas surface adds captured read manifests/operation identities, catalog/index and verification read paths, workspace Own/impact exports and captured Memory inspection. The selected changed snapshot/read sections establish an expanded authored boundary; delegated implementation and executable behavior remain separate. Full unrelated surface diff was not inspected in this pass.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-N-015",
+      "path": "modules/atlas/packages/adapter-io/src/surface/review.ts",
+      "historical_git_blob": "7767aba8e29f78962c25dae5934328c24548de99",
+      "current_git_blob": "d916f756bef175435a70dc77802e7608eacd34f6",
+      "consumers": [
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 10,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 281,
+      "current_split_lines": 285,
+      "line_delta_count": 8,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Review source updates index-build cost wording to at most once when needed and forwards optional expectedHash on decisions. This does not establish end-to-end concurrent decision handling or measured cost.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-N-016",
+      "path": "modules/atlas/packages/cli/src/surface-mine.ts",
+      "historical_git_blob": "634b50b31754c9597865557ede58ad63c8b7d254",
+      "current_git_blob": "4f6915ac42a258ff35ea4efd370de3c5797491ea",
+      "consumers": [
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 11,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 89,
+      "current_split_lines": 92,
+      "line_delta_count": 7,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Surface mining now maps admitted answer text to one advisory claim or abstention rather than the historical completionProposal interface. This corroborates the changed proposer contract; whole reporting compatibility and the previously recorded proposer hold remain open.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-N-054",
+      "path": "modules/rag-studio/test/acceptance.test.ts",
+      "historical_git_blob": "967ca5e8007f235d9b5de8dc1bee95185ebd2139",
+      "current_git_blob": "dc90c4bc46252d2f747c0bfe4f87f36577a06e94",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 59,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 291,
+      "current_split_lines": 296,
+      "line_delta_count": 7,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Acceptance fixture adds the default embedding configuration fields and saved-question text in comparison output assertions. The diff changes expected shapes; no test execution or additional provider guarantee is inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-N-056",
+      "path": "modules/rag-studio/test/proof.test.ts",
+      "historical_git_blob": "65ef6587ffd164840e6eef4f59cb10687df069be",
+      "current_git_blob": "f9c305ed23f0a1337b42b5e50c498b363ba92098",
+      "consumers": [
+        {
+          "key": "S4:L1:continuity-rag",
+          "index": 61,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 141,
+      "current_split_lines": 166,
+      "line_delta_count": 25,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Proof test adds a fixture asserting that a rebuilt store preserves existing question/revision IDs while allocating new IDs. This corroborates the context-store allocation contract at authored-test level only.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-N-057",
+      "path": "packages/core/package.json",
+      "historical_git_blob": "8ee8ebb666051c9b5ee0fcd4a54bceb3a2cb3c43",
+      "current_git_blob": "51bad8ed2c5c3d5e159752132600a1ab4e5ab4d9",
+      "consumers": [
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 25,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 588,
+      "current_split_lines": 702,
+      "line_delta_count": 122,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Core manifest expands public exports and dependencies, including Atlas Genesis and Atlas query entries. Compare as manifest declarations, not an executed package load or proof that every new export is reachable.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-N-058",
+      "path": "packages/core/src/atlas.ts",
+      "historical_git_blob": "f6718654785fb155e1bb1b2acb7e9985478b983b",
+      "current_git_blob": "4d9ee3092758873e6c4ba793efc2b2c6f399c2de",
+      "consumers": [
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 26,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 348,
+      "current_split_lines": 397,
+      "line_delta_count": 77,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Core Atlas facade adds workspace/query/host/impact exports and verifyRead, passes project/access-context identity into the surface and separates the managed Node runtime for TypeScript indexing from Bun for Python. Acquisition failures are represented by an unavailable result. No installed-host execution or memory-performance claim.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-N-059",
+      "path": "packages/core/src/rag-studio/sql.ts",
+      "historical_git_blob": "214ab3375acc34072ee74c3123501c80615bf488",
+      "current_git_blob": "0a953186e6110bc09b1ca991cef266ec1787afbf",
+      "consumers": [
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 27,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 82,
+      "current_split_lines": 98,
+      "line_delta_count": 22,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "SQLite schema introduces revision embedding model, pipeline model/query/dimension/numeric type/metric fields and a vector table keyed by chunk/model with location index. This supports the new storage contract structurally; migration, restoration and runtime transaction evidence remain required.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-N-060",
+      "path": "packages/core/src/session.ts",
+      "historical_git_blob": "402a192a69bcad6a4b08c695657e24ff5e335f93",
+      "current_git_blob": "db49906e278d66d48c4384994898f8bb36b1769f",
+      "consumers": [
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 28,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 765,
+      "current_split_lines": 833,
+      "line_delta_count": 486,
+      "scope": "TARGETED_DELTA_COMPARISON",
+      "note": "Session host changes include archive/active-run coordination and removal of the old direct context service member. The broad Session lifecycle diff is outside this targeted pass; rebind the original host-boundary claims to the relevant current session interfaces rather than inheriting the old shape.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-N-061",
+      "path": "packages/core/src/session/compaction.ts",
+      "historical_git_blob": "26f09bdbf2f5908199270ad5e4d24f520dee548f",
+      "current_git_blob": "80b5124789cd9ec47a99eaff772571d0f7812f99",
+      "consumers": [
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 29,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 331,
+      "current_split_lines": 438,
+      "line_delta_count": 205,
+      "scope": "TARGETED_DELTA_COMPARISON",
+      "note": "Compaction source changes event handling and explicit failed/interrupted outcomes, keeps a no-summary condition distinct from successful compaction and revises automatic compaction gating. The selected changed areas are not a full analysis of the compaction algorithm or proof of context-continuity behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-N-062",
+      "path": "packages/core/src/session/runner/index.ts",
+      "historical_git_blob": "6da5d89f1fb9528d1d1bb53ac4a72d3aa3506845",
+      "current_git_blob": "6fb9bc7431c8f166a5ee52d2d0ddca1dcb6efd6a",
+      "consumers": [
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 30,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 54,
+      "current_split_lines": 62,
+      "line_delta_count": 10,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Runner interface adds explicit busy, recovery-required and execution-unavailable error variants. This changes the declared service contract, not proof of runtime admission or retry behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-N-063",
+      "path": "packages/core/src/session/runner/llm.ts",
+      "historical_git_blob": "c3ad8d87a58923d40797d38a77ff65367bbe66b6",
+      "current_git_blob": "d5977776acda5e85f370bdcbe98e036e3abde280",
+      "consumers": [
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 31,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 768,
+      "current_split_lines": 758,
+      "line_delta_count": 408,
+      "scope": "TARGETED_DELTA_COMPARISON",
+      "note": "Session runner reorganizes system context initialization for hosted execution and introduces explicit recovery tracking, scoped execution and hosted Memory composition. The selected context/recovery changes require reanchoring historical host claims. Remaining unrelated runner diff and delegated helpers were not reviewed exhaustively.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-N-064",
+      "path": "packages/protocol/src/groups/rag-studio.ts",
+      "historical_git_blob": "d0abf2ac581e1e560e6cc3769bdf6b5afd51ea36",
+      "current_git_blob": "c71a76fdce93e769a53e51477d4f08991ef4622a",
+      "consumers": [
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 32,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 156,
+      "current_split_lines": 156,
+      "line_delta_count": 2,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Protocol file changes only the explanatory comment from permanently disabled embedding to off until a model is named. No endpoint shape changes were found in this source pair.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-N-065",
+      "path": "packages/schema/src/rag-studio.ts",
+      "historical_git_blob": "b553ee9dc72cbb7d87ff01eba7cb7608a5ab89df",
+      "current_git_blob": "b961fae706a53c44d1607ad8e4ee18564f18f642",
+      "consumers": [
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 33,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 183,
+      "current_split_lines": 221,
+      "line_delta_count": 46,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Public schema adds numeric type, metric, sense, expanded pipeline fields, boolean embedding, saved-question text and no_key in redo-numbers output. This matches the reviewed RAG core vocabulary and declared contract, pending runtime transport tests.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-N-066",
+      "path": "packages/server/src/handlers/atlas.ts",
+      "historical_git_blob": "692afb828dc5c896339adfebbb5e33ef39876347",
+      "current_git_blob": "c6b8ad0ac890460cd348736264dcc1f4b384940d",
+      "consumers": [
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 34,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 118,
+      "current_split_lines": 182,
+      "line_delta_count": 68,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Atlas server handler expands workspace/query/impact/host operations, snapshot response construction and Genesis knowledge read integration using project/location context. Route declaration is not proof that every operation is supported by a packaged runtime or that production Genesis content is configured.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-N-067",
+      "path": "packages/server/src/handlers/rag-studio-session.ts",
+      "historical_git_blob": "42a0cb7a6250df1edc566fa0409dde0463f29639",
+      "current_git_blob": "5384f40a6ba2bf94f4241dc8d46619a0e9a39c16",
+      "consumers": [
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 35,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 283,
+      "current_split_lines": 478,
+      "line_delta_count": 217,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "RAG host reconstructs a location-scoped store from SQLite, loads and persists pipeline/revision/vector data, and adopts canonical location aliases. It handles the outside-repository project-root placeholder separately. These are concrete host persistence call sites, not a migration or concurrency receipt; confirm transaction and alias conflict behavior with tests.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-N-068",
+      "path": "packages/server/src/handlers/rag-studio.ts",
+      "historical_git_blob": "b91a9e061bb8f818a34756ea7e26e9f27dace4a7",
+      "current_git_blob": "1121af2b5fde7a9f85efd81eaf2c6e87f74aed5a",
+      "consumers": [
+        {
+          "key": "S4:L1:host-boundaries",
+          "index": 36,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 124,
+      "current_split_lines": 149,
+      "line_delta_count": 137,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "RAG HTTP handler loads runtime lazily, obtains an available configured provider integration for the encoder, and binds it to the request's RAG store. Admission delegates file loading to the session module. Named embedding and host persistence have a concrete call path, but no live provider was called and no actual embedding, network, storage or UI outcome is established.",
+      "semantic_admission": "PENDING"
+    }
+  ],
+  "limits": [
+    "All 19 old/new Git blob identities were matched to routing 10, and line deltas computed. Fifteen comparisons reviewed the complete reported textual diff; four larger sources have targeted notes only, not exhaustive semantic inspection.",
+    "Static code and authored tests support scoped claims, not execution. Host persistence, provider, transaction, UI and independent judgments require actual evidence. The existing five holds are not cleared by this batch.",
+    "No product code changed, new tests executed, model invoked, native binding, publication, activation or merge."
+  ],
+  "state": "ALL_36_CHANGED_GROUPS_HAVE_DELTA_NOTES_ADMISSION_PENDING"
+}
