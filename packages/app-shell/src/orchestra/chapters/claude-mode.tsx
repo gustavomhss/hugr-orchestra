@@ -148,7 +148,7 @@ export function ClaudeModeSection() {
         <div class="mx-row" data-providers-claude-account aria-busy={!state.loaded}>
           <div class="mx-grow">
             <strong>{language.t("orchestra.providers.claudeMode.account")}</strong>
-            <small dir="auto" role="status">
+            <small dir="auto" aria-live={state.signing ? "off" : "polite"}>
               {state.account?.signedIn
                 ? account()
                 : language.t(

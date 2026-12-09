@@ -582,7 +582,7 @@ export function AppsPanel(
             {api ? (
               props.placeholder
             ) : (
-              <div class="mx-empty" role="status">
+              <div class="mx-empty" role="note">
                 <strong>{t("appDock.browser.unavailable.title")}</strong>
                 <p>{t("appDock.browser.unavailable.description")}</p>
               </div>
