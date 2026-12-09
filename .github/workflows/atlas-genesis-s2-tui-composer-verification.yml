@@ -1,0 +1,109 @@
+name: Atlas Genesis S2 TUI composer verification
+on:
+  push:
+    branches: [genesis-requalification]
+    paths:
+      - '.github/workflows/atlas-genesis-s2-tui-composer-verification.yml'
+permissions:
+  contents: read
+concurrency:
+  group: atlas-genesis-s2-tui-composer-verification
+  cancel-in-progress: false
+jobs:
+  focused:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CI: "true"
+      ORCHESTRA_INHERIT_CREDENTIALS: "0"
+      ORCHESTRA_DISABLE_MODELS_FETCH: "true"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: '96f273df8a5896e6aef0343b60d5a424ba5e2f66'
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Verify frozen source and mounted test fixture identities
+        id: identity
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = '96f273df8a5896e6aef0343b60d5a424ba5e2f66'
+          test "$(git rev-parse 'HEAD:packages/tui/test/cli/cmd/tui/model-execution-consumer.test.tsx')" = 'e6708d5ed42e320b8bc16f1e05485804a10affe0'
+          test "$(git rev-parse 'HEAD:packages/tui/test/cli/cmd/tui/model-execution-context.test.tsx')" = '55cf1fb31b78a7f64ad9350eb5d1bd71bd6c0f62'
+          test "$(git rev-parse 'HEAD:packages/tui/test/cli/cmd/tui/model-execution-consumer.fixture.tsx')" = 'd9a474e394163c81f63d872052e42b988087dc52'
+          test "$(git rev-parse 'HEAD:packages/tui/src/component/prompt/index.tsx')" = 'dcbc2144b677f6c7c0889920ec6081ed59d04d32'
+          test "$(git rev-parse 'HEAD:packages/tui/src/component/prompt/move.tsx')" = 'fddb9f5bc439cb5528bb59ae2cbbe1f6511f1c80'
+          test "$(git rev-parse 'HEAD:packages/tui/src/context/session-actions.ts')" = '91d3219fb776f04ee170d1901840dff6bd0b76ee'
+          mkdir -p "$RUNNER_TEMP/s2-tui-composer"
+      - name: Setup pinned Bun and workspace dependencies
+        id: setup
+        uses: ./.github/actions/setup-bun
+      - name: Pinned ripgrep
+        id: rg
+        uses: ./.github/actions/ripgrep
+      - name: Native test dependencies
+        id: native
+        uses: ./.github/actions/omni-binaries
+      - name: Mounted TUI consumer regression suite
+        id: consumer
+        working-directory: packages/tui
+        run: |
+          set -euo pipefail
+          bun test ./test/cli/cmd/tui/model-execution-consumer.test.tsx --timeout 30000 2>&1 | tee "$RUNNER_TEMP/s2-tui-composer/consumer.log"
+      - name: Mounted TUI context regression suite
+        id: context
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.setup.outcome == 'success' && steps.rg.outcome == 'success' && steps.native.outcome == 'success' }}
+        working-directory: packages/tui
+        run: |
+          set -euo pipefail
+          bun test ./test/cli/cmd/tui/model-execution-context.test.tsx --timeout 30000 2>&1 | tee "$RUNNER_TEMP/s2-tui-composer/context.log"
+      - name: Verify nonempty exact test executions
+        id: verification
+        if: ${{ !cancelled() && steps.consumer.outcome == 'success' && steps.context.outcome == 'success' }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"]) / "s2-tui-composer"
+          counts = {}
+          for suite in ("consumer", "context"):
+              data = (root / (suite + ".log")).read_text()
+              data = re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", data)
+              passed = re.findall(r"^\s*(\d+) pass\s*$", data, re.M)
+              failed = re.findall(r"^\s*(\d+) fail\s*$", data, re.M)
+              skipped = re.findall(r"^\s*(\d+) skip\s*$", data, re.M)
+              ran = re.findall(r"Ran (\d+) tests? across 1 files?\.", data)
+              assert len(passed) == len(failed) == len(ran) == 1 and int(passed[0]) > 0 and int(failed[0]) == 0 and all(int(x) == 0 for x in skipped) and int(ran[0]) == int(passed[0]), (suite, passed, failed, skipped, ran)
+              counts[suite] = {"pass": int(passed[0]), "fail": 0, "skip": 0}
+          (root / "counts.json").write_text(json.dumps(counts, indent=2) + "\n")
+          print("S2_TUI_COMPOSER_VERIFIED " + json.dumps(counts))
+          PY
+      - name: Record exact scope and outcomes
+        if: always()
+        env:
+          IDENTITY: ${{ steps.identity.outcome }}
+          SETUP: ${{ steps.setup.outcome }}
+          NATIVE: ${{ steps.native.outcome }}
+          CONSUMER: ${{ steps.consumer.outcome }}
+          CONTEXT: ${{ steps.context.outcome }}
+          VERIFICATION: ${{ steps.verification.outcome }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"]) / "s2-tui-composer"
+          root.mkdir(parents=True, exist_ok=True)
+          receipt = {"baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66", "workflow_head": os.environ["GITHUB_SHA"], "run_id": os.environ["GITHUB_RUN_ID"], "outcomes": {k.lower(): os.environ.get(k) for k in ("IDENTITY", "SETUP", "NATIVE", "CONSUMER", "CONTEXT", "VERIFICATION")}, "scope": "actual mounted Prompt, client and context consumption with controlled fixture HTTP decisions; not real provider execution, universal retry guarantee, independent verdict or native activation", "semantic_admission": "PENDING", "new_judge_votes": 0}
+          (root / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          print("S2_TUI_COMPOSER_RECEIPT " + json.dumps(receipt))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: genesis-s2-tui-composer-evidence
+          path: ${{ runner.temp }}/s2-tui-composer/
+          if-no-files-found: error
+          retention-days: 30
