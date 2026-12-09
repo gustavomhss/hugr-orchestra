@@ -1,0 +1,381 @@
+{
+  "schema": "genesis-s2-session-composer-recovery-deltas/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "routing": {
+    "commit": "af9e4d72619688f86191794d8536d3b10831cb8b",
+    "path": "docs/atlas-genesis-requalification/s2-shared-source-routing-32.json",
+    "git_blob_sha": "02c42654f09020e0a027cb42af46cbe2511ff89a"
+  },
+  "previous_notes": {
+    "path": "docs/atlas-genesis-requalification/s2-agents-skills-interface-deltas-37.json",
+    "git_blob_sha": "6c4b5217d47a3f3cd2cdfc7e70dd12feec7f29cf"
+  },
+  "counts": {
+    "reviewed_groups": 16,
+    "reviewed_edges": 22,
+    "complete_comparisons": 9,
+    "targeted_comparisons": 7,
+    "cumulative_groups_with_notes": 81,
+    "cumulative_edges_with_notes": 132,
+    "remaining_groups_without_notes": 112,
+    "remaining_edges_without_notes": 145
+  },
+  "entries": [
+    {
+      "id": "S2-R-207",
+      "path": "packages/app-shell/e2e/regression/draft-admission-handoff.spec.ts",
+      "historical_git_blob": "352da3a7aaa2f9c456f50aca2ce75f34e914fc39",
+      "current_git_blob": "7b4b4dc5c004c1a977a2e2ca282cc04bdfb7ff2d",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 25,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 393,
+      "new_split_lines": 458,
+      "line_delta_count": 441,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Draft admission E2E changes add a controllable SSE transport and cleanup; targeted excerpts cover preserved draft/composer identity, cancellation on server switching, return to the original server and successful retry with retained draft.",
+      "claim_routing": "Authored test scenarios only. Omitted fixture/setup and assertions remain unexamined; no E2E execution or correctness guarantee.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-229",
+      "path": "packages/app-shell/src/components/prompt-input-v2.tsx",
+      "historical_git_blob": "2d6b2b75290ccefe6eaa0b733730443d814c93da",
+      "current_git_blob": "13833c5dc55d1689546e6a5467660ce895dab874",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 46,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 694,
+      "new_split_lines": 741,
+      "line_delta_count": 79,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Composer accepts explicitly scoped session identity, session information and pending-key accessors; subagent controls may use the session directory. Reasoning variants distinguish model default, literal empty and unavailable persisted values; workspace readiness and handoff recovery are exposed to submission controls.",
+      "claim_routing": "Verify owner/SDK composition, workspace admission and current model choice behavior. Do not infer provider readiness from option labels or props.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-232",
+      "path": "packages/app-shell/src/components/prompt-input/submission-admission.ts",
+      "historical_git_blob": "a4b90f8c61949a012c37dae7ab3dd2d3b75f65fb",
+      "current_git_blob": "a4801e90c096736d09f6b072db965d5b9a80d055",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 49,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l2.app-session",
+          "index": 12,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 46,
+      "new_split_lines": 58,
+      "line_delta_count": 18,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Admission state adds attempt/admitted-submission fields and a per-live-composer existing-session admission map, while retaining draft state across remounts.",
+      "claim_routing": "Distinguish draft handoff from live existing-session admission; actual isolation and cleanup require callers and tests.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-233",
+      "path": "packages/app-shell/src/components/prompt-input/submission-policy.ts",
+      "historical_git_blob": "5a07c61c5c0e73836c59856d3db7ae2ac64478ed",
+      "current_git_blob": "5d2370eec9ce097c5cfb2d9662b0ba8bdf1d18ea",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 50,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 393,
+      "new_split_lines": 477,
+      "line_delta_count": 142,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Submission policy adds generation-scoped cancellation, source-current checks, explicit command classification, optimistic busy ownership, and model-execution query/readiness checks bound to session/draft location.",
+      "claim_routing": "Targeted comparison; omitted dispatch behavior and delegated server contract remain unqualified. Readiness response is not proof of execution or authorization.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-234",
+      "path": "packages/app-shell/src/components/prompt-input/submission-state.ts",
+      "historical_git_blob": "c2092122beff3ade1fa18cb3e5ef2023a5cf3598",
+      "current_git_blob": "9520c954d21e9af7473b974708f97093467b2f04",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 51,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 95,
+      "new_split_lines": 85,
+      "line_delta_count": 52,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Submission-state context consumption changes from whole-context revision gating to matching submitted items by key/content, preserving pre-existing destination items and restoring missing consumed items on recovery.",
+      "claim_routing": "Static change to reconciliation semantics; validate edits during handoff, concurrent context changes and recovery independently.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-235",
+      "path": "packages/app-shell/src/components/prompt-input/submit-admission.suite.ts",
+      "historical_git_blob": "31a85dd584ec7541ec06b17b90bfaef91f2bcc8a",
+      "current_git_blob": "b3cd4088c5481afd4a108705b43557be9fdd4cc8",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 52,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 463,
+      "new_split_lines": 533,
+      "line_delta_count": 72,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Admission suite adds regression expectations for missing/unavailable workspace, interrupt status readback, restored workspace selection and retry after workspace validation failure.",
+      "claim_routing": "Test declarations are not execution receipts or proof of UI/server behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-236",
+      "path": "packages/app-shell/src/components/prompt-input/submit.ts",
+      "historical_git_blob": "71747d3fc9f907ed5376ccee834e2f0dbec5af9a",
+      "current_git_blob": "233b791d367c8c612e609b0a570a0cf5fb27e580",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 53,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l2.app-session",
+          "index": 13,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l3.app-session",
+          "index": 8,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 755,
+      "new_split_lines": 367,
+      "line_delta_count": 736,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Main submit module delegates execution, pending-work tracking and transport to separate modules; imports revised owner/admission helpers and exports compatibility entry points.",
+      "claim_routing": "Large targeted comparison. Historical submission, cleanup, ownership and status behavior must be reconciled with extracted modules; do not infer equivalence from moved declarations.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-260",
+      "path": "packages/app-shell/src/context/prompt-state.ts",
+      "historical_git_blob": "a91fe4683751296f980c6495b6258a2aaa1e6434",
+      "current_git_blob": "52b3e7c7857a3791bc901f4e944def909dfef15e",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 77,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 274,
+      "new_split_lines": 278,
+      "line_delta_count": 6,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Prompt-state persistence adds an idle-write option of 200 ms to its existing storage target.",
+      "claim_routing": "Configured delay only; verify storage implementation, flush, crash recovery and measured performance.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-261",
+      "path": "packages/app-shell/src/context/prompt.tsx",
+      "historical_git_blob": "c366bbd52250474d0478a1ccb569744384b09c9b",
+      "current_git_blob": "da56c33475c3588f8e8dfa38e89f46541e55a25d",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 78,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 169,
+      "new_split_lines": 171,
+      "line_delta_count": 10,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Prompt provider accepts a session-ID accessor and uses the active server/directory for explicitly scoped sessions rather than deriving all prompt ownership from URL parameters.",
+      "claim_routing": "Caller composition and lifetime determine correctness; no proof of complete cross-server isolation.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-263",
+      "path": "packages/app-shell/src/context/server-event-native.ts",
+      "historical_git_blob": "7905a41413f185d8612031741e0827d1d5c2bfca",
+      "current_git_blob": "51c1fdfc2f08d5d335ff0ba23f52b0e25f59bf2b",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 80,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 252,
+      "new_split_lines": 242,
+      "line_delta_count": 42,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Native event adaptation retains canonical text/reasoning part IDs rather than synthesizing connection-local ordinals, carries additional message identity and translates compaction failure.",
+      "claim_routing": "Preserves source identity at this adapter boundary; verify reducer, snapshots, event ordering and complete transcript reconstruction.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-264",
+      "path": "packages/app-shell/src/context/server-sdk.tsx",
+      "historical_git_blob": "8163d68ab02ddbc65e968be3f20f8742bb1e1397",
+      "current_git_blob": "4c59b1c3c2e664b9d7cc5c584498a0e2278a5b9f",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 81,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l2.app-session",
+          "index": 17,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 508,
+      "new_split_lines": 586,
+      "line_delta_count": 88,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Server SDK adds guarded event decoding, stable part identity for stream coalescing, connection/policy epochs, scoped model-execution observers and explicit lifetime for directory SDK roots.",
+      "claim_routing": "Targeted comparison of stream/lifetime changes; omitted processing and actual delivery/reconnect/disposal guarantees remain open.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-265",
+      "path": "packages/app-shell/src/context/server-session-v2-reducer.ts",
+      "historical_git_blob": "98d7cec6721eeff58802fd688a57504550bb5750",
+      "current_git_blob": "b41643f6d543d290aef2f46b9dfeef3f99999fe2",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 82,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 478,
+      "new_split_lines": 570,
+      "line_delta_count": 128,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Session reducer introduces touched-message projection targets and selective reconciliation, and distinguishes canonical content identities from legacy positional parts.",
+      "claim_routing": "Targeted comparison; verify omitted reducer cases, full reconcile fallbacks and snapshot/live parity. No measured performance claim.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-266",
+      "path": "packages/app-shell/src/context/server-session.ts",
+      "historical_git_blob": "33fcb4c01c73401ff2e7ef1cdfe807f4fc0ce077",
+      "current_git_blob": "322d9b8b7b4af2363f05dea50d161f3f8aa634df",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 83,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 1161,
+      "new_split_lines": 763,
+      "line_delta_count": 742,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Server-session implementation delegates requests, paging and projection, adds history recovery state and generation-aware pagination, and changes pinned-session access/release composition.",
+      "claim_routing": "Large targeted comparison. Inspect delegated modules and omitted lifecycle before asserting historical merge, recovery, pagination or event semantics.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-267",
+      "path": "packages/app-shell/src/context/server-sync.tsx",
+      "historical_git_blob": "ca4a5d1abec528e7a5e810072d217846256b2130",
+      "current_git_blob": "a984db6be579624d5613b2901dd668f8970b44bf",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 84,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 758,
+      "new_split_lines": 718,
+      "line_delta_count": 160,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Server-sync delegates event handling and reconnect resync; active-status refresh tracks concurrent changes and recovery generations, and failed recovery reads are passed to recovery handling.",
+      "claim_routing": "Targeted static comparison. Verify delegated reconnect behavior and race coverage; a refresh attempt does not guarantee current history or status.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-269",
+      "path": "packages/app-shell/src/context/session-recovery.ts",
+      "historical_git_blob": "1ea5ce6efe88b2625edfd17562011c738833fe68",
+      "current_git_blob": "19ef99d34a35f720ee1cd5bc2527ee447d69452a",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 86,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l2.app-session",
+          "index": 16,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l3.app-session",
+          "index": 9,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 146,
+      "new_split_lines": 151,
+      "line_delta_count": 19,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Session recovery uses a general revision identity for in-flight reads and adds supersession so live durable updates can force a fresh read instead of accepting stale placement or selection.",
+      "claim_routing": "Static concurrency-control intent; actual request ordering, owner disposal and convergence require independent tests.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-391",
+      "path": "packages/app-shell/src/utils/session-management.ts",
+      "historical_git_blob": "0a6217a7fdd5982ed7b656a2ebdae059bef7fd1d",
+      "current_git_blob": "8174f3303587dc2af7db86b19d424f23d5e4d617",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 208,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 172,
+      "new_split_lines": 177,
+      "line_delta_count": 5,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Session-management utility adds a reactive version revision and publishes pending-write barrier state before reactive readers observe the new generation.",
+      "claim_routing": "Source-level coordination change; verify current write/read ordering and failure behavior without assuming global concurrency guarantees.",
+      "semantic_admission": "PENDING"
+    }
+  ],
+  "limits": [
+    "All 16 old/new Git blob identities matched pinned routing. 9 complete and 7 targeted line-difference inspections; omitted portions remain open.",
+    "Revised draft/session ownership, event identity, projection and reconnect contracts are source evidence only. Extracted submission, request, projection, paging and resync modules must be independently inspected before transferring historical behavior.",
+    "Test declarations, configured write delays and readiness queries do not establish executed CI, runtime success, authorization or measured performance. No product edits, independent votes, native binding or publication."
+  ],
+  "state": "STATIC_SESSION_COMPOSER_RECOVERY_DELTAS_PREPARED"
+}
