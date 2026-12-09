@@ -4,7 +4,7 @@ import type { CanUseTool, HookCallback, PermissionResult, SDKMessage, SDKUserMes
 import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js"
 import type { Host } from "@orchestra/core/host"
 import { makeLocationNode } from "@orchestra/core/effect/app-node"
-import { ExecutionHost, HostedDelivery } from "@orchestra/core/session/runner"
+import { ExecutionHost, HostedDelivery, HostedToolSettlement } from "@orchestra/core/session/runner"
 import { LLMEvent, type ToolDefinition } from "@orchestra/llm"
 import { Cause, Duration, Effect, Layer, Stream } from "effect"
 import { createHash, randomUUID } from "node:crypto"
@@ -203,13 +203,8 @@ export const make = Effect.gen(function* () {
           // A call is settled once, whichever of the hook and `canUseTool` asks first: asking twice would ask the owner
           // twice and charge a dispatch twice.
           const decisions = new Map<string, Promise<Decision>>()
-          const decide = (tool: string, input: Record<string, unknown>, toolUseID: string, signal: AbortSignal): Promise<Decision> => {
-            const known = decisions.get(toolUseID)
-            // A decision cut short by the other caller's abort is not cached (below): a caller still live decides afresh.
-            if (known) return known.then((decision) => (decisions.get(toolUseID) === known || signal.aborted ? decision : decide(tool, input, toolUseID, signal)))
-            // Never rejects: a defect, a throw or an abort in Orchestra's own check refuses the call (fail closed).
-            const made: Promise<Decision> = Promise.resolve()
-              .then((): Decision | Promise<Decision> => {
+          const decide = (tool: string, input: Record<string, unknown>, toolUseID: string, signal: AbortSignal): Promise<Decision> =>
+            HostedToolSettlement.decide(decisions, toolUseID, signal, UNCHECKED, () => {
                 if (turn.terminal) return { allow: false, reason: ExecutionHost.TERMINAL_TOOLS }
                 if (ClaudeHostOptions.SUBAGENT_TOOLS.includes(tool)) return { allow: false, reason: SUBAGENTS_REFUSED }
                 // An agent whose rules deny `*` still reaches the Orchestra tools it holds, which sit behind ToolSearch.
@@ -244,15 +239,7 @@ export const make = Effect.gen(function* () {
                   ),
                   { signal },
                 )
-              })
-              .catch((): Decision => {
-                // An abort says nothing about the call: the next ask (the hook, then `canUseTool`) settles it afresh.
-                if (signal.aborted && decisions.get(toolUseID) === made) decisions.delete(toolUseID)
-                return { allow: false, reason: UNCHECKED }
-              })
-            decisions.set(toolUseID, made)
-            return made
-          }
+            })
           // AskUserQuestion shows the owner's question and returns the answers Claude Code reads from `answers`.
           const ask = (input: Record<string, unknown>, toolUseID: string, signal: AbortSignal): Promise<PermissionResult> => {
             const asked = questions(input)
