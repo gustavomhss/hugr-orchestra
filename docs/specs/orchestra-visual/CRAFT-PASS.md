@@ -1102,3 +1102,58 @@ Source-level implementation checkpoint. Three atomic fast-forward product commit
 Source-level implementation checkpoint. Two atomic fast-forward product commits were applied to the existing craft branch. Related declarations supporting one user-facing outcome are grouped. No manual CI dispatch, executed tests, rendered screenshots, branch creation or merge. Existing backend contracts and model/authorization decisions remain unchanged. Shared control keyboard behavior, focus, ARIA associations and compact geometry changed; these are expressly pending regression qualification alongside line-comment async mention results, Review sidebar geometry, RTL, touch, theme/token parity, typecheck and guardrails. The select change makes the empty-value fallback explicit; its rendered placeholder behavior remains to be checked. This is an implementation checkpoint, not acceptance evidence.
 
 **New cadence progress: 704 / 1,000 implemented, 0 / 1,000 qualified; block 3: 204 / 250.** 46 refinements remain before the third owner checkpoint.
+
+### Block 3 — completion: chat evidence, file/media recovery and cockpit activity
+
+| ID | Product refinement | Evidence commit | Evidence files (basename or relative path) |
+| --- | --- | --- | --- |
+| C0705 | Chat image attachments expose keyboard activation and visible focus | `71fec868` | `user.tsx`, `message-part.css` |
+| C0706 | Chat file attachments preserve complete technical filename identity | `71fec868` | `user.tsx` |
+| C0707 | Chat message author/model metadata wraps and retains its full authored identity | `71fec868` | `user.tsx`, `message-part.css` |
+| C0708 | Chat message timestamps expose machine-readable time alongside the localized label | `71fec868` | `user.tsx` |
+| C0709 | Composer comment attachments without an open handler no longer advertise a nonexistent action | `71fec868` | `prompt-input/index.tsx` |
+| C0710 | Composer image previews expose keyboard activation and visible focus | `71fec868` | `prompt-input/index.tsx` |
+| C0711 | Composer attachment removal controls identify the specific comment or file | `71fec868` | `prompt-input/index.tsx` |
+| C0712 | Research result URLs wrap, expose their full destination and retain visible keyboard focus | `71fec868` | `assistant.tsx`, `message-part.css` |
+| C0713 | Context gathering disclosure exposes its pending state | `71fec868` | `assistant.tsx` |
+| C0714 | Context gathering summary wraps counts and labels rather than losing them to truncation | `71fec868` | `assistant.tsx` |
+| C0715 | Context tool rows retain full subtitle and argument identity | `71fec868` | `assistant.tsx` |
+| C0716 | Context tool rows separate consecutive evidence entries | `71fec868` | `message-part.css` |
+| C0717 | Loaded-file evidence preserves the exact technical path and accommodates long filenames | `71fec868` | `tools-browse.tsx`, `message-part.css` |
+| C0718 | List, glob and grep output readers preserve technical reading direction | `71fec868` | `tools-browse.tsx` |
+| C0719 | Subagent task activation ignores composition and repeated keyboard activation | `71fec868` | `tools-browse.tsx` |
+| C0720 | Subagent task card exposes the pending execution state | `71fec868` | `tools-browse.tsx` |
+| C0721 | Subagent task card exposes full authored title and subtitle | `71fec868` | `tools-browse.tsx` |
+| C0722 | Shell output reader exposes the running state | `71fec868` | `tools-browse.tsx` |
+| C0723 | Shell output reader bounds scrolling to the available viewport and exposes visible focus | `71fec868` | `message-part.css` |
+| C0724 | Shell copy action reserves space so it does not cover command output | `71fec868` | `message-part.css` |
+| C0725 | Write and patch evidence preserve exact path identity, filename priority and compact change metadata | `71fec868` | `tools-edit.tsx`, `message-part.css` |
+| C0726 | Recorded agent questions and answers use distinct readable cards preserving authored direction | `71fec868` | `tools-edit.tsx`, `message-part.css` |
+| C0727 | File reader exposes loading state with a distinct status indicator | `ed6882ed` | `file-tabs.tsx` |
+| C0728 | File reader distinguishes load failure and offers retry within the affected tab | `ed6882ed` | `file-tabs.tsx` |
+| C0729 | Missing-session and load-failed screens retain readable content in short scrollable viewports | `ed6882ed` | `session-fallback.tsx` |
+| C0730 | Missing-session screen announces the error and separates server and exact session identity | `ed6882ed` | `session-fallback.tsx` |
+| C0731 | Session load failure presents complete authored diagnostic text in its own surface | `ed6882ed` | `session-fallback.tsx` |
+| C0732 | Session recovery actions accommodate long labels and maintain reachable targets | `ed6882ed` | `session-fallback.tsx` |
+| C0733 | Session loading indicator accommodates narrow layouts without shrinking its spinner | `ed6882ed` | `session-fallback.tsx` |
+| C0734 | Terminal panel and placeholder expose their readiness state | `ed6882ed` | `terminal-panel-v2.tsx` |
+| C0735 | Terminal handoff strip retains full title identity and horizontal access to saved tabs | `ed6882ed` | `terminal-panel-v2.tsx` |
+| C0736 | Terminal new-tab action retains its reserved space alongside scrolling tabs | `ed6882ed` | `terminal-panel-v2.tsx` |
+| C0737 | File media preview differentiates removed, loading, error and unavailable states with appropriate status feedback | `ed6882ed` | `file-media.tsx` |
+| C0738 | Image and SVG preview adapt to short dynamic viewport height and compact horizontal insets | `ed6882ed` | `file-media.tsx` |
+| C0739 | Audio preview exposes a named player and fits its containing pane | `ed6882ed` | `file-media.tsx` |
+| C0740 | Binary file fallback announces its state and preserves the full path without clipping | `ed6882ed` | `file-media.tsx` |
+| C0741 | Cockpit Activity exposes pending inventory state | `618e8d8f` | `orchestra-activity.tsx` |
+| C0742 | Compact Activity rows retain source identity and distinguish scope from state without clipping their titles | `618e8d8f` | `orchestra-activity.tsx`, `orchestra-cockpit.css` |
+| C0743 | Virtualized cockpit navigation resolves pending focus by current row identity after reordering and removal | `618e8d8f` | `orchestra-cockpit-list.tsx` |
+| C0744 | Virtualized cockpit focus restoration skips disabled controls and preserves reachable fallback rows | `618e8d8f` | `orchestra-cockpit-list.tsx` |
+| C0745 | Virtualized cockpit navigation does not consume modified or composing keys or focused editor/menu navigation | `618e8d8f` | `orchestra-cockpit-list.tsx` |
+| C0746 | Cockpit list scroll regions adapt to short viewport height | `618e8d8f` | `orchestra-cockpit.css` |
+| C0747 | Compact cockpit card headers and activity filters wrap into reachable action targets | `618e8d8f` | `orchestra-cockpit.css` |
+| C0748 | Terminal resize separator exposes its current size and keyboard adjustment with visible focus | `618e8d8f` | `terminal-panel-v2.tsx`, `session.css` |
+| C0749 | Diagnostic entries preserve exact line/column direction, full authored explanations and separate consecutive failures | `618e8d8f` | `support.tsx`, `message-part.css` |
+| C0750 | Collapsed shell command summary retains its complete command hover identity | `618e8d8f` | `support.tsx` |
+
+Source-level implementation checkpoint. Three atomic fast-forward product commits were applied to the existing craft branch. Related declarations supporting one user-facing outcome are grouped; the timestamp attribute spelling correction in `ed6882ed` is not counted separately. No manual CI dispatch, executed tests, rendered screenshots, branch creation or merge. The changes are confined to presentation, keyboard interaction, focus, status semantics and existing file retry and terminal resize operations. Backend contracts, process execution, receipt verification, permission decisions, and native-browser Dock geometry remain unchanged. Pending qualification includes virtualized chat/cockpit rows, attachment keyboard activation, technical output direction, compact file/media states, terminal resize and title handling, palette parity, typecheck and guardrails. This is an implementation checkpoint, not acceptance evidence.
+
+**New cadence progress: 750 / 1,000 implemented, 0 / 1,000 qualified; block 3: 250 / 250.** Block 4 starts at C0751. The final 250 refinements precede the owner-directed consolidated qualification gate.
