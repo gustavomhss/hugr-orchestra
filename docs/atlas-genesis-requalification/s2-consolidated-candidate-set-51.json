@@ -1,0 +1,1646 @@
+{
+  "schema": "genesis-s2-consolidated-candidate-set/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "original_package": {
+    "commit": "d8420d53b4ad568b5e129ef47915fdef433fd3c5",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/native-package.json",
+    "git_blob_sha": "b869729c4a4e8bd817e8f987264ae2c579c9e992"
+  },
+  "verified_commit": "af83c9e55755303b7963877755160d72e90491cc",
+  "intake_manifests": [
+    {
+      "path": "docs/atlas-genesis-requalification/s2-desktop-web-l1-intake-46.json",
+      "git_blob_sha": "aceb7de49ef158f6438dd2de38ae6848b30143c5"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s2-remaining-l1-intake-47.json",
+      "git_blob_sha": "f9f9c874cdf7fedd7eef18bb032ecf351ad75350"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s2-local-l2-intake-48.json",
+      "git_blob_sha": "bae4286bd4bcdb290104156cf9bf08721d059708"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s2-integrated-l3-intake-49.json",
+      "git_blob_sha": "547a01f3c84f793c768cf7f890105fddc09cdbb7"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s2-root-l4-intake-50.json",
+      "git_blob_sha": "25777623f2563dfdea74b44ebb6039dc8e8cb64d"
+    }
+  ],
+  "counts": {
+    "documents": 13,
+    "original_bytes": 257359,
+    "candidate_bytes": 326029,
+    "build_edges": 32,
+    "references": 756,
+    "exact_reuse": 476,
+    "changed": 277,
+    "targeted": 69,
+    "historical_only_holds": 3,
+    "inserted_scoped_paragraphs": 130,
+    "historical_review_references": 26,
+    "distinct_source_groups": 596,
+    "distinct_historical_review_payloads": 14,
+    "navigation_destinations": 12,
+    "navigation_headings": 18,
+    "maximum_section_bytes": 13241
+  },
+  "distinct_source_group_routes": {
+    "CURRENT_EXACT_REUSE_CANDIDATE": 400,
+    "CURRENT_SOURCE_DELTA_REVIEW": 193,
+    "CURRENT_PATH_MISSING_FOLLOWUP": 3
+  },
+  "documents": [
+    {
+      "key": "s2.l1.desktop-web",
+      "layer": 1,
+      "original": {
+        "path": "layers/l1/desktop-web/l1.md",
+        "encoding": "utf-8",
+        "byte_length": 29075,
+        "sha256": "757d20f85f8bd63ad68f1dc73ab408d26f8e8e129639bbda156c69dfed3cf338"
+      },
+      "candidate": {
+        "path": "docs/atlas-genesis-requalification/review-intake-s2-46/l1-desktop-web.md",
+        "commit": "8ffa6b98efeb71a028f2f01a6eab4b1c33817ad2",
+        "git_blob_sha": "90f1b7c4c95405d6950318cd19854658e9425417",
+        "sha256": "86496a0a8067d4eb8f4a6f484d7eade435bf6d4044a0e3e87974be4d85af389a",
+        "byte_length": 35934,
+        "sections": [
+          {
+            "heading": "# Genesis S2 — desktop-web L1 evidence base",
+            "bytes": 46
+          },
+          {
+            "heading": "## Scope and evidentiary status",
+            "bytes": 2773
+          },
+          {
+            "heading": "## 1. Startup, readiness and shutdown",
+            "bytes": 5164
+          },
+          {
+            "heading": "## 2. Windows, persistence and IPC authority",
+            "bytes": 4472
+          },
+          {
+            "heading": "## 3. Host adapters, recovery and native integration",
+            "bytes": 2785
+          },
+          {
+            "heading": "## 4. Dock browser ownership and page tools",
+            "bytes": 2450
+          },
+          {
+            "heading": "## 5. Native Dock identity and uncertain outcomes",
+            "bytes": 2948
+          },
+          {
+            "heading": "## 6. Linux runtime, access RPC and WSL",
+            "bytes": 3358
+          },
+          {
+            "heading": "## 7. Live capture and overlay",
+            "bytes": 2842
+          },
+          {
+            "heading": "## 8. Response files, executable resources and updates",
+            "bytes": 3761
+          },
+          {
+            "heading": "## 9. Web, languages, media and historical evidence",
+            "bytes": 3988
+          },
+          {
+            "heading": "## Open evidence and maintenance consequences",
+            "bytes": 1336
+          }
+        ],
+        "section_ceiling": 16000,
+        "persisted_verified_at": "af83c9e55755303b7963877755160d72e90491cc"
+      },
+      "source_intake": {
+        "path": "docs/atlas-genesis-requalification/s2-desktop-web-l1-intake-46.json",
+        "git_blob_sha": "aceb7de49ef158f6438dd2de38ae6848b30143c5"
+      },
+      "build_dependencies": [],
+      "source_reference_count": 148,
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/resume-l1/desktop-design-r2-j1.json",
+          "sha256": "af77c091d0ce15342402991674d041a77507843ae455780c4cbc49d5818b93a8",
+          "git_blob_sha": "be26ad4967d05e5439ceb6ef9b04d56f26ff7ba7",
+          "verified_original_body_binding": true
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/resume-l1/desktop-design-r2-j2.md",
+          "sha256": "44a86cb5541cb7d56bb949a09e42314bc8a61c311608cefda0d47bd416c9e7f0",
+          "git_blob_sha": "ac18ce752ac221c13470c60c174e29323a4ef2b8",
+          "verified_original_body_binding": true
+        }
+      ],
+      "recipe_ref": {
+        "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/corrections/l1-r2/producer-request.md",
+        "sha256": "96c5504f18d269435b60a34e625cd6b40194eabc3be97dc38b20b0eeca2e5a36",
+        "git_blob_sha": "4afdec54ee57582f6bf239ba79807637b6e81a4f",
+        "verified": true
+      },
+      "headings": [
+        "Scope and evidentiary status",
+        "1. Startup, readiness and shutdown",
+        "2. Windows, persistence and IPC authority",
+        "3. Host adapters, recovery and native integration",
+        "4. Dock browser ownership and page tools",
+        "5. Native Dock identity and uncertain outcomes",
+        "6. Linux runtime, access RPC and WSL",
+        "7. Live capture and overlay",
+        "8. Response files, executable resources and updates",
+        "9. Web, languages, media and historical evidence",
+        "Open evidence and maintenance consequences"
+      ],
+      "admission": "PENDING_INDEPENDENT_SEMANTIC_REVIEW"
+    },
+    {
+      "key": "s2.l1.app-session",
+      "layer": 1,
+      "original": {
+        "path": "layers/l1/app-session/l1.md",
+        "encoding": "utf-8",
+        "byte_length": 42047,
+        "sha256": "67a2787d0813738c8930a23253c9d185933cc228e997d530056cd4fa98b0b16e"
+      },
+      "candidate": {
+        "path": "docs/atlas-genesis-requalification/review-intake-s2-47/l1-app-session.md",
+        "sha256": "8c1932cfc491335de2d4f4e65e0fe6a9dc719abdd306bdb523e78a94a50385f0",
+        "byte_length": 53495,
+        "sections": [
+          {
+            "heading": "# Genesis S2 L1 — app-session evidence base",
+            "bytes": 46
+          },
+          {
+            "heading": "## Scope, identity and depth",
+            "bytes": 2990
+          },
+          {
+            "heading": "## Authority, composition and identity",
+            "bytes": 6148
+          },
+          {
+            "heading": "## Transport, stream health and canonical recovery",
+            "bytes": 5350
+          },
+          {
+            "heading": "## Prompt admission and draft ownership",
+            "bytes": 6013
+          },
+          {
+            "heading": "## Requests, terminals and auxiliary lifetimes",
+            "bytes": 4922
+          },
+          {
+            "heading": "## Rendering, evidence and reusable utility contracts",
+            "bytes": 6528
+          },
+          {
+            "heading": "## Navigation, settings and feature-family disposition",
+            "bytes": 7750
+          },
+          {
+            "heading": "## Skills catalog, editing and ownership",
+            "bytes": 6723
+          },
+          {
+            "heading": "## Assets, localization and verification evidence",
+            "bytes": 7016
+          }
+        ],
+        "section_ceiling": 16000,
+        "commit": "007a7f9c1d62cb481fb5366123afed56e8e0f230",
+        "git_blob_sha": "ea0d8f277b9f2eccb840db053ac8ba647e7ece7a",
+        "persisted_verified_at": "af83c9e55755303b7963877755160d72e90491cc"
+      },
+      "source_intake": {
+        "path": "docs/atlas-genesis-requalification/s2-remaining-l1-intake-47.json",
+        "git_blob_sha": "f9f9c874cdf7fedd7eef18bb032ecf351ad75350"
+      },
+      "build_dependencies": [],
+      "source_reference_count": 255,
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/resume-l1/app-session-r3-j1.json",
+          "sha256": "7507d5d7b5a893750f7a341e930bfae5af9be4d1d08482d8bfdf41a0f3321e2e",
+          "git_blob_sha": "efdbfb585c976040523f79301702dde05c4c912f",
+          "verified_original_body_binding": true
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/resume-l1/app-session-r3-j2.json",
+          "sha256": "89e853a37f7001fd37cc612217d330db8e8a18a3497de48ccb56b2c178f3c0f4",
+          "git_blob_sha": "1d6dbe24cd4eeb220b8f54276c992078fcbc2ec0",
+          "verified_original_body_binding": true
+        }
+      ],
+      "recipe_ref": {
+        "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/corrections/l1-r3-app/producer-request.md",
+        "sha256": "d21728c386a707bc7d9147f4f74617912032c2bda4e58e1d73e52d7084cd10dd",
+        "git_blob_sha": "c0972c91e8c079c90218e6d4b43f2e6b080bc652",
+        "verified": true
+      },
+      "headings": [
+        "Scope, identity and depth",
+        "Authority, composition and identity",
+        "Transport, stream health and canonical recovery",
+        "Prompt admission and draft ownership",
+        "Requests, terminals and auxiliary lifetimes",
+        "Rendering, evidence and reusable utility contracts",
+        "Navigation, settings and feature-family disposition",
+        "Skills catalog, editing and ownership",
+        "Assets, localization and verification evidence"
+      ],
+      "admission": "PENDING_INDEPENDENT_SEMANTIC_REVIEW"
+    },
+    {
+      "key": "s2.l1.design-tui",
+      "layer": 1,
+      "original": {
+        "path": "layers/l1/design-tui/l1.md",
+        "encoding": "utf-8",
+        "byte_length": 36964,
+        "sha256": "fefce66dcc6d6df262369be203b0b3d780a47c7f299a3a83100c16afe168b7da"
+      },
+      "candidate": {
+        "path": "docs/atlas-genesis-requalification/review-intake-s2-47/l1-design-tui.md",
+        "sha256": "5f35e02430b369ddb891e7ba3fa3acd4c4ebe4fbe482d237c8e189f09cd0a778",
+        "byte_length": 42684,
+        "sections": [
+          {
+            "heading": "# Design and terminal UI — L1 evidence base",
+            "bytes": 277
+          },
+          {
+            "heading": "## Scope and evidence strength",
+            "bytes": 2538
+          },
+          {
+            "heading": "## Terminal application",
+            "bytes": 6493
+          },
+          {
+            "heading": "## V2 session action boundary",
+            "bytes": 6391
+          },
+          {
+            "heading": "## Terminal interaction and supporting contracts",
+            "bytes": 13241
+          },
+          {
+            "heading": "## Browser UI library",
+            "bytes": 5959
+          },
+          {
+            "heading": "## Generation, assets and source ownership",
+            "bytes": 3459
+          },
+          {
+            "heading": "## Storybook, fixtures and design records",
+            "bytes": 2797
+          },
+          {
+            "heading": "## Remaining gaps and safe use of this evidence",
+            "bytes": 1521
+          }
+        ],
+        "section_ceiling": 16000,
+        "commit": "a37068c2f8d936c96ee5c508c6f5f4c960623da9",
+        "git_blob_sha": "c5047eec0b9f094dbd29464f1f66c2c475d23543",
+        "persisted_verified_at": "af83c9e55755303b7963877755160d72e90491cc"
+      },
+      "source_intake": {
+        "path": "docs/atlas-genesis-requalification/s2-remaining-l1-intake-47.json",
+        "git_blob_sha": "f9f9c874cdf7fedd7eef18bb032ecf351ad75350"
+      },
+      "build_dependencies": [],
+      "source_reference_count": 198,
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/resume-l1/desktop-design-r2-j1.json",
+          "sha256": "af77c091d0ce15342402991674d041a77507843ae455780c4cbc49d5818b93a8",
+          "git_blob_sha": "be26ad4967d05e5439ceb6ef9b04d56f26ff7ba7",
+          "verified_original_body_binding": true
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/resume-l1/desktop-design-r2-j2.md",
+          "sha256": "44a86cb5541cb7d56bb949a09e42314bc8a61c311608cefda0d47bd416c9e7f0",
+          "git_blob_sha": "ac18ce752ac221c13470c60c174e29323a4ef2b8",
+          "verified_original_body_binding": true
+        }
+      ],
+      "recipe_ref": {
+        "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/corrections/l1-r2/producer-request.md",
+        "sha256": "96c5504f18d269435b60a34e625cd6b40194eabc3be97dc38b20b0eeca2e5a36",
+        "git_blob_sha": "4afdec54ee57582f6bf239ba79807637b6e81a4f",
+        "verified": true
+      },
+      "headings": [
+        "Scope and evidence strength",
+        "Terminal application",
+        "V2 session action boundary",
+        "Terminal interaction and supporting contracts",
+        "Browser UI library",
+        "Generation, assets and source ownership",
+        "Storybook, fixtures and design records",
+        "Remaining gaps and safe use of this evidence"
+      ],
+      "admission": "PENDING_INDEPENDENT_SEMANTIC_REVIEW"
+    },
+    {
+      "key": "s2.l2.desktop-web",
+      "layer": 2,
+      "original": {
+        "path": "layers/l2/desktop-web/body.md",
+        "encoding": "utf-8",
+        "byte_length": 18440,
+        "sha256": "03cd2b45638ff7ce0061f03477dff3d2129dc11ddbdbbc9694e6040a5a70a457"
+      },
+      "candidate": {
+        "path": "docs/atlas-genesis-requalification/review-intake-s2-48/l2-desktop-web.md",
+        "sha256": "4b9a991b01b1a4a7e7091b27f8f3002716bec2579e9c86542ff0f1768b161206",
+        "byte_length": 23347,
+        "sections": [
+          {
+            "heading": "# Genesis S2 — desktop/web behavior and maintenance",
+            "bytes": 54
+          },
+          {
+            "heading": "## Orientation and ownership",
+            "bytes": 2095
+          },
+          {
+            "heading": "## Startup publishes readiness before the renderer proceeds",
+            "bytes": 2881
+          },
+          {
+            "heading": "## Persistence and recovery have several owners",
+            "bytes": 2391
+          },
+          {
+            "heading": "## Privilege is checked at each request boundary",
+            "bytes": 2297
+          },
+          {
+            "heading": "## Browser Dock operates on current tab observations",
+            "bytes": 1769
+          },
+          {
+            "heading": "## Native Dock preserves identity and uncertain outcomes",
+            "bytes": 1473
+          },
+          {
+            "heading": "## Linux workspaces and WSL have different lifetimes",
+            "bytes": 2213
+          },
+          {
+            "heading": "## Live separates readiness, capture and delivery",
+            "bytes": 2065
+          },
+          {
+            "heading": "## Executable staging and update state are separate evidence",
+            "bytes": 2010
+          },
+          {
+            "heading": "## Host adapters own platform differences and copy",
+            "bytes": 2322
+          },
+          {
+            "heading": "## Maintenance evidence retains its original limits",
+            "bytes": 1766
+          }
+        ],
+        "section_ceiling": 16000,
+        "deep_ceiling": 64000,
+        "commit": "3192cc66f4061533bbb8ef9ea1ff243ca3c3ec01",
+        "git_blob_sha": "e63fc03b968fca13a0ec9bc9fdd494102cf51b47",
+        "persisted_verified_at": "af83c9e55755303b7963877755160d72e90491cc"
+      },
+      "source_intake": {
+        "path": "docs/atlas-genesis-requalification/s2-local-l2-intake-48.json",
+        "git_blob_sha": "bae4286bd4bcdb290104156cf9bf08721d059708"
+      },
+      "build_dependencies": [
+        {
+          "key": "s2.l1.desktop-web",
+          "same_package": true,
+          "candidate_sha256": "86496a0a8067d4eb8f4a6f484d7eade435bf6d4044a0e3e87974be4d85af389a",
+          "candidate_git_blob_sha": "90f1b7c4c95405d6950318cd19854658e9425417",
+          "candidate_path": "docs/atlas-genesis-requalification/review-intake-s2-46/l1-desktop-web.md",
+          "admission": "PENDING"
+        }
+      ],
+      "source_reference_count": 14,
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l2-r1/j1.json",
+          "sha256": "f4731133e7ca3bbfcb07dfdd995e15ebfcdaf116d13a7a37d6cb72f804a6b850",
+          "git_blob_sha": "70362cfcdecd97b34397d96bbc77bb5b5b4d85da",
+          "verified_original_body_binding": true
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l2-r1/j2.json",
+          "sha256": "bcd5a21c804ba5b572de28b645c60fcf23adc9ea63f2ca46684c48897d86bdfd",
+          "git_blob_sha": "9026ec148b378c793513ef3c03f0aaeea72ec3f7",
+          "verified_original_body_binding": true
+        }
+      ],
+      "recipe_ref": {
+        "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/requests/l2-desktop-web-dispatch.md",
+        "sha256": "35ac19160905bd95fddede62be0e9e1d569e20425eb8e15493421ed7a53c8f5c",
+        "git_blob_sha": "cd54dc3ade054492f490b45dac3f44f8ad76a01f",
+        "verified": true
+      },
+      "headings": [
+        "Orientation and ownership",
+        "Startup publishes readiness before the renderer proceeds",
+        "Persistence and recovery have several owners",
+        "Privilege is checked at each request boundary",
+        "Browser Dock operates on current tab observations",
+        "Native Dock preserves identity and uncertain outcomes",
+        "Linux workspaces and WSL have different lifetimes",
+        "Live separates readiness, capture and delivery",
+        "Executable staging and update state are separate evidence",
+        "Host adapters own platform differences and copy",
+        "Maintenance evidence retains its original limits"
+      ],
+      "admission": "PENDING_INDEPENDENT_SEMANTIC_REVIEW"
+    },
+    {
+      "key": "s2.l2.app-session",
+      "layer": 2,
+      "original": {
+        "path": "layers/l2/app-session/body.md",
+        "encoding": "utf-8",
+        "byte_length": 24434,
+        "sha256": "302011411d509ca96abf0fc538425a2d0db7c73d49186f1ac45f83db5d2e3de7"
+      },
+      "candidate": {
+        "path": "docs/atlas-genesis-requalification/review-intake-s2-48/l2-app-session.md",
+        "sha256": "55407e5896bd74f952000b1d61974d2cf2938d96c8f58601813020d1c01b2420",
+        "byte_length": 30378,
+        "sections": [
+          {
+            "heading": "# Genesis S2 L2 — app/session behavior and maintenance boundaries",
+            "bytes": 68
+          },
+          {
+            "heading": "## Orientation and evidence status",
+            "bytes": 1910
+          },
+          {
+            "heading": "## Composition, identity and asynchronous ownership",
+            "bytes": 2445
+          },
+          {
+            "heading": "## Durable admission, optimistic state and draft storage",
+            "bytes": 3567
+          },
+          {
+            "heading": "## Transport, liveness and canonical recovery",
+            "bytes": 2654
+          },
+          {
+            "heading": "## Permission requests and terminal boundaries",
+            "bytes": 2006
+          },
+          {
+            "heading": "## Shared rendering, files and evidence interpretation",
+            "bytes": 3057
+          },
+          {
+            "heading": "## Navigation, settings and feature controllers",
+            "bytes": 4327
+          },
+          {
+            "heading": "## Skills catalog, content and editing ownership",
+            "bytes": 3342
+          },
+          {
+            "heading": "## Host capabilities and auxiliary lifetimes",
+            "bytes": 1728
+          },
+          {
+            "heading": "## Visual resources and prescribed maintenance",
+            "bytes": 3388
+          },
+          {
+            "heading": "## Verification limits and ownership use",
+            "bytes": 1875
+          }
+        ],
+        "section_ceiling": 16000,
+        "deep_ceiling": 64000,
+        "commit": "7c11bfecf060b5c175b8af92fd37ed73193f12a3",
+        "git_blob_sha": "589d9a0024189d29b8d7be92aad841e49b4627b8",
+        "persisted_verified_at": "af83c9e55755303b7963877755160d72e90491cc"
+      },
+      "source_intake": {
+        "path": "docs/atlas-genesis-requalification/s2-local-l2-intake-48.json",
+        "git_blob_sha": "bae4286bd4bcdb290104156cf9bf08721d059708"
+      },
+      "build_dependencies": [
+        {
+          "key": "s2.l1.app-session",
+          "same_package": true,
+          "candidate_sha256": "8c1932cfc491335de2d4f4e65e0fe6a9dc719abdd306bdb523e78a94a50385f0",
+          "candidate_git_blob_sha": "ea0d8f277b9f2eccb840db053ac8ba647e7ece7a",
+          "candidate_path": "docs/atlas-genesis-requalification/review-intake-s2-47/l1-app-session.md",
+          "admission": "PENDING"
+        }
+      ],
+      "source_reference_count": 31,
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l2-r1/j1.json",
+          "sha256": "f4731133e7ca3bbfcb07dfdd995e15ebfcdaf116d13a7a37d6cb72f804a6b850",
+          "git_blob_sha": "70362cfcdecd97b34397d96bbc77bb5b5b4d85da",
+          "verified_original_body_binding": true
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l2-r1/j2.json",
+          "sha256": "bcd5a21c804ba5b572de28b645c60fcf23adc9ea63f2ca46684c48897d86bdfd",
+          "git_blob_sha": "9026ec148b378c793513ef3c03f0aaeea72ec3f7",
+          "verified_original_body_binding": true
+        }
+      ],
+      "recipe_ref": {
+        "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/requests/l2-app-session-dispatch.md",
+        "sha256": "0cd465cb782425a419f6c52e7056e6d775c28aaae7e7b45e4c94ae7d1f785e60",
+        "git_blob_sha": "6f7ea7bff01e77e59a240cfb7e7954efb50859be",
+        "verified": true
+      },
+      "headings": [
+        "Orientation and evidence status",
+        "Composition, identity and asynchronous ownership",
+        "Durable admission, optimistic state and draft storage",
+        "Transport, liveness and canonical recovery",
+        "Permission requests and terminal boundaries",
+        "Shared rendering, files and evidence interpretation",
+        "Navigation, settings and feature controllers",
+        "Skills catalog, content and editing ownership",
+        "Host capabilities and auxiliary lifetimes",
+        "Visual resources and prescribed maintenance",
+        "Verification limits and ownership use"
+      ],
+      "admission": "PENDING_INDEPENDENT_SEMANTIC_REVIEW"
+    },
+    {
+      "key": "s2.l2.design-tui",
+      "layer": 2,
+      "original": {
+        "path": "layers/l2/design-tui/body.md",
+        "encoding": "utf-8",
+        "byte_length": 21535,
+        "sha256": "21a5416918430c88d13679611736bf89ee554c4c75fc49405bcd5fb3dca4c4b1"
+      },
+      "candidate": {
+        "path": "docs/atlas-genesis-requalification/review-intake-s2-48/l2-design-tui.md",
+        "sha256": "1cfab01fc90da7df708af8999b16d6fb6f66f280f6a62a6a1bc19c46a5b523b3",
+        "byte_length": 25427,
+        "sections": [
+          {
+            "heading": "# Design and terminal UI — L2 behavior and maintenance boundaries",
+            "bytes": 68
+          },
+          {
+            "heading": "## Orientation",
+            "bytes": 1955
+          },
+          {
+            "heading": "## Terminal lifetime and synchronized navigation",
+            "bytes": 2791
+          },
+          {
+            "heading": "## V2 actions and prompt admission",
+            "bytes": 3979
+          },
+          {
+            "heading": "## Terminal configuration, persistence and extensions",
+            "bytes": 2782
+          },
+          {
+            "heading": "## Terminal display, native integrations and simulation",
+            "bytes": 2873
+          },
+          {
+            "heading": "## Browser UI ownership, lifecycle and accessibility",
+            "bytes": 3076
+          },
+          {
+            "heading": "## Localization, direction and two theme systems",
+            "bytes": 2530
+          },
+          {
+            "heading": "## Generated products and asset provenance",
+            "bytes": 2651
+          },
+          {
+            "heading": "## Storybook, design intent and verification limits",
+            "bytes": 2713
+          }
+        ],
+        "section_ceiling": 16000,
+        "deep_ceiling": 64000,
+        "commit": "2901c7ebb88b660a6b2428b08b16b89dcd8c00b7",
+        "git_blob_sha": "9d717b9310248afa8d55d96f7a3e0d0ff659682c",
+        "persisted_verified_at": "af83c9e55755303b7963877755160d72e90491cc"
+      },
+      "source_intake": {
+        "path": "docs/atlas-genesis-requalification/s2-local-l2-intake-48.json",
+        "git_blob_sha": "bae4286bd4bcdb290104156cf9bf08721d059708"
+      },
+      "build_dependencies": [
+        {
+          "key": "s2.l1.design-tui",
+          "same_package": true,
+          "candidate_sha256": "5f35e02430b369ddb891e7ba3fa3acd4c4ebe4fbe482d237c8e189f09cd0a778",
+          "candidate_git_blob_sha": "c5047eec0b9f094dbd29464f1f66c2c475d23543",
+          "candidate_path": "docs/atlas-genesis-requalification/review-intake-s2-47/l1-design-tui.md",
+          "admission": "PENDING"
+        }
+      ],
+      "source_reference_count": 36,
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l2-r1/j1.json",
+          "sha256": "f4731133e7ca3bbfcb07dfdd995e15ebfcdaf116d13a7a37d6cb72f804a6b850",
+          "git_blob_sha": "70362cfcdecd97b34397d96bbc77bb5b5b4d85da",
+          "verified_original_body_binding": true
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l2-r1/j2.json",
+          "sha256": "bcd5a21c804ba5b572de28b645c60fcf23adc9ea63f2ca46684c48897d86bdfd",
+          "git_blob_sha": "9026ec148b378c793513ef3c03f0aaeea72ec3f7",
+          "verified_original_body_binding": true
+        }
+      ],
+      "recipe_ref": {
+        "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/requests/l2-design-tui-dispatch.md",
+        "sha256": "bb772f04a0dafd521e20531c31865ce7dc9e999d36ba0b8026e8b63b8fc1af40",
+        "git_blob_sha": "2d68590b7756670cd557af964261ae2d23992ee5",
+        "verified": true
+      },
+      "headings": [
+        "Orientation",
+        "Terminal lifetime and synchronized navigation",
+        "V2 actions and prompt admission",
+        "Terminal configuration, persistence and extensions",
+        "Terminal display, native integrations and simulation",
+        "Browser UI ownership, lifecycle and accessibility",
+        "Localization, direction and two theme systems",
+        "Generated products and asset provenance",
+        "Storybook, design intent and verification limits"
+      ],
+      "admission": "PENDING_INDEPENDENT_SEMANTIC_REVIEW"
+    },
+    {
+      "key": "s2.l3.desktop-web",
+      "layer": 3,
+      "original": {
+        "path": "layers/l3/desktop-web/body.md",
+        "encoding": "utf-8",
+        "byte_length": 14715,
+        "sha256": "fb0609ee88fddc8a87b36b16d584fcd5d074842052cf7d092cc7aaa9bd11f37e"
+      },
+      "candidate": {
+        "path": "docs/atlas-genesis-requalification/review-intake-s2-49/l3-desktop-web.md",
+        "sha256": "0c6a89fd0690d413e35aa7e4b247c7a19cf45243c8ae9dc6593976b1e17d00f4",
+        "byte_length": 19720,
+        "sections": [
+          {
+            "heading": "# Genesis S2 — desktop/web journeys and change impact",
+            "bytes": 56
+          },
+          {
+            "heading": "## Orientation and evidence boundaries",
+            "bytes": 1938
+          },
+          {
+            "heading": "## Launch, choose a server and identify the health decision",
+            "bytes": 3376
+          },
+          {
+            "heading": "## Reconnect without transferring work to a replacement owner",
+            "bytes": 2552
+          },
+          {
+            "heading": "## Cross renderer, preload and main with a scoped capability",
+            "bytes": 2403
+          },
+          {
+            "heading": "## Move from a visible Dock to a browser, native or guest effect",
+            "bytes": 2656
+          },
+          {
+            "heading": "## Finish capture, persistence and installation at the right boundary",
+            "bytes": 2593
+          },
+          {
+            "heading": "## Carry changes through shared UI and distribution",
+            "bytes": 2855
+          },
+          {
+            "heading": "## Verification status and remaining evidence",
+            "bytes": 1283
+          }
+        ],
+        "section_ceiling": 16000,
+        "deep_ceiling": 64000,
+        "commit": "030328f94d9dedd250e89becb2685a11a6f5620d",
+        "git_blob_sha": "8e6198612bb1d969e6e9ecda2f41e5bfc5f6560a",
+        "persisted_verified_at": "af83c9e55755303b7963877755160d72e90491cc"
+      },
+      "source_intake": {
+        "path": "docs/atlas-genesis-requalification/s2-integrated-l3-intake-49.json",
+        "git_blob_sha": "547a01f3c84f793c768cf7f890105fddc09cdbb7"
+      },
+      "build_dependencies": [
+        {
+          "key": "s2.l2.desktop-web",
+          "same_package": true,
+          "candidate_sha256": "4b9a991b01b1a4a7e7091b27f8f3002716bec2579e9c86542ff0f1768b161206",
+          "candidate_git_blob_sha": "e63fc03b968fca13a0ec9bc9fdd494102cf51b47",
+          "candidate_path": "docs/atlas-genesis-requalification/review-intake-s2-48/l2-desktop-web.md",
+          "admission": "PENDING"
+        },
+        {
+          "key": "s2.l2.app-session",
+          "same_package": true,
+          "candidate_sha256": "55407e5896bd74f952000b1d61974d2cf2938d96c8f58601813020d1c01b2420",
+          "candidate_git_blob_sha": "589d9a0024189d29b8d7be92aad841e49b4627b8",
+          "candidate_path": "docs/atlas-genesis-requalification/review-intake-s2-48/l2-app-session.md",
+          "admission": "PENDING"
+        },
+        {
+          "key": "s2.l2.design-tui",
+          "same_package": true,
+          "candidate_sha256": "1cfab01fc90da7df708af8999b16d6fb6f66f280f6a62a6a1bc19c46a5b523b3",
+          "candidate_git_blob_sha": "9d717b9310248afa8d55d96f7a3e0d0ff659682c",
+          "candidate_path": "docs/atlas-genesis-requalification/review-intake-s2-48/l2-design-tui.md",
+          "admission": "PENDING"
+        }
+      ],
+      "source_reference_count": 6,
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l3-r1/j1.json",
+          "sha256": "fdf53d507ac57bbb4b41529164a43a01dd657e65cf838f59fd200d99aef6ce9a",
+          "git_blob_sha": "9db2404b879eacb712657334d2127a999daec937",
+          "verified_original_body_binding": true
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l3-r1/j2.json",
+          "sha256": "ba1d64e8d2ec61f481ecabb82e62005933f9b55a50fbbac20acc8bd3f184b46c",
+          "git_blob_sha": "3fe65bc2304c4352c8e23fc8bc037dde39b93cde",
+          "verified_original_body_binding": true
+        }
+      ],
+      "recipe_ref": {
+        "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/requests/l3-desktop-web-dispatch.md",
+        "sha256": "ff214eb6c55241300affe3932ca99403ad9913302804bffc04c64f367e7a1f7e",
+        "git_blob_sha": "b20f4efcf07366ea6953a52c03fade50b8f1bdd5",
+        "verified": true
+      },
+      "headings": [
+        "Orientation and evidence boundaries",
+        "Launch, choose a server and identify the health decision",
+        "Reconnect without transferring work to a replacement owner",
+        "Cross renderer, preload and main with a scoped capability",
+        "Move from a visible Dock to a browser, native or guest effect",
+        "Finish capture, persistence and installation at the right boundary",
+        "Carry changes through shared UI and distribution",
+        "Verification status and remaining evidence"
+      ],
+      "admission": "PENDING_INDEPENDENT_SEMANTIC_REVIEW"
+    },
+    {
+      "key": "s2.l3.app-session",
+      "layer": 3,
+      "original": {
+        "path": "layers/l3/app-session/body.md",
+        "encoding": "utf-8",
+        "byte_length": 14334,
+        "sha256": "7611e2ddfb015b2538a2d38a174d383e47bac7e2879e83f9622146ed30cf80b7"
+      },
+      "candidate": {
+        "path": "docs/atlas-genesis-requalification/review-intake-s2-49/l3-app-session.md",
+        "sha256": "9ec1e9906fa83c4c2ea643276fb9a5273a9ca5f6cbda5878e8537eb21ac687dc",
+        "byte_length": 20088,
+        "sections": [
+          {
+            "heading": "# App/session journeys, ownership and failure boundaries",
+            "bytes": 57
+          },
+          {
+            "heading": "## Reading the handoffs",
+            "bytes": 1562
+          },
+          {
+            "heading": "## Enter the intended server and workspace",
+            "bytes": 3044
+          },
+          {
+            "heading": "## Submit once, then hand the draft to its session",
+            "bytes": 3195
+          },
+          {
+            "heading": "## Recover the projection without inventing execution recovery",
+            "bytes": 2574
+          },
+          {
+            "heading": "## Answer requests without transferring server authority to the UI",
+            "bytes": 2038
+          },
+          {
+            "heading": "## Change settings and Skills under the original owner",
+            "bytes": 2999
+          },
+          {
+            "heading": "## Render and localize under caller-owned lifetimes",
+            "bytes": 2392
+          },
+          {
+            "heading": "## Route a change through its affected contracts",
+            "bytes": 2219
+          }
+        ],
+        "section_ceiling": 16000,
+        "deep_ceiling": 64000,
+        "commit": "8f97576342ac592d00fcc51a4d9a995f0d9e2f83",
+        "git_blob_sha": "0903ebc048eeca393055550802cfdfc718a1977d",
+        "persisted_verified_at": "af83c9e55755303b7963877755160d72e90491cc"
+      },
+      "source_intake": {
+        "path": "docs/atlas-genesis-requalification/s2-integrated-l3-intake-49.json",
+        "git_blob_sha": "547a01f3c84f793c768cf7f890105fddc09cdbb7"
+      },
+      "build_dependencies": [
+        {
+          "key": "s2.l2.app-session",
+          "same_package": true,
+          "candidate_sha256": "55407e5896bd74f952000b1d61974d2cf2938d96c8f58601813020d1c01b2420",
+          "candidate_git_blob_sha": "589d9a0024189d29b8d7be92aad841e49b4627b8",
+          "candidate_path": "docs/atlas-genesis-requalification/review-intake-s2-48/l2-app-session.md",
+          "admission": "PENDING"
+        },
+        {
+          "key": "s2.l2.desktop-web",
+          "same_package": true,
+          "candidate_sha256": "4b9a991b01b1a4a7e7091b27f8f3002716bec2579e9c86542ff0f1768b161206",
+          "candidate_git_blob_sha": "e63fc03b968fca13a0ec9bc9fdd494102cf51b47",
+          "candidate_path": "docs/atlas-genesis-requalification/review-intake-s2-48/l2-desktop-web.md",
+          "admission": "PENDING"
+        },
+        {
+          "key": "s2.l2.design-tui",
+          "same_package": true,
+          "candidate_sha256": "1cfab01fc90da7df708af8999b16d6fb6f66f280f6a62a6a1bc19c46a5b523b3",
+          "candidate_git_blob_sha": "9d717b9310248afa8d55d96f7a3e0d0ff659682c",
+          "candidate_path": "docs/atlas-genesis-requalification/review-intake-s2-48/l2-design-tui.md",
+          "admission": "PENDING"
+        },
+        {
+          "key": "s2.l1.app-session",
+          "same_package": true,
+          "candidate_sha256": "8c1932cfc491335de2d4f4e65e0fe6a9dc719abdd306bdb523e78a94a50385f0",
+          "candidate_git_blob_sha": "ea0d8f277b9f2eccb840db053ac8ba647e7ece7a",
+          "candidate_path": "docs/atlas-genesis-requalification/review-intake-s2-47/l1-app-session.md",
+          "admission": "PENDING"
+        }
+      ],
+      "source_reference_count": 13,
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l3-r1/j1.json",
+          "sha256": "fdf53d507ac57bbb4b41529164a43a01dd657e65cf838f59fd200d99aef6ce9a",
+          "git_blob_sha": "9db2404b879eacb712657334d2127a999daec937",
+          "verified_original_body_binding": true
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l3-r1/j2.json",
+          "sha256": "ba1d64e8d2ec61f481ecabb82e62005933f9b55a50fbbac20acc8bd3f184b46c",
+          "git_blob_sha": "3fe65bc2304c4352c8e23fc8bc037dde39b93cde",
+          "verified_original_body_binding": true
+        }
+      ],
+      "recipe_ref": {
+        "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/requests/l3-app-session-dispatch.md",
+        "sha256": "125f7a8c157d2dfc76f0f118babba54aa4a1896416efa2d307d51be683964f20",
+        "git_blob_sha": "3176fd12a7b79730afe50afb168ac50e1f6f9768",
+        "verified": true
+      },
+      "headings": [
+        "Reading the handoffs",
+        "Enter the intended server and workspace",
+        "Submit once, then hand the draft to its session",
+        "Recover the projection without inventing execution recovery",
+        "Answer requests without transferring server authority to the UI",
+        "Change settings and Skills under the original owner",
+        "Render and localize under caller-owned lifetimes",
+        "Route a change through its affected contracts"
+      ],
+      "admission": "PENDING_INDEPENDENT_SEMANTIC_REVIEW"
+    },
+    {
+      "key": "s2.l3.design-tui",
+      "layer": 3,
+      "original": {
+        "path": "layers/l3/design-tui/body.md",
+        "encoding": "utf-8",
+        "byte_length": 15780,
+        "sha256": "cbd099450a7072e72449b9fd3ef31b5032f171f64f7222405abfce0b88072730"
+      },
+      "candidate": {
+        "path": "docs/atlas-genesis-requalification/review-intake-s2-49/l3-design-tui.md",
+        "sha256": "c54c4ce8bb78d61ea1adb0272c9149f5e641f8d29733e9bb18c955305d3e4cb8",
+        "byte_length": 20409,
+        "sections": [
+          {
+            "heading": "# Terminal submission and shared presentation across ownership boundaries",
+            "bytes": 74
+          },
+          {
+            "heading": "## Orientation and accepted ownership",
+            "bytes": 1864
+          },
+          {
+            "heading": "## Terminal input becomes admission through ordered, separate operations",
+            "bytes": 3509
+          },
+          {
+            "heading": "## Ambiguous sends, live projection and request decisions keep different identities",
+            "bytes": 3693
+          },
+          {
+            "heading": "## Rendered state follows caller and resource lifetimes",
+            "bytes": 2693
+          },
+          {
+            "heading": "## Language and appearance cross app and host contracts",
+            "bytes": 4095
+          },
+          {
+            "heading": "## Generated products reach consumers through distinct maintenance paths",
+            "bytes": 2775
+          },
+          {
+            "heading": "## Change impact and verification ownership",
+            "bytes": 1699
+          }
+        ],
+        "section_ceiling": 16000,
+        "deep_ceiling": 64000,
+        "commit": "3eed503447fdb6aaf9e07029dd5859695037aabb",
+        "git_blob_sha": "fa1b5a5caa3d8f0cd9e3a8f2a2df395985062dd2",
+        "persisted_verified_at": "af83c9e55755303b7963877755160d72e90491cc"
+      },
+      "source_intake": {
+        "path": "docs/atlas-genesis-requalification/s2-integrated-l3-intake-49.json",
+        "git_blob_sha": "547a01f3c84f793c768cf7f890105fddc09cdbb7"
+      },
+      "build_dependencies": [
+        {
+          "key": "s2.l2.design-tui",
+          "same_package": true,
+          "candidate_sha256": "1cfab01fc90da7df708af8999b16d6fb6f66f280f6a62a6a1bc19c46a5b523b3",
+          "candidate_git_blob_sha": "9d717b9310248afa8d55d96f7a3e0d0ff659682c",
+          "candidate_path": "docs/atlas-genesis-requalification/review-intake-s2-48/l2-design-tui.md",
+          "admission": "PENDING"
+        },
+        {
+          "key": "s2.l2.app-session",
+          "same_package": true,
+          "candidate_sha256": "55407e5896bd74f952000b1d61974d2cf2938d96c8f58601813020d1c01b2420",
+          "candidate_git_blob_sha": "589d9a0024189d29b8d7be92aad841e49b4627b8",
+          "candidate_path": "docs/atlas-genesis-requalification/review-intake-s2-48/l2-app-session.md",
+          "admission": "PENDING"
+        },
+        {
+          "key": "s2.l2.desktop-web",
+          "same_package": true,
+          "candidate_sha256": "4b9a991b01b1a4a7e7091b27f8f3002716bec2579e9c86542ff0f1768b161206",
+          "candidate_git_blob_sha": "e63fc03b968fca13a0ec9bc9fdd494102cf51b47",
+          "candidate_path": "docs/atlas-genesis-requalification/review-intake-s2-48/l2-desktop-web.md",
+          "admission": "PENDING"
+        }
+      ],
+      "source_reference_count": 23,
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l3-r2/j1.json",
+          "sha256": "2a5102a2be7dc1acd065c75c75df6d558985a25ef15720221c792ec9b12f6741",
+          "git_blob_sha": "99346e9e37d0bc4337e1923fe5f2c6c2482aad82",
+          "verified_original_body_binding": true
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l3-r2/j2.json",
+          "sha256": "fc9edf21cf505d0b0e4fc535e68269e39e540ab2246d67e47bbdc376974f43e0",
+          "git_blob_sha": "7a664b31544ff6f03163401f119e885c05548664",
+          "verified_original_body_binding": true
+        }
+      ],
+      "recipe_ref": {
+        "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/requests/l3-design-tui-r2-correction.md",
+        "sha256": "15d91eb9a18a571488e912a56970783de61eb7d28fef8fce6e138a840d299274",
+        "git_blob_sha": "ebfad3693f656f80bf83fa09a85c0b263ad093af",
+        "verified": true
+      },
+      "headings": [
+        "Orientation and accepted ownership",
+        "Terminal input becomes admission through ordered, separate operations",
+        "Ambiguous sends, live projection and request decisions keep different identities",
+        "Rendered state follows caller and resource lifetimes",
+        "Language and appearance cross app and host contracts",
+        "Generated products reach consumers through distinct maintenance paths",
+        "Change impact and verification ownership"
+      ],
+      "admission": "PENDING_INDEPENDENT_SEMANTIC_REVIEW"
+    },
+    {
+      "key": "s2.l4.desktop-web",
+      "layer": 4,
+      "original": {
+        "path": "layers/l4/desktop-web/body.md",
+        "encoding": "utf-8",
+        "byte_length": 11183,
+        "sha256": "108d1e2b9a1e9d73ea32282a5b9268777088897f42ba8702b16b9b9400f28efa"
+      },
+      "candidate": {
+        "path": "docs/atlas-genesis-requalification/review-intake-s2-50/l4-desktop-web.md",
+        "sha256": "42d3c73843bade66348392e11879c797bc9e1acdb46ea5b37d8be9bfe0b27c4d",
+        "byte_length": 14756,
+        "git_blob_sha": "f7a8f4687ef63c36eab8d1341c0200b2ab0a8122",
+        "persisted_verified_at": "af83c9e55755303b7963877755160d72e90491cc",
+        "sections": [
+          {
+            "heading": "# Genesis S2 — desktop/web maintenance runbook",
+            "bytes": 49
+          },
+          {
+            "heading": "## Orientation",
+            "bytes": 1955
+          },
+          {
+            "heading": "## Maintenance protocol",
+            "bytes": 8837
+          },
+          {
+            "heading": "## Verification and boundaries",
+            "bytes": 3912
+          }
+        ],
+        "section_ceiling": 16000,
+        "deep_ceiling": 64000
+      },
+      "source_intake": {
+        "path": "docs/atlas-genesis-requalification/s2-root-l4-intake-50.json",
+        "git_blob_sha": "25777623f2563dfdea74b44ebb6039dc8e8cb64d"
+      },
+      "build_dependencies": [
+        {
+          "key": "s2.l1.desktop-web",
+          "same_package": true,
+          "candidate_sha256": "86496a0a8067d4eb8f4a6f484d7eade435bf6d4044a0e3e87974be4d85af389a",
+          "candidate_git_blob_sha": "90f1b7c4c95405d6950318cd19854658e9425417",
+          "candidate_path": "docs/atlas-genesis-requalification/review-intake-s2-46/l1-desktop-web.md",
+          "admission": "PENDING"
+        },
+        {
+          "key": "s2.l3.desktop-web",
+          "same_package": true,
+          "candidate_sha256": "0c6a89fd0690d413e35aa7e4b247c7a19cf45243c8ae9dc6593976b1e17d00f4",
+          "candidate_git_blob_sha": "8e6198612bb1d969e6e9ecda2f41e5bfc5f6560a",
+          "candidate_path": "docs/atlas-genesis-requalification/review-intake-s2-49/l3-desktop-web.md",
+          "admission": "PENDING"
+        }
+      ],
+      "source_reference_count": 10,
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l4-r1/j1.json",
+          "sha256": "f7ace34ba0721f1b3e24f7a54e9c7dc5f725676e32ea8a4fef3a735997bb1458",
+          "git_blob_sha": "52ed7d8135824541e3a72caf501def3650044292",
+          "verified_original_body_binding": true
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l4-r1/j2.json",
+          "sha256": "14f52c0d412b4f9a7136aea25b4096e2a271ad7bb6458f9bfada2fa9adb42299",
+          "git_blob_sha": "bb849b739a7f83431a92a633196540337cba5f84",
+          "verified_original_body_binding": true
+        }
+      ],
+      "recipe_ref": {
+        "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/requests/l4-desktop-web-dispatch.md",
+        "sha256": "2dd13862d3ede895dabea2269bc8d4ec3254e05350042a2ba52c535feb4a3c38",
+        "git_blob_sha": "665946d34fb93c061c3d439b9be522ed87512e8b",
+        "verified": true
+      },
+      "headings": [
+        "Orientation",
+        "Maintenance protocol",
+        "Verification and boundaries"
+      ],
+      "admission": "PENDING_INDEPENDENT_SEMANTIC_REVIEW"
+    },
+    {
+      "key": "s2.l4.design-tui",
+      "layer": 4,
+      "original": {
+        "path": "layers/l4/design-tui/body.md",
+        "encoding": "utf-8",
+        "byte_length": 11783,
+        "sha256": "95df746317d4dae69e292f307602d6aa8da5f988a933645f542728458bc1592c"
+      },
+      "candidate": {
+        "path": "docs/atlas-genesis-requalification/review-intake-s2-50/l4-design-tui.md",
+        "sha256": "888722a072c503df1d376dedb5f0fabc9964aade43dcf39bdde2d22f23fd9419",
+        "byte_length": 15704,
+        "git_blob_sha": "3ca8363f87528bffcd074da12b8ef5f714fe1291",
+        "persisted_verified_at": "af83c9e55755303b7963877755160d72e90491cc",
+        "sections": [
+          {
+            "heading": "# Maintain terminal and shared presentation contracts",
+            "bytes": 54
+          },
+          {
+            "heading": "## Orientation",
+            "bytes": 1964
+          },
+          {
+            "heading": "## Maintenance protocol",
+            "bytes": 9789
+          },
+          {
+            "heading": "## Verification and boundaries",
+            "bytes": 3894
+          }
+        ],
+        "section_ceiling": 16000,
+        "deep_ceiling": 64000
+      },
+      "source_intake": {
+        "path": "docs/atlas-genesis-requalification/s2-root-l4-intake-50.json",
+        "git_blob_sha": "25777623f2563dfdea74b44ebb6039dc8e8cb64d"
+      },
+      "build_dependencies": [
+        {
+          "key": "s2.l3.design-tui",
+          "same_package": true,
+          "candidate_sha256": "c54c4ce8bb78d61ea1adb0272c9149f5e641f8d29733e9bb18c955305d3e4cb8",
+          "candidate_git_blob_sha": "fa1b5a5caa3d8f0cd9e3a8f2a2df395985062dd2",
+          "candidate_path": "docs/atlas-genesis-requalification/review-intake-s2-49/l3-design-tui.md",
+          "admission": "PENDING"
+        },
+        {
+          "key": "s2.l3.app-session",
+          "same_package": true,
+          "candidate_sha256": "9ec1e9906fa83c4c2ea643276fb9a5273a9ca5f6cbda5878e8537eb21ac687dc",
+          "candidate_git_blob_sha": "0903ebc048eeca393055550802cfdfc718a1977d",
+          "candidate_path": "docs/atlas-genesis-requalification/review-intake-s2-49/l3-app-session.md",
+          "admission": "PENDING"
+        },
+        {
+          "key": "s2.l3.desktop-web",
+          "same_package": true,
+          "candidate_sha256": "0c6a89fd0690d413e35aa7e4b247c7a19cf45243c8ae9dc6593976b1e17d00f4",
+          "candidate_git_blob_sha": "8e6198612bb1d969e6e9ecda2f41e5bfc5f6560a",
+          "candidate_path": "docs/atlas-genesis-requalification/review-intake-s2-49/l3-desktop-web.md",
+          "admission": "PENDING"
+        }
+      ],
+      "source_reference_count": 12,
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l4-r1/j1.json",
+          "sha256": "f7ace34ba0721f1b3e24f7a54e9c7dc5f725676e32ea8a4fef3a735997bb1458",
+          "git_blob_sha": "52ed7d8135824541e3a72caf501def3650044292",
+          "verified_original_body_binding": true
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l4-r1/j2.json",
+          "sha256": "14f52c0d412b4f9a7136aea25b4096e2a271ad7bb6458f9bfada2fa9adb42299",
+          "git_blob_sha": "bb849b739a7f83431a92a633196540337cba5f84",
+          "verified_original_body_binding": true
+        }
+      ],
+      "recipe_ref": {
+        "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/requests/l4-design-tui-dispatch.md",
+        "sha256": "8aa7d8c7838111adb949ed2612d6beb44e4e2fd37fb91931c7f7d3aeeb958aec",
+        "git_blob_sha": "ad3d47c4566c10b7b6b339ca50820a0d64b5f425",
+        "verified": true
+      },
+      "headings": [
+        "Orientation",
+        "Maintenance protocol",
+        "Verification and boundaries"
+      ],
+      "admission": "PENDING_INDEPENDENT_SEMANTIC_REVIEW"
+    },
+    {
+      "key": "s2.l4.app-session",
+      "layer": 4,
+      "original": {
+        "path": "layers/l4/app-session/body.md",
+        "encoding": "utf-8",
+        "byte_length": 11220,
+        "sha256": "ebcce37651d55c9888bb23eab9fd4d9605482a75e3fa0f75a3b4c5393f10f0f3"
+      },
+      "candidate": {
+        "path": "docs/atlas-genesis-requalification/review-intake-s2-50/l4-app-session.md",
+        "sha256": "603beaa23a8e0046092901cf5029eacb9370be6e013854c39118831fb5d8c5d6",
+        "byte_length": 15476,
+        "git_blob_sha": "d453673d9392d338feb8bea4fc83dbb9352f5b59",
+        "persisted_verified_at": "af83c9e55755303b7963877755160d72e90491cc",
+        "sections": [
+          {
+            "heading": "# App/session operational maintenance",
+            "bytes": 38
+          },
+          {
+            "heading": "## Orientation",
+            "bytes": 1682
+          },
+          {
+            "heading": "## Maintenance protocol",
+            "bytes": 9306
+          },
+          {
+            "heading": "## Verification and boundaries",
+            "bytes": 4447
+          }
+        ],
+        "section_ceiling": 16000,
+        "deep_ceiling": 64000
+      },
+      "source_intake": {
+        "path": "docs/atlas-genesis-requalification/s2-root-l4-intake-50.json",
+        "git_blob_sha": "25777623f2563dfdea74b44ebb6039dc8e8cb64d"
+      },
+      "build_dependencies": [
+        {
+          "key": "s2.l3.app-session",
+          "same_package": true,
+          "candidate_sha256": "9ec1e9906fa83c4c2ea643276fb9a5273a9ca5f6cbda5878e8537eb21ac687dc",
+          "candidate_git_blob_sha": "0903ebc048eeca393055550802cfdfc718a1977d",
+          "candidate_path": "docs/atlas-genesis-requalification/review-intake-s2-49/l3-app-session.md",
+          "admission": "PENDING"
+        },
+        {
+          "key": "s2.l3.desktop-web",
+          "same_package": true,
+          "candidate_sha256": "0c6a89fd0690d413e35aa7e4b247c7a19cf45243c8ae9dc6593976b1e17d00f4",
+          "candidate_git_blob_sha": "8e6198612bb1d969e6e9ecda2f41e5bfc5f6560a",
+          "candidate_path": "docs/atlas-genesis-requalification/review-intake-s2-49/l3-desktop-web.md",
+          "admission": "PENDING"
+        },
+        {
+          "key": "s2.l3.design-tui",
+          "same_package": true,
+          "candidate_sha256": "c54c4ce8bb78d61ea1adb0272c9149f5e641f8d29733e9bb18c955305d3e4cb8",
+          "candidate_git_blob_sha": "fa1b5a5caa3d8f0cd9e3a8f2a2df395985062dd2",
+          "candidate_path": "docs/atlas-genesis-requalification/review-intake-s2-49/l3-design-tui.md",
+          "admission": "PENDING"
+        },
+        {
+          "key": "s2.l2.app-session",
+          "same_package": true,
+          "candidate_sha256": "55407e5896bd74f952000b1d61974d2cf2938d96c8f58601813020d1c01b2420",
+          "candidate_git_blob_sha": "589d9a0024189d29b8d7be92aad841e49b4627b8",
+          "candidate_path": "docs/atlas-genesis-requalification/review-intake-s2-48/l2-app-session.md",
+          "admission": "PENDING"
+        },
+        {
+          "key": "s2.l1.app-session",
+          "same_package": true,
+          "candidate_sha256": "8c1932cfc491335de2d4f4e65e0fe6a9dc719abdd306bdb523e78a94a50385f0",
+          "candidate_git_blob_sha": "ea0d8f277b9f2eccb840db053ac8ba647e7ece7a",
+          "candidate_path": "docs/atlas-genesis-requalification/review-intake-s2-47/l1-app-session.md",
+          "admission": "PENDING"
+        }
+      ],
+      "source_reference_count": 9,
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l4-r1/j1.json",
+          "sha256": "f7ace34ba0721f1b3e24f7a54e9c7dc5f725676e32ea8a4fef3a735997bb1458",
+          "git_blob_sha": "52ed7d8135824541e3a72caf501def3650044292",
+          "verified_original_body_binding": true
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l4-r1/j2.json",
+          "sha256": "14f52c0d412b4f9a7136aea25b4096e2a271ad7bb6458f9bfada2fa9adb42299",
+          "git_blob_sha": "bb849b739a7f83431a92a633196540337cba5f84",
+          "verified_original_body_binding": true
+        }
+      ],
+      "recipe_ref": {
+        "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/requests/l4-app-session-dispatch.md",
+        "sha256": "0d0932d214322396b93b998dc7665718be7d0e880a87253a5f918f258bdaef4f",
+        "git_blob_sha": "ec5a4781415ea16dd9e3ee3f2479b3a9b94a5abb",
+        "verified": true
+      },
+      "headings": [
+        "Orientation",
+        "Maintenance protocol",
+        "Verification and boundaries"
+      ],
+      "admission": "PENDING_INDEPENDENT_SEMANTIC_REVIEW"
+    },
+    {
+      "key": "s2.l4.entry",
+      "layer": 4,
+      "original": {
+        "path": "layers/l4/entry/body.md",
+        "encoding": "utf-8",
+        "byte_length": 5849,
+        "sha256": "e816f0085875b72b53ed35f4fdba2d04efbfb8130ab13c21b11ca0ebf5dde0b1"
+      },
+      "candidate": {
+        "path": "docs/atlas-genesis-requalification/review-intake-s2-50/l4-entry.md",
+        "sha256": "fe07a6baa719849fc8fb6861aaefe94444d0b99f897b9868137f19d690f976b7",
+        "byte_length": 8611,
+        "git_blob_sha": "89a55a7eec066348f61724c05403905de4d0952f",
+        "persisted_verified_at": "af83c9e55755303b7963877755160d72e90491cc",
+        "sections": [
+          {
+            "heading": "# S2 interface knowledge entry",
+            "bytes": 31
+          },
+          {
+            "heading": "## Orientation",
+            "bytes": 1907
+          },
+          {
+            "heading": "## Maintenance protocol",
+            "bytes": 4124
+          },
+          {
+            "heading": "## Verification and boundaries",
+            "bytes": 2546
+          }
+        ],
+        "section_ceiling": 16000,
+        "deep_ceiling": 64000
+      },
+      "source_intake": {
+        "path": "docs/atlas-genesis-requalification/s2-root-l4-intake-50.json",
+        "git_blob_sha": "25777623f2563dfdea74b44ebb6039dc8e8cb64d"
+      },
+      "build_dependencies": [
+        {
+          "key": "s2.l1.desktop-web",
+          "same_package": true,
+          "candidate_sha256": "86496a0a8067d4eb8f4a6f484d7eade435bf6d4044a0e3e87974be4d85af389a",
+          "candidate_git_blob_sha": "90f1b7c4c95405d6950318cd19854658e9425417",
+          "candidate_path": "docs/atlas-genesis-requalification/review-intake-s2-46/l1-desktop-web.md",
+          "admission": "PENDING"
+        },
+        {
+          "key": "s2.l1.app-session",
+          "same_package": true,
+          "candidate_sha256": "8c1932cfc491335de2d4f4e65e0fe6a9dc719abdd306bdb523e78a94a50385f0",
+          "candidate_git_blob_sha": "ea0d8f277b9f2eccb840db053ac8ba647e7ece7a",
+          "candidate_path": "docs/atlas-genesis-requalification/review-intake-s2-47/l1-app-session.md",
+          "admission": "PENDING"
+        },
+        {
+          "key": "s2.l1.design-tui",
+          "same_package": true,
+          "candidate_sha256": "5f35e02430b369ddb891e7ba3fa3acd4c4ebe4fbe482d237c8e189f09cd0a778",
+          "candidate_git_blob_sha": "c5047eec0b9f094dbd29464f1f66c2c475d23543",
+          "candidate_path": "docs/atlas-genesis-requalification/review-intake-s2-47/l1-design-tui.md",
+          "admission": "PENDING"
+        },
+        {
+          "key": "s2.l2.desktop-web",
+          "same_package": true,
+          "candidate_sha256": "4b9a991b01b1a4a7e7091b27f8f3002716bec2579e9c86542ff0f1768b161206",
+          "candidate_git_blob_sha": "e63fc03b968fca13a0ec9bc9fdd494102cf51b47",
+          "candidate_path": "docs/atlas-genesis-requalification/review-intake-s2-48/l2-desktop-web.md",
+          "admission": "PENDING"
+        },
+        {
+          "key": "s2.l2.app-session",
+          "same_package": true,
+          "candidate_sha256": "55407e5896bd74f952000b1d61974d2cf2938d96c8f58601813020d1c01b2420",
+          "candidate_git_blob_sha": "589d9a0024189d29b8d7be92aad841e49b4627b8",
+          "candidate_path": "docs/atlas-genesis-requalification/review-intake-s2-48/l2-app-session.md",
+          "admission": "PENDING"
+        },
+        {
+          "key": "s2.l2.design-tui",
+          "same_package": true,
+          "candidate_sha256": "1cfab01fc90da7df708af8999b16d6fb6f66f280f6a62a6a1bc19c46a5b523b3",
+          "candidate_git_blob_sha": "9d717b9310248afa8d55d96f7a3e0d0ff659682c",
+          "candidate_path": "docs/atlas-genesis-requalification/review-intake-s2-48/l2-design-tui.md",
+          "admission": "PENDING"
+        },
+        {
+          "key": "s2.l3.desktop-web",
+          "same_package": true,
+          "candidate_sha256": "0c6a89fd0690d413e35aa7e4b247c7a19cf45243c8ae9dc6593976b1e17d00f4",
+          "candidate_git_blob_sha": "8e6198612bb1d969e6e9ecda2f41e5bfc5f6560a",
+          "candidate_path": "docs/atlas-genesis-requalification/review-intake-s2-49/l3-desktop-web.md",
+          "admission": "PENDING"
+        },
+        {
+          "key": "s2.l3.app-session",
+          "same_package": true,
+          "candidate_sha256": "9ec1e9906fa83c4c2ea643276fb9a5273a9ca5f6cbda5878e8537eb21ac687dc",
+          "candidate_git_blob_sha": "0903ebc048eeca393055550802cfdfc718a1977d",
+          "candidate_path": "docs/atlas-genesis-requalification/review-intake-s2-49/l3-app-session.md",
+          "admission": "PENDING"
+        },
+        {
+          "key": "s2.l3.design-tui",
+          "same_package": true,
+          "candidate_sha256": "c54c4ce8bb78d61ea1adb0272c9149f5e641f8d29733e9bb18c955305d3e4cb8",
+          "candidate_git_blob_sha": "fa1b5a5caa3d8f0cd9e3a8f2a2df395985062dd2",
+          "candidate_path": "docs/atlas-genesis-requalification/review-intake-s2-49/l3-design-tui.md",
+          "admission": "PENDING"
+        }
+      ],
+      "source_reference_count": 1,
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l4-r2/j1.json",
+          "sha256": "81e9685a5fdd63170aa8a5dfafe40bdfe9d8ad2ef36e2580b06ce68f45f7d817",
+          "git_blob_sha": "7e008dca89130165226c6a60a9b61aa865cab470",
+          "verified_original_body_binding": true
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l4-r2/j2.json",
+          "sha256": "5fb4008812cbe7e5f384aaed31ad4fb8bbbd99b738754b2759c9cd2f7e5cdf7d",
+          "git_blob_sha": "c4689f58281a20a195782def32007e64ec009322",
+          "verified_original_body_binding": true
+        }
+      ],
+      "recipe_ref": {
+        "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/requests/l4-entry-r2-correction.md",
+        "sha256": "0dff7a29abe4560a5e4a6eb222cc97d56314a72ed0fc8050b3671d05ca3bfc53",
+        "git_blob_sha": "82f440d3b1d8f5033b57598895370f9509ff036b",
+        "verified": true
+      },
+      "headings": [
+        "Orientation",
+        "Maintenance protocol",
+        "Verification and boundaries"
+      ],
+      "admission": "PENDING_INDEPENDENT_SEMANTIC_REVIEW"
+    }
+  ],
+  "entry_navigation": [
+    {
+      "key": "s2.l1.desktop-web",
+      "headings": [
+        "1. Startup, readiness and shutdown"
+      ],
+      "relation": "NAVIGATION_AND_DECLARED_BUILD_INPUT"
+    },
+    {
+      "key": "s2.l1.app-session",
+      "headings": [
+        "Prompt admission and draft ownership"
+      ],
+      "relation": "NAVIGATION_AND_DECLARED_BUILD_INPUT"
+    },
+    {
+      "key": "s2.l1.design-tui",
+      "headings": [
+        "V2 session action boundary"
+      ],
+      "relation": "NAVIGATION_AND_DECLARED_BUILD_INPUT"
+    },
+    {
+      "key": "s2.l2.desktop-web",
+      "headings": [
+        "Startup publishes readiness before the renderer proceeds"
+      ],
+      "relation": "NAVIGATION_AND_DECLARED_BUILD_INPUT"
+    },
+    {
+      "key": "s2.l2.app-session",
+      "headings": [
+        "Durable admission, optimistic state and draft storage"
+      ],
+      "relation": "NAVIGATION_AND_DECLARED_BUILD_INPUT"
+    },
+    {
+      "key": "s2.l2.design-tui",
+      "headings": [
+        "V2 actions and prompt admission"
+      ],
+      "relation": "NAVIGATION_AND_DECLARED_BUILD_INPUT"
+    },
+    {
+      "key": "s2.l3.desktop-web",
+      "headings": [
+        "Cross renderer, preload and main with a scoped capability"
+      ],
+      "relation": "NAVIGATION_AND_DECLARED_BUILD_INPUT"
+    },
+    {
+      "key": "s2.l3.app-session",
+      "headings": [
+        "Submit once, then hand the draft to its session"
+      ],
+      "relation": "NAVIGATION_AND_DECLARED_BUILD_INPUT"
+    },
+    {
+      "key": "s2.l3.design-tui",
+      "headings": [
+        "Generated products reach consumers through distinct maintenance paths"
+      ],
+      "relation": "NAVIGATION_AND_DECLARED_BUILD_INPUT"
+    },
+    {
+      "key": "s2.l4.desktop-web",
+      "headings": [
+        "Orientation",
+        "Maintenance protocol",
+        "Verification and boundaries"
+      ],
+      "relation": "NAVIGATION_ONLY"
+    },
+    {
+      "key": "s2.l4.app-session",
+      "headings": [
+        "Orientation",
+        "Maintenance protocol",
+        "Verification and boundaries"
+      ],
+      "relation": "NAVIGATION_ONLY"
+    },
+    {
+      "key": "s2.l4.design-tui",
+      "headings": [
+        "Orientation",
+        "Maintenance protocol",
+        "Verification and boundaries"
+      ],
+      "relation": "NAVIGATION_ONLY"
+    }
+  ],
+  "review_sequence": [
+    {
+      "layer": 1,
+      "keys": [
+        "s2.l1.desktop-web",
+        "s2.l1.app-session",
+        "s2.l1.design-tui"
+      ],
+      "state": "TRANSPORT_PREPARATION_REQUIRED"
+    },
+    {
+      "layer": 2,
+      "keys": [
+        "s2.l2.desktop-web",
+        "s2.l2.app-session",
+        "s2.l2.design-tui"
+      ],
+      "state": "WAITING_PREDECESSOR_ACCEPTANCE"
+    },
+    {
+      "layer": 3,
+      "keys": [
+        "s2.l3.desktop-web",
+        "s2.l3.app-session",
+        "s2.l3.design-tui"
+      ],
+      "state": "WAITING_PREDECESSOR_ACCEPTANCE"
+    },
+    {
+      "layer": 4,
+      "keys": [
+        "s2.l4.desktop-web",
+        "s2.l4.design-tui",
+        "s2.l4.app-session",
+        "s2.l4.entry"
+      ],
+      "state": "WAITING_PREDECESSOR_ACCEPTANCE"
+    }
+  ],
+  "open_holds": [
+    "CURRENT_SKILLS_OPERATIONAL_CONTRACT",
+    "CURRENT_TUI_ADMISSION_OPERATIONAL_CONTRACT",
+    "H_ONLY_TAURI_MIGRATION_EQUIVALENCE",
+    "H_ONLY_DRAWER_EQUIVALENCE",
+    "H_ONLY_HOME_BACKGROUND_OPEN_EQUIVALENCE",
+    "ALL_TARGETED_AND_DELEGATED_COMPARISON_LIMITS",
+    "CURRENT_NATIVE_BINDING_AND_CONSUMER_EVIDENCE"
+  ],
+  "limits": [
+    "Verified persisted bytes, reconstruction of original bodies, direct draft dependency identity, section budgets and entry heading resolution at the pinned commit. Historical review payload verification is carried forward from per-layer intake receipts; no new semantic decision.",
+    "Source-route and original build-graph reconciliation to the shared routing ledger is a separate final check before transport. No actual independent-review dispatch, CI, runtime binding, publication or activation."
+  ],
+  "state": "ALL_13_S2_CANDIDATES_MECHANICALLY_VERIFIED_NOT_ADMITTED"
+}
