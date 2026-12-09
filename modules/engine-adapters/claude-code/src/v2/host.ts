@@ -520,22 +520,31 @@ export const make = Effect.gen(function* () {
   } satisfies ExecutionHost.Interface
 })
 
-/** Replaces the empty ExecutionHost registry with one holding the Claude Code host. */
+/** The product composes these factories into one Location registry. */
+export const registration = { make, deps: [ClaudeCodeSDK.node, ClaudeCodeAccount.node] } as const
+
+/** Legacy single-host replacement for existing embeddings. */
 export const node = makeLocationNode({
   service: ExecutionHost.Service,
-  layer: Layer.effect(ExecutionHost.Service, make.pipe(Effect.map((host) => ExecutionHost.of([host])))),
-  deps: [ClaudeCodeSDK.node, ClaudeCodeAccount.node],
+  layer: Layer.effect(ExecutionHost.Service, registration.make.pipe(Effect.map((host) => ExecutionHost.of([host])))),
+  deps: registration.deps,
 })
 
-export const contribution: Host.Contribution = {
+/** Provider-owned account and catalog contributions, without ownership of the product registry. */
+export const services: Host.Contribution = {
   id: "engine-claude-code",
   replacements: [
-    [ExecutionHost.node, node],
     // The app's Claude mode settings read the binary's sign-in and start its login through the server's account routes.
     [ClaudeCodeAccount.node, ClaudeCodeAccountV2.node],
   ],
   // In Claude mode the model picker lists Anthropic's models even with no API key: Claude Code holds the login.
   references: ClaudeCodeCatalog.layer,
+}
+
+/** Retain the original embedding entrypoint while the product root composes the registry itself. */
+export const contribution: Host.Contribution = {
+  ...services,
+  replacements: [[ExecutionHost.node, node], ...(services.replacements ?? [])],
 }
 
 /**
