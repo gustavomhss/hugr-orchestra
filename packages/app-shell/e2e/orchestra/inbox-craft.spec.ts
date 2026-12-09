@@ -102,6 +102,45 @@ for (const scheme of ["dark", "light"] as const) {
     await expect(actionGrid).toHaveCSS("display", "grid")
     await expect.poll(() => actionGrid.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true)
     await capture("compact-reader")
+    await actionGrid.locator(".primary").click()
+    await reader.locator("textarea").fill("I will review the recovery notes before we publish.")
+    const composer = reader.locator(".inbox-composer")
+    const composeActions = composer.locator(".inbox-composer-actions")
+    await expect(composeActions).toHaveCSS("display", "grid")
+    await expect.poll(() => composeActions.evaluate((element) => {
+      const bounds = element.getBoundingClientRect()
+      const buttons = [...element.querySelectorAll("button")]
+      const primary = element.querySelector(".primary")!.getBoundingClientRect()
+      const secondary = buttons.filter((button) => !button.classList.contains("primary"))
+      const rects = secondary.map((button) => button.getBoundingClientRect())
+      return element.scrollWidth <= element.clientWidth + 1 &&
+        buttons.every((button) => button.getBoundingClientRect().height >= 40) &&
+        Math.abs(primary.left - bounds.left - 12) <= 1 &&
+        Math.abs(bounds.right - 12 - primary.right) <= 1 &&
+        rects.length === 2 &&
+        Math.abs(rects[0].width - rects[1].width) <= 1
+    })).toBe(true)
+    const originDraft = composer.locator(":scope > .inbox-button")
+    await expect(originDraft).toBeVisible()
+    await expect.poll(() => originDraft.evaluate((element) => {
+      const bounds = element.getBoundingClientRect()
+      const parent = element.parentElement!.getBoundingClientRect()
+      return bounds.left >= parent.left + 12 && bounds.right <= parent.right - 12 && bounds.height >= 40
+    })).toBe(true)
+    await composeActions.locator(".primary").scrollIntoViewIfNeeded()
+    await capture("compact-compose")
+    await composeActions.locator(".primary").click()
+    const confirmation = composer.locator(".inbox-confirmation")
+    await expect(confirmation).toBeVisible()
+    await expect.poll(() => confirmation.locator(".inbox-composer-actions").evaluate((element) => {
+      const bounds = element.getBoundingClientRect()
+      const rects = [...element.querySelectorAll("button")].map((button) => button.getBoundingClientRect())
+      return rects.length === 2 && rects.every((rect) =>
+        Math.abs(rect.left - bounds.left) <= 1 && Math.abs(rect.right - bounds.right) <= 1 && rect.height >= 40
+      ) && rects[0].bottom <= rects[1].top
+    })).toBe(true)
+    await confirmation.locator(".primary").scrollIntoViewIfNeeded()
+    await capture("compact-confirmation")
     await root.locator(".inbox-back").press("Enter")
     await expect(root.locator(".inbox-toolbar")).toBeVisible()
     await expect(maya).toBeFocused()
