@@ -1,0 +1,46 @@
+name: Atlas Genesis incremental review
+on:
+  push:
+    branches: [genesis-requalification]
+    paths:
+      - 'docs/atlas-genesis-requalification/incremental-review.py'
+      - '.github/workflows/atlas-genesis-incremental-review.yml'
+permissions:
+  contents: read
+concurrency:
+  group: genesis-incremental-review
+  cancel-in-progress: true
+jobs:
+  triage:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 1
+      - name: Fetch exact known inputs
+        run: |
+          git fetch --no-tags --depth 1 origin \
+            96f273df8a5896e6aef0343b60d5a424ba5e2f66 \
+            a2928c77532f9fc43bd9cc111ad8c553d538cd9e \
+            40f57470e8e11c831d47afe42ebfbfceb477e501 \
+            6ebae221780d84218c9c3490207b31d4d4d9c745 \
+            d8420d53b4ad568b5e129ef47915fdef433fd3c5 \
+            d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb \
+            1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db \
+            b9a94e462fe89d312be6c0a60cb444e922ae9745 \
+            e672b857497582b1317efa6ee92141144b886ee1 \
+            072c86ba0f265729d7b17acd430872b40b25c8e7 \
+            0af4bcc4bcfcd4d58c5e45a21c319fe10d47b9f3 \
+            8fecb6f8c7b55bf2da3a85c4c10f8a8de77d9534
+      - name: Reconcile exact bodies, source identities and historical receipts
+        run: python3 docs/atlas-genesis-requalification/incremental-review.py "$RUNNER_TEMP/genesis-incremental"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-incremental-review
+          path: |
+            ${{ runner.temp }}/genesis-incremental/summary.json
+            ${{ runner.temp }}/genesis-incremental/source-worklist.json
+            ${{ runner.temp }}/genesis-incremental/document-worklist.json
+          if-no-files-found: error
+          retention-days: 30
