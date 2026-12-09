@@ -750,3 +750,34 @@
   .atk-record-origin > summary,
   .atk-other-rules > summary { min-block-size: var(--atm-control); }
 }
+
+.atk-memory-search-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-block: calc(-1 * var(--atm-space-xs)) var(--atm-space-md);
+}
+.atk-memory-search-actions > .mx-btn {
+  max-inline-size: 100%;
+  min-block-size: var(--atm-control);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.atk-checkpoint-history > summary > .wf-ic {
+  flex: none;
+}
+.atk-checkpoint-list > button:focus-visible {
+  outline-offset: -2px;
+}
+@container atlas-frame (max-width: 420px) {
+  .atk-resume .atk-actions > .mx-btn,
+  .atk-memory-rule .atk-actions > .mx-btn {
+    flex: 1 1 120px;
+    min-block-size: var(--atm-control);
+    justify-content: center;
+    text-align: center;
+  }
+  .atk-memory-search-actions > .mx-btn {
+    inline-size: 100%;
+    justify-content: center;
+  }
+}
