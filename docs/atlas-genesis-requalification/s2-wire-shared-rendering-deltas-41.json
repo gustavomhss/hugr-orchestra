@@ -1,0 +1,426 @@
+{
+  "schema": "genesis-s2-wire-shared-rendering-deltas/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "routing": {
+    "commit": "695c98323c14b6af72f459d40b4b2045ab438659",
+    "path": "docs/atlas-genesis-requalification/s2-shared-source-routing-32.json",
+    "git_blob_sha": "02c42654f09020e0a027cb42af46cbe2511ff89a"
+  },
+  "previous_notes": {
+    "path": "docs/atlas-genesis-requalification/s2-work-chapters-presentation-deltas-40.json",
+    "git_blob_sha": "9027ca8feeb5d55bd1ca9153c0a5bf4787a21651"
+  },
+  "counts": {
+    "reviewed_groups": 16,
+    "reviewed_edges": 31,
+    "complete_comparisons": 13,
+    "targeted_comparisons": 3,
+    "cumulative_groups_with_notes": 129,
+    "cumulative_edges_with_notes": 199,
+    "remaining_groups_without_notes": 64,
+    "remaining_edges_without_notes": 78
+  },
+  "entries": [
+    {
+      "id": "S2-R-015",
+      "path": "apps/cli/script/generate.ts",
+      "historical_git_blob": "3735eca79dc11c60124162aeb8a17047659c5914",
+      "current_git_blob": "756a2fe90f7cc4b08bfb9a044b51ac619803c1fb",
+      "consumers": [
+        {
+          "key": "s2.l1.design-tui",
+          "index": 7,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 8,
+      "new_split_lines": 19,
+      "line_delta_count": 19,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "CLI model generation now requires an explicit snapshot and digest for release builds; non-release retrieval checks HTTP success, uses a bounded timeout and delegates snapshot validation.",
+      "claim_routing": "Declared release inputs and checks only. Inspect the snapshot helper and actual release receipts before asserting reproducibility or verified generation.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-016",
+      "path": "apps/cli/script/schema-files.ts",
+      "historical_git_blob": "b965bf921f0a75ab6abfd2149e1d24b50f86f83b",
+      "current_git_blob": "d1a9e77f8ad23f969b989df71f3fb6176e2d217f",
+      "consumers": [
+        {
+          "key": "s2.l1.design-tui",
+          "index": 8,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l2.design-tui",
+          "index": 2,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l3.design-tui",
+          "index": 16,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l4.design-tui",
+          "index": 11,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 85,
+      "new_split_lines": 85,
+      "line_delta_count": 4,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "TUI schema generation imports the dedicated configuration schema export instead of the prior runtime configuration namespace.",
+      "claim_routing": "Source boundary change only; regenerate and compare actual schemas and clients in a separate qualification.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-362",
+      "path": "packages/app-shell/src/server-api.ts",
+      "historical_git_blob": "57ae4fcb7711f8d47a5336b2d9306541fff4dc1b",
+      "current_git_blob": "e32bf02cc9291c17a1030a42b9e83fddecc9b0f3",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 179,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 283,
+      "new_split_lines": 284,
+      "line_delta_count": 5,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "App-shell server API introduces admission-specific request options for prompt and command operations.",
+      "claim_routing": "Type declaration does not prove callback ordering, cancellation, durable admission or execution.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-411",
+      "path": "packages/protocol/src/groups/session.ts",
+      "historical_git_blob": "5830f50001c8dc01227a920f04276054c0e29570",
+      "current_git_blob": "e1eb2c953daf8022322746dfa92c17d4691f4e3d",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 227,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l1.design-tui",
+          "index": 38,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l2.design-tui",
+          "index": 10,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l3.design-tui",
+          "index": 1,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 723,
+      "new_split_lines": 741,
+      "line_delta_count": 26,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Session protocol adds interrupted-execution recovery read and reconciliation operations, adds conflict outcomes to several operations, and updates move-with-changes documentation to retain source files and index.",
+      "claim_routing": "Declared wire contracts; verify recovery service, review receipts, move implementation and consumers. Recovery is not automatic replay or proof of execution.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-413",
+      "path": "packages/schema/AGENTS.md",
+      "historical_git_blob": "88ff8b244e3fca3c8b23950514b7eff3cf37e85b",
+      "current_git_blob": "2dc577ff394a02b4c6812d78e23ef43da869f850",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 229,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l2.app-session",
+          "index": 3,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l4.app-session",
+          "index": 3,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 84,
+      "new_split_lines": 84,
+      "line_delta_count": 2,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Schema maintenance instructions clarify that shipped V2 identifiers are wire-visible and must only change through deliberate contract migration, generated-client updates and stored-data migration.",
+      "claim_routing": "Authored maintenance obligation, not evidence of an executed migration or current schema compatibility.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-408",
+      "path": "packages/core/src/session/input.ts",
+      "historical_git_blob": "d945b00cf43d03b923cc90d51970d47e2dd3a9c2",
+      "current_git_blob": "b388aed6e9e88d07e820616f8ed50818534c83db",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 225,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l2.app-session",
+          "index": 15,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 392,
+      "new_split_lines": 414,
+      "line_delta_count": 36,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Core session input introduces internal before/after commit option interfaces and integrates recovery input requests with admission and reconciliation paths.",
+      "claim_routing": "Source-level admission/recovery composition only; verify callers, transactional behavior, exact reconciliation, and execution handoff before transferring runtime guarantees.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-419",
+      "path": "packages/server/src/handlers/session.ts",
+      "historical_git_blob": "1ce1cd359f5c9bbfc12122fad3d4439655a1e5bb",
+      "current_git_blob": "12e8fc632a567d30c275ae5a83673a3dd4d73a78",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 235,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 699,
+      "new_split_lines": 720,
+      "line_delta_count": 39,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Session server handlers wire recovery status/reconciliation, map recovery and busy conflicts, pass workspace identity during moves and check session existence before starting its event stream.",
+      "claim_routing": "Static handler wiring; delegated recovery, move, streaming and authorization semantics require qualification. No successful recovery or move inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-416",
+      "path": "packages/server/src/handlers/event.ts",
+      "historical_git_blob": "d644f36bdd6aa93cd538f560dab63337c2436022",
+      "current_git_blob": "6992b3105f23e77ff7997d7c61d6025eab4ddbdb",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 232,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l2.app-session",
+          "index": 23,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 65,
+      "new_split_lines": 92,
+      "line_delta_count": 31,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Server event streaming skips events outside the public schema with per-type warnings rather than ending the stream; queue commentary clarifies that item bounds are not byte bounds.",
+      "claim_routing": "Verify delivery, memory, ordering and subscriber behavior independently; no lossless-stream or measured resource claim.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-418",
+      "path": "packages/server/src/handlers/pty.ts",
+      "historical_git_blob": "8510e41f51ddc8738229a529fdbc9382324ff94e",
+      "current_git_blob": "73f541cb4043dabd70606e3913885e910589f9e0",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 234,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 222,
+      "new_split_lines": 173,
+      "line_delta_count": 67,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "PTY handler changes public import boundaries and delegates socket/output lifecycle to a dedicated outbox connector; the inspected handler also changes request-admission composition.",
+      "claim_routing": "Targeted comparison; inspect delegated outbox behavior and complete current admission contract. No live connection, security assurance, output completeness or teardown guarantee.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-422",
+      "path": "packages/session-ui/package.json",
+      "historical_git_blob": "8ee2e7941a4ee1e053f97267ac1bf4db3fbfab83",
+      "current_git_blob": "98202e33cd32e7468b1da60dfb7085c696f49cb3",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 239,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l4.app-session",
+          "index": 8,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 85,
+      "new_split_lines": 87,
+      "line_delta_count": 4,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Session UI adds the read-inspection-card export and declares an additional browser test lane.",
+      "claim_routing": "Export and test inventory only; no generated package, browser execution or visual acceptance.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-424",
+      "path": "packages/session-ui/src/components/file.tsx",
+      "historical_git_blob": "7708b7aa644a928e1ce645b054268ae1e0217cd8",
+      "current_git_blob": "3dca42e4b3f536fa2f404f05c3feb657e1ad208b",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 240,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 1231,
+      "new_split_lines": 19,
+      "line_delta_count": 1222,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "The current file component is a small public facade delegating media, text and diff viewing to separate components and re-exporting shared types. The complete new facade was read in addition to targeted old/new excerpts.",
+      "claim_routing": "Major extraction; inspect all delegated components before asserting search, annotations, selection, virtual rendering, cleanup, and historical viewer parity.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-428",
+      "path": "packages/session-ui/src/components/markdown.tsx",
+      "historical_git_blob": "4c52b733b872099df1b732d625f8e55891aa070c",
+      "current_git_blob": "c06281369d93b0eb32117256f4dd238a6703906d",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 244,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 751,
+      "new_split_lines": 773,
+      "line_delta_count": 24,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Markdown rendering coalesces streaming text updates via animation-frame scheduling, cancels scheduled work on cleanup and uses current text directly outside streaming.",
+      "claim_routing": "Source-level scheduling change; verify rendering parity, final text, owner lifecycle and actual performance separately.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-429",
+      "path": "packages/session-ui/src/components/message-part.tsx",
+      "historical_git_blob": "4936433a2818a7a8867780350e4c139b99cc5c3f",
+      "current_git_blob": "bc14db839c53fe3d8078b1f8dc5cbf181e3da4cf",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 245,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 2496,
+      "new_split_lines": 32,
+      "line_delta_count": 2522,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Message-part becomes a facade with explicit side-effect registration imports and re-exports for registry, grouping, assistant/user display and message rendering. Complete new facade read after targeted diff excerpts.",
+      "claim_routing": "Major extraction; no complete historical behavior equivalence established. Inspect delegated registry and all renderers before claiming unchanged tool coverage, accessibility or transcript behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-533",
+      "path": "packages/ui/package.json",
+      "historical_git_blob": "15d012e5d16c1d7bd545e3b9e63a5ca41a8b771b",
+      "current_git_blob": "fa6ec1f80ac5f6781134cc268df1cf592182d34f",
+      "consumers": [
+        {
+          "key": "s2.l1.design-tui",
+          "index": 137,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l4.design-tui",
+          "index": 7,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 252,
+      "new_split_lines": 255,
+      "line_delta_count": 5,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "UI package declares public exports for read-inspection copy, theme JSON and audio.",
+      "claim_routing": "Export availability in source only; verify package resolution and consumers.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-534",
+      "path": "packages/ui/README.md",
+      "historical_git_blob": "2df8fea30c8cb417e32b3b3a3bbc37bd0f137c16",
+      "current_git_blob": "803da150b9978122a4cd6751aa4774a009660570",
+      "consumers": [
+        {
+          "key": "s2.l1.design-tui",
+          "index": 136,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l2.design-tui",
+          "index": 23,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 52,
+      "new_split_lines": 52,
+      "line_delta_count": 2,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "UI README clarifies repository-root invocation for its CI command.",
+      "claim_routing": "Invocation guidance only; not an executed test.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-557",
+      "path": "packages/ui/src/context/i18n.tsx",
+      "historical_git_blob": "757083f8f7842815c6e835d722a9f8887a9088bc",
+      "current_git_blob": "473a34a1a599b1f82f6d5ebe09aa39d742fff5a1",
+      "consumers": [
+        {
+          "key": "s2.l1.design-tui",
+          "index": 160,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l2.design-tui",
+          "index": 29,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l3.design-tui",
+          "index": 13,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 77,
+      "new_split_lines": 78,
+      "line_delta_count": 5,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "UI i18n key type and base source incorporate shared read-inspection copy.",
+      "claim_routing": "Static dictionary composition; verify locale coverage and rendered consumers.",
+      "semantic_admission": "PENDING"
+    }
+  ],
+  "limits": [
+    "All 16 historical/current Git blob identities matched pinned routing. 13 complete and 3 targeted line-difference inspections. The two extracted shared-component facades were subsequently read in full; delegated implementations remain unreviewed.",
+    "Session recovery, admission, move, stream and PTY declarations do not establish live execution, complete service behavior or successful reconciliation.",
+    "Schema generation, exports, browser lane declarations and render scheduling do not establish released compatibility, visual parity, CI or measured performance. No product edits, independent votes, native binding or publication."
+  ],
+  "state": "STATIC_WIRE_SHARED_RENDERING_DELTAS_PREPARED"
+}
