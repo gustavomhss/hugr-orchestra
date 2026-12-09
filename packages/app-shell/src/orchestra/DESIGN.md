@@ -330,7 +330,10 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   observed installation state and metadata, with filtering by the role returned by the server. Skill trees use
   separate packaged/catalog groups and visible parent/child indentation; descriptions and loading conditions open
   on demand. Search retains matching ancestors. Active inventory filters carry stronger type, while long error
-  actions, translated filters and result counts wrap. Nested skill indentation becomes tighter in the compact profile. Content wraps in compact windows, focus stays inside the surface,
+  actions, translated filters and result counts wrap. Nested skill indentation becomes tighter in the compact profile.
+  At profile widths up to 440px, child counts remain visible below branch labels rather than competing for title
+  width. Tools disclosure chevrons mirror closed in RTL and point down when expanded in either direction;
+  Toolkit identity, status and link icons retain their own alignment. Content wraps in compact windows, focus stays inside the surface,
   and no origin, installed state or runtime readiness is inferred from an opaque tool name. The Skills library
   uses the same card rhythm and source filters, with a reading view before editing and exact source available.
   Directory identities and skill headings use the emphasis face, with wrapped metadata and consistent counts.
