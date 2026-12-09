@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 jobs:
-  palette:
+  capabilities:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
@@ -16,22 +16,22 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: 6a4802491ddd6e77a9d79f643163f28f59df3de1
+          ref: 09c0f72ab9e485b4640047ef98e1dae82bd55853
           fetch-depth: 0
           persist-credentials: false
-      - run: test "$(git rev-parse HEAD)" = 6a4802491ddd6e77a9d79f643163f28f59df3de1
+      - run: test "$(git rev-parse HEAD)" = 09c0f72ab9e485b4640047ef98e1dae82bd55853
       - uses: ./.github/actions/setup-bun
       - uses: ./.github/actions/ripgrep
       - name: Install Chromium and dependencies
         working-directory: packages/app-shell
         run: bunx playwright install --with-deps chromium
-      - name: Palette compact title geometry
+      - name: Agent Tools, Toolkit and skill tree journeys
         working-directory: packages/app-shell
-        run: bun run test:e2e:local e2e/orchestra/command-palette-craft.spec.ts --retries 0
+        run: bun run test:e2e:local e2e/orchestra/agents-tools-design.spec.ts e2e/orchestra/agent-skill-tree-design.spec.ts --retries 0
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: palette-recheck
+          name: agent-capability-craft
           path: packages/app-shell/e2e/test-results
           if-no-files-found: warn
           retention-days: 3
@@ -41,10 +41,10 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: 6a4802491ddd6e77a9d79f643163f28f59df3de1
+          ref: 09c0f72ab9e485b4640047ef98e1dae82bd55853
           fetch-depth: 0
           persist-credentials: false
-      - run: test "$(git rev-parse HEAD)" = 6a4802491ddd6e77a9d79f643163f28f59df3de1
+      - run: test "$(git rev-parse HEAD)" = 09c0f72ab9e485b4640047ef98e1dae82bd55853
       - uses: ./.github/actions/setup-bun
       - run: bun run check:guards --base origin/dev
       - name: App and E2E typecheck
