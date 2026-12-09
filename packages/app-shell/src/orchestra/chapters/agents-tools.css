@@ -330,6 +330,22 @@
 @container agent-resources (max-width: 620px) {
   .agent-resource-browser .agent-resource-grid {
     grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .agent-tool-card > summary {
+    min-block-size: 78px;
+    padding: 14px 16px;
+    align-items: center;
+  }
+  .agent-tool-card[open] > summary {
+    min-block-size: 0;
+  }
+  .agent-resource-body {
+    padding: 0 16px 16px;
+  }
+  .agent-engine-card {
+    gap: 12px;
+    padding: 16px;
   }
   .agent-engine-heading {
     grid-template-columns: var(--agent-resource-mark-size) minmax(0, 1fr) auto;
