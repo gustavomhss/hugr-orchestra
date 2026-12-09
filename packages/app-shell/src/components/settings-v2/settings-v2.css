@@ -642,3 +642,52 @@
 .settings-v2-models-group-trigger[aria-disabled="true"] {
   cursor: not-allowed;
 }
+
+.settings-v2-models-group-trigger[aria-expanded="false"]:dir(rtl) .settings-v2-models-group-chevron {
+  transform: scaleX(-1);
+}
+.settings-v2-models-status > [data-component="button-v2"] {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.settings-v2-server-dialog [id$="-url"] {
+  direction: ltr;
+  text-align: start;
+}
+@container settings-panel (max-width: 340px) {
+  .settings-v2-models [data-component="settings-v2-list"] {
+    padding-inline: 10px;
+  }
+  .settings-v2-models [data-slot="settings-v2-row-control"] > div {
+    gap: 8px;
+  }
+  .settings-v2-models [data-slot="settings-v2-row-control"] [data-component="button-v2"] {
+    min-block-size: 36px;
+    max-inline-size: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .settings-v2-servers [data-component="settings-v2-list"] {
+    padding: 14px;
+  }
+  .settings-v2-servers-row {
+    gap: 10px;
+  }
+}
+@media (max-width: 420px) {
+  [data-component="dialog-v2"] [data-slot="dialog-content"].settings-v2-server-dialog [data-slot="dialog-header"],
+  [data-component="dialog-v2"] [data-slot="dialog-content"].settings-v2-server-dialog [data-slot="dialog-footer"] {
+    padding-inline: 16px;
+  }
+  .settings-v2-server-dialog [data-slot="dialog-footer"] {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .settings-v2-server-dialog [data-slot="dialog-footer"] > [data-component="button-v2"] {
+    flex: 1 1 110px;
+    min-block-size: 36px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
