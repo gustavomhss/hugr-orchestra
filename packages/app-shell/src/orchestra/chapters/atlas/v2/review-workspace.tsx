@@ -179,12 +179,12 @@ export function AtlasReviewWorkspace(props: AtlasKnowledgeViewProps) {
                     <header>
                       <span class="atk-tier">{row.proposal.toTier}</span>
                       <span>
-                        {language.t("orchestra.atlas.knowledge.proposedBy")}: {row.proposal.by}
+                        {language.t("orchestra.atlas.knowledge.proposedBy")}: <bdi>{row.proposal.by}</bdi>
                       </span>
                       <time>{row.proposal.at}</time>
                     </header>
-                    <h2>{row.fact?.claim ?? row.proposal.nodeKey}</h2>
-                    <p>{row.proposal.reason}</p>
+                    <h2 dir="auto">{row.fact?.claim ?? row.proposal.nodeKey}</h2>
+                    <p dir="auto">{row.proposal.reason}</p>
                     <footer>
                       <Show when={row.fact}>
                         <Btn
