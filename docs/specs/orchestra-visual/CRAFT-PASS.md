@@ -207,4 +207,14 @@ Reviewed both light/dark desktop and 390px compact palette captures from artifac
 - `a1bfa4a9` + `515de31c`: test real compact MCP search and card containment and Skills source-filter geometry/focus at 390px. Existing connection, catalog, profile, and no-write assertions stay intact.
 - `b9a247e4`: update design contract.
 
-[Linux run 48204827772](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48204827772) pins `b9a247e498c050ac0578f90de964eaf5051d2006` for focused MCP and Skills browser journeys and contract checks. Outcome pending; retain the temporary workflow until reconciliation. No changes to server APIs, authorization, installation, or skill content. No full-matrix or merge claim.
+[Linux run 48204827772](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48204827772) pins `b9a247e498c050ac0578f90de964eaf5051d2006` for focused MCP and Skills browser journeys and contract checks. All three jobs passed: MCP 1/1 (11.4s), Skills 5/5 (18.1s), app/E2E typecheck, 78 guardrails across 254 changed paths with zero findings/errors, canonical palette generation with no diff, and 16 palette tests (100 assertions). Artifacts 16236744879 and 16238415871 contain browser evidence; not yet manually reviewed in this continuation. No changes to server APIs, authorization, installation, or skill content. No full-matrix or merge claim.
+
+## Schedule, Providers and Workspaces compact craft
+
+- `9fa8c905` + `bede0dbd`: clear Schedule search with input focus recovery; announce actual loading/empty/failure states; keep task actions, timezone/history and recorded error details contained.
+- `f529bf37` + `df7d6662`: clear Provider search with input focus recovery in the shared chapter/Settings list; no contradictory no-match state when a popular provider matches; contain retry, identity and footer actions.
+- `d4f23d45`: use equal compact Workspaces action targets, 36px minimum, with one column at catalog widths up to 260px; preserve active identity and path semantics.
+- `997a5d24`, `fcaafdef`, `91249d37`: extend existing synthetic journeys to cover compact search recovery, popular-only search, workspace geometry and no-write inspection. Existing task/credential/workspace action assertions remain intact.
+- `ac727127`: update design contract.
+
+[Linux run 48205604832](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48205604832) pins `ac72712700ebf771e2509535beacaf6541866959`, with focused Schedule, Providers, Workspaces and contract jobs. Outcome pending; retain the temporary workflow until reconciliation, then remove. No new branch, full-matrix or merge claim. The commit total includes test, docs and CI commits, not just independent product improvements.
