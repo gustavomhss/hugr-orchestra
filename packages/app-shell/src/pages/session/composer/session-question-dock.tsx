@@ -54,9 +54,9 @@ function Option(props: {
     >
       <Mark multi={props.multi} picked={props.picked} />
       <span data-slot="question-option-main">
-        <span data-slot="option-label">{props.label}</span>
+        <span data-slot="option-label" dir="auto">{props.label}</span>
         <Show when={props.description}>
-          <span data-slot="option-description">{props.description}</span>
+          <span data-slot="option-description" dir="auto">{props.description}</span>
         </Show>
       </span>
     </button>
@@ -461,7 +461,7 @@ export const SessionQuestionDock: Component<{ request: QuestionRequest; onSubmit
   }
 
   return (
-    <div data-component="session-question-dock">
+    <div data-component="session-question-dock" aria-busy={sending()}>
       <DockPrompt
         kind="question"
         ref={(el) => (root = el)}
@@ -478,6 +478,7 @@ export const SessionQuestionDock: Component<{ request: QuestionRequest; onSubmit
                         type="button"
                         data-slot="question-progress-segment"
                         data-active={i() === store.tab}
+                        aria-current={i() === store.tab ? "step" : undefined}
                         data-answered={answered(i())}
                         disabled={sending()}
                         onClick={() => jump(i())}
@@ -496,6 +497,7 @@ export const SessionQuestionDock: Component<{ request: QuestionRequest; onSubmit
                 disabled={sending()}
                 style={{ transform: `rotate(${hidden() * 180}deg)` }}
                 onClick={store.minimized ? restore : minimize}
+                aria-expanded={!store.minimized}
                 aria-label={language.t(store.minimized ? "session.question.restore" : "session.question.minimize")}
               >
                 <Icon name="chevron-down" size="small" />
@@ -529,6 +531,7 @@ export const SessionQuestionDock: Component<{ request: QuestionRequest; onSubmit
       >
         <div
           data-slot="question-text"
+          dir="auto"
           style={{
             display: store.minimized ? "-webkit-box" : undefined,
             "-webkit-line-clamp": store.minimized ? "3" : undefined,
@@ -588,7 +591,7 @@ export const SessionQuestionDock: Component<{ request: QuestionRequest; onSubmit
                   <Mark multi={multi()} picked={on()} onClick={toggleCustomMark} />
                   <span data-slot="question-option-main">
                     <span data-slot="option-label">{customLabel()}</span>
-                    <span data-slot="option-description">{input() || customPlaceholder()}</span>
+                    <span data-slot="option-description" dir="auto">{input() || customPlaceholder()}</span>
                   </span>
                 </button>
               }
@@ -619,6 +622,8 @@ export const SessionQuestionDock: Component<{ request: QuestionRequest; onSubmit
                   <textarea
                     ref={focusCustom}
                     data-slot="question-custom-input"
+                    dir="auto"
+                    aria-label={customLabel()}
                     placeholder={customPlaceholder()}
                     value={input()}
                     rows={1}
@@ -631,7 +636,7 @@ export const SessionQuestionDock: Component<{ request: QuestionRequest; onSubmit
                         return
                       }
                       if ((e.metaKey || e.ctrlKey) && !e.altKey) return
-                      if (e.key !== "Enter" || e.shiftKey) return
+                      if (e.key !== "Enter" || e.shiftKey || e.isComposing) return
                       e.preventDefault()
                       commitCustom()
                     }}
