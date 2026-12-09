@@ -102,6 +102,7 @@ button.rag-pick:active:where(:not(:disabled, [aria-disabled="true"])) {
 }
 
 .rag-result-head > bdi {
+  flex: 1 1 180px;
   min-inline-size: 0;
   color: var(--mx-strong);
   font-family: var(--mx-emphasis);
@@ -223,8 +224,12 @@ button.rag-pick:active:where(:not(:disabled, [aria-disabled="true"])) {
 }
 
 .rag-file-remove.mx-btn {
-  min-block-size: 30px;
+  min-block-size: 32px;
   padding-inline: 8px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .rag-trace-body,
@@ -260,6 +265,15 @@ button.rag-pick:active:where(:not(:disabled, [aria-disabled="true"])) {
   padding-inline-start: 16px;
 }
 
+.rag-trace-detail > summary {
+  min-block-size: 36px;
+  box-sizing: border-box;
+}
+.rag-trace-detail > summary:focus-visible,
+.rag-source:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+}
 .rag-trace-detail .rag-source {
   max-block-size: 14rem;
 }
@@ -300,6 +314,13 @@ button.rag-pick:active:where(:not(:disabled, [aria-disabled="true"])) {
   margin: 0;
 }
 
+.rag-form > .mx-btn {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-block-size: 36px;
+}
 .rag-form .mx-field {
   flex: 1;
   min-inline-size: 0;
@@ -404,6 +425,7 @@ button.rag-pick:active:where(:not(:disabled, [aria-disabled="true"])) {
 }
 
 .rag-source {
+  scroll-padding: 8px;
   min-inline-size: 0;
   max-block-size: 360px;
   overflow: auto;
@@ -555,6 +577,14 @@ button.rag-pick:focus-visible {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .rag-file.mx-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .rag-file-remove.mx-btn {
+    justify-self: end;
+    min-block-size: 36px;
+  }
   .rag-form {
     flex-wrap: wrap;
   }
@@ -564,10 +594,16 @@ button.rag-pick:focus-visible {
   }
 
   .rag-form > .mx-btn {
+    flex: 1 1 100%;
+    justify-content: center;
+    text-align: center;
+  }
+  .rag-stage .rag-segment {
     min-inline-size: 0;
-    max-inline-size: 100%;
-    white-space: normal;
-    overflow-wrap: anywhere;
+    flex: 1 1 100%;
+  }
+  .rag-stage .rag-segment .mx-btn {
+    flex: 1 1 80px;
   }
 
   .rag-trace-revision {

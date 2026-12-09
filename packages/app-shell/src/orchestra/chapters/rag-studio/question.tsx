@@ -175,6 +175,7 @@ export function Question(props: ChapterPageProps) {
           <span>{language.t("orchestra.ragStudio.questionText")}</span>
           <input
             value={state.text}
+            dir="auto"
             autocomplete="off"
             onInput={(event) => setState({ text: event.currentTarget.value })}
           />
@@ -238,7 +239,7 @@ export function Question(props: ChapterPageProps) {
                   <SourceText text={state.source} cuts={state.span ? [state.span] : []} />
                 </Match>
                 <Match when={sourcePane() === "failed"}>
-                  <p class="rag-evidence-note">{language.t("orchestra.ragStudio.sourceUnavailable")}</p>
+                  <p class="rag-evidence-note" role="status">{language.t("orchestra.ragStudio.sourceUnavailable")}</p>
                 </Match>
                 <Match when={true}>
                   <p class="rag-evidence-note">{language.t("orchestra.ragStudio.notRecorded")}</p>
@@ -271,7 +272,7 @@ export function Question(props: ChapterPageProps) {
                     <summary>{language.t("orchestra.ragStudio.leftOut")}</summary>
                     <ul>
                       <For each={state.dropped}>
-                        {(text) => <li class="rag-passage">{text}</li>}
+                        {(text) => <li class="rag-passage" dir="auto">{text}</li>}
                       </For>
                     </ul>
                   </details>

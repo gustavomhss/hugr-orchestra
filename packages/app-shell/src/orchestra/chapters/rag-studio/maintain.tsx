@@ -191,7 +191,7 @@ export function Maintain(props: ChapterPageProps) {
             <section class="rag-evidence rag-maintenance-pane" aria-labelledby="rag-passes">
               <h2 id="rag-passes">{language.t("orchestra.ragStudio.passes")}</h2>
               <Show when={roster.sources.length === 0}>
-                <div class="mx-empty">
+                <div class="mx-empty" role="status">
                   <strong>{language.t("orchestra.ragStudio.empty")}</strong>
                 </div>
               </Show>
@@ -202,6 +202,7 @@ export function Maintain(props: ChapterPageProps) {
                       <button
                         type="button"
                         class="mx-row rag-pick"
+                        title={source.path}
                         aria-pressed={state.sourceId === source.id}
                         onClick={() => setState({ sourceId: source.id, notice: "" })}
                       >

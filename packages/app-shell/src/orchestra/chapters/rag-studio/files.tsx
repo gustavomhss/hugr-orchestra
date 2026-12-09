@@ -111,6 +111,7 @@ export function Files(props: ChapterPageProps) {
           <span>{language.t("orchestra.ragStudio.path")}</span>
           <input
             value={state.path}
+            dir="ltr"
             spellcheck={false}
             autocomplete="off"
             onInput={(event) => setState({ path: event.currentTarget.value })}
@@ -138,7 +139,7 @@ export function Files(props: ChapterPageProps) {
         </div>
       </Show>
       <Show when={roster.status === "ready" && roster.sources.length === 0}>
-        <div class="mx-empty"><strong>{language.t("orchestra.ragStudio.empty")}</strong></div>
+        <div class="mx-empty" role="status"><strong>{language.t("orchestra.ragStudio.empty")}</strong></div>
       </Show>
       <Show when={roster.status === "ready" && roster.sources.length > 0}>
         <div class="rag-columns rag-library">
@@ -148,6 +149,7 @@ export function Files(props: ChapterPageProps) {
                 <div class="mx-row rag-file" role="listitem" data-selected={roster.openId === source.id ? "true" : undefined}>
                   <button
                     class="rag-file-open"
+                    title={source.path}
                     type="button"
                     aria-pressed={roster.openId === source.id}
                     onClick={() => {
@@ -158,7 +160,7 @@ export function Files(props: ChapterPageProps) {
                     <span class="mx-grow">
                       <strong><bdi>{pathName(source.path)}</bdi></strong>
                       <Show when={pathDir(source.path)}>
-                        {(dir) => <small dir="ltr"><bdi>{dir()}</bdi></small>}
+                        {(dir) => <small dir="ltr" title={dir()}><bdi>{dir()}</bdi></small>}
                       </Show>
                     </span>
                     <MxBadge tone={statusTone(source.status)}>{language.t(statusKey(source.status))}</MxBadge>
@@ -202,7 +204,7 @@ export function Files(props: ChapterPageProps) {
               </Show>
             </div>
             <Show when={state.reader === "idle"}>
-              <p class="rag-evidence-note">{language.t("orchestra.ragStudio.pickFile")}</p>
+              <p class="rag-evidence-note" role="status">{language.t("orchestra.ragStudio.pickFile")}</p>
             </Show>
             <Show when={state.reader === "loading"}>
               <p class="rag-evidence-note" role="status">{language.t("common.loading")}</p>
