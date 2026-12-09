@@ -706,3 +706,75 @@ Both product commits were applied as atomic fast-forwards to the existing campai
 Source-level implementation only. Existing restore, project edit, fork, file selection, model selection and MCP toggle operations are unchanged. Fixed-height virtualized model rows retain their geometry. No manual CI dispatch, tests executed, rendered acceptance, new branch or merge. Pending responsive/RTL, keyboard and selector regression journeys, typecheck, guardrails and canonical palette regeneration/parity at the consolidated gate.
 
 **New cadence progress: 362 / 1,000 implemented, 0 / 1,000 qualified; block 2: 112 / 250.** 138 refinements remain before the second owner checkpoint.
+
+### Block 2 — continuation: Board, Flight Engineer, Lean and Integrations
+
+| ID | Product refinement | Evidence commit | Evidence files (basename or relative path) |
+| --- | --- | --- | --- |
+| C0363 | Decision directory distinguishes empty inventory from loading in assistive reading | `0d3ba77f` | `decision-panel.tsx` |
+| C0364 | Decision question, options, selected answer and outcome preserve authored reading direction | `0d3ba77f` | `decision-panel.tsx` |
+| C0365 | Decision reversal reason and failure text preserve authored direction | `0d3ba77f` | `decision-panel.tsx` |
+| C0366 | Decision reversal radio options have distinct label and consequence tracks, selected state and keyboard focus | `0d3ba77f` | `decision-panel.tsx`, `money.css` |
+| C0367 | Decision option chips wrap long labels and recommendations without overflowing their surface | `0d3ba77f` | `money.css` |
+| C0368 | Money sheet header reserves space for its close control and compact action groups remain reachable | `0d3ba77f` | `money.css` |
+| C0369 | Execution reader announces missing receipts and empty attempt history distinctly | `0d3ba77f` | `executions.tsx` |
+| C0370 | Execution attempt and participant identities preserve technical session, branch and model ordering | `0d3ba77f` | `executions.tsx` |
+| C0371 | Execution failure cause receives its own bounded, naturally directed reading surface | `0d3ba77f` | `executions.tsx`, `executions.css` |
+| C0372 | Execution metric values use a balanced grid of label/value blocks | `0d3ba77f` | `executions.css` |
+| C0373 | Execution model billing rows are separated by consistent rules | `0d3ba77f` | `executions.css` |
+| C0374 | Compact execution load recovery has a full-width retry action | `0d3ba77f` | `executions.css` |
+| C0375 | Board question inbox announces load failure, loading and empty states distinctly | `0d3ba77f` | `inbox.tsx` |
+| C0376 | Board question cards preserve authored project, question, cost, and option text direction | `0d3ba77f` | `inbox.tsx` |
+| C0377 | Board question reply editor follows authored input direction | `0d3ba77f` | `inbox.tsx` |
+| C0378 | Answered questions isolate technical project keys from authored question text | `0d3ba77f` | `inbox.tsx` |
+| C0379 | Issue history announces an empty activity stream and preserves actor/reason direction | `0d3ba77f` | `history.tsx` |
+| C0380 | Issue property epic and seat names follow authored direction | `0d3ba77f` | `properties.tsx` |
+| C0381 | Issue property branch, dependencies and creation session preserve technical identity | `0d3ba77f` | `properties.tsx` |
+| C0382 | Board text inputs retain a visible inset keyboard focus indicator | `0d3ba77f` | `board.css` |
+| C0383 | Board question answer controls wrap and retain reachable target height and stable shortcut keys | `0d3ba77f` | `board.css` |
+| C0384 | Answered question disclosure retains a clear focus indication | `0d3ba77f` | `board.css` |
+| C0385 | Board activity timestamps and actions wrap instead of displacing the event text | `0d3ba77f` | `board.css` |
+| C0386 | Compact question reply draft and navigation action receive separate reading room | `0d3ba77f` | `board.css` |
+| C0387 | Compact replay slider can occupy the full available track width | `0d3ba77f` | `board.css` |
+| C0388 | Short Board inbox viewport releases sticky sidebar space | `0d3ba77f` | `board.css` |
+| C0389 | Issue tab arrow-key movement follows the interface direction in RTL | `0d3ba77f` | `issue-tabs.tsx` |
+| C0390 | Board rendered document headings wrap within their reading surface | `0d3ba77f` | `discussion.css` |
+| C0391 | Board rendered tables distinguish their column headings from values | `0d3ba77f` | `discussion.css` |
+| C0392 | Board rendered document links and disclosures have clear keyboard focus and disclosure affordance | `0d3ba77f` | `discussion.css` |
+| C0393 | Meeting detail and live-session title editors preserve authored direction | `7e381d85` | `flight-engineer/detail.tsx`, `flight-engineer/session.tsx` |
+| C0394 | Meeting review distinguishes an inventory with all items hidden | `7e381d85` | `flight-engineer/detail.tsx` |
+| C0395 | Meeting summary preserves natural direction, paragraph breaks and readable line width | `7e381d85` | `flight-engineer/detail.tsx`, `flight-engineer/flight-engineer.css` |
+| C0396 | Flight Engineer readiness loading state is announced | `7e381d85` | `flight-engineer/session.tsx` |
+| C0397 | Flight Engineer key form announces pending validation without altering key masking | `7e381d85` | `flight-engineer/settings.tsx` |
+| C0398 | Flight Engineer model input preserves technical identifier direction | `7e381d85` | `flight-engineer/settings.tsx` |
+| C0399 | Meeting recovery inventory and confirmation titles preserve authored direction and empty state is announced | `7e381d85` | `flight-engineer/recovery.tsx` |
+| C0400 | Flight Engineer current meeting home title preserves authored direction | `7e381d85` | `flight-engineer/entry.tsx` |
+| C0401 | Meeting detail heading and rename action contain long authored titles | `7e381d85` | `flight-engineer/flight-engineer.css` |
+| C0402 | Flight Engineer settings heading and reset confirmation wrap within their card | `7e381d85` | `flight-engineer/flight-engineer.css` |
+| C0403 | Flight Engineer key form input stays bounded with visible focus and balanced compact action targets | `7e381d85` | `flight-engineer/flight-engineer.css` |
+| C0404 | Meeting commitment state controls use balanced compact tracks and wrap long labels | `7e381d85` | `flight-engineer/flight-engineer.css` |
+| C0405 | Meeting detail header and load-more action remain usable in narrow panels | `7e381d85` | `flight-engineer/flight-engineer.css` |
+| C0406 | Meeting recovery confirmation has a separate bordered reading surface and visible status hierarchy | `7e381d85` | `flight-engineer/recovery.css` |
+| C0407 | Flight Engineer home last-meeting link wraps with visible keyboard focus | `7e381d85` | `flight-engineer/host.css` |
+| C0408 | Flight Engineer home action group uses balanced compact targets | `7e381d85` | `flight-engineer/host.css` |
+| C0409 | Flight Engineer consent choice retains focus inside its card and dialog close keeps its target size | `7e381d85` | `flight-engineer/host.css` |
+| C0410 | Lean summary and history expose their busy states | `7e381d85` | `lean-view.tsx`, `lean-detail.tsx` |
+| C0411 | Lean search and error prose preserve authored direction | `7e381d85` | `lean-view.tsx`, `lean-detail.tsx` |
+| C0412 | Lean partial history availability is announced | `7e381d85` | `lean-detail.tsx` |
+| C0413 | Lean summary separates metric groups with responsive separators and readable coverage notes | `7e381d85` | `lean.css` |
+| C0414 | Lean execution command has a distinct technical reading surface with full available hover identity | `7e381d85` | `lean-detail.tsx`, `lean.css` |
+| C0415 | Lean history timestamps use tabular numerals and session controls wrap | `7e381d85` | `lean.css` |
+| C0416 | Lean history bytes and tokens use consistent label/value blocks that stack at very narrow widths | `7e381d85` | `lean.css` |
+| C0417 | Lean compact filter-clear and history retry controls retain full-width targets | `7e381d85` | `lean.css` |
+| C0418 | Integration binding cards distinguish the bound session identity from its action list | `197162ea` | `integrations-screen.tsx`, `integrations.css` |
+| C0419 | Integration confirmation dialog displays exact affected identity in a separate bounded reading surface | `197162ea` | `integrations-dialogs.tsx`, `integrations.css` |
+| C0420 | Integration credential/action fields reference conditional hints only when present | `197162ea` | `integrations-dialogs.tsx` |
+| C0421 | Integration resource and session validation messages are associated with their invalid inputs | `197162ea` | `integrations-dialogs.tsx` |
+| C0422 | Integration technical resource/action editors bound long content in a scrollable reader | `197162ea` | `integrations.css` |
+| C0423 | Integration account and target selectors retain inset keyboard focus | `197162ea` | `integrations.css` |
+| C0424 | Integration binding and section actions use reachable full-width compact targets | `197162ea` | `integrations.css` |
+| C0425 | Integration compact confirmation footer retains balanced action targets | `197162ea` | `integrations.css` |
+
+Source-level implementation only. The Board decision-option CSS was further scoped to the decision reader in `7e381d85` as a follow-through and is not counted again. Three atomic fast-forward product commits on the campaign branch. No manual CI dispatch, tests executed, screenshots inspected, branch creation or merge. Existing business decisions, execution and savings calculations, capture settings/consent decisions, credential handling, integration authorization and bindings remain unchanged; presentation, keyboard navigation and accessibility metadata were refined. Pending visual, responsive/RTL, keyboard and functional regression qualification, typecheck, guardrails and canonical palette regeneration/parity at the consolidated gate. These are implementation claims, not acceptance evidence.
+
+**New cadence progress: 425 / 1,000 implemented, 0 / 1,000 qualified; block 2: 175 / 250.** 75 refinements remain before the second owner checkpoint.
