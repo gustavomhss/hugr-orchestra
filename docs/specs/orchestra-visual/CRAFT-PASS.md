@@ -148,3 +148,15 @@ These new surface changes are source-reviewed but not yet CI-qualified or visual
 - `0fc16c4d` + `cdff55b2`: retain the complete absolute directory path on hover, isolate authored direction, announce loading/failure with status/alert semantics, and bound compact navigation controls and selection scrolling.
 - `d2eb1817` + `44a8b924`: extend the actual picker fixture with clipped long-path selection and update the design contract.
 - [Linux run 48196607931](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48196607931) qualifies the directory changes at `44a8b9242167374e96d43b79dbdd5d57d35accf0`; both jobs passed, including 2 directory browser tests without retries, app/E2E typecheck, guardrails and canonical palette checks. The temporary workflow remains on the campaign branch for the palette-only recheck, then remove it. No new product branch, no full-matrix or merge assertion, no 500-improvement completion claim.
+
+## Settings craft and palette fixture correction
+
+The second palette-only attempt [48196868259](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48196868259) failed before opening the dialog. Downloaded artifact 16233318810 and examined the actual Playwright accessibility snapshot: Extensions was collapsed, so Search was not present. Source confirms Search is an advanced-navigation item. Commit `22c10676` expands Extensions via the existing fixture helper before invoking Search; all existing geometry, focus and identity assertions remain intact. No palette geometry result is claimed from either failed attempt.
+
+- `71743553`: restore model-search focus when clearing, and announce loading/empty status.
+- `6769620e`: restore server-search focus, announce empty results, isolate mixed-direction server names and usernames.
+- `daec5905`: bound long filter labels and recovery text; wrap the shell retry control without changing retry behavior.
+- `99e35e30`: cover compact shell-error geometry and server-search recovery with a second synthetic local server; no actual server is connected.
+- `616bd5d9`: update design contract. 
+
+[Linux run 48197599763](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48197599763) qualifies `616bd5d999653d83cccf5289eddb6a4534f54b14`: corrected palette journeys, two focused Settings browser journeys, guards, typechecks and palettes. Qualification has not been confirmed; remove the temporary workflow after all outcomes are reconciled. No new branch, no merge, no claim of 500 independent improvements.
