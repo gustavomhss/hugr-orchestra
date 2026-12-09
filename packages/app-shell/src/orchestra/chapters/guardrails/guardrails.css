@@ -1316,3 +1316,49 @@
 .actions-page .actions-library.gr-host {
   padding-top: 16px;
 }
+
+.gr-failure,
+.gr-excerpt pre,
+.gr-samples pre {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  max-block-size: min(280px, 40dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  text-align: start;
+}
+.gr-failure:focus-visible,
+.gr-samples pre:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+}
+.gr-message, .gr-detail .gr-summary {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@container (max-width: 420px) {
+  .gr-clear-filters {
+    flex: 1 1 100%;
+    min-block-size: 36px;
+    justify-content: center;
+  }
+  .gr-detail {
+    padding: 14px;
+  }
+  .gr-detail-top,
+  .gr-detail-actions {
+    margin-inline: -14px;
+    padding-inline: 14px;
+  }
+  .gr-detail-actions > .mx-btn {
+    flex: 1 1 120px;
+    min-block-size: 36px;
+    justify-content: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-height: 480px) {
+  .gr-detail { position: static; }
+}

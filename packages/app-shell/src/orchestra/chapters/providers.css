@@ -210,3 +210,10 @@
     overflow-wrap: anywhere;
   }
 }
+
+.providers-message > span,
+.providers-dialog .mx-error {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}

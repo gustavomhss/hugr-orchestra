@@ -163,10 +163,18 @@ export default function Cicd(props: ChapterPageProps) {
         <input
           ref={searchInput}
           class="mx-search"
+          type="search"
+          dir="auto"
           placeholder={language.t("orchestra.cicd.search")}
           aria-label={language.t("orchestra.cicd.searchLabel")}
           value={query()}
           onInput={(event) => setQuery(event.currentTarget.value)}
+          onKeyDown={(event) => {
+            if (event.key !== "Escape" || event.isComposing || !query()) return
+            event.preventDefault()
+            event.stopPropagation()
+            clearSearch()
+          }}
         />
         <Show when={query()}>
           <button type="button" class="mx-btn cicd-clear-search" onClick={clearSearch}>
@@ -191,14 +199,14 @@ export default function Cicd(props: ChapterPageProps) {
         <div class="mx-grid">
           <For each={cards()}>
             {(item) => (
-              <article class="mx-card" data-mx-card data-pipeline={item.id}>
+              <article class="mx-card" data-mx-card data-pipeline={item.id} aria-busy={!!pipelines.stopping(item.id)?.pending}>
                 <div class="mx-card-top">
                   <span class="mx-mark">
                     <PipelineMark />
                   </span>
                   <h3><bdi>{item.name}</bdi></h3>
                 </div>
-                <p dir="ltr">{item.command}</p>
+                <pre class="cicd-command-preview" dir="ltr" tabIndex={0} aria-label={language.t("orchestra.cicd.field.commands")}>{item.command}</pre>
                 <div class="mx-meta">
                   <MxBadge
                     tone={
@@ -267,7 +275,7 @@ export default function Cicd(props: ChapterPageProps) {
       <Show when={!query().trim() || inventory.loading || inventory()?.status === "error" ||
         inventory()?.status === "unavailable" || workflows().length}>
         <h3 class="mx-section">{language.t("orchestra.cicd.workflows")}</h3>
-        <div class="mx-table" data-slot="cicd-workflows">
+        <div class="mx-table" data-slot="cicd-workflows" aria-busy={inventory.loading}>
           <Switch>
             <Match when={inventory.loading}>
               <div class="mx-row">
@@ -394,7 +402,7 @@ export default function Cicd(props: ChapterPageProps) {
                   </p>
                 </Match>
                 <Match when={true}>
-                  <pre class="mx-log" dir="ltr" tabindex="0" data-slot="cicd-source">
+                  <pre class="mx-log" dir="ltr" tabindex="0" role="region" aria-label={current.path} data-slot="cicd-source">
                     {source()?.text}
                   </pre>
                 </Match>

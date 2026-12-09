@@ -191,10 +191,17 @@ export default function McpPage(props: ChapterPageProps) {
           ref={searchInput}
           class="mx-search"
           type="search"
+          dir="auto"
           placeholder={language.t("orchestra.mcp.searchPlaceholder")}
           aria-label={language.t("orchestra.mcp.search")}
           value={state.search}
           onInput={(event) => setState("search", event.currentTarget.value)}
+          onKeyDown={(event) => {
+            if (event.key !== "Escape" || event.isComposing || !state.search) return
+            event.preventDefault()
+            event.stopPropagation()
+            clearSearch()
+          }}
         />
         <Show when={state.search}>
           <button type="button" class="mx-btn mcp-clear-search" onClick={clearSearch}>
@@ -225,7 +232,7 @@ export default function McpPage(props: ChapterPageProps) {
         <Match when={status.isError}>
           <div class="mx-empty orchestra-mcp-message" role="alert">
             <p>{language.t("orchestra.mcp.loadFailed")}</p>
-            <p>{mcpErrorDetail(status.error)}</p>
+            <p dir="auto" class="orchestra-mcp-error-text">{mcpErrorDetail(status.error)}</p>
             <button type="button" class="mx-btn" disabled={status.isFetching} onClick={() => void status.refetch()}>
               {language.t("orchestra.mcp.retry")}
             </button>
@@ -243,7 +250,7 @@ export default function McpPage(props: ChapterPageProps) {
           </div>
         </Match>
         <Match when={visible().length}>
-          <div class="mx-grid" role="list" aria-label={language.t("orchestra.nav.mcp")}>
+          <div class="mx-grid" role="list" aria-busy={status.isFetching} aria-label={language.t("orchestra.nav.mcp")}>
             <For each={visible()}>
               {(name) => (
                 <Show when={byName().get(name)}>
@@ -307,12 +314,12 @@ export default function McpPage(props: ChapterPageProps) {
                         <p>{language.t("orchestra.mcp.registrationHint", { file: MCP_CONFIG_FILE })}</p>
                       </Show>
                       <Show when={auth.state.waiting[name]}>
-                        <p role="status">{language.t("orchestra.mcp.authWaiting")}</p>
+                        <div class="orchestra-mcp-auth-pending"><p role="status">{language.t("orchestra.mcp.authWaiting")}</p>
                         <div class="mx-meta">
                           <button type="button" class="mx-btn" onClick={() => auth.cancel(name)}>
                             {language.t("orchestra.mcp.cancel")}
                           </button>
-                        </div>
+                        </div></div>
                       </Show>
                       <footer class="mx-card-foot">
                         <div>

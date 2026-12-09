@@ -150,3 +150,31 @@
     text-align: center;
   }
 }
+
+.orchestra-mcp-error-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.orchestra-mcp-auth-pending {
+  padding: 10px 12px;
+  margin-block-end: 12px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--mx-soft);
+}
+.orchestra-mcp-auth-pending > p {
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.orchestra-mcp-dialog .mcp-tools-inventory {
+  max-block-size: min(440px, 52dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scroll-padding-block: 8px;
+}
+.orchestra-mcp-dialog .mcp-tools-inventory:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+}

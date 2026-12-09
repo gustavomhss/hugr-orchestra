@@ -215,10 +215,18 @@ export function ProviderList(props: {
           <input
             ref={searchInput}
             class="mx-search"
+            type="search"
+            dir="auto"
             placeholder={language.t("orchestra.providers.search")}
             aria-label={language.t("orchestra.providers.searchLabel")}
             value={state.search}
             onInput={(event) => setState("search", event.currentTarget.value)}
+            onKeyDown={(event) => {
+              if (event.key !== "Escape" || event.isComposing || !state.search) return
+              event.preventDefault()
+              event.stopPropagation()
+              clearSearch()
+            }}
           />
           <Show when={state.search}>
             <button type="button" class="mx-btn providers-clear-search" onClick={clearSearch}>
@@ -231,7 +239,7 @@ export function ProviderList(props: {
         </div>
         <Show when={failed()}>
           <div class="mx-error providers-message" role="alert">
-            <span>
+            <span dir="auto">
               {ready()
                 ? withServerReason(language.t("orchestra.providers.error"), v2.error)
                 : language.t("orchestra.providers.notReady")}

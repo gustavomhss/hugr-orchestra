@@ -192,3 +192,42 @@
 .cicd-dialog .mx-log:focus-visible {
   outline-offset: -2px;
 }
+
+.mx-page[data-mx-page="cicd"] .cicd-command-preview {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  min-inline-size: 0;
+  max-block-size: 9rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--mx-soft);
+  color: var(--mx-strong);
+  font: var(--orchestra-font-size-sm) / 1.6 var(--mx-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.mx-page[data-mx-page="cicd"] .cicd-command-preview:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+}
+.cicd-dialog .cicd-command-editor {
+  min-block-size: 120px;
+  max-block-size: max(140px, 42dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  resize: vertical;
+  font-family: var(--mx-mono);
+}
+.cicd-dialog .mx-error {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+.cicd-dialog [data-slot="cicd-log"] {
+  max-block-size: min(420px, 52dvh);
+  overflow: auto;
+}
