@@ -1157,3 +1157,82 @@ Source-level implementation checkpoint. Two atomic fast-forward product commits 
 Source-level implementation checkpoint. Three atomic fast-forward product commits were applied to the existing craft branch. Related declarations supporting one user-facing outcome are grouped; the timestamp attribute spelling correction in `ed6882ed` is not counted separately. No manual CI dispatch, executed tests, rendered screenshots, branch creation or merge. The changes are confined to presentation, keyboard interaction, focus, status semantics and existing file retry and terminal resize operations. Backend contracts, process execution, receipt verification, permission decisions, and native-browser Dock geometry remain unchanged. Pending qualification includes virtualized chat/cockpit rows, attachment keyboard activation, technical output direction, compact file/media states, terminal resize and title handling, palette parity, typecheck and guardrails. This is an implementation checkpoint, not acceptance evidence.
 
 **New cadence progress: 750 / 1,000 implemented, 0 / 1,000 qualified; block 3: 250 / 250.** Block 4 starts at C0751. The final 250 refinements precede the owner-directed consolidated qualification gate.
+
+### Block 4 — implementation: Atlas retained evidence and Inbox reader/source configuration
+
+| ID | Product refinement | Evidence commit | Evidence files (relative to chapters) |
+| --- | --- | --- | --- |
+| C0751 | Atlas activity error and unavailable receipt notices retain authored direction and distinct status feedback | `acea071a` | `atlas/v2/activity-workspace.tsx` |
+| C0752 | Atlas task and session filters preserve technical identifier input without spellchecking or autocomplete | `acea071a` | `atlas/v2/activity-workspace.tsx` |
+| C0753 | Atlas native history explicitly announces partial or unavailable recorded memory | `acea071a` | `atlas/v2/activity-history.tsx` |
+| C0754 | Atlas history preserves authored member titles, record prose and delivery narrative direction | `acea071a` | `atlas/v2/activity-history.tsx` |
+| C0755 | Atlas history scope, task and reference identities retain exact technical ordering | `acea071a` | `atlas/v2/activity-history.tsx` |
+| C0756 | Atlas receipt inventory exposes its busy and unavailable states | `acea071a` | `atlas/v2/activity-receipts.tsx` |
+| C0757 | Atlas receipt explanations preserve authored reading direction | `acea071a` | `atlas/v2/activity-receipts.tsx` |
+| C0758 | Atlas health workspace exposes pending reading state without hiding retained values | `acea071a` | `atlas/v2/operations-workspace.tsx` |
+| C0759 | Atlas access facts preserve actor identity, exact revision ordering and authored advisory direction | `acea071a` | `atlas/v2/operations-workspace.tsx` |
+| C0760 | Atlas CAS issue paths retain technical reading direction | `acea071a` | `atlas/v2/operations-workspace.tsx` |
+| C0761 | Atlas index diagnostics announce unavailable and unconfigured states | `acea071a` | `atlas/v2/operations-workspace.tsx` |
+| C0762 | Atlas indexer rows distinguish technical tool/version identity and readable numerical file counts | `acea071a` | `atlas/v2/operations-workspace.tsx`, `atlas/v2/knowledge-operations.css` |
+| C0763 | Atlas history evidence disclosures and task actions have distinct inset keyboard focus | `acea071a` | `atlas/v2/knowledge-operations.css` |
+| C0764 | Atlas history task navigation retains its icon geometry and mirrors the directional arrow in RTL | `acea071a` | `atlas/v2/knowledge-operations.css` |
+| C0765 | Atlas operation receipt file lists distinguish consecutive paths and preserve each full identity | `acea071a` | `atlas/v2/knowledge-operations.css` |
+| C0766 | Atlas event context separates consecutive label/value entries and reference values | `acea071a` | `atlas/v2/knowledge-operations.css` |
+| C0767 | Atlas compact activity filters retain balanced reachable targets | `acea071a` | `atlas/v2/knowledge-operations.css` |
+| C0768 | Atlas compact receipt actions and load-more controls retain reachable wrapping labels | `acea071a` | `atlas/v2/knowledge-operations.css` |
+| C0769 | Atlas compact health panels and maintenance/error actions reduce inset while preserving readable controls | `acea071a` | `atlas/v2/knowledge-operations.css` |
+| C0770 | Atlas activity card motion respects reduced-motion preference | `acea071a` | `atlas/v2/knowledge-operations.css` |
+| C0771 | Atlas fact provenance preserves authored claim and technical source direction | `acea071a` | `atlas/v2/fact-detail.tsx` |
+| C0772 | Atlas changed-fact commit evidence uses distinct wrapping rows with full revision and subject identity | `acea071a` | `atlas/v2/fact-detail.tsx`, `atlas/v2/knowledge-detail.css` |
+| C0773 | Atlas changed-fact hunks expose a named keyboard-scrollable technical reader | `acea071a` | `atlas/v2/fact-detail.tsx`, `atlas/v2/knowledge-detail.css` |
+| C0774 | Atlas reasoning panel exposes pending and absent reasoning states | `acea071a` | `atlas/v2/fact-reasoning.tsx` |
+| C0775 | Atlas reasoning prose retains authored direction and a readable measure | `acea071a` | `atlas/v2/fact-reasoning.tsx`, `atlas/v2/knowledge-detail.css` |
+| C0776 | Atlas fact help opens into a distinct bounded reading surface | `acea071a` | `atlas/v2/knowledge-detail.css` |
+| C0777 | Atlas provenance keeps status at its intrinsic width and allows full evidence identities to wrap | `acea071a` | `atlas/v2/knowledge-detail.css` |
+| C0778 | Atlas compact related-fact links and reasoning recovery maintain accessible action targets | `acea071a` | `atlas/v2/knowledge-detail.css` |
+| C0779 | Atlas change-intent association indicates its pending state | `acea071a` | `atlas/v2/change-intent.tsx` |
+| C0780 | Atlas declared intent, work-package titles and prose preserve authored direction and paragraphs | `acea071a` | `atlas/v2/change-intent.tsx`, `atlas/v2/change-intent.css` |
+| C0781 | Atlas change-intent contract revision, source digest and work-package/object identifiers preserve technical direction | `acea071a` | `atlas/v2/change-intent.tsx` |
+| C0782 | Atlas change-intent evidence disclosures expose focus and a separate source-provenance boundary | `acea071a` | `atlas/v2/change-intent.css` |
+| C0783 | Atlas change-intent object entries distinguish consecutive objects and retain compact evidence and diff actions | `acea071a` | `atlas/v2/change-intent.css` |
+| C0784 | Atlas screen detail preserves exact registered screen, implementation and shared component identities | `acea071a` | `atlas/v2/screen-detail.tsx` |
+| C0785 | Atlas captured screen source has a named keyboard-accessible reader | `acea071a` | `atlas/v2/screen-detail.tsx` |
+| C0786 | Atlas screen investigation announces missing components and empty dependency states | `acea071a` | `atlas/v2/screen-detail.tsx` |
+| C0787 | Atlas screen dependency labels isolate authored names while directional glyphs follow reading direction | `acea071a` | `atlas/v2/screen-detail.tsx`, `atlas/v2/screen-workspace.css` |
+| C0788 | Atlas screen section exposes loading and preserves authored project identity | `acea071a` | `atlas/v2/screen-section-panel.tsx` |
+| C0789 | Atlas section renderer and adapter paths, import chain and digest evidence retain exact technical ordering | `acea071a` | `atlas/v2/screen-section-panel.tsx` |
+| C0790 | Atlas section captured-source reader has a named scrollable technical region with a distinct surface | `acea071a` | `atlas/v2/screen-section-panel.tsx`, `atlas/v2/screen-workspace.css` |
+| C0791 | Atlas screen section import chain and unresolved evidence entries retain separate reading boundaries | `acea071a` | `atlas/v2/screen-workspace.css` |
+| C0792 | Atlas compact screen evidence and investigation actions remain reachable with wrapping labels | `acea071a` | `atlas/v2/screen-workspace.css` |
+| C0793 | Atlas flow library announces missing guide and saved-flow states | `acea071a` | `atlas/v2/flow-workspace.tsx` |
+| C0794 | Atlas flow cards preserve authored labels and full saved-artifact identity | `acea071a` | `atlas/v2/flow-workspace.tsx` |
+| C0795 | Atlas flow reader preserves authored title, step explanation paragraphs and export error direction | `acea071a` | `atlas/v2/flow-workspace.tsx`, `atlas/v2/narrative.css` |
+| C0796 | Atlas flow object and manifest evidence retain technical ordering | `acea071a` | `atlas/v2/flow-workspace.tsx` |
+| C0797 | Atlas flow navigation preserves ordinal and icon geometry, mirrors its direction in RTL and retains scroll padding | `acea071a` | `atlas/v2/narrative.css` |
+| C0798 | Atlas flow expanded origin and compact reader controls retain distinct boundaries and reachable action targets | `acea071a` | `atlas/v2/narrative.css` |
+| C0799 | Inbox exposes filter removal when matching items remain, restores search focus and supports Escape to clear search | `41cc1191` | `inbox/inbox.tsx`, `inbox/inbox.css` |
+| C0800 | Inbox compact reader restores focus to its original row or search when the row is no longer visible | `41cc1191` | `inbox/inbox.tsx` |
+| C0801 | Inbox list exposes localized changing result counts and announces reader selection guidance | `41cc1191` | `inbox/inbox.tsx` |
+| C0802 | Inbox item list supports arrow and Home/End focus navigation without triggering triage or send | `41cc1191` | `inbox/inbox.tsx` |
+| C0803 | Inbox selected item and reply composer expose pending action state | `41cc1191` | `inbox/inbox-detail.tsx` |
+| C0804 | Inbox reader title and message preserve authored reading direction and a less restrictive title measure | `41cc1191` | `inbox/inbox-detail.tsx`, `inbox/inbox.css` |
+| C0805 | Inbox reply confirmation contains long draft previews in a named keyboard-scrollable region | `41cc1191` | `inbox/inbox-detail.tsx`, `inbox/inbox.css` |
+| C0806 | Inbox reply editor bounds its resize to the available viewport and retains scroll affordance | `41cc1191` | `inbox/inbox.css` |
+| C0807 | Inbox reader and list maintain scroll padding for focused content | `41cc1191` | `inbox/inbox.css` |
+| C0808 | Inbox connection form exposes pending state and technical email/URL editing without spellchecking | `41cc1191` | `inbox/controls.tsx` |
+| C0809 | Inbox feed setup preserves technical URL and authored feed-name direction | `41cc1191` | `inbox/feeds.tsx` |
+| C0810 | Inbox feed inventory exposes pending state and separates individual feed cards with readable titles | `41cc1191` | `inbox/feeds.tsx`, `inbox/inbox.css` |
+| C0811 | Inbox source retry times follow the active locale and feed retry time is announced | `41cc1191` | `inbox/feeds.tsx`, `inbox/slack-conversations.tsx`, `inbox/work.tsx` |
+| C0812 | Inbox Slack scope exposes pending state and preserves conversation names | `41cc1191` | `inbox/slack-conversations.tsx` |
+| C0813 | Inbox Slack scope actions occupy a distinct wrapping action group | `41cc1191` | `inbox/slack-conversations.tsx`, `inbox/inbox.css` |
+| C0814 | Inbox work-source configuration exposes pending state | `41cc1191` | `inbox/work.tsx` |
+| C0815 | Inbox work-source repository, project and environment fields retain technical direction without spellchecking | `41cc1191` | `inbox/work.tsx` |
+| C0816 | Inbox communication and calendar scope lists isolate technical IDs and authored names | `41cc1191` | `inbox/work.tsx` |
+| C0817 | Inbox source scope inventories bound scrolling to the viewport and retain readable labels beside checkboxes | `41cc1191` | `inbox/inbox.css` |
+| C0818 | Inbox source scope rows expose keyboard focus within the selection surface | `41cc1191` | `inbox/inbox.css` |
+| C0819 | Inbox source error messages retain a distinct readable boundary | `41cc1191` | `inbox/inbox.css` |
+| C0820 | Inbox compact source actions use balanced reachable targets | `41cc1191` | `inbox/inbox.css` |
+
+Source-level implementation checkpoint. Two atomic fast-forward product commits were applied to the existing craft branch. Related declarations supporting the same user-facing behavior are grouped; no-op substitutions are not counted. No manual CI dispatch, executed tests, rendered screenshots, branch creation or merge. Changes address evidence and reader presentation, focus and filter navigation, loading/error semantics, authored and technical text direction, and compact action geometry. No changes to Atlas knowledge generation, proof/receipt semantics, Inbox account acquisition, credential masking, reply confirmation, sending or triage rules. Pending qualification includes shared control regression checks, Atlas compact/RTL and recorded evidence rendering, Inbox keyboard/filter/reader journeys, source forms, palette parity, typecheck and guardrails. This is an implementation checkpoint, not acceptance evidence.
+
+**New cadence progress: 820 / 1,000 implemented, 0 / 1,000 qualified; block 4: 70 / 250.** 180 refinements remain before the consolidated qualification gate.
