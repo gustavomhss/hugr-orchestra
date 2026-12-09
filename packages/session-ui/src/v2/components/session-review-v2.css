@@ -587,3 +587,19 @@
 @media (prefers-reduced-motion: reduce) {
   [data-component="session-review-v2-sidebar-root"] [data-slot="session-review-v2-sidebar"][data-transition]:not([data-resizing]) { transition: none; }
 }
+
+@media (max-height: 420px) {
+  [data-slot="session-review-v2-empty-changes"],
+  [data-slot="session-review-v2-empty-no-git"] {
+    justify-content: safe center;
+    padding: 16px;
+    gap: 10px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+[data-slot="session-review-v2-empty-no-git"] > [data-component="button-v2"] {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

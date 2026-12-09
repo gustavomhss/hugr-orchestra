@@ -222,3 +222,30 @@
   [data-component="tool-error-card"] [data-slot="tool-error-card-chevron"] { transition: none; }
   [data-component="tool-error-card"] [data-slot="tool-error-card-loader"] { animation: none; }
 }
+
+[data-component="tool-error-card"] [data-slot="tool-error-card-trigger"] {
+  text-align: start;
+  align-items: flex-start;
+}
+[data-component="tool-error-card"] [data-slot="tool-error-card-labels"] {
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 6px;
+  overflow: visible;
+}
+[data-component="tool-error-card"] :is([data-slot="tool-error-card-title"], [data-slot="tool-error-card-subtitle"]) {
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  overflow: visible;
+}
+[data-component="tool-error-card"] [data-slot="tool-error-card-suffix"] {
+  padding-block: 8px;
+  padding-inline: 10px;
+  border-radius: var(--orchestra-radius-sm, 6px);
+  background: var(--v2-background-bg-base);
+  border: 1px solid var(--v2-border-border-muted);
+}
+[data-component="tool-error-card"]:dir(rtl):not([data-expanded]) [data-slot="tool-error-card-chevron"] {
+  transform: scaleX(-1);
+}

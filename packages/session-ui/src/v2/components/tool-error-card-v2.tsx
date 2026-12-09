@@ -131,17 +131,18 @@ export function ToolErrorCardV2(props: ToolErrorCardV2Props) {
         </span>
         <div data-slot="tool-error-card-main">
           <div data-slot="tool-error-card-labels">
-            <span data-slot="tool-error-card-title">{local.title}</span>
+            <span data-slot="tool-error-card-title" dir="auto">{local.title}</span>
             <span data-slot="tool-error-card-sep" aria-hidden="true">
               ·
             </span>
             <Show
               when={local.subtitleHref}
-              fallback={<span data-slot="tool-error-card-subtitle">{local.subtitle}</span>}
+              fallback={<span data-slot="tool-error-card-subtitle" dir="auto">{local.subtitle}</span>}
             >
               <a
                 data-slot="tool-error-card-subtitle"
                 href={local.subtitleHref!}
+                dir="auto"
                 onClick={(e) => e.stopPropagation()}
                 onPointerDown={(e) => e.stopPropagation()}
               >
@@ -158,7 +159,7 @@ export function ToolErrorCardV2(props: ToolErrorCardV2Props) {
       </Collapsible.Trigger>
       <Show when={hasSuffix()}>
         <Collapsible.Content data-slot="tool-error-card-content">
-          <div data-slot="tool-error-card-suffix">{local.suffix}</div>
+          <div data-slot="tool-error-card-suffix" dir="auto">{local.suffix}</div>
         </Collapsible.Content>
       </Show>
     </Collapsible>
