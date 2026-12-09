@@ -1,5 +1,7 @@
 # Launch readiness — remediation ledger
 
+> **Historical baseline and execution log.** The non-sandbox source/runtime campaign was merged through [#1959](https://github.com/gustavomhss/hugr-orchestra/pull/1959) on 2026-12-08 São Paulo / 2026-12-09 UTC. See the [final integration record](launch-readiness-final-2026-12-08.md) for the current disposition of every original LR/SB finding, exact-tree evidence, closed tranche PRs and remaining qualification limits. Pending and draft statements below describe their original observation times, not current campaign status. Sandbox #1933 remains open. No release approval is implied.
+
 Baseline: `df35be4d8466db9eca2dec566b91456891145d2f` (dev, 2026-12-07 São Paulo).
 This campaign covers launch remediation, not a new feature program. Sandbox architecture is explicitly deferred to a separate owner-approved campaign. Existing safety boundaries remain unchanged.
 
