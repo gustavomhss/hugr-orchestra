@@ -6,7 +6,7 @@ Gemini CLI harness integration for Plugin Mode. This module currently owns the A
 
 ## Public entry points and consumers
 
-- `./session`: one-conversation ACP transport over caller-owned byte streams.
+- `./session`: one-conversation ACP transport over caller-owned byte streams, exact model/thought-level selection and cancellation.
 - No production consumers until the qualification gates in the [Plugin Mode contract](../../../docs/specs/plugin-mode/contract.md) are met.
 
 ## Dependencies and boundaries
@@ -19,7 +19,7 @@ No generated files. The SDK handles ACP framing and notification validation.
 
 ## Persistence, identity and lifetime
 
-The connection returns the exact native session ID, to be persisted by its future ExecutionHost. No fallback to the last session, no implicit replay or retry. The stream owner must close the process on error or cancellation.
+The connection returns the exact native session ID, to be persisted by its future ExecutionHost. No fallback to the last session, no implicit replay or retry. Requested model and thinking IDs must be advertised and confirmed; a configuration drift or cancellation invalidates reuse. The stream owner must close the process on error or cancellation.
 
 ## Commands
 

@@ -42,7 +42,7 @@ The existing Claude design is preserved in [the Claude meta-harness specificatio
 
 ## Gemini candidate (not enabled)
 
-Prefer the official standalone CLI's ACP endpoint (`agy acp`) over plain print-mode streaming for session control, typed permission requests and explicit resume. This is a subprocess protocol, not an IDE integration. The `engine-gemini` module owns the first transport qualification with the existing ACP SDK. Its client refuses all permission requests, advertises no filesystem or terminal capabilities and is not registered in the product.
+Prefer the official standalone CLI's ACP endpoint (`agy acp`) over plain print-mode streaming for session control, typed permission requests and explicit resume. This is a subprocess protocol, not an IDE integration. The `engine-gemini` module owns transport qualification with the existing ACP SDK, including exact model/thought-level selection from vendor-advertised options, rejection of configuration drift, and cancellation without automatic replay. Its client refuses all permission requests, advertises no filesystem or terminal capabilities and is not registered in the product.
 
 Vendor documentation states that command-hook execution failures may be ignored. A hook alone is therefore not an enforcement boundary. Before production use, demonstrate fail-closed tool admission independently of hook health and verify that project/global permissions cannot open a path around Orchestra. Do not expose an enabled engine merely because the protocol supports permission prompts.
 

@@ -9,6 +9,7 @@ import {
   type RequestPermissionRequest,
   type RequestPermissionResponse,
   type SessionNotification,
+  type SessionConfigOption,
 } from "@agentclientprotocol/sdk"
 
 /**
@@ -21,6 +22,9 @@ export interface Options {
   readonly cwd: string
   readonly mcpServers?: ReadonlyArray<McpServer>
   readonly resumeID?: string
+  /** Exact values advertised by the vendor, never inferred from display names. */
+  readonly model?: string
+  readonly thoughtLevel?: string
   readonly onUpdate: (notification: SessionNotification) => void
 }
 
@@ -42,6 +46,7 @@ export async function open(options: Options) {
   let active = false
   let invalid = false
   let opening = true
+  let cancellationRequested = false
   const deny = () => Promise.reject(RequestError.methodNotFound("Unsupported client capability"))
   const connection = new ClientSideConnection(
     () => ({
@@ -52,13 +57,15 @@ export async function open(options: Options) {
       },
       sessionUpdate: async (notification) => {
         // Setup may send configuration updates. Do not publish replay/setup as a new response.
-        if (opening || !active || invalid) return
+        if (opening || invalid) return
         if (notification.sessionId !== sessionID) {
           invalid = true
           return
         }
         try {
-          options.onUpdate(notification)
+          if (notification.update.sessionUpdate === "config_option_update")
+            verifySelection(notification.update.configOptions, options)
+          if (active) options.onUpdate(notification)
         } catch {
           invalid = true
         }
@@ -73,6 +80,7 @@ export async function open(options: Options) {
     }),
     ndJsonStream(options.output, options.input),
   )
+  void connection.closed.then(() => { invalid = true })
   const initialized = await connection.initialize({
     protocolVersion: PROTOCOL_VERSION,
     clientCapabilities: {},
@@ -81,19 +89,34 @@ export async function open(options: Options) {
   if (initialized.protocolVersion !== PROTOCOL_VERSION) throw new Error("Unsupported Gemini ACP protocol version")
   const capabilities = initialized.agentCapabilities
   const setup = { cwd: options.cwd, mcpServers: [...(options.mcpServers ?? [])] }
+  let config: ReadonlyArray<SessionConfigOption>
   if (sessionID !== undefined) {
     if (!capabilities?.sessionCapabilities?.resume) throw new Error("Gemini ACP does not advertise session resume")
-    await connection.resumeSession({ ...setup, sessionId: sessionID })
+    const resumed = await connection.resumeSession({ ...setup, sessionId: sessionID })
+    config = resumed.configOptions ?? []
   } else {
     const created = await connection.newSession(setup)
     if (typeof created.sessionId !== "string" || !created.sessionId.trim()) throw new Error("Gemini ACP returned no session ID")
     sessionID = created.sessionId
+    config = created.configOptions ?? []
   }
   const id = sessionID
+  // Selecting the model can change the offered thinking levels. Use the full response to resolve the next option.
+  for (const [category, value] of selections(options)) {
+    const option = selector(config, category, value)
+    if (option.currentValue === value) continue
+    const selected = await connection.setSessionConfigOption({ sessionId: id, configId: option.id, value })
+    config = selected.configOptions
+    if (selector(config, category, value).currentValue !== value)
+      throw new Error(`Gemini ACP did not confirm the requested ${category}`)
+  }
+  verifySelection(config, options)
+  if (invalid) throw new Error("Gemini ACP connection closed during setup")
   opening = false
   return {
     id,
     capabilities,
+    configOptions: config,
     closed: connection.closed,
     async prompt(text: string) {
       if (invalid || active) throw new Error("Gemini ACP connection is unavailable or already prompting")
@@ -101,6 +124,10 @@ export async function open(options: Options) {
       try {
         const result = await connection.prompt({ sessionId: id, prompt: [{ type: "text", text }] })
         if (invalid) throw new Error("Gemini ACP session update failed qualification")
+        if (cancellationRequested && result.stopReason !== "cancelled")
+          throw new Error("Gemini ACP completed after cancellation; outcome must be reconciled")
+        // Cancellation never makes an ambiguous conversation eligible for another prompt.
+        if (result.stopReason === "cancelled") invalid = true
         return result
       } catch (error) {
         invalid = true
@@ -110,8 +137,39 @@ export async function open(options: Options) {
       }
     },
     async cancel() {
-      if (!active) return
-      await connection.cancel({ sessionId: id })
+      if (!active || cancellationRequested) return
+      cancellationRequested = true
+      try {
+        await connection.cancel({ sessionId: id })
+      } catch (error) {
+        invalid = true
+        throw error
+      }
     },
+  }
+}
+
+function selections(options: Options): ReadonlyArray<readonly ["model" | "thought_level", string]> {
+  return [
+    ...(options.model === undefined ? [] : [["model", options.model] as const]),
+    ...(options.thoughtLevel === undefined ? [] : [["thought_level", options.thoughtLevel] as const]),
+  ]
+}
+
+function selector(config: ReadonlyArray<SessionConfigOption>, category: "model" | "thought_level", value: string) {
+  const matches = config.filter((option) => option.category === category)
+  const selected = matches[0]
+  if (matches.length !== 1 || !selected || selected.type !== "select")
+    throw new Error(`Gemini ACP has no unambiguous ${category} selector`)
+  const values = selected.options.flatMap((option) => "options" in option ? option.options.map((item) => item.value) : [option.value])
+  if (!value.trim() || values.filter((item) => item === value).length !== 1)
+    throw new Error(`Gemini ACP does not offer the requested ${category}`)
+  return selected
+}
+
+function verifySelection(config: ReadonlyArray<SessionConfigOption>, options: Options) {
+  for (const [category, value] of selections(options)) {
+    if (selector(config, category, value).currentValue !== value)
+      throw new Error(`Gemini ACP did not confirm the requested ${category}`)
   }
 }
