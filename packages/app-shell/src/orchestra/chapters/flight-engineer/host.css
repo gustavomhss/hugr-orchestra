@@ -302,3 +302,32 @@
 .fe-note[data-tone="bad"] {
   color: var(--mx-bad);
 }
+
+.fe-home-text .mx-link {
+  text-align: start;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.fe-home-text .mx-link:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: 2px;
+  border-radius: var(--orchestra-radius-xs);
+}
+.fe-modal .mx-dialog-head > .mx-link {
+  flex: none;
+}
+.fe-choice:has(input:focus-visible) {
+  outline-offset: -2px;
+}
+@media (max-width: 420px) {
+  .fe-home-actions {
+    flex: 1 1 100%;
+  }
+  .fe-home-actions > .mx-btn {
+    flex: 1 1 112px;
+    min-block-size: 36px;
+    justify-content: center;
+    text-align: center;
+  }
+}

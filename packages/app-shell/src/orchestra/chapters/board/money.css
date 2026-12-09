@@ -504,7 +504,7 @@
   cursor: pointer;
 }
 
-.money-form fieldset label {
+.money-decision .money-form fieldset label {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
@@ -513,7 +513,7 @@
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-sm);
 }
-.money-form fieldset label > input {
+.money-decision .money-form fieldset label > input {
   grid-row: 1 / 3;
   margin-block-start: 3px;
 }
@@ -524,11 +524,11 @@
 .money-form .money-option-consequence {
   grid-column: 2;
 }
-.money-form fieldset label:has(input:checked) {
+.money-decision .money-form fieldset label:has(input:checked) {
   border-color: var(--mx-blue);
   background: var(--mx-soft);
 }
-.money-form fieldset label:has(input:focus-visible) {
+.money-decision .money-form fieldset label:has(input:focus-visible) {
   outline: 2px solid var(--mx-blue);
   outline-offset: -2px;
 }

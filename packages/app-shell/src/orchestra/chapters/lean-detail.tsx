@@ -15,6 +15,7 @@ export function LeanDetail(props: LeanViewProps & { itemID: LeanCoverage.ItemID;
   return (
     <section
       class="lean-detail"
+      aria-busy={props.historyLoading}
       id={`lean-history-${props.itemID}`}
       aria-label={language.t("lean.page.history")}
       onKeyDown={(event) => {
@@ -39,7 +40,7 @@ export function LeanDetail(props: LeanViewProps & { itemID: LeanCoverage.ItemID;
         </p>
       </Show>
       <Show when={props.historyError}>
-        <p class="mx-error" role="alert">
+        <p class="mx-error" role="alert" dir="auto">
           {props.historyError}
         </p>
         <button
@@ -62,7 +63,7 @@ export function LeanDetail(props: LeanViewProps & { itemID: LeanCoverage.ItemID;
         {(data) => (
           <>
             <Show when={!data().complete}>
-              <p class="lean-notice">{language.t("lean.page.partial")}</p>
+              <p class="lean-notice" role="status">{language.t("lean.page.partial")}</p>
             </Show>
             <Show
               when={data().executions.length}
@@ -76,7 +77,7 @@ export function LeanDetail(props: LeanViewProps & { itemID: LeanCoverage.ItemID;
                 <For each={data().executions}>
                   {(execution) => (
                     <li data-lean-execution={execution.callID}>
-                      <code dir="ltr">{execution.command}</code>
+                      <code dir="ltr" title={execution.command}>{execution.command}</code>
                       <Show when={execution.commandTruncated}>
                         <span class="mx-badge">{language.t("lean.page.commandTruncated")}</span>
                       </Show>

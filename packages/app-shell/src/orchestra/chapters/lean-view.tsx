@@ -60,7 +60,7 @@ export function LeanProfileView(props: LeanViewProps) {
       }
     >
       <div class="lean-page">
-        <dl class="mx-card lean-summary" aria-label={language.t("lean.page.summary")}>
+        <dl class="mx-card lean-summary" aria-busy={props.loading} aria-label={language.t("lean.page.summary")}>
           <div class="lean-total">
             <dt>{language.t("lean.page.bytes")}</dt>
             <dd>
@@ -98,7 +98,7 @@ export function LeanProfileView(props: LeanViewProps) {
           </button>
         </div>
         <Show when={props.error}>
-          <p class="mx-error" role="alert">
+          <p class="mx-error" role="alert" dir="auto">
             {props.error}
           </p>
         </Show>
@@ -171,6 +171,7 @@ function LeanItems(props: LeanViewProps) {
         <input
           ref={searchInput}
           type="search"
+          dir="auto"
           class="mx-search"
           aria-label={language.t("lean.page.search")}
           placeholder={language.t("lean.page.search")}

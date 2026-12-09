@@ -810,3 +810,77 @@
   color: var(--mx-strong);
   font-size: var(--orchestra-font-size-sm);
 }
+
+.fe-detail-head h2 > bdi {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.fe-detail-head .fe-edit {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.fe-summary {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-inline-size: 78ch;
+  line-height: 1.7;
+}
+.fe-settings > .mx-card-top {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.fe-settings > .mx-card-top > span[role="group"] {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.fe-key-form > input {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.fe-key-form > input:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+}
+.fe-states button {
+  min-block-size: 32px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@container flight-engineer (max-width: 420px) {
+  .fe-detail-head {
+    flex-wrap: wrap;
+  }
+  .fe-detail-head > .mx-grow {
+    flex-basis: 100%;
+  }
+  .fe-detail-head > .mx-btn {
+    min-block-size: 36px;
+  }
+  .fe-key-form > input {
+    flex: 1 1 100%;
+    min-block-size: 36px;
+  }
+  .fe-key-form > .mx-btn {
+    flex: 1 1 112px;
+    min-block-size: 36px;
+    justify-content: center;
+    text-align: center;
+  }
+  .fe-states {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    inline-size: 100%;
+  }
+  .fe-states button {
+    min-inline-size: 0;
+    min-block-size: 36px;
+    padding-inline: 5px;
+  }
+  .fe-more > .mx-btn {
+    inline-size: 100%;
+    min-block-size: 36px;
+    justify-content: center;
+  }
+}

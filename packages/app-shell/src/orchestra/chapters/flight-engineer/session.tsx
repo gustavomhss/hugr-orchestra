@@ -74,7 +74,7 @@ function Idle(props: { flight: Flight; openSettings: () => void }) {
             when={readiness()}
             fallback={
               <Show when={!props.flight.store.readinessFailed}>
-                <p class="fe-quiet">{t("orchestra.flightEngineer.readiness.loading")}</p>
+                <p class="fe-quiet" role="status">{t("orchestra.flightEngineer.readiness.loading")}</p>
               </Show>
             }
           >
@@ -234,13 +234,14 @@ function Running(props: { flight: Flight; run: RunningState }) {
           fallback={
             <h2 id="fe-run-title" class="fe-run-title">
               <button type="button" class="fe-rename" title={t("orchestra.flightEngineer.rename")} onClick={() => setDraft(props.run.title)}>
-                {props.run.title}
+                <bdi>{props.run.title}</bdi>
               </button>
             </h2>
           }
         >
           <input
             class="fe-title-input"
+            dir="auto"
             aria-label={t("orchestra.flightEngineer.rename")}
             value={draft()}
             ref={(element) => queueMicrotask(() => element.select())}

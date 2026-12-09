@@ -282,7 +282,7 @@ export function MeetingDetail(props: { meetings: Meetings | undefined; id: strin
           <h3>{title}</h3>
           <Show
             when={list().length > 0}
-            fallback={<p class="mx-empty">{t("orchestra.flightEngineer.detail.allHidden")}</p>}
+            fallback={<p class="mx-empty" role="status">{t("orchestra.flightEngineer.detail.allHidden")}</p>}
           >
             <ul class="fe-items">
               <For each={list()}>{render}</For>
@@ -319,7 +319,7 @@ export function MeetingDetail(props: { meetings: Meetings | undefined; id: strin
                       when={store.editing}
                       fallback={
                         <h2>
-                          {detail().meeting.title}
+                          <bdi>{detail().meeting.title}</bdi>
                           <button type="button" class="mx-link fe-edit" onClick={() => setStore("editing", true)}>
                             {t("orchestra.flightEngineer.rename")}
                           </button>
@@ -328,6 +328,7 @@ export function MeetingDetail(props: { meetings: Meetings | undefined; id: strin
                     >
                       <input
                         class="fe-title-input"
+                        dir="auto"
                         value={detail().meeting.title}
                         aria-label={t("orchestra.flightEngineer.rename")}
                         ref={(el) => queueMicrotask(() => el.select())}
@@ -381,7 +382,7 @@ export function MeetingDetail(props: { meetings: Meetings | undefined; id: strin
                 <Show when={detail().card.status === "ready"}>
                   <section class="mx-card fe-section">
                     <h3>{t("orchestra.flightEngineer.detail.summary")}</h3>
-                    <p class="fe-summary">{detail().card.summary}</p>
+                    <p class="fe-summary" dir="auto">{detail().card.summary}</p>
                   </section>
                   {section(t("orchestra.flightEngineer.detail.decisions"), detail().card.decisions, (item) =>
                     row(item),

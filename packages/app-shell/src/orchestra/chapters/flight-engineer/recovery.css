@@ -58,3 +58,17 @@
 @container flight-engineer (max-width: 420px) {
   .fe-recovery-actions > .mx-btn { flex: 1 1 120px; justify-content: center; text-align: center; }
 }
+
+.fe-recovery-confirm {
+  padding: 14px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-soft);
+}
+.fe-recovery-confirm > h3 {
+  font-size: var(--orchestra-font-size-lg);
+}
+.fe-recovery-item > p[role="status"] {
+  line-height: 1.6;
+  color: var(--mx-strong);
+}
