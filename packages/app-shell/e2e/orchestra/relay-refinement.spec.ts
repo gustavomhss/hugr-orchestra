@@ -211,11 +211,55 @@ for (const scheme of ["dark", "light"] as const) {
         rule(page).locator('.wf-rule-cond[data-node="delete"]').getByRole("textbox", { name: "Matches", exact: true }),
       ).toHaveValue("rm -rf *")
       await expect(rule(page).locator('[data-slot="hook-rule-then"]')).toBeVisible()
+      if (width === 390) {
+        const condition = rule(page).locator('.wf-rule-cond[data-node="push"]')
+        const remove = condition.locator("button.mx-btn.icon")
+        await expect(remove).toHaveCSS("min-height", "36px")
+        await expect.poll(() => condition.evaluate((row) => {
+          const bounds = row.getBoundingClientRect()
+          const input = row.querySelector("input")!.getBoundingClientRect()
+          const button = row.querySelector("button")!.getBoundingClientRect()
+          return input.width > 0 && button.width >= 36 &&
+            input.left >= bounds.left - 1 && button.right <= bounds.right + 1 &&
+            Math.abs(input.top - button.top) <= 1
+        })).toBe(true)
+      }
       await noPageOverflow(page)
       await capture(page, info, `${scheme}-${width}-hook-list`)
     })
   }
 }
+
+test("relay refinement: compact hook order preserves names, states and reachable controls", async ({ page }, info) => {
+  await page.setViewportSize({ width: 390, height: 740 })
+  const state = await setupRelay(page, { view: "defaults" })
+  const longName = "Review the complete integration and compatibility verification for maintained workspace hooks"
+  state.documents.find((item) => item.id === "ask-shell")!.name = longName
+  state.installs.find((item) => item.document === "ask-shell")!.enabled = false
+  await page.goto("/orchestra/hooks")
+  await page.getByRole("button", { name: "Order", exact: true }).click()
+  const dialog = page.getByRole("dialog", { name: "Hook order", exact: true })
+  const row = dialog.locator('[data-install="inst-ask"]')
+  const name = row.locator(".hk-order-name")
+  await expect(name).toHaveText(longName)
+  await expect(name).toHaveAttribute("title", longName)
+  await expect(row.locator(".mx-badge")).toHaveText("Paused")
+  await expect.poll(() => row.evaluate((element) => {
+    const bounds = element.getBoundingClientRect()
+    const name = element.querySelector(".hk-order-name")!.getBoundingClientRect()
+    const badge = element.querySelector(".mx-badge")!.getBoundingClientRect()
+    const up = element.querySelector('[data-move="up"]')!.getBoundingClientRect()
+    const down = element.querySelector('[data-move="down"]')!.getBoundingClientRect()
+    return name.width > 0 && badge.width > 0 && up.width >= 36 && down.width >= 36 &&
+      name.bottom <= badge.top + 1 && name.bottom <= up.top + 1 &&
+      [name, badge, up, down].every((box) => box.left >= bounds.left - 1 && box.right <= bounds.right + 1)
+  })).toBe(true)
+  await noPageOverflow(page)
+  await capture(page, info, "hook-order-compact")
+  await dialog.getByRole("button", { name: "Done", exact: true }).click()
+  await expect(dialog).toHaveCount(0)
+  expect(state.writes).toEqual([])
+})
 
 test("relay refinement: a template's missing context leads to its field, then phases and a new step can be published", async ({
   page,
