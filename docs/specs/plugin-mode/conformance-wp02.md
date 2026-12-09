@@ -133,3 +133,15 @@ UI discovery now consumes the generated client, refuses unqualified/unavailable 
 | `7af012e` / [48402275345](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48402275345) | Production Chromium provider chapter | 4 passed, 2 failed. Both failures reported enabled for DOM options containing the native disabled attribute; correct assertions to the browser's actual HTMLOptionElement.disabled property, retaining all engine-write and sign-in assertions. Retest required. |
 
 The concurrent visual campaign #1977 advanced `dev` from `8a5e61a` to `77b5043`. Compared complete changed directory trees, finding four shared files: provider browser spec, agent profile, Claude mode section and providers list. Merge candidate `d74f17b` contains both parents, exactly the original 80 plugin paths relative to the new dev base, with 76 unchanged plugin blob identities and four deliberately combined files. All other dev paths remain untouched. The original visual search assertions, accessibility refinements and provider layout changes are preserved. The PR was verified mergeable at this merge commit; final combined-head qualification remains pending.
+
+
+## WP03 — shared delivery and reconciled selector evidence
+
+| Revision / run | Scope | Result |
+| --- | --- | --- |
+| `b05efcc` / [48403390412](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48403390412) | Production Chromium provider chapter, native option gating and reconciled visual tests | Success. |
+| `b05efcc` / [48403396176](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48403396176) | Reconciled app unit regressions | Success. |
+| `daa3525` / [48403983787](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48403983787) | Shared durable cursor, actual multi-host runner turns, boundary and port regressions | Success. |
+| `daa3525` / [48403988954](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48403988954) | Claude cursor compatibility, context and host delivery | Success. |
+
+Guards and Atlas Guard passed on both product revisions. The original Claude cursor implementation now has a single Core owner, `HostedDelivery.select`; the compatibility wrapper keeps its original diagnostic and serialized state format. The next extraction reuses that owner for per-turn baseline/update reservation, compaction recall, native archive ownership and explicit consumed-input settlement. The adapter still decides when its protocol established acceptance, owns native IDs and maps its native context channel; no second transcript or transport acknowledgement is introduced. The new cut requires its own scoped regression receipts before qualification.

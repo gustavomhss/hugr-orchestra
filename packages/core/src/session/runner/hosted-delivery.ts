@@ -1,5 +1,8 @@
 export * as HostedDelivery from "./hosted-delivery"
 
+import { createHash } from "node:crypto"
+import { Effect } from "effect"
+import { SessionMessage } from "../message"
 import type { ExecutionHost } from "./execution-host"
 
 type Cursor = { readonly through: number; readonly exceptions: readonly string[] }
@@ -69,4 +72,67 @@ function read(value: unknown, label: string) {
     !cursor.exceptions.every((id): id is string => typeof id === "string"))
     throw new Error(`${label} delivery cursor is invalid; refusing to replay possibly delivered input`)
   return { record, cursor: { through: cursor.through, exceptions: cursor.exceptions } satisfies Cursor, ids: [...legacy, ...cursor.exceptions] }
+}
+
+/**
+ * Prepare one hosted turn's context and delivery bookkeeping. The adapter owns transport evidence: taking the
+ * context or enqueueing a prompt is not a durable receipt. Only call acknowledgeTurn when the adapter's
+ * protocol establishes the initial input and taken context were accepted. Native conversation IDs stay adapter-owned.
+ */
+export function prepare(
+  turn: Pick<ExecutionHost.Turn, "history" | "historyEntries" | "context" | "memory" | "state">,
+  stored: unknown,
+  label = "Hosted engine",
+) {
+  const delivery = select(turn, stored, label)
+  const state = isRecord(stored) ? stored : {}
+  const contextText = turn.context.filter(Boolean).join("\n\n")
+  const contextHash = contextText ? createHash("sha256").update(contextText).digest("hex") : undefined
+  const context = { sent: false, updated: false }
+  const owned = new Set<string>()
+  const consumed = new Set<string>()
+
+  return {
+    pending: delivery.pending,
+    /** Reserve the changed baseline and unsent updates once for the adapter's native context channel. */
+    takeContext() {
+      if (context.sent || context.updated) return undefined
+      const baseline = contextHash && contextHash !== state.contextHash ? contextText : undefined
+      const text = [baseline, ...delivery.unsent.map((message) => message.text)].filter(Boolean).join("\n\n")
+      if (!text) return undefined
+      context.sent = baseline !== undefined
+      context.updated = delivery.unsent.length > 0
+      return text
+    },
+    /** Compaction recall does not itself acknowledge input or change the persisted context hash. */
+    recall(memory?: string) {
+      return [contextText, ...delivery.updates.map((message) => message.text), memory].filter(Boolean).join("\n\n")
+    },
+    /** Archive context the native conversation already owns; save the archive ID without acknowledging pending input. */
+    archive(input: Omit<Parameters<ExecutionHost.Turn["memory"]["archive"]>[0], "messageID">) {
+      const messageID = SessionMessage.ID.create()
+      return turn.memory.archive({ ...input, messageID }).pipe(
+        Effect.andThen(Effect.sync(() => owned.add(messageID))),
+        Effect.andThen(turn.state.update((value) => delivery.acknowledge(value, owned))),
+        // Join the archive and ownership writes even when the adapter hook is interrupted.
+        Effect.uninterruptible,
+      )
+    },
+    /** Record only steering IDs the native protocol confirmed; the runner's consumed port stays adapter-driven. */
+    recordConsumed(ids: Iterable<string>) {
+      for (const id of ids) consumed.add(id)
+    },
+    /** The adapter calls this inside its serialized state update after native handoff evidence. */
+    acknowledgeTurn(value: unknown) {
+      return {
+        ...delivery.acknowledge(value, [
+          ...delivery.pending.map((item) => item.id),
+          ...owned,
+          ...consumed,
+          ...(context.updated ? delivery.unsent.map((item) => item.id) : []),
+        ]),
+        ...(context.sent ? { contextHash } : {}),
+      }
+    },
+  }
 }

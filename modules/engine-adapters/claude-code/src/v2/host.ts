@@ -4,8 +4,7 @@ import type { CanUseTool, HookCallback, PermissionResult, SDKMessage, SDKUserMes
 import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js"
 import type { Host } from "@orchestra/core/host"
 import { makeLocationNode } from "@orchestra/core/effect/app-node"
-import { ExecutionHost } from "@orchestra/core/session/runner"
-import { SessionMessage } from "@orchestra/core/session/message"
+import { ExecutionHost, HostedDelivery } from "@orchestra/core/session/runner"
 import { LLMEvent, type ToolDefinition } from "@orchestra/llm"
 import { Cause, Duration, Effect, Layer, Stream } from "effect"
 import { createHash, randomUUID } from "node:crypto"
@@ -22,7 +21,6 @@ import { ClaudeCodeOutput } from "./output"
 import { ClaudeCodeRecord } from "./record"
 import { ClaudeCodeEvents } from "./events"
 import { ClaudeCodeContext } from "./context"
-import { ClaudeCodeDelivery } from "./delivery"
 import { settleHook, type Decision } from "./tool-hooks"
 
 export const ID = "claude-code"
@@ -169,12 +167,8 @@ export const make = Effect.gen(function* () {
           yield* Effect.promise(() => tails.get(turn.session.id)?.done ?? Promise.resolve())
           const stored = yield* turn.state.get
           const state = ClaudeCodeTranscript.record(stored) ? stored : {}
-          const delivery = ClaudeCodeDelivery.select(turn, state)
-          const pending = delivery.pending
-          // System Context changes published after the baseline (`ContextUpdated`) reach history as `system` messages;
-          // the baseline alone would leave Claude Code on the session's first context until a compaction.
-          const unsent = delivery.unsent
-          const lowered = yield* Effect.try({ try: () => pending.flatMap(ClaudeCodeContext.input), catch: (error) => error }).pipe(Effect.result)
+          const delivery = HostedDelivery.prepare(turn, state, "Claude Code")
+          const lowered = yield* Effect.try({ try: () => delivery.pending.flatMap(ClaudeCodeContext.input), catch: (error) => error }).pipe(Effect.result)
           if (lowered._tag === "Failure") return Stream.make(LLMEvent.providerError({ message: String(lowered.failure) }))
           const prompt = ClaudeCodeContext.prompt(lowered.success)
           if (lowered.success.length === 0) return Stream.make(LLMEvent.stepStart({ index: 0 }), LLMEvent.stepFinish({ index: 0, reason: "stop" }))
@@ -190,11 +184,6 @@ export const make = Effect.gen(function* () {
           const outside = (tool: string) =>
             scope !== undefined &&
             (tool === SKILL || !scope.tools.includes(tool === "AskUserQuestion" ? "question" : safetyCall(tool, {}).tool))
-          // The Context Epoch baseline and workflow instructions go in once per change, beside the prompt.
-          const contextText = turn.context.filter(Boolean).join("\n\n")
-          const contextHash = contextText ? createHash("sha256").update(contextText).digest("hex") : undefined
-          // `sent`: the baseline went out; `updated`: the unsent updates did. Only what the hook sent counts as delivered.
-          const context = { sent: false, updated: false }
           // Claude Code's tool_use ids for Orchestra tools, learned at the gate, oldest first; the MCP request does not
           // carry its id. A request takes the oldest id with the same tool and arguments (`pairKey`) and, when the hook
           // and the request disagree on the arguments (defaults filled in, a number normalized), the oldest for the same
@@ -307,13 +296,9 @@ export const make = Effect.gen(function* () {
           // Claude Code's documented channel for context beside a prompt. The baseline goes when it changed since the
           // Claude Code session last received it, the updates it has not received after it, once per turn.
           const prompted: HookCallback = (input) => {
-            if (input.hook_event_name !== "UserPromptSubmit" || context.sent || context.updated) return Promise.resolve({})
-            const baseline = contextHash && contextHash !== state.contextHash ? contextText : undefined
-            const additionalContext = [baseline, ...unsent.map((message) => message.text)].filter(Boolean).join("\n\n")
-            if (!additionalContext) return Promise.resolve({})
-            context.sent = baseline !== undefined
-            context.updated = unsent.length > 0
-            return Promise.resolve({ hookSpecificOutput: { hookEventName: "UserPromptSubmit" as const, additionalContext } })
+            if (input.hook_event_name !== "UserPromptSubmit") return Promise.resolve({})
+            const additionalContext = delivery.takeContext()
+            return Promise.resolve(additionalContext ? { hookSpecificOutput: { hookEventName: "UserPromptSubmit" as const, additionalContext } } : {})
           }
           // What Orchestra keeps beyond Claude Code's own summary comes back right after a compaction, with the context
           // the summary may have dropped; the summary itself is archived in the session. A failure here never fails the turn.
@@ -323,22 +308,15 @@ export const make = Effect.gen(function* () {
               (text) => text,
               () => undefined,
             ).then((text) => {
-              const joined = [contextText, ...delivery.updates.map((message) => message.text), text].filter(Boolean).join("\n\n")
+              const joined = delivery.recall(text)
               return joined ? { hookSpecificOutput: { hookEventName: "SessionStart" as const, additionalContext: joined } } : {}
             })
           }
           // The SDK already owns its compaction summary; only newly materialized Orchestra context is replayed.
-          const owned = new Set<string>()
           const archive: HookCallback = (input, _toolUseID, options) => {
             if (input.hook_event_name !== "PostCompact") return Promise.resolve({})
-            const messageID = SessionMessage.ID.create()
             return Effect.runPromise(
-              turn.memory.archive({ summary: input.compact_summary, trigger: input.trigger, nativeSessionID: input.session_id, messageID }).pipe(
-                Effect.andThen(Effect.sync(() => owned.add(messageID))),
-                Effect.andThen(turn.state.update((value) => delivery.acknowledge(value, owned))),
-                // Once published, ownership must be saved even if the hook's caller is cancelled between these writes.
-                Effect.uninterruptible,
-              ),
+              delivery.archive({ summary: input.compact_summary, trigger: input.trigger, nativeSessionID: input.session_id }),
               { signal: options.signal },
             ).then(() => ({}), () => ({}))
           }
@@ -346,14 +324,12 @@ export const make = Effect.gen(function* () {
           const sent = randomUUID()
           // Steers that arrive while the query runs go into its input; the uuid says which one Claude Code consumed.
           const steered = new Map<string, string>()
-          const consumed = new Set<string>()
           // An assistant-level error (billing, rate limit, ...) fails the turn unless a later frame supersedes it.
           const failure: { uuid?: string; message?: string } = {}
           const deliver = (sessionId: string) =>
             turn.state.update((value) => ({
-              ...delivery.acknowledge(value, [...pending.map((item) => item.id), ...owned, ...consumed, ...(context.updated ? unsent.map((item) => item.id) : [])]),
+              ...delivery.acknowledgeTurn(value),
               sessionId,
-              ...(context.sent ? { contextHash } : {}),
             }))
           // The reasoning picker's level, when it is one Claude Code accepts.
           const effort = EFFORTS.find((level) => level === turn.model?.variant)
@@ -420,10 +396,7 @@ export const make = Effect.gen(function* () {
               // A taken prompt that was answered, or whose turn ended without a result, is in Claude Code's transcript.
               const settle = Effect.suspend(() =>
                 progress.handed && (progress.answered || !progress.resulted)
-                  ? turn.state.update((value) => ({
-                        ...delivery.acknowledge(value, [...pending.map((item) => item.id), ...owned, ...consumed, ...(context.updated ? unsent.map((item) => item.id) : [])]),
-                        ...(context.sent ? { contextHash } : {}),
-                    }))
+                  ? turn.state.update(delivery.acknowledgeTurn)
                   : Effect.void,
               )
               if (!live.keep) return stopped(live, turn, "the provider turn ended before completion; closing its query may stop this work").pipe(
@@ -492,7 +465,7 @@ export const make = Effect.gen(function* () {
                 if (message.type === "assistant" && message.parent_tool_use_id === null && !message.error) {
                   const echoed = message.user_message_uuids ?? (message.user_message_uuid ? [message.user_message_uuid] : [])
                   const steers = echoed.flatMap((uuid) => steered.get(uuid) ?? [])
-                  steers.forEach((id) => consumed.add(id))
+                  delivery.recordConsumed(steers)
                   if (echoed.includes(sent) || steers.length) yield* deliver(message.session_id)
                   yield* Effect.forEach(steers, turn.consumed, { discard: true })
                 }

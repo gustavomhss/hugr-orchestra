@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test"
+import { Effect } from "effect"
 import { SessionMessage } from "@orchestra/core/session/message"
 import { HostedDelivery, type ExecutionHost } from "@orchestra/core/session/runner"
 
@@ -47,4 +48,73 @@ test("invalid cursor versions, sequence values and exception lists fail closed",
     expect(() => HostedDelivery.select(turn, { delivery })).toThrow("refusing to replay")
     expect(() => HostedDelivery.select(turn, {}).acknowledge({ delivery }, ["msg_first"])).toThrow("refusing to replay")
   }
+})
+
+
+function contextFixture(stored: unknown = {}) {
+  const entries = history(["msg_first", "msg_update", "msg_last"]).historyEntries.map((entry) =>
+    entry.message.id === "msg_update" ? { ...entry, message: { ...entry.message, type: "system" as const, text: "Board changed" } } : entry)
+  const state: { value: unknown } = { value: stored }
+  const archives: Parameters<ExecutionHost.Turn["memory"]["archive"]>[0][] = []
+  const turn = {
+    context: ["Baseline", "", "Workflow"],
+    history: entries.map((entry) => entry.message),
+    historyEntries: entries,
+    state: {
+      get: Effect.sync(() => state.value),
+      update: (fn: (value: unknown) => unknown) => Effect.sync(() => { state.value = fn(state.value) }),
+    },
+    memory: {
+      recall: Effect.succeed("Todos"),
+      archive: (input: Parameters<ExecutionHost.Turn["memory"]["archive"]>[0]) => Effect.sync(() => { archives.push(input) }),
+    },
+  } satisfies Pick<ExecutionHost.Turn, "history" | "historyEntries" | "context" | "state" | "memory">
+  return { state, turn, archives }
+}
+
+test("taking context reserves its native payload but does not acknowledge delivery", () => {
+  const fixture = contextFixture({ nativeConversation: "legacy", custom: true })
+  const delivery = HostedDelivery.prepare(fixture.turn, fixture.state.value)
+  expect(delivery.pending.map((message) => message.id)).toEqual(["msg_first", "msg_last"])
+  expect(delivery.takeContext()).toBe("Baseline\n\nWorkflow\n\nBoard changed")
+  expect(delivery.takeContext()).toBeUndefined()
+  expect(fixture.state.value).toEqual({ nativeConversation: "legacy", custom: true })
+  // A new attempt without a saved receipt must offer exactly the same payload.
+  expect(HostedDelivery.prepare(fixture.turn, fixture.state.value).takeContext()).toBe("Baseline\n\nWorkflow\n\nBoard changed")
+  const settled = delivery.acknowledgeTurn(fixture.state.value)
+  expect(settled).toMatchObject({ nativeConversation: "legacy", custom: true,
+    contextHash: expect.stringMatching(/^[a-f0-9]{64}$/), delivery: { through: 20, exceptions: [] } })
+  const next = HostedDelivery.prepare(fixture.turn, settled)
+  expect(next.pending).toEqual([])
+  expect(next.takeContext()).toBeUndefined()
+  expect(next.recall("Todos")).toBe("Baseline\n\nWorkflow\n\nBoard changed\n\nTodos")
+  expect(HostedDelivery.prepare({ ...fixture.turn, context: ["New baseline"] }, settled).takeContext()).toBe("New baseline")
+})
+
+test("a prompt receipt without native context handoff cannot acknowledge the unsent system update", () => {
+  const fixture = contextFixture()
+  const delivery = HostedDelivery.prepare(fixture.turn, fixture.state.value)
+  expect(delivery.recall()).toBe("Baseline\n\nWorkflow\n\nBoard changed")
+  const settled = delivery.acknowledgeTurn(fixture.state.value)
+  expect(settled).toEqual({ delivery: { version: 1, through: 0, exceptions: ["msg_last"] } })
+  const next = HostedDelivery.prepare(fixture.turn, settled)
+  expect(next.pending).toEqual([])
+  expect(next.takeContext()).toBe("Baseline\n\nWorkflow\n\nBoard changed")
+})
+
+test("native archives are acknowledged independently; only confirmed steering IDs enter the turn receipt", async () => {
+  const fixture = contextFixture({ nativeConversation: "fixture" })
+  const delivery = HostedDelivery.prepare(fixture.turn, fixture.state.value)
+  await Effect.runPromise(delivery.archive({ summary: "Earlier context", trigger: "auto", nativeSessionID: "fixture" }))
+  expect(fixture.archives).toHaveLength(1)
+  const archived = fixture.archives[0]?.messageID
+  expect(archived).toBeDefined()
+  expect(fixture.state.value).toEqual({ nativeConversation: "fixture", delivery: { version: 1, through: -1, exceptions: [archived] } })
+  expect(HostedDelivery.prepare(fixture.turn, fixture.state.value).pending.map((message) => message.id)).toEqual(["msg_first", "msg_last"])
+  delivery.recordConsumed(["msg_steer_confirmed", "msg_steer_confirmed"])
+  delivery.takeContext()
+  expect(delivery.acknowledgeTurn(fixture.state.value)).toMatchObject({
+    nativeConversation: "fixture",
+    delivery: { through: 20, exceptions: [archived, "msg_steer_confirmed"] },
+  })
 })
