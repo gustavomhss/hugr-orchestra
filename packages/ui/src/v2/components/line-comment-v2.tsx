@@ -137,7 +137,7 @@ export function LineCommentEditorV2(props: LineCommentEditorV2Props) {
   }
 
   function selectMention(item: { path: string } | undefined) {
-    if (!item) return
+    if (!item || !mentionReady()) return
 
     const textarea = textareaRef
     const query = currentMention()
@@ -168,7 +168,8 @@ export function LineCommentEditorV2(props: LineCommentEditorV2Props) {
     onSelect: selectMention,
   })
 
-  const mentionVisible = () => mentionOpen() && mention.flat().length > 0
+  const mentionReady = () => mentionOpen() && !mention.grouped.loading && !mention.grouped.error && mention.filter() === currentMention()?.query
+  const mentionVisible = () => mentionReady() && mention.flat().length > 0
   const activeMentionIndex = () => mention.flat().findIndex((item) => item.path === mention.active())
   const mentionId = (index: number) => `${listId}-${index}`
   createEffect(() => {
@@ -198,6 +199,7 @@ export function LineCommentEditorV2(props: LineCommentEditorV2Props) {
   }
 
   const selectActiveMention = () => {
+    if (!mentionReady()) return
     const items = mention.flat()
     if (items.length === 0) return
     const active = mention.active()
@@ -258,7 +260,7 @@ export function LineCommentEditorV2(props: LineCommentEditorV2Props) {
                 }
 
                 if (e.key === "Tab") {
-                  if (mention.flat().length === 0) return
+                  if (!mentionVisible()) return
                   e.preventDefault()
                   selectActiveMention()
                   return
@@ -266,7 +268,11 @@ export function LineCommentEditorV2(props: LineCommentEditorV2Props) {
 
                 const nav = e.key === "ArrowUp" || e.key === "ArrowDown" || e.key === "Enter"
                 const ctrlNav = e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey && (e.key === "n" || e.key === "p")
-                if ((nav || ctrlNav) && mention.flat().length > 0) {
+                if (e.key === "Enter" && !e.shiftKey && mention.grouped.loading) {
+                  e.preventDefault()
+                  return
+                }
+                if ((nav || ctrlNav) && mentionVisible() && !(nav && (e.altKey || e.metaKey || e.ctrlKey || e.shiftKey))) {
                   mention.onKeyDown(e)
                   e.preventDefault()
                   return

@@ -55,7 +55,7 @@ export function SessionFileBrowserTab(props: {
     }
   })
   const files = createMemo(() => {
-    if (!query() || search.isPending) return emptyFiles
+    if (!query() || search.isPending || search.isPlaceholderData || search.isError) return emptyFiles
     return [...new Set(search.data ?? emptyFiles)]
   })
   const highlighted = createMemo(() => {

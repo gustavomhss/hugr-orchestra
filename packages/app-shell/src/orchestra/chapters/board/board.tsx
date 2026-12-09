@@ -141,7 +141,7 @@ export default function Board() {
     if (key === "Escape" && board.extras.state.panel) return (event.preventDefault(), board.extras.closePanel())
     if (board.extras.state.panel) return
     if (key === "Escape" && store.secret) return (event.preventDefault(), void board.protectSecret())
-    if (key === "Escape" && (event.target as HTMLElement).closest("textarea") && store.draft) return
+    if (key === "Escape" && event.target instanceof HTMLElement && event.target.closest("textarea") && store.draft) return
     if (key === "Escape" && store.peek) return (event.preventDefault(), board.closePeek())
     // Typing a note or an answer never moves the board.
     const target = event.target
