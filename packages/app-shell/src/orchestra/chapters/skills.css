@@ -38,6 +38,7 @@
 }
 .skills-source-filter {
   display: inline-flex;
+  box-sizing: border-box;
   min-inline-size: 0;
   max-inline-size: 100%;
   overflow-wrap: anywhere;
@@ -162,6 +163,13 @@
 }
 .orchestra-skills-retry {
   margin-block-start: 12px;
+}
+.orchestra-skills-empty > .mx-btn,
+.orchestra-skills-retry,
+.skills-catalog-toolbar .mx-toolbar > .mx-btn {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .orchestra-skills-dialog:not([open]) {
   display: none;
@@ -306,6 +314,16 @@
   }
   .skills-catalog-filters {
     align-items: flex-start;
+  }
+  .skills-source-filters {
+    inline-size: 100%;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .skills-source-filter {
+    min-block-size: 36px;
+    justify-content: space-between;
   }
   .skills-results {
     margin-inline-start: 0;
