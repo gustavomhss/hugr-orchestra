@@ -513,3 +513,51 @@ html[data-color-scheme="light"] .agent-screen .mx-field :is(input, select, texta
     padding-block-start: 0;
   }
 }
+
+.agents-roster {
+  container: agent-roster / inline-size;
+}
+.agents-range {
+  margin: 0;
+  color: var(--mx-dim);
+  font: var(--orchestra-font-size-xs) / 1.5 var(--mx-sans);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.orchestra-agents .agent-row:focus-visible {
+  outline-offset: -2px;
+}
+.agents-clear {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.agents-pages .mx-btn {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.agents-pages .agents-ic {
+  flex: none;
+}
+@container agent-roster (max-width: 320px) {
+  .agents-filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .agents-filters > button {
+    min-block-size: 36px;
+    text-align: center;
+  }
+  .agents-pages .mx-btn {
+    flex: 1 1 110px;
+    min-block-size: 36px;
+    justify-content: center;
+  }
+}
+@container agent-roster (max-width: 220px) {
+  .agents-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
