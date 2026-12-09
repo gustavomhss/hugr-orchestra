@@ -51,9 +51,10 @@ const host: ExecutionHost.Interface = {
           const denied = yield* turn.authorize({ callID: "tu-2", tool: "Bash", action: "bash", resources: ["rm -rf /"] }).pipe(Effect.exit)
           seen.push({ tools: turn.tools.map((tool) => tool.name), output: settlement.result, allowed: Exit.isSuccess(allowed), denied: Exit.isFailure(denied) })
           return Stream.make(
+            LLMEvent.stepStart({ index: 0 }),
             LLMEvent.toolCall({ id: "tu-1", name: "Bash", input: { command: "ls" }, providerExecuted: true }),
             LLMEvent.toolResult({ id: "tu-1", name: "Bash", result: { type: "text", value: "ok" }, providerExecuted: true }),
-            LLMEvent.stepStart({ index: 0 }), LLMEvent.stepFinish({ index: 0, reason: "stop" }),
+            LLMEvent.stepFinish({ index: 0, reason: "stop" }),
           )
         }
         const users = turn.history.flatMap((message) => (message.type === "user" ? [message.text] : []))

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { LLMEvent } from "@orchestra/llm"
+import { InvalidProviderOutputReason, LLMError, LLMEvent, TransportReason } from "@orchestra/llm"
 import { Database } from "@orchestra/core/database/database"
 import { EventV2 } from "@orchestra/core/event"
 import { EventTable } from "@orchestra/core/event/sql"
@@ -10,7 +10,7 @@ import { ExecutionHost } from "@orchestra/core/session/runner"
 import { SessionStore } from "@orchestra/core/session/store"
 import { SessionInputTable, SessionTable } from "@orchestra/core/session/sql"
 import { eq } from "drizzle-orm"
-import { Effect, Exit, Stream } from "effect"
+import { Cause, Effect, Exit, Option, Stream } from "effect"
 import { Harness } from "./session-runner-harness"
 import { alpha, beta, childSeat, fixture, missing, refA, refB, response, seatA, type QualificationProfile } from "./fixture/plugin-host-conformance"
 
@@ -115,23 +115,27 @@ describe("Plugin Mode C01/C03 — remaining strict runner boundaries", () => {
     expect(selected).toBeUndefined()
   }))
 
-  for (const malformed of ["empty", "missing-terminal", "duplicate-start"] as const) {
-    f.it.effect("malformed hosted stream " + malformed + " cannot complete successfully", () => Effect.gen(function* () {
+  const start = LLMEvent.stepStart({ index: 0 })
+  const end = LLMEvent.stepFinish({ index: 0, reason: "stop" })
+  const partial = [
+    LLMEvent.textStart({ id: "partial" }),
+    LLMEvent.textDelta({ id: "partial", text: "partial" }),
+    LLMEvent.textEnd({ id: "partial" }),
+  ]
+  const malformedCases = [
+    ["empty", []],
+    ["missing-terminal", [start, ...partial]],
+    ["duplicate-start", [start, start, ...partial, end]],
+    ["finish-without-start", [end]],
+    ["wrong-step-index", [start, LLMEvent.stepFinish({ index: 1, reason: "stop" })]],
+    ["duplicate-finish", [start, ...partial, end, end]],
+    ["content-after-finish", [start, end, ...partial]],
+    ["inconsistent-final-finish", [start, end, LLMEvent.finish({ reason: "length" })]],
+  ] as const satisfies ReadonlyArray<readonly [string, ReadonlyArray<LLMEvent>]>
+  for (const [name, frames] of malformedCases) {
+    f.it.effect("malformed hosted stream " + name + " cannot complete successfully", () => Effect.gen(function* () {
       const { sessions } = yield* f.setup
-      f.setScript(() => malformed === "empty" ? Stream.empty :
-        malformed === "duplicate-start" ? Stream.make(
-          LLMEvent.stepStart({ index: 0 }),
-          LLMEvent.stepStart({ index: 0 }),
-          LLMEvent.textStart({ id: "answer" }),
-          LLMEvent.textDelta({ id: "answer", text: "fixture" }),
-          LLMEvent.textEnd({ id: "answer" }),
-          LLMEvent.stepFinish({ index: 0, reason: "stop" }),
-        ) : Stream.make(
-          LLMEvent.stepStart({ index: 0 }),
-          LLMEvent.textStart({ id: "partial" }),
-          LLMEvent.textDelta({ id: "partial", text: "partial" }),
-          LLMEvent.textEnd({ id: "partial" }),
-        ))
+      f.setScript(() => Stream.fromIterable(frames))
       yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "malformed turn" }), resume: false })
       const exit = yield* sessions.resume(Harness.sessionID).pipe(Effect.exit)
       const { db } = yield* Database.Service
@@ -141,8 +145,62 @@ describe("Plugin Mode C01/C03 — remaining strict runner boundaries", () => {
       expect(rows.filter((row) => row.type === ended)).toHaveLength(0)
       expect(rows.filter((row) => row.type === failed)).toHaveLength(1)
       expect(Exit.isFailure(exit)).toBe(true)
+      if (Exit.isFailure(exit)) {
+        const error = Option.getOrUndefined(Cause.findErrorOption(exit.cause))
+        expect(error).toBeInstanceOf(LLMError)
+        if (error instanceof LLMError) expect(error.reason).toBeInstanceOf(InvalidProviderOutputReason)
+      }
+      if (name === "missing-terminal") {
+        const messages = yield* sessions.messages({ sessionID: Harness.sessionID })
+        expect(messages.flatMap((message) => message.type === "assistant" ? message.content : []))
+          .toContainEqual(expect.objectContaining({ type: "text", text: "partial" }))
+      }
       expect(f.turns).toHaveLength(1)
       expect(f.native()).toEqual({ calls: 0, resolves: 0 })
     }))
   }
+
+  f.it.effect("a transport failure after a provisional step finish never records successful settlement", () => Effect.gen(function* () {
+    const { sessions } = yield* f.setup
+    f.setScript(() => Stream.make(start, ...partial, end).pipe(Stream.concat(Stream.fail(new LLMError({
+      module: "fixture", method: "stream", reason: new TransportReason({ message: "fixture transport failed" }),
+    })))))
+    yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "lost transport" }), resume: false })
+    const exit = yield* sessions.resume(Harness.sessionID).pipe(Effect.exit)
+    expect(Exit.isFailure(exit)).toBe(true)
+    const { db } = yield* Database.Service
+    const rows = yield* db.select().from(EventTable).where(eq(EventTable.aggregate_id, Harness.sessionID)).all().pipe(Effect.orDie)
+    const ended = EventV2.versionedType(SessionEvent.Step.Ended.type, SessionEvent.Step.Ended.durable!.version)
+    const failed = EventV2.versionedType(SessionEvent.Step.Failed.type, SessionEvent.Step.Failed.durable!.version)
+    expect(rows.filter((row) => row.type === ended)).toHaveLength(0)
+    expect(rows.filter((row) => row.type === failed)).toHaveLength(1)
+    expect(f.turns).toHaveLength(1)
+  }))
+
+  f.it.effect("an explicit provider failure before step start retains its message", () => Effect.gen(function* () {
+    const { sessions } = yield* f.setup
+    f.setScript(() => Stream.make(LLMEvent.providerError({ message: "fixture provider refusal" })))
+    yield* f.send(sessions, Harness.sessionID, "refused")
+    const { db } = yield* Database.Service
+    const rows = yield* db.select().from(EventTable).where(eq(EventTable.aggregate_id, Harness.sessionID)).all().pipe(Effect.orDie)
+    const ended = EventV2.versionedType(SessionEvent.Step.Ended.type, SessionEvent.Step.Ended.durable!.version)
+    const failed = EventV2.versionedType(SessionEvent.Step.Failed.type, SessionEvent.Step.Failed.durable!.version)
+    expect(rows.filter((row) => row.type === ended)).toHaveLength(0)
+    expect(rows.filter((row) => row.type === failed)).toMatchObject([
+      { data: { error: { message: "fixture provider refusal" } } },
+    ])
+  }))
+
+  f.it.effect("a correctly bounded empty step and optional consistent finish remain valid", () => Effect.gen(function* () {
+    const { sessions } = yield* f.setup
+    f.setScript(() => Stream.make(start, end, LLMEvent.finish({ reason: "stop" })))
+    yield* f.send(sessions, Harness.sessionID, "already delivered")
+    const { db } = yield* Database.Service
+    const rows = yield* db.select().from(EventTable).where(eq(EventTable.aggregate_id, Harness.sessionID)).all().pipe(Effect.orDie)
+    const ended = EventV2.versionedType(SessionEvent.Step.Ended.type, SessionEvent.Step.Ended.durable!.version)
+    const failed = EventV2.versionedType(SessionEvent.Step.Failed.type, SessionEvent.Step.Failed.durable!.version)
+    expect(rows.filter((row) => row.type === ended)).toHaveLength(1)
+    expect(rows.filter((row) => row.type === failed)).toHaveLength(0)
+    expect(f.turns).toHaveLength(1)
+  }))
 })

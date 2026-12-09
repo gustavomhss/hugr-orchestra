@@ -54,6 +54,7 @@ import { SessionRunnerModel } from "./model"
 import { ModelExecution } from "../../model-execution"
 import { createLLMEventPublisher } from "./publish-llm-event"
 import { createJournalPublisher } from "./journal-publisher"
+import { validateHostedStream } from "./hosted-stream"
 import { Prompt } from "../prompt"
 import { ExecutionHost } from "./execution-host"
 import { toLLMMessages } from "./to-llm-message"
@@ -430,7 +431,7 @@ const layer = Layer.effect(
               state: ExecutionHost.state(db, session.id, host.stateKey),
             })
           : Stream.die("SessionRunner: no provider for this turn")
-      const providerStream = RequestAdmission.gate(source, admission,
+      const providerStream = RequestAdmission.gate(host ? validateHostedStream(host.id, source) : source, admission,
         host ? { provider: host.id, url: "https://hosted-engine.local", headers: {} } : undefined).pipe(
         Stream.runForEach((event) =>
           Effect.gen(function* () {
