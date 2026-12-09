@@ -1576,3 +1576,64 @@ html[data-color-scheme] body[data-new-layout] [data-component="dialog-v2"] [data
     transition: none;
   }
 }
+
+/* Keep the source and confirmation identity readable even in very narrow split windows. */
+.inbox-context > [data-component="icon"] {
+  flex: none;
+}
+.inbox-context {
+  overflow-wrap: anywhere;
+  min-inline-size: 0;
+}
+.inbox-account-list button:focus-visible {
+  outline-offset: -2px;
+}
+.inbox-source-arrow:dir(rtl) {
+  transform: scaleX(-1);
+}
+@container inbox-sources (max-width: 320px) {
+  .inbox-account-list button {
+    grid-template-columns: 26px minmax(0, 1fr);
+    gap: 4px 8px;
+  }
+  .inbox-account-list .inbox-account-status {
+    grid-column: 2;
+    justify-self: start;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+  }
+  .inbox-connect {
+    padding: 12px;
+  }
+}
+@container inbox (max-width: 320px) {
+  .inbox-filters {
+    grid-template-columns: minmax(0, 1fr) 36px;
+  }
+  .inbox-filters > .inbox-status-filter {
+    grid-column: 1 / -1;
+  }
+  .inbox-confirmation dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .inbox-confirmation dd + dt {
+    margin-block-start: 8px;
+  }
+  .inbox-row-top {
+    flex-wrap: wrap;
+    gap: 4px 6px;
+  }
+  .inbox-row-actor {
+    flex-basis: 100%;
+  }
+  .inbox-kind {
+    max-inline-size: 100%;
+  }
+}
+@media (max-height: 480px) {
+  .inbox-item-toolbar {
+    position: static;
+  }
+}
