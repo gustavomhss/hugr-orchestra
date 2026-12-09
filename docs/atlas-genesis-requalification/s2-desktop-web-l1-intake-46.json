@@ -1,0 +1,2243 @@
+{
+  "schema": "genesis-s2-desktop-web-l1-intake/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "original_package": {
+    "commit": "d8420d53b4ad568b5e129ef47915fdef433fd3c5",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/native-package.json",
+    "git_blob_sha": "b869729c4a4e8bd817e8f987264ae2c579c9e992"
+  },
+  "routing": {
+    "path": "docs/atlas-genesis-requalification/s2-shared-source-routing-32.json",
+    "git_blob_sha": "02c42654f09020e0a027cb42af46cbe2511ff89a"
+  },
+  "coverage": {
+    "path": "docs/atlas-genesis-requalification/s2-source-note-coverage-45.json",
+    "git_blob_sha": "7561b96742afdfb443adec9529abc10a7a90b754"
+  },
+  "document": {
+    "key": "s2.l1.desktop-web",
+    "layer": 1,
+    "original": {
+      "path": "layers/l1/desktop-web/l1.md",
+      "encoding": "utf-8",
+      "byte_length": 29075,
+      "sha256": "757d20f85f8bd63ad68f1dc73ab408d26f8e8e129639bbda156c69dfed3cf338"
+    },
+    "original_git_blob": "3d15103b38a415b391317fbf93c10b7c088a4630",
+    "candidate": {
+      "path": "docs/atlas-genesis-requalification/review-intake-s2-46/l1-desktop-web.md",
+      "commit": "8ffa6b98efeb71a028f2f01a6eab4b1c33817ad2",
+      "git_blob_sha": "90f1b7c4c95405d6950318cd19854658e9425417",
+      "sha256": "86496a0a8067d4eb8f4a6f484d7eade435bf6d4044a0e3e87974be4d85af389a",
+      "byte_length": 35934,
+      "sections": [
+        {
+          "heading": "# Genesis S2 — desktop-web L1 evidence base",
+          "bytes": 46
+        },
+        {
+          "heading": "## Scope and evidentiary status",
+          "bytes": 2773
+        },
+        {
+          "heading": "## 1. Startup, readiness and shutdown",
+          "bytes": 5164
+        },
+        {
+          "heading": "## 2. Windows, persistence and IPC authority",
+          "bytes": 4472
+        },
+        {
+          "heading": "## 3. Host adapters, recovery and native integration",
+          "bytes": 2785
+        },
+        {
+          "heading": "## 4. Dock browser ownership and page tools",
+          "bytes": 2450
+        },
+        {
+          "heading": "## 5. Native Dock identity and uncertain outcomes",
+          "bytes": 2948
+        },
+        {
+          "heading": "## 6. Linux runtime, access RPC and WSL",
+          "bytes": 3358
+        },
+        {
+          "heading": "## 7. Live capture and overlay",
+          "bytes": 2842
+        },
+        {
+          "heading": "## 8. Response files, executable resources and updates",
+          "bytes": 3761
+        },
+        {
+          "heading": "## 9. Web, languages, media and historical evidence",
+          "bytes": 3988
+        },
+        {
+          "heading": "## Open evidence and maintenance consequences",
+          "bytes": 1336
+        }
+      ],
+      "section_ceiling": 16000
+    },
+    "historical_review_refs": [
+      {
+        "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/resume-l1/desktop-design-r2-j1.json",
+        "sha256": "af77c091d0ce15342402991674d041a77507843ae455780c4cbc49d5818b93a8",
+        "git_blob_sha": "be26ad4967d05e5439ceb6ef9b04d56f26ff7ba7",
+        "verified_original_body_binding": true
+      },
+      {
+        "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/resume-l1/desktop-design-r2-j2.md",
+        "sha256": "44a86cb5541cb7d56bb949a09e42314bc8a61c311608cefda0d47bd416c9e7f0",
+        "git_blob_sha": "ac18ce752ac221c13470c60c174e29323a4ef2b8",
+        "verified_original_body_binding": true
+      }
+    ],
+    "recipe_ref": {
+      "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/corrections/l1-r2/producer-request.md",
+      "sha256": "96c5504f18d269435b60a34e625cd6b40194eabc3be97dc38b20b0eeca2e5a36",
+      "git_blob_sha": "4afdec54ee57582f6bf239ba79807637b6e81a4f",
+      "verified": true
+    },
+    "build_dependencies": [],
+    "counts": {
+      "references": 148,
+      "exact_reuse": 92,
+      "changed": 55,
+      "targeted": 12,
+      "historical_only_holds": 1,
+      "inserted_scoped_paragraphs": 14,
+      "original_lines_retained": 108
+    },
+    "patches": [
+      {
+        "original_line": 11,
+        "original_line_sha256": "b6ccd4689be72b71c9d6d816bfe0b9d17b458258f3040efec2a80fa0eda8462f",
+        "added_text_sha256": "ef1fd0698789adca7bca4cc41339a27e97487e042e191b4b80b40cc5cc953eda",
+        "added_lines": 2,
+        "source_ids": [
+          "S2-R-014",
+          "S2-R-035",
+          "S2-R-202"
+        ]
+      },
+      {
+        "original_line": 25,
+        "original_line_sha256": "54e400f674e9263120885f1a08411717eb503e28d9a116a93eab06cec169f4be",
+        "added_text_sha256": "3912cf72d6e27badc4a69d166a8d8b8651c75ad1dd8ba47e5467f6e31b8d7fcf",
+        "added_lines": 2,
+        "source_ids": [
+          "S2-R-007",
+          "S2-R-183",
+          "S2-R-083",
+          "S2-R-115",
+          "S2-R-116",
+          "S2-R-075",
+          "S2-R-122",
+          "S2-R-123"
+        ]
+      },
+      {
+        "original_line": 33,
+        "original_line_sha256": "35f89de781fc01173f01599c183529d05361d47ccb809532659571db1060cdd9",
+        "added_text_sha256": "294118ed1e6e7b33e3be46e4b360bbdd8d6ffa2dcaca3f1dfef7b822fb470379",
+        "added_lines": 2,
+        "source_ids": [
+          "S2-R-132",
+          "S2-R-118",
+          "S2-R-119",
+          "S2-R-088",
+          "S2-R-140",
+          "S2-R-087",
+          "S2-R-134",
+          "S2-R-135"
+        ]
+      },
+      {
+        "original_line": 37,
+        "original_line_sha256": "67c7d477186d790df49dcb242fb7a44babd2d0610c1c10adee4e93729cb70ec5",
+        "added_text_sha256": "dbeee57fb5880b44dd61c0c4d92a04ed9ee3e47603e4c8dba653ef35de0238a7",
+        "added_lines": 2,
+        "source_ids": [
+          "S2-R-125",
+          "S2-R-109",
+          "S2-R-080",
+          "S2-R-081"
+        ]
+      },
+      {
+        "original_line": 41,
+        "original_line_sha256": "7d3466b721e23311ebbe969ab1f2246f2294683a70c79bdb2a5297c459b002be",
+        "added_text_sha256": "e15a494e16c196cb00b59a42214ff889f998b00b078c6fc753885654bfb3bc78",
+        "added_lines": 2,
+        "source_ids": [
+          "S2-R-143",
+          "S2-R-147",
+          "S2-R-148",
+          "S2-R-181"
+        ]
+      },
+      {
+        "original_line": 45,
+        "original_line_sha256": "9fb4c33e1c5c7894d06d64babcaf71b01f0481990e2dfff32c7ceace26841273",
+        "added_text_sha256": "3fad3c9910608fdceaad3f4965f47a1c8dfb0c5e37f157f1e5d5c18c099408dc",
+        "added_lines": 2,
+        "source_ids": [
+          "S2-R-108"
+        ]
+      },
+      {
+        "original_line": 53,
+        "original_line_sha256": "337f14cc9b61550c38f355312dec3d6886ca4cd246f059a95441a97c2b601002",
+        "added_text_sha256": "97ad98534bd25724ea6ab8cb692bd4ec636863774c56907684c7dd97aec9346b",
+        "added_lines": 2,
+        "source_ids": [
+          "S2-R-061",
+          "S2-R-066",
+          "S2-R-073"
+        ]
+      },
+      {
+        "original_line": 73,
+        "original_line_sha256": "f2a2b221b08e65c3436f78c031abd6d504df8fd9e1c2647a25e6b70ef87e5143",
+        "added_text_sha256": "0b8c55f52960a12b7dbebf47c3a34beebe6e528a9dfd71368dd26af9177fbbea",
+        "added_lines": 2,
+        "source_ids": [
+          "S2-R-090",
+          "S2-R-133"
+        ]
+      },
+      {
+        "original_line": 81,
+        "original_line_sha256": "f08900bd1c1b9d955d5fe08f2489970efdfcedfffe510aa0d1ea0c582434f0dd",
+        "added_text_sha256": "c6fd18c29d05f571543b1cf01dde86c658cf125e611dafcc29edb9c0d1c2214f",
+        "added_lines": 2,
+        "source_ids": [
+          "S2-R-095",
+          "S2-R-096",
+          "S2-R-098",
+          "S2-R-099",
+          "S2-R-100",
+          "S2-R-103",
+          "S2-R-104",
+          "S2-R-107",
+          "S2-R-149"
+        ]
+      },
+      {
+        "original_line": 87,
+        "original_line_sha256": "4093cf252bf11fdfa417cac94b514d81f45a8c1daa2af1558afa5c7b87944af6",
+        "added_text_sha256": "51ee1ab13e880fdc2e996ad51bbaed155bb09d449f4d37da7bc8e4ff2abc2ac3",
+        "added_lines": 2,
+        "source_ids": [
+          "S2-R-077",
+          "S2-R-078",
+          "S2-R-113"
+        ]
+      },
+      {
+        "original_line": 91,
+        "original_line_sha256": "3c10b66ac5133f8947ecb544369c410cd2ae25a975d9ccb7a9badf313348d09b",
+        "added_text_sha256": "d2da233c7e32e7e4a4c95f6a535d89b1ea16148ffe6348c93f11f95fc9eddddc",
+        "added_lines": 2,
+        "source_ids": [
+          "S2-R-031",
+          "S2-R-032",
+          "S2-R-034",
+          "S2-R-047",
+          "S2-R-126",
+          "S2-R-127",
+          "S2-R-128"
+        ]
+      },
+      {
+        "original_line": 97,
+        "original_line_sha256": "63504054d3ea46084164cbf2dc3c996a4e67fddcdf624c0ec83fbf6de6a21938",
+        "added_text_sha256": "dd67c8b8d46b71b9b04d06702850d3114865cb48714facea90b114f01c483e18",
+        "added_lines": 2,
+        "source_ids": [
+          "S2-R-110",
+          "S2-R-146"
+        ]
+      },
+      {
+        "original_line": 103,
+        "original_line_sha256": "1cee3c96d4ba2985dffd61f2476f5a4273a1236c38231a81846601b96d801366",
+        "added_text_sha256": "a2c2589683c9aa1671cc2ba36b450470404ec86f6103e46dd4e34f7ca6c59079",
+        "added_lines": 2,
+        "source_ids": [
+          "S2-R-027",
+          "S2-R-155"
+        ]
+      },
+      {
+        "original_line": 107,
+        "original_line_sha256": "7fb11ac15a0855b72911db834fef016ac8f1c54b1c38fe1325d5770ed6602a11",
+        "added_text_sha256": "09528f8200027d071279f4be1b34acc52880f493953d0b5df1f020f5df513d57",
+        "added_lines": 2,
+        "source_ids": []
+      }
+    ],
+    "source_references": [
+      {
+        "index": 0,
+        "id": "S2-R-006",
+        "path": ".orchestra/skills/app-log-hygiene/SKILL.md",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 1,
+        "id": "S2-R-007",
+        "path": ".orchestra/skills/desktop-startup-maintenance/SKILL.md",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-maintenance-guide-deltas-34.json",
+          "git_blob_sha": "f8fe02f8ae2244a14f8eec635a0210e40dd3c8a6",
+          "id": "S2-R-007",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 25
+      },
+      {
+        "index": 2,
+        "id": "S2-R-014",
+        "path": "AGENTS.md",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "EXACT_CROSS_LANE_SOURCE_NOTE_REUSE",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-locator-and-reuse-overlay-33.json",
+          "git_blob_sha": "9ef44708e4ca150c7ba7d443c448cf5e36121aac",
+          "id": "S2-R-014",
+          "scope": "EXACT_CROSS_LANE_SOURCE_NOTE_REUSE",
+          "requires_followup": false
+        },
+        "original_body_anchor": 11
+      },
+      {
+        "index": 3,
+        "id": "S2-R-022",
+        "path": "apps/desktop/AGENTS.md",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 4,
+        "id": "S2-R-035",
+        "path": "apps/desktop/README.md",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-desktop-startup-packaging-deltas-35.json",
+          "git_blob_sha": "9c0f78eab5572d5cfc95404e96b3caba1e44dc3f",
+          "id": "S2-R-035",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 11
+      },
+      {
+        "index": 5,
+        "id": "S2-R-023",
+        "path": "apps/desktop/docs/corpus/app-dock/00-invariant-register.md",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 6,
+        "id": "S2-R-024",
+        "path": "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 7,
+        "id": "S2-R-025",
+        "path": "apps/desktop/docs/corpus/app-dock/invariants/https-only.md",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 8,
+        "id": "S2-R-026",
+        "path": "apps/desktop/docs/corpus/app-dock/invariants/ipc-sender-validation.md",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 9,
+        "id": "S2-R-027",
+        "path": "apps/desktop/docs/plans/dock-accessibility/closeout.md",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-desktop-startup-packaging-deltas-35.json",
+          "git_blob_sha": "9c0f78eab5572d5cfc95404e96b3caba1e44dc3f",
+          "id": "S2-R-027",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 103
+      },
+      {
+        "index": 10,
+        "id": "S2-R-028",
+        "path": "apps/desktop/docs/plans/dock-accessibility/contract.md",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 11,
+        "id": "S2-R-029",
+        "path": "apps/desktop/docs/plans/linux-workspace/CAMPAIGN.md",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 12,
+        "id": "S2-R-030",
+        "path": "apps/desktop/docs/plans/linux-workspace/skeleton-handoff.md",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 13,
+        "id": "S2-R-031",
+        "path": "apps/desktop/electron-builder.config.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-desktop-startup-packaging-deltas-35.json",
+          "git_blob_sha": "9c0f78eab5572d5cfc95404e96b3caba1e44dc3f",
+          "id": "S2-R-031",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 91
+      },
+      {
+        "index": 14,
+        "id": "S2-R-032",
+        "path": "apps/desktop/electron.vite.config.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-desktop-startup-packaging-deltas-35.json",
+          "git_blob_sha": "9c0f78eab5572d5cfc95404e96b3caba1e44dc3f",
+          "id": "S2-R-032",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 91
+      },
+      {
+        "index": 15,
+        "id": "S2-R-033",
+        "path": "apps/desktop/icons/README.md",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 16,
+        "id": "S2-R-034",
+        "path": "apps/desktop/package.json",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-desktop-startup-packaging-deltas-35.json",
+          "git_blob_sha": "9c0f78eab5572d5cfc95404e96b3caba1e44dc3f",
+          "id": "S2-R-034",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 91
+      },
+      {
+        "index": 17,
+        "id": "S2-R-037",
+        "path": "apps/desktop/resources/linux-runtime/Dockerfile",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 18,
+        "id": "S2-R-038",
+        "path": "apps/desktop/resources/linux-runtime/README.md",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 19,
+        "id": "S2-R-036",
+        "path": "apps/desktop/resources/linux-runtime/browser-bridge.py",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 20,
+        "id": "S2-R-039",
+        "path": "apps/desktop/resources/linux-runtime/workspace-access.py",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 21,
+        "id": "S2-R-040",
+        "path": "apps/desktop/resources/linux-runtime/workspace.py",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 22,
+        "id": "S2-R-041",
+        "path": "apps/desktop/resources/linux/app-dock-accessibility/actions.py",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 23,
+        "id": "S2-R-042",
+        "path": "apps/desktop/resources/linux/app-dock-accessibility/bindings.py",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 24,
+        "id": "S2-R-043",
+        "path": "apps/desktop/resources/linux/app-dock-accessibility/context.py",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 25,
+        "id": "S2-R-044",
+        "path": "apps/desktop/resources/linux/app-dock-accessibility/main.py",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 26,
+        "id": "S2-R-045",
+        "path": "apps/desktop/resources/linux/app-dock-accessibility/refs.py",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 27,
+        "id": "S2-R-046",
+        "path": "apps/desktop/resources/linux/app-dock-accessibility/snapshot.py",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 28,
+        "id": "S2-R-047",
+        "path": "apps/desktop/scripts/cli-staging.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-desktop-startup-packaging-deltas-35.json",
+          "git_blob_sha": "9c0f78eab5572d5cfc95404e96b3caba1e44dc3f",
+          "id": "S2-R-047",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 91
+      },
+      {
+        "index": 29,
+        "id": "S2-R-048",
+        "path": "apps/desktop/scripts/copy-icons.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 30,
+        "id": "S2-R-049",
+        "path": "apps/desktop/scripts/mac-icons.py",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 31,
+        "id": "S2-R-050",
+        "path": "apps/desktop/scripts/prebuild.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 32,
+        "id": "S2-R-051",
+        "path": "apps/desktop/scripts/predev.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 33,
+        "id": "S2-R-117",
+        "path": "apps/desktop/src/main/README.md",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 34,
+        "id": "S2-R-052",
+        "path": "apps/desktop/src/main/app-dock-browser.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 35,
+        "id": "S2-R-053",
+        "path": "apps/desktop/src/main/app-dock-linux.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 36,
+        "id": "S2-R-054",
+        "path": "apps/desktop/src/main/app-dock-native-channel.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 37,
+        "id": "S2-R-055",
+        "path": "apps/desktop/src/main/app-dock-native-client-admission.test.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 38,
+        "id": "S2-R-056",
+        "path": "apps/desktop/src/main/app-dock-native-client.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 39,
+        "id": "S2-R-057",
+        "path": "apps/desktop/src/main/app-dock-native-protocol.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 40,
+        "id": "S2-R-058",
+        "path": "apps/desktop/src/main/app-dock-native-runtime.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 41,
+        "id": "S2-R-059",
+        "path": "apps/desktop/src/main/app-dock-native-workspace.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 42,
+        "id": "S2-R-060",
+        "path": "apps/desktop/src/main/app-dock-native.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 43,
+        "id": "S2-R-061",
+        "path": "apps/desktop/src/main/app-dock-navigation.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-native-live-dock-interface-deltas-43.json",
+          "git_blob_sha": "c0a80dd43b119fa201957c5a61621b4659ec2134",
+          "id": "S2-R-061",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 53
+      },
+      {
+        "index": 44,
+        "id": "S2-R-062",
+        "path": "apps/desktop/src/main/app-dock-page.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 45,
+        "id": "S2-R-063",
+        "path": "apps/desktop/src/main/app-dock-popups.test.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 46,
+        "id": "S2-R-064",
+        "path": "apps/desktop/src/main/app-dock-profile-registry.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 47,
+        "id": "S2-R-065",
+        "path": "apps/desktop/src/main/app-dock-rpc-workspace-rebind.test.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 48,
+        "id": "S2-R-066",
+        "path": "apps/desktop/src/main/app-dock-rpc.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-native-live-dock-interface-deltas-43.json",
+          "git_blob_sha": "c0a80dd43b119fa201957c5a61621b4659ec2134",
+          "id": "S2-R-066",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 53
+      },
+      {
+        "index": 49,
+        "id": "S2-R-067",
+        "path": "apps/desktop/src/main/app-dock-runtime-backend.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 50,
+        "id": "S2-R-068",
+        "path": "apps/desktop/src/main/app-dock-runtime-docker.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 51,
+        "id": "S2-R-069",
+        "path": "apps/desktop/src/main/app-dock-runtime-identity.test.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 52,
+        "id": "S2-R-070",
+        "path": "apps/desktop/src/main/app-dock-runtime.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 53,
+        "id": "S2-R-071",
+        "path": "apps/desktop/src/main/app-dock-session.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 54,
+        "id": "S2-R-072",
+        "path": "apps/desktop/src/main/app-dock-utils.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 55,
+        "id": "S2-R-073",
+        "path": "apps/desktop/src/main/app-dock.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-native-live-dock-interface-deltas-43.json",
+          "git_blob_sha": "c0a80dd43b119fa201957c5a61621b4659ec2134",
+          "id": "S2-R-073",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 53
+      },
+      {
+        "index": 56,
+        "id": "S2-R-074",
+        "path": "apps/desktop/src/main/attachment-picker.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 57,
+        "id": "S2-R-075",
+        "path": "apps/desktop/src/main/background-cli.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-desktop-startup-packaging-deltas-35.json",
+          "git_blob_sha": "9c0f78eab5572d5cfc95404e96b3caba1e44dc3f",
+          "id": "S2-R-075",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 25
+      },
+      {
+        "index": 58,
+        "id": "S2-R-076",
+        "path": "apps/desktop/src/main/caffeinate.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 59,
+        "id": "S2-R-077",
+        "path": "apps/desktop/src/main/cli-artifacts.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-desktop-startup-packaging-deltas-35.json",
+          "git_blob_sha": "9c0f78eab5572d5cfc95404e96b3caba1e44dc3f",
+          "id": "S2-R-077",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 87
+      },
+      {
+        "index": 60,
+        "id": "S2-R-078",
+        "path": "apps/desktop/src/main/cli-install.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-desktop-startup-packaging-deltas-35.json",
+          "git_blob_sha": "9c0f78eab5572d5cfc95404e96b3caba1e44dc3f",
+          "id": "S2-R-078",
+          "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+          "requires_followup": true
+        },
+        "original_body_anchor": 87
+      },
+      {
+        "index": 61,
+        "id": "S2-R-079",
+        "path": "apps/desktop/src/main/desktop-menu-actions.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 62,
+        "id": "S2-R-080",
+        "path": "apps/desktop/src/main/draft-store.node.test.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-desktop-lifecycle-persistence-deltas-36.json",
+          "git_blob_sha": "edd68ca65f997eab6e109b72c220dd2c03d387cb",
+          "id": "S2-R-080",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 37
+      },
+      {
+        "index": 63,
+        "id": "S2-R-081",
+        "path": "apps/desktop/src/main/draft-store.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-desktop-lifecycle-persistence-deltas-36.json",
+          "git_blob_sha": "edd68ca65f997eab6e109b72c220dd2c03d387cb",
+          "id": "S2-R-081",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 37
+      },
+      {
+        "index": 64,
+        "id": "S2-R-082",
+        "path": "apps/desktop/src/main/index.test.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 65,
+        "id": "S2-R-083",
+        "path": "apps/desktop/src/main/index.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-desktop-lifecycle-persistence-deltas-36.json",
+          "git_blob_sha": "edd68ca65f997eab6e109b72c220dd2c03d387cb",
+          "id": "S2-R-083",
+          "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+          "requires_followup": true
+        },
+        "original_body_anchor": 25
+      },
+      {
+        "index": 66,
+        "id": "S2-R-084",
+        "path": "apps/desktop/src/main/initialization.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 67,
+        "id": "S2-R-085",
+        "path": "apps/desktop/src/main/install-state.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 68,
+        "id": "S2-R-086",
+        "path": "apps/desktop/src/main/ipc-app-dock-validate.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 69,
+        "id": "S2-R-087",
+        "path": "apps/desktop/src/main/ipc-app-dock.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-native-live-dock-interface-deltas-43.json",
+          "git_blob_sha": "c0a80dd43b119fa201957c5a61621b4659ec2134",
+          "id": "S2-R-087",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 33
+      },
+      {
+        "index": 70,
+        "id": "S2-R-088",
+        "path": "apps/desktop/src/main/ipc.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-native-live-dock-interface-deltas-43.json",
+          "git_blob_sha": "c0a80dd43b119fa201957c5a61621b4659ec2134",
+          "id": "S2-R-088",
+          "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+          "requires_followup": true
+        },
+        "original_body_anchor": 33
+      },
+      {
+        "index": 71,
+        "id": "S2-R-089",
+        "path": "apps/desktop/src/main/janitor.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 72,
+        "id": "S2-R-090",
+        "path": "apps/desktop/src/main/linux-workspace-access.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-native-live-dock-interface-deltas-43.json",
+          "git_blob_sha": "c0a80dd43b119fa201957c5a61621b4659ec2134",
+          "id": "S2-R-090",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 73
+      },
+      {
+        "index": 73,
+        "id": "S2-R-091",
+        "path": "apps/desktop/src/main/linux-workspace-files.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 74,
+        "id": "S2-R-092",
+        "path": "apps/desktop/src/main/linux-workspace-omni.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 75,
+        "id": "S2-R-093",
+        "path": "apps/desktop/src/main/linux-workspace-rpc.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 76,
+        "id": "S2-R-094",
+        "path": "apps/desktop/src/main/live-audio.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 77,
+        "id": "S2-R-095",
+        "path": "apps/desktop/src/main/live-capture.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-native-live-dock-interface-deltas-43.json",
+          "git_blob_sha": "c0a80dd43b119fa201957c5a61621b4659ec2134",
+          "id": "S2-R-095",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 81
+      },
+      {
+        "index": 78,
+        "id": "S2-R-096",
+        "path": "apps/desktop/src/main/live-ipc.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-native-live-dock-interface-deltas-43.json",
+          "git_blob_sha": "c0a80dd43b119fa201957c5a61621b4659ec2134",
+          "id": "S2-R-096",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 81
+      },
+      {
+        "index": 79,
+        "id": "S2-R-097",
+        "path": "apps/desktop/src/main/live-key.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 80,
+        "id": "S2-R-098",
+        "path": "apps/desktop/src/main/live-loop.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-native-live-dock-interface-deltas-43.json",
+          "git_blob_sha": "c0a80dd43b119fa201957c5a61621b4659ec2134",
+          "id": "S2-R-098",
+          "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+          "requires_followup": true
+        },
+        "original_body_anchor": 81
+      },
+      {
+        "index": 81,
+        "id": "S2-R-099",
+        "path": "apps/desktop/src/main/live-meeting-client.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-native-live-dock-interface-deltas-43.json",
+          "git_blob_sha": "c0a80dd43b119fa201957c5a61621b4659ec2134",
+          "id": "S2-R-099",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 81
+      },
+      {
+        "index": 82,
+        "id": "S2-R-100",
+        "path": "apps/desktop/src/main/live-overlay-state.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-native-live-dock-interface-deltas-43.json",
+          "git_blob_sha": "c0a80dd43b119fa201957c5a61621b4659ec2134",
+          "id": "S2-R-100",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 81
+      },
+      {
+        "index": 83,
+        "id": "S2-R-101",
+        "path": "apps/desktop/src/main/live-overlay.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 84,
+        "id": "S2-R-102",
+        "path": "apps/desktop/src/main/live-readiness.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 85,
+        "id": "S2-R-103",
+        "path": "apps/desktop/src/main/live-senses.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-native-live-dock-interface-deltas-43.json",
+          "git_blob_sha": "c0a80dd43b119fa201957c5a61621b4659ec2134",
+          "id": "S2-R-103",
+          "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+          "requires_followup": true
+        },
+        "original_body_anchor": 81
+      },
+      {
+        "index": 86,
+        "id": "S2-R-104",
+        "path": "apps/desktop/src/main/live-session-client.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-native-live-dock-interface-deltas-43.json",
+          "git_blob_sha": "c0a80dd43b119fa201957c5a61621b4659ec2134",
+          "id": "S2-R-104",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 81
+      },
+      {
+        "index": 87,
+        "id": "S2-R-105",
+        "path": "apps/desktop/src/main/live-settings.test.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 88,
+        "id": "S2-R-106",
+        "path": "apps/desktop/src/main/live-settings.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 89,
+        "id": "S2-R-107",
+        "path": "apps/desktop/src/main/live-transcriber.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-native-live-dock-interface-deltas-43.json",
+          "git_blob_sha": "c0a80dd43b119fa201957c5a61621b4659ec2134",
+          "id": "S2-R-107",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 81
+      },
+      {
+        "index": 90,
+        "id": "S2-R-108",
+        "path": "apps/desktop/src/main/logging.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-desktop-startup-packaging-deltas-35.json",
+          "git_blob_sha": "9c0f78eab5572d5cfc95404e96b3caba1e44dc3f",
+          "id": "S2-R-108",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 45
+      },
+      {
+        "index": 91,
+        "id": "S2-R-109",
+        "path": "apps/desktop/src/main/migrate.ts",
+        "route": "CURRENT_PATH_MISSING_FOLLOWUP",
+        "scope": "HISTORICAL_CUSTODY_VERIFIED_CURRENT_EQUIVALENCE_HOLD",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-locator-and-reuse-overlay-33.json",
+          "git_blob_sha": "9ef44708e4ca150c7ba7d443c448cf5e36121aac",
+          "id": "S2-R-109",
+          "scope": "HISTORICAL_CUSTODY_VERIFIED_CURRENT_EQUIVALENCE_HOLD",
+          "requires_followup": true
+        },
+        "original_body_anchor": 37
+      },
+      {
+        "index": 92,
+        "id": "S2-R-110",
+        "path": "apps/desktop/src/main/native-translations.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-desktop-lifecycle-persistence-deltas-36.json",
+          "git_blob_sha": "edd68ca65f997eab6e109b72c220dd2c03d387cb",
+          "id": "S2-R-110",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 97
+      },
+      {
+        "index": 93,
+        "id": "S2-R-111",
+        "path": "apps/desktop/src/main/omni-boot.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 94,
+        "id": "S2-R-112",
+        "path": "apps/desktop/src/main/omni-host.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 95,
+        "id": "S2-R-113",
+        "path": "apps/desktop/src/main/omni-process.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-native-live-dock-interface-deltas-43.json",
+          "git_blob_sha": "c0a80dd43b119fa201957c5a61621b4659ec2134",
+          "id": "S2-R-113",
+          "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+          "requires_followup": true
+        },
+        "original_body_anchor": 87
+      },
+      {
+        "index": 96,
+        "id": "S2-R-114",
+        "path": "apps/desktop/src/main/onboarding.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 97,
+        "id": "S2-R-115",
+        "path": "apps/desktop/src/main/owned-serve.test.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-desktop-lifecycle-persistence-deltas-36.json",
+          "git_blob_sha": "edd68ca65f997eab6e109b72c220dd2c03d387cb",
+          "id": "S2-R-115",
+          "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+          "requires_followup": true
+        },
+        "original_body_anchor": 25
+      },
+      {
+        "index": 98,
+        "id": "S2-R-116",
+        "path": "apps/desktop/src/main/owned-serve.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-desktop-lifecycle-persistence-deltas-36.json",
+          "git_blob_sha": "edd68ca65f997eab6e109b72c220dd2c03d387cb",
+          "id": "S2-R-116",
+          "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+          "requires_followup": true
+        },
+        "original_body_anchor": 25
+      },
+      {
+        "index": 99,
+        "id": "S2-R-118",
+        "path": "apps/desktop/src/main/renderer-origin.test.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-desktop-lifecycle-persistence-deltas-36.json",
+          "git_blob_sha": "edd68ca65f997eab6e109b72c220dd2c03d387cb",
+          "id": "S2-R-118",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 33
+      },
+      {
+        "index": 100,
+        "id": "S2-R-119",
+        "path": "apps/desktop/src/main/renderer-origin.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-desktop-lifecycle-persistence-deltas-36.json",
+          "git_blob_sha": "edd68ca65f997eab6e109b72c220dd2c03d387cb",
+          "id": "S2-R-119",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 33
+      },
+      {
+        "index": 101,
+        "id": "S2-R-120",
+        "path": "apps/desktop/src/main/response-download.test.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 102,
+        "id": "S2-R-121",
+        "path": "apps/desktop/src/main/response-download.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 103,
+        "id": "S2-R-122",
+        "path": "apps/desktop/src/main/server.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-desktop-lifecycle-persistence-deltas-36.json",
+          "git_blob_sha": "edd68ca65f997eab6e109b72c220dd2c03d387cb",
+          "id": "S2-R-122",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 25
+      },
+      {
+        "index": 104,
+        "id": "S2-R-123",
+        "path": "apps/desktop/src/main/shell-env.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-desktop-startup-packaging-deltas-35.json",
+          "git_blob_sha": "9c0f78eab5572d5cfc95404e96b3caba1e44dc3f",
+          "id": "S2-R-123",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 25
+      },
+      {
+        "index": 105,
+        "id": "S2-R-124",
+        "path": "apps/desktop/src/main/store-cleanup.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 106,
+        "id": "S2-R-125",
+        "path": "apps/desktop/src/main/store.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-desktop-startup-packaging-deltas-35.json",
+          "git_blob_sha": "9c0f78eab5572d5cfc95404e96b3caba1e44dc3f",
+          "id": "S2-R-125",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 37
+      },
+      {
+        "index": 107,
+        "id": "S2-R-126",
+        "path": "apps/desktop/src/main/updater-controller.test.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-desktop-lifecycle-persistence-deltas-36.json",
+          "git_blob_sha": "edd68ca65f997eab6e109b72c220dd2c03d387cb",
+          "id": "S2-R-126",
+          "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+          "requires_followup": true
+        },
+        "original_body_anchor": 91
+      },
+      {
+        "index": 108,
+        "id": "S2-R-127",
+        "path": "apps/desktop/src/main/updater-controller.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-desktop-lifecycle-persistence-deltas-36.json",
+          "git_blob_sha": "edd68ca65f997eab6e109b72c220dd2c03d387cb",
+          "id": "S2-R-127",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 91
+      },
+      {
+        "index": 109,
+        "id": "S2-R-128",
+        "path": "apps/desktop/src/main/updater.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-desktop-lifecycle-persistence-deltas-36.json",
+          "git_blob_sha": "edd68ca65f997eab6e109b72c220dd2c03d387cb",
+          "id": "S2-R-128",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 91
+      },
+      {
+        "index": 110,
+        "id": "S2-R-129",
+        "path": "apps/desktop/src/main/window-flush.test.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 111,
+        "id": "S2-R-130",
+        "path": "apps/desktop/src/main/window-flush.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 112,
+        "id": "S2-R-131",
+        "path": "apps/desktop/src/main/window-registry.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 113,
+        "id": "S2-R-132",
+        "path": "apps/desktop/src/main/windows.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-desktop-lifecycle-persistence-deltas-36.json",
+          "git_blob_sha": "edd68ca65f997eab6e109b72c220dd2c03d387cb",
+          "id": "S2-R-132",
+          "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+          "requires_followup": true
+        },
+        "original_body_anchor": 33
+      },
+      {
+        "index": 114,
+        "id": "S2-R-133",
+        "path": "apps/desktop/src/main/wsl/artifact.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-native-live-dock-interface-deltas-43.json",
+          "git_blob_sha": "c0a80dd43b119fa201957c5a61621b4659ec2134",
+          "id": "S2-R-133",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 73
+      },
+      {
+        "index": 115,
+        "id": "S2-R-134",
+        "path": "apps/desktop/src/main/wsl/ipc.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-native-live-dock-interface-deltas-43.json",
+          "git_blob_sha": "c0a80dd43b119fa201957c5a61621b4659ec2134",
+          "id": "S2-R-134",
+          "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+          "requires_followup": true
+        },
+        "original_body_anchor": 33
+      },
+      {
+        "index": 116,
+        "id": "S2-R-135",
+        "path": "apps/desktop/src/main/wsl/policy.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-native-live-dock-interface-deltas-43.json",
+          "git_blob_sha": "c0a80dd43b119fa201957c5a61621b4659ec2134",
+          "id": "S2-R-135",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 33
+      },
+      {
+        "index": 117,
+        "id": "S2-R-136",
+        "path": "apps/desktop/src/main/wsl/runtime.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 118,
+        "id": "S2-R-137",
+        "path": "apps/desktop/src/main/wsl/servers.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 119,
+        "id": "S2-R-138",
+        "path": "apps/desktop/src/main/wsl/sidecar.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 120,
+        "id": "S2-R-139",
+        "path": "apps/desktop/src/main/wsl/startup.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 121,
+        "id": "S2-R-140",
+        "path": "apps/desktop/src/preload/index.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-desktop-lifecycle-persistence-deltas-36.json",
+          "git_blob_sha": "edd68ca65f997eab6e109b72c220dd2c03d387cb",
+          "id": "S2-R-140",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 33
+      },
+      {
+        "index": 122,
+        "id": "S2-R-141",
+        "path": "apps/desktop/src/preload/live-capture.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 123,
+        "id": "S2-R-142",
+        "path": "apps/desktop/src/preload/live.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 124,
+        "id": "S2-R-143",
+        "path": "apps/desktop/src/renderer/boot.tsx",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-desktop-startup-packaging-deltas-35.json",
+          "git_blob_sha": "9c0f78eab5572d5cfc95404e96b3caba1e44dc3f",
+          "id": "S2-R-143",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 41
+      },
+      {
+        "index": 125,
+        "id": "S2-R-144",
+        "path": "apps/desktop/src/renderer/i18n/ar.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 126,
+        "id": "S2-R-145",
+        "path": "apps/desktop/src/renderer/i18n/en.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 127,
+        "id": "S2-R-146",
+        "path": "apps/desktop/src/renderer/i18n/index.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-desktop-startup-packaging-deltas-35.json",
+          "git_blob_sha": "9c0f78eab5572d5cfc95404e96b3caba1e44dc3f",
+          "id": "S2-R-146",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 97
+      },
+      {
+        "index": 128,
+        "id": "S2-R-147",
+        "path": "apps/desktop/src/renderer/index.tsx",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-desktop-lifecycle-persistence-deltas-36.json",
+          "git_blob_sha": "edd68ca65f997eab6e109b72c220dd2c03d387cb",
+          "id": "S2-R-147",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 41
+      },
+      {
+        "index": 129,
+        "id": "S2-R-148",
+        "path": "apps/desktop/src/renderer/initialization.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-desktop-startup-packaging-deltas-35.json",
+          "git_blob_sha": "9c0f78eab5572d5cfc95404e96b3caba1e44dc3f",
+          "id": "S2-R-148",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 41
+      },
+      {
+        "index": 130,
+        "id": "S2-R-149",
+        "path": "apps/desktop/src/renderer/live/index.tsx",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-desktop-lifecycle-persistence-deltas-36.json",
+          "git_blob_sha": "edd68ca65f997eab6e109b72c220dd2c03d387cb",
+          "id": "S2-R-149",
+          "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+          "requires_followup": true
+        },
+        "original_body_anchor": 81
+      },
+      {
+        "index": 131,
+        "id": "S2-R-150",
+        "path": "apps/desktop/src/renderer/response-download.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 132,
+        "id": "S2-R-151",
+        "path": "apps/desktop/src/renderer/splash/comet-splash.tsx",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 133,
+        "id": "S2-R-152",
+        "path": "apps/desktop/src/renderer/wsl/connections.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 134,
+        "id": "S2-R-154",
+        "path": "apps/desktop/test/native/README.md",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 135,
+        "id": "S2-R-153",
+        "path": "apps/desktop/test/native/apps/README.md",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 136,
+        "id": "S2-R-155",
+        "path": "apps/desktop/test/omni-smoke/matrix.ts",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-desktop-startup-packaging-deltas-35.json",
+          "git_blob_sha": "9c0f78eab5572d5cfc95404e96b3caba1e44dc3f",
+          "id": "S2-R-155",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 103
+      },
+      {
+        "index": 137,
+        "id": "S2-R-163",
+        "path": "apps/web/AGENTS.md",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 138,
+        "id": "S2-R-165",
+        "path": "apps/web/README.md",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 139,
+        "id": "S2-R-164",
+        "path": "apps/web/package.json",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 140,
+        "id": "S2-R-166",
+        "path": "apps/web/src/entry.tsx",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 141,
+        "id": "S2-R-167",
+        "path": "apps/web/vite.config.ts",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 142,
+        "id": "S2-R-176",
+        "path": "docs/architecture/phase-plans/70-90-briefs/RD-DESKTOP.md",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 143,
+        "id": "S2-R-181",
+        "path": "docs/guides/app-error-messages.md",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-maintenance-guide-deltas-34.json",
+          "git_blob_sha": "f8fe02f8ae2244a14f8eec635a0210e40dd3c8a6",
+          "id": "S2-R-181",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 41
+      },
+      {
+        "index": 144,
+        "id": "S2-R-183",
+        "path": "docs/guides/desktop-startup.md",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-maintenance-guide-deltas-34.json",
+          "git_blob_sha": "f8fe02f8ae2244a14f8eec635a0210e40dd3c8a6",
+          "id": "S2-R-183",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 25
+      },
+      {
+        "index": 145,
+        "id": "S2-R-184",
+        "path": "docs/guides/first-run.md",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 146,
+        "id": "S2-R-188",
+        "path": "docs/guides/keep-awake.md",
+        "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+        "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+        "disposition": {
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "requires_followup": false
+        },
+        "original_body_anchor": null
+      },
+      {
+        "index": 147,
+        "id": "S2-R-202",
+        "path": "packages/app-shell/AGENTS.md",
+        "route": "CURRENT_SOURCE_DELTA_REVIEW",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "disposition": {
+          "path": "docs/atlas-genesis-requalification/s2-maintenance-guide-deltas-34.json",
+          "git_blob_sha": "f8fe02f8ae2244a14f8eec635a0210e40dd3c8a6",
+          "id": "S2-R-202",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "requires_followup": false
+        },
+        "original_body_anchor": 11
+      }
+    ],
+    "holds": [
+      "TARGETED_COMPARISONS_AND_DELEGATED_BEHAVIOR",
+      "HISTORICAL_TAURI_MIGRATION_EQUIVALENCE",
+      "CURRENT_NATIVE_RUNTIME_AND_CONSUMER_EVIDENCE"
+    ],
+    "admission": "PENDING"
+  },
+  "limits": [
+    "All original lines retained in order. New P paragraphs use existing source-note evidence and do not replace original source citations. The original approvals remain scoped to the exact original body.",
+    "The 16000-byte ceiling is the routine section-read limit identified in the historical producer request, not a newly asserted whole-body limit.",
+    "No CI, independent judgment, binding, publication or activation."
+  ],
+  "state": "ONE_OF_THREE_S2_L1_DRAFTS_PREPARED_NOT_ADMITTED"
+}
