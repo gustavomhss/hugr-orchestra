@@ -1,0 +1,35 @@
+name: Atlas Genesis S3 review transport
+on:
+  push:
+    branches: [genesis-requalification]
+    paths:
+      - 'docs/atlas-genesis-requalification/build-s3-review-transport.py'
+      - '.github/workflows/atlas-genesis-s3-review-transport.yml'
+permissions:
+  contents: read
+jobs:
+  assemble:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 1
+      - name: Fetch exact candidate, source and historical evidence pins
+        run: |
+          git fetch --no-tags --depth 1 origin \
+            7f1f1e1e5cdec468e5f112958bdcf33f73e8e00c \
+            d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb \
+            96f273df8a5896e6aef0343b60d5a424ba5e2f66 \
+            1cde2ff7a71bcf7aecb5d030917b577165135d38 \
+            ee2521a5b966bd505cc95bd1c733e09e12f33531 \
+            19b909ef3bf27e0332f24fc30e3a5c471ea37d78
+      - name: Assemble review evidence without product or model execution
+        run: python3 docs/atlas-genesis-requalification/build-s3-review-transport.py "$RUNNER_TEMP/s3-review-transport"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: genesis-s3-semantic-review-transport
+          path: ${{ runner.temp }}/s3-review-transport/
+          if-no-files-found: error
+          retention-days: 30
