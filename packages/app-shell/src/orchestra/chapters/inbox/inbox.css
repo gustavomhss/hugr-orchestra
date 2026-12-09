@@ -974,8 +974,12 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
   margin-inline-start: auto;
 }
 .inbox-composer > .inbox-button {
-  margin-inline-start: 12px;
+  box-sizing: border-box;
+  max-inline-size: calc(100% - 24px);
+  margin-inline: 12px;
   margin-block-end: 10px;
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 .inbox-privacy {
   display: flex;
@@ -991,6 +995,9 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
   font-size: var(--orchestra-font-size-xs);
   line-height: 1.5;
   background: var(--mx-soft);
+}
+.inbox-privacy > [data-component="icon"] {
+  flex: none;
 }
 .inbox-confirmation {
   padding: 18px 18px 8px;
@@ -1515,18 +1522,24 @@ html[data-color-scheme] body[data-new-layout] [data-component="dialog-v2"] [data
   .inbox-confirmation {
     padding: 14px;
   }
-  .inbox-next-actions {
+  :is(.inbox-next-actions, .inbox-composer-actions) {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: stretch;
   }
-  .inbox-next-actions > .inbox-button {
+  :is(.inbox-next-actions, .inbox-composer-actions) > .inbox-button {
     white-space: normal;
     overflow-wrap: anywhere;
     line-height: 1.4;
+    min-block-size: 40px;
   }
-  .inbox-next-actions > .primary {
+  :is(.inbox-next-actions, .inbox-composer-actions) > .primary,
+  .inbox-confirmation .inbox-composer-actions > .inbox-button {
     grid-column: 1 / -1;
+  }
+  .inbox-composer > .inbox-button {
+    inline-size: calc(100% - 24px);
+    min-block-size: 40px;
   }
   .inbox-next-actions > .primary,
   .inbox-composer-actions > .primary {
@@ -1535,7 +1548,7 @@ html[data-color-scheme] body[data-new-layout] [data-component="dialog-v2"] [data
   }
 }
 @container inbox (max-width: 320px) {
-  .inbox-next-actions {
+  :is(.inbox-next-actions, .inbox-composer-actions) {
     grid-template-columns: minmax(0, 1fr);
   }
 }
