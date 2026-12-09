@@ -3167,6 +3167,876 @@
           "readme-check/service.mjs owns the service classification, planning and receipt checks."
         ]
       }
+    },
+    {
+      "key": "omni393.surface.records-07",
+      "pointer": [
+        0
+      ],
+      "body_sha256_before": "365df93bcee0dc1f5017782cfec6dc737e4f2406b9ce6f98f75b82f0bc215fcb",
+      "path": "native/omni/HANDOFF.md",
+      "source_sha256_before": "b23e494e09cdafe7234fcf43cc2dc4047ec9a68fabb5b089e7503f30230717c0",
+      "current_git_blob": "4943afdce024162e480e94d5031ca03abefc428b",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "field_edits": [
+        {
+          "field": "behavior",
+          "index": 0,
+          "before": "Newest 2026-10-11 section supersedes older resumptions and reports WP9a landed, Omni default, deterministic mirror replay and the 400-line split campaign.",
+          "after": "The 2026-12-03 section explicitly supersedes earlier resumptions. It identifies native/omni as canonical, records the standalone qualification campaign and treats the October sections as historical."
+        },
+        {
+          "field": "gaps",
+          "index": 0,
+          "before": "Release/npm/notarization and WP9b remain separately deferred in the document.",
+          "after": "At the dated handoff, integrated native qualification and npm publisher verification remain open. Current release state requires its own exact candidate receipts."
+        }
+      ],
+      "append_fields": {
+        "behavior": [
+          "Records the Linux r22 qualification as historical candidate evidence, the later r23 K4 failure and the separate native outcomes, without treating a failed or NOT_RUN gate as a pass.",
+          "Separates prior service/session receipts and limited owner-approved contract amendments from authorization to publish or activate a host."
+        ],
+        "contracts": [
+          "The current candidate and all required artifact-specific receipts must be identified before publication; this handoff is not live release authority."
+        ]
+      }
+    },
+    {
+      "key": "omni393.surface.records-10",
+      "pointer": [
+        1
+      ],
+      "body_sha256_before": "0fcff69df37e6e4e88212cfb2a7aa5dde663731341bfb724ef833a43b327ff55",
+      "path": "native/omni/PLAN.md",
+      "source_sha256_before": "cd01cdec5108fa10da0b1a5e3e816da5670d0a525c8c2fd4efc250978b0e07c5",
+      "current_git_blob": "92c7dbe422a78114ba70c2140dab145cc1585c9e",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "field_edits": [
+        {
+          "field": "failures_or_limits",
+          "index": 0,
+          "before": "The historical plan describes three-language release goals, five platform packages, an ideal size of 400 lines and a maximum of 650 lines.",
+          "after": "Older plan sections retain historical three-language, five-platform and size-limit language; the amended K9 specifies eight native npm targets, and the new service/session cards specify a 400-line code-file maximum."
+        }
+      ],
+      "append_fields": {
+        "behavior": [
+          "New dated SERVICE and SESSION work cards define a standalone user-scoped observer and supported Linux session ownership, with separate invariants and evidence. Observed processes are not implicitly managed.",
+          "New release-qualification work records source-specific passes, failures and remaining native gates. Earlier measurements do not qualify a new candidate."
+        ],
+        "contracts": [
+          "The amended K9 requires applicable Node/Bun/Deno clean installations over eight native targets; Deno is N/A on musl. Service/session work must preserve the declared SDK boundaries and cannot imply universal containment."
+        ]
+      }
+    },
+    {
+      "key": "omni393.surface.records-02",
+      "pointer": [
+        1
+      ],
+      "body_sha256_before": "6ecfbeef25b85aa3a5efb05c76c31530e390e83e685ae706693f4693c996c0df",
+      "path": "native/omni/bindings/node/index.js",
+      "source_sha256_before": "aca3883cd5f8212b25757b72b0b2b3353705bc291e9b9697851f9b0b0ccb75df",
+      "current_git_blob": "78ff156198e7c411b72cb60980def804a538378f",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "field_edits": [
+        {
+          "field": "behavior",
+          "index": 1,
+          "before": "configure eagerly loads, rejects invalid path fields, addon replacement and calls after run/spawn; supervisor precedence is configure then JS environment then native lookup.",
+          "after": "configure retains the eager-load and startup cutoff; supervisor precedence is explicit configuration, JS environment, then the installed platform package hint before native fallback. An explicitly supplied or extracted addon is not treated as proof of a trusted sibling supervisor."
+        },
+        {
+          "field": "dependencies",
+          "index": 2,
+          "before": "Eight hugr-omni platform packages.",
+          "after": "The eight platform packages, named through npm-names.cjs."
+        }
+      ],
+      "append_fields": {
+        "behavior": [
+          "Child now exposes opaque tree identity and delegated observation and member lifecycle methods. The wrapper validates argument shape and keeps asynchronous conversions in the existing promise boundary.",
+          "The common start helper refuses the isolation option when its native capability is absent. Additional custody and protected-storage exports delegate to native implementations and distinguish unsupported or unknown outcomes."
+        ],
+        "contracts": [
+          "New wrapper capability and result checks are not evidence of authorization, native enforcement or successful operations. The JavaScript surface remains separate from core supervision."
+        ]
+      }
+    },
+    {
+      "key": "omni393.surface.records-04",
+      "pointer": [
+        0
+      ],
+      "body_sha256_before": "7fc0069c42671bd8c3d6f09fdd587970aaac9b294be9acac19ff30989f0f0a7e",
+      "path": "native/omni/bindings/node/npm/README.md",
+      "source_sha256_before": "e3be61e5780a2775da9f7415139a59e2a436591b135f4d4e2609a77c99f05798",
+      "current_git_blob": "299e74bfa83152d4ed04cf1fc5cbe4035d79435b",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "field_edits": [
+        {
+          "field": "behavior",
+          "index": 0,
+          "before": "Documents eight Windows/macOS/Linux CPU/libc platforms and a script-free main package with static optionalDependencies.",
+          "after": "Documents eight Windows/macOS/Linux CPU/libc targets and a script-free public main package with eight fixed optionalDependencies, now including the CLI and three native artifacts per platform. The private checkout manifest has no platform optional dependencies."
+        },
+        {
+          "field": "behavior",
+          "index": 1,
+          "before": "Linux GNU addons target glibc 2.17 with static musl supervisors; musl addons link libc dynamically while supervisors remain static.",
+          "after": "Linux GNU addons target glibc 2.17; both shipped executables are static musl builds on Linux. Musl addons remain dynamically linked to musl."
+        }
+      ],
+      "append_fields": {
+        "behavior": [
+          "The Windows package description also includes the pinned vendor terminal assets and license. Public tarballs and candidate-specific native/runtime verification remain distinct from raw npm packing of the private checkout.",
+          "Installation does not automatically activate a background service. The documentation distinguishes package qualification, optional installed service/SDK proofs and registry publication."
+        ],
+        "contracts": [
+          "Nine same-version packages remain the distribution contract even when only a subset is staged. The current candidate version is not proof of a published release."
+        ]
+      }
+    },
+    {
+      "key": "omni393.surface.records-04",
+      "pointer": [
+        1
+      ],
+      "body_sha256_before": "7fc0069c42671bd8c3d6f09fdd587970aaac9b294be9acac19ff30989f0f0a7e",
+      "path": "native/omni/bindings/node/npm/pack.mjs",
+      "source_sha256_before": "e7106238838cad87b862adc8a081b70a9bfe7909a38b23c33b573eee86a6c333",
+      "current_git_blob": "06b1b552ccf8647d17c07932e344405447c36b54",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "field_edits": [
+        {
+          "field": "behavior",
+          "index": 1,
+          "before": "Requires a static Linux supervisor and the requested addon libc; runtime identity must match runtime/OS/CPU with nonempty version/path.",
+          "after": "Validates the three shipped binaries, including static Linux supervisor and service plus the requested addon libc; runtime identity checks remain separate."
+        },
+        {
+          "field": "behavior",
+          "index": 2,
+          "before": "Validates exact same-version optionalDependencies and absent main scripts, deletes the requested output directory, stages packages/licenses and uses npm pack.",
+          "after": "Validates both source and public manifests for matching metadata, the correct private/public distinction, exact eight same-version optional dependencies and absence of scripts. Stages package contents and uses npm pack."
+        },
+        {
+          "field": "behavior",
+          "index": 3,
+          "before": "Asserts exact tar members, no package scripts and POSIX supervisor execute bits; subsets may be packed but main package still lists all eight platforms.",
+          "after": "Checks exact tar members and executable modes on applicable POSIX builds. Windows stage validation includes the vendor terminal assets and proof. Subset and main-only packing do not shrink the public manifest's eight optional dependencies."
+        },
+        {
+          "field": "contracts",
+          "index": 0,
+          "before": "No compilation or publication occurs; CARGO_TARGET_DIR selects source release artifacts.",
+          "after": "No compilation or publication occurs here. Non-Windows artifacts come from the Cargo target layout; Windows uses the verified distribution stage."
+        }
+      ],
+      "append_fields": {
+        "dependencies": [
+          "Public bindings/node/npm/package.json, npm-names.cjs and vendor-conpty.mjs."
+        ],
+        "gaps": [
+          "This review does not build or load a tarball or validate a live vendor signature."
+        ]
+      }
+    },
+    {
+      "key": "omni393.surface.records-04",
+      "pointer": [
+        2
+      ],
+      "body_sha256_before": "7fc0069c42671bd8c3d6f09fdd587970aaac9b294be9acac19ff30989f0f0a7e",
+      "path": "native/omni/bindings/node/npm/verify.mjs",
+      "source_sha256_before": "93d6921ca3ae1b4155fea4ec5b3179cb7328cd0a4bb28138ec6115f6febe9abf",
+      "current_git_blob": "bc553c801bb5ebe589b9a9669d5d7bcfbc4fb7c0",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "field_edits": [
+        {
+          "field": "behavior",
+          "index": 2,
+          "before": "Validates installed binary pair and Windows eager/delay imports with KERNEL32 positive control and no vcruntime/msvcp; requires script-free package manifests and compilation-free install logs.",
+          "after": "Validates the installed addon, supervisor and service and applies the Windows import checks to all three. The Windows branch compares installed artifact digests with the retained distribution proof and validates the vendor terminal files. The script-free manifest and clean installation checks remain."
+        },
+        {
+          "field": "failures_or_limits",
+          "index": 0,
+          "before": "Only three named checkout-related environment variables are removed despite the broad header wording; no proof was executed.",
+          "after": "The sanitized consumer environment now removes six named checkout/service/module-resolution overrides. This is not a claim of a fully empty environment. No proof was executed."
+        }
+      ],
+      "append_fields": {
+        "behavior": [
+          "Uses the canonical package-name helper, records installed main-file and runtime digests, and can dispatch separately gated SDK and service qualification scripts."
+        ],
+        "contracts": [
+          "The optional SDK proof currently requires Linux; the service proof requires Linux and Node. The quickstart alone does not qualify those optional gates."
+        ]
+      }
+    },
+    {
+      "key": "omni393.surface.records-02",
+      "pointer": [
+        2
+      ],
+      "body_sha256_before": "6ecfbeef25b85aa3a5efb05c76c31530e390e83e685ae706693f4693c996c0df",
+      "path": "native/omni/bindings/node/src/child.rs",
+      "source_sha256_before": "72aa5f29a48932eb769069287ee14558c80b490ee738998c4b74255a292c2304",
+      "current_git_blob": "b76b943877fc87a7ae934a5996837403de8f13de",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "append_fields": {
+        "behavior": [
+          "Adds a stable opaque tree identity getter and native delegates for the expanded observation and scoped member lifecycle surface. Input conversion and outcome mapping occur at the binding boundary.",
+          "Publishes a capability marker for the new isolation option. The marker alone does not establish a configured isolation service or actual platform support."
+        ],
+        "contracts": [
+          "Identity, result and argument validation at the binding boundary do not replace core ownership or authorization checks. No new platform lifecycle execution is established."
+        ],
+        "dependencies": [
+          "Core observation and selective-control types and methods."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-01",
+      "pointer": [
+        4
+      ],
+      "body_sha256_before": "88d3b68a0f9744b2351d7930c5e4cdfe0b7db86d6c8a2d7a2597a0f8c18aac34",
+      "path": "native/omni/crates/hugr-omni/src/binding.rs",
+      "source_sha256_before": "d7ba5604c33899e9612ff68f598b6f5eff9a773273504949eecd02ba9c02f19f",
+      "current_git_blob": "e8ea90bac480363317ad4056e7ca4042ac193aa6",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "append_fields": {
+        "behavior": [
+          "Adds the non-owning run-owned callback port and a low-priority installed-supervisor hint, delegating both to the core/client implementations.",
+          "Adds Linux-specific process-protection and peer-identity capability helpers at the binding layer; their presence is not an OS qualification result."
+        ],
+        "contracts": [
+          "The package hint cannot replace explicit configuration or the selected supervisor after startup; the run callback is not a replacement state machine."
+        ],
+        "gaps": [
+          "Provisioning and operational guarantees of the Linux-only custody path are outside this record."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-01",
+      "pointer": [
+        5
+      ],
+      "body_sha256_before": "88d3b68a0f9744b2351d7930c5e4cdfe0b7db86d6c8a2d7a2597a0f8c18aac34",
+      "path": "native/omni/crates/hugr-omni/src/client/channel.rs",
+      "source_sha256_before": "b68784f859ee9387720b8942a5821af41db720faf81423ba938384301c22bf15",
+      "current_git_blob": "17b0e205c7c2ae74f56ef5d2643760490ef57aa5",
+      "fields": {
+        "behavior": [
+          "Owns supervisor generation state, shared pending-request/exit bookkeeping, bounded admission constants, and terminal failure propagation.",
+          "The request submission, frame queueing and blocking/asynchronous call implementation now reside in channel/request.rs; reader, reply routing and deadline handling remain delegated to channel/route.rs.",
+          "Tracks negotiated observation, footprint and selective-control capabilities; on Linux exposes whether a channel uses the isolated remote transport."
+        ],
+        "contracts": [
+          "Generation failure and a timed-out observational waiter are distinct states. The latter retains a slot for validation of the late reply; actual request and deadline semantics are implemented by the delegated modules.",
+          "Home-process checks and tree identity remain generation-scoped; the exact request locking and admission logic require the canonical request module."
+        ],
+        "dependencies": [
+          "client/channel/request.rs",
+          "client/channel/route.rs",
+          "Platform channel and keeper implementation."
+        ],
+        "failures_or_limits": [
+          "Historical keeper behavior and macOS identity-race discussion are not requalified by this source. No generation execution was observed."
+        ],
+        "gaps": [
+          "Review the newly separated request module for precise current request capacity and send/registration contracts."
+        ]
+      },
+      "evidence_mode": "retain_exact_and_current_diff"
+    },
+    {
+      "key": "omni393.core.records-02",
+      "pointer": [
+        0
+      ],
+      "body_sha256_before": "8c6515b455eba0637b66a6999c83c7c80b2a0624720680034e62d5b450c2f913",
+      "path": "native/omni/crates/hugr-omni/src/client/channel/route.rs",
+      "source_sha256_before": "a144d18da03062841d9c6f96919941ce0de099b6bc03ef1619c60825d12521cf",
+      "current_git_blob": "fa7893dcb726fcdb2a78f5e60ea5c65cfc19c7e8",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "field_edits": [
+        {
+          "field": "behavior",
+          "index": 1,
+          "before": "Gen::route requires Ready first and compares its version with VERSION. Replies must match request kind and tree ID; reused tree IDs and duplicate exits end the generation.",
+          "after": "Gen::route requires Ready first, checks VERSION and captures negotiated capability bits. Reply matching includes the new observation and scoped control variants and validates relevant request identity and outcome cardinality."
+        },
+        {
+          "field": "behavior",
+          "index": 2,
+          "before": "Waiters are removed only after validation; life notifications and reply delivery occur outside the lock. Earliest missed asynchronous deadline kills the generation.",
+          "after": "Waiters are removed only after validation and delivery remains outside the lock. A missed observation or selective-control deadline settles that waiter with its distinct error and retains an ignored waiter for late-reply validation; other missed asynchronous deadlines end the generation."
+        },
+        {
+          "field": "failures_or_limits",
+          "index": 0,
+          "before": "Ack is accepted for any non-Spawn request after ID validation; caller-level methods interpret the result.",
+          "after": "Ack matching excludes both Spawn and the batch-specific result request. Timeout reports do not establish that a selective action succeeded or failed; caller-level methods interpret the result."
+        }
+      ],
+      "append_fields": {
+        "contracts": [
+          "A late observational reply remains subject to matching and validation; a valid late reply is not a second user completion."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-02",
+      "pointer": [
+        3
+      ],
+      "body_sha256_before": "8c6515b455eba0637b66a6999c83c7c80b2a0624720680034e62d5b450c2f913",
+      "path": "native/omni/crates/hugr-omni/src/client/mod.rs",
+      "source_sha256_before": "c6d0e33c4335ca67fc684bfddb4c192ce70347b2f5b929c58f8e6509b129588c",
+      "current_git_blob": "c479c2aa91c0cefc71e1c270211f8c01a70d600a",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "field_edits": [
+        {
+          "field": "behavior",
+          "index": 1,
+          "before": "spawn uses a shared registry with a 10 s request deadline and 20 s join bound; Unix PTY roots stay held until reader setup and Go.",
+          "after": "Ordinary spawn uses the shared registry and consumes Spec by value. The isolated option selects a separate Linux registry and refuses unsupported platforms or PTY mode. Unix PTY roots still use the reader setup/Go lifecycle."
+        },
+        {
+          "field": "behavior",
+          "index": 2,
+          "before": "Tree caches exit via watch state; stop uses cleanup admission and awaits Stopped, and resize is fire-and-forget. processes returns an empty vector immediately when life.gone is set; otherwise, after the loss check, it returns the supervisor's Processes list unchanged, including an empty list.",
+          "after": "Tree retains exit and stop lifecycle state; inventory and scoped observation/control are now delegated to the inventory module. Ordinary resize remains a separate request. Do not infer the current inventory failure classification solely from this facade."
+        }
+      ],
+      "append_fields": {
+        "dependencies": [
+          "client/inventory.rs and the Linux-only client/isolation.rs implement the new delegated paths."
+        ],
+        "contracts": [
+          "The isolation option is not a guarantee that a provisioned remote supervisor is available; no fallback to ordinary spawn is inferred from its refusal."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-02",
+      "pointer": [
+        4
+      ],
+      "body_sha256_before": "8c6515b455eba0637b66a6999c83c7c80b2a0624720680034e62d5b450c2f913",
+      "path": "native/omni/crates/hugr-omni/src/client/start.rs",
+      "source_sha256_before": "bb709e14c250e3557ffe2859d50b1759eebd517e37e71c4b170273e576776852",
+      "current_git_blob": "1e7ba48dc62371d7670ea6df1ce22ba1a88026b4",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "field_edits": [
+        {
+          "field": "behavior",
+          "index": 2,
+          "before": "Lookup prioritizes configured path, nonempty environment override, trusted native-module directory, then executable and canonical executable directories.",
+          "after": "Lookup prioritizes configured path, nonempty environment override, first installed-package hint, then eligible module and executable directories. The hint is accepted only before startup."
+        },
+        {
+          "field": "failures_or_limits",
+          "index": 0,
+          "before": "Windows trusted() returns true based on a documented per-user TEMP assumption; it performs no ACL check.",
+          "after": "Windows trusted() now refuses arbitrary module-directory sibling selection; installed-package hints, configured paths and executable-directory lookup remain distinct. This is not an ACL validation receipt."
+        }
+      ],
+      "append_fields": {
+        "behavior": [
+          "spawn_on now consumes the prepared Spec and transfers the encoded OS strings by value. No allocation or latency improvement was measured."
+        ],
+        "contracts": [
+          "The first valid package hint is retained; later hints cannot supersede explicit configuration or environment precedence."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-03",
+      "pointer": [
+        6
+      ],
+      "body_sha256_before": "8ab72d5a47eeac42eaca7bfc0b2a43af3d4a466c07f90fd35c71048f299f6b4e",
+      "path": "native/omni/crates/hugr-omni/src/client/tests/lifetime.rs",
+      "source_sha256_before": "d6a43bb40e5427c3e04a57145d3403d4fe4a96183d1ee674ddd512dd2422adba",
+      "current_git_blob": "f1d2a4aaad80c06f676e4948e1cdf2b2166b6fdd",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "append_fields": {
+        "behavior": [
+          "Adds synthetic-peer tests for an observational timeout that preserves the generation, a valid late reply and subsequent ordinary and observational requests.",
+          "Tests observation compatibility fallback when the footprint capability is absent and refusal when the basic observation capability is absent."
+        ],
+        "contracts": [
+          "These are source-level assertions against synthetic peers, not observed process lifecycle or native qualification."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-06",
+      "pointer": [
+        6
+      ],
+      "body_sha256_before": "875f5ca4644377acdfa957bd48562d58fbdcd1020b73966f423fb4fc67204752",
+      "path": "native/omni/crates/hugr-omni/src/process/child.rs",
+      "source_sha256_before": "d13216ad75127aafb89bbb1f88704a61d30f40c1d8561cc49c6ab6055f9bb4ac",
+      "current_git_blob": "281f4ce3388c29822ec545093fa2d2d593e7de02",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "append_fields": {
+        "behavior": [
+          "Child exposes opaque tree identity and delegates scoped inventory and member lifecycle operations through Life.",
+          "Pipe and terminal creation now pass the optional collection budget to Pumps::start, consume Spec by value and supply the root identity to the memory watcher."
+        ],
+        "contracts": [
+          "Early native collection reservation and memory-sample behavior are governed by delegated modules. The public handle is not an independent authority or a runtime receipt."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-06",
+      "pointer": [
+        9
+      ],
+      "body_sha256_before": "875f5ca4644377acdfa957bd48562d58fbdcd1020b73966f423fb4fc67204752",
+      "path": "native/omni/crates/hugr-omni/src/process/life.rs",
+      "source_sha256_before": "d47825bd8be76381bfa93aec7b746174d0200289d992d999012412815877beac",
+      "current_git_blob": "2b19705579efdc7adecc99f70154894d847d2035",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "append_fields": {
+        "behavior": [
+          "The winning memory cause can retain an optional MemoryLimit sample, with confirmation tied to successful tree stop. A wait on an unconfirmed sample is bounded and may clear it rather than claim successful telemetry.",
+          "Delegates the new observation/member lifecycle calls to Tree and preserves the distinction between recoverable and terminal inventory failure for resource watches."
+        ],
+        "contracts": [
+          "First-cause commitment remains distinct from completion. Only a confirmed winning memory cause exposes its retained sample; unsuccessful or unconfirmed cleanup does not prove receipt accuracy."
+        ],
+        "gaps": [
+          "No operating-system memory measurement, stop result or platform runtime test is established."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-11",
+      "pointer": [
+        1
+      ],
+      "body_sha256_before": "ce1d0e756f05e8b577685d87921b77cd438d2ab80a051a033940c6e4dc6316d7",
+      "path": "native/omni/crates/omni-supervisor/src/pty_windows/mod.rs",
+      "source_sha256_before": "409691e5c0f4b9ee9ce0be80334aadd6db82a502947c06915bca2c675889c76e",
+      "current_git_blob": "61082e32d7a7c1c7327de4fc47c548f43650f8c7",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "field_edits": [
+        {
+          "field": "behavior",
+          "index": 0,
+          "before": "Starts a dedicated closer before allocating the console, creates noninheritable pipes, calls CreatePseudoConsole with flags zero, and immediately closes PTY-side copies.",
+          "after": "Resolves the optional vendor terminal API before starting the dedicated closer; ordinary builds retain the system API. Creates noninheritable pipes, invokes the selected create API with flags zero, and closes PTY-side copies."
+        }
+      ],
+      "append_fields": {
+        "behavior": [
+          "The vendor build retains the selected resize function and uses the selected close API on the dedicated closer."
+        ],
+        "dependencies": [
+          "pty_windows/backend.rs owns vendor API loading; package provenance is a separate distribution responsibility."
+        ],
+        "gaps": [
+          "The current source is not proof of an installed vendor DLL, signature or native terminal qualification."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-13",
+      "pointer": [
+        1
+      ],
+      "body_sha256_before": "733d9a8b7b097715214b70d4e38a9e96f6ff160cf56d79ea0eb9a9347c6005ee",
+      "path": "native/omni/crates/omni-supervisor/src/windows/inventory.rs",
+      "source_sha256_before": "d08836c1dadb2dde1aea0ec6a0118b439dd7af840fb37dc2d1fa5244a5e8f742",
+      "current_git_blob": "ecadeccbddfb2854b2a2d9f9416005be1bfb8596",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "append_fields": {
+        "behavior": [
+          "The inventory path is split into handle pinning and later snapshot scanning. A separate observational preparation path requests a complete bounded Job member set and checks its preparation budget between synchronous probes.",
+          "The observation path uses the pinned identities rather than requiring the Job handle during the later scan."
+        ],
+        "contracts": [
+          "A preparation limit or incomplete member set is an observation failure, not a successful empty list. The preparation budget does not preempt an individual synchronous OS call."
+        ],
+        "dependencies": [
+          "job.rs bounded_member_pids supplies the new candidate-set boundary."
+        ]
+      }
+    },
+    {
+      "key": "omni393.core.records-13",
+      "pointer": [
+        4
+      ],
+      "body_sha256_before": "733d9a8b7b097715214b70d4e38a9e96f6ff160cf56d79ea0eb9a9347c6005ee",
+      "path": "native/omni/crates/omni-supervisor/src/windows/mod.rs",
+      "source_sha256_before": "2e51e8b7afa98241c37c0206152a749d29efe110eea4d8df4cd1196044320222",
+      "current_git_blob": "320a2519d4b166d9cb745e3deaa52349fc9b6bfd",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "field_edits": [
+        {
+          "field": "behavior",
+          "index": 1,
+          "before": "Admits requests only below the owed-reply budget, preserves released tombstones until gone, rejects requests to unknown/released IDs and refuses spawns at the tree limit.",
+          "after": "Admission counts unsent replies, ordinary Stop waiters, the pending observation and pending scoped-control receipts against the reply budget. Existing tree-limit and released-tree handling remain part of the owner loop."
+        }
+      ],
+      "append_fields": {
+        "behavior": [
+          "The owner loop now integrates a single observation worker, pending scoped-control receipts, cached environment construction and delegated root-watch state. step_until can take an additional wait bound.",
+          "On host loss it clears environment-cache and root-watch state and abandons pending scoped receipts through the new delegated cleanup path."
+        ],
+        "contracts": [
+          "Unsupported scoped operations return refusal-shaped protocol responses. The owner-loop dispatch is not evidence of authorization, effects or native execution."
+        ],
+        "dependencies": [
+          "windows/observe.rs, root_watch.rs and selective_stop.rs."
+        ]
+      }
+    },
+    {
+      "key": "omni393.surface.records-07",
+      "pointer": [
+        1
+      ],
+      "body_sha256_before": "365df93bcee0dc1f5017782cfec6dc737e4f2406b9ce6f98f75b82f0bc215fcb",
+      "path": "native/omni/docs/acceptance.md",
+      "source_sha256_before": "bfdb3b6427263b3b56a0523b0751d67926ea40744e03e3f5b8d5377d41955091",
+      "current_git_blob": "50cd45bf2d156b1c38fb3908dcc369390fa31bc1",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "field_edits": [
+        {
+          "field": "behavior",
+          "index": 2,
+          "before": "Sets numeric K1–K11 targets and labels Python/sandbox capabilities as future phases.",
+          "after": "Retains the K1–K11 goals and distinguishes v0.1 npm/TypeScript distribution and Rust core from future Python and published Rust packages. Current release documentation defines eight native targets."
+        },
+        {
+          "field": "failures_or_limits",
+          "index": 0,
+          "before": "The acceptance document states a five-target scope, no-backpressure wording, five reason values, and a 650-line guard at line 103. These are statements in that document; the supplied sources do not establish current packaging scope, newer memory/backpressure additions, current AGENTS limit, or whether these items are stale.",
+          "after": "The five-target release scope has been superseded by eight native targets. Other historical wording about backpressure, reasons and file-size limits must still be compared with the current API contract and guard implementation."
+        },
+        {
+          "field": "gaps",
+          "index": 0,
+          "before": "Current target count, contract additions and enforced line limit are not established by the supplied acceptance sources.",
+          "after": "Current required target count is documented; actual qualifying receipts, current API additions and enforced code-size limit remain separate evidence."
+        }
+      ],
+      "append_fields": {
+        "contracts": [
+          "Deno is N/A on musl. Portable documentation examples and the closed Linux service recipes have distinct required execution receipts. Publication requires authorized trusted publishing and applicable registry smoke; a matrix is not a PASS."
+        ]
+      }
+    },
+    {
+      "key": "omni393.validation.records-08",
+      "pointer": [
+        1
+      ],
+      "body_sha256_before": "f61814e58448e18a355ddb2e503edcb53e82aaaff538feaafc9e97daabccbea3",
+      "path": "native/omni/qa/Cargo.lock",
+      "source_sha256_before": "6875afd927941c3885c147437a42d68e91528b5c61dd05a54d455f751bdad5b0",
+      "current_git_blob": "8723919be140fef07c686e1c60048b35b71630ed",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "field_edits": [
+        {
+          "field": "behavior",
+          "index": 1,
+          "before": "Pins tokio 1.53.2, tokio-util 0.7.19, libc 0.2.190, serde 1.0.229, serde_json 1.0.151 and windows-sys 0.61.2.",
+          "after": "The revised lock pins tokio 1.54.1, tokio-util 0.7.20, libc 0.2.191 and serde_json 1.0.154. The added sysinfo 0.39.6 dependency brings additional platform-specific packages; syn 2 and 3 are represented separately."
+        },
+        {
+          "field": "failures_or_limits",
+          "index": 0,
+          "before": "Dependency metadata was read fully; transitive implementation/security and successful lock resolution were not audited or executed.",
+          "after": "The historical review read the former full lockfile; this revision compares the current pinned dependency delta. No dependency resolution, build, transitive implementation or security audit was executed."
+        }
+      ]
+    },
+    {
+      "key": "omni393.validation.records-08",
+      "pointer": [
+        3
+      ],
+      "body_sha256_before": "f61814e58448e18a355ddb2e503edcb53e82aaaff538feaafc9e97daabccbea3",
+      "path": "native/omni/qa/README.md",
+      "source_sha256_before": "c173831409fb1fc8df8eb283ef4a5c73f533f698c9555eb5d6e2dfc23b3dac2e",
+      "current_git_blob": "aa397779c3bd63e6478e440f965470546dbd323f",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "append_fields": {
+        "behavior": [
+          "Documents a distinct Linux release K4 gate with raw source/binary identities and retained measurements, separate from the fast transport regression. Each arm uses 30 warmups and 1000 samples and requires a successful fixture exit.",
+          "Documents a separate full-workload and negative-control wrapper, distinct report roots and applicable Linux shell coverage. The full and negative reports cannot stand in for native platform qualification.",
+          "Describes the interactive terminal cursor/prompt model, optional interruption marker handling and preservation of absolute expect/wait bounds; output loss must fail rather than invent a response."
+        ],
+        "contracts": [
+          "K4 and full QA are distinct proofs; the documented KPI thresholds and required source/artifact identities remain binding. Historical diagnostics are not current passing measurements."
+        ],
+        "dependencies": [
+          "scripts/k4-ci.mjs and scripts/qa-ci.mjs coordinate the dedicated qualification paths."
+        ]
+      }
+    },
+    {
+      "key": "omni393.validation.records-09.shard-01-delta",
+      "pointer": [
+        "patched_records",
+        0,
+        "candidate"
+      ],
+      "body_sha256_before": "606d90993e1e195f1dc3eeff2a3d47fa7872178b91b751a5560573541b82bf98",
+      "path": "native/omni/qa/src/invoke.rs",
+      "source_sha256_before": "35057541013833bd244b7b93a4c5537eb136a50bc76505a230ded8e5c3d03579",
+      "current_git_blob": "3d30a1984339f3c8d277cc97106f2796640f67db",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "field_edits": [
+        {
+          "field": "behavior",
+          "index": 0,
+          "before": "Spawns with per-runner HUGR_QA_BOUND_MS, pipes JSON requests/results and logs stderr; reader routes check/usage/arm to Watch.",
+          "after": "Spawns with per-runner HUGR_QA_BOUND_MS, pipes JSON requests/results and logs stderr. The reader routes ordinary requests and the new bounded console-pin request to Watch; runner construction records whether console verification is required."
+        },
+        {
+          "field": "contracts",
+          "index": 0,
+          "before": "ASKED is 60 seconds and invoke.rs passes that duration to Watch::ask; it is not an end-to-end completion, revalidation, or cleanup deadline.",
+          "after": "Ordinary requests use ASKED; the console handshake uses its separately bounded duration, with a shorter task-specific bound for K6. Neither is an end-to-end cleanup guarantee."
+        }
+      ],
+      "append_fields": {
+        "behavior": [
+          "Adds a single-use, identity-bound registration for the designated synthetic negative fixture and corresponding native receipt-time checks. Additional synthetic tests cover matching, unmatched and ambiguous records."
+        ],
+        "contracts": [
+          "The registration applies only to the intended next check; it is not general authority to identify or act on an external process. No oracle or fixture execution was observed."
+        ]
+      }
+    },
+    {
+      "key": "omni393.surface.records-04",
+      "pointer": [
+        3
+      ],
+      "body_sha256_before": "7fc0069c42671bd8c3d6f09fdd587970aaac9b294be9acac19ff30989f0f0a7e",
+      "path": "native/omni/scripts/artifacts.node-smoke.mjs",
+      "source_sha256_before": "28ceca6fbef54ef1bf1301a05d55ca90bd90f21d466b8947da40a85bbf6c9270",
+      "current_git_blob": "81de1cb10c945c8cb10d6233011151a9e20fc03a",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "field_edits": [
+        {
+          "field": "behavior",
+          "index": 0,
+          "before": "Checks platform tuples against exact optionalDependencies.",
+          "after": "Checks platform tuples against the public manifest's canonical optional dependency names and versions, while separately verifying the private checkout manifest."
+        },
+        {
+          "field": "behavior",
+          "index": 3,
+          "before": "Only with HUGR_PROOF_REAL=true mutates actual shipped addon/supervisor CPU headers and an empty artifact after first accepting originals.",
+          "after": "Real-byte validation remains opt-in and now includes the shipped service and applicable Windows distribution assets. Synthetic controls and real-artifact checks are distinct."
+        }
+      ],
+      "append_fields": {
+        "behavior": [
+          "Adds temporary repository and standalone-layout checks for package metadata, vendor stage lookup and exact source identity. Exercises missing and inconsistent manifests as negative controls."
+        ],
+        "contracts": [
+          "All controls are authored tests; neither package output nor source fixture validation is established as executed by this review."
+        ]
+      }
+    },
+    {
+      "key": "omni393.surface.records-04",
+      "pointer": [
+        5
+      ],
+      "body_sha256_before": "7fc0069c42671bd8c3d6f09fdd587970aaac9b294be9acac19ff30989f0f0a7e",
+      "path": "native/omni/scripts/build-artifacts.mjs",
+      "source_sha256_before": "074d159af8d1a3382f47fe47c061590a8b147b15020881e975ed15123533366a",
+      "current_git_blob": "8905e1dee36f4ba6b149979cd8f856c9c938a197",
+      "fields": {
+        "purpose": "Build one native target's addon, supervisor and service and emit source-bound platform/ABI evidence."
+      },
+      "evidence_mode": "retain_exact_and_current_diff",
+      "field_edits": [
+        {
+          "field": "behavior",
+          "index": 0,
+          "before": "Requires requested OS and CPU to match the running Node process; GNU Linux uses a glibc-2.17 Zig addon plus musl supervisor, Alpine builds static supervisor/dynamic addon, and macOS/Windows build natively.",
+          "after": "Requires matching host OS/CPU. GNU Linux uses a glibc-2.17 Zig addon and musl executables; musl targets build the dynamic addon and static executables. Native macOS and Windows builds retain their respective target paths."
+        },
+        {
+          "field": "behavior",
+          "index": 1,
+          "before": "Checks highest GLIBC symbol exactly 2.17, musl DT_NEEDED, Windows CRT imports and final binary pair, then copies files and writes source/tree/binary SHA256 proof.",
+          "after": "Checks the applicable ABI/import rules and validates the shipped addon, supervisor and service. Stages and hashes all shipped files; Windows also verifies the pinned vendor terminal stage and proof."
+        },
+        {
+          "field": "contracts",
+          "index": 0,
+          "before": "Cargo runs from Omni so toolchain/config apply; POSIX supervisor mode is 0755.",
+          "after": "Cargo runs from Omni so toolchain/config apply. Both POSIX executables are staged with mode 0755."
+        }
+      ],
+      "append_fields": {
+        "behavior": [
+          "Windows distribution builds use a distinct target directory and vendor-terminal feature rather than changing ordinary checkout builds."
+        ],
+        "dependencies": [
+          "npm/vendor-conpty.mjs and the vendor distribution script supply Windows stage/source verification."
+        ]
+      }
+    },
+    {
+      "key": "omni393.surface.records-04",
+      "pointer": [
+        6
+      ],
+      "body_sha256_before": "7fc0069c42671bd8c3d6f09fdd587970aaac9b294be9acac19ff30989f0f0a7e",
+      "path": "native/omni/scripts/ci.mjs",
+      "source_sha256_before": "935505d36abcb62c8a9bcb8e48d918eeae320b662929175ffa24075f2a1ab675",
+      "current_git_blob": "e2a9221b8c438719c0d997d9936ef6609a18514a",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "field_edits": [
+        {
+          "field": "behavior",
+          "index": 2,
+          "before": "Release adds Linux musl supervisor checks, Node24/Bun/Deno suites, executable docs/skills, release K4 and clean npm-package proofs.",
+          "after": "Release adds Linux musl executable checks, Node24/Bun/Deno suites, executable docs/skills and package proofs. The in-script echo-supervisor latency test is explicitly transport regression, not the separate product K4 measurement. The native source-only lane leaves K4/K9 qualification to its workflow."
+        },
+        {
+          "field": "contracts",
+          "index": 1,
+          "before": "Release packaging hard-codes Linux x64 GNU and Windows x64; macOS derives CPU from rustc host, whereas build-artifacts.mjs supports the complete matrix.",
+          "after": "The release packaging selection derives native Windows and macOS CPU from the host; Linux default remains the documented x64 GNU path. Source-only release is admitted only on macOS/Windows."
+        },
+        {
+          "field": "failures_or_limits",
+          "index": 0,
+          "before": "Header references old push-to-main/bundle triggers; current workflow trigger definitions are separate. No gate executed.",
+          "after": "Workflow trigger and per-platform completion are separate from this step selector. No product gate was executed in this review."
+        }
+      ],
+      "append_fields": {
+        "behavior": [
+          "Adds static receipt, loader, service/session and QA compilation controls; Windows checkout tests receive the appropriate built-supervisor selection. Release documentation uses separate service-recipe evidence."
+        ],
+        "contracts": [
+          "A green source-only run cannot by itself establish installed-package qualification or product K4."
+        ]
+      }
+    },
+    {
+      "key": "omni393.surface.records-06",
+      "pointer": [
+        10
+      ],
+      "body_sha256_before": "ac0ec015d859c34ff062c00384ce82904db84e7524650a6b0ce8c63d178be7e7",
+      "path": "native/omni/skills/omni-release/SKILL.md",
+      "source_sha256_before": "bb7d5a78c1e93f4538a89f1791bb21d274d1b97814be0b88f21dbec813e1b165",
+      "current_git_blob": "d3fa4f08117e1dca15dd5cc6db2f563c04822ee0",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "field_edits": [
+        {
+          "field": "behavior",
+          "index": 0,
+          "before": "Requires empty pending ledger, evidence-backed guarantees, integration hardening prerequisite and an owner decision for unmet K4 timing.",
+          "after": "Requires empty pending ledger plus matching conformance receipts, evidence-backed guarantees, actual product K4, applicable hardening and publisher verification; an unmet K4 gate requires an owner decision."
+        },
+        {
+          "field": "behavior",
+          "index": 1,
+          "before": "Synchronizes Cargo workspace, npm package plus eight platform dependencies and plugin version; uses native-OS/CPU packaging/clean-install evidence.",
+          "after": "Synchronizes Cargo workspace/lockfile, private source manifest, public npm manifest with eight platform dependencies, and plugin version. Qualification must retain the concrete source and artifact-specific native/runtime receipts."
+        },
+        {
+          "field": "failures_or_limits",
+          "index": 1,
+          "before": "Checklist line 81 says five optional dependencies despite eight listed earlier and in package.json.",
+          "after": "The final checklist now states eight optional dependencies in the public npm manifest; the old five-dependency inconsistency is superseded."
+        },
+        {
+          "field": "gaps",
+          "index": 0,
+          "before": "Final checklist retains an obsolete dependency count.",
+          "after": "Current publisher identity, exact nine reviewed tarballs and all required qualification receipts are not established by the skill text."
+        }
+      ],
+      "append_fields": {
+        "contracts": [
+          "Preparation is separate from publication and host activation. Linux-only authorization does not authorize native macOS/Windows dispatch or qualify those rows."
+        ]
+      }
+    },
+    {
+      "key": "omni393.surface.records-06",
+      "pointer": [
+        11
+      ],
+      "body_sha256_before": "ac0ec015d859c34ff062c00384ce82904db84e7524650a6b0ce8c63d178be7e7",
+      "path": "native/omni/skills/omni-release/references/mirror.md",
+      "source_sha256_before": "c34551f0cd117e92289082789a58bc350be911257c63128a223a36445446f9b2",
+      "current_git_blob": "c392d4a3a55065550c8e7149b01609c7cf174fce",
+      "fields": {},
+      "evidence_mode": "retain_exact_and_current_diff",
+      "field_edits": [
+        {
+          "field": "behavior",
+          "index": 0,
+          "before": "Describes deterministic first-parent replay after 415038b, carrying original metadata and an Orchestra-Commit trailer.",
+          "after": "Describes deterministic first-parent replay after 415038b, carrying original metadata and an Orchestra-Commit trailer. Historical commits resolve the old packages/omni or current native/omni path; new work uses native/omni."
+        },
+        {
+          "field": "failures_or_limits",
+          "index": 1,
+          "before": "packages/omni paths and historical split commit are documentary context; capture location is native/omni.",
+          "after": "packages/omni is historical. The guide describes native/omni as canonical and requires explicit source/tree/mirror comparison; replay success does not qualify the product."
+        }
+      ],
+      "append_fields": {
+        "behavior": [
+          "Distinguishes synchronization, optional product qualification and artifact workflows. Candidate proof records the canonical source and subtree, mirror commit/tree and trailer together with the sync run."
+        ],
+        "contracts": [
+          "Owner protection policy is documentary intent, not a live branch-protection observation. Candidate preparation does not authorize a release tag or multi-OS release dispatch."
+        ]
+      }
     }
   ]
 }
