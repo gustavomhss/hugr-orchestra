@@ -391,16 +391,20 @@ export function DialogSelectDirectoryV2(props: DialogSelectDirectoryV2Props) {
               <For each={currentSuggestions()}>
                 {(suggestion, index) => (
                   <button
+                    type="button"
                     id={`directory-picker-v2-suggestion-${index()}`}
                     data-directory-path={suggestion.absolute}
+                    title={suggestion.absolute}
                     role="option"
                     aria-selected={index() === activeSuggestion()}
                     data-active={index() === activeSuggestion() ? "" : undefined}
                     onPointerMove={() => setActiveSuggestion(index())}
                     onClick={() => chooseSuggestion(suggestion)}
                   >
-                    {displayPickerPath(suggestion.absolute, input(), home())}
-                    {suggestion.type === "directory" ? "/" : ""}
+                    <bdi dir="auto">
+                      {displayPickerPath(suggestion.absolute, input(), home())}
+                      {suggestion.type === "directory" ? "/" : ""}
+                    </bdi>
                   </button>
                 )}
               </For>
@@ -428,13 +432,15 @@ export function DialogSelectDirectoryV2(props: DialogSelectDirectoryV2Props) {
           }}
         >
           <Show when={loading()}>
-            <div class="directory-picker-v2-state">{language.t("common.loading")}</div>
+            <div class="directory-picker-v2-state" role="status">{language.t("common.loading")}</div>
           </Show>
           <Show when={!loading() && error()}>
-            <div class="directory-picker-v2-state">{language.t("dialog.directory.readError")}</div>
+            <div class="directory-picker-v2-state" role="alert">{language.t("dialog.directory.readError")}</div>
           </Show>
         </div>
-        <div class="directory-picker-v2-selection">{policy.result(root(), selected(), rootValid())}</div>
+        <div class="directory-picker-v2-selection" title={policy.result(root(), selected(), rootValid())}>
+          <bdi dir="auto">{policy.result(root(), selected(), rootValid())}</bdi>
+        </div>
       </DialogBody>
       <DialogFooter>
         <ButtonV2 variant="neutral" onClick={() => dialog.close()}>
