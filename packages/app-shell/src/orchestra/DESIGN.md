@@ -294,7 +294,10 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   headings, compact metadata, and 36px-minimum result rows. Inline descriptions use at most 42% of their text
   group, and file directories at most 38% of the path group, preserving space for the actual command or filename.
   Complete labels and file paths remain available on hover; stacked compact descriptions may use the full width.
-  Directory suggestions retain at least 28px per row.
+  Directory suggestions retain at least 28px per row. Clipped suggestions retain the complete absolute path on
+  hover, authored path direction stays isolated, and the current selection wraps within its own scroll region.
+  Compact navigation controls wrap without forcing the directory picker wider; loading and failure states use
+  their respective accessible status and alert semantics.
   Session tab previews distinguish the primary title from 12px project/path/server metadata. The compact
   navigation drawer has the existing overlay elevation, without adding a new material.
 - **Maestro.** A workspace inside the session frame at `?view=maestro`, with the shell navigation available.
