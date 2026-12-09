@@ -778,3 +778,87 @@ Source-level implementation only. Existing restore, project edit, fork, file sel
 Source-level implementation only. The Board decision-option CSS was further scoped to the decision reader in `7e381d85` as a follow-through and is not counted again. Three atomic fast-forward product commits on the campaign branch. No manual CI dispatch, tests executed, screenshots inspected, branch creation or merge. Existing business decisions, execution and savings calculations, capture settings/consent decisions, credential handling, integration authorization and bindings remain unchanged; presentation, keyboard navigation and accessibility metadata were refined. Pending visual, responsive/RTL, keyboard and functional regression qualification, typecheck, guardrails and canonical palette regeneration/parity at the consolidated gate. These are implementation claims, not acceptance evidence.
 
 **New cadence progress: 425 / 1,000 implemented, 0 / 1,000 qualified; block 2: 175 / 250.** 75 refinements remain before the second owner checkpoint.
+
+### Block 2 — completion: Session, Actions, Dock documentation and RAG Studio
+
+| ID | Product refinement | Evidence commit | Evidence files (basename or relative path) |
+| --- | --- | --- | --- |
+| C0426 | Artifact inventory and detail preserve full authored artifact names and technical MIME identity | `e75a7207` | `artifacts-panel.tsx` |
+| C0427 | Artifact preview failure is announced distinctly | `e75a7207` | `artifacts-panel.tsx` |
+| C0428 | Artifact spreadsheet preview is a named keyboard-scrollable region with inset focus | `e75a7207` | `artifacts-panel.tsx`, `capabilities.css` |
+| C0429 | Artifact spreadsheet cells wrap and expose their complete values rather than clipping them | `e75a7207` | `artifacts-panel.tsx`, `capabilities.css` |
+| C0430 | Artifact spreadsheet uses alternating row surfaces to improve horizontal reading | `e75a7207` | `capabilities.css` |
+| C0431 | Artifact verification disclosure has its own visible keyboard focus indication | `e75a7207` | `capabilities.css` |
+| C0432 | Artifact action labels wrap and destructive action placement follows the logical reading direction | `e75a7207` | `capabilities.css` |
+| C0433 | Artifact action outcome rows retain readable text without shrinking their status icons | `e75a7207` | `capabilities.css` |
+| C0434 | Artifact share target inventory bounds scrolling to the dialog and respects dynamic viewport height | `e75a7207` | `capabilities.css` |
+| C0435 | Artifact share selection rows reveal keyboard focus within their reading surface | `e75a7207` | `capabilities.css` |
+| C0436 | Artifact share target names preserve authored direction and empty inventory is announced | `e75a7207` | `artifacts-panel.tsx` |
+| C0437 | Artifact share footer uses balanced compact action targets | `e75a7207` | `capabilities.css` |
+| C0438 | Compact artifact inventory wraps MIME, size and timestamp metadata | `e75a7207` | `capabilities.css` |
+| C0439 | Compact artifact pagination provides a reachable load-more target | `e75a7207` | `capabilities.css` |
+| C0440 | Header process inventory bounds its scrolling to the available viewport | `e75a7207` | `capabilities.css` |
+| C0441 | Header process command text retains complete technical ordering and wraps instead of clipping | `e75a7207` | `capability-processes.tsx`, `capabilities.css` |
+| C0442 | Running process metadata wraps PID and descendant information | `e75a7207` | `processes-panel.tsx` |
+| C0443 | Process stop failure and retry action wrap within their row | `e75a7207` | `processes-panel.tsx` |
+| C0444 | Process output has a bounded technical reader with visible keyboard focus | `e75a7207` | `processes-panel.tsx` |
+| C0445 | Process no-output state is announced | `e75a7207` | `processes-panel.tsx` |
+| C0446 | Task headline and metadata remain readable rather than clipping important identity and state | `e75a7207` | `tasks-panel.tsx` |
+| C0447 | Task stop failure and retry action wrap within the task card | `e75a7207` | `tasks-panel.tsx` |
+| C0448 | Expanded task statistics use a responsive grid of distinct label/value blocks | `e75a7207` | `tasks-panel.tsx` |
+| C0449 | Task full-panel empty state distinguishes loading from an empty inventory and removes excessive bottom inset | `e75a7207` | `tasks-panel.tsx` |
+| C0450 | Maestro record directory exposes the complete record title on hover | `e75a7207` | `maestro-record-browser.tsx` |
+| C0451 | Maestro governance and findings empty states announce their availability | `e75a7207` | `governance-records.tsx` |
+| C0452 | Maestro retained output becomes a named bounded keyboard-scrollable reader | `e75a7207` | `governance-records.tsx`, `maestro-record-reader.css` |
+| C0453 | Maestro evidence disclosures retain a stable chevron and reachable summary height | `e75a7207` | `maestro-record-reader.css` |
+| C0454 | Maestro governance provenance separates consecutive fact groups with a consistent reading rhythm | `e75a7207` | `maestro-record-reader.css` |
+| C0455 | Compact Maestro record source action retains its target height and logical alignment | `e75a7207` | `maestro-record-reader.css` |
+| C0456 | Compact Maestro record directory reduces excessive row inset and wraps metadata | `e75a7207` | `orchestra-governance.css` |
+| C0457 | Maestro record navigation chevron follows RTL reading direction | `e75a7207` | `orchestra-governance.css` |
+| C0458 | PR title, description and result headings preserve authored direction while the result URL retains technical order | `e75a7207` | `orchestra-pull-request.tsx` |
+| C0459 | PR fallback content and description editor have bounded reading/editing surfaces with keyboard focus | `e75a7207` | `orchestra-pull-request.tsx`, `review.css` |
+| C0460 | PR modal contains long headings and compact branch fields and footer actions remain reachable | `e75a7207` | `review.css` |
+| C0461 | Actions log query follows authored input direction | `4d7da3ba` | `output-views.tsx` |
+| C0462 | Actions log reader exposes its named region for keyboard and assistive navigation | `4d7da3ba` | `output-views.tsx` |
+| C0463 | Actions artifact inventory announces changing result counts and exposes full artifact identity | `4d7da3ba` | `output-views.tsx` |
+| C0464 | Actions run tab selected state agrees with the default keyboard tab when the route has no explicit tab | `4d7da3ba` | `detail.tsx` |
+| C0465 | Actions job empty step inventory announces its state | `4d7da3ba` | `detail.tsx` |
+| C0466 | Actions numeric run-attempt editor retains technical direction | `4d7da3ba` | `detail.tsx` |
+| C0467 | Actions horizontal log reader keeps line numbers fixed beside the corresponding source lines | `4d7da3ba` | `actions-run.css` |
+| C0468 | Compact Actions log toolbar reserves a full-width search row and balances refresh/download targets | `4d7da3ba` | `actions-run.css` |
+| C0469 | Compact Actions log gutter uses narrower spacing without changing retained lines | `4d7da3ba` | `actions-run.css` |
+| C0470 | Actions job and artifact row actions retain dedicated compact control space | `4d7da3ba` | `actions-run.css` |
+| C0471 | Actions source editor highlights the unpublished draft state distinctly and announces it | `4d7da3ba` | `source-view.tsx`, `actions-source.css` |
+| C0472 | Actions source discard confirmation wraps explanatory text separately from decision controls | `4d7da3ba` | `source-view.tsx`, `actions-source.css` |
+| C0473 | Actions immutable source revision exposes the complete reference on hover | `4d7da3ba` | `source-view.tsx` |
+| C0474 | Actions source editor bounds its vertical resize and isolates scrolling | `4d7da3ba` | `actions-source.css` |
+| C0475 | Actions source diagnostics retain separate readable list rows | `4d7da3ba` | `actions-source.css` |
+| C0476 | Actions compact source toolbar and confirmation buttons use balanced reachable targets | `4d7da3ba` | `actions-source.css` |
+| C0477 | Actions connection, capability and policy settings announce loading/empty inventory states | `4d7da3ba` | `settings.tsx` |
+| C0478 | Actions resource dialog title follows authored text direction | `4d7da3ba` | `resource-dialogs.tsx` |
+| C0479 | Actions native policy definition in the resource dialog has a named keyboard-scrollable reader and clear disclosure focus | `4d7da3ba` | `resource-dialogs.tsx`, `actions-dialogs.css` |
+| C0480 | Actions resource review context is visually distinct from editable fields | `4d7da3ba` | `actions-dialogs.css` |
+| C0481 | Actions compact resource-dialog footer maintains a dedicated balanced action row | `4d7da3ba` | `actions-dialogs.css` |
+| C0482 | Actions expanded connection details receive a distinct visual boundary | `4d7da3ba` | `actions-settings.css` |
+| C0483 | Actions compact settings facts stack labels and values and distinguish consecutive facts | `4d7da3ba` | `actions-settings.css` |
+| C0484 | Actions compact settings action group occupies the available width | `4d7da3ba` | `actions-settings.css` |
+| C0485 | Dock document and folder names preserve full path hover identity and technical direction | `4d7da3ba` | `orchestra-evidence-docs.tsx` |
+| C0486 | Dock document, file and terminal errors preserve authored reading direction | `4d7da3ba` | `orchestra-evidence-docs.tsx`, `orchestra-evidence-files.tsx`, `orchestra-evidence-terminal.tsx` |
+| C0487 | Dock binary document unavailable-preview state is announced | `4d7da3ba` | `orchestra-evidence-docs.tsx` |
+| C0488 | Dock raw document reader preserves exact text in a bounded, named keyboard-scrollable surface | `4d7da3ba` | `orchestra-evidence-docs.tsx`, `orchestra-dock.css` |
+| C0489 | Dock documentation tree uses a consistent hierarchy rule and wraps long technical names without shrinking icons | `4d7da3ba` | `orchestra-dock.css` |
+| C0490 | Dock compact pane tabs, full paths, navigation and retry actions retain readable layout and accessible targets | `4d7da3ba` | `orchestra-dock.css` |
+| C0491 | RAG source admission and question forms expose their busy states | `e9ea4c9a` | `rag-studio/files.tsx`, `rag-studio/question.tsx` |
+| C0492 | RAG cuts reader exposes loading and distinguishes missing recorded content | `e9ea4c9a` | `rag-studio/files.tsx` |
+| C0493 | RAG diagnosis trace exposes full source identity, exact revision ordering and a named prompt reader | `e9ea4c9a` | `rag-studio/question.tsx` |
+| C0494 | RAG maintenance pass and comparison sections announce pending work and empty comparison results | `e9ea4c9a` | `rag-studio/maintain.tsx` |
+| C0495 | RAG pipeline numeric and model identifier fields retain technical reading direction | `e9ea4c9a` | `rag-studio/maintain.tsx` |
+| C0496 | RAG diagnosis expanded trace and omitted passage list retain distinct reading boundaries | `e9ea4c9a` | `rag-studio/studio.css` |
+| C0497 | RAG maintenance comparison distinguishes changed result rows with a restrained edge marker and wrapping label | `e9ea4c9a` | `rag-studio/studio.css` |
+| C0498 | RAG compact evidence reader error recovery receives a dedicated retry target | `e9ea4c9a` | `rag-studio/studio.css` |
+| C0499 | RAG compact question result retains a dedicated save action and readable question heading | `e9ea4c9a` | `rag-studio/studio.css` |
+| C0500 | RAG compact maintenance pass and compare actions retain balanced reachable controls | `e9ea4c9a` | `rag-studio/studio.css` |
+
+Source-level implementation checkpoint only. Three atomic product commits were applied to the existing craft branch. The follow-through correction in `e9ea4c9a` confines the separate Dock path row to the compact pane and is not counted again. Grouped declarations supporting the same user-facing refinement count once; counts are implementation entries rather than a test or visual acceptance count. No manual CI dispatch, executed tests, rendered screenshots, new branch or merge. Functional logic for artifact and process operations, PR creation, provider actions, source publication, and RAG storage and pipeline settings remains unchanged. The second implementation block is complete; qualification, including typecheck, palette parity, guardrails, compact/RTL, keyboard and visual regression checks, remains pending for the owner-directed consolidated gate.
+
+**New cadence progress: 500 / 1,000 implemented, 0 / 1,000 qualified; block 2: 250 / 250.** Block 3 starts at C0501.
