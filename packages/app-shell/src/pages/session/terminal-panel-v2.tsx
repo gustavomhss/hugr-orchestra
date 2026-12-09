@@ -184,6 +184,27 @@ export function TerminalPanelV2(props: { stacked?: boolean } = {}) {
         <ResizeHandle
           class="-top-1"
           direction="vertical"
+          role="separator"
+          tabIndex={opened() ? 0 : -1}
+          aria-label={language.t("terminal.title")}
+          aria-orientation="horizontal"
+          aria-controls="terminal-panel"
+          aria-valuemin={Math.min(100, max())}
+          aria-valuemax={Math.round(max())}
+          aria-valuenow={Math.round(Math.max(Math.min(100, max()), Math.min(max(), pane())))}
+          onKeyDown={(event) => {
+            if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return
+            const step = event.shiftKey ? 40 : 10
+            const next = event.key === "Home" ? Math.min(100, max())
+              : event.key === "End" ? max()
+              : event.key === "ArrowUp" ? pane() + step
+              : event.key === "ArrowDown" ? pane() - step
+              : undefined
+            if (next === undefined) return
+            event.preventDefault()
+            event.stopPropagation()
+            layout.terminal.resize(Math.max(Math.min(100, max()), Math.min(max(), next)))
+          }}
           size={pane()}
           min={100}
           max={max()}

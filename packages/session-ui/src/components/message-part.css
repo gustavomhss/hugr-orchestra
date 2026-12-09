@@ -1732,3 +1732,15 @@ body[data-new-layout] [data-component="bash-output"] [data-slot="bash-scroll"]:f
 [data-component="apply-patch-tool"] [data-slot="apply-patch-trigger-actions"] {
   gap: 8px;
 }
+
+[data-component="diagnostics"] [data-slot="diagnostic-message"] {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+[data-component="diagnostics"] [data-slot="diagnostic"] + [data-slot="diagnostic"] {
+  padding-block-start: 6px;
+  border-block-start: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+}

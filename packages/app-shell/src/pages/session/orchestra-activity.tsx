@@ -104,16 +104,16 @@ export function OrchestraActivity(props: {
       </span>
       <span data-slot="activity-label" title={[kind(item()), title(item())].filter(Boolean).join(" · ")}>
         <span data-slot="activity-kind">{kind(item())}</span>
-        <Show when={title(item())}>{(text) => <bdi data-slot="activity-name">{text()}</bdi>}</Show>
+        <Show when={title(item())}>{(text) => <bdi data-slot="activity-name" title={text()}>{text()}</bdi>}</Show>
       </span>
-      <span data-slot="activity-meta">
-        {language.t(scopeLabel[item().scope])} · {state(item())}
+      <span data-slot="activity-meta" title={`${language.t(scopeLabel[item().scope])} · ${state(item())}`}>
+        <span data-slot="activity-scope">{language.t(scopeLabel[item().scope])}</span><span aria-hidden="true" data-slot="activity-meta-separator"> · </span><span data-slot="activity-state">{state(item())}</span>
       </span>
     </Dynamic>
   )
 
   return (
-    <section data-component="orchestra-activity" aria-labelledby={`${listID}-title`}>
+    <section data-component="orchestra-activity" aria-labelledby={`${listID}-title`} aria-busy={!props.tasks.ready()}>
       <div data-slot="activity-header">
         <h2 id={`${listID}-title`} data-slot="activity-title">
           {language.t("orchestra.activity.title")}

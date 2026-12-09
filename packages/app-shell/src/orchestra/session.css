@@ -1667,3 +1667,8 @@ body[data-new-layout] [data-session-layout="surface"] [data-slot="permission-pat
     outline-offset: -2px;
   }
 }
+
+#terminal-panel [data-component="resize-handle"]:focus-visible::after {
+  background: var(--v2-border-border-focus);
+  opacity: 1;
+}
