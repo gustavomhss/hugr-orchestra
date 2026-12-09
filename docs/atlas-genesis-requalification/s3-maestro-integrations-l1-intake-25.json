@@ -1,0 +1,2837 @@
+{
+  "schema": "genesis-s3-maestro-integrations-l1-intake/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "original_package": {
+    "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/native-package.v5r2-reviewed.json",
+    "git_blob_sha": "511d1c9bbe02556af1771a6a898ce8447b90b766"
+  },
+  "routing": {
+    "commit": "6cdaad3fc6ccc70590c5aa0adea6fdd1053008ee",
+    "path": "docs/atlas-genesis-requalification/s3-shared-source-routing-18.json",
+    "git_blob_sha": "77aa67d2bc6e6282a90105bc3812ec75c195422c"
+  },
+  "notes": [
+    {
+      "path": "docs/atlas-genesis-requalification/s3-relay-l1-intake-20.json",
+      "git_blob_sha": "586d39962538789465fb9ccbd28e0d144f51ce7f"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s3-maestro-seat-composition-deltas-21.json",
+      "git_blob_sha": "20a5e70857cbe9d7fa2f56c31d8448bfa7b93b55"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s3-maestro-v2-coordination-deltas-22.json",
+      "git_blob_sha": "68db38b2a50f9f0ceaed4e428c1aee935b99d47c"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s3-guides-specialist-integration-deltas-23.json",
+      "git_blob_sha": "df5b957bc9d791cf5c2dfeabd9532bb5a38548bf"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s3-runtime-integration-deltas-24.json",
+      "git_blob_sha": "0f3a12417c46d7fcdbf549c6ae30cc470463dc2c"
+    }
+  ],
+  "locator": {
+    "path": "docs/atlas-genesis-requalification/s3-locator-overlay-19.json",
+    "git_blob_sha": "28ce1f6dfc0ef3d38d2867a6ebbaeb2faf9b799a"
+  },
+  "counts": {
+    "documents": 2,
+    "patch_spans": 53,
+    "original_receipts_verified": 4,
+    "source_reference_occurrences": 177,
+    "cumulative_l1_drafts": 3,
+    "remaining_s3_documents": 8
+  },
+  "documents": [
+    {
+      "key": "s3-l1-maestro",
+      "original": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/bodies/l1-maestro.md",
+        "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+        "git_blob_sha": "2771a4efb6ef054d647ceea8a356dc1c3a8afd89",
+        "sha256": "75b4438d79ebd9667db94f03a6fea884329cd5c72e2c69f649eff1047e7b1918",
+        "byte_length": 19752
+      },
+      "candidate": {
+        "path": "docs/atlas-genesis-requalification/review-intake-s3-25/l1-maestro.md",
+        "sha256": "652118440362cc53e6878538a4492dcb7c45cd5678d33d41c3e0ee23b7bc29f3",
+        "byte_length": 16102,
+        "preparation_ceiling": 20000
+      },
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/judgments/J1-L1-A-v1-final.md",
+          "sha256": "20b148e9540e6de0238c6699b02f12ed2cad31bb0e14941ca462bffb2d9a0bbd",
+          "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+          "git_blob_sha": "d5b39927ed3c56e5b09e2bfa63c9c4ca659831ea",
+          "scope": "ORIGINAL_BODY_ONLY"
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/judgments/J2-L1-A-v1-final.md",
+          "sha256": "a85a4c67e691c2da7d8e7f71d4bbd3f0e22f006f8a1c11e8d750f46d3687735c",
+          "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+          "git_blob_sha": "64273cbe20443e27f6182f345c7fb58eaf7c5123",
+          "scope": "ORIGINAL_BODY_ONLY"
+        }
+      ],
+      "patches": [
+        {
+          "line": 3,
+          "original_sha256": "2d7134fb493521223439a3dbbbe6f232de7d743f6abb4aa361c39de4cea04a0a",
+          "replacement_sha256": "da6f9ff3ebadc68cce98dcbe10cc0d36e028740eb7fb5b2e20b2d0192afbf614",
+          "source_delta_ids": []
+        },
+        {
+          "line": 5,
+          "original_sha256": "d5dd1f100be0f6a6580679f15ae569c7903794e37c2cd73036cdfa431d826d00",
+          "replacement_sha256": "f44da054e7eefedbcea1e840fc7ffd9cf18ec66d439852d10293db45f27f6526",
+          "source_delta_ids": []
+        },
+        {
+          "line": 16,
+          "original_sha256": "5d5df07509c8cd8287b452d2f02fced8ab62347a8c0422ef6dac6d3f379d036c",
+          "replacement_sha256": "b81b183b289d09b34470042f53af7e436e1416f28ed6ff810aba0622afd39cb4",
+          "source_delta_ids": [
+            "S3-R-073"
+          ]
+        },
+        {
+          "line": 18,
+          "original_sha256": "bb3656d211b6c325deb8e428e91be3eded18ece6c401231080f6a6912a0a2ee1",
+          "replacement_sha256": "fb1039efab7ea85a7c2865a0be9fd259e7df5b38c7bc503e46fe79c94d401877",
+          "source_delta_ids": [
+            "S3-R-117",
+            "S3-R-120"
+          ]
+        },
+        {
+          "line": 28,
+          "original_sha256": "03e751992d84ceb9f1d5ed324d72255752f8858f95e321e9d8f4498facf20065",
+          "replacement_sha256": "7b22ecb8201362ce64e894479af78f07b18830f3e8e5f043e6e27f9abe624cce",
+          "source_delta_ids": [
+            "S3-R-088"
+          ]
+        },
+        {
+          "line": 30,
+          "original_sha256": "745bf564dd909ab04747c5c57218cd7c1b03495fd7316994166acf5e061f74bd",
+          "replacement_sha256": "05e98905944d53a23558902eee7521b8142416925d9262569434de48a9d75408",
+          "source_delta_ids": [
+            "S3-R-095"
+          ]
+        },
+        {
+          "line": 50,
+          "original_sha256": "a356e7f81e3be02702d039e0c80dac046906bade6be236cb941281e3a357ad17",
+          "replacement_sha256": "66d7d141a0ba301657dbf4fd7a7b4a0eec8256ddf95a73cfda8df94bb30fbada",
+          "source_delta_ids": [
+            "S3-R-117",
+            "S3-R-120"
+          ]
+        },
+        {
+          "line": 51,
+          "original_sha256": "5b9eec94b6ccecb35e8433b7628cc024a1c3c2da543095e38fd876a3b25aca7d",
+          "replacement_sha256": "5432c147848738c9bc9b3aab89ae50f0e3b3d884288cc854ceca4b6c1c3615a2",
+          "source_delta_ids": [
+            "S3-R-083",
+            "S3-R-088",
+            "S3-R-117",
+            "S3-R-120"
+          ]
+        },
+        {
+          "line": 52,
+          "original_sha256": "c474a11ff02b4189e2015bfbac2c4e169b4af4f8574b723ef46f173852e4072e",
+          "replacement_sha256": "9f89402d6869635eaf8b2eec639faf1a701e30a4c3df4f2c5ae7b7062126b7ff",
+          "source_delta_ids": [
+            "S3-R-103"
+          ]
+        },
+        {
+          "line": 63,
+          "original_sha256": "14a0c417cddc1a9773fef6eea6d6791ab1ed2533d53fc778f4f30ed43ccd85ee",
+          "replacement_sha256": "98f68b662039cc354d3f84370f50e1a0c7481bcef02db79272176f14e30d9475",
+          "source_delta_ids": [
+            "S3-R-083",
+            "S3-R-095",
+            "S3-R-099",
+            "S3-R-117",
+            "S3-R-133"
+          ]
+        },
+        {
+          "line": 67,
+          "original_sha256": "f83ab8409bbbd398776bc81478121522278e05396b68a165872a8fe1a1f36c9c",
+          "replacement_sha256": "442ed1f2ac796f20effdb09fc46e501cda5df2a5d942c9aa75f4452c18dee140",
+          "source_delta_ids": [
+            "S3-R-017",
+            "S3-R-018",
+            "S3-R-104"
+          ]
+        },
+        {
+          "line": 69,
+          "original_sha256": "e808f44c68bb14019af0d69245c376486ad4fc4d76bc9b0e920387675b4df4c0",
+          "replacement_sha256": "4d8e96580a652ac3e15818d0078a5c0962adc32d72ba3f4c50ac73acceb7f832",
+          "source_delta_ids": [
+            "S3-R-075",
+            "S3-R-111"
+          ]
+        },
+        {
+          "line": 71,
+          "original_sha256": "5c8a3b8991485088bc99f3a89d79d0f23dd8d55db327b3e5f361adba9f78eefe",
+          "replacement_sha256": "58c7e4d76ba2b2d7c5e6bcb56aabd43babebed11301432b63d5f01c108fab97d",
+          "source_delta_ids": [
+            "S3-R-068",
+            "S3-R-251"
+          ]
+        },
+        {
+          "line": 78,
+          "original_sha256": "083fac96adf33c3bb492ef9569e88ebfb638cfb8b6b87deeb6b6ec6a5f4ed248",
+          "replacement_sha256": "540e4d2ef5b092d52c8ed2fe77119a3e0d350348504617bc2163e38dd48e306e",
+          "source_delta_ids": [
+            "S3-R-077",
+            "S3-R-087",
+            "S3-R-095",
+            "S3-R-099",
+            "S3-R-134"
+          ]
+        },
+        {
+          "line": 79,
+          "original_sha256": "9eb739106874ccc817af84e9cee33bda6246c9593ac068ea1349f83ce12a8ead",
+          "replacement_sha256": "6367f847833741ebd3a06ed7b4e2d852d219f837747b4ad4ca3a55db4329b178",
+          "source_delta_ids": [
+            "S3-R-082"
+          ]
+        },
+        {
+          "line": 85,
+          "original_sha256": "c48c22c564bb049b64670d1f359466613f8c4d4be3a7f96711d3c550b031d373",
+          "replacement_sha256": "5b1e0298d2356ea5ead22063321e5be40e03ad6b4ebc5bda7b33a08e81ae9f0a",
+          "source_delta_ids": [
+            "S3-R-087",
+            "S3-R-134",
+            "S3-R-010"
+          ]
+        },
+        {
+          "line": 90,
+          "original_sha256": "030379105823791144080c33393703d1fd34f1921e3243350b4176e2865998ca",
+          "replacement_sha256": "374ad0f6de51b04d0c6d6655e9e42aea08486ff0f814d74dfdf7b295e4b851aa",
+          "source_delta_ids": [
+            "S3-R-105",
+            "S3-R-127"
+          ]
+        },
+        {
+          "line": 91,
+          "original_sha256": "8b436f2c50e1246dc5f2a46438386cee64ac0037bcc3a8aa81908b35227cc2e1",
+          "replacement_sha256": "05b495328b1b58a1bf6eb3a6840132079e9270b79225ae24651c1d94b03b8321",
+          "source_delta_ids": [
+            "S3-R-104"
+          ]
+        },
+        {
+          "line": 93,
+          "original_sha256": "7d3e1997f3d053645e4353379eb56ecabd761f30409de4b38e4f4af48feebec8",
+          "replacement_sha256": "33a1da134028a3bff2f77c3ae56ad14d4b807c5e981c133c8a4eec6467bd1f10",
+          "source_delta_ids": [
+            "S3-R-032",
+            "S3-R-099",
+            "S3-R-103"
+          ]
+        },
+        {
+          "line": 95,
+          "original_sha256": "c2a56c7845f451db4bddeb3c5d064be476fdf5b32ae26130cbd65bb93616cbfb",
+          "replacement_sha256": "8d2b9add18f134c58d5237a1a3629fedb2cc165445864c9a27d1444fafba0fe2",
+          "source_delta_ids": [
+            "S3-R-052",
+            "S3-R-057",
+            "S3-R-250"
+          ]
+        },
+        {
+          "line": 99,
+          "original_sha256": "bdbdc279762d824484bbcb1adf6138e8e30f3ac014b67e9f5f61e6407bd63fd7",
+          "replacement_sha256": "43978b5fd6284158ce159c50129381418f16f743b8721cef1480a70f7a511a99",
+          "source_delta_ids": [
+            "S3-R-130"
+          ]
+        },
+        {
+          "line": 101,
+          "original_sha256": "d12c8f12199c48c0e4fea29046909241347db0299f530e5e701a3ea32e203602",
+          "replacement_sha256": "38f278d9369a28e138b85b4d2d123f77b027ed436ee2fbdc21de6b0e520dcddf",
+          "source_delta_ids": [
+            "S3-R-018",
+            "S3-R-076"
+          ]
+        },
+        {
+          "line": 103,
+          "original_sha256": "b527bc09cfa157276a72177ed2c3bee625fab4048103278a69692c501d517127",
+          "replacement_sha256": "49ec78991975fa5920fed515f941bcd3844bf8f7a0435a49b90a8b2f19981014",
+          "source_delta_ids": []
+        }
+      ],
+      "original_source_refs": [
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "AGENTS.md",
+          "git_blob_sha": "ef3b523b0c00aed722582b870c1919188edc4c4f",
+          "sha256": "07acaefb95db4b07b4e76c4255f7d6e0ecc4c7466b46fbf6ec5e5cdf6cc01b4f"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "apps/cli/script/build.ts",
+          "git_blob_sha": "a5066b1fe295a10c5463e33f4a256fb3dab32cc4",
+          "sha256": "e6fdba44f87bf7edc3875ecda0461a0c8dbd2c33c72b390e6612f76756812a9c"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "apps/cli/script/packaged-skills.ts",
+          "git_blob_sha": "72e362c649c1a88d83ee2adca9b5bd1acedde217",
+          "sha256": "cad1aeeb4dc4232917b89cf141493f2236a691edf48fd911730c0f10d4fb2943"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "apps/cli/src/host.ts",
+          "git_blob_sha": "cc89adc3a11e2bd3e7d779642382ed86dfceab31",
+          "sha256": "8ac600b520f90454eb6f0e1e2030ebdd8522df7290f7a0ab9d052a53f4a3e25e"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "docs/guides/coordination.md",
+          "git_blob_sha": "bdfdf06f66d07a113a6459ccec281e85c198b9c6",
+          "sha256": "71220f05967d3433d6cea009b9b210d43d05a569c8005b8e1ab079723db4560a"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "docs/guides/maestro.md",
+          "git_blob_sha": "c5cd426ee265b00e85e924c5f3bbc2b3f40e1cba",
+          "sha256": "500f559bab622240857985dcd7ff6f4c2a131c758a162f2c77a16f7f8cd28c39"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "docs/specs/hugr-maestro/actor-identity-contract.md",
+          "git_blob_sha": "94dd7506c5d6fa0ced78bd48e11deb0f683bbfb1",
+          "sha256": "91c53687e22a873f57aac98225b508c90602d81d9b61bbba6c08542147c9388b"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "docs/specs/seat-framework/README.md",
+          "git_blob_sha": "67c2cefb21ad554cb4aed12051bba00a15a36a3e",
+          "sha256": "26dbc42efbffb0ab11d34f582dabc7f51ff5fb8492b46631634d657eef8a7553"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/engine-adapters/claude-code/src/v2/host.ts",
+          "git_blob_sha": "fa5708ad05b2e77d7b08074cf6b84f031e274b96",
+          "sha256": "630e68e234e862cdd5d2b6d33732e3e7072fe0145b60d0a476c985a379bd6e1e"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/arsenal/README.md",
+          "git_blob_sha": "681342baea6566dc438f3ba1393f593cbfbdd8c2",
+          "sha256": "1bf9b6f76f74f66e42d5a606137d5d8ca1edf924fce18083f4166cc87572c75e"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/arsenal/package.json",
+          "git_blob_sha": "a50f9b80bcd1b29248857274d2a277141404156c",
+          "sha256": "e6bc13db55708f9fb306765490ece8bc35d5a212432eeeb3a57e927824998f1d"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/arsenal/src/contract.ts",
+          "git_blob_sha": "d94540c2429d6148f8d7ebc183307b4c6e7e8272",
+          "sha256": "3e9d447d494a151a3f16619fa3a5247e2207a435ab0abe05db597c71c897343b"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/arsenal/src/governance/HOST-BINDINGS.md",
+          "git_blob_sha": "939ab983311d4b6a307e2de59cdff7d31f078988",
+          "sha256": "549017f61a3a4b91eb9bb2e53900cd9bc06ef5c83c0c5ebf3882a432aff76d24"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/arsenal/src/index.ts",
+          "git_blob_sha": "98022f003dcb7166d3b9067730043bf4796eed88",
+          "sha256": "b29acf9b058dee2af69f3fafc4801931e9d93a8e49bf2eb31174f4a227da22b0"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/arsenal/src/registry.ts",
+          "git_blob_sha": "57564377e5a7d0a008cdb3b94148deb0b48be634",
+          "sha256": "07b38e55c5dd1656c2380630da7db0e8afa2be01f35274598f27d656154f13ea"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/arsenal/src/server.ts",
+          "git_blob_sha": "f4f48f6bc07b927cb154c497ecf1f2d48fb84f46",
+          "sha256": "1066e9a60800ee65ccd1628045d2ddb2d2c4108e9c46955711f9d12be5ada3f4"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/arsenal/test/registry.test.ts",
+          "git_blob_sha": "d3d2ead418816d58d8c863c460f3940793f51f4b",
+          "sha256": "55b4c75cf60cac876388bd42135afa8b8c88fcee284169c18348aca69f6fca3f"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/arsenal/test/resource-authority.test.ts",
+          "git_blob_sha": "b732cb8d3eebf3f8514071772e6bba41ac0fb0dc",
+          "sha256": "2c67b60aeac3ad4b274bacc5a28d6cf0261e021abccf4ce4f1cfce3f0f09b8a6"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/README.md",
+          "git_blob_sha": "8f5371033cbd85f21898ee4e6e2ec98eba3010ad",
+          "sha256": "43acf1877fa81cdff8a06601e4e424fbc7af4f1a942ad40e1f33b96901bf252a"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/package.json",
+          "git_blob_sha": "97397b0bc609fcf842f654ecbad2f4dd66d8d8d4",
+          "sha256": "5c7dd84d4f9cff1473ddd79cbc1a75462937ba23de14aafe32c1ce6051f7a155"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/playbooks/maestro-orchestra/start/architecture/SKILL.md",
+          "git_blob_sha": "da6766bcfc2ebebe7866af5483bdebfd379f9ce2",
+          "sha256": "993800e1f9e3bea705c5ab152694dc5f65b2f1fdb2871881d0e3d5d6afa10919"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/playbooks/maestro-run/governed/SKILL.md",
+          "git_blob_sha": "445d4762380d71b8a69aeaf850b4ea23d0292ee9",
+          "sha256": "4e29ad3fd6e0791d83e8edd89721516a5f6082be5aef799b946378b6cf15b9ef"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/script/seat.ts",
+          "git_blob_sha": "e9f2688d754f9e40173f022e15d2f9008bd653d6",
+          "sha256": "a281e0b9364c53c55dca358cb8364f1017fd3604248d6310174aa42fa0bb1451"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/admit-request.ts",
+          "git_blob_sha": "fe1d9a9160fbca12b208ef75cb53e5829d8f0900",
+          "sha256": "b130f69c389ba40fe579c65eedeab4a095006d24e917ff9a5ac441da170b5aee"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/approval.ts",
+          "git_blob_sha": "4181f5cefc9b1541fc2b73b4fcaca7e1a349b12e",
+          "sha256": "70bb260f4e7ffb20844042f8c12934ce10398779d9ff4916b0ced9c5917cd8d4"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/arsenal-native.ts",
+          "git_blob_sha": "5e48630812db20b843ef4fe7b40b8f0592a03da9",
+          "sha256": "f8b1d2d0c25138e6c29bef446db34066659551b00c72c312d2730b745879b2a2"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/governed-task.ts",
+          "git_blob_sha": "14944d11eb7f68e76ffac324f5122dd3874e40c1",
+          "sha256": "28da2f35a7fe0579d87c63a718628e2051b60c1ef0c64c1e66152f9fbeb23594"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/playbook-content.ts",
+          "git_blob_sha": "396e6f586c07471a9b14d8b985043a4874d0c0dd",
+          "sha256": "9c41d2109b24bb14c07286d052c739dd268736164db2ca03578873f92fe4e016"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/roster.ts",
+          "git_blob_sha": "979ea02edc7ebe24c511d2511ca41518ec21df14",
+          "sha256": "5a75024571efbb7edcb37ea0b50c27174439f48c69c00fefe3caa16e3eea2627"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/route-grant.ts",
+          "git_blob_sha": "73165a426ffdab95cb385d0ab9697f305364d5e5",
+          "sha256": "a536da9785f6912aa3e27011edeffa5c4e744822f97d1017c5ec7439557a4f39"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/seat-skill-content.ts",
+          "git_blob_sha": "ee9de21c4aeceb1c9b014cdae2b710efb9d0360a",
+          "sha256": "7aaebead2a68c47dd89f2e86541d53114039d5a1b38cb00ec6c455827fcb087f"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/seat-skill-root.ts",
+          "git_blob_sha": "c01632881ed8e61ee0b008fb41d36ef8ceba8afd",
+          "sha256": "804a7ec1d341ba32e074d1badd3cbce8612b218d105b61660beae44340dd705c"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/seat-skills-module.ts",
+          "git_blob_sha": "19f7786d82aa7043213a95a3e3e5eb8cb505d573",
+          "sha256": "f468d2d52a9d5c7007dd938ad7d41fe9f9b312637c2ba173f1a447de4ab88d11"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/seats/archie.ts",
+          "git_blob_sha": "82c7347a145df3858e83ca524d0837e546d0783f",
+          "sha256": "433298d2c20210d91bbed8ba8c904aaae8a3ef5ae208ed7be2978cada841de52"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/seats/backend.ts",
+          "git_blob_sha": "57b6c41492d6baec1704fb2bdc109bb4d656a457",
+          "sha256": "443cece7cb51ff4f5424b7d475f8e072a81707615bb589d24c9f43de0ae496fb"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/seats/billy.ts",
+          "git_blob_sha": "56d675389853833cd1a699442d4c736a89f9d5b7",
+          "sha256": "8484081c21302089334b56613b6146757e81ef1a85042cbf90120da0bebd4081"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/seats/frankie.ts",
+          "git_blob_sha": "04ea6769609b80ce8c3c3a8ea4ed332214fdcb1e",
+          "sha256": "f2e03ec9234e3015e70726e432b566d70b7889c2b319c09610e25d9cea6851a8"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/seats/index.ts",
+          "git_blob_sha": "a4f0ecf5b5144f91837571286f91fc552be0c826",
+          "sha256": "3c46606588711e9af4f71c8c3d04c69c76435bd7ca5049b8a7fafac014673f6b"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/seats/jimmy.ts",
+          "git_blob_sha": "c4c2cc732cead0ff3e0d19e5edcc5a2c76beefeb",
+          "sha256": "9d71eac80fb360de851df69e4d80b1906239660ed37200da8af5f30501b44025"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/seats/live.ts",
+          "git_blob_sha": "91cc7fb0aedab0a206dd3d61ef4633cd95dde518",
+          "sha256": "54bbd0dccf540dc4474e3ce213b6c5ebc0af53d6e833e059f315dc5c646d8235"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/seats/lucy.ts",
+          "git_blob_sha": "8594fd48f16007aa116bb050358562dfb74d1d03",
+          "sha256": "05c5d276c347a09ca04ba05fadad3b7d649135f1048da3d6f44b859ab0defaee"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/seats/patty.ts",
+          "git_blob_sha": "a1b226b095aa99f8254e6151fb05975079cebfd8",
+          "sha256": "c08fa7c1c864df8ef05d06fa91ddbd0c66117220b56a9a5523f817f3f7aeea39"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/seats/rosie.ts",
+          "git_blob_sha": "aa03c53d091469775465bdd13e1b384e8bc4a8dc",
+          "sha256": "0eca2d6faecfcd5d52c1d5bb61c0152f79f3452928e9b975f6688c54a03732e2"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/seats/seat.ts",
+          "git_blob_sha": "c75b784297a5f0fe35fbc62dbae235c3ea1b11a7",
+          "sha256": "69de5c93578764496eff9df937c8f0cc7cfe5f11a2f40156a0c091959c35662b"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/session-authority.ts",
+          "git_blob_sha": "a7c0e9d669fd8d8416d96b16cd87db4d7966424b",
+          "sha256": "b3801e7dd350a4114b152dd39f941570771010308d726fcd816c3d887ef898b2"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/task-hash.ts",
+          "git_blob_sha": "13deff383c123b399fa588c2db5fcdca6914dd0a",
+          "sha256": "f39f27feef3acc942a64230f7136909aa4c99adb07910272201024bd2c89c0ec"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/v2/atlas-header-source.ts",
+          "git_blob_sha": "be9c3095cdecc52993b6897177ff305c3d2f9269",
+          "sha256": "454b4a1dd73c4d4dbf0383fc3fae3811e5dcf7d5bf15fdb7d8045cd1e1d89204"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/v2/atlas-source.ts",
+          "git_blob_sha": "5388417c92f33c2cfd0d06d58d04446c35631d42",
+          "sha256": "62fea869ed3107fbffadedc9ac6b8121f0c580f2d63cd913c1ab805eda8becc3"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/v2/conductor.ts",
+          "git_blob_sha": "ced9a56f21940ef84417056eca5835be71e611da",
+          "sha256": "78c28c600d618f534ad0f9ed54e6e246fb1ea75650a0258870ac1d70a55cdb97"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/v2/governance.ts",
+          "git_blob_sha": "acab0bd78caa6e4810b08a2fbabf9bc9ff437ba7",
+          "sha256": "7ab5f454b0443a311f8671b4153d64f83f0d9f18997d913d166911823757885c"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/v2/governance/caller.ts",
+          "git_blob_sha": "fa962883aab5ee982da671d5983bd84cb1306324",
+          "sha256": "b615682563757c48c261f9ec342f5c34d9c58d51959e77bdc4ecd7801d1acf61"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/v2/governance/dispatch.ts",
+          "git_blob_sha": "63af3a2e95eb280dfe0a98f22fd51079e1323819",
+          "sha256": "5f13bf85bf3bd74ba3e17caf4e6899dd2fd19503430b262976b57a82e53f7300"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/v2/governance/input.ts",
+          "git_blob_sha": "38b4a278af265b48eff320a532ae460ef37d701b",
+          "sha256": "7e5498ede362ab6dbb0a7f713e1b649eef7b7ca4b81d1dabc5b92e35950d30d3"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/v2/governance/logical-task.ts",
+          "git_blob_sha": "16f5d28adbc75a8b08f2e33aadba13413cf59b52",
+          "sha256": "213030fb802670a0fd44379ead1fdf6e1c701e82a61087cf0ecc5728a79d6672"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/v2/governance/records.ts",
+          "git_blob_sha": "800ba56aeb7865b2b2fd8b9adc9539523b408e5a",
+          "sha256": "14bc8dc4de7b9e78fa5f2a08b6b0f5fe63f32d2dfffe1eeeb3686cc4df1a0750"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/v2/governance/reservation.ts",
+          "git_blob_sha": "b3885aab1cd5f9c9a2bb71db90b1e8044edf933a",
+          "sha256": "f22d10e5ab86bf5289c9b9e58ebde6f3df702b566887725a88b2685ec24ff1a4"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/v2/governance/resume-admission.ts",
+          "git_blob_sha": "13cd81bb63bc6d4ecd3c9a2fb6d4a8bf294089ea",
+          "sha256": "5de2cb479b22eef14ddcb6e2b9d8c3559feda972624525c37dc29523a6e13bb9"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/v2/governance/unsupported.ts",
+          "git_blob_sha": "4d873da09f1fc58a54602ec75fd1e89081f5d490",
+          "sha256": "f0178a236f26dcb66e1bf6b53606067cea651bb71c4d9742cbfa63a209928266"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/v2/governance/workflow-admission.ts",
+          "git_blob_sha": "633cfc60d784e5df8d6d616bed568e5f881b3f11",
+          "sha256": "6375ae66c6eb080cabfc0dc6d1d1680d2d9f689aa9e0fbabcbe81456a9a43de1"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/v2/governance/write-roots.ts",
+          "git_blob_sha": "964f22804a2b06b9a14a5f95b2b428e1af77d586",
+          "sha256": "7b326b1daa57288ed2c01f889c743dfc286123d69b6c2e2b3a4152f31d7a8a43"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/v2/seats-service.ts",
+          "git_blob_sha": "1b2dc4cd362ae2835ec2800cd7366af72f65b804",
+          "sha256": "f2b6a0de1d2611e4820d1e3f45dcd87759ca169ba70f076888c5cdc773f19995"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/v2/seats.ts",
+          "git_blob_sha": "f27ddca3b35551b16482f7032197af7cba25e3e6",
+          "sha256": "4dd2acad909ce35909d82b3eac095a316c0f8695dd26ed0f9d627ea088641de6"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/v2/skill-sources.ts",
+          "git_blob_sha": "f69456425da16565b69b3b1f9b8385c4130c9330",
+          "sha256": "34c92ead24c56beb877a845b226449a530c3b214bce4b2d3bb12acd681a78253"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/v2/team-source.ts",
+          "git_blob_sha": "e54097178f28020c961f948c9e1b02700ffc5c3c",
+          "sha256": "5fe124a806c7f5015a29a5e62d809d8a3b976e36ff03f7d0069865c267ac803d"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/v2/tools.ts",
+          "git_blob_sha": "a5f3505da5197bacfb54207248c516b71f450762",
+          "sha256": "becd5cf96623449012f5b01acb8e821a2d82ee4388c476e459f71e372bdbf1c6"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/v2/tools/chain.ts",
+          "git_blob_sha": "d11442e74ac2aa38f0d953a4c223e011d17797e5",
+          "sha256": "e38a4edcec6729b0d9a6031f42877cd17abb3dced54672b6d2491fac3a2896e7"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/v2/tools/gate.ts",
+          "git_blob_sha": "4a34873539145118daee41d4f12df2ef01c250b6",
+          "sha256": "4e4d69624acb9a73685db6376a778edcec4185caacc34f9506b2b81f790639d4"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/v2/tools/research-descriptions.ts",
+          "git_blob_sha": "b8e5fc0814789c15d39d07f0bb625c1ca336d732",
+          "sha256": "bd7c028e74d9b5b1425df07cc8a975d95ae083b15cde8ee46d7bf7df07958485"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/v2/tools/result.ts",
+          "git_blob_sha": "4b00a7cda38bc8940df36140d16f1f15edf35278",
+          "sha256": "074528996138e385d35c8cf7426cc01b682b46051e4dc5229fffa96b576d99f2"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/v2/workflow/arm.ts",
+          "git_blob_sha": "e13c671478e395e2b06f37fee680440090e98572",
+          "sha256": "26afc064b2966c158ed17c55556fb711ea4e1145a779cfa70cb8e0b8c8211d21"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/v2/workflow/host.ts",
+          "git_blob_sha": "111dac220a84bdeffe94956244b728b29eb98ea4",
+          "sha256": "e089aab5fd69259b2f9f7c91d948fac7e2ebcb8b92e7d3b91f1a6f14b1982b32"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/v2/workflow/relay.ts",
+          "git_blob_sha": "66c147f58f29334e1cfe541f240c14619a87d05c",
+          "sha256": "0abc0e8e28bb950b6e521cc0e292b1b0a3d82ba8f39df24ef9f74fa6d63dc518"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/v2/workflow/settlement.ts",
+          "git_blob_sha": "ebf057a69816fdfcc2e87bf691f7ad12fd571321",
+          "sha256": "781297bb832902b16256506ceac279404826c46f014fb651b1ff8d6aeeb94531"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/verification-plan.ts",
+          "git_blob_sha": "23daf6704e07238576240da9bcb90f71bdf9c8ef",
+          "sha256": "8e60c4df776de6b37b45a35d206bb9cd1dd316d10407642acaf2018feea5ba05"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/work-contract.ts",
+          "git_blob_sha": "9352fdd1589e5650dd7e298ef25e5c6357803bde",
+          "sha256": "0460f69cb1aa33548ea378de77b647dcc32c1fb656a7666d529e3b1ecbff4c32"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/test/roster.test.ts",
+          "git_blob_sha": "d9998fc04559f7e8db9f77bd2609894fa1962b4d",
+          "sha256": "75f642ba97016c97affcd24ac6cd087c28bea7690682077d55e416fd8e96aae1"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/test/seat-skills-build.test.ts",
+          "git_blob_sha": "9dc1d1750994a27d008fc19fe761f380c929eab0",
+          "sha256": "d8287586de2c54a980e9efb6995264bc9ccf7fa6771c818653ab653653bd9306"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/test/v2-task-governance.test.ts",
+          "git_blob_sha": "ae0cf94ad43e4428b030306b257ca4175426e151",
+          "sha256": "f0c3eae052a77d638e8bb016b6c0760c571dc1cf3732be1b281a155fe28104bf"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "packages/core/src/host.ts",
+          "git_blob_sha": "a0fc5bc9a36e50315b0ddddf4de3566555711250",
+          "sha256": "9c20433f123ac8ea41773434faaceaecfe87787143689f6862ef28e05a87cb0f"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "packages/core/src/tool/maestro-arsenal.ts",
+          "git_blob_sha": "84283f5af5ab599479b8185694f67c9a7142545c",
+          "sha256": "454db21c2aea1300dae8d0689780c0f33119db075c51c24f92757aa564ac41d3"
+        },
+        {
+          "commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+          "path": ".orchestra/skills/execute-genesis/SKILL.md",
+          "git_blob_sha": "852e1d66539be5df895ba4cdbd2f9ab6e2331877",
+          "sha256": "f86523d16180ce06376c1635e1ee2f51f61bf80f620466fdd2cf9821ff720029"
+        },
+        {
+          "commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+          "path": ".orchestra/skills/execute-genesis/references/fatia-3.md",
+          "git_blob_sha": "c9ed9ba1de32d4a60af8177103cf66745d51e2ab",
+          "sha256": "6cb2f61b7e5351b09de55e56e09c2a12943fcfe6b1ea5a5841a660e486f3fcb9"
+        },
+        {
+          "commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+          "path": ".orchestra/skills/execute-genesis/references/orchestration.md",
+          "git_blob_sha": "4ffd37ea0015eb1d7529e23a2762aa2cec3dc8ac",
+          "sha256": "b9c6b6cb8b67b4ff546c99aa62041657482a74f11822514e37e2dbbc755cbbcb"
+        },
+        {
+          "commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+          "path": ".orchestra/skills/execute-genesis/references/principles.md",
+          "git_blob_sha": "3b4122705ef4ae4bda66fe7b5be4c93d55d32765",
+          "sha256": "f724520d864fff48e11951fa97d54a362517a863ef518bb7b3cb3606b01f3230"
+        },
+        {
+          "commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+          "path": ".orchestra/skills/execute-genesis/references/transport.md",
+          "git_blob_sha": "e9a98619f3b0759ead0287fa54fe3ef2f22137d5",
+          "sha256": "02dbf78b9eb76c894d07c9e498704d2260157b7b10d5e1d159a0fd1037e73e3c"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "packages/core/src/permission.ts",
+          "git_blob_sha": "2e3d29d3f1ec1fe805d21af091029721c9fa738e",
+          "sha256": "19e4a3668e1689c0b9565cb4d09444e155e1a06a571484e37e642d3cff3857d6"
+        }
+      ],
+      "direct_source_routes": [
+        {
+          "id": "S3-R-001",
+          "route": "HISTORICAL_PROTOCOL_ONLY"
+        },
+        {
+          "id": "S3-R-002",
+          "route": "HISTORICAL_PROTOCOL_ONLY"
+        },
+        {
+          "id": "S3-R-003",
+          "route": "HISTORICAL_PROTOCOL_ONLY"
+        },
+        {
+          "id": "S3-R-004",
+          "route": "HISTORICAL_PROTOCOL_ONLY"
+        },
+        {
+          "id": "S3-R-005",
+          "route": "HISTORICAL_PROTOCOL_ONLY"
+        },
+        {
+          "id": "S3-R-008",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-009",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-010",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-012",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-017",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-018",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-029",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-032",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-057",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-064",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-065",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-066",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-067",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-068",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-069",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-070",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-071",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-072",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-073",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-074",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-075",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-076",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-077",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-078",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-079",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-080",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-081",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-082",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-083",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-084",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-085",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-086",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-087",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-088",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-089",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-090",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-091",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-092",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-093",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-094",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-095",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-096",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-098",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-099",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-100",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-101",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-102",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-103",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-104",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-105",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-106",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-107",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-108",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-109",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-110",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-111",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-112",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-113",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-114",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-115",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-116",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-117",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-118",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-119",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-120",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-121",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-122",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-124",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-125",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-126",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-127",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-128",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-129",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-130",
+          "route": "CURRENT_PATH_MISSING_FOLLOWUP"
+        },
+        {
+          "id": "S3-R-131",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-133",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-134",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-135",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-243",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-246",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-251",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        }
+      ],
+      "direct_affected_dispositions": [
+        {
+          "id": "S3-R-008",
+          "path": "AGENTS.md",
+          "scope": "RETAINED_HISTORICAL_SCOPE_REQUIRES_JUDGE_CONFIRMATION",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-009",
+          "path": "apps/cli/script/build.ts",
+          "scope": "RETAINED_HISTORICAL_SCOPE_REQUIRES_JUDGE_CONFIRMATION",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-010",
+          "path": "apps/cli/script/packaged-skills.ts",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-017",
+          "path": "docs/guides/coordination.md",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-018",
+          "path": "docs/guides/maestro.md",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-032",
+          "path": "docs/specs/seat-framework/README.md",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-057",
+          "path": "modules/engine-adapters/claude-code/src/v2/host.ts",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-068",
+          "path": "modules/maestro/arsenal/src/index.ts",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-073",
+          "path": "modules/maestro/coordination/package.json",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-075",
+          "path": "modules/maestro/coordination/playbooks/maestro-run/governed/SKILL.md",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-076",
+          "path": "modules/maestro/coordination/README.md",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-077",
+          "path": "modules/maestro/coordination/script/seat.ts",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-082",
+          "path": "modules/maestro/coordination/src/playbook-content.ts",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-083",
+          "path": "modules/maestro/coordination/src/roster.ts",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-087",
+          "path": "modules/maestro/coordination/src/seat-skills-module.ts",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-088",
+          "path": "modules/maestro/coordination/src/seats/archie.ts",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-095",
+          "path": "modules/maestro/coordination/src/seats/lucy.ts",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-099",
+          "path": "modules/maestro/coordination/src/seats/seat.ts",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-103",
+          "path": "modules/maestro/coordination/src/v2/atlas-source.ts",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-104",
+          "path": "modules/maestro/coordination/src/v2/conductor.ts",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-105",
+          "path": "modules/maestro/coordination/src/v2/governance.ts",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-111",
+          "path": "modules/maestro/coordination/src/v2/governance/reservation.ts",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-117",
+          "path": "modules/maestro/coordination/src/v2/seats.ts",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-120",
+          "path": "modules/maestro/coordination/src/v2/tools.ts",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-124",
+          "path": "modules/maestro/coordination/src/v2/tools/research-descriptions.ts",
+          "scope": "RETAINED_HISTORICAL_SCOPE_REQUIRES_JUDGE_CONFIRMATION",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-127",
+          "path": "modules/maestro/coordination/src/v2/workflow/host.ts",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-130",
+          "path": "modules/maestro/coordination/src/verification-plan.ts",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-133",
+          "path": "modules/maestro/coordination/test/roster.test.ts",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-134",
+          "path": "modules/maestro/coordination/test/seat-skills-build.test.ts",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-246",
+          "path": "packages/core/src/permission.ts",
+          "scope": "RETAINED_HISTORICAL_SCOPE_REQUIRES_JUDGE_CONFIRMATION",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-251",
+          "path": "packages/core/src/tool/maestro-arsenal.ts",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        }
+      ],
+      "build_dependencies": [],
+      "holds": [
+        "S3_VERIFICATION_PLAN_CURRENT_EQUIVALENCE",
+        "S3_REVIEW_RUNTIME_AND_RECEIPT_BEHAVIOR",
+        "S3_CONDUCTOR_AND_TRANSFER_CONCURRENCY",
+        "S3_HOST_AUTHORIZATION_EXECUTION",
+        "S3_PACKAGED_SEATS_UNVERIFIED",
+        "S3_TARGETED_HOST_DELTA_SCOPE"
+      ],
+      "admission": "PENDING"
+    },
+    {
+      "key": "s3-l1-integrations",
+      "original": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/bodies/l1-integrations.md",
+        "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+        "git_blob_sha": "42800afbd5bdd0ca51c4e0eab136e9de31f7673f",
+        "sha256": "81685f16fb32aae6958671939413d121e4f5babaf01d3b9565b03a50f7842e8a",
+        "byte_length": 23985
+      },
+      "candidate": {
+        "path": "docs/atlas-genesis-requalification/review-intake-s3-25/l1-integrations.md",
+        "sha256": "eb20b061db0aabce13ac5e08ad3229524bf5efe6c6ba7d9b210710151e16be39",
+        "byte_length": 17524,
+        "preparation_ceiling": 24000
+      },
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/judgments/J1-L1-C-v3.json",
+          "sha256": "1f60db67ea177bde0fae1f4f4ce2c30d356e527e8ca4e478218fc0c068796706",
+          "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+          "git_blob_sha": "d971a9b40767049bf4ff972110062f79c44de1eb",
+          "scope": "ORIGINAL_BODY_ONLY"
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/judgments/J2-L1-C-v3.json",
+          "sha256": "57f762e9e074b81044dfb308885b366afe59c189a941d2125f0404601a15a893",
+          "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+          "git_blob_sha": "03005b952dc5658547c6f909f83e1a09fe0e28d3",
+          "scope": "ORIGINAL_BODY_ONLY"
+        }
+      ],
+      "patches": [
+        {
+          "line": 3,
+          "original_sha256": "647a02cb52ac02d05c8820ecff750776673ea2f9d451e6dfb6bddae64b038785",
+          "replacement_sha256": "b2ac78a75755d6d62bd888c494efd21fb8f6cb0ce41a663eee2ebe0930787dc9",
+          "source_delta_ids": []
+        },
+        {
+          "line": 5,
+          "original_sha256": "1b1e2f0f1909e5375f8e7f9fef2c4692c12ba21d5cdd873a7c1daab1b2e801d1",
+          "replacement_sha256": "2659445ef67582e0295bf62eee9ced6b2e634f1d71909a27df4197c9b4426114",
+          "source_delta_ids": []
+        },
+        {
+          "line": 9,
+          "original_sha256": "f52605b7064ce1c727916f5912f2fecb38e108d512a44137414f2252b719db0c",
+          "replacement_sha256": "332f910c5656a7c6100e1d328c08cf8614b025783e371b10542972aec4c6410b",
+          "source_delta_ids": []
+        },
+        {
+          "line": 18,
+          "original_sha256": "89b449b87026349bd06202ccd31c01fc1703ddb7a181057b7d0cc38206512550",
+          "replacement_sha256": "18684d80a4e47490d1ff738b1d11052cac088dfecf5f35ab190391f07d3e285d",
+          "source_delta_ids": [
+            "S3-R-252",
+            "S3-R-253",
+            "S3-R-254",
+            "S3-R-255",
+            "S3-R-256",
+            "S3-R-257",
+            "S3-R-258"
+          ]
+        },
+        {
+          "line": 30,
+          "original_sha256": "eaa215ef167c2cdcbd615f3e0e63a0723bf9c0e1de847b6b9b3902a12f66dbaf",
+          "replacement_sha256": "3fa17509051b6f0991f88518264902b19fed2978bf064816d922e9a09be6d139",
+          "source_delta_ids": [
+            "S3-R-088"
+          ]
+        },
+        {
+          "line": 33,
+          "original_sha256": "e732a78f6c28dbbc39e4cb949d9051804804087633da803b3da943d826de01af",
+          "replacement_sha256": "ad714bec5c172a40cc68cd86892acbe597b944a928b67d21dd28efd6e9f07ae7",
+          "source_delta_ids": [
+            "S3-R-032",
+            "S3-R-083",
+            "S3-R-095",
+            "S3-R-099",
+            "S3-R-117",
+            "S3-R-246"
+          ]
+        },
+        {
+          "line": 37,
+          "original_sha256": "190a39493d5a78f43d8dfb83d957f07152bc202724a5a345156b60c7505af904",
+          "replacement_sha256": "ae894cf09fb27471e3fe6c9fd03a9ff03ba02b86db1fc252e38d0142b5d4485b",
+          "source_delta_ids": [
+            "S3-R-077",
+            "S3-R-088",
+            "S3-R-095",
+            "S3-R-099",
+            "S3-R-237"
+          ]
+        },
+        {
+          "line": 39,
+          "original_sha256": "bb7a620c46ec2da829cae5af5b7eddf80912dd3bf3cfcff17fa332aa9d3cf002",
+          "replacement_sha256": "1dba395c172e303bfc7133e89b84f05cc0efdb841e83832d50378fe0c140f4a6",
+          "source_delta_ids": [
+            "S3-R-010",
+            "S3-R-087",
+            "S3-R-134"
+          ]
+        },
+        {
+          "line": 43,
+          "original_sha256": "b1c776d70b974053caa947f6691a60054c56db5cfb59267ef70bf37aab9af131",
+          "replacement_sha256": "cb0c5668973236da6bb423876ed72bcad683246be0b899aeaff6a52c9154ffe9",
+          "source_delta_ids": [
+            "S3-R-239",
+            "S3-R-240",
+            "S3-R-241"
+          ]
+        },
+        {
+          "line": 47,
+          "original_sha256": "41f74efa05f464fe9802a06bd177f9830e2fbfe980b878b5cab7fd06c8d519f5",
+          "replacement_sha256": "1514c93d64ad818131aaaf0379585c2fb9ee599b7e5db811fca422cb89a84b3d",
+          "source_delta_ids": [
+            "S3-R-252",
+            "S3-R-253",
+            "S3-R-254",
+            "S3-R-255",
+            "S3-R-256",
+            "S3-R-257",
+            "S3-R-258"
+          ]
+        },
+        {
+          "line": 51,
+          "original_sha256": "d050609821fd8d56e14e353176abcf71b956cf775cde5254b4329c1d9ce866c4",
+          "replacement_sha256": "41bbfd507d7d409fbe55cecd9e5a960ed2f7c3497e8615244855529fa523075e",
+          "source_delta_ids": [
+            "S3-R-252",
+            "S3-R-253",
+            "S3-R-254",
+            "S3-R-255",
+            "S3-R-256",
+            "S3-R-257",
+            "S3-R-258"
+          ]
+        },
+        {
+          "line": 55,
+          "original_sha256": "272300186c56959be572da867428793679d75dcd14d341ba62b1743e708036f6",
+          "replacement_sha256": "59e86e896fcd2ecd1303c922cb16c1866fa5cea8b7a1b4bf195d57764e2d4674",
+          "source_delta_ids": [
+            "S3-R-050",
+            "S3-R-057",
+            "S3-R-250"
+          ]
+        },
+        {
+          "line": 57,
+          "original_sha256": "a1e66aa74b60062fcb3d9b359eb6361d162261458aa1ef63d42e483f5df385f6",
+          "replacement_sha256": "bdab63008d978090b7b0de00f34eab6db1e22bd223878e5e6f7fea98d9bc7f09",
+          "source_delta_ids": [
+            "S3-R-028",
+            "S3-R-052",
+            "S3-R-057"
+          ]
+        },
+        {
+          "line": 59,
+          "original_sha256": "4e8a967f38fbadf1218e78bd4aeaa0b345a1b5edf5baa6025494ba5caf0bd19b",
+          "replacement_sha256": "dd0b096652123ad1488550d71a7cd0b97fdaf8dd4dbcbeb0dc135811db9d96af",
+          "source_delta_ids": [
+            "S3-R-052",
+            "S3-R-057",
+            "S3-R-250"
+          ]
+        },
+        {
+          "line": 61,
+          "original_sha256": "5193c9a30c19115f15d4750c6986915071d64eb05b19e30acee99a68f00579cf",
+          "replacement_sha256": "3bb01b704a76c84255ea88af7c6affac03f16802d91666ee5b87cf0bfd3602b0",
+          "source_delta_ids": [
+            "S3-R-028",
+            "S3-R-057",
+            "S3-R-246",
+            "S3-R-250"
+          ]
+        },
+        {
+          "line": 63,
+          "original_sha256": "c4f50405c2c0dcf781e89fec468ba77c33094a43ff933004d913aa5d1dd6213a",
+          "replacement_sha256": "263f497e63c6c8a646dcfdf65c7fb8cdb6c9c85d37f89448d5da696218d533d3",
+          "source_delta_ids": [
+            "S3-R-075",
+            "S3-R-057"
+          ]
+        },
+        {
+          "line": 67,
+          "original_sha256": "bff39a3a7e78b19b82cefda8d2ee034bf4259a5f3a606cbaad11ceb539f7e29b",
+          "replacement_sha256": "649f3b7ba8287776da3eee9fed3f6708bb89bbeda483d9ecebdbc90f9ecd53ae",
+          "source_delta_ids": [
+            "S3-R-057",
+            "S3-R-250"
+          ]
+        },
+        {
+          "line": 69,
+          "original_sha256": "bbf1b3b5046b04f67cfd74a0048b60d064a7df9a3838873cb5aaae3c6ea10695",
+          "replacement_sha256": "f038364ae23c24ab01716d9926d85045ab4c4b37b01c71ca0e31353de4a79147",
+          "source_delta_ids": [
+            "S3-R-053",
+            "S3-R-055"
+          ]
+        },
+        {
+          "line": 71,
+          "original_sha256": "97b33a7c302424d7d4dc573af96ae3fed48d3624060abbd9a45d1063164f1305",
+          "replacement_sha256": "9f859da576584fb70e6195d32685753e79e5d2d1cddd644283c68e6a1ee2f68a",
+          "source_delta_ids": [
+            "S3-R-050",
+            "S3-R-055",
+            "S3-R-057"
+          ]
+        },
+        {
+          "line": 73,
+          "original_sha256": "bcaf9f901048cc434b16dd773c9979d603b2faf27726fce0293b512077a80437",
+          "replacement_sha256": "0b82c78690b911fd5bf864d38bde99a300388a6c25fc06e196fc1878351536c0",
+          "source_delta_ids": [
+            "S3-R-009",
+            "S3-R-049"
+          ]
+        },
+        {
+          "line": 81,
+          "original_sha256": "1e3c62b3d9782d608cd5caf064e81dd26418c6475d17c98fa468d0f3b78a36a2",
+          "replacement_sha256": "6d4b14edaaa8a328a2c7b8c434d02d519038b5e13071ae9a29805af379982773",
+          "source_delta_ids": [
+            "S3-R-242"
+          ]
+        },
+        {
+          "line": 85,
+          "original_sha256": "59f7d01d2de4a1dbdcf71d50fb5647144017acc32845c853a45c0c51e978f17a",
+          "replacement_sha256": "47fb20e82697e4c9e3890925aec2add65b188d6a54552d9c09e25d19b80ff235",
+          "source_delta_ids": [
+            "S3-R-006",
+            "S3-R-011",
+            "S3-R-039"
+          ]
+        },
+        {
+          "line": 89,
+          "original_sha256": "a463c86a36f2fa5a402e144f0db5cc8376af2d868a67f1faf8e6f73978782c0f",
+          "replacement_sha256": "8df61cfaa5b04cd0f9534f078fcc0873318dca80ddd266ace6948440f6cf440e",
+          "source_delta_ids": [
+            "S3-R-006",
+            "S3-R-244"
+          ]
+        },
+        {
+          "line": 93,
+          "original_sha256": "197b5b41c1d343d56d075fd2824dd3036926fec6cf7cc462b8a5db376ef9d97b",
+          "replacement_sha256": "220ab0122b44b9ab21cf059c483dd0dbe5e2047e6dc525e125ebfad4265edf39",
+          "source_delta_ids": [
+            "S3-R-019",
+            "S3-R-039"
+          ]
+        },
+        {
+          "line": 105,
+          "original_sha256": "5a412ad3cbd9f680992c01c5ddef28779db233265f82735fccc28760d34cb5da",
+          "replacement_sha256": "497c5de0b82d5fbdfa72933204a1899a44d6decdd950d3ecb7f7cd87340820b3",
+          "source_delta_ids": [
+            "S3-R-021",
+            "S3-R-023",
+            "S3-R-024",
+            "S3-R-025"
+          ]
+        },
+        {
+          "line": 107,
+          "original_sha256": "e0f851bff58f4ea0a935803abeb57065312bba0c3ca9c09bf37b89ebac07d7a3",
+          "replacement_sha256": "e217a4df8ba576b02e5dd19678982d7d0d8699f7527e27d0cec73cf74370acdc",
+          "source_delta_ids": [
+            "S3-R-034",
+            "S3-R-035",
+            "S3-R-036",
+            "S3-R-088"
+          ]
+        },
+        {
+          "line": 111,
+          "original_sha256": "17c08f91c71b824874990f50c4e222d1a65cceece3ba598def7c3d0fe04c3930",
+          "replacement_sha256": "368fc43bbfc4cda0622c07d1bfe92b352b3125db95068f8c22d1adfdcaa19968",
+          "source_delta_ids": []
+        },
+        {
+          "line": 115,
+          "original_sha256": "c0a3ebe17ffbeab00189c3a493352d95e6dc83692c0b9aa02f3ba1f5327cd1ce",
+          "replacement_sha256": "1ec90f27e63da3d5ada93955fc4d8d769fc308144e8fb8480d974aa71cc29065",
+          "source_delta_ids": []
+        },
+        {
+          "line": 116,
+          "original_sha256": "a1f629468470f951fccdcf6caaee3346a1278dd9551fe674e1666989c22dfc0b",
+          "replacement_sha256": "e6fda19408b150c51d89d49fbc30389c582112bea07d2ca0126344ad05b84ff5",
+          "source_delta_ids": []
+        },
+        {
+          "line": 121,
+          "original_sha256": "169dd8845f6000084eb1d1aad86b535efe8cb99e243b646793a957ed0deb15c3",
+          "replacement_sha256": "5da16a6a5462867494663b4b52862bac023e924d3c684b7fe6fc7fad18ed149c",
+          "source_delta_ids": []
+        }
+      ],
+      "original_source_refs": [
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": ".orchestra/skills/mcp-dock-servers-maintenance/SKILL.md",
+          "git_blob_sha": "8f0f9bfcc2c3565c6f62baab7d3b44a89f352711",
+          "sha256": "88e7f81c210e491ef61a770abd1c5e96df053b06a16b7608e07f76ad74ff653f"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "AGENTS.md",
+          "git_blob_sha": "ef3b523b0c00aed722582b870c1919188edc4c4f",
+          "sha256": "07acaefb95db4b07b4e76c4255f7d6e0ecc4c7466b46fbf6ec5e5cdf6cc01b4f"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "apps/cli/src/commands/handlers/serve.ts",
+          "git_blob_sha": "f11a2c92019d75847eac7b87d0b762cf944e7c93",
+          "sha256": "67ae899cdd8cd4f1df84c51bc6102e11159ba8cbc20535f8bd92dac8f0d2b67b"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "apps/cli/src/host.ts",
+          "git_blob_sha": "cc89adc3a11e2bd3e7d779642382ed86dfceab31",
+          "sha256": "8ac600b520f90454eb6f0e1e2030ebdd8522df7290f7a0ab9d052a53f4a3e25e"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "apps/desktop/src/main/janitor-ipc.ts",
+          "git_blob_sha": "012348dca649c5607587dcc7eb91858ff3d2b8ed",
+          "sha256": "e63de2e109bfcabac030305da643156ee31fe131dc22dfab6ae3ed28bf55dc57"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "apps/desktop/src/main/janitor.ts",
+          "git_blob_sha": "304be2cfaedec251e624477350fccdb9aa6a4864",
+          "sha256": "c6b7033601b6fbce594dd7828ffe6b256cd76608c20dd6e04f902b4b995bb3d6"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "docs/architecture/phase-plans/70-90-briefs/RD-JANITOR.md",
+          "git_blob_sha": "d538929a6f554fb1fc31b1269f450ab27d2d0bb5",
+          "sha256": "984d7c6d2e865af8591bb8d86b7db504b2cf7c87000ddfa6c0423c453d40b600"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "docs/guides/mcp-dock-servers.md",
+          "git_blob_sha": "d58aa3ed3a04e01c135bb19bb62e06c551f3c683",
+          "sha256": "6833f8417bd0ced0084b5b49497630e29ccb40d28ee26971647ec01621a446cd"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "docs/specs/backend-specialist/README.md",
+          "git_blob_sha": "a784501b844de6b851e8c573e0e417394ffb1f35",
+          "sha256": "7a8cae95b951d622b0b7963acdc855091ccc662a352d063d2db65d980e7c5c00"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "docs/specs/backend-specialist/acceptance.md",
+          "git_blob_sha": "745c6add585efbe478c28747af3407293de43b03",
+          "sha256": "8b1775bac51013452bf38e6ce077cea31cc6f1b6cab98cd3a1f524c3e5b20beb"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "docs/specs/backend-specialist/integration-flow.md",
+          "git_blob_sha": "eea511a5eaf3cd62a0a3dff8db2b7951cc3be8cb",
+          "sha256": "a067eb7cad6310c9a30c3f0faa772fb165ea44e7e3f4241b770cf97f5fe00f00"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "git_blob_sha": "750a0f5a0fb1e1b180d237663017e6b5c3d72acd",
+          "sha256": "40f0009fe498c9dfbfafbdeb8d1d6e0db98d3e85ba89378174531f161ac35816"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "docs/specs/backend-specialist/session-handoff.md",
+          "git_blob_sha": "07cf370be0539030b11c93093099d1cad558a0f8",
+          "sha256": "d6083692d87dd6b9148723acc96cec7e3b3fa0694448ab7b83e6e24ea47654ec"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "docs/specs/backend-specialist/skill-catalog.md",
+          "git_blob_sha": "1cf2c45efc0c1b9632fbea01b93084bf119b2233",
+          "sha256": "130490bb6e8cd9c4ab87ff15290a8de63d0e105c1be540bef531f3b90096edbd"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "docs/specs/claude-mode-onboarding/UI-MAP.md",
+          "git_blob_sha": "c92dafc5349dfa310e89275115ed536dcd13f7e5",
+          "sha256": "e3571d35770cdb4f053d06cac47c411d5beacd336cb6215c132a1dffe98cc117"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "docs/specs/claude-mode/meta-harness.md",
+          "git_blob_sha": "3803d48b112b127460ed1ac77adde34849a669d7",
+          "sha256": "80f4c5ebbef8de9d05dd4f47c0849f85489332768c3b2d19e6f28150d01c5d82"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "docs/specs/lucy/research/answers/1-internal.md",
+          "git_blob_sha": "9c2df5522f2da416897733b9687bc3c30ea1806d",
+          "sha256": "bb1e5dfb840c98d16063a248301603bbd140ae5365e36d092b97435c8d31d296"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "docs/specs/lucy/research/answers/24-runtime-surfaces.md",
+          "git_blob_sha": "d7460461043d8f40c00ca90e01bf547b97fe3f19",
+          "sha256": "752eb74fa8929229ebf3d435454d1a628c7789d4424ceea45a4fbfd664cb3328"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "docs/specs/upstream-specialist/EVIDENCE-2026-10-11.md",
+          "git_blob_sha": "159304f30d6200e3966684c8f579d4643aff0efd",
+          "sha256": "8d4b82d702301ce4ff1abb7299cd04084cf055facbd0258a2ae1e55af9a49e29"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "docs/specs/upstream-specialist/NAMING-CORRECTION.md",
+          "git_blob_sha": "8f7559d131dc6be60c6a20b179ed2f8649077926",
+          "sha256": "809d09a098e6397eb93a71a94a958e620587a692f830139f65cfb88b5f3df2bf"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "docs/specs/upstream-specialist/runtime-handoff.md",
+          "git_blob_sha": "06d1803c0286d5a14435f5412ed118387dba3d64",
+          "sha256": "180a3152b361e25929074c17144fceffa01622719aab0ad84506f24b31b64d78"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "docs/specs/upstream-specialist/v2-arsenal-handoff.md",
+          "git_blob_sha": "1456058c1b6548509259de8111c741f28be63a02",
+          "sha256": "e3deadf9d2d4394d1588bce9b78ed21e8aca89f475abcfeb6c8838fe8b66affd"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/app-dock/README.md",
+          "git_blob_sha": "4733021c4c76e5fdd3ffdd2d9c8fa6749b654714",
+          "sha256": "86cc3f2d919338a88ceeedcf645d00749090892538a558b117bd7ab8c9078536"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/app-dock/src/app-dock.ts",
+          "git_blob_sha": "ad81a43b726abe216e5dc7cf45768698aaf59c03",
+          "sha256": "e70b35aea0b041ab27f01823ecee2893d0738b657a4de1f67121ac016dc8e980"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/app-dock/src/application-tools.ts",
+          "git_blob_sha": "c9ba94b8da4cb68d4c95b2c9f3fc80176a068f59",
+          "sha256": "b042db65ce513cf4af1954c244bfb67b7554fca874277c3ee23703cee44fdc7a"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/app-dock/src/dock-mcp.ts",
+          "git_blob_sha": "f775e4234a59d56218b5dd50c0e716bdcb8a2a72",
+          "sha256": "32f09168cb688d6c7fb6a8ce36a5a305a5857c1333be5d43745bbd9ed3e1db5d"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/app-dock/src/linux-workspace.ts",
+          "git_blob_sha": "21dee9ab76e0506275768ac9632b15580d588241",
+          "sha256": "bdd0c8fd43be4b09f178f1d8e3f3f383e039c6cec834df51ed9d7026ad02a850"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/app-dock/src/socket-transport.ts",
+          "git_blob_sha": "bdb749fdb2707e486b57e85d5921faa1c122ac20",
+          "sha256": "545f1026e03420188cffa85cd0514608e6b1ae579a46bce009d67c5853c63afd"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/app-dock/src/transport.ts",
+          "git_blob_sha": "398a7604f26c612c6c86c5f96fa098a38076cdc0",
+          "sha256": "2c38fb11024a9596e382d63c17ddd526e39ad712726b3706d6ef06746bdd39da"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/capability-assets/NOTICES",
+          "git_blob_sha": "cbc9b5613063df84582a1fffe28fb8a6fc61788a",
+          "sha256": "9c7ac5de45fe24e6dc0c1463a1cbff48f7392a5faa55e4675a09d13f34b4f6ef"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/capability-assets/README.md",
+          "git_blob_sha": "c0c1f947e9ced6e7c67e5b113927272e2b2ec849",
+          "sha256": "29b1e897388210be29292bbbb7ca06ecc577ec71c81d16430f634fd2c5679f7f"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/capability-assets/src/catalog.ts",
+          "git_blob_sha": "9ce9a7e101908063bc4bff5120c8e86ad2526df8",
+          "sha256": "86eb83ae1d7883e40da31921bfbfb1d0a529a50670f6941e8fca3426116d422e"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/capability-assets/src/providers.ts",
+          "git_blob_sha": "28c4af1a40443eb176f794e93335e52fb4097023",
+          "sha256": "7914ab60e5cc31c2a5c52470f85c5875a04e181536b5375134b7d29e16cce51a"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/capability-assets/src/sources.ts",
+          "git_blob_sha": "c9823e4e18f9a405b72929a9dac472c75715729b",
+          "sha256": "b4d75e9b463e74ed39bcf925d02a050ee79b72acc8a96400aced9090dfc54dda"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/engine-adapters/claude-code/README.md",
+          "git_blob_sha": "32476597cc07a6dec9bd75db9625d2f00481eb6e",
+          "sha256": "3081bd035c42a95701bc162812e4be16b754592a137d638c47217abf70222a3b"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/engine-adapters/claude-code/package.json",
+          "git_blob_sha": "59b5371069b1bda0e5304453d5ad588b4bd8360a",
+          "sha256": "669464513351bf9bc3443547f63361c971fff6820bddf8e1e39c1219799ad42d"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/engine-adapters/claude-code/src/executable.ts",
+          "git_blob_sha": "76e50bd7d1844e67ec53a174e6d0d0d9e06e9da2",
+          "sha256": "0ab4793ffdb8e7afdf1aa2ebeb52284ee08851033fc5b5e6ce971988519e9c00"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/engine-adapters/claude-code/src/host/options.ts",
+          "git_blob_sha": "1396356d4f998a87becb1474ab3e272544b2f82b",
+          "sha256": "8207af0963b45fd2c58b732b100ccd5d32ae21655eddebb3def439fa3a0fe6f9"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/engine-adapters/claude-code/src/sdk.ts",
+          "git_blob_sha": "41aee3049016ffd91e29000580c19b0fa7898c8d",
+          "sha256": "898fb2065592f1e0c465465a1a80549d84a2f52a71a1ceccdf105567e71e61b1"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/engine-adapters/claude-code/src/transcript.ts",
+          "git_blob_sha": "b0f3ff180daef3084134bb88c63fab5a80cc34d8",
+          "sha256": "5f5d56389e1573fc4928115cd3a9c6beb16b0d2b7db25800c2192c610966afde"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/engine-adapters/claude-code/src/v2/account.ts",
+          "git_blob_sha": "cf86e1118f4e1dcb38bd9c1c90483fa66d78ba10",
+          "sha256": "525e5efeb8719da46e16c8ba4ef11c1cce9fade2a60b522d2beda6f2165e5978"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/engine-adapters/claude-code/src/v2/catalog.ts",
+          "git_blob_sha": "568ff7f8d67f79af324ac3dd0377c7485ec8498f",
+          "sha256": "3262aee8ba4efb37f09e5f4bad2d460c400579dcb7c9dc42173c09f832487de2"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/engine-adapters/claude-code/src/v2/host.ts",
+          "git_blob_sha": "fa5708ad05b2e77d7b08074cf6b84f031e274b96",
+          "sha256": "630e68e234e862cdd5d2b6d33732e3e7072fe0145b60d0a476c985a379bd6e1e"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/janitor/README.md",
+          "git_blob_sha": "98c7e605b2bc954f39eef51a97a18fa077ee7a3f",
+          "sha256": "db87c67067b25140dc8301f2e21cd26b81740bf2ecf3317b274308a33346c2fe"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/janitor/src/bootstrap.ts",
+          "git_blob_sha": "bf021d51fae750aed994189985f2e43ff7b11269",
+          "sha256": "6e6e1f68a2426eb6f6e6648bd5229fc90d1722228e7b51a854290d3f49e3defe"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/janitor/src/report-state.ts",
+          "git_blob_sha": "e3bd24a082b5b4ea2075948efb739808f099dfdd",
+          "sha256": "58d18998885ef62035b1ff3b14688da071a521604d71d253e4c3cdab1a42f930"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/janitor/src/scan.ts",
+          "git_blob_sha": "e4512251b7db3fc10981766565ba5e47918bf513",
+          "sha256": "9ed10a9066296f67c8eafac4168cd3dd39fe6f5fc4fdf6afff7dace11cede4bf"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/janitor/src/scheduler.ts",
+          "git_blob_sha": "9c1c23ebb6393e222adfab32a59f369730c8c840",
+          "sha256": "79c5bb30fd1de7b810d5d9f80acfd5e125026ee4f71f1255faa8755a7bc5e3be"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/janitor/src/thresholds.ts",
+          "git_blob_sha": "ed62f11887bdb0f6dc823e61806536e33dd460b4",
+          "sha256": "c2aa0b9a77437c475235132c5dd07ea464ff501cba5cfd07c43afd797f3ba7fc"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/roster.ts",
+          "git_blob_sha": "979ea02edc7ebe24c511d2511ca41518ec21df14",
+          "sha256": "5a75024571efbb7edcb37ea0b50c27174439f48c69c00fefe3caa16e3eea2627"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/seat-skill-root.ts",
+          "git_blob_sha": "c01632881ed8e61ee0b008fb41d36ef8ceba8afd",
+          "sha256": "804a7ec1d341ba32e074d1badd3cbce8612b218d105b61660beae44340dd705c"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/seat-skills-module.ts",
+          "git_blob_sha": "19f7786d82aa7043213a95a3e3e5eb8cb505d573",
+          "sha256": "f468d2d52a9d5c7007dd938ad7d41fe9f9b312637c2ba173f1a447de4ab88d11"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/seats/archie.ts",
+          "git_blob_sha": "82c7347a145df3858e83ca524d0837e546d0783f",
+          "sha256": "433298d2c20210d91bbed8ba8c904aaae8a3ef5ae208ed7be2978cada841de52"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/seats/backend.ts",
+          "git_blob_sha": "57b6c41492d6baec1704fb2bdc109bb4d656a457",
+          "sha256": "443cece7cb51ff4f5424b7d475f8e072a81707615bb589d24c9f43de0ae496fb"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/seats/jimmy.ts",
+          "git_blob_sha": "c4c2cc732cead0ff3e0d19e5edcc5a2c76beefeb",
+          "sha256": "9d71eac80fb360de851df69e4d80b1906239660ed37200da8af5f30501b44025"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/seats/prompt/jimmy.txt",
+          "git_blob_sha": "ff485c909600c02d0eded9e79c6585360efa57ca",
+          "sha256": "ea138456d15755bd9ffb304a6ca6d5056022a38ca57c7c45323bf90a99ac9f54"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/seats/seat.ts",
+          "git_blob_sha": "c75b784297a5f0fe35fbc62dbae235c3ea1b11a7",
+          "sha256": "69de5c93578764496eff9df937c8f0cc7cfe5f11a2f40156a0c091959c35662b"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/v2/seats.ts",
+          "git_blob_sha": "f27ddca3b35551b16482f7032197af7cba25e3e6",
+          "sha256": "4dd2acad909ce35909d82b3eac095a316c0f8695dd26ed0f9d627ea088641de6"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/src/v2/tools/inquiry.ts",
+          "git_blob_sha": "6df5cc6c414b6f1bc49ece596add3521b196fd32",
+          "sha256": "99510eed3c258e3fc67e9f7b87a60ca4fe01482fa6189c643d5d9e660d45e833"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/maestro/coordination/test/jimmy-method.test.ts",
+          "git_blob_sha": "be82f7361bef40d5039a2b02c7a008750ebab901",
+          "sha256": "6528ba085960c0056ffb9c2658fb16edb7f1a088c88a76949683a41200cd7b24"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/specialists/archie/README.md",
+          "git_blob_sha": "4927238a31339a604a0f2360b5957f4f602f89ed",
+          "sha256": "5c6e97374ae4151f55a111792389d89edc99e32ccd9859351d4247fbaa6f8392"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/specialists/archie/skills/archie-workflow/SKILL.md",
+          "git_blob_sha": "dd47ef27ac5ef0e5a032d50daf2b4e5dc0f80620",
+          "sha256": "62f6d6a35a8c65f8f0e2a7d2250295d09a9bbf5839fc193649b0b4cf6f59a063"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/specialists/backend/README.md",
+          "git_blob_sha": "dfb91ee3a2cd2b2b308a14864677d9141140919f",
+          "sha256": "8e85cfd6115b7b38c6169f7ad40f25615281e49fd330b5b0f8ea5c468cbdf21c"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/specialists/backend/skills/backend-codegen/SKILL.md",
+          "git_blob_sha": "e389cdd7dd650079d2191f21e4f1f6e65cef8c83",
+          "sha256": "ef8755479beefc3be7a36c5ff3abca74a42a5f7e91d0ca37281424227f17a318"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/specialists/backend/skills/backend-codegen/code/ast-grep/SKILL.md",
+          "git_blob_sha": "31a05b0e5da5946507cbaeb6c845ede87dfe8698",
+          "sha256": "df73309438a2fa30a394709c033ed1de9871866872472f7dd780f3f5b104a1b4"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/specialists/backend/skills/backend-implement/SKILL.md",
+          "git_blob_sha": "06074a613a2b778265c44d2e889752dc7d2c73ac",
+          "sha256": "fb90ed6da0cb64c74ee241af48d6ba39016bdc0ee77ef35e371c440ec32dd3ee"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/specialists/team/README.md",
+          "git_blob_sha": "79b1cf87ce0eeb2e4436f0ab4c305491f594d14d",
+          "sha256": "79f1227fad063d4def86587bfeb6c612ac1d458045247bcf5a26c9367335f1d1"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "modules/specialists/team/skills/team-stack/SKILL.md",
+          "git_blob_sha": "c9ec00a6ca8576164b221039e0d375d46681f325",
+          "sha256": "1f5fc6de86649b62a047ff4804c2cb815bc22872f0aabba220ed2552fe7db4c6"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "packages/core/script/toolkit-pack.ts",
+          "git_blob_sha": "c77e95e4fa8228bea806a29f66ed4d28c6abeac3",
+          "sha256": "cc01627f1823cd53a45f3d4a1b87fbef9de1349440dec721ccc1dd036286a308"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "packages/core/src/backend-toolkit/index.ts",
+          "git_blob_sha": "e5c8e61d202f8a79a5b967d5abc467a97b58f4a3",
+          "sha256": "d420651f26050d31c924b078a59fff12081be914cb8cb94685aad720a9275d9a"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "packages/core/src/backend-toolkit/manifest.ts",
+          "git_blob_sha": "d756770cd4679a9c3c983703b2f7deae8ea1cced",
+          "sha256": "2fdbb18ddc44c50456322b2fc55ed1d1c3fd7d69f15cf807c5a2a40c0231f63d"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "packages/core/src/backend-toolkit/target.ts",
+          "git_blob_sha": "38c19f508bf3c5ab49fdfb0e10b60d762cf9a457",
+          "sha256": "fc76f5c887936816fc46826cacb01a4f19d04fe823ca16a82fac83f9337bffd7"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "packages/core/src/capability/service/PROVENANCE.md",
+          "git_blob_sha": "e7bbd558e031db60f157e6dd5622975072c4e4c6",
+          "sha256": "f093ea5700221d83f25761375e6080b5859c8f32c6bd74cfc330213703c552e1"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "packages/core/src/mcp.ts",
+          "git_blob_sha": "3d2203cb152ef733ca3b7d3231a302416a1f394b",
+          "sha256": "73c99e41cceb9e58ba89ca9b7aa93049b5aa3620a962ee5166e5496fc8c78f59"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "packages/core/src/mcp/provided.ts",
+          "git_blob_sha": "8d892803d1c58e163561d83a59e0980c974759bb",
+          "sha256": "e1e235880485e4016f659063278a83455053a899dd02ea2314e03cef0bc423b9"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "packages/core/src/research/binding.ts",
+          "git_blob_sha": "5f5c7f92d7ade9c902d54c0e9bce713871952e78",
+          "sha256": "b64e476309f22af194c1459389814939887c117819be494adaac0b2fa73d1701"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "packages/core/src/research/seat-tools.ts",
+          "git_blob_sha": "60cbc55506b5e3cd9cd7d937abf532399ec235b5",
+          "sha256": "d88373a47e970593f281019269874b0cbe981e09b86d500604eaa4e24b29c36e"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "packages/core/src/session/runner/execution-host.ts",
+          "git_blob_sha": "c0d2b18d120a1b3380d8bab3ba5405cdc8f70e1e",
+          "sha256": "b2fb2a1ace88be09a099f386269d71b12f3b00f838557590f2bf916a3507ced7"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "packages/jimmy-specialist/CHARTER.md",
+          "git_blob_sha": "73b274763dcd564348cfdcaea6678abf333b3c7e",
+          "sha256": "8d86e6f062bb98d298ef6acaaf55943e6e4c043e8015cfc9a0e17f638fe15a07"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "packages/jimmy-specialist/DELIVERY.md",
+          "git_blob_sha": "370dd6238a711e2eb9dc9a39aeb7dafdd600ba18",
+          "sha256": "0e89f67a1a49343e5c977014532a10d843c80bd8477798324e8d3a413f5d1324"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "packages/jimmy-specialist/HANDOFF.md",
+          "git_blob_sha": "c0413068b140e8f94f8bf726c4402d0e21c4f76f",
+          "sha256": "6d0f960310b03c588f40672036a294dbe58f6bd421c946a4b1106a73cffc7185"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "packages/jimmy-specialist/STUDY-FAILURES.md",
+          "git_blob_sha": "8ee766381237c78c3132ade762d38db657c16a9f",
+          "sha256": "7321c5a90c5f0fe77caf473117f5c8d87661e332f30cbb3ca149025b63672811"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "packages/jimmy-specialist/STUDY-LANE.md",
+          "git_blob_sha": "bec351b63aa3b1f10f3f6c4142268177fbb7a930",
+          "sha256": "73e806b04ea83a8e70bb1e7e3376d00a2bd0d98de7e3e67aa5a89745854b8ed0"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "packages/jimmy-specialist/skills/jimmy-calibration/SKILL.md",
+          "git_blob_sha": "77823850be86ad39aa328bd93247f7d422d120f1",
+          "sha256": "b351df7c9ada2eb83c707161b6c4aab55b3d1411f1ebdb4e027588cca9c557c8"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "packages/jimmy-specialist/skills/jimmy-web-research/SKILL.md",
+          "git_blob_sha": "250c39cf6a16f44713a37780aa9b21f7fd8682b3",
+          "sha256": "f6da3ec8744d309ff1069654cf87898f11a6dcf9fa8f0ad6def608ba52be9dc3"
+        },
+        {
+          "commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+          "path": ".orchestra/skills/execute-genesis/SKILL.md",
+          "git_blob_sha": "852e1d66539be5df895ba4cdbd2f9ab6e2331877",
+          "sha256": "f86523d16180ce06376c1635e1ee2f51f61bf80f620466fdd2cf9821ff720029"
+        },
+        {
+          "commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+          "path": ".orchestra/skills/execute-genesis/references/fatia-3.md",
+          "git_blob_sha": "c9ed9ba1de32d4a60af8177103cf66745d51e2ab",
+          "sha256": "6cb2f61b7e5351b09de55e56e09c2a12943fcfe6b1ea5a5841a660e486f3fcb9"
+        },
+        {
+          "commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+          "path": ".orchestra/skills/execute-genesis/references/orchestration.md",
+          "git_blob_sha": "4ffd37ea0015eb1d7529e23a2762aa2cec3dc8ac",
+          "sha256": "b9c6b6cb8b67b4ff546c99aa62041657482a74f11822514e37e2dbbc755cbbcb"
+        },
+        {
+          "commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+          "path": ".orchestra/skills/execute-genesis/references/principles.md",
+          "git_blob_sha": "3b4122705ef4ae4bda66fe7b5be4c93d55d32765",
+          "sha256": "f724520d864fff48e11951fa97d54a362517a863ef518bb7b3cb3606b01f3230"
+        },
+        {
+          "commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+          "path": ".orchestra/skills/execute-genesis/references/transport.md",
+          "git_blob_sha": "e9a98619f3b0759ead0287fa54fe3ef2f22137d5",
+          "sha256": "02dbf78b9eb76c894d07c9e498704d2260157b7b10d5e1d159a0fd1037e73e3c"
+        },
+        {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "packages/core/src/permission.ts",
+          "git_blob_sha": "2e3d29d3f1ec1fe805d21af091029721c9fa738e",
+          "sha256": "19e4a3668e1689c0b9565cb4d09444e155e1a06a571484e37e642d3cff3857d6"
+        }
+      ],
+      "direct_source_routes": [
+        {
+          "id": "S3-R-001",
+          "route": "HISTORICAL_PROTOCOL_ONLY"
+        },
+        {
+          "id": "S3-R-002",
+          "route": "HISTORICAL_PROTOCOL_ONLY"
+        },
+        {
+          "id": "S3-R-003",
+          "route": "HISTORICAL_PROTOCOL_ONLY"
+        },
+        {
+          "id": "S3-R-004",
+          "route": "HISTORICAL_PROTOCOL_ONLY"
+        },
+        {
+          "id": "S3-R-005",
+          "route": "HISTORICAL_PROTOCOL_ONLY"
+        },
+        {
+          "id": "S3-R-006",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-008",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-011",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-012",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-013",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-014",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-016",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-019",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-021",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-022",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-023",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-024",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-025",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-026",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-027",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-028",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-030",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-031",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-033",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-034",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-035",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-036",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-037",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-038",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-039",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-040",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-041",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-042",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-043",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-044",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-045",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-046",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-047",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-048",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-049",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-050",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-051",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-052",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-053",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-054",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-055",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-056",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-057",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-058",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-059",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-060",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-061",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-062",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-063",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-083",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-086",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-087",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-088",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-089",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-093",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-097",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-099",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-117",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-123",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-132",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-230",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-231",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-232",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-233",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-234",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-235",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-236",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-237",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-238",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-239",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-240",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-241",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-242",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-244",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-245",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-246",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-248",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-249",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE"
+        },
+        {
+          "id": "S3-R-250",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW"
+        },
+        {
+          "id": "S3-R-252",
+          "route": "EXACT_RELOCATION_CANDIDATE_SCOPED_TREE"
+        },
+        {
+          "id": "S3-R-253",
+          "route": "EXACT_RELOCATION_CANDIDATE_SCOPED_TREE"
+        },
+        {
+          "id": "S3-R-254",
+          "route": "EXACT_RELOCATION_CANDIDATE_SCOPED_TREE"
+        },
+        {
+          "id": "S3-R-255",
+          "route": "EXACT_RELOCATION_CANDIDATE_SCOPED_TREE"
+        },
+        {
+          "id": "S3-R-256",
+          "route": "CURRENT_PATH_MISSING_FOLLOWUP"
+        },
+        {
+          "id": "S3-R-257",
+          "route": "EXACT_RELOCATION_CANDIDATE_SCOPED_TREE"
+        },
+        {
+          "id": "S3-R-258",
+          "route": "EXACT_RELOCATION_CANDIDATE_SCOPED_TREE"
+        }
+      ],
+      "direct_affected_dispositions": [
+        {
+          "id": "S3-R-006",
+          "path": ".orchestra/skills/mcp-dock-servers-maintenance/SKILL.md",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-008",
+          "path": "AGENTS.md",
+          "scope": "RETAINED_HISTORICAL_SCOPE_REQUIRES_JUDGE_CONFIRMATION",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-011",
+          "path": "apps/cli/src/commands/handlers/serve.ts",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-019",
+          "path": "docs/guides/mcp-dock-servers.md",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-021",
+          "path": "docs/specs/backend-specialist/acceptance.md",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-023",
+          "path": "docs/specs/backend-specialist/README.md",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-024",
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-025",
+          "path": "docs/specs/backend-specialist/session-handoff.md",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-027",
+          "path": "docs/specs/claude-mode-onboarding/UI-MAP.md",
+          "scope": "RETAINED_HISTORICAL_SCOPE_REQUIRES_JUDGE_CONFIRMATION",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-028",
+          "path": "docs/specs/claude-mode/meta-harness.md",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-034",
+          "path": "docs/specs/upstream-specialist/NAMING-CORRECTION.md",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-035",
+          "path": "docs/specs/upstream-specialist/runtime-handoff.md",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-036",
+          "path": "docs/specs/upstream-specialist/v2-arsenal-handoff.md",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-039",
+          "path": "modules/app-dock/src/application-tools.ts",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-049",
+          "path": "modules/engine-adapters/claude-code/package.json",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-050",
+          "path": "modules/engine-adapters/claude-code/README.md",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-052",
+          "path": "modules/engine-adapters/claude-code/src/host/options.ts",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-053",
+          "path": "modules/engine-adapters/claude-code/src/sdk.ts",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-055",
+          "path": "modules/engine-adapters/claude-code/src/v2/account.ts",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-057",
+          "path": "modules/engine-adapters/claude-code/src/v2/host.ts",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-083",
+          "path": "modules/maestro/coordination/src/roster.ts",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-087",
+          "path": "modules/maestro/coordination/src/seat-skills-module.ts",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-088",
+          "path": "modules/maestro/coordination/src/seats/archie.ts",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-099",
+          "path": "modules/maestro/coordination/src/seats/seat.ts",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-117",
+          "path": "modules/maestro/coordination/src/v2/seats.ts",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-237",
+          "path": "modules/specialists/team/skills/team-stack/SKILL.md",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-239",
+          "path": "packages/core/src/backend-toolkit/index.ts",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-240",
+          "path": "packages/core/src/backend-toolkit/manifest.ts",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-241",
+          "path": "packages/core/src/backend-toolkit/target.ts",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-242",
+          "path": "packages/core/src/capability/service/PROVENANCE.md",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-244",
+          "path": "packages/core/src/mcp.ts",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-246",
+          "path": "packages/core/src/permission.ts",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-250",
+          "path": "packages/core/src/session/runner/execution-host.ts",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-252",
+          "path": "packages/jimmy-specialist/CHARTER.md",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-253",
+          "path": "packages/jimmy-specialist/DELIVERY.md",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-254",
+          "path": "packages/jimmy-specialist/HANDOFF.md",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-255",
+          "path": "packages/jimmy-specialist/skills/jimmy-calibration/SKILL.md",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-256",
+          "path": "packages/jimmy-specialist/skills/jimmy-web-research/SKILL.md",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-257",
+          "path": "packages/jimmy-specialist/STUDY-FAILURES.md",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        },
+        {
+          "id": "S3-R-258",
+          "path": "packages/jimmy-specialist/STUDY-LANE.md",
+          "scope": "REFERENCED_IN_SCOPED_PATCH",
+          "note_manifested": true
+        }
+      ],
+      "build_dependencies": [],
+      "holds": [
+        "S3_VERIFICATION_PLAN_CURRENT_EQUIVALENCE",
+        "S3_PACKAGED_SEATS_UNVERIFIED",
+        "S3_HOST_AUTHORIZATION_EXECUTION",
+        "S3_TARGETED_HOST_DELTA_SCOPE",
+        "S3_TOOLKIT_DOCK_CLAUDE_RUNTIME_UNVERIFIED",
+        "S3_REVIEW_RUNTIME_AND_RECEIPT_BEHAVIOR"
+      ],
+      "admission": "PENDING"
+    }
+  ],
+  "limits": [
+    "Original receipts verified and remain bound to original bodies. Scoped replacements only; all other lines byte-identical. Historical statements are explicitly H unless a P delta is stated.",
+    "All direct reference edges routed; not every changed historical reference is a new textual claim. Unpatched references retain historical scope and require independent confirmation, not automatic semantic acceptance.",
+    "Three large source diffs were targeted, supporting new helpers declaration-only. No new behavioral proof, J1/J2, binding, publication, CI or activation."
+  ],
+  "state": "ALL_S3_L1_DRAFTS_PREPARED_NOT_ADMITTED"
+}

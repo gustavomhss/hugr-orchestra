@@ -1,0 +1,103 @@
+# Maestro — base verificável L1
+
+H: `1cde2ff7a71bcf7aecb5d030917b577165135d38`, L1-A/S3, execução `bdac971f-e4ee-40e5-ad9b-30d659303bab`. P: comparação estática `96f273df8a5896e6aef0343b60d5a424ba5e2f66`. Afirmações/citações H salvo P explícito. Sucessor candidato, sem execução, novo aceite ou publicação.
+
+[C:x] = coordination; [A:x] = arsenal, ambos em modules/maestro; [B:path] = raiz. Capturas e coverage originais são H. IDs S3-R remetem às notas 18–24 no diretório de requalificação. Observação é leitura estática; intenção é guia/spec; lacuna é limite não comprovado.
+
+## 1. Missão e fronteira
+
+**Observação.** Maestro conduz e integra: conhece a equipe, roteia trabalho, mantém vínculos de plano/aprovação/execução, recebe resultados e participa da verificação. O roster proíbe autoaprovação, autorrevisão e implementação de produto como papel do conductor. O código permite microedições medidas; não se deve converter esse charter em uma afirmação de que toda escrita do conductor é impossível. O guia direciona planejamento a `archie` e investigação a `jimmy`. [C:roster; C:v2/conductor; C:v2/team-source; B:docs/guides/maestro.md]
+
+| Componente | Contrato e porta | Fronteira observada |
+| --- | --- | --- |
+| `coordination`, pacote `@orchestra/maestro` | Camada `product`; exports explícitos; roster, definições de seats, V2, playbooks e contribuição de segurança Arsenal | Compõe serviços do host. Não é um segundo executor de Sessions nem dono de uma base de Sessions própria. |
+| `arsenal`, pacote `@orchestra/maestro-arsenal` | Camada `module`; exports `.` e `./server`; catálogo de operações com schemas e efeitos | Produz operações/conselhos delimitados. Permissões, processos reais, observações nativas e avaliação de conclusão pertencem ao host. |
+
+Manifests privados; H coordination depende de Core, Schema, LLM, Atlas boundary, Arsenal, Relay; P acrescenta engine-claude-code e atualiza parser XML. Fronteiras de camada são contrato, não checker executado. [C:package.json; A:package.json; S3-R-073]
+
+H CLI compõe MaestroSeatsV2, Continuity, Claude e Dock condicional; Maestro registra governança, segurança e workflow/board, sem tomar execução/persistência central. P amplia composição de serviços para review, checks, hook draft, modernização e avaliação de skills. [C:v2/seats; C:v2/tools; B:apps/cli/src/host.ts; B:packages/core/src/host.ts; S3-R-117/120]
+
+## 2. Identidades estáveis e disponibilidade
+
+**Observação.** `maestro` é o ID do conductor e seu nome é fixo. Os demais seats usam o ID em roteamento, config `agent.<id>`, permissões e proveniência. Labels são apresentação; variáveis `labelEnv` podem sobrepor a config, com validação de tamanho, controles e colisões. `archie` roteia por esse ID; `upstream` é sua projeção de profile, não outro seat. O antigo ID de backend deriva de `BACKEND_DEFAULT_LABEL` e é canonicalizado para `backend` na leitura; escritas novas usam o ID canônico. O literal do label não é reproduzido aqui. [B:AGENTS.md; C:roster; C:seats/seat; C:v2/seats]
+
+| ID | Trabalho e retorno | Perfil / disponibilidade no pin |
+| --- | --- | --- |
+| `maestro` | Conductor/integrator; recibo de transição/Project/merge | Agente default do Core, fora de `Seats.all`. |
+| `backend` | Implementação backend; `backend-result`, schema `backend-work-result-v1` | `execution`; disponível; write roots e strict resume; toolkit backend; MCP declarado `hugr-composer`. |
+| `archie` | Planejamento; `upstream-result`/`upstream-work-result-v1` | execution/upstream, strict resume; P declara drafts de workflow/hook para owner, sem publicação, despacho ou execução. |
+| `jimmy` | Descoberta e pesquisa; `jimmy-result`, schema `discovery-work-result-v1` | `discovery`; research disponível; strict resume; produto somente leitura. |
+| `lucy` | Review/audit; P `review-result`, `review-work-result-v1` | review, review:true, strict resume; leitura e verificação confinada declaradas, não edição/merge/auto-revisão. Runtime ainda não verificado. |
+| `live` | Copiloto de reunião usado diretamente pelo owner; sem return card | `direct`; agente primary, não despachável por Task; sem edição, comandos ou delegação. |
+| `patty` | Frontend; implementação/evidência sensorial/diff | `execution`; `staffed:false`. |
+| `billy` | Segurança; verdict de ameaça/controles | `review`; `staffed:false`. |
+| `rosie` | Documentação; cartão de evidência | `execution`; `staffed:false`. |
+| `frankie` | Auditoria de processo/ledger; verdict | `review`; `staffed:false`. |
+
+Fontes da tabela: [C:roster; C:seats/index; C:seats/backend; C:seats/archie; C:seats/jimmy; C:seats/lucy; C:seats/live; C:seats/patty; C:seats/billy; C:seats/rosie; C:seats/frankie].
+
+Há nove definições mais o conductor. Ausência de `staffed` significa disponível, e no máximo um seat pode declarar cada papel `research`, `planner`, `approves`. Um dispatch novo para seat não staffed é recusado; uma continuação reservada, workflow ou resume pode atravessar essa barreira, preservando trabalho retido. Estar no roster não prova qualificação nem disponibilidade de runtime instalado: falha de carregamento deixa a Location abrir com warning, sem seats nativos e com denials. [C:seats/index; C:v2/governance; C:v2/seats-service; C:v2/seats]
+
+**Identidade de autoridade.** A spec ratificada define `ComposedActor = projectId + sessionId + memberId`; label, modelo e Task ID não substituem essa identidade. A implementação percorre Sessions persistidas até a raiz, recusa ciclo, ausência, falha de leitura e projeto diferente. `LogicalTaskV2` mantém identidade `tsk_` ao lado da Session; no resume estrito exige trabalho retido do mesmo projeto/member e filho direto do caller. Compatibilidade histórica lê autoridade antiga do pai imediato sem reescrever o evento. [B:docs/specs/hugr-maestro/actor-identity-contract.md — intenção; C:session-authority; C:v2/governance/logical-task — observação]
+
+## 3. Portas que o consumidor deve reconhecer
+
+| Porta | Contrato útil no L1 |
+| --- | --- |
+| Exports de coordenação | `./roster`, `./seats`, `./seats/seat`, `./session-authority`, `./governed-task`, `./approval`, `./task-hash`, `./work-contract`, helpers Arsenal/skills e `./v2/seats`, `./v2/seats-service`, `./v2/skill-sources`. O manifest contém a lista integral; não há export raiz livre. |
+| Plugin/host | `maestro/seats` projeta definições como agentes da Location; `Host.Contribution.id = maestro` compõe a capacidade no produto. |
+| Core `task` + TaskGovernance | `admit`, `beforeTurn`, `settle`; inputs adicionais `authorizationID`, `governed`, `writePaths`, `workflow`, `memoryUnit`, `effort`, `allowedDomains`, `card`, `background`. Core continua a executar a Session. |
+| Conductor | Admissão, plano, contexto, validação, review, apresentação/aprovação, autorização, workflows, result decision. P registra preparação explícita de checks, evidência de review, modernização e avaliação de skills. |
+| Seats | Review de Lucy e pesquisa de Jimmy; P compartilha leitura de código e declara ferramentas de review específicas. Archie draft workflow/hook; grants e gate efetivo exigem evidência própria. |
+| Atlas | P leitor inclui Maestro, owners nativos e Lucy verificada; contexto não concede emissão/recall de memória. |
+| Arsenal nativo | `maestro_arsenal_catalog` → `maestro_arsenal_describe` → `maestro_arsenal_execute`; Maestro nativo e upstream nativo, este restrito a operações puras de autoria. |
+| Arsenal standalone | `createServer`/`start` em `./server`, MCP stdio; exige contexto explícito. CLI exige diretórios absolutos disjuntos, project ID e `--allow` para efeitos. Não abre servidor HTTP de Maestro. |
+| Workflow | Publicação Relay da Location vincula definição, parâmetros, skills/âncoras e os checks finais `package-verification` e `cold-review`; host global resolve o binding durável, arm e placement. |
+
+[C:package.json; C:v2/seats; C:v2/tools; C:v2/governance/input; C:v2/governance; C:v2/tools/gate; C:v2/atlas-source; C:v2/workflow/relay; C:v2/workflow/host; A:server; B:packages/core/src/tool/maestro-arsenal.ts]
+
+**Persistência observada.** Os leitores `GovernanceRecordsV2` consultam eventos versionados pela tabela Core/EventV2; não escrevem essas linhas. Produtores de governança publicam via EventV2, como reservations e Task bindings. Campos e versões legadas são lidos explicitamente; revision V3 valida corpo fechado, hash e ID. O estado Arsenal fica sob `<stateDirectory>/<projectID>`, fora do repositório de produto; o host fornece e cerca esse root. Catálogo e describe não importam os handlers de I/O, que são carregados sob demanda. [C:v2/governance/records; C:v2/governance/dispatch; C:v2/governance/logical-task; A:registry; A:contract; A:governance/HOST-BINDINGS.md; B:packages/core/src/tool/maestro-arsenal.ts]
+
+## 4. Autoridade não vem de texto ou de um ID copiado
+
+H profiles nativos limitam permissões e gate exige identidade nativa. P deriva grants de review do descriptor, mantém Lucy sem edição e permite propostas/pedidos de movimento a seats não-review. Review confinado não equivale a shell geral. Permissões e limites de Session devem ser verificados no host; charter não é detector de intenção. [C:roster; C:v2/seats; C:v2/tools/gate; C:v2/governance/caller; S3-R-083/095/099/117/133]
+
+**Escrita.** `writePaths` de seats com `writeRoots` é relativo ao worktree; ausente/vazio significa somente leitura. O host recusa paths absolutos, `..` e escape por symlink, canonicaliza os roots e guarda regras reservadas `tool_safety_write_root` no filho. ToolSafety relê esse vínculo a cada chamada e intersecta-o com os roots do projeto. Shell exige sandbox, scratch e ausência de fallback sem confinamento. O confinamento adicional de leitura dos seats é aplicado em macOS/Linux; o código não concede a mesma garantia de read sandbox no Windows. [C:v2/governance/write-roots]
+
+H dispatch rastreado exige card e writePaths pertinentes; vínculo move trabalho para Building. P conductor reserva orçamento e autoridade de board durante operações, revalida observação concorrente; falha/interrupção tem tratamento explícito. Guia distingue propor, pedir movimento e mover. Não inferir corrida resolvida por inspeção. [C:v2/governance; C:v2/conductor; S3-R-017/018/104]
+
+Governed é pedido explícito, distinto de tarefa normal; aprovação vincula apresentação, resposta do owner, contexto, revisão/policy/task e reservation. P verifica evidência corrente na reserva e uso, compondo validação/plano/contexto/Session. Playbook acrescenta preparação de checks separada da admissão, profiles/tiers e rereview delimitado; lanes não examinadas não são PASS. [H C:approval; C:governed-task; C:v2/governance/dispatch; P C:v2/governance/reservation; S3-R-075/111]
+
+Arsenal exige contexto e autoridade efetiva; schema/descriptor não são grant. surfaceHash é drift FNV-1a, não segurança; digest de observação não autentica prosa, custo desconhecido permanece HOLD. P adiciona export lazy e caminho de perfil protegido para host autorizado; não comprova disponibilidade/enforcement. [A:contract; A:registry; A:governance/HOST-BINDINGS.md; B:packages/core/src/tool/maestro-arsenal.ts; S3-R-068/251]
+
+## 5. Conhecimento distribuído e corpus do repositório
+
+| Classe | Disposição no pin |
+| --- | --- |
+| Código compilado e nove prompts em `src/seats/prompt/*.txt` | Fazem parte do produto; cada definição importa o prompt. |
+| `seat.skills` | P unifica fontes em `modules/specialists/<id>/skills`; team compartilhado; módulo virtual embed. Lucy declara quatro roots e catalog.check no build. |
+| Playbooks | H 48 arquivos/cinco roots; P sete roots (+modernization, skill-evaluation), diagnostics e evidence-contract declarado. Validação do conteúdo, não teste de instalação. |
+| `docs/**`, `.orchestra/skills/**`, AGENTS | Ficam no repositório. Guias de usuário ainda não são publicados; manutenção/ownership não deve ser adicionada a `seat.skills`. |
+| `script/seat.ts`, testes e fixtures | Ferramentas/evidência para contribuidores. Scaffold escreve definição, prompt, barrel e árvore inicial, mas não qualifica um especialista nem é loader de plugins em runtime. |
+
+[B:AGENTS.md; C:seats/seat; C:seat-skills-module; C:playbook-content; C:v2/skill-sources; C:script/seat; B:apps/cli/script/packaged-skills.ts]
+
+H exige UTF-8, membership e conteúdo regulares, embed Bun/Node e cache por versão/digest. P valida catálogo de Lucy no build e oferece digest de packaged-skills. Testes declarados cobrem Lucy e layout novo. Nenhum binário instalado executado. [C:seat-skill-content; C:seat-skill-root; C:seat-skills-module; B:apps/cli/script/packaged-skills.ts; S3-R-087/134/010]
+
+## 6. Limites e conflitos que o próximo nível deve preservar
+
+- **Lacuna funcional comprovada:** `maestro_record_result_decision` sempre termina em `HOLD work-result-unavailable` após o gate. V2 carrega WorkResult no resultado estruturado de Task, mas não tem a identidade de tool-part e o registro necessários para essa decisão. Resultado do worker não é aceite durável. [C:v2/tools/result]
+- **Continuação:** recusas H permanecem delimitadas; P aguarda registro de background e monta review estruturado/blocked. Workflow host delega transferência a `workflow/transfer.ts`; equivalência e recuperação não verificadas. [C:v2/governance; S3-R-105/127]
+- **Conductor:** H limite 10 leituras por drain e microedições medidas, sem promessa de patch atômico. P reserva slots e usa geração/revisão para concorrência, contabiliza falha e foreground dispatch; sem prova de atomicidade distribuída. [C:v2/conductor; S3-R-104]
+- **Compatibilidade:** alias histórico de backend, leitura de eventos de versões anteriores e projeções históricas de profiles continuam existentes. O rótulo “Legacy and compatibility: none” do README não é descrição suficiente dessas compatibilidades internas. [C:README.md; C:roster; C:v2/governance/records; C:v2/governance/logical-task]
+- **Fronteira Atlas/seat:** conflito H de Memory somente backend não se resolve por guia. P adiciona Lucy como leitora de contexto e marca review separado de research; roots agora unificados. Scope/verification do filho são contrato de spec, não prova instalada. [S3-R-032/099/103]
+- **Conflito de comentário:** `v2/seats.ts` menciona standalone sem árvores; o root reconhece `ORCHESTRA_SEAT_SKILLS_EMBEDDED` e o build standalone o define. A falha de carga é real, mas não autoriza concluir que todo standalone carece de seats. Nenhum binário foi executado neste L1. [C:v2/seats; C:seat-skill-root; B:apps/cli/script/build.ts]
+- **Fronteira Claude:** pré-requisito de playbook H permanece histórico; P host declara memória governada limitada e novos helpers. Comparação direcionada; não transportar todas as garantias antigas. [S3-R-052/057/250]
+
+## 7. Cobertura e ponto de partida para L2
+
+Coverage H: 424 paths (325 Maestro, 99 associados): 175 implementações, 75 testes, 7 fixtures, 48 playbooks, 9 prompts, 6 configs, 2 READMEs, 2 licenças/attribution, 1 gerador; associados 10 skills, 84 docs, 5 mocks. Inspeção H: 73 paths da população e 7 fronteiras. Não é censo P. Antigo verification-plan.ts tem custódia H, mas sucessor equivalente não comprovado (S3-R-130).
+
+**Uso:** identidade/roteamento em roster+seats; admissão/escopo em governance; aprovação em reservation; workflow na ponte Relay; Arsenal e packaging em seus donos. P guide acrescenta workspace de registros históricos, reports/evidência, modernização, skills e diagnóstico; não equivale a execução ou autorização. [S3-R-018/076]
+
+**Lacunas:** revisão estática; testes/gerados/instalação, concurrency, review receipts, equivalência de transferência/verificação e consumidor independente pendentes. Pareceres H só valem para corpo H. Nenhum novo PASS/binding/publicação.
