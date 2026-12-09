@@ -398,7 +398,7 @@ export default function Inbox(props: ChapterPageProps) {
                                   </Show>
                                 </span>
                                 <Show when={item.title}>
-                                  <span class="inbox-row-title"><bdi dir="auto">{item.title}</bdi></span>
+                                  <span class="inbox-row-title" title={item.title}><bdi dir="auto">{item.title}</bdi></span>
                                 </Show>
                                 <Show when={preferences.preview}>
                                   <span class="inbox-row-preview">
