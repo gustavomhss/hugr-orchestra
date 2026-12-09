@@ -1,0 +1,81 @@
+{
+  "schema": "genesis-s2-l1-review-evidence-completion/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "handoff": {
+    "path": "docs/atlas-genesis-requalification/s2-l1-independent-review-handoff-56.json",
+    "git_blob_sha": "7628163d9c07210411e363327ee78a1034ded70d",
+    "commit": "52b048d19322797f43efdd0efdc2612c57ac72a4"
+  },
+  "supplementary_inputs": [
+    {
+      "path": "docs/atlas-genesis-requalification/s2-skills-browser-regression-receipt-57.json",
+      "git_blob_sha": "cb8b52bb539fbb10bbebac0e4cf5ecd8f0ce24b8",
+      "commit": "52b048d19322797f43efdd0efdc2612c57ac72a4"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s2-tui-composer-regression-receipt-58.json",
+      "git_blob_sha": "e9b4c824d8e5f77eb47f74d09d05691ff870dc1c",
+      "commit": "52b048d19322797f43efdd0efdc2612c57ac72a4"
+    }
+  ],
+  "units": [
+    {
+      "key": "s2.l1.desktop-web",
+      "sha256": "86496a0a8067d4eb8f4a6f484d7eade435bf6d4044a0e3e87974be4d85af389a",
+      "git_blob_sha": "90f1b7c4c95405d6950318cd19854658e9425417",
+      "review_status": "PENDING_J1_AND_J2"
+    },
+    {
+      "key": "s2.l1.app-session",
+      "sha256": "8c1932cfc491335de2d4f4e65e0fe6a9dc719abdd306bdb523e78a94a50385f0",
+      "git_blob_sha": "ea0d8f277b9f2eccb840db053ac8ba647e7ece7a",
+      "review_status": "PENDING_J1_AND_J2"
+    },
+    {
+      "key": "s2.l1.design-tui",
+      "sha256": "5f35e02430b369ddb891e7ba3fa3acd4c4ebe4fbe482d237c8e189f09cd0a778",
+      "git_blob_sha": "c5047eec0b9f094dbd29464f1f66c2c475d23543",
+      "review_status": "PENDING_J1_AND_J2"
+    }
+  ],
+  "focused_results": {
+    "files": 8,
+    "unit_and_controlled_tui_tests": 120,
+    "browser_tests": 11,
+    "total_passed": 131,
+    "failed": 0,
+    "run_ids": [
+      48405830661,
+      48406849421,
+      48407568883
+    ]
+  },
+  "coverage": [
+    {
+      "hold": "CURRENT_SKILLS_OPERATIONAL_CONTRACT",
+      "evidence": "Service, catalog decoder, source and write rules in unit/temporary-file fixtures; actual mounted browser reader/editor lifecycle under mocked HTTP.",
+      "remaining": [
+        "Real legacy-server interoperability and production behavior",
+        "Independent acceptance of the exact candidate"
+      ]
+    },
+    {
+      "hold": "CURRENT_TUI_ADMISSION_OPERATIONAL_CONTRACT",
+      "evidence": "Mounted production Prompt with real client/context providers and controlled fixture responses: admission order, preflight, destination retry, owner/generation rejection, SSE selection/receipt races and edited-draft preservation.",
+      "remaining": [
+        "Real production server/provider outcomes, universal retry/exactly-once behavior and untested failure cases",
+        "Independent acceptance of the exact candidate"
+      ]
+    }
+  ],
+  "dispatch": "Reviewers receive frozen handoff 56 and explicitly include supplementary receipts 57–58; do not treat pending_browser_run in the historical handoff as the current status. Earlier candidate and request bytes remain immutable.",
+  "required_decisions": 6,
+  "received_decisions": 0,
+  "next_gate": "ACTUAL_INDEPENDENT_L1_REVIEW",
+  "later_layers": "WAIT_PREDECESSOR_ADMISSION",
+  "state": "FOCUSED_EVIDENCE_COMPLETE_FOR_HANDOFF_NOT_ADMITTED",
+  "limits": [
+    "The original transport remains unchanged. No archive independently downloaded; run and artifact identities/digests checked against job logs.",
+    "This completes the selected regression evidence, not all possible verification. No production changes, real provider calls, new independent judgment, runtime binding, publication or activation."
+  ]
+}
