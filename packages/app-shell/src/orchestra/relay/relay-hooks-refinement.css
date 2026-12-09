@@ -542,8 +542,10 @@
     grid-row: 2;
     justify-self: start;
   }
-  .hk-order button[data-move] {
+  .hk-order button.mx-btn.icon[data-move] {
+    box-sizing: border-box;
     inline-size: 36px;
+    min-inline-size: 36px;
     min-block-size: 36px;
     grid-row: 2;
   }
