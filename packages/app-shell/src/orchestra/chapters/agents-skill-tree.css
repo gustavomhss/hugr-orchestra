@@ -291,3 +291,32 @@
     display: none;
   }
 }
+
+.agent-skill-location {
+  padding-block-start: 10px;
+  border-block-start: 1px solid var(--mx-line);
+}
+.agent-skill-location dt {
+  font-weight: 600;
+}
+.agent-skill-notice > .mx-btn {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@container agent-profile (max-width: 360px) {
+  .agent-skill-toolbar-action,
+  .agent-skill-notice > .mx-btn {
+    inline-size: 100%;
+    min-block-size: 36px;
+    justify-content: center;
+  }
+  .agent-skill-condition {
+    padding-inline: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .agent-skill-chevron {
+    transition: none;
+  }
+}
