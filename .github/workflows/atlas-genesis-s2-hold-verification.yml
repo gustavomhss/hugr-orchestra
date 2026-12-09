@@ -1,0 +1,119 @@
+name: Atlas Genesis S2 hold verification
+on:
+  push:
+    branches: [genesis-requalification]
+    paths:
+      - '.github/workflows/atlas-genesis-s2-hold-verification.yml'
+permissions:
+  contents: read
+concurrency:
+  group: atlas-genesis-s2-hold-verification
+  cancel-in-progress: false
+jobs:
+  focused:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CI: "true"
+      ORCHESTRA_OMNI_CONTROL: "declared"
+      ORCHESTRA_INHERIT_CREDENTIALS: "0"
+      ORCHESTRA_DISABLE_MODELS_FETCH: "true"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: '96f273df8a5896e6aef0343b60d5a424ba5e2f66'
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Verify frozen product and test identities
+        id: identity
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = '96f273df8a5896e6aef0343b60d5a424ba5e2f66'
+          test "$(git rev-parse 'HEAD:packages/core/src/skill.ts')" = '61b6cb0d3f30246f8f10cf86fc833d937d06f19f'
+          test "$(git rev-parse 'HEAD:packages/core/src/skill/file.ts')" = '2db97a580cbf97bb7c0b689b172fe38c5bc19d08'
+          test "$(git rev-parse 'HEAD:packages/app-shell/src/orchestra/chapters/skills-data.ts')" = 'a2c48377fcec48abd0398c5f4937a4c6b551fe21'
+          test "$(git rev-parse 'HEAD:packages/tui/src/context/session-actions.ts')" = '91d3219fb776f04ee170d1901840dff6bd0b76ee'
+          test "$(git rev-parse 'HEAD:packages/tui/src/component/prompt/index.tsx')" = 'dcbc2144b677f6c7c0889920ec6081ed59d04d32'
+          test "$(git rev-parse 'HEAD:packages/tui/src/component/prompt/move.tsx')" = 'fddb9f5bc439cb5528bb59ae2cbbe1f6511f1c80'
+          test "$(git rev-parse 'HEAD:packages/core/test/skill.test.ts')" = '6b4dc8c2c61e2b3d2e1cc2c08f6a306b679b2911'
+          test "$(git rev-parse 'HEAD:packages/core/test/skill/file.test.ts')" = '860996a0fc3ccb4978c4478c8ac7a83c60ffee91'
+          test "$(git rev-parse 'HEAD:packages/app-shell/src/orchestra/chapters/skills-data.test.ts')" = 'eedf8667e87f0f8bb76308edecf42ff2b256f153'
+          test "$(git rev-parse 'HEAD:packages/tui/test/context/session-actions.test.ts')" = '9d22d47f255e6a1c73a1ce2bfe40ce87c467a27a'
+          test "$(git rev-parse 'HEAD:packages/tui/test/cli/cmd/tui/sync-live-hydration.test.tsx')" = '8f6c267cc85a1a23a2dc83d4f319303239d0a787'
+          git rev-parse HEAD
+          uname -m
+      - name: Setup pinned Bun and workspace dependencies
+        id: setup
+        uses: ./.github/actions/setup-bun
+      - name: Pinned ripgrep
+        id: rg
+        uses: ./.github/actions/ripgrep
+      - name: Native test dependencies
+        id: native
+        uses: ./.github/actions/omni-binaries
+      - name: Configure test git identity
+        id: git
+        run: |
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "github-actions[bot]"
+      - name: Existing regression tests - skill_core
+        id: skill_core
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.setup.outcome == 'success' && steps.rg.outcome == 'success' && steps.native.outcome == 'success' && steps.git.outcome == 'success' }}
+        working-directory: packages/core
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/s2-hold-evidence"
+          bun test ./test/skill.test.ts ./test/skill/file.test.ts --timeout 30000 2>&1 | tee "$RUNNER_TEMP/s2-hold-evidence/skill_core.log"
+      - name: Existing regression tests - skill_ui
+        id: skill_ui
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.setup.outcome == 'success' && steps.rg.outcome == 'success' && steps.native.outcome == 'success' && steps.git.outcome == 'success' }}
+        working-directory: packages/app-shell
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/s2-hold-evidence"
+          bun test ./src/orchestra/chapters/skills-data.test.ts --timeout 30000 2>&1 | tee "$RUNNER_TEMP/s2-hold-evidence/skill_ui.log"
+      - name: Existing regression tests - tui
+        id: tui
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.setup.outcome == 'success' && steps.rg.outcome == 'success' && steps.native.outcome == 'success' && steps.git.outcome == 'success' }}
+        working-directory: packages/tui
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/s2-hold-evidence"
+          bun test ./test/context/session-actions.test.ts ./test/cli/cmd/tui/sync-live-hydration.test.tsx --timeout 30000 2>&1 | tee "$RUNNER_TEMP/s2-hold-evidence/tui.log"
+      - name: Record exact scope and outcomes
+        if: always()
+        env:
+          IDENTITY: ${{ steps.identity.outcome }}
+          SETUP: ${{ steps.setup.outcome }}
+          NATIVE: ${{ steps.native.outcome }}
+          SKILL_CORE: ${{ steps.skill_core.outcome }}
+          SKILL_UI: ${{ steps.skill_ui.outcome }}
+          TUI: ${{ steps.tui.outcome }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/s2-hold-evidence"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"]) / "s2-hold-evidence"
+          receipt = {
+              "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+              "workflow_head": os.environ["GITHUB_SHA"],
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "outcomes": {key.lower(): os.environ.get(key) for key in ("IDENTITY", "SETUP", "NATIVE", "SKILL_CORE", "SKILL_UI", "TUI")},
+              "semantic_admission": "PENDING",
+              "new_judge_votes": 0,
+              "scope": "existing focused synthetic/unit regression tests; not mounted end-to-end admission, independent judgment, publication or runtime binding"
+          }
+          (root / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          print(json.dumps(receipt))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: genesis-s2-hold-regression-evidence
+          path: ${{ runner.temp }}/s2-hold-evidence/
+          if-no-files-found: error
+          retention-days: 30
