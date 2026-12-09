@@ -25,7 +25,7 @@ Counts are separate runs at their recorded revisions, not an additive count of u
 
 ## 2. Ownership inventory
 
-The baseline source directories contain 14 Claude implementation files, two Gemini implementation files, and 18 V2 runner implementation files. The Claude host alone is 727 lines (44,044 bytes). The following inventory covers the adapter source tree and the directly identified integration seams. Complete repository-wide call-site discovery is still a required WP01 check; code-search results alone are not evidence of absence.
+The baseline source directories contain 14 Claude implementation files, two Gemini implementation files, and 17 V2 runner implementation files. The Claude host alone is 727 lines (44,044 bytes). The following inventory covers the adapter source tree and the directly identified integration seams. Complete repository-wide call-site discovery is still a required WP01 check; code-search results alone are not evidence of absence.
 
 ### Core services: keep authoritative
 
