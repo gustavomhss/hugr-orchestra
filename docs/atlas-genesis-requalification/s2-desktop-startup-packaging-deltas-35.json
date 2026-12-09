@@ -1,0 +1,356 @@
+{
+  "schema": "genesis-s2-desktop-startup-packaging-deltas/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "routing": {
+    "commit": "4d2306872e5d3bfca47227202ac649017ce53680",
+    "path": "docs/atlas-genesis-requalification/s2-shared-source-routing-32.json",
+    "git_blob_sha": "02c42654f09020e0a027cb42af46cbe2511ff89a"
+  },
+  "previous_notes": {
+    "path": "docs/atlas-genesis-requalification/s2-maintenance-guide-deltas-34.json",
+    "git_blob_sha": "f8fe02f8ae2244a14f8eec635a0210e40dd3c8a6"
+  },
+  "counts": {
+    "reviewed_groups": 16,
+    "reviewed_edges": 17,
+    "complete_comparisons": 15,
+    "targeted_comparisons": 1,
+    "cumulative_groups_with_notes": 33,
+    "cumulative_edges_with_notes": 65,
+    "remaining_groups_without_notes": 160,
+    "remaining_edges_without_notes": 212
+  },
+  "entries": [
+    {
+      "id": "S2-R-027",
+      "path": "apps/desktop/docs/plans/dock-accessibility/closeout.md",
+      "historical_git_blob": "eb5d7f8ccaa438a364de52deda1cfc64911e9dc1",
+      "current_git_blob": "3eb0ca0e76103c1ce9a8b299b2e33b39e6823455",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 9,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 112,
+      "new_split_lines": 114,
+      "line_delta_count": 2,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Dock accessibility closeout adds historical monolith/source-path note.",
+      "claim_routing": "No new accessibility or behavior evidence.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-031",
+      "path": "apps/desktop/electron-builder.config.ts",
+      "historical_git_blob": "89eb781c8878687670d0e83afdc9df8e98c49734",
+      "current_git_blob": "e53047fd25f6bd515d6a75daa0f29e30352848a2",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 13,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 326,
+      "new_split_lines": 333,
+      "line_delta_count": 33,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Electron builder adds target-specific macOS resource layout checks, debug-map exclusions, retained language inventory, unpacked digest-worker files and signed-update metadata distinction; previous tree-sitter prebuild setup is no longer invoked here.",
+      "claim_routing": "Qualify packaged resources, signing and update delivery independently; configuration is not a successful build or installed runtime.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-032",
+      "path": "apps/desktop/electron.vite.config.ts",
+      "historical_git_blob": "b90da178775d53d1c8779edb633a6ccc23758c82",
+      "current_git_blob": "b2657119bc53cd19dbcb1dea139045d37adc433d",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 14,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 100,
+      "new_split_lines": 107,
+      "line_delta_count": 17,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Vite uses generated workspace bootstrap, adds digest-worker ESM entry and integrity chunk; changes macOS dependency bundling.",
+      "claim_routing": "Inspect generated bootstrap and packaged worker availability; no measured startup or bundle-size result.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-034",
+      "path": "apps/desktop/package.json",
+      "historical_git_blob": "a7dd0b12de0f8c3855c7f5b2f069416ef711f577",
+      "current_git_blob": "54ab5af31203ac5fbed3ab9adc031f8d79cabd20",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 16,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l4.desktop-web",
+          "index": 6,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 91,
+      "new_split_lines": 94,
+      "line_delta_count": 9,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Desktop test script separates Bun, Node and browser lanes and adds browser runner.",
+      "claim_routing": "Test inventory only; not an execution or platform coverage claim.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-035",
+      "path": "apps/desktop/README.md",
+      "historical_git_blob": "0e7745a83bd7f8618e989e55133264f6af4a92f9",
+      "current_git_blob": "f28019b11069b92f09fcad094d15a2ec9584e8e7",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 4,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 107,
+      "new_split_lines": 113,
+      "line_delta_count": 6,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Desktop README adds defensive validation and ownership boundaries for renderer IPC and local actions.",
+      "claim_routing": "Authored contract only; verify main-side implementation and negative tests before asserting enforcement.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-047",
+      "path": "apps/desktop/scripts/cli-staging.ts",
+      "historical_git_blob": "24ff9c3735921ec8e957930b86108cd4844e7238",
+      "current_git_blob": "7b39803a99088219fbf47eafa827c11c04e31434",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 28,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 191,
+      "new_split_lines": 220,
+      "line_delta_count": 35,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "CLI staging now packages the target-specific Genesis executable alongside CLI, creates a separate manifest and binds its digest to the parent manifest; includes it in signing/verification.",
+      "claim_routing": "This is companion distribution, not knowledge installation, publication or activation; no build or signing evidence in this batch.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-075",
+      "path": "apps/desktop/src/main/background-cli.ts",
+      "historical_git_blob": "0b0079cab18397d329c1770afb56029bd2a47992",
+      "current_git_blob": "a5ada87af5f54e330d9b810aab1b47e327a394a8",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 57,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 124,
+      "new_split_lines": 385,
+      "line_delta_count": 333,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Background CLI adds cancellable resolution, joined discovery, macOS packaged-owned CLI verification via digest worker, shared-cache resolution, startup command deadlines and explicit unknown termination state. Distinguishes owned versus shared runtime and verification/cancellation outcomes.",
+      "claim_routing": "Do not claim every helper is reaped or warm startup faster. Delegated worker/integrity/cache modules, platform-specific execution and shutdown tests remain necessary.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-077",
+      "path": "apps/desktop/src/main/cli-artifacts.ts",
+      "historical_git_blob": "998fa6cc4168dbf9dcb3c469bd783b74df4dead5",
+      "current_git_blob": "9122d764bd771da5ea878f932bbac3bf4834fbf3",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 59,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 196,
+      "new_split_lines": 135,
+      "line_delta_count": 191,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Artifact verification/manifest parsing and signing are extracted to separate modules; macOS owned CLI path checks package version, parser/Omni layout and optional ripgrep, with independent verification tasks joined.",
+      "claim_routing": "Source ownership moved; inspect extracted verification contracts before preserving full historical integrity claims. No installed artifact verified.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-078",
+      "path": "apps/desktop/src/main/cli-install.ts",
+      "historical_git_blob": "8633f0cba5aa23011dc11f3d616eb4dd28dcfe90",
+      "current_git_blob": "e472ac7ba3f41a620661c8c33249bfd96aeb8a60",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 60,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 89,
+      "new_split_lines": 203,
+      "line_delta_count": 180,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Installer introduces pinned Genesis companion, target-specific staging/publication path and stale-install pruning/defer distinction. Observed staged and published verification calls; old installations may be retained under delegated policy.",
+      "claim_routing": "Targeted static comparison only; omitted middle publication branch and delegated cache policy require review before asserting atomicity, concurrency, cleanup safety or preservation of all old checks.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-108",
+      "path": "apps/desktop/src/main/logging.ts",
+      "historical_git_blob": "ff51c9993872cca42837e38ea0a3ebb9ca4b9244",
+      "current_git_blob": "9905a9122dac0ce524bf3800c392ceb290ef76e4",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 90,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 222,
+      "new_split_lines": 223,
+      "line_delta_count": 19,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Logging separates old-log cleanup from initialization, switches cleanup to asynchronous operations and lazily imports ZIP code.",
+      "claim_routing": "Cleanup scheduling depends on caller; no measured improvement, retention execution or filesystem outcome.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-123",
+      "path": "apps/desktop/src/main/shell-env.ts",
+      "historical_git_blob": "082ed5e930dbde3901fb99fcf0e7811bc8470150",
+      "current_git_blob": "88ad9f42db4ddedb49a531d3cb7f5cb8994cea8b",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 104,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 102,
+      "new_split_lines": 104,
+      "line_delta_count": 72,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Shell environment lookup becomes asynchronous; collects output, preserves timeout/unavailable/loaded outcomes and uses interactive then login probes.",
+      "claim_routing": "Caller cancellation and process-close semantics need separate qualification. Timeout result itself is not a confirmed termination receipt.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-125",
+      "path": "apps/desktop/src/main/store.ts",
+      "historical_git_blob": "8ae964c3cf3790451421bdde7098d92539e7cc99",
+      "current_git_blob": "55cf6a4b1690fa6d5df976fe8868762d6ed29090",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 106,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 36,
+      "new_split_lines": 50,
+      "line_delta_count": 14,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Store adds write-buffer service, public set/flush entries and flush-before-read/removal behavior.",
+      "claim_routing": "Buffer timing, failure and shutdown flush behavior are delegated to store-writes/IPC. No persistence guarantee or durability test inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-143",
+      "path": "apps/desktop/src/renderer/boot.tsx",
+      "historical_git_blob": "9843fb09772ac3e0f0eab54a0418297a186d8853",
+      "current_git_blob": "ee46e0c38ee27af0f4985f07782de4634e7be557",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 124,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 15,
+      "new_split_lines": 18,
+      "line_delta_count": 23,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Renderer boot makes splash conditional on launch query, dynamically imports splash code and keeps a fallback timer before loading app.",
+      "claim_routing": "Different startup path from unconditional splash; no paint latency or minimized-window behavior measured.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-146",
+      "path": "apps/desktop/src/renderer/i18n/index.ts",
+      "historical_git_blob": "58e3c1e26b59ed06852c38f455b37d5ec180284b",
+      "current_git_blob": "20cb0b94484cb4a89131310e48f7f1e7b6bd880e",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 127,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 212,
+      "new_split_lines": 212,
+      "line_delta_count": 2,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Renderer native i18n import moves from a source-relative path to package export.",
+      "claim_routing": "Import boundary locator; no translation correctness or packaged resolution proven.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-148",
+      "path": "apps/desktop/src/renderer/initialization.ts",
+      "historical_git_blob": "0f38a8910e9e0cdc949d0fca7988a0a80905f26c",
+      "current_git_blob": "74dc267196f3235d990b5021d636fbc251e3bf7e",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 129,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 72,
+      "new_split_lines": 79,
+      "line_delta_count": 9,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Renderer initialization imports public app connection type and adds conditional reuse of main-confirmed local server health; recovered remote path still checks.",
+      "claim_routing": "Helper declaration corroborates guide's initial-health distinction; caller wiring and reconnect/retry behavior need separate evidence.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-155",
+      "path": "apps/desktop/test/omni-smoke/matrix.ts",
+      "historical_git_blob": "e895c88c28f1abbb8ceac6dbf082cfd101f5257d",
+      "current_git_blob": "775a9d467c5ade2eb0c144d023197c4604a28fd6",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 136,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 268,
+      "new_split_lines": 297,
+      "line_delta_count": 39,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Omni smoke matrix revises macOS credential-fallback scenario and separates its evidence scope from production shutdown; observes metadata in isolated fixture and preserves restoration checks.",
+      "claim_routing": "Authored test changes only, no live credential handling, actual shutdown or successful smoke run inferred.",
+      "semantic_admission": "PENDING"
+    }
+  ],
+  "limits": [
+    "All 16 old/new blob pairs matched pinned routing. Fifteen complete line-difference inspections and one targeted installer inspection; the middle of that installer delta was not inspected in this batch.",
+    "Source inspection is not proof of build, signing, installed resources, runtime, startup latency, persistence, or successful tests. Delegated integrity/cache/worker/write-buffer and lifecycle behavior must be qualified separately.",
+    "Genesis executable staging is distinct from corpus publication or activation. No product edits, CI, independent votes or binding."
+  ],
+  "state": "STATIC_DESKTOP_STARTUP_PACKAGING_DELTAS_PREPARED"
+}
