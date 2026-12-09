@@ -168,4 +168,14 @@ Reviewed both light/dark desktop and 390px compact palette captures from artifac
 - `1f657603`: give command/session titles up to two lines at compact widths, preserving desktop single-line density, secondary metadata and full hover identity.
 - `e9437bd7`: retain prior containment checks, require the long compact title to render at two 16px lines and use a recent synthetic timestamp instead of an epoch date.
 - `6a480249`: update the design contract.
-- [Linux run 48199014650](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48199014650) is pinned to `6a4802491ddd6e77a9d79f643163f28f59df3de1`. Palette browser and contract requalification are in progress at this checkpoint; no new visual acceptance or merge is asserted. Remove the temporary workflow after qualification is reconciled.
+- [Linux run 48199014650](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48199014650) is pinned to `6a4802491ddd6e77a9d79f643163f28f59df3de1`. Both jobs passed: two palette browser journeys (14.9s), app/E2E typecheck, 78 guardrails across 245 changed paths with zero findings/errors, canonical palette generation, and 16 palette tests (100 assertions). Artifact 16235761470 records the new captures; these have not yet been inspected. No merge is asserted.
+
+## Capability catalog craft
+
+- `b79df0e8`: stable Toolkit heading and badge alignment, nonshrinking external-link icon, and expanded Tools disclosure chevron specificity that wins over closed RTL mirroring.
+- `de0f1765` + `5c045b65`: real Arabic UI journey using stable capability tab identities and the actual disclosure, checking closed-left/open-down/closed-left orientation and focus.
+- `c6a8d45d`: compact skill tree retains child counts below branch labels instead of hiding them; nested branches use a narrow two-column summary, keeping the tighter indentation.
+- `473c3816`: compact deep-match browser journeys additionally check 390px branch-count visibility, containment and placement below the label, in both themes.
+- `09c0f72a`: update the design contract.
+
+[Linux run 48199754038](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48199754038) pins `09c0f72ab9e485b4640047ef98e1dae82bd55853`; qualification of both capability suites, guardrails, palette parity and typechecks is pending. Existing accepted palette and Settings evidence remains recorded. Temporary workflow retained for the in-flight capability qualification; remove after reconciliation. No new product branch, no merge, no claim of 500 independent improvements.
