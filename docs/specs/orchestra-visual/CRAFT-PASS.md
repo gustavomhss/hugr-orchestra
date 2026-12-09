@@ -385,3 +385,19 @@ Follow-up containment, native disclosure marker and filter de-duplication correc
 Source-level changes committed to the existing branch; no CI dispatched, no tests executed, no rendered acceptance asserted. Pending typecheck, palette parity, compact/RTL and keyboard regression coverage at the consolidated gate. Existing commands, workspace operations, confirmation semantics, and data flows were not changed.
 
 **New cadence progress: 124 / 1,000 implemented, 0 / 1,000 qualified; block 1: 124 / 250.** 126 refinements remain before the first owner checkpoint.
+
+### Block 1 — continuation: Activity Monitor
+
+| ID | Product refinement | Evidence commit |
+| --- | --- | --- |
+| C0125 | Coverage disclosure gets a bounded, wrapped reading and interaction area | `62b5e840` |
+| C0126 | Table disclosure focus stays inside its visible boundary | `62b5e840` |
+| C0127 | Worktree evidence has distinct term/value hierarchy and separated evidence groups | `62b5e840` |
+| C0128 | Compact Docker provenance reads in a single label/value column | `62b5e840` |
+| C0129 | Compact Docker action controls wrap into balanced reachable targets | `62b5e840` |
+| C0130 | Compact empty/error recovery controls use full-width targets | `62b5e840` |
+| C0131 | Short viewport navigation no longer reserves excessive sticky space, with corresponding panel scroll offset | `62b5e840` |
+
+Static source review only; no runtime or visual acceptance, no CI dispatch, no merge. Changes affect presentation and responsive geometry, not Activity Monitor data or action behavior. Qualification remains pending at the consolidated 1,000 gate.
+
+**New cadence progress: 131 / 1,000 implemented, 0 / 1,000 qualified; block 1: 131 / 250.** 119 refinements remain before the first owner checkpoint.
