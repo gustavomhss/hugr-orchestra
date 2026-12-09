@@ -130,6 +130,11 @@ function LeanItems(props: LeanViewProps) {
     category: "all",
     detail: undefined as LeanCoverage.ItemID | undefined,
   })
+  let searchInput: HTMLInputElement | undefined
+  const clearFilters = () => {
+    setState({ search: "", category: "all" })
+    searchInput?.focus()
+  }
   const open = (itemID: LeanCoverage.ItemID) => {
     if (state.detail === itemID) return void setState("detail", undefined)
     setState("detail", itemID)
@@ -164,6 +169,7 @@ function LeanItems(props: LeanViewProps) {
     <>
       <div class="mx-toolbar lean-toolbar">
         <input
+          ref={searchInput}
           type="search"
           class="mx-search"
           aria-label={language.t("lean.page.search")}
@@ -180,6 +186,11 @@ function LeanItems(props: LeanViewProps) {
             </For>
           </select>
         </label>
+        <Show when={state.search || state.category !== "all"}>
+          <button type="button" class="mx-btn lean-clear-filters" onClick={clearFilters}>
+            {language.t("common.clear")}
+          </button>
+        </Show>
       </div>
       <Show when={!props.data?.enabled}>
         <p class="lean-notice" role="status">
@@ -219,7 +230,7 @@ function LeanItems(props: LeanViewProps) {
                         <span class="mx-mark" aria-hidden="true">
                           <Icon name={icons[catalog.category]} size="small" />
                         </span>
-                        <bdi>{catalog.label}</bdi>
+                        <bdi title={catalog.label}>{catalog.label}</bdi>
                         <Show when={catalog.mode === "preserve"}>
                           <MxBadge>
                             {language.t(
