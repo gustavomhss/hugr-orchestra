@@ -1051,3 +1051,54 @@ Source-level implementation only. Two atomic product commits were applied to the
 Source-level implementation checkpoint. Three atomic fast-forward product commits were applied to the existing campaign branch. Related declarations supporting the same user-facing outcome are grouped. The follow-through correction in `7b4301d4` keeps the read-inspection copy live region mounted and is not counted separately. No manual CI dispatch, tests executed, rendered screenshots, new branch or merge. Existing backend contracts, read receipt verification, research provenance, credential masking, permission semantics and authorization rules remain unchanged. UI activation and pending-state handling changed in attachment cards, file search, saved permission removal and the MCP status switch. Pending qualification includes shared session components, virtualized retry disclosures, keyboard/IME, compact/RTL, provider and service status, responsive settings, typecheck, palette parity and guardrails. Counts describe implemented refinements, not acceptance evidence.
 
 **New cadence progress: 662 / 1,000 implemented, 0 / 1,000 qualified; block 3: 162 / 250.** 88 refinements remain before the third owner checkpoint.
+
+### Block 3 — continuation: shared controls, line comments and Review navigation
+
+| ID | Product refinement | Evidence commit | Evidence files (basename) |
+| --- | --- | --- | --- |
+| C0663 | Line comment text and selection metadata preserve authored reading direction | `dcbd9434` | `line-comment-v2.tsx` |
+| C0664 | Line comment editor associates its visible label with its text area | `dcbd9434` | `line-comment-v2.tsx` |
+| C0665 | Line comment mention inventory renders the navigable result set rather than hiding options beyond the first ten | `dcbd9434` | `line-comment-v2.tsx` |
+| C0666 | Line comment mention keyboard navigation keeps the active result in its own scroll viewport | `dcbd9434` | `line-comment-v2.tsx` |
+| C0667 | Line comment mention list exposes the active option to assistive technology | `dcbd9434` | `line-comment-v2.tsx` |
+| C0668 | Line comment mention paths preserve technical directory and filename ordering | `dcbd9434` | `line-comment-v2.tsx` |
+| C0669 | Line comment editor and mention inventory remain bounded in short viewports | `dcbd9434` | `line-comment-v2.css` |
+| C0670 | Line comment display separates source selection metadata from the authored comment | `dcbd9434` | `line-comment-v2.css` |
+| C0671 | Compact line comment footer separates selection context from reachable actions | `dcbd9434` | `line-comment-v2.css` |
+| C0672 | Shared select supplies an explicit empty-selection placeholder fallback | `dcbd9434` | `select-v2.tsx` |
+| C0673 | Shared select exposes full option identity and isolates authored labels in both value and menu | `dcbd9434` | `select-v2.tsx`, `select-v2.css` |
+| C0674 | Shared select exposes invalid state on its trigger | `dcbd9434` | `select-v2.tsx` |
+| C0675 | Shared select menu options retain larger targets on coarse-pointer devices | `dcbd9434` | `select-v2.css` |
+| C0676 | Segmented control keyboard navigation wraps across enabled options | `dcbd9434` | `segmented-control-v2.tsx` |
+| C0677 | Segmented control ignores composition and modified navigation shortcuts | `dcbd9434` | `segmented-control-v2.tsx` |
+| C0678 | Segmented control group exposes its disabled state | `dcbd9434` | `segmented-control-v2.tsx` |
+| C0679 | Segmented controls accommodate long localized labels in their equal-height tracks | `dcbd9434` | `segmented-control-v2.tsx`, `segmented-control-v2.css` |
+| C0680 | Segmented controls retain larger targets on coarse-pointer devices | `dcbd9434` | `segmented-control-v2.css` |
+| C0681 | Standalone text input and textarea preserve explicit caller-provided accessibility validation state | `dcbd9434` | `text-input-v2.tsx`, `textarea-v2.tsx` |
+| C0682 | Dialog autofocus skips disabled targets and scrolls the requested focus target into view | `dcbd9434` | `dialog-v2.tsx` |
+| C0683 | Compact dialog footers accommodate long action labels with balanced targets | `dcbd9434` | `dialog-v2.css` |
+| C0684 | Dialog close action has a larger touch target without altering desktop geometry | `dcbd9434` | `dialog-v2.css` |
+| C0685 | Toast messages preserve authored direction and allow users to select the displayed text | `dcbd9434` | `toast-v2.tsx`, `toast-v2.css` |
+| C0686 | Compact toast actions retain balanced space and reachable targets | `dcbd9434` | `toast-v2.css` |
+| C0687 | Shared tab close control supports Enter and Space activation while respecting disabled state | `5a7197b7` | `tabs-v2.tsx` |
+| C0688 | Settings tabs wrap labels and keep their icons visible instead of losing content to clipping | `5a7197b7` | `tabs-v2.tsx`, `tabs-v2.css` |
+| C0689 | Tab panel scrolling stays contained within its own reading surface | `5a7197b7` | `tabs-v2.css` |
+| C0690 | Settings tabs retain larger touch targets on coarse-pointer devices | `5a7197b7` | `tabs-v2.css` |
+| C0691 | Inline input exposes the complete prefix label and authored reading direction | `5a7197b7` | `inline-input-v2.tsx` |
+| C0692 | Inline input preserves explicit caller-provided accessibility validation state | `5a7197b7` | `inline-input-v2.tsx` |
+| C0693 | Review sidebar filter uses authored direction and returns focus to the search field when cleared | `5a7197b7` | `session-review-v2.tsx` |
+| C0694 | Review sidebar resize separator exposes its current width and supports keyboard adjustment within existing bounds | `5a7197b7` | `session-review-v2.tsx` |
+| C0695 | Review sidebar resize handle retains its full hit area and visible keyboard focus | `5a7197b7` | `session-review-v2.css` |
+| C0696 | Review navigation disables redundant previous and next actions for a single file while retaining its position | `5a7197b7` | `session-review-v2.tsx` |
+| C0697 | Review global file-cycle shortcuts no longer intercept composition or focused menus, lists, dialog and other control navigation | `5a7197b7` | `session-review-v2.tsx` |
+| C0698 | Review previous and next icons follow the already localized direction of their shortcuts | `5a7197b7` | `session-review-v2.tsx` |
+| C0699 | Review diff header preserves complete file identity and truncates the directory before obscuring the filename | `5a7197b7` | `session-review-file-preview-v2.tsx`, `session-review-v2.css` |
+| C0700 | Review binary-file fallback announces its display state | `5a7197b7` | `session-review-file-preview-v2.tsx` |
+| C0701 | Compact Review toolbar and diff header keep navigation, file identity and change statistics on reachable rows | `5a7197b7` | `session-review-v2.css` |
+| C0702 | Sortable file tab exposes its exact source path and preserves technical filename direction | `5a7197b7` | `session-sortable-tab.tsx` |
+| C0703 | Terminal tab exposes the full title and preserves authored reading direction | `5a7197b7` | `session-sortable-terminal-tab-v2.tsx` |
+| C0704 | Terminal title editor preserves composition and exposes a named input with visible focus | `5a7197b7` | `session-sortable-terminal-tab-v2.tsx` |
+
+Source-level implementation checkpoint. Two atomic fast-forward product commits were applied to the existing craft branch. Related declarations supporting one user-facing outcome are grouped. No manual CI dispatch, executed tests, rendered screenshots, branch creation or merge. Existing backend contracts and model/authorization decisions remain unchanged. Shared control keyboard behavior, focus, ARIA associations and compact geometry changed; these are expressly pending regression qualification alongside line-comment async mention results, Review sidebar geometry, RTL, touch, theme/token parity, typecheck and guardrails. The select change makes the empty-value fallback explicit; its rendered placeholder behavior remains to be checked. This is an implementation checkpoint, not acceptance evidence.
+
+**New cadence progress: 704 / 1,000 implemented, 0 / 1,000 qualified; block 3: 204 / 250.** 46 refinements remain before the third owner checkpoint.
