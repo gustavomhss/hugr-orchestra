@@ -97,6 +97,7 @@ export function SortableTerminalTabV2(props: {
   }
 
   const keydown = (e: KeyboardEvent) => {
+    if (e.isComposing || e.keyCode === 229) return
     if (e.key === "Enter") {
       e.preventDefault()
       save()
@@ -160,6 +161,8 @@ export function SortableTerminalTabV2(props: {
             <span
               class="truncate"
               data-slot="terminal-tab-title"
+              dir="auto"
+              title={label()}
               onDblClick={edit}
               classList={{ invisible: store.editing }}
             >
@@ -167,10 +170,12 @@ export function SortableTerminalTabV2(props: {
             </span>
           </Tabs.Trigger>
           <Show when={store.editing}>
-            <div class="absolute inset-0 flex items-center bg-v2-background-bg-layer-01 z-10 pointer-events-auto rounded-[6px] shadow-[inset_0_0_0_0.5px_var(--v2-border-border-muted)] px-2">
+            <div class="absolute inset-0 flex items-center bg-v2-background-bg-layer-01 z-10 pointer-events-auto rounded-[6px] shadow-[inset_0_0_0_0.5px_var(--v2-border-border-muted)] focus-within:ring-2 focus-within:ring-inset focus-within:ring-v2-border-border-focus px-2">
               <input
                 ref={input}
                 type="text"
+                dir="auto"
+                aria-label={language.t("common.rename")}
                 value={store.title}
                 onInput={(e) => setStore("title", e.currentTarget.value)}
                 onBlur={save}
