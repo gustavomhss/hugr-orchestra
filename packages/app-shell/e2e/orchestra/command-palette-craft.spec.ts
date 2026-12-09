@@ -7,6 +7,7 @@ for (const scheme of ["dark", "light"] as const) {
   test(`Command palette preserves result identity and compact reading in ${scheme}`, async ({ page }, info) => {
     const title = "Palette witness: review the complete integration and acceptance criteria"
     const project = "Engineering workspace for integration and compatibility verification across all maintained packages"
+    const now = Date.now()
     await setupCompactNavigation(page, {
       selected: true,
       scheme,
@@ -18,7 +19,7 @@ for (const scheme of ["dark", "light"] as const) {
         title,
         agent: "maestro",
         model: { id: "fixture-model", providerID: "fixture" },
-        time: { created: 1000, updated: 2000 },
+        time: { created: now - 7_200_000, updated: now - 3_600_000 },
       }],
     })
     await page.goto("/")
@@ -46,6 +47,9 @@ for (const scheme of ["dark", "light"] as const) {
     await page.screenshot({ path: info.outputPath("palette-desktop.png") })
     await page.setViewportSize({ width: 390, height: 740 })
     await expect(result.locator(".command-palette-v2-row-text")).toHaveCSS("flex-direction", "column")
+    await expect(name).toHaveCSS("-webkit-line-clamp", "2")
+    await expect(name).toHaveCSS("white-space", "normal")
+    await expect.poll(() => name.evaluate((element) => element.getBoundingClientRect().height)).toBe(32)
     await expect.poll(() => result.evaluate((element) => {
       const bounds = element.getBoundingClientRect()
       const title = element.querySelector(".command-palette-v2-title")!.getBoundingClientRect()
