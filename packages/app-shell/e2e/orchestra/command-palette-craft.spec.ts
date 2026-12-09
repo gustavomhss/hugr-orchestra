@@ -22,8 +22,9 @@ for (const scheme of ["dark", "light"] as const) {
       }],
     })
     await page.goto("/")
-    await expect(page.locator('[data-component="orchestra-sidebar"]')).toBeVisible()
-    await page.keyboard.press("Control+k")
+    const trigger = page.locator('[data-component="orchestra-sidebar"]').getByRole("button", { name: "Search", exact: true })
+    await expect(trigger).toBeEnabled()
+    await trigger.click()
     const palette = page.locator(".command-palette-v2")
     const search = palette.getByRole("combobox")
     await expect(search).toBeFocused()
