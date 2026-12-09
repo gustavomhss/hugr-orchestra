@@ -535,3 +535,63 @@
 [data-mx-page="activity"] .activity-disk-details {
   overflow-wrap: anywhere;
 }
+
+/* Preserve reading room and keyboard visibility in compact monitor windows. */
+[data-mx-page="activity"] .activity-coverage summary {
+  border-radius: var(--orchestra-radius-xs);
+  padding: 4px 6px;
+  overflow-wrap: anywhere;
+}
+[data-mx-page="activity"] .activity-table summary:focus-visible {
+  outline-offset: -2px;
+}
+[data-mx-page="activity"] .activity-worktree-evidence dt {
+  font-weight: 600;
+}
+[data-mx-page="activity"] .activity-worktree-evidence dd {
+  line-height: 1.55;
+}
+[data-mx-page="activity"] .activity-worktree-evidence dd + dt {
+  padding-block-start: 6px;
+  border-block-start: 1px solid var(--mx-line);
+}
+[data-mx-page="activity"] .activity-navigation:focus-within {
+  scroll-margin-block-start: 8px;
+}
+@media (max-width: 480px) {
+  [data-mx-page="activity"] .activity-docker-provenance {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  [data-mx-page="activity"] .activity-docker-provenance dd + dt {
+    margin-block-start: 8px;
+  }
+  [data-mx-page="activity"] .activity-docker-actions {
+    inline-size: 100%;
+    margin-inline-start: 0;
+  }
+  [data-mx-page="activity"] .activity-docker-actions > .mx-btn {
+    flex: 1 1 128px;
+    min-block-size: 36px;
+    justify-content: center;
+    text-align: center;
+  }
+  [data-mx-page="activity"] #activity-panel .mx-empty .mx-btn {
+    display: flex;
+    inline-size: 100%;
+    min-block-size: 36px;
+    justify-content: center;
+    text-align: center;
+  }
+  [data-mx-page="activity"] #activity-panel .mx-empty .mx-btn + .mx-btn {
+    margin-inline-start: 0;
+  }
+}
+@media (max-height: 480px) {
+  [data-mx-page="activity"] .activity-navigation {
+    position: static;
+  }
+  [data-mx-page="activity"] #activity-panel {
+    scroll-margin-block-start: 12px;
+  }
+}
