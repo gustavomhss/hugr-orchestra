@@ -208,3 +208,15 @@ Added a single read-only Linux ARM workflow and content-addressed assembler, pin
 ## S3 review transport receipt — 31
 
 [Run 48342939193](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48342939193) completed SUCCESS at exact workflow head `b72b5dbe4e68c60ff5bd049de1cd230e2270f7a1`. Artifact 16302988661 (`genesis-s3-semantic-review-transport`, 3196277 bytes, reported ZIP SHA-256 `918d162ee52f55e932af5200a9a65cb1adcfaf25b34022183ad1c87b6d68cff6`). Log confirms 11 candidate bodies / 140,311 bytes, 2,030 original source occurrences, 263 historical groups, 257 current-source groups, 64 changed groups, 14 distinct historical receipts, seven original oracles, 23 build edges, 18 exact entry H2 labels and 446 deduplicated evidence objects. The historical-only current-equivalence hold remains open; five protocol groups remain historical. See `s3-semantic-review-transport-receipt-31.json`. Artifact digest is GitHub metadata corroborated by upload log, not an independent ZIP download. L1 review transport is ready, with no independent judges invoked; later layers await predecessor admission. Native binding, publication and activation remain NOT_RUN.
+
+## S2 shared source routing — 32
+
+Original package at `d8420d53b4ad568b5e129ef47915fdef433fd3c5`: 13 documents, 257,359 bytes, 756 source occurrences, 596 distinct path/blob/digest groups and 32 declared acyclic build edges. Compared the eight complete nontruncated baseline source trees and the root AGENTS blob at `96f273df8a5896e6aef0343b60d5a424ba5e2f66`.
+
+| Route | Groups | Occurrences |
+|---|---:|---:|
+| CURRENT_EXACT_REUSE_CANDIDATE | 400 | 476 |
+| CURRENT_SOURCE_DELTA_REVIEW | 193 | 277 |
+| CURRENT_PATH_MISSING_FOLLOWUP | 3 | 3 |
+
+2 source groups overlap exact S3 historical identity and baseline; 1 are changed groups eligible for source-note reuse after scope verification. The same-blob locator search is limited to the inspected trees, not an exhaustive repository-wide relocation claim. See `s2-shared-source-routing-32.json` for per-document routing and all original receipt references. No CI, new semantic judgments, native binding, publication or activation; original bodies untouched. Next: resolve missing/relocated paths and review changed source groups by shared component, propagating only affected claims.
