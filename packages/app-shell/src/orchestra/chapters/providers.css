@@ -139,3 +139,39 @@
 .providers-claude-error {
   margin: 0;
 }
+
+/* The list is reused inside Settings, so use its own width instead of the window width. */
+.mx-grid:has(> .mx-card[data-provider-id]),
+[data-providers-popular] {
+  container: provider-inventory / inline-size;
+}
+.mx-card[data-provider-id] .mx-card-foot {
+  border-block-start: 1px solid var(--mx-line);
+}
+[data-providers-popular] .mx-row > .mx-grow {
+  flex: 1 1 144px;
+}
+@container provider-inventory (max-width: 420px) {
+  .mx-card[data-provider-id] .mx-card-foot > div {
+    flex: 1 1 100%;
+  }
+  .mx-card[data-provider-id] .mx-card-foot .mx-btn {
+    flex: 1 1 120px;
+    min-block-size: 36px;
+    justify-content: center;
+    text-align: center;
+  }
+  [data-providers-popular] .mx-row > .mx-btn {
+    flex: 1 1 100%;
+    min-block-size: 36px;
+    justify-content: center;
+  }
+}
+@media (max-width: 420px) {
+  .providers-dialog .mx-dialog-foot > .mx-btn {
+    flex: 1 1 120px;
+    min-block-size: 36px;
+    justify-content: center;
+    text-align: center;
+  }
+}
