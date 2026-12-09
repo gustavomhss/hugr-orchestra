@@ -83,9 +83,6 @@ body[data-new-layout] [data-component="read-inspection-disclosure"] > summary { 
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-[data-component="read-inspection"] [data-slot="read-navigation"] > div > span[role="status"]:empty {
-  display: none;
-}
 @container read-inspection (max-width: 420px) {
   [data-component="read-inspection"] dt:not(:first-child) {
     border-block-start: 1px solid var(--border-weak-base);
