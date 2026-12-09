@@ -616,3 +616,54 @@ Source-level implementation only. No CI dispatch, no executed tests or rendered 
 Source-level implementation only. Agent configuration values, permission choices, catalog contents, and runtime operations are unchanged. No manual CI dispatch, tests executed, rendered acceptance, new branch or merge. Pending responsive/RTL and keyboard journeys, typecheck, guardrails and palette regeneration/parity at the consolidated gate. The second block is incomplete.
 
 **New cadence progress: 290 / 1,000 implemented, 0 / 1,000 qualified; block 2: 40 / 250.** 210 refinements remain before the second owner checkpoint.
+
+### Block 2 — continuation: Dock, Maestro conversation directory and application shell
+
+| ID | Product refinement | Evidence commit | Evidence files (basename) |
+| --- | --- | --- | --- |
+| C0291 | Dock profile selection and creation preserve authored label direction | `ef8e0485` | `apps-panel.tsx` |
+| C0292 | Dock browser errors preserve authored text direction | `ef8e0485` | `apps-panel.tsx` |
+| C0293 | Dock unavailable native browser and empty page states are announced distinctly | `ef8e0485` | `apps-panel.tsx` |
+| C0294 | Dock library keyboard trap keeps focus on the dialog when no result actions exist, with visible focus | `ef8e0485` | `apps-panel-library.tsx`, `apps-panel.css` |
+| C0295 | Dock history and bookmark rows preserve authored titles and technical host identity | `ef8e0485` | `apps-panel-library.tsx` |
+| C0296 | Dock empty history/bookmark and download states announce their availability | `ef8e0485` | `apps-panel-library.tsx` |
+| C0297 | Dock find input follows authored search direction | `ef8e0485` | `apps-panel-library.tsx` |
+| C0298 | Dock find result counter announces current match and total | `ef8e0485` | `apps-panel-library.tsx` |
+| C0299 | Dock vertical browser tabs support up/down keyboard navigation alongside horizontal arrows | `ef8e0485` | `apps-panel-tab-button.tsx` |
+| C0300 | Dock collapsed browser tabs retain an accessible full title and loading/pinned identity | `ef8e0485` | `apps-panel-tab-button.tsx` |
+| C0301 | Dock native window selector preserves full selected title and authored option direction | `ef8e0485` | `apps-panel-linux.tsx` |
+| C0302 | Dock Linux catalog empty state announces its availability | `ef8e0485` | `linux-menu.tsx` |
+| C0303 | Dock library and find overlays anchor to the logical end in RTL | `ef8e0485` | `apps-panel.css` |
+| C0304 | Dock compact bookmark/history rows stack host metadata beneath the title | `ef8e0485` | `apps-panel.css` |
+| C0305 | Dock download rows separate files and preserve full filename, progress and action targets | `ef8e0485` | `apps-panel-library.tsx`, `apps-panel.css` |
+| C0306 | Dock crash recovery message wraps while retaining the recovery button | `ef8e0485` | `apps-panel.css` |
+| C0307 | Dock library and tab context menu provide readable touch and keyboard targets | `ef8e0485` | `apps-panel.css` |
+| C0308 | Dock browser/Linux mode controls wrap long localized labels without shrinking their icons | `ef8e0485` | `apps-panel.css` |
+| C0309 | Dock compact native toolbar preserves window picker reading room | `ef8e0485` | `apps-panel.css` |
+| C0310 | Dock mode transitions respect reduced-motion preference | `ef8e0485` | `apps-panel.css` |
+| C0311 | Dock Linux catalog header actions wrap within its sidebar | `ef8e0485` | `linux-menu.css` |
+| C0312 | Dock Linux error presentation follows authored direction and has a distinct failure surface | `ef8e0485` | `linux-menu.tsx`, `linux-menu.css` |
+| C0313 | Maestro conversation search can be cleared with focus restored to the search field | `536dc7bd` | `maestro-entry.tsx`, `maestro-entry.css` |
+| C0314 | Maestro conversation search follows authored direction | `536dc7bd` | `maestro-entry.tsx` |
+| C0315 | Maestro conversation titles, directory fallback and current scope retain full hover identity | `536dc7bd` | `maestro-entry.tsx` |
+| C0316 | Maestro compact header actions use balanced reachable targets | `536dc7bd` | `maestro-entry.css` |
+| C0317 | Maestro conversation timestamps wrap within their reading column | `536dc7bd` | `maestro-entry.css` |
+| C0318 | Maestro compact conversation directory retains more reading room through reduced inset | `536dc7bd` | `maestro-entry.css` |
+| C0319 | Maestro team navigation footer preserves the icon and dedicated compact action target | `536dc7bd` | `maestro-entry.css` |
+| C0320 | Connection recovery form preserves authored name and technical URL field direction | `536dc7bd` | `connection-recovery.tsx` |
+| C0321 | Connection recovery errors follow authored direction | `536dc7bd` | `connection-recovery.tsx` |
+| C0322 | Connection recovery form announces busy validation and disconnected screen announces retries | `536dc7bd` | `connection-recovery.tsx`, `connection-error.tsx` |
+| C0323 | Connection recovery inputs and form remain contained at narrow widths | `536dc7bd` | `connection-recovery.css` |
+| C0324 | Connection recovery compact cancel/save actions retain balanced reachable targets | `536dc7bd` | `connection-recovery.css` |
+| C0325 | Connection alternate-server rows wrap long server identities and maintain accessible target height | `536dc7bd` | `connection-error.tsx`, `connection-recovery.css` |
+| C0326 | Session tab preview isolates authored session/project/server labels from technical path reading direction | `536dc7bd` | `titlebar-tab-popover.tsx` |
+| C0327 | Session tab preview separates technical path from header identity and gives it monospaced typography | `536dc7bd` | `titlebar-tab-popover.css` |
+| C0328 | Inactive titlebar tabs reveal their close action under keyboard focus rather than pointer hover alone | `536dc7bd` | `titlebar-tab-nav.css` |
+| C0329 | Titlebar tab rename field retains its own visible inset keyboard focus | `536dc7bd` | `titlebar-tab-nav.css` |
+| C0330 | Global profile picker shows complete project name rather than relying on a clipped one-line label | `536dc7bd` | `sidebar.tsx`, `shell.css` |
+| C0331 | Global profile picker preserves readable menu target height, including touch | `536dc7bd` | `shell.css` |
+| C0332 | Mobile navigation retains a reachable last menu row and more reading room in short viewports | `536dc7bd` | `mobile-navigation.css` |
+
+Both product commits were applied as atomic fast-forwards to the existing campaign branch. These are source-level changes, not qualification. No manual CI dispatch, executed tests, screenshots inspected, new branch or merge. Existing native browser overlays and backend operations, browser permission decisions, server connection behavior and profile selection contracts are preserved; keyboard navigation and presentation changed only. Pending native Dock visual/keyboard regression, compact/RTL, typecheck, guardrails, and canonical palette regeneration/parity at consolidated qualification.
+
+**New cadence progress: 332 / 1,000 implemented, 0 / 1,000 qualified; block 2: 82 / 250.** 168 refinements remain before the second owner checkpoint.
