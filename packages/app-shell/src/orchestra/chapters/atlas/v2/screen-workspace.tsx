@@ -256,7 +256,7 @@ export function AtlasScreenWorkspace(props: AtlasScreenWorkspaceProps) {
                 >
                   <Icon name="dock" />
                   <span>
-                    <strong>{entry.title}</strong>
+                    <strong dir="auto" title={entry.title}>{entry.title}</strong>
                     <small>{entry.updatedAt}</small>
                   </span>
                   <Icon name="arrow" />
@@ -320,7 +320,7 @@ export function AtlasScreenWorkspace(props: AtlasScreenWorkspaceProps) {
               <Icon name="code" />
               <div>
                 <strong>{language.t("orchestra.atlas.screens.registryRead")}</strong>
-                <code>{mapping().source.path}</code>
+                <code dir="ltr" title={mapping().source.path}>{mapping().source.path}</code>
               </div>
               <span>{language.t("orchestra.atlas.screens.workingTree")}</span>
             </div>
@@ -340,7 +340,7 @@ export function AtlasScreenWorkspace(props: AtlasScreenWorkspaceProps) {
                   <For
                     each={filtered()}
                     fallback={
-                      <p class="atk-inline-empty">
+                      <p class="atk-inline-empty" role="status">
                         {language.t(
                           state.search ? "orchestra.atlas.screens.noMatch" : "orchestra.atlas.screens.noScreens",
                         )}
@@ -419,7 +419,7 @@ export function AtlasScreenWorkspace(props: AtlasScreenWorkspaceProps) {
                 <dd>{mapping().coverage.resolved}</dd>
                 <dt>{language.t("orchestra.atlas.screens.sourceDigest")}</dt>
                 <dd>
-                  <code>{mapping().source.textDigest}</code>
+                  <code dir="ltr">{mapping().source.textDigest}</code>
                 </dd>
                 <dt>{language.t("orchestra.atlas.v2.read.manifest")}</dt>
                 <dd>
@@ -464,6 +464,7 @@ export function AtlasScreenWorkspace(props: AtlasScreenWorkspaceProps) {
           <label class="mx-field">
             <span>{language.t("orchestra.atlas.query.title")}</span>
             <input
+              dir="auto"
               value={state.title}
               disabled={state.saving}
               onInput={(event) => setState("title", event.currentTarget.value)}

@@ -526,7 +526,7 @@ export function AtlasQueryWorkspace(props: {
                       </Show>
                       <For each={choices()}>
                         {(model) => (
-                          <option value={`${model.provider.id}/${model.id}`}>
+                          <option value={`${model.provider.id}/${model.id}`} dir="auto">
                             {model.provider.name} · {model.name}
                           </option>
                         )}

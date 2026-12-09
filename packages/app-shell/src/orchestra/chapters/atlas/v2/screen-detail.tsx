@@ -105,7 +105,7 @@ export function AtlasScreenDetail(props: {
             {language.t("orchestra.atlas.screens.capturedSource")}
             <Icon name="chev" />
           </summary>
-          <pre>{props.map.source.content}</pre>
+          <pre dir="ltr" tabindex="0">{props.map.source.content}</pre>
         </details>
       </section>
       <section class="ats-investigate">
@@ -163,7 +163,7 @@ export function AtlasScreenDetail(props: {
                   <Icon name="code" />
                   <span>
                     {node.title}
-                    <code>{node.path}</code>
+                    <code dir="ltr" title={node.path}>{node.path}</code>
                   </span>
                   <Icon name="arrow" />
                 </button>

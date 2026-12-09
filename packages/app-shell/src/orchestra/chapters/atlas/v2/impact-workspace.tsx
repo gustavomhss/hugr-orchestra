@@ -362,7 +362,7 @@ export function AtlasImpactWorkspace(props: {
                   <code title={result().revisions.head}>{result().revisions.head.slice(0, 10)}</code>
                 </div>
                 <p class="atn-muted" data-atlas-comparison-result-scope>
-                  {language.t("orchestra.atlas.impact.scope")}: <code>{props.route.query.impactScope ?? "."}</code>
+                  {language.t("orchestra.atlas.impact.scope")}: <code dir="ltr">{props.route.query.impactScope ?? "."}</code>
                 </p>
               </div>
               <div class="ati-summary-group">
@@ -542,7 +542,7 @@ export function AtlasImpactWorkspace(props: {
                     each={shown().slice(0, state.limit)}
                     fallback={
                       <div role="listitem">
-                        <p class="atn-empty">
+                        <p class="atn-empty" role="status">
                           {language.t(
                             groups().length ? "orchestra.atlas.impact.noMatch" : "orchestra.atlas.impact.empty",
                           )}
@@ -579,8 +579,8 @@ export function AtlasImpactWorkspace(props: {
                             }
                           />
                           <span>
-                            <strong>{subjectLabel(group.kind, group.ref)}</strong>
-                            <code>{group.ref}</code>
+                            <strong dir="auto" title={subjectLabel(group.kind, group.ref)}>{subjectLabel(group.kind, group.ref)}</strong>
+                            <code dir="ltr" title={group.ref}>{group.ref}</code>
                             <Show when={group.kind !== "code" && group.kind !== "fact"}>
                               <small>{language.t(`orchestra.atlas.impact.kind.${group.kind}`)}</small>
                             </Show>
@@ -747,7 +747,7 @@ export function AtlasImpactWorkspace(props: {
                           <Show when={patch().truncated}>
                             <p class="atn-origin-note">{language.t("orchestra.atlas.impact.diffTruncated")}</p>
                           </Show>
-                          <pre>{patch().patch}</pre>
+                          <pre dir="ltr" tabindex="0">{patch().patch}</pre>
                         </div>
                       )}
                     </Show>

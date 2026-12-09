@@ -145,7 +145,7 @@ export function AtlasReviewWorkspace(props: AtlasKnowledgeViewProps) {
         <Show when={props.route.query.commit && tab() === "changed"}>
           <div class="atk-applied-filter">
             <Icon name="commit" />
-            <code>{props.route.query.commit}</code>
+            <code dir="ltr" title={props.route.query.commit}>{props.route.query.commit}</code>
             <Btn
               icon="close"
               ariaLabel={language.t("orchestra.atlas.v2.filter.clear")}
