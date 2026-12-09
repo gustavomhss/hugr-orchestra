@@ -1,0 +1,565 @@
+{
+  "schema": "genesis-platform200-current-tree-shard/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "historical_manifest_sha256": "293392e28b20da40124af6ed710f3fb29fc6f208446ff966448617562c4e8c1d",
+  "scope": "Assigned paths only; Git metadata, not byte recapture or semantic approval",
+  "entries": [
+    {
+      "path": "docs/architecture/module-scaffold-exit.md",
+      "tree": "6125d1c12e85b0fd3ef9f1a6478d4b7bf06c1dbf",
+      "current": {
+        "sha": "a7cd9f546cc796f3180b79a7820c0cfae8971447",
+        "mode": "100644",
+        "type": "blob",
+        "size": 1954
+      }
+    },
+    {
+      "path": "docs/architecture/monolith-map.md",
+      "tree": "6125d1c12e85b0fd3ef9f1a6478d4b7bf06c1dbf",
+      "current": {
+        "sha": "d06cafc23fac3c113661e8cc80b1d9fead7c01aa",
+        "mode": "100644",
+        "type": "blob",
+        "size": 33949
+      }
+    },
+    {
+      "path": "docs/architecture/phase-plans/70-80-source.md",
+      "tree": "6125d1c12e85b0fd3ef9f1a6478d4b7bf06c1dbf",
+      "current": {
+        "sha": "97e5ee07b55a84a15cd5f9f5ece80920e2e55b45",
+        "mode": "100644",
+        "type": "blob",
+        "size": 94781
+      }
+    },
+    {
+      "path": "docs/architecture/phase-plans/70-90-briefs/FAC-CORE-CLI.md",
+      "tree": "6125d1c12e85b0fd3ef9f1a6478d4b7bf06c1dbf",
+      "current": {
+        "sha": "5e51e5b687c154824e9efb003a59c7550f8bc1f4",
+        "mode": "100644",
+        "type": "blob",
+        "size": 4317
+      }
+    },
+    {
+      "path": "docs/architecture/phase-plans/70-90-briefs/RB-BLOCKS.md",
+      "tree": "6125d1c12e85b0fd3ef9f1a6478d4b7bf06c1dbf",
+      "current": {
+        "sha": "4e36e30ccf77cef73a60c6615027e328698e98b4",
+        "mode": "100644",
+        "type": "blob",
+        "size": 5190
+      }
+    },
+    {
+      "path": "docs/architecture/phase-plans/70-90-briefs/RD-TOOLKIT.md",
+      "tree": "6125d1c12e85b0fd3ef9f1a6478d4b7bf06c1dbf",
+      "current": {
+        "sha": "31fcaf47a871384ed32e3b9e901323763f543f06",
+        "mode": "100644",
+        "type": "blob",
+        "size": 4805
+      }
+    },
+    {
+      "path": "docs/architecture/phase-plans/70-90-briefs/README.md",
+      "tree": "6125d1c12e85b0fd3ef9f1a6478d4b7bf06c1dbf",
+      "current": {
+        "sha": "8ee22e913a19e7dacdfd248af54ebbfe9102b22d",
+        "mode": "100644",
+        "type": "blob",
+        "size": 1650
+      }
+    },
+    {
+      "path": "docs/architecture/phase-plans/70-90-briefs/REN-TEETH.md",
+      "tree": "6125d1c12e85b0fd3ef9f1a6478d4b7bf06c1dbf",
+      "current": {
+        "sha": "a61d03697509ab1d5d8694e975f518d16329f869",
+        "mode": "100644",
+        "type": "blob",
+        "size": 4924
+      }
+    },
+    {
+      "path": "docs/architecture/phase-plans/70-90-briefs/RN-SCRIPT.md",
+      "tree": "6125d1c12e85b0fd3ef9f1a6478d4b7bf06c1dbf",
+      "current": {
+        "sha": "d51e434709c494e96dcc0a687066df27e5b85ccd",
+        "mode": "100644",
+        "type": "blob",
+        "size": 4995
+      }
+    },
+    {
+      "path": "docs/architecture/phase-plans/70-90.md",
+      "tree": "6125d1c12e85b0fd3ef9f1a6478d4b7bf06c1dbf",
+      "current": {
+        "sha": "f340d61b1edf002cb49d9123ee0421252267b4aa",
+        "mode": "100644",
+        "type": "blob",
+        "size": 78527
+      }
+    },
+    {
+      "path": "docs/architecture/phase-plans/70c/edges.py",
+      "tree": "6125d1c12e85b0fd3ef9f1a6478d4b7bf06c1dbf",
+      "current": {
+        "sha": "3b9b7a038de4bef72dfbd11f164cf4dcf42853e4",
+        "mode": "100644",
+        "type": "blob",
+        "size": 2760
+      }
+    },
+    {
+      "path": "docs/architecture/phase-plans/70c/plan-b1c.md",
+      "tree": "6125d1c12e85b0fd3ef9f1a6478d4b7bf06c1dbf",
+      "current": {
+        "sha": "ed482c638a957540f2bc2e44a2e428ad07fe5386",
+        "mode": "100644",
+        "type": "blob",
+        "size": 45774
+      }
+    },
+    {
+      "path": "docs/architecture/phase-plans/70c/plan.md",
+      "tree": "6125d1c12e85b0fd3ef9f1a6478d4b7bf06c1dbf",
+      "current": {
+        "sha": "a8a9dd1516885987c8fa8103d29b4718278fadae",
+        "mode": "100644",
+        "type": "blob",
+        "size": 61558
+      }
+    },
+    {
+      "path": "docs/architecture/phase-plans/70c/r11-map.md",
+      "tree": "6125d1c12e85b0fd3ef9f1a6478d4b7bf06c1dbf",
+      "current": {
+        "sha": "c8dea65d31e434b22b999d4184a2dabbfee10401",
+        "mode": "100644",
+        "type": "blob",
+        "size": 7932
+      }
+    },
+    {
+      "path": "docs/architecture/phase-plans/70c/v2-route-inventory.md",
+      "tree": "6125d1c12e85b0fd3ef9f1a6478d4b7bf06c1dbf",
+      "current": {
+        "sha": "de1bfc6182005d3b6c8c50815600c2ed68a70913",
+        "mode": "100644",
+        "type": "blob",
+        "size": 6058
+      }
+    },
+    {
+      "path": "docs/architecture/phase-plans/70c/w1-rules.md",
+      "tree": "6125d1c12e85b0fd3ef9f1a6478d4b7bf06c1dbf",
+      "current": {
+        "sha": "a3e1fcb2ef79f3b5baba53da14ebf02fea2ef29e",
+        "mode": "100644",
+        "type": "blob",
+        "size": 2523
+      }
+    },
+    {
+      "path": "docs/architecture/phase-plans/80-90-source.md",
+      "tree": "6125d1c12e85b0fd3ef9f1a6478d4b7bf06c1dbf",
+      "current": {
+        "sha": "97681fcc8053bba2307e85cf244050baeb2ed889",
+        "mode": "100644",
+        "type": "blob",
+        "size": 67328
+      }
+    },
+    {
+      "path": "docs/architecture/phase-plans/convergence.md",
+      "tree": "6125d1c12e85b0fd3ef9f1a6478d4b7bf06c1dbf",
+      "current": {
+        "sha": "5408a9104f34474e2fa173f41089de4667471e3f",
+        "mode": "100644",
+        "type": "blob",
+        "size": 40725
+      }
+    },
+    {
+      "path": "docs/architecture/restructure-plan.md",
+      "tree": "6125d1c12e85b0fd3ef9f1a6478d4b7bf06c1dbf",
+      "current": {
+        "sha": "6e5620781eef67a3cc68480b75cda178fb17d32e",
+        "mode": "100644",
+        "type": "blob",
+        "size": 117094
+      }
+    },
+    {
+      "path": "docs/archives/README.md",
+      "tree": "01052fa0ec41743c7d1b18abfc0548adffee8227",
+      "current": {
+        "sha": "d0a4e15ca4b8a8889f7c855089a44c45c2553b32",
+        "mode": "100644",
+        "type": "blob",
+        "size": 5535
+      }
+    },
+    {
+      "path": "docs/archives/actions-parity.json",
+      "tree": "01052fa0ec41743c7d1b18abfc0548adffee8227",
+      "current": {
+        "sha": "e522f83097c81563b58d8c5b8ec16e9ab153ed1a",
+        "mode": "100644",
+        "type": "blob",
+        "size": 983
+      }
+    },
+    {
+      "path": "docs/archives/backend-evidence.json",
+      "tree": "01052fa0ec41743c7d1b18abfc0548adffee8227",
+      "current": {
+        "sha": "83621ff3da2133986203e24053ad02ab8b549621",
+        "mode": "100644",
+        "type": "blob",
+        "size": 1004
+      }
+    },
+    {
+      "path": "docs/archives/visual-evidence.json",
+      "tree": "01052fa0ec41743c7d1b18abfc0548adffee8227",
+      "current": {
+        "sha": "86228a7e720da21a38d5a0fc3f1d16e9e49c14b1",
+        "mode": "100644",
+        "type": "blob",
+        "size": 1137
+      }
+    },
+    {
+      "path": "docs/archives/visual-handoff.json",
+      "tree": "01052fa0ec41743c7d1b18abfc0548adffee8227",
+      "current": {
+        "sha": "900f7254ab3498114d80b913ad5865eaf08d17be",
+        "mode": "100644",
+        "type": "blob",
+        "size": 1578
+      }
+    },
+    {
+      "path": "docs/guides/README.md",
+      "tree": "a2523aefe77cdf9c64f0474afc698e9ebdc50743",
+      "current": {
+        "sha": "c7bd344e0f4b8614d43ad505777b5d1b98768ee0",
+        "mode": "100644",
+        "type": "blob",
+        "size": 2948
+      }
+    },
+    {
+      "path": "docs/guides/architecture.md",
+      "tree": "a2523aefe77cdf9c64f0474afc698e9ebdc50743",
+      "current": {
+        "sha": "44c50d3056a4d3eabe990a1e4651b72333d6a674",
+        "mode": "100644",
+        "type": "blob",
+        "size": 7467
+      }
+    },
+    {
+      "path": "docs/guides/environment.md",
+      "tree": "a2523aefe77cdf9c64f0474afc698e9ebdc50743",
+      "current": {
+        "sha": "4b36e395cfbde6371da1008e19bcafef8ebd0d5c",
+        "mode": "100644",
+        "type": "blob",
+        "size": 4999
+      }
+    },
+    {
+      "path": "docs/guides/getting-started.md",
+      "tree": "a2523aefe77cdf9c64f0474afc698e9ebdc50743",
+      "current": {
+        "sha": "eea3db80e27d1a05e84f1c7647e5ee8e54edd41a",
+        "mode": "100644",
+        "type": "blob",
+        "size": 4190
+      }
+    },
+    {
+      "path": "docs/guides/omni.md",
+      "tree": "a2523aefe77cdf9c64f0474afc698e9ebdc50743",
+      "current": {
+        "sha": "a2821502b2a64b422c2d0fb3ea09157dac1ffa2e",
+        "mode": "100644",
+        "type": "blob",
+        "size": 4439
+      }
+    },
+    {
+      "path": "docs/guides/workspaces.md",
+      "tree": "a2523aefe77cdf9c64f0474afc698e9ebdc50743",
+      "current": {
+        "sha": "228a9a153ba6d804ed3ae2ad4410f65b4224ff59",
+        "mode": "100644",
+        "type": "blob",
+        "size": 3349
+      }
+    },
+    {
+      "path": "docs/specs/distribution/CONTRACT.md",
+      "tree": "ff96cb87636da07664586be2bf66c1b57cad35fe",
+      "current": {
+        "sha": "df848cf1fb73e28f8f1ecf4a6f62c6e750f65b18",
+        "mode": "100644",
+        "type": "blob",
+        "size": 7348
+      }
+    },
+    {
+      "path": "docs/specs/distribution/EVIDENCE.md",
+      "tree": "ff96cb87636da07664586be2bf66c1b57cad35fe",
+      "current": {
+        "sha": "284a1465319377b3ad3c08d523d2454066de63df",
+        "mode": "100644",
+        "type": "blob",
+        "size": 28131
+      }
+    },
+    {
+      "path": "docs/specs/distribution/STACK.md",
+      "tree": "ff96cb87636da07664586be2bf66c1b57cad35fe",
+      "current": {
+        "sha": "3f926209343ab1671db9483036937c4c656cadd2",
+        "mode": "100644",
+        "type": "blob",
+        "size": 6271
+      }
+    },
+    {
+      "path": "packages/script/bunfig.toml",
+      "tree": "8916287988eee741ad480379150cd2d4720e829e",
+      "current": {
+        "sha": "6a7a84a36a8a7ca8625c92217cf090743d8a42d2",
+        "mode": "100644",
+        "type": "blob",
+        "size": 48
+      }
+    },
+    {
+      "path": "packages/script/src/index.test.ts",
+      "tree": "8916287988eee741ad480379150cd2d4720e829e",
+      "current": {
+        "sha": "073516071d51cdf81fb9507ba447c281a026c7a5",
+        "mode": "100644",
+        "type": "blob",
+        "size": 7051
+      }
+    },
+    {
+      "path": "packages/script/src/index.ts",
+      "tree": "8916287988eee741ad480379150cd2d4720e829e",
+      "current": {
+        "sha": "a60535a8dd8937035d9c40ab93926da44943f621",
+        "mode": "100644",
+        "type": "blob",
+        "size": 2953
+      }
+    },
+    {
+      "path": "packages/script/src/omni.ts",
+      "tree": "8916287988eee741ad480379150cd2d4720e829e",
+      "current": {
+        "sha": "559a7cec19bfa9c2dac18eaf3280ca9e3db93eee",
+        "mode": "100644",
+        "type": "blob",
+        "size": 7549
+      }
+    },
+    {
+      "path": "packages/script/src/spawn-imports.ts",
+      "tree": "8916287988eee741ad480379150cd2d4720e829e",
+      "current": {
+        "sha": "42d087c33f314523c0a4fb3e4731d39f60e2f907",
+        "mode": "100644",
+        "type": "blob",
+        "size": 1803
+      }
+    },
+    {
+      "path": "packages/script/src/tree-sitter-prebuilds-cli.ts",
+      "tree": "8916287988eee741ad480379150cd2d4720e829e",
+      "current": {
+        "sha": "8c93953b717da950fa125a24bcbb81e0b06088d3",
+        "mode": "100644",
+        "type": "blob",
+        "size": 1069
+      }
+    },
+    {
+      "path": "packages/script/src/tree-sitter-prebuilds.test.ts",
+      "tree": "8916287988eee741ad480379150cd2d4720e829e",
+      "current": {
+        "sha": "6ac7dea31e97817b9ecb0cf81141b69c46e30dac",
+        "mode": "100644",
+        "type": "blob",
+        "size": 24657
+      }
+    },
+    {
+      "path": "packages/script/src/tree-sitter-prebuilds.ts",
+      "tree": "8916287988eee741ad480379150cd2d4720e829e",
+      "current": {
+        "sha": "2255d11d67fa10d05088ac4061436de6e0b42138",
+        "mode": "100644",
+        "type": "blob",
+        "size": 21398
+      }
+    },
+    {
+      "path": "packages/script/test/archive-inventory.test.ts",
+      "tree": "8916287988eee741ad480379150cd2d4720e829e",
+      "current": {
+        "sha": "bb38874a63342781515c696605b08d7a908a0144",
+        "mode": "100644",
+        "type": "blob",
+        "size": 4347
+      }
+    },
+    {
+      "path": "packages/script/test/atlas-baseline.test.ts",
+      "tree": "8916287988eee741ad480379150cd2d4720e829e",
+      "current": {
+        "sha": "558d0ec0a5bf71a187b23e81063f84af274e3edf",
+        "mode": "100644",
+        "type": "blob",
+        "size": 3388
+      }
+    },
+    {
+      "path": "packages/script/test/build-preflight.test.ts",
+      "tree": "8916287988eee741ad480379150cd2d4720e829e",
+      "current": {
+        "sha": "dcf998f4ff3b76683a0ec7d1c4fde2c8be15822b",
+        "mode": "100644",
+        "type": "blob",
+        "size": 3693
+      }
+    },
+    {
+      "path": "packages/script/test/check-spawn-imports.test.ts",
+      "tree": "8916287988eee741ad480379150cd2d4720e829e",
+      "current": {
+        "sha": "6c00aa1007b381496457bab49abcb8beaa5890a9",
+        "mode": "100644",
+        "type": "blob",
+        "size": 1377
+      }
+    },
+    {
+      "path": "packages/script/test/control-ledger.test.ts",
+      "tree": "8916287988eee741ad480379150cd2d4720e829e",
+      "current": {
+        "sha": "4f6e2a1492470ca4b05699b0db27418251eb08f5",
+        "mode": "100644",
+        "type": "blob",
+        "size": 1817
+      }
+    },
+    {
+      "path": "packages/script/test/dependency-inputs.test.ts",
+      "tree": "8916287988eee741ad480379150cd2d4720e829e",
+      "current": {
+        "sha": "0bd9d1cbfe56b7d3d3893d5bfcd0a03716ce06e1",
+        "mode": "100644",
+        "type": "blob",
+        "size": 6628
+      }
+    },
+    {
+      "path": "packages/script/test/module-boundaries.test.ts",
+      "tree": "8916287988eee741ad480379150cd2d4720e829e",
+      "current": {
+        "sha": "1e7b493258e6ad3dcbb6ce923c1507dcbd7b8b8e",
+        "mode": "100644",
+        "type": "blob",
+        "size": 41437
+      }
+    },
+    {
+      "path": "packages/script/test/move-relink.test.ts",
+      "tree": "8916287988eee741ad480379150cd2d4720e829e",
+      "current": {
+        "sha": "fd7b79525dfdef51ceaac9cb4faf8b8c2fc67fea",
+        "mode": "100644",
+        "type": "blob",
+        "size": 11904
+      }
+    },
+    {
+      "path": "packages/script/test/omni-artifact-exec-bit.test.ts",
+      "tree": "8916287988eee741ad480379150cd2d4720e829e",
+      "current": {
+        "sha": "d8a57659b275ef44afd382b3dff4ca361e757fb9",
+        "mode": "100644",
+        "type": "blob",
+        "size": 5814
+      }
+    },
+    {
+      "path": "packages/script/test/omni-history-checkout.test.ts",
+      "tree": "8916287988eee741ad480379150cd2d4720e829e",
+      "current": {
+        "sha": "0cda1e5f10333c7df296a97ad512c32655d04d67",
+        "mode": "100644",
+        "type": "blob",
+        "size": 2649
+      }
+    },
+    {
+      "path": "packages/script/test/omni-mirror.test.ts",
+      "tree": "8916287988eee741ad480379150cd2d4720e829e",
+      "current": {
+        "sha": "54b0cab0204755fa09eed52af679cdf8e6fc44e6",
+        "mode": "100644",
+        "type": "blob",
+        "size": 8584
+      }
+    },
+    {
+      "path": "packages/script/test/recovery-bundle.test.ts",
+      "tree": "8916287988eee741ad480379150cd2d4720e829e",
+      "current": {
+        "sha": "e7101f88c36aaef3d10f2b45e6d6939435428eba",
+        "mode": "100644",
+        "type": "blob",
+        "size": 18383
+      }
+    },
+    {
+      "path": "packages/script/test/resource-paths.test.ts",
+      "tree": "8916287988eee741ad480379150cd2d4720e829e",
+      "current": null
+    },
+    {
+      "path": "packages/script/test/workspace-config.test.ts",
+      "tree": "8916287988eee741ad480379150cd2d4720e829e",
+      "current": {
+        "sha": "ad9355c242a74869afea15e0f6b699d1b81bde96",
+        "mode": "100644",
+        "type": "blob",
+        "size": 4529
+      }
+    },
+    {
+      "path": "packages/script/tsconfig.json",
+      "tree": "8916287988eee741ad480379150cd2d4720e829e",
+      "current": {
+        "sha": "6aca2bc06666998ebbc6102fe9ba755948f2195a",
+        "mode": "100644",
+        "type": "blob",
+        "size": 626
+      }
+    }
+  ],
+  "J1": "PENDING",
+  "J2": "PENDING"
+}
