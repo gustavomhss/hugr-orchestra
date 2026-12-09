@@ -714,11 +714,15 @@
     grid-column: 1 / 3;
     grid-row: 2;
   }
-  .wf-rule-cond > .mx-btn {
+  .wf-rule-cond > button.mx-btn.icon {
     grid-column: 3;
     grid-row: 2;
+    box-sizing: border-box;
     inline-size: 36px;
+    min-inline-size: 36px;
     min-block-size: 36px;
+    block-size: auto;
+    align-self: stretch;
   }
   .wf-rule .wf-step-head {
     flex-wrap: wrap;
