@@ -187,14 +187,16 @@ function ProviderPickerV2(props: {
     setStore("active", items[next].id)
     picker
       ?.querySelector<HTMLElement>(`[data-provider-id="${CSS.escape(items[next].id)}"]`)
-      ?.focus({ preventScroll: true })
+      ?.focus()
     event.preventDefault()
   }
 
   const handleKeyDown = (event: KeyboardEvent) => {
+    if (event.isComposing || store.connecting !== undefined || event.defaultPrevented) return
     if (event.key === "ArrowDown") return move(event, 1)
     if (event.key === "ArrowUp") return move(event, -1)
     if (event.key !== "Enter" || !store.active) return
+    if (event.target instanceof HTMLButtonElement) return
     connect(store.active)
     event.preventDefault()
   }
@@ -205,6 +207,8 @@ function ProviderPickerV2(props: {
         <TextInputV2
           ref={search}
           type="search"
+          dir="auto"
+          aria-label={language.t("dialog.provider.search.placeholder")}
           class="!w-full [font-family:var(--v2-font-family-sans)]"
           leadingIcon={<Icon name="magnifying-glass" size="small" />}
           placeholder={language.t("dialog.provider.search.placeholder")}
@@ -218,7 +222,7 @@ function ProviderPickerV2(props: {
         {(error) => <ProviderLoadError error={error().cause} retry={providers.retry} />}
       </Show>
       <div class="relative min-h-0 flex-1">
-        <div class="flex size-full min-h-0 flex-col gap-4 overflow-y-auto pb-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div class="flex size-full min-h-0 flex-col gap-4 overflow-y-auto overscroll-contain pb-8 scroll-py-3 [scrollbar-width:thin]">
           <For
             each={[
               { title: language.t("dialog.provider.group.popular"), items: popular },
@@ -228,7 +232,7 @@ function ProviderPickerV2(props: {
             {(group) => (
               <Show when={group.items().length > 0}>
                 <section class="flex flex-col">
-                  <div class="px-3 pb-2 text-[13px] font-[440] leading-none tracking-[-0.04px] text-v2-text-text-muted">
+                  <div class="px-3 pb-2 text-[13px] font-[440] leading-5 tracking-[-0.04px] text-v2-text-text-muted">
                     {group.title}
                   </div>
                   <For each={group.items()}>
@@ -236,7 +240,7 @@ function ProviderPickerV2(props: {
                       <button
                         type="button"
                         data-provider-id={provider.id}
-                        class="flex min-h-9 w-full items-center gap-2 rounded-md px-3 py-2.5 text-left text-[13px] leading-none tracking-[-0.04px] hover:bg-v2-overlay-simple-overlay-hover focus:bg-v2-overlay-simple-overlay-hover focus:outline-none"
+                        class="flex min-h-9 w-full items-center gap-2 rounded-md px-3 py-2.5 text-start text-[13px] leading-5 tracking-[-0.04px] hover:bg-v2-overlay-simple-overlay-hover focus:bg-v2-overlay-simple-overlay-hover focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-v2-border-border-focus"
                         classList={{ "bg-v2-overlay-simple-overlay-hover": store.active === provider.id }}
                         onMouseEnter={() => setStore("active", provider.id)}
                         disabled={store.connecting !== undefined}
@@ -247,7 +251,7 @@ function ProviderPickerV2(props: {
                           id={provider.id === CLAUDE_MODE_ID ? "anthropic" : provider.id}
                           class="size-4 shrink-0 text-v2-icon-icon-base"
                         />
-                        <span class="min-w-0 truncate font-[530] text-v2-text-text-base">{provider.name}</span>
+                        <span class="min-w-0 flex-1 break-words [overflow-wrap:anywhere] font-[530] text-v2-text-text-base" dir="auto" title={provider.name}>{provider.name}</span>
                         <Show when={provider.id === CUSTOM_ID}>
                           <span class="flex h-4 shrink-0 items-center rounded-xs border-[0.5px] border-v2-border-border-base bg-v2-background-bg-layer-03 px-1 text-[11px] font-[530] leading-none tracking-[0.05px] text-v2-text-text-muted">
                             {language.t("settings.providers.tag.custom")}
@@ -264,7 +268,7 @@ function ProviderPickerV2(props: {
             )}
           </For>
           <Show when={rows().length === 0}>
-            <div class="flex h-24 items-center justify-center text-[13px] font-[440] text-v2-text-text-muted">
+            <div role="status" class="flex min-h-24 items-center justify-center break-words px-3 text-center text-[13px] font-[440] leading-5 text-v2-text-text-muted">
               {language.t("dialog.provider.empty")}
             </div>
           </Show>
@@ -587,16 +591,18 @@ function ProviderConnection(props: {
               return (
                 <button
                   type="button"
-                  class="group flex h-9 w-full items-center gap-2 rounded-md px-3 text-left text-[13px] leading-5 tracking-[-0.04px] hover:bg-v2-overlay-simple-overlay-hover focus-visible:bg-v2-overlay-simple-overlay-hover focus-visible:outline-none"
+                  class="group flex min-h-9 w-full items-start gap-2 rounded-md px-3 py-2 text-start text-[13px] leading-5 tracking-[-0.04px] hover:bg-v2-overlay-simple-overlay-hover focus-visible:bg-v2-overlay-simple-overlay-hover focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-v2-border-border-focus"
                   onClick={() => void selectMethod(index())}
                 >
-                  <span class="flex h-2 w-4 shrink-0 items-center justify-center rounded-[1px] bg-v2-background-bg-base shadow-[var(--v2-elevation-button-neutral)]">
+                  <span class="mt-1.5 flex h-2 w-4 shrink-0 items-center justify-center rounded-[1px] bg-v2-background-bg-base shadow-[var(--v2-elevation-button-neutral)]">
                     <span class="hidden h-0.5 w-2.5 bg-v2-icon-icon-base group-hover:block group-focus-visible:block" />
                   </span>
-                  <span class="font-[530] text-v2-text-text-base">{details().label}</span>
-                  <Show when={details().hint}>
-                    {(hint) => <span class="font-[440] text-v2-text-text-muted">{hint()}</span>}
-                  </Show>
+                  <span class="flex min-w-0 flex-1 flex-col gap-1 break-words [overflow-wrap:anywhere]">
+                    <span class="font-[530] text-v2-text-text-base" dir="auto">{details().label}</span>
+                    <Show when={details().hint}>
+                      {(hint) => <span class="font-[440] text-v2-text-text-muted" dir="auto">{hint()}</span>}
+                    </Show>
+                  </span>
                 </button>
               )
             }}
@@ -652,7 +658,7 @@ function ProviderConnection(props: {
     return (
       <div class="flex flex-col gap-5 px-3 text-[13px] font-[440] leading-5 tracking-[-0.04px] text-v2-text-text-muted">
         {language.t("provider.connect.apiKey.description", { provider: provider().name })}
-        <form onSubmit={handleSubmit} class="flex flex-col items-start gap-5 self-stretch">
+        <form onSubmit={handleSubmit} aria-busy={formStore.pending} class="flex flex-col items-start gap-5 self-stretch">
           <SecretInputV2
             ref={apiKey}
             label={language.t("provider.connect.apiKey.label", { provider: provider().name })}
@@ -672,6 +678,7 @@ function ProviderConnection(props: {
               ref={labelInput}
               class="!w-full"
               name="label"
+              dir="auto"
               placeholder={language.t("provider.connect.apiKey.labelPlaceholder")}
               value={formStore.label}
               onInput={(event) => setFormStore("label", event.currentTarget.value)}
@@ -679,7 +686,7 @@ function ProviderConnection(props: {
           </label>
           <Show when={formStore.error}>
             {(error) => (
-              <div id={errorID} role="alert" class="-mt-4 text-xs text-v2-state-fg-danger">
+              <div id={errorID} role="alert" dir="auto" class="-mt-3 text-xs leading-relaxed [overflow-wrap:anywhere] text-v2-state-fg-danger">
                 {error()}
               </div>
             )}
@@ -747,6 +754,7 @@ function ProviderConnection(props: {
               ref={codeInput}
               class="!w-full"
               name="code"
+              dir="ltr"
               placeholder={language.t("provider.connect.oauth.code.placeholder")}
               value={formStore.value}
               invalid={formStore.error !== undefined}
@@ -758,7 +766,7 @@ function ProviderConnection(props: {
           </label>
           <Show when={formStore.error}>
             {(error) => (
-              <div id={errorID} role="alert" class="-mt-4 text-xs text-v2-state-fg-danger">
+              <div id={errorID} role="alert" dir="auto" class="-mt-3 text-xs leading-relaxed [overflow-wrap:anywhere] text-v2-state-fg-danger">
                 {error()}
               </div>
             )}
@@ -853,7 +861,7 @@ function ProviderConnection(props: {
           readOnly
           copyable
         />
-        <div class="text-14-regular text-text-base flex items-center gap-4">
+        <div role="status" class="text-14-regular text-text-base flex flex-wrap items-center gap-3">
           <Spinner />
           <span>{language.t("provider.connect.status.waiting")}</span>
         </div>
@@ -866,9 +874,9 @@ function ProviderConnection(props: {
 
   return (
     <div class="flex min-h-0 flex-1 flex-col">
-      <div class="flex h-10 shrink-0 items-start gap-2 px-3">
+      <div class="flex min-h-10 shrink-0 items-start gap-2 px-3 pb-3">
         <ProviderIcon id={props.provider} class="mt-0.5 size-4 shrink-0 text-v2-icon-icon-base" />
-        <div class="text-[15px] font-[530] leading-5 tracking-[-0.13px] text-v2-text-text-base">
+        <div class="min-w-0 break-words [overflow-wrap:anywhere] text-[15px] font-[530] leading-5 tracking-[-0.13px] text-v2-text-text-base">
           <Switch>
             <Match when={props.provider === "anthropic" && method()?.label?.toLowerCase().includes("max")}>
               {language.t("provider.connect.title.anthropicProMax")}
@@ -877,17 +885,17 @@ function ProviderConnection(props: {
           </Switch>
         </div>
       </div>
-      <div class="flex min-h-0 flex-1 flex-col">
-        <div>
+      <div class="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain scroll-py-3 [scrollbar-width:thin]">
+        <div class="min-w-0 [overflow-wrap:anywhere]">
           <Show when={store.error && store.state !== "error"}>
-            <div role="alert" class="px-3 pb-3 text-xs text-v2-state-fg-danger">
+            <div role="alert" dir="auto" class="px-3 pb-3 text-xs leading-relaxed [overflow-wrap:anywhere] text-v2-state-fg-danger">
               {store.error}
             </div>
           </Show>
           <Switch>
             <Match when={loading()}>
               <div class="text-14-regular text-text-base">
-                <div class="flex items-center gap-x-2">
+                <div role="status" class="flex items-center gap-x-2">
                   <Spinner />
                   <span>{language.t("provider.connect.status.inProgress")}</span>
                 </div>
@@ -901,7 +909,7 @@ function ProviderConnection(props: {
             </Match>
             <Match when={store.state === "pending"}>
               <div class="text-14-regular text-text-base">
-                <div class="flex items-center gap-x-2">
+                <div role="status" class="flex items-center gap-x-2">
                   <Spinner />
                   <span>{language.t("provider.connect.status.inProgress")}</span>
                 </div>
@@ -912,9 +920,9 @@ function ProviderConnection(props: {
             </Match>
             <Match when={store.state === "error"}>
               <div class="text-14-regular text-text-base">
-                <div class="flex items-center gap-x-2">
+                <div role="alert" class="flex items-start gap-x-2">
                   <Icon name="circle-ban-sign" class="text-icon-critical-base" />
-                  <span>{language.t("provider.connect.status.failed", { error: store.error ?? "" })}</span>
+                  <span class="min-w-0 [overflow-wrap:anywhere]" dir="auto">{language.t("provider.connect.status.failed", { error: store.error ?? "" })}</span>
                 </div>
                 {/* A stored sign-in only needs its refresh repeated; a failed attempt starts over. */}
                 <div class="mt-3 flex flex-col">
@@ -951,7 +959,7 @@ function ProviderLoadError(props: { error: unknown; retry: () => unknown }) {
   const language = useLanguage()
   return (
     <div class="flex flex-col gap-3 px-3 py-2">
-      <p role="alert">{formatServerError(props.error, language.t, language.t("common.requestFailed"))}</p>
+      <p role="alert" dir="auto" class="leading-relaxed [overflow-wrap:anywhere]">{formatServerError(props.error, language.t, language.t("common.requestFailed"))}</p>
       <ButtonV2 onClick={() => void props.retry()}>{language.t("orchestra.providers.retry")}</ButtonV2>
     </div>
   )

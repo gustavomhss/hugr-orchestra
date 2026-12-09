@@ -154,14 +154,14 @@ export function AtlasFlowWorkspace(props: {
             <div class="atn-guide-list">
               <For
                 each={guides()}
-                fallback={<p class="atn-empty">{language.t("orchestra.atlas.narrative.guidesUnavailable")}</p>}
+                fallback={<p class="atn-empty" role="status">{language.t("orchestra.atlas.narrative.guidesUnavailable")}</p>}
               >
                 {(guide, ordinal) => (
                   <button type="button" class="atn-guide" onClick={() => open(guide.id)}>
                     <span class="atn-ordinal">{String(ordinal() + 1).padStart(2, "0")}</span>
                     <span>
-                      <strong>{guide.document.title}</strong>
-                      <small>{guide.description}</small>
+                      <strong dir="auto">{guide.document.title}</strong>
+                      <small dir="auto">{guide.description}</small>
                     </span>
                     <span class="atn-count">
                       {language.t("orchestra.atlas.narrative.steps", { count: guide.document.steps.length })}
@@ -194,7 +194,7 @@ export function AtlasFlowWorkspace(props: {
                 each={saved()}
                 fallback={
                   <Show when={!collection.loading && !collection.error}>
-                    <p class="atn-empty">{language.t("orchestra.atlas.narrative.noSavedFlows")}</p>
+                    <p class="atn-empty" role="status">{language.t("orchestra.atlas.narrative.noSavedFlows")}</p>
                   </Show>
                 }
               >
@@ -202,8 +202,8 @@ export function AtlasFlowWorkspace(props: {
                   <button type="button" class="atn-guide" onClick={() => open(entry.artifactId)}>
                     <Icon name="workflow" />
                     <span>
-                      <strong>{entry.title}</strong>
-                      <code>{entry.artifactId.slice(0, 16)}</code>
+                      <strong dir="auto">{entry.title}</strong>
+                      <code dir="ltr" title={entry.artifactId}>{entry.artifactId.slice(0, 16)}</code>
                     </span>
                     <Icon name="arrow" />
                   </button>
@@ -242,7 +242,7 @@ export function AtlasFlowWorkspace(props: {
                         : "orchestra.atlas.narrative.declaredClassification",
                     )}
                   </span>
-                  <h1>{document().title}</h1>
+                  <h1 dir="auto">{document().title}</h1>
                   <p>{language.t("orchestra.atlas.narrative.flowNote")}</p>
                 </div>
                 <div class="atn-actions">
@@ -280,7 +280,7 @@ export function AtlasFlowWorkspace(props: {
                 </div>
               </header>
               <Show when={state.exportError}>
-                <p class="atw-error" role="alert">
+                <p class="atw-error" role="alert" dir="auto">
                   {state.exportError}
                 </p>
               </Show>
@@ -300,7 +300,7 @@ export function AtlasFlowWorkspace(props: {
                         onClick={() => goStep(item.id)}
                       >
                         <span>{String(ordinal() + 1).padStart(2, "0")}</span>
-                        <strong>{item.title}</strong>
+                        <strong dir="auto">{item.title}</strong>
                       </button>
                     )}
                   </For>
@@ -327,16 +327,16 @@ export function AtlasFlowWorkspace(props: {
                           total: document().steps.length,
                         })}
                       </span>
-                      <h2 ref={heading} tabindex="-1">
+                      <h2 ref={heading} tabindex="-1" dir="auto">
                         {item().title}
                       </h2>
-                      <p class="atn-step-explanation">{item().explanation}</p>
+                      <p class="atn-step-explanation" dir="auto">{item().explanation}</p>
                       <section class="atn-object-source">
                         <div>
                           <Icon name="code" />
                           <div>
                             <span>{language.t("orchestra.atlas.narrative.implementation")}</span>
-                            <code>{item().objectId}</code>
+                            <code dir="ltr">{item().objectId}</code>
                           </div>
                         </div>
                         <Show when={!available()}>
@@ -385,7 +385,7 @@ export function AtlasFlowWorkspace(props: {
                           <dd>{document().origin.version}</dd>
                           <dt>{language.t("orchestra.atlas.v2.read.manifest")}</dt>
                           <dd>
-                            <code>{document().manifest.manifestId}</code>
+                            <code dir="ltr">{document().manifest.manifestId}</code>
                           </dd>
                           <dt>{language.t("orchestra.atlas.narrative.classification")}</dt>
                           <dd>{language.t(`orchestra.atlas.narrative.classification.${document().classification}`)}</dd>

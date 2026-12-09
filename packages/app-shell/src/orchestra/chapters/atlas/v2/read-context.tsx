@@ -178,7 +178,7 @@ export function ReadContext(props: {
       <div class="atv-read-body">
         <p class="atv-note">{language.t("orchestra.atlas.v2.read.explanation")}</p>
         <Show when={props.read.coverage.summary}>
-          <p>{props.read.coverage.summary}</p>
+          <p dir="auto">{props.read.coverage.summary}</p>
         </Show>
         <dl class="atv-coverage-grid">
           <For each={props.read.coverage.details}>
@@ -313,13 +313,13 @@ export function FactList(props: { facts?: readonly AtlasFact[]; onOpen: (key: st
                 aria-label={language.t("orchestra.atlas.v2.fact.open", { claim: fact.claim })}
               >
                 <span class="atv-fact-heading">
-                  <span class="atv-fact-claim">{fact.claim}</span>
+                  <span class="atv-fact-claim" dir="auto">{fact.claim}</span>
                   <Icon name="arrow" />
                 </span>
                 <FactConfidence fact={fact} />
                 <span class="atv-fact-source">
                   <Icon name="code" />
-                  <code>{fact.file}</code>
+                  <code dir="ltr" title={fact.file}>{fact.file}</code>
                 </span>
                 <Show when={fact.retired || fact.drift}>
                   <span class="atv-fact-status" data-state={fact.retired ? "retired" : "drift"}>

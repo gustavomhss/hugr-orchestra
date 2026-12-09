@@ -12,6 +12,8 @@
 }
 .atw-perspectives button {
   flex: none;
+  min-inline-size: 0;
+  max-inline-size: 100%;
   min-block-size: 44px;
   padding: 9px 0 7px;
   border: 0;
@@ -20,7 +22,9 @@
   color: var(--mx-dim);
   font: 500 var(--orchestra-font-size-lg) / 1.6 var(--mx-sans);
   cursor: pointer;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
 }
 .atw-perspectives button[aria-current="page"] {
   color: var(--mx-strong);

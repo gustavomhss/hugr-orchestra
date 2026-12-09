@@ -88,9 +88,22 @@ test("audit: plugins unmatched search explains the empty result and clearing res
   await search.fill("no-behavior-matches-this")
   await expect(chapter(page).getByRole("status")).toHaveText("No matching results")
   await expect(chapter(page).getByRole("article")).toHaveCount(0)
-  await search.clear()
+  await page.setViewportSize({ width: 390, height: 740 })
+  const clear = chapter(page).locator(".plugins-clear-search")
+  await expect(clear).toBeVisible()
+  await expect.poll(() => chapter(page).locator(".mx-toolbar").evaluate((element) => {
+    const bounds = element.getBoundingClientRect()
+    const input = element.querySelector("input")!.getBoundingClientRect()
+    const button = element.querySelector("button")!.getBoundingClientRect()
+    return input.width >= 120 && button.width > 0 &&
+      [input, button].every((box) => box.left >= bounds.left - 1 && box.right <= bounds.right + 1)
+  })).toBe(true)
+  await clear.press("Enter")
+  await expect(search).toBeFocused()
+  await expect(search).toHaveValue("")
   await expect(card(page, "Caveman")).toBeVisible()
   await expect(chapter(page).getByRole("status")).toHaveCount(0)
+  await page.screenshot({ path: test.info().outputPath("plugins-compact-search.png") })
 })
 
 for (const scheme of ["dark", "light"] as const) {
@@ -276,6 +289,17 @@ test("a failed behavior sync offers Retry that pushes the set again", async ({ p
   const note = chapter(page).locator('[data-slot="plugins-application"]')
   await expect(note).toContainText("this server did not accept the latest change")
   expect(failing.length).toBeGreaterThan(0)
+  await page.setViewportSize({ width: 390, height: 740 })
+  await expect(note.locator('[aria-live="polite"]')).toBeVisible()
+  await expect.poll(() => note.evaluate((element) => {
+    const bounds = element.getBoundingClientRect()
+    const message = element.querySelector("span")!.getBoundingClientRect()
+    const retry = element.querySelector("button")!.getBoundingClientRect()
+    return message.width > 0 && retry.width > 0 &&
+      [message, retry].every((box) => box.left >= bounds.left - 1 && box.right <= bounds.right + 1) &&
+      element.scrollWidth <= element.clientWidth + 1
+  })).toBe(true)
+  await page.screenshot({ path: test.info().outputPath("plugins-compact-retry.png") })
   await page.unroute("**/api/behavior**")
   const sets = await serveBehaviors(page)
   await note.getByRole("button", { name: "Retry", exact: true }).click()
@@ -300,6 +324,7 @@ test("V2 servers without the behavior route keep behaviors on the profile withou
   await expect(caveman.getByRole("switch", { name: "Enable Caveman" })).toHaveAttribute("aria-checked", "true")
   await expect.poll(() => sets.at(-1)?.behaviors.map((item) => item.id)).toEqual(["caveman"])
   await expect(caveman.locator(".mx-badge")).toHaveText(["LLM behavior", "full", "Enabled"])
+  await expect(caveman.locator(".mx-badge.good")).toHaveCount(0)
   await expect(chapter(page)).not.toContainText("Active")
   await caveman.getByRole("button", { name: "Configure", exact: true }).click()
   const dialog = page.getByRole("dialog")

@@ -56,7 +56,7 @@ export function AtlasPathSummary(props: { value: string }) {
   })
   return (
     <span class="atv-path-summary" data-path-summary>
-      <strong data-path-name>{path().name}</strong>
+      <strong data-path-name dir="auto" title={path().name}>{path().name}</strong>
       <Show when={path().parent}>
         {(parent) => <span data-path-parent>{language.t("orchestra.atlas.v2.identity.parent", { parent: parent() })}</span>}
       </Show>

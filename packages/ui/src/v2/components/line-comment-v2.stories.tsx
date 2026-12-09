@@ -86,3 +86,27 @@ export const EditorFilled = {
     )
   },
 }
+
+export const CompactMentionPaths = {
+  render: () => {
+    const [value, setValue] = createSignal("")
+    const paths = [
+      "src/" + "nested-directory/".repeat(12) + "configuration.ts",
+      "src/" + "long-filename-".repeat(16) + ".ts",
+      "src/مجلد/ملف.ts",
+    ]
+    return (
+      <div style={{ width: "240px", "max-width": "100%" }}>
+        <LineCommentEditorV2
+          value={value()}
+          onInput={setValue}
+          onCancel={() => setValue("")}
+          onSubmit={() => setValue("")}
+          selection="Comment on line 40"
+          mention={{ items: () => paths }}
+          placeholder="Type @src to inspect suggestions"
+        />
+      </div>
+    )
+  },
+}

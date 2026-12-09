@@ -1,5 +1,6 @@
 [data-component="tooltip-v2-trigger"] {
   display: flex;
+  min-inline-size: 0;
 }
 
 [data-popper-positioner]:has([data-component="tooltip-v2"]) {
@@ -26,7 +27,8 @@
   font-style: normal;
   font-weight: 530;
   font-size: 11px;
-  line-height: 1.4;
+  line-height: 1.5;
+  text-align: start;
   letter-spacing: 0.05px;
   color: var(--v2-text-text-base);
   font-variant-numeric: tabular-nums;
@@ -36,7 +38,7 @@
   pointer-events: none;
 
   animation: tooltipV2In 120ms ease-out;
-  transform-origin: var(--kb-tooltip-content-transform-origin);
+  transform-origin: var(--kb-tooltip-content-transform-origin, center);
 
   > :where(span, div) {
     min-inline-size: 0;

@@ -10,39 +10,26 @@ export type LayoutCard = LayoutRect & {
   selected: boolean
 }
 export type LayoutEdge = { id: string; from: string; to: string; relation: "contains" | "depends-on" }
-export type LayoutAnchor = { id: string; occurrence: string; rect: LayoutRect; clip: LayoutRect }
-export type LayoutVisibility = {
-  visibleAnchorOccurrences: string[]
-  connectorRelationIds: string[]
-  clippedRelationIds: string[]
-}
-export type LayoutUnitViewport = {
-  selector: string
+// V2 measures the actual camera renderer. V1 lane/scroll receipts remain historical.
+export type LayoutCamera = {
+  x: number
+  y: number
+  k: number
   clip: LayoutRect
-  scrollTop: number
   scrollLeft: number
-  scrollWidth: number
-  scrollHeight: number
-  clientWidth: number
-  clientHeight: number
-  overflowX: string
-  overflowY: string
+  scrollTop: number
   visibleOccurrences: string[]
   partiallyVisibleOccurrences: string[]
 }
 export type LayoutScene = {
   nodes: LayoutCard[]
-  group: LayoutRect
-  scopeAnchor: LayoutRect
   extent: { width: number; height: number }
-  connectorPaths: string[]
-  connectorRelationIds: string[]
-  anchors: LayoutAnchor[]
-  unitViewport: LayoutUnitViewport
+  connectors: { id: string; path: string }[]
+  camera: LayoutCamera
   captureEnvelopeMs: number
 }
 export type LayoutInput = {
-  schemaVersion: 1
+  schemaVersion: 2
   scope: string
   selectedId: string
   sourceURL: string
@@ -54,24 +41,21 @@ export type LayoutInput = {
 export type LayoutMetrics = {
   nodeCount: number
   uniqueObjectCount: number
-  visibleNodeCount: number
-  geometryBasis: "unit-viewport-clipped" | "full-layout"
+  geometryBasis: "full-world-layout"
   extent: { width: number; height: number; area: number }
   overlapPairs: { a: string; b: string; area: number }[]
-  outsideScope: string[]
+  outsideExtent: string[]
 }
 export type LayoutResult = {
   nodes: LayoutCard[]
-  group: LayoutRect
   extent: { width: number; height: number }
-  edgePaths: string[]
-  unitViewport: LayoutUnitViewport | null
+  connectors: { id: string; path: string }[]
   geometryDigest: string
   metrics: LayoutMetrics
 }
 export type LayoutReceipt = {
-  schemaVersion: 1
-  kind: "atlas-layout-engine-experiment"
+  schemaVersion: 2
+  kind: "atlas-camera-layout-experiment"
   inputSHA256: string
   binding: {
     scope: string
@@ -101,10 +85,13 @@ export type LayoutReceipt = {
     nodes: { id: string; lane: LayoutLane }[]
     edges: LayoutEdge[]
     omission: { current: string[]; elk: string[] }
-    containment: "Both alternatives represent contains edges by nesting cards inside the scope boundary"
+    comparedRelationIds: string[]
+    excludedRelations: { id: string; reason: "containment" | "endpoint-not-in-map" }[]
+    duplicateOccurrences: { id: string; lane: LayoutLane }[]
+    containment: "Scope membership is metadata; neither alternative fabricates a scope boundary"
   }
   current: {
-    samples: (LayoutResult & { captureEnvelopeMs: number; visibility: LayoutVisibility })[]
+    samples: (LayoutResult & { captureEnvelopeMs: number; camera: LayoutCamera })[]
     identicalGeometry: boolean
   }
   elk: {

@@ -59,17 +59,25 @@
   background: transparent;
   outline: none;
   resize: vertical;
+  scrollbar-width: thin;
   font-style: normal;
   font-weight: 440;
   font-size: 13px;
   line-height: 1.5;
   letter-spacing: -0.04px;
   color: var(--v2-text-text-base);
+  caret-color: currentColor;
   font-variation-settings: "slnt" 0;
 }
 
 [data-component="textarea-v2"] [data-slot="textarea-v2-textarea"]::placeholder {
   color: var(--v2-text-text-faint);
+  opacity: 1;
+}
+
+[data-component="textarea-v2"]:where([data-disabled]) [data-slot="textarea-v2-textarea"] {
+  cursor: not-allowed;
+  resize: none;
 }
 
 [data-component="textarea-v2"][data-invalid]:focus-within:not([data-disabled]) {

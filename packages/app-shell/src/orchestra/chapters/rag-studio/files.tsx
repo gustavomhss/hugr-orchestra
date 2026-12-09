@@ -83,6 +83,7 @@ export function Files(props: ChapterPageProps) {
     <section class="rag-section">
       <form
         class="rag-form"
+        aria-busy={state.busy}
         onSubmit={(event) => {
           event.preventDefault()
           const path = state.path.trim()
@@ -111,6 +112,7 @@ export function Files(props: ChapterPageProps) {
           <span>{language.t("orchestra.ragStudio.path")}</span>
           <input
             value={state.path}
+            dir="ltr"
             spellcheck={false}
             autocomplete="off"
             onInput={(event) => setState({ path: event.currentTarget.value })}
@@ -138,7 +140,7 @@ export function Files(props: ChapterPageProps) {
         </div>
       </Show>
       <Show when={roster.status === "ready" && roster.sources.length === 0}>
-        <div class="mx-empty"><strong>{language.t("orchestra.ragStudio.empty")}</strong></div>
+        <div class="mx-empty" role="status"><strong>{language.t("orchestra.ragStudio.empty")}</strong></div>
       </Show>
       <Show when={roster.status === "ready" && roster.sources.length > 0}>
         <div class="rag-columns rag-library">
@@ -148,6 +150,7 @@ export function Files(props: ChapterPageProps) {
                 <div class="mx-row rag-file" role="listitem" data-selected={roster.openId === source.id ? "true" : undefined}>
                   <button
                     class="rag-file-open"
+                    title={source.path}
                     type="button"
                     aria-pressed={roster.openId === source.id}
                     onClick={() => {
@@ -158,7 +161,7 @@ export function Files(props: ChapterPageProps) {
                     <span class="mx-grow">
                       <strong><bdi>{pathName(source.path)}</bdi></strong>
                       <Show when={pathDir(source.path)}>
-                        {(dir) => <small dir="ltr"><bdi>{dir()}</bdi></small>}
+                        {(dir) => <small dir="ltr" title={dir()}><bdi>{dir()}</bdi></small>}
                       </Show>
                     </span>
                     <MxBadge tone={statusTone(source.status)}>{language.t(statusKey(source.status))}</MxBadge>
@@ -194,15 +197,15 @@ export function Files(props: ChapterPageProps) {
               )}
             </For>
           </div>
-          <section class="rag-evidence" aria-label={language.t("orchestra.ragStudio.cuts")}>
+          <section class="rag-evidence" aria-label={language.t("orchestra.ragStudio.cuts")} aria-busy={state.reader === "loading"}>
             <div class="rag-evidence-head">
               <h2>{language.t("orchestra.ragStudio.cuts")}</h2>
               <Show when={selected()}>
-                {(source) => <p class="rag-path" dir="ltr"><bdi>{source().path}</bdi></p>}
+                {(source) => <p class="rag-path" dir="ltr" title={source().path}><bdi>{source().path}</bdi></p>}
               </Show>
             </div>
             <Show when={state.reader === "idle"}>
-              <p class="rag-evidence-note">{language.t("orchestra.ragStudio.pickFile")}</p>
+              <p class="rag-evidence-note" role="status">{language.t("orchestra.ragStudio.pickFile")}</p>
             </Show>
             <Show when={state.reader === "loading"}>
               <p class="rag-evidence-note" role="status">{language.t("common.loading")}</p>
@@ -216,8 +219,8 @@ export function Files(props: ChapterPageProps) {
               </div>
             </Show>
             <Show when={state.reader === "ready"}>
-              <Show when={state.text} fallback={<p class="rag-evidence-note">{language.t("orchestra.ragStudio.notRecorded")}</p>}>
-                <SourceText text={state.text} cuts={state.cuts} />
+              <Show when={state.text} fallback={<p class="rag-evidence-note" role="status">{language.t("orchestra.ragStudio.notRecorded")}</p>}>
+                <SourceText text={state.text} cuts={state.cuts} label={language.t("orchestra.ragStudio.cuts")} />
               </Show>
             </Show>
           </section>

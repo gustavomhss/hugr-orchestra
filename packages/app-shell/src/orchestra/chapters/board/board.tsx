@@ -135,17 +135,17 @@ export default function Board() {
     if (store.peek && store.peek !== next) board.openPeek(next)
   }
   const keydown = (event: KeyboardEvent) => {
-    if (!store.snapshot || store.inbox) return
+    if (event.defaultPrevented || event.isComposing || !store.snapshot || store.inbox) return
     const key = event.key.length === 1 ? event.key.toLowerCase() : event.key
     const current = store.peek ?? store.focused
     if (key === "Escape" && board.extras.state.panel) return (event.preventDefault(), board.extras.closePanel())
     if (board.extras.state.panel) return
     if (key === "Escape" && store.secret) return (event.preventDefault(), void board.protectSecret())
-    if (key === "Escape" && (event.target as HTMLElement).closest("textarea") && store.draft) return
+    if (key === "Escape" && event.target instanceof HTMLElement && event.target.closest("textarea") && store.draft) return
     if (key === "Escape" && store.peek) return (event.preventDefault(), board.closePeek())
     // Typing a note or an answer never moves the board.
-    const target = event.target as HTMLElement
-    if (target.closest("input, textarea, select, [contenteditable], .board-detail, .board-issue-tabs")) return
+    const target = event.target
+    if (!(target instanceof HTMLElement) || target.closest("input, textarea, select, [contenteditable], .board-detail, .board-issue-tabs, [role=menu], [role=listbox]")) return
     if (event.metaKey || event.ctrlKey || event.altKey) return
     // Board navigation belongs to cards and the board/full-page surfaces, never an unrelated toolbar control.
     if (target.closest("button, a, [role=tab], [role=switch]") && !target.closest("[data-ref]")) return
@@ -195,9 +195,9 @@ export default function Board() {
       >
         <span class="board-card-top">
           <span class="board-id">{props.issue.ref}</span>
-          <Show when={epic()}>{(title) => <span class="board-epic">{title()}</span>}</Show>
+          <Show when={epic()}>{(title) => <span class="board-epic" dir="auto" title={title()}>{title()}</span>}</Show>
         </span>
-        <span class="board-card-title">{props.issue.title}</span>
+        <span class="board-card-title" dir="auto" title={props.issue.title}>{props.issue.title}</span>
         <Show when={props.issue.stage === "building" && !props.issue.paused && progress().now}>
           {(now) => (
             <span class="board-now">
@@ -265,10 +265,10 @@ export default function Board() {
           <Ring stage="shipped" />
         </Show>
         <span class="board-row-text">
-          <span class="board-row-title" title={props.issue.title}>{props.issue.title}</span>
+          <span class="board-row-title" dir="auto" title={props.issue.title}>{props.issue.title}</span>
           <span class="board-row-meta">
             <span class="board-mono">{props.issue.prNumber ? `#${props.issue.prNumber}` : props.issue.ref}</span>
-            <Show when={props.issue.stage === "shipped" ? props.issue.seat : epic()}>{(text) => <span>{text()}</span>}</Show>
+            <Show when={props.issue.stage === "shipped" ? props.issue.seat : epic()}>{(text) => <span dir="auto" title={text()}>{text()}</span>}</Show>
             <Show when={props.issue.stage === "backlog" && props.issue.estimate}>
               <span class="board-size" aria-label={t("orchestra.board.estimate", { size: (props.issue.estimate ?? "").toUpperCase() })}>
                 {(props.issue.estimate ?? "").toUpperCase()}
@@ -486,7 +486,7 @@ export default function Board() {
                         </Show>
                       </div>
                       <div class="board-title-row">
-                        <h1 id="board-title">{snapshot().project.name}</h1>
+                        <h1 id="board-title"><bdi>{snapshot().project.name}</bdi></h1>
                         <Show when={store.projects?.find((item) => item.project.id === snapshot().project.id)}>
                           {(summary) => (
                             <span class="board-health" data-health={summary().health}>

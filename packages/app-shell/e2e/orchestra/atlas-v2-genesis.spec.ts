@@ -207,6 +207,16 @@ test("Atlas 2 reads approved Genesis documents beside an indexed project @produc
       await expect(body).toBeInViewport({ ratio: 1 })
       await expect(review).toBeInViewport({ ratio: 1 })
       await expect.poll(() => collection.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true)
+      await expect.poll(() => reading.locator("dl").evaluateAll((grids) =>
+        grids.every((grid) => {
+          const bounds = grid.getBoundingClientRect()
+          if (!bounds.width) return false
+          return Array.from(grid.children).every((cell) => {
+            const box = cell.getBoundingClientRect()
+            return box.left >= bounds.left - 1 && box.right <= bounds.right + 1
+          })
+        }),
+      )).toBe(true)
       const file = `atlas-v2-genesis-expanded-${width}.png`
       const path = testInfo.outputPath(file)
       // A collection taller than the scrolling main is clipped by an element screenshot.

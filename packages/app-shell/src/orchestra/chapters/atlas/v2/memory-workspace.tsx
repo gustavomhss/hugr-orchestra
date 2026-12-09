@@ -243,7 +243,7 @@ export function AtlasMemoryWorkspace(
           fallback={<KnowledgeEmpty title={language.t("orchestra.atlas.memory.agent.unavailable")} icon="memory" />}
         >
           <Show when={view.error}>
-            <p class="atk-error" role="alert">
+            <p class="atk-error" role="alert" dir="auto">
               {view.error}
             </p>
           </Show>
@@ -259,6 +259,7 @@ export function AtlasMemoryWorkspace(
                     <Icon name="search" />
                     <input
                       type="search"
+                      dir="auto"
                       ref={(element) => (elements.search = element)}
                       value={search()}
                       onInput={(event) => atlas.setQuery({ memorySearch: event.currentTarget.value }, true)}
@@ -266,6 +267,17 @@ export function AtlasMemoryWorkspace(
                       aria-label={language.t("orchestra.atlas.knowledge.searchMemory")}
                     />
                   </label>
+                  <Show when={search().trim() && filtered().length > 0}>
+                    <div class="atk-memory-search-actions">
+                      <Btn
+                        label={language.t("orchestra.atlas.memory.tasks.search.clear")}
+                        onClick={() => {
+                          atlas.setQuery({ memorySearch: undefined }, true)
+                          queueMicrotask(() => elements.search?.focus())
+                        }}
+                      />
+                    </div>
+                  </Show>
                   <div class="atk-collection">
                     <For
                       each={filtered()}
@@ -324,8 +336,8 @@ export function AtlasMemoryWorkspace(
                             <Icon name="history" />
                           </span>
                           <span>
-                            <strong>{entry.taskId}</strong>
-                            <p>
+                            <strong dir="ltr" title={entry.taskId}>{entry.taskId}</strong>
+                            <p dir="auto">
                               {entry.match?.text || entry.latest.stoppedAt || language.t("orchestra.atlas.workspace.unknown")}
                             </p>
                             <small>
@@ -382,7 +394,7 @@ export function AtlasMemoryWorkspace(
                           <header>
                             <span class="atv-eyebrow">{memberName(member())}</span>
                             <h2 id="atk-memory-task-title" tabIndex={-1} ref={(element) => (elements.title = element)}>
-                              {entry().taskId}
+                              <bdi dir="ltr">{entry().taskId}</bdi>
                             </h2>
                             <Show when={selected().record}>
                               {(record) => (
@@ -432,7 +444,7 @@ export function AtlasMemoryWorkspace(
                                         </strong>
                                       </span>
                                       <p>{record.stoppedAt || language.t("orchestra.atlas.workspace.unknown")}</p>
-                                      <code>{record.ref || language.t("orchestra.atlas.knowledge.referenceMissing")}</code>
+                                      <code dir="auto" title={record.ref || undefined}>{record.ref || language.t("orchestra.atlas.knowledge.referenceMissing")}</code>
                                     </button>
                                   )}
                                 </For>
@@ -459,7 +471,7 @@ export function AtlasMemoryWorkspace(
                                   <div>
                                     <dt>{language.t("orchestra.atlas.memory.fold.stopped")}</dt>
                                     <dd>
-                                      <p data-memory-stopped>{record().stoppedAt || "—"}</p>
+                                      <p data-memory-stopped dir="auto">{record().stoppedAt || "—"}</p>
                                       <p class="atk-checkpoint-note">{language.t("orchestra.atlas.knowledge.checkpointNote")}</p>
                                     </dd>
                                   </div>
@@ -513,7 +525,7 @@ export function AtlasMemoryWorkspace(
                                     <dt>{language.t("orchestra.atlas.memory.fold.tried")}</dt>
                                     <dd>
                                       <For each={record().attempted} fallback="—">
-                                        {(line) => <p>{line}</p>}
+                                        {(line) => <p dir="auto">{line}</p>}
                                       </For>
                                     </dd>
                                   </div>
@@ -526,13 +538,13 @@ export function AtlasMemoryWorkspace(
                                           <span class="atv-muted">{language.t("orchestra.atlas.memory.fold.nothing")}</span>
                                         }
                                       >
-                                        {(line) => <p>{line}</p>}
+                                        {(line) => <p dir="auto">{line}</p>}
                                       </For>
                                     </dd>
                                   </div>
                                   <div>
                                     <dt>{language.t("orchestra.atlas.memory.fold.lesson")}</dt>
-                                    <dd>{record().lesson || "—"}</dd>
+                                    <dd dir="auto">{record().lesson || "—"}</dd>
                                   </div>
                                 </dl>
                                 <div class="atk-actions">
@@ -648,10 +660,10 @@ export function AtlasMemoryWorkspace(
                   >
                     {(rule) => (
                       <div class="atk-memory-rule">
-                        <p>{rule.rule}</p>
-                        <code>{rule.scope}</code>
+                        <p dir="auto">{rule.rule}</p>
+                        <code dir="ltr" title={rule.scope}>{rule.scope}</code>
                         <Show when={rule.grounding}>
-                          <small>{rule.grounding}</small>
+                          <small dir="auto">{rule.grounding}</small>
                         </Show>
                       </div>
                     )}
@@ -666,8 +678,8 @@ export function AtlasMemoryWorkspace(
                     <For each={proposals()}>
                       {(proposal) => (
                         <div class="atk-memory-rule is-proposal">
-                          <p>{proposal.rule}</p>
-                          <code>{proposal.scope}</code>
+                          <p dir="auto">{proposal.rule}</p>
+                          <code dir="ltr" title={proposal.scope}>{proposal.scope}</code>
                           <small>{language.t("orchestra.atlas.memory.proposal.by", { by: proposal.by })}</small>
                           <div class="atk-actions">
                             <Btn

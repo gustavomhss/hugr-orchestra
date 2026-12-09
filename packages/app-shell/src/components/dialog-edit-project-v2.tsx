@@ -24,11 +24,12 @@ export function DialogEditProjectV2(props: { project: LocalProject; server: Serv
           <DialogTitle>{language.t("dialog.project.edit.title")}</DialogTitle>
         </DialogHeader>
         <DividerV2 />
-        <DialogBody class="flex max-h-[min(560px,calc(100vh-160px))] w-full flex-col gap-6 overflow-y-auto px-4 pt-4 pb-1">
+        <DialogBody class="flex min-w-0 max-h-[min(560px,calc(100dvh-160px))] w-full flex-col gap-6 overflow-y-auto overscroll-contain scroll-py-4 px-4 pt-4 pb-1">
           <Field>
             <Field.Label>{language.t("dialog.project.edit.name")}</Field.Label>
             <TextInputV2
               autofocus
+              dir="auto"
               appearance="large"
               class="!w-full"
               value={model.store.name}
@@ -45,7 +46,7 @@ export function DialogEditProjectV2(props: { project: LocalProject; server: Serv
               <button
                 type="button"
                 aria-label={language.t("dialog.project.edit.icon.alt")}
-                class="relative size-16 shrink-0 cursor-pointer overflow-hidden rounded-[6px] outline outline-1 outline-transparent transition-[background-color,outline-color] focus-visible:outline-v2-border-border-focus"
+                class="group relative size-16 shrink-0 cursor-pointer overflow-hidden rounded-[6px] outline outline-1 outline-transparent transition-[background-color,outline-color] focus-visible:outline-v2-border-border-focus"
                 classList={{
                   "bg-v2-overlay-simple-overlay-hover outline-v2-border-border-focus": model.store.dragOver,
                 }}
@@ -67,7 +68,7 @@ export function DialogEditProjectV2(props: { project: LocalProject; server: Serv
                   class="!size-16 [&_[data-slot=project-avatar-surface]]:!rounded-[6px] [&_[data-slot=project-avatar-surface]]:!text-[32px]"
                 />
                 <span
-                  class="pointer-events-none absolute inset-0 flex items-center justify-center rounded-[6px] bg-v2-background-bg-contrast/80 text-v2-icon-icon-contrast backdrop-blur-[2px] transition-opacity"
+                  class="pointer-events-none absolute inset-0 group-focus-visible:opacity-100 flex items-center justify-center rounded-[6px] bg-v2-background-bg-contrast/80 text-v2-icon-icon-contrast backdrop-blur-[2px] transition-opacity"
                   classList={{
                     "opacity-100": model.store.iconHover,
                     "opacity-0": !model.store.iconHover,
@@ -85,7 +86,7 @@ export function DialogEditProjectV2(props: { project: LocalProject; server: Serv
                 class="hidden"
                 onChange={model.inputChange}
               />
-              <div class="flex select-none flex-col gap-[6px] text-[11px] font-[440] leading-none tracking-[0.05px] text-v2-text-text-muted">
+              <div class="flex min-w-0 select-none flex-col gap-[6px] break-words text-[11px] font-[440] leading-4 tracking-[0.05px] text-v2-text-text-muted">
                 <span>{language.t("dialog.project.edit.icon.hint")}</span>
                 <span>{language.t("dialog.project.edit.icon.recommended")}</span>
               </div>
@@ -97,7 +98,7 @@ export function DialogEditProjectV2(props: { project: LocalProject; server: Serv
               <div class="select-none text-[13px] font-[530] leading-none tracking-[-0.04px] text-v2-text-text-base">
                 {language.t("dialog.project.edit.color")}
               </div>
-              <div class="-ml-1 flex gap-1.5">
+              <div class="flex flex-wrap gap-1.5">
                 <For each={PROJECT_AVATAR_VARIANTS}>
                   {(color) => (
                     <button

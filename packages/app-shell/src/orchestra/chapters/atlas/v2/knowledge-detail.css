@@ -12,6 +12,8 @@
   gap: 14px;
   color: var(--mx-dim);
   font-size: var(--atv-meta);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 .atk-proposal > header time {
   margin-inline-start: auto;
@@ -23,8 +25,9 @@
   margin-block: 14px 8px;
   overflow-wrap: anywhere;
   font-size: var(--atv-body);
-  line-height: 1.65;
+  line-height: 1.5;
   font-weight: 550;
+  font-family: var(--mx-emphasis);
 }
 .atlas-v2 .atk-proposal p {
   max-inline-size: 76ch;
@@ -56,11 +59,15 @@
 .atk-fact-state-grid span {
   color: var(--mx-dim);
   font-size: var(--atv-meta);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 .atk-fact-state-grid strong {
   font-size: var(--atv-control);
   font-weight: 500;
   overflow-wrap: anywhere;
+  font-family: var(--mx-emphasis);
+  line-height: 1.5;
 }
 .atk-provenance-list {
   display: grid;
@@ -72,6 +79,9 @@
   gap: 6px;
   padding: 12px;
   border-inline-start: 2px solid var(--mx-line);
+  min-inline-size: 0;
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--mx-soft);
 }
 .atk-provenance-list p {
   font-size: var(--atv-control);
@@ -85,6 +95,7 @@
   display: flex;
   align-items: flex-start;
   gap: 10px;
+  min-inline-size: 0;
 }
 .atk-change-refs span {
   min-inline-size: 0;
@@ -99,6 +110,8 @@
   overflow-wrap: anywhere;
   padding: 9px 0;
   cursor: pointer;
+  border-radius: var(--orchestra-radius-sm);
+  min-block-size: var(--atv-control-height, 36px);
 }
 .atk-diff pre {
   min-inline-size: 0;
@@ -121,6 +134,8 @@
 .atk-related-facts > div > span {
   color: var(--mx-dim);
   font-size: var(--atv-meta);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 .atk-related-facts .mx-btn {
   max-inline-size: 100%;
@@ -154,6 +169,8 @@
   font-size: var(--atv-body);
   font-weight: 550;
   overflow-wrap: anywhere;
+  font-family: var(--mx-emphasis);
+  line-height: 1.45;
 }
 .atk-territory-coverage {
   padding-block-start: 14px;
@@ -167,6 +184,9 @@
   gap: 8px;
   list-style: none;
   cursor: pointer;
+  min-block-size: var(--atv-control-height, 36px);
+  border-radius: var(--orchestra-radius-sm);
+  overflow-wrap: anywhere;
 }
 .atk-territory-coverage dl {
   display: grid;
@@ -182,6 +202,8 @@
 .atk-territory-coverage dd {
   text-align: end;
   overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+  margin: 0;
 }
 .atk-territory-coverage > code {
   display: block;
@@ -265,17 +287,22 @@
 .atk-library-identity dl,
 .atk-library-identity dd {
   margin-block-start: var(--atk-library-small-gap);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 .atk-fact-help {
   margin-block: var(--atk-library-gap);
   font-size: var(--orchestra-font-size-md);
   color: var(--mx-dim);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
 }
 .atk-anchor-name {
   display: block;
   margin-block-start: var(--atk-library-small-gap);
   font-size: var(--orchestra-font-size-lg);
   overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 .atw-fact-detail .atv-identity {
   margin-block: var(--atk-library-small-gap);
@@ -296,5 +323,48 @@
   }
   .atk-library .atk-library-filter-fields > .atk-select {
     flex-basis: 100%;
+  }
+}
+
+.atk-change-refs > div {
+  padding: 10px 12px;
+  border: 1px solid var(--mx-line);
+  background: var(--mx-soft);
+  border-radius: var(--orchestra-radius-sm);
+  flex-wrap: wrap;
+}
+.atk-change-refs > div > code {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+.atk-change-refs > div > span {
+  flex: 1 1 160px;
+}
+.atk-diff pre:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+}
+.atk-fact-help[open] {
+  padding: 0 12px 12px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-soft);
+}
+.atk-provenance-list > div > .atk-state {
+  justify-self: start;
+}
+.atk-provenance-list > div > code {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+.atlas-v2 .atk-reasoning-text {
+  max-inline-size: 78ch;
+}
+@container atlas-v2 (max-width: 420px) {
+  .atk-related-facts > div > .mx-btn,
+  .atk-fact-reasoning .atk-error > .mx-btn {
+    min-block-size: 36px;
+    justify-content: center;
+    white-space: normal;
   }
 }

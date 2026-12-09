@@ -101,10 +101,31 @@ test("Monitor keeps its categories and manual readings visible in a compact wind
   expect(diskReads).toBe(1)
   await page.screenshot({ path: test.info().outputPath("monitor-worktrees.png") })
   const registration = monitor.getByText("Registration and use check", { exact: true })
-  await registration.click()
+  await registration.focus()
+  await registration.press("Enter")
+  await expect(registration).toBeFocused()
+  await expect(registration.locator("..")).toHaveAttribute("open", "")
   await expect(monitor.getByText(worktree.projectID, { exact: true })).toBeVisible()
+  const evidence = monitor.locator(".activity-worktree-evidence")
+  await expect(evidence.locator("dl")).toHaveCSS("overflow-wrap", "anywhere")
+  await expect.poll(() => evidence.evaluate((element) => {
+    const bounds = element.getBoundingClientRect()
+    const details = element.querySelector("dl")!.getBoundingClientRect()
+    return details.width > 0 && details.left >= bounds.left - 1 && details.right <= bounds.right + 1
+  })).toBe(true)
   await expect(monitor.getByRole("button", { name: "Read use proof" })).toBeVisible()
   await expect(monitor.getByRole("rowheader", { name: worktree.directory, exact: true })).toBeVisible()
+  await page.setViewportSize({ width: 390, height: 740 })
+  const tableScroll = monitor.locator(".activity-table-scroll")
+  await expect(tableScroll).toBeVisible()
+  await expect.poll(() => tableScroll.evaluate((element) => {
+    const bounds = element.getBoundingClientRect()
+    const region = element.closest('[data-mx-page="activity"]')!.getBoundingClientRect()
+    return bounds.width > 0 && bounds.left >= region.left - 1 && bounds.right <= region.right + 1 &&
+      element.scrollWidth >= element.clientWidth
+  })).toBe(true)
+  await page.screenshot({ path: test.info().outputPath("monitor-worktrees-compact-details.png") })
+  await page.setViewportSize({ width: 1050, height: 690 })
   await registration.click()
 
   const failure = Promise.withResolvers<void>()

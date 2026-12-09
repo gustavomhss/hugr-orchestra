@@ -126,11 +126,11 @@ export function KnowledgeFactRow(props: {
               </span>
             </Show>
           </span>
-          <strong>{props.fact.claim || language.t("orchestra.atlas.knowledge.noClaim")}</strong>
+          <strong dir="auto">{props.fact.claim || language.t("orchestra.atlas.knowledge.noClaim")}</strong>
           <FactConfidence fact={props.fact} compact />
           <span class="atk-fact-path">
             <Icon name="code" />
-            <code>{props.fact.file || props.fact.anchor?.qualifiedPath || "—"}</code>
+            <code dir="ltr" title={props.fact.file || props.fact.anchor?.qualifiedPath || undefined}>{props.fact.file || props.fact.anchor?.qualifiedPath || "—"}</code>
           </span>
         </span>
         <Icon name="arrow" />

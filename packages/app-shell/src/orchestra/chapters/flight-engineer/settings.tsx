@@ -247,6 +247,7 @@ export function FlightSettings(props: { flight: Flight }) {
             >
               <form
                 class="fe-key-form"
+                aria-busy={store.busy}
                 onSubmit={(event) => {
                   event.preventDefault()
                   void saveKey()
@@ -330,6 +331,8 @@ export function FlightSettings(props: { flight: Flight }) {
           <div class="fe-setting-control">
             <input
               class="fe-input"
+              dir="ltr"
+              spellcheck={false}
               aria-label={t("orchestra.flightEngineer.model")}
               placeholder={t("orchestra.flightEngineer.model.default")}
               value={store.settings?.answerModel ?? ""}

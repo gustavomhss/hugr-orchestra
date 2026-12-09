@@ -25,7 +25,7 @@
   font-size: var(--orchestra-font-size-md);
   line-height: 1.6;
 }
-.ati-coverage-consequence > strong { color: var(--mx-strong); }
+.ati-coverage-consequence > strong { color: var(--mx-strong); font-family: var(--mx-emphasis); overflow-wrap: anywhere; }
 .ati-form {
   display: grid;
   grid-template-columns: minmax(130px, 1fr) auto minmax(130px, 1fr) minmax(120px, 1.2fr) auto;
@@ -43,9 +43,12 @@
 .ati-form input {
   font-family: var(--mx-mono);
   min-inline-size: 0;
+  caret-color: currentColor;
 }
 .ati-scope-note {
   padding-block: 12px;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
 }
 .ati-progress {
   display: flex;
@@ -62,7 +65,8 @@
   overflow-wrap: anywhere;
 }
 .ati-progress strong {
-  font: 500 var(--orchestra-font-size-lg) / 1.6 var(--mx-sans);
+  font: 500 var(--orchestra-font-size-lg) / 1.5 var(--mx-emphasis);
+  overflow-wrap: anywhere;
 }
 .ati-progress p {
   color: var(--mx-dim);
@@ -125,10 +129,11 @@
   gap: 5px;
   font-size: var(--orchestra-font-size-sm);
   color: var(--mx-dim);
+  line-height: 1.5;
 }
 .ati-summary strong {
   color: var(--mx-strong);
-  font: 500 var(--orchestra-font-size-3xl) / 1.2 var(--mx-emphasis);
+  font: 600 var(--orchestra-font-size-3xl) / 1.2 var(--mx-emphasis);
   font-variant-numeric: tabular-nums;
 }
 .ati-coverage {
@@ -146,6 +151,8 @@
   cursor: pointer;
   list-style: none;
   line-height: 1.6;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 .ati-coverage > summary {
   border-radius: var(--orchestra-radius-md);
@@ -167,6 +174,7 @@
 .ati-coverage summary > strong {
   font-weight: 500;
   color: var(--mx-strong);
+  font-family: var(--mx-emphasis);
 }
 .ati-coverage summary > span:nth-of-type(2) {
   flex: 1;
@@ -180,8 +188,9 @@
 }
 .ati-coverage-sides h3 {
   color: var(--mx-strong);
-  font: 500 var(--orchestra-font-size-lg) / 1.5 var(--mx-emphasis);
+  font: 600 var(--orchestra-font-size-lg) / 1.5 var(--mx-emphasis);
   margin-block-end: 10px;
+  overflow-wrap: anywhere;
 }
 .ati-coverage-sides code {
   font: 400 var(--orchestra-font-size-xs) / 1.6 var(--mx-mono);
@@ -211,10 +220,13 @@
   margin-block-start: 24px;
 }
 .ati-toolbar label:first-child {
-  flex: 0 0 240px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  flex: 0 1 240px;
 }
 .ati-toolbar label:nth-child(2) {
-  flex: 1;
+  min-inline-size: 0;
+  flex: 1 1 180px;
   max-inline-size: 420px;
 }
 .ati-toolbar > span {
@@ -282,7 +294,7 @@
   min-inline-size: 0;
 }
 .ati-row strong {
-  font: 500 var(--orchestra-font-size-lg) / 1.5 var(--mx-emphasis);
+  font: 600 var(--orchestra-font-size-lg) / 1.5 var(--mx-emphasis);
   overflow-wrap: anywhere;
 }
 .ati-row code {
@@ -457,7 +469,12 @@
   font-size: var(--orchestra-font-size-sm);
   line-height: 1.6;
 }
+.ati-diff pre:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+}
 .ati-diff pre {
+  scroll-padding: 12px;
   margin: 0;
   padding: 18px 0;
   max-block-size: min(600px, 60dvh);
@@ -481,7 +498,13 @@
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
 }
+.ati-history-read > summary:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+  border-radius: var(--orchestra-radius-md);
+}
 .ati-history-read > summary {
+  min-inline-size: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 4px 12px;
@@ -740,5 +763,38 @@
   .ati-progress {
     align-items: start;
     flex-wrap: wrap;
+  }
+}
+
+.ati-error details > summary,
+.ati-witness-identity > summary {
+  min-block-size: 36px;
+  padding-block: 6px;
+  border-radius: var(--orchestra-radius-sm);
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.ati-page .ati-witness-identity > summary:focus-visible,
+.ati-page .ati-error details > summary:focus-visible {
+  outline-offset: -2px;
+}
+.ati-revisions > .wf-ic {
+  flex: none;
+}
+@container atlas-frame (max-width: 420px) {
+  .ati-witness dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .ati-witness dd + dt {
+    margin-block-start: 8px;
+  }
+  .ati-witness > .mx-btn {
+    inline-size: 100%;
+    min-block-size: 36px;
+    justify-content: center;
+  }
+  .ati-summary > span {
+    flex: 1 1 120px;
   }
 }

@@ -102,7 +102,7 @@ export function AtlasQueryLibrary(props: { active: boolean; api: AtlasWorkspaceA
         <For
           each={entries()}
           fallback={
-            <div class="atq-empty">
+            <div class="atq-empty" role="status">
               <Icon name="search" />
               <h2>{language.t("orchestra.atlas.query.savedEmpty")}</h2>
               <p>{language.t("orchestra.atlas.query.savedEmptyHint")}</p>
@@ -116,9 +116,9 @@ export function AtlasQueryLibrary(props: { active: boolean; api: AtlasWorkspaceA
                   <Icon name="fact" />
                 </span>
                 <span>
-                  <strong>{entry.title}</strong>
+                  <strong dir="auto" title={entry.title}>{entry.title}</strong>
                   <small>
-                    <code>{entry.artifactId.slice(0, 12)}</code>
+                    <code dir="ltr" title={entry.artifactId}>{entry.artifactId.slice(0, 12)}</code>
                   </small>
                 </span>
                 <Icon name="arrow" />
@@ -162,6 +162,7 @@ export function AtlasQueryLibrary(props: { active: boolean; api: AtlasWorkspaceA
           <label class="mx-field">
             <span>{language.t("orchestra.atlas.query.title")}</span>
             <input
+              dir="auto"
               value={state.title}
               maxlength="200"
               disabled={state.busy}

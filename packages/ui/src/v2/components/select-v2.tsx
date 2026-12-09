@@ -99,6 +99,7 @@ export function SelectV2<T>(props: SelectV2Props<T>) {
   }
 
   const keyFor = (item: T) => (local.value ? local.value(item) : String(item as string))
+  const labelFor = (item: T) => local.label ? local.label(item) : String(item as string)
 
   const move = (item: T | undefined) => {
     if (!local.onHighlight) return
@@ -139,7 +140,7 @@ export function SelectV2<T>(props: SelectV2Props<T>) {
       sectionComponent={(sectionProps) => (
         <Kobalte.Section>
           <Show when={sectionProps.section.rawValue.category}>
-            <div data-slot="menu-v2-group-label">{sectionProps.section.rawValue.category}</div>
+            <div data-slot="menu-v2-group-label" dir="auto">{sectionProps.section.rawValue.category}</div>
           </Show>
         </Kobalte.Section>
       )}
@@ -147,6 +148,7 @@ export function SelectV2<T>(props: SelectV2Props<T>) {
         <Kobalte.Item
           {...itemProps}
           data-component="menu-v2-item"
+          title={labelFor(itemProps.item.rawValue)}
           onPointerEnter={() => move(itemProps.item.rawValue)}
           onPointerMove={() => move(itemProps.item.rawValue)}
           onFocus={() => move(itemProps.item.rawValue)}
@@ -154,9 +156,7 @@ export function SelectV2<T>(props: SelectV2Props<T>) {
           <Kobalte.ItemLabel data-slot="menu-v2-item-content" as="span">
             {local.children
               ? local.children(itemProps.item.rawValue)
-              : local.label
-                ? local.label(itemProps.item.rawValue)
-                : String(itemProps.item.rawValue as string)}
+              : <bdi>{labelFor(itemProps.item.rawValue)}</bdi>}
           </Kobalte.ItemLabel>
           <Kobalte.ItemIndicator data-slot="menu-v2-item-indicator" forceMount>
             <CheckSmall />
@@ -180,6 +180,7 @@ export function SelectV2<T>(props: SelectV2Props<T>) {
         data-invalid={local.invalid ? "" : undefined}
         data-numeric={local.numeric ? "" : undefined}
         disabled={local.disabled}
+        aria-invalid={local.invalid ? true : undefined}
         data-disabled={local.disabled ? "" : undefined}
         classList={{
           ...local.classList,
@@ -187,11 +188,10 @@ export function SelectV2<T>(props: SelectV2Props<T>) {
         }}
       >
         <div data-slot="select-v2-value">
-          <Kobalte.Value<T> data-slot="select-v2-value-text" class={local.valueClass}>
+          <Kobalte.Value<T> data-slot="select-v2-value-text" class={local.valueClass} title={local.current != null ? labelFor(local.current) : local.placeholder}>
             {(st) => {
               const selected = st.selectedOption()
-              if (local.label && selected != null) return local.label(selected)
-              return selected != null ? (selected as string) : ""
+              return selected != null ? <bdi>{labelFor(selected)}</bdi> : local.placeholder ?? ""
             }}
           </Kobalte.Value>
         </div>

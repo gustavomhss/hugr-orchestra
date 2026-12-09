@@ -11,6 +11,7 @@
   padding: 0 4px;
   overflow-wrap: anywhere;
   white-space: normal;
+  text-align: center;
   user-select: none;
 
   border-radius: 2px;
@@ -34,4 +35,8 @@
   border: 0;
   background: var(--v2-background-bg-accent);
   color: var(--v2-text-text-contrast);
+}
+
+[data-component="tag"]:where([data-variant]:not([data-size])) > :is(svg, [data-component="icon"]) {
+  flex: none;
 }

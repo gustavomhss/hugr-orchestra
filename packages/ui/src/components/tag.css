@@ -7,6 +7,9 @@
   white-space: normal;
   align-items: center;
   justify-content: center;
+  text-align: center;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
   user-select: none;
 
   border-radius: var(--radius-xs);
@@ -16,7 +19,7 @@
 
   &[data-size="normal"] {
     min-block-size: 18px;
-    padding: 0 6px;
+    padding: 1px 6px;
 
     /* text-12-medium */
     font-family: var(--font-family-sans);
@@ -29,7 +32,7 @@
 
   &[data-size="large"] {
     min-block-size: 22px;
-    padding: 0 8px;
+    padding: 1px 8px;
 
     /* text-14-medium */
     font-family: var(--font-family-sans);

@@ -66,7 +66,7 @@
   margin: 0;
   overflow-wrap: anywhere;
   color: var(--mx-strong);
-  font: 600 var(--orchestra-font-size-xl) / 1.4 var(--mx-sans);
+  font: 600 var(--orchestra-font-size-xl) / 1.4 var(--mx-emphasis);
 }
 
 .atv-ownership-path,
@@ -96,6 +96,8 @@
   cursor: pointer;
   min-block-size: var(--ato-control-height);
   padding-block: var(--ato-small);
+  border-radius: var(--orchestra-radius-sm);
+  line-height: 1.5;
 }
 
 .atv-ownership-scope-details[open] > :not(summary),
@@ -142,6 +144,8 @@
   background: var(--mx-raised);
   color: var(--mx-strong);
   font-size: var(--atv-control);
+  line-height: 1.4;
+  cursor: pointer;
 }
 
 .atv-ownership-actions {
@@ -152,6 +156,7 @@
   gap: 8px;
   max-inline-size: 100%;
   padding-block-start: calc(var(--atw-section-gap, 24px) + var(--atw-control-gap, 12px));
+  min-inline-size: 0;
 }
 
 .atlas-v2 .atv-ownership-intro {
@@ -159,7 +164,8 @@
   overflow-wrap: anywhere;
   color: var(--mx-dim);
   font-size: var(--atv-control);
-  line-height: 1.6;
+  line-height: 1.65;
+  text-wrap: pretty;
 }
 
 .atv-ownership-overview {
@@ -179,6 +185,7 @@
 
 .atlas-v2 .atv-ownership-overview h2 {
   margin-block-end: 6px;
+  overflow-wrap: anywhere;
 }
 
 .atv-ownership-overview .atk-owner-declaration {
@@ -188,6 +195,8 @@
 .atv-ownership-overview .atk-owner-declaration strong {
   font-size: var(--orchestra-font-size-lg);
   font-weight: 600;
+  line-height: 1.5;
+  font-family: var(--mx-emphasis);
 }
 
 .atv-ownership-page .atv-document-layout {
@@ -216,15 +225,20 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--ato-small);
   padding-block-end: var(--ato-padding);
+  min-inline-size: 0;
 }
 
 .atlas-v2.atv-ownership-page .atv-document-title h2 {
   margin: 0;
   font: 600 var(--orchestra-font-size-2xl) / 1.4 var(--mx-emphasis);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 
 .atv-ownership-page .atv-document-title .atv-note {
   font-size: var(--atv-meta);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .atlas-v2.atv-ownership-page .atv-document-lead {
@@ -241,6 +255,8 @@
   border: 0;
   border-radius: var(--orchestra-radius-sm);
   background: var(--mx-soft);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
 }
 
 .atv-document-origin {
@@ -254,6 +270,9 @@
   min-block-size: var(--ato-control-height);
   padding-block: var(--ato-small);
   cursor: pointer;
+  max-inline-size: 100%;
+  border-radius: var(--orchestra-radius-sm);
+  overflow-wrap: anywhere;
 }
 
 .atv-document-origin > summary:hover {
@@ -289,6 +308,7 @@
   overflow-wrap: anywhere;
   margin-block-start: 18px;
   font-size: var(--atv-control);
+  line-height: 1.5;
 }
 
 .atv-ownership-evidence {
@@ -298,6 +318,8 @@
   border: var(--ato-hairline) solid var(--atv-line);
   border-radius: var(--orchestra-radius-lg);
   background: var(--ato-context);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 
 /* The side panel must not squeeze the scope between its full path and both actions. */

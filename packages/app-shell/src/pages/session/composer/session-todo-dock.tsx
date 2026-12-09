@@ -7,7 +7,7 @@ import { useSpring } from "@orchestra/ui/motion-spring"
 import { TextReveal } from "@orchestra/ui/text-reveal"
 import { TextStrikethrough } from "@orchestra/ui/text-strikethrough"
 import { createFrameResizeObserver } from "@/utils/frame-resize-observer"
-import { Index, createEffect, createMemo, createSignal, onCleanup } from "solid-js"
+import { Index, createEffect, createMemo, createSignal, createUniqueId, onCleanup } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useLanguage } from "@/context/language"
 
@@ -58,6 +58,7 @@ export function SessionTodoDock(props: {
   dockProgress: number
 }) {
   const language = useLanguage()
+  const listID = createUniqueId()
   const [store, setStore] = createStore({
     height: 78,
   })
@@ -115,15 +116,8 @@ export function SessionTodoDock(props: {
       <div ref={contentRef}>
         <div
           data-action="session-todo-toggle"
-          class="flex items-center gap-2 overflow-visible h-[42px] pl-4 pr-2"
-          role="button"
-          tabIndex={0}
+          class="flex items-center min-w-0 gap-2 overflow-visible h-[42px] ps-4 pe-2 cursor-pointer"
           onClick={props.onToggle}
-          onKeyDown={(event) => {
-            if (event.key !== "Enter" && event.key !== " ") return
-            event.preventDefault()
-            props.onToggle()
-          }}
         >
           <span
             class="cursor-default inline-flex items-baseline shrink-0 overflow-visible font-[440] text-[length:var(--orchestra-font-size-md)] leading-5 tracking-[-0.04px] text-v2-text-text-muted"
@@ -151,7 +145,9 @@ export function SessionTodoDock(props: {
           </span>
           <div
             data-slot="session-todo-preview"
-            class="ml-1 min-w-0 overflow-hidden"
+            class="ms-1 min-w-0 overflow-hidden"
+            dir="auto"
+            title={props.collapsed ? preview() : undefined}
             style={{
               flex: "1 1 auto",
               "max-width": "100%",
@@ -169,7 +165,7 @@ export function SessionTodoDock(props: {
               truncate
             />
           </div>
-          <div class="ml-auto">
+          <div class="ms-auto shrink-0">
             <IconButton
               data-action="session-todo-toggle-button"
               data-collapsed={props.collapsed ? "true" : "false"}
@@ -186,12 +182,15 @@ export function SessionTodoDock(props: {
                 props.onToggle()
               }}
               aria-label={props.collapsed ? props.expandLabel : props.collapseLabel}
+              aria-expanded={!props.collapsed}
+              aria-controls={listID}
             />
           </div>
         </div>
 
         <div
           data-slot="session-todo-list"
+          id={listID}
           aria-hidden={props.collapsed || off()}
           classList={{
             "pointer-events-none": hide() > 0.1,
@@ -217,7 +216,7 @@ function TodoList(props: { todos: Todo[] }) {
   return (
     <div class="relative">
       <div
-        class="px-3 pb-11 flex flex-col gap-1.5 max-h-42 overflow-y-auto no-scrollbar"
+        class="px-3 pb-11 flex flex-col gap-1.5 max-h-42 overflow-y-auto overscroll-contain [scrollbar-width:thin] scroll-py-2"
         style={{ "overflow-anchor": "none" }}
         onScroll={(e) => {
           setStore("stuck", e.currentTarget.scrollTop > 0)

@@ -8,6 +8,9 @@
   border-block-end: 1px solid var(--mx-line);
   color: var(--mx-dim);
   font-size: var(--atv-meta);
+  flex-wrap: wrap;
+  min-inline-size: 0;
+  line-height: 1.5;
 }
 .ats-source-strip > div {
   display: grid;
@@ -17,6 +20,8 @@
 .ats-source-strip strong {
   color: var(--mx-strong);
   font-weight: 500;
+  font-family: var(--mx-emphasis);
+  overflow-wrap: anywhere;
 }
 .ats-source-strip > span {
   min-inline-size: 0;
@@ -31,6 +36,7 @@
 }
 .ats-source-strip code {
   overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 .ats-layout {
   display: grid;
@@ -53,9 +59,12 @@
   padding: 4px;
   margin: -4px;
   scrollbar-width: thin;
+  scroll-padding-block: var(--atv-tight);
 }
 .ats-browser nav > button {
   display: flex;
+  inline-size: 100%;
+  min-block-size: var(--atv-touch-height);
   align-items: center;
   gap: 12px;
   min-inline-size: 0;
@@ -68,10 +77,10 @@
   transition: background-color var(--orchestra-duration-fast) var(--orchestra-ease-out),
     border-color var(--orchestra-duration-fast) var(--orchestra-ease-out);
 }
-.ats-browser nav > button:hover {
+.ats-browser nav > button:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--mx-soft);
 }
-.ats-browser nav > button:active {
+.ats-browser nav > button:active:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--orchestra-overlay-pressed);
 }
 .ats-browser nav > button[aria-current="page"] {
@@ -84,6 +93,8 @@
 }
 .ats-browser nav > button > span:not(.ats-screen-icon) {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1;
   gap: 5px;
   min-inline-size: 0;
 }
@@ -91,11 +102,17 @@
   font-size: var(--atv-control);
   font-weight: 500;
   overflow-wrap: anywhere;
+  font-family: var(--mx-emphasis);
+  line-height: 1.5;
 }
 .ats-browser nav code {
   overflow-wrap: anywhere;
   color: var(--mx-dim);
   font-size: var(--atv-meta);
+}
+.ats-browser nav > .atk-inline-empty {
+  grid-column: 1 / -1;
+  overflow-wrap: anywhere;
 }
 .ats-browser nav > button > .wf-ic {
   margin-inline-start: auto;
@@ -125,9 +142,10 @@
 }
 .atlas-v2 .ats-detail-head h2 {
   margin-block: 8px 10px;
-  font: 500 var(--orchestra-font-size-3xl) / 1.25 var(--mx-emphasis);
+  font: 600 var(--orchestra-font-size-3xl) / 1.25 var(--mx-emphasis);
   letter-spacing: -0.025em;
   overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 .ats-detail-head > code {
   overflow-wrap: anywhere;
@@ -149,10 +167,15 @@
   gap: 10px;
   color: var(--mx-dim);
   font-size: var(--atv-meta);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 .ats-binding-label strong {
   color: var(--mx-strong);
   font-weight: 500;
+  font-family: var(--mx-emphasis);
+  overflow-wrap: anywhere;
 }
 .ats-binding-connector {
   display: flex;
@@ -208,6 +231,8 @@
   font-size: var(--atv-control);
   font-weight: 550;
   line-height: 1.5;
+  font-family: var(--mx-emphasis);
+  overflow-wrap: anywhere;
 }
 .atlas-v2 .ats-shared > p,
 .atlas-v2 .ats-investigate > p {
@@ -262,10 +287,14 @@
   min-inline-size: 0;
   overflow-wrap: anywhere;
   color: var(--mx-dim);
+  line-height: 1.5;
 }
 .ats-evidence dd,
 .ats-coverage dd {
   overflow-wrap: anywhere;
+  min-inline-size: 0;
+  margin: 0;
+  line-height: 1.5;
 }
 .ats-evidence details {
   margin-block-start: 18px;
@@ -278,8 +307,17 @@
   font-size: var(--atv-meta);
   list-style: none;
   cursor: pointer;
+  border-radius: var(--orchestra-radius-sm);
+  min-block-size: var(--atv-control-height, 36px);
+  overflow-wrap: anywhere;
+}
+.ats-evidence pre:focus-visible,
+.ats-section-capture pre:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
 }
 .ats-evidence pre {
+  scroll-padding: 12px;
   max-block-size: min(360px, 55dvh);
   max-inline-size: 100%;
   overflow: auto;
@@ -300,6 +338,8 @@
   font-size: var(--atv-meta);
   font-weight: 550;
   color: var(--mx-dim);
+  overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 .ats-dependencies > button {
   display: flex;
@@ -346,6 +386,10 @@
 }
 .ats-coverage > summary {
   display: flex;
+  flex-wrap: wrap;
+  min-inline-size: 0;
+  min-block-size: 36px;
+  overflow-wrap: anywhere;
   align-items: center;
   gap: 10px;
   font-size: var(--atv-control);
@@ -422,6 +466,8 @@
   font-size: var(--atv-control);
 }
 .ats-saved small {
+  overflow-wrap: anywhere;
+  line-height: 1.5;
   color: var(--mx-dim);
   font-size: var(--atv-meta);
 }
@@ -467,7 +513,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .ats-browser nav {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
     max-block-size: 290px;
   }
   .ats-detail {
@@ -561,6 +607,8 @@
   font-size: var(--atv-meta);
 }
 .ats-section-code summary {
+  min-block-size: 36px;
+  padding-block: 6px;
   cursor: pointer;
   line-height: 1.7;
   overflow-wrap: anywhere;
@@ -579,6 +627,7 @@
   color: var(--mx-dim);
 }
 .ats-section-capture pre {
+  scroll-padding: 12px;
   max-inline-size: 100%;
   max-block-size: min(360px, 55dvh);
   overflow: auto;
@@ -592,4 +641,87 @@
   margin-block-start: 18px;
   overflow-wrap: anywhere;
   color: var(--mx-dim);
+}
+
+.ats-source-strip > .wf-ic {
+  flex: none;
+}
+.ats-browser nav > button {
+  scroll-margin-block: 4px;
+}
+.ats-evidence summary > .wf-ic,
+.ats-coverage > summary > .wf-ic {
+  flex: none;
+}
+@container atlas-frame (max-width: 420px) {
+  .ats-source-strip > div {
+    flex: 1 1 120px;
+  }
+  .ats-source-strip > span {
+    flex-basis: 100%;
+    margin-inline-start: 0;
+  }
+  .ats-saved {
+    padding: 14px;
+  }
+  .ats-component {
+    padding: 14px;
+    gap: 10px;
+  }
+  .ats-evidence dd + dt,
+  .ats-coverage dd + dt {
+    margin-block-start: 8px;
+  }
+}
+
+.ats-binding-label {
+  flex-wrap: wrap;
+}
+.ats-binding-label > .wf-ic,
+.ats-shared button > .wf-ic,
+.ats-dependencies > button > .wf-ic {
+  flex: none;
+}
+.ats-shared button:dir(rtl) > .wf-ic,
+.ats-dependencies > button:dir(rtl) > .wf-ic:last-child {
+  transform: scaleX(-1);
+}
+.ats-section-chain ol {
+  padding-inline-start: 24px;
+}
+.ats-section-chain li {
+  padding-block-end: 12px;
+  border-block-end: 1px solid var(--mx-line);
+}
+.ats-section-capture pre {
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+}
+.ats-section-gaps > p {
+  padding: 10px 12px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--mx-soft);
+}
+@container atlas-frame (max-width: 420px) {
+  .ats-section-code {
+    padding: 14px;
+  }
+  .ats-section-renderer,
+  .ats-section-adapter {
+    padding: 12px;
+  }
+  .ats-section-code .mx-btn,
+  .ats-evidence > .mx-btn {
+    inline-size: 100%;
+    justify-content: center;
+    min-block-size: 36px;
+    white-space: normal;
+  }
+  .ats-investigate .atk-actions > .mx-btn {
+    flex: 1 1 112px;
+    justify-content: center;
+    min-block-size: 36px;
+    white-space: normal;
+  }
 }

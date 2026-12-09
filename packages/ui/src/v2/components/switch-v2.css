@@ -3,7 +3,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  cursor: default;
+  min-inline-size: 0;
+  cursor: pointer;
 
   [data-slot="switch-input"] {
     position: absolute;
@@ -67,11 +68,11 @@
     min-width: 0;
     overflow-wrap: anywhere;
     user-select: none;
-    color: var(--v2-text-text-faint);
+    color: var(--v2-text-text-muted);
     font-size: 11px;
     font-style: normal;
     font-weight: 440;
-    line-height: 16px;
+    line-height: 1.45;
     letter-spacing: 0.05px;
     font-variation-settings: "slnt" 0;
   }
@@ -159,11 +160,11 @@
     transform: translateX(-7px);
   }
 
-  &[data-disabled] {
+  &:is([data-disabled], [aria-disabled="true"]) {
     cursor: not-allowed;
   }
 
-  &[data-disabled] [data-slot="switch-control"] {
+  &:is([data-disabled], [aria-disabled="true"]) [data-slot="switch-control"] {
     opacity: 0.5;
   }
 

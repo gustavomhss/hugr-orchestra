@@ -16,15 +16,15 @@ export function AtlasMemoryPullRequests(props: { records: readonly AtlasMemoryPr
       </Show>
       <For
         each={props.records.toReversed()}
-        fallback={<p class="atk-inline-empty">{language.t("orchestra.atlas.knowledge.prHistoryEmpty")}</p>}
+        fallback={<p class="atk-inline-empty" role="status">{language.t("orchestra.atlas.knowledge.prHistoryEmpty")}</p>}
       >
         {(record) => (
           <details class="atk-pr-record">
             <summary>
               <Icon name="branch" />
-              <strong>{record.title || record.prId}</strong>
+              <strong dir="auto" title={record.title || record.prId}>{record.title || record.prId}</strong>
               <Show when={record.title}>
-                <code>{record.prId}</code>
+                <code dir="ltr">{record.prId}</code>
               </Show>
               <Icon name="chev" />
             </summary>
@@ -34,14 +34,14 @@ export function AtlasMemoryPullRequests(props: { records: readonly AtlasMemoryPr
                 each={record.decisions}
                 fallback={<p class="atv-muted">{language.t("orchestra.atlas.knowledge.recordNoText")}</p>}
               >
-                {(line) => <p>{line}</p>}
+                {(line) => <p dir="auto">{line}</p>}
               </For>
               <h3>{language.t("orchestra.atlas.knowledge.prOutcomes")}</h3>
               <For
                 each={record.reviewOutcomes}
                 fallback={<p class="atv-muted">{language.t("orchestra.atlas.knowledge.recordNoText")}</p>}
               >
-                {(line) => <p>{line}</p>}
+                {(line) => <p dir="auto">{line}</p>}
               </For>
             </div>
           </details>
@@ -65,10 +65,10 @@ export function AtlasMemoryOtherRules(props: { rules: readonly AtlasMemoryRule[]
         <For each={props.rules}>
           {(rule) => (
             <div class="atk-memory-rule">
-              <p>{rule.rule}</p>
-              <code>{rule.scope}</code>
+              <p dir="auto">{rule.rule}</p>
+              <code dir="ltr" title={rule.scope}>{rule.scope}</code>
               <Show when={rule.grounding}>
-                <small>{rule.grounding}</small>
+                <small dir="auto">{rule.grounding}</small>
               </Show>
             </div>
           )}

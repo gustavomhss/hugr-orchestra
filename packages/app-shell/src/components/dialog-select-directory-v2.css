@@ -24,6 +24,7 @@
 .directory-picker-v2-path > [role="alert"] {
   flex-basis: 100%;
   margin: 0;
+  line-height: 1.5;
   overflow-wrap: anywhere;
 }
 
@@ -31,8 +32,17 @@
   display: flex;
   flex: 0 1 auto;
   flex-wrap: wrap;
+  min-inline-size: 0;
   max-inline-size: 100%;
-  gap: 2px;
+  align-items: center;
+  gap: 4px;
+}
+
+.directory-picker-v2-actions > button {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .directory-picker-v2-suggestions {
@@ -47,6 +57,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
+  scroll-padding-block: 4px;
   padding: 4px;
   border: 1px solid var(--v2-border-border-base);
   border-radius: var(--orchestra-radius-sm);
@@ -58,10 +69,12 @@
   flex: none;
   min-inline-size: 0;
   overflow: hidden;
-  padding: 6px 8px;
+  min-block-size: 28px;
+  padding: 5px 8px;
   border-radius: var(--orchestra-radius-xs);
   color: var(--v2-text-text-muted);
   font-size: 12px;
+  line-height: 1.5;
   text-align: start;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -127,18 +140,21 @@
   overflow-wrap: anywhere;
   color: var(--v2-text-text-muted);
   font-size: 12px;
+  line-height: 1.5;
   pointer-events: none;
 }
 
 .directory-picker-v2-selection {
   min-inline-size: 0;
   max-block-size: 48px;
+  scroll-padding-block: 4px;
+  overscroll-behavior: contain;
   overflow-y: auto;
   scrollbar-width: thin;
   flex-shrink: 0;
   color: var(--v2-text-text-muted);
   font-size: 12px;
-  line-height: 16px;
+  line-height: 1.5;
   overflow-wrap: anywhere;
 }
 
@@ -153,3 +169,29 @@
   }
 }
 
+.directory-picker-v2-path [data-slot="text-input-v2-input"] {
+  direction: ltr;
+  text-align: start;
+}
+.directory-picker-v2-selection:not(:empty) {
+  padding: 8px 10px;
+  border: 1px solid var(--v2-border-border-base);
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--v2-background-bg-layer-02);
+  box-sizing: border-box;
+  max-block-size: 64px;
+}
+@media (max-width: 420px) {
+  .directory-picker-v2-actions {
+    flex: 1 1 100%;
+  }
+  .directory-picker-v2-actions > button {
+    flex: 1 1 64px;
+    min-block-size: 36px;
+    justify-content: center;
+    text-align: center;
+  }
+  .directory-picker-v2-suggestions button {
+    min-block-size: 36px;
+  }
+}

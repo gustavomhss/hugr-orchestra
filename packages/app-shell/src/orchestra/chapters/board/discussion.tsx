@@ -149,7 +149,7 @@ export function IssueDiscussion(props: {
           <Show
             when={records().length > 0}
             fallback={
-              <div class="board-discussion-empty">
+              <div class="board-discussion-empty" role="status">
                 <b>
                   {t(
                     state.channel === "comments"
@@ -170,7 +170,7 @@ export function IssueDiscussion(props: {
                       fallback={
                         <article class="board-discussion-comment">
                           <header>
-                            <b>{author(note)}</b>
+                            <b dir="auto">{author(note)}</b>
                             <time dateTime={new Date(note.timeCreated).toISOString()}>
                               {props.time(note.timeCreated)}
                             </time>
@@ -203,7 +203,7 @@ export function IssueDiscussion(props: {
                         <span class="board-discussion-record-main">
                           <span class="board-discussion-record-meta">
                             <b>{label(note)}</b>
-                            <span>{author(note)}</span>
+                            <bdi>{author(note)}</bdi>
                             <time dateTime={new Date(note.timeCreated).toISOString()}>
                               {props.time(note.timeCreated)}
                             </time>
@@ -251,7 +251,7 @@ export function IssueDiscussion(props: {
             aria-label={label(note())}
             onKeyDown={(event) => {
               event.stopPropagation()
-              if (event.key !== "Escape") return
+              if (event.key !== "Escape" || event.isComposing || event.defaultPrevented) return
               event.preventDefault()
               back()
             }}
@@ -261,7 +261,7 @@ export function IssueDiscussion(props: {
                 {t(note().kind == null ? "orchestra.board.discussion.backComments" : "orchestra.board.discussion.back")}
               </button>
               <b>{label(note())}</b>
-              <span>{author(note())}</span>
+              <bdi>{author(note())}</bdi>
               <time dateTime={new Date(note().timeCreated).toISOString()}>{props.time(note().timeCreated)}</time>
               <Show when={note().kind != null}><button type="button" class="mx-link" aria-pressed={state.source} onClick={() => setState("source", (source) => !source)}>{t("orchestra.board.discussion.source")}</button></Show>
             </header>

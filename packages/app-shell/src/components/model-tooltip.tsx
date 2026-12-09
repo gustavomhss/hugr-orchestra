@@ -25,9 +25,9 @@ type ModelInfo = {
 
 function ModelTooltipRow(props: { name: JSX.Element; value: JSX.Element }) {
   return (
-    <div class="flex min-w-0 items-center gap-4">
-      <span class="shrink-0 text-v2-text-text-muted">{props.name}</span>
-      <span class="ml-auto min-w-0 truncate text-right text-v2-text-text-base">{props.value}</span>
+    <div class="grid min-w-0 grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-baseline gap-3 leading-5">
+      <span class="min-w-0 break-words text-v2-text-text-muted">{props.name}</span>
+      <span class="min-w-0 break-words [overflow-wrap:anywhere] text-end text-v2-text-text-base" dir="auto">{props.value}</span>
     </div>
   )
 }
@@ -90,12 +90,12 @@ export const ModelTooltip: Component<{ model: ModelInfo; latest?: boolean; free?
       ? language.t("model.tooltip.reasoning.allowed")
       : language.t("model.tooltip.reasoning.none")
   }
-  const context = () => language.t("model.tooltip.context", { limit: props.model.limit.context.toLocaleString() })
+  const context = () => language.t("model.tooltip.context", { limit: props.model.limit.context.toLocaleString(language.intl()) })
   const contextLimit = () => props.model.limit.context.toLocaleString(language.intl())
 
   if (props.v2) {
     return (
-      <div class="flex w-[180px] flex-col gap-2">
+      <div class="flex w-[260px] max-w-[calc(100vw-40px)] min-w-0 flex-col gap-2">
         <ModelTooltipRow name={language.t("model.tooltip.model")} value={name()} />
         <ModelTooltipRow name={language.t("model.tooltip.provider")} value={props.model.provider.name} />
         <Show when={inputs()}>
@@ -108,8 +108,8 @@ export const ModelTooltip: Component<{ model: ModelInfo; latest?: boolean; free?
   }
 
   return (
-    <div class="flex flex-col gap-1 py-1">
-      <div class="text-13-medium">{title()}</div>
+    <div class="flex max-w-[min(300px,calc(100vw-40px))] flex-col gap-1 py-1 leading-relaxed [overflow-wrap:anywhere]">
+      <div class="text-13-medium" dir="auto">{title()}</div>
       <Show when={inputs()}>
         {(value) => (
           <div class="text-12-regular text-text-invert-base">

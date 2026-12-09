@@ -155,13 +155,16 @@ export function AtlasActivityWorkspace(props: AtlasActivityWorkspaceProps) {
                 }
               >
                 <option value="">{language.t("orchestra.atlas.knowledge.allMembers")}</option>
-                <For each={Object.keys(props.model.R.memory)}>{(id) => <option value={id}>{memberName(id)}</option>}</For>
+                <For each={Object.keys(props.model.R.memory)}>{(id) => <option value={id} dir="auto">{memberName(id)}</option>}</For>
               </select>
             </label>
             <label class="atk-search">
               <Icon name="search" />
               <input
                 type="search"
+                dir="ltr"
+                spellcheck={false}
+                autocomplete="off"
                 value={task() ?? ""}
                 placeholder={language.t("orchestra.atlas.knowledge.filterTask")}
                 aria-label={language.t("orchestra.atlas.knowledge.filterTask")}
@@ -174,6 +177,9 @@ export function AtlasActivityWorkspace(props: AtlasActivityWorkspaceProps) {
               <Icon name="search" />
               <input
                 type="search"
+                dir="ltr"
+                spellcheck={false}
+                autocomplete="off"
                 value={session()}
                 placeholder={language.t("orchestra.atlas.knowledge.filterSession")}
                 aria-label={language.t("orchestra.atlas.knowledge.filterSession")}
@@ -204,7 +210,7 @@ export function AtlasActivityWorkspace(props: AtlasActivityWorkspaceProps) {
       </div>
       <Show when={props.error}>
         <div class="atk-error" role="alert">
-          <span>{props.error}</span>
+          <span dir="auto">{props.error}</span>
           <Btn label={language.t("orchestra.atlas.v2.retry")} onClick={refresh} />
         </div>
       </Show>
@@ -241,7 +247,7 @@ export function AtlasActivityWorkspace(props: AtlasActivityWorkspaceProps) {
         <Show
           when={props.receiptsAvailable}
           fallback={
-            <div class="atk-notice">
+            <div class="atk-notice" role="status">
               <Icon name="info" />
               <span>{language.t("orchestra.atlas.knowledge.receiptsUnavailable")}</span>
             </div>
@@ -286,13 +292,13 @@ export function AtlasActivityWorkspace(props: AtlasActivityWorkspaceProps) {
                           <ActivityTime value={event.at} />
                         </header>
                         <Show when={event.reason || event.refusal}>
-                          <p class="atk-event-reason">{event.reason || event.refusal}</p>
+                          <p class="atk-event-reason" dir="auto">{event.reason || event.refusal}</p>
                         </Show>
                         <Show when={event.unit || event.target}>
                           <dl class="atk-event-context">
                             <div>
                               <dt>{language.t("orchestra.atlas.activity.recordedScope")}</dt>
-                              <dd><code>{event.target || event.unit}</code></dd>
+                              <dd><code dir="ltr">{event.target || event.unit}</code></dd>
                             </div>
                           </dl>
                         </Show>
@@ -302,9 +308,9 @@ export function AtlasActivityWorkspace(props: AtlasActivityWorkspaceProps) {
                               {language.t("orchestra.atlas.knowledge.receipt")}
                               <Icon name="chev" />
                             </summary>
-                            <code>{event.ref}</code>
+                            <code dir="ltr">{event.ref}</code>
                             <Show when={event.outcome}>
-                              <p>{event.outcome}</p>
+                              <p dir="auto">{event.outcome}</p>
                             </Show>
                           </details>
                         </Show>
@@ -370,8 +376,8 @@ export function AtlasActivityWorkspace(props: AtlasActivityWorkspaceProps) {
                     <Icon name="commit" />
                   </span>
                   <span>
-                    <strong>{change.subject || change.sha}</strong>
-                    <code>{change.sha}</code>
+                    <strong dir="auto" title={change.subject || change.sha}>{change.subject || change.sha}</strong>
+                    <code dir="ltr">{change.sha}</code>
                     <small>
                       {language.plural("orchestra.atlas.activity.code", change.facts.length, {
                         sha: change.sha,

@@ -162,7 +162,7 @@ export function Inbox(props: { replies: ReturnType<typeof createReplyDrafts>; on
       </Show>
       <Show when={store.failure}>
         {(failure) => (
-          <p class="mx-error" role="alert">
+          <p class="mx-error" role="alert" dir="auto">
             {failure()}
           </p>
         )}
@@ -170,7 +170,7 @@ export function Inbox(props: { replies: ReturnType<typeof createReplyDrafts>; on
       <div class="board-top board-inbox-body">
         <div class="board-inbox-list">
           <Show when={store.failed}>
-            <div class="mx-empty">
+            <div class="mx-empty" role="alert">
               <strong>{t("orchestra.board.listFailed")}</strong>
               <button type="button" class="mx-btn" onClick={() => void load()}>
                 {t("orchestra.board.retry")}
@@ -178,10 +178,10 @@ export function Inbox(props: { replies: ReturnType<typeof createReplyDrafts>; on
             </div>
           </Show>
           <Show when={!store.snapshots && !store.failed}>
-            <p class="board-quiet board-loading">{t("orchestra.board.loading")}</p>
+            <p class="board-quiet board-loading" role="status">{t("orchestra.board.loading")}</p>
           </Show>
           <Show when={store.snapshots && !store.failed && items().length === 0}>
-            <div class="mx-empty">
+            <div class="mx-empty" role="status">
               <strong>{t("orchestra.board.inbox.clear")}</strong>
             </div>
           </Show>
@@ -200,14 +200,14 @@ export function Inbox(props: { replies: ReturnType<typeof createReplyDrafts>; on
                 >
                   <div class="board-ask-kicker">
                     <span>
-                      {item.project}
+                      <bdi>{item.project}</bdi>
                       <Show when={item.issue}>
                         {(issue) => <span class="board-mono"> · {issue().ref}</span>}
                       </Show>
                     </span>
                     <span>{t("orchestra.board.inbox.asked", { ago: ago(item.question.timeCreated) })}</span>
                   </div>
-                  <p class="board-ask-text">{item.question.text}</p>
+                  <p class="board-ask-text" dir="auto">{item.question.text}</p>
                   <Show
                     when={open()}
                     fallback={
@@ -232,7 +232,7 @@ export function Inbox(props: { replies: ReturnType<typeof createReplyDrafts>; on
                     <Show when={item.question.costOfWaiting}>
                       {(cost) => (
                         <p class="board-inbox-cost">
-                          <b>{t("orchestra.board.inbox.cost")}</b> {cost()}
+                          <b>{t("orchestra.board.inbox.cost")}</b> <bdi>{cost()}</bdi>
                         </p>
                       )}
                     </Show>
@@ -254,9 +254,9 @@ export function Inbox(props: { replies: ReturnType<typeof createReplyDrafts>; on
                             <Show when={open()}>
                               <kbd>{index() + 1}</kbd>
                             </Show>
-                            {option.label}
+                            <bdi>{option.label}</bdi>
                             <Show when={open() && option.consequence}>
-                              <small class="board-quiet">{option.consequence}</small>
+                              <small class="board-quiet" dir="auto">{option.consequence}</small>
                             </Show>
                           </button>
                         </li>
@@ -267,6 +267,7 @@ export function Inbox(props: { replies: ReturnType<typeof createReplyDrafts>; on
                     <div class="board-add">
                       <input
                         class="board-input board-inbox-draft"
+                        dir="auto"
                         value={props.replies.read(item.key, item.question.id)}
                         placeholder={t("orchestra.board.inbox.draft")}
                         aria-label={t("orchestra.board.inbox.draft")}
@@ -291,7 +292,7 @@ export function Inbox(props: { replies: ReturnType<typeof createReplyDrafts>; on
                   {(entry) => (
                     <li>
                       <span>
-                        <span class="board-mono">{entry.key}</span> {entry.question ?? ""}
+                        <span class="board-mono" dir="ltr">{entry.key}</span> <bdi>{entry.question ?? ""}</bdi>
                         <br />
                         <b>{t("orchestra.board.inbox.you", { option: entry.labels[`${entry.ask}:${entry.option}`] ?? entry.option ?? "" })}</b>
                         <Show when={entry.next?.reason}>{(reason) => <span class="board-quiet"> · {reason()}</span>}</Show>

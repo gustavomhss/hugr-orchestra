@@ -37,6 +37,15 @@ for (const variant of [
       await expect(search.locator("..")).toHaveCSS("outline-offset", "2px")
       const mark = facts.locator(`[data-fact-key="${SYNTHETIC.fact}"] .atk-fact-mark`)
       await expect(mark).not.toHaveCSS("box-shadow", "none")
+      await search.fill("no-synthetic-fact-has-this-identifier")
+      await expect(facts.locator("[data-fact-key]")).toHaveCount(0)
+      const clear = facts.locator(".atk-toolbar > .mx-btn")
+      await expect(clear).toHaveCount(1)
+      await expect(clear).toBeVisible()
+      await clear.click()
+      await expect(search).toHaveValue("")
+      await expect(search).toBeFocused()
+      await expect(attention).toBeVisible()
       await h.capture("fact-attention-and-search", facts)
       h.identities({ scope: SYNTHETIC.scope, target: SYNTHETIC.anchor })
       h.healthy(["fact-attention-and-search"])
@@ -145,6 +154,22 @@ test("Atlas keeps selection depth attached to memory and screen identities @prod
     await expect(screens.locator(".ats-component code")).toHaveText(SYNTHETIC.component)
     h.identities({ screen: "orchestra:chapter:atlas" })
     await h.capture("screen-selection-depth", screens)
+    await page.setViewportSize({ width: 390, height: 900 })
+    await expect(atlas).toHaveAttribute("aria-current", "page")
+    const directory = screens.locator(".ats-browser nav")
+    await expect.poll(() => directory.evaluate((element) => {
+      const bounds = element.getBoundingClientRect()
+      const cards = Array.from(element.querySelectorAll(":scope > button"))
+      return cards.length > 0 && cards.every((card) => {
+        const box = card.getBoundingClientRect()
+        return box.width > 0 && box.left >= bounds.left - 1 && box.right <= bounds.right + 1 &&
+          card.scrollWidth <= card.clientWidth + 1
+      })
+    })).toBe(true)
+    await atlas.focus()
+    await expect(atlas).toBeFocused()
+    await expect(screens.locator(".ats-component code")).toHaveText(SYNTHETIC.component)
+    await page.setViewportSize({ width: variant.width, height: variant.height })
     h.healthy(["memory-selection-depth", "screen-selection-depth"])
     completed = true
   } finally {

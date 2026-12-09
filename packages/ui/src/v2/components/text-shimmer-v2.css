@@ -124,3 +124,14 @@
     opacity: 1 !important;
   }
 }
+
+@media (forced-colors: active) {
+  [data-component="text-shimmer-v2"] [data-slot="text-shimmer-v2-base"] {
+    opacity: 1 !important;
+    transition: none;
+  }
+  [data-component="text-shimmer-v2"] [data-slot="text-shimmer-v2-shimmer"] {
+    opacity: 0 !important;
+    animation: none !important;
+  }
+}

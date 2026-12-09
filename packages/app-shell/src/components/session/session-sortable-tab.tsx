@@ -15,7 +15,7 @@ export function FileVisual(props: { path: string; active?: boolean; temporary?: 
           <FileIcon node={{ path: props.path, type: "file" }} mono class="absolute inset-0 size-4 tab-fileicon-mono" />
         </span>
       </Show>
-      <span class="text-14-medium truncate" classList={{ italic: props.temporary }}>
+      <span class="min-w-0 text-14-medium truncate" dir="ltr" title={props.path} classList={{ italic: props.temporary }}>
         {getFilename(props.path)}
       </span>
     </div>

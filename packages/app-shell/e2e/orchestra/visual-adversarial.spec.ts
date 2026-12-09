@@ -25,6 +25,7 @@ for (const input of [
     const configuration = screen(page).getByRole("tab", { name: "Configuration", exact: true })
     await expect(configuration).toBeFocused()
     await expect(configuration).toHaveAttribute("aria-selected", "true")
+    await expect(page.locator(".agents-detail-pane")).toHaveCSS("mask-image", "none")
     await expect(screen(page).getByLabel("Description", { exact: true })).toBeEditable()
     const main = await outlineGeometry(configuration)
     expect(main.focusVisible).toBe(true)
@@ -179,6 +180,15 @@ test("directional icons follow the actual Arabic reading direction", async ({ pa
   await page.goto("/orchestra/agents")
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl")
   await expect(card(page, "Backend specialist")).toBeVisible()
+  const compactRow = card(page, "Backend specialist").getByRole("link")
+  await expect(compactRow).toHaveCSS("padding-top", "10px")
+  await expect(compactRow).toHaveCSS("padding-bottom", "10px")
+  await expect(compactRow.locator(".agent-avatar")).toHaveCSS("width", "40px")
+  await expect(compactRow.locator(".agent-desc")).toHaveAttribute("dir", "auto")
+  await expect(compactRow.locator(".agent-desc")).toHaveCSS("direction", "ltr")
+  await page.keyboard.press("Tab")
+  await compactRow.focus()
+  await expect(page.locator(".agents-roster")).toHaveCSS("mask-image", "none")
   const rosterChevron = await card(page, "Backend specialist").locator(".agent-row-title svg").evaluate((element) => ({
     direction: getComputedStyle(element).direction,
     matrix: (element as SVGGraphicsElement).getScreenCTM()?.a,

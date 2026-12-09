@@ -16,6 +16,7 @@
   font-size: var(--orchestra-font-size-lg);
   font-weight: 550;
   line-height: 1.5;
+  font-family: var(--mx-emphasis);
 }
 
 .atp-review-source code,
@@ -23,7 +24,7 @@
   overflow-wrap: anywhere;
   font-family: var(--mx-mono);
   font-size: var(--atv-meta);
-  line-height: 1.7;
+  line-height: 1.6;
 }
 
 .atp-review-source small {
@@ -58,6 +59,7 @@
   border-radius: var(--orchestra-radius-md);
   background: var(--mx-soft);
   line-height: 1.6;
+  min-inline-size: 0;
 }
 
 .atlas-workbench[data-atlas-experience="2"] [data-atlas-dialog] .atp-confirm-criteria label:has(input:not(:disabled)):hover {
@@ -84,4 +86,5 @@
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
   line-height: 1.65;
+  text-wrap: pretty;
 }

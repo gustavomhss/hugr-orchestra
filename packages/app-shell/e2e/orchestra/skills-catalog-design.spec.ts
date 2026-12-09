@@ -37,7 +37,17 @@ test("source filters and search describe only the registered catalog", async ({ 
   ])
   await expect(chapter.getByText("Showing 0 of 4", { exact: true })).toBeVisible()
 
-  await chapter.getByRole("button", { name: "Clear filters", exact: true }).click()
+  await page.setViewportSize({ width: 390, height: 740 })
+  const buttons = filters.getByRole("button")
+  await expect.poll(() => buttons.evaluateAll((rows) => {
+    const bounds = rows[0]!.parentElement!.getBoundingClientRect()
+    const boxes = rows.map((row) => row.getBoundingClientRect())
+    return boxes.length === 4 && boxes.every((box) =>
+      box.height >= 36 && box.width > 0 && box.left >= bounds.left - 1 && box.right <= bounds.right + 1) &&
+      Math.abs(boxes[0]!.top - boxes[1]!.top) <= 1 && boxes[2]!.top >= boxes[0]!.bottom - 1
+  })).toBe(true)
+  await chapter.getByRole("button", { name: "Clear filters", exact: true }).press("Enter")
+  await expect(search).toBeFocused()
   await expect(search).toHaveValue("")
   await expect(filters.getByRole("button", { name: /^All sources/ })).toHaveAttribute("aria-pressed", "true")
   await expect(catalog.getByRole("heading", { level: 3 })).toHaveText(librarySkills.map((skill) => skill.name))

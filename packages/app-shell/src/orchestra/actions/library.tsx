@@ -119,7 +119,7 @@ function BindingStrip(props: { props: ViewProps; binding: Actions.Binding }) {
 }
 
 function Toolbar(props: { t: Translate; query: string; status: string; placeholder: ActionKey; filters: readonly { value: string; label: ActionKey }[]; onFilter: (patch: Partial<{ query: string; status: string }>) => void }) {
-  return <div class="collection-toolbar mx-toolbar"><div class="search-wrap"><Icon name="search" /><input type="search" class="mx-search" value={props.query} placeholder={props.t(props.placeholder)} aria-label={props.t(props.placeholder)} onInput={(event) => props.onFilter({ query: event.currentTarget.value })} /></div>
+  return <div class="collection-toolbar mx-toolbar"><div class="search-wrap"><Icon name="search" /><input type="search" dir="auto" class="mx-search" value={props.query} placeholder={props.t(props.placeholder)} aria-label={props.t(props.placeholder)} onInput={(event) => props.onFilter({ query: event.currentTarget.value })} /></div>
     <div class="wf-range" role="group" aria-label={props.t("orchestra.actions.status")}>
       <For each={props.filters}>{(filter) => <button type="button" aria-pressed={props.status === filter.value} onClick={() => props.onFilter({ status: filter.value })}>{props.t(filter.label)}</button>}</For>
     </div>
@@ -127,7 +127,7 @@ function Toolbar(props: { t: Translate; query: string; status: string; placehold
 }
 
 function FilterSelect(props: { label: string; aria: string; selected: string; values: readonly string[]; all: string; onChange: (value: string) => void }) {
-  return <label>{props.label} <select aria-label={props.aria} value={props.selected} onChange={(event) => props.onChange(event.currentTarget.value)}><option value="">{props.all}</option><For each={props.values}>{(value) => <option value={value}>{value}</option>}</For></select></label>
+  return <label>{props.label} <select aria-label={props.aria} value={props.selected} onChange={(event) => props.onChange(event.currentTarget.value)}><option value="">{props.all}</option><For each={props.values}>{(value) => <option value={value} dir="auto">{value}</option>}</For></select></label>
 }
 
 function WorkflowCard(props: { props: ViewProps; workflow: Actions.Workflow; run?: Actions.Run }) {
@@ -141,7 +141,7 @@ function WorkflowCard(props: { props: ViewProps; workflow: Actions.Workflow; run
   return <article class="mx-card workflow-card">
     <div class="mx-card-top"><span class="mx-mark"><Icon name="workflow" /></span><div class="mx-grow">
       <h3><button type="button" class="title-link mx-link" onClick={() => model.navigate({ view: "workflow", workflowID: props.workflow.id })}><bdi>{props.workflow.name ?? props.workflow.id}</bdi></button></h3>
-      <button type="button" class="collection-path title-link mx-link" onClick={source}><bdi dir="ltr">{props.workflow.path}</bdi></button>
+      <button type="button" class="collection-path title-link mx-link" title={props.workflow.path} onClick={source}><bdi dir="ltr">{props.workflow.path}</bdi></button>
     </div><span class={`mx-badge ${status().tone}`} title={status().label ? undefined : props.props.t("orchestra.actions.unknown")}>
       <bdi><Show when={label()} keyed fallback={props.workflow.state || props.props.t("orchestra.actions.unknown")}>{(value) => props.props.t(value)}</Show></bdi>
     </span></div>
@@ -177,11 +177,11 @@ function RunTable(props: { model: Model; t: Translate; runs: readonly Actions.Ru
     <div class="run-head"><span>{props.t("orchestra.actions.runColumn")}</span><span>{props.t("orchestra.actions.refColumn")}</span>
       <span>{props.t("orchestra.actions.resultColumn")}</span><span>{props.t("orchestra.actions.timeColumn")}</span></div>
     <div class="mx-table runs-table"><For each={props.runs}>{(run) => <button type="button" class="mx-row run-row" onClick={() => props.model.navigate({ view: "run", runID: run.id })}>
-      <span class="mx-grow"><strong><bdi>{runIdentity(run).title}</bdi></strong>
+      <span class="mx-grow"><strong title={runIdentity(run).title}><bdi>{runIdentity(run).title}</bdi></strong>
         {/* The workflow name is the secondary line unless it already is the title (runs without a native title). */}
         <small><Show when={props.model.state.workflows.value?.items.find((item) => item.bindingID === run.bindingID && item.id === run.workflowID && item.name !== runIdentity(run).title)?.name}>{(name) => <><bdi>{name()}</bdi> · </>}</Show><bdi dir="ltr">{runIdentity(run).number}</bdi> · {props.t("orchestra.actions.attempt")} {run.attempt ?? unknown()}</small>
         <small><bdi>{run.actor ?? unknown()}</bdi></small></span>
-      <span class="collection-run-ref"><span class="ref"><Icon name="branch" /><bdi>{run.ref ?? unknown()}</bdi></span><small><bdi dir="ltr">{shortSHA(run.commit)}</bdi> · <bdi>{run.event}</bdi></small></span>
+      <span class="collection-run-ref"><span class="ref"><Icon name="branch" /><bdi>{run.ref ?? unknown()}</bdi></span><small><bdi dir="ltr" title={run.commit}>{shortSHA(run.commit)}</bdi> · <bdi>{run.event}</bdi></small></span>
       <span class="collection-run-result"><Status status={run.status} conclusion={run.conclusion} t={props.t} /></span>
       <span class="collection-run-time"><strong>{duration(run.duration)}</strong>
         <small><time dateTime={run.createdAt ?? run.updatedAt} title={stamp(run.createdAt ?? run.updatedAt)}>{relative(run.createdAt ?? run.updatedAt)}</time></small></span>

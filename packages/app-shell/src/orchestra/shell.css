@@ -278,10 +278,16 @@ body[data-new-layout] [data-slot="dialog-close-button"]:focus-visible {
   overscroll-behavior-y: contain;
   /* Rows scrolling under the brand or the profile card fade out instead of being cut; the padding lets the
      first and last rows rest clear of the fades. */
-  padding-block: 8px 28px;
+  padding-block: 8px 32px;
+  scroll-padding-block: 8px 32px;
   mask-image: linear-gradient(to bottom, transparent, #000 8px, #000 calc(100% - 32px), transparent);
   scrollbar-width: thin;
   scrollbar-color: var(--glass-border) transparent;
+}
+
+/* Do not let the decorative fade attenuate keyboard focus at either end of the list. */
+.orchestra-navigation:has(:focus-visible) {
+  mask-image: none;
 }
 
 .orchestra-nav {
@@ -316,9 +322,9 @@ body[data-new-layout] [data-slot="dialog-close-button"]:focus-visible {
 .orchestra-nav-button:active:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--orchestra-overlay-pressed);
 }
-.orchestra-nav-button:disabled {
+.orchestra-nav-button:is(:disabled, [aria-disabled="true"]) {
   opacity: 0.5;
-  cursor: default;
+  cursor: not-allowed;
 }
 
 .orchestra-nav-button[aria-current="page"] {
@@ -338,6 +344,7 @@ body[data-new-layout] [data-slot="dialog-close-button"]:focus-visible {
   inset-inline-start: 3px;
   inline-size: 3px;
   border-radius: 3px;
+  pointer-events: none;
   background: var(--orchestra-sidebar-active-accent);
 }
 
@@ -373,6 +380,7 @@ body[data-new-layout] [data-slot="dialog-close-button"]:focus-visible {
 
 .orchestra-nav-button kbd {
   flex: none;
+  font-variant-numeric: tabular-nums;
   margin-inline-start: auto;
   padding-block: 1px;
   padding-inline: 5px;
@@ -573,6 +581,7 @@ body[data-new-layout] [data-slot="dialog-close-button"]:focus-visible {
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
+  scroll-padding-block: 6px;
   padding-block: 6px;
   padding-inline: 6px;
   border: 1px solid var(--glass-border);
@@ -586,8 +595,10 @@ body[data-new-layout] [data-slot="dialog-close-button"]:focus-visible {
   overflow-wrap: anywhere;
   padding-block: 7px 3px;
   padding-inline: 9px;
-  color: var(--v2-text-text-faint);
+  color: var(--v2-text-text-muted);
   font-size: var(--orchestra-font-size-2xs);
+  line-height: 1.5;
+  font-weight: 500;
 }
 
 .orchestra-profile-item {
@@ -609,9 +620,9 @@ body[data-new-layout] [data-slot="dialog-close-button"]:focus-visible {
 .orchestra-profile-item:active:where(:not([data-disabled], [aria-disabled="true"])) {
   background: var(--orchestra-overlay-pressed);
 }
-.orchestra-profile-item[data-disabled] {
+.orchestra-profile-item:is([data-disabled], [aria-disabled="true"]) {
   opacity: 0.5;
-  cursor: default;
+  cursor: not-allowed;
 }
 
 .orchestra-profile-item-name {
@@ -634,6 +645,7 @@ body[data-new-layout] [data-slot="dialog-close-button"]:focus-visible {
   padding-inline: 9px;
   color: var(--v2-text-text-faint);
   font-size: var(--orchestra-font-size-sm);
+  line-height: 1.6;
 }
 
 .orchestra-chapter-label {
@@ -730,6 +742,13 @@ body[data-new-layout] [data-slot="dialog-close-button"]:focus-visible {
 
 .orchestra-shell > [data-slot="titlebar-v2"] [data-slot="orchestra-crumb-link"]:hover {
   text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.orchestra-shell > [data-slot="titlebar-v2"] [data-slot="orchestra-crumb-link"]:focus-visible {
+  outline: 2px solid var(--orchestra-accent);
+  outline-offset: -2px;
+  border-radius: var(--orchestra-radius-xs);
 }
 
 /* The reference's 520 resolves to Inter Medium plus synthetic bold; Blink synthesizes bold for web
@@ -805,6 +824,7 @@ body[data-new-layout] [data-slot="dialog-close-button"]:focus-visible {
   inset-block: 4px;
   inline-size: 2px;
   border-radius: var(--orchestra-radius-xs);
+  pointer-events: none;
   background: var(--orchestra-sidebar-active-icon);
 }
 
@@ -875,4 +895,21 @@ body[data-new-layout]
 
 body[data-new-layout] .command-palette-v2-search [data-component="text-input-v2"] [data-slot="text-input-v2-input"] {
   font-size: var(--orchestra-font-size-lg);
+}
+
+.orchestra-profile-menu .orchestra-profile-item-name {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.orchestra-profile-menu .orchestra-profile-item > [data-component="icon"] {
+  flex: none;
+}
+.orchestra-profile-menu .orchestra-profile-item {
+  min-block-size: 32px;
+}
+@media (pointer: coarse) {
+  .orchestra-profile-menu .orchestra-profile-item {
+    min-block-size: 36px;
+  }
 }

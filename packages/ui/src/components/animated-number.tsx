@@ -14,6 +14,14 @@ function spin(from: number, to: number, direction: 1 | -1) {
   return -((from - to + 10) % 10)
 }
 
+/** A burst of updates or a disabled transition must never leave the finite digit track. */
+export function animatedDigitStep(current: number, from: number, to: number, direction: 1 | -1, reducedMotion: boolean) {
+  const delta = spin(from, to, direction)
+  const step = current + delta
+  const animating = !reducedMotion && delta !== 0 && step >= 0 && step < TRACK.length
+  return { step: animating ? step : to + 10, animating }
+}
+
 function Digit(props: { value: number; direction: 1 | -1 }) {
   const [state, setState] = createStore({
     step: props.value + 10,
@@ -27,16 +35,12 @@ function Digit(props: { value: number; direction: 1 | -1 }) {
     on(
       () => props.value,
       (next) => {
-        const delta = spin(last, next, props.direction)
+        const update = animatedDigitStep(
+          step(), last, next, props.direction,
+          typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches,
+        )
         last = next
-        if (!delta) {
-          setState("animating", false)
-          setState("step", next + 10)
-          return
-        }
-
-        setState("animating", true)
-        setState("step", (value) => value + delta)
+        setState(update)
       },
       { defer: true },
     ),
@@ -47,9 +51,9 @@ function Digit(props: { value: number; direction: 1 | -1 }) {
       <span
         data-slot="animated-number-strip"
         data-animating={animating() ? "true" : "false"}
-        onTransitionEnd={() => {
-          setState("animating", false)
-          setState("step", (value) => normalize(value) + 10)
+        onTransitionEnd={(event) => {
+          if (event.target !== event.currentTarget || event.propertyName !== "transform") return
+          setState({ animating: false, step: normalize(step()) + 10 })
         }}
         style={{
           "--animated-number-offset": `${step()}`,
@@ -101,9 +105,10 @@ export function AnimatedNumber(props: { value: number; class?: string }) {
 
   return (
     <span data-component="animated-number" class={props.class} aria-label={label()}>
-      <span data-slot="animated-number-value" style={{ "--animated-number-width": width() }}>
+      <span data-slot="animated-number-value" aria-hidden="true" style={{ "--animated-number-width": width() }}>
         <Index each={digits()}>{(digit) => <Digit value={digit()} direction={direction()} />}</Index>
       </span>
+      <span data-slot="animated-number-text">{label()}</span>
     </span>
   )
 }

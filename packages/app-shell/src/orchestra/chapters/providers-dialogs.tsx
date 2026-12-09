@@ -41,6 +41,7 @@ export function ProviderConfirmDialog(props: {
   return (
     <Dialog.Content class="mx-dialog providers-dialog" data-component="orchestra-providers-dialog">
       <form
+        aria-busy={state.busy}
         autocomplete="off"
         onSubmit={async (event) => {
           event.preventDefault()
@@ -53,8 +54,8 @@ export function ProviderConfirmDialog(props: {
       >
         <header class="mx-dialog-head">
           <div>
-            <Dialog.Title as="h2">{props.title}</Dialog.Title>
-            <Dialog.Description as="p">{props.description}</Dialog.Description>
+            <Dialog.Title as="h2" dir="auto">{props.title}</Dialog.Title>
+            <Dialog.Description as="p" dir="auto">{props.description}</Dialog.Description>
           </div>
           <Dialog.CloseButton type="button" class="mx-link" aria-label={language.t("orchestra.providers.closeDialog")}>
             <svg class="providers-close" viewBox="0 0 16 16" aria-hidden="true">
@@ -64,7 +65,7 @@ export function ProviderConfirmDialog(props: {
         </header>
         <Show when={state.error}>
           <div class="mx-dialog-body">
-            <p class="mx-error" role="alert">
+            <p class="mx-error" role="alert" dir="auto">
               {state.error}
             </p>
           </div>

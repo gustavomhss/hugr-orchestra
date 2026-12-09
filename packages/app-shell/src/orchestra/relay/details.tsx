@@ -226,7 +226,7 @@ export function Switchable(props: { title: string; json: unknown; children: JSX.
   return (
     <>
       <ColumnHead title={props.title} view={view()} onView={setView} />
-      <Show when={view() === "summary"} fallback={<pre class="mx-log">{JSON.stringify(props.json, null, 2)}</pre>}>
+      <Show when={view() === "summary"} fallback={<pre class="mx-log wf-json-reader" dir="ltr" tabIndex={0} aria-label={props.title}>{JSON.stringify(props.json, null, 2)}</pre>}>
         {props.children}
       </Show>
     </>
@@ -234,7 +234,7 @@ export function Switchable(props: { title: string; json: unknown; children: JSX.
 }
 
 export function Empty(props: { children: JSX.Element }) {
-  return <div class="wf-col-empty">{props.children}</div>
+  return <div class="wf-col-empty" role="status">{props.children}</div>
 }
 
 // A one-line field drops pasted line breaks and glues the lines together without a word. The paste is refused instead,
@@ -266,6 +266,7 @@ export function NodeNameField(props: { flow: Flow; node: FlowNode; onChange: (fl
       <span id={`${id}-label`}>{copy.t("orchestra.workflows.details.name")}</span>
       <input
         value={draft.name}
+        dir="auto"
         data-autofocus=""
         aria-labelledby={`${id}-label`}
         aria-invalid={!!draft.error}
@@ -281,6 +282,7 @@ export function NodeNameField(props: { flow: Flow; node: FlowNode; onChange: (fl
         onPaste={(event) => pasteOneLine(event, () => setDraft("error", "lines"))}
         onBlur={() => !blocked() && setDraft({ name: props.node.name, error: "" })}
         on:keydown={(event) => {
+          if (event.isComposing) return
           if (event.key === "Enter" && !blocked()) event.currentTarget.blur()
           if (event.key !== "Escape" || !draft.error) return
           event.preventDefault()

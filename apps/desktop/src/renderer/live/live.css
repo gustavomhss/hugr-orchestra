@@ -145,6 +145,7 @@ body {
   cursor: grabbing;
 }
 .rec {
+  flex: none;
   height: 30px;
   display: inline-flex;
   align-items: center;
@@ -160,6 +161,7 @@ body {
   min-inline-size: calc(5ch + 35px);
 }
 .dot {
+  flex: none;
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -172,10 +174,17 @@ body {
 }
 .who {
   display: flex;
+  flex: 0 1 auto;
+  min-inline-size: 0;
   flex-direction: column;
   gap: 1px;
   padding: 0 6px 0 4px;
   white-space: nowrap;
+}
+.who > :is(b, span) {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .who b {
   font-size: var(--fs-md);
@@ -188,6 +197,7 @@ body {
   line-height: 14px;
 }
 .sep {
+  flex: none;
   width: 1px;
   height: 20px;
   background: var(--line);
@@ -195,6 +205,7 @@ body {
 }
 .flex {
   flex: 1;
+  min-inline-size: 0;
 }
 
 button {
@@ -206,7 +217,7 @@ button {
 }
 button:focus-visible,
 input:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  outline: 2px solid var(--accent);
   outline-offset: 1px;
 }
 .btn {
@@ -221,7 +232,7 @@ input:focus-visible {
   white-space: nowrap;
   transition: background var(--duration-fast) var(--ease-out);
 }
-.btn:hover,
+.btn:hover:where(:not(:disabled, [aria-disabled="true"])),
 .btn.hover {
   background: var(--surface-hover);
   color: var(--text);
@@ -242,7 +253,17 @@ input:focus-visible {
 .btn.failed {
   opacity: 0.55;
 }
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn:not(.primary):active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--surface);
+  box-shadow: inset 0 1px 2px var(--line);
+}
 .ib {
+  flex: none;
   width: 30px;
   height: 30px;
   display: grid;
@@ -251,8 +272,12 @@ input:focus-visible {
   color: var(--muted);
   transition: background var(--duration-fast) var(--ease-out);
 }
-.ib:hover {
+.ib:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--surface-hover);
+}
+button.ib:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--surface);
+  box-shadow: inset 0 1px 2px var(--line);
 }
 .ib.on {
   color: var(--accent);
@@ -261,8 +286,10 @@ input:focus-visible {
 .ib.stop {
   color: var(--danger);
 }
-.ib:disabled {
+.ib:disabled,
+.ib[aria-disabled="true"] {
   opacity: 0.4;
+  cursor: not-allowed;
 }
 svg {
   width: 16px;
@@ -319,13 +346,17 @@ svg.s12 {
   color: var(--muted);
 }
 .q {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   font-size: var(--fs-sm);
   color: var(--faint);
   display: flex;
   gap: 8px;
-  align-items: center;
+  align-items: flex-start;
+  line-height: 1.5;
 }
 .lead {
+  overflow-wrap: anywhere;
   font-size: var(--fs-lg);
   line-height: 21px;
   font-weight: 600;
@@ -343,7 +374,8 @@ svg.s12 {
 }
 .pts li {
   display: grid;
-  grid-template-columns: 22px 1fr;
+  grid-template-columns: 22px minmax(0, 1fr);
+  overflow-wrap: anywhere;
   font-size: var(--fs-md);
   line-height: 19px;
   color: var(--body);
@@ -354,6 +386,7 @@ svg.s12 {
 }
 .foot {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
   padding: 10px 12px 10px 14px;
@@ -362,7 +395,10 @@ svg.s12 {
   padding: 2px 10px 10px 14px;
 }
 .chip {
-  height: 22px;
+  min-height: 22px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -372,15 +408,18 @@ svg.s12 {
   color: var(--muted);
   background: var(--soft);
   border: 1px solid var(--line);
-  white-space: nowrap;
+  white-space: normal;
 }
 .meta {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   font-size: var(--fs-xs);
   color: var(--faint);
   font-variant-numeric: tabular-nums;
 }
 .pager {
   display: inline-flex;
+  flex: none;
   align-items: center;
   gap: 2px;
 }
@@ -403,8 +442,13 @@ svg.s12 {
   box-shadow: var(--highlight);
   color: var(--faint);
 }
+.field:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
 .field input {
   flex: 1;
+  caret-color: currentColor;
   min-width: 0;
   border: 0;
   background: none;
@@ -417,19 +461,31 @@ svg.s12 {
 }
 .qa {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 6px;
   margin-top: 10px;
 }
+.qa .btn,
+.note .act .btn,
+.sugg .act .btn {
+  height: auto;
+  min-height: 30px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding-block: 4px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
 .qa .btn {
-  height: 34px;
+  min-height: 34px;
   justify-content: center;
   border: 1px solid var(--line);
 }
 
 .cap {
   display: grid;
-  grid-template-columns: 46px 1fr;
+  grid-template-columns: 46px minmax(0, 1fr);
   align-items: center;
   gap: 0 4px;
   padding: 6px 14px 12px;
@@ -473,10 +529,12 @@ svg.s12 {
 
 .note {
   margin: 10px 10px 10px;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   padding: 12px 14px;
   border-radius: var(--r-md);
   display: grid;
-  grid-template-columns: 22px 1fr auto;
+  grid-template-columns: 22px minmax(0, 1fr) fit-content(40%);
   gap: 2px 8px;
   align-items: start;
   background: color-mix(in srgb, var(--warm) 9%, transparent);
@@ -487,6 +545,8 @@ svg.s12 {
   margin-top: 1px;
 }
 .note b {
+  min-inline-size: 0;
+  flex-wrap: wrap;
   font-size: var(--fs-md);
   font-weight: 600;
   line-height: 18px;
@@ -501,6 +561,8 @@ svg.s12 {
   line-height: 18px;
 }
 .note .act {
+  min-inline-size: 0;
+  flex-wrap: wrap;
   grid-row: 1 / span 2;
   grid-column: 3;
   align-self: center;
@@ -514,6 +576,9 @@ svg.s12 {
 }
 .reason {
   grid-column: 2;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
   display: inline-flex;
   gap: 6px;
   align-items: center;
@@ -530,11 +595,16 @@ svg.s12 {
 .senses {
   grid-column: 2 / span 2;
   display: flex;
+  flex-wrap: wrap;
+  min-inline-size: 0;
   gap: 6px;
   margin-top: 8px;
 }
 .sense {
-  height: 22px;
+  min-height: 22px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -544,9 +614,10 @@ svg.s12 {
   color: var(--body);
   background: var(--soft);
   border: 1px solid var(--line);
-  white-space: nowrap;
+  white-space: normal;
 }
 .sense i {
+  flex: none;
   width: 6px;
   height: 6px;
   border-radius: 50%;
@@ -569,7 +640,8 @@ svg.s12 {
   line-height: 19px;
   color: var(--body);
   display: grid;
-  grid-template-columns: 16px 1fr auto;
+  grid-template-columns: 16px minmax(0, 1fr) fit-content(40%);
+  overflow-wrap: anywhere;
   gap: 6px;
 }
 .sum li::before {
@@ -594,6 +666,7 @@ svg.s12 {
   line-height: 19px;
   margin-top: 7px;
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
   user-select: text;
 }
 .ok-line {
@@ -607,7 +680,8 @@ svg.s12 {
 .sugg {
   padding: 12px 14px;
   display: grid;
-  grid-template-columns: 22px 1fr auto;
+  grid-template-columns: 22px minmax(0, 1fr) fit-content(40%);
+  overflow-wrap: anywhere;
   gap: 2px 8px;
   align-items: center;
 }
@@ -624,8 +698,17 @@ svg.s12 {
   color: var(--faint);
 }
 .sugg .act {
+  min-inline-size: 0;
+  flex-wrap: wrap;
   grid-row: 1 / span 2;
   grid-column: 3;
   display: flex;
   gap: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .ib {
+    transition: none;
+  }
 }

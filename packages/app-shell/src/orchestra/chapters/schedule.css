@@ -1,4 +1,22 @@
 /* Schedule screen additions to the shared kit (mock `.ic`, native <dialog> rules). */
+[data-mx-page="orchestra-schedule"] .mx-toolbar .mx-search {
+  flex: 1 1 160px;
+}
+[data-mx-page="orchestra-schedule"] .schedule-clear-search,
+[data-mx-page="orchestra-schedule"] .mx-card-foot > [role="switch"] {
+  flex: none;
+}
+[data-mx-page="orchestra-schedule"] .mx-card-foot > div {
+  max-inline-size: 100%;
+}
+[data-mx-page="orchestra-schedule"] .mx-card .mx-error :is(details, pre) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+[data-mx-page="orchestra-schedule"] .mx-card .mx-error pre {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
 [data-mx-page="orchestra-schedule"] .mx-card h3,
 [data-mx-page="orchestra-schedule"] .mx-card > p {
   min-inline-size: 0;
@@ -14,6 +32,38 @@
   max-inline-size: 100%;
   white-space: normal;
   overflow-wrap: anywhere;
+}
+[data-mx-page="orchestra-schedule"] .schedule-next {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  margin-block: 0 12px;
+  padding: 10px 12px;
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--mx-soft);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+[data-mx-page="orchestra-schedule"] .schedule-next strong {
+  font-family: var(--mx-emphasis);
+  font-weight: 600;
+  color: var(--mx-strong);
+}
+[data-mx-page="orchestra-schedule"] .schedule-next small {
+  display: block;
+  margin-block-start: 4px;
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-xs);
+  overflow-wrap: anywhere;
+}
+[data-mx-page="orchestra-schedule"] .mx-card .mx-error {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+[data-mx-page="orchestra-schedule"] .mx-card .mx-error summary {
+  min-block-size: 28px;
+  padding-block: 4px;
+  border-radius: var(--orchestra-radius-sm);
+  cursor: pointer;
 }
 .schedule-ic {
   inline-size: 16px;
@@ -48,4 +98,89 @@
 .schedule-dialog .mx-dialog-head .mx-link:focus-visible {
   outline: 2px solid var(--mx-blue);
   outline-offset: 0;
+}
+
+[data-mx-page="orchestra-schedule"] > .mx-inner {
+  container: schedule-catalog / inline-size;
+}
+[data-mx-page="orchestra-schedule"] .mx-card .mx-error pre {
+  max-block-size: min(32dvh, 240px);
+  scrollbar-width: thin;
+  scroll-padding: 8px;
+}
+[data-mx-page="orchestra-schedule"] .mx-card .mx-error :is(summary, pre):focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+}
+@container schedule-catalog (max-width: 420px) {
+  [data-mx-page="orchestra-schedule"] .mx-card-foot > div {
+    flex: 1 1 auto;
+  }
+  [data-mx-page="orchestra-schedule"] .mx-card-foot > div > .mx-btn {
+    flex: 1 1 90px;
+    min-block-size: 36px;
+    justify-content: center;
+    text-align: center;
+  }
+}
+@media (max-width: 420px) {
+  .schedule-dialog .mx-dialog-foot > .mx-btn {
+    flex: 1 1 120px;
+    min-block-size: 36px;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+[data-mx-page="orchestra-schedule"] .schedule-task-prompt {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-block-size: 12rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  display: block;
+  -webkit-line-clamp: unset;
+}
+[data-mx-page="orchestra-schedule"] .schedule-missed,
+[data-mx-page="orchestra-schedule"] .schedule-last {
+  border-block-start: 1px solid var(--mx-line);
+  padding-block-start: 10px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+[data-mx-page="orchestra-schedule"] .schedule-last > .mx-link {
+  min-block-size: 28px;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.schedule-dialog .schedule-prompt-editor {
+  min-block-size: 120px;
+  max-block-size: max(140px, 42dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  resize: vertical;
+}
+.schedule-dialog .mx-dialog-body .mx-error:not([hidden]) {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+@container schedule-catalog (max-width: 420px) {
+  [data-mx-page="orchestra-schedule"] .mx-card .schedule-next {
+    padding: 10px;
+  }
+  [data-mx-page="orchestra-schedule"] .schedule-last > .mx-link {
+    display: inline-flex;
+    min-block-size: 36px;
+    align-items: center;
+  }
+}
+
+[data-mx-page="orchestra-schedule"] .schedule-task-prompt:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+  border-radius: var(--orchestra-radius-xs);
 }

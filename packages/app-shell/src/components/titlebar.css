@@ -78,3 +78,8 @@
     animation-range: calc(100% - 1.1px) calc(100% - 1px);
   }
 }
+
+[data-slot="titlebar-tabs"]:has(:focus-visible) [data-slot^="titlebar-tabs-fade-"] {
+  animation: none;
+  visibility: hidden;
+}

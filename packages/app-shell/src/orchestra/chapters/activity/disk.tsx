@@ -117,7 +117,7 @@ export function ActivityDisk(props: { rootID: ActivityMonitor.DiskRootID; query:
                 </div>
               }
             >
-              <div class="activity-table-scroll">
+              <div class="activity-table-scroll" tabIndex={0} role="region" aria-label={language.t("orchestra.monitor.diskCoverage")}>
                 <table class="activity-table">
                   <thead>
                     <tr>
@@ -129,7 +129,7 @@ export function ActivityDisk(props: { rootID: ActivityMonitor.DiskRootID; query:
                   <tbody>
                     <tr>
                       <td class="activity-path">
-                        <code>{row().path}</code>
+                        <code dir="ltr" title={row().path}>{row().path}</code>
                       </td>
                       <td>
                         {row().logical
@@ -173,7 +173,7 @@ export function ActivityDisk(props: { rootID: ActivityMonitor.DiskRootID; query:
                         <For each={attempt().issues}>
                           {(issue) => (
                             <li>
-                              <code>{issue.path}</code> · {language.t(`orchestra.monitor.diskIssue.${issue.reason}`)}
+                              <code dir="ltr">{issue.path}</code><span>{language.t(`orchestra.monitor.diskIssue.${issue.reason}`)}</span>
                             </li>
                           )}
                         </For>

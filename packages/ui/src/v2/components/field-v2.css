@@ -12,9 +12,10 @@
 [data-component="field-v2"] [data-slot="field-v2-label"] {
   display: flex;
   flex-direction: row;
-  align-items: center;
+  align-items: baseline;
   align-self: stretch;
   flex-wrap: wrap;
+  max-inline-size: 100%;
   gap: 4px;
   min-inline-size: 0;
   min-height: 16px;
@@ -42,6 +43,7 @@
 [data-component="field-v2"] [data-slot="field-v2-label"] [data-component="tooltip-v2-trigger"] {
   display: inline-flex;
   flex: none;
+  align-self: center;
   width: 16px;
   height: 16px;
 }
@@ -55,15 +57,20 @@
   height: 16px;
   padding: 0;
   border: 0;
-  border-radius: 0;
+  border-radius: 4px;
   background: transparent;
   color: var(--v2-icon-icon-muted);
   cursor: pointer;
   outline: none;
 }
 
-[data-component="field-v2"] [data-slot="field-v2-label-info"]:is(:hover, [data-state="hover"]) {
+[data-component="field-v2"] [data-slot="field-v2-label-info"]:is(:hover, [data-state="hover"]):where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--v2-overlay-simple-overlay-hover);
   color: var(--v2-text-text-base);
+}
+
+[data-component="field-v2"] [data-slot="field-v2-label-info"]:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--v2-overlay-simple-overlay-pressed);
 }
 
 [data-component="field-v2"] [data-slot="field-v2-label-info"]:focus {
@@ -73,7 +80,6 @@
 [data-component="field-v2"] [data-slot="field-v2-label-info"]:focus-visible {
   outline: 2px solid var(--v2-border-border-focus);
   outline-offset: 1px;
-  border-radius: 2px;
 }
 
 [data-component="field-v2"] [data-slot="field-v2-prefix"],
@@ -86,7 +92,7 @@
   font-style: normal;
   font-weight: 440;
   font-size: 11px;
-  line-height: 1.45;
+  line-height: 1.5;
   overflow-wrap: anywhere;
   letter-spacing: 0.05px;
   color: var(--v2-text-text-muted);

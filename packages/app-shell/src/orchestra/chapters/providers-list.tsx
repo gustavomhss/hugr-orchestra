@@ -75,6 +75,11 @@ export function ProviderList(props: {
     search: "",
     busy: {} as Record<string, boolean>,
   })
+  let searchInput: HTMLInputElement | undefined
+  const clearSearch = () => {
+    setState("search", "")
+    searchInput?.focus()
+  }
 
   // Label helpers come before the memos below: those run at creation and read them when data is already cached.
   const note = (card: ProviderCard) => {
@@ -206,21 +211,35 @@ export function ProviderList(props: {
     ),
     body: (
       <>
-        <div class="mx-toolbar">
+        <div class="mx-toolbar providers-toolbar">
           <input
+            ref={searchInput}
             class="mx-search"
+            type="search"
+            dir="auto"
             placeholder={language.t("orchestra.providers.search")}
             aria-label={language.t("orchestra.providers.searchLabel")}
             value={state.search}
             onInput={(event) => setState("search", event.currentTarget.value)}
+            onKeyDown={(event) => {
+              if (event.key !== "Escape" || event.isComposing || !state.search) return
+              event.preventDefault()
+              event.stopPropagation()
+              clearSearch()
+            }}
           />
+          <Show when={state.search}>
+            <button type="button" class="mx-btn providers-clear-search" onClick={clearSearch}>
+              {language.t("common.clear")}
+            </button>
+          </Show>
           <MxBadge>
             <bdi>{profile()}</bdi>
           </MxBadge>
         </div>
         <Show when={failed()}>
           <div class="mx-error providers-message" role="alert">
-            <span>
+            <span dir="auto">
               {ready()
                 ? withServerReason(language.t("orchestra.providers.error"), v2.error)
                 : language.t("orchestra.providers.notReady")}
@@ -245,7 +264,7 @@ export function ProviderList(props: {
             </p>
           </div>
           <ClaudeModeSection />
-          <Show when={!cards().length && state.search.trim()}>
+          <Show when={!cards().length && !popular().length && state.search.trim()}>
             <div class="mx-empty" role="status">
               {language.t("orchestra.providers.noMatches")}
             </div>
@@ -264,7 +283,7 @@ export function ProviderList(props: {
                       <ProviderBrand id={card.base} />
                     </span>
                     <h3>
-                      <bdi>{card.name}</bdi>
+                      <bdi title={card.name}>{card.name}</bdi>
                     </h3>
                   </div>
                   <p>{note(card)}</p>
@@ -276,7 +295,7 @@ export function ProviderList(props: {
                     <div>
                       <button type="button" class="mx-btn" onClick={() => connect(card.base)}>
                         {language.t("orchestra.providers.configure")}
-                      </button>{" "}
+                      </button>
                       <Show when={props.onModels}>
                         <button type="button" class="mx-btn" onClick={() => props.onModels?.()}>
                           {language.t("orchestra.providers.models")}
@@ -309,7 +328,7 @@ export function ProviderList(props: {
               each={popular()}
               fallback={
                 <div class="mx-row">
-                  <small>{language.t("orchestra.providers.popular.empty")}</small>
+                  <small role="status">{language.t("orchestra.providers.popular.empty")}</small>
                 </div>
               }
             >
@@ -317,8 +336,8 @@ export function ProviderList(props: {
                 <div class="mx-row" data-provider-id={entry.id}>
                   <ProviderBrand id={entry.id} />
                   <div class="mx-grow">
-                    <strong>{entry.name}</strong>
-                    <Show when={noteText(entry.id)}>{(text) => <small>{text()}</small>}</Show>
+                    <strong><bdi title={entry.name}>{entry.name}</bdi></strong>
+                    <Show when={noteText(entry.id)}>{(text) => <small dir="auto">{text()}</small>}</Show>
                   </div>
                   <button type="button" class="mx-btn" onClick={() => connect(entry.id)}>
                     {language.t("common.connect")}

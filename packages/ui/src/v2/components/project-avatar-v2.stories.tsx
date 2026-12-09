@@ -12,8 +12,8 @@ Saturated 16px project avatar with color variants and optional unread dot.
 ### Variants
 - Color: orange, yellow, cyan, green, red, pink, blue, purple, gray.
 - Outline: neutral, muted style for de-emphasized projects (e.g. recently closed).
-- Image vs initial content state.
-- Unread dot with corner mask when \`unread\` is set.
+- Image vs initial content state, including unavailable image fallback.
+- Unread dot with corner mask when \`unread\` is set, mirrored in RTL.
 
 ### Theming
 - Uses \`--v2-avatar-bg-*\` and \`--v2-avatar-border-*\` tokens with inset box-shadow borders.

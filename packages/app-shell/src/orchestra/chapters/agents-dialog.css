@@ -100,6 +100,7 @@
 .agents-dialog .mx-fields,
 .agents-dialog .mx-grow {
   min-inline-size: 0;
+  max-inline-size: 100%;
 }
 .agents-dialog .mx-field input,
 .agents-dialog .mx-field select,
@@ -111,6 +112,7 @@
 .agents-dialog .mx-note,
 .agents-dialog .mx-error {
   overflow-wrap: anywhere;
+  line-height: 1.6;
 }
 @container (max-width: 440px) {
   .agents-dialog .mx-fields {
@@ -155,6 +157,7 @@
   margin: 6px 0 0;
   font-size: var(--orchestra-font-size-2xl);
   letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 .agents-dialog .mx-dialog-head p {
   grid-column: 1 / -1;
@@ -203,6 +206,7 @@
 .agents-dialog .mx-row select {
   border-radius: var(--orchestra-radius-sm);
   background: var(--mx-raised);
+  caret-color: currentColor;
 }
 .agents-dialog .mx-field input,
 .agents-dialog .mx-field select {
@@ -224,6 +228,7 @@
   margin: -8px 0 0;
   font-size: var(--orchestra-font-size-xs);
   line-height: 1.6;
+  text-wrap: pretty;
 }
 .agents-dialog .mx-table {
   border: 1px solid var(--mx-line);
@@ -232,10 +237,14 @@
 }
 .agents-dialog .mx-row {
   padding: 12px 15px;
+  min-inline-size: 0;
+  gap: 10px;
 }
 .agents-dialog .mx-row strong {
   font-size: var(--orchestra-font-size-xs);
   font-weight: 500;
+  font-family: var(--mx-emphasis);
+  line-height: 1.5;
 }
 .agents-dialog .mx-dialog-foot {
   flex: none;
@@ -282,6 +291,9 @@
   cursor: pointer;
   list-style: none;
   overflow-wrap: anywhere;
+  line-height: 1.5;
+  min-block-size: 36px;
+  box-sizing: border-box;
 }
 .agents-avatar-library > summary::-webkit-details-marker {
   display: none;
@@ -418,5 +430,31 @@
   }
   .agents-dialog .agents-avatar-library .agents-avatars {
     padding: 0;
+  }
+}
+
+.agents-dialog .agents-avatars {
+  padding: 4px;
+  box-sizing: border-box;
+}
+.agents-dialog .agents-avatar-pick:has(input:focus-visible) {
+  outline-offset: -2px;
+}
+.agents-dialog textarea[name="system"] {
+  min-block-size: 160px;
+  max-block-size: max(160px, 52dvh);
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.agents-dialog .agents-retry .mx-btn {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@container (max-width: 440px) {
+  .agents-dialog .agents-retry .mx-btn {
+    min-block-size: 36px;
+    inline-size: 100%;
+    justify-content: center;
   }
 }

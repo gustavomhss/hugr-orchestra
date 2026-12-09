@@ -26,15 +26,15 @@ export function Intake(props: {
   const Card = (card: { issue: Issue }) => (
     <article class="board-intake-card" data-intake={card.issue.ref}>
       <span class="board-card-top">
-        <span class="board-id">
+        <span class="board-id" dir="ltr">
           {card.issue.githubNumber === null
             ? card.issue.ref
             : t("orchestra.board.intake.github", { number: card.issue.githubNumber })}
         </span>
         <span class="board-quiet">{t("orchestra.board.day", { day: age(card.issue, Date.now()) })}</span>
       </span>
-      <span class="board-card-title">{card.issue.title}</span>
-      <Show when={card.issue.body.trim()}>{(body) => <span class="board-quiet board-intake-body">{body()}</span>}</Show>
+      <span class="board-card-title" dir="auto" title={card.issue.title}>{card.issue.title}</span>
+      <Show when={card.issue.body.trim()}>{(body) => <span class="board-quiet board-intake-body" dir="auto" title={body()}>{body()}</span>}</Show>
       <span class="board-intake-actions">
         <button type="button" class="mx-btn" disabled={props.busy} onClick={() => props.onAccept(card.issue.number)}>
           {t("orchestra.board.intake.accept")}
@@ -48,10 +48,10 @@ export function Intake(props: {
 
   return (
     <Show when={queue().items.length > 0 || unsynced()}>
-      <section class="board-intake-strip" aria-labelledby="board-intake-title">
+      <section class="board-intake-strip" aria-labelledby="board-intake-title" aria-busy={props.busy}>
         <header class="board-intake-head">
           <b id="board-intake-title">{t("orchestra.board.stage.intake")}</b>
-          <span class="board-count">{queue().items.length}</span>
+          <span class="board-count" role="status">{queue().items.length.toLocaleString(language.intl())}</span>
           <span class="board-quiet">{t("orchestra.board.intake.waiting")}</span>
           <span class="board-quiet board-intake-rule">
             {project().autoAcceptIntake ? t("orchestra.board.intake.auto") : t("orchestra.board.intake.manual")}
@@ -84,7 +84,7 @@ export function Intake(props: {
                   aria-pressed={open() === theme.id}
                   onClick={() => setOpen(open() === theme.id ? undefined : theme.id)}
                 >
-                  {"epic" in theme ? theme.epic : t(`orchestra.board.type.${theme.type}`)}
+                  <bdi>{"epic" in theme ? theme.epic : t(`orchestra.board.type.${theme.type}`)}</bdi>
                   <b>{theme.issues.length}</b>
                 </button>
               )}

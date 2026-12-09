@@ -73,7 +73,7 @@ export function Overview(props: {
   return (
     <div class="board-overview">
       <div class="board-overview-bar">
-        <span class="board-overview-counts">
+        <span class="board-overview-counts" role="status">
           {language.plural("orchestra.board.overview.count", visible().length)}
           <span class="board-dot" aria-hidden="true" />
           {t("orchestra.board.overview.running", { count: segment(visible(), "running").length })}
@@ -91,14 +91,14 @@ export function Overview(props: {
       </div>
       <Show when={failure()}>
         {(text) => (
-          <p class="mx-error" role="alert">
+          <p class="mx-error" role="alert" dir="auto">
             {text()}
           </p>
         )}
       </Show>
       <Switch>
         <Match when={which() === "archived" && archived() === "failed"}>
-          <div class="mx-empty">
+          <div class="mx-empty" role="alert">
             <strong>{t("orchestra.board.overview.archivedFailed")}</strong>
             <button type="button" class="mx-btn" onClick={() => void loadArchived()}>
               {t("orchestra.board.retry")}
@@ -106,17 +106,17 @@ export function Overview(props: {
           </div>
         </Match>
         <Match when={which() === "archived" && archived() === undefined}>
-          <p class="board-quiet board-loading">{t("orchestra.board.overview.loadingArchived")}</p>
+          <p class="board-quiet board-loading" role="status">{t("orchestra.board.overview.loadingArchived")}</p>
         </Match>
         {/* With nothing live the bar stays, so archived projects remain one click away. */}
         <Match when={which() !== "archived" && visible().length === 0}>
-          <div class="mx-empty">
+          <div class="mx-empty" role="status">
             <strong>{t("orchestra.board.empty.title")}</strong>
             <p>{t("orchestra.board.empty.body")}</p>
           </div>
         </Match>
         <Match when={shown().length === 0}>
-          <div class="mx-empty">
+          <div class="mx-empty" role="status">
             <strong>
               {which() === "archived" ? t("orchestra.board.overview.noneArchived") : t("orchestra.board.overview.none")}
             </strong>
@@ -134,6 +134,7 @@ export function Overview(props: {
                     class="board-project board-overview-row"
                     data-key={summary.project.key}
                     data-status={status()}
+                    aria-busy={busy() === summary.project.key}
                     onClick={() => status() !== "archived" && props.onOpen(summary.project.key)}
                   >
                     <div class="board-overview-name">
@@ -141,12 +142,14 @@ export function Overview(props: {
                         <button
                           type="button"
                           class="board-overview-title"
+                          dir="auto"
+                          title={summary.project.name}
                           disabled={status() === "archived"}
                           aria-label={`${t("orchestra.board.overview.open")} ${summary.project.name}`}
                         >
                           {summary.project.name}
                         </button>
-                        <span class="board-id">{summary.project.key}</span>
+                        <bdi class="board-id" dir="ltr">{summary.project.key}</bdi>
                         <Switch>
                           <Match when={status() === "shipped"}>
                             <MxBadge tone="good">{t("orchestra.board.forecast.done")}</MxBadge>
@@ -161,7 +164,7 @@ export function Overview(props: {
                         </Switch>
                       </span>
                       <Show when={summary.project.goal}>
-                        <p class="board-overview-goal">{summary.project.goal}</p>
+                        <p class="board-overview-goal" dir="auto" title={summary.project.goal}>{summary.project.goal}</p>
                       </Show>
                     </div>
                     <div class="board-overview-cell">

@@ -54,6 +54,38 @@ test("tool search includes the full description and disclosure preserves keyboar
   expect(mock.writes).toEqual([])
 })
 
+test("RTL tool disclosure mirrors the closed chevron and points down when expanded", async ({ page }, info) => {
+  await setupCapabilities(page)
+  await page.addInitScript(() => {
+    localStorage.setItem("orchestra.global.dat:language", JSON.stringify({ locale: "ar" }))
+  })
+  // Use stable chapter routes and capability positions, not English labels in an Arabic UI.
+  await page.goto("/orchestra/agents/backend")
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl")
+  const profile = screen(page)
+  const capabilityTab = profile.locator("#agent-tab-capabilities")
+  await expect(capabilityTab).toBeVisible()
+  await capabilityTab.click()
+  await expect(capabilityTab).toHaveAttribute("aria-selected", "true")
+  await profile.locator("#agent-capability-tools").click()
+  const opener = tools(page).locator('[data-tool-name="read"] summary')
+  await expect(opener).toBeVisible()
+  const chevron = opener.locator(".agent-resource-disclosure")
+  const direction = () => chevron.evaluate((element) => {
+    const matrix = (element as SVGGraphicsElement).getScreenCTM()
+    return { a: matrix?.a ?? 0, b: matrix?.b ?? 0 }
+  })
+  await expect.poll(async () => (await direction()).a).toBeLessThan(0)
+  await opener.focus()
+  await opener.press("Enter")
+  await expect(opener).toBeFocused()
+  await expect(opener.locator("..")).toHaveAttribute("open", "")
+  await expect.poll(async () => (await direction()).b).toBeGreaterThan(0)
+  await page.screenshot({ path: info.outputPath("rtl-tool-open.png") })
+  await opener.press("Enter")
+  await expect.poll(async () => (await direction()).a).toBeLessThan(0)
+})
+
 test("Toolkit keeps observed installation states and composes role and metadata filters", async ({ page }) => {
   const mock = await setupCapabilities(page)
   await openCapabilities(page)
@@ -161,8 +193,25 @@ for (const scheme of ["dark", "light"] as const) {
       await expect
         .poll(() => tools(page).evaluate((element) => element.scrollWidth <= element.clientWidth + 1))
         .toBe(true)
-      await page.screenshot({ path: info.outputPath(`after-tools-${scheme}-${size}.png`), animations: "disabled" })
       const bash = tools(page).locator('[data-tool-name="bash"]')
+      if (size === "compact") {
+        await expect(bash.locator("summary")).toHaveCSS("min-height", "78px")
+        await expect(bash.locator("summary")).toHaveCSS("padding-top", "14px")
+        await expect(bash.locator("summary")).toHaveCSS("align-items", "center")
+        await expect.poll(() => bash.locator("summary").evaluate((el) => {
+          const box = el.getBoundingClientRect()
+          const title = el.querySelector(".agent-resource-name")!.getBoundingClientRect()
+          const preview = el.querySelector(".agent-resource-preview")!.getBoundingClientRect()
+          return box.height >= 78 && box.height < 112 &&
+            title.top >= box.top && preview.bottom <= box.bottom
+        })).toBe(true)
+        await expect.poll(() => screen(page).locator("#agent-panel").evaluate((panel) => {
+          const tabs = panel.querySelector(".agent-capability-tabs")!.getBoundingClientRect()
+          const content = panel.querySelector("#agent-capability-panel")!.getBoundingClientRect()
+          return content.top - tabs.bottom
+        })).toBe(16)
+      }
+      await page.screenshot({ path: info.outputPath(`after-tools-${scheme}-${size}.png`), animations: "disabled" })
       await bash.locator("summary").click()
       await expect(bash.locator(".agent-resource-description")).toHaveText(capabilityDetail.tools[2].description)
       await expect
@@ -175,6 +224,9 @@ for (const scheme of ["dark", "light"] as const) {
 
       await tab(page, "Toolkit").click()
       await expect(toolkit(page).locator("[data-engine-id]")).toHaveCount(5)
+      if (size === "compact") {
+        await expect(toolkit(page).locator(".agent-engine-card").first()).toHaveCSS("padding-top", "16px")
+      }
       await expect
         .poll(() => toolkit(page).evaluate((element) => element.scrollWidth <= element.clientWidth + 1))
         .toBe(true)

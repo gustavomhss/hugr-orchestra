@@ -18,6 +18,32 @@
 
 [data-component="prompt-input-v2-attachments"] {
   timeline-scope: --prompt-input-v2-attachments-scroll;
+  min-inline-size: 0;
+
+  [data-slot="prompt-attachments-scroll"] {
+    overscroll-behavior-inline: contain;
+    scroll-padding-inline: 24px;
+  }
+
+  [data-slot="prompt-attachment-remove"] {
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .group:is(:hover, :focus-within) > [data-slot="prompt-attachment-remove"],
+  [data-slot="prompt-attachment-remove"]:focus-visible {
+    opacity: 1;
+  }
+
+  [data-slot="prompt-attachment-remove"]:focus-visible {
+    outline: 2px solid var(--v2-border-border-focus);
+    outline-offset: 2px;
+  }
+
+  &:has(:focus-visible) [data-slot^="prompt-attachments-fade-"] {
+    animation: none;
+    visibility: hidden;
+  }
 
   [data-slot^="prompt-attachments-fade-"] {
     visibility: hidden;
@@ -40,5 +66,17 @@
     animation: prompt-input-v2-attachments-fade-right linear both;
     animation-timeline: --prompt-input-v2-attachments-scroll;
     animation-range: calc(100% - 1.1px) calc(100% - 1px);
+  }
+}
+
+@media (hover: none) {
+  [data-component="prompt-input-v2-attachments"] [data-slot="prompt-attachment-remove"] {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-component="prompt-input-v2-attachments"] [data-slot="prompt-attachment-remove"] {
+    transition: none;
   }
 }

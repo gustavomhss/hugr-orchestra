@@ -46,6 +46,7 @@ html[data-color-scheme="light"] body[data-new-layout] .orchestra-settings {
   font-size: var(--orchestra-font-size-md);
   text-align: start;
   cursor: pointer;
+  box-sizing: border-box;
 }
 .orchestra-settings .settings-nav button:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--orchestra-overlay-hover);
@@ -56,6 +57,7 @@ html[data-color-scheme="light"] body[data-new-layout] .orchestra-settings {
   color: var(--mx-strong);
   font-family: var(--mx-emphasis);
   font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--orchestra-border-muted);
 }
 .orchestra-settings .settings-nav button:active:where(:not(:disabled, [aria-disabled="true"])) {
   background-image: linear-gradient(var(--orchestra-overlay-pressed), var(--orchestra-overlay-pressed));
@@ -77,19 +79,23 @@ html[data-color-scheme="light"] body[data-new-layout] .orchestra-settings {
   font-size: var(--orchestra-font-size-lg);
   font-family: var(--mx-emphasis);
   font-weight: 600;
+  line-height: 1.4;
+  text-wrap: balance;
 }
 .orchestra-settings .settings-sec > p {
   margin: 0 0 11px;
   overflow-wrap: anywhere;
   color: var(--orchestra-muted);
   font-size: var(--orchestra-font-size-md);
-  line-height: 18px;
+  line-height: 1.6;
 }
 
 .orchestra-settings .perm-table {
   overflow: hidden;
   border: 1px solid var(--orchestra-border-muted);
   border-radius: var(--orchestra-radius-md);
+  background: color-mix(in srgb, var(--mx-modal) 65%, var(--mx-raised));
+  box-shadow: var(--mx-card-shadow);
 }
 .orchestra-settings .perm-tool {
   display: flex;
@@ -98,6 +104,8 @@ html[data-color-scheme="light"] body[data-new-layout] .orchestra-settings {
   gap: 12px;
   padding: 9px 12px;
   border-block-start: 1px solid var(--settings-hairline);
+  min-inline-size: 0;
+  box-sizing: border-box;
 }
 .orchestra-settings .perm-tool:first-child {
   border-block-start: 0;
@@ -116,10 +124,14 @@ html[data-color-scheme="light"] body[data-new-layout] .orchestra-settings {
 .orchestra-settings .perm-tool .tname {
   color: var(--orchestra-body);
   font-size: var(--orchestra-font-size-md);
+  font-weight: 500;
+  line-height: 1.45;
 }
 .orchestra-settings .perm-tool .tdesc {
-  color: var(--orchestra-faint);
+  color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 .orchestra-settings .perm-tool .seg {
   margin-inline-start: auto;
@@ -130,6 +142,7 @@ html[data-color-scheme="light"] body[data-new-layout] .orchestra-settings {
   overflow: hidden;
   border: 1px solid var(--orchestra-border);
   border-radius: var(--orchestra-radius-sm);
+  background: var(--mx-soft);
 }
 .orchestra-settings .perm-tool .seg button {
   inline-size: 56px;
@@ -143,6 +156,8 @@ html[data-color-scheme="light"] body[data-new-layout] .orchestra-settings {
   font: inherit;
   font-size: var(--orchestra-font-size-xs);
   cursor: pointer;
+  line-height: 1.4;
+  box-sizing: border-box;
 }
 .orchestra-settings .perm-tool .seg button:hover:where(:not(:disabled, [aria-disabled="true"])) {
   color: var(--mx-strong);
@@ -152,7 +167,7 @@ html[data-color-scheme="light"] body[data-new-layout] .orchestra-settings {
   background-image: linear-gradient(var(--orchestra-overlay-pressed), var(--orchestra-overlay-pressed));
 }
 .orchestra-settings .perm-tool .seg button:disabled {
-  cursor: default;
+  cursor: not-allowed;
 }
 .orchestra-settings .perm-tool .seg[aria-disabled] {
   opacity: 0.45;
@@ -161,6 +176,8 @@ html[data-color-scheme="light"] body[data-new-layout] .orchestra-settings {
   margin-block-start: 2px;
   color: var(--orchestra-warm);
   font-size: var(--orchestra-font-size-xs);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 .orchestra-settings .settings-note {
   margin: 0 0 11px;
@@ -172,6 +189,7 @@ html[data-color-scheme="light"] body[data-new-layout] .orchestra-settings {
   overflow-wrap: anywhere;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-xs);
+  line-height: 1.5;
 }
 .orchestra-settings .settings-scope {
   margin: 0 0 14px;
@@ -247,14 +265,23 @@ html[data-color-scheme="light"] body[data-new-layout] .orchestra-settings {
   margin-inline-start: auto;
   color: var(--orchestra-faint);
   font: 10.5px var(--mx-mono);
+  min-inline-size: 0;
+  max-inline-size: 45%;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 /* Takes the Open Chat slot on every agent card but Maestro's, so it sits in the footer row. */
 .orchestra-settings .mx-card-foot .agent-note {
   margin: 0;
   text-align: end;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 .orchestra-settings .settings-route {
   max-inline-size: 300px;
+  inline-size: 100%;
+  min-inline-size: 0;
 }
 .orchestra-settings kbd.mx-badge[data-active] {
   border-color: var(--mx-blue);
@@ -288,13 +315,14 @@ html[data-color-scheme="light"] body[data-new-layout] .orchestra-settings {
   font-size: var(--orchestra-font-size-sm);
   font-family: var(--mx-emphasis);
   font-weight: 600;
+  line-height: 1.4;
 }
 .orchestra-settings .settings-inherited [data-component="settings-v2-list"] {
   overflow: hidden;
   border: 1px solid var(--orchestra-border-muted);
   border-radius: var(--orchestra-radius-md);
-  background: none;
-  box-shadow: none;
+  background: color-mix(in srgb, var(--mx-modal) 65%, var(--mx-raised));
+  box-shadow: var(--mx-card-shadow);
   padding-inline: 0;
 }
 .orchestra-settings .settings-inherited [data-component="settings-v2-row"],
@@ -315,11 +343,11 @@ html[data-color-scheme="light"] body[data-new-layout] .orchestra-settings {
   color: var(--orchestra-body);
   font-size: var(--orchestra-font-size-md);
   font-weight: 400;
-  line-height: normal;
+  line-height: 1.45;
 }
 .orchestra-settings .settings-inherited [data-slot="settings-v2-row-description"] {
   margin: 0;
-  color: var(--orchestra-faint);
+  color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
   line-height: 1.5;
 }
@@ -338,5 +366,102 @@ html[data-color-scheme="light"] body[data-new-layout] .orchestra-settings {
   .orchestra-settings .inner {
     inline-size: calc(100% - 40px);
     padding-block: 28px 40px;
+  }
+}
+
+.orchestra-settings .settings-nav button:is(:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.orchestra-settings .settings-sec {
+  min-inline-size: 0;
+}
+.orchestra-settings .saved-permission-resource {
+  display: inline-block;
+  max-inline-size: 100%;
+  font-family: var(--mx-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+.orchestra-settings [data-saved-permission] .tdesc {
+  margin-block-start: 4px;
+  padding: 6px 8px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--mx-soft);
+}
+.orchestra-settings [data-trust] .mx-grow strong {
+  font-family: var(--mx-mono);
+  line-height: 1.6;
+}
+.orchestra-settings .agent-top b {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+.orchestra-settings .agent .mx-meta,
+.orchestra-settings .settings-mcp-card .mx-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.orchestra-settings .settings-mcp-card .mx-card-foot > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-inline-size: 0;
+}
+.orchestra-settings .settings-mcp-card .mx-card-foot .mx-btn,
+.orchestra-settings .agent .mx-card-foot .mx-btn,
+.orchestra-settings .settings-model-row .mx-btn {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.orchestra-settings .settings-model-row .mx-grow {
+  flex: 1 1 160px;
+  overflow-wrap: anywhere;
+}
+@container orchestra-settings-inner (max-width: 440px) {
+  .orchestra-settings .settings-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .orchestra-settings .settings-nav button {
+    min-block-size: 36px;
+  }
+  .orchestra-settings .perm-tool > div:first-child:not(.seg) {
+    flex-basis: 100%;
+  }
+  .orchestra-settings .perm-tool > .seg {
+    inline-size: 100%;
+  }
+  .orchestra-settings .perm-tool > .seg > button {
+    flex: 1;
+    min-block-size: 36px;
+  }
+  .orchestra-settings :is([data-saved-permission], [data-trust]) > .mx-btn {
+    min-block-size: 36px;
+    inline-size: 100%;
+    justify-content: center;
+  }
+  .orchestra-settings .agent .mx-card-foot > .mx-btn,
+  .orchestra-settings .settings-mcp-card .mx-card-foot > div > .mx-btn {
+    flex: 1 1 110px;
+    min-block-size: 36px;
+    justify-content: center;
+  }
+}
+@container orchestra-settings-inner (max-width: 260px) {
+  .orchestra-settings .settings-nav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-height: 440px) {
+  .orchestra-settings .settings-nav {
+    position: static;
   }
 }

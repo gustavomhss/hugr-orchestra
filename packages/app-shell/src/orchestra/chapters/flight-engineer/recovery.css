@@ -1,6 +1,6 @@
 .fe-recovery {
   display: grid;
-  gap: 14px;
+  gap: 16px;
   margin-block: 16px;
   padding: clamp(12px, 3cqi, 16px);
   color: var(--mx-dim);
@@ -18,6 +18,7 @@
 .fe-recovery h2,
 .fe-recovery h3 {
   color: var(--mx-strong);
+  font-family: var(--mx-emphasis);
   font-size: inherit;
   font-weight: 600;
   line-height: 1.5;
@@ -25,7 +26,7 @@
 .fe-recovery-item,
 .fe-recovery-confirm {
   display: grid;
-  gap: 6px;
+  gap: 8px;
   padding-block-start: 14px;
   border-block-start: 1px solid var(--mx-line);
   grid-template-columns: minmax(0, 1fr);
@@ -45,7 +46,29 @@
 }
 
 /* Keep destructive recovery confirmation separate from routine actions. */
-.fe-recovery-confirm { padding-block-end: 4px; }
-.fe-recovery-actions .mx-btn { max-inline-size: 100%; white-space: normal; overflow-wrap: anywhere; }
-.fe-recovery-item time { font-variant-numeric: tabular-nums; }
+.fe-recovery-confirm {
+  padding: 12px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-soft);
+}
+.fe-recovery-actions .mx-btn { max-inline-size: 100%; white-space: normal; overflow-wrap: anywhere; min-block-size: 34px; }
+.fe-recovery-item time { color: var(--mx-dim); font-variant-numeric: tabular-nums; font-size: var(--orchestra-font-size-sm); }
 .fe-recovery-item > h3 { font-size: var(--orchestra-font-size-lg); }
+@container flight-engineer (max-width: 420px) {
+  .fe-recovery-actions > .mx-btn { flex: 1 1 120px; justify-content: center; text-align: center; }
+}
+
+.fe-recovery-confirm {
+  padding: 14px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-soft);
+}
+.fe-recovery-confirm > h3 {
+  font-size: var(--orchestra-font-size-lg);
+}
+.fe-recovery-item > p[role="status"] {
+  line-height: 1.6;
+  color: var(--mx-strong);
+}

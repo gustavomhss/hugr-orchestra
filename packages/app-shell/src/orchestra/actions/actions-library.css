@@ -1,25 +1,25 @@
 /* Actions library, run history filters, tabs and cards, matched to the approved Actions mock. */
 
 /* Pinned Actual Orchestra CI reference: a full-width button styled as the mock's card link. */
-.actions-page .actions-collection .collection-reference { inline-size: 100%; flex-wrap: wrap; color: var(--actions-strong); font: inherit; text-align: start; cursor: pointer; }
+.actions-page .actions-collection .collection-reference { inline-size: 100%; flex-wrap: wrap; color: var(--actions-strong); font: inherit; text-align: start; cursor: pointer; min-inline-size: 0; border-radius: var(--orchestra-radius-md); }
 .actions-page .actions-collection .collection-reference:hover:where(:not(:disabled, [aria-disabled="true"])) { border-color: var(--actions-blue); }
 .actions-page .actions-collection .collection-reference:active:where(:not(:disabled, [aria-disabled="true"])) { box-shadow: inset 0 1px 3px var(--actions-line); }
 .actions-page .actions-collection .collection-reference:focus-visible { outline: 2px solid var(--actions-blue); outline-offset: 2px; }
 .actions-page .collection-reference-copy strong { display: block; font: 600 var(--orchestra-font-size-lg)/1.45 var(--mx-emphasis, sans-serif); overflow-wrap: anywhere; }
-.actions-page .collection-reference-copy small { margin-block-start: 3px; line-height: 1.6; }
-.actions-page .collection-reference-context { min-inline-size: 0; flex-wrap: wrap; flex: 0 1 auto; font-size: var(--orchestra-font-size-sm); gap: 8px; margin-inline-start: auto; }
+.actions-page .collection-reference-copy small { margin-block-start: 3px; line-height: 1.6; overflow-wrap: anywhere; }
+.actions-page .collection-reference-context { min-inline-size: 0; flex-wrap: wrap; flex: 0 1 auto; font-size: var(--orchestra-font-size-sm); gap: 8px; margin-inline-start: auto; line-height: 1.5; overflow-wrap: anywhere; }
 .actions-page .collection-reference-context > .actions-icon { color: var(--actions-blue); }
 
 /* Search and segmented status filter share one row; the field keeps room for its placeholder. */
-.actions-page .actions-collection .collection-toolbar { gap: 14px; }
+.actions-page .actions-collection .collection-toolbar { gap: 14px; min-inline-size: 0; }
 .actions-page .actions-collection .collection-toolbar .search-wrap { flex: 1 1 260px; min-inline-size: min(190px, 100%); max-inline-size: 430px; }
 .actions-page .actions-collection .collection-filters { gap: 8px 12px; margin-block: 0 22px; display: flex; flex-wrap: wrap; align-items: center; }
-.actions-page .actions-collection .collection-filters label { min-inline-size: 0; overflow-wrap: anywhere; color: var(--actions-dim); font-size: var(--orchestra-font-size-xs); display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.actions-page .actions-collection .collection-filters select { max-inline-size: 100%; min-inline-size: min(105px, 100%); margin-inline-start: 0; padding: 6px 8px; border: 1px solid var(--actions-line); border-radius: var(--orchestra-radius-sm); color: var(--actions-strong); background: var(--actions-raised); min-block-size: 32px; }
-.actions-page .actions-collection .collection-filters > span { min-inline-size: 0; overflow-wrap: anywhere; margin-inline-start: auto; color: var(--actions-dim); font-size: var(--orchestra-font-size-xs); }
+.actions-page .actions-collection .collection-filters label { min-inline-size: 0; overflow-wrap: anywhere; color: var(--actions-dim); font-size: var(--orchestra-font-size-xs); display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; line-height: 1.5; }
+.actions-page .actions-collection .collection-filters select { max-inline-size: 100%; min-inline-size: min(105px, 100%); margin-inline-start: 0; padding: 6px 8px; border: 1px solid var(--actions-line); border-radius: var(--orchestra-radius-sm); color: var(--actions-strong); background: var(--actions-raised); min-block-size: 32px; cursor: pointer; line-height: 1.4; }
+.actions-page .actions-collection .collection-filters > span { min-inline-size: 0; overflow-wrap: anywhere; margin-inline-start: auto; color: var(--actions-dim); font-size: var(--orchestra-font-size-xs); line-height: 1.5; font-variant-numeric: tabular-nums; }
 
 /* Workflow cards. */
-.actions-page .workflow-card .collection-updated { overflow-wrap: anywhere; display: block; margin-block: 8px 0; color: var(--actions-dim); font-size: var(--orchestra-font-size-xs); font-variant-numeric: tabular-nums; }
+.actions-page .workflow-card .collection-updated { overflow-wrap: anywhere; display: block; margin-block: 8px 0; color: var(--actions-dim); font-size: var(--orchestra-font-size-xs); font-variant-numeric: tabular-nums; line-height: 1.5; }
 .actions-page .workflow-card .collection-triggers { margin-block-start: 10px; }
 .actions-page .actions-collection .collection-path:hover:where(:not(:disabled, [aria-disabled="true"])) { color: var(--actions-blue); }
 .actions-page .actions-collection .collection-preview-empty { overflow-wrap: anywhere; line-height: 1.7; }

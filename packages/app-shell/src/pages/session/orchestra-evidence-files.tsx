@@ -43,7 +43,7 @@ export function OrchestraEvidenceFiles(props: { path?: string; onPathChange: (pa
               <Match when={root()?.error}>
                 {(error) => (
                   <div class="orchestra-dock-note" role="alert">
-                    <span>{error()}</span>
+                    <span dir="auto">{error()}</span>
                     <button type="button" onClick={() => void file.tree.refresh("")}>
                       {language.t("orchestra.dock.retry")}
                     </button>

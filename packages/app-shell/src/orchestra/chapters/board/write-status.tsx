@@ -27,14 +27,14 @@ export function BoardWriteStatus(props: { status?: { ref: string; message: strin
                 previous = event.relatedTarget
             }}
             onKeyDown={(event) => {
-              if (event.key !== "Escape") return
+              if (event.key !== "Escape" || event.isComposing || event.defaultPrevented) return
               event.preventDefault()
               event.stopPropagation()
               dismiss()
             }}
           >
             <span>
-              <b>{status().ref}</b>: {status().message}
+              <bdi dir="ltr"><b>{status().ref}</b></bdi>: <bdi>{status().message}</bdi>
             </span>
             <button
               type="button"

@@ -163,6 +163,7 @@ export const DialogManageModelsV2: Component = () => {
     },
   })
 
+  let searchInput: HTMLInputElement | undefined
   return (
     <DialogV2 size="large" variant="settings" class="settings-v2-manage-models-dialog">
       <DialogHeader hideClose={true} closeLabel={language.t("common.close")}>
@@ -176,9 +177,11 @@ export const DialogManageModelsV2: Component = () => {
       </DialogHeader>
       <DialogBody class="flex min-h-0 flex-1 flex-col">
         <div class="px-4 pt-px pb-3">
-          <div class="relative">
+          <div class="settings-v2-tab-search">
             <TextInputV2
+              ref={(el) => (searchInput = el)}
               type="search"
+              dir="auto"
               appearance="base"
               class="!w-full self-stretch"
               value={list.filter()}
@@ -198,7 +201,7 @@ export const DialogManageModelsV2: Component = () => {
                 size="small"
                 class="settings-v2-tab-search-clear"
                 icon={<IconV2 name="close" size="large" class="text-v2-icon-icon-muted" />}
-                onClick={() => list.clear()}
+                onClick={() => { list.clear(); searchInput?.focus() }}
                 aria-label={language.t("common.clear")}
               />
             </Show>
@@ -209,7 +212,7 @@ export const DialogManageModelsV2: Component = () => {
             <Show
               when={!list.grouped.loading}
               fallback={
-                <div class="settings-v2-models-status">
+                <div class="settings-v2-models-status" role="status">
                   {language.t("common.loading")}
                   {language.t("common.loading.ellipsis")}
                 </div>
@@ -218,10 +221,10 @@ export const DialogManageModelsV2: Component = () => {
               <Show
                 when={list.flat().length > 0}
                 fallback={
-                  <div class="settings-v2-models-status">
+                  <div class="settings-v2-models-status" role="status">
                     <span>{language.t("dialog.model.empty")}</span>
                     <Show when={list.filter()}>
-                      <span class="settings-v2-models-status-filter">&quot;{list.filter()}&quot;</span>
+                      <span class="settings-v2-models-status-filter">&quot;<bdi dir="auto">{list.filter()}</bdi>&quot;</span>
                     </Show>
                   </div>
                 }
@@ -232,7 +235,7 @@ export const DialogManageModelsV2: Component = () => {
                       <div class="settings-v2-models-group-header justify-between">
                         <div class="flex min-w-0 items-center gap-2">
                           <ProviderIcon id={group.category} width={16} height={16} class="ml-4 shrink-0" />
-                          <h3 class="settings-v2-section-title">{group.items[0].provider.name}</h3>
+                          <h3 class="settings-v2-section-title"><bdi dir="auto">{group.items[0].provider.name}</bdi></h3>
                         </div>
                         <div>
                           <SwitchV2
@@ -248,7 +251,7 @@ export const DialogManageModelsV2: Component = () => {
                       <SettingsListV2>
                         <For each={group.items}>
                           {(item) => (
-                            <SettingsRowV2 title={item.name} description="">
+                            <SettingsRowV2 title={<bdi dir="auto">{item.name}</bdi>} description="">
                               <div>
                                 <SwitchV2
                                   checked={local.model.visible({ modelID: item.id, providerID: item.provider.id })}

@@ -35,7 +35,7 @@ export function AtlasFactDetail(props: {
       <span class="atw-eyebrow">{language.t(
         props.fact.kind === "candidate" ? "orchestra.atlas.v2.fact.candidate" : "orchestra.atlas.workspace.factContext",
       )}</span>
-      <h2>{props.fact.claim}</h2>
+      <h2 dir="auto">{props.fact.claim}</h2>
       <RecordedContentNote content={{ text: props.fact.claim, origin: reference() }} />
       <section>
         <h3>{language.t("orchestra.atlas.workspace.factEvidence")}</h3>
@@ -60,7 +60,7 @@ export function AtlasFactDetail(props: {
       <section>
         <h3>{language.t("orchestra.atlas.workspace.factAnchor")}</h3>
         <p class="atv-note">{language.t("orchestra.atlas.v2.fact.anchorHelp")}</p>
-        <strong class="atk-anchor-name">{props.fact.file.split("/").at(-1) || anchor()}</strong>
+        <strong class="atk-anchor-name" dir="ltr" title={props.fact.file || anchor()}>{props.fact.file.split("/").at(-1) || anchor()}</strong>
         <details class="atv-identity" data-fact-anchor>
           <summary>{language.t("orchestra.atlas.v2.identity.path")}</summary>
           <AtlasIdentityValue label={language.t("orchestra.atlas.v2.identity.path")} value={anchor()} />
@@ -85,8 +85,8 @@ export function AtlasFactDetail(props: {
             <For each={Object.entries(props.fact.provenance ?? {})}>
               {([claim, source]) => (
                 <div>
-                  <p>{claim}</p>
-                  <code>{source.source}</code>
+                  <p dir="auto">{claim}</p>
+                  <code dir="ltr">{source.source}</code>
                   <span class="atk-state">
                     {language.t(
                       source.trusted
@@ -95,7 +95,7 @@ export function AtlasFactDetail(props: {
                     )}
                   </span>
                   <Show when={source.sha}>
-                    <code>{source.sha}</code>
+                    <code dir="ltr">{source.sha}</code>
                   </Show>
                 </div>
               )}
@@ -107,13 +107,13 @@ export function AtlasFactDetail(props: {
         {(drift) => (
           <section>
             <h3>{language.t("orchestra.atlas.fact.changed")}</h3>
-            <p class="atv-note">{drift().stat}</p>
+            <p class="atv-note" dir="auto">{drift().stat}</p>
             <div class="atk-change-refs">
               <For each={drift().commits}>
                 {([sha, subject]) => (
                   <div>
-                    <code>{sha}</code>
-                    <span>{subject}</span>
+                    <code dir="ltr" title={sha}>{sha}</code>
+                    <span dir="auto">{subject}</span>
                   </div>
                 )}
               </For>
@@ -122,9 +122,9 @@ export function AtlasFactDetail(props: {
               {(hunk) => (
                 <details class="atk-diff">
                   <summary>
-                    <code>{hunk.at}</code>
+                    <code dir="ltr">{hunk.at}</code>
                   </summary>
-                  <pre>{hunk.lines.join("\n")}</pre>
+                  <pre dir="ltr" tabindex="0" role="region" aria-label={hunk.at}>{hunk.lines.join("\n")}</pre>
                 </details>
               )}
             </For>

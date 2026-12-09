@@ -50,7 +50,7 @@ export function CapabilityProcesses() {
                       capabilities?.revealCall(item.callID)
                     }}
                   >
-                    <span data-slot="capability-process-argv">
+                    <span data-slot="capability-process-argv" dir={item.argv ? "ltr" : "auto"}>
                       {item.argv ?? language.t("orchestra.capabilityProcesses.unnamed", { id: item.id })}
                     </span>
                     <span data-slot="capability-process-meta">

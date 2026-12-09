@@ -224,6 +224,41 @@ test("restores the draft caret before typing after a request dock closes", async
   await expect(editor).toHaveText(`${draft.slice(0, cursor)}x${draft.slice(cursor)}`)
 })
 
+test("long question options stay inside a compact dock", async ({ page }, info) => {
+  await page.setViewportSize({ width: 760, height: 780 })
+  await mockServer(page, {
+    questions: [{
+      id: "question-compact",
+      sessionID,
+      questions: [{
+        header: "Scope",
+        question: "Select the exact scope",
+        custom: false,
+        options: [
+          { label: "LongScope".repeat(16), description: "Describe the full scope without clipping or displacing controls." },
+          { label: "Short scope", description: "Keep the other option reachable." },
+        ],
+      }],
+    }],
+  })
+  await page.goto(`/${base64Encode(directory)}/session/${sessionID}`)
+  await expectSessionTitle(page, title)
+  const dock = page.locator('[data-component="dock-prompt"][data-kind="question"]')
+  const option = dock.getByRole("radio", { name: /^LongScope/ })
+  await expect(option).toBeVisible()
+  const overflow = await option.evaluate((element) => ({
+    option: element.scrollWidth - element.clientWidth,
+    panel: element.closest('[data-component="dock-prompt"]')!.scrollWidth - element.closest('[data-component="dock-prompt"]')!.clientWidth,
+  }))
+  expect(overflow.option).toBeLessThanOrEqual(1)
+  expect(overflow.panel).toBeLessThanOrEqual(1)
+  await option.focus()
+  await page.keyboard.press("Space")
+  await expect(option).toBeChecked()
+  await expect(dock.getByRole("button", { name: "Submit" })).toBeVisible()
+  await page.screenshot({ path: info.outputPath("question-compact.png"), animations: "disabled" })
+})
+
 async function mockServer(
   page: Page,
   requests: {

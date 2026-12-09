@@ -26,6 +26,8 @@
     flex-direction: column;
     align-items: center;
     justify-items: start;
+    min-inline-size: 0;
+    min-block-size: 0;
     overflow: visible;
 
     [data-slot="dialog-content"] {
@@ -41,6 +43,8 @@
 
       scrollbar-width: thin;
       overscroll-behavior: contain;
+      scroll-padding-block: 12px;
+      min-inline-size: 0;
 
       /* padding: 8px; */
       /* padding: 8px 8px 0 8px; */
@@ -63,6 +67,7 @@
           min-inline-size: 0;
           margin: 0;
           overflow-wrap: anywhere;
+          text-wrap: pretty;
           color: var(--text-strong);
 
           /* text-16-medium */
@@ -76,6 +81,7 @@
         [data-slot="dialog-close-button"] {
           flex: none;
           margin-inline-start: auto;
+          align-self: flex-start;
         }
       }
 
@@ -103,6 +109,8 @@
 
       [data-slot="dialog-body"] {
         width: 100%;
+        min-inline-size: 0;
+        min-block-size: 0;
         position: relative;
         display: flex;
         flex-direction: column;

@@ -131,7 +131,7 @@ export function HomeFlightCard(props: { sdk: ServerSDK; directory: string }) {
                 <div class="fe-home-eyebrow">
                   <i class="fe-dot" aria-hidden="true" /> {t("orchestra.flightEngineer.recording")}
                 </div>
-                <h2 id="fe-home-title">{run().title}</h2>
+                <h2 id="fe-home-title" dir="auto">{run().title}</h2>
                 <output class="fe-home-time">{clock(flight.elapsed())}</output>
               </div>
               <div class="fe-home-actions">

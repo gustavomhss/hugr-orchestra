@@ -13,7 +13,8 @@
 
 .fe-live-chip {
   display: inline-flex;
-  flex-shrink: 0;
+  flex: 0 1 auto;
+  min-inline-size: 0;
   align-items: center;
   gap: 6px;
   margin-inline-start: auto;
@@ -44,6 +45,7 @@
 }
 .fe-home-eyebrow {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   color: var(--mx-dim);
@@ -57,8 +59,9 @@
   overflow-wrap: anywhere;
   color: var(--mx-strong);
   font-size: var(--orchestra-font-size-xl);
+  font-family: var(--mx-emphasis);
   font-weight: 600;
-  line-height: 22px;
+  line-height: 1.4;
 }
 .fe-home p {
   margin: 0;
@@ -74,7 +77,12 @@
   min-inline-size: 0;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+}
+.fe-home-actions > .mx-btn {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 /* Keys are shared with the chapter: the caps sit in the same soft pill the overlay uses. */
@@ -86,13 +94,18 @@
 }
 .fe-keys kbd {
   display: inline-block;
+  box-sizing: border-box;
   min-inline-size: 20px;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
   padding: 1px 6px;
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-xs);
   background: var(--mx-soft);
   color: var(--mx-dim);
   font: 600 var(--orchestra-font-size-2xs) / 16px var(--mx-sans);
+  box-shadow: inset 0 -1px 0 var(--mx-line);
   text-align: center;
 }
 
@@ -121,6 +134,7 @@
 .fe-modal-lead {
   margin: 0;
   overflow-wrap: anywhere;
+  line-height: 1.65;
   color: var(--mx-dim);
 }
 .fe-modal fieldset {
@@ -133,13 +147,19 @@
   border: 0;
 }
 .fe-modal legend {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
   padding: 0;
   margin-block-end: 8px;
   color: var(--mx-strong);
-  font-weight: 500;
+  font-family: var(--mx-emphasis);
+  font-weight: 600;
+  line-height: 1.5;
 }
 .fe-choice {
   display: flex;
+  min-inline-size: 0;
+  box-sizing: border-box;
   align-items: flex-start;
   gap: 12px;
   padding: 12px 14px;
@@ -150,6 +170,10 @@
 }
 .fe-choice:hover:where(:not(:has(input:disabled))) {
   border-color: var(--mx-rim);
+}
+.fe-choice:has(input:disabled) {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 .fe-choice:has(input:checked) {
   border-color: var(--mx-blue);
@@ -183,7 +207,9 @@
 .fe-choice strong {
   display: block;
   color: var(--mx-strong);
+  font-family: var(--mx-emphasis);
   font-weight: 500;
+  line-height: 1.45;
 }
 .fe-choice small {
   display: block;
@@ -201,6 +227,7 @@
 }
 .fe-perms li {
   display: flex;
+  min-inline-size: 0;
   align-items: center;
   gap: 14px;
   padding: 16px 18px;
@@ -231,6 +258,7 @@
   display: block;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
+  line-height: 1.5;
 }
 .fe-waiting {
   margin: 14px 0 0;
@@ -250,6 +278,15 @@
   .fe-perms li > span:not(.mx-badge) {
     flex-basis: calc(100% - 44px);
   }
+  .fe-perms li > .mx-btn {
+    min-block-size: 36px;
+    max-inline-size: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .fe-choice {
+    padding: 10px 12px;
+  }
 }
 
 .fe-note {
@@ -264,4 +301,33 @@
 }
 .fe-note[data-tone="bad"] {
   color: var(--mx-bad);
+}
+
+.fe-home-text .mx-link {
+  text-align: start;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.fe-home-text .mx-link:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: 2px;
+  border-radius: var(--orchestra-radius-xs);
+}
+.fe-modal .mx-dialog-head > .mx-link {
+  flex: none;
+}
+.fe-choice:has(input:focus-visible) {
+  outline-offset: -2px;
+}
+@media (max-width: 420px) {
+  .fe-home-actions {
+    flex: 1 1 100%;
+  }
+  .fe-home-actions > .mx-btn {
+    flex: 1 1 112px;
+    min-block-size: 36px;
+    justify-content: center;
+    text-align: center;
+  }
 }

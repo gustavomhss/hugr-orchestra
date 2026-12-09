@@ -361,6 +361,7 @@ html[data-color-scheme="light"] body[data-new-layout] :is(.zen-browser-shell, .z
   background: var(--zen-profile-input, var(--zen-input));
   font-family: var(--zen-input-font);
   font-size: var(--orchestra-font-size-sm);
+  caret-color: currentColor;
 }
 
 .zen-profile-form button {
@@ -397,7 +398,7 @@ html[data-color-scheme="light"] body[data-new-layout] :is(.zen-browser-shell, .z
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  opacity: 0.65;
+  opacity: 1;
 }
 
 .zen-tab,
@@ -487,6 +488,7 @@ html[data-color-scheme="light"] body[data-new-layout] :is(.zen-browser-shell, .z
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: var(--orchestra-font-size-sm);
+  line-height: 1.45;
 }
 
 .zen-tab-pinmark {
@@ -540,6 +542,7 @@ html[data-color-scheme="light"] body[data-new-layout] :is(.zen-browser-shell, .z
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .zen-urlbar input {
@@ -624,6 +627,8 @@ input + .zen-tool-group {
   color: var(--zen-error-text);
   background: var(--zen-error);
   font-size: var(--orchestra-font-size-sm);
+  overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 
 .zen-error.warn {
@@ -658,6 +663,8 @@ input + .zen-tool-group {
   border-radius: var(--orchestra-radius-lg);
   background: var(--zen-popover);
   box-shadow: var(--zen-popover-shadow);
+  scrollbar-width: thin;
+  scroll-padding-block: 6px;
 }
 
 .zen-library-title {
@@ -666,6 +673,8 @@ input + .zen-tool-group {
   font-size: var(--orchestra-font-size-2xs);
   letter-spacing: 0.07em;
   text-transform: uppercase;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 /* Bookmarks and history use full-width rows; downloads keep their explicit action beside the filename or wrap it beneath. */
@@ -683,6 +692,8 @@ input + .zen-tool-group {
   background: transparent;
   font-size: var(--orchestra-font-size-sm);
   text-align: start;
+  box-sizing: border-box;
+  line-height: 1.5;
 }
 
 .zen-library button {
@@ -725,6 +736,8 @@ input + .zen-tool-group {
   padding: 10px 9px;
   color: var(--zen-library-empty, var(--zen-popover-dim));
   font-size: var(--orchestra-font-size-sm);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
 /* The find bar floats where the mock draws it; the native page starts below it instead of under it. */
@@ -829,12 +842,16 @@ input + .zen-tool-group {
   color: var(--zen-empty);
   font-size: var(--orchestra-font-size-sm);
   text-align: center;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
 .zen-empty-state strong {
   overflow-wrap: anywhere;
   color: var(--zen-empty-strong);
   font-size: var(--orchestra-font-size-md);
+  font-weight: 600;
+  line-height: 1.45;
 }
 
 /* Portaled to the body, so it repeats the shell's type and stacks like the app's other menus. */
@@ -855,6 +872,8 @@ input + .zen-tool-group {
   border-radius: var(--orchestra-radius-md);
   background: var(--zen-popover);
   box-shadow: var(--zen-popover-shadow);
+  scrollbar-width: thin;
+  scroll-padding-block: 4px;
 }
 
 .zen-tab-menu button {
@@ -869,6 +888,7 @@ input + .zen-tool-group {
   font-size: var(--orchestra-font-size-sm);
   text-align: start;
   cursor: pointer;
+  line-height: 1.5;
 }
 
 .zen-tab-menu button:not(:disabled):hover {
@@ -1018,6 +1038,89 @@ input + .zen-tool-group {
   .zen-tab,
   .zen-tab-icon {
     animation: none;
+    transition: none;
+  }
+}
+
+/* Preserve the browser's native overlay geometry; refine the HTML controls around it. */
+.zen-library,
+.zen-findbar {
+  right: auto;
+  inset-inline-end: 6px;
+}
+.zen-library:focus-visible {
+  outline: 2px solid var(--zen-focus);
+  outline-offset: -2px;
+}
+.zen-library button {
+  min-block-size: 32px;
+}
+.zen-library button > span {
+  overflow-wrap: anywhere;
+}
+.zen-download + .zen-download {
+  border-block-start: 1px solid var(--zen-popover-border);
+}
+.zen-download .zen-open-button {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  height: auto;
+  min-block-size: 32px;
+}
+.zen-tab-crash > span {
+  flex: 1 1 140px;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.zen-tab-crash > .zen-open-button {
+  height: auto;
+  min-block-size: 32px;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.zen-tab-menu button {
+  min-block-size: 32px;
+  white-space: normal;
+}
+.zen-dock-modes button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.zen-dock-modes button > [data-component="icon"] {
+  flex: none;
+}
+@container app-dock (max-width: 460px) {
+  .zen-native-toolbar strong {
+    max-inline-size: 34%;
+  }
+  .zen-window-picker {
+    min-inline-size: 0;
+  }
+  .zen-library :is(button:not(.zen-open-button), .zen-download) {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .zen-library :is(button:not(.zen-open-button), .zen-download) > span {
+    flex-basis: 100%;
+  }
+  .zen-library small {
+    max-inline-size: 100%;
+    margin-inline-start: 0;
+  }
+}
+@media (pointer: coarse) {
+  .zen-tab-menu button,
+  .zen-library button,
+  .zen-dock-modes button {
+    min-block-size: 36px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zen-dock-modes button {
     transition: none;
   }
 }

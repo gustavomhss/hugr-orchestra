@@ -1,6 +1,7 @@
 [data-component="radio-v2"] {
   display: flex;
   flex-direction: column;
+  min-inline-size: 0;
   gap: 8px;
   cursor: default;
 
@@ -8,7 +9,7 @@
     display: inline-flex;
     align-items: center;
     user-select: none;
-    color: var(--v2-text-text-faint);
+    color: var(--v2-text-text-muted);
     font-size: 11px;
     font-style: normal;
     font-weight: 440;
@@ -19,7 +20,7 @@
   }
 
   [data-slot="radio-v2-description"] {
-    color: var(--v2-text-text-faint);
+    color: var(--v2-text-text-muted);
     font-size: 11px;
     font-weight: 440;
     line-height: 1.45;
@@ -54,6 +55,7 @@
   display: flex;
   flex-direction: row;
   align-items: flex-start;
+  min-inline-size: 0;
   padding: 0px;
   gap: 8px;
 
@@ -165,7 +167,7 @@
     align-items: flex-start;
     padding: 0px;
     min-width: 0;
-    gap: 6px;
+    gap: 4px;
   }
 
   [data-slot="radio-v2-item-label"] {
@@ -200,6 +202,10 @@
     letter-spacing: 0.05px;
     font-variant-numeric: tabular-nums;
     user-select: none;
+  }
+
+  &:where([data-checked]:not([data-disabled])) [data-slot="radio-v2-item-label-text"] {
+    font-weight: 530;
   }
 
   &:where([data-disabled]) [data-slot="radio-v2-item-label-text"] {

@@ -10,9 +10,10 @@ export function IssueTabs(props: { id: string; value: IssueArea; onChange: (area
     <div class="board-issue-tabs" role="tablist" aria-label={language.t("orchestra.board.workspace.areas")}
       onKeyDown={(event) => {
         const index = areas.indexOf(props.value)
+        const rtl = getComputedStyle(event.currentTarget).direction === "rtl"
         const next = event.key === "Home" ? 0 : event.key === "End" ? areas.length - 1
-          : event.key === "ArrowRight" ? (index + 1) % areas.length
-            : event.key === "ArrowLeft" ? (index + areas.length - 1) % areas.length : undefined
+          : event.key === (rtl ? "ArrowLeft" : "ArrowRight") ? (index + 1) % areas.length
+            : event.key === (rtl ? "ArrowRight" : "ArrowLeft") ? (index + areas.length - 1) % areas.length : undefined
         if (next === undefined) return
         event.stopPropagation()
         event.preventDefault()

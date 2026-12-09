@@ -158,6 +158,21 @@ for (const scheme of ["dark", "light"] as const) {
       const condition = entry(page, "backend-implement-stack-typescript-migrations").locator(".agent-skill-condition")
       await expect(condition).toHaveText("Opens when: a migration checkpoint must preserve existing records")
       await condition.scrollIntoViewIfNeeded()
+      if (size === "compact") {
+        await page.setViewportSize({ width: 390, height: 760 })
+        const branches = browser(page).locator(".agent-skill-summary:visible").filter({ has: page.locator(".agent-skill-count") })
+        await expect.poll(() => branches.count()).toBeGreaterThan(0)
+        await expect.poll(() => branches.evaluateAll((rows) => rows.every((row) => {
+          const bounds = row.getBoundingClientRect()
+          const label = row.querySelector(".agent-skill-label")!.getBoundingClientRect()
+          const count = row.querySelector(".agent-skill-count")!.getBoundingClientRect()
+          return count.width > 0 && count.height > 0 &&
+            count.left >= bounds.left - 1 && count.right <= bounds.right + 1 &&
+            count.top >= label.bottom - 1
+        }))).toBe(true)
+        await condition.scrollIntoViewIfNeeded()
+        await page.screenshot({ path: info.outputPath(`after-tree-narrow-${scheme}.png`) })
+      }
       await expect
         .poll(() => browser(page).evaluate((element) => element.scrollWidth <= element.clientWidth + 1))
         .toBe(true)

@@ -86,6 +86,15 @@ if (process.env.LEAN_PROFILE_VIEW_DOM !== "1") {
       category.value = "build"
       category.dispatchEvent(new Event("change", { bubbles: true }))
       expect(screen.host.textContent).toContain("No items match these filters.")
+      const clear = screen.host.querySelector<HTMLButtonElement>(".lean-clear-filters")!
+      expect(clear).not.toBeNull()
+      clear.click()
+      expect(document.activeElement).toBe(search)
+      expect(search.value).toBe("")
+      expect(category.value).toBe("all")
+      expect(screen.host.querySelectorAll("[data-lean-item]")).toHaveLength(37)
+      expect(screen.host.querySelector('[data-lean-total="bytes"]')?.textContent).toBe("+1 KiB")
+      expect(screen.switch("cargo").getAttribute("aria-checked")).toBe("true")
     } finally {
       screen.close()
     }

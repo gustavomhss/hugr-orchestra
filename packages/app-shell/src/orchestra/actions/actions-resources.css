@@ -5,21 +5,47 @@
 /* The artifacts section reuses .actions-detail; inside the resources column it must not add a second padding. */
 .actions-page .actions-resources .detail-artifacts { max-inline-size: none; padding: 0; }
 .actions-page .actions-resources .ar-head { box-shadow: var(--mx-highlight, none); }
-.actions-page .actions-resources .ar-head h2 { margin: 0; color: var(--actions-strong); font: 600 var(--orchestra-font-size-xl)/1.35 var(--mx-emphasis, sans-serif); letter-spacing: -.02em; overflow-wrap: anywhere; }
-.actions-page .actions-resources .ar-head p { overflow-wrap: anywhere; margin: 5px 0 0; line-height: 1.6; }
-.actions-page .actions-resources .ar-head > .mx-btn { max-inline-size: 100%; overflow-wrap: anywhere; min-block-size: 34px; align-self: flex-start; }
-.actions-page .actions-resources .ar-surface .mx-btn .wf-ic { inline-size: 16px; block-size: 16px; }
+.actions-page .actions-resources .ar-head h2 { margin: 0; color: var(--actions-strong); font: 600 var(--orchestra-font-size-xl)/1.35 var(--mx-emphasis, sans-serif); letter-spacing: -.02em; overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.actions-page .actions-resources .ar-head p { overflow-wrap: anywhere; margin: 5px 0 0; line-height: 1.6;
+  text-wrap: pretty;
+}
+.actions-page .actions-resources .ar-head > .mx-btn { max-inline-size: 100%; overflow-wrap: anywhere; min-block-size: 34px; align-self: flex-start;
+  min-inline-size: 0;
+  line-height: 1.5;
+}
+.actions-page .actions-resources .ar-surface .mx-btn .wf-ic { inline-size: 16px; block-size: 16px;
+  flex: none;
+}
 .actions-page .actions-resources .ar-note > svg { flex: none; margin-block-start: 2px; color: var(--actions-blue); }
-.actions-page .actions-resources .ar-note strong { overflow-wrap: anywhere; font-size: var(--orchestra-font-size-sm); font-weight: 600; }
+.actions-page .actions-resources .ar-note strong { overflow-wrap: anywhere; font-size: var(--orchestra-font-size-sm); font-weight: 600;
+  font-family: var(--mx-emphasis);
+  line-height: 1.5;
+}
 .actions-page .actions-resources .ar-schedules > .ar-note { margin-block: 16px 0; }
 .actions-page .actions-resources .ar-row:hover { background: var(--actions-soft); }
-.actions-page .actions-resources .ar-row-meta { overflow-wrap: anywhere; line-height: 1.55; }
-.actions-page .actions-resources .ar-row-meta .mx-badge { white-space: normal; max-inline-size: 100%; }
-.actions-page .actions-resources .ar-row-meta > :is(strong, small) { display: block; }
+.actions-page .actions-resources .ar-row-meta { overflow-wrap: anywhere; line-height: 1.55;
+  min-inline-size: 0;
+  font-variant-numeric: tabular-nums;
+}
+.actions-page .actions-resources .ar-row-meta .mx-badge { white-space: normal; max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+.actions-page .actions-resources .ar-row-meta > :is(strong, small) { display: block;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
 .actions-page .actions-resources .ar-row-meta > small { margin-block-start: 3px; font-size: var(--orchestra-font-size-xs); line-height: 1.55; }
-.actions-page .actions-resources .ar-redacted .wf-ic { inline-size: 13px; block-size: 13px; }
+.actions-page .actions-resources .ar-redacted .wf-ic { inline-size: 13px; block-size: 13px;
+  flex: none;
+}
 .actions-page .actions-resources .ar-operations [data-action^="delete"]:hover:not(:disabled) { color: var(--actions-bad); border-color: var(--actions-bad); }
-.actions-page .actions-resources .ar-surface > .actions-empty { padding: 34px 18px; border-radius: var(--orchestra-radius-md); }
+.actions-page .actions-resources .ar-surface > .actions-empty { padding: 34px 18px; border-radius: var(--orchestra-radius-md);
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
 
 /* Cache keys can be long hashes: one line; hover, focus or tap shows the full key. */
 .actions-page .actions-resources .ar-caches .ar-identity strong { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; overflow-wrap: normal; }
@@ -27,15 +53,26 @@
 .actions-page .actions-resources .ar-caches .ar-identity strong:focus-visible { outline: 2px solid var(--actions-blue); outline-offset: 2px; border-radius: var(--orchestra-radius-xs); }
 
 /* Provider failure keeps the surface header and offers the page refresh. */
-.actions-page .actions-resources .ar-state > p + p { margin-block-start: 6px; }
-.actions-page .actions-resources .ar-state > .mx-btn { display: inline-flex; align-items: center; gap: 7px; margin-block-start: 16px; }
+.actions-page .actions-resources .ar-state > p + p { margin-block-start: 6px;
+  overflow-wrap: anywhere;
+}
+.actions-page .actions-resources .ar-state > .mx-btn { display: inline-flex; align-items: center; gap: 7px; margin-block-start: 16px;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
 
 /* Variables scope filter sits under the surface header. */
-.actions-page .actions-resources .ad-scope-field { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-block-end: 16px; }
+.actions-page .actions-resources .ad-scope-field { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-block-end: 16px;
+  min-inline-size: 0;
+}
 .actions-page .actions-resources .ad-scope-field .mx-field { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; max-inline-size: 100%; }
-.actions-page .actions-resources .ad-scope-field .mx-field > span { flex: 0 1 auto; overflow-wrap: anywhere; font-size: var(--orchestra-font-size-xs); }
+.actions-page .actions-resources .ad-scope-field .mx-field > span { flex: 0 1 auto; overflow-wrap: anywhere; font-size: var(--orchestra-font-size-xs);
+  line-height: 1.5;
+}
 .actions-page .actions-resources .ad-scope-field :is(input, select) { inline-size: min(280px, 100%); block-size: auto; padding: 0 10px; border-radius: var(--orchestra-radius-md); font-size: var(--orchestra-font-size-sm); min-block-size: 34px; padding-block: 5px; }
-.actions-page .actions-resources .ad-scope-field small { overflow-wrap: anywhere; color: var(--actions-dim); font-size: var(--orchestra-font-size-xs); }
+.actions-page .actions-resources .ad-scope-field small { overflow-wrap: anywhere; color: var(--actions-dim); font-size: var(--orchestra-font-size-xs);
+  line-height: 1.5;
+}
 
 @media (max-width: 1100px) {
   .actions-page .actions-resources .ar-table { --ar-actions: 160px; }

@@ -103,6 +103,9 @@ test("composer model popover renders a bounded window and keeps keyboard selecti
   await expect(page.locator('[data-option-key="router:model-000"]')).toBeVisible()
   await expect.poll(() => options.count()).toBeLessThan(60)
   await expectContiguous(options)
+  for (const height of await options.evaluateAll((rows) => rows.map((row) => row.getBoundingClientRect().height))) {
+    expect(Math.abs(height - 28)).toBeLessThan(0.5)
+  }
 
   // Up from the selected free model wraps to "Manage models" and "Connect provider", then to the last model,
   // far outside the window.

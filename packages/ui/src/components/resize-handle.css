@@ -10,7 +10,8 @@
   }
 
   &:hover::after,
-  &:active::after {
+  &:active::after,
+  &:focus-visible::after {
     opacity: 1;
   }
 
@@ -66,5 +67,11 @@
       inset-block-start: 50%;
       transform: translateY(-50%);
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-component="resize-handle"]::after {
+    transition: none;
   }
 }

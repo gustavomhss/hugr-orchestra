@@ -53,6 +53,39 @@ if (
 const viewport = { width: 1672, height: 941 }
 test.use({ viewport, deviceScaleFactor: 1, serviceWorkers: "block" })
 
+// Keep the frame and identity stable whether the configured icon loads or fails.
+for (const imageState of ["valid", "broken"] as const) {
+  test(`project avatar retains its frame with a ${imageState} image`, async ({ page }, info) => {
+    const icon = imageState === "valid"
+      ? "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><rect width="16" height="16" fill="#56789a"/></svg>')
+      : "data:image/png;base64,AAAA"
+    await setupIdentity(page, {
+      scheme: imageState === "valid" ? "light" : "dark",
+      locale: imageState === "valid" ? "en" : "ar",
+      viewport,
+      projectIcon: { override: icon },
+    })
+    const profile = page.locator('[data-slot="orchestra-profile"]')
+    await expect(profile).toContainText(project().name)
+    const avatar = profile.locator('[data-component="project-avatar-v2"]')
+    const surface = avatar.locator('[data-slot="project-avatar-surface"]')
+    const image = surface.locator('img[data-slot="project-avatar-image"]')
+    if (imageState === "valid") {
+      await expect(image).toBeVisible()
+      await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBe(16)
+      await expect(image).toHaveAttribute("alt", "")
+      await expect(surface).toHaveAttribute("data-has-image", "")
+    } else {
+      await expect(surface).toHaveText(project().name[0]!)
+      await expect(image).toHaveCount(0)
+      await expect(surface).not.toHaveAttribute("data-has-image", "")
+    }
+    await expect(avatar).toHaveCSS("width", "28px")
+    await expect(avatar).toHaveCSS("height", "28px")
+    await page.screenshot({ path: info.outputPath(`project-avatar-${imageState}.png`), animations: "disabled" })
+  })
+}
+
 for (const scheme of ["dark", "light"] as const) {
   for (const locale of ["en", "ar"] as const) {
     test(`${scheme} ${locale}: frozen glass, 230/45/6 geometry, and upward profile portal`, async ({

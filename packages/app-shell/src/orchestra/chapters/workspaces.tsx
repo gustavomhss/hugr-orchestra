@@ -250,7 +250,7 @@ export default function Workspaces(props: ChapterPageProps) {
   }
 
   return (
-    <section class="mx-page orchestra-workspaces" aria-labelledby="workspaces-title" data-mx-page="workspaces">
+    <section class="mx-page orchestra-workspaces" aria-labelledby="workspaces-title" data-mx-page="workspaces" aria-busy={state.status === "loading"}>
       <div class="ws-inner">
         <header class="mx-heading">
           <div>
@@ -292,7 +292,7 @@ export default function Workspaces(props: ChapterPageProps) {
                   {language.t(`orchestra.workspaces.${state.status}`)}
                   <Show when={state.status === "error"}>
                     {" "}
-                    <button type="button" class="mx-link" onClick={() => void load()}>
+                    <button type="button" class="mx-btn" onClick={() => void load()}>
                       {language.t("orchestra.workspaces.retry")}
                     </button>
                   </Show>
@@ -318,10 +318,10 @@ export default function Workspaces(props: ChapterPageProps) {
                       </svg>
                     </span>
                     <h3>
-                      <bdi>{name(item.directory)}</bdi>
+                      <bdi title={name(item.directory)}>{name(item.directory)}</bdi>
                     </h3>
                   </div>
-                  <p>
+                  <p class="ws-card-path">
                     <code dir="ltr" title={item.directory}>
                       {homeRelative(item.directory, home())}
                     </code>
@@ -333,7 +333,7 @@ export default function Workspaces(props: ChapterPageProps) {
                     <Show when={branch(item.directory)}>
                       {(value) => (
                         <MxBadge>
-                          <bdi>{value()}</bdi>
+                          <bdi dir="ltr" title={value()}>{value()}</bdi>
                         </MxBadge>
                       )}
                     </Show>
@@ -344,7 +344,7 @@ export default function Workspaces(props: ChapterPageProps) {
                     </MxBadge>
                   </div>
                   <footer class="mx-card-foot">
-                    <button type="button" class="mx-btn" onClick={() => selectWorkspace(item.directory)}>
+                    <button type="button" class={isActive(item.directory) ? "mx-btn primary" : "mx-btn"} onClick={() => selectWorkspace(item.directory)}>
                       {language.t(
                         isActive(item.directory) ? "orchestra.workspaces.openChat" : "orchestra.workspaces.use",
                       )}
