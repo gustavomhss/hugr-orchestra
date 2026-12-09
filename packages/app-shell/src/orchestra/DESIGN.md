@@ -401,7 +401,12 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   mix of 65% modal and 35% raised fill; CI/CD, ENV, Shortcuts and Providers tables use the same fill and
   existing card shadow. This keeps details legible over wallpaper, without changing Atlas or Relay canvas
   geometry or adding another blur. The embedded CI/CD page has a smaller local heading, a 24px gap before
-  its repository workflow section, a separate source table and monospace commands. MCP action footers
+  its repository workflow section, a separate source table and monospace commands. Filtered CI inventory
+  keeps loading and read failures visible and announces an empty result only after both result sources are known.
+  CI/CD, ENV and Shortcuts Clear actions restore the input focus. At inventory widths up to 420px,
+  ENV keys and masked values have a full identity row above three equal 36px-minimum action targets;
+  Shortcut labels similarly occupy a full row, followed by wrapping keycaps and a 36px-minimum Edit control.
+  These layout changes do not modify keybindings, environment value masking or pipeline execution. MCP action footers
   have a hairline; Workspace selection uses an accent rim in addition to the actual Active badge.
   Schedule groups the next run and timezone/history in one recessed reading region; task search restores
   focus when cleared, and loading, empty and failure states announce their actual meaning. Recorded run
