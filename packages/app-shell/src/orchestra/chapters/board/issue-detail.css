@@ -673,3 +673,72 @@
     font-size: var(--orchestra-font-size-sm);
   }
 }
+
+/* Issue detail keeps plans, attachments and authored explanations legible in either peek or full page. */
+.board-detail .board-question .board-option {
+  min-block-size: 36px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.board-detail .board-question .board-option small {
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+.board-detail .board-plan li[aria-current="step"] > span:last-child {
+  font-weight: 550;
+}
+.board-detail .board-now-line {
+  margin-block-start: 4px;
+  font-weight: 400;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.board-detail .board-files li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 6px 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--issue-rule);
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--issue-inset);
+}
+.board-detail .board-files li > bdi,
+.board-detail .board-files li > span {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.board-detail .board-secret {
+  padding: var(--issue-sm);
+  border: 1px solid var(--issue-rule);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--issue-inset);
+}
+.board-detail .board-composer textarea {
+  min-block-size: 76px;
+  max-block-size: max(140px, 42dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  resize: vertical;
+}
+@container (max-width: 420px) {
+  .board-detail .board-add > .mx-btn {
+    flex: 1 1 112px;
+    min-block-size: 36px;
+    justify-content: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .board-detail .board-files li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .board-issue-actions .board-controls {
+    inline-size: min(280px, 100%);
+  }
+  .board-issue-actions .board-controls > .mx-btn {
+    inline-size: 100%;
+    min-block-size: 36px;
+    white-space: normal;
+  }
+}

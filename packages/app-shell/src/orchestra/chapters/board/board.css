@@ -1799,3 +1799,51 @@ textarea.board-input {
     position: static;
   }
 }
+
+.board-intake-list {
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+}
+.board-intake-theme {
+  min-block-size: 32px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-inline-size: 100%;
+}
+.board-intake-theme > bdi {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.board-intake-theme > b { flex: none; }
+.board-intake-theme:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+}
+.board-intake-card .board-intake-body {
+  -webkit-line-clamp: 3;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.board-trail-note > p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.board-trail-facts > span {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+.board-commits > li {
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+.board-commits .board-commit-message {
+  flex: 1 1 120px;
+  min-inline-size: 0;
+}
+@container (max-width: 420px) {
+  .board-intake-actions > .mx-btn {
+    min-block-size: 36px;
+    white-space: normal;
+  }
+  .board-intake-rule { flex-basis: 100%; margin-inline-start: 0; }
+}

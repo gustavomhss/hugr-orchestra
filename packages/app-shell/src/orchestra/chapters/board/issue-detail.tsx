@@ -65,11 +65,11 @@ export function IssueDetail(props: {
   const execution = () => store.execution?.ref === issue().ref ? store.execution : undefined
   let picker: HTMLInputElement | undefined
   return (
-    <div class="board-detail" data-full={props.full}>
+    <div class="board-detail" data-full={props.full} aria-busy={store.busy}>
       <div class="board-detail-main">
         <header class="board-issue-header">
           <div class="board-detail-top">
-            <span class="board-id">{issue().ref}</span>
+            <bdi class="board-id" dir="ltr">{issue().ref}</bdi>
             <span class="board-chip">
               <Ring stage={issue().stage} />
               {t(stageKey[issue().stage])}
@@ -83,7 +83,7 @@ export function IssueDetail(props: {
               </button>
             </Show>
             <details class="board-issue-actions" onKeyDown={(event) => {
-              if (event.key !== "Escape" || !event.currentTarget.open) return
+              if (event.defaultPrevented || event.isComposing || event.key !== "Escape" || !event.currentTarget.open) return
               event.preventDefault()
               event.stopPropagation()
               event.currentTarget.open = false
@@ -151,7 +151,7 @@ export function IssueDetail(props: {
         </header>
         <Show when={store.failure}>
           {(failure) => (
-            <p class="mx-error" role="alert">
+            <p class="mx-error" role="alert" dir="auto">
               {failure()}
             </p>
           )}
@@ -159,7 +159,7 @@ export function IssueDetail(props: {
         <IssueTabs id={issue().id} value={store.issueArea} onChange={props.onAreaChange} />
         <div class="board-issue-panel board-issue-overview" role="tabpanel" id={`${issue().id}-panel-overview`} aria-labelledby={`${issue().id}-tab-overview`} hidden={store.issueArea !== "overview"} tabIndex={0}>
         <Show when={execution()}>{(report) => <ExecutionReceipt report={report()} stage={issue().stage} stageEnteredAt={issue().stageEnteredAt} time={time} />}</Show>
-        <Show when={store.executionFailed && (issue().stage === "shipped" || issue().stage === "cut")}><p class="board-quiet">{t("orchestra.board.workspace.failed")}</p></Show>
+        <Show when={store.executionFailed && (issue().stage === "shipped" || issue().stage === "cut")}><p class="board-quiet" role="status">{t("orchestra.board.workspace.failed")}</p></Show>
         <Show when={open().length > 0}>
           <section class="board-sec board-issue-questions">
             <h3>
@@ -170,7 +170,7 @@ export function IssueDetail(props: {
               {(question) => {
                 return (
                   <details class="board-question">
-                    <summary>{question.text}</summary>
+                    <summary><bdi>{question.text}</bdi></summary>
                     <div class="board-question-body">
                       <ul>
                         <For each={question.options}>
@@ -183,12 +183,12 @@ export function IssueDetail(props: {
                                 disabled={store.busy}
                                 onClick={() => void board.answer(question, option.id)}
                               >
-                                <b>{option.label}</b>
+                                <b dir="auto">{option.label}</b>
                                 <Show when={option.id === question.recommended}>
                                   <span class="board-issue-recommendation">{t("orchestra.board.recommended")}</span>
                                 </Show>
                                 <Show when={option.consequence}>
-                                  <small>{option.consequence}</small>
+                                  <small dir="auto">{option.consequence}</small>
                                 </Show>
                               </button>
                             </li>
@@ -199,6 +199,7 @@ export function IssueDetail(props: {
                         value={replies.read(store.key!, question.id)}
                         onInput={(event) => replies.edit(store.key!, question.id, event.currentTarget.value)}
                         class="board-input"
+                        dir="auto"
                         type="text"
                         aria-label={t("orchestra.board.answer.text")}
                         placeholder={t("orchestra.board.answer.text")}
@@ -214,7 +215,7 @@ export function IssueDetail(props: {
         <Show when={issue().body}>
           <section class="board-sec board-issue-description">
             <h3>{t("orchestra.board.workspace.description")}</h3>
-            <Suspense fallback={<p class="board-body">{issue().body}</p>}>
+            <Suspense fallback={<p class="board-body" dir="auto">{issue().body}</p>}>
               <IssueDocument text={issue().body} links={false} />
             </Suspense>
           </section>
@@ -229,12 +230,12 @@ export function IssueDetail(props: {
             <ol class="board-plan">
               <For each={issue().steps}>
                 {(item) => (
-                  <li data-state={item.status}>
+                  <li data-state={item.status} aria-current={item.status === "active" ? "step" : undefined}>
                     <span class="board-plan-mark" aria-hidden="true" />
                     <span>
-                      {item.title}
+                      <bdi>{item.title}</bdi>
                       <Show when={item.status === "active" && item.now}>
-                        {(now) => <small class="board-now board-now-line">{now()}</small>}
+                        {(now) => <small class="board-now board-now-line" dir="auto">{now()}</small>}
                       </Show>
                     </span>
                   </li>
@@ -260,7 +261,7 @@ export function IssueDetail(props: {
                 {(file) => (
                   <li data-kind={file.kind}>
                     {/* A secret's name is its label. Its value never reaches the app. */}
-                    <span>{file.name}</span>
+                    <bdi title={file.name}>{file.name}</bdi>
                     <span class="board-quiet">
                       {file.kind === "secret" ? t("orchestra.board.secret") : t(`orchestra.board.kind.${file.kind}`)}
                     </span>
@@ -295,6 +296,7 @@ export function IssueDetail(props: {
             {(secret) => (
               <form
                 class="board-secret"
+                aria-busy={store.busy}
                 onSubmit={(event) => {
                   event.preventDefault()
                   void board.saveSecret(issue().number)
@@ -304,6 +306,7 @@ export function IssueDetail(props: {
                   <span>{t("orchestra.board.secret.name")}</span>
                   <input
                     type="text"
+                    dir="auto"
                     value={secret().name}
                     onInput={(event) => setStore({ secret: { ...secret(), name: event.currentTarget.value }, secretRevision: store.secretRevision + 1 })}
                   />
@@ -342,6 +345,7 @@ export function IssueDetail(props: {
         <IssueDiscussion channel="comments" issueID={issue().id} notes={props.page.notes} time={time}>
           <form
             class="board-composer"
+            aria-busy={store.busy}
             onSubmit={(event) => {
               event.preventDefault()
               void board.addNote(issue().number)
@@ -349,6 +353,7 @@ export function IssueDetail(props: {
           >
             <textarea
               class="board-input"
+              dir="auto"
               rows={2}
               value={store.draft}
               aria-label={t("orchestra.board.note.placeholder")}

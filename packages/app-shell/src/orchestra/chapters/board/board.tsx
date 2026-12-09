@@ -135,7 +135,7 @@ export default function Board() {
     if (store.peek && store.peek !== next) board.openPeek(next)
   }
   const keydown = (event: KeyboardEvent) => {
-    if (!store.snapshot || store.inbox) return
+    if (event.defaultPrevented || event.isComposing || !store.snapshot || store.inbox) return
     const key = event.key.length === 1 ? event.key.toLowerCase() : event.key
     const current = store.peek ?? store.focused
     if (key === "Escape" && board.extras.state.panel) return (event.preventDefault(), board.extras.closePanel())
@@ -144,8 +144,8 @@ export default function Board() {
     if (key === "Escape" && (event.target as HTMLElement).closest("textarea") && store.draft) return
     if (key === "Escape" && store.peek) return (event.preventDefault(), board.closePeek())
     // Typing a note or an answer never moves the board.
-    const target = event.target as HTMLElement
-    if (target.closest("input, textarea, select, [contenteditable], .board-detail, .board-issue-tabs")) return
+    const target = event.target
+    if (!(target instanceof HTMLElement) || target.closest("input, textarea, select, [contenteditable], .board-detail, .board-issue-tabs, [role=menu], [role=listbox]")) return
     if (event.metaKey || event.ctrlKey || event.altKey) return
     // Board navigation belongs to cards and the board/full-page surfaces, never an unrelated toolbar control.
     if (target.closest("button, a, [role=tab], [role=switch]") && !target.closest("[data-ref]")) return
