@@ -449,3 +449,27 @@ Static source review only; no runtime or visual acceptance, no CI dispatch, no m
 Source-level implementation only; no manual CI dispatch, no executed tests or rendered acceptance. Existing command execution, secret masking, authentication, schedule writes, and provider/skill operations remain unchanged. Hover-only follow-through and redundant declarations do not count independently. Pending compact/RTL keyboard checks, guardrails, typecheck and canonical palette regeneration/parity at the consolidated gate.
 
 **New cadence progress: 170 / 1,000 implemented, 0 / 1,000 qualified; block 1: 170 / 250.** 80 refinements remain before the first owner checkpoint.
+
+### Block 1 — continuation: directory picker and Settings
+
+| ID | Product refinement | Evidence commit |
+| --- | --- | --- |
+| C0171 | Directory tree restores a visible keyboard focus ring previously suppressed by shadow-tree style overrides | `159070fd` |
+| C0172 | Directory path entry, suggestions and resolved path keep consistent technical reading direction | `159070fd`, `2807517f` |
+| C0173 | Selected path gains a distinct bounded reading surface | `2807517f` |
+| C0174 | Compact directory navigation controls balance across the available width | `2807517f` |
+| C0175 | Compact directory suggestion rows retain larger pointer targets | `2807517f` |
+| C0176 | Model provider groups and model row identities isolate authored direction | `7532af3b` |
+| C0177 | Model and server no-match messages preserve the direction of the exact search text | `7532af3b`, `d2da54ba` |
+| C0178 | Server default-status error remains visible even when filtering yields no rows | `d2da54ba` |
+| C0179 | Server version identity preserves technical ordering beside authored names | `d2da54ba` |
+| C0180 | Server editor error follows authored direction and URL input keeps technical ordering | `27f95956`, `56bfaf95` |
+| C0181 | Collapsed model group chevron follows the navigation direction in RTL | `56bfaf95` |
+| C0182 | Model empty-catalog recovery action wraps within the available width | `56bfaf95` |
+| C0183 | Very narrow Settings model rows reserve reading width and preserve default action targets | `56bfaf95` |
+| C0184 | Very narrow server inventory reduces inset and row spacing to prioritize identity | `56bfaf95` |
+| C0185 | Compact server dialog header and footer retain reading room and balanced action targets | `56bfaf95` |
+
+Source-level implementation only. No manual CI dispatch, no executed tests, no rendered acceptance. Directory selection, connection validation, credential fields, server actions and model visibility semantics remain unchanged; default-status failure is no longer hidden by the filtered inventory. Pending compact/RTL keyboard, directory shadow-tree focus, typecheck, guardrails, and canonical palette regeneration/parity at consolidated qualification.
+
+**New cadence progress: 185 / 1,000 implemented, 0 / 1,000 qualified; block 1: 185 / 250.** 65 refinements remain before the first owner checkpoint.
