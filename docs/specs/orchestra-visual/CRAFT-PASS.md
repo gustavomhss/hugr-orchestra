@@ -567,3 +567,52 @@ Source-level implementation only. No CI dispatch, no executed tests or rendered 
 **First implementation checkpoint reached: 250 / 250.** This is a source-level ledger checkpoint, not a visual or functional qualification. No CI was manually dispatched in this continuation; no tests were executed and no rendered screenshots inspected. No merge, new branch, runtime behavior or permissions changes. Responsive/RTL, keyboard, reduced-motion, session geometry, palette regeneration/parity, typecheck and guardrails remain pending for the owner-directed 1,000-refinement qualification. The next block starts at C0251. Tests, follow-through adjustments, docs and CI lifecycle changes are excluded from the count.
 
 **New cadence progress: 250 / 1,000 implemented, 0 / 1,000 qualified; block 1: 250 / 250.**
+
+### Block 2 (250) — agent directory, profile, tools, toolkit, skill tree and dialogs
+
+| ID | Product refinement | Evidence commit |
+| --- | --- | --- |
+| C0251 | Agent directory clear-filters restores focus to the search input | `6975f4f9` |
+| C0252 | Agent directory shows the current result range visibly instead of hiding it in assistive text only | `6975f4f9`, `d48c0b56` |
+| C0253 | Agent roster row keyboard focus remains inside the rounded row boundary | `d48c0b56` |
+| C0254 | Agent roster filter buttons balance across three columns, stacking at very narrow widths | `d48c0b56` |
+| C0255 | Agent roster pagination retains balanced reachable targets and non-shrinking icons | `d48c0b56` |
+| C0256 | Agent profile working/idle transition is announced to assistive technology | `5bdfe452` |
+| C0257 | Agent profile errors respect authored direction | `5bdfe452` |
+| C0258 | Agent profile configuration-file loading state is announced | `5bdfe452` |
+| C0259 | Agent profile unsaved state is announced when its savebar appears | `5bdfe452` |
+| C0260 | Agent model availability issue follows authored direction | `7db0bd84` |
+| C0261 | Agent memory empty and loading states are distinguishable in assistive reading | `1481a336` |
+| C0262 | Agent memory record scope preserves technical direction and full identity | `1481a336` |
+| C0263 | Agent profile section heading and edit link remain readable beside long labels | `0ba6c9ba` |
+| C0264 | Agent profile disclosures retain their chevron and inset focus | `0ba6c9ba` |
+| C0265 | Agent system prompt editor bounds long content within its reading surface | `0ba6c9ba` |
+| C0266 | Agent prompt size and reset action retain distinct compact reading tracks | `7db0bd84`, `0ba6c9ba` |
+| C0267 | Agent compact save/discard and leave confirmation controls retain balanced targets | `0ba6c9ba` |
+| C0268 | Agent compact configuration actions wrap without shrinking long confirmation labels | `0ba6c9ba` |
+| C0269 | Agent compact memory counts have a balanced grid with distinct label/value hierarchy | `0ba6c9ba` |
+| C0270 | Agent short viewport releases sticky save/leave space to the scrolling reader | `0ba6c9ba` |
+| C0271 | Agent model choices preserve authored label direction | `c7db924d` |
+| C0272 | Agent numeric step editor retains technical numeric direction | `c7db924d` |
+| C0273 | Agent edit dialog isolates its authored title and error direction | `2071fad9` |
+| C0274 | Agent edit dialog file-loading state announces its progress | `2071fad9` |
+| C0275 | Agent dialog system prompt follows authored direction with a bounded monospaced editor | `2071fad9`, `e9bdd311` |
+| C0276 | Agent dialog avatar grid preserves keyboard focus inside its scroll boundary | `e9bdd311` |
+| C0277 | Agent dialog compact load recovery action receives a full-width reachable target | `e9bdd311` |
+| C0278 | Agent tools and engine search editors follow authored query direction | `dcdabf87` |
+| C0279 | Agent tools and engine catalog technical identifiers preserve exact direction and hover identity | `dcdabf87` |
+| C0280 | Agent expanded tool descriptions have a distinct boundary from their card heading | `6efc7d6d` |
+| C0281 | Agent engine facts separate version, license and source details from the engine summary | `6efc7d6d` |
+| C0282 | Agent compact tool/engine search recovery uses a dedicated action row | `6efc7d6d` |
+| C0283 | Agent toolkit role filters balance across two compact columns and stack in very narrow panels | `6efc7d6d` |
+| C0284 | Agent skill tree search respects authored direction | `493fc79f` |
+| C0285 | Agent skill tree announces empty and filtered-empty inventory states | `493fc79f` |
+| C0286 | Agent skill source location preserves exact technical reading direction | `493fc79f` |
+| C0287 | Agent expanded skill provenance is separated from its instructions with a distinct label hierarchy | `52220d96` |
+| C0288 | Agent skill tree compact clear/collapse/retry controls maintain reachable full-width targets | `52220d96` |
+| C0289 | Agent skill condition reader retains content width on very narrow panels | `52220d96` |
+| C0290 | Agent skill disclosure chevron respects reduced-motion preference | `52220d96` |
+
+Source-level implementation only. Agent configuration values, permission choices, catalog contents, and runtime operations are unchanged. No manual CI dispatch, tests executed, rendered acceptance, new branch or merge. Pending responsive/RTL and keyboard journeys, typecheck, guardrails and palette regeneration/parity at the consolidated gate. The second block is incomplete.
+
+**New cadence progress: 290 / 1,000 implemented, 0 / 1,000 qualified; block 2: 40 / 250.** 210 refinements remain before the second owner checkpoint.
