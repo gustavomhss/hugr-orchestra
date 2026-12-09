@@ -3,7 +3,6 @@ import { createHash, randomUUID } from "node:crypto"
 import { mkdir, readFile, realpath, rename, rm, writeFile } from "node:fs/promises"
 import { createServer } from "node:net"
 import path from "node:path"
-import runtime from "../../../cli/script/genesis/runtime.json"
 
 const scopes = ["orchestra.s1", "orchestra.interfaces", "orchestra.s3.agents", "atlas-continuity-rag-genesis", "s5-isolated-20261129"] as const
 const actor = "synthetic-packaged-desktop-fixture"
@@ -124,7 +123,7 @@ async function availablePort() {
   return port
 }
 
-export async function proveGovernedFixture(input: { home: string; userData: string; project: string; binary: string; cacheReader: string; packagedDigest: string; env: Record<string, string>; run: Run }) {
+export async function proveGovernedFixture(input: { home: string; userData: string; project: string; binary: string; cacheReader: string; packagedDigest: string; runtimeRevision: string; env: Record<string, string>; run: Run }) {
   const home = await realpath(input.home)
   check(home.startsWith("/tmp/") || home.startsWith("/home/runner/") || home.startsWith("/var/tmp/"), "Fixture must use a disposable hosted temporary root")
   const control = path.join(home, "synthetic-control")
@@ -141,7 +140,7 @@ export async function proveGovernedFixture(input: { home: string; userData: stri
   const mounts = stores.map((item) => item.mount)
   const domains = mounts.map(({ root: _root, ...domain }) => domain)
   const stage = await putJSON(control, "stage.json", { mounts, selection: {
-    kind: "genesis-root-generation", version: 1, runtime_revision: runtime.revision, parent: null, domains,
+    kind: "genesis-root-generation", version: 1, runtime_revision: input.runtimeRevision, parent: null, domains,
   } })
   const staged = await json<{ kind: string; generation: string }>(input.run, ["generation-stage", carrier, stage], fixtureEnv)
   check(staged.kind === "staged", "Synthetic generation was not staged")

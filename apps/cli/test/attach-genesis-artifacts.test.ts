@@ -1,14 +1,13 @@
 import { expect, test } from "bun:test"
 import { createHash } from "node:crypto"
-import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises"
+import { mkdir, mkdtemp, readFile, readdir, realpath, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
-import { genesisExecutableName, verifyGenesisArtifact } from "@orchestra/script/cli-artifact-integrity"
+import { genesisExecutableName, readCliManifest, verifyGenesisArtifact } from "@orchestra/script/cli-artifact-integrity"
 import { attachGenesisArtifacts } from "../script/attach-genesis-artifacts"
-import { exportArtifacts } from "../script/export-artifacts"
 
 test("standalone producer remains exact; Desktop extension pins every companion and refuses partial exports", async () => {
-  const root = await mkdtemp(join(tmpdir(), "genesis-export-"))
+  const root = await realpath(await mkdtemp(join(tmpdir(), "genesis-export-")))
   try {
     const dist = join(root, "dist")
     const out = join(root, "out")
@@ -25,7 +24,24 @@ test("standalone producer remains exact; Desktop extension pins every companion 
       await writeFile(join(bin, target.startsWith("windows-") ? "orchestra.exe" : "orchestra"), `CLI ${target}`)
       await writeFile(join(bin, genesisExecutableName(target)), `Genesis ${target}`)
     }
-    const original = await exportArtifacts({ dist, out, version, targets })
+    // Exercise the standalone producer as a consumer would, without sharing its native helper cache.
+    const child = Bun.spawn(
+      [
+        process.execPath,
+        ...(process.env.ORCHESTRA_ARTIFACT_BUNFIG ? [`--config=${process.env.ORCHESTRA_ARTIFACT_BUNFIG}`] : []),
+        "--bun",
+        join(import.meta.dir, "../script/export-artifacts.ts"),
+        "--dist", dist, "--out", out, "--version", version,
+        ...targets.flatMap((target) => ["--target", target]),
+      ],
+      { stdout: "pipe", stderr: "pipe", timeout: 30_000 },
+    )
+    const [exit, stderr] = await Promise.all([
+      child.exited, new Response(child.stderr).text(), new Response(child.stdout).text(),
+    ])
+    expect(stderr).toBe("")
+    expect(exit).toBe(0)
+    const original = await readCliManifest(out)
     expect(original.artifacts.every((entry) => Object.keys(entry).length === 3)).toBe(true)
     const before = await readFile(join(out, "manifest.json"))
     const missing = join(dist, "cli-linux-arm64", "bin", "orchestra-genesis")
