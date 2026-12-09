@@ -6,16 +6,74 @@ on:
 permissions:
   contents: read
 jobs:
+  mcp:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CI: 'true'
+      PLAYWRIGHT_NO_VIDEO: '1'
+      ORCHESTRA_DISABLE_RIPGREP_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: b9a247e498c050ac0578f90de964eaf5051d2006
+          fetch-depth: 0
+          persist-credentials: false
+      - run: test "$(git rev-parse HEAD)" = b9a247e498c050ac0578f90de964eaf5051d2006
+      - uses: ./.github/actions/setup-bun
+      - uses: ./.github/actions/ripgrep
+      - name: Install Chromium and dependencies
+        working-directory: packages/app-shell
+        run: bunx playwright install --with-deps chromium
+      - name: MCP compact recovery and inventory
+        working-directory: packages/app-shell
+        run: bun run test:e2e:local e2e/orchestra/chapter-mcp.spec.ts --grep 'mixed statuses, search' --retries 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mcp-compact-craft
+          path: packages/app-shell/e2e/test-results
+          if-no-files-found: warn
+          retention-days: 3
+  skills:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CI: 'true'
+      PLAYWRIGHT_NO_VIDEO: '1'
+      ORCHESTRA_DISABLE_RIPGREP_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: b9a247e498c050ac0578f90de964eaf5051d2006
+          fetch-depth: 0
+          persist-credentials: false
+      - run: test "$(git rev-parse HEAD)" = b9a247e498c050ac0578f90de964eaf5051d2006
+      - uses: ./.github/actions/setup-bun
+      - uses: ./.github/actions/ripgrep
+      - name: Install Chromium and dependencies
+        working-directory: packages/app-shell
+        run: bunx playwright install --with-deps chromium
+      - name: Skills compact source filters and reader
+        working-directory: packages/app-shell
+        run: bun run test:e2e:local e2e/orchestra/skills-catalog-design.spec.ts --grep 'source filters and search|Skills library and reader' --retries 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: skills-compact-craft
+          path: packages/app-shell/e2e/test-results
+          if-no-files-found: warn
+          retention-days: 3
   contracts:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: 4169838c9e274a5acb5dd21c01e11598d468262f
+          ref: b9a247e498c050ac0578f90de964eaf5051d2006
           fetch-depth: 0
           persist-credentials: false
-      - run: test "$(git rev-parse HEAD)" = 4169838c9e274a5acb5dd21c01e11598d468262f
+      - run: test "$(git rev-parse HEAD)" = b9a247e498c050ac0578f90de964eaf5051d2006
       - uses: ./.github/actions/setup-bun
       - run: bun run check:guards --base origin/dev
       - name: App and E2E typecheck
