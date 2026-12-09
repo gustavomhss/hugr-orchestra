@@ -1,0 +1,42 @@
+name: Atlas Genesis S2 review transport
+on:
+  push:
+    branches: [genesis-requalification]
+    paths:
+      - 'docs/atlas-genesis-requalification/build-s2-review-transport.py'
+      - '.github/workflows/atlas-genesis-s2-review-transport.yml'
+permissions:
+  contents: read
+jobs:
+  assemble:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 1
+      - name: Fetch exact review, candidate and historical source pins
+        run: |
+          git fetch --no-tags --depth 1 origin \
+            eb087a831c7fa381de61933a5fe6d9158aa9667d \
+            ad414386e7eadfff6abb6f9381a1c51e375bc92b \
+            d8420d53b4ad568b5e129ef47915fdef433fd3c5 \
+            96f273df8a5896e6aef0343b60d5a424ba5e2f66 \
+            1cde2ff7a71bcf7aecb5d030917b577165135d38 \
+            ee2521a5b966bd505cc95bd1c733e09e12f33531
+      - name: Verify and assemble evidence without product or model execution
+        run: python3 docs/atlas-genesis-requalification/build-s2-review-transport.py "$RUNNER_TEMP/s2-review-transport"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: genesis-s2-semantic-review-transport
+          path: ${{ runner.temp }}/s2-review-transport/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: genesis-s2-review-transport-failure
+          path: ${{ runner.temp }}/s2-review-transport/summary.json
+          if-no-files-found: ignore
+          retention-days: 7
