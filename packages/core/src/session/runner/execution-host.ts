@@ -1,8 +1,9 @@
 export * as ExecutionHost from "./execution-host"
 
 import type { LLMError, LLMEvent, ToolDefinition } from "@orchestra/llm"
+import { Agent } from "@orchestra/schema/agent"
 import { eq, sql } from "drizzle-orm"
-import { Context, Effect, Layer, Semaphore, type Stream } from "effect"
+import { Context, Effect, Layer, Schema, Semaphore, type Stream } from "effect"
 import type { AgentV2 } from "../../agent"
 import type { Database } from "../../database/database"
 import { makeLocationNode } from "../../effect/app-node"
@@ -14,7 +15,7 @@ import type { ToolSafety } from "../../tool-safety"
 import type { ToolRegistry } from "../../tool/registry"
 import type { SessionMessage } from "../message"
 import type { SessionSchema } from "../schema"
-import type { SessionScope } from "../scope"
+import { SessionScope } from "../scope"
 import type { SessionTodo } from "../todo"
 import { SessionTable } from "../sql"
 import type { SessionStore } from "../store"
@@ -205,15 +206,43 @@ export class Service extends Context.Service<Service, Registry>()("@orchestra/v2
 /** Default: no host. A product registers its hosts by replacing this node (Host.Contribution.replacements). */
 export const layer = Layer.succeed(Service, Service.of({ get: () => undefined }))
 
-export const of = (hosts: ReadonlyArray<Interface>) =>
-  Service.of({ get: (engine) => hosts.find((host) => host.id === engine) })
+/** Existing embeddings may supply the legacy Claude identity without a provider descriptor. */
+function declaredProvider(host: Interface): ProviderV2.ID | undefined {
+  return host.providerID ?? (host.id === "claude-code" ? ProviderV2.ID.anthropic : undefined)
+}
+
+const reservedStateKeys = new Set([SessionScope.KEY, "claudeCodeDispatch", "constructor", "prototype", "__proto__"])
+const stateKeyPattern = /^[A-Za-z][A-Za-z0-9_]{0,63}$/
+
+/** Build the product registry once. Registration order must never silently select an owner. */
+export function of(hosts: ReadonlyArray<Interface>) {
+  const byID = new Map<string, Interface>()
+  const states = new Set<string>()
+  for (const host of hosts) {
+    if (!Schema.is(Agent.EngineID)(host.id) || host.id === "orchestra")
+      throw new Error(`Invalid external execution host ID: ${host.id}`)
+    if (byID.has(host.id)) throw new Error(`Duplicate execution host ID: ${host.id}`)
+    if (!stateKeyPattern.test(host.stateKey) || reservedStateKeys.has(host.stateKey) ||
+      (host.stateKey === "claudeCode" && host.id !== "claude-code"))
+      throw new Error(`Invalid execution host state namespace: ${host.stateKey}`)
+    if (states.has(host.stateKey)) throw new Error(`Duplicate execution host state namespace: ${host.stateKey}`)
+    const provider = declaredProvider(host)
+    if (!provider?.trim()) throw new Error(`Execution host must declare a provider: ${host.id}`)
+    byID.set(host.id, host)
+    states.add(host.stateKey)
+  }
+  return Service.of({ get: (engine) => byID.get(engine) })
+}
 
 export const node = makeLocationNode({ service: Service, layer, deps: [] })
 
 /** Existing Claude embeddings predate the provider descriptor; keep their original routing identity. */
 export function providerFor(engine: string | undefined, hosts?: Registry): ProviderV2.ID | undefined {
   if (!engine) return undefined
-  return hosts?.get(engine)?.providerID ?? (engine === "claude-code" ? ProviderV2.ID.anthropic : undefined)
+  const host = hosts?.get(engine)
+  if (host) return declaredProvider(host)
+  // Without a registry, keep the legacy standalone selection behavior. An available registry is authoritative.
+  return !hosts && engine === "claude-code" ? ProviderV2.ID.anthropic : undefined
 }
 
 /**
@@ -247,7 +276,6 @@ export const engineForSelection = Effect.fn("ExecutionHost.engineForSelection")(
       return provider && [...providers].some((id) => id !== provider) ? undefined : own
     }
     if (current.model) providers.add(current.model.providerID)
-    if (providers.size > 1) return
     const parentID = current.parentID
     if (!parentID) return
     const sessionID = input.id ?? input.parentID ?? parentID
