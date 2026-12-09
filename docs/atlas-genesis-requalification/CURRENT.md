@@ -220,3 +220,7 @@ Original package at `d8420d53b4ad568b5e129ef47915fdef433fd3c5`: 13 documents, 25
 | CURRENT_PATH_MISSING_FOLLOWUP | 3 | 3 |
 
 2 source groups overlap exact S3 historical identity and baseline; 1 are changed groups eligible for source-note reuse after scope verification. The same-blob locator search is limited to the inspected trees, not an exhaustive repository-wide relocation claim. See `s2-shared-source-routing-32.json` for per-document routing and all original receipt references. No CI, new semantic judgments, native binding, publication or activation; original bodies untouched. Next: resolve missing/relocated paths and review changed source groups by shared component, propagating only affected claims.
+
+## S2 missing-source disposition and first shared note reuse — 33
+
+Recovered and checked exact historical bytes/SHA-256 for all three missing paths: desktop Tauri migration, app-shell drawer wrapper and Home background-open helper. The original claim line anchors were verified against the historical bodies. Current exact equivalence remains explicitly held for all three; inspected current startup/store, package manifest and Home composition do not establish transfer of the historical claims. No missing-source group remains without a disposition. Reused the exact S3 AGENTS.md source delta note for S2's 13 occurrences; applicability to S2 claims remains pending. Of 193 changed groups, one has a reused note and 192 remain for scoped delta analysis. See `s2-locator-and-reuse-overlay-33.json`. No CI or independent semantic votes.

@@ -1,0 +1,250 @@
+{
+  "schema": "genesis-s2-locator-and-cross-lane-overlay/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "prior_head": "5339079c73445a822060c6a78847a5cea901e0d7",
+  "routing": {
+    "path": "docs/atlas-genesis-requalification/s2-shared-source-routing-32.json",
+    "git_blob_sha": "02c42654f09020e0a027cb42af46cbe2511ff89a"
+  },
+  "counts": {
+    "historical_only_current_equivalence_holds": 3,
+    "missing_source_groups_without_disposition": 0,
+    "changed_groups_with_source_notes": 1,
+    "changed_groups_remaining_without_source_notes": 192,
+    "changed_edges_with_source_notes": 13,
+    "changed_edges_remaining_without_source_notes": 264
+  },
+  "holds": [
+    {
+      "id": "S2-R-109",
+      "route": "HISTORICAL_CUSTODY_VERIFIED_CURRENT_EQUIVALENCE_HOLD",
+      "historical": {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "apps/desktop/src/main/migrate.ts",
+        "git_blob_sha": "6c05737deabd74bcb9d14e29d14cec6defde62f6",
+        "sha256": "1b773007313c45f0daa661fad8fd3051b56d94d714f036b099c800a83b040904",
+        "bytes_verified": true
+      },
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 91,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "affected_claim": {
+        "document": "s2.l1.desktop-web",
+        "body_sha256": "757d20f85f8bd63ad68f1dc73ab408d26f8e8e129639bbda156c69dfed3cf338",
+        "line": 35,
+        "line_sha256": "724085469f864c1e04218a71c0f57419180b51c38014ec56c42b4a9ab3f2aa46",
+        "excerpt": "Migration reads old per-channel Tauri files, avoids overwriting existing target values and records migration completion."
+      },
+      "current_scope": {
+        "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+        "exact_path_absent": true,
+        "exact_relocation_in_inspected_trees": false,
+        "inspected_evidence": [
+          {
+            "path": "apps/desktop/src/main/index.ts",
+            "git_blob_sha": "85901db2847da47c3b517b4f30682e3d3eab7ff2",
+            "observation": "Full file inspected for migration/Tauri and startup imports; no migrate/Tauri match. Startup and store cleanup are present."
+          },
+          {
+            "path": "apps/desktop/src/main/desktop-startup.ts",
+            "git_blob_sha": "14a31c8fb6de06950dc5dfe0ed5f86bd727122ea",
+            "observation": "Startup prioritization and acquisition lifecycle; no migration declaration in inspected file."
+          },
+          {
+            "path": "apps/desktop/src/main/store.ts",
+            "git_blob_sha": "55cf6a4b1690fa6d5df976fe8868762d6ed29090",
+            "observation": "Store cleanup import; no migration/Tauri match."
+          }
+        ]
+      },
+      "note": "Preserve old migration semantics solely at H. Current desktop main tree has no migrate.ts or named migration successor; inspected startup/store code does not establish that the old per-channel data migration is still invoked. Do not claim loss, continued support, or successful migration without current evidence.",
+      "semantic_admission": "PENDING",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S2-R-242",
+      "route": "HISTORICAL_CUSTODY_VERIFIED_CURRENT_EQUIVALENCE_HOLD",
+      "historical": {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "packages/app-shell/src/components/ui/drawer.tsx",
+        "git_blob_sha": "0fb01f5f6e41f0b2943924174959a5d46507f9e8",
+        "sha256": "634cf5f79d8056971f9f21bbe9ebf1561412d2c421b66049f466eede81fcfea4",
+        "bytes_verified": true
+      },
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 59,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "affected_claim": {
+        "document": "s2.l1.app-session",
+        "body_sha256": "67a2787d0813738c8930a23253c9d185933cc228e997d530056cd4fa98b0b16e",
+        "line": 82,
+        "line_sha256": "e71a8ce02bc416fbef8852248bcffaf7f52ebcffa2735939516041b36c30f564",
+        "excerpt": "drawer wraps Corvu with portal/overlay/directional composition."
+      },
+      "current_scope": {
+        "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+        "exact_path_absent": true,
+        "exact_relocation_in_inspected_trees": false,
+        "inspected_evidence": [
+          {
+            "path": "packages/app-shell/package.json",
+            "git_blob_sha": "9887de101e55c95bee392ea98e6776a3b3bcfc0f",
+            "observation": "@corvu/drawer remains a manifest dependency. Dependency declaration does not establish a current wrapper or its consumers."
+          }
+        ]
+      },
+      "note": "Historical drawer component bytes are recoverable. Current app-shell tree has no old path and no exact same-blob locator in the scoped baseline trees. Retain the historical claim and do not transfer its UI composition/accessibility properties to current components without consumer-level evidence.",
+      "semantic_admission": "PENDING",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "id": "S2-R-336",
+      "route": "HISTORICAL_CUSTODY_VERIFIED_CURRENT_EQUIVALENCE_HOLD",
+      "historical": {
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "path": "packages/app-shell/src/pages/home-session-open.ts",
+        "git_blob_sha": "9f117935b77e9971e2b14a626943e11266b80ef8",
+        "sha256": "42070c98d693d265f4fd7325822b9d0dc54faa05a770880ca0163b462803616b",
+        "bytes_verified": true
+      },
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 153,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "affected_claim": {
+        "document": "s2.l1.app-session",
+        "body_sha256": "67a2787d0813738c8930a23253c9d185933cc228e997d530056cd4fa98b0b16e",
+        "line": 94,
+        "line_sha256": "7f8f6dd34d3537dd200fac4fb330b24fe1159fd536acd19c6a9e60a3f459561a",
+        "excerpt": "Middle-click/modifier helper selects background opening."
+      },
+      "current_scope": {
+        "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+        "exact_path_absent": true,
+        "exact_relocation_in_inspected_trees": false,
+        "inspected_evidence": [
+          {
+            "path": "packages/app-shell/src/pages/home.tsx",
+            "git_blob_sha": "b473a8d3eca1f8313c10f05c2e5f5751880c2765",
+            "observation": "Current Home page no longer contains the historical helper path; inspected targeted interaction terms."
+          },
+          {
+            "path": "packages/app-shell/src/pages/home/home-controller.tsx",
+            "git_blob_sha": "0756eb63688a37dd375f03c30116f6d9c002e7d2",
+            "observation": "New session opening declared in controller."
+          },
+          {
+            "path": "packages/app-shell/src/pages/home/home-projects-view.tsx",
+            "git_blob_sha": "365e6d8eaad93ada0a43c583295aff1d47333faa",
+            "observation": "New-session action callbacks observed, not proof of historical modifier behavior."
+          }
+        ]
+      },
+      "note": "Historical helper exact bytes recovered. Home is split across controller/project-view files at P; targeted inspection has not established an equivalent background-open decision function. Preserve H only; do not assert the interaction is removed or unchanged without current behavioral evidence.",
+      "semantic_admission": "PENDING",
+      "runtime_binding": "PENDING"
+    }
+  ],
+  "reused_source_notes": [
+    {
+      "id": "S2-R-014",
+      "path": "AGENTS.md",
+      "historical_git_blob": "ef3b523b0c00aed722582b870c1919188edc4c4f",
+      "historical_sha256": "07acaefb95db4b07b4e76c4255f7d6e0ecc4c7466b46fbf6ec5e5cdf6cc01b4f",
+      "current_git_blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 2,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l1.app-session",
+          "index": 5,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l1.design-tui",
+          "index": 6,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l2.desktop-web",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l2.app-session",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l2.design-tui",
+          "index": 1,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l3.desktop-web",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l3.app-session",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l3.design-tui",
+          "index": 6,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l4.desktop-web",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l4.design-tui",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l4.app-session",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l4.entry",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "source_note": {
+        "path": "docs/atlas-genesis-requalification/s3-relay-l1-intake-20.json",
+        "git_blob_sha": "586d39962538789465fb9ccbd28e0d144f51ce7f",
+        "id": "S3-R-008",
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+        "original_note": "Only terminal WebSocket backpressure/attachment guidance changed. It does not change the historical Relay contract. Reuse this source delta for Maestro/integrations rather than rereviewing."
+      },
+      "s2_scope": "The exact old/new source identities and comparison pin match; reuse the terminal WebSocket guidance delta as source evidence. S2 interface/terminal claims still need individual applicability checks. No new test or semantic decision.",
+      "state": "SOURCE_DELTA_NOTE_REUSED_CLAIM_REVIEW_PENDING"
+    }
+  ],
+  "limits": [
+    "Historical source bytes and original claim lines checked exactly. Current equivalence remains a scoped hold; inspected current locators are targeted static evidence, not exhaustive behavior review.",
+    "Cross-lane note reuse is an exact source-identity reuse only; no S2 claim approval is inherited.",
+    "No code mutation, CI, new J1/J2, native binding, publication or activation."
+  ],
+  "state": "LOCATOR_DISPOSITION_PREPARED"
+}
