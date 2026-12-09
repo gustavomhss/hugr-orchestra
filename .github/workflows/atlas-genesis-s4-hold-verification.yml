@@ -1,0 +1,67 @@
+name: Atlas Genesis S4 hold verification
+on:
+  push:
+    branches: [genesis-requalification]
+    paths:
+      - '.github/workflows/atlas-genesis-s4-hold-verification.yml'
+permissions:
+  contents: read
+concurrency:
+  group: atlas-genesis-s4-hold-verification
+  cancel-in-progress: false
+jobs:
+  focused:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    env:
+      CI: "true"
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: '8a5e61a8f522f65f26165bf310a16da079474ad2'
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Verify product and existing regression test identities
+        run: |
+          test "$(git rev-parse HEAD)" = '8a5e61a8f522f65f26165bf310a16da079474ad2'
+          test "$(git rev-parse 'HEAD:modules/atlas/packages/adapter-io/src/governed-emit.ts')" = 'e058c26b500b71ec13a9ca8ef65017443bc4690e'
+          test "$(git rev-parse 'HEAD:modules/atlas/packages/genesis/src/extract.ts')" = 'c75db0d612150c48e9d1b032347f6803adbc09f6'
+          test "$(git rev-parse 'HEAD:modules/atlas/packages/genesis/src/run-controller.ts')" = '15cc7f94ab659e9528f85c1bf58c4d74cc5f39a0'
+          test "$(git rev-parse 'HEAD:script/atlas-genesis/judge.mjs')" = '1a6ff5eb7c9eebea1a18c69c675cc6ad1c352356'
+          test "$(git rev-parse 'HEAD:script/atlas-genesis/publish-plan.mjs')" = 'e664df44b5754b63883281a664c056fca02f549d'
+          test "$(git rev-parse 'HEAD:script/atlas-genesis/secret-scan.mjs')" = '09e153cbdb40c48ef74a7ff5d00e52a49b197f49'
+          test "$(git rev-parse 'HEAD:modules/atlas/packages/adapter-io/test/governed-emit.test.ts')" = '17dfb40d56494a7c5c383e43fdf0bce5c08fd105'
+          test "$(git rev-parse 'HEAD:modules/atlas/packages/adapter-io/test/governed-emit-incumbent.test.ts')" = '06eb7c9865386dcc89bb08ac5e50ce66c7bbae8d'
+          test "$(git rev-parse 'HEAD:modules/atlas/packages/adapter-io/test/governed-emit-shape-gate.test.ts')" = '1af6f94b2696203ee707263e5cca05d70a236a05'
+          test "$(git rev-parse 'HEAD:modules/atlas/packages/adapter-io/test/knowledge-publication.test.ts')" = '7bd6d8742238d45d85b844cd0c92c3bd18620fbe'
+          test "$(git rev-parse 'HEAD:modules/atlas/packages/genesis/test/extract-answer-malformed.test.ts')" = 'a6928021fe6e8415536a3ce5a612c64f4498beb9'
+          test "$(git rev-parse 'HEAD:modules/atlas/packages/cli/test/mine-proposer-identity.test.ts')" = 'b692dd7c257ba07187866bb9debaef2f2434cb04'
+          test "$(git rev-parse 'HEAD:script/atlas-genesis/judge.test.mjs')" = 'f652bc74a36ab57c784f40652e2bbc1537705825'
+          test "$(git rev-parse 'HEAD:script/atlas-genesis/publish-plan.test.mjs')" = 'e960394c2a93d6bbd58e98cc989c8b151aa1af66'
+          node --version
+          npm --version
+      - name: Install existing Atlas test dependencies
+        id: install
+        working-directory: modules/atlas
+        run: npm ci
+      - name: Compile Atlas
+        id: typecheck
+        working-directory: modules/atlas
+        run: npm run typecheck
+      - name: Existing scoped Atlas regression tests
+        if: steps.typecheck.outcome == 'success'
+        working-directory: modules/atlas
+        run: |
+          npm test -- --project unit --reporter=dot \
+            packages/adapter-io/test/governed-emit.test.ts \
+            packages/adapter-io/test/governed-emit-incumbent.test.ts \
+            packages/adapter-io/test/governed-emit-shape-gate.test.ts \
+            packages/adapter-io/test/knowledge-publication.test.ts \
+            packages/genesis/test/extract-answer-malformed.test.ts \
+            packages/cli/test/mine-proposer-identity.test.ts
+      - name: Existing sampled-judge and publication-planner regression tests
+        if: always() && steps.typecheck.outcome == 'success'
+        run: node --test script/atlas-genesis/judge.test.mjs script/atlas-genesis/publish-plan.test.mjs
+      - name: Scanner syntax only (not behavioral verification)
+        if: always()
+        run: node --check script/atlas-genesis/secret-scan.mjs

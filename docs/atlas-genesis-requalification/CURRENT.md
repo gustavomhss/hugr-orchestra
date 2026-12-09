@@ -94,3 +94,9 @@ Finished the static old/new text comparisons for the remaining 16 changed curren
 ## S4 scoped successor intake — 07
 
 Prepared five bounded successor drafts under `review-intake-s4-07/`. Verified each intake-03 body digest, exact line anchors, unchanged-line identity and new SHA-256/byte ceilings. 31 line replacements map the 23 current-source delta note groups (34 routed edges); historical/frozen/current-baseline claims are explicitly separated. Original bodies, historical receipts and intake-03 drafts remain unchanged. The five defensive holds are attached to affected candidates; this is not semantic approval. See `s4-successor-review-intake-07.json`. No new CI, independent judgment or production binding.
+
+## S4 hold verification — 08
+
+Checked `dev` at `8a5e61a8f522f65f26165bf310a16da079474ad2`: the Atlas, script and root workflow subtrees match the prior product baseline, and all six named hold-related source blobs remain unchanged. Launch readiness PR #1959 was merged; its matrix attempt 2 reported green applicable jobs, but the Atlas job (147999069282) was skipped. Do not infer Atlas behavioral coverage from that skip.
+
+The scoped plan `s4-hold-verification-08.json` records existing test identities and the exact checked product pin. One Linux ARM workflow requests existing synthetic regressions and scanner syntax checking; no model calls, production workflow, secrets, publication or activation. All five holds remain open until the exact receipts and their assertion scope are examined. The scanner has no located dedicated current behavioral test in the indexed script tree; syntax is explicitly insufficient. No original or successor body changed.
