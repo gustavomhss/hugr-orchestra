@@ -169,3 +169,29 @@
   }
 }
 
+.directory-picker-v2-path [data-slot="text-input-v2-input"] {
+  direction: ltr;
+  text-align: start;
+}
+.directory-picker-v2-selection:not(:empty) {
+  padding: 8px 10px;
+  border: 1px solid var(--v2-border-border-base);
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--v2-background-bg-layer-02);
+  box-sizing: border-box;
+  max-block-size: 64px;
+}
+@media (max-width: 420px) {
+  .directory-picker-v2-actions {
+    flex: 1 1 100%;
+  }
+  .directory-picker-v2-actions > button {
+    flex: 1 1 64px;
+    min-block-size: 36px;
+    justify-content: center;
+    text-align: center;
+  }
+  .directory-picker-v2-suggestions button {
+    min-block-size: 36px;
+  }
+}
