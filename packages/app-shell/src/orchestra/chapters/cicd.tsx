@@ -264,7 +264,8 @@ export default function Cicd(props: ChapterPageProps) {
         (inventory()?.status === "ready" || inventory()?.status === "empty") && !workflows().length}>
         <div class="mx-empty" role="status">{language.t("prompt.popover.emptyResults")}</div>
       </Show>
-      <Show when={!query().trim() || inventory.loading || inventory()?.status !== "ready" || workflows().length}>
+      <Show when={!query().trim() || inventory.loading || inventory()?.status === "error" ||
+        inventory()?.status === "unavailable" || workflows().length}>
         <h3 class="mx-section">{language.t("orchestra.cicd.workflows")}</h3>
         <div class="mx-table" data-slot="cicd-workflows">
           <Switch>
