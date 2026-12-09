@@ -1,0 +1,53 @@
+name: Atlas Genesis S1 source routing
+on:
+  push:
+    branches: [genesis-requalification]
+    paths:
+      - '.github/workflows/atlas-genesis-s1-source-routing.yml'
+      - 'docs/atlas-genesis-requalification/build-s1-source-routing-60.py'
+permissions:
+  contents: read
+concurrency:
+  group: atlas-genesis-s1-source-routing
+  cancel-in-progress: false
+jobs:
+  route:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 1
+      - name: Fetch finite known historical and product pins
+        run: |
+          git fetch --no-tags --depth 1 origin \
+            0d645d3c00335de04ac73a095d32ee613607ffc3 \
+            6ebae221780d84218c9c3490207b31d4d4d9c745 \
+            96f273df8a5896e6aef0343b60d5a424ba5e2f66 \
+            1cde2ff7a71bcf7aecb5d030917b577165135d38 \
+            ee2521a5b966bd505cc95bd1c733e09e12f33531 \
+            70234d541a9a3539935ef16f19e33c8f2d5f30ec \
+            a8df22ae3a140c58c63f62ce2a634c84f415c943 \
+            191a3b3a12c60a2df70c1dbf36510303c025c5ea \
+            9fd024a34e76d2e9328e1f793ef1f69fbf606e51 \
+            e97ad705820b8a2d5e2ded43425078bd022785c7 \
+            2e5b1ff067c85c66647492a9d27af5d535d4cd7e \
+            d81a973d98ebe9b1f6db779bfc78af5152f14041 \
+            dea8dd6842260e9d6dd79f7203d5aceda5deafa6 \
+            4fd2b5e7690a486e87fba0abe2daedcdbfd26c88
+      - name: Reconcile all S1 bodies, source identities, prior notes and build edges
+        run: python3 docs/atlas-genesis-requalification/build-s1-source-routing-60.py "$RUNNER_TEMP/s1-source-routing"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: genesis-s1-source-routing
+          path: ${{ runner.temp }}/s1-source-routing/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: genesis-s1-source-routing-failure
+          path: ${{ runner.temp }}/s1-source-routing/summary.json
+          if-no-files-found: ignore
+          retention-days: 7
