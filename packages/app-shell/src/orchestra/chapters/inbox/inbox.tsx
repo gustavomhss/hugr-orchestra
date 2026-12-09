@@ -236,6 +236,7 @@ export default function Inbox(props: ChapterPageProps) {
                   <input
                     ref={searchInput}
                     type="search"
+                    dir="auto"
                     placeholder={t("orchestra.inbox.search")}
                     aria-label={t("orchestra.inbox.search")}
                     value={store.query}
