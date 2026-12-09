@@ -192,3 +192,7 @@ Prepared three bounded drafts in `review-intake-s3-26/`, propagating scoped stat
 ## S3 integrated L3 flow successor — 27
 
 Prepared `review-intake-s3-27/l3-flows.md` (16557 bytes, ceiling 18,000), 10 scoped line replacements, three exact L2 candidate digests, all 263 reference occurrences routed and both historical L3 receipt hashes/body bindings verified. Original four flows and safety/unknown-effect distinctions remain H; P scoped deltas include packaging, evidence freshness, hosted-engine lifecycle, workflow transfer, Python topology and Dock output/composition. Unchanged lines preserved. Seven of 11 S3 candidates prepared; four L4 roots remain. See `s3-flow-l3-intake-27.json`. No CI, J1/J2, runtime binding, publication or activation.
+
+## S3 L4 root successors — 28
+
+Prepared four L4 drafts in `review-intake-s3-28/`, 33 scoped line replacements, 15 direct draft build edges, 1052 routed reference occurrences, and 4 distinct historical receipt payloads verified against exact original body identity. Entry v5r2 retains its separate receipt pair; the other three roots retain their v4 pair. All drafts fit the conservative 16,000-byte ceiling. The 18 entry H2 labels were compared with the L1 candidate headings at the prior pin and remain exact. All 11 S3 bodies now have drafts (3 L1, 3 L2, 1 L3, 4 L4), with 23 declared build edges in total. See `s3-root-l4-intake-28.json`. Complete persisted verification and layered independent-review transport remain to be performed; no new CI, J1/J2, binding, publication or activation.
