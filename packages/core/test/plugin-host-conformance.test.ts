@@ -1,0 +1,133 @@
+import { describe, expect } from "bun:test"
+import { LLMEvent } from "@orchestra/llm"
+import { Database } from "@orchestra/core/database/database"
+import { SessionMessage } from "@orchestra/core/session/message"
+import { Prompt } from "@orchestra/core/session/prompt"
+import { ExecutionHost } from "@orchestra/core/session/runner"
+import { SessionInputTable } from "@orchestra/core/session/sql"
+import { eq } from "drizzle-orm"
+import { Cause, Deferred, Effect, Exit, Fiber, Stream } from "effect"
+import { Harness } from "./session-runner-harness"
+import { alpha, beta, fixture, missing, response, seatA, stateA, stateB } from "./fixture/plugin-host-conformance"
+
+const f = fixture()
+const it = f.it
+
+describe("Plugin Mode universal runner conformance — existing port", () => {
+  it.effect("C01/C08: distinct registered hosts resolve without relying on Claude identity", () => Effect.sync(() => {
+    expect(f.registry.get(alpha)).toBe(f.hosts[0])
+    expect(f.registry.get(beta)).toBe(f.hosts[1])
+    expect(f.registry.get(missing)).toBeUndefined()
+    expect(ExecutionHost.providerFor(alpha, f.registry)).toBe(f.hosts[0].providerID)
+    expect(ExecutionHost.providerFor(beta, f.registry)).toBe(f.hosts[1].providerID)
+  }))
+
+  it.effect("C03/C04/C08: concurrent Sessions use one stream each and preserve independent durable metadata", () => Effect.gen(function* () {
+    const { sessions } = yield* f.setup
+    yield* Effect.all([
+      f.send(sessions, Harness.sessionID, "alpha first"),
+      f.send(sessions, Harness.otherSessionID, "beta first"),
+    ], { concurrency: "unbounded" })
+    yield* f.send(sessions, Harness.sessionID, "alpha second")
+    expect(f.turns).toHaveLength(3)
+    const a = f.turns.filter((turn) => turn.host === alpha)
+    const b = f.turns.filter((turn) => turn.host === beta)
+    expect(a).toEqual([
+      { host: alpha, session: Harness.sessionID, users: ["alpha first"], prior: undefined },
+      { host: alpha, session: Harness.sessionID, users: ["alpha first", "alpha second"], prior: { id: alpha, seen: 1 } },
+    ])
+    expect(b).toEqual([{ host: beta, session: Harness.otherSessionID, users: ["beta first"], prior: undefined }])
+    expect(yield* f.metadata(Harness.sessionID)).toEqual({ [stateA]: { id: alpha, seen: 2 } })
+    expect(yield* f.metadata(Harness.otherSessionID)).toEqual({ [stateB]: { id: beta, seen: 1 } })
+    const messages = yield* sessions.messages({ sessionID: Harness.sessionID })
+    expect(messages.filter((m) => m.type === "assistant").flatMap((m) => m.content)).toEqual(expect.arrayContaining([
+      expect.objectContaining({ type: "text", text: alpha + ":alpha first" }),
+      expect.objectContaining({ type: "text", text: alpha + ":alpha second" }),
+    ]))
+    expect(f.native()).toEqual({ calls: 0, resolves: 0 })
+  }))
+
+  for (const unavailable of [alpha, missing]) {
+    it.effect("C02: unavailable host " + unavailable + " cannot promote a prompt or use the native route", () => Effect.gen(function* () {
+      const { sessions, agents } = yield* f.setup
+      if (unavailable === alpha) f.denied.add(alpha)
+      else yield* agents.transform((draft) => draft.update(seatA, (agent) => { agent.engine = f.engine(missing) }))
+      const inputID = SessionMessage.ID.make("msg_fixture_pending")
+      yield* sessions.prompt({ sessionID: Harness.sessionID, id: inputID, prompt: Prompt.make({ text: "retain this" }), resume: false })
+      const exit = yield* sessions.resume(Harness.sessionID).pipe(Effect.exit)
+      expect(Exit.isFailure(exit)).toBe(true)
+      if (Exit.isFailure(exit)) expect(Cause.hasDies(exit.cause)).toBe(false)
+      expect(f.turns).toHaveLength(0)
+      expect(f.executions).toHaveLength(0)
+      expect(f.native()).toEqual({ calls: 0, resolves: 0 })
+      const { db } = yield* Database.Service
+      const row = yield* db.select().from(SessionInputTable).where(eq(SessionInputTable.id, inputID)).get().pipe(Effect.orDie)
+      expect(row).toMatchObject({ id: inputID, promoted_seq: null })
+      expect((yield* sessions.messages({ sessionID: Harness.sessionID })).filter((message) => message.type === "user")).toEqual([])
+      f.denied.clear()
+      yield* agents.transform((draft) => draft.update(seatA, (agent) => { agent.engine = f.engine(alpha) }))
+      yield* sessions.resume(Harness.sessionID)
+      expect(f.turns).toHaveLength(1)
+      expect(f.turns[0]?.users).toEqual(["retain this"])
+      expect(f.native()).toEqual({ calls: 0, resolves: 0 })
+    }))
+  }
+
+  it.effect("C05/C07: Orchestra tool settles once; native permission denial never becomes a successful call", () => Effect.gen(function* () {
+    const { sessions } = yield* f.setup
+    f.setScript((_id, turn) => Stream.unwrap(Effect.gen(function* () {
+      expect(turn.tools.map((tool) => tool.name)).toContain("echo")
+      const result = yield* turn.execute({ id: "fixture-echo", name: "echo", input: { text: "once" } })
+      expect(result.result.type).toBe("text")
+      const blocked = yield* turn.authorize({ callID: "fixture-denied", tool: "NativeFixture", action: "fixture", resources: ["denied"] }).pipe(Effect.exit)
+      expect(Exit.isFailure(blocked)).toBe(true)
+      return response("after tool")
+    })))
+    yield* f.send(sessions, Harness.sessionID, "tool")
+    expect(f.executions).toEqual(["once"])
+    expect(f.approvals.filter((input) => input.resources.includes("denied"))).toHaveLength(1)
+    const messages = yield* sessions.messages({ sessionID: Harness.sessionID })
+    const calls = messages.flatMap((message) => message.type === "assistant" ? message.content.filter((part) => part.type === "tool") : [])
+    expect(calls).toHaveLength(1)
+    expect(calls[0]).toMatchObject({ id: "fixture-echo", name: "echo", state: { status: "completed" }, provider: { executed: true, metadata: { orchestra: { executor: "orchestra" } } } })
+    expect(f.native()).toEqual({ calls: 0, resolves: 0 })
+  }))
+
+  it.effect("C03/C07 negative control: result without a matching call cannot complete successfully", () => Effect.gen(function* () {
+    const { sessions } = yield* f.setup
+    f.setScript(() => Stream.make(
+      LLMEvent.stepStart({ index: 0 }),
+      LLMEvent.toolResult({ id: "orphan-result", name: "echo", result: { type: "text", value: "invalid" }, providerExecuted: true }),
+      LLMEvent.stepFinish({ index: 0, reason: "stop" }),
+    ))
+    yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "invalid frame" }), resume: false })
+    const exit = yield* sessions.resume(Harness.sessionID).pipe(Effect.exit)
+    expect(Exit.isFailure(exit)).toBe(true)
+    expect(f.executions).toHaveLength(0)
+    expect(f.turns).toHaveLength(1)
+    expect(f.native()).toEqual({ calls: 0, resolves: 0 })
+  }))
+
+  it.effect("C06/C08: interruption releases the owned stream without affecting the other host", () => Effect.gen(function* () {
+    const { sessions } = yield* f.setup
+    const entered = yield* Deferred.make<void>()
+    const released = yield* Deferred.make<void>()
+    f.setScript((id) => id === beta ? response("beta unaffected") : Stream.unwrap(Effect.gen(function* () {
+      yield* Effect.addFinalizer(() => Deferred.succeed(released, undefined))
+      return Stream.concat(
+        Stream.make(LLMEvent.stepStart({ index: 0 }), LLMEvent.textStart({ id: "partial" }), LLMEvent.textDelta({ id: "partial", text: "partial" })),
+        Stream.fromEffect(Deferred.succeed(entered, undefined).pipe(Effect.andThen(Effect.never))),
+      )
+    })))
+    yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "interrupt alpha" }), resume: false })
+    const run = yield* sessions.resume(Harness.sessionID).pipe(Effect.exit, Effect.forkChild)
+    yield* Deferred.await(entered)
+    yield* f.send(sessions, Harness.otherSessionID, "beta continues")
+    yield* sessions.interrupt(Harness.sessionID)
+    const exit = yield* Fiber.join(run)
+    expect(Exit.isFailure(exit)).toBe(true)
+    expect(yield* Deferred.isDone(released)).toBe(true)
+    expect(f.turns.map((turn) => turn.host)).toEqual([alpha, beta])
+    expect(f.native()).toEqual({ calls: 0, resolves: 0 })
+  }))
+})

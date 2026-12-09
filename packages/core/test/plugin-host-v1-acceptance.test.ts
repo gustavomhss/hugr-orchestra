@@ -1,0 +1,52 @@
+import { describe, expect, test } from "bun:test"
+import { AgentV2 } from "@orchestra/core/agent"
+import { ConfigAgent } from "@orchestra/core/config/agent"
+import { ConfigUpgradeAgent } from "@orchestra/core/config/upgrade/agent"
+import { ProviderV2 } from "@orchestra/core/provider"
+import { ExecutionHost } from "@orchestra/core/session/runner"
+import { Effect, Schema, Stream } from "effect"
+
+// Strict target assertions: run before extraction to document genuine baseline gaps.
+// These are deliberately not skipped, inverted, or marked as expected failures.
+function host(id: string, stateKey: string): ExecutionHost.Interface {
+  return {
+    id, stateKey, providerID: ProviderV2.ID.make("fixture-provider"),
+    describeModel: () => Effect.succeed({ status: "ready" as const }),
+    stream: () => Stream.empty,
+  }
+}
+
+describe("Plugin Mode v1 target acceptance — pre-extraction", () => {
+  test("C01: duplicate engine ID is rejected, not silently resolved by registration order", () => {
+    expect(() => ExecutionHost.of([host("fixture-a", "stateA"), host("fixture-a", "stateB")])).toThrow()
+  })
+  test("C01/C08: duplicate metadata namespace is rejected", () => {
+    expect(() => ExecutionHost.of([host("fixture-a", "same"), host("fixture-b", "same")])).toThrow()
+  })
+  test("C01: the native sentinel cannot register an external host", () => {
+    expect(() => ExecutionHost.of([host("orchestra", "stateA")])).toThrow()
+  })
+  test("C01/C12: registry accepts four distinct provider-neutral identities without core edits", () => {
+    const entries = ["fixture-a", "fixture-b", "fixture-c", "fixture-d"].map((id, index) => host(id, "fixture" + index))
+    const registry = ExecutionHost.of(entries)
+    for (const entry of entries) expect(registry.get(entry.id)).toBe(entry)
+    expect(registry.get("fixture-unknown")).toBeUndefined()
+  })
+  test("C10/C12: agent schema decodes a fourth engine and old identities without a vendor enum", () => {
+    const decode = Schema.decodeUnknownSync(AgentV2.Info)
+    const base = AgentV2.Info.empty(AgentV2.ID.make("fixture-seat"))
+    for (const engine of ["orchestra", "claude-code", "fixture-d"])
+      expect(decode({ ...base, engine }).engine).toBe(engine)
+  })
+  test("C10/C12: current and legacy config schemas decode a fourth engine", () => {
+    for (const engine of ["orchestra", "claude-code", "fixture-d"]) {
+      expect(Schema.decodeUnknownSync(ConfigAgent.Info)({ engine }).engine).toBe(engine)
+      expect(Schema.decodeUnknownSync(ConfigUpgradeAgent.Info)({ engine }).engine).toBe(engine)
+    }
+  })
+  test("C01 negative control: malformed engine IDs cannot decode as selections", () => {
+    const decode = Schema.decodeUnknownSync(ConfigAgent.Info)
+    for (const engine of ["", "../fixture", "a/b", "https://example.invalid", "a b", "Uppercase", "x".repeat(65)])
+      expect(() => decode({ engine })).toThrow()
+  })
+})
