@@ -168,3 +168,7 @@ Reviewed nine changed source groups (67 reference occurrences) shared by the S3 
 ## S3 Maestro seat composition deltas — 21
 
 Reviewed 12 shared source groups (100 reference occurrences) covering specialist root migration, seat descriptors, Lucy's new review capability/catalog check and structured result, Archie's hook-draft declaration, playbook additions and authored regression fixtures. See `s3-maestro-seat-composition-deltas-21.json`. Together with Relay intake 20, 21/63 original-path changed groups (167/506 edges) now have static notes, leaving 42 groups/339 edges. Runtime enforcement, generated package behavior and independent judgments remain separate. No new CI or product code mutation.
+
+## S3 Maestro V2 coordination deltas — 22
+
+Reviewed eight shared source groups (65 reference occurrences): Atlas context reader, conductor reservation and budget accounting, structured governance review assembly, current-evidence validation, seat materialization, composition and research/review descriptions, and extracted workflow transfer. See `s3-maestro-v2-coordination-deltas-22.json`. Three supporting modules are indexed as declaration-level evidence only. Combined with intakes 20–21, 29/63 original-path changed groups (232/506 edges) now have static notes; 34 groups/274 edges remain. No new CI, J1/J2, binding, or activation.

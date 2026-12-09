@@ -1,0 +1,488 @@
+{
+  "schema": "genesis-s3-maestro-v2-coordination-deltas/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "routing": {
+    "commit": "fd83fd85abc79c64f3e55a1b5fc78f5222b20c38",
+    "path": "docs/atlas-genesis-requalification/s3-shared-source-routing-18.json",
+    "git_blob_sha": "77aa67d2bc6e6282a90105bc3812ec75c195422c"
+  },
+  "prior_notes": [
+    {
+      "path": "docs/atlas-genesis-requalification/s3-relay-l1-intake-20.json",
+      "git_blob_sha": "586d39962538789465fb9ccbd28e0d144f51ce7f"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s3-maestro-seat-composition-deltas-21.json",
+      "git_blob_sha": "20a5e70857cbe9d7fa2f56c31d8448bfa7b93b55"
+    }
+  ],
+  "counts": {
+    "reviewed_groups": 8,
+    "reviewed_edges": 65,
+    "cumulative_reviewed_groups": 29,
+    "cumulative_reviewed_edges": 232,
+    "remaining_changed_groups": 34,
+    "remaining_changed_edges": 274
+  },
+  "entries": [
+    {
+      "id": "S3-R-103",
+      "path": "modules/maestro/coordination/src/v2/atlas-source.ts",
+      "historical_git_blob": "5388417c92f33c2cfd0d06d58d04446c35631d42",
+      "current_git_blob": "03d1070ea7705e856270447bbe8d27fafdd001ee",
+      "consumers": [
+        {
+          "key": "s3-l1-maestro",
+          "index": 47,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 99,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 99,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 102,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 102,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 102,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 102,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 102,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 362,
+      "new_split_lines": 369,
+      "line_delta_count": 13,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Atlas context reader explicitly includes the verified Lucy review seat as well as Maestro and existing owners. Ownership and memory mutation remain distinct from read context. The declaration does not establish authorization across every runtime entry.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-104",
+      "path": "modules/maestro/coordination/src/v2/conductor.ts",
+      "historical_git_blob": "ced9a56f21940ef84417056eca5835be71e611da",
+      "current_git_blob": "8bb79c4f4d41959dd9599bd708ccfc056f61e8e0",
+      "consumers": [
+        {
+          "key": "s3-l1-maestro",
+          "index": 48,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 100,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 100,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 103,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 103,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 103,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 103,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 103,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 139,
+      "new_split_lines": 171,
+      "line_delta_count": 100,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Conductor reorganizes per-session budget accounting and board-read/write reservations to account for overlapping operations, failure and interruption. A generation and project revision distinguish earlier observations from current ones. Static intent and implementation delta are observed, not a proven concurrency guarantee.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-105",
+      "path": "modules/maestro/coordination/src/v2/governance.ts",
+      "historical_git_blob": "acab0bd78caa6e4810b08a2fbabf9bc9ff437ba7",
+      "current_git_blob": "78841580d6b70d124cdce19b41f9eeea05c4ef8e",
+      "consumers": [
+        {
+          "key": "s3-l1-maestro",
+          "index": 49,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 101,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 101,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 104,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 104,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 104,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 104,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 104,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 508,
+      "new_split_lines": 514,
+      "line_delta_count": 8,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Governance awaits background registration with the session service and recognizes ReviewResultV2.SCHEMA in structured work-result assembly. The new path records structured review results and blocked state; actual receipt issuance and completion remain separate.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-111",
+      "path": "modules/maestro/coordination/src/v2/governance/reservation.ts",
+      "historical_git_blob": "b3885aab1cd5f9c9a2bb71db90b1e8044edf933a",
+      "current_git_blob": "6cc8c981583ca685b2375c8e3c1af75b77b1a30d",
+      "consumers": [
+        {
+          "key": "s3-l1-maestro",
+          "index": 55,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 107,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 107,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 110,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 110,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 110,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 110,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 110,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 286,
+      "new_split_lines": 327,
+      "line_delta_count": 51,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Reservation now invokes a current-evidence check at creation and subsequent reservation use. It compares the stored plan, validation, context and session binding before delegating freshness assessment to GovernanceEvidenceV2.contextIsCurrent. Missing, invalid and noncurrent evidence are explicit failure outcomes. No claim of exhaustive gate enforcement or concurrent runtime correctness.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-117",
+      "path": "modules/maestro/coordination/src/v2/seats.ts",
+      "historical_git_blob": "f27ddca3b35551b16482f7032197af7cba25e3e6",
+      "current_git_blob": "ec01a29342daa36ccfd34d43b2cf4f813db8d051",
+      "consumers": [
+        {
+          "key": "s3-l1-maestro",
+          "index": 61,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l1-integrations",
+          "index": 57,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 113,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 113,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 116,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 116,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 116,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 116,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 116,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 259,
+      "new_split_lines": 271,
+      "line_delta_count": 16,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Seat materialization marks the native agent and updates declared tool ownership for review, modernization, skill evaluation and Archie hook drafting. Research and review share the declared read-only code intelligence surface while review-specific tools are restricted to the review role. Descriptor/registration presence is not proof of installed availability or effective isolation.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-120",
+      "path": "modules/maestro/coordination/src/v2/tools.ts",
+      "historical_git_blob": "a5f3505da5197bacfb54207248c516b71f450762",
+      "current_git_blob": "d3ec3230ff5a1cce8f3bdaa9027c1b6806a3a18f",
+      "consumers": [
+        {
+          "key": "s3-l1-maestro",
+          "index": 64,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 116,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 116,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 119,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 119,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 119,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 119,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 119,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 217,
+      "new_split_lines": 238,
+      "line_delta_count": 21,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Composition adds ReviewTools, review-code binary service, explicit review-check preparation/evidence tools, hook draft, modernization and skill evaluation modules, with required service dependencies. New tool registration is concrete static wiring, not execution or successful resolution of every service.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-124",
+      "path": "modules/maestro/coordination/src/v2/tools/research-descriptions.ts",
+      "historical_git_blob": "b8e5fc0814789c15d39d07f0bb625c1ca336d732",
+      "current_git_blob": "09ed22365b789d2122b205dde64999130df3cc15",
+      "consumers": [
+        {
+          "key": "s3-l1-maestro",
+          "index": 67,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 120,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 120,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 123,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 123,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 123,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 123,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 123,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 88,
+      "new_split_lines": 90,
+      "line_delta_count": 20,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Tool descriptions distinguish research on a linked working tree from review on captured source, with retained evidence identity and explicit unavailable/incomplete outcomes. The review description specifies a compatible prepared index and bounded lookup, not automatic index construction or tool acquisition. These are descriptions, not independently verified runtime behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S3-R-127",
+      "path": "modules/maestro/coordination/src/v2/workflow/host.ts",
+      "historical_git_blob": "111dac220a84bdeffe94956244b728b29eb98ea4",
+      "current_git_blob": "5fd9d1a4ca0ae43adfe230b5b88e6b78034d7017",
+      "consumers": [
+        {
+          "key": "s3-l1-maestro",
+          "index": 70,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-maestro",
+          "index": 123,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "index": 123,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l3-flows",
+          "index": 126,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-entry",
+          "index": 126,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-ownership",
+          "index": 126,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "index": 126,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s3-l4-operational",
+          "index": 126,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 417,
+      "new_split_lines": 370,
+      "line_delta_count": 55,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Workflow host extracts arm transfer into WorkflowTransferV2.moveArm and delegates the prior inline responsibility to it. The new module contains the transfer entrypoint, provider-turn check and move recording. Treat preservation of transfer/recovery semantics as pending until the delegated implementation and relevant tests have been qualified.",
+      "semantic_admission": "PENDING"
+    }
+  ],
+  "additional_current_locators": [
+    {
+      "path": "modules/maestro/coordination/src/v2/workflow/transfer.ts",
+      "git_blob_sha": "93e4ccb87f238a2d9a8e3c2e1ee71ad8a73ba0c7",
+      "scope": "LOCATOR_AND_DECLARATIONS_ONLY"
+    },
+    {
+      "path": "modules/maestro/coordination/src/v2/governance/evidence.ts",
+      "git_blob_sha": "0cd84c6761239631a836425bd65260c9618edf02",
+      "scope": "LOCATOR_AND_DECLARATIONS_ONLY"
+    },
+    {
+      "path": "modules/maestro/coordination/src/v2/governance/review-result.ts",
+      "git_blob_sha": "f54884463ab52cf3772d31a14539fbb63efd5c0c",
+      "scope": "LOCATOR_AND_DECLARATIONS_ONLY"
+    }
+  ],
+  "limits": [
+    "All eight old/new Git blob pairs matched routing and complete reported line differences were read. Three additional current modules were inspected for declarations and call-site identity only.",
+    "No product test, CI execution, provider, model, independent judge, publication, or activation. Historical originals and approvals are unchanged. Concurrency, authorization and runtime evidence are not inferred from static text."
+  ],
+  "state": "STATIC_COORDINATION_V2_DELTAS_PREPARED"
+}
