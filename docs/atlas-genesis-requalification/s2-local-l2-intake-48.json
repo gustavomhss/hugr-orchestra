@@ -1,0 +1,1717 @@
+{
+  "schema": "genesis-s2-local-l2-intake/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "original_package": {
+    "commit": "d8420d53b4ad568b5e129ef47915fdef433fd3c5",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/native-package.json",
+    "git_blob_sha": "b869729c4a4e8bd817e8f987264ae2c579c9e992"
+  },
+  "routing": {
+    "path": "docs/atlas-genesis-requalification/s2-shared-source-routing-32.json",
+    "git_blob_sha": "02c42654f09020e0a027cb42af46cbe2511ff89a"
+  },
+  "coverage": {
+    "path": "docs/atlas-genesis-requalification/s2-source-note-coverage-45.json",
+    "git_blob_sha": "7561b96742afdfb443adec9529abc10a7a90b754"
+  },
+  "predecessor_manifests": [
+    {
+      "path": "docs/atlas-genesis-requalification/s2-desktop-web-l1-intake-46.json",
+      "git_blob_sha": "aceb7de49ef158f6438dd2de38ae6848b30143c5"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s2-remaining-l1-intake-47.json",
+      "git_blob_sha": "f9f9c874cdf7fedd7eef18bb032ecf351ad75350"
+    }
+  ],
+  "documents": [
+    {
+      "key": "s2.l2.desktop-web",
+      "layer": 2,
+      "original": {
+        "path": "layers/l2/desktop-web/body.md",
+        "encoding": "utf-8",
+        "byte_length": 18440,
+        "sha256": "03cd2b45638ff7ce0061f03477dff3d2129dc11ddbdbbc9694e6040a5a70a457"
+      },
+      "original_git_blob": "41ca65f46e67d262a81fad42c9005e72803df2ee",
+      "candidate": {
+        "path": "docs/atlas-genesis-requalification/review-intake-s2-48/l2-desktop-web.md",
+        "sha256": "4b9a991b01b1a4a7e7091b27f8f3002716bec2579e9c86542ff0f1768b161206",
+        "byte_length": 23347,
+        "sections": [
+          {
+            "heading": "# Genesis S2 — desktop/web behavior and maintenance",
+            "bytes": 54
+          },
+          {
+            "heading": "## Orientation and ownership",
+            "bytes": 2095
+          },
+          {
+            "heading": "## Startup publishes readiness before the renderer proceeds",
+            "bytes": 2881
+          },
+          {
+            "heading": "## Persistence and recovery have several owners",
+            "bytes": 2391
+          },
+          {
+            "heading": "## Privilege is checked at each request boundary",
+            "bytes": 2297
+          },
+          {
+            "heading": "## Browser Dock operates on current tab observations",
+            "bytes": 1769
+          },
+          {
+            "heading": "## Native Dock preserves identity and uncertain outcomes",
+            "bytes": 1473
+          },
+          {
+            "heading": "## Linux workspaces and WSL have different lifetimes",
+            "bytes": 2213
+          },
+          {
+            "heading": "## Live separates readiness, capture and delivery",
+            "bytes": 2065
+          },
+          {
+            "heading": "## Executable staging and update state are separate evidence",
+            "bytes": 2010
+          },
+          {
+            "heading": "## Host adapters own platform differences and copy",
+            "bytes": 2322
+          },
+          {
+            "heading": "## Maintenance evidence retains its original limits",
+            "bytes": 1766
+          }
+        ],
+        "section_ceiling": 16000,
+        "deep_ceiling": 64000,
+        "commit": "3192cc66f4061533bbb8ef9ea1ff243ca3c3ec01"
+      },
+      "build_dependencies": [
+        {
+          "key": "s2.l1.desktop-web",
+          "same_package": true,
+          "candidate_sha256": "86496a0a8067d4eb8f4a6f484d7eade435bf6d4044a0e3e87974be4d85af389a",
+          "candidate_path": "docs/atlas-genesis-requalification/review-intake-s2-46/l1-desktop-web.md",
+          "candidate_git_blob": "90f1b7c4c95405d6950318cd19854658e9425417",
+          "state": "DRAFT_NOT_ADMITTED"
+        }
+      ],
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l2-r1/j1.json",
+          "sha256": "f4731133e7ca3bbfcb07dfdd995e15ebfcdaf116d13a7a37d6cb72f804a6b850",
+          "git_blob_sha": "70362cfcdecd97b34397d96bbc77bb5b5b4d85da",
+          "verified_original_body_binding": true
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l2-r1/j2.json",
+          "sha256": "bcd5a21c804ba5b572de28b645c60fcf23adc9ea63f2ca46684c48897d86bdfd",
+          "git_blob_sha": "9026ec148b378c793513ef3c03f0aaeea72ec3f7",
+          "verified_original_body_binding": true
+        }
+      ],
+      "recipe_ref": {
+        "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/requests/l2-desktop-web-dispatch.md",
+        "sha256": "35ac19160905bd95fddede62be0e9e1d569e20425eb8e15493421ed7a53c8f5c",
+        "git_blob_sha": "cd54dc3ade054492f490b45dac3f44f8ad76a01f",
+        "verified": true
+      },
+      "counts": {
+        "references": 14,
+        "exact_reuse": 7,
+        "changed": 7,
+        "targeted": 2,
+        "historical_only_holds": 0,
+        "inserted_scoped_paragraphs": 10,
+        "original_lines_retained": 78
+      },
+      "patches": [
+        {
+          "original_line": 7,
+          "original_line_sha256": "569566408b1850924a84467c9b88f3e20942721979eb7c2dc88a19c54cc98ef2",
+          "added_text_sha256": "5061458808fea3092cc73b5d16f2b7994b61382c40a5661130ab0e98ab620681",
+          "source_ids": [
+            "S2-R-014",
+            "S2-R-202"
+          ]
+        },
+        {
+          "original_line": 15,
+          "original_line_sha256": "bd28ad804497852fc9c5078fba5d5d5a2bd021b490c44b9f3e2998c0d89ec621",
+          "added_text_sha256": "cfa4b8fabffbaaf2c49045510a131cf32f41e7da188a98e1d63311cbe6ea0f8c",
+          "source_ids": [
+            "S2-R-007",
+            "S2-R-116",
+            "S2-R-083",
+            "S2-R-147"
+          ]
+        },
+        {
+          "original_line": 23,
+          "original_line_sha256": "17fe097776ee13c1dc36c1e287f88335b21a4a8cf3d85adf47b5bb69ee0eb19a",
+          "added_text_sha256": "b898e80e35cf01c3883564851232442a6ca1a435eac78f1d9009a48414bbed62",
+          "source_ids": []
+        },
+        {
+          "original_line": 29,
+          "original_line_sha256": "4543fb1e7ed2c713a09ce5c51dd395f4f06c5bc680b3d2ce8475ef1e0e876640",
+          "added_text_sha256": "3c134718cecea5c3a006a2d2c3a6738e1b6e476f801c1c5f85bcf85cedc3a10a",
+          "source_ids": [
+            "S2-R-119"
+          ]
+        },
+        {
+          "original_line": 37,
+          "original_line_sha256": "89b3374fc56eb8c4494cfb205359f646645fe70268a218f79a02f475f7ed299e",
+          "added_text_sha256": "bb49a9a0ccead762f42855d9f60fa1141f9745552122951f807c7b1489e2a84a",
+          "source_ids": []
+        },
+        {
+          "original_line": 51,
+          "original_line_sha256": "1385cf5b095949c128c86faa4089564cab94bd182f9e93baae76cc42c5ba827e",
+          "added_text_sha256": "5842831311629913f88696efa80e7677293a21339f213b069f6307087aee21d9",
+          "source_ids": []
+        },
+        {
+          "original_line": 57,
+          "original_line_sha256": "dfd9a02759c7dfd87756acbaef865dbb4313d368b0a1a812f94890600eb27194",
+          "added_text_sha256": "6c9341197511a8bd32481198e1cc8c2dedeeddf8e29142e59df4819d4ee6a69f",
+          "source_ids": []
+        },
+        {
+          "original_line": 63,
+          "original_line_sha256": "02c428d88443dbb8a2bff3022c67a79cc45d4714010a74eaee29d83664f7fbe0",
+          "added_text_sha256": "607a3b8fe0aed32c4ca9199681ea80690cf597b3862f7c33d18270e83cbbc82f",
+          "source_ids": []
+        },
+        {
+          "original_line": 71,
+          "original_line_sha256": "1b1ac4a0ca5b08fe7b3be26bc4ffba7e4e425de56a60015e3d0a24de4633ced3",
+          "added_text_sha256": "f419c31c66710dd3b4405a87d7ef32407b71e7b76d2c9977d40b769f1d7f4f04",
+          "source_ids": []
+        },
+        {
+          "original_line": 77,
+          "original_line_sha256": "dd8dbd1012f770b6c308a0be653eae3d4b412d5f3a6ca21d9a5cfea0e587ccf8",
+          "added_text_sha256": "773ba51781be349d83b18f90c6b611f3c78875e943f236caae437f0d2a1ecf50",
+          "source_ids": []
+        }
+      ],
+      "source_references": [
+        {
+          "index": 0,
+          "id": "S2-R-014",
+          "path": "AGENTS.md",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "scope": "EXACT_CROSS_LANE_SOURCE_NOTE_REUSE",
+          "disposition": {
+            "path": "docs/atlas-genesis-requalification/s2-locator-and-reuse-overlay-33.json",
+            "git_blob_sha": "9ef44708e4ca150c7ba7d443c448cf5e36121aac",
+            "id": "S2-R-014",
+            "scope": "EXACT_CROSS_LANE_SOURCE_NOTE_REUSE",
+            "requires_followup": false
+          },
+          "original_body_anchor": 7
+        },
+        {
+          "index": 1,
+          "id": "S2-R-022",
+          "path": "apps/desktop/AGENTS.md",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "disposition": {
+            "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+            "requires_followup": false
+          },
+          "original_body_anchor": null
+        },
+        {
+          "index": 2,
+          "id": "S2-R-163",
+          "path": "apps/web/AGENTS.md",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "disposition": {
+            "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+            "requires_followup": false
+          },
+          "original_body_anchor": null
+        },
+        {
+          "index": 3,
+          "id": "S2-R-202",
+          "path": "packages/app-shell/AGENTS.md",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "disposition": {
+            "path": "docs/atlas-genesis-requalification/s2-maintenance-guide-deltas-34.json",
+            "git_blob_sha": "f8fe02f8ae2244a14f8eec635a0210e40dd3c8a6",
+            "id": "S2-R-202",
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+            "requires_followup": false
+          },
+          "original_body_anchor": 7
+        },
+        {
+          "index": 4,
+          "id": "S2-R-007",
+          "path": ".orchestra/skills/desktop-startup-maintenance/SKILL.md",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "disposition": {
+            "path": "docs/atlas-genesis-requalification/s2-maintenance-guide-deltas-34.json",
+            "git_blob_sha": "f8fe02f8ae2244a14f8eec635a0210e40dd3c8a6",
+            "id": "S2-R-007",
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+            "requires_followup": false
+          },
+          "original_body_anchor": 15
+        },
+        {
+          "index": 5,
+          "id": "S2-R-006",
+          "path": ".orchestra/skills/app-log-hygiene/SKILL.md",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "disposition": {
+            "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+            "requires_followup": false
+          },
+          "original_body_anchor": null
+        },
+        {
+          "index": 6,
+          "id": "S2-R-117",
+          "path": "apps/desktop/src/main/README.md",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "disposition": {
+            "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+            "requires_followup": false
+          },
+          "original_body_anchor": null
+        },
+        {
+          "index": 7,
+          "id": "S2-R-165",
+          "path": "apps/web/README.md",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "disposition": {
+            "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+            "requires_followup": false
+          },
+          "original_body_anchor": null
+        },
+        {
+          "index": 8,
+          "id": "S2-R-116",
+          "path": "apps/desktop/src/main/owned-serve.ts",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+          "disposition": {
+            "path": "docs/atlas-genesis-requalification/s2-desktop-lifecycle-persistence-deltas-36.json",
+            "git_blob_sha": "edd68ca65f997eab6e109b72c220dd2c03d387cb",
+            "id": "S2-R-116",
+            "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+            "requires_followup": true
+          },
+          "original_body_anchor": 15
+        },
+        {
+          "index": 9,
+          "id": "S2-R-119",
+          "path": "apps/desktop/src/main/renderer-origin.ts",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "disposition": {
+            "path": "docs/atlas-genesis-requalification/s2-desktop-lifecycle-persistence-deltas-36.json",
+            "git_blob_sha": "edd68ca65f997eab6e109b72c220dd2c03d387cb",
+            "id": "S2-R-119",
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+            "requires_followup": false
+          },
+          "original_body_anchor": 29
+        },
+        {
+          "index": 10,
+          "id": "S2-R-083",
+          "path": "apps/desktop/src/main/index.ts",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+          "disposition": {
+            "path": "docs/atlas-genesis-requalification/s2-desktop-lifecycle-persistence-deltas-36.json",
+            "git_blob_sha": "edd68ca65f997eab6e109b72c220dd2c03d387cb",
+            "id": "S2-R-083",
+            "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+            "requires_followup": true
+          },
+          "original_body_anchor": 15
+        },
+        {
+          "index": 11,
+          "id": "S2-R-147",
+          "path": "apps/desktop/src/renderer/index.tsx",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "disposition": {
+            "path": "docs/atlas-genesis-requalification/s2-desktop-lifecycle-persistence-deltas-36.json",
+            "git_blob_sha": "edd68ca65f997eab6e109b72c220dd2c03d387cb",
+            "id": "S2-R-147",
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+            "requires_followup": false
+          },
+          "original_body_anchor": 15
+        },
+        {
+          "index": 12,
+          "id": "S2-R-102",
+          "path": "apps/desktop/src/main/live-readiness.ts",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "disposition": {
+            "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+            "requires_followup": false
+          },
+          "original_body_anchor": null
+        },
+        {
+          "index": 13,
+          "id": "S2-R-166",
+          "path": "apps/web/src/entry.tsx",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "disposition": {
+            "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+            "requires_followup": false
+          },
+          "original_body_anchor": null
+        }
+      ],
+      "inherited_holds": [
+        "TARGETED_COMPARISONS_AND_DELEGATED_BEHAVIOR",
+        "HISTORICAL_TAURI_MIGRATION_EQUIVALENCE",
+        "CURRENT_NATIVE_RUNTIME_AND_CONSUMER_EVIDENCE"
+      ],
+      "admission": "PENDING_PREDECESSOR_AND_INDEPENDENT_JUDGMENTS"
+    },
+    {
+      "key": "s2.l2.app-session",
+      "layer": 2,
+      "original": {
+        "path": "layers/l2/app-session/body.md",
+        "encoding": "utf-8",
+        "byte_length": 24434,
+        "sha256": "302011411d509ca96abf0fc538425a2d0db7c73d49186f1ac45f83db5d2e3de7"
+      },
+      "original_git_blob": "e58dc532d30e034adb2b2478dbaa44ea46359782",
+      "candidate": {
+        "path": "docs/atlas-genesis-requalification/review-intake-s2-48/l2-app-session.md",
+        "sha256": "55407e5896bd74f952000b1d61974d2cf2938d96c8f58601813020d1c01b2420",
+        "byte_length": 30378,
+        "sections": [
+          {
+            "heading": "# Genesis S2 L2 — app/session behavior and maintenance boundaries",
+            "bytes": 68
+          },
+          {
+            "heading": "## Orientation and evidence status",
+            "bytes": 1910
+          },
+          {
+            "heading": "## Composition, identity and asynchronous ownership",
+            "bytes": 2445
+          },
+          {
+            "heading": "## Durable admission, optimistic state and draft storage",
+            "bytes": 3567
+          },
+          {
+            "heading": "## Transport, liveness and canonical recovery",
+            "bytes": 2654
+          },
+          {
+            "heading": "## Permission requests and terminal boundaries",
+            "bytes": 2006
+          },
+          {
+            "heading": "## Shared rendering, files and evidence interpretation",
+            "bytes": 3057
+          },
+          {
+            "heading": "## Navigation, settings and feature controllers",
+            "bytes": 4327
+          },
+          {
+            "heading": "## Skills catalog, content and editing ownership",
+            "bytes": 3342
+          },
+          {
+            "heading": "## Host capabilities and auxiliary lifetimes",
+            "bytes": 1728
+          },
+          {
+            "heading": "## Visual resources and prescribed maintenance",
+            "bytes": 3388
+          },
+          {
+            "heading": "## Verification limits and ownership use",
+            "bytes": 1875
+          }
+        ],
+        "section_ceiling": 16000,
+        "deep_ceiling": 64000,
+        "commit": "7c11bfecf060b5c175b8af92fd37ed73193f12a3"
+      },
+      "build_dependencies": [
+        {
+          "key": "s2.l1.app-session",
+          "same_package": true,
+          "candidate_sha256": "8c1932cfc491335de2d4f4e65e0fe6a9dc719abdd306bdb523e78a94a50385f0",
+          "candidate_path": "docs/atlas-genesis-requalification/review-intake-s2-47/l1-app-session.md",
+          "candidate_git_blob": "ea0d8f277b9f2eccb840db053ac8ba647e7ece7a",
+          "state": "DRAFT_NOT_ADMITTED"
+        }
+      ],
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l2-r1/j1.json",
+          "sha256": "f4731133e7ca3bbfcb07dfdd995e15ebfcdaf116d13a7a37d6cb72f804a6b850",
+          "git_blob_sha": "70362cfcdecd97b34397d96bbc77bb5b5b4d85da",
+          "verified_original_body_binding": true
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l2-r1/j2.json",
+          "sha256": "bcd5a21c804ba5b572de28b645c60fcf23adc9ea63f2ca46684c48897d86bdfd",
+          "git_blob_sha": "9026ec148b378c793513ef3c03f0aaeea72ec3f7",
+          "verified_original_body_binding": true
+        }
+      ],
+      "recipe_ref": {
+        "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/requests/l2-app-session-dispatch.md",
+        "sha256": "0cd465cb782425a419f6c52e7056e6d775c28aaae7e7b45e4c94ae7d1f785e60",
+        "git_blob_sha": "6f7ea7bff01e77e59a240cfb7e7954efb50859be",
+        "verified": true
+      },
+      "counts": {
+        "references": 31,
+        "exact_reuse": 10,
+        "changed": 21,
+        "targeted": 4,
+        "historical_only_holds": 0,
+        "inserted_scoped_paragraphs": 12,
+        "original_lines_retained": 109
+      },
+      "patches": [
+        {
+          "original_line": 7,
+          "original_line_sha256": "a22a812d0f64eb8b14abaa6bbee88f0afdbcb56ff7a57f7fdf3d67433b30eb9f",
+          "added_text_sha256": "eca651ecb8a2debfc4bd311b9367269c18e4719ee02d2a13ea840b0c5426a028",
+          "source_ids": []
+        },
+        {
+          "original_line": 21,
+          "original_line_sha256": "f14149d4d5706ea1aefc5e41f0e64f02be46172f422fc4497da639e7813f080b",
+          "added_text_sha256": "4925b994aafcae404fe9c188b18019fb5117be33bd3c006b33fbce59c62d560f",
+          "source_ids": [
+            "S2-R-222",
+            "S2-R-357"
+          ]
+        },
+        {
+          "original_line": 29,
+          "original_line_sha256": "42bfb5ad0f54695242370b437c8d43884d4e4f67a1e6cd61f983ff57a00e5941",
+          "added_text_sha256": "8592e262e7de4dd3e9e423f72d9790b6b36ec6c23a35be14525b5ebf9bb0ac90",
+          "source_ids": [
+            "S2-R-232",
+            "S2-R-236",
+            "S2-R-408"
+          ]
+        },
+        {
+          "original_line": 31,
+          "original_line_sha256": "d05a5abe8b719278f771c3feb50c5e7d5824e2630ac4903598585f27bbddd646",
+          "added_text_sha256": "fdd303464c66fe658dc791f4371c5edc557c38ff4ae9ed810e7cfa90b9f942d5",
+          "source_ids": []
+        },
+        {
+          "original_line": 39,
+          "original_line_sha256": "afa90fae98b5da345acb94b7dafd71b19ac884da57e95d6c8112bf6e7f6dbfcf",
+          "added_text_sha256": "94f501ebc741b49af02bfd442882285ff7e8fabd60b6f5324a175267f80a4e17",
+          "source_ids": [
+            "S2-R-269",
+            "S2-R-264",
+            "S2-R-416"
+          ]
+        },
+        {
+          "original_line": 45,
+          "original_line_sha256": "764a82f67d9b94097d6186801ccd1d6f1073a9b06b8f8e69bf29bfb0454a1fdf",
+          "added_text_sha256": "b9db126a37bc2064119229668148355e42d3f864c527a514e91afef9c812575e",
+          "source_ids": [
+            "S2-R-014",
+            "S2-R-257"
+          ]
+        },
+        {
+          "original_line": 55,
+          "original_line_sha256": "0604e592baa11bf671c5db85f36f2245ef847dcf3385ca432367f82054e61838",
+          "added_text_sha256": "91a4f4f7b8f0db37a895abc5b67d550ca45247fe7c2a3e9804388de5ac0e4dbc",
+          "source_ids": []
+        },
+        {
+          "original_line": 76,
+          "original_line_sha256": "e52b352f88f2e007a59589756b721c5ed636989490983e44a325c0d6b5fabab4",
+          "added_text_sha256": "feed65d3ce801c4c1ac1ff85f9f9d5886cbcbdf26e8b6c611d697152313d5dad",
+          "source_ids": [
+            "S2-R-005",
+            "S2-R-290"
+          ]
+        },
+        {
+          "original_line": 86,
+          "original_line_sha256": "83faf8d7390c5349bfac8987001d5abe9f7586e4fcfe4e7adadcc72e1532ce84",
+          "added_text_sha256": "7cb17efe9ac45aa5aa8bf241df64c0ca2a9e2d8d84a1b565affc0eb6d8f99f03",
+          "source_ids": [
+            "S2-R-319",
+            "S2-R-321",
+            "S2-R-320",
+            "S2-R-412",
+            "S2-R-420"
+          ]
+        },
+        {
+          "original_line": 92,
+          "original_line_sha256": "fccd36ed5b326de4712724e8c527db2385e3182ccee15a03d165d433bb77855c",
+          "added_text_sha256": "c596db2bd472805f4cc8716bf79283af92510b53356aa08dc505f624ba0710f8",
+          "source_ids": []
+        },
+        {
+          "original_line": 102,
+          "original_line_sha256": "fa3c1bbb69a6181954db4723aab6269381acf11bd844a9822033a23b4d3a4da3",
+          "added_text_sha256": "1dae22e9e4c5fa98e3ad4cb286213c90188fbf493abbb2a9ddf998dba311b45e",
+          "source_ids": [
+            "S2-R-202",
+            "S2-R-413",
+            "S2-R-004",
+            "S2-R-008"
+          ]
+        },
+        {
+          "original_line": 108,
+          "original_line_sha256": "6f754a08b82a4a294816726f2e0baa748d1231f2567565713439d09d00f58e27",
+          "added_text_sha256": "8b7c0303d91235a2abaab7b5eecb1f7961752c9f9d1de256b1c9cdc69a93f8c0",
+          "source_ids": []
+        }
+      ],
+      "source_references": [
+        {
+          "index": 0,
+          "id": "S2-R-014",
+          "path": "AGENTS.md",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "scope": "EXACT_CROSS_LANE_SOURCE_NOTE_REUSE",
+          "disposition": {
+            "path": "docs/atlas-genesis-requalification/s2-locator-and-reuse-overlay-33.json",
+            "git_blob_sha": "9ef44708e4ca150c7ba7d443c448cf5e36121aac",
+            "id": "S2-R-014",
+            "scope": "EXACT_CROSS_LANE_SOURCE_NOTE_REUSE",
+            "requires_followup": false
+          },
+          "original_body_anchor": 45
+        },
+        {
+          "index": 1,
+          "id": "S2-R-202",
+          "path": "packages/app-shell/AGENTS.md",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "disposition": {
+            "path": "docs/atlas-genesis-requalification/s2-maintenance-guide-deltas-34.json",
+            "git_blob_sha": "f8fe02f8ae2244a14f8eec635a0210e40dd3c8a6",
+            "id": "S2-R-202",
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+            "requires_followup": false
+          },
+          "original_body_anchor": 102
+        },
+        {
+          "index": 2,
+          "id": "S2-R-421",
+          "path": "packages/session-ui/AGENTS.md",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "disposition": {
+            "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+            "requires_followup": false
+          },
+          "original_body_anchor": null
+        },
+        {
+          "index": 3,
+          "id": "S2-R-413",
+          "path": "packages/schema/AGENTS.md",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "disposition": {
+            "path": "docs/atlas-genesis-requalification/s2-wire-shared-rendering-deltas-41.json",
+            "git_blob_sha": "96f9e5884a324061314504c6130198f1db0dfe25",
+            "id": "S2-R-413",
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+            "requires_followup": false
+          },
+          "original_body_anchor": 102
+        },
+        {
+          "index": 4,
+          "id": "S2-R-004",
+          "path": ".orchestra/skills/agent-avatars-maintenance/SKILL.md",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "disposition": {
+            "path": "docs/atlas-genesis-requalification/s2-maintenance-guide-deltas-34.json",
+            "git_blob_sha": "f8fe02f8ae2244a14f8eec635a0210e40dd3c8a6",
+            "id": "S2-R-004",
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+            "requires_followup": false
+          },
+          "original_body_anchor": 102
+        },
+        {
+          "index": 5,
+          "id": "S2-R-005",
+          "path": ".orchestra/skills/agent-screen-maintenance/SKILL.md",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "disposition": {
+            "path": "docs/atlas-genesis-requalification/s2-maintenance-guide-deltas-34.json",
+            "git_blob_sha": "f8fe02f8ae2244a14f8eec635a0210e40dd3c8a6",
+            "id": "S2-R-005",
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+            "requires_followup": false
+          },
+          "original_body_anchor": 76
+        },
+        {
+          "index": 6,
+          "id": "S2-R-008",
+          "path": ".orchestra/skills/hugr-composer-maintenance/SKILL.md",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "disposition": {
+            "path": "docs/atlas-genesis-requalification/s2-maintenance-guide-deltas-34.json",
+            "git_blob_sha": "f8fe02f8ae2244a14f8eec635a0210e40dd3c8a6",
+            "id": "S2-R-008",
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+            "requires_followup": false
+          },
+          "original_body_anchor": 102
+        },
+        {
+          "index": 7,
+          "id": "S2-R-009",
+          "path": ".orchestra/skills/onboarding-usage/SKILL.md",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "disposition": {
+            "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+            "requires_followup": false
+          },
+          "original_body_anchor": null
+        },
+        {
+          "index": 8,
+          "id": "S2-R-011",
+          "path": ".orchestra/skills/settings-usage/SKILL.md",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "disposition": {
+            "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+            "requires_followup": false
+          },
+          "original_body_anchor": null
+        },
+        {
+          "index": 9,
+          "id": "S2-R-222",
+          "path": "packages/app-shell/src/app.tsx",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "disposition": {
+            "path": "docs/atlas-genesis-requalification/s2-session-navigation-health-deltas-39.json",
+            "git_blob_sha": "f60a73d7262b332f84b4367a4b363c87222c6cc6",
+            "id": "S2-R-222",
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+            "requires_followup": false
+          },
+          "original_body_anchor": 21
+        },
+        {
+          "index": 10,
+          "id": "S2-R-249",
+          "path": "packages/app-shell/src/context/global.tsx",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "disposition": {
+            "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+            "requires_followup": false
+          },
+          "original_body_anchor": null
+        },
+        {
+          "index": 11,
+          "id": "S2-R-357",
+          "path": "packages/app-shell/src/pages/session/session-ownership.ts",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "disposition": {
+            "path": "docs/atlas-genesis-requalification/s2-session-navigation-health-deltas-39.json",
+            "git_blob_sha": "f60a73d7262b332f84b4367a4b363c87222c6cc6",
+            "id": "S2-R-357",
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+            "requires_followup": false
+          },
+          "original_body_anchor": 21
+        },
+        {
+          "index": 12,
+          "id": "S2-R-232",
+          "path": "packages/app-shell/src/components/prompt-input/submission-admission.ts",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "disposition": {
+            "path": "docs/atlas-genesis-requalification/s2-session-composer-recovery-deltas-38.json",
+            "git_blob_sha": "8dbee3ef5de87058f573abad4dff7fbee7536aef",
+            "id": "S2-R-232",
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+            "requires_followup": false
+          },
+          "original_body_anchor": 29
+        },
+        {
+          "index": 13,
+          "id": "S2-R-236",
+          "path": "packages/app-shell/src/components/prompt-input/submit.ts",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+          "disposition": {
+            "path": "docs/atlas-genesis-requalification/s2-session-composer-recovery-deltas-38.json",
+            "git_blob_sha": "8dbee3ef5de87058f573abad4dff7fbee7536aef",
+            "id": "S2-R-236",
+            "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+            "requires_followup": true
+          },
+          "original_body_anchor": 29
+        },
+        {
+          "index": 14,
+          "id": "S2-R-238",
+          "path": "packages/app-shell/src/components/settings-v2/general-controllers.ts",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "disposition": {
+            "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+            "requires_followup": false
+          },
+          "original_body_anchor": null
+        },
+        {
+          "index": 15,
+          "id": "S2-R-408",
+          "path": "packages/core/src/session/input.ts",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "disposition": {
+            "path": "docs/atlas-genesis-requalification/s2-wire-shared-rendering-deltas-41.json",
+            "git_blob_sha": "96f9e5884a324061314504c6130198f1db0dfe25",
+            "id": "S2-R-408",
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+            "requires_followup": false
+          },
+          "original_body_anchor": 29
+        },
+        {
+          "index": 16,
+          "id": "S2-R-269",
+          "path": "packages/app-shell/src/context/session-recovery.ts",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "disposition": {
+            "path": "docs/atlas-genesis-requalification/s2-session-composer-recovery-deltas-38.json",
+            "git_blob_sha": "8dbee3ef5de87058f573abad4dff7fbee7536aef",
+            "id": "S2-R-269",
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+            "requires_followup": false
+          },
+          "original_body_anchor": 39
+        },
+        {
+          "index": 17,
+          "id": "S2-R-264",
+          "path": "packages/app-shell/src/context/server-sdk.tsx",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+          "disposition": {
+            "path": "docs/atlas-genesis-requalification/s2-session-composer-recovery-deltas-38.json",
+            "git_blob_sha": "8dbee3ef5de87058f573abad4dff7fbee7536aef",
+            "id": "S2-R-264",
+            "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+            "requires_followup": true
+          },
+          "original_body_anchor": 39
+        },
+        {
+          "index": 18,
+          "id": "S2-R-319",
+          "path": "packages/app-shell/src/orchestra/chapters/skills-data.ts",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "disposition": {
+            "path": "docs/atlas-genesis-requalification/s2-agents-skills-interface-deltas-37.json",
+            "git_blob_sha": "6c4b5217d47a3f3cd2cdfc7e70dd12feec7f29cf",
+            "id": "S2-R-319",
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+            "requires_followup": false
+          },
+          "original_body_anchor": 86
+        },
+        {
+          "index": 19,
+          "id": "S2-R-321",
+          "path": "packages/app-shell/src/orchestra/chapters/skills.tsx",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+          "disposition": {
+            "path": "docs/atlas-genesis-requalification/s2-agents-skills-interface-deltas-37.json",
+            "git_blob_sha": "6c4b5217d47a3f3cd2cdfc7e70dd12feec7f29cf",
+            "id": "S2-R-321",
+            "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+            "requires_followup": true
+          },
+          "original_body_anchor": 86
+        },
+        {
+          "index": 20,
+          "id": "S2-R-320",
+          "path": "packages/app-shell/src/orchestra/chapters/skills-dialog.tsx",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+          "disposition": {
+            "path": "docs/atlas-genesis-requalification/s2-agents-skills-interface-deltas-37.json",
+            "git_blob_sha": "6c4b5217d47a3f3cd2cdfc7e70dd12feec7f29cf",
+            "id": "S2-R-320",
+            "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+            "requires_followup": true
+          },
+          "original_body_anchor": 86
+        },
+        {
+          "index": 21,
+          "id": "S2-R-412",
+          "path": "packages/protocol/src/groups/skill.ts",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "disposition": {
+            "path": "docs/atlas-genesis-requalification/s2-agents-skills-interface-deltas-37.json",
+            "git_blob_sha": "6c4b5217d47a3f3cd2cdfc7e70dd12feec7f29cf",
+            "id": "S2-R-412",
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+            "requires_followup": false
+          },
+          "original_body_anchor": 86
+        },
+        {
+          "index": 22,
+          "id": "S2-R-420",
+          "path": "packages/server/src/handlers/skill.ts",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "disposition": {
+            "path": "docs/atlas-genesis-requalification/s2-agents-skills-interface-deltas-37.json",
+            "git_blob_sha": "6c4b5217d47a3f3cd2cdfc7e70dd12feec7f29cf",
+            "id": "S2-R-420",
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+            "requires_followup": false
+          },
+          "original_body_anchor": 86
+        },
+        {
+          "index": 23,
+          "id": "S2-R-416",
+          "path": "packages/server/src/handlers/event.ts",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "disposition": {
+            "path": "docs/atlas-genesis-requalification/s2-wire-shared-rendering-deltas-41.json",
+            "git_blob_sha": "96f9e5884a324061314504c6130198f1db0dfe25",
+            "id": "S2-R-416",
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+            "requires_followup": false
+          },
+          "original_body_anchor": 39
+        },
+        {
+          "index": 24,
+          "id": "S2-R-433",
+          "path": "packages/session-ui/src/transcript-model.ts",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "disposition": {
+            "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+            "requires_followup": false
+          },
+          "original_body_anchor": null
+        },
+        {
+          "index": 25,
+          "id": "S2-R-425",
+          "path": "packages/session-ui/src/components/markdown-cache.tsx",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "disposition": {
+            "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+            "requires_followup": false
+          },
+          "original_body_anchor": null
+        },
+        {
+          "index": 26,
+          "id": "S2-R-427",
+          "path": "packages/session-ui/src/components/markdown-worker-queue.ts",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "disposition": {
+            "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+            "requires_followup": false
+          },
+          "original_body_anchor": null
+        },
+        {
+          "index": 27,
+          "id": "S2-R-257",
+          "path": "packages/app-shell/src/context/permission-auto-respond.ts",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "disposition": {
+            "path": "docs/atlas-genesis-requalification/s2-auxiliary-boundary-interface-deltas-44.json",
+            "git_blob_sha": "3984e3e6d0f91b40071f48323ba44270f963dfb9",
+            "id": "S2-R-257",
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+            "requires_followup": false
+          },
+          "original_body_anchor": 45
+        },
+        {
+          "index": 28,
+          "id": "S2-R-290",
+          "path": "packages/app-shell/src/orchestra/chapter-route.tsx",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "disposition": {
+            "path": "docs/atlas-genesis-requalification/s2-agents-skills-interface-deltas-37.json",
+            "git_blob_sha": "6c4b5217d47a3f3cd2cdfc7e70dd12feec7f29cf",
+            "id": "S2-R-290",
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+            "requires_followup": false
+          },
+          "original_body_anchor": 76
+        },
+        {
+          "index": 29,
+          "id": "S2-R-241",
+          "path": "packages/app-shell/src/components/terminal.tsx",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "disposition": {
+            "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+            "requires_followup": false
+          },
+          "original_body_anchor": null
+        },
+        {
+          "index": 30,
+          "id": "S2-R-377",
+          "path": "packages/app-shell/src/utils/pty-ticket.ts",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "disposition": {
+            "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+            "requires_followup": false
+          },
+          "original_body_anchor": null
+        }
+      ],
+      "inherited_holds": [
+        "TARGETED_AND_DELEGATED_COMPARISONS",
+        "DRAWER_CURRENT_EQUIVALENCE",
+        "HOME_BACKGROUND_OPEN_CURRENT_EQUIVALENCE",
+        "SKILLS_P_OPERATIONAL_CONTRACT",
+        "CURRENT_NATIVE_RUNTIME_AND_CONSUMER_EVIDENCE"
+      ],
+      "admission": "PENDING_PREDECESSOR_AND_INDEPENDENT_JUDGMENTS"
+    },
+    {
+      "key": "s2.l2.design-tui",
+      "layer": 2,
+      "original": {
+        "path": "layers/l2/design-tui/body.md",
+        "encoding": "utf-8",
+        "byte_length": 21535,
+        "sha256": "21a5416918430c88d13679611736bf89ee554c4c75fc49405bcd5fb3dca4c4b1"
+      },
+      "original_git_blob": "07760114753dd9bceda50ba4c73ddf649ad5c941",
+      "candidate": {
+        "path": "docs/atlas-genesis-requalification/review-intake-s2-48/l2-design-tui.md",
+        "sha256": "1cfab01fc90da7df708af8999b16d6fb6f66f280f6a62a6a1bc19c46a5b523b3",
+        "byte_length": 25427,
+        "sections": [
+          {
+            "heading": "# Design and terminal UI — L2 behavior and maintenance boundaries",
+            "bytes": 68
+          },
+          {
+            "heading": "## Orientation",
+            "bytes": 1955
+          },
+          {
+            "heading": "## Terminal lifetime and synchronized navigation",
+            "bytes": 2791
+          },
+          {
+            "heading": "## V2 actions and prompt admission",
+            "bytes": 3979
+          },
+          {
+            "heading": "## Terminal configuration, persistence and extensions",
+            "bytes": 2782
+          },
+          {
+            "heading": "## Terminal display, native integrations and simulation",
+            "bytes": 2873
+          },
+          {
+            "heading": "## Browser UI ownership, lifecycle and accessibility",
+            "bytes": 3076
+          },
+          {
+            "heading": "## Localization, direction and two theme systems",
+            "bytes": 2530
+          },
+          {
+            "heading": "## Generated products and asset provenance",
+            "bytes": 2651
+          },
+          {
+            "heading": "## Storybook, design intent and verification limits",
+            "bytes": 2713
+          }
+        ],
+        "section_ceiling": 16000,
+        "deep_ceiling": 64000,
+        "commit": "2901c7ebb88b660a6b2428b08b16b89dcd8c00b7"
+      },
+      "build_dependencies": [
+        {
+          "key": "s2.l1.design-tui",
+          "same_package": true,
+          "candidate_sha256": "5f35e02430b369ddb891e7ba3fa3acd4c4ebe4fbe482d237c8e189f09cd0a778",
+          "candidate_path": "docs/atlas-genesis-requalification/review-intake-s2-47/l1-design-tui.md",
+          "candidate_git_blob": "c5047eec0b9f094dbd29464f1f66c2c475d23543",
+          "state": "DRAFT_NOT_ADMITTED"
+        }
+      ],
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l2-r1/j1.json",
+          "sha256": "f4731133e7ca3bbfcb07dfdd995e15ebfcdaf116d13a7a37d6cb72f804a6b850",
+          "git_blob_sha": "70362cfcdecd97b34397d96bbc77bb5b5b4d85da",
+          "verified_original_body_binding": true
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l2-r1/j2.json",
+          "sha256": "bcd5a21c804ba5b572de28b645c60fcf23adc9ea63f2ca46684c48897d86bdfd",
+          "git_blob_sha": "9026ec148b378c793513ef3c03f0aaeea72ec3f7",
+          "verified_original_body_binding": true
+        }
+      ],
+      "recipe_ref": {
+        "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/requests/l2-design-tui-dispatch.md",
+        "sha256": "bb772f04a0dafd521e20531c31865ce7dc9e999d36ba0b8026e8b63b8fc1af40",
+        "git_blob_sha": "2d68590b7756670cd557af964261ae2d23992ee5",
+        "verified": true
+      },
+      "counts": {
+        "references": 36,
+        "exact_reuse": 24,
+        "changed": 12,
+        "targeted": 3,
+        "historical_only_holds": 0,
+        "inserted_scoped_paragraphs": 9,
+        "original_lines_retained": 93
+      },
+      "patches": [
+        {
+          "original_line": 9,
+          "original_line_sha256": "92b823a8cb1280d30dc4b2a4ad858479d389f43c967d8895b0b4306c66953ffc",
+          "added_text_sha256": "eca651ecb8a2debfc4bd311b9367269c18e4719ee02d2a13ea840b0c5426a028",
+          "source_ids": []
+        },
+        {
+          "original_line": 17,
+          "original_line_sha256": "71e4fc533750b97bc141d06c667bc7c43739d1f43bf942042c4418c9fbf0524b",
+          "added_text_sha256": "5547894364af7fb7a8b23637f62b64f147c0d49f40009be1f5964ba400ae310a",
+          "source_ids": [
+            "S2-R-014",
+            "S2-R-437",
+            "S2-R-438",
+            "S2-R-467"
+          ]
+        },
+        {
+          "original_line": 34,
+          "original_line_sha256": "e5d1824b23f03b12ea1d5a993b06cc06f24fb23fde9227020a823ff1efe860ac",
+          "added_text_sha256": "9a8fb3d6d85270f77c39c3b052b49468aa9af5a096ff8597cd7a4f4f964b6f01",
+          "source_ids": [
+            "S2-R-411",
+            "S2-R-446",
+            "S2-R-465"
+          ]
+        },
+        {
+          "original_line": 42,
+          "original_line_sha256": "fc5b087350f35ed5292c275462e4027874003164c65961d197d20ca242454c60",
+          "added_text_sha256": "d032323f38a88e49f019fabaf556f73682fd3a1a8f9082fd0641b4f65e656a4c",
+          "source_ids": [
+            "S2-R-449"
+          ]
+        },
+        {
+          "original_line": 50,
+          "original_line_sha256": "5a159106a0f4ea184201520e6816e3e7636ed938afec6a5e5a57d9ed7604d507",
+          "added_text_sha256": "1a673d8641f4a53943142f4b82e4cd6e58aca42c0a03cb0bee6ea665112f68f6",
+          "source_ids": []
+        },
+        {
+          "original_line": 60,
+          "original_line_sha256": "375dd0a0a0e619001224ccdd738b197266315b94a43dc77b9b4193f3b48e1162",
+          "added_text_sha256": "78eebf7b1a404414dc74af448464f3ed2991ecba2744bda1dd860976d66948f4",
+          "source_ids": [
+            "S2-R-010",
+            "S2-R-534"
+          ]
+        },
+        {
+          "original_line": 68,
+          "original_line_sha256": "3de6d0b0c795578f2375989761ff2fe86cbc2dbcb764f55ac0bc74924386ad52",
+          "added_text_sha256": "9cbd25ca0fc487027265f268dcd423b5c4830ba1f4cee11647c0c9d6b6281fc0",
+          "source_ids": [
+            "S2-R-557"
+          ]
+        },
+        {
+          "original_line": 82,
+          "original_line_sha256": "1fe9119d2e07c463d35bcead4b83cf24445b758c7382458347b08b57c1835b4d",
+          "added_text_sha256": "21e15980ccac69a3cb743ead26aca4d80bcfadc6862bbe998fe16e6100a14d93",
+          "source_ids": [
+            "S2-R-016"
+          ]
+        },
+        {
+          "original_line": 92,
+          "original_line_sha256": "c08e052df9f27b766d47798a5f99e4d3bc61263467b9e24dd2858a873969c100",
+          "added_text_sha256": "5a6f68dd664767e4fa2be9a286150e03697ea4c2930df6460b05ab189f7c149f",
+          "source_ids": []
+        }
+      ],
+      "source_references": [
+        {
+          "index": 0,
+          "id": "S2-R-010",
+          "path": ".orchestra/skills/rtl-aware-development/SKILL.md",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "disposition": {
+            "path": "docs/atlas-genesis-requalification/s2-maintenance-guide-deltas-34.json",
+            "git_blob_sha": "f8fe02f8ae2244a14f8eec635a0210e40dd3c8a6",
+            "id": "S2-R-010",
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+            "requires_followup": false
+          },
+          "original_body_anchor": 60
+        },
+        {
+          "index": 1,
+          "id": "S2-R-014",
+          "path": "AGENTS.md",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "scope": "EXACT_CROSS_LANE_SOURCE_NOTE_REUSE",
+          "disposition": {
+            "path": "docs/atlas-genesis-requalification/s2-locator-and-reuse-overlay-33.json",
+            "git_blob_sha": "9ef44708e4ca150c7ba7d443c448cf5e36121aac",
+            "id": "S2-R-014",
+            "scope": "EXACT_CROSS_LANE_SOURCE_NOTE_REUSE",
+            "requires_followup": false
+          },
+          "original_body_anchor": 17
+        },
+        {
+          "index": 2,
+          "id": "S2-R-016",
+          "path": "apps/cli/script/schema-files.ts",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "disposition": {
+            "path": "docs/atlas-genesis-requalification/s2-wire-shared-rendering-deltas-41.json",
+            "git_blob_sha": "96f9e5884a324061314504c6130198f1db0dfe25",
+            "id": "S2-R-016",
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+            "requires_followup": false
+          },
+          "original_body_anchor": 82
+        },
+        {
+          "index": 3,
+          "id": "S2-R-020",
+          "path": "apps/cli/src/tui-config.ts",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "disposition": {
+            "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+            "requires_followup": false
+          },
+          "original_body_anchor": null
+        },
+        {
+          "index": 4,
+          "id": "S2-R-021",
+          "path": "apps/cli/src/tui.ts",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "disposition": {
+            "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+            "requires_followup": false
+          },
+          "original_body_anchor": null
+        },
+        {
+          "index": 5,
+          "id": "S2-R-156",
+          "path": "apps/storybook/.storybook/main.ts",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "disposition": {
+            "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+            "requires_followup": false
+          },
+          "original_body_anchor": null
+        },
+        {
+          "index": 6,
+          "id": "S2-R-159",
+          "path": "apps/storybook/.storybook/playground-css-plugin.ts",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "disposition": {
+            "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+            "requires_followup": false
+          },
+          "original_body_anchor": null
+        },
+        {
+          "index": 7,
+          "id": "S2-R-160",
+          "path": "apps/storybook/.storybook/preview.tsx",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "disposition": {
+            "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+            "requires_followup": false
+          },
+          "original_body_anchor": null
+        },
+        {
+          "index": 8,
+          "id": "S2-R-192",
+          "path": "docs/images/readme/src/render.sh",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "disposition": {
+            "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+            "requires_followup": false
+          },
+          "original_body_anchor": null
+        },
+        {
+          "index": 9,
+          "id": "S2-R-410",
+          "path": "packages/protocol/src/groups/permission.ts",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "disposition": {
+            "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+            "requires_followup": false
+          },
+          "original_body_anchor": null
+        },
+        {
+          "index": 10,
+          "id": "S2-R-411",
+          "path": "packages/protocol/src/groups/session.ts",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "disposition": {
+            "path": "docs/atlas-genesis-requalification/s2-wire-shared-rendering-deltas-41.json",
+            "git_blob_sha": "96f9e5884a324061314504c6130198f1db0dfe25",
+            "id": "S2-R-411",
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+            "requires_followup": false
+          },
+          "original_body_anchor": 34
+        },
+        {
+          "index": 11,
+          "id": "S2-R-437",
+          "path": "packages/tui/README.md",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "disposition": {
+            "path": "docs/atlas-genesis-requalification/s2-tui-cli-interface-deltas-42.json",
+            "git_blob_sha": "55a7f5c2c5bcbc193762f12aaf7295069eaf1ffd",
+            "id": "S2-R-437",
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+            "requires_followup": false
+          },
+          "original_body_anchor": 17
+        },
+        {
+          "index": 12,
+          "id": "S2-R-438",
+          "path": "packages/tui/src/app.tsx",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "disposition": {
+            "path": "docs/atlas-genesis-requalification/s2-tui-cli-interface-deltas-42.json",
+            "git_blob_sha": "55a7f5c2c5bcbc193762f12aaf7295069eaf1ffd",
+            "id": "S2-R-438",
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+            "requires_followup": false
+          },
+          "original_body_anchor": 17
+        },
+        {
+          "index": 13,
+          "id": "S2-R-446",
+          "path": "packages/tui/src/component/prompt/index.tsx",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+          "disposition": {
+            "path": "docs/atlas-genesis-requalification/s2-tui-cli-interface-deltas-42.json",
+            "git_blob_sha": "55a7f5c2c5bcbc193762f12aaf7295069eaf1ffd",
+            "id": "S2-R-446",
+            "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+            "requires_followup": true
+          },
+          "original_body_anchor": 34
+        },
+        {
+          "index": 14,
+          "id": "S2-R-449",
+          "path": "packages/tui/src/config/index.tsx",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+          "disposition": {
+            "path": "docs/atlas-genesis-requalification/s2-tui-cli-interface-deltas-42.json",
+            "git_blob_sha": "55a7f5c2c5bcbc193762f12aaf7295069eaf1ffd",
+            "id": "S2-R-449",
+            "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+            "requires_followup": true
+          },
+          "original_body_anchor": 42
+        },
+        {
+          "index": 15,
+          "id": "S2-R-465",
+          "path": "packages/tui/src/context/session-actions.ts",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "disposition": {
+            "path": "docs/atlas-genesis-requalification/s2-tui-cli-interface-deltas-42.json",
+            "git_blob_sha": "55a7f5c2c5bcbc193762f12aaf7295069eaf1ffd",
+            "id": "S2-R-465",
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+            "requires_followup": false
+          },
+          "original_body_anchor": 34
+        },
+        {
+          "index": 16,
+          "id": "S2-R-467",
+          "path": "packages/tui/src/context/sync.tsx",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+          "disposition": {
+            "path": "docs/atlas-genesis-requalification/s2-tui-cli-interface-deltas-42.json",
+            "git_blob_sha": "55a7f5c2c5bcbc193762f12aaf7295069eaf1ffd",
+            "id": "S2-R-467",
+            "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+            "requires_followup": true
+          },
+          "original_body_anchor": 17
+        },
+        {
+          "index": 17,
+          "id": "S2-R-468",
+          "path": "packages/tui/src/context/theme.tsx",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "disposition": {
+            "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+            "requires_followup": false
+          },
+          "original_body_anchor": null
+        },
+        {
+          "index": 18,
+          "id": "S2-R-482",
+          "path": "packages/tui/src/plugin/api.ts",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "disposition": {
+            "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+            "requires_followup": false
+          },
+          "original_body_anchor": null
+        },
+        {
+          "index": 19,
+          "id": "S2-R-483",
+          "path": "packages/tui/src/plugin/runtime.tsx",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "disposition": {
+            "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+            "requires_followup": false
+          },
+          "original_body_anchor": null
+        },
+        {
+          "index": 20,
+          "id": "S2-R-496",
+          "path": "packages/tui/src/theme/index.ts",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "disposition": {
+            "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+            "requires_followup": false
+          },
+          "original_body_anchor": null
+        },
+        {
+          "index": 21,
+          "id": "S2-R-521",
+          "path": "packages/tui/src/util/transcript.ts",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "disposition": {
+            "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+            "requires_followup": false
+          },
+          "original_body_anchor": null
+        },
+        {
+          "index": 22,
+          "id": "S2-R-532",
+          "path": "packages/ui/AGENTS.md",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "disposition": {
+            "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+            "requires_followup": false
+          },
+          "original_body_anchor": null
+        },
+        {
+          "index": 23,
+          "id": "S2-R-534",
+          "path": "packages/ui/README.md",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "disposition": {
+            "path": "docs/atlas-genesis-requalification/s2-wire-shared-rendering-deltas-41.json",
+            "git_blob_sha": "96f9e5884a324061314504c6130198f1db0dfe25",
+            "id": "S2-R-534",
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+            "requires_followup": false
+          },
+          "original_body_anchor": 60
+        },
+        {
+          "index": 24,
+          "id": "S2-R-535",
+          "path": "packages/ui/script/build-oc2-v2-overrides.ts",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "disposition": {
+            "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+            "requires_followup": false
+          },
+          "original_body_anchor": null
+        },
+        {
+          "index": 25,
+          "id": "S2-R-536",
+          "path": "packages/ui/script/tailwind.ts",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "disposition": {
+            "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+            "requires_followup": false
+          },
+          "original_body_anchor": null
+        },
+        {
+          "index": 26,
+          "id": "S2-R-545",
+          "path": "packages/ui/src/components/font.tsx",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "disposition": {
+            "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+            "requires_followup": false
+          },
+          "original_body_anchor": null
+        },
+        {
+          "index": 27,
+          "id": "S2-R-553",
+          "path": "packages/ui/src/context/dialog.tsx",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "disposition": {
+            "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+            "requires_followup": false
+          },
+          "original_body_anchor": null
+        },
+        {
+          "index": 28,
+          "id": "S2-R-555",
+          "path": "packages/ui/src/context/helper.tsx",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "disposition": {
+            "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+            "requires_followup": false
+          },
+          "original_body_anchor": null
+        },
+        {
+          "index": 29,
+          "id": "S2-R-557",
+          "path": "packages/ui/src/context/i18n.tsx",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "disposition": {
+            "path": "docs/atlas-genesis-requalification/s2-wire-shared-rendering-deltas-41.json",
+            "git_blob_sha": "96f9e5884a324061314504c6130198f1db0dfe25",
+            "id": "S2-R-557",
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+            "requires_followup": false
+          },
+          "original_body_anchor": 68
+        },
+        {
+          "index": 30,
+          "id": "S2-R-563",
+          "path": "packages/ui/src/context/worker-pool.tsx",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "disposition": {
+            "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+            "requires_followup": false
+          },
+          "original_body_anchor": null
+        },
+        {
+          "index": 31,
+          "id": "S2-R-577",
+          "path": "packages/ui/src/theme/context.tsx",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "disposition": {
+            "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+            "requires_followup": false
+          },
+          "original_body_anchor": null
+        },
+        {
+          "index": 32,
+          "id": "S2-R-580",
+          "path": "packages/ui/src/theme/loader.ts",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "disposition": {
+            "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+            "requires_followup": false
+          },
+          "original_body_anchor": null
+        },
+        {
+          "index": 33,
+          "id": "S2-R-586",
+          "path": "packages/ui/src/v2/components/field-v2.tsx",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "disposition": {
+            "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+            "requires_followup": false
+          },
+          "original_body_anchor": null
+        },
+        {
+          "index": 34,
+          "id": "S2-R-587",
+          "path": "packages/ui/src/v2/components/segmented-control-v2.tsx",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "disposition": {
+            "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+            "requires_followup": false
+          },
+          "original_body_anchor": null
+        },
+        {
+          "index": 35,
+          "id": "S2-R-589",
+          "path": "packages/ui/vite.config.ts",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+          "disposition": {
+            "scope": "EXACT_BLOB_REUSE_CANDIDATE",
+            "requires_followup": false
+          },
+          "original_body_anchor": null
+        }
+      ],
+      "inherited_holds": [
+        "TARGETED_AND_DELEGATED_COMPARISONS",
+        "TUI_P_ADMISSION_OPERATIONAL_CONTRACT",
+        "CURRENT_NATIVE_RUNTIME_AND_CONSUMER_EVIDENCE"
+      ],
+      "admission": "PENDING_PREDECESSOR_AND_INDEPENDENT_JUDGMENTS"
+    }
+  ],
+  "limits": [
+    "Preparation only. No actual dispatch or admission of L2 before independent predecessor acceptance. Original L2 receipts concern H and do not transfer to these drafts.",
+    "All original lines and H2 identities preserved; current interpretations cite scoped L1 candidate sections and direct note IDs. Routine/deep read bounds 16000/64000 bytes.",
+    "No product change, CI, independent judgment, binding, publication or activation."
+  ],
+  "state": "ALL_THREE_S2_L2_DRAFTS_PREPARED_PENDING_PERSISTED_VERIFICATION"
+}
