@@ -765,3 +765,36 @@
     flex-wrap: wrap;
   }
 }
+
+.ati-error details > summary,
+.ati-witness-identity > summary {
+  min-block-size: 36px;
+  padding-block: 6px;
+  border-radius: var(--orchestra-radius-sm);
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.ati-page .ati-witness-identity > summary:focus-visible,
+.ati-page .ati-error details > summary:focus-visible {
+  outline-offset: -2px;
+}
+.ati-revisions > .wf-ic {
+  flex: none;
+}
+@container atlas-frame (max-width: 420px) {
+  .ati-witness dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .ati-witness dd + dt {
+    margin-block-start: 8px;
+  }
+  .ati-witness > .mx-btn {
+    inline-size: 100%;
+    min-block-size: 36px;
+    justify-content: center;
+  }
+  .ati-summary > span {
+    flex: 1 1 120px;
+  }
+}
