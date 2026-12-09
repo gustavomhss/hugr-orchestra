@@ -193,8 +193,25 @@ for (const scheme of ["dark", "light"] as const) {
       await expect
         .poll(() => tools(page).evaluate((element) => element.scrollWidth <= element.clientWidth + 1))
         .toBe(true)
-      await page.screenshot({ path: info.outputPath(`after-tools-${scheme}-${size}.png`), animations: "disabled" })
       const bash = tools(page).locator('[data-tool-name="bash"]')
+      if (size === "compact") {
+        await expect(bash.locator("summary")).toHaveCSS("min-height", "78px")
+        await expect(bash.locator("summary")).toHaveCSS("padding-top", "14px")
+        await expect(bash.locator("summary")).toHaveCSS("align-items", "center")
+        await expect.poll(() => bash.locator("summary").evaluate((el) => {
+          const box = el.getBoundingClientRect()
+          const title = el.querySelector(".agent-resource-name")!.getBoundingClientRect()
+          const preview = el.querySelector(".agent-resource-preview")!.getBoundingClientRect()
+          return box.height >= 78 && box.height < 112 &&
+            title.top >= box.top && preview.bottom <= box.bottom
+        })).toBe(true)
+        await expect.poll(() => screen(page).locator("#agent-panel").evaluate((panel) => {
+          const tabs = panel.querySelector(".agent-capability-tabs")!.getBoundingClientRect()
+          const content = panel.querySelector("#agent-capability-panel")!.getBoundingClientRect()
+          return content.top - tabs.bottom
+        })).toBe(16)
+      }
+      await page.screenshot({ path: info.outputPath(`after-tools-${scheme}-${size}.png`), animations: "disabled" })
       await bash.locator("summary").click()
       await expect(bash.locator(".agent-resource-description")).toHaveText(capabilityDetail.tools[2].description)
       await expect
@@ -207,6 +224,9 @@ for (const scheme of ["dark", "light"] as const) {
 
       await tab(page, "Toolkit").click()
       await expect(toolkit(page).locator("[data-engine-id]")).toHaveCount(5)
+      if (size === "compact") {
+        await expect(toolkit(page).locator(".agent-engine-card").first()).toHaveCSS("padding-top", "16px")
+      }
       await expect
         .poll(() => toolkit(page).evaluate((element) => element.scrollWidth <= element.clientWidth + 1))
         .toBe(true)
