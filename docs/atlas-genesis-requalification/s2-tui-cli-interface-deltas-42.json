@@ -1,0 +1,566 @@
+{
+  "schema": "genesis-s2-tui-cli-interface-deltas/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "routing": {
+    "commit": "6d9314d49402836b9f1e8aebebc1e3f2e4e64ffa",
+    "path": "docs/atlas-genesis-requalification/s2-shared-source-routing-32.json",
+    "git_blob_sha": "02c42654f09020e0a027cb42af46cbe2511ff89a"
+  },
+  "previous_notes": {
+    "path": "docs/atlas-genesis-requalification/s2-wire-shared-rendering-deltas-41.json",
+    "git_blob_sha": "96f9e5884a324061314504c6130198f1db0dfe25"
+  },
+  "counts": {
+    "reviewed_groups": 24,
+    "reviewed_edges": 35,
+    "complete_comparisons": 14,
+    "targeted_comparisons": 10,
+    "cumulative_groups_with_notes": 153,
+    "cumulative_edges_with_notes": 234,
+    "remaining_groups_without_notes": 40,
+    "remaining_edges_without_notes": 43
+  },
+  "entries": [
+    {
+      "id": "S2-R-019",
+      "path": "apps/cli/src/commands/handlers/run.ts",
+      "historical_git_blob": "48943a08bc30c9926c0563bce3b9a702bcb511db",
+      "current_git_blob": "a3c910cf3d5430c1884821038f6866306ee5b0bf",
+      "consumers": [
+        {
+          "key": "s2.l1.design-tui",
+          "index": 11,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 323,
+      "new_split_lines": 363,
+      "line_delta_count": 70,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "CLI run adds owner-reply distinction, submission cancellation signal and paginated root-session selection; other observed edits include formatting.",
+      "claim_routing": "Targeted comparison; verify omitted selection logic, admission, cancellation and delegated policy, not a live CLI run.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-436",
+      "path": "packages/tui/package.json",
+      "historical_git_blob": "154841de35b0368de58b0a573eaa2feee6da71f9",
+      "current_git_blob": "ee9779beac7326bd2a018fff2a11221d2490b9b1",
+      "consumers": [
+        {
+          "key": "s2.l1.design-tui",
+          "index": 40,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l4.design-tui",
+          "index": 6,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 75,
+      "new_split_lines": 76,
+      "line_delta_count": 1,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "TUI exports its dedicated configuration schema subpath.",
+      "claim_routing": "Source export only; generated schema and package compatibility need separate evidence.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-437",
+      "path": "packages/tui/README.md",
+      "historical_git_blob": "3033116c72a3a39851f35f48536b79728305596f",
+      "current_git_blob": "783e4d37a488a7c0455eebfadeeb6175fdde7853",
+      "consumers": [
+        {
+          "key": "s2.l1.design-tui",
+          "index": 39,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l2.design-tui",
+          "index": 11,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 53,
+      "new_split_lines": 53,
+      "line_delta_count": 2,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "TUI README specifies repository-root invocation for its CI command.",
+      "claim_routing": "Invocation guidance, not a test receipt.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-438",
+      "path": "packages/tui/src/app.tsx",
+      "historical_git_blob": "8471637f416eece3baf17e66e8653c59676b1d8f",
+      "current_git_blob": "37283f0fd78a9531e5d2c7d462c297f8682e1246",
+      "consumers": [
+        {
+          "key": "s2.l1.design-tui",
+          "index": 41,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l2.design-tui",
+          "index": 12,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 1075,
+      "new_split_lines": 1078,
+      "line_delta_count": 49,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "App provider composition lifts HomeSessionDestinationProvider; variant handling distinguishes undefined from explicitly selected empty values and uses canSelect.",
+      "claim_routing": "Inspect provider lifetime and variant consumers before asserting actual navigation or selection behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-446",
+      "path": "packages/tui/src/component/prompt/index.tsx",
+      "historical_git_blob": "6cd7cc1bd79c141c2c821853a688438396fd1b80",
+      "current_git_blob": "dcbc2144b677f6c7c0889920ec6081ed59d04d32",
+      "consumers": [
+        {
+          "key": "s2.l1.design-tui",
+          "index": 49,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l2.design-tui",
+          "index": 13,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l4.design-tui",
+          "index": 9,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 1629,
+      "new_split_lines": 1685,
+      "line_delta_count": 402,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Prompt component adds model-execution query and admission-step dependencies, extracts support helpers and revises submission ownership/move references and variant display.",
+      "claim_routing": "Targeted comparison; substantial admission and prompt changes remain omitted. Verify support modules and actual submission/ownership behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-447",
+      "path": "packages/tui/src/component/prompt/move.tsx",
+      "historical_git_blob": "964e4434f221d9359cee985a927d24b8238f8044",
+      "current_git_blob": "fddb9f5bc439cb5528bb59ae2cbbe1f6511f1c80",
+      "consumers": [
+        {
+          "key": "s2.l1.design-tui",
+          "index": 50,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 188,
+      "new_split_lines": 222,
+      "line_delta_count": 92,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Move flow tracks prepared destinations against source/project identity, passes explicit source location, and clears destination after confirmed matching submission.",
+      "claim_routing": "Targeted comparison; copy/move side effects and failure/retry ordering require delegated implementation and runtime verification.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-449",
+      "path": "packages/tui/src/config/index.tsx",
+      "historical_git_blob": "de463aa8b09ae8958d06f5de61c55d15b6df5c35",
+      "current_git_blob": "5a9b9bc0ff258fd2ddeba920189fd5a1e97db6c2",
+      "consumers": [
+        {
+          "key": "s2.l1.design-tui",
+          "index": 52,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l2.design-tui",
+          "index": 14,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l4.design-tui",
+          "index": 10,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 149,
+      "new_split_lines": 92,
+      "line_delta_count": 95,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Configuration index extracts schema declarations to a dedicated module and re-exports existing schema-facing symbols.",
+      "claim_routing": "Targeted extraction comparison; verify extracted defaults, constraints, generated schemas and compatibility rather than infer exact equivalence.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-451",
+      "path": "packages/tui/src/context/catalog.ts",
+      "historical_git_blob": "93fac8073dfdd5144432b0a6d012e88526ebcd68",
+      "current_git_blob": "76e83594634bbe24c98da43072bf1faf5f8bebe7",
+      "consumers": [
+        {
+          "key": "s2.l1.design-tui",
+          "index": 54,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 218,
+      "new_split_lines": 218,
+      "line_delta_count": 2,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Catalog exposes toModel as an exported adapter.",
+      "claim_routing": "Public function declaration only; consumer and execution compatibility remain separate.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-456",
+      "path": "packages/tui/src/context/event.ts",
+      "historical_git_blob": "63638675adfb0d94ad3eb881a7f1c2fb9ca5bafe",
+      "current_git_blob": "59a71f688f8e5a58556fb16c1481080316d558cb",
+      "consumers": [
+        {
+          "key": "s2.l1.design-tui",
+          "index": 59,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 33,
+      "new_split_lines": 34,
+      "line_delta_count": 5,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "TUI event context forwards optional durable metadata alongside directory/workspace.",
+      "claim_routing": "Metadata propagation is not proof of ordered delivery, persistence or replay.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-458",
+      "path": "packages/tui/src/context/local.tsx",
+      "historical_git_blob": "f8bfea9012f24955a3de34aa40df647d413d083e",
+      "current_git_blob": "95fa5d85298ac7ee907d9b5126ab450da994e769",
+      "consumers": [
+        {
+          "key": "s2.l1.design-tui",
+          "index": 61,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 544,
+      "new_split_lines": 751,
+      "line_delta_count": 371,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Local TUI model state adds explicit model-execution reasons, session selection refresh, model intent, persisted variant choices and observed storage operations.",
+      "claim_routing": "Targeted comparison; omitted model readiness and storage paths need independent review. No actual provider availability or durable storage claim.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-464",
+      "path": "packages/tui/src/context/sdk.tsx",
+      "historical_git_blob": "b595aa115e6902542a41bee79be7fc26ca434ded",
+      "current_git_blob": "1e6c40c28a36a31b6a193ba329bd9f4c3cab4669",
+      "consumers": [
+        {
+          "key": "s2.l1.design-tui",
+          "index": 67,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 175,
+      "new_split_lines": 228,
+      "line_delta_count": 73,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "TUI SDK introduces connection and scoped model epochs, transport identity, prompt selection invalidation, subscription lifecycle and error handling.",
+      "claim_routing": "Targeted comparison; verify actual event lifecycle, reconnect, cleanup and ownership. No stream delivery guarantee.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-465",
+      "path": "packages/tui/src/context/session-actions.ts",
+      "historical_git_blob": "255420d1e93ce0fca21b941c673abdede087e91e",
+      "current_git_blob": "91d3219fb776f04ee170d1901840dff6bd0b76ee",
+      "consumers": [
+        {
+          "key": "s2.l1.design-tui",
+          "index": 68,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l2.design-tui",
+          "index": 15,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l3.design-tui",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 93,
+      "new_split_lines": 101,
+      "line_delta_count": 20,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Session actions expose admission checkpoints for agent/model selection, synthetic context and final admission.",
+      "claim_routing": "Source callback ordering only; actual cancellation, durable admission and execution are unproven.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-466",
+      "path": "packages/tui/src/context/session-history.ts",
+      "historical_git_blob": "5044464ffccbb55e4e8ce2d2bc5b3e2220005207",
+      "current_git_blob": "5c6085f76114f3871618913748175b99d590c47d",
+      "consumers": [
+        {
+          "key": "s2.l1.design-tui",
+          "index": 69,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 266,
+      "new_split_lines": 264,
+      "line_delta_count": 10,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "History reducer changes the no-match shell result and avoids projecting transient pending tool-input deltas.",
+      "claim_routing": "Verify current full transcript reconstruction and event consumers, not just reducer return flags.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-467",
+      "path": "packages/tui/src/context/sync.tsx",
+      "historical_git_blob": "d780ec3db53f6adbd36131e9342d5899b0b517a5",
+      "current_git_blob": "fa6dd9c72bf5879bd3a2595502907b8146fa9735",
+      "consumers": [
+        {
+          "key": "s2.l1.design-tui",
+          "index": 70,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l2.design-tui",
+          "index": 16,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 545,
+      "new_split_lines": 992,
+      "line_delta_count": 819,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "TUI sync extracts store and permission-reply components; introduces revision/selection context comparisons and reconnect-specific metadata/history/status refresh paths.",
+      "claim_routing": "Major targeted comparison. Inspect omitted synchronization and delegated modules; no complete replay, convergence or authorization guarantee.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-487",
+      "path": "packages/tui/src/routes/home.tsx",
+      "historical_git_blob": "d4145e2d87be4d36a645e18226824b7bbcf321a6",
+      "current_git_blob": "cdacb4cab705d8532e850c0f8a3027fc9d75c80b",
+      "consumers": [
+        {
+          "key": "s2.l1.design-tui",
+          "index": 90,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 96,
+      "new_split_lines": 95,
+      "line_delta_count": 5,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Home route removes its local destination provider wrapper after provider composition is lifted to app level.",
+      "claim_routing": "Source wiring only; validate destination lifetime across routes.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-488",
+      "path": "packages/tui/src/routes/session/index.tsx",
+      "historical_git_blob": "a61f7477250895d31dea4f50e806dadfa45afcd9",
+      "current_git_blob": "1b6c54c9e1e74abb223a3422037a799552fd1463",
+      "consumers": [
+        {
+          "key": "s2.l1.design-tui",
+          "index": 91,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 1148,
+      "new_split_lines": 1159,
+      "line_delta_count": 29,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Session route uses refreshed selection/placement and owner-lifetime checks before acting on asynchronous session reads; pending permission display is keyed by the request.",
+      "claim_routing": "Verify actual route transitions, editor connection and mounted request behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-489",
+      "path": "packages/tui/src/routes/session/message.tsx",
+      "historical_git_blob": "c8483e064615850efbbfba7013aa77cb8e8b5508",
+      "current_git_blob": "057edfa0965c2bfdff0815123294bd5015f01284",
+      "consumers": [
+        {
+          "key": "s2.l1.design-tui",
+          "index": 92,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 341,
+      "new_split_lines": 343,
+      "line_delta_count": 6,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Message rendering explicitly handles synthetic message text and displays attachment-only messages.",
+      "claim_routing": "Presentation source change; visual parity and attachment behavior require tests.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-490",
+      "path": "packages/tui/src/routes/session/permission.tsx",
+      "historical_git_blob": "29381b055313c77d809a49cb9f47c2a70ae7b27f",
+      "current_git_blob": "de4f6446f0fe9f26ffaa33c2771802258fedf029",
+      "consumers": [
+        {
+          "key": "s2.l1.design-tui",
+          "index": 93,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 711,
+      "new_split_lines": 734,
+      "line_delta_count": 25,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Permission prompt distinguishes requests requiring owner replies and changes available UI decisions accordingly.",
+      "claim_routing": "Presentation distinction is not enforcement or effective authorization; verify governing schema and server behavior separately.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-497",
+      "path": "packages/tui/src/types.ts",
+      "historical_git_blob": "59788f548056b75a03b9032c21b7fc2faaa75275",
+      "current_git_blob": "28052c6fa4532a0d54bd46bafdc8745feb0eec58",
+      "consumers": [
+        {
+          "key": "s2.l1.design-tui",
+          "index": 100,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 181,
+      "new_split_lines": 187,
+      "line_delta_count": 8,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "GlobalEvent type adds optional durable aggregate identity and sequence.",
+      "claim_routing": "Type declaration alone is not durability or delivery proof.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-498",
+      "path": "packages/tui/src/ui/dialog-select.tsx",
+      "historical_git_blob": "df2913ede08c1ffc04078d10f61031001b088ee7",
+      "current_git_blob": "f74560056ab8c570a05792776a43a7c586d93d61",
+      "consumers": [
+        {
+          "key": "s2.l1.design-tui",
+          "index": 101,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 792,
+      "new_split_lines": 734,
+      "line_delta_count": 76,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Select dialog extracts Option rendering and permits disabled options to remain visible while preventing their selection in inspected paths.",
+      "claim_routing": "Targeted comparison; verify keyboard/mouse behavior, accessibility and extracted rendering.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-509",
+      "path": "packages/tui/src/util/persistence.ts",
+      "historical_git_blob": "1f7c283ca19f28df8dc5295c9525a601f6a4bd1b",
+      "current_git_blob": "54bc1f6ddade494ada86c139402df16ba7bbbc85",
+      "consumers": [
+        {
+          "key": "s2.l1.design-tui",
+          "index": 112,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 34,
+      "new_split_lines": 78,
+      "line_delta_count": 56,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Persistence serializes JSON publication per path, separates temporary-file write/close and publication, and adds bounded platform-specific retries.",
+      "claim_routing": "Source-level ordering and error handling only; cross-process coordination and crash durability need runtime evidence.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-523",
+      "path": "packages/tui/test/cli/cmd/tui/sync-fixture.tsx",
+      "historical_git_blob": "f81c4401a61a0f0b81955dd2db75520fadd88cd8",
+      "current_git_blob": "acafe09c1c40f7543dfc3d6996406a85d8bc2314",
+      "consumers": [
+        {
+          "key": "s2.l1.design-tui",
+          "index": 126,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 71,
+      "new_split_lines": 144,
+      "line_delta_count": 97,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Sync test fixture adds request/event observation, configurable transport and mount timing, and explicit bootstrap diagnostics.",
+      "claim_routing": "Targeted fixture review; no tests executed and no production transport proof.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-524",
+      "path": "packages/tui/test/cli/cmd/tui/sync-live-hydration.test.tsx",
+      "historical_git_blob": "de09c3c7d6a229963050b82e428fee12e6c2c33e",
+      "current_git_blob": "8f6c267cc85a1a23a2dc83d4f319303239d0a787",
+      "consumers": [
+        {
+          "key": "s2.l1.design-tui",
+          "index": 127,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l3.design-tui",
+          "index": 4,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 190,
+      "new_split_lines": 586,
+      "line_delta_count": 398,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Live hydration tests add a loopback SSE fixture and additional reconnect/location-scoped pending request assertions.",
+      "claim_routing": "Targeted authored test excerpts only; omitted cases remain open and no run receipt exists in this batch.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-528",
+      "path": "packages/tui/test/fixture/tui-sdk.ts",
+      "historical_git_blob": "a68053511a1e6ffb7035df06f5e6dec1643cc90c",
+      "current_git_blob": "0809fbbc83942817585390182b7c6726a8a50849",
+      "consumers": [
+        {
+          "key": "s2.l1.design-tui",
+          "index": 131,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 114,
+      "new_split_lines": 126,
+      "line_delta_count": 18,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "TUI SDK fixture exposes stream state/disconnect, forwards durable metadata and observes cancellation.",
+      "claim_routing": "Fixture behavior only; not production stream or CI evidence.",
+      "semantic_admission": "PENDING"
+    }
+  ],
+  "limits": [
+    "All 24 historical/current Git blob identities matched pinned routing. 14 complete and 10 targeted line-difference inspections; omitted and delegated implementations remain open.",
+    "CLI and TUI model intent, admission, destination, event/recovery and persistence changes are source evidence, not proof of live model execution, effective authorization, recovery or durability.",
+    "Authored test/fixture changes and package exports are not execution receipts. No product edits, CI, independent votes, native binding or publication."
+  ],
+  "state": "STATIC_TUI_CLI_INTERFACE_DELTAS_PREPARED"
+}

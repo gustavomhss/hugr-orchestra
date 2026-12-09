@@ -256,3 +256,7 @@ Compared 16 changed source groups (16 reference occurrences), 7 complete and 9 t
 ## S2 wire contracts and shared rendering deltas — 41
 
 Compared 16 changed source groups (31 reference occurrences), 13 complete and 3 targeted. Reviewed pinned model generation, schema maintenance, admission options, session recovery/move protocol and server wiring, native event/PTY composition, shared file/message facades, streaming Markdown and UI export/i18n declarations. Read both new extracted shared-component facades in full; delegated implementations and historical viewer/message parity remain held. No runtime recovery, released compatibility, visual acceptance or CI is inferred. 129/193 changed groups (199/277 edges) have notes; 64 groups/78 edges remain. See `s2-wire-shared-rendering-deltas-41.json`. No CI, independent judgments, native binding or activation.
+
+## S2 TUI and CLI interface deltas — 42
+
+Compared 24 changed source groups (35 reference occurrences), 14 complete and 10 targeted. Reviewed all remaining changed TUI groups and CLI run: schema exports, prompt and destination ownership, variant/model selection, admission steps, durable event metadata, reconnect/history hydration, persistence, permission presentation, and regression fixtures. Extracted and omitted implementations remain open; source/type/test declarations are not runtime receipts. 153/193 changed groups (234/277 edges) have notes; 40 groups/43 edges remain. See `s2-tui-cli-interface-deltas-42.json`. No CI, independent judgments, native binding or activation.
