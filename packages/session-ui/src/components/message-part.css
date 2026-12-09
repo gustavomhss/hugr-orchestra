@@ -1647,3 +1647,88 @@ body:not([data-new-layout]) {
     transition: none;
   }
 }
+
+/* Keep technical evidence and authored messages readable in the narrow chat column. */
+[data-component="user-message"] [data-slot="user-message-attachment"][data-clickable]:focus-visible {
+  outline: 2px solid var(--border-interactive-base);
+  outline-offset: -2px;
+}
+body[data-new-layout] [data-component="user-message"] [data-slot="user-message-attachment"][data-clickable]:focus-visible {
+  outline-color: var(--v2-border-border-focus);
+}
+[data-component="user-message"] [data-slot="user-message-meta-wrap"] {
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+[data-component="user-message"] [data-slot="user-message-meta"] {
+  min-inline-size: 0;
+}
+[data-component="exa-tool-output"] [data-slot="exa-tool-link"] {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+[data-component="exa-tool-output"] [data-slot="exa-tool-link"]:focus-visible {
+  outline: 2px solid var(--border-interactive-base);
+  outline-offset: -2px;
+  border-radius: 3px;
+}
+body[data-new-layout] [data-component="exa-tool-output"] [data-slot="exa-tool-link"]:focus-visible {
+  outline-color: var(--v2-border-border-focus);
+}
+[data-component="context-tool-group-list"] [data-slot="context-tool-group-item"] + [data-slot="context-tool-group-item"] {
+  padding-block-start: 5px;
+  border-block-start: 1px solid var(--border-weaker-base);
+}
+[data-component="tool-loaded-file"] {
+  padding-inline: 28px 0;
+  min-inline-size: 0;
+  align-items: flex-start;
+}
+[data-component="tool-loaded-file"] > span {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+[data-component="bash-output"] [data-slot="bash-scroll"] {
+  max-block-size: min(280px, 50dvh);
+  scroll-padding-block: 12px;
+}
+[data-component="bash-output"] [data-slot="bash-scroll"]:focus-visible {
+  outline: 2px solid var(--border-interactive-base);
+  outline-offset: -2px;
+}
+body[data-new-layout] [data-component="bash-output"] [data-slot="bash-scroll"]:focus-visible {
+  outline-color: var(--v2-border-border-focus);
+}
+[data-component="bash-output"] [data-slot="bash-copy"] {
+  z-index: 1;
+}
+[data-component="bash-output"] [data-slot="bash-pre"] {
+  padding-inline-end: 36px;
+}
+[data-component="question-answers"] [data-slot="question-answer-item"] {
+  min-inline-size: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border-weaker-base);
+  border-radius: var(--orchestra-radius-sm, 6px);
+  gap: 6px;
+}
+[data-component="question-answers"] :is([data-slot="question-text"], [data-slot="answer-text"]) {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  line-height: 1.55;
+}
+[data-component="apply-patch-tool"] [data-slot="apply-patch-file-info"] > [data-component="file-icon"] {
+  flex: none;
+}
+[data-component="apply-patch-tool"] [data-slot="apply-patch-directory"] {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+}
+[data-component="apply-patch-tool"] [data-slot="apply-patch-filename"] {
+  flex: 0 1 auto;
+  min-inline-size: min(8ch, 100%);
+}
+[data-component="apply-patch-tool"] [data-slot="apply-patch-trigger-actions"] {
+  gap: 8px;
+}

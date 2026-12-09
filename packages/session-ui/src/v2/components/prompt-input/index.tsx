@@ -406,7 +406,7 @@ export function PromptInputV2Attachments(props: {
                     path={comment.path}
                     selection={comment.selection}
                     active={comment.key === props.activeCommentID}
-                    onClick={() => props.onCommentClick?.(comment)}
+                    onClick={props.onCommentClick ? () => props.onCommentClick?.(comment) : undefined}
                   />
                 </TooltipV2>
                 <button
@@ -414,7 +414,7 @@ export function PromptInputV2Attachments(props: {
                   data-slot="prompt-attachment-remove"
                   onClick={() => props.onCommentRemove?.(comment)}
                   class="absolute -top-1 -end-1 size-4 rounded-full bg-v2-icon-icon-muted outline-solid outline-1 outline-v2-icon-icon-contrast flex items-center justify-center transition-opacity"
-                  aria-label={props.removeLabel}
+                  aria-label={`${props.removeLabel}: ${comment.path}`}
                 >
                   <IconV2 name="outline-xmark" class="text-v2-icon-icon-contrast" />
                 </button>
@@ -436,7 +436,16 @@ export function PromptInputV2Attachments(props: {
                     <img
                       src={attachment.blob.url}
                       alt={attachment.filename}
-                      class="w-[58px] h-[46px] rounded-[6px] object-cover"
+                      title={attachment.filename}
+                      role={props.onAttachmentClick ? "button" : undefined}
+                      tabIndex={props.onAttachmentClick ? 0 : undefined}
+                      class="w-[58px] h-[46px] rounded-[6px] object-cover focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-v2-border-border-focus"
+                      onKeyDown={(event) => {
+                        if (!props.onAttachmentClick || event.defaultPrevented || event.isComposing) return
+                        if (event.key !== "Enter" && event.key !== " ") return
+                        event.preventDefault()
+                        if (!event.repeat) props.onAttachmentClick(attachment)
+                      }}
                       onClick={() => props.onAttachmentClick?.(attachment)}
                     />
                     <div class="absolute inset-0 rounded-[6px] shadow-[inset_0_0_0_0.5px_var(--v2-border-border-base)] pointer-events-none" />
@@ -447,7 +456,7 @@ export function PromptInputV2Attachments(props: {
                   data-slot="prompt-attachment-remove"
                   onClick={() => props.onAttachmentRemove(attachment)}
                   class="absolute -top-1 -end-1 size-4 rounded-full bg-v2-icon-icon-muted outline-solid outline-1 outline-v2-icon-icon-contrast flex items-center justify-center transition-opacity"
-                  aria-label={props.removeLabel}
+                  aria-label={`${props.removeLabel}: ${attachment.filename}`}
                 >
                   <IconV2 name="outline-xmark" class="text-v2-icon-icon-contrast" />
                 </button>
