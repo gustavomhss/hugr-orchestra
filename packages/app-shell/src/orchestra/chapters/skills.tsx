@@ -340,7 +340,7 @@ export default function Skills(props: ChapterPageProps) {
                       <bdi title={skill.name}>{skill.name}</bdi>
                     </h3>
                   </div>
-                  <p class="skills-card-description" dir="auto" title={skill.description ?? undefined}>
+                  <p class="skills-card-description" dir="auto" tabIndex={0} title={skill.description ?? undefined}>
                     {skill.description || language.t("orchestra.skills.noDescription")}
                   </p>
                   <div class="mx-meta">

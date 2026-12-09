@@ -253,7 +253,7 @@ function ScheduleScreen(props: ChapterPageProps & { source: () => ScheduleSource
                       <bdi title={task.name}>{task.name}</bdi>
                     </h3>
                   </div>
-                  <p class="schedule-task-prompt" dir="auto">{task.prompt}</p>
+                  <p class="schedule-task-prompt" dir="auto" tabIndex={0} aria-label={language.t("orchestra.schedule.field.prompt")}>{task.prompt}</p>
                   <div class="mx-meta">
                     <MxBadge>{cadence(task)}</MxBadge>
                     <MxBadge tone={task.enabled ? "good" : undefined}>{status(task)}</MxBadge>

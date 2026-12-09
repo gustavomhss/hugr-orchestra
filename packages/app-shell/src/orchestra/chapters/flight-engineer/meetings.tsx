@@ -202,15 +202,15 @@ export function MeetingList(props: { meetings: Meetings | undefined; flight: Ret
                 }}
               </For>
             </div>
+          </Show>
             <Show when={store.moreFailed}><p class="mx-error" role="alert">{t("orchestra.flightEngineer.meetings.failed")}</p></Show>
-            <Show when={store.next}>
+            <Show when={!store.loading && typed() === store.query && store.next}>
               <div class="fe-more">
                 <button type="button" class="mx-btn" disabled={store.loading || store.paging} aria-busy={store.paging} onClick={() => void more()}>
                   {t(store.moreFailed ? "common.retry" : "orchestra.flightEngineer.meetings.more")}
                 </button>
               </div>
             </Show>
-          </Show>
         </Show>
       </Show>
     </>

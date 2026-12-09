@@ -175,7 +175,10 @@ body:has(.plugins-dialog) [data-component="dialog-overlay"] {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   -webkit-line-clamp: unset;
-  max-block-size: none;
+  max-block-size: 10rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
 }
 .plugins-dialog .plugins-instructions-editor {
   min-block-size: 120px;
@@ -189,4 +192,10 @@ body:has(.plugins-dialog) [data-component="dialog-overlay"] {
   max-inline-size: 100%;
   white-space: normal;
   overflow-wrap: anywhere;
+}
+
+[data-mx-page="orchestra-plugins"] .plugins-card-description:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+  border-radius: var(--orchestra-radius-xs);
 }

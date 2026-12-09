@@ -237,7 +237,7 @@ export function Question(props: ChapterPageProps) {
               </div>
               <Switch>
                 <Match when={sourcePane() === "recorded" && state.source}>
-                  <SourceText text={state.source} cuts={state.span ? [state.span] : []} />
+                  <SourceText text={state.source} cuts={state.span ? [state.span] : []} label={language.t("orchestra.ragStudio.sourcePassage")} />
                 </Match>
                 <Match when={sourcePane() === "failed"}>
                   <p class="rag-evidence-note" role="status">{language.t("orchestra.ragStudio.sourceUnavailable")}</p>

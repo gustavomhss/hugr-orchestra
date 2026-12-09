@@ -1,5 +1,4 @@
 import { For, Show } from "solid-js"
-import { useLanguage } from "@/context/language"
 
 export function pathName(path: string) {
   const cut = Math.max(path.lastIndexOf("/"), path.lastIndexOf("\\"))
@@ -13,10 +12,9 @@ export function pathDir(path: string) {
   return path.slice(0, cut)
 }
 
-export function SourceText(props: { text: string; cuts: ReadonlyArray<{ start: number; end: number }> }) {
-  const language = useLanguage()
+export function SourceText(props: { text: string; cuts: ReadonlyArray<{ start: number; end: number }>; label?: string }) {
   return (
-    <pre class="mx-log rag-source" dir="ltr" tabindex="0" role="region" aria-label={language.t("orchestra.ragStudio.sourcePassage")}>
+    <pre class="mx-log rag-source" dir="ltr" tabindex="0" role={props.label ? "region" : undefined} aria-label={props.label}>
       <For each={cutPieces(props.text, props.cuts)}>
         {(piece) => (
           <Show when={piece.mark} fallback={piece.text}>

@@ -135,7 +135,10 @@
 [data-mx-page="orchestra-schedule"] .schedule-task-prompt {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  max-block-size: none;
+  max-block-size: 12rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
   display: block;
   -webkit-line-clamp: unset;
 }
@@ -174,4 +177,10 @@
     min-block-size: 36px;
     align-items: center;
   }
+}
+
+[data-mx-page="orchestra-schedule"] .schedule-task-prompt:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+  border-radius: var(--orchestra-radius-xs);
 }

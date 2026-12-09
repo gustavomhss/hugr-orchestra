@@ -406,7 +406,10 @@
   display: block;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  max-block-size: none;
+  max-block-size: 10rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
   -webkit-line-clamp: unset;
 }
 .skills-instructions-editor {
@@ -436,4 +439,10 @@
     white-space: normal;
     justify-content: center;
   }
+}
+
+.skills-card-description:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+  border-radius: var(--orchestra-radius-xs);
 }

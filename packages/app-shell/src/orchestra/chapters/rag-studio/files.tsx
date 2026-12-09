@@ -220,7 +220,7 @@ export function Files(props: ChapterPageProps) {
             </Show>
             <Show when={state.reader === "ready"}>
               <Show when={state.text} fallback={<p class="rag-evidence-note" role="status">{language.t("orchestra.ragStudio.notRecorded")}</p>}>
-                <SourceText text={state.text} cuts={state.cuts} />
+                <SourceText text={state.text} cuts={state.cuts} label={language.t("orchestra.ragStudio.cuts")} />
               </Show>
             </Show>
           </section>

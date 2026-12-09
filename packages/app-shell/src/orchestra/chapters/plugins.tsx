@@ -211,7 +211,7 @@ export default function PluginsPage(props: ChapterPageProps) {
                       <bdi title={labels.name(behavior)}>{labels.name(behavior)}</bdi>
                     </h3>
                   </div>
-                  <p class="plugins-card-description" dir="auto">{labels.description(behavior)}</p>
+                  <p class="plugins-card-description" dir="auto" tabIndex={0}>{labels.description(behavior)}</p>
                   <div class="mx-meta">
                     <MxBadge>{labels.kind}</MxBadge>
                     <MxBadge>{behavior.intensity ? labels.intensity(behavior.intensity) : labels.custom}</MxBadge>
