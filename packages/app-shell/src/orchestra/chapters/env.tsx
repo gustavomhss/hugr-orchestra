@@ -404,7 +404,7 @@ export default function EnvPage(props: ChapterPageProps) {
                     </label>
                   </Show>
                   <Show when={state.dialog === "view"}>
-                    <pre class="mx-log env-file" dir="ltr">
+                    <pre class="mx-log env-file" dir="ltr" tabindex="0">
                       {state.lines
                         .map((line) =>
                           line.assignment
