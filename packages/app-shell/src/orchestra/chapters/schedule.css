@@ -99,3 +99,35 @@
   outline: 2px solid var(--mx-blue);
   outline-offset: 0;
 }
+
+[data-mx-page="orchestra-schedule"] > .mx-inner {
+  container: schedule-catalog / inline-size;
+}
+[data-mx-page="orchestra-schedule"] .mx-card .mx-error pre {
+  max-block-size: min(32dvh, 240px);
+  scrollbar-width: thin;
+  scroll-padding: 8px;
+}
+[data-mx-page="orchestra-schedule"] .mx-card .mx-error :is(summary, pre):focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+}
+@container schedule-catalog (max-width: 420px) {
+  [data-mx-page="orchestra-schedule"] .mx-card-foot > div {
+    flex: 1 1 auto;
+  }
+  [data-mx-page="orchestra-schedule"] .mx-card-foot > div > .mx-btn {
+    flex: 1 1 90px;
+    min-block-size: 36px;
+    justify-content: center;
+    text-align: center;
+  }
+}
+@media (max-width: 420px) {
+  .schedule-dialog .mx-dialog-foot > .mx-btn {
+    flex: 1 1 120px;
+    min-block-size: 36px;
+    justify-content: center;
+    text-align: center;
+  }
+}
