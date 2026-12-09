@@ -14,17 +14,10 @@ import { Effect, Exit, Stream } from "effect"
 import { Harness } from "./session-runner-harness"
 import { alpha, beta, childSeat, fixture, missing, refA, refB, response, seatA, type QualificationProfile } from "./fixture/plugin-host-conformance"
 
-// The following spelling binds the frozen semantic requirements to the existing public
-// ExecutionHost port. These are strict target assertions, not a parallel implementation.
-// Replace the structural bridge with the exported type/function after WP03 introduces it.
+// Strict target assertions exercise the actual public ExecutionHost port.
 const required = ["stream", "cancel", "session-identity", "context-delivery"] as const
 const full = [...required, "resume", "orchestra-tools", "native-tools"] as const
-type CapabilityResolver = (profile: QualificationProfile | undefined, capability: string, negotiated?: ReadonlyArray<string>) => boolean
-function enabled(profile: QualificationProfile | undefined, capability: string, negotiated?: ReadonlyArray<string>) {
-  const resolve = (ExecutionHost as typeof ExecutionHost & { capabilityEnabled?: CapabilityResolver }).capabilityEnabled
-  if (typeof resolve !== "function") throw new Error("ExecutionHost.capabilityEnabled is not implemented")
-  return resolve(profile, capability, negotiated)
-}
+const enabled = ExecutionHost.capabilityEnabled
 
 describe("Plugin Mode C09 — qualification intersection", () => {
   test("documented support alone cannot authorize a capability", () => {

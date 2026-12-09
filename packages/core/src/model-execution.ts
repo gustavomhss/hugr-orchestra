@@ -168,6 +168,7 @@ export const layer = Layer.effect(
             return { engine, status: "unsupported" as const, reason: "unsupported-api" as const }
           const host = selectedEngine ? hosts.get(selectedEngine) : undefined
           if (selectedEngine && !host) return unavailable("host-unregistered")
+          if (host && !ExecutionHost.qualified(host)) return unavailable("host-unavailable")
           return yield* structural(model, ref).pipe(
             Effect.flatMap((selected) =>
               host
@@ -209,6 +210,7 @@ export const layer = Layer.effect(
         if (!input.agent.info) return yield* unavailable("agent-missing")
         const host = hosts.get(input.engine)
         if (!host) return yield* unavailable("host-unregistered")
+        if (!ExecutionHost.qualified(host)) return yield* unavailable("host-unavailable")
         const ref = input.session.model ?? input.agent.info.model
         yield* policies
           .assert(input.session.id, ref)

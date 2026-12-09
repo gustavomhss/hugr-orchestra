@@ -178,11 +178,59 @@ export interface Steer {
  * engine superseded; the runner blanks them in the Session. Steers reach a running engine through `Turn.steers`, and
  * what the engine produces after its turn ended goes through `Turn.notify`, never as stream events.
  */
+/** Capability declarations are supplied by trusted product composition, not a prompt or a provider notification. */
+export const CAPABILITIES = [
+  "stream", "cancel", "session-identity", "context-delivery", "resume",
+  "orchestra-tools", "native-tools", "native-environment", "post-tool-hooks",
+  "questions", "live-steering", "native-compaction", "background-notifications",
+  "todos", "model-selection", "reasoning-selection", "attachments", "usage",
+] as const
+export type Capability = (typeof CAPABILITIES)[number]
+export interface QualificationProfile {
+  readonly documented: ReadonlyArray<Capability>
+  readonly qualified: ReadonlyArray<Capability>
+}
+const knownCapabilities = new Set<string>(CAPABILITIES)
+const mandatoryCapabilities = ["stream", "cancel", "session-identity", "context-delivery"] as const
+
+/** Runtime negotiation may remove support; it cannot add unqualified or unknown capabilities. */
+export function capabilityEnabled(
+  profile: { readonly documented: ReadonlyArray<string>; readonly qualified: ReadonlyArray<string> } | undefined,
+  capability: string,
+  negotiated?: ReadonlyArray<string>,
+): boolean {
+  return knownCapabilities.has(capability) && Array.isArray(profile?.documented) &&
+    Array.isArray(profile?.qualified) && profile.documented.includes(capability) &&
+    profile.qualified.includes(capability) && (negotiated === undefined || negotiated.includes(capability))
+}
+
+// Compatibility for the already shipped Claude host and legacy embeddings only. New adapters must
+// provide explicit qualification; this list is frozen to existing behavior, not all future capabilities.
+const legacyClaudeCapabilities: QualificationProfile = {
+  documented: ["stream", "cancel", "session-identity", "context-delivery", "resume", "orchestra-tools",
+    "native-tools", "native-environment", "post-tool-hooks", "questions", "live-steering", "native-compaction",
+    "background-notifications", "todos", "model-selection", "reasoning-selection", "attachments", "usage"],
+  qualified: ["stream", "cancel", "session-identity", "context-delivery", "resume", "orchestra-tools",
+    "native-tools", "native-environment", "post-tool-hooks", "questions", "live-steering", "native-compaction",
+    "background-notifications", "todos", "model-selection", "reasoning-selection", "attachments", "usage"],
+}
+
+export function supports(host: Interface | undefined, capability: Capability): boolean {
+  if (!host) return false
+  return capabilityEnabled(host.capabilities ?? (host.id === "claude-code" ? legacyClaudeCapabilities : undefined), capability)
+}
+
+export function qualified(host: Interface): boolean {
+  return mandatoryCapabilities.every((capability) => supports(host, capability))
+}
+
 export interface Interface {
   readonly id: string
   readonly stateKey: string
   /** Provider whose models this host can inherit and expose without an API connection. */
   readonly providerID?: ProviderV2.ID
+  /** Missing qualification is unavailable, except for the existing Claude compatibility profile. */
+  readonly capabilities?: QualificationProfile
   readonly describeModel: (input: {
     readonly ref?: ModelV2.Ref
     readonly model?: ModelV2.Info
