@@ -2404,6 +2404,62 @@ export type ProvidersGetOutput = {
   }
 }
 
+export type ProvidersExecutionHostsInput = {
+  readonly location?: {
+    readonly location?: { readonly directory?: string | undefined; readonly workspace?: string | undefined } | undefined
+  }["location"]
+}
+
+export type ProvidersExecutionHostsOutput = {
+  readonly location: {
+    readonly directory: string
+    readonly workspaceID?: string
+    readonly project: { readonly id: string; readonly directory: string }
+  }
+  readonly data: ReadonlyArray<
+    | { readonly id: string; readonly registration: "unregistered" }
+    | {
+        readonly id: string
+        readonly registration: "registered"
+        readonly providerID?: string
+        readonly qualification: "qualified" | "unqualified"
+        readonly account: {
+          readonly installation: "installed" | "uninstalled" | "unknown"
+          readonly authentication: "signed-in" | "signed-out" | "unknown" | "not-applicable"
+        }
+        readonly login: "supported" | "unsupported" | "unknown"
+      }
+  > | null
+}
+
+export type ProvidersExecutionHostStatusInput = {
+  readonly engine: { readonly engine: string }["engine"]
+  readonly location?: {
+    readonly location?: { readonly directory?: string | undefined; readonly workspace?: string | undefined } | undefined
+  }["location"]
+}
+
+export type ProvidersExecutionHostStatusOutput = {
+  readonly location: {
+    readonly directory: string
+    readonly workspaceID?: string
+    readonly project: { readonly id: string; readonly directory: string }
+  }
+  readonly data:
+    | { readonly id: string; readonly registration: "unregistered" }
+    | {
+        readonly id: string
+        readonly registration: "registered"
+        readonly providerID?: string
+        readonly qualification: "qualified" | "unqualified"
+        readonly account: {
+          readonly installation: "installed" | "uninstalled" | "unknown"
+          readonly authentication: "signed-in" | "signed-out" | "unknown" | "not-applicable"
+        }
+        readonly login: "supported" | "unsupported" | "unknown"
+      }
+}
+
 export type ProvidersClaudeCodeAccountOutput = {
   readonly signedIn: boolean
   readonly email?: string | undefined

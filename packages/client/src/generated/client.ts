@@ -93,6 +93,10 @@ import type {
   ProvidersListOutput,
   ProvidersGetInput,
   ProvidersGetOutput,
+  ProvidersExecutionHostsInput,
+  ProvidersExecutionHostsOutput,
+  ProvidersExecutionHostStatusInput,
+  ProvidersExecutionHostStatusOutput,
   ProvidersClaudeCodeAccountOutput,
   ProvidersClaudeCodeLoginOutput,
   ProvidersClaudeCodeLoginCodeInput,
@@ -1308,6 +1312,30 @@ export function make(options: ClientOptions) {
             query: { location: input["location"] },
             successStatus: 200,
             declaredStatuses: [404, 503, 400, 401],
+            empty: false,
+          },
+          requestOptions,
+        ),
+      executionHosts: (input?: ProvidersExecutionHostsInput, requestOptions?: RequestOptions) =>
+        request<ProvidersExecutionHostsOutput>(
+          {
+            method: "GET",
+            path: `/api/provider/execution-hosts/status`,
+            query: { location: input?.["location"] },
+            successStatus: 200,
+            declaredStatuses: [503, 400, 401],
+            empty: false,
+          },
+          requestOptions,
+        ),
+      executionHostStatus: (input: ProvidersExecutionHostStatusInput, requestOptions?: RequestOptions) =>
+        request<ProvidersExecutionHostStatusOutput>(
+          {
+            method: "GET",
+            path: `/api/provider/execution-hosts/${encodeURIComponent(input.engine)}/status`,
+            query: { location: input["location"] },
+            successStatus: 200,
+            declaredStatuses: [503, 400, 401],
             empty: false,
           },
           requestOptions,
