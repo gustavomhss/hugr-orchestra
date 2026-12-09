@@ -178,7 +178,7 @@ def build():
             item["historical_only_hold"] = hold
         else:
             new = anchor(BASE, g["path"], blob=g["current"]["git_blob_sha"],
-                         size=g["current"]["byte_length"])
+                         size=g["current"].get("byte_length"))
             item["current"] = new
             is_delta = g["route"] == "CURRENT_SOURCE_DELTA_REVIEW"
             require(g["route"] in ("CURRENT_SOURCE_DELTA_REVIEW", "CURRENT_EXACT_REUSE_CANDIDATE")
