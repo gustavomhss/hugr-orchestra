@@ -116,3 +116,37 @@
   overflow-wrap: anywhere;
   line-height: 1.6;
 }
+
+[data-mx-page="orchestra-mcp"] > .mx-inner {
+  container: mcp-catalog / inline-size;
+}
+.orchestra-mcp-dialog .mx-row > .mx-grow {
+  min-inline-size: 0;
+}
+.orchestra-mcp-dialog .mx-row small {
+  overflow-wrap: anywhere;
+}
+@container mcp-catalog (max-width: 420px) {
+  .orchestra-mcp-card .mx-card-foot > div {
+    flex: 1 1 100%;
+  }
+  .orchestra-mcp-card .mx-card-foot .mx-btn {
+    flex: 1 1 112px;
+    min-block-size: 36px;
+    justify-content: center;
+    text-align: center;
+  }
+  .orchestra-mcp-card .mx-meta > .mx-btn {
+    inline-size: 100%;
+    min-block-size: 36px;
+    justify-content: center;
+  }
+}
+@media (max-width: 420px) {
+  .orchestra-mcp-dialog .mx-dialog-foot > .mx-btn {
+    flex: 1 1 120px;
+    min-block-size: 36px;
+    justify-content: center;
+    text-align: center;
+  }
+}
