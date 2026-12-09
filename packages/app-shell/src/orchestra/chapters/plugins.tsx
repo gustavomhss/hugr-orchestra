@@ -179,7 +179,7 @@ export default function PluginsPage(props: ChapterPageProps) {
           </p>
         </Match>
         <Match when={!store().behaviors().length}>
-          <div class="mx-empty">
+          <div class="mx-empty" role="status">
             <strong>{language.t("orchestra.plugins.empty")}</strong>
             {language.t("orchestra.plugins.emptyHint")}
           </div>
@@ -199,7 +199,7 @@ export default function PluginsPage(props: ChapterPageProps) {
                       <PluginIcon />
                     </span>
                     <h3>
-                      <bdi>{labels.name(behavior)}</bdi>
+                      <bdi title={labels.name(behavior)}>{labels.name(behavior)}</bdi>
                     </h3>
                   </div>
                   <p dir="auto">{labels.description(behavior)}</p>
