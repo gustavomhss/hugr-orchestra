@@ -1,0 +1,351 @@
+{
+  "schema": "genesis-s2-work-chapters-presentation-deltas/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "routing": {
+    "commit": "5f6985c19462e572170d7787d21caa41f3f60af8",
+    "path": "docs/atlas-genesis-requalification/s2-shared-source-routing-32.json",
+    "git_blob_sha": "02c42654f09020e0a027cb42af46cbe2511ff89a"
+  },
+  "previous_notes": {
+    "path": "docs/atlas-genesis-requalification/s2-session-navigation-health-deltas-39.json",
+    "git_blob_sha": "f60a73d7262b332f84b4367a4b363c87222c6cc6"
+  },
+  "counts": {
+    "reviewed_groups": 16,
+    "reviewed_edges": 16,
+    "complete_comparisons": 7,
+    "targeted_comparisons": 9,
+    "cumulative_groups_with_notes": 113,
+    "cumulative_edges_with_notes": 168,
+    "remaining_groups_without_notes": 80,
+    "remaining_edges_without_notes": 109
+  },
+  "entries": [
+    {
+      "id": "S2-R-293",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+      "historical_git_blob": "b2c8f378ad340def887c869ebb71ba76489c845e",
+      "current_git_blob": "fed6ca262d1f832dd43ca12f0b5e4705763baa86",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 110,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 71,
+      "new_split_lines": 72,
+      "line_delta_count": 1,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Atlas API adapter adds a Genesis knowledge read operation.",
+      "claim_routing": "The added operation is interface wiring only; inspect its server handler, registry and actual consumer before claiming knowledge availability or activation.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-294",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-controller.ts",
+      "historical_git_blob": "72718192083ebea1087bc178b79f54a493271352",
+      "current_git_blob": "1cba29fad81f2cba9d0ff1efe5bbfbd0d34bf290",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 111,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 208,
+      "new_split_lines": 292,
+      "line_delta_count": 158,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Atlas controller introduces a bounded warm snapshot/review cache, focus-refresh interval, whole-snapshot state and content comparison. Inspected owner-transition excerpts reset scoped view state and reuse held data.",
+      "claim_routing": "Targeted comparison; omitted read/write lifecycle, cache ownership, error states and manifest semantics remain open. Cached data is not proof of current knowledge or runtime publication.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-295",
+      "path": "packages/app-shell/src/orchestra/chapters/board/model.ts",
+      "historical_git_blob": "df338f90a6585cdb5673245c08ca6d3d3b908880",
+      "current_git_blob": "553cc3d379d8fc71cb7efdeded2e698a18eb61c0",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 112,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 370,
+      "new_split_lines": 396,
+      "line_delta_count": 26,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Board model exposes an execution-report type and a helper marking building/review stages lacking supporting branch/PR indications, distinguishing signed-out and error trail states.",
+      "claim_routing": "UI evidence assessment only; the helper does not establish actual CI, branch custody, verified execution or authority.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-298",
+      "path": "packages/app-shell/src/orchestra/chapters/flight-engineer/entry.tsx",
+      "historical_git_blob": "5720263a5388b16bc8af7991db8327e6a7b9e668",
+      "current_git_blob": "b85f2b89149a2b33443f2226673dd538498f07ab",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 115,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 100,
+      "new_split_lines": 158,
+      "line_delta_count": 124,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Flight Engineer entry adds scoped latest-meeting cache, explicit known/run and last-meeting claims, read-failure presentation, start eligibility and recovery-pane wiring.",
+      "claim_routing": "Targeted comparison; verify omitted cache/refresh and current-owner behavior, actual recovery and meeting lifecycle separately.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-299",
+      "path": "packages/app-shell/src/orchestra/chapters/flight-engineer/run.ts",
+      "historical_git_blob": "ef751fc20f70e6c8287ef191d4a2e6d4275b3cf0",
+      "current_git_blob": "6183f57b35b9a853a896fbd3ed880b1fe4318480",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 116,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 138,
+      "new_split_lines": 283,
+      "line_delta_count": 185,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Flight Engineer run controller adds explicit readiness/read/write failure state, recovery-port ownership and start gating, stale-operation fences and delegated settlement of stop/rename/permission requests.",
+      "claim_routing": "Targeted comparison; do not infer live capture, permissions, durable recovery or successful operations from controller state.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-305",
+      "path": "packages/app-shell/src/orchestra/chapters/kpis-data.ts",
+      "historical_git_blob": "32648ff98939308835a660b16bfb40000de5140c",
+      "current_git_blob": "623be208cf6eae3e5060102492f0479f64f316f1",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 122,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 290,
+      "new_split_lines": 305,
+      "line_delta_count": 15,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "KPI tile settlement remembers completed reads and retains a previously complete display when revalidation is incomplete.",
+      "claim_routing": "Static presentation rule; retained figures are not fresh measurements and no accuracy or performance result is established.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-309",
+      "path": "packages/app-shell/src/orchestra/chapters/plugins.tsx",
+      "historical_git_blob": "88cdb062c2326eeb7551a9f9d7501d8b00e1bcac",
+      "current_git_blob": "373de1628bb6ba84a76615bc0288da08f17eaa80",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 126,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 228,
+      "new_split_lines": 233,
+      "line_delta_count": 7,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Plugins chapter avoids an action while its backing store is failed and exposes an explicit error branch.",
+      "claim_routing": "UI guard and copy only; connection, provider state and recovery behavior remain separate.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-311",
+      "path": "packages/app-shell/src/orchestra/chapters/rag-studio/files.tsx",
+      "historical_git_blob": "5a4bfba5132845febb20f0fa120feef6356d5dd0",
+      "current_git_blob": "1040d10aa809c9076eb8c53265550916f50d2387",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 128,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 138,
+      "new_split_lines": 229,
+      "line_delta_count": 301,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "RAG Studio files view adopts shared roster and selection state, separates reader/list/write status and exposes source-read retry and source-text presentation.",
+      "claim_routing": "Targeted comparison; verify omitted fetch/write sequencing, source provenance and current-owner handling. Displayed text does not imply indexing or successful retrieval.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-312",
+      "path": "packages/app-shell/src/orchestra/chapters/rag-studio/maintain.tsx",
+      "historical_git_blob": "2dc067bb2ee9f1400ad400ab402b0b0a43a88373",
+      "current_git_blob": "c9e0cf1b802727b8f717bbfb14d68314596c2d13",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 129,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 112,
+      "new_split_lines": 654,
+      "line_delta_count": 714,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "RAG maintenance expands the authored pass descriptions, file-specific versus corpus-level operations, pipeline configuration presentation and error/status handling.",
+      "claim_routing": "Large targeted comparison; actual execution, authorization, pipeline configuration semantics, maintenance effects and omitted controls remain unqualified.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-313",
+      "path": "packages/app-shell/src/orchestra/chapters/rag-studio/page.tsx",
+      "historical_git_blob": "3d8842a4f243f03ed64eb1828c5d4ba1e8baf0fa",
+      "current_git_blob": "acc8d79b73ce57a4fd6aed515ef29da603e59d1e",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 130,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 23,
+      "new_split_lines": 53,
+      "line_delta_count": 38,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "RAG page moves Files, Question and Maintain into persistent mounted tabs with shared roster state and scroll reset on tab change.",
+      "claim_routing": "Static UI composition only; confirm scope isolation, mounted effects, navigation and state preservation in consumer tests.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-314",
+      "path": "packages/app-shell/src/orchestra/chapters/rag-studio/question.tsx",
+      "historical_git_blob": "e9322f85eaa51e999c316d5d82793a46ead0f724",
+      "current_git_blob": "1787bdc9c28c8d3647b19929cb412d6a391b147c",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 131,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 88,
+      "new_split_lines": 291,
+      "line_delta_count": 291,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "RAG Question expands query and source state, distinguishes source failure from absence, and presents trace evidence including revision, selected/dropped context and prompt details.",
+      "claim_routing": "Targeted comparison. Trace presentation is not independent retrieval, generation, source-fidelity or runtime evidence; inspect omitted request/settlement paths.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-326",
+      "path": "packages/app-shell/src/orchestra/palette/generate.ts",
+      "historical_git_blob": "388d82b11714e8ddd5852e332e382ca4aed0b0bd",
+      "current_git_blob": "b787714543fdea75ec14519006611738f848428f",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 143,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 448,
+      "new_split_lines": 460,
+      "line_delta_count": 12,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Palette generator adds stylesheets for Maestro entry, Inbox, Agents, Relay and record-reader surfaces.",
+      "claim_routing": "Build input inventory only; no generated CSS parity, visual acceptance or build execution inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-329",
+      "path": "packages/app-shell/src/orchestra/relay/editor.tsx",
+      "historical_git_blob": "8d4b67fb75643c43cf6fe3bc6ec61b096fe0ff29",
+      "current_git_blob": "d98f7cb0ff22f946674e75c912193809788853cb",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 146,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 748,
+      "new_split_lines": 756,
+      "line_delta_count": 180,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Relay editor persists list/canvas view mode, invalidates stale test display on graph changes, changes canvas resize behavior and expands status/decision/install wiring.",
+      "claim_routing": "Targeted comparison; verify omitted editor and installation interactions. A displayed test or decision is not workflow execution, accepted evidence or runtime authority.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-331",
+      "path": "packages/app-shell/src/orchestra/shell/navigation-commands.tsx",
+      "historical_git_blob": "139bb793e1cb6033039ce4a4899d4dab19d47167",
+      "current_git_blob": "d4a99785998421b65559e01ed5ee852a55ce757e",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 148,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 274,
+      "new_split_lines": 288,
+      "line_delta_count": 14,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Navigation command registry adds Maestro entry/start actions via a dedicated controller.",
+      "claim_routing": "Routing declarations only; inspect controller and session ownership before claiming navigation or creation success.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-354",
+      "path": "packages/app-shell/src/pages/session/orchestra-governance.tsx",
+      "historical_git_blob": "37148eb51c70f3ead7a1f3d0f8500d2e41ba070d",
+      "current_git_blob": "744ee5eecc41913230309bfb57383a5b9dc84ad3",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 171,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 395,
+      "new_split_lines": 339,
+      "line_delta_count": 642,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Governance workspace is substantially reorganized around separate records, Maestro work and task projection components, with navigation and presentation dependencies moved.",
+      "claim_routing": "Large targeted comparison; omitted governance interactions and delegated components require verification. Record UI does not confer governance approval or authority.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-226",
+      "path": "packages/app-shell/src/components/janitor-pocket.tsx",
+      "historical_git_blob": "6d01f36327b6607ca391fac6f046600b5bc2b55c",
+      "current_git_blob": "4d18b581a932c61a80a4821b5775a2107d065cc3",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 43,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 237,
+      "new_split_lines": 289,
+      "line_delta_count": 152,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Janitor pocket introduces explicitly scoped prompt/session identity, readiness-aware model composition, owner lifetime handling and retry presentation.",
+      "claim_routing": "Targeted comparison; verify omitted session adoption/recovery and delegated model paths. The UI does not establish scanner capability, runtime permissions or successful intervention.",
+      "semantic_admission": "PENDING"
+    }
+  ],
+  "limits": [
+    "All 16 historical/current Git blob identities matched pinned routing. 7 complete and 9 targeted line-difference inspections; omitted portions remain open.",
+    "Atlas Genesis API wiring, warm data and RAG trace presentation do not demonstrate actual knowledge distribution, binding, availability or activation.",
+    "Board, Relay, Maestro governance, Janitor and Flight Engineer views report or request work; UI declarations do not confer authority, prove execution or establish successful maintenance. No product edits, CI, independent votes, native binding or publication."
+  ],
+  "state": "STATIC_WORK_CHAPTERS_PRESENTATION_DELTAS_PREPARED"
+}
