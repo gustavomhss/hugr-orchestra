@@ -217,4 +217,14 @@ Reviewed both light/dark desktop and 390px compact palette captures from artifac
 - `997a5d24`, `fcaafdef`, `91249d37`: extend existing synthetic journeys to cover compact search recovery, popular-only search, workspace geometry and no-write inspection. Existing task/credential/workspace action assertions remain intact.
 - `ac727127`: update design contract.
 
-[Linux run 48205604832](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48205604832) pins `ac72712700ebf771e2509535beacaf6541866959`, with focused Schedule, Providers, Workspaces and contract jobs. Outcome pending; retain the temporary workflow until reconciliation, then remove. No new branch, full-matrix or merge claim. The commit total includes test, docs and CI commits, not just independent product improvements.
+[Linux run 48205604832](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48205604832) pins `ac72712700ebf771e2509535beacaf6541866959`, with focused Schedule, Providers, Workspaces and contract jobs. All four jobs passed: Schedule 2/2 (34.2s), Workspaces 2/2 (18.9s), Providers 1/1 (11.3s), 78 guardrails across 256 changed paths with no findings/errors, app/E2E typecheck, canonical palette generation with no diff, and 16 palette tests (100 assertions). Artifacts 16237846996, 16238222372 and 16239421002 contain browser evidence; not yet manually reviewed. No new branch, full-matrix or merge claim. The commit total includes test, docs and CI commits, not just independent product improvements.
+
+## CI inventory, Shortcuts and ENV compact craft
+
+- `bb0030d4`, `a3062e34` and `d557ef17`: retain CI inventory loading/read errors while filtering; show one empty result only when both inventories are known; restore input focus when clearing and contain source rows and actions. No execution or pipeline contract change.
+- `19a51c8d` + `381f61b6`: restore shortcut search focus; use full-width command identity and a separate compact keycap/Edit row.
+- `ddf76a6f` + `7c1776f2`: clear ENV key filters with focus recovery; retain full identity row above equal compact action targets. No change to key-only filtering, value masking, local storage or data access.
+- `d80c9082`, `e0a7c559`, `e93d6cce`: extend existing synthetic browser journeys with 390px geometry, search recovery, CI failure visibility and existing privacy/no-write checks.
+- `f0c02ecd`: update design contract.
+
+[Linux run 48206603482](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48206603482) pins `f0c02ecdee7f6f362b113284888c273443731bdd` for focused CI inventory, Shortcuts, ENV and contract jobs. Outcome pending; reconcile and remove the temporary workflow after qualification. No new branch or merge. No claim of 500 independent product improvements.
