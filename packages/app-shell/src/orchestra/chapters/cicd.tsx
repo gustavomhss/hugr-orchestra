@@ -163,7 +163,7 @@ export default function Cicd(props: ChapterPageProps) {
         <input
           ref={searchInput}
           class="mx-search"
-          type="search"
+          type="text"
           dir="auto"
           placeholder={language.t("orchestra.cicd.search")}
           aria-label={language.t("orchestra.cicd.searchLabel")}
@@ -206,7 +206,7 @@ export default function Cicd(props: ChapterPageProps) {
                   </span>
                   <h3><bdi>{item.name}</bdi></h3>
                 </div>
-                <pre class="cicd-command-preview" dir="ltr" tabIndex={0} aria-label={language.t("orchestra.cicd.field.commands")}>{item.command}</pre>
+                <p class="cicd-command-preview" dir="ltr" tabIndex={0}>{item.command}</p>
                 <div class="mx-meta">
                   <MxBadge
                     tone={

@@ -95,6 +95,7 @@ export function OrchestraActivity(props: {
       component={action(item()) ? "button" : "div"}
       type={action(item()) ? "button" : undefined}
       data-slot="activity-row"
+      aria-label={action(item()) ? [kind(item()), title(item()), `${language.t(scopeLabel[item().scope])} · ${state(item())}`].filter(Boolean).join(" ") : undefined}
       data-kind={item().kind}
       data-attention={item().rank === 0 ? "" : undefined}
       onClick={() => action(item())?.()}
