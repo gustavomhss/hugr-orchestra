@@ -260,3 +260,7 @@ Compared 16 changed source groups (31 reference occurrences), 13 complete and 3 
 ## S2 TUI and CLI interface deltas — 42
 
 Compared 24 changed source groups (35 reference occurrences), 14 complete and 10 targeted. Reviewed all remaining changed TUI groups and CLI run: schema exports, prompt and destination ownership, variant/model selection, admission steps, durable event metadata, reconnect/history hydration, persistence, permission presentation, and regression fixtures. Extracted and omitted implementations remain open; source/type/test declarations are not runtime receipts. 153/193 changed groups (234/277 edges) have notes; 40 groups/43 edges remain. See `s2-tui-cli-interface-deltas-42.json`. No CI, independent judgments, native binding or activation.
+
+## S2 native, Live and Dock interface deltas — 43
+
+Compared 21 changed source groups (21 reference occurrences), 16 complete and 5 targeted. Reviewed Live acquisition, cancellation, recovery representation, delivery-owner and stream lifecycle, Dock initial navigation and host-window ownership, main IPC composition, Linux workspace settlement, Omni process lifecycle, WSL interface updates and shared platform/audio contracts. No real capture, remote delivery, permissions, durability, native process settlement or successful recovery is inferred. Omitted and delegated implementations remain open. 174/193 changed groups (255/277 edges) have notes; 19 groups/22 edges remain. See `s2-native-live-dock-interface-deltas-43.json`. No CI, independent judgments, native binding or activation.

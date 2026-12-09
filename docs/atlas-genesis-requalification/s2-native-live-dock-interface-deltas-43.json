@@ -1,0 +1,451 @@
+{
+  "schema": "genesis-s2-native-live-dock-interface-deltas/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "routing": {
+    "commit": "66d504d83ad68770529be298bdadc8b3a27ad0a5",
+    "path": "docs/atlas-genesis-requalification/s2-shared-source-routing-32.json",
+    "git_blob_sha": "02c42654f09020e0a027cb42af46cbe2511ff89a"
+  },
+  "previous_notes": {
+    "path": "docs/atlas-genesis-requalification/s2-tui-cli-interface-deltas-42.json",
+    "git_blob_sha": "55a7f5c2c5bcbc193762f12aaf7295069eaf1ffd"
+  },
+  "counts": {
+    "reviewed_groups": 21,
+    "reviewed_edges": 21,
+    "complete_comparisons": 16,
+    "targeted_comparisons": 5,
+    "cumulative_groups_with_notes": 174,
+    "cumulative_edges_with_notes": 255,
+    "remaining_groups_without_notes": 19,
+    "remaining_edges_without_notes": 22
+  },
+  "entries": [
+    {
+      "id": "S2-R-095",
+      "path": "apps/desktop/src/main/live-capture.ts",
+      "historical_git_blob": "a9dc48d2be8e0a79f442fe5c9035f11d4b739aa1",
+      "current_git_blob": "35e22fa886415d6728d831d218be01363c2b1d01",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 77,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 139,
+      "new_split_lines": 162,
+      "line_delta_count": 55,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Live capture adds cancellation ownership and guards late callbacks during startup, with packaged resource path resolution.",
+      "claim_routing": "Inspect platform capture behavior and cancellation tests; no capture permission or successful capture inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-096",
+      "path": "apps/desktop/src/main/live-ipc.ts",
+      "historical_git_blob": "fcb3903779ee6a88a813ba6c23f21829167ecfcb",
+      "current_git_blob": "88bf6abe91a1ae9d8bbbd7c73961aa1fd4aaef35",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 78,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 59,
+      "new_split_lines": 72,
+      "line_delta_count": 49,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Live IPC uses shared handler composition, reports hotkey failures, and adds recovery snapshot and recovery-operation interfaces.",
+      "claim_routing": "Static interface wiring; verify main-side recovery and admission behavior. No operation receipt.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-098",
+      "path": "apps/desktop/src/main/live-loop.ts",
+      "historical_git_blob": "c1d1ac751972b3cf78a2738cdab5177147f9fa72",
+      "current_git_blob": "15ad4fcb53f4c1c205246d92c460551af082eb33",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 80,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 400,
+      "new_split_lines": 555,
+      "line_delta_count": 271,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Live loop introduces delivery-owner integration, tracked startup and stop tasks, explicit meeting completion/summary states, and cancellation-aware acquisition.",
+      "claim_routing": "Large targeted comparison; inspect omitted lifecycle and delegated delivery implementation before transferring any completion, shutdown, or delivery guarantee.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-099",
+      "path": "apps/desktop/src/main/live-meeting-client.ts",
+      "historical_git_blob": "538792797d5805a8a24d694d976f6fbcaece88c3",
+      "current_git_blob": "f67ff630f0e68b7c4ca5940ffe1d86839f953dc5",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 81,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 109,
+      "new_split_lines": 108,
+      "line_delta_count": 17,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Meeting rename uses shared session request helper with cancellation support.",
+      "claim_routing": "Check delegated request semantics and actual response handling; no rename execution.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-100",
+      "path": "apps/desktop/src/main/live-overlay-state.ts",
+      "historical_git_blob": "f0d581b0080cde0502e7fdab3900eed5600222e9",
+      "current_git_blob": "a499141cf8a35c1568cc4643497454079ec38486",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 82,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 157,
+      "new_split_lines": 158,
+      "line_delta_count": 1,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Live overlay state adds incomplete storage/quota error representation.",
+      "claim_routing": "State declaration only; no storage failure recovery or durability proof.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-103",
+      "path": "apps/desktop/src/main/live-senses.ts",
+      "historical_git_blob": "bcdc5173d9d3a99cdfc0f443719f33b1e3cd9f6c",
+      "current_git_blob": "691147d63870b951aa695db0c024ad4b3751010b",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 85,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 169,
+      "new_split_lines": 247,
+      "line_delta_count": 274,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Live senses integrates delivery manager and abortable acquisition, represents storage/quota failure, and delegates microphone/capture/transcription dependencies.",
+      "claim_routing": "Targeted comparison; omitted delivery and shutdown behavior remain unqualified. No live capture or data durability inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-104",
+      "path": "apps/desktop/src/main/live-session-client.ts",
+      "historical_git_blob": "72328cb3fb3552dc67ea471c4679b76658f1e601",
+      "current_git_blob": "1f1bd83fd83100385398996da1b283196034d836",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 86,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 101,
+      "new_split_lines": 110,
+      "line_delta_count": 61,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Live session client uses shared request helpers, combines owner and follower cancellation, and explicitly releases stream reader on exit.",
+      "claim_routing": "Static client lifecycle changes; verify reconnect, delivery and server semantics independently.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-107",
+      "path": "apps/desktop/src/main/live-transcriber.ts",
+      "historical_git_blob": "ce7c538a7d3edbbbe2812b2215604a580fbf1974",
+      "current_git_blob": "09853bc27052e7b343d03b9a3ffd311092d2e9f2",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 89,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 165,
+      "new_split_lines": 186,
+      "line_delta_count": 39,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Transcriber introduces a memoized stop outcome and lifecycle guards for stale socket callbacks.",
+      "claim_routing": "No guarantee of remote transcription completion or successful shutdown without runtime evidence.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-283",
+      "path": "packages/app-shell/src/live.ts",
+      "historical_git_blob": "3c621032ee5e6f0b3947891d971e2338bea3c6f6",
+      "current_git_blob": "b1351dd47014c89863868214166d84e4bce8fdf5",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 100,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 32,
+      "new_split_lines": 71,
+      "line_delta_count": 39,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "App-shell Live types introduce recovery snapshots, item state, explicit action outcomes and recovery-port operations; finish intent is distinguished from confirmed remote delivery.",
+      "claim_routing": "Type declaration only; verify recovery service, durable state, and user-visible outcomes separately.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-061",
+      "path": "apps/desktop/src/main/app-dock-navigation.ts",
+      "historical_git_blob": "b351c004a9c225cc733ce32ab7276aa08d54dcc9",
+      "current_git_blob": "f3d3288b888576bcdbfd434f8653d91d426ea6be",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 43,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 103,
+      "new_split_lines": 120,
+      "line_delta_count": 19,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Dock navigation waits within a bounded interval for initial load and checks ownership during navigation.",
+      "claim_routing": "Verify real Electron navigation, late completion and lifecycle; no runtime parity claim.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-066",
+      "path": "apps/desktop/src/main/app-dock-rpc.ts",
+      "historical_git_blob": "0ce319c4aecf47e04a13d827058e363ffe0882df",
+      "current_git_blob": "ebc5f281a9d06bb0ff15c462830976f46d55d34e",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 48,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 789,
+      "new_split_lines": 794,
+      "line_delta_count": 11,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Dock RPC tracks multiple host windows and selects another surviving host when the current window closes.",
+      "claim_routing": "Static window lifecycle change; verify native behavior and actual handoff.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-073",
+      "path": "apps/desktop/src/main/app-dock.ts",
+      "historical_git_blob": "e119706137b28191c176f3d034713ddf8fdb2100",
+      "current_git_blob": "e67d046dd9ac9a69af5e589c453db7af5b25ff99",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 55,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 628,
+      "new_split_lines": 631,
+      "line_delta_count": 7,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Dock tab records retain the initial navigation promise for subsequent navigation coordination.",
+      "claim_routing": "Source wiring corroborates navigation change; no successful native load inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-087",
+      "path": "apps/desktop/src/main/ipc-app-dock.ts",
+      "historical_git_blob": "1323e958c305b2122353d7f7a9122e84ae40a210",
+      "current_git_blob": "6fb3ada85fee9a911a0527838db139a3c9e8ee50",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 69,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 339,
+      "new_split_lines": 340,
+      "line_delta_count": 7,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Dock IPC changes development resource path resolution and adds a reserved-profile guard.",
+      "claim_routing": "Verify packaged resources and profile operations; no comprehensive runtime admission claim.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-088",
+      "path": "apps/desktop/src/main/ipc.ts",
+      "historical_git_blob": "2214930f4cc822e565599b480ad9aad8cb29f200",
+      "current_git_blob": "a99c3704299507d8138cfe2b7d55c11076af7921",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 70,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 364,
+      "new_split_lines": 412,
+      "line_delta_count": 120,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Main IPC composition extracts shared sender and argument validation, introduces lazy draft-store acquisition and Live recovery integration, and revises file-opening and store wiring.",
+      "claim_routing": "Targeted static comparison only. Omitted handler changes and delegated implementations require inspection; no comprehensive IPC safety, durability or lifecycle assertion.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-090",
+      "path": "apps/desktop/src/main/linux-workspace-access.ts",
+      "historical_git_blob": "1e909b8b01d04ef6278d6ef689d9d9a359012c86",
+      "current_git_blob": "f9972acc76f2157b23184f8d0126bbfc202a5900",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 72,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 444,
+      "new_split_lines": 467,
+      "line_delta_count": 35,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Linux workspace execution tracks settlement and cleans up listeners and output connections on terminal outcomes.",
+      "claim_routing": "Verify process ownership, output and cleanup against runtime fixtures. Source-level cleanup is not a termination receipt.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-113",
+      "path": "apps/desktop/src/main/omni-process.ts",
+      "historical_git_blob": "620940706189434db2e717e7baf0fa49343fa2d3",
+      "current_git_blob": "fc87385fdd20e632e3e1bb342b10fe86222e77a9",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 95,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 307,
+      "new_split_lines": 387,
+      "line_delta_count": 158,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Omni process adapter revises finalization, observes stop failures explicitly, bounds settlement and changes pending I/O lifecycle.",
+      "claim_routing": "Targeted comparison; omitted transitions and delegated runtime behavior remain open. Do not infer child termination or drained output from a local completion state.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-133",
+      "path": "apps/desktop/src/main/wsl/artifact.ts",
+      "historical_git_blob": "e1460bab237adbf8fd82f5c47870a1915dbe9f46",
+      "current_git_blob": "d66e50d2ba1d292509abb0fe947a985e269a5205",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 114,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 212,
+      "new_split_lines": 212,
+      "line_delta_count": 2,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "WSL artifact module imports ripgrep release through the installation package boundary.",
+      "claim_routing": "Locator change only; no artifact install or verification result.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-134",
+      "path": "apps/desktop/src/main/wsl/ipc.ts",
+      "historical_git_blob": "e52af811a5078399011cfbe03ccd2620be5e5846",
+      "current_git_blob": "ae13fe159780f3a28c32b1054e8fff91f3fd5d88",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 115,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 105,
+      "new_split_lines": 135,
+      "line_delta_count": 84,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "WSL IPC registration introduces common sender checks and explicit controller initialization requirements; inspected operation registrations use the new composition.",
+      "claim_routing": "Targeted comparison; verify all handlers and actual platform admission before asserting equivalent enforcement or availability.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-135",
+      "path": "apps/desktop/src/main/wsl/policy.ts",
+      "historical_git_blob": "13d4beef7d06cda53b2ac08a043571cf7c78e644",
+      "current_git_blob": "668905a98e2ea4cfa4a09f5943201d4aa92b1552",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 116,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 30,
+      "new_split_lines": 31,
+      "line_delta_count": 5,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "WSL argument policy tightens input validation.",
+      "claim_routing": "Static defensive validation change; broader authorization and platform behavior are unproven.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-259",
+      "path": "packages/app-shell/src/context/platform.tsx",
+      "historical_git_blob": "6dd22aad08f5f82bf6dcf5ce5d32d2c7c2db8c47",
+      "current_git_blob": "17ad066cc0a0f87827b4e9e024489727b81fbfee",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 76,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 220,
+      "new_split_lines": 249,
+      "line_delta_count": 31,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "App platform interface adds typed Activity and Live recovery operations and expands Live start-failure outcomes.",
+      "claim_routing": "Interface declarations only; verify host/platform support, operation authority and actual receipts.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-394",
+      "path": "packages/app-shell/src/utils/sound.ts",
+      "historical_git_blob": "78e5a0c565e0ad96540e8d37328a4cffdcedc693",
+      "current_git_blob": "38779b6697fc989e0dbb13c29f0f16e76ab58227",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 211,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 103,
+      "new_split_lines": 95,
+      "line_delta_count": 14,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Sound utility switches from source-relative audio discovery to shared UI audio export.",
+      "claim_routing": "Source boundary change; verify asset resolution and playback independently.",
+      "semantic_admission": "PENDING"
+    }
+  ],
+  "limits": [
+    "All 21 historical/current Git blob identities matched pinned routing. 16 complete and 5 targeted line-difference inspections; omitted and delegated implementations remain open.",
+    "Live recovery and capture, Dock navigation/host ownership, native process lifecycle and platform IPC are source-level changes. Actual permissions, capture, durability, delivery, process settlement, and native runtime behavior require separate evidence.",
+    "No product edits, CI, independent votes, native binding or publication."
+  ],
+  "state": "STATIC_NATIVE_LIVE_DOCK_INTERFACE_DELTAS_PREPARED"
+}
