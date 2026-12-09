@@ -215,6 +215,7 @@ for (const scheme of ["dark", "light"] as const) {
         const condition = rule(page).locator('.wf-rule-cond[data-node="push"]')
         const remove = condition.locator("button.mx-btn.icon")
         await expect(remove).toHaveCSS("min-height", "36px")
+        await expect(remove).toHaveCSS("width", "36px")
         await expect.poll(() => condition.evaluate((row) => {
           const bounds = row.getBoundingClientRect()
           const input = row.querySelector("input")!.getBoundingClientRect()
@@ -244,6 +245,8 @@ test("relay refinement: compact hook order preserves names, states and reachable
   await expect(name).toHaveText(longName)
   await expect(name).toHaveAttribute("title", longName)
   await expect(row.locator(".mx-badge")).toHaveText("Paused")
+  await expect(row.locator('[data-move="up"]')).toHaveCSS("width", "36px")
+  await expect(row.locator('[data-move="down"]')).toHaveCSS("width", "36px")
   await expect.poll(() => row.evaluate((element) => {
     const bounds = element.getBoundingClientRect()
     const name = element.querySelector(".hk-order-name")!.getBoundingClientRect()
