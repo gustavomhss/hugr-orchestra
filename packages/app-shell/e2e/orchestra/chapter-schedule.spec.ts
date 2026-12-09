@@ -118,8 +118,28 @@ for (const scheme of ["dark", "light"] as const) {
     await expect(card.getByRole("switch", { name: "Enable Daily review" })).toHaveAttribute("aria-checked", "true")
     await page.screenshot({ path: test.info().outputPath(`${scheme}-card.png`) })
 
-    await view.getByRole("textbox", { name: "Search scheduled tasks" }).fill("nothing like it")
+    const search = view.getByRole("textbox", { name: "Search scheduled tasks" })
+    await search.fill("nothing like it")
     await expect(view.locator(".mx-empty")).toHaveText("No scheduled tasks match your search.")
+    await expect(view.locator(".mx-empty")).toHaveAttribute("role", "status")
+    await page.setViewportSize({ width: 390, height: 740 })
+    const clear = view.locator(".schedule-clear-search")
+    await expect(clear).toBeVisible()
+    await expect.poll(() => clear.evaluate((button) => {
+      const toolbar = button.closest(".mx-toolbar")!
+      const bounds = toolbar.getBoundingClientRect()
+      const input = toolbar.querySelector("input")!.getBoundingClientRect()
+      const action = button.getBoundingClientRect()
+      return input.width >= 120 && action.width > 0 &&
+        [input, action].every((box) => box.left >= bounds.left - 1 && box.right <= bounds.right + 1)
+    })).toBe(true)
+    await clear.press("Enter")
+    await expect(search).toBeFocused()
+    await expect(search).toHaveValue("")
+    await expect(card).toBeVisible()
+    await expect.poll(() => card.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true)
+    await page.screenshot({ path: test.info().outputPath(`${scheme}-compact-card.png`) })
+    await page.setViewportSize({ width: 1440, height: 900 })
     // Search reads the prompt as well as the name, ignoring case.
     await view.getByRole("textbox", { name: "Search scheduled tasks" }).fill("SUMMARIZE")
     await expect(card).toBeVisible()
