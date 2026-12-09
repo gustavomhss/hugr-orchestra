@@ -13,8 +13,10 @@ const records: { source: Item["source"]; actor: string; snippet: string; reply: 
   { source: "discord", actor: "Runtime maintainers", snippet: "The newest build is available for verification.", reply: true },
   { source: "mail", actor: "Noah Williams", snippet: "Thanks for the clarification. I have updated the notes.", reply: true },
 ]
+const longSubject = "Release review: " + "checkpoint identity and acceptance criteria for the upcoming integration ".repeat(5).trim()
 const items: Item[] = records.map((record, index) => ({
   ...record, id: `craft-${index}`, externalId: `synthetic-${index}`, threadId: `thread-${index}`, waiting: index < 7,
+  ...(index === 2 ? { title: longSubject } : {}),
 }))
 
 async function openInbox(page: Page, scheme: "dark" | "light") {
@@ -72,7 +74,15 @@ for (const scheme of ["dark", "light"] as const) {
     await expect(reader.locator(".inbox-confirmation")).toBeVisible()
     await capture("desktop-confirmation")
     // Returning to another record clears the unsent confirmation, never writes to a provider.
+    const longTitle = rows.filter({ hasText: "Sofia Almeida" }).locator(".inbox-row-title")
+    await expect(longTitle).toHaveAttribute("title", longSubject)
+    await expect(longTitle).toHaveText(longSubject)
+    await expect.poll(() => longTitle.evaluate((element) => {
+      const lineHeight = Number.parseFloat(getComputedStyle(element).lineHeight)
+      return element.clientHeight <= Math.ceil(lineHeight * 2) && element.scrollHeight > element.clientHeight
+    })).toBe(true)
     await rows.filter({ hasText: "Sofia Almeida" }).click()
+    await expect(reader.locator(".inbox-item-title")).toHaveText(longSubject)
     await expect(reader.locator(".inbox-confirmation")).toHaveCount(0)
     await page.setViewportSize({ width: 390, height: 900 })
     await root.locator(".inbox-back").click()
