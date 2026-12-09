@@ -318,7 +318,7 @@ export default function Skills(props: ChapterPageProps) {
               const source = () => skillSource(skill.location, props.directory)
               const access = () => skillAccess(skill.location, props.directory)
               return (
-                <li class="mx-card skills-card" data-skill-location={skill.location}>
+                <li class="mx-card skills-card" data-skill-location={skill.location} aria-busy={state.opening === skill.location}>
                   <div class="mx-card-top">
                     <span class="mx-mark">
                       <svg class="orchestra-skills-ic" viewBox="0 0 16 16" aria-hidden="true">
@@ -326,7 +326,7 @@ export default function Skills(props: ChapterPageProps) {
                       </svg>
                     </span>
                     <h3>
-                      <bdi>{skill.name}</bdi>
+                      <bdi title={skill.name}>{skill.name}</bdi>
                     </h3>
                   </div>
                   <p dir="auto" title={skill.description ?? undefined}>
