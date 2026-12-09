@@ -1,0 +1,371 @@
+{
+  "schema": "genesis-s2-desktop-lifecycle-persistence-deltas/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "routing": {
+    "commit": "3cde3b0c703048f2344cb7a8db98fa0043dcc56a",
+    "path": "docs/atlas-genesis-requalification/s2-shared-source-routing-32.json",
+    "git_blob_sha": "02c42654f09020e0a027cb42af46cbe2511ff89a"
+  },
+  "previous_notes": {
+    "path": "docs/atlas-genesis-requalification/s2-desktop-startup-packaging-deltas-35.json",
+    "git_blob_sha": "9c0f78eab5572d5cfc95404e96b3caba1e44dc3f"
+  },
+  "counts": {
+    "reviewed_groups": 16,
+    "reviewed_edges": 20,
+    "complete_comparisons": 10,
+    "targeted_comparisons": 6,
+    "cumulative_groups_with_notes": 49,
+    "cumulative_edges_with_notes": 85,
+    "remaining_groups_without_notes": 144,
+    "remaining_edges_without_notes": 192
+  },
+  "entries": [
+    {
+      "id": "S2-R-080",
+      "path": "apps/desktop/src/main/draft-store.node.test.ts",
+      "historical_git_blob": "65f61a397984fb3c5d648d708caf4adf2b57768c",
+      "current_git_blob": "1462ea31f0aa56d68676542aba4c5a7f2fbb6bc8",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 62,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 161,
+      "new_split_lines": 199,
+      "line_delta_count": 40,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Adds regression fixtures for retaining pending drafts/referenced blobs across a failed transaction and enforcing the per-blob cap.",
+      "claim_routing": "Authored regression expectations, not test receipts. Check transactional recovery and storage limits independently.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-081",
+      "path": "apps/desktop/src/main/draft-store.ts",
+      "historical_git_blob": "839eff26afe682f771eea9e30c55fc0af78cfc08",
+      "current_git_blob": "e58fd51a9848ef504d6469c16f5eff1a448f6c39",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 63,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 83,
+      "new_split_lines": 90,
+      "line_delta_count": 9,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Draft store introduces a 20 MiB per-blob limit and removes buffered writes only after the transaction succeeds, retaining newer pending values.",
+      "claim_routing": "This is a local storage contract; do not infer aggregate quota, crash durability, or successful recovery.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-115",
+      "path": "apps/desktop/src/main/owned-serve.test.ts",
+      "historical_git_blob": "018937974c02e6d1158567cf9da52c4600822014",
+      "current_git_blob": "73e3767c1b999f6176621c3bc279a1a5211b2e74",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 97,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 14,
+      "new_split_lines": 172,
+      "line_delta_count": 160,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Owned-serve tests expand from sidecar selection to health response/version validation, restart/backoff, stopping and startup-deadline cases.",
+      "claim_routing": "Targeted excerpts only; fixture assertions do not establish completed CI, full platform support or process lifecycle correctness.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-116",
+      "path": "apps/desktop/src/main/owned-serve.ts",
+      "historical_git_blob": "31d70c15aafdc91ebccc1c5cd25da153cfac84ed",
+      "current_git_blob": "be22c6f1ac268e3e16d18127348a9a1baeca44d2",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 98,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l2.desktop-web",
+          "index": 8,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 178,
+      "new_split_lines": 464,
+      "line_delta_count": 390,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Owned sidecar host adds generation-scoped state, activity custody composition and version expectation, plus revised output framing and cancellation-aware delays.",
+      "claim_routing": "Large targeted comparison. Middle lifecycle/health/restart and delegated activity contracts remain to be reviewed; do not transfer prior ownership, health, redaction or cleanup guarantees to every current path.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-122",
+      "path": "apps/desktop/src/main/server.ts",
+      "historical_git_blob": "fb42ff61b06852549615af4766115607a86575d0",
+      "current_git_blob": "b45ff962a4c21893c5cda441a0bffc5a53e64117",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 103,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 75,
+      "new_split_lines": 130,
+      "line_delta_count": 75,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Desktop environment composition separates shell acquisition and application environment, delegates credential provisioning and discovers the managed Genesis registry by default while preserving explicit configuration.",
+      "claim_routing": "Registry discovery does not prove a corpus is installed or activated. Environment and credential behavior, and deployed sidecar startup, remain separate verification requirements.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-126",
+      "path": "apps/desktop/src/main/updater-controller.test.ts",
+      "historical_git_blob": "42e806539dc33f740b249a17892cd5fd639d50f6",
+      "current_git_blob": "7dca0ed8da191f09c545f97610347e8c665453a2",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 107,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 156,
+      "new_split_lines": 287,
+      "line_delta_count": 191,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Updater controller test suite adds explicit confirmed/no-quit/failure states and native preparation failure/timeout cleanup cases.",
+      "claim_routing": "Targeted comparison of test excerpts only; no completed tests or native updater compatibility inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-127",
+      "path": "apps/desktop/src/main/updater-controller.ts",
+      "historical_git_blob": "02520c0aabcd9f85b72e5f293ec6007de807ed00",
+      "current_git_blob": "1affa7273e5be9957a8f5f5dd40462f0fe006743",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 108,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 107,
+      "new_split_lines": 144,
+      "line_delta_count": 63,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Updater controller defers teardown to the existing quit lifecycle and introduces confirmation/preparation phases with separate failure and no-exit outcomes.",
+      "claim_routing": "Do not infer that an installer request proves quit or successful update. Real Electron lifecycle and platform behavior need receipts.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-128",
+      "path": "apps/desktop/src/main/updater.ts",
+      "historical_git_blob": "03c8ef3020f6bc2f46e9421ac60178f9a71f5f41",
+      "current_git_blob": "ec69ca419d43db0ef7e0ca252869bab6773e5bb8",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 109,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 111,
+      "new_split_lines": 133,
+      "line_delta_count": 70,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Updater integration separates native macOS preparation from application quit confirmation, retaining readiness when installation does not commit to exit.",
+      "claim_routing": "Platform-specific integration needs real update and shutdown evidence; no successful download, signing, install or teardown claimed.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-110",
+      "path": "apps/desktop/src/main/native-translations.ts",
+      "historical_git_blob": "5913dd7bc0df13e90170e049e3c6eea58790aaf0",
+      "current_git_blob": "96af5a0cf98c3b2f47fe0dd13c4a4f8be9510244",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 92,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 25,
+      "new_split_lines": 29,
+      "line_delta_count": 4,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Native translation service exports its current locale.",
+      "claim_routing": "Interface addition only; no translation completeness or locale propagation execution inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-132",
+      "path": "apps/desktop/src/main/windows.ts",
+      "historical_git_blob": "45eaa9166f53ede5be30391f3c937ec60508c366",
+      "current_git_blob": "d18cea7eabfd14cb4d3c8087b2523767c7efe276",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 113,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 646,
+      "new_split_lines": 626,
+      "line_delta_count": 122,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Window composition moves resource locators to packaged app paths and package exports, relocates protocol responsibilities and changes renderer-document header handling, first-paint behavior and restore visibility.",
+      "claim_routing": "Targeted comparison with omitted middle changes. Verify actual packaged/dev renderer lifecycle, window restore and policy behavior separately; no enforcement claim from source fragments.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-147",
+      "path": "apps/desktop/src/renderer/index.tsx",
+      "historical_git_blob": "7116017244ee4519180123a234caca1ed17fdcd7",
+      "current_git_blob": "e92fd56ffced7b835103c425ae9be1e2f298b003",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 128,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l2.desktop-web",
+          "index": 11,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 504,
+      "new_split_lines": 547,
+      "line_delta_count": 73,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Desktop renderer preloads restored routes, propagates main-confirmed startup health, updates onboarding composition and reports failures in zoom/native translation flows; adds platform-scoped Activity and Live recovery adapters.",
+      "claim_routing": "Static registration is not authority, execution, recovery or performance proof; delegated native handlers and app connection lifecycle remain to qualify.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-140",
+      "path": "apps/desktop/src/preload/index.ts",
+      "historical_git_blob": "d03c62bb17ae88d31b0e74c7be65b27226e68536",
+      "current_git_blob": "53abf5e4d2b1bd1c5186cf213f34c7701c2ce19e",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 121,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 255,
+      "new_split_lines": 278,
+      "line_delta_count": 23,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Preload bridge adds Activity management/attestation and Live recovery operations.",
+      "claim_routing": "Interface declarations only; actual availability and authorization require host-side contracts and execution evidence.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-149",
+      "path": "apps/desktop/src/renderer/live/index.tsx",
+      "historical_git_blob": "05a86284f538f6b942ec8c29e6bcaaab776edfa0",
+      "current_git_blob": "b96b45dbcb0d3a6598d643f1d9556e4b5b997cb1",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 130,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 888,
+      "new_split_lines": 745,
+      "line_delta_count": 161,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Live renderer extracts localized copy into a separate module and adds a storage-error presentation path.",
+      "claim_routing": "Targeted text comparison of extraction and error branch. Verify locale parity, state transitions and actual recovery; no capture or persistence guarantee.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-083",
+      "path": "apps/desktop/src/main/index.ts",
+      "historical_git_blob": "2a00cd582c5917716fe9061a46ca614ed45d086e",
+      "current_git_blob": "85901db2847da47c3b517b4f30682e3d3eab7ff2",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 65,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l2.desktop-web",
+          "index": 10,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 509,
+      "new_split_lines": 721,
+      "line_delta_count": 514,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Desktop main startup composition is reorganized around a startup fence, deferred maintenance, explicit owned health and extracted runtime modules. Historical Tauri migration import is removed; startup failure presentation distinguishes an existing window from no window.",
+      "claim_routing": "Targeted beginning/end comparison. Full startup/quit orchestration, resource lifecycle and platform variations need scoped follow-up. Historical migration equivalence remains unresolved (batch 33).",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-118",
+      "path": "apps/desktop/src/main/renderer-origin.test.ts",
+      "historical_git_blob": "5ada32699f07f62b1ede8b132c91b487f5789095",
+      "current_git_blob": "9fa6a42d457107bdc9c0e5d7745026d9f0cd3021",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 99,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 28,
+      "new_split_lines": 55,
+      "line_delta_count": 29,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Renderer-origin test declarations add packaged/dev hook distinction and consistent document-policy header composition.",
+      "claim_routing": "Authored regression cases, not successful tests or a security assurance.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-119",
+      "path": "apps/desktop/src/main/renderer-origin.ts",
+      "historical_git_blob": "34f5db54ee46ec5a2b7714b63d2a868fb13ca095",
+      "current_git_blob": "5ce9ea6fdc76273d55c3696a00349b7956cea1c3",
+      "consumers": [
+        {
+          "key": "s2.l1.desktop-web",
+          "index": 100,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l2.desktop-web",
+          "index": 9,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 46,
+      "new_split_lines": 73,
+      "line_delta_count": 27,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Renderer origin module adds a dev-only filter helper and common document-header composition.",
+      "claim_routing": "Static helper contracts only; verify callers and installed policy behavior independently.",
+      "semantic_admission": "PENDING"
+    }
+  ],
+  "limits": [
+    "All 16 old/new Git blob pairs matched the pinned routing. Ten complete line-difference comparisons and six targeted comparisons; omitted portions are not represented as fully reviewed.",
+    "The static changes establish source notes, not real startup/quit, update, runtime authorization, persistence, security assurance or completed test results. Delegated host modules and targeted deltas remain open.",
+    "Registry discovery is not knowledge activation. Historical Tauri migration equivalence remains held. No product edits, CI, new J1/J2, runtime binding or publication."
+  ],
+  "state": "STATIC_DESKTOP_LIFECYCLE_PERSISTENCE_DELTAS_PREPARED"
+}
