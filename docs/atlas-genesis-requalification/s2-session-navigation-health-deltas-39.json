@@ -1,0 +1,371 @@
+{
+  "schema": "genesis-s2-session-navigation-health-deltas/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "routing": {
+    "commit": "d13f9f39d4e5c9032d6048cdd2885f526782805b",
+    "path": "docs/atlas-genesis-requalification/s2-shared-source-routing-32.json",
+    "git_blob_sha": "02c42654f09020e0a027cb42af46cbe2511ff89a"
+  },
+  "previous_notes": {
+    "path": "docs/atlas-genesis-requalification/s2-session-composer-recovery-deltas-38.json",
+    "git_blob_sha": "8dbee3ef5de87058f573abad4dff7fbee7536aef"
+  },
+  "counts": {
+    "reviewed_groups": 16,
+    "reviewed_edges": 20,
+    "complete_comparisons": 11,
+    "targeted_comparisons": 5,
+    "cumulative_groups_with_notes": 97,
+    "cumulative_edges_with_notes": 152,
+    "remaining_groups_without_notes": 96,
+    "remaining_edges_without_notes": 125
+  },
+  "entries": [
+    {
+      "id": "S2-R-222",
+      "path": "packages/app-shell/src/app.tsx",
+      "historical_git_blob": "a14908a5c8a37ac3c673b4deeb32d666029db5c2",
+      "current_git_blob": "135a810ca9c885912a7dad3b53e8eacca6302692",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 39,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l2.app-session",
+          "index": 9,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l3.app-session",
+          "index": 5,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 622,
+      "new_split_lines": 644,
+      "line_delta_count": 58,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "App interface lazy-loads session and Home route chunks, exports targeted route preloading, and allows the first connection check to consume the host's prior health observation for the matching server. The old general startup promise gate is removed.",
+      "claim_routing": "Distinguish initial host evidence from ongoing connection readiness; actual route preload, retry, switch and paint performance require consumer evidence.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-253",
+      "path": "packages/app-shell/src/context/local.tsx",
+      "historical_git_blob": "a262419ee676d1e3f3a992a20b17df6f29f8b282",
+      "current_git_blob": "9e2acf69b7d773c986c5df6da88fb734f7478d98",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 70,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 381,
+      "new_split_lines": 544,
+      "line_delta_count": 277,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Local composer model state is reorganized around explicit model intent, catalog and execution-query ownership, readiness and variant-specific selection instead of only choosing from currently valid catalog entries.",
+      "claim_routing": "Targeted comparison. Verify inherited/default selection and model-execution request lifecycle in the omitted sections and delegated modules; no provider availability or runtime success inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-338",
+      "path": "packages/app-shell/src/pages/home/home-projects-controller.tsx",
+      "historical_git_blob": "479fd6757ecb240ae1ad807b82e1ceb249858893",
+      "current_git_blob": "df74dcd006343c744a33f58f1c1ad3aff8c82b0b",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 155,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 92,
+      "new_split_lines": 93,
+      "line_delta_count": 3,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Home project controller exposes whether default-server state is known and gates the default action on that fact.",
+      "claim_routing": "UI action gating is static; underlying default-state loading, error and write contracts remain separate.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-340",
+      "path": "packages/app-shell/src/pages/new-session.tsx",
+      "historical_git_blob": "49d7795f12bf581b9fe3c8c0555abd7208652fec",
+      "current_git_blob": "0315a31fb0511ec371011a7071035a38a9df8aeb",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 157,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 76,
+      "new_split_lines": 84,
+      "line_delta_count": 10,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "New-session composition passes workspace readiness and distinguishes stored draft-load settlement from workspace validation before the combined readiness boundary.",
+      "claim_routing": "Verify the new-session-ready and workspace controller contracts; stored-state failure is not evidence that the workspace is ready or that submission succeeds.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-341",
+      "path": "packages/app-shell/src/pages/session.tsx",
+      "historical_git_blob": "9ab69e4f6c572d1f96932c6cef2979f69ffae63b",
+      "current_git_blob": "a5d3b8aabf0c73039460d6bf43d36a48308ef4e2",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 158,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 2218,
+      "new_split_lines": 2030,
+      "line_delta_count": 812,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Session route delegates provider/frame composition and composer actions to extracted modules; governance workspace is lazy and has its own loading/error and current-owner checks.",
+      "claim_routing": "Large targeted comparison. Omitted route lifecycle, navigation, focus, provider scoping and action behavior require inspection; do not transfer full historical guarantees.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-342",
+      "path": "packages/app-shell/src/pages/session/apps-panel-controller.test.ts",
+      "historical_git_blob": "82c2b9bcb3f1e33419e0545712819809d913ba50",
+      "current_git_blob": "96edd1cc2af9f43e9c7f645972b44e03b50e38b0",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 159,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 794,
+      "new_split_lines": 930,
+      "line_delta_count": 136,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Apps-panel controller regression suite adds cases for surfacing failed native view hide/close operations during owner transitions and Linux workspace opening.",
+      "claim_routing": "Targeted test comparison; authored assertions are not executed CI or evidence of actual native view behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-343",
+      "path": "packages/app-shell/src/pages/session/apps-panel-controller.ts",
+      "historical_git_blob": "d1ee5d3308e0b9fd937609026a787a8b3c729ccc",
+      "current_git_blob": "be46cd8ef0dd728688b9fcfb3dda44ff92dff6bf",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 160,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 746,
+      "new_split_lines": 770,
+      "line_delta_count": 40,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Apps-panel controller reports failed hide/abandoned-close operations rather than silently ignoring them, and conditions Linux workspace opening on the preceding transition result and current owner.",
+      "claim_routing": "Static controller behavior, not proof of native visibility or cleanup in real Electron sessions; verify host and tests.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-357",
+      "path": "packages/app-shell/src/pages/session/session-ownership.ts",
+      "historical_git_blob": "831b5faaf01141dfe5184c469fe82e1f1601799f",
+      "current_git_blob": "d1fadd67851fdd84c2fe41ce9165c64cc8d52d23",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 174,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l2.app-session",
+          "index": 11,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l3.app-session",
+          "index": 7,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 38,
+      "new_split_lines": 37,
+      "line_delta_count": 45,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Session ownership token is tied to the reactive committed session and remains distinct during a suspended destination transition, with disposal invalidating captured operations.",
+      "claim_routing": "Verify transition behavior and ownership in mounted route consumers; no blanket concurrency or cancellation guarantee.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-358",
+      "path": "packages/app-shell/src/pages/session/tasks-data.ts",
+      "historical_git_blob": "47bbb3acbe2cb1286a2371f19d67ec681185688e",
+      "current_git_blob": "1ee592d8bdd512279db717fa89fe04d6773384bc",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 175,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 424,
+      "new_split_lines": 434,
+      "line_delta_count": 14,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Task projection distinguishes unknown status, running, input-needed and interrupted; a retained open call alone does not establish a running process.",
+      "claim_routing": "Status projection is not a process-liveness receipt. Verify snapshot readiness and reconnection behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-359",
+      "path": "packages/app-shell/src/pages/session/timeline/rows.ts",
+      "historical_git_blob": "bdab1f3008644778d4e58639c4534c70ba8c234b",
+      "current_git_blob": "fc2ec83da091754aa7950be44e455a4fe6781496",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 176,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 363,
+      "new_split_lines": 403,
+      "line_delta_count": 124,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Timeline separates structural turn grouping, content ordering and renderability probes, using stable part identities and selective reads.",
+      "claim_routing": "Targeted comparison. Validate omitted row cases, content ordering and rendering performance independently.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-375",
+      "path": "packages/app-shell/src/utils/persist.ts",
+      "historical_git_blob": "0eb22df372aba1d9a05f3fea84d0c85b31699572",
+      "current_git_blob": "152ba83c1f5bea62745df812c42e60137b772d2f",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 192,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 705,
+      "new_split_lines": 744,
+      "line_delta_count": 43,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Persistence supports delayed idle writes while keeping local state immediate, with flush attempts on visibility/page lifecycle and component cleanup.",
+      "claim_routing": "A flush attempt is not guaranteed disk durability; ordering, failures, overlapping keys and platform storage require runtime qualification.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-383",
+      "path": "packages/app-shell/src/utils/server-compat.ts",
+      "historical_git_blob": "b8cf05a85176eeaaa97730e9bae0628ca81fc599",
+      "current_git_blob": "ac9cbb3aedd9a25ef670cb33915da151809b910b",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 200,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 58,
+      "new_split_lines": 61,
+      "line_delta_count": 5,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Compatibility API composition carries the session model-execution capability into the composed session interface.",
+      "claim_routing": "Verify actual implementation, older-server behavior and caller scope; capability registration alone is not readiness.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-384",
+      "path": "packages/app-shell/src/utils/server-health.test.ts",
+      "historical_git_blob": "97a5c439cf196ad56df9f28036e4e5684cb4f3ef",
+      "current_git_blob": "6fd3012c34fc2878aa9e30d38dfba511ebe3f888",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 201,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 200,
+      "new_split_lines": 240,
+      "line_delta_count": 42,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Health tests add client reuse/replacement expectations and conditional health polling based on previous health and stream liveness.",
+      "claim_routing": "Authored regression expectations only; not test execution or measured savings.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-385",
+      "path": "packages/app-shell/src/utils/server-health.ts",
+      "historical_git_blob": "e89ce970e822384c5d821eb6ffb971f75618caa1",
+      "current_git_blob": "60674c1e23e0515529194921520e9882cb2f5c61",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 202,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 218,
+      "new_split_lines": 247,
+      "line_delta_count": 51,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Health utility reuses generated clients under matching connection identity and avoids redundant polling while a previously healthy stream remains live.",
+      "claim_routing": "Verify transport lifecycle, stale-status demotion and actual request counts independently; no measured latency or availability improvement.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-389",
+      "path": "packages/app-shell/src/utils/server.ts",
+      "historical_git_blob": "542e992958dca3993e633babd881c5a7e8407c66",
+      "current_git_blob": "4c1fe82541b51dea2190b0cfb9f71483d0e378c2",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 206,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 379,
+      "new_split_lines": 420,
+      "line_delta_count": 181,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Server API adaptation coordinates model-selection and admission, exposes model-execution querying and normalizes legacy shell message representations across read paths.",
+      "claim_routing": "Targeted comparison. Verify omitted request mappings, command/prompt admission and compatibility semantics; no full transport or authorization proof.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-404",
+      "path": "packages/app-shell/test-browser/prompt-admission-owner.suite.ts",
+      "historical_git_blob": "9f72ea5888dc56cd8580bff24c1e4ff07efcd746",
+      "current_git_blob": "527c6e12c4d6ed3cd9c2642f9f274e120076415c",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 221,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 378,
+      "new_split_lines": 401,
+      "line_delta_count": 27,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Browser admission-owner fixture adds an explicitly fake model-execution adapter and admission callback contract, along with model intent metadata.",
+      "claim_routing": "Test fixture is not production model execution or server proof; preserve its explicitly simulated scope.",
+      "semantic_admission": "PENDING"
+    }
+  ],
+  "limits": [
+    "All 16 old/new Git blob identities matched pinned routing. 11 complete and 5 targeted line-difference inspections; omitted portions remain open.",
+    "Route preload, reactive owner tokens, native panel error handling, timeline projection, storage and health checks are static source evidence. Actual lifecycle, runtime behavior, persistence and performance need independent verification.",
+    "Fake adapters and authored tests do not establish CI, live model execution or actual process state. No product edits, independent votes, native binding or publication."
+  ],
+  "state": "STATIC_SESSION_NAVIGATION_HEALTH_DELTAS_PREPARED"
+}
