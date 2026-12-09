@@ -74,3 +74,30 @@
   .atq-workspace .atv-query-page.has-result .atv-answer { margin-block-start: 12px; padding: 16px; }
   .atq-workspace .atv-query-page.has-result .atv-answer > .atv-read-context { margin-block: 12px; }
 }
+
+.atq-assistant textarea {
+  max-block-size: min(50dvh, 400px);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+@container atlas-frame (max-width: 420px) {
+  .atq-assistant-actions .atv-field {
+    flex-basis: 100%;
+    max-inline-size: 100%;
+  }
+  .atq-assistant-actions > .mx-btn,
+  .atq-result-actions > .mx-btn {
+    flex: 1 1 120px;
+    min-block-size: 36px;
+    justify-content: center;
+    text-align: center;
+  }
+  .atq-plan .mx-btn {
+    inline-size: 100%;
+    min-block-size: 36px;
+    justify-content: center;
+  }
+  .atq-empty {
+    padding: 28px 16px;
+  }
+}
