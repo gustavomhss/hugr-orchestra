@@ -1,0 +1,396 @@
+{
+  "schema": "genesis-s2-agents-skills-interface-deltas/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "routing": {
+    "commit": "84a1815518e0943a2bff013fd0366925575994e9",
+    "path": "docs/atlas-genesis-requalification/s2-shared-source-routing-32.json",
+    "git_blob_sha": "02c42654f09020e0a027cb42af46cbe2511ff89a"
+  },
+  "previous_notes": {
+    "path": "docs/atlas-genesis-requalification/s2-desktop-lifecycle-persistence-deltas-36.json",
+    "git_blob_sha": "edd68ca65f997eab6e109b72c220dd2c03d387cb"
+  },
+  "counts": {
+    "reviewed_groups": 16,
+    "reviewed_edges": 25,
+    "complete_comparisons": 11,
+    "targeted_comparisons": 5,
+    "cumulative_groups_with_notes": 65,
+    "cumulative_edges_with_notes": 110,
+    "remaining_groups_without_notes": 128,
+    "remaining_edges_without_notes": 167
+  },
+  "entries": [
+    {
+      "id": "S2-R-281",
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/agents.ts",
+      "historical_git_blob": "8fffbc8019da2f892457881deb0f63c69ef437ed",
+      "current_git_blob": "0a92f68038a869c73379817f291593f00ff7cbdd",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 98,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 318,
+      "new_split_lines": 483,
+      "line_delta_count": 249,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Agent chapter copy expands capability discovery, model compatibility, draft navigation, native lifecycle, inheritance, restoration, and partial-catalog states. The observed excerpts distinguish project defaults from existing session choices.",
+      "claim_routing": "Targeted bilingual copy comparison only; verify key parity and actual component interactions. Strings are not proof of enforcement or availability.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-290",
+      "path": "packages/app-shell/src/orchestra/chapter-route.tsx",
+      "historical_git_blob": "0f52708ce7c119d235a60e95ea7c28cec0874f48",
+      "current_git_blob": "37ccf8052aa6033118eb5d6bf34d5a35f2973c07",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 107,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l2.app-session",
+          "index": 28,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 121,
+      "new_split_lines": 169,
+      "line_delta_count": 68,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Chapter routing adds lazy Inbox, Maestro and Activity pages, declares them server-wide, introduces per-chapter suspense boundaries, and distinguishes Activity ledger reads from project synchronization.",
+      "claim_routing": "Static router composition corroborates shell-independent chapter loading; actual route readiness, selection restoration and platform behavior require consumer evidence.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-291",
+      "path": "packages/app-shell/src/orchestra/chapters/agents-roster.ts",
+      "historical_git_blob": "a92bfe1e544a8a4fc88153d88a0f26ac80fc6f89",
+      "current_git_blob": "bda72f627bcf57dc2c6f4acf2306cfd9f59006a6",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 108,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 238,
+      "new_split_lines": 276,
+      "line_delta_count": 118,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Roster helpers filter catalog models by execution engine, distinguish main-conversation access from other direct entries, and represent lifecycle ownership and permission editor state explicitly.",
+      "claim_routing": "Targeted comparison; current helper and server behavior must be checked before attributing effective authority, model availability or complete editor behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-292",
+      "path": "packages/app-shell/src/orchestra/chapters/agents.tsx",
+      "historical_git_blob": "6c1391b14b194e0f6e75b879dd54513bea93f82b",
+      "current_git_blob": "dafb6b2b96419625a861f96a3f3233b0da5ba5ce",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 109,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 383,
+      "new_split_lines": 505,
+      "line_delta_count": 486,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Agent chapter replaces eager detail reads with profile-oriented composition, introduces scoped activity observation, dirty/save departure handling, profile detail and Memory retry wiring, and individual model choices.",
+      "claim_routing": "Large targeted comparison. Corroborates the new directory/profile direction; complete navigation, deferred loading and mutation lifecycle remain to verify. Older Settings card copy remains a reconciliation item.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-319",
+      "path": "packages/app-shell/src/orchestra/chapters/skills-data.ts",
+      "historical_git_blob": "81fe5f7a2a5c6bc45d59ae9e88b42d1b36f76037",
+      "current_git_blob": "a2c48377fcec48abd0398c5f4937a4c6b551fe21",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 136,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l2.app-session",
+          "index": 18,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l3.app-session",
+          "index": 10,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 100,
+      "new_split_lines": 134,
+      "line_delta_count": 40,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Skills data layer adds metadata-only decoding, exact selected-item identity checking, a compatibility helper and metadata-based listing/filter/sort.",
+      "claim_routing": "Static decoder and compatibility contract; complete registry semantics and current/legacy server interoperability still need qualification.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-320",
+      "path": "packages/app-shell/src/orchestra/chapters/skills-dialog.tsx",
+      "historical_git_blob": "498439a6b815a1b51dfe756dc891fb450bae2e09",
+      "current_git_blob": "26e54167dfd103a82f7a3964a537b58513d0d0ce",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 137,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l2.app-session",
+          "index": 20,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l3.app-session",
+          "index": 12,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 182,
+      "new_split_lines": 317,
+      "line_delta_count": 299,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Skills dialog adds a distinct read-only reader, explicit edit transition, source preview preparation and pending-write dismissal handling.",
+      "claim_routing": "Targeted comparison, not full rendering or save-lifecycle review. Verify preview, accessibility, error handling and edit authorization independently.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-321",
+      "path": "packages/app-shell/src/orchestra/chapters/skills.tsx",
+      "historical_git_blob": "896a17a54e8782536917564083031da05af9023d",
+      "current_git_blob": "5fdfb283d4221e4706d3a0420221cc8058c8f0aa",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 138,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l2.app-session",
+          "index": 19,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l3.app-session",
+          "index": 11,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 245,
+      "new_split_lines": 413,
+      "line_delta_count": 242,
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Skills chapter shifts the warm cache and list to metadata, uses catalog/legacy compatibility, introduces source filters, on-demand opening, refresh status and visible read-error retry.",
+      "claim_routing": "Targeted comparison. Verify omitted open/save flow and actual client-server compatibility; metadata payload design is not measured token or performance savings.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-412",
+      "path": "packages/protocol/src/groups/skill.ts",
+      "historical_git_blob": "28b28134f9b9c751f9564737ea46034a9b36761e",
+      "current_git_blob": "1308b16214d5ec7a0dfbed17bd4b9c196edc8ef2",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 228,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l2.app-session",
+          "index": 21,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 66,
+      "new_split_lines": 90,
+      "line_delta_count": 24,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Skill protocol adds dedicated metadata catalog and by-name full-content read contracts while retaining full list.",
+      "claim_routing": "API declarations alone do not prove registered-source selection, response sizes or runtime behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-420",
+      "path": "packages/server/src/handlers/skill.ts",
+      "historical_git_blob": "c06aa460901ac45fcfa0abee5b1d3833a9da8c88",
+      "current_git_blob": "be9cc483769452f5cb209d5712b674dd463fb613",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 236,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s2.l2.app-session",
+          "index": 22,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 48,
+      "new_split_lines": 49,
+      "line_delta_count": 5,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Skill HTTP handlers delegate metadata catalog and individual read to SkillV2; write-error type moves to SkillV2.",
+      "claim_routing": "Static server wiring corroborates split routes; underlying service semantics, error handling and client compatibility remain separate.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-407",
+      "path": "packages/client/src/index.ts",
+      "historical_git_blob": "b65f3f982384824273b9641df98671bc4392bc15",
+      "current_git_blob": "b411540241e98e995b9a43cf9dbdf82f31d0ee62",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 224,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 4,
+      "new_split_lines": 5,
+      "line_delta_count": 1,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Client barrel exports model-execution query and state type.",
+      "claim_routing": "Public export only; implementation, server response and compatibility need qualification.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-282",
+      "path": "packages/app-shell/src/index.ts",
+      "historical_git_blob": "264c83ae5bbaa57360781722fb7a051b588f60c5",
+      "current_git_blob": "8ac7cb1c427cee96c3b3a6c7654ef162d3db492f",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 99,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 45,
+      "new_split_lines": 45,
+      "line_delta_count": 2,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "App-shell public export adds preloadAppRoutes.",
+      "claim_routing": "Interface locator corroborates desktop preloading declarations; no latency or rendering proof.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-251",
+      "path": "packages/app-shell/src/context/language.tsx",
+      "historical_git_blob": "77fe29d4628cc51984b54a9bf5ce030ac2ba2c0c",
+      "current_git_blob": "bada3d51e5172d1715c89b36eecc814d6805ed19",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 68,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 262,
+      "new_split_lines": 263,
+      "line_delta_count": 5,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Language dictionary composition incorporates shared read-inspection copy in its type and base dictionary.",
+      "claim_routing": "Verify translation coverage and consumer integration; no locale parity claim.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-278",
+      "path": "packages/app-shell/src/i18n/en.ts",
+      "historical_git_blob": "9e13fda9fe0b793e6255e8f624e757777f2b4a06",
+      "current_git_blob": "18014a2186274a4f3b70321f2a0e9fc30d19f6a2",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 95,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 1063,
+      "new_split_lines": 1065,
+      "line_delta_count": 2,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "English dictionary adds command/session palette search and results labels.",
+      "claim_routing": "Copy change only; keyboard and search behavior remain separate.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-277",
+      "path": "packages/app-shell/src/i18n/ar.ts",
+      "historical_git_blob": "31495aea7b4798645b07f07536592c7b3b8a5aed",
+      "current_git_blob": "edce53fd0278ec0c679bb03c9d205090c82be998",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 94,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 1139,
+      "new_split_lines": 1143,
+      "line_delta_count": 4,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Arabic dictionary adds palette labels and desktop startup failure keys whose new values remain English.",
+      "claim_routing": "Explicit localization follow-up for startup copy; do not infer full translation or RTL behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-279",
+      "path": "packages/app-shell/src/i18n/frontend-recovery.ts",
+      "historical_git_blob": "5784129f016e68465ec7c1eb439b9ddeab3be641",
+      "current_git_blob": "62790bc32817823b8b0364cb3dfe660f434dc1f9",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 96,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 21,
+      "new_split_lines": 65,
+      "line_delta_count": 44,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Frontend recovery copy maps model-execution reasons to distinct English/Portuguese messages and distinguishes model default, empty variant and unavailable settings.",
+      "claim_routing": "Reason-label contract, not evidence that a model is ready or unavailable at runtime; verify producers and consumers.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S2-R-423",
+      "path": "packages/session-ui/README.md",
+      "historical_git_blob": "100e575abe36fa845c68949bf60a9d8b5c9306fe",
+      "current_git_blob": "bd247353daaf42ca5ca586c5ffa77d6e09b1a793",
+      "consumers": [
+        {
+          "key": "s2.l1.app-session",
+          "index": 238,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "old_split_lines": 52,
+      "new_split_lines": 52,
+      "line_delta_count": 2,
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Session UI README specifies that its CI command runs from repository root.",
+      "claim_routing": "Invocation guidance only; no CI receipt.",
+      "semantic_admission": "PENDING"
+    }
+  ],
+  "limits": [
+    "All 16 old/new Git blob identities matched pinned routing. 11 complete and 5 targeted line-difference inspections; omitted portions remain open.",
+    "Catalog/individual-read contracts are corroborated across UI, protocol and handler declarations, not live compatibility, effective policy, performance, or complete service behavior.",
+    "Agent directory/profile direction corroborated by source; reconcile Settings card copy against its own consumer and current profile behavior. Arabic startup labels remain English. No product edits, CI, independent votes, native binding or publication."
+  ],
+  "state": "STATIC_AGENTS_SKILLS_INTERFACE_DELTAS_PREPARED"
+}
