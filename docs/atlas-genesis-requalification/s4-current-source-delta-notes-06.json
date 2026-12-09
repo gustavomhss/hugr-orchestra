@@ -1,0 +1,540 @@
+{
+  "schema": "genesis-s4-current-source-delta-notes/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "route_manifest": {
+    "commit": "8bab40f9a955807c43249617ff946cfbb51fac4f",
+    "path": "docs/atlas-genesis-requalification/s4-remaining-source-routing-04.json",
+    "git_blob_sha": "f0f01950dead69bb14bd33d58c118adc29a3a750"
+  },
+  "prior_batch": {
+    "path": "docs/atlas-genesis-requalification/s4-current-source-delta-notes-05.json",
+    "git_blob_sha": "f70aa7912049a0ec36d655e244287539f9ffb20b"
+  },
+  "counts": {
+    "groups": 16,
+    "edges": 21,
+    "complete_text_comparisons": 16,
+    "cumulative_groups": 23,
+    "cumulative_edges": 34,
+    "remaining_groups_without_notes": 0,
+    "remaining_edges_without_notes": 0,
+    "scoped_holds": 5
+  },
+  "entries": [
+    {
+      "id": "S4-R-020",
+      "path": "modules/atlas/harness/gates/reference-model-guard.mjs",
+      "historical": "be637ec605dd4ff37a996f85a97fe27545cd3c1c",
+      "current": "0237dd4627ad3358ae197b17af3c036692a8b852",
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "be637ec605dd4ff37a996f85a97fe27545cd3c1c",
+        "byte_length": 34725
+      },
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 6,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 12,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:coverage-governance",
+          "index": 19,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "depth": "COMPLETE_TEXT_DELTA_REVIEW",
+      "old_lines": 467,
+      "current_lines": 475,
+      "changed_lines": 12,
+      "topic": "reference model inventory",
+      "note": "The static ledger registers external host-facing Genesis knowledge and workspace Own/impact consumers; own-impact is no longer listed as zero-caller. The comment's declared-module/dead-export counts change from 36/112 to 38/115; these are authored values, not measured current results. Keep the distinction between direct reachability and executed behavior.",
+      "followup": [
+        "Atlas engine line 9 and coverage governance line 48: retain historical counts and state the changed declared inventory only.",
+        "Atlas host: corroborate host call sites before claiming shipping or observed execution."
+      ],
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-R-023",
+      "path": "modules/atlas/packages/adapter-io/src/compose-runtime.ts",
+      "historical": "e9c59d90819242087c1737108c2df689e1487f7f",
+      "current": "2d2c7612d320f3674e456a09624ed5a526936b20",
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "e9c59d90819242087c1737108c2df689e1487f7f",
+        "byte_length": 16735
+      },
+      "consumers": [
+        {
+          "key": "S4:L1:native-runtime-delta",
+          "index": 15,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "depth": "COMPLETE_TEXT_DELTA_REVIEW",
+      "old_lines": 219,
+      "current_lines": 216,
+      "changed_lines": 3,
+      "topic": "runtime interface",
+      "note": "The current composition runtime interface no longer declares the historical ownership access member. Frozen source is byte-identical to the original for this group. Distinguish the historical/native composition from the current checkout's interface and require separate executable binding.",
+      "followup": [
+        "Native runtime delta: scope direct ownership access claims to the correct frozen interface."
+      ],
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-R-024",
+      "path": "modules/atlas/packages/adapter-io/src/compose.ts",
+      "historical": "6a8dacf0b8956979a49665c415f803b911c53138",
+      "current": "2f88d060633a31653f9a7d161e9f5ee16b72615d",
+      "frozen": {
+        "state": "CHANGED_GIT_BLOB",
+        "git_blob_sha": "0ad7dc7760331669e7084e0316f8d17e22f1eea1",
+        "byte_length": 44622
+      },
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 13,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "depth": "COMPLETE_TEXT_DELTA_REVIEW",
+      "old_lines": 586,
+      "current_lines": 592,
+      "changed_lines": 30,
+      "topic": "composition and export recovery",
+      "note": "The current host composition no longer installs the historical direct ownership access path; it binds verification to the shared index view and invokes portable knowledge export recovery for trusted store provenance. The handling distinguishes recovery errors from successful export. Static source does not prove recovery or availability on a particular installed host.",
+      "followup": [
+        "Atlas host lines 9, 25, 35 and 41: split historical ownership/runtime composition from current composition; describe recovery as a declared path, not a receipt."
+      ],
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-R-027",
+      "path": "modules/atlas/packages/adapter-io/src/governed-emit.ts",
+      "historical": "33030a006e33d2b970b27c7d0b344b2f24bcb842",
+      "current": "e058c26b500b71ec13a9ca8ef65017443bc4690e",
+      "frozen": {
+        "state": "CHANGED_GIT_BLOB",
+        "git_blob_sha": "4323013b646bbc8ea0d5f7d6cfae359b861606e9",
+        "byte_length": 33517
+      },
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 14,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:native-runtime-delta",
+          "index": 13,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "depth": "COMPLETE_TEXT_DELTA_REVIEW",
+      "old_lines": 406,
+      "current_lines": 400,
+      "changed_lines": 72,
+      "topic": "governed emission",
+      "note": "The current governed-emission source differs from the historical ownership/claim-receipt handling. Do not inherit the historical ownership attachment and per-claim evidence guarantees into the current path without a fresh end-to-end defensive review. Ordinary governed emission remains a separate mechanism from native frozen Genesis publication. The origin and authority distinctions are not equivalent across revisions.",
+      "followup": [
+        "Atlas host line 31: qualify historical checks, and keep current enforcement unqualified pending the publication-path review.",
+        "Native runtime delta: bind claims to the frozen implementation rather than the current checkout."
+      ],
+      "hold": "VERIFY_EQUIVALENT_GOVERNANCE_AND_CLAIM_EVIDENCE_BEFORE_CURRENT_ADMISSION",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-R-028",
+      "path": "modules/atlas/packages/adapter-io/src/knowledge-log.ts",
+      "historical": "0cf513c3b6ab9dabc25a2d4b92959a163bf588ee",
+      "current": "84fc9b329f6902e2f93c5bf40b0f7b386efe6007",
+      "frozen": {
+        "state": "CHANGED_GIT_BLOB",
+        "git_blob_sha": "f5d073bf87c5120b5458bb8c0747ab8ca192ca19",
+        "byte_length": 8532
+      },
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 7,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 15,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "depth": "COMPLETE_TEXT_DELTA_REVIEW",
+      "old_lines": 149,
+      "current_lines": 183,
+      "changed_lines": 180,
+      "topic": "portable knowledge log",
+      "note": "Current logging introduces durable pending export intentions committed with the projection generation and recovery of the original event, rather than relying only on post-commit append. The read fold now considers generation ancestry before its deterministic timestamp/content tie-break. Folder consistency remains distinct from actor authentication. The new helpers own publication and event validation; verify their exact contracts before extending claims.",
+      "followup": [
+        "Atlas engine line 21: distinguish kernel set fold from historical and current durable log ordering.",
+        "Atlas host line 33: update append/recovery and ordering description without claiming a completed recovery."
+      ],
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-R-029",
+      "path": "modules/atlas/packages/adapter-io/src/knowledge-replay.ts",
+      "historical": "c6d4314141dc0cf71e42e9dc70a91166f2e04d0d",
+      "current": "0e5d5ee349f44c37cfc9aca113559a81d2e6a90f",
+      "frozen": {
+        "state": "CHANGED_GIT_BLOB",
+        "git_blob_sha": "11fa9b0024d32b4fd3c4ab5b8e5bb820083107b0",
+        "byte_length": 6397
+      },
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 16,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "depth": "COMPLETE_TEXT_DELTA_REVIEW",
+      "old_lines": 108,
+      "current_lines": 196,
+      "changed_lines": 158,
+      "topic": "knowledge replay",
+      "note": "Current replay adds row and claim-support binding, validated scope/anchor checks, ancestry-aware non-regression and preservation of concurrently changed projection/staging incumbents. The delegated validation, reproof and persistence helpers still require independent review for whole-path correctness. Keep replay distinct from approval and live emission; no execution result is inferred.",
+      "followup": [
+        "Atlas host lines 35 and 37: describe the new static replay contract and retain the original historical account and provenance limitations."
+      ],
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-R-030",
+      "path": "modules/atlas/packages/adapter-io/src/memory-store.ts",
+      "historical": "5a3ee6cf461f77f0f5f3fb3dc67228e45a3a906e",
+      "current": "ca2936dfe6ebcee5b311bcf78a47f621ba5b3441",
+      "frozen": {
+        "state": "CHANGED_GIT_BLOB",
+        "git_blob_sha": "19af6ece51e52b589fbb82c3ed0a82cb2a83e487",
+        "byte_length": 4758
+      },
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 8,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 17,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "depth": "COMPLETE_TEXT_DELTA_REVIEW",
+      "old_lines": 75,
+      "current_lines": 81,
+      "changed_lines": 12,
+      "topic": "joint memory receipts",
+      "note": "Current Memory reads combine ordinary legacy event logs with jointly validated decision receipts, retain the legacy event on duplicate native identity, and propagate receipt rejection/unreadability in the composed result. This corroborates the changed maintenance skill at a static call-site level, not the complete receipt validator or actual recovery.",
+      "followup": [
+        "Atlas engine line 73 and atlas host line 37: distinguish legacy memory reads from current joint receipt projection; no authentication or execution claim."
+      ],
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-R-036",
+      "path": "modules/atlas/packages/adapter-io/src/sidecar-commit.ts",
+      "historical": "37049c8ebd8dba2c8b387ef4f459f66bf446fe64",
+      "current": "b2e63dbf6bc61e55a46c0c49a8eee4bfa33ec5de",
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "37049c8ebd8dba2c8b387ef4f459f66bf446fe64",
+        "byte_length": 29968
+      },
+      "consumers": [
+        {
+          "key": "S4:L1:native-runtime-delta",
+          "index": 12,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "depth": "COMPLETE_TEXT_DELTA_REVIEW",
+      "old_lines": 417,
+      "current_lines": 427,
+      "changed_lines": 22,
+      "topic": "sidecar generations",
+      "note": "Current sidecar generation decisions also carry pending knowledge export intentions; validation and separation from staging are explicit, and a generation can change when export intentions change. The historical/frozen sidecar lacks this current contract. Preserve generation/atomicity claims at their exact revision; no contention or recovery test ran.",
+      "followup": [
+        "Native runtime delta: keep the original/frozen sidecar behavior separate from the current generation/export contract."
+      ],
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-R-038",
+      "path": "modules/atlas/packages/adapter-io/src/store.ts",
+      "historical": "8c71e53e0ff26165bed2cf3f147f913c05889d8a",
+      "current": "0685c37ff7eef7e0af09896f214cf9a1e772251f",
+      "frozen": {
+        "state": "CHANGED_GIT_BLOB",
+        "git_blob_sha": "2679bc965f9a7e1724177b25e76fcddfa8509a10",
+        "byte_length": 22352
+      },
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 27,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "depth": "COMPLETE_TEXT_DELTA_REVIEW",
+      "old_lines": 337,
+      "current_lines": 326,
+      "changed_lines": 37,
+      "topic": "CAS publication",
+      "note": "Current store writes use a delegated complete-publication helper and require a guarded identity-validated read before reusing an existing or newly written value. The projection decision type follows the changed sidecar export contract. Full repair/atomicity semantics require inspection of the helper and relevant regression receipts.",
+      "followup": [
+        "Atlas host line 29: distinguish content-addressed identity from actual validated publication and describe the new projection decision contract."
+      ],
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-R-048",
+      "path": "modules/atlas/packages/genesis/src/extract.ts",
+      "historical": "38ac7bc9437713e32d1442b66928282421384768",
+      "current": "c75db0d612150c48e9d1b032347f6803adbc09f6",
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "38ac7bc9437713e32d1442b66928282421384768",
+        "byte_length": 12603
+      },
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 33,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "depth": "COMPLETE_TEXT_DELTA_REVIEW",
+      "old_lines": 233,
+      "current_lines": 221,
+      "changed_lines": 50,
+      "topic": "proposal extraction contract",
+      "note": "The current extraction interface accepts one proposal, a tagged abstention or null per site, rather than the historical bounded proposal collection. Do not carry forward historical multi-proposal-per-site support as a current feature. Admission still uses the supplied mechanical gate; source inspection is not an executed admission proof.",
+      "followup": [
+        "Atlas host line 59: mark the one-to-four proposal collection as historical and the current single-proposal interface separately."
+      ],
+      "hold": "VERIFY_CURRENT_PROPOSER_ADAPTER_AND_REPORTING_CONTRACT",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-R-049",
+      "path": "modules/atlas/packages/genesis/src/run-controller.ts",
+      "historical": "cbac32e400ff6a24ef78841704f7e367d053316b",
+      "current": "15cc7f94ab659e9528f85c1bf58c4d74cc5f39a0",
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "cbac32e400ff6a24ef78841704f7e367d053316b",
+        "byte_length": 20283
+      },
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "index": 34,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "depth": "COMPLETE_TEXT_DELTA_REVIEW",
+      "old_lines": 366,
+      "current_lines": 360,
+      "changed_lines": 6,
+      "topic": "controller metrics",
+      "note": "The admittedClaims field and its propagation through fresh/resume reports were removed. Existing site/outcome reporting is not equivalent to a distinct admitted-claim metric. Do not combine counts from the two revisions or claim the historical field is currently available.",
+      "followup": [
+        "Atlas host line 61: scope the report shape to each revision; confirm consumers before changing any measured metric."
+      ],
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-R-054",
+      "path": "modules/atlas/packages/index/src/build.ts",
+      "historical": "b39412f769f79a18f15b800c280c26f978ed4d84",
+      "current": "0d6312f5dc90b4220c62fae2525c4c6d681a1b17",
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "b39412f769f79a18f15b800c280c26f978ed4d84",
+        "byte_length": 18883
+      },
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 17,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "depth": "COMPLETE_TEXT_DELTA_REVIEW",
+      "old_lines": 298,
+      "current_lines": 314,
+      "changed_lines": 20,
+      "topic": "index construction",
+      "note": "Current index construction builds the spatial hierarchy once and derives independent territory nodes/arrays using the spatial subtree hashes and territory-specific levels. This is per-invocation reuse, not a persistent cache. No benchmark or correctness execution is claimed.",
+      "followup": [
+        "Atlas engine line 33: document current hash reuse without claiming speedup or altered freshness semantics."
+      ],
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-R-067",
+      "path": "modules/atlas/packages/knowledge/src/write/router.ts",
+      "historical": "9022c8d9fbf8009cc4d958215f6fab1a18ff6df1",
+      "current": "dc8ef79563c85c1c137518cc0ad6fc36bccd669e",
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "9022c8d9fbf8009cc4d958215f6fab1a18ff6df1",
+        "byte_length": 30611
+      },
+      "consumers": [
+        {
+          "key": "S4:L1:atlas-engine",
+          "index": 32,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "depth": "COMPLETE_TEXT_DELTA_REVIEW",
+      "old_lines": 413,
+      "current_lines": 413,
+      "changed_lines": 6,
+      "topic": "router type contract",
+      "note": "The identity helper signatures now require the complete Candidate type rather than selected properties. The compared function bodies are unchanged. Treat this as a static interface change, not a changed hash algorithm; check caller compatibility through the normal validation gates.",
+      "followup": [
+        "Atlas engine line 45: retain algorithm explanation at its historical scope; annotate the current signature change only if relevant."
+      ],
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-R-092",
+      "path": "script/atlas-genesis/judge.mjs",
+      "historical": "644048161c51546b671c1a0386359f9c7091038d",
+      "current": "1a6ff5eb7c9eebea1a18c69c675cc6ad1c352356",
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "644048161c51546b671c1a0386359f9c7091038d",
+        "byte_length": 18909
+      },
+      "consumers": [
+        {
+          "key": "S4:L1:coverage-governance",
+          "index": 26,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "depth": "COMPLETE_TEXT_DELTA_REVIEW",
+      "old_lines": 354,
+      "current_lines": 340,
+      "changed_lines": 116,
+      "topic": "sampled judgment evidence",
+      "note": "Current sampled-judge source differs materially from the historical claim-level evidence, source/index binding and sample identity contract. The current comment about model independence does not establish independent execution. Treat the historical stronger guarantees as historical only; require defensive regression review and exact decision evidence before any current admission or publication.",
+      "followup": [
+        "Coverage governance lines 62 and 64: do not present the historical witness and review binding guarantees as current. Separate the sampled mining judge from native J1/J2."
+      ],
+      "hold": "REVIEW_EXACT_CLAIM_EVIDENCE_AND_INDEPENDENT_JUDGMENT",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-R-093",
+      "path": "script/atlas-genesis/publish-plan.mjs",
+      "historical": "407189d76f343b7721fb72266130ef52ce96ba84",
+      "current": "e664df44b5754b63883281a664c056fca02f549d",
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "407189d76f343b7721fb72266130ef52ce96ba84",
+        "byte_length": 12248
+      },
+      "consumers": [
+        {
+          "key": "S4:L1:coverage-governance",
+          "index": 27,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "depth": "COMPLETE_TEXT_DELTA_REVIEW",
+      "old_lines": 217,
+      "current_lines": 172,
+      "changed_lines": 101,
+      "topic": "publication planning evidence",
+      "note": "The current publication planner uses a different, narrower evidence-validation and eligibility contract than the historical claim-bound plan. Treat exact judge/sample/staged-evidence binding and complete output validation as unestablished for current publication until defensive regression checks demonstrate equivalent guarantees. Do not authorize production publication on the basis of the historical receipt.",
+      "followup": [
+        "Coverage governance lines 70 and 72: retain the historical publication description as historical and state the current route is held pending exact evidence validation."
+      ],
+      "hold": "REQUIRE_EXACT_JUDGE_TO_STAGED_EVIDENCE_AND_OUTPUT_VALIDATION",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S4-R-094",
+      "path": "script/atlas-genesis/secret-scan.mjs",
+      "historical": "8da8d02b65063516d9a092af45a94d2828201bd8",
+      "current": "09e153cbdb40c48ef74a7ff5d00e52a49b197f49",
+      "frozen": {
+        "state": "EXACT_GIT_BLOB",
+        "git_blob_sha": "8da8d02b65063516d9a092af45a94d2828201bd8",
+        "byte_length": 3054
+      },
+      "consumers": [
+        {
+          "key": "S4:L1:coverage-governance",
+          "index": 29,
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "depth": "COMPLETE_TEXT_DELTA_REVIEW",
+      "old_lines": 71,
+      "current_lines": 36,
+      "changed_lines": 79,
+      "topic": "artifact credential scan",
+      "note": "The artifact scanner has a substantially changed input and failure-handling contract. The historical fail-closed coverage statement cannot be attributed to the current implementation without a new defensive test receipt. Require positive and negative synthetic fixtures, complete declared scan-input coverage, and refusal of incomplete/unavailable inputs before treating the upload gate as equivalent. No credentials were inspected or disclosed.",
+      "followup": [
+        "Coverage governance line 72: keep historical scanner guarantees historical; current scan coverage and failure semantics require verification."
+      ],
+      "hold": "REQUIRE_FAIL_CLOSED_ARTIFACT_SCAN_VERIFICATION",
+      "semantic_admission": "PENDING"
+    }
+  ],
+  "holds": [
+    {
+      "id": "S4-R-027",
+      "topic": "governed emission",
+      "hold": "VERIFY_EQUIVALENT_GOVERNANCE_AND_CLAIM_EVIDENCE_BEFORE_CURRENT_ADMISSION"
+    },
+    {
+      "id": "S4-R-048",
+      "topic": "proposal extraction contract",
+      "hold": "VERIFY_CURRENT_PROPOSER_ADAPTER_AND_REPORTING_CONTRACT"
+    },
+    {
+      "id": "S4-R-092",
+      "topic": "sampled judgment evidence",
+      "hold": "REVIEW_EXACT_CLAIM_EVIDENCE_AND_INDEPENDENT_JUDGMENT"
+    },
+    {
+      "id": "S4-R-093",
+      "topic": "publication planning evidence",
+      "hold": "REQUIRE_EXACT_JUDGE_TO_STAGED_EVIDENCE_AND_OUTPUT_VALIDATION"
+    },
+    {
+      "id": "S4-R-094",
+      "topic": "artifact credential scan",
+      "hold": "REQUIRE_FAIL_CLOSED_ARTIFACT_SCAN_VERIFICATION"
+    }
+  ],
+  "limits": [
+    "All listed source pairs were fetched at the pinned revisions and their Git blob IDs matched the route manifest. The complete line differences were inspected; line counts include the terminal split line.",
+    "Notes describe source changes only. Delegated implementations, executable binding, tests and independent decisions require their own receipts. The first batch's workflow comparison remains structural, not exhaustive.",
+    "Holds require defensive validation before current admission; they do not establish an exploited vulnerability or authorize any publication. Existing production source, historical receipts and intake-03 body identities are unchanged.",
+    "No CI, model calls, fresh judgments, publication, activation or merge performed."
+  ],
+  "state": "ALL_CURRENT_SOURCE_GROUPS_HAVE_STATIC_DELTA_NOTES_ADMISSION_PENDING"
+}
