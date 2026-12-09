@@ -274,9 +274,8 @@
 }
 .atp-mapping-origin summary {
   min-block-size: 32px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  padding-block: 6px;
+  box-sizing: border-box;
   cursor: pointer;
   border-radius: var(--orchestra-radius-sm);
   line-height: 1.5;
