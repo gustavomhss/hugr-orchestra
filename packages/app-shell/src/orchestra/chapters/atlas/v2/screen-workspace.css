@@ -311,7 +311,13 @@
   min-block-size: var(--atv-control-height, 36px);
   overflow-wrap: anywhere;
 }
+.ats-evidence pre:focus-visible,
+.ats-section-capture pre:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+}
 .ats-evidence pre {
+  scroll-padding: 12px;
   max-block-size: min(360px, 55dvh);
   max-inline-size: 100%;
   overflow: auto;
@@ -380,6 +386,10 @@
 }
 .ats-coverage > summary {
   display: flex;
+  flex-wrap: wrap;
+  min-inline-size: 0;
+  min-block-size: 36px;
+  overflow-wrap: anywhere;
   align-items: center;
   gap: 10px;
   font-size: var(--atv-control);
@@ -597,6 +607,8 @@
   font-size: var(--atv-meta);
 }
 .ats-section-code summary {
+  min-block-size: 36px;
+  padding-block: 6px;
   cursor: pointer;
   line-height: 1.7;
   overflow-wrap: anywhere;
@@ -615,6 +627,7 @@
   color: var(--mx-dim);
 }
 .ats-section-capture pre {
+  scroll-padding: 12px;
   max-inline-size: 100%;
   max-block-size: min(360px, 55dvh);
   overflow: auto;

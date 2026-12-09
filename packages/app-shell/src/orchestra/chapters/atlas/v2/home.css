@@ -441,8 +441,28 @@ html[data-color-scheme="dark"] .athome-page {
   }
   .athome-intent strong { line-height: 1.4; }
   .athome-intent small { line-height: 1.6; }
+  .athome-recent-list > button {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: 10px;
+    row-gap: 4px;
+  }
+  .athome-recent-list > button > strong {
+    grid-column: 2;
+    grid-row: 1;
+  }
   .athome-recent-list code {
-    display: none;
+    grid-column: 2;
+    grid-row: 2;
+    max-inline-size: 100%;
+  }
+  .athome-recent-list > button > .wf-ic:first-child {
+    grid-column: 1;
+    grid-row: 1 / 3;
+  }
+  .athome-recent-list > button > .wf-ic:last-child {
+    grid-column: 3;
+    grid-row: 1 / 3;
   }
 }
 @container atlas-frame (max-width: 900px) {

@@ -185,11 +185,6 @@ export function AtlasKnowledgeLibrary(props: AtlasKnowledgeViewProps) {
               <KnowledgeEmpty
                 title={language.t(filtered() ? "orchestra.atlas.v2.facts.filteredEmpty" : "orchestra.atlas.v2.facts.empty")}
                 description={filtered() ? language.t("orchestra.atlas.v2.facts.filteredEmptyHint") : undefined}
-                action={
-                  <Show when={filtered()}>
-                    <Btn label={language.t("orchestra.atlas.v2.filter.clear")} onClick={clearFilters} />
-                  </Show>
-                }
               />
             }
           >

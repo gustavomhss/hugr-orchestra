@@ -273,6 +273,10 @@
   font-size: var(--atv-meta);
 }
 .atp-mapping-origin summary {
+  min-block-size: 32px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   cursor: pointer;
   border-radius: var(--orchestra-radius-sm);
   line-height: 1.5;
@@ -329,7 +333,11 @@
     overflow-x: auto;
     overscroll-behavior-inline: contain;
     scrollbar-width: thin;
-    padding-block-end: 7px;
+    padding-block: 3px 7px;
+    scroll-padding-inline: 8px;
+  }
+  .atp-elements > button:focus-visible {
+    outline-offset: -2px;
   }
   .atp-elements > button {
     flex: 0 0 220px;

@@ -45,7 +45,9 @@
 .atq-check input { accent-color: var(--mx-blue); inline-size: 16px; block-size: 16px; flex: none; }
 .atq-depth { max-inline-size: 280px; margin-block-start: 18px; }
 .atq-result-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 var(--atw-gutter) 32px; padding-block-start: 20px; border-block-start: 1px solid var(--mx-line); }
-.atq-result-actions > div { display: flex; align-items: center; gap: 8px; flex: 1; color: var(--mx-dim); font-size: var(--atv-meta); min-inline-size: min(180px, 100%); line-height: 1.5; overflow-wrap: anywhere; }
+.atq-result-actions > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: 1 1 180px; color: var(--mx-dim); font-size: var(--atv-meta); min-inline-size: 0; max-inline-size: 100%; line-height: 1.5; overflow-wrap: anywhere; }
+.atq-result-actions > .mx-btn { max-inline-size: 100%; white-space: normal; overflow-wrap: anywhere; }
+.atq-result-actions > div > .wf-ic { flex: none; }
 .atq-library { padding: var(--atv-section-gap) var(--atw-gutter) 44px; max-inline-size: 1080px; margin-inline: auto; }
 .atq-library .atw-page-heading { margin-block-end: 28px; }
 .atq-library h1 { overflow-wrap: anywhere; font: 600 var(--orchestra-font-size-3xl)/1.25 var(--mx-emphasis); letter-spacing: -.03em; margin-block: 4px 12px; }
