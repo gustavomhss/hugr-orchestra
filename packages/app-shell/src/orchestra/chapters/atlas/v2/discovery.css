@@ -332,3 +332,48 @@
     flex-basis: auto;
   }
 }
+
+.atd-genesis details > summary:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+}
+.atd-suggestion summary > .wf-ic {
+  flex: none;
+}
+.atd-introduction-actions > .mx-btn,
+.atd-question-toolbar > .mx-btn,
+.atd-questions > footer > .mx-btn,
+.atd-review-entry > .mx-btn {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@container atlas-v2 (max-width: 420px) {
+  .atd-options {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .atd-options > button {
+    inline-size: 100%;
+  }
+  .atd-introduction-actions {
+    inline-size: 100%;
+  }
+  .atd-introduction-actions > .mx-btn {
+    flex: 1 1 120px;
+    min-block-size: 36px;
+    justify-content: center;
+    text-align: center;
+  }
+  .atd-question-toolbar > .mx-btn,
+  .atd-questions > footer > .mx-btn,
+  .atd-review-entry > .mx-btn {
+    inline-size: 100%;
+    min-block-size: 36px;
+    justify-content: center;
+    text-align: center;
+  }
+  .atd-genesis dd + dt {
+    margin-block-start: 8px;
+  }
+}
