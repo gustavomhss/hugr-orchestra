@@ -22,6 +22,7 @@ export const SettingsServersV2: Component = () => {
   const language = useLanguage()
   const controller = useServerManagementController()
   const [store, setStore] = createStore({ filter: "" })
+  let searchInput: HTMLInputElement | undefined
   const wslServers = useFilteredWslServers(() => store.filter)
 
   const showSearch = createMemo(
@@ -69,6 +70,7 @@ export const SettingsServersV2: Component = () => {
         <Show when={showSearch()}>
           <div class="settings-v2-tab-search">
             <TextInputV2
+              ref={searchInput}
               type="search"
               appearance="base"
               value={store.filter}
@@ -88,7 +90,10 @@ export const SettingsServersV2: Component = () => {
                 class="settings-v2-tab-search-clear"
                 icon={<IconV2 name="close" size="large" class="text-v2-icon-icon-muted" />}
                 aria-label={language.t("common.clear")}
-                onClick={() => setStore("filter", "")}
+                onClick={() => {
+                  setStore("filter", "")
+                  searchInput?.focus()
+                }}
               />
             </Show>
           </div>
@@ -99,7 +104,7 @@ export const SettingsServersV2: Component = () => {
         <Show
           when={filtered().length > 0 || wslServers().length > 0}
           fallback={
-            <div class="settings-v2-servers-status">
+            <div class="settings-v2-servers-status" role="status">
               <span>{store.filter ? language.t("palette.empty") : language.t("dialog.server.empty")}</span>
               <Show when={store.filter}>
                 <span class="settings-v2-servers-status-filter">&quot;{store.filter}&quot;</span>
@@ -122,7 +127,7 @@ export const SettingsServersV2: Component = () => {
                     <div class="settings-v2-servers-lead">
                       <ServerHealthIndicator health={health()} />
                       <div class="settings-v2-servers-copy">
-                        <span class="settings-v2-servers-name">{serverName(item)}</span>
+                        <span class="settings-v2-servers-name"><bdi dir="auto">{serverName(item)}</bdi></span>
                         <span class="settings-v2-servers-meta">
                           <Show when={health()?.version}>v{health()?.version}</Show>
                           <Show when={health()?.version && item.type === "http"}> • </Show>
@@ -130,7 +135,7 @@ export const SettingsServersV2: Component = () => {
                             when={item.type === "http" && item.http.username}
                             fallback={<Show when={item.type === "http"}>{language.t("server.row.noUsername")}</Show>}
                           >
-                            {item.http.username}
+                            <bdi dir="auto">{item.http.username}</bdi>
                           </Show>
                         </span>
                       </div>
