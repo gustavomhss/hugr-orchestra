@@ -198,4 +198,13 @@ Reviewed both light/dark desktop and 390px compact palette captures from artifac
 - `a8030732` + `7520bf28`: scope compact Relay icon rules above the shared icon width; enforce 36px inline size and minimum, with the rule removal control stretched to its input row. `89321fbb` retains existing containment assertions and adds direct computed-width checks.
 - `f582d0ea`: update Plugins design contract.
 
-[Linux run 48202871135](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48202871135) pins `f582d0ea79a133363bb78c012e0f142cdbcc9f34`, with three focused Relay journeys, three focused Plugins journeys, contracts and canonical palette checks. Pending qualification. Preserve the temporary workflow until reconciliation, then remove. Same branch; no merge and no claim of a completed 500-improvement block.
+[Linux run 48202871135](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48202871135) pins `f582d0ea79a133363bb78c012e0f142cdbcc9f34`, with three focused Relay journeys, three focused Plugins journeys, contracts and canonical palette checks. Both browser jobs passed (Relay 3/3 in 29.4s; Plugins 3/3 in 23.7s; artifacts 16235958691 and 16236328174). Guardrails and typecheck passed. Palette generation correctly failed parity because the new Plugins application receipt added one rule to each of five generated palettes. Commit `4169838c` incorporates exactly the CI-generated patch, with all five output blob hashes verified before an atomic fast-forward. [Contract-only recheck 48204545054](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48204545054) pinned to `4169838c9e274a5acb5dd21c01e11598d468262f` passed guardrails, app/E2E typecheck, canonical generation with no diff, and palette tests. Same branch; no merge and no claim of a completed 500-improvement block.
+
+## MCP and Skills compact catalog craft
+
+- `91f10861` + `0e959eb7`: add MCP search recovery with focus restoration, preserve authored error direction, remove redundant whitespace between flex actions, bound retry and profile labels, and keep connection control from shrinking.
+- `d523a51c` + `927210f0`: restore focus on Skills filter clearing, preserve authored descriptions, use two equal compact source-filter columns with 36px minimum targets, and contain long recovery labels.
+- `a1bfa4a9` + `515de31c`: test real compact MCP search and card containment and Skills source-filter geometry/focus at 390px. Existing connection, catalog, profile, and no-write assertions stay intact.
+- `b9a247e4`: update design contract.
+
+[Linux run 48204827772](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48204827772) pins `b9a247e498c050ac0578f90de964eaf5051d2006` for focused MCP and Skills browser journeys and contract checks. Outcome pending; retain the temporary workflow until reconciliation. No changes to server APIs, authorization, installation, or skill content. No full-matrix or merge claim.
