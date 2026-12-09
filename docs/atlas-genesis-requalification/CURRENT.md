@@ -130,3 +130,7 @@ Prepared two bounded draft successors for continuity-rag and host-boundaries in 
 ## S4 composition and flow successors — 15
 
 Prepared the three L2 and one L3 successors in `review-intake-s4-15/`. Verified original and candidate SHA-256, 43 scoped line replacements, four historical PASS receipt files, and 17 direct declared build-dependency edges. Each draft references the exact predecessor candidate body digest, not an accepted result hash. Distinguishes historical/F runtime from P static comparison, propagates RAG/host/governance deltas and preserves 10 distinct inherited holds/limits. The 8000/9000-byte preparation ceilings are respected. Eleven of 15 S4 bodies now have drafts; four L4 roots remain. See `s4-composed-flow-intake-15.json`. No CI, new J1/J2, binding, publication or activation.
+
+## S4 root successors and complete candidate index — 16
+
+Prepared four L4 root drafts in `review-intake-s4-16/`, 48 scoped replacements, three original historical receipt files and 20 direct build-dependency links. All 15 bodies have candidates (7 L1, 3 L2, 1 L3, 4 L4); all 37 build edges form an acyclic graph of draft body digests. The entry route was recalculated from predecessor bytes: 50528B static intermediate estimate, 55528B with entry capped at 5000B, under 62000B. Native return sizes still require verification. Ten distinct holds/limits remain, all 15 admissions pending. See `s4-root-intake-16.json` and `s4-candidate-set-16.json`. Original bodies and decisions preserved. No new CI, J1/J2, binding, publication or activation.
