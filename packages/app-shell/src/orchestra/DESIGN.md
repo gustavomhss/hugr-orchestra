@@ -432,13 +432,17 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   filter. A provider can contribute both kinds. Contacts are neither messages nor notifications. Tab counts follow
   source and search filters. Active filters use stronger type; previews use line clamping rather than a horizontal
   fade so text remains readable in either direction. Metadata uses tabular figures and source labels wrap.
-  The sender remains a single ellipsized line with its complete name available on hover. Sender names,
+  The sender remains a single ellipsized line with its complete name available on hover. Subjects occupy at most
+  two list lines, with the full subject on hover and in the reader. Sender names,
   authored snippets, titles and confirmation values isolate their own direction. Translated view labels may wrap
   within the view group; the compact layout has three equal columns, with wrapping labels above a shared
   counter baseline. Loading, empty, filtered and error states use one restrained icon well and heading rhythm.
   Confirmation labels occupy at most 35% of the metadata grid. The search field owns the compact filter row.
   The next-move panel is a quiet inset card; the primary action occupies the first full row in compact reading,
   with balanced secondary actions below. Composer and confirmation use separate heading, text and action regions.
+  Compact composer actions use the same two-column rhythm with a full-width review action, full-width edit/send
+  confirmation actions and an inset full-width origin-draft action. At 320px container width or less the action grid
+  stacks; compact action targets are at least 40px tall. The privacy mark retains its size next to wrapping text.
   Messages foreground the person, circular initials and the reply. Notifications foreground
   the event title (24px), affected work, a square 42px event mark, and one contextual primary action: review PR/MR,
   inspect checks/pipeline, open issue/card/decision/deliverable, view release, or watch video. The source-aware primary
