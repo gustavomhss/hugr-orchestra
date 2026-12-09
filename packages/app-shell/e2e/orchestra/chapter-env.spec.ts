@@ -277,8 +277,26 @@ for (const scheme of ["dark", "light"]) {
     await search.fill(secret)
     await expect(page.locator(".env-row")).toHaveCount(0)
     await expect(chapter.locator(".mx-empty")).toHaveText("No keys match your search.")
-    await search.fill("")
+    await expect(chapter.locator(".mx-empty")).toHaveAttribute("role", "status")
+    await page.setViewportSize({ width: 390, height: 740 })
+    const clear = chapter.locator(".env-clear-search")
+    await expect(clear).toBeVisible()
+    await clear.press("Enter")
+    await expect(search).toBeFocused()
+    await expect(search).toHaveValue("")
     await expect(page.locator(".env-row")).toHaveCount(4)
+    await expect(page.locator(".env-row").first()).toHaveCSS("display", "grid")
+    await expect.poll(() => page.locator(".env-row").evaluateAll((rows) => rows.every((row) => {
+      const bounds = row.getBoundingClientRect()
+      const name = row.querySelector(".mx-grow")!.getBoundingClientRect()
+      const buttons = Array.from(row.querySelectorAll("button"), (button) => button.getBoundingClientRect())
+      return buttons.length === 3 && buttons.every((box) => box.height >= 36 &&
+        name.bottom <= box.top + 1 && box.left >= bounds.left - 1 && box.right <= bounds.right + 1) &&
+        Math.abs(buttons[0]!.width - buttons[2]!.width) <= 1
+    }))).toBe(true)
+    await privateValues(page, requests)
+    await page.screenshot({ path: test.info().outputPath(`${scheme}-compact.png`) })
+    await page.setViewportSize({ width: 1440, height: 900 })
     await privateValues(page, requests)
     await page.screenshot({ path: test.info().outputPath(`${scheme}.png`) })
     await page.evaluate(() => (document.documentElement.dir = "rtl"))
