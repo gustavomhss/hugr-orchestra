@@ -1,6 +1,7 @@
 export * as ProductHost from "./host"
 
 import type { Host } from "@orchestra/core/host"
+import { CatalogAvailability } from "@orchestra/core/host/catalog-availability"
 import { makeLocationNode } from "@orchestra/core/effect/app-node"
 import { ExecutionHost } from "@orchestra/core/session/runner"
 import { Effect, Layer } from "effect"
@@ -18,6 +19,7 @@ const registry = makeLocationNode({
 const pluginMode: Host.Contribution = {
   id: "plugin-mode",
   replacements: [[ExecutionHost.node, registry]],
+  references: CatalogAvailability.layer,
 }
 
 /**
@@ -29,8 +31,8 @@ const pluginMode: Host.Contribution = {
  * 1. `maestro`: seats, Maestro and Atlas tools, the Arsenal's native safety, Task governance and write-roots safety.
  * 2. `continuity`: replaces `SessionCompaction` and adds `context_recall` / `context_compact`. It sits after Maestro
  *    because the seats' skills and prompts are the context it masks and summarizes, and it touches none of Maestro's nodes.
- * 3. `engine-claude-code`: the existing account and catalog services.
- * 4. `plugin-mode`: the single product-owned execution registry, populated from registered adapter factories.
+ * 3. `engine-claude-code`: the existing account service.
+ * 4. `plugin-mode`: the single product-owned execution registry and catalog hooks.
  * 5. `app-dock`: only when the desktop that owns this child handed it a Dock channel.
  */
 export function contributions(dock?: Parameters<typeof AppDockTools.contribution>[0]): ReadonlyArray<Host.Contribution> {

@@ -530,21 +530,20 @@ export const node = makeLocationNode({
   deps: registration.deps,
 })
 
-/** Provider-owned account and catalog contributions, without ownership of the product registry. */
+/** Provider-owned account contribution, without ownership of the product registry or catalog hooks. */
 export const services: Host.Contribution = {
   id: "engine-claude-code",
   replacements: [
     // The app's Claude mode settings read the binary's sign-in and start its login through the server's account routes.
     [ClaudeCodeAccount.node, ClaudeCodeAccountV2.node],
   ],
-  // In Claude mode the model picker lists Anthropic's models even with no API key: Claude Code holds the login.
-  references: ClaudeCodeCatalog.layer,
 }
 
 /** Retain the original embedding entrypoint while the product root composes the registry itself. */
 export const contribution: Host.Contribution = {
   ...services,
   replacements: [[ExecutionHost.node, node], ...(services.replacements ?? [])],
+  references: ClaudeCodeCatalog.layer,
 }
 
 /**

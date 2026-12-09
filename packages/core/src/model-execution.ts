@@ -64,19 +64,6 @@ export interface Interface {
 export class Service extends Context.Service<Service, Interface>()("@orchestra/ModelExecution") {}
 
 const key = (ref: Pick<ModelV2.Ref, "providerID" | "id">) => JSON.stringify([ref.providerID, ref.id])
-const structural = (model: ModelV2.Info, ref: ModelV2.Ref) =>
-  ModelExecutionOptions.selectVariant(model, ref.variant).pipe(
-    Effect.tap((selected) => ModelExecutionOptions.options(selected.model, selected.variant)),
-    Effect.tap((selected) => ModelExecutionOptions.validateBody(selected.model)),
-    Effect.map((selected) => ({
-      model: selected.model,
-      ref: ModelV2.Ref.make({
-        providerID: ref.providerID,
-        id: ref.id,
-        ...(selected.variant ? { variant: selected.variant.id } : {}),
-      }),
-    })),
-  )
 const invalidReason = (
   error: ModelExecutionOptions.ModelUnavailableError | ModelExecutionOptions.VariantUnavailableError,
 ): Reason =>
@@ -169,7 +156,7 @@ export const layer = Layer.effect(
           const host = selectedEngine ? hosts.get(selectedEngine) : undefined
           if (selectedEngine && !host) return unavailable("host-unregistered")
           if (host && !ExecutionHost.qualified(host)) return unavailable("host-unavailable")
-          return yield* structural(model, ref).pipe(
+          return yield* ModelExecutionOptions.resolve(model, ref).pipe(
             Effect.flatMap((selected) =>
               host
                 ? host.describeModel(selected).pipe(Effect.map((decision) => ({ engine, ...decision })))
@@ -234,7 +221,7 @@ export const layer = Layer.effect(
           return yield* unavailable(model.enabled ? "connection-unavailable" : "model-disabled")
         const selected =
           model && ref
-            ? yield* structural(model, ref).pipe(
+            ? yield* ModelExecutionOptions.resolve(model, ref).pipe(
                 Effect.catch((error) => Effect.fail(unavailable(invalidReason(error)))),
               )
             : { model, ref }
