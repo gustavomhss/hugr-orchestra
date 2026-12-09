@@ -1,0 +1,320 @@
+{
+  "schema": "genesis-incremental-reuse-overlay/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "body_set_sha256": "21a6e37d3ca6c427405b77f012f4d2b35a557ac2cb8eb8b625ac848b282d3682",
+  "run": 48200714164,
+  "artifact": {
+    "id": 16236396044,
+    "zip_sha256": "a10296aee98eb50df7298cd6acbd4908f050e1b9f569607e9112828bb2f6e47c",
+    "file": "preservation-evidence.json"
+  },
+  "historical_binding": {
+    "package": "S5",
+    "transport_sha256": "e6b61647d132cdcb7be484ded870a4723c4ed21d7db86b15a86923417781bb0c",
+    "candidate_id": "42079a1e656b90dc0882f0b603d8dcbb5c4da9ec4bf716ab3c4630eaffcdec9e",
+    "receipt_commit": "b9a94e462fe89d312be6c0a60cb444e922ae9745",
+    "receipt_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/s5-atlas-validation-20261129/binding-observations/status.json",
+    "scope": "Historical isolated delivery. The recorded 82 dual-scoped bindings do not authorize activation on current dev."
+  },
+  "scope_limits": {
+    "EXACT_PAIR_SELECTED_SCOPE": "Two retained PASS role receipts explicitly match the body hash and the selected records; preserve only this recorded source/documentary scope. Untouched predecessor descriptors are not new claims.",
+    "PRESERVE_DELTA_SCOPE": "Two exact final-delta PASS receipts cover only affected fields/indices; retain the old predecessor chain and its separate dispositions; verify composed lineage before current admission, without rejudging untouched content.",
+    "SOURCE_TIER_ADOPTION": "Retained paired adoption decision covers the 26-artifact preview, including these four bodies. Private original reviews remain unavailable; do not pretend adoption is an independently recovered original PASS or current binding.",
+    "HOLD_DUPLICATE_CONTEXT_PRESERVE_ONLY_INDEX_14": "Exact paired opinions certify index 14 only. The body contains 14 additional context records and one current source drift at index 2. Preserve historical context; do not present duplicate indices 0–13 as independently approved current content."
+  },
+  "documents": [
+    {
+      "lane": "S5",
+      "key": "s5.platform-guard-engine.source-l1",
+      "body_sha256": "9fbb5c1847d04eb844734aee2d832923e1b0848373722da1d0fe9f34169df4c4",
+      "decision": "PRESERVE_EXACT_BODY_NO_BLANKET_REJUDGMENT",
+      "scope": "EXACT_PAIR_SELECTED_SCOPE",
+      "prior_role_receipts": {
+        "J1": "fdb300537173f110d826555770681b441ecf36bee10a4ef6008fd5202909e48c",
+        "J2": "c29ab882c26910bbb04483274e08c619e22e789177c664a8dd9441ac743960df"
+      },
+      "fresh_semantic_vote": "NOT_ISSUED",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "lane": "S5",
+      "key": "platform200:c-01",
+      "body_sha256": "41b285b84fbbf72693cbeb0784f70352636ec6f55bf952be4d5693edae9f3048",
+      "decision": "PRESERVE_EXACT_BODY_NO_BLANKET_REJUDGMENT",
+      "scope": "SOURCE_TIER_ADOPTION",
+      "prior_role_receipts": {
+        "J1": "d57e7409847805ea9381da62612d8deb82938c3cf01c9e1472f33c6a5678d140",
+        "J2": "608344c947ce14952ce023d31bb871c3d6f7ba20f8a5ab9f877697e74f1cfa33"
+      },
+      "fresh_semantic_vote": "NOT_ISSUED",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "lane": "S5",
+      "key": "platform200:c-06",
+      "body_sha256": "aab4cb35b78d3c48673aed5ccfb7a0f55df8cc6512ecf2762efb53463f96e88a",
+      "decision": "PRESERVE_EXACT_BODY_NO_BLANKET_REJUDGMENT",
+      "scope": "SOURCE_TIER_ADOPTION",
+      "prior_role_receipts": {
+        "J1": "d57e7409847805ea9381da62612d8deb82938c3cf01c9e1472f33c6a5678d140",
+        "J2": "608344c947ce14952ce023d31bb871c3d6f7ba20f8a5ab9f877697e74f1cfa33"
+      },
+      "fresh_semantic_vote": "NOT_ISSUED",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "lane": "S5",
+      "key": "platform200:c-07",
+      "body_sha256": "35ccb181c5167dd2d093f43ed7a5cdeee221a17981d24e88ad59cb980cd50bf4",
+      "decision": "PRESERVE_EXACT_BODY_NO_BLANKET_REJUDGMENT",
+      "scope": "SOURCE_TIER_ADOPTION",
+      "prior_role_receipts": {
+        "J1": "d57e7409847805ea9381da62612d8deb82938c3cf01c9e1472f33c6a5678d140",
+        "J2": "608344c947ce14952ce023d31bb871c3d6f7ba20f8a5ab9f877697e74f1cfa33"
+      },
+      "fresh_semantic_vote": "NOT_ISSUED",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "lane": "S5",
+      "key": "platform200:c-08",
+      "body_sha256": "32bfe540290c320d5761b1535c5cb8f02adcdce57467f7bdff64f26d4e96747c",
+      "decision": "PRESERVE_EXACT_BODY_NO_BLANKET_REJUDGMENT",
+      "scope": "SOURCE_TIER_ADOPTION",
+      "prior_role_receipts": {
+        "J1": "d57e7409847805ea9381da62612d8deb82938c3cf01c9e1472f33c6a5678d140",
+        "J2": "608344c947ce14952ce023d31bb871c3d6f7ba20f8a5ab9f877697e74f1cfa33"
+      },
+      "fresh_semantic_vote": "NOT_ISSUED",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "lane": "S5",
+      "key": "omni393.core.records-12",
+      "body_sha256": "6ce653a309863061e02c5e237cea912f9691a70ac9246386a91c3b2c2fe6f295",
+      "decision": "PRESERVE_EXACT_BODY_NO_BLANKET_REJUDGMENT",
+      "scope": "EXACT_PAIR_SELECTED_SCOPE",
+      "prior_role_receipts": {
+        "J1": "40fdfff10fb68e882a209e3ebc2dbecc3ab0b96884a6276d3ae4790d73ea6553",
+        "J2": "2c96893d82bbd99ca1cc7e056b21da51a220714a505330fe29b7af174ffc3de1"
+      },
+      "fresh_semantic_vote": "NOT_ISSUED",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "lane": "S5",
+      "key": "omni393.surface.records-08",
+      "body_sha256": "f78048540eb87979cdbb2308e8f0aacd35a041bd70091864ad88ff72d1925459",
+      "decision": "PRESERVE_EXACT_BODY_NO_BLANKET_REJUDGMENT",
+      "scope": "PRESERVE_DELTA_SCOPE",
+      "prior_role_receipts": {
+        "J1": "ad56f0f8c1f936a11699ed2475f7cd319b72ab6c87a6bc338a1c4564dc9bd6c1",
+        "J2": "bee254e24679c898fd9848d2b0bd3d5efc471be1f0d01cb65a8ce28447dc44c4"
+      },
+      "fresh_semantic_vote": "NOT_ISSUED",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "lane": "S5",
+      "key": "omni393.core.records-18",
+      "body_sha256": "e35eb70707f169a0b2c92efdfa11b1994e165d91092b200fc8bef832220d09c5",
+      "decision": "PRESERVE_EXACT_BODY_NO_BLANKET_REJUDGMENT",
+      "scope": "EXACT_PAIR_SELECTED_SCOPE",
+      "prior_role_receipts": {
+        "J1": "e172a01c7e83749af88516ac0050e0a5d0eab1873357c68da460bd84d5a6c3b8",
+        "J2": "2b77ca578fbdf82110136018a4216db9af42ee070d2f19cb3957411b997ca9ed"
+      },
+      "fresh_semantic_vote": "NOT_ISSUED",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "lane": "S5",
+      "key": "omni393.surface.records-09",
+      "body_sha256": "bbc6a4b3704da1ef708105cdf6b9815a64571f7b67f97788c1666263af898310",
+      "decision": "PRESERVE_EXACT_BODY_NO_BLANKET_REJUDGMENT",
+      "scope": "PRESERVE_DELTA_SCOPE",
+      "prior_role_receipts": {
+        "J1": "149c810061957bd173bbe43aff81384f7159fa9536cefb5346d201a2552e5e30",
+        "J2": "97e864456f661cf8089d0dcf974ae442245b57572ccb151ca27da88201bd8424"
+      },
+      "fresh_semantic_vote": "NOT_ISSUED",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "lane": "S5",
+      "key": "omni393.validation.records-07.shard-01",
+      "body_sha256": "414655b2d641195b6a6a62a0c3ec69fcc65c6a86592b458be1100069c20c3901",
+      "decision": "PRESERVE_EXACT_BODY_NO_BLANKET_REJUDGMENT",
+      "scope": "EXACT_PAIR_SELECTED_SCOPE",
+      "prior_role_receipts": {
+        "J1": "c7a3b3a9a62a31293e17b6a6863fca691acb50b27b894a3ba3bed3ffb812c25c",
+        "J2": "86d1be86c24a8d40cdae5132d7a716c58819af1e2c142d18eda5e3f63c42f520"
+      },
+      "fresh_semantic_vote": "NOT_ISSUED",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "lane": "S5",
+      "key": "omni393.validation.records-07.shard-02",
+      "body_sha256": "d81dd0f991e6a1bdcd7986a6e14e344bb5f1054387f74406468e5c11a9af34f2",
+      "decision": "PRESERVE_EXACT_BODY_NO_BLANKET_REJUDGMENT",
+      "scope": "EXACT_PAIR_SELECTED_SCOPE",
+      "prior_role_receipts": {
+        "J1": "deee8226f2d8222061a0d9a810b294484eaf2bf1f68b0a1f16812fa6add8b566",
+        "J2": "449e5298cd678c2c320c02a38923932215fc4f3222e651968085f49352b3edd6"
+      },
+      "fresh_semantic_vote": "NOT_ISSUED",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "lane": "S5",
+      "key": "omni393.validation.records-05.shard-02",
+      "body_sha256": "70cd03d2dabedf170b9bda91df240dba2402845df182b295c1909e27ef489d79",
+      "decision": "RETAIN_ORIGINAL_AS_CONTEXT_SCOPED_INDEX_14_ONLY",
+      "scope": "HOLD_DUPLICATE_CONTEXT_PRESERVE_ONLY_INDEX_14",
+      "prior_role_receipts": {
+        "J1": "1f79e8410f4813cb0554d6397130292adfe109beac7b4351802dc52a724558b6",
+        "J2": "73af03358e6b71319a081500a12d590740575228a74bb26c81a2d6945f10d719"
+      },
+      "fresh_semantic_vote": "NOT_ISSUED",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "lane": "S5",
+      "key": "omni393.validation.records-06.shard-01",
+      "body_sha256": "c78757a4946168dd8fb69f61721339dd68d67271754a4e0f7b8973968a012adb",
+      "decision": "PRESERVE_EXACT_BODY_NO_BLANKET_REJUDGMENT",
+      "scope": "EXACT_PAIR_SELECTED_SCOPE",
+      "prior_role_receipts": {
+        "J1": "3672d1b0ea5429d6687ce53899519ff84caa92fccdae6d42a3f5edd681a1ff55",
+        "J2": "e35baa2b1d72c64d980432cf531a24493fe9a48edb5c4fd7d0ec5347c688cb13"
+      },
+      "fresh_semantic_vote": "NOT_ISSUED",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "lane": "S5",
+      "key": "omni393.validation.records-06.shard-02",
+      "body_sha256": "19e3925a9cfd45f91bc30926012a83c29e31e6e2d6ad37bebf9f126ee2df0e10",
+      "decision": "PRESERVE_EXACT_BODY_NO_BLANKET_REJUDGMENT",
+      "scope": "EXACT_PAIR_SELECTED_SCOPE",
+      "prior_role_receipts": {
+        "J1": "da9e69869088d02a829213f7fd48c06167cd015abbf183e2bc45fd1a55f8fe94",
+        "J2": "495eae515d41b4769ee85db408cab8efba4b558e7d9b1ee904dd182c5900ec21"
+      },
+      "fresh_semantic_vote": "NOT_ISSUED",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "lane": "S5",
+      "key": "omni393.validation.records-02",
+      "body_sha256": "cb362d797752578c1b5d73e05969a810659cd1d53ecc0a942ca729742d070447",
+      "decision": "PRESERVE_EXACT_BODY_NO_BLANKET_REJUDGMENT",
+      "scope": "PRESERVE_DELTA_SCOPE",
+      "prior_role_receipts": {
+        "J1": "b30077795b3c78f53717ec93950e864780cab72e4a4f97d960172609f454dbd0",
+        "J2": "5476bb3163b778876ecca00b270e066788992f36002dc8a809f4eff9ba140d68"
+      },
+      "fresh_semantic_vote": "NOT_ISSUED",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "lane": "S5",
+      "key": "omni393.validation.records-09.shard-02-delta",
+      "body_sha256": "962b65bcb5779d02acb04134cb9e61ce7f105638e438b1f38a107c74a2a50a95",
+      "decision": "PRESERVE_EXACT_BODY_NO_BLANKET_REJUDGMENT",
+      "scope": "EXACT_PAIR_SELECTED_SCOPE",
+      "prior_role_receipts": {
+        "J1": "c1c8df527421c7fdb6eb4f0df6cf184b2f84691b33bf80971965e2f114c16979",
+        "J2": "31fed4a5c6deebf7c31922b7c60ab93e628df464fa6ad0c6e73acb839924b238"
+      },
+      "fresh_semantic_vote": "NOT_ISSUED",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "lane": "S5",
+      "key": "omni393.validation.records-10.shard-01-delta",
+      "body_sha256": "1e16c4e218f1eadb011aaffdad20d6b9f5ccaf58dffdb6e6ba5ed51030cdc8ed",
+      "decision": "PRESERVE_EXACT_BODY_NO_BLANKET_REJUDGMENT",
+      "scope": "EXACT_PAIR_SELECTED_SCOPE",
+      "prior_role_receipts": {
+        "J1": "35a80d7510d53b4c10b73a1fea64c5c278f60d2fac8b728e859f5380cce3c68f",
+        "J2": "ae6057fa03dbb45404ec63de9e1b81ff4e3a965a719cadd91625e91a4b151992"
+      },
+      "fresh_semantic_vote": "NOT_ISSUED",
+      "runtime_binding": "PENDING"
+    },
+    {
+      "lane": "S5",
+      "key": "omni393.validation.records-03",
+      "body_sha256": "aea912f1254d9b89234709c69b2056ae5d44fe75821f3e89e69397b250981f68",
+      "decision": "PRESERVE_EXACT_BODY_NO_BLANKET_REJUDGMENT",
+      "scope": "PRESERVE_DELTA_SCOPE",
+      "prior_role_receipts": {
+        "J1": "9b9f57ca4d51f1b59d46b1a37a372deeba53df0d993b9b0ae621a64577fbb883",
+        "J2": "98c8dc6a2fa50dbd2fd577f6e950e8d53463f50b478c02be74ad92e7c8d39a73"
+      },
+      "fresh_semantic_vote": "NOT_ISSUED",
+      "runtime_binding": "PENDING"
+    }
+  ],
+  "relocations": {
+    "verified_active_path_candidates": [
+      "SRC-0062",
+      "SRC-0694",
+      "SRC-0955",
+      "SRC-1048",
+      "SRC-1050",
+      "SRC-1102",
+      "SRC-1103",
+      "SRC-1104",
+      "SRC-1105",
+      "SRC-1106",
+      "SRC-1107",
+      "SRC-1256",
+      "SRC-1260",
+      "SRC-1262",
+      "SRC-1264",
+      "SRC-1266"
+    ],
+    "historical_capture_only": [
+      "SRC-0487",
+      "SRC-0502",
+      "SRC-0514",
+      "SRC-0547",
+      "SRC-0552",
+      "SRC-1134"
+    ],
+    "active_edges": 61,
+    "historical_edges": 16,
+    "policy": "Use the pinned artifact successor map for proposed current locators. Ten compatibility entrypoints and six relocated specialist documents; all successor SHA-256 match the historical source. Retain historical cites; verify owner/import/path-sensitive claims before rebinding. Captures are evidence, never active implementation."
+  },
+  "embedded_reference_audit": {
+    "json_bodies": 46,
+    "embedded_path_identity_records": 608,
+    "documents_with_unlisted_paths": 2,
+    "omitted_document_source_edges": 15,
+    "affected_keys": [
+      "omni393.validation.records-05.shard-01",
+      "omni393.validation.records-05.shard-02"
+    ],
+    "unique_shared_records": 15,
+    "git_blob_same": 14,
+    "git_blob_changed": 1,
+    "changed_source_group": "SRC-0588",
+    "changed_record_index": 2,
+    "context_only_key": "omni393.validation.records-05.shard-02",
+    "correction_owner_key": "omni393.validation.records-05.shard-01"
+  },
+  "counts": {
+    "original_clean_candidates": 18,
+    "retain_exact_body": 17,
+    "scope_hold": 1,
+    "distinct_receipts_verified": 60,
+    "exact_pair_selected_scope": 9,
+    "source_tier_adoption": 4,
+    "preserve_delta_scope": 4
+  },
+  "publication": "NOT_AUTHORIZED",
+  "activation": "NOT_RUN"
+}

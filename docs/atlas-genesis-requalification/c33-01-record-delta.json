@@ -1,0 +1,84 @@
+{
+  "schema": "genesis-scoped-record-revision/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "key": "omni393.validation.records-05.shard-01",
+  "body_sha256_before": "8f5203cd70e69bef0c83ffbf586f4a37fb280a67c9e49ec192062086d1e1ecb0",
+  "body_sha256_candidate": "33ab1136ec37e9f780c0209446686b47480db59ca6ba3c166a1da320b8865db8",
+  "changed_record_index": 2,
+  "unchanged_record_count": 14,
+  "source_group": "SRC-0588",
+  "replacement": {
+    "path": "native/omni/conformance/scenarios/C-ENV-01.windows.json",
+    "git_blob_sha": "c6f384e518a6adaa70fb3600ded961db9d370e48",
+    "source_sha256": "e9b2d1d9343f565cf801ddbb473d86aac7eb3ec6ab537205bf11230b2e8b8e11",
+    "source_bytes": 236,
+    "line_count": 7,
+    "kind": "fixture",
+    "disposition": "analyzed",
+    "purpose": "Describes the authored Windows PATH overlay scenario expectation. Static fixture evidence, not an execution result.",
+    "behavior": [
+      "The single expected stdout regex accepts a case variant of PATH with value omni-x from the getenv=PATH step."
+    ],
+    "contracts": [
+      "Source-declared scenario id C-ENV-01.windows and OS selector [\"windows\"]; no runner-language coverage or default action deadline is specified in this source.",
+      "The previous clean-environment assertion is not part of this scenario at the current baseline. The authored exit and stdout expectations are not observed outcomes."
+    ],
+    "dependencies": [
+      "The scenario refers to ${FIXTURE}; its implementation, conformance SPEC/matcher semantics and runner behavior are outside this source and are not asserted."
+    ],
+    "failures_or_limits": [
+      "The expectation concerns the single getenv=PATH query, not a full environment inventory.",
+      "No runtime result is included; runtime_status remains NOT_RUN."
+    ],
+    "evidence": [
+      {
+        "start_line": 1,
+        "end_line": 1,
+        "quote": "{"
+      },
+      {
+        "start_line": 2,
+        "end_line": 2,
+        "quote": "  \"id\": \"C-ENV-01.windows\","
+      },
+      {
+        "start_line": 3,
+        "end_line": 3,
+        "quote": "  \"os\": [\"windows\"],"
+      },
+      {
+        "start_line": 4,
+        "end_line": 4,
+        "quote": "  \"steps\": ["
+      },
+      {
+        "start_line": 5,
+        "end_line": 5,
+        "quote": "    {\"run\": [\"${FIXTURE}\", \"getenv=PATH\"], \"options\": {\"env\": {\"path\": \"omni-x\"}}, \"expect\": {\"exitCode\": 0, \"stdout\": {\"regex\": \"^[Pp][Aa][Tt][Hh]=\\\"omni-x\\\"\\n$\"}}}"
+      },
+      {
+        "start_line": 6,
+        "end_line": 6,
+        "quote": "  ]"
+      },
+      {
+        "start_line": 7,
+        "end_line": 7,
+        "quote": "}"
+      }
+    ],
+    "inference": [],
+    "gaps": [
+      "Fixture implementation, conformance SPEC, runner selection and observed platform execution are not supplied here; no claims about them are made."
+    ],
+    "runtime_status": "NOT_RUN",
+    "author_role": "validation"
+  },
+  "application": "UTF-8 original array; locate index 2 using JSON decoder spans; replace only that span with JSON indent=2 and prefix two spaces after each newline. Assert exact before/after body digests and all other records equal before admission.",
+  "limits": [
+    "Replacement only; not a new full-document PASS. Other records preserved exactly outside the replacement span.",
+    "Original semantic approvals remain historical; independent delta review and native binding pending.",
+    "Do not turn contextual duplicate records in shard-02 into approved live claims."
+  ],
+  "fresh_judgment": "PENDING"
+}
