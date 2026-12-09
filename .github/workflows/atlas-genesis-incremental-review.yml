@@ -49,5 +49,6 @@ jobs:
             ${{ runner.temp }}/genesis-incremental/omni-record-deltas.json
             ${{ runner.temp }}/genesis-incremental/record-candidates.json
             ${{ runner.temp }}/genesis-incremental/delta-batch-summary.json
+            ${{ runner.temp }}/genesis-incremental/body-candidates/
           if-no-files-found: error
           retention-days: 30

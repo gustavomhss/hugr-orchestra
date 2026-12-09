@@ -135,6 +135,501 @@
           84
         ]
       ]
+    },
+    {
+      "key": "omni393.surface.records-01",
+      "pointer": [
+        3
+      ],
+      "body_sha256_before": "7df63f9701cdd24020420b85ff0a5b60e757bb719dfb2e08b0548d6ea9fa8842",
+      "path": "native/omni/.github/workflows/ci.yml",
+      "source_sha256_before": "c4a46af184a655269ba8e75ff4d3e3e9fe782b03de2cd3b16f50585cde1c4748",
+      "current_git_blob": "a0b04d43ddf7b88e66f63aa3d8d8c7803e739e7a",
+      "fields": {},
+      "append_fields": {
+        "contracts": [
+          "The workflow also passes the exact GitHub head through HUGR_PROOF_HEAD."
+        ]
+      },
+      "field_edits": [
+        {
+          "field": "failures_or_limits",
+          "index": 0,
+          "before": "The comment still names packages/omni whereas this baseline is native/omni.",
+          "after": "The updated comment identifies native/omni as the source and says mirror synchronization itself does not run a gate. This is documented intent, not an observed mirror run."
+        }
+      ],
+      "evidence_ranges": [
+        [
+          1,
+          16
+        ],
+        [
+          23,
+          35
+        ],
+        [
+          39,
+          51
+        ]
+      ]
+    },
+    {
+      "key": "omni393.surface.records-06",
+      "pointer": [
+        14
+      ],
+      "body_sha256_before": "ac0ec015d859c34ff062c00384ce82904db84e7524650a6b0ce8c63d178be7e7",
+      "path": "native/omni/Cargo.lock",
+      "source_sha256_before": "748fdfa76a1d59694ab52e06bc9c7c28a96175121932ada1b0f033387ca1dbda",
+      "current_git_blob": "b3abefb8fca18b2ea9e96d0f7517de2c4c18e0a3",
+      "fields": {},
+      "append_fields": {},
+      "field_edits": [
+        {
+          "field": "behavior",
+          "index": 0,
+          "before": "Records the five local 0.1.0 packages and their graph, including the node binding's core/napi/build/derive dependencies and the supervisor's libc/protocol/windows-sys set.",
+          "after": "Records six local 0.1.0 packages. The Node binding dependency list now includes libc, and the added omni-service package declares libc, serde, serde_json and sysinfo. The supervisor dependency list is unchanged in the inspected delta."
+        },
+        {
+          "field": "failures_or_limits",
+          "index": 1,
+          "before": "All 674 lines were read; no dependency build/update/audit was executed.",
+          "after": "The historical review read 674 lines. This revision checks the exact lockfile delta and current cited excerpts; no dependency build, update or audit was executed."
+        }
+      ],
+      "evidence_ranges": [
+        [
+          1,
+          3
+        ],
+        [
+          135,
+          159
+        ],
+        [
+          293,
+          321
+        ],
+        [
+          470,
+          496
+        ]
+      ]
+    },
+    {
+      "key": "omni393.surface.records-01",
+      "pointer": [
+        7
+      ],
+      "body_sha256_before": "7df63f9701cdd24020420b85ff0a5b60e757bb719dfb2e08b0548d6ea9fa8842",
+      "path": "native/omni/bindings/node/Cargo.toml",
+      "source_sha256_before": "9e4e76b9308524aea61eeb2459cb9e9c3149026e4d9b4d6ac4713bbcb4e89334",
+      "current_git_blob": "142c6aa244c26c3a721acc8592ad1522efb76102",
+      "fields": {},
+      "append_fields": {
+        "behavior": [
+          "Adds a development-only libc dependency inherited from the workspace; the existing normal and build dependency declarations remain unchanged."
+        ]
+      },
+      "field_edits": [],
+      "evidence_ranges": [
+        [
+          1,
+          32
+        ]
+      ]
+    },
+    {
+      "key": "omni393.surface.records-03",
+      "pointer": [
+        8
+      ],
+      "body_sha256_before": "a6eb39b4f881ce0566b76865e42d467a113858d9502bf66213a77644273e5c2f",
+      "path": "native/omni/bindings/node/test/runner/scenario.mjs",
+      "source_sha256_before": "0c81264eae1d8950724a8244b1c406fb3f39034064dba9cdbed274c839a2487e",
+      "current_git_blob": "a40c63e13cad8dd5bd18ebbd2e4fcb0a3ab666e5",
+      "fields": {},
+      "append_fields": {
+        "contracts": [
+          "Applicability now requires all declared OS, CPU architecture and language selectors to match. The optional architecture list accepts x64 and arm64; applies defaults to process.arch."
+        ]
+      },
+      "field_edits": [
+        {
+          "field": "behavior",
+          "index": 0,
+          "before": "Requires filename/id agreement, a recognized C-item scenario ID, allowed OS/language selectors, text files and nonempty steps.",
+          "after": "Requires filename/id agreement, a recognized C-item scenario ID, allowed OS/architecture/language selectors, text files and nonempty steps."
+        }
+      ],
+      "evidence_ranges": [
+        [
+          20,
+          34
+        ],
+        [
+          46,
+          80
+        ],
+        [
+          113,
+          147
+        ],
+        [
+          151,
+          171
+        ]
+      ]
+    },
+    {
+      "key": "omni393.validation.records-04",
+      "pointer": [
+        1
+      ],
+      "body_sha256_before": "ad3cbc5367ee02d294df6fdc7bbc563b980935ae7052dcab5d13aaf7b3255ea6",
+      "path": "native/omni/conformance/SPEC.md",
+      "source_sha256_before": "bf45956d4bb866cf5b5f528f044cd6c037f6320d9b021fe57b0fad7796128db3",
+      "current_git_blob": "d8677b9c242a0655c546668f530611acbf31b71b",
+      "fields": {},
+      "append_fields": {},
+      "field_edits": [
+        {
+          "field": "contracts",
+          "index": 0,
+          "before": "Default OS scope is Linux/macOS/Windows; all languages apply unless listed; each action defaults to 10000 ms.",
+          "after": "Default OS scope is Linux/macOS/Windows. The optional nonempty arch list selects x64 and/or arm64; omission selects all architectures. All languages apply unless listed; the three selectors must all match. Each action defaults to 10000 ms."
+        }
+      ],
+      "evidence_ranges": [
+        [
+          29,
+          36
+        ],
+        [
+          45,
+          47
+        ],
+        [
+          86,
+          88
+        ]
+      ]
+    },
+    {
+      "key": "omni393.core.records-06",
+      "pointer": [
+        0
+      ],
+      "body_sha256_before": "875f5ca4644377acdfa957bd48562d58fbdcd1020b73966f423fb4fc67204752",
+      "path": "native/omni/crates/hugr-omni/src/io/tests/collect.rs",
+      "source_sha256_before": "2f80fc8e6d06847627da06db05836e94a285ea0cf19bcd3566ec207a58100068",
+      "current_git_blob": "ca9605b2fd6d28a69bc73ca99404383c5ea5d889",
+      "fields": {},
+      "append_fields": {
+        "behavior": [
+          "Adds a regression test expecting collection to preserve 3 MiB written before the collection claim under a 4 MiB cap, without failure or dropped stdout."
+        ]
+      },
+      "field_edits": [],
+      "evidence_ranges": [
+        [
+          24,
+          45
+        ],
+        [
+          96,
+          111
+        ],
+        [
+          145,
+          164
+        ],
+        [
+          170,
+          184
+        ]
+      ]
+    },
+    {
+      "key": "omni393.core.records-06",
+      "pointer": [
+        2
+      ],
+      "body_sha256_before": "875f5ca4644377acdfa957bd48562d58fbdcd1020b73966f423fb4fc67204752",
+      "path": "native/omni/crates/hugr-omni/src/io/tests/lines.rs",
+      "source_sha256_before": "7347690757b66b6f1c4df4afe2fdda5b555f170f4d4bfb19e5325b6b1a637499",
+      "current_git_blob": "466ff81f2f3fe2bb4ebbd0a733d4dc3c44a8b89f",
+      "fields": {},
+      "append_fields": {
+        "behavior": [
+          "The 1 MiB split-newline fixture now passes an additional None argument to Shared::new; its assertions are unchanged."
+        ]
+      },
+      "field_edits": [],
+      "evidence_ranges": [
+        [
+          66,
+          86
+        ],
+        [
+          117,
+          122
+        ],
+        [
+          143,
+          151
+        ]
+      ]
+    },
+    {
+      "key": "omni393.core.records-06",
+      "pointer": [
+        3
+      ],
+      "body_sha256_before": "875f5ca4644377acdfa957bd48562d58fbdcd1020b73966f423fb4fc67204752",
+      "path": "native/omni/crates/hugr-omni/src/io/tests/mod.rs",
+      "source_sha256_before": "8763f89bf7417a85b496067ab260ed4cd770206aae90f84dc749a475c0bd06e2",
+      "current_git_blob": "080d64150815e4863bbdfb8485e1aafeb8d6dc0a",
+      "fields": {},
+      "append_fields": {
+        "behavior": [
+          "The child and bare test helpers now supply None for the additional Pumps::start and Shared::new arguments. Their test setup and assertions otherwise retain the historical behavior."
+        ]
+      },
+      "field_edits": [],
+      "evidence_ranges": [
+        [
+          36,
+          64
+        ],
+        [
+          92,
+          112
+        ],
+        [
+          138,
+          152
+        ]
+      ]
+    },
+    {
+      "key": "omni393.core.records-06",
+      "pointer": [
+        4
+      ],
+      "body_sha256_before": "875f5ca4644377acdfa957bd48562d58fbdcd1020b73966f423fb4fc67204752",
+      "path": "native/omni/crates/hugr-omni/src/io/tests/output.rs",
+      "source_sha256_before": "38d00965ced7b7b675fe794560fce90d4c028f680d281cef7c2ad773cddb7f8b",
+      "current_git_blob": "c330e3663f7837f8f747a10a474746d9b77082d7",
+      "fields": {},
+      "append_fields": {
+        "behavior": [
+          "The terminal-output fixture passes None for the new Pumps::start argument. Its assertions and the other cited expectations remain unchanged."
+        ]
+      },
+      "field_edits": [],
+      "evidence_ranges": [
+        [
+          43,
+          56
+        ],
+        [
+          167,
+          171
+        ],
+        [
+          219,
+          228
+        ],
+        [
+          252,
+          263
+        ],
+        [
+          271,
+          288
+        ]
+      ]
+    },
+    {
+      "key": "omni393.core.records-06",
+      "pointer": [
+        8
+      ],
+      "body_sha256_before": "875f5ca4644377acdfa957bd48562d58fbdcd1020b73966f423fb4fc67204752",
+      "path": "native/omni/crates/hugr-omni/src/process/exit.rs",
+      "source_sha256_before": "9a6f27e74b7a621397905a69a56f586f6518cc45ca08cec682f4c0e41942a2e2",
+      "current_git_blob": "2f4a7b3383aaa71ea1956deab68bc5496ddc3797",
+      "fields": {},
+      "append_fields": {
+        "behavior": [
+          "The constructed Exit record now explicitly initializes memory_limit to None. This constructor alone does not establish later memory-limit observation behavior."
+        ]
+      },
+      "field_edits": [],
+      "evidence_ranges": [
+        [
+          18,
+          32
+        ],
+        [
+          58,
+          74
+        ]
+      ]
+    },
+    {
+      "key": "omni393.core.records-09",
+      "pointer": [
+        3
+      ],
+      "body_sha256_before": "53e546b5c1a628577bbaa136a4c2349f084668afd371318138cc4f0f0bd7fdc6",
+      "path": "native/omni/crates/hugr-omni/tests/runner/mod.rs",
+      "source_sha256_before": "87bc545e3ab1ae13d297ff740bedbf5905d8091a6c2d54af8ea3ca066cc4667a",
+      "current_git_blob": "dc9b24fdaccc1217874a619c0b7ef571642be037",
+      "fields": {},
+      "append_fields": {
+        "contracts": [
+          "The test-runner module now publicly re-exports Scenario; action remains a private import. The runner execution logic is unchanged in this source delta."
+        ]
+      },
+      "field_edits": [],
+      "evidence_ranges": [
+        [
+          20,
+          29
+        ],
+        [
+          65,
+          70
+        ],
+        [
+          89,
+          104
+        ],
+        [
+          116,
+          137
+        ],
+        [
+          213,
+          229
+        ]
+      ]
+    },
+    {
+      "key": "omni393.validation.records-08",
+      "pointer": [
+        6
+      ],
+      "body_sha256_before": "f61814e58448e18a355ddb2e503edcb53e82aaaff538feaafc9e97daabccbea3",
+      "path": "native/omni/qa/node/qa.mjs",
+      "source_sha256_before": "28867687b8e0299bc6f99afffbf8ebaa8c262af8cf3d1c53a205dbe256e092ca",
+      "current_git_blob": "1216b82e2367f0b597b49c4facaad2483972dea7",
+      "fields": {},
+      "append_fields": {
+        "behavior": [
+          "Before dispatch, Windows Omni QA-A through QA-E workloads now await prepareConsole; the standard comparison arm and K4/K6 are outside that condition. This source does not establish the helper implementation or its execution outcome."
+        ]
+      },
+      "field_edits": [],
+      "evidence_ranges": [
+        [
+          5,
+          26
+        ]
+      ]
+    },
+    {
+      "key": "omni393.surface.records-04",
+      "pointer": [
+        7
+      ],
+      "body_sha256_before": "7fc0069c42671bd8c3d6f09fdd587970aaac9b294be9acac19ff30989f0f0a7e",
+      "path": "native/omni/scripts/file-size-guard.py",
+      "source_sha256_before": "85f3138572ce570539ddf41df4ed5b1919c70387a04f70b0b5cbfc42d0a5b36b",
+      "current_git_blob": "d8031334ed4338367080bcbb8ef181fbc2c5eaba",
+      "fields": {},
+      "append_fields": {
+        "behavior": [
+          "The non-code classification now includes JSON Lines, binary evidence captures, CSV and stderr diagnostic data. The 400-line threshold for classified code is unchanged."
+        ]
+      },
+      "field_edits": [],
+      "evidence_ranges": [
+        [
+          24,
+          36
+        ],
+        [
+          57,
+          78
+        ],
+        [
+          80,
+          101
+        ],
+        [
+          103,
+          117
+        ]
+      ]
+    },
+    {
+      "key": "omni393.surface.records-05",
+      "pointer": [
+        13
+      ],
+      "body_sha256_before": "83b0331825e7edf1341ad364f376d37752f64f8b562a90f339739584dedc9e85",
+      "path": "native/omni/scripts/test_file_size_guard.py",
+      "source_sha256_before": "aebd4974f7ade0864ed8ca2b1d50fadcfce098e26c715015d3560fa1e41b12ef",
+      "current_git_blob": "89d5075caceef6c480b6837fbd79165c3884d4b8",
+      "fields": {},
+      "append_fields": {
+        "behavior": [
+          "The document-classification test now also includes a 5000-line CSV evidence fixture, expecting it to remain outside the code-size count. This is an authored expectation, not a new test receipt."
+        ]
+      },
+      "field_edits": [],
+      "evidence_ranges": [
+        [
+          15,
+          34
+        ],
+        [
+          44,
+          76
+        ]
+      ]
+    },
+    {
+      "key": "omni393.surface.records-06",
+      "pointer": [
+        12
+      ],
+      "body_sha256_before": "ac0ec015d859c34ff062c00384ce82904db84e7524650a6b0ce8c63d178be7e7",
+      "path": "native/omni/skills/omni-release/references/new-target.md",
+      "source_sha256_before": "a95c53273447adcf846a554e6ac34e95df0fd354a9b740dc5b1aa48f306890d5",
+      "current_git_blob": "accd01ced1e8f96d62aa31ea47a95a1c11542f09",
+      "fields": {},
+      "append_fields": {
+        "contracts": [
+          "The documented optional-dependency update belongs to bindings/node/npm/package.json, the public manifest. The private checkout manifest stays free of platform dependencies; the checklist attributes the metadata-agreement check to the packer."
+        ]
+      },
+      "field_edits": [],
+      "evidence_ranges": [
+        [
+          12,
+          30
+        ],
+        [
+          35,
+          44
+        ]
+      ]
     }
   ]
 }

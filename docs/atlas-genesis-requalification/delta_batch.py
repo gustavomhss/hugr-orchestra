@@ -271,6 +271,15 @@ def run(out, recovered, specs, state, units, paths_by_blob):
         lines=current.decode("utf-8").splitlines()
         candidate=dict(before)
         candidate.update(patch["fields"])
+        for edit in patch.get("field_edits",[]):
+            field=edit["field"]
+            values=list(candidate[field])
+            if values[edit["index"]]!=edit["before"]:
+                raise RuntimeError("historical field mismatch: "+key+" "+field)
+            values[edit["index"]]=edit["after"]
+            candidate[field]=values
+        for field, additions in patch.get("append_fields",{}).items():
+            candidate[field]=list(candidate.get(field,[]))+additions
         candidate.update(git_blob_sha=patch["current_git_blob"],source_sha256=sha(current),
                          source_bytes=len(current),line_count=len(lines),
                          evidence=[line_evidence(lines,*span) for span in patch["evidence_ranges"]],
@@ -295,6 +304,76 @@ def run(out, recovered, specs, state, units, paths_by_blob):
                          "fresh_semantic_decision":"NOT_RUN"})
     save(out/"record-candidates.json",{"schema":"genesis-record-candidates/v1","baseline":BASE,
                                       "candidates":candidates,"publication":"NOT_AUTHORIZED"})
+    # Materialize complete top-level array drafts with exact unchanged record
+    # text. Older differential envelopes stay scoped replacement packets.
+    drafts=out/"body-candidates"
+    drafts.mkdir(exist_ok=True)
+    draft_index=[]
+    by_key=collections.defaultdict(list)
+    for candidate in candidates:
+        by_key[candidate["key"]].append(candidate)
+    decoder=json.JSONDecoder()
+    for key,group in sorted(by_key.items()):
+        raw=original_bodies[key]
+        source=raw.decode("utf-8")
+        parsed=json.loads(source)
+        if not isinstance(parsed,list) or any(len(c["pointer"])!=1 or not isinstance(c["pointer"][0],int) for c in group):
+            draft_index.append({"key":key,"state":"SCOPED_PACKET_ONLY","record_count":len(group)})
+            continue
+        if len({c["pointer"][0] for c in group})!=len(group):
+            raise RuntimeError("duplicate body replacement")
+        cursor=len(source)-len(source.lstrip())
+        if source[cursor]!="[":
+            raise RuntimeError("array draft start")
+        cursor+=1
+        spans=[]
+        for idx,expected in enumerate(parsed):
+            while source[cursor].isspace():
+                cursor+=1
+            start=cursor
+            found,end=decoder.raw_decode(source,start)
+            if found!=expected:
+                raise RuntimeError("array record span mismatch")
+            spans.append((start,end))
+            cursor=end
+            while source[cursor].isspace():
+                cursor+=1
+            if idx+1<len(parsed):
+                if source[cursor]!=",":
+                    raise RuntimeError("array separator")
+                cursor+=1
+        if source[cursor]!="]":
+            raise RuntimeError("array end")
+        changes={c["pointer"][0]:c for c in group}
+        parts=[]
+        cursor=0
+        expected=list(parsed)
+        for idx,(start,end) in enumerate(spans):
+            parts.append(source[cursor:start])
+            if idx in changes:
+                c=changes[idx]
+                if parsed[idx]!=c["historical_record"] or sha(raw)!=c["body_sha256_before"]:
+                    raise RuntimeError("candidate body anchor mismatch")
+                pad=source[source.rfind("\n",0,start)+1:start]
+                if any(x not in " \t" for x in pad):
+                    pad=""
+                replacement=json.dumps(c["replacement"],ensure_ascii=False,indent=2)
+                parts.append(replacement.replace("\n","\n"+pad))
+                expected[idx]=c["replacement"]
+            else:
+                parts.append(source[start:end])
+            cursor=end
+        parts.append(source[cursor:])
+        revised="".join(parts).encode("utf-8")
+        if json.loads(revised)!=expected:
+            raise RuntimeError("revised body equality failure")
+        name=re.sub(r"[^A-Za-z0-9_.-]","_",key)+".json"
+        (drafts/name).write_bytes(revised)
+        draft_index.append({"key":key,"state":"DRAFT_PENDING_DELTA_REVIEW","file":name,
+                            "body_sha256_before":sha(raw),"body_sha256_candidate":sha(revised),
+                            "changed_indices":sorted(changes),"unchanged_records":len(parsed)-len(changes)})
+    save(drafts/"index.json",{"schema":"genesis-body-candidates/v1","baseline":BASE,"documents":draft_index,
+                              "publication":"NOT_AUTHORIZED","fresh_judgments":"NOT_RUN"})
     # Keep candidate deltas separate from older differential-body envelopes.
     # Verify untouched record occurrences and emit a scope-bound replacement map.
     summary={"schema":"genesis-delta-batch/v1","baseline":BASE,"source_records":len(record_rows),
