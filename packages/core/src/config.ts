@@ -6,6 +6,7 @@ import path from "path"
 import { createHash } from "node:crypto"
 import { type ParseError, applyEdits, modify, parse, printParseErrorCode, visit } from "jsonc-parser"
 import { Context, Effect, Layer, Option, Schema } from "effect"
+import { Agent } from "@orchestra/schema/agent"
 import { Permission } from "@orchestra/schema/permission"
 import { FSUtil } from "./fs-util"
 import { Global } from "./global"
@@ -346,7 +347,7 @@ export interface GlobalPatch {
   readonly model?: string
   /** The shell `!` commands, the bash tool and terminals use. */
   readonly shell?: string
-  readonly agents?: Readonly<Record<string, { readonly engine?: "orchestra" | "claude-code" }>>
+  readonly agents?: Readonly<Record<string, { readonly engine?: Agent.EngineID }>>
   /** The whole list of disabled providers, kept as exact `provider.use` deny policies. Replaces the previous list. */
   readonly disabledProviders?: ReadonlyArray<string>
   /** Custom providers by ID, each replacing any previous definition of that ID. */
@@ -420,11 +421,11 @@ function readGlobalDocument(text: string) {
     ...(typeof document.shell === "string" ? { shell: document.shell } : {}),
     // The per-agent engines `updateGlobal` writes; the app reads them back to show the Maestro engine it saved.
     agents: Object.fromEntries(
-      Object.entries(document.agents).flatMap(([id, agent]): [string, { engine: "orchestra" | "claude-code" }][] => {
+      Object.entries(document.agents).flatMap(([id, agent]): [string, { engine: Agent.EngineID }][] => {
         const engine = agent !== null && typeof agent === "object" ? (agent as { engine?: unknown }).engine : undefined
-        return engine === "orchestra" || engine === "claude-code" ? [[id, { engine }]] : []
+        return Schema.is(Agent.EngineID)(engine) ? [[id, { engine }]] : []
       }),
-    ) as Record<string, { engine: "orchestra" | "claude-code" }>,
+    ) as Record<string, { engine: Agent.EngineID }>,
     disabledProviders: [
       ...new Set([
         ...document.policies.filter(providerDenial).map((item) => item.resource),

@@ -38,7 +38,7 @@ export const Info = Schema.Struct({
   name: Schema.String.pipe(optional),
   /** Runtime-managed agents keep their mode and identity; configuration can customize their other settings. */
   native: Schema.Boolean.pipe(optional),
-  engine: Schema.Literals(["orchestra", "claude-code"]).pipe(optional),
+  engine: EngineID.pipe(optional),
   model: Model.Ref.pipe(optional),
   request: Provider.Request,
   system: Schema.String.pipe(optional),

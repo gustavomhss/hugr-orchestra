@@ -1,5 +1,6 @@
 // Provider, model and config wire types the plugin contract names. They are frozen here so this
 // package does not depend on a generated SDK; replace each with its schema type when one exists.
+import type { Agent } from "@orchestra/schema/agent"
 
 /**
  * Log level
@@ -69,7 +70,7 @@ export type AgentConfig = {
   steps?: number
   maxSteps?: number
   permission?: PermissionConfig
-  engine?: "orchestra" | "claude-code"
+  engine?: Agent.EngineID
   [key: string]:
     | unknown
     | string
@@ -94,8 +95,7 @@ export type AgentConfig = {
     | "info"
     | number
     | PermissionConfig
-    | "orchestra"
-    | "claude-code"
+    | Agent.EngineID
     | undefined
 }
 

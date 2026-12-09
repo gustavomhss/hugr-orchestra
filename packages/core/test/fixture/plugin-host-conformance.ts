@@ -30,10 +30,8 @@ export const seatA = AgentV2.ID.make("fixture-seat-a")
 export const seatB = AgentV2.ID.make("fixture-seat-b")
 export const childSeat = AgentV2.ID.make("fixture-child")
 
-// Test injection of prospective IDs into the current in-memory agent graph only.
-// The strict schema tests independently verify whether these IDs survive decoding.
-type Engine = NonNullable<AgentV2.Info["engine"]>
-const engine = (id: string) => id as Engine
+// The same canonical identifier type is used by production and fixture agents.
+const engine = (id: NonNullable<AgentV2.Info["engine"]>) => id
 
 export const response = (text: string) => Stream.make(
   LLMEvent.stepStart({ index: 0 }),

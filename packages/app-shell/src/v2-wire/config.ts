@@ -1,3 +1,4 @@
+import type { Agent as AgentSchema } from "@orchestra/schema/agent"
 import type { ImageAttachmentConfig, LayoutConfig, LogLevel } from "./misc"
 
 import type { McpLocalConfig, McpRemoteConfig } from "./mcp"
@@ -30,7 +31,7 @@ export type Agent = {
     [key: string]: unknown
   }
   steps?: number
-  engine?: "orchestra" | "claude-code"
+  engine?: AgentSchema.EngineID
   /** The skill tree packaged with the agent itself, depth first; a child names its `parent`. */
   skills?: readonly {
     name: string
@@ -64,7 +65,7 @@ export type AgentConfig = {
   steps?: number
   maxSteps?: number
   permission?: PermissionConfig
-  engine?: "orchestra" | "claude-code"
+  engine?: AgentSchema.EngineID
   [key: string]:
     | unknown
     | string
@@ -89,14 +90,14 @@ export type AgentConfig = {
     | "info"
     | number
     | PermissionConfig
-    | "orchestra"
-    | "claude-code"
+    | AgentSchema.EngineID
     | undefined
 }
 export type AgentInfo = {
   id: string
   name: string
   native?: boolean
+  engine?: AgentSchema.EngineID
   model?: ModelRef
   request: ProviderRequest
   system?: string
