@@ -10,7 +10,7 @@ import path from "node:path"
 
 const it = testEffect(AppNodeBuilder.build(AppProcess.node))
 
-for (const scenario of ["model.execution", "session.recovery"]) it.live(
+for (const scenario of ["model.execution", "session.recovery", "provider.executionHosts"]) it.live(
   `${scenario} has a real exerciser scenario in coverage, auth and effect modes`,
   () =>
     Effect.gen(function* () {

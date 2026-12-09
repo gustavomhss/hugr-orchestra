@@ -105,3 +105,20 @@ All twenty originally red target assertions now have passing receipts on their r
 Both product revisions passed Guards and Atlas Guard. Nix, full typechecks, generic account HTTP/UI bindings and actual subscription qualification are not closed by these receipts. Product composition owns one registry and the common catalog hooks; the legacy Claude embedding entrypoint remains. No new provider is enabled.
 
 The next account cut adds an engine-keyed safe observation to the actual registry, separating registration, installation, sign-in and qualification. It preserves the legacy boolean account route's last known status on transient probe failure; fresh observations report unknown instead. Contextual eligibility remains the responsibility of the existing `describeModel` port. Generic login routing and UI are later gates, not implied by account observation or login-support metadata.
+
+
+## WP03 — independent account observation and status wire
+
+| Revision / run | Scope | Result |
+| --- | --- | --- |
+| `e958490` / [48400148683](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48400148683) | Claude account probe, cached legacy status, catalog and eligibility | Success. |
+| `e958490` / [48400156600](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48400156600) | Core account observations and hosted conformance | Success. |
+| `e958490` / [48400162609](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48400162609) | CLI product graph | Success. |
+| `c16e54f` / [48400790607](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48400790607) | Protocol status schemas | Success. |
+| `c16e54f` / [48400800340](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48400800340) | Real HTTP status and existing model execution/exerciser regression | Success. |
+| `c16e54f` / [48400805640](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48400805640) | Core status and boundary regression | Success. |
+| `c16e54f` / [48400814622](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48400814622) | Official deterministic Client generation, Promise/Effect client and generator tests | Success; qualified artifact 16334095628. |
+
+Verified every generated file against its SHA-256 manifest; both generator passes and installed outputs matched. Integrated only the three differing files at `2b5d1e2`, with the exact generated Git blob IDs: Promise client `d433619c6707876c389565dbc549927f9e971f4f`, Effect client `d1c430e0a2eae9e4b94f1d23c8d19b42f5f354cb`, types `f8459a4cac5d850b5e8972314c47392a3a5b6b39`. Guards and Atlas Guard passed on the account and HTTP source cuts. Nix and final-head typecheck remain pending.
+
+UI discovery now consumes the generated client, refuses unqualified/unavailable choices and preserves an explicitly configured missing host without converting it to Native Mode. The legacy Claude sign-in action remains provider-specific and is not proof of generalized login routing or entitlement. The new selector is qualified only after the targeted app and actual Client HTTP regressions pass.

@@ -665,6 +665,14 @@ it.live("Plugin Mode status wire: real Location registry, isolated host observat
     const decoded = yield* json(list).pipe(Effect.flatMap(Schema.decodeUnknownEffect(Location.response(wire.ModelExecution.HostStatusList))))
     expect(decoded.location.directory).toBe(fixture.directory)
     expect(decoded.data).toEqual(registered)
+    const promise = Orchestra.make({ baseUrl: fixture.baseUrl })
+    expect((yield* Effect.promise(() => promise.providers.executionHosts({ location: { directory: fixture.directory } }))).data).toEqual(registered)
+    const effect = yield* Effect.gen(function* () {
+      const { Orchestra } = yield* Effect.promise(() => import("@orchestra/client/effect"))
+      const client = yield* Orchestra.make({ baseUrl: fixture.baseUrl })
+      return yield* client.providers.executionHostStatus({ engine: "wire-unqualified", location: { directory: fixture.directory } })
+    }).pipe(Effect.provide(FetchHttpClient.layer))
+    expect(effect.data).toEqual(registered[1])
     for (const expected of [...registered, { id: "fixture-missing", registration: "unregistered" }]) {
       const result = yield* fixture.request(`/api/provider/execution-hosts/${expected.id}/status`)
       expect(result.status).toBe(200)

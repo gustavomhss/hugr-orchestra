@@ -48,7 +48,7 @@ export function ClaudeModeSection(props: { directory?: string }) {
   }
   const showClaude = () => state.inventory?.kind === "legacy" || claude() !== undefined
   const canLogin = () => state.inventory?.kind === "legacy" ||
-    (claude()?.login === "supported" && claude()?.account.installation === "installed")
+    (claude()?.login === "supported" && claude()?.account.installation !== "uninstalled")
   const signedIn = () => state.inventory?.kind === "legacy"
     ? state.account?.signedIn === true
     : claude()?.account.authentication === "signed-in"
@@ -212,7 +212,7 @@ export function ClaudeModeSection(props: { directory?: string }) {
               {language.t("orchestra.providers.retry")}
             </button>
           </Show>
-          <Show when={state.loaded && !state.checkFailed && !signedIn() && !state.signing && canLogin()}>
+          <Show when={state.loaded && !signedIn() && !state.signing && canLogin()}>
             <button type="button" class="mx-btn primary" onClick={() => void signIn()}>
               {language.t("orchestra.providers.claudeMode.signIn")}
             </button>
