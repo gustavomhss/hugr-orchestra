@@ -188,3 +188,7 @@ Prepared `review-intake-s3-25/l1-maestro.md` and `l1-integrations.md` with 53 ex
 ## S3 local L2 successors — 26
 
 Prepared three bounded drafts in `review-intake-s3-26/`, propagating scoped static source notes from 18–25. Verified exact three original body hashes/bytes, three L1 candidate hashes/bytes, two historical L2-all-v2 receipt hashes and original bindings, 31 line replacements, 5 declared build edges and 429 routed source-reference occurrences. All drafts respect the historical 14,000-byte cap; untouched lines are identical. Six of 11 S3 bodies have candidates, one L3 and four L4 remain. See `s3-local-l2-intake-26.json`. Historical receipts, unresolved equivalence and targeted/delegated-runtime limits preserved. No new CI, independent judgments, binding, publication or activation.
+
+## S3 integrated L3 flow successor — 27
+
+Prepared `review-intake-s3-27/l3-flows.md` (16557 bytes, ceiling 18,000), 10 scoped line replacements, three exact L2 candidate digests, all 263 reference occurrences routed and both historical L3 receipt hashes/body bindings verified. Original four flows and safety/unknown-effect distinctions remain H; P scoped deltas include packaging, evidence freshness, hosted-engine lifecycle, workflow transfer, Python topology and Dock output/composition. Unchanged lines preserved. Seven of 11 S3 candidates prepared; four L4 roots remain. See `s3-flow-l3-intake-27.json`. No CI, J1/J2, runtime binding, publication or activation.
