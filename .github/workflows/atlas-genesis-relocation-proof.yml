@@ -1,0 +1,42 @@
+name: Atlas Genesis relocation proof
+on:
+  push:
+    branches: [genesis-requalification]
+    paths:
+      - 'docs/atlas-genesis-requalification/relocation-overlay.py'
+      - '.github/workflows/atlas-genesis-relocation-proof.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  locate:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 1
+      - name: Fetch the two exact source pins
+        run: git fetch --no-tags --depth 1 origin 96f273df8a5896e6aef0343b60d5a424ba5e2f66 1cde2ff7a71bcf7aecb5d030917b577165135d38
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: 48210321914
+          name: genesis-incremental-review
+          path: ${{ runner.temp }}/verified-cut
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: 48164631227
+          artifact-ids: 16217123512
+          path: ${{ runner.temp }}/original-corpus
+      - name: Verify locator overlay and scope boundaries
+        run: python3 docs/atlas-genesis-requalification/relocation-overlay.py "$RUNNER_TEMP/verified-cut" "$RUNNER_TEMP/original-corpus" "$RUNNER_TEMP/relocation-proof"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-relocation-overlay
+          path: ${{ runner.temp }}/relocation-proof/
+          if-no-files-found: error
+          retention-days: 30
