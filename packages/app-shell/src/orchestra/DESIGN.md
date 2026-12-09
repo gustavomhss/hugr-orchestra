@@ -403,7 +403,12 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   geometry or adding another blur. The embedded CI/CD page has a smaller local heading, a 24px gap before
   its repository workflow section, a separate source table and monospace commands. MCP action footers
   have a hairline; Workspace selection uses an accent rim in addition to the actual Active badge.
-  Schedule groups the next run and timezone/history in one recessed reading region. Skill source filters
+  Schedule groups the next run and timezone/history in one recessed reading region; task search restores
+  focus when cleared, and loading, empty and failure states announce their actual meaning. Recorded run
+  details keep their own scroll region. Providers search covers connected and popular results without a
+  contradictory empty state, with a reachable Clear action across both the chapter and Settings.
+  Compact Workspaces cards use equal 36px-minimum action targets, stacking only below 260px of catalog width.
+  Skill source filters
   share one frame, and selected source remains the only pressed filter.
   At catalog widths up to 600px, Skill source filters use two equal columns and a 36px minimum target.
   Clearing Skill filters or MCP search restores focus to the existing search field. MCP card actions, retry
