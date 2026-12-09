@@ -538,3 +538,32 @@ Evidence: the ten-file cumulative candidate `9208c45c853e59b2eec3f387615700f353e
 Source-level implementation only. No CI dispatch, no executed tests or rendered acceptance. Follow-through to previous authored rule identity and already recorded screen identity is not counted again. Pending integrated typecheck, palette regeneration/parity, guardrails and responsive/RTL keyboard validation. No merge or branch creation.
 
 **New cadence progress: 230 / 1,000 implemented, 0 / 1,000 qualified; block 1: 230 / 250.** 20 refinements remain before the first owner checkpoint.
+
+### Block 1 — completion: Atlas Home, Discovery, Relay and Session
+
+| ID | Product refinement | Evidence commit |
+| --- | --- | --- |
+| C0231 | Atlas Home recent-query load failure and empty inventory are announced distinctly | `b5fdef93` |
+| C0232 | Atlas Home search submit has its own keyboard focus indication | `0708bad9` |
+| C0233 | Atlas Home reading action retains both icons beside long localized text | `0708bad9` |
+| C0234 | Atlas Home recent-query failure recovery wraps and keeps a full-width compact retry | `0708bad9` |
+| C0235 | Atlas Home compact destination controls and intent cards retain balanced reading and action geometry | `0708bad9` |
+| C0236 | Genesis provenance disclosure retains inset keyboard focus | `c710a168` |
+| C0237 | Discovery suggestion disclosure keeps its icon from shrinking beside long text | `c710a168` |
+| C0238 | Compact discovery question options become a readable single-column set of targets | `c710a168` |
+| C0239 | Compact discovery introduction, review and question actions wrap into reachable control areas | `c710a168` |
+| C0240 | Relay authored step prose, phase brief and context text isolate natural reading direction | `25c6d6ee` |
+| C0241 | Relay file context preserves technical path ordering independently from surrounding prose | `25c6d6ee` |
+| C0242 | Very narrow Relay step header and detail reader reduce inset to preserve content room | `25c6d6ee` |
+| C0243 | Very narrow Relay phase title receives its own row and phase settings retain target size | `25c6d6ee` |
+| C0244 | Very narrow Relay context rows align the text with the glyph without displacing the trailing affordance | `25c6d6ee` |
+| C0245 | Very narrow Hook event editor moves fields beneath its event identity tile | `25c6d6ee` |
+| C0246 | Relay step card and hook action transitions respect reduced-motion preference | `25c6d6ee` |
+| C0247 | Session overflow menu stays within the viewport with wrapped labels and readable target height | `262f875e` |
+| C0248 | Session permission pattern presentation wraps exact long text without hiding it | `262f875e` |
+| C0249 | Session composer controls retain a visible inset keyboard focus indicator | `262f875e` |
+| C0250 | Session review rail open-file and file-list controls retain inset keyboard focus | `262f875e` |
+
+**First implementation checkpoint reached: 250 / 250.** This is a source-level ledger checkpoint, not a visual or functional qualification. No CI was manually dispatched in this continuation; no tests were executed and no rendered screenshots inspected. No merge, new branch, runtime behavior or permissions changes. Responsive/RTL, keyboard, reduced-motion, session geometry, palette regeneration/parity, typecheck and guardrails remain pending for the owner-directed 1,000-refinement qualification. The next block starts at C0251. Tests, follow-through adjustments, docs and CI lifecycle changes are excluded from the count.
+
+**New cadence progress: 250 / 1,000 implemented, 0 / 1,000 qualified; block 1: 250 / 250.**
