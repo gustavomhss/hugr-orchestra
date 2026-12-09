@@ -1,6 +1,7 @@
 import { expect, test } from "bun:test"
 import { CLAUDE_MODE_PATH, enableClaudeMode, setMaestroEngine } from "../claude-mode-entry"
-import { readAccount, sendCode, startSignIn, type ClaudeProviders } from "./claude-mode-account"
+import { ClientError, type ProvidersExecutionHostsOutput } from "@orchestra/client"
+import { hostChoices, mayChooseHost, readHostInventory, readAccount, sendCode, startSignIn, type ClaudeProviders } from "./claude-mode-account"
 
 const server = "http://127.0.0.1:4096" as Parameters<typeof enableClaudeMode>[0]["server"]
 
@@ -148,4 +149,58 @@ test("a pasted code reaches the running sign-in, and a refused one is a failure"
       "x",
     ),
   ).toMatchObject({ error: expect.any(Error) })
+})
+
+
+test("host discovery preserves registration and selection, including two harnesses of the same provider", async () => {
+  const data: ProvidersExecutionHostsOutput["data"] = [
+    { id: "fixture-ready", registration: "registered", providerID: "anthropic", qualification: "qualified",
+      account: { installation: "installed", authentication: "signed-in" }, login: "supported" },
+    { id: "fixture-unqualified", registration: "registered", providerID: "anthropic", qualification: "unqualified",
+      account: { installation: "installed", authentication: "signed-in" }, login: "supported" },
+    { id: "claude-code", registration: "registered", providerID: "anthropic", qualification: "qualified",
+      account: { installation: "unknown", authentication: "unknown" }, login: "supported" },
+  ]
+  const calls: unknown[] = []
+  const inventory = await readHostInventory({ executionHosts: async (input) => {
+    calls.push(input)
+    return { location: { directory: "/repo", project: { id: "project", directory: "/repo" } }, data }
+  } }, "/repo")
+  expect(calls).toEqual([{ location: { directory: "/repo" } }])
+  expect(hostChoices(inventory, "missing-engine", true)).toEqual([
+    { id: "fixture-ready", reason: undefined },
+    { id: "fixture-unqualified", reason: "unqualified" },
+    { id: "claude-code", reason: "unknown" },
+    { id: "missing-engine", reason: "unregistered" },
+  ])
+  expect(mayChooseHost(inventory, "fixture-ready")).toBe(true)
+  expect(mayChooseHost(inventory, "fixture-unqualified")).toBe(false)
+  expect(mayChooseHost(inventory, "claude-code", true)).toBe(false)
+  expect(mayChooseHost(inventory, "missing-engine")).toBe(false)
+  expect(mayChooseHost(inventory, "orchestra")).toBe(true)
+})
+
+test("empty inventory, explicit legacy support and failed discovery never collapse to one state", async () => {
+  const location = { directory: "/repo", project: { id: "project", directory: "/repo" } }
+  const empty = await readHostInventory({ executionHosts: async () => ({ location, data: [] }) })
+  expect(hostChoices(empty, "orchestra", true)).toEqual([])
+  expect(mayChooseHost(empty, "claude-code", true)).toBe(false)
+  const legacy = await readHostInventory({ executionHosts: async () => ({ location, data: null }) })
+  expect(mayChooseHost(legacy, "claude-code", true)).toBe(true)
+  expect(mayChooseHost(legacy, "fixture-ready", true)).toBe(false)
+  const missingRoute = await readHostInventory({ executionHosts: async () => {
+    throw new ClientError("UnexpectedStatus", { cause: { status: 404 } })
+  } })
+  expect(missingRoute).toEqual({ kind: "legacy" })
+  const offline = await readHostInventory({ executionHosts: async () => { throw new Error("offline") } })
+  expect(offline).toEqual({ kind: "unavailable" })
+  expect(mayChooseHost(offline, "claude-code", true)).toBe(false)
+  expect(hostChoices(offline, "fixture-existing")).toEqual([{ id: "fixture-existing", reason: "unknown" }])
+})
+
+test("entrypoint must not switch to Claude on a legacy signed-in boolean when the modern registry excludes it", async () => {
+  const { options, calls } = fixture({ signedIn: true })
+  const location = { directory: "/repo/session", project: { id: "project", directory: "/repo/session" } }
+  expect(await enableClaudeMode({ ...options, providers: { ...options.providers, executionHosts: async () => ({ location, data: [] }) } })).toBe(false)
+  expect(calls.some((call) => JSON.stringify(call).includes("updateConfig"))).toBe(false)
 })

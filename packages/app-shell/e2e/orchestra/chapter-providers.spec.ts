@@ -1,4 +1,5 @@
 import { expect, test, type Page, type Route } from "@playwright/test"
+import type { ProvidersExecutionHostsOutput } from "@orchestra/client"
 
 const server = "http://127.0.0.1:4096"
 const directory = "/repo/providers"
@@ -13,6 +14,7 @@ type Mock = {
   fillers?: number
   engine?: string
   claude?: { signedIn: boolean; loginError?: string }
+  hosts?: ProvidersExecutionHostsOutput["data"]
 }
 
 const v2Model = (providerID: string, id: string) => ({
@@ -214,13 +216,11 @@ test("v2: Claude mode engine write and sign-in states", async ({ page }) => {
   await setup(page, mock)
   await openProviders(page)
   const section = page.locator("[data-providers-claude-mode]")
-  await expect(section.getByRole("heading", { name: "Claude mode" })).toBeVisible()
-  const engine = section.getByRole("combobox", { name: "Maestro engine" })
+  await expect(section.getByRole("heading", { name: "Plugin Mode" })).toBeVisible()
+  const engine = section.getByRole("combobox", { name: "Maestro execution mode" })
   await expect(engine).toHaveValue("orchestra")
-  await engine.selectOption("claude-code")
-  await expect.poll(() => patches(mock).at(-1)).toEqual({ agents: { maestro: { engine: "claude-code" } } })
-  await expect(engine).toHaveValue("claude-code")
-  await expect(engine).toBeEnabled()
+  await expect(engine.locator('option[value="claude-code"]')).toBeDisabled()
+  expect(patches(mock)).toEqual([])
 
   // Claude Code opens the browser itself, so the app must not open the fallback URL on its own.
   await page.evaluate(() => {
@@ -247,6 +247,11 @@ test("v2: Claude mode engine write and sign-in states", async ({ page }) => {
   await section.getByLabel("Paste the code from the sign-in page").fill(" abc#state ")
   await submit.click()
   await expect(section.getByText("Signed in as me@example.com · Max")).toBeVisible()
+  await expect(engine.locator('option[value="claude-code"]')).toBeEnabled()
+  await engine.selectOption("claude-code")
+  await expect.poll(() => patches(mock).at(-1)).toEqual({ agents: { maestro: { engine: "claude-code" } } })
+  await expect(engine).toHaveValue("claude-code")
+  await expect(engine).toBeEnabled()
   expect(mock.calls.find((call) => call.path === "/api/provider/claude-code/login/code")?.body).toEqual({
     code: "abc#state",
   })
@@ -262,6 +267,26 @@ test("v2: Claude mode shows the sign-in failure message", async ({ page }) => {
   await section.getByRole("button", { name: "Sign in to Claude" }).click()
   await expect(section.getByRole("alert")).toHaveText("Sign-in failed: Managed settings block sign-in.")
   await expect(section.getByRole("button", { name: "Sign in to Claude" })).toBeVisible()
+})
+
+test("v2: plugin selector uses registered hosts and preserves an unavailable configured identity", async ({ page }) => {
+  const mock: Mock = { calls: [], engine: "missing-engine", hosts: [
+    { id: "fixture-ready", registration: "registered", providerID: "anthropic", qualification: "qualified",
+      account: { installation: "installed", authentication: "signed-in" }, login: "supported" },
+    { id: "fixture-unqualified", registration: "registered", providerID: "anthropic", qualification: "unqualified",
+      account: { installation: "installed", authentication: "signed-in" }, login: "unsupported" },
+  ] }
+  await setup(page, mock)
+  await openProviders(page)
+  const engine = page.locator("[data-providers-claude-mode]").getByRole("combobox", { name: "Maestro execution mode" })
+  await expect(engine).toHaveValue("missing-engine")
+  await expect(engine.locator('option[value="missing-engine"]')).toContainText("Not registered")
+  await expect(engine.locator('option[value="fixture-unqualified"]')).toBeDisabled()
+  await expect(engine.locator('option[value="claude-code"]')).toHaveCount(0)
+  expect(patches(mock)).toEqual([])
+  await engine.selectOption("fixture-ready")
+  await expect.poll(() => patches(mock).at(-1)).toEqual({ agents: { maestro: { engine: "fixture-ready" } } })
+  await expect(engine).toHaveValue("fixture-ready")
 })
 
 function body(call: Call) {
@@ -350,6 +375,14 @@ async function setup(page: Page, mock: Mock, scheme: "dark" | "light" = "dark") 
         disabledProviders: config.disabled_providers,
         agents: mock.engine ? { maestro: { engine: mock.engine } } : {},
       })
+    if (path === "/api/provider/execution-hosts/status") {
+      const data = mock.hosts !== undefined ? mock.hosts : mock.claude ? [{
+        id: "claude-code", registration: "registered", providerID: "anthropic", qualification: "qualified",
+        account: { installation: "installed", authentication: mock.claude.signedIn ? "signed-in" : "signed-out" },
+        login: "supported",
+      }] : []
+      return json(route, { location, data })
+    }
     if (path === "/api/provider/claude-code/account" && mock.claude)
       return json(
         route,
