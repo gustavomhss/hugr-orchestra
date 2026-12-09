@@ -35,3 +35,16 @@ Exact-head Linux run: https://github.com/gustavomhss/hugr-orchestra/actions/runs
 - The C33-01 proposal replaces index 2 only and preserves the other 14 records exactly. No new judge vote is issued. Review that record delta, not the rest of the body. Current full-body candidate SHA-256 33ab1136ec37e9f780c0209446686b47480db59ca6ba3c166a1da320b8865db8. The original is retained.
 
 This overlay refines the first run's routes; it is not a second corpus or an approval store. Production code remains unchanged.
+
+## Omni record-level queue — latest preparation cut
+
+Product baseline unchanged. Latest mechanically verified checkpoint: commit `75fc9203ee103afca271c5b737f5a7ceb2c6d888`, [run 48209201905](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48209201905), artifact 16239652879 (ZIP SHA-256 `895398707347b97afc11d310316f7a57b3d8c7b714fb7b8eda6e8f3018393ab2`).
+
+- The exact artifact contains 408 Omni record occurrences: 283 exact-source occurrences and 125 divergent occurrences, corresponding to 124 distinct changed sources.
+- 97 candidate records materialized and passed the mechanical source/anchor checks. The artifact contains 28 complete draft arrays and two scoped differential-envelope packets. Independent comparison of the 28 arrays against the recovered original bytes verified 95 changed record spans and 209 byte-identical retained spans. Retained spans may still include pending deltas; identity is not approval.
+- Historical source custody recovery: 220/220 previously unresolved source groups recovered by exact digest; 562 of 580 semantic receipt references verified, with the remaining 18 references affecting nine S5 bodies. The two kinds of custody remain separate.
+- Preparation cut `c9982c4e628bb370b0643cb5556ec1255cc7931c` adds 27 candidate records to `record-patches-02.json`. All 124 distinct changed source records now have proposed updates. The remaining occurrence is C33-02 index 2, a historical-context duplicate of the C33-01 record; its prior scope does not independently approve that current claim. Preserve it only as explicitly scoped historical context.
+- Validation of the final preparation cut is [run 48210321914](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48210321914). At this checkpoint its conclusion is still pending. Do not count the 27 additional candidates as mechanically validated until the exact-head run and resulting artifact are verified.
+
+Next admission step: verify the completed exact-head artifact and its coverage, then submit only the affected claims, new evidence and original judgment scope for independent semantic review. Retain the exact accepted portions and do not fabricate a new PASS from a mechanical gate. This completes candidate authoring for the Omni source-record queue only, not semantic closure of S5 or requalification of all 190 documents. The nine missing receipt cases, other lanes, native bindings, consumer qualification, publication and activation remain separate. No product code, original body or original approval is changed by this preparation branch.
+
