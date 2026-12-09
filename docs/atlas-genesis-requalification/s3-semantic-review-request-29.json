@@ -1,0 +1,371 @@
+{
+  "schema": "genesis-s3-layered-semantic-review-request/v1",
+  "verified_commit": "950c77f17a3241d8bee5560d3dd4666de3791fd7",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "candidate_index": "docs/atlas-genesis-requalification/s3-candidate-set-29.json",
+  "review_requirements": {
+    "judges": [
+      "J1: fidelity, authority, provenance and exact delta",
+      "J2: completeness, usefulness and preserved decision boundaries"
+    ],
+    "independent_real_executions_required": 2,
+    "exact_candidate_identity_required": true,
+    "original_oracles_preserved": true,
+    "do_not_fabricate_votes": true,
+    "require_declared_predecessor_acceptance": true,
+    "unverified_runtime_claims_must_remain_explicit": true
+  },
+  "waves": [
+    {
+      "layer": 1,
+      "dispatch_status": "READY_FOR_TRANSPORT_PREPARATION",
+      "units": [
+        {
+          "key": "s3-l1-maestro",
+          "path": "docs/atlas-genesis-requalification/review-intake-s3-25/l1-maestro.md",
+          "sha256": "652118440362cc53e6878538a4492dcb7c45cd5678d33d41c3e0ee23b7bc29f3",
+          "predecessors": [],
+          "historical_review_refs": [
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/judgments/J1-L1-A-v1-final.md",
+              "sha256": "20b148e9540e6de0238c6699b02f12ed2cad31bb0e14941ca462bffb2d9a0bbd",
+              "scope": "ORIGINAL_ONLY"
+            },
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/judgments/J2-L1-A-v1-final.md",
+              "sha256": "a85a4c67e691c2da7d8e7f71d4bbd3f0e22f006f8a1c11e8d750f46d3687735c",
+              "scope": "ORIGINAL_ONLY"
+            }
+          ],
+          "review_scope": "changed claims, affected dependencies, preserved scope, explicit limitations; no blanket historical redo",
+          "new_decisions": []
+        },
+        {
+          "key": "s3-l1-relay",
+          "path": "docs/atlas-genesis-requalification/review-intake-s3-20/l1-relay.md",
+          "sha256": "7a3a4be0ae01b0880a41326a97a9d6b1d45bd47657b00ffd1336541cb47285e0",
+          "predecessors": [],
+          "historical_review_refs": [
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/judgments/J1-L1-B-v2.json",
+              "sha256": "e5a2d69f618dbc35adc3a635a57c480be497a738b0ab7306249d2364f0de38bc",
+              "scope": "ORIGINAL_ONLY"
+            },
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/judgments/J2-L1-B-v2.json",
+              "sha256": "5e6ea8916baeeae4aad90a058937f337605955ec44a989ef9a0622ab3c1efc77",
+              "scope": "ORIGINAL_ONLY"
+            }
+          ],
+          "review_scope": "changed claims, affected dependencies, preserved scope, explicit limitations; no blanket historical redo",
+          "new_decisions": []
+        },
+        {
+          "key": "s3-l1-integrations",
+          "path": "docs/atlas-genesis-requalification/review-intake-s3-25/l1-integrations.md",
+          "sha256": "eb20b061db0aabce13ac5e08ad3229524bf5efe6c6ba7d9b210710151e16be39",
+          "predecessors": [],
+          "historical_review_refs": [
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/judgments/J1-L1-C-v3.json",
+              "sha256": "1f60db67ea177bde0fae1f4f4ce2c30d356e527e8ca4e478218fc0c068796706",
+              "scope": "ORIGINAL_ONLY"
+            },
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/judgments/J2-L1-C-v3.json",
+              "sha256": "57f762e9e074b81044dfb308885b366afe59c189a941d2125f0404601a15a893",
+              "scope": "ORIGINAL_ONLY"
+            }
+          ],
+          "review_scope": "changed claims, affected dependencies, preserved scope, explicit limitations; no blanket historical redo",
+          "new_decisions": []
+        }
+      ]
+    },
+    {
+      "layer": 2,
+      "dispatch_status": "WAIT_PREDECESSOR_ADMISSION",
+      "units": [
+        {
+          "key": "s3-l2-maestro",
+          "path": "docs/atlas-genesis-requalification/review-intake-s3-26/l2-maestro.md",
+          "sha256": "20af201cf95e6ea7acff657d9f12731d77e6be5d909e9c6c2e7d8ddd0215638d",
+          "predecessors": [
+            {
+              "key": "s3-l1-maestro",
+              "sha256": "652118440362cc53e6878538a4492dcb7c45cd5678d33d41c3e0ee23b7bc29f3"
+            },
+            {
+              "key": "s3-l1-integrations",
+              "sha256": "eb20b061db0aabce13ac5e08ad3229524bf5efe6c6ba7d9b210710151e16be39"
+            }
+          ],
+          "historical_review_refs": [
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J1-L2-v2.json",
+              "sha256": "9f096355bf30ab98c259bab5e8bed75bc94febc3b0896a2c6b079d6b2c5724e3",
+              "scope": "ORIGINAL_ONLY"
+            },
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J2-L2-v2.json",
+              "sha256": "4b24168d4033d6c5695f3e260b056558bdc1d3697cbee833547e6eb529470741",
+              "scope": "ORIGINAL_ONLY"
+            }
+          ],
+          "review_scope": "changed claims, affected dependencies, preserved scope, explicit limitations; no blanket historical redo",
+          "new_decisions": []
+        },
+        {
+          "key": "s3-l2-relay",
+          "path": "docs/atlas-genesis-requalification/review-intake-s3-26/l2-relay.md",
+          "sha256": "a14e1062cfd2a0c5e2bc0f5e1348715d1d600b05ebb8836e45006a9bd8eaba17",
+          "predecessors": [
+            {
+              "key": "s3-l1-relay",
+              "sha256": "7a3a4be0ae01b0880a41326a97a9d6b1d45bd47657b00ffd1336541cb47285e0"
+            }
+          ],
+          "historical_review_refs": [
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J1-L2-v2.json",
+              "sha256": "9f096355bf30ab98c259bab5e8bed75bc94febc3b0896a2c6b079d6b2c5724e3",
+              "scope": "ORIGINAL_ONLY"
+            },
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J2-L2-v2.json",
+              "sha256": "4b24168d4033d6c5695f3e260b056558bdc1d3697cbee833547e6eb529470741",
+              "scope": "ORIGINAL_ONLY"
+            }
+          ],
+          "review_scope": "changed claims, affected dependencies, preserved scope, explicit limitations; no blanket historical redo",
+          "new_decisions": []
+        },
+        {
+          "key": "s3-l2-integrations",
+          "path": "docs/atlas-genesis-requalification/review-intake-s3-26/l2-integrations.md",
+          "sha256": "757d77be9f8fb5b9f5d9541e23eef86b71c088156f63a77148a83fbdb2521a26",
+          "predecessors": [
+            {
+              "key": "s3-l1-maestro",
+              "sha256": "652118440362cc53e6878538a4492dcb7c45cd5678d33d41c3e0ee23b7bc29f3"
+            },
+            {
+              "key": "s3-l1-integrations",
+              "sha256": "eb20b061db0aabce13ac5e08ad3229524bf5efe6c6ba7d9b210710151e16be39"
+            }
+          ],
+          "historical_review_refs": [
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J1-L2-v2.json",
+              "sha256": "9f096355bf30ab98c259bab5e8bed75bc94febc3b0896a2c6b079d6b2c5724e3",
+              "scope": "ORIGINAL_ONLY"
+            },
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J2-L2-v2.json",
+              "sha256": "4b24168d4033d6c5695f3e260b056558bdc1d3697cbee833547e6eb529470741",
+              "scope": "ORIGINAL_ONLY"
+            }
+          ],
+          "review_scope": "changed claims, affected dependencies, preserved scope, explicit limitations; no blanket historical redo",
+          "new_decisions": []
+        }
+      ]
+    },
+    {
+      "layer": 3,
+      "dispatch_status": "WAIT_PREDECESSOR_ADMISSION",
+      "units": [
+        {
+          "key": "s3-l3-flows",
+          "path": "docs/atlas-genesis-requalification/review-intake-s3-27/l3-flows.md",
+          "sha256": "f5806cefc6656a183fcb00e5ab7f4344ca11b184bf0190797e735f36794e75e7",
+          "predecessors": [
+            {
+              "key": "s3-l2-maestro",
+              "sha256": "20af201cf95e6ea7acff657d9f12731d77e6be5d909e9c6c2e7d8ddd0215638d"
+            },
+            {
+              "key": "s3-l2-relay",
+              "sha256": "a14e1062cfd2a0c5e2bc0f5e1348715d1d600b05ebb8836e45006a9bd8eaba17"
+            },
+            {
+              "key": "s3-l2-integrations",
+              "sha256": "757d77be9f8fb5b9f5d9541e23eef86b71c088156f63a77148a83fbdb2521a26"
+            }
+          ],
+          "historical_review_refs": [
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J1-L3-adoption-v1.json",
+              "sha256": "7e2cbb9bfb6a3c14efe86e4672e6743053c9d3a69b6e3fd7bc9554ef7e32f035",
+              "scope": "ORIGINAL_ONLY"
+            },
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J2-L3-adoption-v1.json",
+              "sha256": "d0396f43d2cf9aafb698f1134b8bca40e6b0660926b97de8f781c89922e2b3a0",
+              "scope": "ORIGINAL_ONLY"
+            }
+          ],
+          "review_scope": "changed claims, affected dependencies, preserved scope, explicit limitations; no blanket historical redo",
+          "new_decisions": []
+        }
+      ]
+    },
+    {
+      "layer": 4,
+      "dispatch_status": "WAIT_PREDECESSOR_ADMISSION",
+      "units": [
+        {
+          "key": "s3-l4-entry",
+          "path": "docs/atlas-genesis-requalification/review-intake-s3-28/l4-entry.md",
+          "sha256": "1a1d9635c40201121cf7caf869bf23f3978491586022d8e241fd27917942bed2",
+          "predecessors": [
+            {
+              "key": "s3-l3-flows",
+              "sha256": "f5806cefc6656a183fcb00e5ab7f4344ca11b184bf0190797e735f36794e75e7"
+            },
+            {
+              "key": "s3-l1-maestro",
+              "sha256": "652118440362cc53e6878538a4492dcb7c45cd5678d33d41c3e0ee23b7bc29f3"
+            },
+            {
+              "key": "s3-l1-relay",
+              "sha256": "7a3a4be0ae01b0880a41326a97a9d6b1d45bd47657b00ffd1336541cb47285e0"
+            },
+            {
+              "key": "s3-l1-integrations",
+              "sha256": "eb20b061db0aabce13ac5e08ad3229524bf5efe6c6ba7d9b210710151e16be39"
+            }
+          ],
+          "historical_review_refs": [
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/close-j1-entry.json",
+              "sha256": "6f1ea7109b485484a3d767d439579d171e245e189b98dc59c36a22806c1ca620",
+              "scope": "ORIGINAL_ONLY"
+            },
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/close-j2-entry.json",
+              "sha256": "65c16145a4d124821c3f571a6d701194ff961db2be3e45a142579f0125363391",
+              "scope": "ORIGINAL_ONLY"
+            }
+          ],
+          "review_scope": "changed claims, affected dependencies, preserved scope, explicit limitations; no blanket historical redo",
+          "new_decisions": []
+        },
+        {
+          "key": "s3-l4-ownership",
+          "path": "docs/atlas-genesis-requalification/review-intake-s3-28/l4-ownership.md",
+          "sha256": "c2aac49f378bee50e3ec6a5f9457842a9c5e040b079eb1b8f728bd02bfd800b9",
+          "predecessors": [
+            {
+              "key": "s3-l3-flows",
+              "sha256": "f5806cefc6656a183fcb00e5ab7f4344ca11b184bf0190797e735f36794e75e7"
+            },
+            {
+              "key": "s3-l1-maestro",
+              "sha256": "652118440362cc53e6878538a4492dcb7c45cd5678d33d41c3e0ee23b7bc29f3"
+            },
+            {
+              "key": "s3-l1-integrations",
+              "sha256": "eb20b061db0aabce13ac5e08ad3229524bf5efe6c6ba7d9b210710151e16be39"
+            }
+          ],
+          "historical_review_refs": [
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J1-L4-adoption-v4.json",
+              "sha256": "bdca866b628f399b35783ca339886f2aeb6ad5c91706fe07a06fd1777c18cf08",
+              "scope": "ORIGINAL_ONLY"
+            },
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J2-L4-adoption-v4.json",
+              "sha256": "216d1f335590509de8cfe008ff42efd2eee35b5941eb94bc5432386f569b10c1",
+              "scope": "ORIGINAL_ONLY"
+            }
+          ],
+          "review_scope": "changed claims, affected dependencies, preserved scope, explicit limitations; no blanket historical redo",
+          "new_decisions": []
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "path": "docs/atlas-genesis-requalification/review-intake-s3-28/l4-maintenance.md",
+          "sha256": "15afda5bd72da9c5a2aa3824399c4b6fd56a70f4197548525d9c2dc2dec03170",
+          "predecessors": [
+            {
+              "key": "s3-l3-flows",
+              "sha256": "f5806cefc6656a183fcb00e5ab7f4344ca11b184bf0190797e735f36794e75e7"
+            },
+            {
+              "key": "s3-l1-maestro",
+              "sha256": "652118440362cc53e6878538a4492dcb7c45cd5678d33d41c3e0ee23b7bc29f3"
+            },
+            {
+              "key": "s3-l1-relay",
+              "sha256": "7a3a4be0ae01b0880a41326a97a9d6b1d45bd47657b00ffd1336541cb47285e0"
+            },
+            {
+              "key": "s3-l1-integrations",
+              "sha256": "eb20b061db0aabce13ac5e08ad3229524bf5efe6c6ba7d9b210710151e16be39"
+            }
+          ],
+          "historical_review_refs": [
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J1-L4-adoption-v4.json",
+              "sha256": "bdca866b628f399b35783ca339886f2aeb6ad5c91706fe07a06fd1777c18cf08",
+              "scope": "ORIGINAL_ONLY"
+            },
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J2-L4-adoption-v4.json",
+              "sha256": "216d1f335590509de8cfe008ff42efd2eee35b5941eb94bc5432386f569b10c1",
+              "scope": "ORIGINAL_ONLY"
+            }
+          ],
+          "review_scope": "changed claims, affected dependencies, preserved scope, explicit limitations; no blanket historical redo",
+          "new_decisions": []
+        },
+        {
+          "key": "s3-l4-operational",
+          "path": "docs/atlas-genesis-requalification/review-intake-s3-28/l4-operational.md",
+          "sha256": "874ac100afb2ae388a6e54ce34d047bbda6bcb2433ffaa4a47e27d2a44ba6c5d",
+          "predecessors": [
+            {
+              "key": "s3-l3-flows",
+              "sha256": "f5806cefc6656a183fcb00e5ab7f4344ca11b184bf0190797e735f36794e75e7"
+            },
+            {
+              "key": "s3-l1-maestro",
+              "sha256": "652118440362cc53e6878538a4492dcb7c45cd5678d33d41c3e0ee23b7bc29f3"
+            },
+            {
+              "key": "s3-l1-relay",
+              "sha256": "7a3a4be0ae01b0880a41326a97a9d6b1d45bd47657b00ffd1336541cb47285e0"
+            },
+            {
+              "key": "s3-l1-integrations",
+              "sha256": "eb20b061db0aabce13ac5e08ad3229524bf5efe6c6ba7d9b210710151e16be39"
+            }
+          ],
+          "historical_review_refs": [
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J1-L4-adoption-v4.json",
+              "sha256": "bdca866b628f399b35783ca339886f2aeb6ad5c91706fe07a06fd1777c18cf08",
+              "scope": "ORIGINAL_ONLY"
+            },
+            {
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J2-L4-adoption-v4.json",
+              "sha256": "216d1f335590509de8cfe008ff42efd2eee35b5941eb94bc5432386f569b10c1",
+              "scope": "ORIGINAL_ONLY"
+            }
+          ],
+          "review_scope": "changed claims, affected dependencies, preserved scope, explicit limitations; no blanket historical redo",
+          "new_decisions": []
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "No claim of semantic approval from mechanical verification; original receipt bytes remain historical and tied to original bodies.",
+    "Current product comparison remains pinned to the recorded baseline, not current dev. Later product revisions require scoped comparison.",
+    "Targeted comparisons (serve/Claude host/MCP) and delegated runtime, verification-plan equivalence, actual packaging/installation, and production enforcement remain unqualified.",
+    "No product test, native bind, publication, index/read, activation, or new J1/J2 executed."
+  ],
+  "state": "REQUEST_PREPARED_NOT_DISPATCHED"
+}

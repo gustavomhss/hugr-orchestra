@@ -1,0 +1,781 @@
+{
+  "schema": "genesis-s3-persisted-candidate-set/v1",
+  "verified_commit": "950c77f17a3241d8bee5560d3dd4666de3791fd7",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "original_package": {
+    "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/native-package.v5r2-reviewed.json",
+    "git_blob_sha": "511d1c9bbe02556af1771a6a898ce8447b90b766"
+  },
+  "routing": {
+    "path": "docs/atlas-genesis-requalification/s3-shared-source-routing-18.json",
+    "git_blob_sha": "77aa67d2bc6e6282a90105bc3812ec75c195422c"
+  },
+  "counts": {
+    "documents": 11,
+    "bytes": 140311,
+    "build_edges": 23,
+    "source_reference_occurrences": 2030,
+    "scoped_line_replacements": 139,
+    "entry_catalog_h2": 18,
+    "distinct_historical_receipts": 14
+  },
+  "documents": [
+    {
+      "key": "s3-l1-maestro",
+      "layer": 1,
+      "original": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/bodies/l1-maestro.md",
+        "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+        "git_blob_sha": "2771a4efb6ef054d647ceea8a356dc1c3a8afd89",
+        "sha256": "75b4438d79ebd9667db94f03a6fea884329cd5c72e2c69f649eff1047e7b1918",
+        "byte_length": 19752
+      },
+      "candidate": {
+        "path": "docs/atlas-genesis-requalification/review-intake-s3-25/l1-maestro.md",
+        "sha256": "652118440362cc53e6878538a4492dcb7c45cd5678d33d41c3e0ee23b7bc29f3",
+        "byte_length": 16102,
+        "preparation_ceiling": 20000,
+        "git_blob_sha": "fbb53a23249db00eb9386c436b200bba515a82f0",
+        "h2_count": 7,
+        "persisted_verification": "PASS_SHA256_UTF8_BYTE_LIMIT_H2_UNIQUENESS_FINAL_NEWLINE"
+      },
+      "intake": {
+        "path": "docs/atlas-genesis-requalification/s3-maestro-integrations-l1-intake-25.json",
+        "git_blob_sha": "bfbb9aa9921ffab3302525a77a7f873651b4cc6b"
+      },
+      "build_dependencies": [],
+      "source_reference_count": 86,
+      "route_counts": {
+        "HISTORICAL_PROTOCOL_ONLY": 5,
+        "CURRENT_SOURCE_DELTA_REVIEW": 30,
+        "CURRENT_EXACT_REUSE_CANDIDATE": 50,
+        "CURRENT_PATH_MISSING_FOLLOWUP": 1
+      },
+      "patch_count": 23,
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/judgments/J1-L1-A-v1-final.md",
+          "sha256": "20b148e9540e6de0238c6699b02f12ed2cad31bb0e14941ca462bffb2d9a0bbd",
+          "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+          "git_blob_sha": "d5b39927ed3c56e5b09e2bfa63c9c4ca659831ea",
+          "scope": "ORIGINAL_BODY_ONLY"
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/judgments/J2-L1-A-v1-final.md",
+          "sha256": "a85a4c67e691c2da7d8e7f71d4bbd3f0e22f006f8a1c11e8d750f46d3687735c",
+          "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+          "git_blob_sha": "64273cbe20443e27f6182f345c7fb58eaf7c5123",
+          "scope": "ORIGINAL_BODY_ONLY"
+        }
+      ],
+      "semantic_admission": "PENDING",
+      "runtime_binding": "PENDING",
+      "publication": "NOT_RUN",
+      "activation": "NOT_RUN"
+    },
+    {
+      "key": "s3-l1-relay",
+      "layer": 1,
+      "original": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/bodies/l1-relay.md",
+        "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+        "git_blob_sha": "3b9788cb4cf709f80f663364cf4ca5874b9a8c8d",
+        "encoding": "utf-8",
+        "byte_length": 23932,
+        "sha256": "369d2610ba4507a0950bd16cfce045dede276b67dee05f5d0086ef9ea503ffcb"
+      },
+      "candidate": {
+        "path": "docs/atlas-genesis-requalification/review-intake-s3-20/l1-relay.md",
+        "sha256": "7a3a4be0ae01b0880a41326a97a9d6b1d45bd47657b00ffd1336541cb47285e0",
+        "byte_length": 22466,
+        "preparation_ceiling": 24000,
+        "git_blob_sha": "4bdfcaac0b796cf87b6777d60a7dcb25406005ba",
+        "h2_count": 7,
+        "persisted_verification": "PASS_SHA256_UTF8_BYTE_LIMIT_H2_UNIQUENESS_FINAL_NEWLINE"
+      },
+      "intake": {
+        "path": "docs/atlas-genesis-requalification/s3-relay-l1-intake-20.json",
+        "git_blob_sha": "586d39962538789465fb9ccbd28e0d144f51ce7f"
+      },
+      "build_dependencies": [],
+      "source_reference_count": 109,
+      "route_counts": {
+        "HISTORICAL_PROTOCOL_ONLY": 5,
+        "CURRENT_SOURCE_DELTA_REVIEW": 9,
+        "CURRENT_EXACT_REUSE_CANDIDATE": 95
+      },
+      "patch_count": 12,
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/judgments/J1-L1-B-v2.json",
+          "sha256": "e5a2d69f618dbc35adc3a635a57c480be497a738b0ab7306249d2364f0de38bc",
+          "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+          "git_blob_sha": "66d784313facbd2f0dcb184f199e587ac41cd8ed",
+          "scope": "ORIGINAL_L1B_BODY_ONLY"
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/judgments/J2-L1-B-v2.json",
+          "sha256": "5e6ea8916baeeae4aad90a058937f337605955ec44a989ef9a0622ab3c1efc77",
+          "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+          "git_blob_sha": "b5c14a568600c64e1c599c7fad30bbc74239d202",
+          "scope": "ORIGINAL_L1B_BODY_ONLY"
+        }
+      ],
+      "semantic_admission": "PENDING",
+      "runtime_binding": "PENDING",
+      "publication": "NOT_RUN",
+      "activation": "NOT_RUN"
+    },
+    {
+      "key": "s3-l1-integrations",
+      "layer": 1,
+      "original": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/bodies/l1-integrations.md",
+        "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+        "git_blob_sha": "42800afbd5bdd0ca51c4e0eab136e9de31f7673f",
+        "sha256": "81685f16fb32aae6958671939413d121e4f5babaf01d3b9565b03a50f7842e8a",
+        "byte_length": 23985
+      },
+      "candidate": {
+        "path": "docs/atlas-genesis-requalification/review-intake-s3-25/l1-integrations.md",
+        "sha256": "eb20b061db0aabce13ac5e08ad3229524bf5efe6c6ba7d9b210710151e16be39",
+        "byte_length": 17524,
+        "preparation_ceiling": 24000,
+        "git_blob_sha": "8e2ed7c6d871a8f48d5ce4ca86369201537ca623",
+        "h2_count": 11,
+        "persisted_verification": "PASS_SHA256_UTF8_BYTE_LIMIT_H2_UNIQUENESS_FINAL_NEWLINE"
+      },
+      "intake": {
+        "path": "docs/atlas-genesis-requalification/s3-maestro-integrations-l1-intake-25.json",
+        "git_blob_sha": "bfbb9aa9921ffab3302525a77a7f873651b4cc6b"
+      },
+      "build_dependencies": [],
+      "source_reference_count": 91,
+      "route_counts": {
+        "HISTORICAL_PROTOCOL_ONLY": 5,
+        "CURRENT_SOURCE_DELTA_REVIEW": 33,
+        "CURRENT_EXACT_REUSE_CANDIDATE": 46,
+        "EXACT_RELOCATION_CANDIDATE_SCOPED_TREE": 6,
+        "CURRENT_PATH_MISSING_FOLLOWUP": 1
+      },
+      "patch_count": 30,
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/judgments/J1-L1-C-v3.json",
+          "sha256": "1f60db67ea177bde0fae1f4f4ce2c30d356e527e8ca4e478218fc0c068796706",
+          "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+          "git_blob_sha": "d971a9b40767049bf4ff972110062f79c44de1eb",
+          "scope": "ORIGINAL_BODY_ONLY"
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/judgments/J2-L1-C-v3.json",
+          "sha256": "57f762e9e074b81044dfb308885b366afe59c189a941d2125f0404601a15a893",
+          "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+          "git_blob_sha": "03005b952dc5658547c6f909f83e1a09fe0e28d3",
+          "scope": "ORIGINAL_BODY_ONLY"
+        }
+      ],
+      "semantic_admission": "PENDING",
+      "runtime_binding": "PENDING",
+      "publication": "NOT_RUN",
+      "activation": "NOT_RUN"
+    },
+    {
+      "key": "s3-l2-maestro",
+      "layer": 2,
+      "original": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/bodies/l2-maestro.md",
+        "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+        "git_blob_sha": "6d027986cab10b1769415da8d70b3ec0a24dadb8",
+        "sha256": "5907c7745c2533529d3039f9d8635f76bd98aeefaa5612b8594723341d258012",
+        "byte_length": 6979
+      },
+      "candidate": {
+        "path": "docs/atlas-genesis-requalification/review-intake-s3-26/l2-maestro.md",
+        "sha256": "20af201cf95e6ea7acff657d9f12731d77e6be5d909e9c6c2e7d8ddd0215638d",
+        "byte_length": 7281,
+        "preparation_ceiling": 14000,
+        "git_blob_sha": "3495da2c07f7044276e7f232f7aee53746be4b96",
+        "h2_count": 5,
+        "persisted_verification": "PASS_SHA256_UTF8_BYTE_LIMIT_H2_UNIQUENESS_FINAL_NEWLINE"
+      },
+      "intake": {
+        "path": "docs/atlas-genesis-requalification/s3-local-l2-intake-26.json",
+        "git_blob_sha": "4ffe047896aa981d6fecdaee9a00f689451e4854"
+      },
+      "build_dependencies": [
+        {
+          "key": "s3-l1-maestro",
+          "path": "docs/atlas-genesis-requalification/review-intake-s3-25/l1-maestro.md",
+          "sha256": "652118440362cc53e6878538a4492dcb7c45cd5678d33d41c3e0ee23b7bc29f3",
+          "state": "DRAFT_NOT_ADMITTED"
+        },
+        {
+          "key": "s3-l1-integrations",
+          "path": "docs/atlas-genesis-requalification/review-intake-s3-25/l1-integrations.md",
+          "sha256": "eb20b061db0aabce13ac5e08ad3229524bf5efe6c6ba7d9b210710151e16be39",
+          "state": "DRAFT_NOT_ADMITTED"
+        }
+      ],
+      "source_reference_count": 160,
+      "route_counts": {
+        "HISTORICAL_PROTOCOL_ONLY": 5,
+        "CURRENT_SOURCE_DELTA_REVIEW": 55,
+        "CURRENT_EXACT_REUSE_CANDIDATE": 92,
+        "CURRENT_PATH_MISSING_FOLLOWUP": 2,
+        "EXACT_RELOCATION_CANDIDATE_SCOPED_TREE": 6
+      },
+      "patch_count": 10,
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J1-L2-v2.json",
+          "sha256": "9f096355bf30ab98c259bab5e8bed75bc94febc3b0896a2c6b079d6b2c5724e3",
+          "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+          "git_blob_sha": "e906f8a710267bb64e502dbd843ea4de528414f2",
+          "scope": "ORIGINAL_L2_ALL_V2_BODIES_ONLY"
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J2-L2-v2.json",
+          "sha256": "4b24168d4033d6c5695f3e260b056558bdc1d3697cbee833547e6eb529470741",
+          "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+          "git_blob_sha": "9a41e8bcfad8e61c266b0c309a371b0d56ae0228",
+          "scope": "ORIGINAL_L2_ALL_V2_BODIES_ONLY"
+        }
+      ],
+      "semantic_admission": "PENDING",
+      "runtime_binding": "PENDING",
+      "publication": "NOT_RUN",
+      "activation": "NOT_RUN"
+    },
+    {
+      "key": "s3-l2-relay",
+      "layer": 2,
+      "original": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/bodies/l2-relay.md",
+        "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+        "git_blob_sha": "a0ac19550eef9996ffd3d06561afda2c60272a1f",
+        "sha256": "ebeef855436f687189c081b5a47ade29a2e716b0284613daaa0515f32d333037",
+        "byte_length": 7235
+      },
+      "candidate": {
+        "path": "docs/atlas-genesis-requalification/review-intake-s3-26/l2-relay.md",
+        "sha256": "a14e1062cfd2a0c5e2bc0f5e1348715d1d600b05ebb8836e45006a9bd8eaba17",
+        "byte_length": 7877,
+        "preparation_ceiling": 14000,
+        "git_blob_sha": "80f7a419ac5cb46c332b964efb2e07a945e525e9",
+        "h2_count": 6,
+        "persisted_verification": "PASS_SHA256_UTF8_BYTE_LIMIT_H2_UNIQUENESS_FINAL_NEWLINE"
+      },
+      "intake": {
+        "path": "docs/atlas-genesis-requalification/s3-local-l2-intake-26.json",
+        "git_blob_sha": "4ffe047896aa981d6fecdaee9a00f689451e4854"
+      },
+      "build_dependencies": [
+        {
+          "key": "s3-l1-relay",
+          "path": "docs/atlas-genesis-requalification/review-intake-s3-20/l1-relay.md",
+          "sha256": "7a3a4be0ae01b0880a41326a97a9d6b1d45bd47657b00ffd1336541cb47285e0",
+          "state": "DRAFT_NOT_ADMITTED"
+        }
+      ],
+      "source_reference_count": 109,
+      "route_counts": {
+        "HISTORICAL_PROTOCOL_ONLY": 5,
+        "CURRENT_SOURCE_DELTA_REVIEW": 9,
+        "CURRENT_EXACT_REUSE_CANDIDATE": 95
+      },
+      "patch_count": 7,
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J1-L2-v2.json",
+          "sha256": "9f096355bf30ab98c259bab5e8bed75bc94febc3b0896a2c6b079d6b2c5724e3",
+          "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+          "git_blob_sha": "e906f8a710267bb64e502dbd843ea4de528414f2",
+          "scope": "ORIGINAL_L2_ALL_V2_BODIES_ONLY"
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J2-L2-v2.json",
+          "sha256": "4b24168d4033d6c5695f3e260b056558bdc1d3697cbee833547e6eb529470741",
+          "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+          "git_blob_sha": "9a41e8bcfad8e61c266b0c309a371b0d56ae0228",
+          "scope": "ORIGINAL_L2_ALL_V2_BODIES_ONLY"
+        }
+      ],
+      "semantic_admission": "PENDING",
+      "runtime_binding": "PENDING",
+      "publication": "NOT_RUN",
+      "activation": "NOT_RUN"
+    },
+    {
+      "key": "s3-l2-integrations",
+      "layer": 2,
+      "original": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/bodies/l2-integrations.md",
+        "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+        "git_blob_sha": "e797b8391ef9612a7f63325cc4c8ea647d9643ea",
+        "sha256": "90c2c94bf63580c676f88a7065fd3cadb4e6fd6332c99c9f9d9534d56086d259",
+        "byte_length": 6968
+      },
+      "candidate": {
+        "path": "docs/atlas-genesis-requalification/review-intake-s3-26/l2-integrations.md",
+        "sha256": "757d77be9f8fb5b9f5d9541e23eef86b71c088156f63a77148a83fbdb2521a26",
+        "byte_length": 8049,
+        "preparation_ceiling": 14000,
+        "git_blob_sha": "2ed482f24cf23d264a3ddeb563d9cc52e5b481d4",
+        "h2_count": 6,
+        "persisted_verification": "PASS_SHA256_UTF8_BYTE_LIMIT_H2_UNIQUENESS_FINAL_NEWLINE"
+      },
+      "intake": {
+        "path": "docs/atlas-genesis-requalification/s3-local-l2-intake-26.json",
+        "git_blob_sha": "4ffe047896aa981d6fecdaee9a00f689451e4854"
+      },
+      "build_dependencies": [
+        {
+          "key": "s3-l1-maestro",
+          "path": "docs/atlas-genesis-requalification/review-intake-s3-25/l1-maestro.md",
+          "sha256": "652118440362cc53e6878538a4492dcb7c45cd5678d33d41c3e0ee23b7bc29f3",
+          "state": "DRAFT_NOT_ADMITTED"
+        },
+        {
+          "key": "s3-l1-integrations",
+          "path": "docs/atlas-genesis-requalification/review-intake-s3-25/l1-integrations.md",
+          "sha256": "eb20b061db0aabce13ac5e08ad3229524bf5efe6c6ba7d9b210710151e16be39",
+          "state": "DRAFT_NOT_ADMITTED"
+        }
+      ],
+      "source_reference_count": 160,
+      "route_counts": {
+        "HISTORICAL_PROTOCOL_ONLY": 5,
+        "CURRENT_SOURCE_DELTA_REVIEW": 55,
+        "CURRENT_EXACT_REUSE_CANDIDATE": 92,
+        "CURRENT_PATH_MISSING_FOLLOWUP": 2,
+        "EXACT_RELOCATION_CANDIDATE_SCOPED_TREE": 6
+      },
+      "patch_count": 14,
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J1-L2-v2.json",
+          "sha256": "9f096355bf30ab98c259bab5e8bed75bc94febc3b0896a2c6b079d6b2c5724e3",
+          "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+          "git_blob_sha": "e906f8a710267bb64e502dbd843ea4de528414f2",
+          "scope": "ORIGINAL_L2_ALL_V2_BODIES_ONLY"
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J2-L2-v2.json",
+          "sha256": "4b24168d4033d6c5695f3e260b056558bdc1d3697cbee833547e6eb529470741",
+          "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+          "git_blob_sha": "9a41e8bcfad8e61c266b0c309a371b0d56ae0228",
+          "scope": "ORIGINAL_L2_ALL_V2_BODIES_ONLY"
+        }
+      ],
+      "semantic_admission": "PENDING",
+      "runtime_binding": "PENDING",
+      "publication": "NOT_RUN",
+      "activation": "NOT_RUN"
+    },
+    {
+      "key": "s3-l3-flows",
+      "layer": 3,
+      "original": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/bodies/l3-flows.md",
+        "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+        "git_blob_sha": "0e4b6dc79d81e893f26dd6c42ba49b34de1100fa",
+        "sha256": "17c3d7fdd7f693d66eefc29df3928d5bda449387db77a016a9b7b1f3cc3f0b99",
+        "byte_length": 13637
+      },
+      "candidate": {
+        "path": "docs/atlas-genesis-requalification/review-intake-s3-27/l3-flows.md",
+        "sha256": "f5806cefc6656a183fcb00e5ab7f4344ca11b184bf0190797e735f36794e75e7",
+        "byte_length": 16557,
+        "preparation_ceiling": 18000,
+        "git_blob_sha": "1d5c5efa2054f7bc61cee36495b5c651bf52f1d1",
+        "h2_count": 7,
+        "persisted_verification": "PASS_SHA256_UTF8_BYTE_LIMIT_H2_UNIQUENESS_FINAL_NEWLINE"
+      },
+      "intake": {
+        "path": "docs/atlas-genesis-requalification/s3-flow-l3-intake-27.json",
+        "git_blob_sha": "d8ef4bdf8d7c4e0bee9c374789f4ed7e230d86cd"
+      },
+      "build_dependencies": [
+        {
+          "key": "s3-l2-maestro",
+          "path": "docs/atlas-genesis-requalification/review-intake-s3-26/l2-maestro.md",
+          "sha256": "20af201cf95e6ea7acff657d9f12731d77e6be5d909e9c6c2e7d8ddd0215638d",
+          "state": "DRAFT_NOT_ADMITTED"
+        },
+        {
+          "key": "s3-l2-relay",
+          "path": "docs/atlas-genesis-requalification/review-intake-s3-26/l2-relay.md",
+          "sha256": "a14e1062cfd2a0c5e2bc0f5e1348715d1d600b05ebb8836e45006a9bd8eaba17",
+          "state": "DRAFT_NOT_ADMITTED"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "path": "docs/atlas-genesis-requalification/review-intake-s3-26/l2-integrations.md",
+          "sha256": "757d77be9f8fb5b9f5d9541e23eef86b71c088156f63a77148a83fbdb2521a26",
+          "state": "DRAFT_NOT_ADMITTED"
+        }
+      ],
+      "source_reference_count": 263,
+      "route_counts": {
+        "HISTORICAL_PROTOCOL_ONLY": 5,
+        "CURRENT_SOURCE_DELTA_REVIEW": 63,
+        "CURRENT_EXACT_REUSE_CANDIDATE": 187,
+        "CURRENT_PATH_MISSING_FOLLOWUP": 2,
+        "EXACT_RELOCATION_CANDIDATE_SCOPED_TREE": 6
+      },
+      "patch_count": 10,
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J1-L3-adoption-v1.json",
+          "sha256": "7e2cbb9bfb6a3c14efe86e4672e6743053c9d3a69b6e3fd7bc9554ef7e32f035",
+          "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+          "git_blob_sha": "410451053d988863932333fa7fd307e3aa64734a",
+          "scope": "ORIGINAL_L3_ADOPTION_V1_BODY_ONLY"
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J2-L3-adoption-v1.json",
+          "sha256": "d0396f43d2cf9aafb698f1134b8bca40e6b0660926b97de8f781c89922e2b3a0",
+          "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+          "git_blob_sha": "aaffaf8aabccaedee49b31aa0ce35fd531c362fa",
+          "scope": "ORIGINAL_L3_ADOPTION_V1_BODY_ONLY"
+        }
+      ],
+      "semantic_admission": "PENDING",
+      "runtime_binding": "PENDING",
+      "publication": "NOT_RUN",
+      "activation": "NOT_RUN"
+    },
+    {
+      "key": "s3-l4-entry",
+      "layer": 4,
+      "original": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/bodies/l4-entry.md",
+        "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+        "git_blob_sha": "65f2b4070c1d3c91d8f4b787b996884d2f0d67f6",
+        "sha256": "956c65d3b4948c12bd93ebd749efec92ef383fb5088f89cfdef4727b780fd790",
+        "byte_length": 8318
+      },
+      "candidate": {
+        "path": "docs/atlas-genesis-requalification/review-intake-s3-28/l4-entry.md",
+        "sha256": "1a1d9635c40201121cf7caf869bf23f3978491586022d8e241fd27917942bed2",
+        "byte_length": 10148,
+        "preparation_ceiling": 16000,
+        "ceiling_basis": "conservative inherited L4 v4 ceiling; selected v5r2 entry recipe has no separate cap",
+        "git_blob_sha": "7df31a292d179de6026369c35753d41035cb7a13",
+        "h2_count": 6,
+        "persisted_verification": "PASS_SHA256_UTF8_BYTE_LIMIT_H2_UNIQUENESS_FINAL_NEWLINE"
+      },
+      "intake": {
+        "path": "docs/atlas-genesis-requalification/s3-root-l4-intake-28.json",
+        "git_blob_sha": "945c35772bbf7ae323f5b63875bf0aa741954f37"
+      },
+      "build_dependencies": [
+        {
+          "key": "s3-l3-flows",
+          "path": "docs/atlas-genesis-requalification/review-intake-s3-27/l3-flows.md",
+          "sha256": "f5806cefc6656a183fcb00e5ab7f4344ca11b184bf0190797e735f36794e75e7",
+          "state": "DRAFT_NOT_ADMITTED"
+        },
+        {
+          "key": "s3-l1-maestro",
+          "path": "docs/atlas-genesis-requalification/review-intake-s3-25/l1-maestro.md",
+          "sha256": "652118440362cc53e6878538a4492dcb7c45cd5678d33d41c3e0ee23b7bc29f3",
+          "state": "DRAFT_NOT_ADMITTED"
+        },
+        {
+          "key": "s3-l1-relay",
+          "path": "docs/atlas-genesis-requalification/review-intake-s3-20/l1-relay.md",
+          "sha256": "7a3a4be0ae01b0880a41326a97a9d6b1d45bd47657b00ffd1336541cb47285e0",
+          "state": "DRAFT_NOT_ADMITTED"
+        },
+        {
+          "key": "s3-l1-integrations",
+          "path": "docs/atlas-genesis-requalification/review-intake-s3-25/l1-integrations.md",
+          "sha256": "eb20b061db0aabce13ac5e08ad3229524bf5efe6c6ba7d9b210710151e16be39",
+          "state": "DRAFT_NOT_ADMITTED"
+        }
+      ],
+      "source_reference_count": 263,
+      "route_counts": {
+        "HISTORICAL_PROTOCOL_ONLY": 5,
+        "CURRENT_SOURCE_DELTA_REVIEW": 63,
+        "CURRENT_EXACT_REUSE_CANDIDATE": 187,
+        "CURRENT_PATH_MISSING_FOLLOWUP": 2,
+        "EXACT_RELOCATION_CANDIDATE_SCOPED_TREE": 6
+      },
+      "patch_count": 6,
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/close-j1-entry.json",
+          "sha256": "6f1ea7109b485484a3d767d439579d171e245e189b98dc59c36a22806c1ca620",
+          "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+          "git_blob_sha": "bc797ee43500b08ec4a8e02a5d25e6ca17bde67e",
+          "scope": "ORIGINAL_V5R2_ENTRY_ONLY"
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/close-j2-entry.json",
+          "sha256": "65c16145a4d124821c3f571a6d701194ff961db2be3e45a142579f0125363391",
+          "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+          "git_blob_sha": "d1da0adae5d245cedd075710a8907f31d0477c0b",
+          "scope": "ORIGINAL_V5R2_ENTRY_ONLY"
+        }
+      ],
+      "semantic_admission": "PENDING",
+      "runtime_binding": "PENDING",
+      "publication": "NOT_RUN",
+      "activation": "NOT_RUN"
+    },
+    {
+      "key": "s3-l4-ownership",
+      "layer": 4,
+      "original": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/bodies/l4-ownership.md",
+        "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+        "git_blob_sha": "98b635f058224fec5f616d224d2b157ada1c30e7",
+        "sha256": "a09dfcf8b6733c20b36be5228d2bd315533473983c4d20af3a9d2e60e4fc0c4b",
+        "byte_length": 6934
+      },
+      "candidate": {
+        "path": "docs/atlas-genesis-requalification/review-intake-s3-28/l4-ownership.md",
+        "sha256": "c2aac49f378bee50e3ec6a5f9457842a9c5e040b079eb1b8f728bd02bfd800b9",
+        "byte_length": 9424,
+        "preparation_ceiling": 16000,
+        "ceiling_basis": "L4-adoption-v4 historical 16000-byte ceiling",
+        "git_blob_sha": "1cf796f880c403ebc6fe88e51913a004ee429a25",
+        "h2_count": 7,
+        "persisted_verification": "PASS_SHA256_UTF8_BYTE_LIMIT_H2_UNIQUENESS_FINAL_NEWLINE"
+      },
+      "intake": {
+        "path": "docs/atlas-genesis-requalification/s3-root-l4-intake-28.json",
+        "git_blob_sha": "945c35772bbf7ae323f5b63875bf0aa741954f37"
+      },
+      "build_dependencies": [
+        {
+          "key": "s3-l3-flows",
+          "path": "docs/atlas-genesis-requalification/review-intake-s3-27/l3-flows.md",
+          "sha256": "f5806cefc6656a183fcb00e5ab7f4344ca11b184bf0190797e735f36794e75e7",
+          "state": "DRAFT_NOT_ADMITTED"
+        },
+        {
+          "key": "s3-l1-maestro",
+          "path": "docs/atlas-genesis-requalification/review-intake-s3-25/l1-maestro.md",
+          "sha256": "652118440362cc53e6878538a4492dcb7c45cd5678d33d41c3e0ee23b7bc29f3",
+          "state": "DRAFT_NOT_ADMITTED"
+        },
+        {
+          "key": "s3-l1-integrations",
+          "path": "docs/atlas-genesis-requalification/review-intake-s3-25/l1-integrations.md",
+          "sha256": "eb20b061db0aabce13ac5e08ad3229524bf5efe6c6ba7d9b210710151e16be39",
+          "state": "DRAFT_NOT_ADMITTED"
+        }
+      ],
+      "source_reference_count": 263,
+      "route_counts": {
+        "HISTORICAL_PROTOCOL_ONLY": 5,
+        "CURRENT_SOURCE_DELTA_REVIEW": 63,
+        "CURRENT_EXACT_REUSE_CANDIDATE": 187,
+        "CURRENT_PATH_MISSING_FOLLOWUP": 2,
+        "EXACT_RELOCATION_CANDIDATE_SCOPED_TREE": 6
+      },
+      "patch_count": 7,
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J1-L4-adoption-v4.json",
+          "sha256": "bdca866b628f399b35783ca339886f2aeb6ad5c91706fe07a06fd1777c18cf08",
+          "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+          "git_blob_sha": "0827baa4cf71bb057c546bbd859987d6c672eeff",
+          "scope": "ORIGINAL_L4_ADOPTION_V4_BODY_ONLY"
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J2-L4-adoption-v4.json",
+          "sha256": "216d1f335590509de8cfe008ff42efd2eee35b5941eb94bc5432386f569b10c1",
+          "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+          "git_blob_sha": "bea1d3fff034d44cee548b4506cebbc8f5a83473",
+          "scope": "ORIGINAL_L4_ADOPTION_V4_BODY_ONLY"
+        }
+      ],
+      "semantic_admission": "PENDING",
+      "runtime_binding": "PENDING",
+      "publication": "NOT_RUN",
+      "activation": "NOT_RUN"
+    },
+    {
+      "key": "s3-l4-maintenance",
+      "layer": 4,
+      "original": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/bodies/l4-maintenance.md",
+        "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+        "git_blob_sha": "7b63b8cda5594c77d9abc114c1d2ea6b9b3be4d5",
+        "sha256": "d5d7a91cfd94691f7c3221e65d87f7042f586c40d0aca9bf7868e5e34da8bb91",
+        "byte_length": 9724
+      },
+      "candidate": {
+        "path": "docs/atlas-genesis-requalification/review-intake-s3-28/l4-maintenance.md",
+        "sha256": "15afda5bd72da9c5a2aa3824399c4b6fd56a70f4197548525d9c2dc2dec03170",
+        "byte_length": 12617,
+        "preparation_ceiling": 16000,
+        "ceiling_basis": "L4-adoption-v4 historical 16000-byte ceiling",
+        "git_blob_sha": "09641559e542347c2218b93e297644b3a3685c90",
+        "h2_count": 9,
+        "persisted_verification": "PASS_SHA256_UTF8_BYTE_LIMIT_H2_UNIQUENESS_FINAL_NEWLINE"
+      },
+      "intake": {
+        "path": "docs/atlas-genesis-requalification/s3-root-l4-intake-28.json",
+        "git_blob_sha": "945c35772bbf7ae323f5b63875bf0aa741954f37"
+      },
+      "build_dependencies": [
+        {
+          "key": "s3-l3-flows",
+          "path": "docs/atlas-genesis-requalification/review-intake-s3-27/l3-flows.md",
+          "sha256": "f5806cefc6656a183fcb00e5ab7f4344ca11b184bf0190797e735f36794e75e7",
+          "state": "DRAFT_NOT_ADMITTED"
+        },
+        {
+          "key": "s3-l1-maestro",
+          "path": "docs/atlas-genesis-requalification/review-intake-s3-25/l1-maestro.md",
+          "sha256": "652118440362cc53e6878538a4492dcb7c45cd5678d33d41c3e0ee23b7bc29f3",
+          "state": "DRAFT_NOT_ADMITTED"
+        },
+        {
+          "key": "s3-l1-relay",
+          "path": "docs/atlas-genesis-requalification/review-intake-s3-20/l1-relay.md",
+          "sha256": "7a3a4be0ae01b0880a41326a97a9d6b1d45bd47657b00ffd1336541cb47285e0",
+          "state": "DRAFT_NOT_ADMITTED"
+        },
+        {
+          "key": "s3-l1-integrations",
+          "path": "docs/atlas-genesis-requalification/review-intake-s3-25/l1-integrations.md",
+          "sha256": "eb20b061db0aabce13ac5e08ad3229524bf5efe6c6ba7d9b210710151e16be39",
+          "state": "DRAFT_NOT_ADMITTED"
+        }
+      ],
+      "source_reference_count": 263,
+      "route_counts": {
+        "HISTORICAL_PROTOCOL_ONLY": 5,
+        "CURRENT_SOURCE_DELTA_REVIEW": 63,
+        "CURRENT_EXACT_REUSE_CANDIDATE": 187,
+        "CURRENT_PATH_MISSING_FOLLOWUP": 2,
+        "EXACT_RELOCATION_CANDIDATE_SCOPED_TREE": 6
+      },
+      "patch_count": 10,
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J1-L4-adoption-v4.json",
+          "sha256": "bdca866b628f399b35783ca339886f2aeb6ad5c91706fe07a06fd1777c18cf08",
+          "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+          "git_blob_sha": "0827baa4cf71bb057c546bbd859987d6c672eeff",
+          "scope": "ORIGINAL_L4_ADOPTION_V4_BODY_ONLY"
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J2-L4-adoption-v4.json",
+          "sha256": "216d1f335590509de8cfe008ff42efd2eee35b5941eb94bc5432386f569b10c1",
+          "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+          "git_blob_sha": "bea1d3fff034d44cee548b4506cebbc8f5a83473",
+          "scope": "ORIGINAL_L4_ADOPTION_V4_BODY_ONLY"
+        }
+      ],
+      "semantic_admission": "PENDING",
+      "runtime_binding": "PENDING",
+      "publication": "NOT_RUN",
+      "activation": "NOT_RUN"
+    },
+    {
+      "key": "s3-l4-operational",
+      "layer": 4,
+      "original": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/bodies/l4-operational.md",
+        "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+        "git_blob_sha": "5f2c2065d8cb652bef4b1e51aa9ca2b923198c47",
+        "sha256": "704d631906d268e2e326f23d85e9bb6dc80845a8e2191ef970bab1c24a8e34c1",
+        "byte_length": 9757
+      },
+      "candidate": {
+        "path": "docs/atlas-genesis-requalification/review-intake-s3-28/l4-operational.md",
+        "sha256": "874ac100afb2ae388a6e54ce34d047bbda6bcb2433ffaa4a47e27d2a44ba6c5d",
+        "byte_length": 12266,
+        "preparation_ceiling": 16000,
+        "ceiling_basis": "L4-adoption-v4 historical 16000-byte ceiling",
+        "git_blob_sha": "61932dd9a427b3c0b46b65f2edcca4c3948f4713",
+        "h2_count": 10,
+        "persisted_verification": "PASS_SHA256_UTF8_BYTE_LIMIT_H2_UNIQUENESS_FINAL_NEWLINE"
+      },
+      "intake": {
+        "path": "docs/atlas-genesis-requalification/s3-root-l4-intake-28.json",
+        "git_blob_sha": "945c35772bbf7ae323f5b63875bf0aa741954f37"
+      },
+      "build_dependencies": [
+        {
+          "key": "s3-l3-flows",
+          "path": "docs/atlas-genesis-requalification/review-intake-s3-27/l3-flows.md",
+          "sha256": "f5806cefc6656a183fcb00e5ab7f4344ca11b184bf0190797e735f36794e75e7",
+          "state": "DRAFT_NOT_ADMITTED"
+        },
+        {
+          "key": "s3-l1-maestro",
+          "path": "docs/atlas-genesis-requalification/review-intake-s3-25/l1-maestro.md",
+          "sha256": "652118440362cc53e6878538a4492dcb7c45cd5678d33d41c3e0ee23b7bc29f3",
+          "state": "DRAFT_NOT_ADMITTED"
+        },
+        {
+          "key": "s3-l1-relay",
+          "path": "docs/atlas-genesis-requalification/review-intake-s3-20/l1-relay.md",
+          "sha256": "7a3a4be0ae01b0880a41326a97a9d6b1d45bd47657b00ffd1336541cb47285e0",
+          "state": "DRAFT_NOT_ADMITTED"
+        },
+        {
+          "key": "s3-l1-integrations",
+          "path": "docs/atlas-genesis-requalification/review-intake-s3-25/l1-integrations.md",
+          "sha256": "eb20b061db0aabce13ac5e08ad3229524bf5efe6c6ba7d9b210710151e16be39",
+          "state": "DRAFT_NOT_ADMITTED"
+        }
+      ],
+      "source_reference_count": 263,
+      "route_counts": {
+        "HISTORICAL_PROTOCOL_ONLY": 5,
+        "CURRENT_SOURCE_DELTA_REVIEW": 63,
+        "CURRENT_EXACT_REUSE_CANDIDATE": 187,
+        "CURRENT_PATH_MISSING_FOLLOWUP": 2,
+        "EXACT_RELOCATION_CANDIDATE_SCOPED_TREE": 6
+      },
+      "patch_count": 10,
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J1-L4-adoption-v4.json",
+          "sha256": "bdca866b628f399b35783ca339886f2aeb6ad5c91706fe07a06fd1777c18cf08",
+          "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+          "git_blob_sha": "0827baa4cf71bb057c546bbd859987d6c672eeff",
+          "scope": "ORIGINAL_L4_ADOPTION_V4_BODY_ONLY"
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J2-L4-adoption-v4.json",
+          "sha256": "216d1f335590509de8cfe008ff42efd2eee35b5941eb94bc5432386f569b10c1",
+          "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+          "git_blob_sha": "bea1d3fff034d44cee548b4506cebbc8f5a83473",
+          "scope": "ORIGINAL_L4_ADOPTION_V4_BODY_ONLY"
+        }
+      ],
+      "semantic_admission": "PENDING",
+      "runtime_binding": "PENDING",
+      "publication": "NOT_RUN",
+      "activation": "NOT_RUN"
+    }
+  ],
+  "entry_catalog": {
+    "intermediate_keys": [
+      "s3-l1-relay",
+      "s3-l1-integrations"
+    ],
+    "exact_h2_count": 18,
+    "verified_against_candidate_bytes": true,
+    "runtime_read": "NOT_RUN"
+  },
+  "limits": [
+    "No claim of semantic approval from mechanical verification; original receipt bytes remain historical and tied to original bodies.",
+    "Current product comparison remains pinned to the recorded baseline, not current dev. Later product revisions require scoped comparison.",
+    "Targeted comparisons (serve/Claude host/MCP) and delegated runtime, verification-plan equivalence, actual packaging/installation, and production enforcement remain unqualified.",
+    "No product test, native bind, publication, index/read, activation, or new J1/J2 executed."
+  ],
+  "state": "COMPLETE_CANDIDATE_SET_NOT_ADMITTED"
+}
