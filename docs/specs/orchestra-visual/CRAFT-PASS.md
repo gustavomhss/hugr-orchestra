@@ -1236,3 +1236,62 @@ Source-level implementation checkpoint. Three atomic fast-forward product commit
 Source-level implementation checkpoint. Two atomic fast-forward product commits were applied to the existing craft branch. Related declarations supporting the same user-facing behavior are grouped; no-op substitutions are not counted. No manual CI dispatch, executed tests, rendered screenshots, branch creation or merge. Changes address evidence and reader presentation, focus and filter navigation, loading/error semantics, authored and technical text direction, and compact action geometry. No changes to Atlas knowledge generation, proof/receipt semantics, Inbox account acquisition, credential masking, reply confirmation, sending or triage rules. Pending qualification includes shared control regression checks, Atlas compact/RTL and recorded evidence rendering, Inbox keyboard/filter/reader journeys, source forms, palette parity, typecheck and guardrails. This is an implementation checkpoint, not acceptance evidence.
 
 **New cadence progress: 820 / 1,000 implemented, 0 / 1,000 qualified; block 4: 70 / 250.** 180 refinements remain before the consolidated qualification gate.
+
+### Block 4 — continuation: Relay editor and Board views
+
+| ID | Product refinement | Evidence commit | Evidence files (relative paths) |
+| --- | --- | --- | --- |
+| C0821 | Relay add-step search matches category and existing availability explanation as well as name/description | `ca29274e` | `relay/add-panel.tsx` |
+| C0822 | Relay add-step picker keeps its active index valid when the enabled inventory changes | `ca29274e` | `relay/add-panel.tsx` |
+| C0823 | Relay add-step picker scrolls only its own list to keep the highlighted entry visible | `ca29274e` | `relay/add-panel.tsx` |
+| C0824 | Relay add-step search uses a distinct list identity for its active-descendant relationship | `ca29274e` | `relay/add-panel.tsx` |
+| C0825 | Relay add-step search preserves authored direction and supports Escape to clear an active search | `ca29274e` | `relay/add-panel.tsx` |
+| C0826 | Relay add-step keyboard activation ignores composition, modified keys and repeated Enter | `ca29274e` | `relay/add-panel.tsx` |
+| C0827 | Relay add-step empty inventory and unavailable options expose distinct accessible states | `ca29274e` | `relay/add-panel.tsx` |
+| C0828 | Relay add-step categories have separate visual boundaries and option text preserves authored reading direction | `ca29274e` | `relay/add-panel.tsx`, `relay/relay.css` |
+| C0829 | Relay add-step selected option has a directional inset marker in addition to its background | `ca29274e` | `relay/relay.css` |
+| C0830 | Relay add-step drawer retains more inventory space in short windows and respects reduced motion | `ca29274e` | `relay/relay.css` |
+| C0831 | Relay canvas context menu focuses the menu itself when no actions are enabled | `ca29274e` | `relay/canvas-menu.tsx` |
+| C0832 | Relay canvas context menu supports Home/End and wraps keyboard movement through enabled choices without intercepting modified keys | `ca29274e` | `relay/canvas-menu.tsx` |
+| C0833 | Relay canvas context menu wraps authored labels with a contained visible scrollbar and larger touch targets | `ca29274e` | `relay/canvas-menu.tsx`, `relay/relay-canvas-refinement.css` |
+| C0834 | Relay node selection avoids repeated Space toggles and stops propagation of the handled key | `ca29274e` | `relay/canvas-node.tsx` |
+| C0835 | Relay node output ports expose the complete label on hover | `ca29274e` | `relay/canvas-node.tsx` |
+| C0836 | Relay phase rename avoids committing an unfinished IME composition | `ca29274e` | `relay/canvas-phase.tsx` |
+| C0837 | Relay editor document rename preserves authored direction and avoids premature blur during composition | `ca29274e` | `relay/editor-head.tsx` |
+| C0838 | Relay install switch vicinity exposes the pending install state | `ca29274e` | `relay/editor-head.tsx` |
+| C0839 | Relay editor issues and overflow menus expose their expanded state | `ca29274e` | `relay/editor-head.tsx` |
+| C0840 | Relay publish explanation uses a unique relationship to its disabled action | `ca29274e` | `relay/editor-head.tsx` |
+| C0841 | Relay save recovery exposes pending action state and wraps authored failure details | `ca29274e` | `relay/editor-head.tsx`, `relay/relay.css` |
+| C0842 | Relay save recovery links retain wrapping labels and reachable action targets | `ca29274e` | `relay/relay.css` |
+| C0843 | Relay canvas test, run and install banners expose their status text separately from decorative dots | `ca29274e` | `relay/canvas-banner.tsx` |
+| C0844 | Relay canvas banner retains full run summary identity and readable version metadata without shrinking status glyphs | `ca29274e` | `relay/canvas-banner.tsx`, `relay/relay-canvas-refinement.css` |
+| C0845 | Relay step instructions preserve authored direction in a bounded editor | `ca29274e` | `relay/details-params.tsx`, `relay/relay.css` |
+| C0846 | Relay selected skill description preserves authored direction | `ca29274e` | `relay/details-params.tsx` |
+| C0847 | Relay step parameter technical service names and command text retain technical reading direction without changing their contents | `ca29274e` | `relay/details-params.tsx` |
+| C0848 | Relay invalid checklist notice is announced without changing checklist validation | `ca29274e` | `relay/details-params.tsx` |
+| C0849 | Relay compact context attachment buttons wrap into reachable targets | `ca29274e` | `relay/relay.css` |
+| C0850 | Relay publish and other shared dialog confirmation actions expose pending state and authored error text | `ca29274e` | `relay/dialogs.tsx` |
+| C0851 | Relay shortcut reference keeps shortcut glyph order and fits narrow dialogs | `ca29274e` | `relay/dialogs.tsx`, `relay/relay.css` |
+| C0852 | Relay import definition has a bounded monospaced technical editor and associated readable validation error list | `ca29274e` | `relay/import-dialog.tsx`, `relay/relay.css` |
+| C0853 | Board project inventory announces updated counts and archived-loading status | `df77204e` | `board/views/overview.tsx` |
+| C0854 | Board project errors preserve authored direction | `df77204e` | `board/views/overview.tsx` |
+| C0855 | Board project card exposes which row is pending a lifecycle operation | `df77204e` | `board/views/overview.tsx` |
+| C0856 | Board project summary preserves exact project key and full authored goal identity | `df77204e` | `board/views/overview.tsx`, `board/views.css` |
+| C0857 | Board project card focus and narrow lifecycle action labels remain visible and reachable | `df77204e` | `board/views.css` |
+| C0858 | Board list filter text preserves authored identity and wraps long seat names | `df77204e` | `board/views/list-view.tsx`, `board/views.css` |
+| C0859 | Board list announces an empty filtered result | `df77204e` | `board/views/list-view.tsx` |
+| C0860 | Board epic group headings expose full titles and technical references | `df77204e` | `board/views/list-view.tsx` |
+| C0861 | Board issue row exposes its current selection | `df77204e` | `board/views/rows.tsx` |
+| C0862 | Board narrow issue rows retain issue reference and explicit stage even when desktop columns are hidden | `df77204e` | `board/views/rows.tsx`, `board/views.css` |
+| C0863 | Board dependency and pull-request references retain technical reading direction | `df77204e` | `board/views/rows.tsx` |
+| C0864 | Board row navigation respects composition, editing controls and handled events | `df77204e` | `board/views/shared.tsx` |
+| C0865 | Board list and epic row navigation supports Home/End and skips disabled rows | `df77204e` | `board/views/shared.tsx` |
+| C0866 | Board timeline preserves readable chart scale through a named horizontally scrollable region | `df77204e` | `board/views/timeline.tsx`, `board/views.css` |
+| C0867 | Board timeline retains technical epic and issue references and full forecast range on hover | `df77204e` | `board/views/timeline.tsx` |
+| C0868 | Board scope history announces absent records and preserves authored change descriptions | `df77204e` | `board/views/timeline.tsx` |
+| C0869 | Board epic page preserves authored goal and technical dependency/epic identities, and announces an empty epic | `df77204e` | `board/views/epic-page.tsx` |
+| C0870 | Board epic dependency and question items expose complete titles and wrap content within their rail | `df77204e` | `board/views/epic-page.tsx`, `board/views.css` |
+
+Source-level implementation checkpoint. Two atomic fast-forward product commits were applied to the existing craft branch. Related declarations supporting one user-facing behavior are grouped. No manual CI dispatch, executed tests, rendered screenshots, branch creation or merge. Changes address search and focus behavior, presentation, status semantics, authored and technical text direction and compact control geometry. Graph positions, execution semantics, checklist validation, publish/permission rules, project lifecycle rules and forecast calculations were not changed. The timeline now uses a horizontal scroll surface with a minimum chart width of 760px; this is an explicit presentation choice for compact windows and requires visual qualification. Pending consolidated qualification includes Relay editor and menu keyboard paths, shared controls, Board narrow layouts, timeline and RTL, typecheck, visual/token parity and guardrails. This is an implementation checkpoint, not acceptance evidence.
+
+**New cadence progress: 870 / 1,000 implemented, 0 / 1,000 qualified; block 4: 120 / 250.** 130 refinements remain before the consolidated qualification gate.
