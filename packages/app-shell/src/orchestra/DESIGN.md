@@ -522,6 +522,9 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   List uses the existing content material, visible context on its receiving step, compact goal/retry settings,
   quiet phase divisions and When/If/Then rule sections. Plan step headings use the emphasis face; budgets
   and step metadata use tabular figures, while long context and hook-status actions wrap inside the card.
+  Compact hook ordering dedicates the first row to the ordinal and full name, with state and 36px move controls
+  in the second row. Compact rule conditions retain a 36px removal control aligned with the editable pattern;
+  long action labels wrap rather than displace their icons.
   Existing responsive Outline/Inspector panels, keyboard actions, validation, simulation and persistence
   contracts remain in force.
 - **Focus.** A visible ring in `--orchestra-accent` on every interactive element (`hit-areas.spec.ts` pins it).
