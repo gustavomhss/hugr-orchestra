@@ -43,7 +43,14 @@ export const response = (text: string) => Stream.make(
   LLMEvent.stepFinish({ index: 0, reason: "stop" }),
 )
 
-export function fixture() {
+// The v1 descriptor is additive. Keep these fixture shapes independent of a vendor SDK.
+// Once the actual port owns the type, replace this structural fixture type with its public type.
+export type QualificationProfile = {
+  readonly documented: ReadonlyArray<string>
+  readonly qualified: ReadonlyArray<string>
+}
+
+export function fixture(profiles: Readonly<Record<string, QualificationProfile>> = {}) {
   const turns: { host: string; session: string; users: string[]; prior: unknown }[] = []
   const executions: string[] = []
   const approvals: PermissionV2.AssertInput[] = []
@@ -55,6 +62,7 @@ export function fixture() {
     id,
     stateKey,
     providerID,
+    ...(profiles[id] ? { capabilities: profiles[id] } : {}),
     describeModel: ({ ref }) => Effect.succeed(
       denied.has(id) ? { status: "unavailable", reason: "host-unavailable" } as const :
         ref && ref.providerID !== providerID ? { status: "unsupported", reason: "host-model-unsupported" } as const :
