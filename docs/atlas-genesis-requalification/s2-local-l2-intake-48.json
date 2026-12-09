@@ -91,7 +91,9 @@
         ],
         "section_ceiling": 16000,
         "deep_ceiling": 64000,
-        "commit": "3192cc66f4061533bbb8ef9ea1ff243ca3c3ec01"
+        "commit": "3192cc66f4061533bbb8ef9ea1ff243ca3c3ec01",
+        "git_blob_sha": "e63fc03b968fca13a0ec9bc9fdd494102cf51b47",
+        "persisted_verified_at": "1c37d567ca34bf62999eead2e1a62da388d0d8c9"
       },
       "build_dependencies": [
         {
@@ -468,7 +470,9 @@
         ],
         "section_ceiling": 16000,
         "deep_ceiling": 64000,
-        "commit": "7c11bfecf060b5c175b8af92fd37ed73193f12a3"
+        "commit": "7c11bfecf060b5c175b8af92fd37ed73193f12a3",
+        "git_blob_sha": "589d9a0024189d29b8d7be92aad841e49b4627b8",
+        "persisted_verified_at": "1c37d567ca34bf62999eead2e1a62da388d0d8c9"
       },
       "build_dependencies": [
         {
@@ -1115,7 +1119,9 @@
         ],
         "section_ceiling": 16000,
         "deep_ceiling": 64000,
-        "commit": "2901c7ebb88b660a6b2428b08b16b89dcd8c00b7"
+        "commit": "2901c7ebb88b660a6b2428b08b16b89dcd8c00b7",
+        "git_blob_sha": "9d717b9310248afa8d55d96f7a3e0d0ff659682c",
+        "persisted_verified_at": "1c37d567ca34bf62999eead2e1a62da388d0d8c9"
       },
       "build_dependencies": [
         {
@@ -1713,5 +1719,5 @@
     "All original lines and H2 identities preserved; current interpretations cite scoped L1 candidate sections and direct note IDs. Routine/deep read bounds 16000/64000 bytes.",
     "No product change, CI, independent judgment, binding, publication or activation."
   ],
-  "state": "ALL_THREE_S2_L2_DRAFTS_PREPARED_PENDING_PERSISTED_VERIFICATION"
+  "state": "ALL_THREE_S2_L2_DRAFTS_PREPARED_AND_VERIFIED_NOT_ADMITTED"
 }
