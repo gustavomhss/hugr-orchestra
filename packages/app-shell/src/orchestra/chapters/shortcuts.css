@@ -1,6 +1,15 @@
 /* Shortcuts screen additions to the shared kit: a row may carry several key combinations, the
    mock's `.ic` close glyph, and the mock dialog inside the app's dialog layer (the dialog-v2
    container defaults would otherwise win on size and paint). */
+.shortcuts-toolbar .mx-search {
+  flex: 1 1 160px;
+}
+.shortcuts-clear-search {
+  flex: none;
+}
+.shortcuts-table {
+  container: shortcut-inventory / inline-size;
+}
 .shortcuts-keys {
   display: inline-flex;
   flex: 0 1 auto;
@@ -34,6 +43,23 @@
 }
 [data-mx-page="orchestra-shortcuts"] [data-shortcut-id] .mx-grow {
   min-inline-size: 0;
+}
+@container shortcut-inventory (max-width: 420px) {
+  .shortcuts-table [data-shortcut-id].mx-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+  .shortcuts-table [data-shortcut-id].mx-row > .mx-grow {
+    grid-column: 1 / -1;
+  }
+  .shortcuts-table .shortcuts-keys {
+    justify-content: flex-start;
+    align-items: center;
+  }
+  .shortcuts-table [data-shortcut-id].mx-row > .mx-btn {
+    min-block-size: 36px;
+  }
 }
 .shortcuts-ic {
   inline-size: 16px;
