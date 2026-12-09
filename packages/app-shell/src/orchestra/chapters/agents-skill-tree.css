@@ -259,10 +259,33 @@
     padding-inline: 4px;
   }
   .agent-skill-summary {
-    align-items: flex-start;
+    display: grid;
+    grid-template-columns: var(--agent-skill-icon-size) minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 6px 10px;
   }
   .agent-skill-summary > .agent-skill-count {
-    display: none;
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+  }
+  .agent-skill-summary > .agent-skill-chevron {
+    grid-column: 3;
+    grid-row: 1;
+    align-self: center;
+  }
+  .agent-skill-children > .agent-skill-entry > .agent-skill-node > .agent-skill-summary {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px;
+  }
+  .agent-skill-children > .agent-skill-entry > .agent-skill-node > .agent-skill-summary > .agent-skill-label {
+    grid-column: 1;
+  }
+  .agent-skill-children > .agent-skill-entry > .agent-skill-node > .agent-skill-summary > .agent-skill-count {
+    grid-column: 1;
+  }
+  .agent-skill-children > .agent-skill-entry > .agent-skill-node > .agent-skill-summary > .agent-skill-chevron {
+    grid-column: 2;
   }
   .agent-skill-children > .agent-skill-entry > .agent-skill-node > .agent-skill-summary .agent-skill-symbol {
     display: none;
