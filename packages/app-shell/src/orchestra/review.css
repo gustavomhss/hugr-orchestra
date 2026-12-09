@@ -277,3 +277,37 @@ html[data-color-scheme="light"] .orchestra-pr-dialog {
     min-block-size: 0;
   }
 }
+
+.orchestra-pr-dialog .mx-dialog-head > div {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.orchestra-pr-dialog .mx-dialog-head > .mx-link {
+  flex: none;
+}
+.orchestra-pr-dialog textarea {
+  min-block-size: 120px;
+  max-block-size: max(120px, 44dvh);
+  resize: vertical;
+}
+.orchestra-pr-dialog .mx-log {
+  max-block-size: min(360px, 46dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+.orchestra-pr-dialog .mx-log:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+}
+@media (max-width: 440px) {
+  .orchestra-pr-dialog .mx-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .orchestra-pr-dialog .mx-dialog-foot > .mx-btn {
+    flex: 1 1 112px;
+    min-block-size: 36px;
+    justify-content: center;
+    text-align: center;
+  }
+}

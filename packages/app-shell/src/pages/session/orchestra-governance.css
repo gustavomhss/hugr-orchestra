@@ -486,3 +486,22 @@ body[data-new-layout] [data-session-layout="maestro-workspace"] {
     padding-block: 14px 12px;
   }
 }
+
+.maestro-record-list-meta {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.maestro-record-chevron:dir(rtl) {
+  transform: scaleX(-1);
+}
+@container maestro-workspace (max-width: 480px) {
+  .maestro-record-list h3 {
+    padding-inline: 12px;
+    overflow-wrap: anywhere;
+  }
+  .maestro-record-list button {
+    min-block-size: 64px;
+    padding: 10px 8px;
+    gap: 8px;
+  }
+}
