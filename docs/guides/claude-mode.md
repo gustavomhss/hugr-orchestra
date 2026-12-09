@@ -1,17 +1,17 @@
-# Claude mode
+# Plugin Mode: Claude Code
 
-Claude mode runs Orchestra on your Claude subscription. To you it is Orchestra as in any other mode: the same app,
+Plugin Mode runs Orchestra through an external execution harness instead of Orchestra's native model loop. Claude Code is the currently supported harness and runs on your Claude subscription. To you it is Orchestra as in any other mode: the same app,
 the same screens and widgets, the same Maestro, seats, board, workflows, permissions and skills. Only the way Orchestra
 reaches the model changes.
 
-## Set up Claude mode
+## Set up Plugin Mode with Claude Code
 
 1. **Check the prerequisites.** Have a Claude subscription. Packaged Orchestra uses its deployed Claude Code
    resources. For the optional terminal route below, install Claude Code separately if you do not already have a
    `claude` command; follow the [official installation instructions](https://code.claude.com/docs/en/setup#install-claude-code).
    See the adapter's [executable lookup](../../modules/engine-adapters/claude-code/src/executable.ts#L34-L124)
    for the deployed-resource and explicit-install rules. Claude mode does not need an API key.
-2. **Sign in to Claude.** Open **Providers**, find **Claude mode**, and choose **Sign in to Claude**. Claude Code opens
+2. **Sign in to Claude.** Open **Providers**, find **Plugin Mode**, and choose **Sign in to Claude**. Claude Code opens
    the browser; the page also offers a fallback link and a field for the sign-in page's code. Alternatively, with the
    Claude Code CLI installed, run this in a terminal on the machine running Orchestra's server:
 
@@ -20,8 +20,8 @@ reaches the model changes.
    ```
 
    Claude Code owns and stores this login; Orchestra relays the browser URL and pasted code, not the credential.
-3. **Choose the engine.** Once **Claude account** shows **Signed in**, select **Claude Code** under **Maestro engine**.
-   The other choice, **Orchestra**, uses Orchestra's normal engine. These controls are on the
+3. **Choose the engine.** Once **Claude account** shows **Signed in**, select **Plugin Mode — Claude Code** under **Maestro execution mode**.
+   **Native Mode — Orchestra** uses Orchestra's own engine. These controls are on the
    [Providers page](../../packages/app-shell/src/orchestra/chapters/claude-mode.tsx#L116-L209), with these
    [English labels](../../packages/app-shell/src/i18n/orchestra-chapters/providers.ts#L25-L67).
 
@@ -127,7 +127,7 @@ These follow from Claude Code running the model. None of them changes what you s
 - If Anthropic bills a turn as extra usage or refuses it, the app shows the provider's message. You can enable extra
   usage, use an API key, or pick another provider.
 
-Design and decisions: `docs/specs/claude-mode/meta-harness.md`.
+Design and decisions: [Plugin Mode contract](../specs/plugin-mode/contract.md) and `docs/specs/claude-mode/meta-harness.md`.
 
 ## Context, attachments and background work
 
