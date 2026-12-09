@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 jobs:
-  capabilities:
+  relay:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
@@ -16,22 +16,22 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: d7fd4122cf03270b5e0823197f2b8b5ff032a79b
+          ref: 6d9907226d44570dc47509e80ee380f989f50dfb
           fetch-depth: 0
           persist-credentials: false
-      - run: test "$(git rev-parse HEAD)" = d7fd4122cf03270b5e0823197f2b8b5ff032a79b
+      - run: test "$(git rev-parse HEAD)" = 6d9907226d44570dc47509e80ee380f989f50dfb
       - uses: ./.github/actions/setup-bun
       - uses: ./.github/actions/ripgrep
       - name: Install Chromium and dependencies
         working-directory: packages/app-shell
         run: bunx playwright install --with-deps chromium
-      - name: Compact capability spacing and card density
+      - name: Relay compact ordering and rule editor journeys
         working-directory: packages/app-shell
-        run: bun run test:e2e:local e2e/orchestra/agents-tools-design.spec.ts --grep 'Tools and Toolkit retain readable cards' --retries 0
+        run: bun run test:e2e:local e2e/orchestra/relay-refinement.spec.ts --grep '390 canvases|compact hook order' --retries 0
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: agent-catalog-density
+          name: relay-compact-craft
           path: packages/app-shell/e2e/test-results
           if-no-files-found: warn
           retention-days: 3
@@ -41,10 +41,10 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: d7fd4122cf03270b5e0823197f2b8b5ff032a79b
+          ref: 6d9907226d44570dc47509e80ee380f989f50dfb
           fetch-depth: 0
           persist-credentials: false
-      - run: test "$(git rev-parse HEAD)" = d7fd4122cf03270b5e0823197f2b8b5ff032a79b
+      - run: test "$(git rev-parse HEAD)" = 6d9907226d44570dc47509e80ee380f989f50dfb
       - uses: ./.github/actions/setup-bun
       - run: bun run check:guards --base origin/dev
       - name: App and E2E typecheck
