@@ -1,4 +1,22 @@
 /* Schedule screen additions to the shared kit (mock `.ic`, native <dialog> rules). */
+[data-mx-page="orchestra-schedule"] .mx-toolbar .mx-search {
+  flex: 1 1 160px;
+}
+[data-mx-page="orchestra-schedule"] .schedule-clear-search,
+[data-mx-page="orchestra-schedule"] .mx-card-foot > [role="switch"] {
+  flex: none;
+}
+[data-mx-page="orchestra-schedule"] .mx-card-foot > div {
+  max-inline-size: 100%;
+}
+[data-mx-page="orchestra-schedule"] .mx-card .mx-error :is(details, pre) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+[data-mx-page="orchestra-schedule"] .mx-card .mx-error pre {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
 [data-mx-page="orchestra-schedule"] .mx-card h3,
 [data-mx-page="orchestra-schedule"] .mx-card > p {
   min-inline-size: 0;
@@ -16,6 +34,8 @@
   overflow-wrap: anywhere;
 }
 [data-mx-page="orchestra-schedule"] .schedule-next {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   margin-block: 0 12px;
   padding: 10px 12px;
   border-radius: var(--orchestra-radius-sm);
