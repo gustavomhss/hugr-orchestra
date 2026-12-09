@@ -401,3 +401,39 @@
     padding: 10px;
   }
 }
+
+.skills-card-description {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-block-size: none;
+  -webkit-line-clamp: unset;
+}
+.skills-instructions-editor {
+  min-block-size: 140px;
+  max-block-size: max(180px, 48dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  resize: vertical;
+}
+.skills-reader-summary {
+  padding: 12px 14px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--mx-soft);
+  white-space: pre-wrap;
+}
+.skills-reader-source {
+  max-block-size: max(180px, 60dvh);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+@container skills-catalog (max-width: 420px) {
+  .skills-clear-filters {
+    flex: 1 1 120px;
+    min-block-size: 36px;
+    white-space: normal;
+    justify-content: center;
+  }
+}

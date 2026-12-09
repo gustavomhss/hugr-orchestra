@@ -131,3 +131,47 @@
     text-align: center;
   }
 }
+
+[data-mx-page="orchestra-schedule"] .schedule-task-prompt {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-block-size: none;
+  display: block;
+  -webkit-line-clamp: unset;
+}
+[data-mx-page="orchestra-schedule"] .schedule-missed,
+[data-mx-page="orchestra-schedule"] .schedule-last {
+  border-block-start: 1px solid var(--mx-line);
+  padding-block-start: 10px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+[data-mx-page="orchestra-schedule"] .schedule-last > .mx-link {
+  min-block-size: 28px;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.schedule-dialog .schedule-prompt-editor {
+  min-block-size: 120px;
+  max-block-size: max(140px, 42dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  resize: vertical;
+}
+.schedule-dialog .mx-dialog-body .mx-error:not([hidden]) {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+@container schedule-catalog (max-width: 420px) {
+  [data-mx-page="orchestra-schedule"] .mx-card .schedule-next {
+    padding: 10px;
+  }
+  [data-mx-page="orchestra-schedule"] .schedule-last > .mx-link {
+    display: inline-flex;
+    min-block-size: 36px;
+    align-items: center;
+  }
+}

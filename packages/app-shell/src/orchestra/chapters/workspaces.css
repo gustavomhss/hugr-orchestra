@@ -143,3 +143,28 @@
   overflow-wrap: anywhere;
   line-height: 1.6;
 }
+
+.orchestra-workspaces .ws-card-path {
+  padding: 10px 12px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--mx-soft);
+  min-inline-size: 0;
+  white-space: normal;
+}
+.orchestra-workspaces .mx-card-top > .mx-mark { flex: none; }
+.orchestra-workspaces .mx-card-top > h3 { flex: 1 1 auto; }
+.orchestra-workspaces .mx-card .mx-meta {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+.orchestra-workspaces .mx-card-foot {
+  border-block-start: 1px solid var(--mx-line);
+  padding-block-start: 12px;
+}
+.orchestra-workspaces .mx-empty > .mx-btn {
+  margin-block-start: 8px;
+  min-block-size: 36px;
+  max-inline-size: 100%;
+  white-space: normal;
+}

@@ -64,6 +64,7 @@ export default function PluginsPage(props: ChapterPageProps) {
       behaviors: behaviorInstructions(store().behaviors()),
     }
     const id = ++push.latest
+    setServer(undefined)
     push.queue = push.queue.then(async () => {
       const status = await serverSDK()
         .orchestra.behaviors.set(input)
@@ -153,10 +154,18 @@ export default function PluginsPage(props: ChapterPageProps) {
         <input
           ref={searchInput}
           class="mx-search"
+          type="search"
+          dir="auto"
           placeholder={language.t("orchestra.plugins.search")}
           aria-label={language.t("orchestra.plugins.searchLabel")}
           value={state.query}
           onInput={(event) => setState("query", event.currentTarget.value)}
+          onKeyDown={(event) => {
+            if (event.key !== "Escape" || event.isComposing || !state.query) return
+            event.preventDefault()
+            event.stopPropagation()
+            clearSearch()
+          }}
         />
         <Show when={state.query}>
           <button type="button" class="mx-btn plugins-clear-search" onClick={clearSearch}>
@@ -193,7 +202,7 @@ export default function PluginsPage(props: ChapterPageProps) {
           <div class="mx-grid">
             <For each={visible()}>
               {(behavior) => (
-                <article class="mx-card" data-mx-card data-behavior={behavior.id}>
+                <article class="mx-card" data-mx-card data-behavior={behavior.id} aria-busy={server() === undefined}>
                   <div class="mx-card-top">
                     <span class="mx-mark">
                       <PluginIcon />
@@ -202,7 +211,7 @@ export default function PluginsPage(props: ChapterPageProps) {
                       <bdi title={labels.name(behavior)}>{labels.name(behavior)}</bdi>
                     </h3>
                   </div>
-                  <p dir="auto">{labels.description(behavior)}</p>
+                  <p class="plugins-card-description" dir="auto">{labels.description(behavior)}</p>
                   <div class="mx-meta">
                     <MxBadge>{labels.kind}</MxBadge>
                     <MxBadge>{behavior.intensity ? labels.intensity(behavior.intensity) : labels.custom}</MxBadge>

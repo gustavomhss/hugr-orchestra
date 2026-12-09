@@ -169,3 +169,24 @@ body:has(.plugins-dialog) [data-component="dialog-overlay"] {
     text-align: center;
   }
 }
+
+[data-mx-page="orchestra-plugins"] .plugins-card-description {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  -webkit-line-clamp: unset;
+  max-block-size: none;
+}
+.plugins-dialog .plugins-instructions-editor {
+  min-block-size: 120px;
+  max-block-size: max(140px, 42dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  resize: vertical;
+}
+.plugins-dialog .mx-dialog-body > .mx-btn {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

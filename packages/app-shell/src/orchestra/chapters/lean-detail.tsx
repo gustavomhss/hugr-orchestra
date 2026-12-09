@@ -19,7 +19,8 @@ export function LeanDetail(props: LeanViewProps & { itemID: LeanCoverage.ItemID;
       id={`lean-history-${props.itemID}`}
       aria-label={language.t("lean.page.history")}
       onKeyDown={(event) => {
-        if (event.key !== "Escape") return
+        if (event.key !== "Escape" || event.defaultPrevented || event.isComposing) return
+        event.preventDefault()
         event.stopPropagation()
         props.onClose()
       }}
@@ -77,7 +78,7 @@ export function LeanDetail(props: LeanViewProps & { itemID: LeanCoverage.ItemID;
                 <For each={data().executions}>
                   {(execution) => (
                     <li data-lean-execution={execution.callID}>
-                      <code dir="ltr" title={execution.command}>{execution.command}</code>
+                      <code dir="ltr" title={execution.command} tabIndex={0} role="region" aria-label={execution.command}>{execution.command}</code>
                       <Show when={execution.commandTruncated}>
                         <span class="mx-badge">{language.t("lean.page.commandTruncated")}</span>
                       </Show>
@@ -88,7 +89,7 @@ export function LeanDetail(props: LeanViewProps & { itemID: LeanCoverage.ItemID;
                         >
                           {(time) => <time dateTime={time().iso}>{time().label}</time>}
                         </Show>
-                        <span class={execution.status === "error" ? "mx-badge bad" : "mx-badge good"}>
+                        <span class={execution.status === "error" ? "mx-badge bad" : "mx-badge"}>
                           {language.t(`lean.page.status.${execution.status}`)}
                         </span>
                         <Show when={execution.exit !== null}>

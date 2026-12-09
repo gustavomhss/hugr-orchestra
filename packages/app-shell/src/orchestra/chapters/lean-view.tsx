@@ -177,6 +177,12 @@ function LeanItems(props: LeanViewProps) {
           placeholder={language.t("lean.page.search")}
           value={state.search}
           onInput={(event) => setState("search", event.currentTarget.value)}
+          onKeyDown={(event) => {
+            if (event.key !== "Escape" || event.isComposing || !state.search) return
+            event.preventDefault()
+            event.stopPropagation()
+            setState("search", "")
+          }}
         />
         <label class="mx-field lean-category">
           <span class="sr-only">{language.t("lean.page.category")}</span>
@@ -203,7 +209,7 @@ function LeanItems(props: LeanViewProps) {
           {language.t("lean.page.partial")}
         </p>
       </Show>
-      <div class="mx-table lean-table-wrap" tabIndex={0} role="region" aria-label={language.t("lean.page.items")}>
+      <div class="mx-table lean-table-wrap" tabIndex={0} role="region" aria-busy={props.loading} aria-label={language.t("lean.page.items")}>
         <table class="lean-table">
           <caption class="sr-only">{language.t("lean.page.items")}</caption>
           <thead>
@@ -231,7 +237,7 @@ function LeanItems(props: LeanViewProps) {
                         <span class="mx-mark" aria-hidden="true">
                           <Icon name={icons[catalog.category]} size="small" />
                         </span>
-                        <bdi title={catalog.label}>{catalog.label}</bdi>
+                        <bdi dir="auto" title={catalog.label}>{catalog.label}</bdi>
                         <Show when={catalog.mode === "preserve"}>
                           <MxBadge>
                             {language.t(
