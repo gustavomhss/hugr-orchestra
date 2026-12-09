@@ -1,0 +1,40 @@
+name: Atlas Genesis historical judge annex
+on:
+  push:
+    branches: [genesis-requalification]
+    paths:
+      - 'docs/atlas-genesis-requalification/judge-annex.py'
+      - '.github/workflows/atlas-genesis-judge-annex.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  receipts:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 1
+          persist-credentials: true
+      - name: Fetch only the three named receipt archives
+        run: |
+          git fetch --no-tags --depth 1 origin \
+            072c86ba0f265729d7b17acd430872b40b25c8e7 \
+            e672b857497582b1317efa6ee92141144b886ee1 \
+            b9a94e462fe89d312be6c0a60cb444e922ae9745
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: 48210321914
+          name: genesis-incremental-review
+          path: ${{ runner.temp }}/verified-cut
+      - name: Reconstruct only the exact receipt annex
+        run: python3 docs/atlas-genesis-requalification/judge-annex.py "$RUNNER_TEMP/verified-cut" "$RUNNER_TEMP/judge-annex"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-omni-judge-annex
+          path: ${{ runner.temp }}/judge-annex/
+          if-no-files-found: error
+          retention-days: 30

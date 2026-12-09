@@ -1,0 +1,28 @@
+{
+  "schema": "genesis-omni-judge-intake-checkpoint/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "source_run": 48210321914,
+  "source_artifact": 16240166539,
+  "source_zip_sha256": "f70f262980d38104fddc78bd369a1dc400130713dca44dc83efeef5cd6fd6f2e",
+  "intake_manifest_sha256": "cf6c5105e01a2636b35653dd43f237093dcec4402b937507a721a08497baf412",
+  "intake_zip_sha256": "751c5efaffff162cf4ef04974464bb4a3fc9b3fa133c2fee5c8b9bdc15a6b009",
+  "counts": {
+    "records": 124,
+    "documents": 32,
+    "waves": 47,
+    "delta_review_with_scope_check": 84,
+    "delta_review_plus_custody_adoption": 40,
+    "verified_historical_receipt_references": 60,
+    "missing_receipt_references": 18,
+    "receipt_bodies_in_local_intake": 0
+  },
+  "limits": [
+    "All packets bind original and proposed records, exact source delta, prior receipt references and current candidate identities. Nine documents remain held for missing historical approval custody; this is not a blanket new review of all 190.",
+    "Persistent original J1 and J2 sessions are not accessible through the current connector. The existing mining judge uses a different protocol and is not a substitute. No independent opinion has been issued.",
+    "The targeted receipt annex workflow does not call any model or modify production."
+  ],
+  "status": "REVIEW_PACKETS_PREPARED",
+  "J1": "PENDING",
+  "J2": "PENDING",
+  "publication": "NOT_AUTHORIZED"
+}
