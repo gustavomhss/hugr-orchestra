@@ -82,8 +82,11 @@ test("taking context reserves its native payload but does not acknowledge delive
   // A new attempt without a saved receipt must offer exactly the same payload.
   expect(HostedDelivery.prepare(fixture.turn, fixture.state.value).takeContext()).toBe("Baseline\n\nWorkflow\n\nBoard changed")
   const settled = delivery.acknowledgeTurn(fixture.state.value)
-  expect(settled).toMatchObject({ nativeConversation: "legacy", custom: true,
-    contextHash: expect.stringMatching(/^[a-f0-9]{64}$/), delivery: { through: 20, exceptions: [] } })
+  // Assert the exact persisted digest without an asymmetric matcher on the state reused below.
+  expect(settled.contextHash).toBe("1487b19184e9a53d0d5d3a1bbc8f59de5bb6c97ef21ff57738b2edf896e86351")
+  expect(settled).toEqual({ nativeConversation: "legacy", custom: true,
+    contextHash: "1487b19184e9a53d0d5d3a1bbc8f59de5bb6c97ef21ff57738b2edf896e86351",
+    delivery: { version: 1, through: 20, exceptions: [] } })
   const next = HostedDelivery.prepare(fixture.turn, settled)
   expect(next.pending).toEqual([])
   expect(next.takeContext()).toBeUndefined()

@@ -145,3 +145,13 @@ The concurrent visual campaign #1977 advanced `dev` from `8a5e61a` to `77b5043`.
 | `daa3525` / [48403988954](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48403988954) | Claude cursor compatibility, context and host delivery | Success. |
 
 Guards and Atlas Guard passed on both product revisions. The original Claude cursor implementation now has a single Core owner, `HostedDelivery.select`; the compatibility wrapper keeps its original diagnostic and serialized state format. The next extraction reuses that owner for per-turn baseline/update reservation, compaction recall, native archive ownership and explicit consumed-input settlement. The adapter still decides when its protocol established acceptance, owns native IDs and maps its native context channel; no second transcript or transport acknowledgement is introduced. The new cut requires its own scoped regression receipts before qualification.
+
+
+## WP03 — shared context and native settlement extraction
+
+| Revision / run | Scope | Result |
+| --- | --- | --- |
+| `4adc903` / [48405169178](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48405169178) | Claude cursor, context, delivery and hosted turn regression | Success. |
+| `4adc903` / [48405164187](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48405164187) | Core shared context and conformance | Failure: one baseline deduplication assertion failed after an asymmetric hash matcher was used on the state reused by the next call. The digest assertion now checks the exact independently computed SHA-256 and the no-replay assertion is unchanged. Retest required; do not mark Core green. |
+
+`882ab0e` extracts turn-local native decision deduplication and once-only post-execution settlement into `HostedToolSettlement`. Existing Claude policy, actual authorization, native call pairing, hook envelope translation, and runner execution ports remain unchanged. The shared helper requires stable adapter-qualified identities; the Claude-specific fallback correlation is not generalized to new transports. Added standalone negative/concurrent controls and retained the real Claude SDK-seam tests. Both the new settlement and corrected context regression must be qualified before closing this cut.
