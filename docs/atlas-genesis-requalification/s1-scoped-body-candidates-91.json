@@ -1,0 +1,2266 @@
+{
+  "schema": "genesis-s1-scoped-body-candidates/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "evidence_commit": "c6ea85ad0845da25ad6d274e460bb94bb7210eab",
+  "original_package": {
+    "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/native-package-final-o7.json",
+    "git_blob_sha": "fc633d72050be6a6868efe83670409a4eb5ecb3e"
+  },
+  "intake": {
+    "path": "docs/atlas-genesis-requalification/s1-body-review-intake-81.json",
+    "git_blob_sha": "462f4538af5574f8896764bfa9db28b5ae40c0ca"
+  },
+  "routing": {
+    "path": "docs/atlas-genesis-requalification/s1-shared-source-routing-61.json",
+    "git_blob_sha": "0f070907138762ce8dd160bdcc98edd0ff1d0b29"
+  },
+  "effective_notes": {
+    "path": "docs/atlas-genesis-requalification/s1-effective-delta-index-81.json",
+    "git_blob_sha": "3f7a98631b47d32122dbe636382a81ae0939a670"
+  },
+  "counts": {
+    "body_candidates": 5,
+    "reference_occurrences": 118,
+    "exact_patches": 10,
+    "claims": 20,
+    "original_body_sha256_verified": 5
+  },
+  "documents": [
+    {
+      "key": "s1.runtime.codemode.l1",
+      "layer": 1,
+      "need": "component",
+      "original": {
+        "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/selected/bodies/s1.runtime.codemode.l1.md",
+        "git_blob_sha": "a26c0503d7f1b387ef06ae4903ee4c8c57a14b94",
+        "sha256": "be8899d897dec584e7e74c597483dff9417dd1511e00e757e86a05378248487f",
+        "byte_length": 3480
+      },
+      "candidate": {
+        "encoding": "utf-8",
+        "sha256": "b1751d5a0c1c801b7bccfdbbb486d2f63f47a7cd47f2132811608139bf82f462",
+        "byte_length": 4465,
+        "body": "# CodeMode's explicit tool and plain-data boundary\n\n**Historical L1 authority:** the confined interpreter, tool runtime, public constructors and package instructions at the source pin. Excerpts C19–C24 support the principal implementation boundaries. This is source evidence, not a complete language-conformance or isolation test.\n\n`CodeMode.make` prepares a reusable explicit tool tree and discovery index; `execute` runs one program. TypeScript syntax is transpiled, then Acorn parses the JavaScript for the owned interpreter. The program receives a controlled set of data builtins and tool references. External authority comes from supplied tools; no ambient filesystem, environment, network, module or process capability is provided. The package does not implement application authentication, permission policy, durable replay or exactly-once effects. Source: `src/codemode.ts`, `src/interpreter/runtime.ts`, `README.md`, `AGENTS.md`.\n\nEffect Schema tools validate and transform values at their declared boundaries. JSON Schema tools use schemas for signatures, while their values still cross the plain-data boundary; JSON Schema is not runtime validation. Data copying refuses cycles, nonplain host objects, blocked property names and excess nesting. The fixed value-depth limit is 32. Supported sandbox dates/URLs become strings and Map/Set/RegExp become empty objects at the data boundary; runtime references and unresolved promises cannot escape as ordinary data. Nonfinite numeric values are normalized when copied out. Sources: `src/tool.ts`, `src/tool-runtime.ts`, `src/values.ts` (C20–C21).\n\nTool calls start eagerly on supervised fibers with a fixed concurrency limit of eight. A sandbox promise settles once. Pending calls are drained before a successful program result; unhandled failures become diagnostics. Promise combinators are an explicit set, and `.then`, `.catch`, `.finally` chaining remains unsupported. Source: `src/interpreter/runtime.ts`, `src/stdlib/promise.ts`, `codemode.md` (C22).\n\nThere are no default timeout, call-count or output-byte budgets. Supplied limits must be safe integers with timeout at least one and the other limits nonnegative. Invalid configuration can throw during construction, before a result Effect exists. The runtime converts expected program/tool failures into diagnostics and preserves host interruption. Unknown host failure causes are sanitized; `ToolError` supplies the deliberate model-safe message. Source: `src/codemode.ts`, `src/tool-runtime.ts` (C19, C23).\n\nOutput bounding truncates the serialized value/log payload and marks it. Its explanatory marker and outer Result envelope are not a guarantee that every returned byte fits `maxOutputBytes`. Discovery uses an estimated token budget and `$codemode.search` remains available; search is not permission checking. Source: `src/interpreter/runtime.ts`, `src/tool-runtime.ts` (C24).\n\n**Current-baseline comparison (`96f273df8a5896e6aef0343b60d5a424ba5e2f66`; historical source revision `1cde2ff7a71bcf7aecb5d030917b577165135d38`).** The package now declares an optional host-provided native regex executor and exposes the NativeRegex surface, including a new subpath export. The guide qualifies finite execution and disclaims general synchronous preemption or default memory/output caps. The interpreter comparison covers reorganized string/regex handling, deadline and guard composition, and changed settlement paths; associated value, regex and tool-runtime files also change. The original plain-data, tool, and standard-library observations retain their historical scope. New helper/host implementations outside the original reference set, finite-execution semantics, deadline enforcement and conformance require separate evidence. Unchanged test declarations are not execution receipts. Historical paths in the design note remain historical.\n\n**Historical boundary and gaps.** The 3,465-line interpreter was read at selected decisive parsing, global, promise, access and execution boundaries, not every operator branch. Supporting standard-library files received the depth recorded per file in coverage. Host adapters described in `codemode.md` were not implementation-verified here; leaf tools must supply authority enforcement. The design explicitly retains unresolved work for promise pipelines, async iteration, richer value types and reserved tool-path policy. Test declarations cover these boundaries but provide no execution receipt.\n"
+      },
+      "exact_patches": [
+        {
+          "historical_utf8_byte_offset": 52,
+          "before": "**L1 authority:**",
+          "after": "**Historical L1 authority:**"
+        },
+        {
+          "historical_utf8_byte_offset": 2893,
+          "before": "**Boundary and gaps.**",
+          "after": "**Current-baseline comparison (`96f273df8a5896e6aef0343b60d5a424ba5e2f66`; historical source revision `1cde2ff7a71bcf7aecb5d030917b577165135d38`).** The package now declares an optional host-provided native regex executor and exposes the NativeRegex surface, including a new subpath export. The guide qualifies finite execution and disclaims general synchronous preemption or default memory/output caps. The interpreter comparison covers reorganized string/regex handling, deadline and guard composition, and changed settlement paths; associated value, regex and tool-runtime files also change. The original plain-data, tool, and standard-library observations retain their historical scope. New helper/host implementations outside the original reference set, finite-execution semantics, deadline enforcement and conformance require separate evidence. Unchanged test declarations are not execution receipts. Historical paths in the design note remain historical.\n\n**Historical boundary and gaps.**"
+        }
+      ],
+      "claim_families": [
+        {
+          "claim": "Package authority and public composition",
+          "indexes": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            34
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Verify new host/driver contract and dependency adoption; documentation alone does not establish runtime coverage."
+        },
+        {
+          "claim": "Interpreter and data/standard-library behavior",
+          "indexes": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            26
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "New delegated string/native-regex behavior, execution limits and controlled conformance tests remain open."
+        },
+        {
+          "claim": "Tool contracts and settlement",
+          "indexes": [
+            22,
+            23,
+            24,
+            25
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Verify actual execution integration and caller/guard applicability; no general isolation guarantee."
+        },
+        {
+          "claim": "Historical test and fixture declarations",
+          "indexes": [
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Identical test files are not executed tests; require applicable current evidence."
+        }
+      ],
+      "occurrence_dispositions": [
+        {
+          "index": 0,
+          "id": "S1-R-0015",
+          "path": "AGENTS.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "ef3b523b0c00aed722582b870c1919188edc4c4f",
+          "current_git_blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+          "route": "CURRENT_DELTA_PRIOR_NOTE_REUSE_CANDIDATE",
+          "claim_family": "Package authority and public composition",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "reuse_notes": [
+            {
+              "id": "S2-R-014",
+              "path": "docs/atlas-genesis-requalification/s2-locator-and-reuse-overlay-33.json",
+              "git_blob_sha": "9ef44708e4ca150c7ba7d443c448cf5e36121aac",
+              "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+            },
+            {
+              "id": "S3-R-008",
+              "path": "docs/atlas-genesis-requalification/s3-relay-l1-intake-20.json",
+              "git_blob_sha": "586d39962538789465fb9ccbd28e0d144f51ce7f",
+              "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+            },
+            {
+              "id": "S4-R-012",
+              "path": "docs/atlas-genesis-requalification/s4-current-source-delta-notes-05.json",
+              "git_blob_sha": "f70aa7912049a0ec36d655e244287539f9ffb20b",
+              "scope": "COMPLETE_TEXT_DELTA_REVIEW"
+            }
+          ],
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 1,
+          "id": "S1-R-0337",
+          "path": "packages/codemode/AGENTS.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "39864a43dc6f338208f7a01877b420499d69085c",
+          "current_git_blob": "39864a43dc6f338208f7a01877b420499d69085c",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Package authority and public composition",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 2,
+          "id": "S1-R-0338",
+          "path": "packages/codemode/README.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "d4b5f125c9364b18e6f63ee811422ac750bc9cbf",
+          "current_git_blob": "cd942137cf06212e22e82626b390cdd866aaecd8",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Package authority and public composition",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-68.json",
+            "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942",
+            "entry_index": 21,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 3,
+          "id": "S1-R-0339",
+          "path": "packages/codemode/bunfig.toml",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "625b8da1173ddfb1ccb758c54f1585e90dbe2b6a",
+          "current_git_blob": "625b8da1173ddfb1ccb758c54f1585e90dbe2b6a",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Package authority and public composition",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 4,
+          "id": "S1-R-0340",
+          "path": "packages/codemode/codemode.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "081623ed8e51efecd16883bb9270179b0ed2a28c",
+          "current_git_blob": "e2f478a70919bf094fcc41442ad77414edcf82c1",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Package authority and public composition",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-68.json",
+            "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942",
+            "entry_index": 22,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 5,
+          "id": "S1-R-0341",
+          "path": "packages/codemode/package.json",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "1e1facca4d10cd39a12772af5c454236774c9c52",
+          "current_git_blob": "7604e321d35bcb4ea337398b1e8e8568b0348c6e",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Package authority and public composition",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-65.json",
+            "git_blob_sha": "aefb34f634335f90c4058b9d3dd26b29e90d43aa",
+            "entry_index": 11,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 6,
+          "id": "S1-R-0342",
+          "path": "packages/codemode/src/codemode.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "14782d7c8aaed7b4647e64f6631459bdd4684a64",
+          "current_git_blob": "14782d7c8aaed7b4647e64f6631459bdd4684a64",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Package authority and public composition",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 7,
+          "id": "S1-R-0343",
+          "path": "packages/codemode/src/index.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "92019825004b5455fe4ccdd8f168cb2051d70a57",
+          "current_git_blob": "408c5e4a4ad0d463cc9a78ae363bc230f438b067",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Package authority and public composition",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-68.json",
+            "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942",
+            "entry_index": 23,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 8,
+          "id": "S1-R-0344",
+          "path": "packages/codemode/src/interpreter/model.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "d95351451035ead43c7ad9876bd49654aa163626",
+          "current_git_blob": "d95351451035ead43c7ad9876bd49654aa163626",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Package authority and public composition",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 9,
+          "id": "S1-R-0345",
+          "path": "packages/codemode/src/interpreter/runtime.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "093f577765100e95597919986f606010fd82066e",
+          "current_git_blob": "371e84f01f7ff3410b77318fd4261ff71052e355",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Interpreter and data/standard-library behavior",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-static-comparison-followup-72.json",
+            "git_blob_sha": "823421461ea31a0bc8ce6f42c11d64a0f7c8933b",
+            "entry_index": 4,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "base_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-68.json",
+            "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942",
+            "entry_index": 24,
+            "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 10,
+          "id": "S1-R-0351",
+          "path": "packages/codemode/src/stdlib/collections.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "f4760ff7061a7b93f495323abbf9b14027431b60",
+          "current_git_blob": "f4760ff7061a7b93f495323abbf9b14027431b60",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Interpreter and data/standard-library behavior",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 11,
+          "id": "S1-R-0352",
+          "path": "packages/codemode/src/stdlib/console.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "798563128e560a501f44494c53a99f7e47b72696",
+          "current_git_blob": "798563128e560a501f44494c53a99f7e47b72696",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Interpreter and data/standard-library behavior",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 12,
+          "id": "S1-R-0353",
+          "path": "packages/codemode/src/stdlib/date.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "c492f58f94b1e7246b8d098b309c047024861dc2",
+          "current_git_blob": "c492f58f94b1e7246b8d098b309c047024861dc2",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Interpreter and data/standard-library behavior",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 13,
+          "id": "S1-R-0354",
+          "path": "packages/codemode/src/stdlib/json.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "8a479d2c8c72b86298b402e9defee31659d1a93c",
+          "current_git_blob": "8a479d2c8c72b86298b402e9defee31659d1a93c",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Interpreter and data/standard-library behavior",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 14,
+          "id": "S1-R-0355",
+          "path": "packages/codemode/src/stdlib/math.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "cc8dd0670e969929366e3fe8f07b700cc5f219f7",
+          "current_git_blob": "cc8dd0670e969929366e3fe8f07b700cc5f219f7",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Interpreter and data/standard-library behavior",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 15,
+          "id": "S1-R-0356",
+          "path": "packages/codemode/src/stdlib/number.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "79710e1ad226672554233d09478cb84c9e706e6a",
+          "current_git_blob": "79710e1ad226672554233d09478cb84c9e706e6a",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Interpreter and data/standard-library behavior",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 16,
+          "id": "S1-R-0357",
+          "path": "packages/codemode/src/stdlib/object.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "2beda0bf5cae137b0715b61c603de05c6320f287",
+          "current_git_blob": "2beda0bf5cae137b0715b61c603de05c6320f287",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Interpreter and data/standard-library behavior",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 17,
+          "id": "S1-R-0358",
+          "path": "packages/codemode/src/stdlib/promise.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "d0b442ccf74f2230e0e8cbe060b0be86a120ce6a",
+          "current_git_blob": "d0b442ccf74f2230e0e8cbe060b0be86a120ce6a",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Interpreter and data/standard-library behavior",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 18,
+          "id": "S1-R-0359",
+          "path": "packages/codemode/src/stdlib/regexp.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "eac123bc16c981317f508815b63922a213c16076",
+          "current_git_blob": "65a65a78ba17a2bbca77e1eefae7c927d6426542",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Interpreter and data/standard-library behavior",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-68.json",
+            "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942",
+            "entry_index": 25,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 19,
+          "id": "S1-R-0360",
+          "path": "packages/codemode/src/stdlib/string.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "3ac4372e363fe60ee9b68ad01780171f13d75fd5",
+          "current_git_blob": "3ac4372e363fe60ee9b68ad01780171f13d75fd5",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Interpreter and data/standard-library behavior",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 20,
+          "id": "S1-R-0361",
+          "path": "packages/codemode/src/stdlib/url.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "583d776d22ad434d7f41fe26c7f54461e0389425",
+          "current_git_blob": "583d776d22ad434d7f41fe26c7f54461e0389425",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Interpreter and data/standard-library behavior",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 21,
+          "id": "S1-R-0362",
+          "path": "packages/codemode/src/stdlib/value.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "ab40dc07ddb5f41a8ad944e06c0ce34234e8b453",
+          "current_git_blob": "512f279c82785384a26450016528d5ff3b5b50e5",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Interpreter and data/standard-library behavior",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-68.json",
+            "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942",
+            "entry_index": 26,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 22,
+          "id": "S1-R-0363",
+          "path": "packages/codemode/src/tool-error.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "16460a019ae1e901a29ac4a3dda872d75acfcf0a",
+          "current_git_blob": "16460a019ae1e901a29ac4a3dda872d75acfcf0a",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Tool contracts and settlement",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 23,
+          "id": "S1-R-0364",
+          "path": "packages/codemode/src/tool-runtime.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "f4ccc61d4c49a4f7572906559e5a4e2a11acdec9",
+          "current_git_blob": "5c721d39586c8baf2ff8aab56b22dba0024540ea",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Tool contracts and settlement",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-65.json",
+            "git_blob_sha": "aefb34f634335f90c4058b9d3dd26b29e90d43aa",
+            "entry_index": 12,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 24,
+          "id": "S1-R-0365",
+          "path": "packages/codemode/src/tool-schema.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "16213fa8eeb2d146350a368aeab13e7bf923a16a",
+          "current_git_blob": "16213fa8eeb2d146350a368aeab13e7bf923a16a",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Tool contracts and settlement",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 25,
+          "id": "S1-R-0366",
+          "path": "packages/codemode/src/tool.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "6c6863f99dcf7e659a4e1a2b582095694404e39c",
+          "current_git_blob": "6c6863f99dcf7e659a4e1a2b582095694404e39c",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Tool contracts and settlement",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 26,
+          "id": "S1-R-0367",
+          "path": "packages/codemode/src/values.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "4ca305d815ebf5cce00f396e79e657a88fcb26a0",
+          "current_git_blob": "f3c309caf50152bfb6cd81c69474b41ad8954c3d",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Interpreter and data/standard-library behavior",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-static-comparison-followup-70.json",
+            "git_blob_sha": "7934dae60000cb119a36068659d41bda0fe677fd",
+            "entry_index": 4,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "base_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-69.json",
+            "git_blob_sha": "dcae7b097fa204dfed8f10a4242eb5ac51a33c87",
+            "entry_index": 0,
+            "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 27,
+          "id": "S1-R-0368",
+          "path": "packages/codemode/test/codemode.test.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "221b5e07dfe1f6be5239dbcd660050435516bca1",
+          "current_git_blob": "221b5e07dfe1f6be5239dbcd660050435516bca1",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Historical test and fixture declarations",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 28,
+          "id": "S1-R-0369",
+          "path": "packages/codemode/test/enumeration.test.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "0de3dc3ea0ddd7e5b415159163c33e4306ecbca2",
+          "current_git_blob": "0de3dc3ea0ddd7e5b415159163c33e4306ecbca2",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Historical test and fixture declarations",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 29,
+          "id": "S1-R-0372",
+          "path": "packages/codemode/test/parity.test.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "dfa85831837cf7a8cea70a57901b061d3fb6ad1e",
+          "current_git_blob": "dfa85831837cf7a8cea70a57901b061d3fb6ad1e",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Historical test and fixture declarations",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 30,
+          "id": "S1-R-0373",
+          "path": "packages/codemode/test/promise.test.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "545d463abfac49288a138251f55cbd9eb01ed56a",
+          "current_git_blob": "545d463abfac49288a138251f55cbd9eb01ed56a",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Historical test and fixture declarations",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 31,
+          "id": "S1-R-0374",
+          "path": "packages/codemode/test/rejection.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "1687c3e363bab431a4e9e9b0a12f901f9bec1c49",
+          "current_git_blob": "1687c3e363bab431a4e9e9b0a12f901f9bec1c49",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Historical test and fixture declarations",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 32,
+          "id": "S1-R-0375",
+          "path": "packages/codemode/test/signature.test.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "232c6dcb221d3193c2b6024d3454dcd2eec73120",
+          "current_git_blob": "232c6dcb221d3193c2b6024d3454dcd2eec73120",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Historical test and fixture declarations",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 33,
+          "id": "S1-R-0376",
+          "path": "packages/codemode/test/stdlib.test.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "f7831a060338939f3a1dc3b7f9186bfe58db145f",
+          "current_git_blob": "f7831a060338939f3a1dc3b7f9186bfe58db145f",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Historical test and fixture declarations",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 34,
+          "id": "S1-R-0377",
+          "path": "packages/codemode/tsconfig.json",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "fe5c4d217b2e0feaa3d3c9c5bd9223446561d1b2",
+          "current_git_blob": "fe5c4d217b2e0feaa3d3c9c5bd9223446561d1b2",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Package authority and public composition",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        }
+      ],
+      "build_dependencies": [],
+      "historical_review_refs": [
+        {
+          "commit": "a8df22ae3a140c58c63f62ce2a634c84f415c943",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/judgments/l1-c-v1-supplement-j1.md",
+          "sha256": "04afb713dffce7764a161aeeadd9d774de6f9b2da43242d3edef179431490228"
+        },
+        {
+          "commit": "a8df22ae3a140c58c63f62ce2a634c84f415c943",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/judgments/l1-c-v1-supplement-j2.md",
+          "sha256": "fdeaf3a22ce75dd557932f07a92e1750fd5ddfd0ec2fa1849df0c056c06cccc8"
+        }
+      ],
+      "retained_historical_gaps": [
+        "Selected interpreter paths and supporting structural scans do not establish full language conformance.",
+        "Host adapters and leaf-tool authorization remain external to this implementation proof.",
+        "Result-envelope bytes may exceed configured value/log payload budget."
+      ],
+      "additional_current_evidence_holds": [
+        "Verify new host/driver contract and dependency adoption; documentation alone does not establish runtime coverage.",
+        "New delegated string/native-regex behavior, execution limits and controlled conformance tests remain open.",
+        "Verify actual execution integration and caller/guard applicability; no general isolation guarantee.",
+        "Identical test files are not executed tests; require applicable current evidence."
+      ],
+      "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED"
+    },
+    {
+      "key": "s1.runtime.codemode_openapi.l1",
+      "layer": 1,
+      "need": "component",
+      "original": {
+        "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/selected/bodies/s1.runtime.codemode_openapi.l1.md",
+        "git_blob_sha": "8cb89ee2c2704711dd1e40f3501ea1fb24c06afe",
+        "sha256": "0f906322c8952eb43396870be8fea15b2d47146df43a9d604cfd39c9cb293977",
+        "byte_length": 2698
+      },
+      "candidate": {
+        "encoding": "utf-8",
+        "sha256": "d9b52e10ea8d0a078dac8c6c7b89be703c976865eef91fb1bbed4bc85c5ccdd8",
+        "byte_length": 3345,
+        "body": "# OpenAPI tool planning, credentials and bounded response handling\n\n**Historical L1 authority:** `packages/codemode/src/openapi` implementation plus its explicit TODO. Excerpts C25–C28 show represented and refused behavior. This record does not certify arbitrary OpenAPI specifications or external endpoints.\n\n`OpenAPI.fromSpec` plans representable operations, emits tools and retains precise skipped-operation reasons. The planner checks supported input/output/security shapes instead of treating every operation as callable. Base URL selection follows explicit options, operation, path, then document servers; URLs must be absolute HTTP(S), without unsupported query/fragment or unresolved server templates. Serialization supports particular path/header/query shapes, including supported form/deepObject query cases; unsupported cookie, body, encoding or response semantics are skipped. Source: `openapi/spec.ts`, `openapi/index.ts` (C25).\n\nGenerated tools carry JSON Schema signatures. Consequently the interpreter's Effect Schema validation contract is not automatically available to these tools. The HTTP adapter still validates its own required fields, value shapes and serialization before invoking credential resolution. Path segments are encoded and empty, `.` or `..` segments are refused; unresolved placeholders are errors. Source: `openapi/runtime.ts`, `src/tool.ts` (C26).\n\nSecurity requirements implement alternatives across requirement objects and conjunction within one requirement. A resolver returning no credential permits trying another alternative; resolver failure aborts. Conflicting header/query credentials are refused, and resolved credential headers are applied after model-provided headers. Credentials remain a host capability rather than fields advertised to the model. Source: `openapi/runtime.ts` security and request construction (C26).\n\nResponse reading has a fixed 50 MiB cap, checked against a declared content length and again while consuming chunks. JSON parse failures produce tool errors; non-success status handling limits the body summary. The UTF-8 decoding and JSON parser do not constitute response-schema validation. Source: `openapi/runtime.ts` (C27).\n\n**Current-baseline comparison (`96f273df8a5896e6aef0343b60d5a424ba5e2f66`; historical source revision `1cde2ff7a71bcf7aecb5d030917b577165135d38`).** All nine original package-specific source, documentation, specimen and test identities match the frozen baseline exactly. The only changed reference is root guidance about terminal attachment handling, which provides no evidence of a changed OpenAPI contract. Retain original observations, authority limitations and outstanding requirements without expanding them to current host integration or external endpoint behavior. No network request or regression run was performed.\n\n**Historical boundary and gaps.** The TODO explicitly retains redirect constraints, complete malformed-security handling, response validation and configurable size controls as remaining work (C28). This does not support an all-OpenAPI or all-HTTP security guarantee. The captured happy-path specimen was structurally inspected; the much larger `opencode-v2-openapi.json` specimen remains metadata-only, with its size and blob recorded. No generated tool, network request, OpenAPI test or fixture replay was executed.\n"
+      },
+      "exact_patches": [
+        {
+          "historical_utf8_byte_offset": 68,
+          "before": "**L1 authority:**",
+          "after": "**Historical L1 authority:**"
+        },
+        {
+          "historical_utf8_byte_offset": 2192,
+          "before": "**Boundary and gaps.**",
+          "after": "**Current-baseline comparison (`96f273df8a5896e6aef0343b60d5a424ba5e2f66`; historical source revision `1cde2ff7a71bcf7aecb5d030917b577165135d38`).** All nine original package-specific source, documentation, specimen and test identities match the frozen baseline exactly. The only changed reference is root guidance about terminal attachment handling, which provides no evidence of a changed OpenAPI contract. Retain original observations, authority limitations and outstanding requirements without expanding them to current host integration or external endpoint behavior. No network request or regression run was performed.\n\n**Historical boundary and gaps.**"
+        }
+      ],
+      "claim_families": [
+        {
+          "claim": "Package and documentary authority",
+          "indexes": [
+            0,
+            1,
+            2
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Root guidance delta is unrelated terminal attachment guidance; preserve package TODO as historical scope."
+        },
+        {
+          "claim": "OpenAPI planning, host credential and response contracts",
+          "indexes": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Require current integration and controlled regression evidence before stronger operational claims."
+        },
+        {
+          "claim": "Original specimen and test declarations",
+          "indexes": [
+            8,
+            9
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Identical fixture/test identities do not establish execution or broader specification support."
+        }
+      ],
+      "occurrence_dispositions": [
+        {
+          "index": 0,
+          "id": "S1-R-0015",
+          "path": "AGENTS.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "ef3b523b0c00aed722582b870c1919188edc4c4f",
+          "current_git_blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+          "route": "CURRENT_DELTA_PRIOR_NOTE_REUSE_CANDIDATE",
+          "claim_family": "Package and documentary authority",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "reuse_notes": [
+            {
+              "id": "S2-R-014",
+              "path": "docs/atlas-genesis-requalification/s2-locator-and-reuse-overlay-33.json",
+              "git_blob_sha": "9ef44708e4ca150c7ba7d443c448cf5e36121aac",
+              "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+            },
+            {
+              "id": "S3-R-008",
+              "path": "docs/atlas-genesis-requalification/s3-relay-l1-intake-20.json",
+              "git_blob_sha": "586d39962538789465fb9ccbd28e0d144f51ce7f",
+              "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+            },
+            {
+              "id": "S4-R-012",
+              "path": "docs/atlas-genesis-requalification/s4-current-source-delta-notes-05.json",
+              "git_blob_sha": "f70aa7912049a0ec36d655e244287539f9ffb20b",
+              "scope": "COMPLETE_TEXT_DELTA_REVIEW"
+            }
+          ],
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 1,
+          "id": "S1-R-0337",
+          "path": "packages/codemode/AGENTS.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "39864a43dc6f338208f7a01877b420499d69085c",
+          "current_git_blob": "39864a43dc6f338208f7a01877b420499d69085c",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Package and documentary authority",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 2,
+          "id": "S1-R-0346",
+          "path": "packages/codemode/src/openapi/TODO.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "cbcfe81a68c8df2fa7aae622ddf2997e3ab29433",
+          "current_git_blob": "cbcfe81a68c8df2fa7aae622ddf2997e3ab29433",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Package and documentary authority",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 3,
+          "id": "S1-R-0347",
+          "path": "packages/codemode/src/openapi/index.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "7f1770ef362792996f6026dced24ab4b570added",
+          "current_git_blob": "7f1770ef362792996f6026dced24ab4b570added",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "OpenAPI planning, host credential and response contracts",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 4,
+          "id": "S1-R-0348",
+          "path": "packages/codemode/src/openapi/runtime.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "2515621792b22f23fa52967362ecf69828e21ee4",
+          "current_git_blob": "2515621792b22f23fa52967362ecf69828e21ee4",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "OpenAPI planning, host credential and response contracts",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 5,
+          "id": "S1-R-0349",
+          "path": "packages/codemode/src/openapi/spec.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "bd4dc5aed63e44d81e4976a7e2e374cc44c53d6d",
+          "current_git_blob": "bd4dc5aed63e44d81e4976a7e2e374cc44c53d6d",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "OpenAPI planning, host credential and response contracts",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 6,
+          "id": "S1-R-0350",
+          "path": "packages/codemode/src/openapi/types.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "cab772e701486b9a1af29dfe0798ce8bf77124ef",
+          "current_git_blob": "cab772e701486b9a1af29dfe0798ce8bf77124ef",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "OpenAPI planning, host credential and response contracts",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 7,
+          "id": "S1-R-0366",
+          "path": "packages/codemode/src/tool.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "6c6863f99dcf7e659a4e1a2b582095694404e39c",
+          "current_git_blob": "6c6863f99dcf7e659a4e1a2b582095694404e39c",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "OpenAPI planning, host credential and response contracts",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 8,
+          "id": "S1-R-0370",
+          "path": "packages/codemode/test/fixtures/openapi-happy-path.json",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "8052dd739113cd9001748c83832df2fab22d7a97",
+          "current_git_blob": "8052dd739113cd9001748c83832df2fab22d7a97",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Original specimen and test declarations",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 9,
+          "id": "S1-R-0371",
+          "path": "packages/codemode/test/openapi.test.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "2d74ef905e422a24e66749d697fc703674d597d6",
+          "current_git_blob": "2d74ef905e422a24e66749d697fc703674d597d6",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Original specimen and test declarations",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        }
+      ],
+      "build_dependencies": [],
+      "historical_review_refs": [
+        {
+          "commit": "a8df22ae3a140c58c63f62ce2a634c84f415c943",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/judgments/l1-c-v1-supplement-j1.md",
+          "sha256": "04afb713dffce7764a161aeeadd9d774de6f9b2da43242d3edef179431490228"
+        },
+        {
+          "commit": "a8df22ae3a140c58c63f62ce2a634c84f415c943",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/judgments/l1-c-v1-supplement-j2.md",
+          "sha256": "fdeaf3a22ce75dd557932f07a92e1750fd5ddfd0ec2fa1849df0c056c06cccc8"
+        }
+      ],
+      "retained_historical_gaps": [
+        "Response-schema validation and adapter-enforced redirect policy are documented future work.",
+        "Large reference fixture remains unobserved; no network or test execution."
+      ],
+      "additional_current_evidence_holds": [
+        "Root guidance delta is unrelated terminal attachment guidance; preserve package TODO as historical scope.",
+        "Require current integration and controlled regression evidence before stronger operational claims.",
+        "Identical fixture/test identities do not establish execution or broader specification support."
+      ],
+      "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED"
+    },
+    {
+      "key": "s1.runtime.effect_sqlite.l1",
+      "layer": 1,
+      "need": "component",
+      "original": {
+        "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/selected/bodies/s1.runtime.effect_sqlite.l1.md",
+        "git_blob_sha": "be2559a9a0e9791ecd7d33c40e16e79bf0b6a2a2",
+        "sha256": "b1dc22165fbdcee0a5811dc983548ac26f1189adc311e9855cfc22763b7d9597",
+        "byte_length": 3558
+      },
+      "candidate": {
+        "encoding": "utf-8",
+        "sha256": "71b9fbf5521fd024b90b83c1bfc51cdc044e4f247042f6fefba253804928cde6",
+        "byte_length": 4228,
+        "body": "# Effect SQLite adapters, transaction cleanup and migration refusal\n\n**Historical L1 authority:** generic adapter implementation, package boundaries and selected query/migration code. Excerpts C29–C33 preserve transaction, upgrade and Node limits. Product database startup, backup and application after-commit behavior are not proved by these packages.\n\n`@orchestra/effect-drizzle-sqlite` is a vendored generic Drizzle Effect SQLite adapter over Effect `SqlClient`. Its driver constructs a database from client, logger and cache dependencies; convenience defaults provide logger/cache. It exposes Effect-yieldable queries and migration entry points. Orchestra tables, database paths, migrations and hooks remain outside its package authority. Local Drizzle compatibility shims and copied query builders are implementation support, not a new application storage layer. Source: `README.md`, `AGENTS.md`, `src/effect-sqlite/driver.ts`, `src/internal/drizzle-utils.ts`.\n\nTransactions reserve a connection or reuse the connection from the client's fiber transaction service. The outer transaction begins with configurable behavior, defaulting to deferred; nesting uses `effect_sql_N` savepoints. The callback runs with the transaction connection in context and with interruption restored. A successful callback is followed by commit/release; a failed commit attempts rollback, and nested failures also attempt release. Callback failures likewise roll back and release. Acquired scope closure is part of finalization. Sources: `src/effect-sqlite/session.ts` (C29).\n\n`finalizedExit` retains the original failure and every cleanup failure, concatenating cause reasons rather than deduplicating equal cleanup attempts. A cleanup error cannot silently become a successful transaction result. This source mechanism is stronger evidence than merely reading a test named for rollback; no injected-failure test was run. Source: session finalizer (C30), declared tests in `test/transaction-causes.test.ts`.\n\nThe legacy migration-journal upgrade matches local migrations by normalized time, candidate hash and hash fallback. It refuses unmatched database rows before building or executing backfill statements. A comment about future serial-ID fallback is not implemented permission to guess. Normal migration execution uses a transaction for pending SQL and journal writes. Init mode refuses an existing migration-journal entry and more than one local migration, then records rather than executes the initial SQL. Source: `src/up-migrations/sqlite.ts`, `src/up-migrations/effect-sqlite.ts`, `src/sqlite-core/effect/session.ts` (C31–C32).\n\n`@orchestra/effect-sqlite-node` separately wraps `node:sqlite` with scoped closure and serialized acquisition. It enables foreign keys and normally WAL, supports bound parameters and optional extension loading, but `executeStream` dies as unimplemented. Its `create`/`readwrite` config fields are declared without corresponding DatabaseSync options in this constructor. The README identifies it as unused and says Core carries its own Node client; that consumer assertion is documentation, not an independent repository-wide import analysis in this unit. Source: Node `src/index.ts` and `README.md` (C33).\n\n**Current-baseline comparison (`96f273df8a5896e6aef0343b60d5a424ba5e2f66`; historical source revision `1cde2ff7a71bcf7aecb5d030917b577165135d38`).** All 32 original package-specific source, example, documentation and test identities match the frozen baseline. Root guidance changed only in terminal attachment handling. This supports preservation of original source-local scope, not a current application migration, query parity, driver-use or transaction-execution verdict. The historical Node consumer assertion remains documentary; current import/use and Core integration need separate verification. No migration or database run was performed.\n\n**Historical boundary and gaps.** Query-builder variants were structurally reviewed with selected execution/cache paths; full relational/query parity is not claimed. Database files, Core migration adoption, backup restore and application post-commit publication require Core evidence. No database was opened and no migration or product test ran.\n"
+      },
+      "exact_patches": [
+        {
+          "historical_utf8_byte_offset": 69,
+          "before": "**L1 authority:**",
+          "after": "**Historical L1 authority:**"
+        },
+        {
+          "historical_utf8_byte_offset": 3223,
+          "before": "**Boundary and gaps.**",
+          "after": "**Current-baseline comparison (`96f273df8a5896e6aef0343b60d5a424ba5e2f66`; historical source revision `1cde2ff7a71bcf7aecb5d030917b577165135d38`).** All 32 original package-specific source, example, documentation and test identities match the frozen baseline. Root guidance changed only in terminal attachment handling. This supports preservation of original source-local scope, not a current application migration, query parity, driver-use or transaction-execution verdict. The historical Node consumer assertion remains documentary; current import/use and Core integration need separate verification. No migration or database run was performed.\n\n**Historical boundary and gaps.**"
+        }
+      ],
+      "claim_families": [
+        {
+          "claim": "Generic package boundaries and driver composition",
+          "indexes": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            11,
+            12,
+            28
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "No current application integration or dependency-graph census established."
+        },
+        {
+          "claim": "Transaction lifecycle and query implementation",
+          "indexes": [
+            10,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            26,
+            27
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Controlled transaction/failure/query evidence remains required."
+        },
+        {
+          "claim": "Migration declarations and specimen",
+          "indexes": [
+            5,
+            9,
+            23,
+            24,
+            25
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Verify exact application adoption and migration behavior separately."
+        },
+        {
+          "claim": "Separate Node adapter",
+          "indexes": [
+            29,
+            30,
+            31,
+            32
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Verify current consumer use, dependency behavior and platform execution."
+        }
+      ],
+      "occurrence_dispositions": [
+        {
+          "index": 0,
+          "id": "S1-R-0015",
+          "path": "AGENTS.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "ef3b523b0c00aed722582b870c1919188edc4c4f",
+          "current_git_blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+          "route": "CURRENT_DELTA_PRIOR_NOTE_REUSE_CANDIDATE",
+          "claim_family": "Generic package boundaries and driver composition",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "reuse_notes": [
+            {
+              "id": "S2-R-014",
+              "path": "docs/atlas-genesis-requalification/s2-locator-and-reuse-overlay-33.json",
+              "git_blob_sha": "9ef44708e4ca150c7ba7d443c448cf5e36121aac",
+              "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+            },
+            {
+              "id": "S3-R-008",
+              "path": "docs/atlas-genesis-requalification/s3-relay-l1-intake-20.json",
+              "git_blob_sha": "586d39962538789465fb9ccbd28e0d144f51ce7f",
+              "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+            },
+            {
+              "id": "S4-R-012",
+              "path": "docs/atlas-genesis-requalification/s4-current-source-delta-notes-05.json",
+              "git_blob_sha": "f70aa7912049a0ec36d655e244287539f9ffb20b",
+              "scope": "COMPLETE_TEXT_DELTA_REVIEW"
+            }
+          ],
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 1,
+          "id": "S1-R-1416",
+          "path": "packages/effect-drizzle-sqlite/AGENTS.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "f15d1a87a553327b6bd397cd39ac9fb0212a04a6",
+          "current_git_blob": "f15d1a87a553327b6bd397cd39ac9fb0212a04a6",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Generic package boundaries and driver composition",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 2,
+          "id": "S1-R-1417",
+          "path": "packages/effect-drizzle-sqlite/README.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "ba4516baec21d94e1fb3d63d3738a1d31bff0f2c",
+          "current_git_blob": "ba4516baec21d94e1fb3d63d3738a1d31bff0f2c",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Generic package boundaries and driver composition",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 3,
+          "id": "S1-R-1418",
+          "path": "packages/effect-drizzle-sqlite/bunfig.toml",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "625b8da1173ddfb1ccb758c54f1585e90dbe2b6a",
+          "current_git_blob": "625b8da1173ddfb1ccb758c54f1585e90dbe2b6a",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Generic package boundaries and driver composition",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 4,
+          "id": "S1-R-1419",
+          "path": "packages/effect-drizzle-sqlite/examples/basic.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "cf219a8bb5e95980fb72d2e1f5e422b93c8b982d",
+          "current_git_blob": "cf219a8bb5e95980fb72d2e1f5e422b93c8b982d",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Generic package boundaries and driver composition",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 5,
+          "id": "S1-R-1420",
+          "path": "packages/effect-drizzle-sqlite/examples/migrations/20240101000000_create_users/migration.sql",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "f1aa81cb45407e77095bf1477affafb31526efe9",
+          "current_git_blob": "f1aa81cb45407e77095bf1477affafb31526efe9",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Migration declarations and specimen",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 6,
+          "id": "S1-R-1421",
+          "path": "packages/effect-drizzle-sqlite/package.json",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "6cb1e7d7c4f9eeb2978c7d6af0dc83a466e78727",
+          "current_git_blob": "6cb1e7d7c4f9eeb2978c7d6af0dc83a466e78727",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Generic package boundaries and driver composition",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 7,
+          "id": "S1-R-1422",
+          "path": "packages/effect-drizzle-sqlite/src/effect-sqlite/driver.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "f2ffc207d355b4227c39dbc831d7701786330256",
+          "current_git_blob": "f2ffc207d355b4227c39dbc831d7701786330256",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Generic package boundaries and driver composition",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 8,
+          "id": "S1-R-1423",
+          "path": "packages/effect-drizzle-sqlite/src/effect-sqlite/index.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "1133e48b3a5295a0fd8d95c50e1d4772d08220f4",
+          "current_git_blob": "1133e48b3a5295a0fd8d95c50e1d4772d08220f4",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Generic package boundaries and driver composition",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 9,
+          "id": "S1-R-1424",
+          "path": "packages/effect-drizzle-sqlite/src/effect-sqlite/migrator.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "6d0d15514373a98b149083ef04ef42e48ccbf10f",
+          "current_git_blob": "6d0d15514373a98b149083ef04ef42e48ccbf10f",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Migration declarations and specimen",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 10,
+          "id": "S1-R-1425",
+          "path": "packages/effect-drizzle-sqlite/src/effect-sqlite/session.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "e7b9d6b32cd835bdf54d70ba39e92a5839f26968",
+          "current_git_blob": "e7b9d6b32cd835bdf54d70ba39e92a5839f26968",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Transaction lifecycle and query implementation",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 11,
+          "id": "S1-R-1426",
+          "path": "packages/effect-drizzle-sqlite/src/index.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "d6606b7d9fe153801a8ec42ce3a5d29d0ee6c8e5",
+          "current_git_blob": "d6606b7d9fe153801a8ec42ce3a5d29d0ee6c8e5",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Generic package boundaries and driver composition",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 12,
+          "id": "S1-R-1427",
+          "path": "packages/effect-drizzle-sqlite/src/internal/drizzle-utils.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "1998a08318cd5f2cd80a7b8d3e63b94b2bb039c9",
+          "current_git_blob": "1998a08318cd5f2cd80a7b8d3e63b94b2bb039c9",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Generic package boundaries and driver composition",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 13,
+          "id": "S1-R-1428",
+          "path": "packages/effect-drizzle-sqlite/src/sqlite-core/effect/count.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "c420d6fbb052940756945507b2141984eb23d0bd",
+          "current_git_blob": "c420d6fbb052940756945507b2141984eb23d0bd",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Transaction lifecycle and query implementation",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 14,
+          "id": "S1-R-1429",
+          "path": "packages/effect-drizzle-sqlite/src/sqlite-core/effect/db.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "ac4cc140ad0d80d397ff0712a525780a00f5a7d7",
+          "current_git_blob": "ac4cc140ad0d80d397ff0712a525780a00f5a7d7",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Transaction lifecycle and query implementation",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 15,
+          "id": "S1-R-1430",
+          "path": "packages/effect-drizzle-sqlite/src/sqlite-core/effect/delete.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "15e90d19746e6d713735acc3eb8c24d151c75c22",
+          "current_git_blob": "15e90d19746e6d713735acc3eb8c24d151c75c22",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Transaction lifecycle and query implementation",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 16,
+          "id": "S1-R-1431",
+          "path": "packages/effect-drizzle-sqlite/src/sqlite-core/effect/index.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "ab7aeb1ab60bf088b78989a9f9e03ef879e06c63",
+          "current_git_blob": "ab7aeb1ab60bf088b78989a9f9e03ef879e06c63",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Transaction lifecycle and query implementation",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 17,
+          "id": "S1-R-1432",
+          "path": "packages/effect-drizzle-sqlite/src/sqlite-core/effect/insert.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "f85dc24475650b9c8a7056042342360598338baa",
+          "current_git_blob": "f85dc24475650b9c8a7056042342360598338baa",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Transaction lifecycle and query implementation",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 18,
+          "id": "S1-R-1433",
+          "path": "packages/effect-drizzle-sqlite/src/sqlite-core/effect/query.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "4676039e5504780f4a8456ce7c713df91ea9484e",
+          "current_git_blob": "4676039e5504780f4a8456ce7c713df91ea9484e",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Transaction lifecycle and query implementation",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 19,
+          "id": "S1-R-1434",
+          "path": "packages/effect-drizzle-sqlite/src/sqlite-core/effect/raw.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "26e3a63d83c1c4390b89116db65d6e7995e3da22",
+          "current_git_blob": "26e3a63d83c1c4390b89116db65d6e7995e3da22",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Transaction lifecycle and query implementation",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 20,
+          "id": "S1-R-1435",
+          "path": "packages/effect-drizzle-sqlite/src/sqlite-core/effect/select.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "0cfde54331dc556273476fd09eb9afba894d444a",
+          "current_git_blob": "0cfde54331dc556273476fd09eb9afba894d444a",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Transaction lifecycle and query implementation",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 21,
+          "id": "S1-R-1436",
+          "path": "packages/effect-drizzle-sqlite/src/sqlite-core/effect/session.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "15a56f2ca7d9fe73a1fdaaa244d3430fb74cd965",
+          "current_git_blob": "15a56f2ca7d9fe73a1fdaaa244d3430fb74cd965",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Transaction lifecycle and query implementation",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 22,
+          "id": "S1-R-1437",
+          "path": "packages/effect-drizzle-sqlite/src/sqlite-core/effect/update.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "369e08e878ef8ebd25f3ca35ed88c9df7c8d2a08",
+          "current_git_blob": "369e08e878ef8ebd25f3ca35ed88c9df7c8d2a08",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Transaction lifecycle and query implementation",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 23,
+          "id": "S1-R-1438",
+          "path": "packages/effect-drizzle-sqlite/src/up-migrations/effect-sqlite.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "3418752271ed4c1f550977e85d7ca2935625bd08",
+          "current_git_blob": "3418752271ed4c1f550977e85d7ca2935625bd08",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Migration declarations and specimen",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 24,
+          "id": "S1-R-1439",
+          "path": "packages/effect-drizzle-sqlite/src/up-migrations/sqlite.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "2887c66bed735cd812d885953335d8f99c6dad2a",
+          "current_git_blob": "2887c66bed735cd812d885953335d8f99c6dad2a",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Migration declarations and specimen",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 25,
+          "id": "S1-R-1440",
+          "path": "packages/effect-drizzle-sqlite/src/up-migrations/utils.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "cc71213ac401511e3bd9740be46776d8f24248bb",
+          "current_git_blob": "cc71213ac401511e3bd9740be46776d8f24248bb",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Migration declarations and specimen",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 26,
+          "id": "S1-R-1441",
+          "path": "packages/effect-drizzle-sqlite/test/sqlite.test.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "5303ee069ac8c48c523abdcb98f4f9e9deed61df",
+          "current_git_blob": "5303ee069ac8c48c523abdcb98f4f9e9deed61df",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Transaction lifecycle and query implementation",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 27,
+          "id": "S1-R-1442",
+          "path": "packages/effect-drizzle-sqlite/test/transaction-causes.test.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "7873cdbac60f85059f1af8817bb30109b2f29984",
+          "current_git_blob": "7873cdbac60f85059f1af8817bb30109b2f29984",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Transaction lifecycle and query implementation",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 28,
+          "id": "S1-R-1443",
+          "path": "packages/effect-drizzle-sqlite/tsconfig.json",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "2bc480ffbb603a3144b086d1f2a6c128d111bf46",
+          "current_git_blob": "2bc480ffbb603a3144b086d1f2a6c128d111bf46",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Generic package boundaries and driver composition",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 29,
+          "id": "S1-R-1444",
+          "path": "packages/effect-sqlite-node/README.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "5b1aa3d802989d35580a1f9fc970d9a3b3958892",
+          "current_git_blob": "5b1aa3d802989d35580a1f9fc970d9a3b3958892",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Separate Node adapter",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 30,
+          "id": "S1-R-1445",
+          "path": "packages/effect-sqlite-node/package.json",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "9d761d16b59bc62abaad776389c6fa02c18d72f9",
+          "current_git_blob": "9d761d16b59bc62abaad776389c6fa02c18d72f9",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Separate Node adapter",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 31,
+          "id": "S1-R-1446",
+          "path": "packages/effect-sqlite-node/src/index.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "fe8d67b91b7c8a9fc977eba61f14de94db22fabf",
+          "current_git_blob": "fe8d67b91b7c8a9fc977eba61f14de94db22fabf",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Separate Node adapter",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 32,
+          "id": "S1-R-1447",
+          "path": "packages/effect-sqlite-node/tsconfig.json",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "2bc480ffbb603a3144b086d1f2a6c128d111bf46",
+          "current_git_blob": "2bc480ffbb603a3144b086d1f2a6c128d111bf46",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Separate Node adapter",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        }
+      ],
+      "build_dependencies": [],
+      "historical_review_refs": [
+        {
+          "commit": "a8df22ae3a140c58c63f62ce2a634c84f415c943",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/judgments/l1-c-v1-supplement-j1.md",
+          "sha256": "04afb713dffce7764a161aeeadd9d774de6f9b2da43242d3edef179431490228"
+        },
+        {
+          "commit": "a8df22ae3a140c58c63f62ce2a634c84f415c943",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/judgments/l1-c-v1-supplement-j2.md",
+          "sha256": "fdeaf3a22ce75dd557932f07a92e1750fd5ddfd0ec2fa1849df0c056c06cccc8"
+        }
+      ],
+      "retained_historical_gaps": [
+        "Generic adapter source does not establish Core startup, backup, restoration or after-commit policies.",
+        "Query-builder parity and Node package consumer absence are not independently proved.",
+        "Node executeStream is explicitly unimplemented."
+      ],
+      "additional_current_evidence_holds": [
+        "No current application integration or dependency-graph census established.",
+        "Controlled transaction/failure/query evidence remains required.",
+        "Verify exact application adoption and migration behavior separately.",
+        "Verify current consumer use, dependency behavior and platform execution."
+      ],
+      "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED"
+    },
+    {
+      "key": "s1.runtime.guides_intent.l1",
+      "layer": 1,
+      "need": "operational",
+      "original": {
+        "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/selected/bodies/s1.runtime.guides_intent.l1.md",
+        "git_blob_sha": "2ea7925a5e882eeefc298dc7d2e427662948ca61",
+        "sha256": "22303bf38d880468d845ec54732c2138f293243058d8cf8f1c6b9152c2587488",
+        "byte_length": 3362
+      },
+      "candidate": {
+        "encoding": "utf-8",
+        "sha256": "c0865b1acb4e8d4033ced448248ef3525ef454e7067a86eb48a42eff1e8f1f2a",
+        "byte_length": 4648,
+        "body": "# User-guide intent and the limits of documentary evidence\n\n**Historical L1 authority:** the thirteen assigned `docs/guides` documents, read at the baseline. These are product explanations and operational intent. They are not independently established Core, server or UI execution facts in this unit. Excerpts C11 and C40–C44 preserve important boundaries.\n\n| Guide group | Documented contract or operator distinction |\n| --- | --- |\n| Models, Claude mode, limits | The guide separates model-layer protocols from session-core routes. Claude Code is described as a one-turn execution host with Orchestra retaining its outer orchestration; billing refusals are passed through without retries. Listed limitations are documentary scope, not test results. |\n| Permissions | Deny rejects waiting requests for the session; allow-once and always have different persistence/scope. Auto-accept is client session state and resolves allow-once requests, rather than writing saved project rules. |\n| Project trust and MCP/CLI failures | Project local MCP commands, code plugins, formatter and LSP config need trust. Remote MCP and global config differ. Only global `trusted_projects` counts, and a project cannot approve itself. Startup/status failures and headless prompt handling are documented separately. |\n| Credentials and integrations | Credentials guide describes encrypted local credential storage and key-file fallback; integration guide separates account/target/session binding, connection from catalog visibility, and local disconnect from upstream revocation. These are not claims that credentials were inspected. |\n| Database backups | Guide documents pre-migration backup, retention, refusal on backup failure or a newer database, and quit-before-restore procedure. Generic adapter code alone does not prove these Core policies. |\n| Hooks and plugins | Hook draft, publication and project installation are separate states. The plugins guide describes model behavior instructions and visible application state, distinct from the code plugin package. |\n| Tools and config errors | Tool availability, permission and tool-safety boundaries are described. Config errors distinguish parse/schema failures; the guide says unknown extra keys are ignored. |\n\nSource-to-claim mapping is explicit in `coverage.json`; each guide remains its own pinned source record. Exact sampled excerpts show protocol routing (C11), global trust and refusal (C40), permission persistence (C41), backup intent (C42), credential intent (C43), and behavior plugins (C44). Other guide content is captured in full and attributed as documentary intent.\n\n**Current-baseline comparison (`96f273df8a5896e6aef0343b60d5a424ba5e2f66`; historical source revision `1cde2ff7a71bcf7aecb5d030917b577165135d38`).** Claude-mode and models guides add explicit host setup, scoped context/permission and recovery guidance, request admission, model option/default distinctions and bounded estimates. The limits guide now states separate server request and viewer ceilings. The config guide adds external-settings detection and JSONC precedence; generated schema adds variant generation/provider options. This does not resolve the historical unknown-key decoder discrepancy or demonstrate provider support. Credential and backup guides add lifecycle, migration/retention and verified-recovery guidance; no live recovery or custody claim is admitted. Hooks adds inactive draft, simulation, publication and installation distinctions. Project trust, MCP/CLI, permissions and tools guides revise configuration/approval identity, pending-decision reevaluation, lifecycle, acquisition and retention guidance. These remain authored contracts, not execution. Integrations and plugins guide identities are unchanged; root guidance change is terminal attachment-specific. Current source and controlled test evidence remains separately required.\n\n**Historical boundary and gaps.** None of these instructions was executed: no database restore, project trust change, credential read, permission reply, integration connection or paid Claude call took place. The implementation of these host-level policies belongs to other S1 production areas or other owners and needs its own evidence. A guide's recommendation, historical limitation or claim that a migration landed is not a substitute for that evidence. In particular, current config schema objects declare `additionalProperties: false`, while the config-error guide describes ignoring unknown keys; the runtime decoder/publisher relationship is unresolved here and should not be collapsed into either a runtime rejection guarantee or a defect assertion.\n"
+      },
+      "exact_patches": [
+        {
+          "historical_utf8_byte_offset": 60,
+          "before": "**L1 authority:**",
+          "after": "**Historical L1 authority:**"
+        },
+        {
+          "historical_utf8_byte_offset": 2615,
+          "before": "**Boundary and gaps.**",
+          "after": "**Current-baseline comparison (`96f273df8a5896e6aef0343b60d5a424ba5e2f66`; historical source revision `1cde2ff7a71bcf7aecb5d030917b577165135d38`).** Claude-mode and models guides add explicit host setup, scoped context/permission and recovery guidance, request admission, model option/default distinctions and bounded estimates. The limits guide now states separate server request and viewer ceilings. The config guide adds external-settings detection and JSONC precedence; generated schema adds variant generation/provider options. This does not resolve the historical unknown-key decoder discrepancy or demonstrate provider support. Credential and backup guides add lifecycle, migration/retention and verified-recovery guidance; no live recovery or custody claim is admitted. Hooks adds inactive draft, simulation, publication and installation distinctions. Project trust, MCP/CLI, permissions and tools guides revise configuration/approval identity, pending-decision reevaluation, lifecycle, acquisition and retention guidance. These remain authored contracts, not execution. Integrations and plugins guide identities are unchanged; root guidance change is terminal attachment-specific. Current source and controlled test evidence remains separately required.\n\n**Historical boundary and gaps.**"
+        }
+      ],
+      "claim_families": [
+        {
+          "claim": "Model, hosted execution and limits",
+          "indexes": [
+            1,
+            7,
+            10
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Guide changes are authored intent; confirm current product, provider and UI behavior separately."
+        },
+        {
+          "claim": "Configuration and schema guidance",
+          "indexes": [
+            2,
+            14
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Original config documentation/schema discrepancy remains unresolved pending current decoder evidence."
+        },
+        {
+          "claim": "Credential, backup and integration guidance",
+          "indexes": [
+            3,
+            4,
+            6
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "No platform custody, live credential handling, backup recovery or upstream connection execution inferred."
+        },
+        {
+          "claim": "Hooks, plugins and trust guidance",
+          "indexes": [
+            5,
+            9,
+            12
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Check real publication, installation, scope and configuration ownership."
+        },
+        {
+          "claim": "Permission, tools and MCP guidance",
+          "indexes": [
+            0,
+            8,
+            11,
+            13
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Verify current authority, request lifecycle and tool behavior; preserve distinction between pending decisions and running work."
+        }
+      ],
+      "occurrence_dispositions": [
+        {
+          "index": 0,
+          "id": "S1-R-0015",
+          "path": "AGENTS.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "ef3b523b0c00aed722582b870c1919188edc4c4f",
+          "current_git_blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+          "route": "CURRENT_DELTA_PRIOR_NOTE_REUSE_CANDIDATE",
+          "claim_family": "Permission, tools and MCP guidance",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "reuse_notes": [
+            {
+              "id": "S2-R-014",
+              "path": "docs/atlas-genesis-requalification/s2-locator-and-reuse-overlay-33.json",
+              "git_blob_sha": "9ef44708e4ca150c7ba7d443c448cf5e36121aac",
+              "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+            },
+            {
+              "id": "S3-R-008",
+              "path": "docs/atlas-genesis-requalification/s3-relay-l1-intake-20.json",
+              "git_blob_sha": "586d39962538789465fb9ccbd28e0d144f51ce7f",
+              "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+            },
+            {
+              "id": "S4-R-012",
+              "path": "docs/atlas-genesis-requalification/s4-current-source-delta-notes-05.json",
+              "git_blob_sha": "f70aa7912049a0ec36d655e244287539f9ffb20b",
+              "scope": "COMPLETE_TEXT_DELTA_REVIEW"
+            }
+          ],
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 1,
+          "id": "S1-R-0032",
+          "path": "docs/guides/claude-mode.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "77e0c8baca27404196d3c1536003321d8ea036df",
+          "current_git_blob": "8ba8850e459071fed715bb61f80d36230cb2a241",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Model, hosted execution and limits",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-static-comparison-followup-71.json",
+            "git_blob_sha": "219be26cd2d8bda340c045d8866fa3a2b2d3a615",
+            "entry_index": 14,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "base_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-68.json",
+            "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942",
+            "entry_index": 6,
+            "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 2,
+          "id": "S1-R-0033",
+          "path": "docs/guides/config-errors.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "bf6413cf2175b7804616709506aec44b5e1f5c31",
+          "current_git_blob": "f8208acfdfba01b8fce1ec35af119b3c45a8e5d3",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Configuration and schema guidance",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-68.json",
+            "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942",
+            "entry_index": 7,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 3,
+          "id": "S1-R-0034",
+          "path": "docs/guides/credentials.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "9e6c450c0a51ac92c9adc5852db920b575f2150a",
+          "current_git_blob": "0ee11a1e4eb7d3b9de285bf54e2531b9357c4a50",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Credential, backup and integration guidance",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-68.json",
+            "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942",
+            "entry_index": 8,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 4,
+          "id": "S1-R-0035",
+          "path": "docs/guides/database-backups.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "a661c599a3519440fd8d990bf1d48d21d3885467",
+          "current_git_blob": "b1d2bcab6c09dad8fda9126db6eb721a0493fd85",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Credential, backup and integration guidance",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-68.json",
+            "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942",
+            "entry_index": 9,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 5,
+          "id": "S1-R-0036",
+          "path": "docs/guides/hooks.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "175b3030591420b8321395c414f935d96ca9689e",
+          "current_git_blob": "2ba545007b9985fe8fa6631c2e1238ce4ee075c3",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Hooks, plugins and trust guidance",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-68.json",
+            "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942",
+            "entry_index": 10,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 6,
+          "id": "S1-R-0037",
+          "path": "docs/guides/integrations.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "2443f982a4b768e09d631fbfda2cbe9e8f487587",
+          "current_git_blob": "2443f982a4b768e09d631fbfda2cbe9e8f487587",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Credential, backup and integration guidance",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 7,
+          "id": "S1-R-0038",
+          "path": "docs/guides/limits.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "1d3249ed885223d71292a90c8b50f3893302f95d",
+          "current_git_blob": "b1b1704a666eb8021f5bdbcd52bd8de859ca2941",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Model, hosted execution and limits",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-68.json",
+            "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942",
+            "entry_index": 11,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 8,
+          "id": "S1-R-0039",
+          "path": "docs/guides/mcp-and-cli-failures.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "c918be0376df020b50a94ba12f2e47e2504737bf",
+          "current_git_blob": "7a04cd73d768e34dae7737fbf1540c6ffdc81bdb",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Permission, tools and MCP guidance",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-68.json",
+            "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942",
+            "entry_index": 12,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 9,
+          "id": "S1-R-0040",
+          "path": "docs/guides/mcp-project-trust.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "da47586309cc0c24ca4b7427b358c3706b648a46",
+          "current_git_blob": "8e305e7ea20608575bf0f8db32124882cafc14cd",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Hooks, plugins and trust guidance",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-68.json",
+            "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942",
+            "entry_index": 13,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 10,
+          "id": "S1-R-0041",
+          "path": "docs/guides/models.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "1acc49061d975b65c05cb2c194cd612b802914d8",
+          "current_git_blob": "be32535597ffcf789cb9de3e113aab43eded330f",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Model, hosted execution and limits",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-static-comparison-followup-71.json",
+            "git_blob_sha": "219be26cd2d8bda340c045d8866fa3a2b2d3a615",
+            "entry_index": 4,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "base_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-65.json",
+            "git_blob_sha": "aefb34f634335f90c4058b9d3dd26b29e90d43aa",
+            "entry_index": 1,
+            "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 11,
+          "id": "S1-R-0042",
+          "path": "docs/guides/permissions.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "4ece5d1d331da22ad5d67441e01f6ccef6717eb8",
+          "current_git_blob": "3d312d98375308b16712ed2b0885e450451e7798",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Permission, tools and MCP guidance",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-static-comparison-followup-70.json",
+            "git_blob_sha": "7934dae60000cb119a36068659d41bda0fe677fd",
+            "entry_index": 2,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "base_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-68.json",
+            "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942",
+            "entry_index": 14,
+            "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 12,
+          "id": "S1-R-0043",
+          "path": "docs/guides/plugins.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "4a271a325f679e25a990e51f89ea0009d8c48131",
+          "current_git_blob": "4a271a325f679e25a990e51f89ea0009d8c48131",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Hooks, plugins and trust guidance",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 13,
+          "id": "S1-R-0044",
+          "path": "docs/guides/tools.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "a0999eb640a65a12991e92c5cea72fd81624abd1",
+          "current_git_blob": "da76296044c8a10ae88481a90be9133ce20f44e0",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Permission, tools and MCP guidance",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-static-comparison-followup-71.json",
+            "git_blob_sha": "219be26cd2d8bda340c045d8866fa3a2b2d3a615",
+            "entry_index": 15,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "base_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-68.json",
+            "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942",
+            "entry_index": 15,
+            "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 14,
+          "id": "S1-R-1866",
+          "path": "schema/config.json",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "ba9b5d2121a9a3bda733cba0459094b69757ede6",
+          "current_git_blob": "894f505f88ca3e60aa9fab9d5921f1e581a8042e",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Configuration and schema guidance",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-63.json",
+            "git_blob_sha": "9ead602dac479a2beba03f8ff7be0ba9e0989b6f",
+            "entry_index": 6,
+            "scope": "COMPLETE_STATIC_JSON_STRUCTURE_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        }
+      ],
+      "build_dependencies": [],
+      "historical_review_refs": [
+        {
+          "commit": "a8df22ae3a140c58c63f62ce2a634c84f415c943",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/judgments/l1-c-v1-supplement-j1.md",
+          "sha256": "04afb713dffce7764a161aeeadd9d774de6f9b2da43242d3edef179431490228"
+        },
+        {
+          "commit": "a8df22ae3a140c58c63f62ce2a634c84f415c943",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/judgments/l1-c-v1-supplement-j2.md",
+          "sha256": "fdeaf3a22ce75dd557932f07a92e1750fd5ddfd0ec2fa1849df0c056c06cccc8"
+        }
+      ],
+      "retained_historical_gaps": [
+        "Host implementation of guide claims was not read in this unit.",
+        "Config unknown-key behavior differs in documentary/schema surfaces and needs decoder evidence."
+      ],
+      "additional_current_evidence_holds": [
+        "Guide changes are authored intent; confirm current product, provider and UI behavior separately.",
+        "Original config documentation/schema discrepancy remains unresolved pending current decoder evidence.",
+        "No platform custody, live credential handling, backup recovery or upstream connection execution inferred.",
+        "Check real publication, installation, scope and configuration ownership.",
+        "Verify current authority, request lifecycle and tool behavior; preserve distinction between pending decisions and running work."
+      ],
+      "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED"
+    },
+    {
+      "key": "s1.runtime.http_recorder.l1",
+      "layer": 1,
+      "need": "component",
+      "original": {
+        "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/selected/bodies/s1.runtime.http_recorder.l1.md",
+        "git_blob_sha": "afb78fd7a79594d4721b86a80397d5e6a7922ab0",
+        "sha256": "4857371404625869016238e6ac23fbf7aad5ab0c7538f64df2ebfe91f1935fe7",
+        "byte_length": 3464
+      },
+      "candidate": {
+        "encoding": "utf-8",
+        "sha256": "0bd59a50c329cae7858a5b035213b65ac853bd04b7ccf5cdd7f6b72982f9f3b9",
+        "byte_length": 4094,
+        "body": "# HTTP and socket recording: deterministic fixtures with bounded claims\n\n**Historical L1 authority:** recorder implementation and package/export scripts at the source pin. Excerpts C34–C39 show the mode, replay, refusal and packaging rules. Reading a cassette or test never establishes a runtime pass.\n\nThe public namespace provides `http` and `socket`. Automatic mode replays an existing local cassette, records a missing local cassette, and forces replay when CI is set to a nonempty value other than `false` or `0`. Thus using the public layer with a missing local cassette can call a real service. LLM's harness instead supplies explicit internal record/replay mode. Source: `src/effect.ts`, `src/recorder.ts`, `src/internal-effect.ts` (C34).\n\nHTTP recordings buffer complete responses and preserve request-start ordering using a deferred append chain. Replay claims interactions sequentially only after request matching. Default matching checks method, URL, allowed headers and canonicalized JSON, sorting object keys but retaining array order. Callers can provide a custom matcher. Missing/mismatched/exhausted interactions fail. The scope finalizer checks unused interactions after at least one was consumed; a cassette with zero consumed interactions is expressly exempt. Source: `src/internal-effect.ts`, `src/matching.ts`, `src/recorder.ts` (C34–C35).\n\nCassette names reject absolute Unix/Windows paths, parent traversal and lexical escape from the configured directory. Recording redacts configured and known sensitive headers, URL credentials/query keys and JSON fields. A prewrite scan refuses likely secrets and writes through a temporary file then rename. This is a lexical/path-and-pattern boundary: there is no demonstrated symlink defense or complete secret-detection guarantee, and base64 binary payloads are not decoded for secret scanning. Source: `src/cassette.ts`, `src/redaction.ts`, `src/redactor.ts` (C37).\n\nThe public socket wrapper replays the interleaved event sequence: it delivers server events until a client write is required and checks that write before continuing. Concurrent runs and mismatched client frames are refused; close checks remaining client traffic. Failed/interrupted recordings do not become ordinary successful transcripts. It records application frames, not complete timing, cancellation, backpressure or terminal close-code semantics. Source: `src/socket.ts`, `README.md` (C38).\n\nThe internal `makeWebSocketExecutor` is a different API. Replay filters client and server event lists separately and exposes a stream of server events, so it does not preserve interleaved chronology like the public socket wrapper. The LLM test adapter uses this internal API. Source: `src/websocket.ts` (C36), `packages/llm/test/recorded-websocket.ts`.\n\nWorkspace `package.json` exposes `./internal`; the pack script deletes that export and rewrites public paths to dist. The build retains a small public declaration set. The package declares Node >=22 and exact Effect peer version `4.0.0-beta.83`; the verification script describes a packed-consumer check but was not run. Source: `package.json`, `script/build.ts`, `script/pack.ts` (C39), `script/verify-package.ts`.\n\n**Current-baseline comparison (`96f273df8a5896e6aef0343b60d5a424ba5e2f66`; historical source revision `1cde2ff7a71bcf7aecb5d030917b577165135d38`).** All 24 original recorder-package and LLM test-adapter reference identities match the frozen baseline. The only changed reference is root terminal attachment guidance, not recorder implementation. Preserve historical HTTP/socket distinction, scope limits and packaging observations without asserting current test execution, consumer integration, secret-detection completeness or network fidelity. No cassette, package or live-network execution was performed.\n\n**Historical boundary and gaps.** Buffering is not a bounded-memory or network-fidelity guarantee. The selected two-interaction cassette is supporting fixture data, and the retry fixture remains unread. No package build, install, replay or public export smoke test was executed.\n"
+      },
+      "exact_patches": [
+        {
+          "historical_utf8_byte_offset": 73,
+          "before": "**L1 authority:**",
+          "after": "**Historical L1 authority:**"
+        },
+        {
+          "historical_utf8_byte_offset": 3196,
+          "before": "**Boundary and gaps.**",
+          "after": "**Current-baseline comparison (`96f273df8a5896e6aef0343b60d5a424ba5e2f66`; historical source revision `1cde2ff7a71bcf7aecb5d030917b577165135d38`).** All 24 original recorder-package and LLM test-adapter reference identities match the frozen baseline. The only changed reference is root terminal attachment guidance, not recorder implementation. Preserve historical HTTP/socket distinction, scope limits and packaging observations without asserting current test execution, consumer integration, secret-detection completeness or network fidelity. No cassette, package or live-network execution was performed.\n\n**Historical boundary and gaps.**"
+        }
+      ],
+      "claim_families": [
+        {
+          "claim": "Recorder package authority and distribution",
+          "indexes": [
+            0,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            24
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Verify actual packed-consumer/export behavior and current dependency compatibility."
+        },
+        {
+          "claim": "HTTP and cassette handling",
+          "indexes": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            20
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Controlled deterministic replay and redaction evidence required; no comprehensive security or fidelity guarantee."
+        },
+        {
+          "claim": "Socket interfaces and LLM adapter",
+          "indexes": [
+            1,
+            19,
+            21
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Verify chronology, lifecycle and consumer behavior using controlled fixtures."
+        },
+        {
+          "claim": "Historical recorder fixture and test",
+          "indexes": [
+            22,
+            23
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Identical fixture/test identities are not evidence of execution."
+        }
+      ],
+      "occurrence_dispositions": [
+        {
+          "index": 0,
+          "id": "S1-R-0015",
+          "path": "AGENTS.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "ef3b523b0c00aed722582b870c1919188edc4c4f",
+          "current_git_blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+          "route": "CURRENT_DELTA_PRIOR_NOTE_REUSE_CANDIDATE",
+          "claim_family": "Recorder package authority and distribution",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "reuse_notes": [
+            {
+              "id": "S2-R-014",
+              "path": "docs/atlas-genesis-requalification/s2-locator-and-reuse-overlay-33.json",
+              "git_blob_sha": "9ef44708e4ca150c7ba7d443c448cf5e36121aac",
+              "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+            },
+            {
+              "id": "S3-R-008",
+              "path": "docs/atlas-genesis-requalification/s3-relay-l1-intake-20.json",
+              "git_blob_sha": "586d39962538789465fb9ccbd28e0d144f51ce7f",
+              "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+            },
+            {
+              "id": "S4-R-012",
+              "path": "docs/atlas-genesis-requalification/s4-current-source-delta-notes-05.json",
+              "git_blob_sha": "f70aa7912049a0ec36d655e244287539f9ffb20b",
+              "scope": "COMPLETE_TEXT_DELTA_REVIEW"
+            }
+          ],
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 1,
+          "id": "S1-R-1557",
+          "path": "packages/llm/test/recorded-websocket.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "7da0ae3ba35f97eae8303b2662300d760acf9fd3",
+          "current_git_blob": "7da0ae3ba35f97eae8303b2662300d760acf9fd3",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Socket interfaces and LLM adapter",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 2,
+          "id": "S1-R-1867",
+          "path": "tooling/http-recorder/LICENSE",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "6439474beed8e0271df9862eff97ffd70ec2464c",
+          "current_git_blob": "6439474beed8e0271df9862eff97ffd70ec2464c",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Recorder package authority and distribution",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 3,
+          "id": "S1-R-1868",
+          "path": "tooling/http-recorder/README.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "1fe7d52fbc4154b211945f4935809532db9dff88",
+          "current_git_blob": "1fe7d52fbc4154b211945f4935809532db9dff88",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Recorder package authority and distribution",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 4,
+          "id": "S1-R-1869",
+          "path": "tooling/http-recorder/bunfig.toml",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "625b8da1173ddfb1ccb758c54f1585e90dbe2b6a",
+          "current_git_blob": "625b8da1173ddfb1ccb758c54f1585e90dbe2b6a",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Recorder package authority and distribution",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 5,
+          "id": "S1-R-1870",
+          "path": "tooling/http-recorder/package.json",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "cbee51daaf63a3bf771afb7e0d3ec23acb24e015",
+          "current_git_blob": "cbee51daaf63a3bf771afb7e0d3ec23acb24e015",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Recorder package authority and distribution",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 6,
+          "id": "S1-R-1871",
+          "path": "tooling/http-recorder/script/build.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "3f66abd5dca1bc0e307b869c6005447a3ee789aa",
+          "current_git_blob": "3f66abd5dca1bc0e307b869c6005447a3ee789aa",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Recorder package authority and distribution",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 7,
+          "id": "S1-R-1872",
+          "path": "tooling/http-recorder/script/pack.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "746d7aaebd8af9117eebed109689d6751b87f1a4",
+          "current_git_blob": "746d7aaebd8af9117eebed109689d6751b87f1a4",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Recorder package authority and distribution",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 8,
+          "id": "S1-R-1873",
+          "path": "tooling/http-recorder/script/verify-package.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "903ca4e993a3ea0d9e2198d28e6e45daad0fa988",
+          "current_git_blob": "903ca4e993a3ea0d9e2198d28e6e45daad0fa988",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Recorder package authority and distribution",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 9,
+          "id": "S1-R-1874",
+          "path": "tooling/http-recorder/src/cassette.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "cefc3fbc703db1f8e4dceb1cf9249f900dadd08a",
+          "current_git_blob": "cefc3fbc703db1f8e4dceb1cf9249f900dadd08a",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "HTTP and cassette handling",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 10,
+          "id": "S1-R-1875",
+          "path": "tooling/http-recorder/src/effect.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "583dee8ca12230382d0835bc564096b1c874bfe1",
+          "current_git_blob": "583dee8ca12230382d0835bc564096b1c874bfe1",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "HTTP and cassette handling",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 11,
+          "id": "S1-R-1876",
+          "path": "tooling/http-recorder/src/index.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "eac4b75b4bba70f021246c8cc5646683e3a84953",
+          "current_git_blob": "eac4b75b4bba70f021246c8cc5646683e3a84953",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "HTTP and cassette handling",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 12,
+          "id": "S1-R-1877",
+          "path": "tooling/http-recorder/src/internal-effect.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "6b886311a99548188be8ab4086dc30be49bf6846",
+          "current_git_blob": "6b886311a99548188be8ab4086dc30be49bf6846",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "HTTP and cassette handling",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 13,
+          "id": "S1-R-1878",
+          "path": "tooling/http-recorder/src/internal.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "7faecf0db062e6625c19407b9139d0dc2ad8e878",
+          "current_git_blob": "7faecf0db062e6625c19407b9139d0dc2ad8e878",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "HTTP and cassette handling",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 14,
+          "id": "S1-R-1879",
+          "path": "tooling/http-recorder/src/matching.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "731aa8b57ac2f066d57d43d1067ac02d6d20fd93",
+          "current_git_blob": "731aa8b57ac2f066d57d43d1067ac02d6d20fd93",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "HTTP and cassette handling",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 15,
+          "id": "S1-R-1880",
+          "path": "tooling/http-recorder/src/recorder.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "c58afde4633ce7c77939650dce276b8710fe6955",
+          "current_git_blob": "c58afde4633ce7c77939650dce276b8710fe6955",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "HTTP and cassette handling",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 16,
+          "id": "S1-R-1881",
+          "path": "tooling/http-recorder/src/redaction.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "b84996adecb921b8edceddce49364e42b592f9ba",
+          "current_git_blob": "b84996adecb921b8edceddce49364e42b592f9ba",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "HTTP and cassette handling",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 17,
+          "id": "S1-R-1882",
+          "path": "tooling/http-recorder/src/redactor.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "582c647702abcaf1496e6da634d699482d78bc3e",
+          "current_git_blob": "582c647702abcaf1496e6da634d699482d78bc3e",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "HTTP and cassette handling",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 18,
+          "id": "S1-R-1883",
+          "path": "tooling/http-recorder/src/schema.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "a9e673780437193396150a3dcf9787fd5c1d68cf",
+          "current_git_blob": "a9e673780437193396150a3dcf9787fd5c1d68cf",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "HTTP and cassette handling",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 19,
+          "id": "S1-R-1884",
+          "path": "tooling/http-recorder/src/socket.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "c7486db4aa29bc88bd48eaa17890286670cb575d",
+          "current_git_blob": "c7486db4aa29bc88bd48eaa17890286670cb575d",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Socket interfaces and LLM adapter",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 20,
+          "id": "S1-R-1885",
+          "path": "tooling/http-recorder/src/types.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "1ee011420585c52507c5793c77d37732e4ca51a9",
+          "current_git_blob": "1ee011420585c52507c5793c77d37732e4ca51a9",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "HTTP and cassette handling",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 21,
+          "id": "S1-R-1886",
+          "path": "tooling/http-recorder/src/websocket.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "869cd3bf90e0df8140eb2e708e0728d197415311",
+          "current_git_blob": "869cd3bf90e0df8140eb2e708e0728d197415311",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Socket interfaces and LLM adapter",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 22,
+          "id": "S1-R-1887",
+          "path": "tooling/http-recorder/test/fixtures/recordings/record-replay/multi-step.json",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "9953b860cd94b25cc52c4456237abf61d5d1cf79",
+          "current_git_blob": "9953b860cd94b25cc52c4456237abf61d5d1cf79",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Historical recorder fixture and test",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 23,
+          "id": "S1-R-1888",
+          "path": "tooling/http-recorder/test/record-replay.test.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "45c10abb868422af26fdae1a19f87bd4378ad6ae",
+          "current_git_blob": "45c10abb868422af26fdae1a19f87bd4378ad6ae",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Historical recorder fixture and test",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 24,
+          "id": "S1-R-1889",
+          "path": "tooling/http-recorder/tsconfig.json",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "32abb2c0d1969d0167facb402c5aad4f2a88fc71",
+          "current_git_blob": "32abb2c0d1969d0167facb402c5aad4f2a88fc71",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Recorder package authority and distribution",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        }
+      ],
+      "build_dependencies": [],
+      "historical_review_refs": [
+        {
+          "commit": "a8df22ae3a140c58c63f62ce2a634c84f415c943",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/judgments/l1-c-v1-supplement-j1.md",
+          "sha256": "04afb713dffce7764a161aeeadd9d774de6f9b2da43242d3edef179431490228"
+        },
+        {
+          "commit": "a8df22ae3a140c58c63f62ce2a634c84f415c943",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/judgments/l1-c-v1-supplement-j2.md",
+          "sha256": "fdeaf3a22ce75dd557932f07a92e1750fd5ddfd0ec2fa1849df0c056c06cccc8"
+        }
+      ],
+      "retained_historical_gaps": [
+        "No build, packed-consumer, replay or network execution receipt.",
+        "Recordings do not establish timing, backpressure, cancellation or bounded-memory fidelity.",
+        "Internal WebSocket helper has different chronology from public socket replay."
+      ],
+      "additional_current_evidence_holds": [
+        "Verify actual packed-consumer/export behavior and current dependency compatibility.",
+        "Controlled deterministic replay and redaction evidence required; no comprehensive security or fidelity guarantee.",
+        "Verify chronology, lifecycle and consumer behavior using controlled fixtures.",
+        "Identical fixture/test identities are not evidence of execution."
+      ],
+      "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED"
+    }
+  ],
+  "limits": [
+    "Original bodies verified by SHA-256 and UTF-8 length. Historical prose retained; scoped comparison inserted without rewriting the originals.",
+    "All original ordered references and claim families reconciled. Matching original source identities do not establish new dependencies, behavior or independent semantic acceptance.",
+    "No product change, CI, independent judgment, native binding, publication or activation."
+  ],
+  "state": "SCOPED_BODY_CANDIDATES_NOT_ADMITTED"
+}
