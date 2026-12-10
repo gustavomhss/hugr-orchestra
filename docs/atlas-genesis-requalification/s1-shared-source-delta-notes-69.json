@@ -1,0 +1,522 @@
+{
+  "schema": "genesis-s1-shared-source-delta-notes/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "routing": {
+    "path": "docs/atlas-genesis-requalification/s1-shared-source-routing-61.json",
+    "git_blob_sha": "0f070907138762ce8dd160bdcc98edd0ff1d0b29",
+    "commit": "b4632fb177db23d9158a2184651e876410758abb"
+  },
+  "previous": {
+    "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-68.json",
+    "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942",
+    "commit": "b4632fb177db23d9158a2184651e876410758abb"
+  },
+  "counts": {
+    "noted_groups": 27,
+    "noted_edges": 27,
+    "complete_static_comparisons": 20,
+    "targeted_static_comparisons": 7,
+    "targeted_edges": 7,
+    "cumulative_noted_groups": 173,
+    "cumulative_noted_edges": 337,
+    "cumulative_complete_static_comparisons": 132,
+    "cumulative_targeted_static_comparisons": 41,
+    "cumulative_targeted_edges": 79,
+    "groups_without_notes": 218,
+    "edges_without_notes": 218
+  },
+  "entries": [
+    {
+      "id": "S1-R-0367",
+      "path": "packages/codemode/src/values.ts",
+      "historical_git_blob": "4ca305d815ebf5cce00f396e79e657a88fcb26a0",
+      "historical_sha256": "61069ee6cec59ded1c14f1214d243e91fd59cd27ab78d3851ca2112aade745a9",
+      "current_git_blob": "f3c309caf50152bfb6cd81c69474b41ad8954c3d",
+      "consumers": [
+        {
+          "key": "s1.runtime.codemode.l1",
+          "index": 26,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "SandboxRegExp now distinguishes metadata state from the native RegExp object, exposes state-based construction and explicit native access, and checks that state updates preserve pattern/flags identity. Current implementation and selected delta lines were inspected.",
+      "remaining": "Compare all changed historical fields and delegated interpreter/driver behavior, particularly finite versus untimed execution. No isolation or deadline guarantee inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0380",
+      "path": "packages/core/drizzle.config.ts",
+      "historical_git_blob": "f574118fbf1656f8f00e5f2612f38f2fdb69587e",
+      "historical_sha256": "d40ef20b1a875f46b172b7d2a04994f3b41c88c3d38bc4aedd1af63e775cd1ed",
+      "current_git_blob": "f8fc080874f730658bc75302b570c0430bfc8db7",
+      "consumers": [
+        {
+          "key": "s1.subslice03.support",
+          "index": 50,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Drizzle generation configuration changes its default connection URL from a developer-specific absolute file to :memory:, with comments distinguishing generator configuration from overrides and runtime database selection.",
+      "remaining": "Verify migration generator inputs and actual runtime database selection independently; no database opened.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0382",
+      "path": "packages/core/schema.json",
+      "historical_git_blob": "31e3169da5ae7c3f15108cdbc773cc5ec9111bd5",
+      "historical_sha256": "2655ceef23cb605ebb16630396831df540e104c362bbc168061b7ecfd9ef2fe5",
+      "current_git_blob": "dece64dcb371cb18a84639625c479e4f3427c49c",
+      "consumers": [
+        {
+          "key": "s1.subslice03.support",
+          "index": 52,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Generated schema snapshot changes id and predecessor metadata, and DDL table membership increases from 63 to 87 (26 additions, two removals); columns from 637 to 801. Additions cover Activity, artifact placement, execution recovery, Inbox and RAG vector storage; economy_attempt and economy_envelope are absent from the current table set. This is structural inventory, not migration proof.",
+      "remaining": "Compare nested DDL entities, constraints and authoritative migrations before compatibility claims. Do not infer data deletion or equivalence of the removed economy tables.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0384",
+      "path": "packages/core/script/migration.ts",
+      "historical_git_blob": "e0d10349f7352be10dda179324fc39a7dbbe1ba7",
+      "historical_sha256": "256a4dd869d0d482986e8ff44b02a377053389eeee034f944deca2deeaaddcc7",
+      "current_git_blob": "ad16ca809077d0ea6345fd2d6a7ad53f74f9918a",
+      "consumers": [
+        {
+          "key": "s1.subslice03.support",
+          "index": 54,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Migration generator adds schema-layout planning and a separate generated Board schema module with tables/indexes phases, writes both generated schemas and checks Board output freshness. Migration directory extraction uses path utilities instead of slash splitting.",
+      "remaining": "Verify generator reproducibility, generated SQL order and migration compatibility using exact CI receipts; no generation or migration executed.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0475",
+      "path": "packages/core/src/backend-toolkit/README.md",
+      "historical_git_blob": "a7efc8b49f165ad767f51cb49ad9bdbb220215d1",
+      "historical_sha256": "c121de28e34b278db6e4868eeea3b09ab793c1aca1cdf0b5c304cc9d8a12529d",
+      "current_git_blob": "ec41a3c5433021c370a750835c01260b2667db01",
+      "consumers": [
+        {
+          "key": "s1.core.research",
+          "index": 23,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Backend toolkit documentation adds native and hosted shell consumers, agent-configured toolkit selection, per-command dependency preparation and lifecycle limitations. It distinguishes toolkit provisioning from shell authority and provider-host execution ownership.",
+      "remaining": "Read the full changed paragraphs and corroborate with toolkit preparation, authorization and host implementation/tests. No tool installed or command run.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0494",
+      "path": "packages/core/src/backend-toolkit/packs/index.ts",
+      "historical_git_blob": "5cd9c5ab347992ab5abfb529ebd33221b93bc2e7",
+      "historical_sha256": "84ae51f15fced0c14efd44917c698366de7b65b33228208ff147ed452646ed51",
+      "current_git_blob": "84c4dde6c3c732e62c1f244e7afbbbc7ba0f36f2",
+      "consumers": [
+        {
+          "key": "s1.core.research",
+          "index": 42,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Backend toolkit pack registry imports and registers actionlint in addition to existing packs.",
+      "remaining": "Verify pack definition, target support and installation receipts; registry presence does not prove availability.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0497",
+      "path": "packages/core/src/backend-toolkit/packs/kubeconform.ts",
+      "historical_git_blob": "81fb16e67c3fbc464421945d548fd96ff80e3c57",
+      "historical_sha256": "96bd9cc1cf933cdb56995a320b70d897f498a6bf738baaf5565785d2bcaefc17",
+      "current_git_blob": "0749d979ff1712b22f5fd53b46937e5ee234c579",
+      "consumers": [
+        {
+          "key": "s1.core.research",
+          "index": 45,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Kubeconform pack adds declared platform-specific binary integrity values and notice-source metadata, and strengthens its declared binary-integrity type coverage.",
+      "remaining": "Verify actual downloaded bytes, notice contents and supported targets independently; no binaries acquired or executed.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0500",
+      "path": "packages/core/src/backend-toolkit/packs/modelina.package-lock.json",
+      "historical_git_blob": "9fc9ef1bc7124fcead2d83cea20f2bff4340949c",
+      "historical_sha256": "0fc1a48c86b45b4749fda6d5e811a1f9b3f55a246fa5e8dd035435e84d2149d2",
+      "current_git_blob": "cd6e80dc1c798dbd6d39b9e883ad563235b21870",
+      "consumers": [
+        {
+          "key": "s1.core.research",
+          "index": 48,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_JSON_STRUCTURE_COMPARISON",
+      "note": "Parsed Modelina lockfile structural comparison identifies three changed fields for cross-spawn: version 7.0.6 to 7.1.2, resolved package URL and integrity. No other parsed structural differences were returned.",
+      "remaining": "Verify installed dependency and pack identity against the lockfile and controlled receipts; no install or dependency security assessment performed.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0501",
+      "path": "packages/core/src/backend-toolkit/packs/modelina.ts",
+      "historical_git_blob": "e3f90fbca7f3150c43a231f4029bb8caf5abc043",
+      "historical_sha256": "f2685a235805dd4b286ded02fec5d3f109256a5c9ed20a46c9fe6b405f9c882b",
+      "current_git_blob": "edb1cd63c8cb3d378306c5146f6e08643d5a23ff",
+      "consumers": [
+        {
+          "key": "s1.core.research",
+          "index": 49,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Modelina pack version adds the +orchestra.cross-spawn.1 suffix to the existing VERSION, matching the separately recorded lockfile revision.",
+      "remaining": "Verify pack acquisition/cache behavior and actual tool execution separately.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0504",
+      "path": "packages/core/src/backend-toolkit/packs/orval.package-lock.json",
+      "historical_git_blob": "af0c40af9f14e14b7703b94d2b475f1e2f159c2a",
+      "historical_sha256": "a3b052e1684e432a80198786e8d5b3744a7b4635dadb5fa4088853817a4f2026",
+      "current_git_blob": "5d4d0621e70301eccc8a5b1fdfc5b942ed62ec93",
+      "consumers": [
+        {
+          "key": "s1.core.research",
+          "index": 52,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_JSON_STRUCTURE_COMPARISON",
+      "note": "Parsed Orval lockfile structural comparison identifies the same three cross-spawn changes as Modelina: version 7.0.6 to 7.1.2, package URL and integrity. No other parsed structural differences were returned.",
+      "remaining": "Verify lockfile consumption and controlled pack execution; no installation or dependency security assessment performed.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0505",
+      "path": "packages/core/src/backend-toolkit/packs/orval.ts",
+      "historical_git_blob": "afdc69072ae464f07a5686fd3828f73d558e0b81",
+      "historical_sha256": "cfa18aa4707d83c3ad83aab06263be68234c186145bdd2b718b9e4d3863abf5a",
+      "current_git_blob": "6b4fd7175ed5fbc2a0bceaa30849125f6a4634bf",
+      "consumers": [
+        {
+          "key": "s1.core.research",
+          "index": 53,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Orval pack version adds the +orchestra.cross-spawn.1 suffix to the existing VERSION, matching the lockfile revision.",
+      "remaining": "Verify pack identity and installation behavior separately.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0516",
+      "path": "packages/core/src/backend-toolkit/runtimes/node.ts",
+      "historical_git_blob": "23817c461874f9fe103c46e48cd143fdb1a1a8d9",
+      "historical_sha256": "8c461b59200597711ebec02c490dc96e5b279b41540f1042a5105fbd6750517b",
+      "current_git_blob": "57a23645371a494e50e62f70ec6e127f102f47c8",
+      "consumers": [
+        {
+          "key": "s1.core.research",
+          "index": 64,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Pinned Node runtime refactors Windows archive declarations into a shared architecture-specific helper and adds a declared Windows ARM64 artifact alongside existing x64.",
+      "remaining": "Verify artifact hashes and supported-runtime execution receipts separately; no Windows execution requested or performed.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0522",
+      "path": "packages/core/src/board/board.ts",
+      "historical_git_blob": "0488f3819c967df78abd4d6a5a94805e48b3213e",
+      "historical_sha256": "9b0f56eb1b4c8a78bec8b6af3ce16a71a25bfdcb4e3a3b581317b4126f99141d",
+      "current_git_blob": "b7dc15ed7d6af27655b4b7dda0e617572f1206cc",
+      "consumers": [
+        {
+          "key": "s1.core.automation",
+          "index": 134,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Board service changes include separated service contract, issue-content and execution modules, writer-aware paused-state handling, issue authorship and movement request recording, execution report service, and delegated note/attachment operations. Selected changes inspected.",
+      "remaining": "Compare remaining service behavior and delegates, owner/Maestro authority and terminal receipt tests. No Board mutation or operation executed.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0523",
+      "path": "packages/core/src/board/ci.ts",
+      "historical_git_blob": "77bc3370fc8a34249a2baf19ee10c7e8151cdc6b",
+      "historical_sha256": "7a67b182097690e957ec40cf04f753e2695047f7b2fa5f19b792d8db9e38c7dd",
+      "current_git_blob": "77b4cecd7252956b62165065cafb3538eeb4a03e",
+      "consumers": [
+        {
+          "key": "s1.core.automation",
+          "index": 135,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Board CI service adds scope/receipt planning and workflow-check composition, declared scoped workflow configuration and receipt-bearing check records. Selected paths bind check evidence to planned scope and detect changes during scoped work.",
+      "remaining": "Compare remaining check, scope, workflow and receipt validation modules and controlled execution fixtures; no CI run or green verdict inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0527",
+      "path": "packages/core/src/board/github.ts",
+      "historical_git_blob": "7a29abd5907dfb6f0443756ad8b2a6f7e7cf133e",
+      "historical_sha256": "15775b713425cb60f68003099198918a4b567431e426bd351c50ba4971d36702",
+      "current_git_blob": "a259e7e90f3cf56fad410d5143df65610d200c0a",
+      "consumers": [
+        {
+          "key": "s1.core.automation",
+          "index": 139,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Board GitHub integration extends run/attempt inventory and refresh, distinguishes scan completeness from individual run evidence, and records recognized billing estimates separately from unknown measurements. Selected pagination, refresh and cost-accounting changes inspected. Rates embedded in historical source are not verified current prices or invoices.",
+      "remaining": "Review complete scan/association and persistence paths and controlled API fixtures. No GitHub billing data or live run metrics obtained by this comparison.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0528",
+      "path": "packages/core/src/board/ledger.ts",
+      "historical_git_blob": "282e862105def593673fa404ca9ce87991b31fe2",
+      "historical_sha256": "07f029330ac42176b6bac035d8fdbc2d81d72decd6b83004b6a9627e02351b2c",
+      "current_git_blob": "842f615b0767bfb8975c2199694434950d5f1a92",
+      "consumers": [
+        {
+          "key": "s1.core.automation",
+          "index": 140,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Board ledger excludes terminal attempt outcomes recorded by non-queue closures from queue sizing samples using activity closure associations, while preserving recorded outcomes.",
+      "remaining": "Verify historical and current closure accounting with queue sizing tests; no measured throughput inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0529",
+      "path": "packages/core/src/board/money.ts",
+      "historical_git_blob": "2e898a1aaf5d8740ced0bcd0a8afe0baa3996bc9",
+      "historical_sha256": "30254e118087b0f8ac51e48b0c1f4a5f2e7bfd7a4bf2907267fe37c13a8a582b",
+      "current_git_blob": "ef898ae0e8fee0e45d9851ba78b8e62fd6ec0128",
+      "consumers": [
+        {
+          "key": "s1.core.automation",
+          "index": 141,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Board money aggregation includes unknown CI billing counts and checks current PR association/revision attestation before treating CI data as complete. Project settings update adds review tier and accepted-unavailable fields with unchanged-list comparison.",
+      "remaining": "Verify spend projection and settings change tests. Unknown costs are not zero costs, and declared review exceptions are not successful reviews.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0533",
+      "path": "packages/core/src/board/queue-record.ts",
+      "historical_git_blob": "7ade81c640d6524360161d2c018ba1038c471f2e",
+      "historical_sha256": "1414c1df2d7b08fc0027fe108275d4b07e343a56a56ded5f2119f196101f92d4",
+      "current_git_blob": "003114af8bcb576f2b6c81e24fd3431b477ee50d",
+      "consumers": [
+        {
+          "key": "s1.core.automation",
+          "index": 145,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Queue-record assembly now loads issue review receipts and projects them into the returned reviews list instead of returning an unconditional empty array.",
+      "remaining": "Verify receipt producers, identity mapping and queue consumer tests; populated list alone does not establish approval.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0535",
+      "path": "packages/core/src/board/queue-settle.ts",
+      "historical_git_blob": "a0165ce506ae7c07a7a79e9793e8b09f3cda0fcb",
+      "historical_sha256": "3dac27cec16c0d5003485753de4a132110a6251f628e040f49304a357d7f4ae5",
+      "current_git_blob": "cbd7386025dd3dccf91e9a8357790e1186395db2",
+      "consumers": [
+        {
+          "key": "s1.core.automation",
+          "index": 147,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Queue settlement removes its inline update of open attempts to merged. The separately inspected shared activity boundary now closes terminal attempts; applicability must be checked across all terminal paths.",
+      "remaining": "Verify queue settlement and shared terminal receipt integration; removal of the inline update alone is not proof of equivalent finalization.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0537",
+      "path": "packages/core/src/board/queue.ts",
+      "historical_git_blob": "5194680fdf6bd598ececadf5f63c3339a945357d",
+      "historical_sha256": "dd50c583530d4b6dd5de417fcd8b0e0abd0774e792ba7806c507b58e8386188f",
+      "current_git_blob": "e9ab38eaaaa65938611389c4bfbd7143f45b4f1b",
+      "consumers": [
+        {
+          "key": "s1.core.automation",
+          "index": 149,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Queue admission adds review receipt refusal checks and scope planning, refreshes workflow observations without dispatch, and evaluates scoped CI state against scope and PR identity. It rechecks relevant evidence in the admission transaction.",
+      "remaining": "Verify receipt compatibility, stale evidence refusal and queue tests; no actual queue admission or merge authorized by this note.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0538",
+      "path": "packages/core/src/board/record.ts",
+      "historical_git_blob": "754a3d0e90e3fc92349d3080f37ff1d9c4f1a96a",
+      "historical_sha256": "919161b5e11cf65f1fc0a2f857a63d45b54d56d1bd5b211d13b10794db87faed",
+      "current_git_blob": "444a1fcaf4d3910c05e439a416aca3fae6a34b8a",
+      "consumers": [
+        {
+          "key": "s1.core.automation",
+          "index": 150,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Board record review metadata adds optional identity, stage, method, severity counts and open-state fields.",
+      "remaining": "Trace review receipt serialization and consumers; metadata shape is not independent review evidence.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0539",
+      "path": "packages/core/src/board/rows.ts",
+      "historical_git_blob": "10ebc542ef2fedcb6498be9379b77bd0e314471c",
+      "historical_sha256": "3814113d4826f52c72bdede0c437837caca0a2f7de53af0ca0b960b156d4efcb",
+      "current_git_blob": "cbf1c24e87071a588d503f375c0930ddda2645e3",
+      "consumers": [
+        {
+          "key": "s1.core.automation",
+          "index": 151,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Board row projection excludes attribution, receipt, closure and requested-stage audit metadata from plan mutation field tracking. It also exposes project review settings and note attempt/session association.",
+      "remaining": "Verify undo semantics and row/schema compatibility tests; requests remain distinct from actual moves.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0540",
+      "path": "packages/core/src/board/shared.ts",
+      "historical_git_blob": "6ef7b42006697e252dcf6b4542e8a36354591ce4",
+      "historical_sha256": "7372c16b39f3077dddddfdfec7555bd5008cd489c90ce3546126fc38289ae2de",
+      "current_git_blob": "34f4b0b95305332a4687dd4d11d02ce95f68a7c4",
+      "consumers": [
+        {
+          "key": "s1.core.automation",
+          "index": 152,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Shared Board activity recording adds terminal-stage attempt closure for shipped/cut and a receipt derived from execution reporting; closure details are attached to recorded activity.",
+      "remaining": "Verify every terminal route, transactional behavior and historical reporting/undo compatibility. No actual execution report or terminal receipt was produced here.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0541",
+      "path": "packages/core/src/board/snapshot.ts",
+      "historical_git_blob": "cc39cdec652c05bf969da8543335da1703a663fc",
+      "historical_sha256": "8939a3de7e1123e7e650144adb79dfe5828706c73e6b34ab942bcc2edb626012",
+      "current_git_blob": "e5eca8e90cef6ff37a194c77e73662a9c9cfcae7",
+      "consumers": [
+        {
+          "key": "s1.core.automation",
+          "index": 153,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Board snapshot only updates attempt outcome while it remains open and adds attempt attribution to recorded rework notes.",
+      "remaining": "Verify redispatch/terminal race and note attribution tests; no runtime outcome inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0542",
+      "path": "packages/core/src/board/spend.ts",
+      "historical_git_blob": "c5c82e700282b4ba2fad710a5a87daae0328b6f9",
+      "historical_sha256": "11d1284e196ac2f72708d88a47d7f839f5e380d0f4cc87e0a196d4b4c32d45ce",
+      "current_git_blob": "a356fec1aafe4ee960db8487d71e6d825393f77a",
+      "consumers": [
+        {
+          "key": "s1.core.automation",
+          "index": 154,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Spend projection clarifies pending CI as measurements unavailable or no longer attested, rather than only not-yet-fetched; not-metered display wording follows this distinction.",
+      "remaining": "Verify the upstream billing-known and PR revision logic; no cost data inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0543",
+      "path": "packages/core/src/board/sql.ts",
+      "historical_git_blob": "2784e4042e5d383f2f19250ed9efc3c388623cde",
+      "historical_sha256": "752ca66b251fbe7691755f5bace14b5848112bb8da759570f7276637265464e4",
+      "current_git_blob": "85c345a702e8295013acfbcf7eef0ef1abc703b1",
+      "consumers": [
+        {
+          "key": "s1.core.automation",
+          "index": 155,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Board SQL declares new review settings, CI scan and association revision fields, billing-known and historical observation fields, check receipt storage, and note attempt/session attribution. Defaults and nullable fields distinguish legacy rows from newly attested data.",
+      "remaining": "Verify migrations, constraints and actual receipt/association behavior against exact fixtures; schema declarations do not attest migrated data.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0544",
+      "path": "packages/core/src/board/thread.ts",
+      "historical_git_blob": "8c6fd3f62aeabca7d652f38cdc8740fbbd1abeba",
+      "historical_sha256": "e3cb87f165438aba44cf9cde3ab49be59975fed42d45d4d71317016dfec60ad9",
+      "current_git_blob": "f57d6985065d0540915501bb6c2d617f90f087d7",
+      "consumers": [
+        {
+          "key": "s1.core.automation",
+          "index": 156,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Board thread adds attempt capture and Task brief association with original note/session identity, rejects ambiguous Session-card lookup by returning no unique card, and records attempt/session metadata with note writes. Current selected paths and changed declarations inspected.",
+      "remaining": "Compare remaining changes and caller lifecycle, idempotence and rework fixtures. No live notes or Task execution.",
+      "semantic_admission": "PENDING"
+    }
+  ],
+  "limits": [
+    "All 27 historical/current Git blob pairs matched frozen routing. Complete comparisons include two parsed lockfile structural comparisons. Targeted schema inventory and larger source changes retain follow-up; DDL table counts are not migration proof.",
+    "No original knowledge bodies or historical approvals changed. No installation, process, migration, Board mutation, CI execution, billing measurement or live provider operation performed. Static declarations and historical rate estimates are not current runtime evidence.",
+    "Claim applicability, delegated checks, independent judgments, runtime binding, publication and activation remain separate."
+  ],
+  "state": "STATIC_SOURCE_NOTES_PARTIAL_NOT_ADMITTED"
+}
