@@ -143,3 +143,38 @@ test.skipIf(process.platform !== "linux")("outbound frame budget fails before an
   if (Exit.isFailure(result)) expect(String(Cause.squash(result.cause))).toContain("stdin exceeded the NDJSON frame budget")
   expect(gone(await f.pid())).toBe(true)
 })
+
+
+for (const mode of ["foreign-stall", "callback-stall"]) {
+  test.skipIf(process.platform !== "linux")("invalid ACP update fails immediately even when the peer never finishes: " + mode, async () => {
+    expectSpawn(import.meta.path)
+    await using f = await fixture(mode)
+    let callbacks = 0
+    const result = await run(AcpProcess.withSession({
+      executable: f.executable, args: ["fixture-acp", "--stdio"], cwd: f.directory, env: f.env,
+      onUpdate: () => { callbacks++; throw new Error("fixture projection refused") },
+    }, (session) => attempt(() => session.prompt("stalled"))).pipe(Effect.timeout("10 seconds"), Effect.exit))
+    expect(Exit.isFailure(result)).toBe(true)
+    if (Exit.isFailure(result)) expect(String(Cause.squash(result.cause))).toContain("session update failed qualification")
+    expect(callbacks).toBe(mode === "foreign-stall" ? 0 : 1)
+    expect(gone(await f.pid())).toBe(true)
+  })
+}
+
+test.skipIf(process.platform !== "linux")("an unanswered cancellation is ambiguous, not a successful stop, and joins process cleanup", async () => {
+  expectSpawn(import.meta.path)
+  await using f = await fixture("cancel-stall")
+  const entered = Promise.withResolvers<void>()
+  const result = await run(AcpProcess.withSession({
+    executable: f.executable, args: ["fixture-acp", "--stdio"], cwd: f.directory, env: f.env,
+    onUpdate: () => entered.resolve(),
+  }, (session) => Effect.gen(function* () {
+    const prompt = yield* attempt(() => session.prompt("cancel stalled peer")).pipe(Effect.forkChild)
+    yield* Effect.promise(() => entered.promise)
+    yield* attempt(() => session.cancel())
+    return yield* Fiber.join(prompt)
+  })).pipe(Effect.timeout("10 seconds"), Effect.exit))
+  expect(Exit.isFailure(result)).toBe(true)
+  if (Exit.isFailure(result)) expect(String(Cause.squash(result.cause))).toContain("cancellation was not confirmed")
+  expect(gone(await f.pid())).toBe(true)
+})

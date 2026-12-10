@@ -1,18 +1,11 @@
 export * as GeminiAccount from "./account"
 
-import path from "node:path"
-import { AppProcess } from "@orchestra/core/process"
+import { type AppProcess } from "@orchestra/core/process"
+import { CliObservation } from "@orchestra/engine-common/cli-observation"
 import { ExecutionHost } from "@orchestra/core/session/runner"
 import { Effect } from "effect"
-import { ChildProcess } from "effect/unstable/process"
 
-export interface Options {
-  readonly executable: string
-  /** Trusted service-owned directory, not a selected project's cwd. */
-  readonly cwd: string
-  /** Caller-owned environment. No credential source is inspected or copied into the observation. */
-  readonly env: Record<string, string | undefined>
-}
+export type Options = CliObservation.Options
 
 export interface Observation {
   readonly account: ExecutionHost.AccountObservation
@@ -26,17 +19,7 @@ const unknown: Observation = { account: ExecutionHost.UNKNOWN_ACCOUNT, quotaProb
 /** A fixed, non-inference CLI query. Capture only a bounded response and never project vendor stderr or raw JSON. */
 export function observe(options: Options): Effect.Effect<Observation, never, AppProcess.Service> {
   return Effect.gen(function* () {
-    if (!path.isAbsolute(options.executable) || !path.isAbsolute(options.cwd)) return unknown
-    const process = yield* AppProcess.Service
-    if (!process.omniEnabled) return unknown
-    const query = (args: readonly string[]) => process.run(ChildProcess.make(options.executable, [...args], {
-      cwd: options.cwd, env: options.env, extendEnv: false, shell: false,
-      stdin: "ignore", stdout: "pipe", stderr: "pipe", forceKillAfter: "2 seconds",
-    }), {
-      maxOutputBytes: 64 * 1024, maxErrorBytes: 4 * 1024, requireCompleteOutput: true, timeout: "15 seconds",
-    }).pipe(Effect.map((result) =>
-      result.exitCode === 0 && !result.stdoutTruncated && !result.stderrTruncated ? result.stdout.toString("utf8") : undefined,
-    ), Effect.catch(() => Effect.succeed(undefined)))
+    const query = (args: readonly string[]) => CliObservation.read(options, args)
     const reported = yield* query(["--version"])
     const version = reported === undefined ? undefined : parseVersion(reported)
     if (!version) return unknown

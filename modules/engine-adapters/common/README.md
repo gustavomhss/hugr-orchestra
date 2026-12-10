@@ -11,7 +11,8 @@ Shared ACP transport for Plugin Mode: connection negotiation, exact session resu
 - `./acp-output`: text/reasoning qualification projection to canonical LLM events; unsupported content or native tool observations fail qualification. No inferred usage or tool settlement.
 - `./ndjson-process`: protocol-neutral bounded subprocess bridge used by ACP and the GLM/ZCode capability probe. Does not implement either vendor's envelope or grant reverse requests.
 - `./hosted-text`: shared text-only qualification envelope using Core HostedDelivery, including incremental context and strict attachment refusal. The native adapter still owns receipt validation, state transaction and process lifetime. It is not a privileged system channel.
-- Gemini and GLM reuse this lowering. No provider is enabled by this module.
+- `./cli-observation`: shared bounded non-inference subprocess probe for adapter-owned documented CLI commands, used by Gemini account observations and ZCode installation discovery. No credential inspection, raw diagnostic publication or model execution.
+- Gemini and GLM reuse this lowering and probe lifetime. No provider is enabled by this module.
 
 ## Dependencies and boundaries
 
@@ -19,7 +20,7 @@ Pinned ACP SDK 0.21.0, Effect and Core's AppProcess. Client permission requests 
 
 ## Persistence, identity and lifetime
 
-Durable native identity belongs to the adapter. Resume requires the exact recorded identity and advertised support. No fallback, implicit replay or retry. Cancellation, ambiguous completion, incompatible protocol and configuration drift invalidate reuse. The process scope owns cleanup. No credentials or arbitrary vendor diagnostics are stored.
+Durable native identity belongs to the adapter. Resume requires the exact recorded identity and advertised support. No fallback, implicit replay or retry. Cancellation, ambiguous completion, incompatible protocol and configuration drift invalidate reuse. Invalid ACP updates reject the active prompt immediately even when the peer never sends a terminal response. Cancellation waits at most two seconds for the actual provider terminal response, after which the outcome remains ambiguous. The process scope owns cleanup. No credentials or arbitrary vendor diagnostics are stored.
 
 ## Commands
 

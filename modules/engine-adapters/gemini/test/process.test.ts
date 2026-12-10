@@ -231,3 +231,25 @@ test.skipIf(process.platform !== "linux")("interruption closes the owned process
   }, () => {}).pipe(Effect.exit)))).toBe(true)
   expect(await peer.requests()).toEqual(requests)
 })
+
+
+test.skipIf(process.platform !== "linux")("a stalled foreign update invalidates durable delivery without waiting for a prompt response", async () => {
+  expectSpawn(import.meta.path)
+  const f = qualification()
+  f.user("msg_first", "First")
+  await using peer = await fixture("foreign-stall")
+  const events: LLMEvent[] = []
+  const execute = () => run(GeminiTurn.run(f.turn(), {
+    executable: peer.executable, cwd: peer.directory, env: peer.env,
+  }, (event) => events.push(event)).pipe(Effect.timeout("10 seconds"), Effect.exit))
+  expect(Exit.isFailure(await execute())).toBe(true)
+  expect(f.state.value).toHaveProperty("pendingDelivery")
+  expect(f.state.value).not.toHaveProperty("delivery")
+  expect(events.filter(LLMEvent.is.stepFinish)).toHaveLength(0)
+  expect(events.filter(LLMEvent.is.textDelta)).toHaveLength(0)
+  expect(events.filter(LLMEvent.is.providerError)).toHaveLength(1)
+  expect(gone(await peer.pid())).toBe(true)
+  const requests = await peer.requests()
+  expect(Exit.isFailure(await execute())).toBe(true)
+  expect(await peer.requests()).toEqual(requests)
+})

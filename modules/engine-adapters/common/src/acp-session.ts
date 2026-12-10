@@ -44,10 +44,18 @@ export async function open(options: Options) {
   const label = options.diagnosticName ?? "ACP"
   if (options.resumeID !== undefined && !options.resumeID.trim()) throw new Error(`${label} conversation ID is empty`)
   let sessionID = options.resumeID
-  let active = false
+  let active: {
+    readonly fault: Promise<Error>
+    readonly fail: (error: Error) => void
+    cancellationRequested: boolean
+    cancellationTimer?: ReturnType<typeof setTimeout>
+  } | undefined
   let invalid = false
   let opening = true
-  let cancellationRequested = false
+  const invalidate = (message: string) => {
+    invalid = true
+    active?.fail(new Error(`${label} ${message}`))
+  }
   const deny = () => Promise.reject(RequestError.methodNotFound("Unsupported client capability"))
   const connection = new ClientSideConnection(
     () => ({
@@ -60,7 +68,7 @@ export async function open(options: Options) {
         // Setup may send configuration updates. Do not publish replay/setup as a new response.
         if (opening || invalid) return
         if (notification.sessionId !== sessionID) {
-          invalid = true
+          invalidate("session update failed qualification")
           return
         }
         try {
@@ -68,7 +76,8 @@ export async function open(options: Options) {
             verifySelection(notification.update.configOptions, options, label)
           if (active) options.onUpdate(notification)
         } catch {
-          invalid = true
+          // Do not wait for a terminal response from a peer that has already violated the contract.
+          invalidate("session update failed qualification")
         }
       },
       readTextFile: deny,
@@ -81,7 +90,10 @@ export async function open(options: Options) {
     }),
     ndJsonStream(options.output, options.input),
   )
-  void connection.closed.then(() => { invalid = true })
+  void connection.closed.then(
+    () => invalidate("connection closed"),
+    () => invalidate("connection failed"),
+  )
   const initialized = await connection.initialize({
     protocolVersion: PROTOCOL_VERSION,
     clientCapabilities: {},
@@ -121,11 +133,20 @@ export async function open(options: Options) {
     closed: connection.closed,
     async prompt(text: string) {
       if (invalid || active) throw new Error(`${label} connection is unavailable or already prompting`)
-      active = true
+      const fault = Promise.withResolvers<Error>()
+      const attempt: NonNullable<typeof active> = {
+        fault: fault.promise, fail: fault.resolve, cancellationRequested: false,
+      }
+      active = attempt
       try {
-        const result = await connection.prompt({ sessionId: id, prompt: [{ type: "text", text }] })
+        // The losing SDK request remains owned by the transport. Its eventual response/rejection
+        // cannot publish success or leak an unhandled rejection after the scope closes.
+        const result = await Promise.race([
+          connection.prompt({ sessionId: id, prompt: [{ type: "text", text }] }),
+          attempt.fault.then((error) => { throw error }),
+        ])
         if (invalid) throw new Error(`${label} session update failed qualification`)
-        if (cancellationRequested && result.stopReason !== "cancelled")
+        if (attempt.cancellationRequested && result.stopReason !== "cancelled")
           throw new Error(`${label} completed after cancellation; outcome must be reconciled`)
         // Cancellation never makes an ambiguous conversation eligible for another prompt.
         if (result.stopReason === "cancelled") invalid = true
@@ -134,16 +155,26 @@ export async function open(options: Options) {
         invalid = true
         throw error
       } finally {
-        active = false
+        if (attempt.cancellationTimer !== undefined) clearTimeout(attempt.cancellationTimer)
+        active = undefined
       }
     },
     async cancel() {
-      if (!active || cancellationRequested) return
-      cancellationRequested = true
+      const attempt = active
+      if (!attempt || invalid || attempt.cancellationRequested) return
+      attempt.cancellationRequested = true
+      // An ACP notification is not a cancellation receipt. Bound the wait for the actual stop
+      // result; on timeout the owning process scope closes and delivery remains unresolved.
+      attempt.cancellationTimer = setTimeout(() => {
+        if (active === attempt) invalidate("cancellation was not confirmed; outcome must be reconciled")
+      }, 2_000)
       try {
-        await connection.cancel({ sessionId: id })
+        await Promise.race([
+          connection.cancel({ sessionId: id }),
+          attempt.fault.then((error) => { throw error }),
+        ])
       } catch (error) {
-        invalid = true
+        if (active === attempt) invalidate("cancellation failed; outcome must be reconciled")
         throw error
       }
     },

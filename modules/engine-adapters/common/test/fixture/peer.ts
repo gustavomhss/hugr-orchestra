@@ -36,6 +36,14 @@ for await (const line of lines) {
       break
     case "session/prompt":
       if (mode === "exit") process.exit(17)
+      if (mode === "foreign-stall") {
+        update("foreign-conversation", "must not publish")
+        break
+      }
+      if (mode === "callback-stall" || mode === "cancel-stall") {
+        update(request.params.sessionId, "fixture answer")
+        break
+      }
       if (mode === "oversized") {
         // Synthetic finite data, never a real provider response. Cross the line budget before sending LF.
         for (let index = 0; index < 65; index++)

@@ -37,6 +37,10 @@ for await (const line of lines) {
       break
     case "session/prompt":
       if (mode === "exit") process.exit(17)
+      if (mode === "foreign-stall") {
+        update("foreign-conversation", "must not publish")
+        break
+      }
       update(request.params.sessionId, "fixture answer")
       if (mode === "refusal") {
         reply(request.id, { stopReason: "refusal" })
