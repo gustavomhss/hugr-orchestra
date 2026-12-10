@@ -1,0 +1,350 @@
+{
+  "schema": "genesis-s1-shared-source-delta-notes/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "routing": {
+    "path": "docs/atlas-genesis-requalification/s1-shared-source-routing-61.json",
+    "git_blob_sha": "0f070907138762ce8dd160bdcc98edd0ff1d0b29",
+    "commit": "2dc325e15d17e67f668749d56893d550e70393e8"
+  },
+  "prior_overlay": {
+    "path": "docs/atlas-genesis-requalification/s1-locator-and-reuse-overlay-62.json",
+    "git_blob_sha": "73377788a4e42e9e6b56c2724c5e2797068b0911"
+  },
+  "counts": {
+    "noted_groups": 10,
+    "noted_edges": 38,
+    "complete_static_comparisons": 8,
+    "targeted_static_comparisons": 2,
+    "targeted_edges": 8,
+    "groups_without_notes": 381,
+    "edges_without_notes": 517
+  },
+  "entries": [
+    {
+      "id": "S1-R-0066",
+      "path": "docs/specs/v2/session.md",
+      "historical_git_blob": "e3574b87bc3b12c0eca603f96821a16ec89399fc",
+      "historical_sha256": "7aa5aea4fba7bab44bd70b552812651e5d097b579c7bf5d797f8b8751c05c81e",
+      "current_git_blob": "056858fcf1275fc7f65b0d98849588f5e457a4d4",
+      "consumers": [
+        {
+          "key": "s1.core.security",
+          "index": 9,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.core.session-admission",
+          "index": 4,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.core.session-execution",
+          "index": 4,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.core.tools",
+          "index": 7,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Session spec lines 35, 167, 204 and removed historical init-route section: current authored contract removes the V1 shadow-bridge assertion, specifies coalesced follow-up wake behavior after interruption/failure and distinguishes removal from an ordinary interrupt. It replaces categorical unconfined-shell wording with profile/backend-dependent confinement and additional safety controls; do not infer actual confinement from the spec. Dedicated init-removal planning paragraph is absent, not proof that every compatibility route was removed. Durable inbox promotion wording otherwise retained.",
+      "remaining": "Verify current runner, bridge/route registration, and safety-profile implementation and tests before extending claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0622",
+      "path": "packages/core/src/database/database.ts",
+      "historical_git_blob": "aa519134efff085e960affd9be376b0dc92456e1",
+      "historical_sha256": "04091781f953b67209dae075a13ff3f118abaab7534e58c77fb065ccafa0dd1b",
+      "current_git_blob": "8206433cc2402add027407ebaaf3995e181948cd",
+      "consumers": [
+        {
+          "key": "s1.core.context",
+          "index": 12,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.core.persistence",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.core.session-admission",
+          "index": 7,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 3,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Database interface adds opened filename identity; file-backed storage identity is derived from the canonical opened SQLite main database path rather than lexical resolution of the input filename. Default filename is explicitly exported and captured for the node layer. Transaction detection remains present. Storage identity is not execution liveness.",
+      "remaining": "Validate alias/symlink and memory database behavior in existing tests before operational claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0714",
+      "path": "packages/core/src/event.ts",
+      "historical_git_blob": "fa7a39a0c039770d36523723e75c1f228e1142f0",
+      "historical_sha256": "4da815f4da0f85c45b45b6af49fdfd94889fe0e167025b8b49a6a25805217b80",
+      "current_git_blob": "f2a4537b8066f36fd2ed6fa6c5e7994af4e2b34f",
+      "consumers": [
+        {
+          "key": "s1.core.context",
+          "index": 11,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.core.persistence",
+          "index": 2,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.core.session-admission",
+          "index": 6,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 84,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Event service adds a transaction composition boundary, ordered post-commit notification scheduling, rejection of unsupported transaction composition, and bounded paginated durable reading with typed invalid-event failure. Read/decode utilities are imported/re-exported from the event/read module, and event/order supplies ordering. Replay and replayAll use ordered delivery when requested. Historical persistence and stream guarantees must remain scoped to their original evidence.",
+      "remaining": "Review event/order and event/read implementations, remaining diff hunks and commit/cancellation/replay tests; no exactly-once or concurrent delivery guarantee inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0999",
+      "path": "packages/core/src/session/store.ts",
+      "historical_git_blob": "1e44d051f1a51b816bfeb96ce46dbc0747d07aff",
+      "historical_sha256": "2532e550ec0d74f7b07c33560651db176479d6b9d827fdc19d1d1198ba0628de",
+      "current_git_blob": "69793447f694d7ba2fdd3993e238670571985002",
+      "consumers": [
+        {
+          "key": "s1.api.session-contract",
+          "index": 1,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 28,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.core.persistence",
+          "index": 3,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 139,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Store adds scoped session metadata reading, one-time narrowing and serialized charge/deviation recording; scope decoding fails rather than silently treating malformed state as unscoped. A query returns identity and provider metadata for unsettled tools hidden by compaction, not their outputs. SQL updates the scope metadata key; the local semaphore serializes this store's updates. The store API's before-first-prompt statement is an authored contract; caller-side enforcement remains separate.",
+      "remaining": "Trace SessionScope callers, execution-host coordination and hidden-tool recovery tests; do not infer cross-process atomicity or provider outcomes.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1035",
+      "path": "packages/core/src/tool/read.ts",
+      "historical_git_blob": "1e38e74b7231691a31d2ba217267326e74189558",
+      "historical_sha256": "1ca9741cfd96e11391c0cd457a354ad07a45072ed005b2c77b07c2710c6134c1",
+      "current_git_blob": "3ba303aab14f9b28595b90c5c2871d91fc066085",
+      "consumers": [
+        {
+          "key": "s1.core.project",
+          "index": 7,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.core.tools",
+          "index": 5,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.config-project-supplement",
+          "index": 91,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice02.tools-security-completion",
+          "index": 23,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Read tool expands from path paging to mutually exclusive path/select or reference inputs, structural and format selections, baseline comparisons, retained-page recovery, bounded output and source/revision evidence. Inspected current input schema, registration, resource authorization, retained recovery and selected source/revision checks. The new contract distinguishes live source continuation from retained rendering and evidence receipts from context presence.",
+      "remaining": "Review remaining implementation hunks and delegated reference, filesystem, evidence, format, retention and permission tests before asserting comprehensive behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1699",
+      "path": "packages/schema/src/durable-event-manifest.ts",
+      "historical_git_blob": "e9c9f78dd4defc0bf2299ac2f9214d45fd67ead9",
+      "historical_sha256": "2a0b5b89a473f63224587645033ec95124e684d31669ffe54d7de719bfa0cf1f",
+      "current_git_blob": "5cae2642fa7997a9f845464c4073533bfe79390b",
+      "consumers": [
+        {
+          "key": "s1.api.schema-contracts",
+          "index": 29,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.stream-contract",
+          "index": 2,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 119,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.core.persistence",
+          "index": 6,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Durable event manifest adds ReviewPrecisionEvent import and definitions to the existing aggregate definition list.",
+      "remaining": "Inspect event definitions, projection and compatibility separately; registration alone is not emission, migration, or replay proof.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1866",
+      "path": "schema/config.json",
+      "historical_git_blob": "ba9b5d2121a9a3bda733cba0459094b69757ede6",
+      "historical_sha256": "8fda412b89aa5630cfd7b2e2116a0789ab7b793423edfbf8dcec3927c6016747",
+      "current_git_blob": "894f505f88ca3e60aa9fab9d5921f1e581a8042e",
+      "consumers": [
+        {
+          "key": "s1.runtime.guides_intent.l1",
+          "index": 14,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.runtime.maintenance_intent.l1",
+          "index": 30,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.runtime.plugin.l1",
+          "index": 45,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.config-project-supplement",
+          "index": 90,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_JSON_STRUCTURE_COMPARISON",
+      "note": "ConfigV2.Model variant schema adds generation and providerOptions properties; a new LLM.GenerationOptions definition supports the generation reference. All other parsed structural nodes match. This is generated configuration shape, not provider support or runtime validation.",
+      "remaining": "Check authored schema and generator, configuration consumers and validation tests; no live generation behavior inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0321",
+      "path": "packages/client/src/contract.ts",
+      "historical_git_blob": "1dccaeb657cc106b7a8cba93f5f5c34a8faf8680",
+      "historical_sha256": "8820de1b93f260f2bf28e1db464b0ec378925e9baad4dd2e106db106c1b6e3f3",
+      "current_git_blob": "d7bbcd221a31238cdd8fcbba354d608fb68a81a2",
+      "consumers": [
+        {
+          "key": "s1.api.boundaries",
+          "index": 6,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.client-projection",
+          "index": 4,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 10,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Client contract adds an InboxLocationMiddleware declaration wired to makeDefaultApi and names new server.activity and server.inbox groups. Existing endpoint-name mapping and raw-transfer omission set unchanged.",
+      "remaining": "Review protocol groups, server binding and client consumption before claiming actual routes or behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0323",
+      "path": "packages/client/src/generated-effect/.httpapi-codegen.json",
+      "historical_git_blob": "4caf4225fe4d24c569bcdc5b4c4310580cea4bbb",
+      "historical_sha256": "4e839ccacb669ba2392da1a5173c08c6636c0b64f86f8faa79b0051969bd7285",
+      "current_git_blob": "649f772e74fe8eec764fe221700d11853962d9c6",
+      "consumers": [
+        {
+          "key": "s1.api.client-projection",
+          "index": 6,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.codegen",
+          "index": 3,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 12,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Effect client codegen manifest adds activity.ts, atlas.ts and models.ts; previous entries retained.",
+      "remaining": "Manifest membership alone proves neither successful regeneration nor implementation coverage.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0326",
+      "path": "packages/client/src/generated/.httpapi-codegen.json",
+      "historical_git_blob": "190f92c2c10e6b0126e10ef23b217ef33688dd68",
+      "historical_sha256": "8c3b0fc3a95aed8ba5a2efe2033addb2e753444a15bc4b308f5deb618096b243",
+      "current_git_blob": "9fcb59790658a841edc7ba21ed8b2576f398c04b",
+      "consumers": [
+        {
+          "key": "s1.api.client-projection",
+          "index": 9,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.codegen",
+          "index": 4,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 15,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Standard client codegen manifest adds activity modules/types (including split parts), Atlas modules/types (including split parts) and models modules/types. Previous entries retained.",
+      "remaining": "Compare actual generated modules and authored protocol, verify deterministic codegen and contract tests before admission.",
+      "semantic_admission": "PENDING"
+    }
+  ],
+  "limits": [
+    "Exact historical and current file Git blob identities matched routing for all ten groups. Eight complete static text/JSON comparisons and two explicitly targeted comparisons; targeted groups retain additional review work.",
+    "These are coordinator source-delta notes, not body-level applicability decisions, independent votes or runtime evidence. No original corpus or approval changed; no new model calls, product tests, binding, publication or activation.",
+    "Keep frozen baseline and historical claims separate. Later current-source drift must be reconciled before activation."
+  ],
+  "state": "STATIC_SOURCE_NOTES_PARTIAL_NOT_ADMITTED"
+}
