@@ -1,0 +1,388 @@
+{
+  "schema": "genesis-s1-scoped-body-candidates/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "evidence_commit": "f7165b6334e16274fd27d9e3787421b12b3adff7",
+  "original_package": {
+    "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/native-package-final-o7.json",
+    "git_blob_sha": "fc633d72050be6a6868efe83670409a4eb5ecb3e"
+  },
+  "intake": {
+    "path": "docs/atlas-genesis-requalification/s1-body-review-intake-81.json",
+    "git_blob_sha": "462f4538af5574f8896764bfa9db28b5ae40c0ca"
+  },
+  "routing": {
+    "path": "docs/atlas-genesis-requalification/s1-shared-source-routing-61.json",
+    "git_blob_sha": "0f070907138762ce8dd160bdcc98edd0ff1d0b29"
+  },
+  "effective_notes": {
+    "path": "docs/atlas-genesis-requalification/s1-effective-delta-index-81.json",
+    "git_blob_sha": "3f7a98631b47d32122dbe636382a81ae0939a670"
+  },
+  "counts": {
+    "body_candidates": 1,
+    "reference_occurrences": 16,
+    "exact_patches": 2,
+    "claims": 4,
+    "original_body_sha256_verified": 1
+  },
+  "documents": [
+    {
+      "key": "s1.subslice02.extensions-completion",
+      "layer": 1,
+      "need": "component",
+      "original": {
+        "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/bodies/s1.subslice02.extensions-completion.md",
+        "git_blob_sha": "09e4ad2e12c7fe1f9d03f8f90162bc459734f58c",
+        "sha256": "801e4fb6ab4847fe1161ccc6037b4cce81ac090800312378fc678ce12ee6c796",
+        "byte_length": 12543
+      },
+      "candidate": {
+        "encoding": "utf-8",
+        "sha256": "f3a3322241af633e6f90e744ec2a86123c4d800feba5e384488b7b854e271369",
+        "byte_length": 15903,
+        "body": "# Extensões: admissão de SDK, ativação, MCP/OAuth e instruções\n\nL1 · `s1.subslice02.extensions-completion` · need `component` · scope `orchestra.s1`.\nFonte: `gustavomhss/hugr-orchestra@1cde2ff7a71bcf7aecb5d030917b577165135d38`.\n\nA versão histórica de `s1.core.extensions` serve como proveniência; o catálogo de decisões registra o estado de cada digest. Este complemento foi necessário para ler as folhas de admissão do SDK, lifetime de hooks, OAuth, agentes e skills que a projeção pública deixou pendentes. O corpo descreve fonte observada; os documentos históricos não são uma execução de instalação, login ou retomada. Nenhuma escrita remota, execução de plugin, teste de produto ou acesso a credenciais foi realizado.\n\n**Limite temporal:** Todas as observações, citações e limites das seções originais pertencem ao pin histórico acima. A comparação estática atual é apresentada separadamente; não substitui os recibos ou concede aceite novo.\n\n## Host de plugin e fronteira do SDK\n\nO host expõe contribuições para agentes, catálogo, comandos, integrações, referências e skills, além do gerenciamento de plugins. Ele decodifica os contratos relevantes na fronteira e adapta os tipos de OAuth/credencial declarados. Essa superfície não equivale a uma autorização nativa de capabilities a partir de JSON recebido, nem implementa nesta folha um registro canônico arbitrário de `Tool.make` pelo plugin. Esse limite deve acompanhar qualquer alteração no contrato público de plugin. [E01]\n\nO adaptador Promise captura contexto e scope para hooks e transforms e associa descarte ao unload. Isso resolve lifetime dentro da execução Effect; não transforma efeitos externos feitos pelo plugin em operações duráveis ou reversíveis. O bootstrap interno aguarda a inicialização antes de disponibilizar a Location; seus caminhos de erro não demonstram que todo plugin externo foi executado com sucesso. A resolução de pacotes/configuração externa delegada a outros módulos continua fora das folhas aqui lidas. [E02, E03]\n\n| Parte da admissão | Regra observada | Limite da conclusão |\n| --- | --- | --- |\n| Runtime SDK | Mapeia exports conhecidos a objetos empacotados. No Node, usa hooks de registro e recusa imports desconhecidos do namespace; exige a versão de API indicada no código. | O hook Bun isolado não é um guard de processo inteiro. A preparação de import externo é uma fronteira adicional. [E04] |\n| Footprint do pacote | Usa origem concreta, realpath, lock de raiz, leitura limitada de metadados e dependências; recusa dependências obrigatórias não resolvidas e slots SDK por symlink. | O próprio código exclui escapes deliberados e mutações posteriores do filesystem da promessa de sandbox. [E05] |\n| Bridge SDK gerada | Compara árvore esperada, bytes, tipo regular e tamanho; extras/divergências são recusados. Criação/reparo depende da propriedade do cache. | Não autoriza editar uma instalação emprestada como se fosse cache pertencente ao host. O gerador completo de todos os exports não foi reavaliado aqui. [E06] |\n| Orçamento de inspeção | Limita diretórios, entradas, entradas por diretório, bytes totais de metadados e tamanho de `package.json`. | Um limite de leitura/admissão não confina o programa posteriormente executado. [E07] |\n| Reconciliação | Recusa pacote estrangeiro no namespace reservado e limita reparo ao cache npm pertencente ao host. | A implementação completa do registry e todos os provedores de configuração não foram lidos. [E08] |\n\nOs limites de inspeção são 4.096 diretórios, 32.768 entradas, 4.096 entradas por diretório, 8 MiB de metadados e 256 KiB por `package.json`. São limites declarados e verificados no caminho de admissão; nenhuma instalação foi exercitada nesta produção. [E07]\n\n## Falha durante ativação de plugin\n\n`Plugin.install` verifica ancestry/ciclos, serializa por ID, abre scope filho e agrupa reloads. Se substitui uma ativação existente, remove e fecha o scope anterior **antes** de executar a nova ativação. Após o efeito, a instalação autônoma aplica os reloads antes de publicar `Added`, inserir o scope em `active` e liberar waiters. Durante boot em lote, reloads podem ser registrados antes da publicação e aplicados em um flush posterior. [E09]\n\nQuando a ativação falha, remove o estado ativo, fecha o scope filho, reaplica reloads e combina as causas da ativação, fechamento e replay. A falha combinada fica disponível aos waiters; o marcador `loading` é removido no finalizador. Isso sustenta diagnosticar a cadeia de causas e as contribuições scoped. Não sustenta prometer a restauração da ativação anterior, rollback de efeitos externos arbitrários ou retomada após reiniciar o host. Essas garantias precisariam de outro mecanismo e outra evidência. [E09, E02]\n\n## MCP comum: chamada dinâmica e autoridade localizada\n\nO MCP comum mantém clientes e gerações na Location e traduz ferramentas para `Tool.dynamic`. A chamada pede a permissão do nome MCP correspondente, transmite signal/timeout ao SDK e acompanha mudanças de lista de ferramentas. O contrato dinâmico apresentado ao modelo não é prova de validação local integral de cada input/output. Este trecho cobre a rota MCP ordinária da Location. Consulte o owner do MCP nativo de capacidades para avaliar esse segundo mecanismo. [E10]\n\nHá um limite concreto à afirmação “todo processo de ferramenta usa o mesmo sandbox”: o ramo local cria `McpStdio` com `env: { ...process.env, ...server.environment }`. Ele não passa pelo wrapper Bash inspecionado no outro complemento. Isso não prova que seja desprovido de qualquer proteção em todas as camadas; prova que a proteção e a política de ambiente do caminho Bash não podem ser atribuídas automaticamente a esse ramo. O adaptador `McpStdio` completo foi capturado, mas não semanticamente lido nesta produção. [E10]\n\nNo ramo remoto, tenta o transporte HTTP e pode recorrer a SSE para falhas que não sejam a saída de autenticação pertinente. A tentativa de conexão e o registro de ferramentas são state/lifetime de cliente, não uma garantia de disponibilidade futura do servidor ou continuidade pós-crash. [E10]\n\n## OAuth: credencial salva não é fluxo pendente recuperável\n\nO diagnóstico exige separar três classes de estado observadas:\n\n| Estado | Localidade e comportamento | Recuperação que a fonte permite afirmar |\n| --- | --- | --- |\n| Credencial/client info | `McpAuth` grava dados selados; o provider verifica a associação com a URL do servidor. Configuração explícita de cliente tem precedência. | Credencial válida armazenada pode ser consultada; isso não recupera um transporte de autorização perdido. [E11, E13] |\n| PKCE/state de autorização | Provider persiste verifier/state pertinentes; callback correlaciona o state e mantém waiter em memória com timeout. | State sem waiter/fluxo correspondente não é prova de conclusão. No ramo de código, state ausente ou desconhecido é recusado. O callback que traz erro retorna resposta de encerramento mesmo quando o state não corresponde a um waiter. [E11, E12] |\n| Autorização pendente | O MCP mantém em memória transporte e provider pendente; tokens/client info do provider pendente ficam staged até commit de sucesso. | `finishAuth` exige essa entrada viva. Iniciar outro fluxo abandona o pendente anterior; ausência do fluxo não autoriza inventar conclusão nem supor retomada durável. [E10, E11] |\n\nO callback aguarda até cinco minutos, trata porta ocupada como erro explícito e troca o listener quando muda a configuração de porta/path. A execução de callback/finalização usa fibers e scopes; o caminho de finalização fecha o transporte e retira o pendente. Existem callbacks cujo erro é ignorado no processamento de fundo, portanto não se deve anunciar sucesso com base apenas na abertura de URL ou na presença de credenciais em disco. Para concluir, observar a conclusão real do fluxo e a reconexão, sem expor segredo. Nesta produção, todos esses resultados operacionais continuam desconhecidos. [E10–E12]\n\n`McpAuth` usa arquivo de credenciais selado com modo `0600`, pode migrar o objeto legado legível ao lê-lo e move conteúdo corrompido para um nome de preservação. Um armazenamento criptografado indisponível/bloqueado não é apagado como se fosse corrupção; as escritas ficam bloqueadas. A interface de listagem pode mostrar vazio ao registrar o erro, o que não demonstra ausência real de dados. Essa distinção importa para não transformar falha de leitura em remoção. O cipher e todos os backends de chave não foram novamente lidos aqui. [E13]\n\n## Agentes e skills contribuem política/conteúdo, não autoridade por identidade textual\n\nO plugin de agentes declara defaults e regras diferentes por agente. O agente de exploração começa em deny e recebe ações de leitura/busca/Bash específicas; o confinamento adicional de Bash pertence à folha Bash. Agentes internos de resumo/título/compactação têm regras restritas. O nome de agente ou o texto de uma skill não deve ser interpretado como permissão independente da regra efetiva e do host que executa a chamada. [E14; ferramentas T12, T26]\n\nNa descoberta remota de skills, a folha valida nomes e caminhos relativos e confere a origem da URL derivada. As verificações observadas não qualificam uma garantia geral sobre redirecionamentos ou sobre o prefixo após resolução. Quando uma versão muda, prepara os arquivos em staging e usa troca com backup/restauração; na mesma versão ou sem versão, baixa no lugar. Portanto, não há base para declarar todo update de skill atomicamente reversível. Essa validação de origem/caminho também não é julgamento de confiança do conteúdo nem entitlement de capability. [E15]\n\n`SkillFile` limita escrita a markdown da skill registrada no próprio projeto, recusa builtins/reservados, usa verificação de mtime quando solicitada e recusa caminhos redirecionados. Escreve arquivo temporário e faz link/rename conforme o caso; a remoção da pasta é não recursiva e só ocorre se vazia. Uma nova regra de mutação deve ser reavaliada nessa folha e nas primitivas físicas pertinentes, sem atribuir esse comportamento a toda forma de instalação de plugin. [E16]\n\n## Comparação estática delimitada — baseline atual\n\nBaseline congelado: `96f273df8a5896e6aef0343b60d5a424ba5e2f66`. As 16 ocorrências originais foram reconciliadas na ordem do pacote: sete identidades exatas, oito comparações file-local completas e uma nota anterior parcial. O recorte histórico não é ampliado por identidade de fonte ou conclusão de uma comparação local.\n\n**Host, ativação e SDK.** Plugin, Promise, admissão, limites, reconciliação e runtime SDK mantêm identidade nos arquivos referenciados. Host passa a usar a declaração de IDs no schema compartilhado; Internal reexporta as declarações relocadas, cuja identidade textual foi comparada. SDK package passa a consumir metadata pela fronteira compartilhada. Essas alterações não demonstram resolução efetiva de pacote, carregamento, isolamento do programa ou êxito de ativação. Os limites históricos sobre reversibilidade e efeitos externos permanecem delimitados; não se converte a identidade das folhas em aceite de todos os dependentes.\n\n**MCP comum.** A nota S1-R-0789, reutilizada da lane S3, cobre somente mudanças selecionadas de registro, identidade efetiva e lifecycle. A comparação não foi integral; não há base para ampliar as afirmações históricas para a integração atual completa. A fronteira de autoridade da rota comum e a de capabilities nativas continuam distintas e exigem validação própria.\n\n**OAuth e custódia.** As três folhas de autenticação, callback e provider foram comparadas integralmente no escopo file-local. Os deltas declaram nova associação de identidade e lifecycle dos registros, coordenação de atualização, conclusão/cancelamento correlacionados e integração com a API de binding. O estado de reautenticação é tratado separadamente. O texto histórico descreve o pin anterior; não estabelece a semântica operacional do fluxo atual. Validação controlada de custódia, concorrência, cancelamento, integração de transporte e compatibilidade SDK continua pendente. Nenhuma credencial ou operação real foi utilizada; não se infere recuperação durável de fluxo pendente nem resultado de autenticação.\n\n**Agentes e skills.** O plugin de agentes usa a definição relocada e acrescenta declaração de marcador nativo no item observado. Isso não transfere autoridade a toda identidade textual nem qualifica a seleção efetiva de catálogo. Skill discovery muda o contrato de retorno para snapshots e integra aquisição delimitada e atualização staged à fronteira de transporte guardado. A comparação não comprova publicação efetiva, integração de cache, completude ou comportamento de rede. SkillFile mantém a identidade da fonte referenciada; suas limitações históricas e as obrigações de validação permanecem.\n\nTodos os deltas são estáticos e delimitados ao pin indicado. Não houve instalação, execução de plugin, interação de autenticação, comprovação de segurança operacional, teste, julgamento independente, binding ou publicação. Nenhum aceite de L2–L4 decorre desta preparação.\n\n## Disposição e impacto delimitado — registro histórico\n\nO delta fecha a leitura dos gates e folhas acima; conserva os candidatos históricos e não repete sua visão geral como novo aceite. Mudanças de contrato do host afetam E01/E02 e seus adaptadores; mudanças de footprint afetam E04–E08; mudanças de OAuth afetam E10–E13; mudanças no conteúdo/política de agente e skill exigem as respectivas fontes. A identidade materializada de ferramenta e os frames nativos continuam fronteiras independentes que devem ser conferidas quando o contrato atravessar essas ligações.\n\nPermanecem sem prova: sandbox universal de plugin; reversão de efeitos externos; auth pendente durável; qualidade de todos os provedores/SDKs; algoritmos de todos os adaptadores MCP; atomicidade global de atualização; execução em todos os OS. Folhas sem leitura decisiva permanecem fora do escopo de afirmações deste complemento. Testes, fixtures e documentos agrupados têm obrigação de revisão quando uma mudança os tornar pertinentes; sua presença não é validação executada. Este L1 não libera L2–L4 nem realiza os ensaios futuros M1/M2.\n\n## Índice exato das fontes usadas\n\nOs intervalos são âncoras dos trechos observados. O manifesto e o registro de leitura servem para consulta; este corpo qualifica as afirmações verificadas nesses trechos.\n\n| Ref | Caminho | Linhas lidas pertinentes |\n| --- | --- | --- |\n| E01 | `packages/core/src/plugin/host.ts` | 1–219 |\n| E02 | `packages/core/src/plugin/promise.ts` | 1–93 |\n| E03 | `packages/core/src/plugin/internal.ts` | 1–156 |\n| E04 | `packages/core/src/plugin/sdk-runtime.ts` | 1–76 |\n| E05 | `packages/core/src/plugin/sdk-admission.ts` | 1–261 |\n| E06 | `packages/core/src/plugin/sdk-package.ts` | 24–111 |\n| E07 | `packages/core/src/plugin/sdk-limits.ts` | 1–57 |\n| E08 | `packages/core/src/plugin/sdk-reconcile.ts` | 1–41 |\n| E09 | `packages/core/src/plugin.ts` | 69–164 |\n| E10 | `packages/core/src/mcp.ts` | 1–93, 204–330, 332–490, 570–674 |\n| E11 | `packages/core/src/mcp/oauth-provider.ts` | 28–180, 184–241 |\n| E12 | `packages/core/src/mcp/oauth-callback.ts` | 8–174 |\n| E13 | `packages/core/src/mcp/auth.ts` | 62–127 |\n| E14 | `packages/core/src/plugin/agent.ts` | 1–106 |\n| E15 | `packages/core/src/skill/discovery.ts` | 15–64, 93–210 |\n| E16 | `packages/core/src/skill/file.ts` | 54–113, 115–182 |\n"
+      },
+      "exact_patches": [
+        {
+          "historical_utf8_byte_offset": 752,
+          "before": "## Host de plugin e fronteira do SDK",
+          "after": "**Limite temporal:** Todas as observações, citações e limites das seções originais pertencem ao pin histórico acima. A comparação estática atual é apresentada separadamente; não substitui os recibos ou concede aceite novo.\n\n## Host de plugin e fronteira do SDK"
+        },
+        {
+          "historical_utf8_byte_offset": 10147,
+          "before": "## Disposição e impacto delimitado",
+          "after": "## Comparação estática delimitada — baseline atual\n\nBaseline congelado: `96f273df8a5896e6aef0343b60d5a424ba5e2f66`. As 16 ocorrências originais foram reconciliadas na ordem do pacote: sete identidades exatas, oito comparações file-local completas e uma nota anterior parcial. O recorte histórico não é ampliado por identidade de fonte ou conclusão de uma comparação local.\n\n**Host, ativação e SDK.** Plugin, Promise, admissão, limites, reconciliação e runtime SDK mantêm identidade nos arquivos referenciados. Host passa a usar a declaração de IDs no schema compartilhado; Internal reexporta as declarações relocadas, cuja identidade textual foi comparada. SDK package passa a consumir metadata pela fronteira compartilhada. Essas alterações não demonstram resolução efetiva de pacote, carregamento, isolamento do programa ou êxito de ativação. Os limites históricos sobre reversibilidade e efeitos externos permanecem delimitados; não se converte a identidade das folhas em aceite de todos os dependentes.\n\n**MCP comum.** A nota S1-R-0789, reutilizada da lane S3, cobre somente mudanças selecionadas de registro, identidade efetiva e lifecycle. A comparação não foi integral; não há base para ampliar as afirmações históricas para a integração atual completa. A fronteira de autoridade da rota comum e a de capabilities nativas continuam distintas e exigem validação própria.\n\n**OAuth e custódia.** As três folhas de autenticação, callback e provider foram comparadas integralmente no escopo file-local. Os deltas declaram nova associação de identidade e lifecycle dos registros, coordenação de atualização, conclusão/cancelamento correlacionados e integração com a API de binding. O estado de reautenticação é tratado separadamente. O texto histórico descreve o pin anterior; não estabelece a semântica operacional do fluxo atual. Validação controlada de custódia, concorrência, cancelamento, integração de transporte e compatibilidade SDK continua pendente. Nenhuma credencial ou operação real foi utilizada; não se infere recuperação durável de fluxo pendente nem resultado de autenticação.\n\n**Agentes e skills.** O plugin de agentes usa a definição relocada e acrescenta declaração de marcador nativo no item observado. Isso não transfere autoridade a toda identidade textual nem qualifica a seleção efetiva de catálogo. Skill discovery muda o contrato de retorno para snapshots e integra aquisição delimitada e atualização staged à fronteira de transporte guardado. A comparação não comprova publicação efetiva, integração de cache, completude ou comportamento de rede. SkillFile mantém a identidade da fonte referenciada; suas limitações históricas e as obrigações de validação permanecem.\n\nTodos os deltas são estáticos e delimitados ao pin indicado. Não houve instalação, execução de plugin, interação de autenticação, comprovação de segurança operacional, teste, julgamento independente, binding ou publicação. Nenhum aceite de L2–L4 decorre desta preparação.\n\n## Disposição e impacto delimitado — registro histórico"
+        }
+      ],
+      "claim_families": [
+        {
+          "claim": "MCP comum e fronteira de autoridade",
+          "indexes": [
+            0
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "S1-R-0789 permanece parcial; sem conclusão integral de registro, autorização, transporte ou lifecycle."
+        },
+        {
+          "claim": "OAuth, credenciais e lifecycle",
+          "indexes": [
+            1,
+            2,
+            3
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Deltas completos file-local não comprovam custódia operacional, concorrência, compatibilidade SDK ou recuperação durável."
+        },
+        {
+          "claim": "Host, ativação e SDK",
+          "indexes": [
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Declarações, relocação e identidade de fonte não qualificam carregamento, instalação, isolamento ou reversão de efeitos."
+        },
+        {
+          "claim": "Agentes e skills",
+          "indexes": [
+            5,
+            14,
+            15
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Verificar integração dos consumidores, aquisição, atualização, escopo e comportamento autorizado; sem garantia de rede ou publicação."
+        }
+      ],
+      "occurrence_dispositions": [
+        {
+          "index": 0,
+          "id": "S1-R-0789",
+          "path": "packages/core/src/mcp.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "3d2203cb152ef733ca3b7d3231a302416a1f394b",
+          "current_git_blob": "3ce04a17e7c2afa30408d87dafbd235e6c1dafea",
+          "route": "CURRENT_DELTA_PRIOR_NOTE_REUSE_CANDIDATE",
+          "claim_family": "MCP comum e fronteira de autoridade",
+          "semantic_admission": "PENDING",
+          "reuse_notes": [
+            {
+              "id": "S3-R-244",
+              "path": "docs/atlas-genesis-requalification/s3-runtime-integration-deltas-24.json",
+              "git_blob_sha": "0f3a12417c46d7fcdbf549c6ae30cc470463dc2c",
+              "scope": "TARGETED_DELTA_COMPARISON"
+            }
+          ],
+          "disposition": "TARGETED_PRIOR_NOTE_HOLD",
+          "explicit_hold": "PRIOR_TARGETED_COMPARISON_NOT_COMPLETE"
+        },
+        {
+          "index": 1,
+          "id": "S1-R-0790",
+          "path": "packages/core/src/mcp/auth.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "bfdafead0d7c0b2cab504750438a4ae13ec24293",
+          "current_git_blob": "8f4cd85d02553bbec2077edfd52356305f2e0706",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "OAuth, credenciais e lifecycle",
+          "semantic_admission": "PENDING",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-74.json",
+            "git_blob_sha": "52d6ba865e93d122b5e6c1932084db6e94f7a5fe",
+            "entry_index": 11,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          }
+        },
+        {
+          "index": 2,
+          "id": "S1-R-0791",
+          "path": "packages/core/src/mcp/oauth-callback.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "8005eb69adf8a652162bf299599c241a4865c6e9",
+          "current_git_blob": "c4f0c1601ba7198aad3e3d157700d32dbc4cd342",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "OAuth, credenciais e lifecycle",
+          "semantic_admission": "PENDING",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-74.json",
+            "git_blob_sha": "52d6ba865e93d122b5e6c1932084db6e94f7a5fe",
+            "entry_index": 12,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          }
+        },
+        {
+          "index": 3,
+          "id": "S1-R-0792",
+          "path": "packages/core/src/mcp/oauth-provider.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "42e9e3f711cbb7f152166b695e897345143417fa",
+          "current_git_blob": "7bbd9b9b5255d195511e32d7e09768f1dd86de36",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "OAuth, credenciais e lifecycle",
+          "semantic_admission": "PENDING",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-74.json",
+            "git_blob_sha": "52d6ba865e93d122b5e6c1932084db6e94f7a5fe",
+            "entry_index": 13,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          }
+        },
+        {
+          "index": 4,
+          "id": "S1-R-0810",
+          "path": "packages/core/src/plugin.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "5c3c232bfa46b3f8cfad106c2db4787d6c374818",
+          "current_git_blob": "5c3c232bfa46b3f8cfad106c2db4787d6c374818",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Host, ativação e SDK",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 5,
+          "id": "S1-R-0812",
+          "path": "packages/core/src/plugin/agent.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "386ff24903eb5680ea6455a7e593644f8fafd2bb",
+          "current_git_blob": "71713651c1931397164a9eb3758d5d91250496c6",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Agentes e skills",
+          "semantic_admission": "PENDING",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-75.json",
+            "git_blob_sha": "e3e5d216649790b7b66abb24c7f0a1df5c9d2329",
+            "entry_index": 3,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          }
+        },
+        {
+          "index": 6,
+          "id": "S1-R-0813",
+          "path": "packages/core/src/plugin/host.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "50ae655cd272b232697afa98caa9f25b4c227a95",
+          "current_git_blob": "4e8f2f712a8ad74c41761f6df1e9338ccc2e2fdb",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Host, ativação e SDK",
+          "semantic_admission": "PENDING",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-75.json",
+            "git_blob_sha": "e3e5d216649790b7b66abb24c7f0a1df5c9d2329",
+            "entry_index": 4,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          }
+        },
+        {
+          "index": 7,
+          "id": "S1-R-0814",
+          "path": "packages/core/src/plugin/internal.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "f7d43af0a7d12df1fa5feb445ebe7e760887413c",
+          "current_git_blob": "fad40be2cf0474417b86e562a4beae3505cfe3e7",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Host, ativação e SDK",
+          "semantic_admission": "PENDING",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-75.json",
+            "git_blob_sha": "e3e5d216649790b7b66abb24c7f0a1df5c9d2329",
+            "entry_index": 5,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          }
+        },
+        {
+          "index": 8,
+          "id": "S1-R-0816",
+          "path": "packages/core/src/plugin/promise.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "276bbb04b6fae51b8db50f40c6f00a6df244f11a",
+          "current_git_blob": "276bbb04b6fae51b8db50f40c6f00a6df244f11a",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Host, ativação e SDK",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 9,
+          "id": "S1-R-0850",
+          "path": "packages/core/src/plugin/sdk-admission.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "610f3003bb8e33119826db531ec4c441cc9700b5",
+          "current_git_blob": "610f3003bb8e33119826db531ec4c441cc9700b5",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Host, ativação e SDK",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 10,
+          "id": "S1-R-0851",
+          "path": "packages/core/src/plugin/sdk-limits.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "81d4a6b3ecf582ed94d624b0598337e3792a5458",
+          "current_git_blob": "81d4a6b3ecf582ed94d624b0598337e3792a5458",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Host, ativação e SDK",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 11,
+          "id": "S1-R-0852",
+          "path": "packages/core/src/plugin/sdk-package.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "a969919940aa47410f14386b43dbe9fc52101f83",
+          "current_git_blob": "15309ee525458681bea7b11ac1082a2335ba07f2",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Host, ativação e SDK",
+          "semantic_admission": "PENDING",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-75.json",
+            "git_blob_sha": "e3e5d216649790b7b66abb24c7f0a1df5c9d2329",
+            "entry_index": 37,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          }
+        },
+        {
+          "index": 12,
+          "id": "S1-R-0853",
+          "path": "packages/core/src/plugin/sdk-reconcile.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "072b4d95df67810a8c9e557745bb052a15ff80e0",
+          "current_git_blob": "072b4d95df67810a8c9e557745bb052a15ff80e0",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Host, ativação e SDK",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 13,
+          "id": "S1-R-0854",
+          "path": "packages/core/src/plugin/sdk-runtime.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "5f7483c7ae4731f3b00d9b6de2e4e872f77c80b4",
+          "current_git_blob": "5f7483c7ae4731f3b00d9b6de2e4e872f77c80b4",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Host, ativação e SDK",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 14,
+          "id": "S1-R-1004",
+          "path": "packages/core/src/skill/discovery.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "276a7d70acefafb7fd0edb9bc134b3c22870c641",
+          "current_git_blob": "aad68854556d965dfa0128c9378b25e78481fcab",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Agentes e skills",
+          "semantic_admission": "PENDING",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-76.json",
+            "git_blob_sha": "96ecae6166fcbdfea7e23e6d849c134f869db111",
+            "entry_index": 31,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          }
+        },
+        {
+          "index": 15,
+          "id": "S1-R-1005",
+          "path": "packages/core/src/skill/file.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "2db97a580cbf97bb7c0b689b172fe38c5bc19d08",
+          "current_git_blob": "2db97a580cbf97bb7c0b689b172fe38c5bc19d08",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Agentes e skills",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        }
+      ],
+      "build_dependencies": [],
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/reviews/wave-targeted-evidence/source-review-tool-provenance-scope/J1-response.json",
+          "sha256": "71ceb911ea47b7d1a115f98145abd93fc6f4337a059eb26fdcbdd71517f0ed80"
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/reviews/wave-targeted-evidence/source-review-tool-provenance-scope/J2-response.json",
+          "sha256": "4a0419afa498e6e70b74baa1e96c066641cf64b3fa51b90397fcee60b10462e5"
+        }
+      ],
+      "retained_historical_gaps": [
+        "Sem operação live de MCP/OAuth, execução de plugin ou garantia de recuperação durável de ativação/tentativa OAuth.",
+        "Adaptadores/provedores não lidos, efeitos externos e compatibilidade de todos os plugins/OS permanecem fora da evidência.",
+        "Inspeção/admissão de pacote e política declarada não provam sandbox universal.",
+        "Current exact semantic scope adjudicated in final/reviews. Historical status text keeps its original time and is not a current runtime verdict."
+      ],
+      "additional_current_evidence_holds": [
+        "S1-R-0789 permanece parcial; sem conclusão integral de registro, autorização, transporte ou lifecycle.",
+        "Deltas completos file-local não comprovam custódia operacional, concorrência, compatibilidade SDK ou recuperação durável.",
+        "Declarações, relocação e identidade de fonte não qualificam carregamento, instalação, isolamento ou reversão de efeitos.",
+        "Verificar integração dos consumidores, aquisição, atualização, escopo e comportamento autorizado; sem garantia de rede ou publicação."
+      ],
+      "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED"
+    }
+  ],
+  "limits": [
+    "Original source-local observations and limitations remain historical. Current comparison bounded to recorded evidence.",
+    "All 16 ordered occurrences reconciled; targeted MCP hold retained.",
+    "No product or original corpus edits, CI run, independent judgment, native binding, publication or activation."
+  ],
+  "state": "SCOPED_BODY_CANDIDATES_NOT_ADMITTED"
+}
