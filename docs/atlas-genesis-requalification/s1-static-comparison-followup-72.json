@@ -1,0 +1,683 @@
+{
+  "schema": "genesis-s1-static-comparison-followup/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "parent_checkpoint": "9cfa9935a8d7942576ac25d6e7ac02f67e59e9d6",
+  "previous_followup": {
+    "path": "docs/atlas-genesis-requalification/s1-static-comparison-followup-71.json",
+    "git_blob_sha": "219be26cd2d8bda340c045d8866fa3a2b2d3a615"
+  },
+  "prior_notes": [
+    {
+      "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-63.json",
+      "git_blob_sha": "9ead602dac479a2beba03f8ff7be0ba9e0989b6f"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-64.json",
+      "git_blob_sha": "71a517d2bdc8da44450a7d7a2d77f5ebc7b0bd15"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-65.json",
+      "git_blob_sha": "aefb34f634335f90c4058b9d3dd26b29e90d43aa"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-66.json",
+      "git_blob_sha": "4fe8f7227d044f0e9e02ea8dc0b72185283fa420"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-67.json",
+      "git_blob_sha": "3c01799dc7177f1796450fd60cb1003d82e27cc4"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-68.json",
+      "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-69.json",
+      "git_blob_sha": "dcae7b097fa204dfed8f10a4242eb5ac51a33c87"
+    }
+  ],
+  "counts": {
+    "noted_groups": 173,
+    "noted_edges": 337,
+    "previous_complete_static_comparisons": 167,
+    "previous_targeted_static_comparisons": 6,
+    "previous_targeted_edges": 12,
+    "completed_static_followups": 6,
+    "completed_static_followup_edges": 12,
+    "cumulative_complete_static_comparisons": 173,
+    "cumulative_targeted_static_comparisons": 0,
+    "cumulative_targeted_edges": 0,
+    "groups_without_notes": 218,
+    "edges_without_notes": 218
+  },
+  "entries": [
+    {
+      "id": "S1-R-0328",
+      "path": "packages/client/src/generated/client.ts",
+      "previous_note": {
+        "batch": 64,
+        "git_blob_sha": "71a517d2bdc8da44450a7d7a2d77f5ebc7b0bd15",
+        "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+      },
+      "historical_git_blob": "93cab27e0b902d6e8fbd21d6aaec320a2b9fe09c",
+      "historical_sha256": "f032a64d8223ac1b584ba17cf39e7f8da9e0be05f88682425692304a3a8ba20b",
+      "current_git_blob": "e39b4833b48288e04fc6cb33cc1b590157cbc643",
+      "consumers": [
+        {
+          "key": "s1.api.client-projection",
+          "index": 11,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.stream-contract",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 17,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "comparison": {
+        "method": "EXHAUSTIVE_GENERATED_GROUP_AND_METHOD_BLOCK_COMPARISON",
+        "old_split_lines": 4109,
+        "current_split_lines": 4451,
+        "old_root_groups": 53,
+        "current_root_groups": 55,
+        "unchanged_root_groups": 47,
+        "unchanged_existing_delegate_entries": 11,
+        "old_compared_methods": 264,
+        "current_compared_methods": 333,
+        "identical_method_blocks_after_relocation_indent_normalization": 258,
+        "changed_existing_methods": 6,
+        "added_methods": 69,
+        "removed_methods": 0,
+        "changed_groups": [
+          [
+            "sessions",
+            33,
+            3,
+            2
+          ],
+          [
+            "models",
+            2,
+            0,
+            1
+          ],
+          [
+            "files",
+            2,
+            1,
+            0
+          ],
+          [
+            "skills",
+            3,
+            0,
+            2
+          ],
+          [
+            "atlas",
+            20,
+            1,
+            12
+          ],
+          [
+            "server.board",
+            25,
+            1,
+            2
+          ],
+          [
+            "server.inbox",
+            0,
+            0,
+            38
+          ],
+          [
+            "activity",
+            0,
+            0,
+            12
+          ]
+        ],
+        "group_row_schema": [
+          "group",
+          "unchanged",
+          "changed",
+          "added"
+        ],
+        "changed_existing_method_keys": [
+          "sessions.stage",
+          "sessions.clear",
+          "sessions.commit",
+          "files.list",
+          "atlas.decide",
+          "server.board.settings"
+        ],
+        "root_prefix_line_operations": 154,
+        "root_suffix_line_operations": 4,
+        "normalization": "Remove fixed outer method indentation only; retain each method body for comparison. Compare transport/header/footer lines separately. Previously delegated unchanged root entries are compared at the entrypoint only."
+      },
+      "supporting_sources": [
+        {
+          "path": "packages/client/src/generated/models.ts",
+          "git_blob_sha": "898d477cdba99d8a5cdd1db933abdc52440ec30b",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66"
+        },
+        {
+          "path": "packages/client/src/generated/atlas.ts",
+          "git_blob_sha": "6b15bdaab8879c58fcbf584322f860c61f984e20",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66"
+        },
+        {
+          "path": "packages/client/src/generated/activity.ts",
+          "git_blob_sha": "ecc019cc6a1c2ab9d296d4b059951bccc5650d6b",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "completion": "Compared all inline method blocks and their three new split modules, then reviewed the changed existing method deltas, new method request descriptors and signature inventory, root imports and transport changes. Session stage/clear/commit add declared conflict status; files.list changes declared status order; Atlas decide adds expectedHash; Board settings adds review fields. Models and Atlas relocate without removing methods; Inbox and Activity are new groups. Transport removes the fixed SSE frame ceiling and documents existing cleanup catches. New method inventory is not a live route or payload-validation test. Existing unrelated delegate implementations, authored protocol parity, and deterministic regeneration are separate.",
+      "remaining": "Inspect the split modules and compare authored protocol, complete generated signatures and request behavior; rerun deterministic codegen only when qualifying this contract.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0331",
+      "path": "packages/client/src/generated/types.ts",
+      "previous_note": {
+        "batch": 64,
+        "git_blob_sha": "71a517d2bdc8da44450a7d7a2d77f5ebc7b0bd15",
+        "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+      },
+      "historical_git_blob": "fca4633666a639d550065312a13e48c6ce221d12",
+      "historical_sha256": "2763d389d2694a6737719865cbabbbdfee937d81a86497b783c246cdaf76ef0f",
+      "current_git_blob": "bb4c294bd85258ba116ee03a58cc7a704fd3f878",
+      "consumers": [
+        {
+          "key": "s1.api.client-projection",
+          "index": 14,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.codegen",
+          "index": 5,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 20,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "comparison": {
+        "method": "EXHAUSTIVE_NAMED_GENERATED_TYPE_DECLARATION_AND_REEXPORT_COMPARISON",
+        "old_split_lines": 12699,
+        "current_root_split_lines": 13563,
+        "old_named_declarations": 519,
+        "current_named_declarations_including_new_split_modules": 650,
+        "identical_declarations": 497,
+        "changed_declarations": [
+          [
+            "AgentsListOutput",
+            1
+          ],
+          [
+            "SessionsContextOutput",
+            2
+          ],
+          [
+            "SessionsHistoryOutput",
+            15
+          ],
+          [
+            "SessionsMessageOutput",
+            2
+          ],
+          [
+            "MessagesListOutput",
+            2
+          ],
+          [
+            "ModelsListOutput",
+            11
+          ],
+          [
+            "ModelsDefaultOutput",
+            11
+          ],
+          [
+            "RagStudioPipelineOutput",
+            7
+          ],
+          [
+            "RagStudioPipelineUpdateInput",
+            22
+          ],
+          [
+            "RagStudioPipelineUpdateOutput",
+            7
+          ],
+          [
+            "RagStudioAskOutput",
+            1
+          ],
+          [
+            "RagStudioCompareOutput",
+            1
+          ],
+          [
+            "RagStudioPassOutput",
+            2
+          ],
+          [
+            "AtlasSnapshotOutput",
+            185
+          ],
+          [
+            "AtlasDecideInput",
+            19
+          ],
+          [
+            "ServerBoardListOutput",
+            2
+          ],
+          [
+            "ServerBoardGetOutput",
+            2
+          ],
+          [
+            "ServerBoardIssueOutput",
+            5
+          ],
+          [
+            "ServerBoardActivityOutput",
+            3
+          ],
+          [
+            "ServerBoardDecisionsOutput",
+            2
+          ],
+          [
+            "ServerBoardProofOutput",
+            2
+          ],
+          [
+            "ServerBoardSettingsInput",
+            20
+          ]
+        ],
+        "added_declarations": 131,
+        "removed_declarations": 0,
+        "changed_declaration_line_operations": 324,
+        "old_root_reexport_modules": 12,
+        "current_root_reexport_modules": 15,
+        "old_reexport_names_removed": 0,
+        "additional_error_reexport_names": 4,
+        "checked_new_split_reexport_missing_names": 0,
+        "new_split_definitions_by_family": {
+          "models": 6,
+          "atlas": 66,
+          "activity": 17
+        },
+        "new_declarations_by_family": {
+          "session": 4,
+          "skills": 4,
+          "board": 4,
+          "inbox": 76,
+          "models": 2,
+          "atlas": 24,
+          "activity": 17
+        },
+        "normalization": "Named type declarations compared as complete blocks with trailing whitespace removed; imports and reexport groups checked separately. New definitions have no historical counterpart. Existing previously split unrelated modules are outside the source-pair comparison."
+      },
+      "supporting_sources": [
+        {
+          "path": "packages/client/src/generated/models-types.ts",
+          "git_blob_sha": "cdcf9bfae773f97852d8af6bc58e7af374dfea38",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66"
+        },
+        {
+          "path": "packages/client/src/generated/atlas-types.ts",
+          "git_blob_sha": "eded07d611e627918205cf7fbdd909ec45314240",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66"
+        },
+        {
+          "path": "packages/client/src/generated/atlas-types-part-1.ts",
+          "git_blob_sha": "373f731b003a168adf726d03cfc6a2436d1b6008",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66"
+        },
+        {
+          "path": "packages/client/src/generated/atlas-types-part-2.ts",
+          "git_blob_sha": "24dc2f7e2fb813910c439ca8025f677fdf622fbd",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66"
+        },
+        {
+          "path": "packages/client/src/generated/atlas-types-part-3.ts",
+          "git_blob_sha": "ae6f356b9fe5f9fc286d22dff2d9b01c249f3239",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66"
+        },
+        {
+          "path": "packages/client/src/generated/atlas-types-part-4.ts",
+          "git_blob_sha": "a529cd150778b45c58846e42e17ddd2e5038fe85",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66"
+        },
+        {
+          "path": "packages/client/src/generated/atlas-types-part-5.ts",
+          "git_blob_sha": "1f27eb529ecd0df2ea3edc515710742f501512b0",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66"
+        },
+        {
+          "path": "packages/client/src/generated/atlas-types-part-6.ts",
+          "git_blob_sha": "412c1d8c04ffa255d2ba19045723fc4cf7ba26e1",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66"
+        },
+        {
+          "path": "packages/client/src/generated/atlas-types-part-7.ts",
+          "git_blob_sha": "78185ee1f15df9858117e5cebe04951ff6aefc3d",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66"
+        },
+        {
+          "path": "packages/client/src/generated/activity-types.ts",
+          "git_blob_sha": "b574ffce31983a271a26675ebd1b79c7080a37cf",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66"
+        },
+        {
+          "path": "packages/client/src/generated/activity-types-part-1.ts",
+          "git_blob_sha": "8ea197cda76424ae91473eb5e08f184a1490edc9",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66"
+        },
+        {
+          "path": "packages/client/src/generated/activity-types-part-2.ts",
+          "git_blob_sha": "ed71d06648f3f5cf811a59a7ab25355cb34050be",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "completion": "Compared every historical named declaration by full block identity against the current root plus new split definitions and inspected all 324 changed-line operations across the 22 changed declarations, including the large AtlasSnapshotOutput manifest/operation/catalog additions. Other changes cover native-agent identity, cost/usage/compaction event types, generation options, RAG embedding and retrieval fields, review preconditions, and Board attribution/settings. Inventory includes all 131 newly declared types and new split reexport reachability; no previous declaration or root reexport name removed. New type declarations are structurally inventoried, not independently semantically adjudicated against every authored schema. TypeScript compilation, exact generated-schema parity and source/runtime tests remain separate.",
+      "remaining": "Reconcile exports with split modules and authored schema; verify consumer type conformance and generation outputs.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0325",
+      "path": "packages/client/src/generated-effect/client.ts",
+      "previous_note": {
+        "batch": 65,
+        "git_blob_sha": "aefb34f634335f90c4058b9d3dd26b29e90d43aa",
+        "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+      },
+      "historical_git_blob": "97d52b0a17eece1a7ddf6a52904a88d047e2b51f",
+      "historical_sha256": "24114bfba58645693c8db03ffca4f04b3c6ecbb0d6a9d18f82de15addd1556f6",
+      "current_git_blob": "841eb5ea3207fb66438e79be496b8a38ef98783f",
+      "consumers": [
+        {
+          "key": "s1.api.client-projection",
+          "index": 8,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 14,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "comparison": {
+        "method": "EXHAUSTIVE_GENERATED_EFFECT_ENDPOINT_BLOCK_AND_ADAPTER_COMPARISON",
+        "old_split_lines": 3465,
+        "current_split_lines": 3813,
+        "old_compared_endpoints": 264,
+        "current_compared_endpoints": 333,
+        "identical_endpoint_blocks_after_local_ordinal_normalization": 210,
+        "existing_changed_endpoints": 54,
+        "optional_field_encoding_only_after_explicit_lexical_normalization": 52,
+        "additional_contract_changes": 2,
+        "added_endpoints": 69,
+        "removed_endpoints": 0,
+        "unparsed_endpoint_blocks": 0,
+        "changed_adapter_groups": [
+          "server.session",
+          "server.model",
+          "server.skill",
+          "server.atlas",
+          "server.board",
+          "server.inbox",
+          "server.activity"
+        ],
+        "additional_contract_change_keys": [
+          "server.board/board.settings",
+          "server.atlas/atlas.decide"
+        ],
+        "normalization": "Match blocks by raw group and operation; normalize generated local endpoint ordinal identifiers. For changed blocks compare lexical tokens after a symmetric transformation of exact generated undefined guards to field expressions and formatting-only trailing commas. This is a scoped syntactic classification, not TypeScript semantic equivalence."
+      },
+      "supporting_sources": [
+        {
+          "path": "packages/client/src/generated-effect/models.ts",
+          "git_blob_sha": "428fa889898ece088f863122e9bf06326cba0576",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66"
+        },
+        {
+          "path": "packages/client/src/generated-effect/atlas.ts",
+          "git_blob_sha": "f5680aaca44edae996994d240d755e3be691e1b7",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66"
+        },
+        {
+          "path": "packages/client/src/generated-effect/activity.ts",
+          "git_blob_sha": "12254a627c3fcf1e716ec01a3f90a8881c68461d",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "completion": "Compared all historical/current inline adapter endpoint blocks including the three new split modules, without unmatched blocks. After ordinal normalization, 210 are identical and 54 differ. Symmetric optional-field transformation isolates 52 generated serialization-only changes; remaining two add Atlas expectedHash and Board review settings in addition to optional-field changes. Checked the 69 new operation identities and input/request field inventory, group adapters, new split imports and client composition. Their group counts agree with the Promise comparison. Actual encoding, error decoding, optional payload behavior and authored protocol conformance require focused verification.",
+      "remaining": "Compare split modules, complete endpoint signatures and authored protocol; run only relevant codegen/conformance tests when qualifying.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1895",
+      "path": "tooling/httpapi-codegen/src/index.ts",
+      "previous_note": {
+        "batch": 67,
+        "git_blob_sha": "3c01799dc7177f1796450fd60cb1003d82e27cc4",
+        "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+      },
+      "historical_git_blob": "0467e68001715795e0851cf5d8a8b3dad1d75126",
+      "historical_sha256": "8a0e0c82edbddb08097d285ce523a80f70e9d98b764073941fecdefd0390b069",
+      "current_git_blob": "bc1fb010eb8b6856a1dee1720caf3b142395db4f",
+      "consumers": [
+        {
+          "key": "s1.api.codegen",
+          "index": 11,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 291,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "comparison": {
+        "method": "FULL_PHYSICAL_LINE_LCS_AND_EXPANDED_GENERATED_TEMPLATE_COMPARISON",
+        "old_split_lines": 1162,
+        "current_split_lines": 1162,
+        "physical_line_operations": 6,
+        "expanded_old_split_lines": 1410,
+        "expanded_current_split_lines": 1409,
+        "expanded_line_operations": 13
+      },
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "completion": "Expanded escaped template line separators for a second complete comparison of the six physical line operations. The 13 expanded operations account for a fieldless declared payload default to an empty object, removal of the fixed Promise SSE buffer ceiling, and five documentation-only cleanup catch changes. This aligns with the inspected generated Promise client transport and the separate Effect encoding helpers; generator execution and byte-for-byte regeneration proof remain open.",
+      "remaining": "Expand escaped template contents into logical lines, reconcile generated outputs, then verify codegen and stream lifecycle fixtures; no generation run or client success claimed.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0345",
+      "path": "packages/codemode/src/interpreter/runtime.ts",
+      "previous_note": {
+        "batch": 68,
+        "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942",
+        "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+      },
+      "historical_git_blob": "093f577765100e95597919986f606010fd82066e",
+      "historical_sha256": "7ee1e5c5b9c096b7d6b77e5ee7d3f9604d48e4964a33e40345a48746d08eb053",
+      "current_git_blob": "371e84f01f7ff3410b77318fd4261ff71052e355",
+      "consumers": [
+        {
+          "key": "s1.runtime.codemode.l1",
+          "index": 9,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "comparison": {
+        "method": "FULL_LCS_CHANGED_LINES_INSPECTED",
+        "old_split_lines": 3466,
+        "current_split_lines": 3385,
+        "changed_line_operations": 491,
+        "inspected_ranges": [
+          [
+            0,
+            190
+          ],
+          [
+            190,
+            350
+          ],
+          [
+            350,
+            491
+          ]
+        ]
+      },
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "completion": "All 491 changed-line operations inspected in contiguous ranges without line-set approximation. Changes include finite-execution parsing, extraction of ordinary string-method implementation, native regex driver and reply/state integration, regex construction and string/replace dispatch, value property access, deadline and tool-guard composition, cancellation/error and output-bound settlement. Former inline method implementation is no longer in this file. Delegated string methods, native parser/driver, isolation, deadline enforcement and test evidence require separate review. No code executed or general sandbox/preemption assurance inferred.",
+      "remaining": "Review complete structural changes and delegated native driver, parser, value and deadline fixtures; no claim of general preemption or sandbox security.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0382",
+      "path": "packages/core/schema.json",
+      "previous_note": {
+        "batch": 69,
+        "git_blob_sha": "dcae7b097fa204dfed8f10a4242eb5ac51a33c87",
+        "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+      },
+      "historical_git_blob": "31e3169da5ae7c3f15108cdbc773cc5ec9111bd5",
+      "historical_sha256": "2655ceef23cb605ebb16630396831df540e104c362bbc168061b7ecfd9ef2fe5",
+      "current_git_blob": "dece64dcb371cb18a84639625c479e4f3427c49c",
+      "consumers": [
+        {
+          "key": "s1.subslice03.support",
+          "index": 52,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "comparison": {
+        "method": "FULL_PARSED_DDL_ENTITY_IDENTITY_NESTED_VALUE_AND_ORDER_COMPARISON",
+        "entity_key": [
+          "entityType",
+          "table_or_empty",
+          "name"
+        ],
+        "old_entities": 878,
+        "current_entities": 1105,
+        "common_identical_entities": 835,
+        "common_modified_entities": 0,
+        "added_entities": 270,
+        "removed_entities": 43,
+        "duplicate_entity_keys": 0,
+        "common_relative_order_preserved": true,
+        "common_order_inversions": 0,
+        "old_tables": 63,
+        "current_tables": 87,
+        "added_by_entity_type": {
+          "tables": 26,
+          "columns": 200,
+          "fks": 5,
+          "pks": 23,
+          "indexes": 11,
+          "uniques": 4,
+          "checks": 1
+        },
+        "removed_by_entity_type": {
+          "tables": 2,
+          "columns": 36,
+          "fks": 1,
+          "pks": 2,
+          "indexes": 2
+        },
+        "changed_non_ddl_top_level_fields": [
+          "id",
+          "prevIds"
+        ],
+        "unchanged_non_ddl_top_level_fields": [
+          "version",
+          "dialect",
+          "renames"
+        ],
+        "removed_tables": [
+          "economy_attempt",
+          "economy_envelope"
+        ],
+        "added_tables": [
+          "activity_action_ledger",
+          "activity_apply",
+          "activity_arm",
+          "activity_artifact_move_attempt",
+          "activity_artifact_move",
+          "activity_attestation_ledger",
+          "activity_empty_batch",
+          "activity_empty_member",
+          "activity_quarantine_custody",
+          "activity_restore",
+          "activity_stop_reservation",
+          "activity_stop_reservation_target",
+          "activity_suspension_ledger",
+          "artifact_worktree_opt_in",
+          "artifact_worktree_placement",
+          "session_execution_attempt",
+          "session_execution_state",
+          "session_execution_tool",
+          "inbox_account",
+          "inbox_calendar",
+          "inbox_draft",
+          "inbox_egress",
+          "inbox_feed",
+          "inbox_row",
+          "inbox_slack",
+          "rag_vector"
+        ],
+        "existing_tables_with_additions": [
+          "board_check",
+          "board_ci_run",
+          "board_issue",
+          "board_note",
+          "board_project",
+          "capability_artifact",
+          "project_directory",
+          "rag_pipeline",
+          "rag_revision",
+          "session_input"
+        ]
+      },
+      "scope": "COMPLETE_STATIC_JSON_STRUCTURE_COMPARISON",
+      "completion": "Compared every parsed DDL entity by unique type/table/name identity, including complete nested object values with array order retained, and checked relative sequence order of all 835 common entities. There are no common identity modifications; additions/removals and top-level snapshot identity changes are explicit. Existing tables acquire new columns and selected constraints/indexes; added families cover Activity, artifact placement, Session execution recovery, Inbox and RAG vectors. Two historic economy tables are absent from the generated snapshot; no renames are declared. This fully closes the snapshot structural delta only. Authoritative migration paths, data preservation, compatibility and executable migration evidence remain open; no inference that deployed data was deleted.",
+      "remaining": "Compare nested DDL entities, constraints and authoritative migrations before compatibility claims. Do not infer data deletion or equivalence of the removed economy tables.",
+      "semantic_admission": "PENDING"
+    }
+  ],
+  "residual_targeted_queue": [],
+  "corrections": [
+    {
+      "id": "S1-R-1624",
+      "prior_followup": 71,
+      "correction": "Atlas additions count is 12 endpoint declarations: Genesis knowledge plus 11 workspace operations, corroborated by both generated clients. The earlier note said eleven total. No original receipt changed."
+    }
+  ],
+  "execution_policy": {
+    "next": "Resume the 218 untouched single-consumer groups. Close each file-local static comparison within its batch, using bounded full line hunks or explicitly scoped exhaustive structural comparison with exact identity checks. If a source cannot be fully compared, stop expanding that batch and keep the blocker visible rather than accumulate partials. Preserve delegated source, runtime/test, consumer applicability and independent judgment obligations separately.",
+    "limits": [
+      "All six original old/current blob identities were rechecked. Three large generated files used exhaustive structural block inventories and explicit normalizations, not claims of human semantic adjudication of every newly introduced type or endpoint. New declarations, existing delegates beyond the changed source, actual codegen equivalence and authored protocol compatibility remain independently reviewable.",
+      "Codemode used all 491 LCS operations; generator included the physical and expanded template comparisons; schema compared every nested DDL entity and common order. Zero targeted static comparisons among the 173 noted groups does not imply all 391 sources are reviewed or any document is admitted. All original remaining obligations are preserved; no product changes, tests, migration, runtime binding, publication or activation."
+    ]
+  },
+  "state": "PRIOR_STATIC_COMPARISON_DEBT_CLOSED_NOT_ADMITTED"
+}
