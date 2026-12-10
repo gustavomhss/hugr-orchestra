@@ -1,0 +1,539 @@
+{
+  "schema": "genesis-s1-scoped-body-candidates/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "evidence_commit": "da81e00cb0c474721b8a395a3be8da2549d7a10d",
+  "original_package": {
+    "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/native-package-final-o7.json",
+    "git_blob_sha": "fc633d72050be6a6868efe83670409a4eb5ecb3e"
+  },
+  "intake": {
+    "path": "docs/atlas-genesis-requalification/s1-body-review-intake-81.json",
+    "git_blob_sha": "462f4538af5574f8896764bfa9db28b5ae40c0ca"
+  },
+  "routing": {
+    "path": "docs/atlas-genesis-requalification/s1-shared-source-routing-61.json",
+    "git_blob_sha": "0f070907138762ce8dd160bdcc98edd0ff1d0b29"
+  },
+  "effective_notes": {
+    "path": "docs/atlas-genesis-requalification/s1-effective-delta-index-81.json",
+    "git_blob_sha": "3f7a98631b47d32122dbe636382a81ae0939a670"
+  },
+  "counts": {
+    "body_candidates": 1,
+    "reference_occurrences": 28,
+    "exact_patches": 2,
+    "claims": 6,
+    "original_body_sha256_verified": 1
+  },
+  "documents": [
+    {
+      "key": "s1.subslice02.capability-completion",
+      "layer": 1,
+      "need": "component",
+      "original": {
+        "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/bodies/s1.subslice02.capability-completion.md",
+        "git_blob_sha": "b701184f497c773099c3cb3883d44289b993c98a",
+        "sha256": "c97fa6532f7a380090725c57bd1791978258612a80b621889ffe86abdef4df18",
+        "byte_length": 16925
+      },
+      "candidate": {
+        "encoding": "utf-8",
+        "sha256": "8b719c0a68d0e49c055e36ced40c4b443a52ea88479393b541dcda1386691380",
+        "byte_length": 20522,
+        "body": "# Capabilities: frame emitido, efeito autorizado e observação persistida\n\nL1 · `s1.subslice02.capability-completion` · need `component` · scope `orchestra.s1`.\nFonte: `gustavomhss/hugr-orchestra@1cde2ff7a71bcf7aecb5d030917b577165135d38`.\n\nO candidato histórico `s1.core.capability` é preservado como proveniência. Este complemento acrescenta leitura direta dos gates de execução, transporte MCP nativo, schemas/descritores, publicação de resultado, artefatos e folhas de controle do host. Nenhum efeito de capability, teste, login, instalação de runtime, consumidor ou provedor foi executado. As constatações são de implementação estática e não uma garantia de êxito operacional.\n\n**Limite temporal:** Todas as observações, citações e limites das seções originais pertencem ao pin histórico acima. A comparação estática atual é apresentada separadamente; não substitui recibos nem concede novo aceite.\n\n## Autoridade emitida pelo host e confirmação no estado persistido\n\n`CapabilityInvocation` emite um frame com marca privada, valida o input do host, confere Session/agente entre owner e invocation e congela a representação. `require` exige esse frame emitido e confere IDs do contexto, projeto, diretório e workspace. JSON de plugin com Session, agente ou call ID não possui essa marca. Tampouco a marca substitui a existência de uma chamada atual no estado persistido. [C01]\n\n`CapabilityPolicy` verifica a placement atual da Session, a mensagem de assistant do mesmo agente e o tool part raiz em estado pending/running. Para chamadas filhas, exige a cadeia persistida de execução running com os respectivos campos. O deny floor restringe; não concede ação. A aprovação pode ocorrer fora dos locks, mas a política revalida depois da aprovação e antes do efeito. [C02]\n\nO permit é um objeto emitido em estrutura privada, ligado ao mesmo binding; a chamada de commit recusa transação SQL ambiente, toma o lock do ator, abre writer imediato, confere frame, estado persistido e denies atuais, e só então chama o callback autorizado. A fonte admite até 16 permits por chamada de commitMany. Esse teto tem unidade de permits por transação. Não se deve transformar esse mecanismo local em autorização de qualquer código de plugin ou de qualquer chamada remota que não atravesse o gate. [C02]\n\nO dispatcher de filhos captura a identidade canônica, calcula ordinal/ID, persiste a admissão running e executa o settlement no contexto filho emitido. Uma execução filha já existente não é disparada novamente como se fosse nova: o caminho conservador retorna resultado desconhecido quando não pode atestar replay seguro. A gravação posterior de fato terminal pode continuar válida após a raiz terminar, mas não autoriza admitir outro efeito. A atualização de progresso é auxiliar à prova persistida. [C03]\n\n## Registro, descritor e schema não concedem acesso por si sós\n\n`CapabilityTools` registra as folhas canônicas uma vez por Location; o conjunto inclui channels, media, documents, sheets, service, process e schedule. Dependências de vendor/runtime são carregadas no primeiro uso pertinente; o registro não prova que o recurso externo está disponível. A varredura inicial de processos tem caminho explícito de log de falha. [C04]\n\nNo serviço, `service_find`/`service_describe`/`service_call` trabalham com o registry capturado; `service_call` passa pelo dispatcher para a ferramenta canônica correspondente. A ferramenta de plataforma é marcada sob demanda. O contrato de metadados declara que catálogo/descrição não são grants. [C05, C06]\n\nO descritor possui identidade privada e associação com Session, agente, placement, conexão, target, gerações do catálogo e hash do schema, além da identidade canônica da ferramenta. O cache é limitado e temporário. Descritor ausente, vencido ou incompatível exige nova descrição/autorização apropriada; copiar seu JSON não restaura a identidade. `reissue` não resolve a autorização do chamador por si: a própria fronteira exige que o host já a tenha decidido. [C07]\n\nO compilador local lê JSON limitado, clona apenas dados JSON e usa Ajv estrito sem coerção, defaults ou remoção automática de campos. Aceita os drafts explicitados, formatos permitidos e referências locais; recusa keywords/formatos/recursos desconhecidos, referência externa e schema assíncrono, inclusive em definições não usadas. Os limites incluem profundidade 64, 4.096 nós e 256 KiB. A ausência de output schema é marcada como output não validado. Isso é uma garantia específica desse caminho de serviço; não se aplica automaticamente a `Tool.dynamic` comum ou a todo plugin. [C08]\n\n## Revalidação junto ao efeito de serviço\n\nO executor copia a requisição, confere o nome canônico no binding raiz/filho e a identidade capturada do registro, pede a permissão e resolve conexão/target. Compila o schema capturado e valida o input antes de carregar a credencial. O gate verifica estado ativo, placement, gerações, endpoint, identidade de credencial, binding da Session/agente, ação e hash do recurso alvo. Mudança desses inputs não deve reutilizar cegamente uma aprovação ou descrição antiga. [C09]\n\nDepois de abrir o transporte, confere o catálogo fresco e admite a intenção durável com `requestHash`. Uma admissão reutilizada projeta o receipt existente, sem redisparar a mutação. Para a nova execução, passa a submitting, revalida após esperas, compara catálogo/descritor novamente, repete o gate pertinente e só então envia a chamada. Essa sequência trata esperas como pontos onde a autoridade pode ficar velha. Ela não torna o provedor remoto participante da transação local. [C09]\n\nUma alteração no contrato de plugin que só afete contribuições/SDK deve ser rastreada nas fontes de extensão. Se atravessar o contrato de capability, os pontos pertinentes incluem frame/host, schema/descritor, política/gate, transporte e projeção. Uma mudança de policy ou schema não força reescrever toda folha independente; exige invalidar os bindings e afirmações que de fato consumiram o input alterado. Este registro de impacto é L1, sem construir dependências sobre os versões do candidato histórico. [C01–C09]\n\n## Transporte MCP nativo e resultado desconhecido\n\nO MCP de capabilities é uma fábrica de transporte HTTP para o host. Não descobre servidores OAuth nem decide sozinho policy, schema de negócio ou intenção durável. Recebe a seleção do host autorizado. O transporte verifica as restrições de HTTPS, host e credencial, e usa path e query fornecidos nessa seleção. Os limites padrão incluem 4 MiB para catálogo/resultado, 256 ferramentas, 16 páginas, 256 KiB de requisição, 30 segundos, quatro sessões, 512 gerações e 64 mensagens. São configurações do código observado, não medidas de uma conexão real. [C10]\n\nO catálogo é canonizado/hasheado, recusa nomes duplicados e ciclos de paginação; a contabilidade de gerações é limitada. O host possui e fecha os scopes e serializa chamadas por conexão. A fila também integra o timeout: a classificação conservadora de mutação pode permanecer `outcome_unknown` mesmo sem prova de envio após a espera. Não apresentar todo timeout como prova de que o servidor já executou, nem como prova de que nada ocorreu. [C10]\n\nNo transporte HTTP, `dispatched` é marcado antes do fetch. Erros de transporte/interrupção depois desse marco, sem resposta definitiva, deixam resultado remoto desconhecido. Uma resposta correlacionada/decodificada ou um erro autoritativo tratado pelo protocolo permite uma classificação mais precisa. O código recusa redirects e limita bytes antes do parse JSON/SSE; relaciona resposta pelo ID e valida envelopes. Receber schema de ferramenta válido no protocolo não é executar a validação de input de negócio do serviço. [C11, C12]\n\nO finalizador aborta e aguarda a rotina local; o DELETE de sessão tem orçamento próprio. Esses atos são limpeza do transporte, não prova de rollback de uma mutação no servidor. Notificações SSE não disparam ferramentas/modelo no host; os requests do servidor são tratados pelo conjunto limitado do protocolo. Não há justificativa nesta fonte para retry cego de uma mutação cujo receipt diga `outcome_unknown`. A informação útil para diagnóstico é o binding/receipt capturado, o estado observado, o marco de submissão e a resposta definitiva disponível, sem inventar confirmação remota. [C10–C12]\n\n## Intenção, ACK e materialização são fatos diferentes\n\n`CapabilityJobs.admit` exige frame e hash da requisição, aplica policy e persiste a intenção com identidade de invocation/operação. Reutilização exige correspondência dos campos pertinentes; divergência não equivale a uma nova execução segura. `observeHost` conserva fatos de uma execução já admitida: não inicia polling, rede ou cancelamento e não concede admissão/submissão nova. É uma fronteira de observação, não uma autorização ambiente. [C13]\n\nNo serviço, o ACK remoto durável precede a projeção do output. Falha posterior de schema, publicação ou disclosure pode produzir resultado parcial sem apagar o fato de que o efeito remoto aconteceu. Ausência de output schema continua explícita como não validada; output grande pode exigir artefato e nova revalidação. A rotina delega redaction a outro módulo; esta leitura não certifica completude de remoção de segredos desse módulo. O transporte é liberado antes da projeção. [C09, C14]\n\nAs folhas de mídia mostram o mesmo corte: admissão com hash, estado submitting, token obtido novamente junto ao envio e ACK antes da publicação dos artefatos de imagem. Uma imagem remotamente concluída pode continuar com materialização falha e referências já retidas; não se apaga esse fato nem se infere que nenhuma cobrança ocorreu. Vídeo guarda submissão/ID do provedor e separa observação. Foram lidos os trechos de seleção e submissão, não todos os algoritmos de aquisição/observação. Resultado, disponibilidade e cobrança de provedor nesta produção são `UNKNOWN`. [C15]\n\n## Artefatos e gestão do host\n\nAs operações de artefato usam policy, placement e owner reais. Publicação exige `artifact.write` e requisitos adicionais quando fornecidos; persiste revisão imutável, proveniência e a classificação de verificação recebida. Atualização exige expected revision corrente. `read`/`describe` revalidam a autorização e conferem blob/metadata; compartilhar refere-se à revisão exata para Session da mesma placement, e pins podem impedir remoção. Quota lógica por placement e retenção de scratch não equivalem a um teto físico instantâneo de todo armazenamento. [C16]\n\nO blob verifica comprimento, SHA-256 e compatibilidade MIME, usando diretório privado da base. A própria implementação exclui proteção absoluta contra host malicioso com mesmo UID nas janelas check/syscall. O hash é evidência de integridade dos bytes lidos, não autenticação da intenção do usuário nem confinamento universal do sistema. O algoritmo detalhado de reconhecimento MIME não foi ampliado nesta leitura. [C17]\n\nAs APIs de gestão exigem contexto de operador emitido, limitado por scope, lifetime e autoridade atual. Tokens são aleatórios, armazenados por hash e sujeitos a expiry/revogação; `issue` só estreita um grant existente. A gestão de artefatos verifica alvo e Session de compartilhamento no scope e usa o ledger de requests de gestão, cujo algoritmo completo não foi lido aqui. Isso separa o operador do host do frame de execução de ferramenta do modelo. Não converter acesso a um ID/ref em permissão para o outro domínio. [C18–C20]\n\n## Folhas locais e serviços do host\n\n| Folha/fronteira | Observação de fonte | Limite conservado |\n| --- | --- | --- |\n| Processo controlado | Recebe argv explícito, recusa PTY, exige raiz de invocação esperada, pede permissões, usa wrapper de sandbox e admite job antes do spawn. A registry reserva ID, tem fila de stdin limitada e captura output limitada. | `stop` pode retornar incompleto após esperar cinco segundos; isso não prova término do processo. Transferência é restrita ao vínculo pai/agente/placement pertinente. Nenhum processo foi iniciado. [C21, C22] |\n| Scheduler | Mutação pede `schedule.manage`, revalida permit antes da chamada ao serviço do scheduler e usa chave estável pertinente para execução. A quota verificada antes de aprovação pode competir com outras criações. | A transação própria do scheduler não se torna a mesma transação atômica do gate de capability; erro de execução pode significar resultado desconhecido. [C23] |\n| Port do scheduler | Binding de processo resolve a dependência de host sem acoplar o grafo de Session; scope restaura o binding anterior. | Host não ligado é erro explícito; registrar a ferramenta não prova host disponível. [C24] |\n| Runtime de toolkit | Seleciona target/runtime fixado, valida executable path/receipt e limita instalação concorrente. Cache legado sem receipt tem tratamento específico com validação. | Caller interrompido pode parar de aguardar enquanto instalação continua. Nenhuma instalação, compatibilidade de OS ou vendor foi executada. [C25, C26] |\n| Documentos e planilhas | Entradas canônicas são tipadas; a folha confere expectedRevision antes de delegar. As descrições anunciam PDF sem OCR, planilhas com fórmulas/cache distintos e sem cálculo. | Esses textos são contrato declarado das folhas. Engine, schemas detalhados e todos os formatos não foram lidos; não constituem validação de OCR, fidelidade PDF ou cálculo real. [C27, C28] |\n\n## Comparação estática delimitada — baseline atual\n\nBaseline congelado: `96f273df8a5896e6aef0343b60d5a424ba5e2f66`. As 28 ocorrências originais foram reconciliadas na ordem do pacote: 22 identidades exatas e seis comparações file-local completas. A ausência de hold específico de locator não equivale à aprovação semântica, à cobertura integral das 170 folhas históricas ou à validação dos serviços delegados.\n\n**Frame, policy e autoridade.** Invocation e Children conservam identidade de fonte. Policy altera a disposição da recusa para revalidar o binding antes de retornar o resultado negativo. Essa observação local não demonstra execução de aprovação, consistência concorrente ou cobertura de todo caminho de autorização. O alcance das afirmações históricas sobre o estado persistido e a autoridade emitida continua delimitado.\n\n**Catálogo, serviço, transporte e fatos posteriores.** As referências de catálogo, schema, serviço, jobs, mídia e MCP de capabilities mantêm identidade nos arquivos comparados. Não se confunde a identidade das folhas com verificação dos consumidores, dependências e resultados externos. Mantêm-se separados admissão, envio, resultado definitivo e projeção; não se infere execução remota, rollback, ausência de efeito após abort, cobrança ou atomicidade entre serviços.\n\n**Artefatos e custódia.** Artifact incorpora opções de placement e autoridade de registro fornecidas pelo host, operações sensíveis ao placement e verificação de leitura posterior. A folha delimita a responsabilidade por efeitos no filesystem e limpeza de órfãos. Management read passa a conferir novamente a revisão exata e seus metadados e usa o serviço de armazenamento sensível ao placement. Blob, operador e management-mutation conservam identidade de fonte. A comparação não comprova configuração de custódia implantada, política do provider, integração transacional, recuperação de falha ou limpeza em execução.\n\n**Composição.** CapabilityTools passa a expor uma fábrica com opções propagadas aos serviços de artefato, mídia, documento e planilha. A composição padrão é explicitamente distinta da que dispõe de autoridade de custódia de worktree. Isso não qualifica a construção concreta do host nem amplia a evidência sobre os engines de documento e planilha. O escopo dos contratos das folhas permanece histórico onde não houve nova observação.\n\n**Serviços locais e toolkit.** Process-control altera a preparação defensiva de ambiente e delega parte do contrato aos serviços de ambiente/sandbox; não se infere isolamento efetivo ou comportamento em plataformas. Registry, schedule, port e instalação conservam identidade nos arquivos referenciados. Toolkit runtime amplia a declaração de targets para Windows ARM64 e ajusta as verificações de executável para as famílias pertinentes. Aquisição declarada não comprova pins disponíveis, instalação, compatibilidade ou qualificação do engine. Não houve execução desses caminhos.\n\nNão foram produzidos novos recibos de teste, validação operacional, julgamento independente, binding, publicação ou consumo. A preparação não libera L2–L4 nem remove as pendências históricas de vendors, schemas, redaction, serviços externos e plataformas.\n\n## Disposição e pendências — registro histórico\n\nEste delta fecha a leitura necessária para distinguir catálogo, frame emitido, chamada persistida, aprovação atual, gate de efeito e observação posterior, inclusive o host MCP implementado. Lê também fronteiras representativas de artefato, processo, schedule, runtime e mídia para evitar extrapolar um README a todas as capabilities. Não declara leitura integral dos 170 caminhos dessa população.\n\nContinuam pendentes por fonte específica: vendors/engines de documentos e planilhas, aquisição completa de mídia, channels e todas as conexões/gestões, redaction de dados, todos os schemas de folha, backends/OS e recuperação operacional. Essas pendências bloqueiam claims sobre suas implementações, não são ocultadas como completude do domínio. A cobertura distingue fonte não lida, capturada somente, releitura de fonte histórica e leitura nova. Testes/fixtures continuam evidência potencial não executada. Aceites semânticos e o uso por consumidores são posteriores e independentes; L2–L4 e M1/M2 não foram produzidos.\n\n## Índice exato das fontes usadas\n\nOs intervalos abaixo apontam os trechos que sustentam as afirmações locais. Consulte o catálogo de capturas para reconstruir proveniência. A avaliação deste corpo se limita a esses trechos e aos seus contratos documentais.\n\n| Ref | Caminho | Linhas lidas pertinentes |\n| --- | --- | --- |\n| C01 | `packages/core/src/capability/invocation.ts` | 1–142 |\n| C02 | `packages/core/src/capability/policy.ts` | 1–182 |\n| C03 | `packages/core/src/capability/children.ts` | 1–163 |\n| C04 | `packages/core/src/capability/tools.ts` | 1–69 |\n| C05 | `packages/core/src/capability/service/index.ts` | 1–93 |\n| C06 | `packages/core/src/capability/service/contract.ts` | 1–31 |\n| C07 | `packages/core/src/capability/catalog/descriptors.ts` | 1–207 |\n| C08 | `packages/core/src/capability/catalog/schema.ts` | 1–189 |\n| C09 | `packages/core/src/capability/service/execute.ts` | 1–162 |\n| C10 | `packages/core/src/capability/mcp/index.ts` | 1–235 |\n| C11 | `packages/core/src/capability/mcp/http.ts` | 23–232 |\n| C12 | `packages/core/src/capability/mcp/protocol.ts` | 34–163 |\n| C13 | `packages/core/src/capability/job/index.ts` | 225–357 |\n| C14 | `packages/core/src/capability/service/execution/projection.ts` | 1–117 |\n| C15 | `packages/core/src/capability/media/index.ts` | 49–110, 251–347 |\n| C16 | `packages/core/src/capability/artifact/index.ts` | 28–271 |\n| C17 | `packages/core/src/capability/artifact/blob.ts` | 12–110, 142–196 |\n| C18 | `packages/core/src/capability/operator/index.ts` | 1–159 |\n| C19 | `packages/core/src/capability/artifact/management.ts` | 48–111 |\n| C20 | `packages/core/src/capability/artifact/management-mutation.ts` | 28–133 |\n| C21 | `packages/core/src/capability/process-control/index.ts` | 44–205 |\n| C22 | `packages/core/src/capability/process-control/registry.ts` | 29–135 |\n| C23 | `packages/core/src/capability/schedule/index.ts` | 20–124 |\n| C24 | `packages/core/src/scheduled-task/port.ts` | 1–41 |\n| C25 | `packages/core/src/toolkit/runtime.ts` | 1–128 |\n| C26 | `packages/core/src/toolkit/install.ts` | 1–63 |\n| C27 | `packages/core/src/capability/document/index.ts` | 1–29 |\n| C28 | `packages/core/src/capability/sheet/index.ts` | 1–30 |\n"
+      },
+      "exact_patches": [
+        {
+          "historical_utf8_byte_offset": 703,
+          "before": "## Autoridade emitida pelo host e confirmação no estado persistido",
+          "after": "**Limite temporal:** Todas as observações, citações e limites das seções originais pertencem ao pin histórico acima. A comparação estática atual é apresentada separadamente; não substitui recibos nem concede novo aceite.\n\n## Autoridade emitida pelo host e confirmação no estado persistido"
+        },
+        {
+          "historical_utf8_byte_offset": 13570,
+          "before": "## Disposição e pendências",
+          "after": "## Comparação estática delimitada — baseline atual\n\nBaseline congelado: `96f273df8a5896e6aef0343b60d5a424ba5e2f66`. As 28 ocorrências originais foram reconciliadas na ordem do pacote: 22 identidades exatas e seis comparações file-local completas. A ausência de hold específico de locator não equivale à aprovação semântica, à cobertura integral das 170 folhas históricas ou à validação dos serviços delegados.\n\n**Frame, policy e autoridade.** Invocation e Children conservam identidade de fonte. Policy altera a disposição da recusa para revalidar o binding antes de retornar o resultado negativo. Essa observação local não demonstra execução de aprovação, consistência concorrente ou cobertura de todo caminho de autorização. O alcance das afirmações históricas sobre o estado persistido e a autoridade emitida continua delimitado.\n\n**Catálogo, serviço, transporte e fatos posteriores.** As referências de catálogo, schema, serviço, jobs, mídia e MCP de capabilities mantêm identidade nos arquivos comparados. Não se confunde a identidade das folhas com verificação dos consumidores, dependências e resultados externos. Mantêm-se separados admissão, envio, resultado definitivo e projeção; não se infere execução remota, rollback, ausência de efeito após abort, cobrança ou atomicidade entre serviços.\n\n**Artefatos e custódia.** Artifact incorpora opções de placement e autoridade de registro fornecidas pelo host, operações sensíveis ao placement e verificação de leitura posterior. A folha delimita a responsabilidade por efeitos no filesystem e limpeza de órfãos. Management read passa a conferir novamente a revisão exata e seus metadados e usa o serviço de armazenamento sensível ao placement. Blob, operador e management-mutation conservam identidade de fonte. A comparação não comprova configuração de custódia implantada, política do provider, integração transacional, recuperação de falha ou limpeza em execução.\n\n**Composição.** CapabilityTools passa a expor uma fábrica com opções propagadas aos serviços de artefato, mídia, documento e planilha. A composição padrão é explicitamente distinta da que dispõe de autoridade de custódia de worktree. Isso não qualifica a construção concreta do host nem amplia a evidência sobre os engines de documento e planilha. O escopo dos contratos das folhas permanece histórico onde não houve nova observação.\n\n**Serviços locais e toolkit.** Process-control altera a preparação defensiva de ambiente e delega parte do contrato aos serviços de ambiente/sandbox; não se infere isolamento efetivo ou comportamento em plataformas. Registry, schedule, port e instalação conservam identidade nos arquivos referenciados. Toolkit runtime amplia a declaração de targets para Windows ARM64 e ajusta as verificações de executável para as famílias pertinentes. Aquisição declarada não comprova pins disponíveis, instalação, compatibilidade ou qualificação do engine. Não houve execução desses caminhos.\n\nNão foram produzidos novos recibos de teste, validação operacional, julgamento independente, binding, publicação ou consumo. A preparação não libera L2–L4 nem remove as pendências históricas de vendors, schemas, redaction, serviços externos e plataformas.\n\n## Disposição e pendências — registro histórico"
+        }
+      ],
+      "claim_families": [
+        {
+          "claim": "Autoridade, invocação, policy e execução filha",
+          "indexes": [
+            6,
+            8,
+            15
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Validar lifecycle, integração da política, concorrência e propagação de resultados; não inferir autorização efetiva pela inspeção."
+        },
+        {
+          "claim": "Catálogo, schema, registro e serviço",
+          "indexes": [
+            4,
+            5,
+            19,
+            20,
+            21,
+            22
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Preservar escopo das folhas referenciadas; catálogo, validação e settlement dependem de integração e consumidores."
+        },
+        {
+          "claim": "Transporte, jobs e mídia",
+          "indexes": [
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Sem comprovação de execução, cancelamento remoto, cobrança, nonexecution ou atomicidade entre provedor e persistência."
+        },
+        {
+          "claim": "Artefatos, custódia e autoridade de gestão",
+          "indexes": [
+            0,
+            1,
+            2,
+            3,
+            14
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Verificar composição do provider de placement, custódia, transações, readback, limpeza e integração nativa em testes próprios."
+        },
+        {
+          "claim": "Composição de capabilities, documentos e planilhas",
+          "indexes": [
+            7,
+            23,
+            24
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Opções declaradas não comprovam configuração de produção, engines de documento/planilha, fidelidade, OCR ou cálculo."
+        },
+        {
+          "claim": "Processo, scheduler e runtime de toolkit",
+          "indexes": [
+            16,
+            17,
+            18,
+            25,
+            26,
+            27
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Verificar integração dos serviços delegados, políticas defensivas de ambiente, lifecycle, instalação, pins e suporte de plataforma; sem nova qualificação de engines."
+        }
+      ],
+      "occurrence_dispositions": [
+        {
+          "index": 0,
+          "id": "S1-R-0547",
+          "path": "packages/core/src/capability/artifact/blob.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "7ffe65a4311dc38d8b55ef336a55b4fc00d4493e",
+          "current_git_blob": "7ffe65a4311dc38d8b55ef336a55b4fc00d4493e",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Artefatos, custódia e autoridade de gestão",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 1,
+          "id": "S1-R-0548",
+          "path": "packages/core/src/capability/artifact/index.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "62072c7c8d3152ac991c34be5520160527b62623",
+          "current_git_blob": "df5c3ffc00862de68bbf30f62f16a6dd4897169e",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Artefatos, custódia e autoridade de gestão",
+          "semantic_admission": "PENDING",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-73.json",
+            "git_blob_sha": "07708221e40176bad6964e85b372a135d4f0985e",
+            "entry_index": 2,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          }
+        },
+        {
+          "index": 2,
+          "id": "S1-R-0549",
+          "path": "packages/core/src/capability/artifact/management-mutation.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "84b2494d8c4d4662d38147e606ea7681e296b9d1",
+          "current_git_blob": "84b2494d8c4d4662d38147e606ea7681e296b9d1",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Artefatos, custódia e autoridade de gestão",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 3,
+          "id": "S1-R-0550",
+          "path": "packages/core/src/capability/artifact/management.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "9dd01f62adbe4b195705c6e02b34b475344c3a6e",
+          "current_git_blob": "768638f24d618c827d4e0552a52046b4de520c23",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Artefatos, custódia e autoridade de gestão",
+          "semantic_admission": "PENDING",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-73.json",
+            "git_blob_sha": "07708221e40176bad6964e85b372a135d4f0985e",
+            "entry_index": 3,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          }
+        },
+        {
+          "index": 4,
+          "id": "S1-R-0551",
+          "path": "packages/core/src/capability/catalog/descriptors.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "33222e3e49555b39555ed21bb5fb1686b85909d0",
+          "current_git_blob": "33222e3e49555b39555ed21bb5fb1686b85909d0",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Catálogo, schema, registro e serviço",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 5,
+          "id": "S1-R-0552",
+          "path": "packages/core/src/capability/catalog/schema.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "15664f32856ea0da80a91a800cb860161f915221",
+          "current_git_blob": "15664f32856ea0da80a91a800cb860161f915221",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Catálogo, schema, registro e serviço",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 6,
+          "id": "S1-R-0553",
+          "path": "packages/core/src/capability/children.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "6f2ab8d9ac75861c60bb0c177c378d4d9bbe408d",
+          "current_git_blob": "6f2ab8d9ac75861c60bb0c177c378d4d9bbe408d",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Autoridade, invocação, policy e execução filha",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 7,
+          "id": "S1-R-0554",
+          "path": "packages/core/src/capability/document/index.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "4035ad0822ab985eb3ab574f01ebdb7f10eb61ea",
+          "current_git_blob": "4035ad0822ab985eb3ab574f01ebdb7f10eb61ea",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Composição de capabilities, documentos e planilhas",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 8,
+          "id": "S1-R-0555",
+          "path": "packages/core/src/capability/invocation.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "e2ddcb3e3f0da61b8d9d5fe8c7c74436b844e890",
+          "current_git_blob": "e2ddcb3e3f0da61b8d9d5fe8c7c74436b844e890",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Autoridade, invocação, policy e execução filha",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 9,
+          "id": "S1-R-0556",
+          "path": "packages/core/src/capability/job/index.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "b6272a4e4dd4baf63f046d941ccf3b91a5169802",
+          "current_git_blob": "b6272a4e4dd4baf63f046d941ccf3b91a5169802",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Transporte, jobs e mídia",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 10,
+          "id": "S1-R-0558",
+          "path": "packages/core/src/capability/mcp/http.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "a12e5c5a954321474beb3ddd6901601d2f591352",
+          "current_git_blob": "a12e5c5a954321474beb3ddd6901601d2f591352",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Transporte, jobs e mídia",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 11,
+          "id": "S1-R-0559",
+          "path": "packages/core/src/capability/mcp/index.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "559a829a82d68b5c8e1bab5240f662d418455f43",
+          "current_git_blob": "559a829a82d68b5c8e1bab5240f662d418455f43",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Transporte, jobs e mídia",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 12,
+          "id": "S1-R-0560",
+          "path": "packages/core/src/capability/mcp/protocol.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "e6c777d2b15577ad10de176483c2ca5073d98574",
+          "current_git_blob": "e6c777d2b15577ad10de176483c2ca5073d98574",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Transporte, jobs e mídia",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 13,
+          "id": "S1-R-0561",
+          "path": "packages/core/src/capability/media/index.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "e694b123cf9b95ea77f586bf85d09a06eb52299c",
+          "current_git_blob": "e694b123cf9b95ea77f586bf85d09a06eb52299c",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Transporte, jobs e mídia",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 14,
+          "id": "S1-R-0562",
+          "path": "packages/core/src/capability/operator/index.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "5b46d15cb316584c00da3718db619bc9a1d72926",
+          "current_git_blob": "5b46d15cb316584c00da3718db619bc9a1d72926",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Artefatos, custódia e autoridade de gestão",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 15,
+          "id": "S1-R-0563",
+          "path": "packages/core/src/capability/policy.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "d75718a6ac8d6d3e36c5b791301a68a728be26b0",
+          "current_git_blob": "d7a219a533266b2fde47fc48badd540ca3b8579d",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Autoridade, invocação, policy e execução filha",
+          "semantic_admission": "PENDING",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-65.json",
+            "git_blob_sha": "aefb34f634335f90c4058b9d3dd26b29e90d43aa",
+            "entry_index": 14,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          }
+        },
+        {
+          "index": 16,
+          "id": "S1-R-0564",
+          "path": "packages/core/src/capability/process-control/index.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "fd8814dc3823f2b87b79971bbc3ff22f24662c43",
+          "current_git_blob": "086c361fb40ad5f6afe936bada2af56e7bb6bdff",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Processo, scheduler e runtime de toolkit",
+          "semantic_admission": "PENDING",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-73.json",
+            "git_blob_sha": "07708221e40176bad6964e85b372a135d4f0985e",
+            "entry_index": 5,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          }
+        },
+        {
+          "index": 17,
+          "id": "S1-R-0565",
+          "path": "packages/core/src/capability/process-control/registry.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "f71de9b071eff3f124f06d8c41e751d66ffbd3cf",
+          "current_git_blob": "f71de9b071eff3f124f06d8c41e751d66ffbd3cf",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Processo, scheduler e runtime de toolkit",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 18,
+          "id": "S1-R-0566",
+          "path": "packages/core/src/capability/schedule/index.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "14ca7dea9d1e59fa650028cb3f2b7433de0387f5",
+          "current_git_blob": "14ca7dea9d1e59fa650028cb3f2b7433de0387f5",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Processo, scheduler e runtime de toolkit",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 19,
+          "id": "S1-R-0567",
+          "path": "packages/core/src/capability/service/contract.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "65faa83911af3b2aa5f9b8fda30a3c08f0a13e5f",
+          "current_git_blob": "65faa83911af3b2aa5f9b8fda30a3c08f0a13e5f",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Catálogo, schema, registro e serviço",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 20,
+          "id": "S1-R-0568",
+          "path": "packages/core/src/capability/service/execute.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "01e934495e0147a1af9887f7157db3d4b28b2ba8",
+          "current_git_blob": "01e934495e0147a1af9887f7157db3d4b28b2ba8",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Catálogo, schema, registro e serviço",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 21,
+          "id": "S1-R-0569",
+          "path": "packages/core/src/capability/service/execution/projection.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "c5b65f19cde41b2ad8a2b6344d09fcc19622d721",
+          "current_git_blob": "c5b65f19cde41b2ad8a2b6344d09fcc19622d721",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Catálogo, schema, registro e serviço",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 22,
+          "id": "S1-R-0570",
+          "path": "packages/core/src/capability/service/index.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "a647dd4ddf0ea54c005902abca3556509275d917",
+          "current_git_blob": "a647dd4ddf0ea54c005902abca3556509275d917",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Catálogo, schema, registro e serviço",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 23,
+          "id": "S1-R-0571",
+          "path": "packages/core/src/capability/sheet/index.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "0a4d62777e7961b63f137471e5af2564bd5aade3",
+          "current_git_blob": "0a4d62777e7961b63f137471e5af2564bd5aade3",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Composição de capabilities, documentos e planilhas",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 24,
+          "id": "S1-R-0572",
+          "path": "packages/core/src/capability/tools.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "1103ab0c8eb3d9d79cc5ff295cb267847eab629e",
+          "current_git_blob": "5166ea8ac535ee8a468f2bdd1180be8c1dd21a25",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Composição de capabilities, documentos e planilhas",
+          "semantic_admission": "PENDING",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-65.json",
+            "git_blob_sha": "aefb34f634335f90c4058b9d3dd26b29e90d43aa",
+            "entry_index": 15,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          }
+        },
+        {
+          "index": 25,
+          "id": "S1-R-0945",
+          "path": "packages/core/src/scheduled-task/port.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "8ea347436e18a93f8dc43926c7fb84108fc0a20c",
+          "current_git_blob": "8ea347436e18a93f8dc43926c7fb84108fc0a20c",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Processo, scheduler e runtime de toolkit",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 26,
+          "id": "S1-R-1043",
+          "path": "packages/core/src/toolkit/install.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "5dae92b2c98118812fbda0179260649b1f52352e",
+          "current_git_blob": "5dae92b2c98118812fbda0179260649b1f52352e",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Processo, scheduler e runtime de toolkit",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 27,
+          "id": "S1-R-1044",
+          "path": "packages/core/src/toolkit/runtime.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "6c835f438b80a1c49bff738bc761b6d27fe0a21c",
+          "current_git_blob": "bd1593cef75350de022b3f6c0d45686d5804f60e",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Processo, scheduler e runtime de toolkit",
+          "semantic_admission": "PENDING",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-77.json",
+            "git_blob_sha": "00a902836830a37a7b3659efb3955e34b7da8868",
+            "entry_index": 13,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          }
+        }
+      ],
+      "build_dependencies": [],
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/reviews/wave-z-capability-pin-delta/source-review-capability-git-pin/J1-response.json",
+          "sha256": "33b4ff561389659e864b415270a6ffa2c780069c02843e3820bba8d27cc30efc"
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/reviews/wave-z-capability-pin-delta/source-review-capability-git-pin/J2-response.json",
+          "sha256": "b9e6e2e831949ec5d5cd5f631993eae2a2ffaa95e4b605a1507dc0af30cf9f68"
+        }
+      ],
+      "retained_historical_gaps": [
+        "Sem execução remota, prova de nonexecution após abort ou atomicidade entre provedor e persistência local.",
+        "Vendors/engines de documentos/planilhas, channels, conexões/gestões completas, redaction e todos os schemas/OS continuam pendentes.",
+        "Folhas de documento/planilha lidas como pontos de delegação e contratos declarados; fidelidade/OCR/cálculo não foram verificados.",
+        "Current exact semantic scope adjudicated in final/reviews. Historical status text keeps its original time and is not a current runtime verdict."
+      ],
+      "additional_current_evidence_holds": [
+        "Validar lifecycle, integração da política, concorrência e propagação de resultados; não inferir autorização efetiva pela inspeção.",
+        "Preservar escopo das folhas referenciadas; catálogo, validação e settlement dependem de integração e consumidores.",
+        "Sem comprovação de execução, cancelamento remoto, cobrança, nonexecution ou atomicidade entre provedor e persistência.",
+        "Verificar composição do provider de placement, custódia, transações, readback, limpeza e integração nativa em testes próprios.",
+        "Opções declaradas não comprovam configuração de produção, engines de documento/planilha, fidelidade, OCR ou cálculo.",
+        "Verificar integração dos serviços delegados, políticas defensivas de ambiente, lifecycle, instalação, pins e suporte de plataforma; sem nova qualificação de engines."
+      ],
+      "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED"
+    }
+  ],
+  "limits": [
+    "Original source-local observations and limitations remain historical. Current comparison bounded to recorded evidence.",
+    "All 28 ordered occurrences reconciled; no locator-specific inherited hold, but operational and semantic obligations remain.",
+    "No product or original corpus edits, CI run, independent judgment, native binding, publication or activation."
+  ],
+  "state": "SCOPED_BODY_CANDIDATES_NOT_ADMITTED"
+}
