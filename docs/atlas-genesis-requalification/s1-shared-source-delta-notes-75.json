@@ -1,0 +1,1346 @@
+{
+  "schema": "genesis-s1-shared-source-delta-notes/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "routing": {
+    "path": "docs/atlas-genesis-requalification/s1-shared-source-routing-61.json",
+    "git_blob_sha": "0f070907138762ce8dd160bdcc98edd0ff1d0b29",
+    "commit": "e633e8209b3574d84522684baf2a6d9974fbb991"
+  },
+  "previous": {
+    "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-74.json",
+    "git_blob_sha": "52d6ba865e93d122b5e6c1932084db6e94f7a5fe",
+    "commit": "e633e8209b3574d84522684baf2a6d9974fbb991"
+  },
+  "counts": {
+    "noted_groups": 40,
+    "noted_edges": 40,
+    "complete_static_comparisons": 40,
+    "targeted_static_comparisons": 0,
+    "targeted_edges": 0,
+    "cumulative_noted_groups": 252,
+    "cumulative_noted_edges": 416,
+    "cumulative_complete_static_comparisons": 252,
+    "cumulative_targeted_static_comparisons": 0,
+    "cumulative_targeted_edges": 0,
+    "groups_without_notes": 139,
+    "edges_without_notes": 139
+  },
+  "entries": [
+    {
+      "id": "S1-R-0804",
+      "path": "packages/core/src/omni-spawner.ts",
+      "historical_git_blob": "ff176729415c15d4644c69cac19e23ad5559f196",
+      "historical_sha256": "9e3bd1a3156903ec2717ba347ba6c31c8076eaeebdee7243b035186e0568f53f",
+      "current_git_blob": "1506cc2afedcaae76c236a6d366b41a8fad18990",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 90,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 361,
+        "current_line_slots": 423,
+        "removed_line_operations": 17,
+        "added_line_operations": 79,
+        "git_blob_pair_matched": true
+      },
+      "note": "Omni spawner integrates Activity Monitor observation, process provenance, isolation-policy admission and optional stop-cohort binding/enrollment lifecycle. It delegates signal exit handling, carries output-completion witness and stop state, and extends native collection to eligible shared output caps.",
+      "remaining": "Verify delegated native Omni and Activity Monitor lifecycle, stop-cohort scope, lossless output/cap and process-isolation regressions. No operational isolation, custody or completion guarantee inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0809",
+      "path": "packages/core/src/pinned-artifact.ts",
+      "historical_git_blob": "360018d80541459f1a6caab9d8b2de5653411fb6",
+      "historical_sha256": "896dbe5b74a60a2bcae81e9d7b4634aad178debddfeeeb452734552cd0aa504f",
+      "current_git_blob": "800b27a9db0e2174dbd6de11b3d2bfa5969bdc1f",
+      "consumers": [
+        {
+          "key": "s1.core.research",
+          "index": 68,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 157,
+        "current_line_slots": 188,
+        "removed_line_operations": 45,
+        "added_line_operations": 76,
+        "git_blob_pair_matched": true
+      },
+      "note": "Pinned artifact installation adds optional eligible-archive capture and post-publication custody handoff, with explicit uncertain-outcome preservation, exclusive archive writes, and cleanup distinguishing pending custody from disposable temporary state. Extraction and layout remain staged before publication.",
+      "remaining": "Verify archive custody contract, safe cleanup, concurrent installation and interrupted/uncertain handoff behavior via controlled regressions; no live custody or deletion outcome inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0811",
+      "path": "packages/core/src/plugin/README.md",
+      "historical_git_blob": "24afcfd763b3a57d9de07ee4ccbe4691094be044",
+      "historical_sha256": "e5a3ebc62eee4c3b135239bb0e81bdf64196e3456ccd5fa8e3f4aa528ead8519",
+      "current_git_blob": "ca587207aabbe6de2b5a3f689ba0d3d0dc3e14d5",
+      "consumers": [
+        {
+          "key": "s1.core.extensions",
+          "index": 6,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 39,
+        "current_line_slots": 41,
+        "removed_line_operations": 2,
+        "added_line_operations": 4,
+        "git_blob_pair_matched": true
+      },
+      "note": "Plugin guide clarifies repository-root CI commands and distinguishes provider/model catalog ownership from separate runtime policy, linking the corresponding specifications.",
+      "remaining": "Guide declarations are not proof of test execution or current provider behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0812",
+      "path": "packages/core/src/plugin/agent.ts",
+      "historical_git_blob": "386ff24903eb5680ea6455a7e593644f8fafd2bb",
+      "historical_sha256": "22edf182465bce616ac608152231136fc28fe4afe6c6abb8d53abd50f07a7f21",
+      "current_git_blob": "71713651c1931397164a9eb3758d5d91250496c6",
+      "consumers": [
+        {
+          "key": "s1.subslice02.extensions-completion",
+          "index": 5,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 107,
+        "current_line_slots": 108,
+        "removed_line_operations": 1,
+        "added_line_operations": 2,
+        "git_blob_pair_matched": true,
+        "supplemental_identity": {
+          "path": "packages/core/src/plugin/definition.ts",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "git_blob_sha": "ae5fb1b7ada7133b5d37d53427c92166f1dd4458",
+          "historical_path": "packages/core/src/plugin/internal.ts",
+          "historical_git_blob": "f7d43af0a7d12df1fa5feb445ebe7e760887413c",
+          "observation": "The historical Plugin<R> interface and define identity function declarations match the relocated declarations line for line. The new module uses type-only imports; historical host composition is not imported by this module."
+        }
+      },
+      "note": "Agent plugin imports define from relocated definition and marks the relevant built-in agent item native. The definition relocation was checked independently.",
+      "remaining": "Verify native marker ownership, agent consumer and catalog behavior; no universal native-agent admission inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0813",
+      "path": "packages/core/src/plugin/host.ts",
+      "historical_git_blob": "50ae655cd272b232697afa98caa9f25b4c227a95",
+      "historical_sha256": "f592ca169a0cfed30ddbebae4f3409844e61a250c11f1be23fa7ca29fb1628ed",
+      "current_git_blob": "4e8f2f712a8ad74c41761f6df1e9338ccc2e2fdb",
+      "consumers": [
+        {
+          "key": "s1.subslice02.extensions-completion",
+          "index": 6,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 220,
+        "current_line_slots": 221,
+        "removed_line_operations": 3,
+        "added_line_operations": 4,
+        "git_blob_pair_matched": true
+      },
+      "note": "Plugin host uses a type-only PluginV2 import and moves construction of add/remove IDs to the shared Plugin schema.",
+      "remaining": "Verify shared ID schema and service integration; no runtime registration outcome inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0814",
+      "path": "packages/core/src/plugin/internal.ts",
+      "historical_git_blob": "f7d43af0a7d12df1fa5feb445ebe7e760887413c",
+      "historical_sha256": "f8890b02eeee0b9829f81eb9cc89d72ed91da45023f6ad03c3a489376ef33ebc",
+      "current_git_blob": "fad40be2cf0474417b86e562a4beae3505cfe3e7",
+      "consumers": [
+        {
+          "key": "s1.subslice02.extensions-completion",
+          "index": 7,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 157,
+        "current_line_slots": 151,
+        "removed_line_operations": 10,
+        "added_line_operations": 4,
+        "git_blob_pair_matched": true,
+        "supplemental_identity": {
+          "path": "packages/core/src/plugin/definition.ts",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "git_blob_sha": "ae5fb1b7ada7133b5d37d53427c92166f1dd4458",
+          "historical_path": "packages/core/src/plugin/internal.ts",
+          "historical_git_blob": "f7d43af0a7d12df1fa5feb445ebe7e760887413c",
+          "observation": "The historical Plugin<R> interface and define identity function declarations match the relocated declarations line for line. The new module uses type-only imports; historical host composition is not imported by this module."
+        }
+      },
+      "note": "Plugin internal module relocates Plugin interface and define function into definition.ts and re-exports them. The relocated interface and identity function declarations match line for line; new imports are type-only.",
+      "remaining": "Verify host graph/composition and module-load behavior separately; declaration equivalence is not behavioral equivalence.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0815",
+      "path": "packages/core/src/plugin/models-dev.ts",
+      "historical_git_blob": "180400771a2dfdc0f69f7705be8d33db69748f7a",
+      "historical_sha256": "85568f0e7a3f14ab7878fade9bb3ef939650bc917b26a29293ce67c2eb898a4c",
+      "current_git_blob": "a5fb5570a26b41527b50c5b9718846817ca78559",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 93,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 192,
+        "current_line_slots": 192,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true,
+        "supplemental_identity": {
+          "path": "packages/core/src/plugin/definition.ts",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "git_blob_sha": "ae5fb1b7ada7133b5d37d53427c92166f1dd4458",
+          "historical_path": "packages/core/src/plugin/internal.ts",
+          "historical_git_blob": "f7d43af0a7d12df1fa5feb445ebe7e760887413c",
+          "observation": "The historical Plugin<R> interface and define identity function declarations match the relocated declarations line for line. The new module uses type-only imports; historical host composition is not imported by this module."
+        }
+      },
+      "note": "Only the define import changes from ./internal to ./definition. The relocated Plugin interface and define identity function were checked against the historical declaration; all other file lines are unchanged.",
+      "remaining": "Verify actual registration/composition and consumer behavior separately.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0818",
+      "path": "packages/core/src/plugin/provider/alibaba.ts",
+      "historical_git_blob": "c5c4be0d0becf6feb8d98e676b334105e1a8ed53",
+      "historical_sha256": "37f8e81e892585126b497cde1f897dcf495f235617d2f729adc62546a14f5b97",
+      "current_git_blob": "4a70b85cf0be41a08b77b7888a8ee3beb3bff63e",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 95,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 16,
+        "current_line_slots": 16,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true,
+        "supplemental_identity": {
+          "path": "packages/core/src/plugin/definition.ts",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "git_blob_sha": "ae5fb1b7ada7133b5d37d53427c92166f1dd4458",
+          "historical_path": "packages/core/src/plugin/internal.ts",
+          "historical_git_blob": "f7d43af0a7d12df1fa5feb445ebe7e760887413c",
+          "observation": "The historical Plugin<R> interface and define identity function declarations match the relocated declarations line for line. The new module uses type-only imports; historical host composition is not imported by this module."
+        }
+      },
+      "note": "Only the define import changes from ../internal to ../definition. The relocated Plugin interface and define identity function were checked against the historical declaration; all other lines in this provider file are unchanged.",
+      "remaining": "Verify provider registration composition and provider-specific behavioral contracts when admitting claims; no actual provider/model availability inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0819",
+      "path": "packages/core/src/plugin/provider/amazon-bedrock.ts",
+      "historical_git_blob": "0995cf1c17249720d5d10693c6a801c0912ad864",
+      "historical_sha256": "6e17efa51ff5e88f706d025e70cb7fe17070743b48b0305cac103f9623ce6efc",
+      "current_git_blob": "f8bd3a7cf564247dbdbbd87f5318c47e600baaf1",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 96,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 127,
+        "current_line_slots": 127,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true,
+        "supplemental_identity": {
+          "path": "packages/core/src/plugin/definition.ts",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "git_blob_sha": "ae5fb1b7ada7133b5d37d53427c92166f1dd4458",
+          "historical_path": "packages/core/src/plugin/internal.ts",
+          "historical_git_blob": "f7d43af0a7d12df1fa5feb445ebe7e760887413c",
+          "observation": "The historical Plugin<R> interface and define identity function declarations match the relocated declarations line for line. The new module uses type-only imports; historical host composition is not imported by this module."
+        }
+      },
+      "note": "Only the define import changes from ../internal to ../definition. The relocated Plugin interface and define identity function were checked against the historical declaration; all other lines in this provider file are unchanged.",
+      "remaining": "Verify provider registration composition and provider-specific behavioral contracts when admitting claims; no actual provider/model availability inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0820",
+      "path": "packages/core/src/plugin/provider/anthropic.ts",
+      "historical_git_blob": "cf883a0687f3eef99572505d265ed02ee89ee6f4",
+      "historical_sha256": "639ca9b6553f0555241816115ad9388671d0944837d2afde36afc7175ed46ce8",
+      "current_git_blob": "eb8f36aa2702a48fdfa71e5c740b564e18c61ed4",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 97,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 28,
+        "current_line_slots": 28,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true,
+        "supplemental_identity": {
+          "path": "packages/core/src/plugin/definition.ts",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "git_blob_sha": "ae5fb1b7ada7133b5d37d53427c92166f1dd4458",
+          "historical_path": "packages/core/src/plugin/internal.ts",
+          "historical_git_blob": "f7d43af0a7d12df1fa5feb445ebe7e760887413c",
+          "observation": "The historical Plugin<R> interface and define identity function declarations match the relocated declarations line for line. The new module uses type-only imports; historical host composition is not imported by this module."
+        }
+      },
+      "note": "Only the define import changes from ../internal to ../definition. The relocated Plugin interface and define identity function were checked against the historical declaration; all other lines in this provider file are unchanged.",
+      "remaining": "Verify provider registration composition and provider-specific behavioral contracts when admitting claims; no actual provider/model availability inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0821",
+      "path": "packages/core/src/plugin/provider/azure.ts",
+      "historical_git_blob": "2e1f9d9b48f4cee81ca6fa2310ee015155886b1d",
+      "historical_sha256": "d3a184d99fe0ad63455518d600ca5b8333d59fc10e811c8a253451471f12fbb8",
+      "current_git_blob": "b5dc4d0d9cf02b1c2d93cb23f273ae0d2f9e627a",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 98,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 83,
+        "current_line_slots": 83,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true,
+        "supplemental_identity": {
+          "path": "packages/core/src/plugin/definition.ts",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "git_blob_sha": "ae5fb1b7ada7133b5d37d53427c92166f1dd4458",
+          "historical_path": "packages/core/src/plugin/internal.ts",
+          "historical_git_blob": "f7d43af0a7d12df1fa5feb445ebe7e760887413c",
+          "observation": "The historical Plugin<R> interface and define identity function declarations match the relocated declarations line for line. The new module uses type-only imports; historical host composition is not imported by this module."
+        }
+      },
+      "note": "Only the define import changes from ../internal to ../definition. The relocated Plugin interface and define identity function were checked against the historical declaration; all other lines in this provider file are unchanged.",
+      "remaining": "Verify provider registration composition and provider-specific behavioral contracts when admitting claims; no actual provider/model availability inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0822",
+      "path": "packages/core/src/plugin/provider/cerebras.ts",
+      "historical_git_blob": "cd774a2f133a823d923d19749a8ee6182d7c4a85",
+      "historical_sha256": "a11c48dcef8522bd329c044950b68b538f22078044b466cdcc4f7f0a1e1c59e7",
+      "current_git_blob": "06f9e49b139977381dbd6629a8d2361a5a78d606",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 99,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 27,
+        "current_line_slots": 27,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true,
+        "supplemental_identity": {
+          "path": "packages/core/src/plugin/definition.ts",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "git_blob_sha": "ae5fb1b7ada7133b5d37d53427c92166f1dd4458",
+          "historical_path": "packages/core/src/plugin/internal.ts",
+          "historical_git_blob": "f7d43af0a7d12df1fa5feb445ebe7e760887413c",
+          "observation": "The historical Plugin<R> interface and define identity function declarations match the relocated declarations line for line. The new module uses type-only imports; historical host composition is not imported by this module."
+        }
+      },
+      "note": "Only the define import changes from ../internal to ../definition. The relocated Plugin interface and define identity function were checked against the historical declaration; all other lines in this provider file are unchanged.",
+      "remaining": "Verify provider registration composition and provider-specific behavioral contracts when admitting claims; no actual provider/model availability inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0823",
+      "path": "packages/core/src/plugin/provider/cloudflare-ai-gateway.ts",
+      "historical_git_blob": "7024fd12b2df81e2b8f79f21b66cfba119ce057e",
+      "historical_sha256": "d6687653eae0f8cbda25e671fe23b48f2e704079db609814f5a4d1d338c3555f",
+      "current_git_blob": "864f2d5baa69293f6a7dbe82b54c4d7e7ff64be9",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 100,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 113,
+        "current_line_slots": 113,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true,
+        "supplemental_identity": {
+          "path": "packages/core/src/plugin/definition.ts",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "git_blob_sha": "ae5fb1b7ada7133b5d37d53427c92166f1dd4458",
+          "historical_path": "packages/core/src/plugin/internal.ts",
+          "historical_git_blob": "f7d43af0a7d12df1fa5feb445ebe7e760887413c",
+          "observation": "The historical Plugin<R> interface and define identity function declarations match the relocated declarations line for line. The new module uses type-only imports; historical host composition is not imported by this module."
+        }
+      },
+      "note": "Only the define import changes from ../internal to ../definition. The relocated Plugin interface and define identity function were checked against the historical declaration; all other lines in this provider file are unchanged.",
+      "remaining": "Verify provider registration composition and provider-specific behavioral contracts when admitting claims; no actual provider/model availability inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0824",
+      "path": "packages/core/src/plugin/provider/cloudflare-workers-ai.ts",
+      "historical_git_blob": "74cdfd99421f7ad5558761344dd281f435f5ec71",
+      "historical_sha256": "b2a35207b6561c2bc16036a3db515618f83a5726df4ddbcbe20730d6bd3b6cf2",
+      "current_git_blob": "4b6ca4f0ce7eaea9fbee79c6b7de031b1f416f55",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 101,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 101,
+        "current_line_slots": 101,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true,
+        "supplemental_identity": {
+          "path": "packages/core/src/plugin/definition.ts",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "git_blob_sha": "ae5fb1b7ada7133b5d37d53427c92166f1dd4458",
+          "historical_path": "packages/core/src/plugin/internal.ts",
+          "historical_git_blob": "f7d43af0a7d12df1fa5feb445ebe7e760887413c",
+          "observation": "The historical Plugin<R> interface and define identity function declarations match the relocated declarations line for line. The new module uses type-only imports; historical host composition is not imported by this module."
+        }
+      },
+      "note": "Only the define import changes from ../internal to ../definition. The relocated Plugin interface and define identity function were checked against the historical declaration; all other lines in this provider file are unchanged.",
+      "remaining": "Verify provider registration composition and provider-specific behavioral contracts when admitting claims; no actual provider/model availability inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0825",
+      "path": "packages/core/src/plugin/provider/cohere.ts",
+      "historical_git_blob": "0ca0708577aafdf59928abebd6fc96bf38f45497",
+      "historical_sha256": "11874a192d584065ee582b4dd034cd6bffd78359408e13193590fe7e6f3f0fce",
+      "current_git_blob": "fa5f8a3aeca038974160e0a9e3058b0da17c3721",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 102,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 16,
+        "current_line_slots": 16,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true,
+        "supplemental_identity": {
+          "path": "packages/core/src/plugin/definition.ts",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "git_blob_sha": "ae5fb1b7ada7133b5d37d53427c92166f1dd4458",
+          "historical_path": "packages/core/src/plugin/internal.ts",
+          "historical_git_blob": "f7d43af0a7d12df1fa5feb445ebe7e760887413c",
+          "observation": "The historical Plugin<R> interface and define identity function declarations match the relocated declarations line for line. The new module uses type-only imports; historical host composition is not imported by this module."
+        }
+      },
+      "note": "Only the define import changes from ../internal to ../definition. The relocated Plugin interface and define identity function were checked against the historical declaration; all other lines in this provider file are unchanged.",
+      "remaining": "Verify provider registration composition and provider-specific behavioral contracts when admitting claims; no actual provider/model availability inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0826",
+      "path": "packages/core/src/plugin/provider/deepinfra.ts",
+      "historical_git_blob": "1b23e08ba4a34aed50b628e1be027336e06434c7",
+      "historical_sha256": "f40d8a1a0536e1b72f626495c0034dff824160c4229cd8f84dc1b8d1337eaf94",
+      "current_git_blob": "871830d14c44eb9990e111cb9a614b1080a66bb5",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 103,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 16,
+        "current_line_slots": 16,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true,
+        "supplemental_identity": {
+          "path": "packages/core/src/plugin/definition.ts",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "git_blob_sha": "ae5fb1b7ada7133b5d37d53427c92166f1dd4458",
+          "historical_path": "packages/core/src/plugin/internal.ts",
+          "historical_git_blob": "f7d43af0a7d12df1fa5feb445ebe7e760887413c",
+          "observation": "The historical Plugin<R> interface and define identity function declarations match the relocated declarations line for line. The new module uses type-only imports; historical host composition is not imported by this module."
+        }
+      },
+      "note": "Only the define import changes from ../internal to ../definition. The relocated Plugin interface and define identity function were checked against the historical declaration; all other lines in this provider file are unchanged.",
+      "remaining": "Verify provider registration composition and provider-specific behavioral contracts when admitting claims; no actual provider/model availability inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0827",
+      "path": "packages/core/src/plugin/provider/dynamic.ts",
+      "historical_git_blob": "c84a6ed51f895f7972b907a2f32113c4f412ce5e",
+      "historical_sha256": "0438bb6937de48275dcc6569531a44c796fbf22d77fd3ec067fdba39018b9c6c",
+      "current_git_blob": "010faad95dfa6f889459e07cfe178f72c076c79f",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 104,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 32,
+        "current_line_slots": 32,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true,
+        "supplemental_identity": {
+          "path": "packages/core/src/plugin/definition.ts",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "git_blob_sha": "ae5fb1b7ada7133b5d37d53427c92166f1dd4458",
+          "historical_path": "packages/core/src/plugin/internal.ts",
+          "historical_git_blob": "f7d43af0a7d12df1fa5feb445ebe7e760887413c",
+          "observation": "The historical Plugin<R> interface and define identity function declarations match the relocated declarations line for line. The new module uses type-only imports; historical host composition is not imported by this module."
+        }
+      },
+      "note": "Only the define import changes from ../internal to ../definition. The relocated Plugin interface and define identity function were checked against the historical declaration; all other lines in this provider file are unchanged.",
+      "remaining": "Verify provider registration composition and provider-specific behavioral contracts when admitting claims; no actual provider/model availability inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0828",
+      "path": "packages/core/src/plugin/provider/gateway.ts",
+      "historical_git_blob": "f097dcaca3f6500e70990dc2f429ee4715156cd9",
+      "historical_sha256": "f0fb50569c923b3986ffb9e7a38f54f7671034a4d412124c730a417a2ba165aa",
+      "current_git_blob": "e5f95f74f19211cf463358033009d46956d760f7",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 105,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 16,
+        "current_line_slots": 16,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true,
+        "supplemental_identity": {
+          "path": "packages/core/src/plugin/definition.ts",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "git_blob_sha": "ae5fb1b7ada7133b5d37d53427c92166f1dd4458",
+          "historical_path": "packages/core/src/plugin/internal.ts",
+          "historical_git_blob": "f7d43af0a7d12df1fa5feb445ebe7e760887413c",
+          "observation": "The historical Plugin<R> interface and define identity function declarations match the relocated declarations line for line. The new module uses type-only imports; historical host composition is not imported by this module."
+        }
+      },
+      "note": "Only the define import changes from ../internal to ../definition. The relocated Plugin interface and define identity function were checked against the historical declaration; all other lines in this provider file are unchanged.",
+      "remaining": "Verify provider registration composition and provider-specific behavioral contracts when admitting claims; no actual provider/model availability inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0830",
+      "path": "packages/core/src/plugin/provider/gitlab.ts",
+      "historical_git_blob": "6aab72f83df21fb3ee72bd1320c19d2ee6d8ccd3",
+      "historical_sha256": "8c6ecff70c930d67a07e7d446510d5cd3af132fffb8a77ede3de48a84618d5d3",
+      "current_git_blob": "445370ce12a663b131ef91488efe586686176fe2",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 107,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 66,
+        "current_line_slots": 66,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true,
+        "supplemental_identity": {
+          "path": "packages/core/src/plugin/definition.ts",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "git_blob_sha": "ae5fb1b7ada7133b5d37d53427c92166f1dd4458",
+          "historical_path": "packages/core/src/plugin/internal.ts",
+          "historical_git_blob": "f7d43af0a7d12df1fa5feb445ebe7e760887413c",
+          "observation": "The historical Plugin<R> interface and define identity function declarations match the relocated declarations line for line. The new module uses type-only imports; historical host composition is not imported by this module."
+        }
+      },
+      "note": "Only the define import changes from ../internal to ../definition. The relocated Plugin interface and define identity function were checked against the historical declaration; all other lines in this provider file are unchanged.",
+      "remaining": "Verify provider registration composition and provider-specific behavioral contracts when admitting claims; no actual provider/model availability inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0831",
+      "path": "packages/core/src/plugin/provider/google-vertex.ts",
+      "historical_git_blob": "4e643c9f519e32f253eb4f9dafa0573d47ac175d",
+      "historical_sha256": "370be990026851a7614c9b0266d195f5fe48fa936701dd06c7abd68dac3bf744",
+      "current_git_blob": "fce6db6466858ba9b0590559135a0a1940c7bbf8",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 108,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 174,
+        "current_line_slots": 174,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true,
+        "supplemental_identity": {
+          "path": "packages/core/src/plugin/definition.ts",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "git_blob_sha": "ae5fb1b7ada7133b5d37d53427c92166f1dd4458",
+          "historical_path": "packages/core/src/plugin/internal.ts",
+          "historical_git_blob": "f7d43af0a7d12df1fa5feb445ebe7e760887413c",
+          "observation": "The historical Plugin<R> interface and define identity function declarations match the relocated declarations line for line. The new module uses type-only imports; historical host composition is not imported by this module."
+        }
+      },
+      "note": "Only the define import changes from ../internal to ../definition. The relocated Plugin interface and define identity function were checked against the historical declaration; all other lines in this provider file are unchanged.",
+      "remaining": "Verify provider registration composition and provider-specific behavioral contracts when admitting claims; no actual provider/model availability inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0832",
+      "path": "packages/core/src/plugin/provider/google.ts",
+      "historical_git_blob": "476af5b912134189e794163c2d48ddd15f31582e",
+      "historical_sha256": "7b44799448753fefa86435768f5bc519073cbd6d2b374653cbf1c2a4f3dcab3b",
+      "current_git_blob": "7078b3799498c812308561bae27dcafab7adc288",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 109,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 16,
+        "current_line_slots": 16,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true,
+        "supplemental_identity": {
+          "path": "packages/core/src/plugin/definition.ts",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "git_blob_sha": "ae5fb1b7ada7133b5d37d53427c92166f1dd4458",
+          "historical_path": "packages/core/src/plugin/internal.ts",
+          "historical_git_blob": "f7d43af0a7d12df1fa5feb445ebe7e760887413c",
+          "observation": "The historical Plugin<R> interface and define identity function declarations match the relocated declarations line for line. The new module uses type-only imports; historical host composition is not imported by this module."
+        }
+      },
+      "note": "Only the define import changes from ../internal to ../definition. The relocated Plugin interface and define identity function were checked against the historical declaration; all other lines in this provider file are unchanged.",
+      "remaining": "Verify provider registration composition and provider-specific behavioral contracts when admitting claims; no actual provider/model availability inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0833",
+      "path": "packages/core/src/plugin/provider/groq.ts",
+      "historical_git_blob": "0bddb44309504048be0fa1fc12802872633bdb78",
+      "historical_sha256": "5e807e4dd38c2f1b24b0f625177f6a159d368483dd60ea362d74608fc504a9bd",
+      "current_git_blob": "dbd449363bc8df87ed2dc23467dcf3a4ca8de597",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 110,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 16,
+        "current_line_slots": 16,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true,
+        "supplemental_identity": {
+          "path": "packages/core/src/plugin/definition.ts",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "git_blob_sha": "ae5fb1b7ada7133b5d37d53427c92166f1dd4458",
+          "historical_path": "packages/core/src/plugin/internal.ts",
+          "historical_git_blob": "f7d43af0a7d12df1fa5feb445ebe7e760887413c",
+          "observation": "The historical Plugin<R> interface and define identity function declarations match the relocated declarations line for line. The new module uses type-only imports; historical host composition is not imported by this module."
+        }
+      },
+      "note": "Only the define import changes from ../internal to ../definition. The relocated Plugin interface and define identity function were checked against the historical declaration; all other lines in this provider file are unchanged.",
+      "remaining": "Verify provider registration composition and provider-specific behavioral contracts when admitting claims; no actual provider/model availability inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0834",
+      "path": "packages/core/src/plugin/provider/kilo.ts",
+      "historical_git_blob": "181d4b7c1b212d6ff98703eca2737e4e0e61ad01",
+      "historical_sha256": "d3d27d29ba181fc9aef8699ab6bf4160dff0632b28226abd6ae99a6cd10c66cc",
+      "current_git_blob": "02104ac8b6525a0e7a4a3380a33fdb9eaa4ef9cd",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 111,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 21,
+        "current_line_slots": 21,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true,
+        "supplemental_identity": {
+          "path": "packages/core/src/plugin/definition.ts",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "git_blob_sha": "ae5fb1b7ada7133b5d37d53427c92166f1dd4458",
+          "historical_path": "packages/core/src/plugin/internal.ts",
+          "historical_git_blob": "f7d43af0a7d12df1fa5feb445ebe7e760887413c",
+          "observation": "The historical Plugin<R> interface and define identity function declarations match the relocated declarations line for line. The new module uses type-only imports; historical host composition is not imported by this module."
+        }
+      },
+      "note": "Only the define import changes from ../internal to ../definition. The relocated Plugin interface and define identity function were checked against the historical declaration; all other lines in this provider file are unchanged.",
+      "remaining": "Verify provider registration composition and provider-specific behavioral contracts when admitting claims; no actual provider/model availability inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0835",
+      "path": "packages/core/src/plugin/provider/llmgateway.ts",
+      "historical_git_blob": "e1d73a63e48fac57f54e77fe5507238c0e88f212",
+      "historical_sha256": "d5213156a77c3c654baa8ef5bb04c98ae1b9541e8e45ae39e1aed4d66867907a",
+      "current_git_blob": "d8e611875ffa9a233980baae914c79b15de8bead",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 112,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 26,
+        "current_line_slots": 26,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true,
+        "supplemental_identity": {
+          "path": "packages/core/src/plugin/definition.ts",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "git_blob_sha": "ae5fb1b7ada7133b5d37d53427c92166f1dd4458",
+          "historical_path": "packages/core/src/plugin/internal.ts",
+          "historical_git_blob": "f7d43af0a7d12df1fa5feb445ebe7e760887413c",
+          "observation": "The historical Plugin<R> interface and define identity function declarations match the relocated declarations line for line. The new module uses type-only imports; historical host composition is not imported by this module."
+        }
+      },
+      "note": "Only the define import changes from ../internal to ../definition. The relocated Plugin interface and define identity function were checked against the historical declaration; all other lines in this provider file are unchanged.",
+      "remaining": "Verify provider registration composition and provider-specific behavioral contracts when admitting claims; no actual provider/model availability inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0836",
+      "path": "packages/core/src/plugin/provider/mistral.ts",
+      "historical_git_blob": "a7319756598967d3a233d5a6406c05216f6b9841",
+      "historical_sha256": "53a705b1445bc1f25c2347410f56eed5cd78cf12df980df697b084ac2d666cac",
+      "current_git_blob": "cf652d41582e9d32fc36bc2ffd5f2e41003b6eb9",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 113,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 16,
+        "current_line_slots": 16,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true,
+        "supplemental_identity": {
+          "path": "packages/core/src/plugin/definition.ts",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "git_blob_sha": "ae5fb1b7ada7133b5d37d53427c92166f1dd4458",
+          "historical_path": "packages/core/src/plugin/internal.ts",
+          "historical_git_blob": "f7d43af0a7d12df1fa5feb445ebe7e760887413c",
+          "observation": "The historical Plugin<R> interface and define identity function declarations match the relocated declarations line for line. The new module uses type-only imports; historical host composition is not imported by this module."
+        }
+      },
+      "note": "Only the define import changes from ../internal to ../definition. The relocated Plugin interface and define identity function were checked against the historical declaration; all other lines in this provider file are unchanged.",
+      "remaining": "Verify provider registration composition and provider-specific behavioral contracts when admitting claims; no actual provider/model availability inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0837",
+      "path": "packages/core/src/plugin/provider/nvidia.ts",
+      "historical_git_blob": "0178d977e7011cd7fc17f6ab8585a512350c2110",
+      "historical_sha256": "141a6b418f972b918567eed7954881458a9c2277594f224f251d3995f6a686f0",
+      "current_git_blob": "0676c5fa37bc70462ff684fda3e78138ac59b4a5",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 114,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 22,
+        "current_line_slots": 22,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true,
+        "supplemental_identity": {
+          "path": "packages/core/src/plugin/definition.ts",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "git_blob_sha": "ae5fb1b7ada7133b5d37d53427c92166f1dd4458",
+          "historical_path": "packages/core/src/plugin/internal.ts",
+          "historical_git_blob": "f7d43af0a7d12df1fa5feb445ebe7e760887413c",
+          "observation": "The historical Plugin<R> interface and define identity function declarations match the relocated declarations line for line. The new module uses type-only imports; historical host composition is not imported by this module."
+        }
+      },
+      "note": "Only the define import changes from ../internal to ../definition. The relocated Plugin interface and define identity function were checked against the historical declaration; all other lines in this provider file are unchanged.",
+      "remaining": "Verify provider registration composition and provider-specific behavioral contracts when admitting claims; no actual provider/model availability inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0838",
+      "path": "packages/core/src/plugin/provider/openai-compatible.ts",
+      "historical_git_blob": "d602ed0ff9571605a5fc91477868aa3b839214fa",
+      "historical_sha256": "29792a3b39279d484dac4df63fac38848195a129c4ae0c3756d8e0175de95154",
+      "current_git_blob": "f5bdc0670402b0afa1dc7dddc8a5fe545d51e9a2",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 115,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 18,
+        "current_line_slots": 18,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true,
+        "supplemental_identity": {
+          "path": "packages/core/src/plugin/definition.ts",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "git_blob_sha": "ae5fb1b7ada7133b5d37d53427c92166f1dd4458",
+          "historical_path": "packages/core/src/plugin/internal.ts",
+          "historical_git_blob": "f7d43af0a7d12df1fa5feb445ebe7e760887413c",
+          "observation": "The historical Plugin<R> interface and define identity function declarations match the relocated declarations line for line. The new module uses type-only imports; historical host composition is not imported by this module."
+        }
+      },
+      "note": "Only the define import changes from ../internal to ../definition. The relocated Plugin interface and define identity function were checked against the historical declaration; all other lines in this provider file are unchanged.",
+      "remaining": "Verify provider registration composition and provider-specific behavioral contracts when admitting claims; no actual provider/model availability inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0839",
+      "path": "packages/core/src/plugin/provider/openai.ts",
+      "historical_git_blob": "88c5c9a0688d5421ffedd9ffc451f81a1585b26a",
+      "historical_sha256": "c2ff31709b26e24acad07b0f1b903219613c7ff12bd3f686fb87ceb5b679edb8",
+      "current_git_blob": "51222cabe7bcd8e926cd1f9ca5715134b82e11f0",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 116,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 303,
+        "current_line_slots": 336,
+        "removed_line_operations": 56,
+        "added_line_operations": 89,
+        "git_blob_pair_matched": true
+      },
+      "note": "OpenAI browser OAuth registration extracts an authorizeBrowser helper with injectable listener port for isolated tests, validates pending callback identity before settling, manages listener/socket lifetime with bounded cleanup, obtains bound listener address, caches callback exchange and closes on completion/finalization.",
+      "remaining": "Verify controlled callback lifecycle, state validation, cleanup, port errors and exchange regressions. No real sign-in or provider interoperability result inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0841",
+      "path": "packages/core/src/plugin/provider/openrouter.ts",
+      "historical_git_blob": "b74208345bce75896f8ed3e7e0b77d20cf9b6ae5",
+      "historical_sha256": "d7339f51a0c2c2b458a4b517981b681a54ff326665b416fecf822c45de7145ed",
+      "current_git_blob": "b251087820b889ed8add7c0cd7c77cc422b8cd46",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 118,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 39,
+        "current_line_slots": 39,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true,
+        "supplemental_identity": {
+          "path": "packages/core/src/plugin/definition.ts",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "git_blob_sha": "ae5fb1b7ada7133b5d37d53427c92166f1dd4458",
+          "historical_path": "packages/core/src/plugin/internal.ts",
+          "historical_git_blob": "f7d43af0a7d12df1fa5feb445ebe7e760887413c",
+          "observation": "The historical Plugin<R> interface and define identity function declarations match the relocated declarations line for line. The new module uses type-only imports; historical host composition is not imported by this module."
+        }
+      },
+      "note": "Only the define import changes from ../internal to ../definition. The relocated Plugin interface and define identity function were checked against the historical declaration; all other lines in this provider file are unchanged.",
+      "remaining": "Verify provider registration composition and provider-specific behavioral contracts when admitting claims; no actual provider/model availability inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0842",
+      "path": "packages/core/src/plugin/provider/perplexity.ts",
+      "historical_git_blob": "44c1ef2fc0a16951c82bc75c5c907827316773d6",
+      "historical_sha256": "786d9c44d7299646afd0a02ad65678e1061355e431f4b413b6d43b91b7e0b19b",
+      "current_git_blob": "d88077463f00786e29e8bc332659d3ac21d764a3",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 119,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 16,
+        "current_line_slots": 16,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true,
+        "supplemental_identity": {
+          "path": "packages/core/src/plugin/definition.ts",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "git_blob_sha": "ae5fb1b7ada7133b5d37d53427c92166f1dd4458",
+          "historical_path": "packages/core/src/plugin/internal.ts",
+          "historical_git_blob": "f7d43af0a7d12df1fa5feb445ebe7e760887413c",
+          "observation": "The historical Plugin<R> interface and define identity function declarations match the relocated declarations line for line. The new module uses type-only imports; historical host composition is not imported by this module."
+        }
+      },
+      "note": "Only the define import changes from ../internal to ../definition. The relocated Plugin interface and define identity function were checked against the historical declaration; all other lines in this provider file are unchanged.",
+      "remaining": "Verify provider registration composition and provider-specific behavioral contracts when admitting claims; no actual provider/model availability inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0843",
+      "path": "packages/core/src/plugin/provider/sap-ai-core.ts",
+      "historical_git_blob": "8c668d8b4147ef913bc3f1fe61748db494ae0a24",
+      "historical_sha256": "689f2e022d094ae8bee83fe5e68e70a9c670f31a6cfb6821bde37a85d2f4590a",
+      "current_git_blob": "65523e57acf06ea85327dad3ee73c7a836f4efa9",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 120,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 47,
+        "current_line_slots": 47,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true,
+        "supplemental_identity": {
+          "path": "packages/core/src/plugin/definition.ts",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "git_blob_sha": "ae5fb1b7ada7133b5d37d53427c92166f1dd4458",
+          "historical_path": "packages/core/src/plugin/internal.ts",
+          "historical_git_blob": "f7d43af0a7d12df1fa5feb445ebe7e760887413c",
+          "observation": "The historical Plugin<R> interface and define identity function declarations match the relocated declarations line for line. The new module uses type-only imports; historical host composition is not imported by this module."
+        }
+      },
+      "note": "Only the define import changes from ../internal to ../definition. The relocated Plugin interface and define identity function were checked against the historical declaration; all other lines in this provider file are unchanged.",
+      "remaining": "Verify provider registration composition and provider-specific behavioral contracts when admitting claims; no actual provider/model availability inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0844",
+      "path": "packages/core/src/plugin/provider/snowflake-cortex.ts",
+      "historical_git_blob": "788ac63eb0370f89461a1acecfd018b72729bfa4",
+      "historical_sha256": "6d098714050bc9208313932e8dc3c633ef8c1cb414355dbea1173d6340379487",
+      "current_git_blob": "26e489c235577cede1f8a05cee11e7c292fd3a8f",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 121,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 90,
+        "current_line_slots": 90,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true,
+        "supplemental_identity": {
+          "path": "packages/core/src/plugin/definition.ts",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "git_blob_sha": "ae5fb1b7ada7133b5d37d53427c92166f1dd4458",
+          "historical_path": "packages/core/src/plugin/internal.ts",
+          "historical_git_blob": "f7d43af0a7d12df1fa5feb445ebe7e760887413c",
+          "observation": "The historical Plugin<R> interface and define identity function declarations match the relocated declarations line for line. The new module uses type-only imports; historical host composition is not imported by this module."
+        }
+      },
+      "note": "Only the define import changes from ../internal to ../definition. The relocated Plugin interface and define identity function were checked against the historical declaration; all other lines in this provider file are unchanged.",
+      "remaining": "Verify provider registration composition and provider-specific behavioral contracts when admitting claims; no actual provider/model availability inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0845",
+      "path": "packages/core/src/plugin/provider/togetherai.ts",
+      "historical_git_blob": "8022e0de668c9db054306ca7bf9770106ad383a1",
+      "historical_sha256": "61552a0840a3c9d8d78f8794957f380468bdd6411389e1b9f28d933810e828fd",
+      "current_git_blob": "25fc1d76cd26ed1e9cd527895e569cbca890d571",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 122,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 16,
+        "current_line_slots": 16,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true,
+        "supplemental_identity": {
+          "path": "packages/core/src/plugin/definition.ts",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "git_blob_sha": "ae5fb1b7ada7133b5d37d53427c92166f1dd4458",
+          "historical_path": "packages/core/src/plugin/internal.ts",
+          "historical_git_blob": "f7d43af0a7d12df1fa5feb445ebe7e760887413c",
+          "observation": "The historical Plugin<R> interface and define identity function declarations match the relocated declarations line for line. The new module uses type-only imports; historical host composition is not imported by this module."
+        }
+      },
+      "note": "Only the define import changes from ../internal to ../definition. The relocated Plugin interface and define identity function were checked against the historical declaration; all other lines in this provider file are unchanged.",
+      "remaining": "Verify provider registration composition and provider-specific behavioral contracts when admitting claims; no actual provider/model availability inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0846",
+      "path": "packages/core/src/plugin/provider/venice.ts",
+      "historical_git_blob": "1a602ffd50bec8f3a670f997ec38510b829fe994",
+      "historical_sha256": "e08d63d5f8d38aaa0e37e8efe0bdd2af6d3320da6bc1e499797b2d7a447d6204",
+      "current_git_blob": "ec7ca96e0742fc9ccf1110b90f239d58f1200d91",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 123,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 16,
+        "current_line_slots": 16,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true,
+        "supplemental_identity": {
+          "path": "packages/core/src/plugin/definition.ts",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "git_blob_sha": "ae5fb1b7ada7133b5d37d53427c92166f1dd4458",
+          "historical_path": "packages/core/src/plugin/internal.ts",
+          "historical_git_blob": "f7d43af0a7d12df1fa5feb445ebe7e760887413c",
+          "observation": "The historical Plugin<R> interface and define identity function declarations match the relocated declarations line for line. The new module uses type-only imports; historical host composition is not imported by this module."
+        }
+      },
+      "note": "Only the define import changes from ../internal to ../definition. The relocated Plugin interface and define identity function were checked against the historical declaration; all other lines in this provider file are unchanged.",
+      "remaining": "Verify provider registration composition and provider-specific behavioral contracts when admitting claims; no actual provider/model availability inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0847",
+      "path": "packages/core/src/plugin/provider/vercel.ts",
+      "historical_git_blob": "3da1e52f424aa86c93d9dc76a83dfcbea2f18680",
+      "historical_sha256": "d826166adb05673df3ea61a11591d02940de3bf26a3e3a5690072085bc981fb9",
+      "current_git_blob": "26b6c60cf43b477f0a8ca25b6ca2e696bb7e6a64",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 124,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 28,
+        "current_line_slots": 28,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true,
+        "supplemental_identity": {
+          "path": "packages/core/src/plugin/definition.ts",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "git_blob_sha": "ae5fb1b7ada7133b5d37d53427c92166f1dd4458",
+          "historical_path": "packages/core/src/plugin/internal.ts",
+          "historical_git_blob": "f7d43af0a7d12df1fa5feb445ebe7e760887413c",
+          "observation": "The historical Plugin<R> interface and define identity function declarations match the relocated declarations line for line. The new module uses type-only imports; historical host composition is not imported by this module."
+        }
+      },
+      "note": "Only the define import changes from ../internal to ../definition. The relocated Plugin interface and define identity function were checked against the historical declaration; all other lines in this provider file are unchanged.",
+      "remaining": "Verify provider registration composition and provider-specific behavioral contracts when admitting claims; no actual provider/model availability inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0848",
+      "path": "packages/core/src/plugin/provider/xai.ts",
+      "historical_git_blob": "8145a3480a0a382c0c1f061238492bca09635428",
+      "historical_sha256": "76ec5cf53548c85710b818ea53e0a55110dacbcfaef7a0908bbeef9c2326324d",
+      "current_git_blob": "0594c5f8deb3545591284bc921002fe0d3908dfc",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 125,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 23,
+        "current_line_slots": 23,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true,
+        "supplemental_identity": {
+          "path": "packages/core/src/plugin/definition.ts",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "git_blob_sha": "ae5fb1b7ada7133b5d37d53427c92166f1dd4458",
+          "historical_path": "packages/core/src/plugin/internal.ts",
+          "historical_git_blob": "f7d43af0a7d12df1fa5feb445ebe7e760887413c",
+          "observation": "The historical Plugin<R> interface and define identity function declarations match the relocated declarations line for line. The new module uses type-only imports; historical host composition is not imported by this module."
+        }
+      },
+      "note": "Only the define import changes from ../internal to ../definition. The relocated Plugin interface and define identity function were checked against the historical declaration; all other lines in this provider file are unchanged.",
+      "remaining": "Verify provider registration composition and provider-specific behavioral contracts when admitting claims; no actual provider/model availability inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0849",
+      "path": "packages/core/src/plugin/provider/zenmux.ts",
+      "historical_git_blob": "628006f43c6325c70f48c4dedf08ac4e63334c11",
+      "historical_sha256": "6f866d04e4d4dfc2827b6c4465682d6e23c1f6fe9dc8dbd5288eb9e4fdae23be",
+      "current_git_blob": "b006de96fd7c7a90dee6fd390dbcfa367757e05e",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 126,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 21,
+        "current_line_slots": 21,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true,
+        "supplemental_identity": {
+          "path": "packages/core/src/plugin/definition.ts",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "git_blob_sha": "ae5fb1b7ada7133b5d37d53427c92166f1dd4458",
+          "historical_path": "packages/core/src/plugin/internal.ts",
+          "historical_git_blob": "f7d43af0a7d12df1fa5feb445ebe7e760887413c",
+          "observation": "The historical Plugin<R> interface and define identity function declarations match the relocated declarations line for line. The new module uses type-only imports; historical host composition is not imported by this module."
+        }
+      },
+      "note": "Only the define import changes from ../internal to ../definition. The relocated Plugin interface and define identity function were checked against the historical declaration; all other lines in this provider file are unchanged.",
+      "remaining": "Verify provider registration composition and provider-specific behavioral contracts when admitting claims; no actual provider/model availability inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0852",
+      "path": "packages/core/src/plugin/sdk-package.ts",
+      "historical_git_blob": "a969919940aa47410f14386b43dbe9fc52101f83",
+      "historical_sha256": "7dd3570fe7287081379d0b16643ef6cadfe1958c554ee04860e3e0300e90dac5",
+      "current_git_blob": "15309ee525458681bea7b11ac1082a2335ba07f2",
+      "consumers": [
+        {
+          "key": "s1.subslice02.extensions-completion",
+          "index": 11,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 137,
+        "current_line_slots": 139,
+        "removed_line_operations": 1,
+        "added_line_operations": 3,
+        "git_blob_pair_matched": true
+      },
+      "note": "SDK package metadata now comes from sdkPackageMetadata() exported by @orchestra/plugin/tool instead of a direct relative package.json import.",
+      "remaining": "Verify returned package metadata, packaging and SDK runtime compatibility separately.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0855",
+      "path": "packages/core/src/plugin/variant.ts",
+      "historical_git_blob": "14b103a7c9314951565ac790446fa5b1360a50c2",
+      "historical_sha256": "04853fb5132269fdc34aaa60aa1ad9f4089340981aeff6bf43098e56d1e939c9",
+      "current_git_blob": "8424c9ec4bd895941fd4cf41f0f0626845d773a1",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 127,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 80,
+        "current_line_slots": 80,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true,
+        "supplemental_identity": {
+          "path": "packages/core/src/plugin/definition.ts",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "git_blob_sha": "ae5fb1b7ada7133b5d37d53427c92166f1dd4458",
+          "historical_path": "packages/core/src/plugin/internal.ts",
+          "historical_git_blob": "f7d43af0a7d12df1fa5feb445ebe7e760887413c",
+          "observation": "The historical Plugin<R> interface and define identity function declarations match the relocated declarations line for line. The new module uses type-only imports; historical host composition is not imported by this module."
+        }
+      },
+      "note": "Only the define import changes from ./internal to ./definition. The relocated Plugin interface and define identity function were checked against the historical declaration; all other file lines are unchanged.",
+      "remaining": "Verify actual registration/composition and consumer behavior separately.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0861",
+      "path": "packages/core/src/project/copy-strategies.ts",
+      "historical_git_blob": "59466b9901ae58098bf892dde8bf4bb69a970072",
+      "historical_sha256": "99c2e75ddab2bcec8d95a3071814292afbf223f09b37654d0219e0ba145765a8",
+      "current_git_blob": "7228c5c7bfa86c0a5a455160f1e06ac9305e2178",
+      "consumers": [
+        {
+          "key": "s1.subslice01.config-project-supplement",
+          "index": 66,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 36,
+        "current_line_slots": 2,
+        "removed_line_operations": 35,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true,
+        "supplemental_identity": {
+          "path": "packages/core/src/project-copy/strategies.ts",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "git_blob_sha": "30436ea6271897a775927e74fd33fb49f0a61345",
+          "observation": "Full destination compared to historical implementation; differences are relocated imports and qualified StrategyID."
+        }
+      },
+      "note": "Project copy-strategies becomes a compatibility re-export. The pinned destination project-copy/strategies.ts was read in full: the create/remove/list function bodies preserve historical logic, with shared ProjectCopy.StrategyID and relocated error/service type imports.",
+      "remaining": "Verify relocated service and schema compatibility plus worktree lifecycle tests; static relocation does not prove worktree operations.",
+      "semantic_admission": "PENDING"
+    }
+  ],
+  "limits": [
+    "All 40 frozen H/P Git blob identities matched; all unmatched line operations inspected. Line slots include terminal empty element if present. Supplemental destination identities are separately pinned, not extra queue coverage.",
+    "Queue positions 213–252 (one-based) complete, with zero targeted static debt. Provider import-only changes do not establish registration or provider behavior.",
+    "Delegated implementation, regression evidence, original body claim applicability, independent semantic judgment, native binding, publication and activation remain pending. No product changes, CI rerun or independent model calls."
+  ],
+  "state": "STATIC_SOURCE_NOTES_PARTIAL_NOT_ADMITTED"
+}
