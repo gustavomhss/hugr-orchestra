@@ -1,0 +1,702 @@
+{
+  "schema": "genesis-s1-scoped-body-candidates/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "evidence_commit": "d718c7b479dd70065cb8f71dc262c1f84edd2be1",
+  "original_package": {
+    "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/native-package-final-o7.json",
+    "git_blob_sha": "fc633d72050be6a6868efe83670409a4eb5ecb3e"
+  },
+  "intake": {
+    "path": "docs/atlas-genesis-requalification/s1-body-review-intake-81.json",
+    "git_blob_sha": "462f4538af5574f8896764bfa9db28b5ae40c0ca"
+  },
+  "routing": {
+    "path": "docs/atlas-genesis-requalification/s1-shared-source-routing-61.json",
+    "git_blob_sha": "0f070907138762ce8dd160bdcc98edd0ff1d0b29"
+  },
+  "effective_notes": {
+    "path": "docs/atlas-genesis-requalification/s1-effective-delta-index-81.json",
+    "git_blob_sha": "3f7a98631b47d32122dbe636382a81ae0939a670"
+  },
+  "counts": {
+    "body_candidates": 1,
+    "reference_occurrences": 32,
+    "exact_patches": 2,
+    "claims": 5,
+    "original_body_sha256_verified": 1
+  },
+  "documents": [
+    {
+      "key": "s1.subslice02.tools-security-completion",
+      "layer": 1,
+      "need": "component",
+      "original": {
+        "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/bodies/s1.subslice02.tools-security-completion.md",
+        "git_blob_sha": "813933c4708eff5f4d37229ad24c1017aabe739e",
+        "sha256": "ea7b09e4a88d3e0d1670b6fa2a2ec91bc14e5dd7da30a26735a2da9e4bc48089",
+        "byte_length": 14154
+      },
+      "candidate": {
+        "encoding": "utf-8",
+        "sha256": "4f6079fb5d79d386c5debc1a2c3e5cdf1b9217819b91cc3f3dc1a06f6c8a35b1",
+        "byte_length": 18645,
+        "body": "# Ferramentas e segurança: folhas de escrita, autoridade e saída\n\nL1 · `s1.subslice02.tools-security-completion` · need `component` · scope `orchestra.s1`.\nFonte: `gustavomhss/hugr-orchestra@1cde2ff7a71bcf7aecb5d030917b577165135d38`.\n\nEste complemento registra os comportamentos verificáveis nos trechos citados. As versões anteriores dos corpos Core são proveniência. Os aceites têm seus próprios recibos. A descrição cobre fontes selecionadas e preserva as questões que ainda exigem leitura específica.\n\n**Limite temporal:** As observações, citações, limites e status das seções originais pertencem ao pin histórico acima. A comparação estática no baseline congelado consta de seção separada e não substitui os recibos ou declara novo aceite.\n\n## Declaração, registro e autorização são fronteiras distintas\n\n`Tool.make` cria o executável tipado em uma associação privada: decodifica o input antes de executar, codifica o output e o structured output antes de publicar e transforma falhas de schema em `Tool.Failure`. O callback opcional de captura recebe snapshots separados do input/output já validados; erro na captura não derruba a execução. `Tool.dynamic` é outra representação e não oferece essa mesma decodificação local. `withPermission` e `withOnDemand` acrescentam metadados ao catálogo; nenhum dos dois concede autorização para o efeito. [T01]\n\nO registro de builtins ocorre no escopo de Location, compondo os serviços de cada folha e `CapabilityTools`. A materialização filtra ferramentas completamente desabilitadas, conserva a identidade do registro e mantém ferramentas sob demanda disponíveis para seleção explícita; por padrão, elas não entram na publicidade inicial. Ao liquidar uma chamada materializada, o registry verifica se a identidade ainda é a registrada. Se foi substituída ou removida antes desse ponto, recusa o executável antigo. Depois de iniciada a execução, o executável capturado é local à chamada; a fonte não demonstra cancelamento retroativo de um efeito já iniciado. Assim, acrescentar uma ferramenta tipada com escrita exige tanto registro canônico como autorização dentro da folha, além dos schemas. [T02, T03]\n\nEssa separação também limita o reaproveitamento: uma mudança no schema, na representação ou na política materializada invalida a evidência correspondente ao registro/catálogo e às folhas atingidas. Uma mudança apenas na projeção Lean não autoriza reutilizar uma captura incompatível, mas tampouco prova mudança no algoritmo de escrita. Para uma revisão futura, rastrear os arquivos realmente alterados e seus consumidores; as relações aqui são de fonte, não um novo grafo L2 de aceites. [T01, T02, T14–T18]\n\n`PermissionV2.configured` carrega a Session, resolve o agente indicado ou o agente da Session e retorna as permissões desse agente (ou as regras de ausência de agente). Em `evaluateInput`, um deny nessas regras vence antes de consultar ou somar as permissões salvas. A inspeção desse caminho não estabelece que toda chamada comum consuma as mesmas regras de Session usadas na materialização/capability. O host nativo cria seu contexto de capacidade no runner, a partir da Location, Session, agente e regras efetivas reais; IDs recebidos em JSON não substituem esse ponto de emissão. [T04, T05]\n\n## Escrever, editar e resolver caminhos\n\n| Fronteira observada | Consequência para manutenção |\n| --- | --- |\n| `write`: resolve o caminho, solicita `external_directory` quando necessário, autoriza `edit`, então chama a mutação que preserva BOM. | A folha pode substituir conteúdo existente sem uma leitura prévia do modelo; não promete compare-and-swap. [T06] |\n| `edit`: rejeita trocas vazias/iguais, pede autorização e **depois** lê o conteúdo usado na troca; exige ocorrência única, salvo `replaceAll`. | A verificação de alteração concorrente usa o conteúdo lido depois da aprovação. Não equivale a uma aprovação do snapshot anterior à janela humana. [T07] |\n| `FileMutation.writeIfUnchanged`: mutex local por caminho físico, compara bytes, escreve e formata dentro da operação protegida. | Protege a cooperação deste processo; não prova transação de múltiplos arquivos, exclusão global de outros processos ou recuperação de crash. [T08] |\n| `LocationMutation`: resolve caminhos existentes e ancestrais, recusa escape relativo e redirecionamento interno para fora da Location. | Resolução é uma entrada à decisão de permissão; caminho absoluto externo continua precisando da autorização externa aplicável. [T09] |\n| `writePhysical`: abre sem truncar, verifica a identidade do arquivo e só então trunca/escreve. | A defesa é dependente do OS. Usa `/proc/self/fd` quando disponível no Linux e comparação de caminho/dev/inode no fallback; `O_NOFOLLOW` não existe no Windows. [T10] |\n\nA própria implementação física explicita o limite sem `openat`: uma troca do diretório durante `open` pode deixar um arquivo novo vazio no destino do link, embora a checagem posterior impeça escrever nele. Isso impede promover a defesa contra symlink a uma garantia universal de sandbox ou ausência de qualquer efeito de filesystem. O delegador `FSUtil.writePhysical` não altera esse limite. Nenhum OS foi exercitado nesta produção. [T10, T11]\n\nAs folhas `glob`, `grep`, `webfetch`, `websearch` e `skill` têm autorização no caminho de execução, com recursos próprios: diretório/consulta/URL/nome da skill. Um helper HTTP não concede a permissão que a folha deve pedir; seu limite de bytes também não é uma garantia de validade semântica de todo conteúdo retornado. As regras herdadas pela ferramenta de tarefa são uma seleção explícita de denies e `external_directory`, não uma demonstração de herança integral de toda política por qualquer agente filho. [T22–T27]\n\n## Três estágios de saída, três limites diferentes\n\n| Estágio | O que a fonte efetivamente conserva | O que não pode ser recuperado por esse estágio |\n| --- | --- | --- |\n| Produção/captura da folha | Bash conserva até 1 MiB pela API de processo; o caminho PTY usa um limite de caracteres. `read` limita linhas, bytes e comprimento de cada linha. `webfetch` captura texto após conversão. | Bytes que o produtor já descartou; o original HTTP anterior à conversão; conteúdo fora da seleção de busca. [T12, T13, T24] |\n| Limite genérico do registry | `ToolOutputStore` limita a vista textual, por padrão 2.000 linhas/50 KiB, e salva o texto disponível antes de substituí-lo por uma vista reduzida. | O texto salvo já pode vir incompleto da folha. O limite textual não é um teto global para structured output e mídia. [T02, T14] |\n| Lean | Usa captura emitida/atestada e binding da saída aprovada para projetar ou resumir a vista destinada ao modelo; o caminho de resumo pode conservar essa vista anterior em raw store. | Não recria perda de captura; não prova que todo original continuará disponível, nem que toda ferramenta possui captura elegível. [T15–T20] |\n\nNa leitura textual paginada, linhas são limitadas a 2.000 caracteres. O offset avança por linha. O ramo de arquivo textual inteiro usa o próprio limite de arquivo, sem impor aqui o limite por linha. O teto de imagem é 20 MiB, e o caminho aceita o conjunto de formatos de imagem declarado, não binário arbitrário. Esta revisão leu a folha inteira: ela não fornece callback `modelCapture`, mesmo que `LeanSummary.supports` inclua o nome `read`. A presença de um nome na lista do resumidor não emite uma captura atestada. [T13, T19]\n\nBash aplica limite de captura, timeout e estados de término; o callback pode registrar uma observação com `completeness` diferente de completa. O timeout padrão é dois minutos, limitado a dez no parâmetro. A execução de exploração exige sandbox e não faz fallback para o comando não confinado; a análise do comando é consultiva e não prova um parser completo de efeitos. Esses fatos são do caminho Bash lido, não uma regra para processos MCP ou código arbitrário de plugin. [T12]\n\nO `ToolOutputStore` concatena os textos do conteúdo; usa JSON de structured output como vista textual quando a lista content está vazia. Se contém apenas arquivos, a junção dos textos é vazia. Preserva os demais campos ao produzir a resposta limitada. Salvar essa vista completa significa completa **nesse ponto do pipeline**, não completa em relação a todo output do subprocesso. O armazenamento genérico tem política de retenção/limpeza própria. Quando o registry já emitiu a indicação de arquivo de saída, o caminho lido não aplica Lean novamente. [T02, T14]\n\n## Atestado, projeção sem perda e resumo não são o mesmo gate\n\n`model-capture.ts` emite registros reconhecidos por estruturas privadas e copia somente valores permitidos, recusando ciclos, accessors e objetos exóticos. O binding associa owner, structured output e partes de arquivo à saída efetivamente aprovada. Copiar campos de um objeto não o transforma em registro emitido. [T15]\n\n`ModelProjection.project` exige, para o caso shell, término completo com código zero; exige owner e binding correspondentes e admite apenas notas de texto acrescentadas à vista base aprovada. A redução deve ser de fato menor em bytes UTF-8 e caber no orçamento da vista inteira. Uma recusa conserva a saída aprovada, em vez de uma projeção parcialmente confiável. [T16]\n\nHá um segundo estágio em `lean-output.ts`: `condense` verifica confiança, binding, suporte e recusa, então chama `LeanSummary.summarize`. **Esse trecho não repete o gate de `completeness` e exit zero do estágio de projeção.** Portanto, não se pode estender automaticamente a garantia da projeção sem perda a todo resumo Lean atual. A decisão efetiva também depende do resultado do resumidor importado. Um resultado `rewritten` retorna diretamente; um resultado resumido requer raw store e salva a saída recebida antes de acrescentar a linha de recall. Uma falha conserva a saída anterior apropriada. Não houve execução desse caso nesta produção. [T17–T19]\n\nO store Lean é configurado por projeto/diretório, com orçamento de 64 MiB, TTL de sete dias e evicção habilitada. `lean_recall` valida o identificador e retorna indisponibilidade quando não encontra o registro; seu resultado também passa pelo registry. A implementação externa de `hugr-lean/core` e cada redutor não foram lidos aqui. Logo, o contrato configurado, a attestation e a existência de recall não provam preservação ilimitada nem qualidade de um resumo particular. [T19, T20]\n\nO contrato histórico `MODEL-CAPTURE-CONTRACT.md` descreve uma fase de fundação sem ativação; o código atual do registry/Lean contém ativação. O documento permanece evidência de intenção daquela fase e não substitui a observação do caminho atual. A telemetria calcula bytes e estimativa de tokens por heurística de caracteres; não mede tokens cobrados nem custo real. Tokens e cobrança desta produção são `UNKNOWN`. [T02, T17, T21, T28]\n\n## Comparação estática delimitada — baseline atual\n\nBaseline congelado: `96f273df8a5896e6aef0343b60d5a424ba5e2f66`. As 32 ocorrências originais foram reconciliadas: 13 identidades exatas, 17 comparações file-local completas e duas notas reaproveitadas, uma delas parcial. O inventário e os limites de leitura do corpo histórico não são ampliados por esse censo.\n\n**Declaração, registro e autorização.** A definição de Tool acrescenta opção explícita de rejeição de propriedades de input não declaradas; não é validação uniforme de Tool.dynamic nem comprovação da adoção pelos callers. Builtins acrescenta SessionDiagnosticsTool na composição declarada. A nota completa reaproveitada de Permission descreve composição de política de agente/Session e nova checagem da política efetiva para liquidação positiva; isso não demonstra autorização de toda chamada ou concorrência. A nota do runner S1-R-0988 continua parcial e não qualifica integralmente o caminho nativo ou hosted. Registry muda registro, provenance, autorização hosted, recuperação de leitura e conclusão de evidência ligada a settlement. As declarações de sucesso e diagnósticos de falha mantêm autoridades distintas; serviços delegados e comportamento efetivo ainda requerem verificação.\n\n**Mutação e consistência.** FileMutation acrescenta guarda opcional de conteúdo desatualizado avaliada sob coordenação de escrita e compartilhamento local de identidade física. Write integra o histórico de leitura quando disponível e registra sucesso; Edit acrescenta tracking e preservação literal de substituição. FSUtil e LocationMutation recebem mudanças na preparação de escrita e resolução física. A ausência de guarda em todos os casos, a dependência de plataforma e os limites históricos de transação/coordenação permanecem relevantes; não se afirma isolamento universal, concorrência entre processos ou recuperação de falha. A orientação de Tool/AGENTS distingue as fronteiras de captura e retenção e documenta a consistência de escrita; texto de contrato não é recibo.\n\n**Aquisição e evidência.** Read e ReadFilesystem passam a distinguir observação, revisão, apresentação, referências e seleção de conteúdo com orçamento, preservando representação e identidade no escopo comparado. A evidência de diretório não equivale à leitura de todos os arquivos; preparação de evidência não substitui settlement. O coletor HTTP compartilhado declara limites de aquisição e cobrança opcional antes de retenção; Webfetch delega transporte a sessões guardadas. Skill passa a delimitar aquisição de diretório e entrega escopada de entradas; a integração de escopo, orçamento e autorização depende dos donos e de regressões próprias. As folhas idênticas de busca e task conservam apenas a autoridade originalmente observada.\n\n**Saída e retenção.** Bash revisa composição de execução e tratamento de captura, timeout e resultados. ToolOutputStore acrescenta retenção delimitada com identidade, recibo, validação de carregamento e limpeza; uma identidade interna de artefato não concede autoridade sobre a fonte. A orientação atual distingue a captura no produtor do limite posterior do registry. Não se transportam os números e exceções históricos como promessa atual de cobertura ou preservação integral. Retenção, recuperação, settlement e comportamento de plataforma permanecem separados.\n\n**Lean e atestação.** Recall atualiza a descrição e aceita formas de identificador compatíveis com as declarações comparadas; verificar a integração com os formatos realmente emitidos. Os demais arquivos de captura, projeção, resumo, telemetria e contratos listados mantêm identidade de fonte, mas não ganham nova prova de comportamento por isso. Não se estende a garantia histórica de projeção sem perda a todo resumo, a todos os redutores externos ou à recuperação sem limite. Não houve medição de qualidade, cobrança ou execução da versão vendorizada. Nenhuma garantia operacional de segurança, permissão, migração, runtime ou aceitação independente resulta desta preparação.\n\n## Delta, pendências e uso permitido deste L1 — registro histórico\n\nForam fechadas, por leitura estática, as lacunas específicas de ferramenta tipada/sob demanda, escrita versus edição, resolução física de caminho, captura/limite genérico/Lean e ligação de autorização às folhas selecionadas. A cobertura do domínio é mantida em registro próprio. Folhas omitidas precisam de uma leitura direcionada antes de sustentarem uma decisão. Testes/fixtures foram classificados pelo papel de validação; nenhum resultado de teste é inferido dessa classificação.\n\nContinuam fora da evidência: rollback multi-file; isolamento universal de plugins/processos; exercício em qualquer OS; algoritmos completos de todas as folhas; validação local genérica de `Tool.dynamic`; disponibilidade permanente dos outputs; semântica de todos os redutores externos. Uma mudança nessas fronteiras requer a fonte específica e, quando a afirmação for operacional, evidência de execução autorizada. Este corpo não realiza M1/M2, não cria consumidor, não declara aceite e não libera L2–L4.\n\n## Índice exato das fontes usadas\n\nOs caminhos e intervalos abaixo indicam os pontos de verificação das afirmações deste corpo. O manifesto de captura tem escopo documental separado.\n\n| Ref | Caminho | Linhas lidas pertinentes |\n| --- | --- | --- |\n| T01 | `packages/core/src/tool/tool.ts` | 1–223 |\n| T02 | `packages/core/src/tool/registry.ts` | 1–337 |\n| T03 | `packages/core/src/tool/builtins.ts` | 1–62 |\n| T04 | `packages/core/src/permission.ts` | 110–180 |\n| T05 | `packages/core/src/session/runner/llm.ts` | 289–307 |\n| T06 | `packages/core/src/tool/write.ts` | 46–111 |\n| T07 | `packages/core/src/tool/edit.ts` | 1–35, 116–224 |\n| T08 | `packages/core/src/file-mutation.ts` | 31–213 |\n| T09 | `packages/core/src/location-mutation.ts` | 31–160 |\n| T10 | `packages/core/src/util/physical-path.ts` | 1–65 |\n| T11 | `packages/core/src/fs-util.ts` | 1–18, 160–184 |\n| T12 | `packages/core/src/tool/bash.ts` | 1–334 |\n| T13 | `packages/core/src/tool/read.ts`; `packages/core/src/tool/read-filesystem.ts` | 1–123; 12–30, 175–216, 245–337 |\n| T14 | `packages/core/src/tool-output-store.ts` | 16–59, 165–238 |\n| T15 | `packages/core/src/tool/model-capture.ts` | 1–110 |\n| T16 | `packages/core/src/tool/model-projection.ts` | 1–85 |\n| T17 | `packages/core/src/tool/lean-output.ts` | 1–225 |\n| T18 | `packages/core/src/tool/lean-processor.ts` | 1–50 |\n| T19 | `packages/core/src/tool/lean-summary.ts` | 1–34 |\n| T20 | `packages/core/src/tool/lean-recall.ts` | 1–69 |\n| T21 | `packages/core/src/tool/lean-telemetry.ts` | 1–42 |\n| T22 | `packages/core/src/tool/glob.ts`; `packages/core/src/tool/grep.ts` | 50–103; 68–122 |\n| T23 | `packages/core/src/tool/http-body.ts` | 1–30 |\n| T24 | `packages/core/src/tool/webfetch.ts` | 121–230 |\n| T25 | `packages/core/src/tool/websearch.ts` | 243–317 |\n| T26 | `packages/core/src/tool/skill.ts` | 45–157 |\n| T27 | `packages/core/src/tool/task-permission.ts` | 1–29 |\n| T28 | `packages/core/src/tool/MODEL-CAPTURE-CONTRACT.md`; `packages/core/src/tool/LEAN-DASHBOARD-CONTRACT.md`; `packages/core/src/tool/AGENTS.md` | documentos lidos; contrato histórico separado de implementação |\n"
+      },
+      "exact_patches": [
+        {
+          "historical_utf8_byte_offset": 521,
+          "before": "## Declaração, registro e autorização são fronteiras distintas",
+          "after": "**Limite temporal:** As observações, citações, limites e status das seções originais pertencem ao pin histórico acima. A comparação estática no baseline congelado consta de seção separada e não substitui os recibos ou declara novo aceite.\n\n## Declaração, registro e autorização são fronteiras distintas"
+        },
+        {
+          "historical_utf8_byte_offset": 10881,
+          "before": "## Delta, pendências e uso permitido deste L1",
+          "after": "## Comparação estática delimitada — baseline atual\n\nBaseline congelado: `96f273df8a5896e6aef0343b60d5a424ba5e2f66`. As 32 ocorrências originais foram reconciliadas: 13 identidades exatas, 17 comparações file-local completas e duas notas reaproveitadas, uma delas parcial. O inventário e os limites de leitura do corpo histórico não são ampliados por esse censo.\n\n**Declaração, registro e autorização.** A definição de Tool acrescenta opção explícita de rejeição de propriedades de input não declaradas; não é validação uniforme de Tool.dynamic nem comprovação da adoção pelos callers. Builtins acrescenta SessionDiagnosticsTool na composição declarada. A nota completa reaproveitada de Permission descreve composição de política de agente/Session e nova checagem da política efetiva para liquidação positiva; isso não demonstra autorização de toda chamada ou concorrência. A nota do runner S1-R-0988 continua parcial e não qualifica integralmente o caminho nativo ou hosted. Registry muda registro, provenance, autorização hosted, recuperação de leitura e conclusão de evidência ligada a settlement. As declarações de sucesso e diagnósticos de falha mantêm autoridades distintas; serviços delegados e comportamento efetivo ainda requerem verificação.\n\n**Mutação e consistência.** FileMutation acrescenta guarda opcional de conteúdo desatualizado avaliada sob coordenação de escrita e compartilhamento local de identidade física. Write integra o histórico de leitura quando disponível e registra sucesso; Edit acrescenta tracking e preservação literal de substituição. FSUtil e LocationMutation recebem mudanças na preparação de escrita e resolução física. A ausência de guarda em todos os casos, a dependência de plataforma e os limites históricos de transação/coordenação permanecem relevantes; não se afirma isolamento universal, concorrência entre processos ou recuperação de falha. A orientação de Tool/AGENTS distingue as fronteiras de captura e retenção e documenta a consistência de escrita; texto de contrato não é recibo.\n\n**Aquisição e evidência.** Read e ReadFilesystem passam a distinguir observação, revisão, apresentação, referências e seleção de conteúdo com orçamento, preservando representação e identidade no escopo comparado. A evidência de diretório não equivale à leitura de todos os arquivos; preparação de evidência não substitui settlement. O coletor HTTP compartilhado declara limites de aquisição e cobrança opcional antes de retenção; Webfetch delega transporte a sessões guardadas. Skill passa a delimitar aquisição de diretório e entrega escopada de entradas; a integração de escopo, orçamento e autorização depende dos donos e de regressões próprias. As folhas idênticas de busca e task conservam apenas a autoridade originalmente observada.\n\n**Saída e retenção.** Bash revisa composição de execução e tratamento de captura, timeout e resultados. ToolOutputStore acrescenta retenção delimitada com identidade, recibo, validação de carregamento e limpeza; uma identidade interna de artefato não concede autoridade sobre a fonte. A orientação atual distingue a captura no produtor do limite posterior do registry. Não se transportam os números e exceções históricos como promessa atual de cobertura ou preservação integral. Retenção, recuperação, settlement e comportamento de plataforma permanecem separados.\n\n**Lean e atestação.** Recall atualiza a descrição e aceita formas de identificador compatíveis com as declarações comparadas; verificar a integração com os formatos realmente emitidos. Os demais arquivos de captura, projeção, resumo, telemetria e contratos listados mantêm identidade de fonte, mas não ganham nova prova de comportamento por isso. Não se estende a garantia histórica de projeção sem perda a todo resumo, a todos os redutores externos ou à recuperação sem limite. Não houve medição de qualidade, cobrança ou execução da versão vendorizada. Nenhuma garantia operacional de segurança, permissão, migração, runtime ou aceitação independente resulta desta preparação.\n\n## Delta, pendências e uso permitido deste L1 — registro histórico"
+        }
+      ],
+      "claim_families": [
+        {
+          "claim": "Declaração, registro e autoridade",
+          "indexes": [
+            3,
+            4,
+            6,
+            10,
+            24,
+            26,
+            27
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "S1-R-0988 mantém comparação parcial; comprovar adoção, autorização e liquidação em execução antes de inferir cobertura geral."
+        },
+        {
+          "claim": "Consistência de mutação e arquivos",
+          "indexes": [
+            0,
+            1,
+            2,
+            11,
+            30,
+            31
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Verificar mutação concorrente, integração de tracking, semântica de plataforma e limites originais; sem promessa de rollback universal."
+        },
+        {
+          "claim": "Leitura, busca, skills e aquisição",
+          "indexes": [
+            12,
+            13,
+            14,
+            22,
+            23,
+            25,
+            28,
+            29
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Verificar serviços delegados, seleção, referência, orçamento, escopo e autorização por testes próprios."
+        },
+        {
+          "claim": "Captura e retenção do output",
+          "indexes": [
+            5,
+            9
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Captura no produtor, retenção no registry e disponibilidade posterior são fronteiras separadas; não há evidência de execução."
+        },
+        {
+          "claim": "Lean, atestação, projeção e resumo",
+          "indexes": [
+            7,
+            8,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Identidade das fontes não qualifica engine externo, qualidade de resumo, recall permanente, tokens cobrados ou compatibilidade de formato."
+        }
+      ],
+      "occurrence_dispositions": [
+        {
+          "index": 0,
+          "id": "S1-R-0718",
+          "path": "packages/core/src/file-mutation.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "1a1af7ca0edd6b51db81820cbd8b45cad1eb7a3a",
+          "current_git_blob": "9889263ed72e9094bd21a741232ad560167893fa",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Consistência de mutação e arquivos",
+          "semantic_admission": "PENDING",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-65.json",
+            "git_blob_sha": "aefb34f634335f90c4058b9d3dd26b29e90d43aa",
+            "entry_index": 19,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          }
+        },
+        {
+          "index": 1,
+          "id": "S1-R-0731",
+          "path": "packages/core/src/fs-util.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "695361a7b2812386ceb0dfcc0f535c146e744a9e",
+          "current_git_blob": "9161ab55fdeb59bade59b5aaf43a57ad8a8142b6",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Consistência de mutação e arquivos",
+          "semantic_admission": "PENDING",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-65.json",
+            "git_blob_sha": "aefb34f634335f90c4058b9d3dd26b29e90d43aa",
+            "entry_index": 21,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          }
+        },
+        {
+          "index": 2,
+          "id": "S1-R-0772",
+          "path": "packages/core/src/location-mutation.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "5c80742365c78301f296d5fe87fd8844a1efc44c",
+          "current_git_blob": "84b00c1af3fd762cb9c04a905fff4ef09733357c",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Consistência de mutação e arquivos",
+          "semantic_admission": "PENDING",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-64.json",
+            "git_blob_sha": "71a517d2bdc8da44450a7d7a2d77f5ebc7b0bd15",
+            "entry_index": 4,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          }
+        },
+        {
+          "index": 3,
+          "id": "S1-R-0808",
+          "path": "packages/core/src/permission.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "2e3d29d3f1ec1fe805d21af091029721c9fa738e",
+          "current_git_blob": "033e26389c2a4fe9e0d58548995f6dc9db941aa2",
+          "route": "CURRENT_DELTA_PRIOR_NOTE_REUSE_CANDIDATE",
+          "claim_family": "Declaração, registro e autoridade",
+          "semantic_admission": "PENDING",
+          "reuse_notes": [
+            {
+              "id": "S3-R-246",
+              "path": "docs/atlas-genesis-requalification/s3-runtime-integration-deltas-24.json",
+              "git_blob_sha": "0f3a12417c46d7fcdbf549c6ae30cc470463dc2c",
+              "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+            }
+          ],
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 4,
+          "id": "S1-R-0988",
+          "path": "packages/core/src/session/runner/llm.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "c3ad8d87a58923d40797d38a77ff65367bbe66b6",
+          "current_git_blob": "d5977776acda5e85f370bdcbe98e036e3abde280",
+          "route": "CURRENT_DELTA_PRIOR_NOTE_REUSE_CANDIDATE",
+          "claim_family": "Declaração, registro e autoridade",
+          "semantic_admission": "PENDING",
+          "reuse_notes": [
+            {
+              "id": "S4-N-063",
+              "path": "docs/atlas-genesis-requalification/s4-host-rag-integration-deltas-13.json",
+              "git_blob_sha": "d7d01bfab5df4f32d7223e8a43ddd8fedb0fa738",
+              "scope": "TARGETED_DELTA_COMPARISON"
+            }
+          ],
+          "disposition": "TARGETED_PRIOR_NOTE_HOLD",
+          "explicit_hold": "PRIOR_TARGETED_COMPARISON_NOT_COMPLETE"
+        },
+        {
+          "index": 5,
+          "id": "S1-R-1012",
+          "path": "packages/core/src/tool-output-store.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "605a99e72e0482a998e2521a26f025589f81da68",
+          "current_git_blob": "0f3254365c63fe2bb38672af4dbba19a0b1c3dad",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Captura e retenção do output",
+          "semantic_admission": "PENDING",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-static-comparison-followup-71.json",
+            "git_blob_sha": "219be26cd2d8bda340c045d8866fa3a2b2d3a615",
+            "entry_index": 9,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "base_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-66.json",
+            "git_blob_sha": "4fe8f7227d044f0e9e02ea8dc0b72185283fa420",
+            "entry_index": 15,
+            "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+          }
+        },
+        {
+          "index": 6,
+          "id": "S1-R-1015",
+          "path": "packages/core/src/tool/AGENTS.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "98ab3e6cc58259a418b7ab80d939295a21eeba2e",
+          "current_git_blob": "be8f7a3182aed6554fe9767002743e825a27fe69",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Declaração, registro e autoridade",
+          "semantic_admission": "PENDING",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-static-comparison-followup-70.json",
+            "git_blob_sha": "7934dae60000cb119a36068659d41bda0fe677fd",
+            "entry_index": 1,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "base_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-66.json",
+            "git_blob_sha": "4fe8f7227d044f0e9e02ea8dc0b72185283fa420",
+            "entry_index": 16,
+            "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+          }
+        },
+        {
+          "index": 7,
+          "id": "S1-R-1016",
+          "path": "packages/core/src/tool/LEAN-DASHBOARD-CONTRACT.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "fa104a77f4e085a1e941313a6cf5d92ce114c69e",
+          "current_git_blob": "fa104a77f4e085a1e941313a6cf5d92ce114c69e",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Lean, atestação, projeção e resumo",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 8,
+          "id": "S1-R-1017",
+          "path": "packages/core/src/tool/MODEL-CAPTURE-CONTRACT.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "ec062e8d07bf3008750c6bf0e6f658c2cdefd1fc",
+          "current_git_blob": "ec062e8d07bf3008750c6bf0e6f658c2cdefd1fc",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Lean, atestação, projeção e resumo",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 9,
+          "id": "S1-R-1021",
+          "path": "packages/core/src/tool/bash.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "6f047c8ba423c3656bbd03ef12f5f41ea6b0c68b",
+          "current_git_blob": "64fc97a002caea5b9408fc4f0e6161d6b2f894ea",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Captura e retenção do output",
+          "semantic_admission": "PENDING",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-static-comparison-followup-71.json",
+            "git_blob_sha": "219be26cd2d8bda340c045d8866fa3a2b2d3a615",
+            "entry_index": 10,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "base_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-66.json",
+            "git_blob_sha": "4fe8f7227d044f0e9e02ea8dc0b72185283fa420",
+            "entry_index": 17,
+            "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+          }
+        },
+        {
+          "index": 10,
+          "id": "S1-R-1022",
+          "path": "packages/core/src/tool/builtins.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "65f0c56beec8576eefd15cce7bb393f7c28a69fb",
+          "current_git_blob": "11605eb794470c64d6d33ffed642f2582ee1e105",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Declaração, registro e autoridade",
+          "semantic_admission": "PENDING",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-77.json",
+            "git_blob_sha": "00a902836830a37a7b3659efb3955e34b7da8868",
+            "entry_index": 6,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          }
+        },
+        {
+          "index": 11,
+          "id": "S1-R-1023",
+          "path": "packages/core/src/tool/edit.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "e7295a875f374ded6954033d9a20f5604315cd49",
+          "current_git_blob": "4df84a56a975dd62dcda907a839006ff54002099",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Consistência de mutação e arquivos",
+          "semantic_admission": "PENDING",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-77.json",
+            "git_blob_sha": "00a902836830a37a7b3659efb3955e34b7da8868",
+            "entry_index": 7,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          }
+        },
+        {
+          "index": 12,
+          "id": "S1-R-1024",
+          "path": "packages/core/src/tool/glob.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "2e4070b8891a4a513ef3566ca3905b7ba0bb8960",
+          "current_git_blob": "2e4070b8891a4a513ef3566ca3905b7ba0bb8960",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Leitura, busca, skills e aquisição",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 13,
+          "id": "S1-R-1025",
+          "path": "packages/core/src/tool/grep.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "04a376db43811d06daf0d4f3e655805b0cee7ee5",
+          "current_git_blob": "04a376db43811d06daf0d4f3e655805b0cee7ee5",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Leitura, busca, skills e aquisição",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 14,
+          "id": "S1-R-1026",
+          "path": "packages/core/src/tool/http-body.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "7cb534a444fc62c1ad93dfea12ea786e18603647",
+          "current_git_blob": "669f41a0c6672fb855595031d936a74d8bb24e34",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Leitura, busca, skills e aquisição",
+          "semantic_admission": "PENDING",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-77.json",
+            "git_blob_sha": "00a902836830a37a7b3659efb3955e34b7da8868",
+            "entry_index": 8,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          }
+        },
+        {
+          "index": 15,
+          "id": "S1-R-1027",
+          "path": "packages/core/src/tool/lean-output.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "71b2f7810da0dc8c82d82f3582fb37903c70e02d",
+          "current_git_blob": "71b2f7810da0dc8c82d82f3582fb37903c70e02d",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Lean, atestação, projeção e resumo",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 16,
+          "id": "S1-R-1028",
+          "path": "packages/core/src/tool/lean-processor.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "d1d6c837c99be5e70a947b6b77f3a33a8423ec79",
+          "current_git_blob": "d1d6c837c99be5e70a947b6b77f3a33a8423ec79",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Lean, atestação, projeção e resumo",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 17,
+          "id": "S1-R-1029",
+          "path": "packages/core/src/tool/lean-recall.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "d4cb57b6fd3d8789a42bc171d63fd38692923722",
+          "current_git_blob": "542209ea9b01c53a29fd321bbf42dd876f7d06d3",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Lean, atestação, projeção e resumo",
+          "semantic_admission": "PENDING",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-77.json",
+            "git_blob_sha": "00a902836830a37a7b3659efb3955e34b7da8868",
+            "entry_index": 9,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          }
+        },
+        {
+          "index": 18,
+          "id": "S1-R-1030",
+          "path": "packages/core/src/tool/lean-summary.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "95fea4c5892310bacb939d62c981c7997eee4817",
+          "current_git_blob": "95fea4c5892310bacb939d62c981c7997eee4817",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Lean, atestação, projeção e resumo",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 19,
+          "id": "S1-R-1031",
+          "path": "packages/core/src/tool/lean-telemetry.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "46eb4ca6738244d396d1f7e19efb6f0c9d916674",
+          "current_git_blob": "46eb4ca6738244d396d1f7e19efb6f0c9d916674",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Lean, atestação, projeção e resumo",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 20,
+          "id": "S1-R-1032",
+          "path": "packages/core/src/tool/model-capture.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "07b4f958ba8d1bc1809609005b3a04f4d75c1ed1",
+          "current_git_blob": "07b4f958ba8d1bc1809609005b3a04f4d75c1ed1",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Lean, atestação, projeção e resumo",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 21,
+          "id": "S1-R-1033",
+          "path": "packages/core/src/tool/model-projection.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "9ce39270c662d276b1a126523ef419d34f63da4d",
+          "current_git_blob": "9ce39270c662d276b1a126523ef419d34f63da4d",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Lean, atestação, projeção e resumo",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 22,
+          "id": "S1-R-1034",
+          "path": "packages/core/src/tool/read-filesystem.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "651e3b5f8852ed7a135763e0a32a12c897ef2da7",
+          "current_git_blob": "e38e5958aa1eb3491dab6efa904318fc12a96334",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Leitura, busca, skills e aquisição",
+          "semantic_admission": "PENDING",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-static-comparison-followup-71.json",
+            "git_blob_sha": "219be26cd2d8bda340c045d8866fa3a2b2d3a615",
+            "entry_index": 3,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "base_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-64.json",
+            "git_blob_sha": "71a517d2bdc8da44450a7d7a2d77f5ebc7b0bd15",
+            "entry_index": 7,
+            "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+          }
+        },
+        {
+          "index": 23,
+          "id": "S1-R-1035",
+          "path": "packages/core/src/tool/read.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "1e38e74b7231691a31d2ba217267326e74189558",
+          "current_git_blob": "3ba303aab14f9b28595b90c5c2871d91fc066085",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Leitura, busca, skills e aquisição",
+          "semantic_admission": "PENDING",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-static-comparison-followup-71.json",
+            "git_blob_sha": "219be26cd2d8bda340c045d8866fa3a2b2d3a615",
+            "entry_index": 1,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "base_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-63.json",
+            "git_blob_sha": "9ead602dac479a2beba03f8ff7be0ba9e0989b6f",
+            "entry_index": 4,
+            "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+          }
+        },
+        {
+          "index": 24,
+          "id": "S1-R-1036",
+          "path": "packages/core/src/tool/registry.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "ab6a6dc2f8c993aec804ebdfc73d89885e8a1453",
+          "current_git_blob": "114c78c674792cfca6ce06ddc3528015afc9f19a",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Declaração, registro e autoridade",
+          "semantic_admission": "PENDING",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-static-comparison-followup-71.json",
+            "git_blob_sha": "219be26cd2d8bda340c045d8866fa3a2b2d3a615",
+            "entry_index": 11,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "base_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-66.json",
+            "git_blob_sha": "4fe8f7227d044f0e9e02ea8dc0b72185283fa420",
+            "entry_index": 18,
+            "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+          }
+        },
+        {
+          "index": 25,
+          "id": "S1-R-1037",
+          "path": "packages/core/src/tool/skill.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "2004e6844c5d6063caa1c09385e39b102723624b",
+          "current_git_blob": "2cb4a888025acfddb63eda475df6a6376b520102",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Leitura, busca, skills e aquisição",
+          "semantic_admission": "PENDING",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-77.json",
+            "git_blob_sha": "00a902836830a37a7b3659efb3955e34b7da8868",
+            "entry_index": 10,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          }
+        },
+        {
+          "index": 26,
+          "id": "S1-R-1038",
+          "path": "packages/core/src/tool/task-permission.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "1a3c81a3a321a22509730275814c4339059f4115",
+          "current_git_blob": "1a3c81a3a321a22509730275814c4339059f4115",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Declaração, registro e autoridade",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 27,
+          "id": "S1-R-1039",
+          "path": "packages/core/src/tool/tool.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "2ecde42373ef59b1bf2352e6272141a610feea16",
+          "current_git_blob": "76449eded478349fcaf62b197b7a3d593b4ec7d2",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Declaração, registro e autoridade",
+          "semantic_admission": "PENDING",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-66.json",
+            "git_blob_sha": "4fe8f7227d044f0e9e02ea8dc0b72185283fa420",
+            "entry_index": 19,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          }
+        },
+        {
+          "index": 28,
+          "id": "S1-R-1040",
+          "path": "packages/core/src/tool/webfetch.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "1502b88d05778095dbd4270867c534ddb3fcd1d1",
+          "current_git_blob": "a0636df0bb9c0f032194759365dd4b0dd9af0df2",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Leitura, busca, skills e aquisição",
+          "semantic_admission": "PENDING",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-77.json",
+            "git_blob_sha": "00a902836830a37a7b3659efb3955e34b7da8868",
+            "entry_index": 11,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          }
+        },
+        {
+          "index": 29,
+          "id": "S1-R-1041",
+          "path": "packages/core/src/tool/websearch.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "d899ef0744f7c36735c0eeeb60c8d7eade104c0f",
+          "current_git_blob": "d899ef0744f7c36735c0eeeb60c8d7eade104c0f",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Leitura, busca, skills e aquisição",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 30,
+          "id": "S1-R-1042",
+          "path": "packages/core/src/tool/write.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "3a3f0a6e6074953f58a118a6fcc3331f80cdc194",
+          "current_git_blob": "a699bc61d4c74efac5a22390fc661a6fae1cc9c7",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Consistência de mutação e arquivos",
+          "semantic_admission": "PENDING",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-77.json",
+            "git_blob_sha": "00a902836830a37a7b3659efb3955e34b7da8868",
+            "entry_index": 12,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          }
+        },
+        {
+          "index": 31,
+          "id": "S1-R-1059",
+          "path": "packages/core/src/util/physical-path.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "f5c112bce604f1d178673bc68b21ff8b50a23e42",
+          "current_git_blob": "f5c112bce604f1d178673bc68b21ff8b50a23e42",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Consistência de mutação e arquivos",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        }
+      ],
+      "build_dependencies": [],
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/reviews/wave-targeted-evidence/source-review-tool-provenance-scope/J1-response.json",
+          "sha256": "71ceb911ea47b7d1a115f98145abd93fc6f4337a059eb26fdcbdd71517f0ed80"
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/reviews/wave-targeted-evidence/source-review-tool-provenance-scope/J2-response.json",
+          "sha256": "4a0419afa498e6e70b74baa1e96c066641cf64b3fa51b90397fcee60b10462e5"
+        }
+      ],
+      "retained_historical_gaps": [
+        "Sem prova de rollback multi-file, sandbox universal, todos os OS ou validação local universal de Tool.dynamic.",
+        "Implementação externa de hugr-lean e folhas não lidas permanecem fora da evidência.",
+        "Sem execução do produto, teste, medição de qualidade de resumo, tokens cobrados ou consumidor.",
+        "Current exact semantic scope adjudicated in final/reviews. Historical status text keeps its original time and is not a current runtime verdict."
+      ],
+      "additional_current_evidence_holds": [
+        "S1-R-0988 mantém comparação parcial; comprovar adoção, autorização e liquidação em execução antes de inferir cobertura geral.",
+        "Verificar mutação concorrente, integração de tracking, semântica de plataforma e limites originais; sem promessa de rollback universal.",
+        "Verificar serviços delegados, seleção, referência, orçamento, escopo e autorização por testes próprios.",
+        "Captura no produtor, retenção no registry e disponibilidade posterior são fronteiras separadas; não há evidência de execução.",
+        "Identidade das fontes não qualifica engine externo, qualidade de resumo, recall permanente, tokens cobrados ou compatibilidade de formato."
+      ],
+      "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED"
+    }
+  ],
+  "limits": [
+    "Original source-local observations and limitations remain historical. Current comparison bounded to recorded evidence.",
+    "All 32 ordered occurrences reconciled; targeted runner hold retained.",
+    "No product or original corpus edits, CI run, independent judgment, native binding, publication or activation."
+  ],
+  "state": "SCOPED_BODY_CANDIDATES_NOT_ADMITTED"
+}
