@@ -1,0 +1,660 @@
+{
+  "schema": "genesis-s1-shared-source-delta-notes/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "routing": {
+    "path": "docs/atlas-genesis-requalification/s1-shared-source-routing-61.json",
+    "git_blob_sha": "0f070907138762ce8dd160bdcc98edd0ff1d0b29",
+    "commit": "ad4c6104650e060856832ba5df9af722c248979e"
+  },
+  "previous": {
+    "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-76.json",
+    "git_blob_sha": "96ecae6166fcbdfea7e23e6d849c134f869db111",
+    "commit": "ad4c6104650e060856832ba5df9af722c248979e"
+  },
+  "counts": {
+    "noted_groups": 24,
+    "noted_edges": 24,
+    "complete_static_comparisons": 24,
+    "targeted_static_comparisons": 0,
+    "targeted_edges": 0,
+    "cumulative_noted_groups": 308,
+    "cumulative_noted_edges": 472,
+    "cumulative_complete_static_comparisons": 308,
+    "cumulative_targeted_static_comparisons": 0,
+    "cumulative_targeted_edges": 0,
+    "groups_without_notes": 83,
+    "edges_without_notes": 83
+  },
+  "entries": [
+    {
+      "id": "S1-R-1011",
+      "path": "packages/core/src/tcp-proxy.ts",
+      "historical_git_blob": "b07f1e36c85f3f9913a77f6eeccddd2cfb8e303c",
+      "historical_sha256": "878ebb3148202870032da1f5a7aed0950770488fd7bb098dcdaa9a05bb67db5d",
+      "current_git_blob": "8acb60d6a127d095ff90c362e182b23d8e8a064b",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 150,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 178,
+        "current_line_slots": 153,
+        "removed_line_operations": 44,
+        "added_line_operations": 19,
+        "git_blob_pair_matched": true
+      },
+      "note": "TCP proxy moves startup observation and readiness waiting into TcpProxyStartup and references the split ToolSafetyContract for denied outcomes. Other lifecycle and validation paths retain their file-local shape.",
+      "remaining": "Inspect the delegated startup contract, cleanup and platform regression evidence; no live network behavior inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1013",
+      "path": "packages/core/src/tool-safety-sandbox.ts",
+      "historical_git_blob": "61a252c15cc35fa534593413045a6f54a15b6665",
+      "historical_sha256": "bbf5091b282f9fbeea862f3ebc3d9365a87a59fb414197eb6524268fbc32478a",
+      "current_git_blob": "f4816ce6927035c879e5cfa8a21d0b90fdb60a73",
+      "consumers": [
+        {
+          "key": "s1.core.security",
+          "index": 5,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 667,
+        "current_line_slots": 688,
+        "removed_line_operations": 71,
+        "added_line_operations": 92,
+        "git_blob_pair_matched": true
+      },
+      "note": "Sandbox wrapping adopts the split safety contract and delegated ToolEnvironment selection, distinguishes host inheritance from invocation-bound command values, propagates wrapping options through pipelines, and adds explicit acquisition and unsupported-platform refusal behavior. The corresponding host-only path also receives bounded acquisition and environment options.",
+      "remaining": "Verify delegated environment validation, runtime acquisition and confinement behavior using controlled regression evidence; no operational security guarantee inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1014",
+      "path": "packages/core/src/tool-safety.ts",
+      "historical_git_blob": "effd9af70e95a38de93c9e472bd03728666c4da8",
+      "historical_sha256": "c33a3088b858884bbb2b358836df8a971e80575bf3d15eccfe75ac554c1aa015",
+      "current_git_blob": "fbfdb6de6bb8fcf82961073e675ca951b469c59d",
+      "consumers": [
+        {
+          "key": "s1.core.security",
+          "index": 3,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 695,
+        "current_line_slots": 429,
+        "removed_line_operations": 337,
+        "added_line_operations": 71,
+        "git_blob_pair_matched": true
+      },
+      "note": "ToolSafety moves public types, context references and denial definitions into tool-safety-contract, and output inspection/failure sanitization into tool-safety-inspection. Current composition adds policy-command normalization, hosted approval/settlement integration and profile invocation context. File-local removals and additions were fully inspected; extracted modules are delegated follow-ups.",
+      "remaining": "Compare the extracted contract and inspection modules, hosted hook ordering, and execution integration before qualifying behavioral equivalence. No security or permission guarantee inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1018",
+      "path": "packages/core/src/tool/agent-terminal.ts",
+      "historical_git_blob": "d8cbde3d8436081eb9c3815bea334915e6efef0b",
+      "historical_sha256": "a869ee14c21054a21d7f7adbe289588655f49d3c1cad7d21b6d4f22a30000fc4",
+      "current_git_blob": "00518053b0cb174c71cc9f7a1053e0cfecd2ab55",
+      "consumers": [
+        {
+          "key": "s1.core.security",
+          "index": 6,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 126,
+        "current_line_slots": 130,
+        "removed_line_operations": 9,
+        "added_line_operations": 13,
+        "git_blob_pair_matched": true
+      },
+      "note": "Agent terminal adopts OutputWindow retention, changes timeout from undefined to an explicit timed-out result with partial output, and reports truncation using dropped-character accounting.",
+      "remaining": "Verify output-window behavior and PTY completion, timeout and cancellation regressions.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1019",
+      "path": "packages/core/src/tool/application-tools.ts",
+      "historical_git_blob": "1633897cd6c71cc3abdd22901829b95af2dd96aa",
+      "historical_sha256": "612d045ddfea89b2a98b330f390de68d2c1711cf0aaa651fbdd01d10e320900d",
+      "current_git_blob": "cbd002ff6833d2fb8b1497b4177b6191362b0a8d",
+      "consumers": [
+        {
+          "key": "s1.core.tools",
+          "index": 1,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 58,
+        "current_line_slots": 59,
+        "removed_line_operations": 1,
+        "added_line_operations": 2,
+        "git_blob_pair_matched": true
+      },
+      "note": "Application tool registration delegates ordinary-name validation to Tools.validateOrdinaryName instead of Tool.validateName.",
+      "remaining": "Verify reserved-name policy, registration and collision tests.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1020",
+      "path": "packages/core/src/tool/apply-patch.ts",
+      "historical_git_blob": "c8ba6c68abbd121db47475f17163d72c381f55f9",
+      "historical_sha256": "f0ee81a3b65e46383bd5a2a133279bb82890be5a35f4f7262959e12c459787be",
+      "current_git_blob": "f1699d12b8710b199737a7744b1fac1c19e71915",
+      "consumers": [
+        {
+          "key": "s1.core.tools",
+          "index": 6,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 237,
+        "current_line_slots": 246,
+        "removed_line_operations": 2,
+        "added_line_operations": 11,
+        "git_blob_pair_matched": true
+      },
+      "note": "Apply patch adds FileReads dependency and records successful target changes, retaining permission-specific failure mapping rather than converting every failure to a generic patch error.",
+      "remaining": "Verify read-record lifecycle, transaction and permission mapping regressions.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1022",
+      "path": "packages/core/src/tool/builtins.ts",
+      "historical_git_blob": "65f0c56beec8576eefd15cce7bb393f7c28a69fb",
+      "historical_sha256": "bd2e423a2d17911a376b231595c04d45781a6f17655ec93884b0dd3eea013b1f",
+      "current_git_blob": "11605eb794470c64d6d33ffed642f2582ee1e105",
+      "consumers": [
+        {
+          "key": "s1.subslice02.tools-security-completion",
+          "index": 10,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 63,
+        "current_line_slots": 65,
+        "removed_line_operations": 0,
+        "added_line_operations": 2,
+        "git_blob_pair_matched": true
+      },
+      "note": "Built-in tool composition adds SessionDiagnosticsTool node.",
+      "remaining": "Verify tool declaration, registration and diagnostic output behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1023",
+      "path": "packages/core/src/tool/edit.ts",
+      "historical_git_blob": "e7295a875f374ded6954033d9a20f5604315cd49",
+      "historical_sha256": "5813635cb938b6cf50d5ecdecadff8c5b6f6d25eaf8fa0e0708f523ccf9e3f8d",
+      "current_git_blob": "4df84a56a975dd62dcda907a839006ff54002099",
+      "consumers": [
+        {
+          "key": "s1.subslice02.tools-security-completion",
+          "index": 11,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 236,
+        "current_line_slots": 249,
+        "removed_line_operations": 4,
+        "added_line_operations": 17,
+        "git_blob_pair_matched": true
+      },
+      "note": "Edit records successfully edited files with FileReads, preserves permission-specific failures, and uses replacement callbacks so replacement text is treated literally.",
+      "remaining": "Verify literal replacement behavior, read tracking and file mutation regressions.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1026",
+      "path": "packages/core/src/tool/http-body.ts",
+      "historical_git_blob": "7cb534a444fc62c1ad93dfea12ea786e18603647",
+      "historical_sha256": "75dcace4c1dc93d0df508d1b021078ad0ce6c60143ff6cd70368aae341a38978",
+      "current_git_blob": "669f41a0c6672fb855595031d936a74d8bb24e34",
+      "consumers": [
+        {
+          "key": "s1.subslice02.tools-security-completion",
+          "index": 14,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 31,
+        "current_line_slots": 45,
+        "removed_line_operations": 2,
+        "added_line_operations": 16,
+        "git_blob_pair_matched": true
+      },
+      "note": "HTTP body collection extracts a generic bounded byte-stream collector shared with cached reads, with optional charging before retention.",
+      "remaining": "Verify stream and cumulative-budget behavior, limits and error propagation.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1029",
+      "path": "packages/core/src/tool/lean-recall.ts",
+      "historical_git_blob": "d4cb57b6fd3d8789a42bc171d63fd38692923722",
+      "historical_sha256": "15dabd3c13c14950c10a342dbae53cf4fdb106a5f6eb35d12a6bae08cb31b181",
+      "current_git_blob": "542209ea9b01c53a29fd321bbf42dd876f7d06d3",
+      "consumers": [
+        {
+          "key": "s1.subslice02.tools-security-completion",
+          "index": 17,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 70,
+        "current_line_slots": 70,
+        "removed_line_operations": 4,
+        "added_line_operations": 4,
+        "git_blob_pair_matched": true
+      },
+      "note": "Lean recall descriptions refer to the recovery line rather than a fixed previous marker; input normalization accepts both lean and hugr-lean recall prefixes while retaining lowercase hexadecimal identity checks.",
+      "remaining": "Verify emitted recovery formats, retained output and compatibility tests.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1037",
+      "path": "packages/core/src/tool/skill.ts",
+      "historical_git_blob": "2004e6844c5d6063caa1c09385e39b102723624b",
+      "historical_sha256": "90b6dfc645ddb388b92cca9d1dcb8f1c96f74358c565d442f4955bc06f639240",
+      "current_git_blob": "2cb4a888025acfddb63eda475df6a6376b520102",
+      "consumers": [
+        {
+          "key": "s1.subslice02.tools-security-completion",
+          "index": 25,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 158,
+        "current_line_slots": 285,
+        "removed_line_operations": 19,
+        "added_line_operations": 146,
+        "git_blob_pair_matched": true
+      },
+      "note": "Skill tool replaces unbounded recursive sampling with bounded directory traversal, adds missing-skill guidance and cause-preserving failures, and integrates scoped entry delivery and SessionStore admission/charging. Scoped child rendering and root permission filtering are explicit.",
+      "remaining": "Verify skill-tree scope and charging behavior, metadata/body delivery, file sampling and session concurrency regressions.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1040",
+      "path": "packages/core/src/tool/webfetch.ts",
+      "historical_git_blob": "1502b88d05778095dbd4270867c534ddb3fcd1d1",
+      "historical_sha256": "7115b4d82d60d3301dce55e4d08eccc0a990a48d803d7c230ce6204ec4d86a62",
+      "current_git_blob": "a0636df0bb9c0f032194759365dd4b0dd9af0df2",
+      "consumers": [
+        {
+          "key": "s1.subslice02.tools-security-completion",
+          "index": 28,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 250,
+        "current_line_slots": 292,
+        "removed_line_operations": 27,
+        "added_line_operations": 69,
+        "git_blob_pair_matched": true
+      },
+      "note": "Webfetch delegates HTTP transport and redirects to guarded sessions, keeps body collection within session scope, and binds origin permission checks and explicit refusal handling to fetch execution.",
+      "remaining": "Verify guarded transport, redirect permission lifecycle, body bounds and controlled network regressions. No live network result inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1042",
+      "path": "packages/core/src/tool/write.ts",
+      "historical_git_blob": "3a3f0a6e6074953f58a118a6fcc3331f80cdc194",
+      "historical_sha256": "1aceb4e5e75cc347ab7f9bfa54a6f4de269d7758c686cb81b2f8d584c60af0eb",
+      "current_git_blob": "a699bc61d4c74efac5a22390fc661a6fae1cc9c7",
+      "consumers": [
+        {
+          "key": "s1.subslice02.tools-security-completion",
+          "index": 30,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 112,
+        "current_line_slots": 129,
+        "removed_line_operations": 4,
+        "added_line_operations": 21,
+        "git_blob_pair_matched": true
+      },
+      "note": "Write tool uses FileReads to supply a prior-read content guard where recorded, tracks successful writes and reports stale-content and permission-specific errors. Documentation distinguishes previously tracked files from never-read targets.",
+      "remaining": "Verify read tracking, atomic write semantics and stale-content regression evidence.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1044",
+      "path": "packages/core/src/toolkit/runtime.ts",
+      "historical_git_blob": "6c835f438b80a1c49bff738bc761b6d27fe0a21c",
+      "historical_sha256": "6cccbe7bf0352f530cd222738176cd5dbf0c9a745ff933679451e913d5ae5135",
+      "current_git_blob": "bd1593cef75350de022b3f6c0d45686d5804f60e",
+      "consumers": [
+        {
+          "key": "s1.subslice02.capability-completion",
+          "index": 27,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 129,
+        "current_line_slots": 132,
+        "removed_line_operations": 5,
+        "added_line_operations": 8,
+        "git_blob_pair_matched": true
+      },
+      "note": "Toolkit runtime acquisition expands its own target vocabulary to Windows ARM64 and names the Pin type, adjusting executable-access checks for Windows target families. The source explicitly separates runtime acquisition from backend engine qualification.",
+      "remaining": "Verify platform artifact pins and runtime acquisition; no engine support or installation result inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1048",
+      "path": "packages/core/src/util/effect-flock.ts",
+      "historical_git_blob": "b85900118a38d9bb000ed2beff9add8f41e222d9",
+      "historical_sha256": "926d0d566e1101ae4374576781f6015a33ae42ad5fd161286539ec6f284a15cf",
+      "current_git_blob": "fefe4ebfd822ea859f5e93281dfbb1428a51778e",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 153,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 285,
+        "current_line_slots": 299,
+        "removed_line_operations": 3,
+        "added_line_operations": 17,
+        "git_blob_pair_matched": true
+      },
+      "note": "Effect flock adds Windows-specific contention handling in directory-lock acquisition and release checks, distinguishing retryable contention from other failures.",
+      "remaining": "Verify Windows lock lifecycle and controlled contention tests; no platform test execution inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1051",
+      "path": "packages/core/src/util/flock.ts",
+      "historical_git_blob": "958bd9fd1da6dfd472e3a0ab7aec8038dca7a6f0",
+      "historical_sha256": "205c59f5d56dd10145393627e6d3bb81a069674422c3ca835d2c9f8a9ff7ef85",
+      "current_git_blob": "d6be255947b4445ff5f3d41606be267526c143c0",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 156,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 359,
+        "current_line_slots": 423,
+        "removed_line_operations": 1,
+        "added_line_operations": 65,
+        "git_blob_pair_matched": true
+      },
+      "note": "Flock adds a scoped SQLite-backed exclusive lock with stable lock identity, bounded acquisition/retry and scope-owned rollback/connection cleanup, separate from existing directory-lock callers.",
+      "remaining": "Verify driver-specific lock classification, interruption, rollback order, and cross-process concurrency regressions.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1064",
+      "path": "packages/core/src/util/token.ts",
+      "historical_git_blob": "d3d4a8de29bb5d101e967433cbc389bd5d7dcfd3",
+      "historical_sha256": "a157df378a5baaf7a35ac1cb9c94dd29266d916329545529604274d6cddbc635",
+      "current_git_blob": "7d5f4128f4cabfa1a9e56f2cf67e85b05d8c0306",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 169,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 6,
+        "current_line_slots": 7,
+        "removed_line_operations": 1,
+        "added_line_operations": 2,
+        "git_blob_pair_matched": true
+      },
+      "note": "Token estimator extracts estimateLength and delegates string estimation to it, preserving the original formula.",
+      "remaining": "Verify callers and boundary tests; estimates are not tokenizer counts.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1066",
+      "path": "packages/core/src/util/wildcard.ts",
+      "historical_git_blob": "2a4b012a8affc27acaf5432daa43ea03db4351f6",
+      "historical_sha256": "337642ac268cceee5a8d8dff5d32d03ec7e9f1d1090272649f09318beba53c29",
+      "current_git_blob": "54683219db26a71723c3fbc0a2e26c2efe00d83b",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 171,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 60,
+        "current_line_slots": 62,
+        "removed_line_operations": 2,
+        "added_line_operations": 4,
+        "git_blob_pair_matched": true
+      },
+      "note": "Wildcard matching adds an explicit literal-pattern mode using equality; updates matching documentation.",
+      "remaining": "Verify callers, saved-rule migration and matching regressions.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1126",
+      "path": "packages/core/test/actions/operations-recovery.test.ts",
+      "historical_git_blob": "4f7554575ce7cb8b798edf5fd152727763b00859",
+      "historical_sha256": "d5996c8e695ac6e4c0f03556fb47737000623dc766024cb194b10dd0446e110b",
+      "current_git_blob": "ccdc1adfe97c7dd20739bb06e20e1f380c4e0520",
+      "consumers": [
+        {
+          "key": "s1.core.automation",
+          "index": 222,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 156,
+        "current_line_slots": 157,
+        "removed_line_operations": 3,
+        "added_line_operations": 4,
+        "git_blob_pair_matched": true
+      },
+      "note": "Operations recovery test seeds its bulk ledger fixture inside one transaction rather than per-batch autocommit.",
+      "remaining": "Test source change only; verify exact baseline CI receipt and unchanged assertions.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1143",
+      "path": "packages/core/test/agent-terminal.test.ts",
+      "historical_git_blob": "e24a7cc16b2efbb050813efbfbd6cc497812564b",
+      "historical_sha256": "a231d091e8ee2f68ee4ddb4b445adb988666dec1c177ec29636261e5d1fc3cc6",
+      "current_git_blob": "d2c8d07558036625f15fd06a1b20ac0472af1371",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 174,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 154,
+        "current_line_slots": 168,
+        "removed_line_operations": 8,
+        "added_line_operations": 22,
+        "git_blob_pair_matched": true
+      },
+      "note": "Agent terminal test assertions adopt explicit timeout results, add partial output at timeout and check preservation of beginning/end plus omission marker for capped output.",
+      "remaining": "Test declarations only; verify exact execution and PTY platform coverage.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1148",
+      "path": "packages/core/test/backend-toolkit-hosted.test.ts",
+      "historical_git_blob": "6c46f1a1df342399afb95c2db68e7e2ad0d14dde",
+      "historical_sha256": "a143a4f87382719c7ab3d496dfe176fe447034735da56361d39681060c293061",
+      "current_git_blob": "8e186c05a7330e0b809eb7e43ce6f734615f0dc0",
+      "consumers": [
+        {
+          "key": "s1.core.research",
+          "index": 116,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 353,
+        "current_line_slots": 353,
+        "removed_line_operations": 4,
+        "added_line_operations": 4,
+        "git_blob_pair_matched": true
+      },
+      "note": "Hosted backend toolkit test expectations now include caller PATH and prepended toolkit bin directory for two commands.",
+      "remaining": "Test declarations only; verify actual CI receipts and environment integration.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1150",
+      "path": "packages/core/test/backend-toolkit-process.test.ts",
+      "historical_git_blob": "875625179943d1b4d540c5da6b2e454cdbdb7387",
+      "historical_sha256": "bd9c8418f5286ac92e6afab582e38bec49357f0e87e9d619607257390692ad19",
+      "current_git_blob": "7bc68154cba8a04d3a2692f8cd7c00f33c4cbcba",
+      "consumers": [
+        {
+          "key": "s1.core.research",
+          "index": 118,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 335,
+        "current_line_slots": 379,
+        "removed_line_operations": 3,
+        "added_line_operations": 47,
+        "git_blob_pair_matched": true
+      },
+      "note": "Backend toolkit process test expands a loaded-runner fixture wait and adds a case for revised Modelina/Orval lock installation beside preserved prior completed caches, including manifest and lock assertions.",
+      "remaining": "Test declarations only; verify actual CI execution, fixture integrity and platform coverage.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1153",
+      "path": "packages/core/test/backend-toolkit-source.test.ts",
+      "historical_git_blob": "7e6d11255bd0c7711b3e50313105229b36e5366f",
+      "historical_sha256": "8f75a59e16b3d1cb07b0e32d7690b4d485b1a23a2fd1efc44d55fe3240a2804d",
+      "current_git_blob": "09c29ecc97323e5d7217b2da4f019ba1fb60495d",
+      "consumers": [
+        {
+          "key": "s1.core.research",
+          "index": 121,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 271,
+        "current_line_slots": 271,
+        "removed_line_operations": 2,
+        "added_line_operations": 2,
+        "git_blob_pair_matched": true
+      },
+      "note": "Backend toolkit source test expects toolkit bin prepended to supplied caller PATH.",
+      "remaining": "Test declaration only; verify exact execution and source-adapter behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1155",
+      "path": "packages/core/test/backend-toolkit.test.ts",
+      "historical_git_blob": "3eea6205614cc9cea12be23c820e1d53f9b6ffac",
+      "historical_sha256": "0c455829b290c1d35b67cd6bc1777918943fa1b7b1d37880c0a978075af71fa0",
+      "current_git_blob": "e655a001ffa958c81ae3ff4433a62b04629e54b6",
+      "consumers": [
+        {
+          "key": "s1.core.research",
+          "index": 123,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 330,
+        "current_line_slots": 330,
+        "removed_line_operations": 4,
+        "added_line_operations": 4,
+        "git_blob_pair_matched": true
+      },
+      "note": "Backend toolkit tests update expected environment handling for PATH/Path cases.",
+      "remaining": "Test declarations only; verify CI execution and platform-specific behavior.",
+      "semantic_admission": "PENDING"
+    }
+  ],
+  "limits": [
+    "All 24 frozen H/P Git blob pairs matched. Every unmatched line in each original path was inspected; extracted modules and runtime behavior remain separately routed. No targeted file-local debt.",
+    "Queue positions 285–308 (one-based) complete. Test source changes are declarations, not test executions or passing evidence.",
+    "Delegated implementation, behavioral/migration evidence, original body applicability, independent semantic judgments, native binding, publication and activation remain pending. No product edits, CI rerun or independent model calls."
+  ],
+  "state": "STATIC_SOURCE_NOTES_PARTIAL_NOT_ADMITTED"
+}
