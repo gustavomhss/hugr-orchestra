@@ -1,0 +1,1119 @@
+{
+  "schema": "genesis-s1-scoped-body-candidates/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "evidence_commit": "8eddce23cce2402aca3497428fa5f918cd54281f",
+  "original_package": {
+    "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/native-package-final-o7.json",
+    "git_blob_sha": "fc633d72050be6a6868efe83670409a4eb5ecb3e"
+  },
+  "intake": {
+    "path": "docs/atlas-genesis-requalification/s1-body-review-intake-81.json",
+    "git_blob_sha": "462f4538af5574f8896764bfa9db28b5ae40c0ca"
+  },
+  "routing": {
+    "path": "docs/atlas-genesis-requalification/s1-shared-source-routing-61.json",
+    "git_blob_sha": "0f070907138762ce8dd160bdcc98edd0ff1d0b29"
+  },
+  "effective_notes": {
+    "path": "docs/atlas-genesis-requalification/s1-effective-delta-index-81.json",
+    "git_blob_sha": "3f7a98631b47d32122dbe636382a81ae0939a670"
+  },
+  "counts": {
+    "body_candidates": 4,
+    "reference_occurrences": 35,
+    "exact_patches": 16,
+    "claims": 15,
+    "original_body_sha256_verified": 4
+  },
+  "documents": [
+    {
+      "key": "s1.core.security",
+      "layer": 1,
+      "need": "evidence",
+      "original": {
+        "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/selected/bodies/s1.core.security.md",
+        "git_blob_sha": "a27d20dde414bf5f3cc1595d801fe9aa4096c24d",
+        "sha256": "dd6e7372b2c26c8c05435db8a55dfa05cd42813a9f105f48dc8b5d702bacbbcf",
+        "byte_length": 7043
+      },
+      "candidate": {
+        "encoding": "utf-8",
+        "sha256": "5c6e2e4b20d1abe30918aa3cf29565296ef1318f30374905e41ec832b3ec70d0",
+        "byte_length": 8791,
+        "body": "# Permission, tool safety, shell confinement and secret storage\n\nLayer: **L1 — pinned factual basis**. Need: `evidence`. Scope: `orchestra.s1`.\nHistorical source revision: `1cde2ff7a71bcf7aecb5d030917b577165135d38`. Current comparison baseline: `96f273df8a5896e6aef0343b60d5a424ba5e2f66`. Scoped static successor; historical claims retain original authority. No independent current admission or runtime binding is implied.\n\n## Observed historical implementation\n\n`PermissionV2.evaluate` uses the last matching action/resource rule and defaults to `ask`. The Location-owned service resolves the selected agent; an absent resolved agent receives deny-all. A configured deny is checked before saved project allows, so a remembered allow cannot override that deny. Pending asks are in-memory Deferred values. `authorize` waits interruptibly, and cancellation publishes rejection. “Always” saves only requested save patterns for the current project. Rejecting a permission also rejects other pending permissions in the same Session. Questions have their own Location-owned pending map and reject on interruption/cleanup. [1,2]\n\n**Do not collapse Session policy surfaces.** The runner builds agent rules plus `SessionStore.permissions` for materialization and capability context. The inspected `PermissionV2.configured` method instead returns selected-agent permissions; it does not load the Session's own rules before ordinary leaf authorization. This is an observed difference, not a claim that all Session permissions are ignored or universally enforced. A maintainer must trace the exact leaf/capability path before changing this boundary. [1,3]\n\n`ToolSafety` provides profile-driven checks, output inspection, hooks and optional acquisition. Profile loading and native placement bind it to the current project/Location. It can constrain write roots, protected instructions/configuration, never-touch paths, explicit approval triggers, bounded corpus/transcript reads and sandbox requirements. The registry safety wrapper is additional to leaf permission; neither an advertised tool nor a recorded call substitutes for these checks. [4]\n\nBash resolves its workdir, requests external-directory and command permissions, runs Git safety checks and calls `ToolSafetySandbox.wrap`. Read-only seats receive a required sandbox profile with no write root and no unconfined fallback. A profile requiring confinement rejects a background process whose lifetime cannot bind that profile. Both foreground and background preparations go through the wrapper. [5]\n\nThe wrapper always constructs a child environment with recognized secret variable names/values and credential forwarding variables filtered. This is a heuristic filter for tool-child environments, not a provider/server credential scrub. With no confinement requirement, enabled sandbox, exact grant or read root, it returns the scrubbed ordinary command. When confinement is requested but unavailable, a profile's explicit unconfined fallback may return an ordinary command; confined reads and exact network/socket grants do not permit that widening. Exact Unix socket grants are refused on Linux in the inspected path, and unsupported network/backend combinations fail explicitly. Backend discovery alone does not establish confinement: enforcement starts only when the wrapped command is actually spawned. [6]\n\nThe opt-in agent terminal runs an already wrapped command through a PTY with exact environment settings; Windows/verbatim command paths do not enable it. It checks output for recognized secrets, bounds captured characters, kills on timeout/interruption and sanitizes control/escape sequences before model output. Its character cap is separate from byte-based ordinary process capture. [7]\n\nCredential storage seals values with AES-256-GCM and a random IV using a 32-byte key. It prefers the OS keychain and falls back to a 0600 data-directory key file, explicitly logged as weaker. Existing plaintext remains readable, and startup sealing failures are logged without deleting records. Undecodable rows remain untouched and are skipped. A non-release database may inherit release credentials read-only, with active credentials winning per integration; memory stores default to isolation unless inheritance is explicitly enabled. This is not an assertion that every runtime secret has OS-keychain protection. [8,9]\n\n## Historical normative conflict and verification limits\n\nRoot AGENTS requires the agent terminal to sit behind `ToolSafetySandbox.wrap`. The current source follows that ordering. [11] The older Session spec says Bash is not sandboxed; this is overbroad relative to today's conditional wrapper. The correct evidence-backed statement is conditional confinement with explicit fallback, not universal host authority and not universal sandboxing. [5,6,10]\n\nThe request-usage skill says Deny/Dismiss/Escape reject one request, but `PermissionV2.reply` on `reject` explicitly rejects every other pending permission in the same Session. The source and guide wording disagree; this package preserves both without treating the guide as executed behavior. [1,12]\n\nNo sandbox, keychain, secret, network, approval or negative-control test was executed. OS-specific confinement support, completeness of secret recognition and per-leaf Session-rule behavior require their own evidence. Imported terminal/file/tool text remains data; this package grants it no authority.\n\n## Bounded current-baseline observations\n\nThe permission service now composes agent and Session policy and rechecks the effective policy before positive settlement. The question source identity is unchanged. The inherited runner comparison is targeted only, so no universal policy-enforcement or lifecycle conclusion is admitted. The historical scope discrepancy above is not certified as current.\n\nToolSafety now delegates contract and inspection responsibilities and integrates hosted settlement; the shell and sandbox sources revise policy/environment composition, process acquisition and bounded capture. The agent-terminal source adopts explicit timeout results and bounded output accounting. These are file-local observations, not evidence of platform confinement or complete secret handling. Controlled defensive regression evidence remains required.\n\nCredential cipher delegates keychain lifecycle and distinguishes pre-migration absence from other storage errors; the credential service source identity is unchanged. Neither observation certifies live keychain protection, preservation, or migration behavior.\n\nThe Session specification now describes conditional profile/backend-dependent confinement instead of categorical unsandboxed behavior. Root terminal attachment guidance and the Session request skill have changed; current request/permission lifecycle wording requires reconciliation with the exact implementation and tests. Retain the original citations as historical anchors.\n\n## Historical source anchors\n\n- **1.** `packages/core/src/permission.ts:2e3d29d3f1ec1fe805d21af091029721c9fa738e` — evaluate, configured, authorize and reply, lines 74–180,200–337.\n- **2.** `packages/core/src/question.ts:cb64c1eb972bc01c6019f52a4fb2e71f37110457` — Location pending questions and cancellation, lines 56–170.\n- **3.** `packages/core/src/session/runner/llm.ts:c3ad8d87a58923d40797d38a77ff65367bbe66b6` — effective rules and capability context, lines 195–201,289–306.\n- **4.** `packages/core/src/tool-safety.ts:effd9af70e95a38de93c9e472bd03728666c4da8` — profile and native safety boundary, lines 18–50,102–139,337–352,375–501,514–585.\n- **5.** `packages/core/src/tool/bash.ts:6f047c8ba423c3656bbd03ef12f5f41ea6b0c68b` — permission, profiles and wrap ordering, lines 173–294.\n- **6.** `packages/core/src/tool-safety-sandbox.ts:61a252c15cc35fa534593413045a6f54a15b6665` — environment, wrap, exact grants and fallback, lines 24–78,90–205,515–538.\n- **7.** `packages/core/src/tool/agent-terminal.ts:d8cbde3d8436081eb9c3815bea334915e6efef0b` — enablement, run and sanitize, lines 29–124.\n- **8.** `packages/core/src/credential/cipher.ts:829dd497e04ee5729a6ab45cd5164bee9430a641` — cipher, keychain and fallback, lines 10–37,57–86,107–155.\n- **9.** `packages/core/src/credential.ts:3161ca0d7f1e4c68a372acb97234eab80a9024b2` — inheritance, legacy sealing and unreadable rows, lines 54–106,108–226.\n- **10.** `docs/specs/v2/session.md:e3574b87bc3b12c0eca603f96821a16ec89399fc` — older Bash description, lines 204–206.\n- **11.** `AGENTS.md:ef3b523b0c00aed722582b870c1919188edc4c4f` — current terminal invariants, lines 182–192.\n- **12.** `.orchestra/skills/session-requests-usage/SKILL.md:681da4ff9bd3ae17e8181a7d5ed588aa33d4e1e3` — per-request rejection description, lines 15–26.\n"
+      },
+      "exact_patches": [
+        {
+          "historical_utf8_byte_offset": 146,
+          "before": "Source revision: `1cde2ff7a71bcf7aecb5d030917b577165135d38`.",
+          "after": "Historical source revision: `1cde2ff7a71bcf7aecb5d030917b577165135d38`. Current comparison baseline: `96f273df8a5896e6aef0343b60d5a424ba5e2f66`. Scoped static successor; historical claims retain original authority. No independent current admission or runtime binding is implied."
+        },
+        {
+          "historical_utf8_byte_offset": 208,
+          "before": "## Observed implementation",
+          "after": "## Observed historical implementation"
+        },
+        {
+          "historical_utf8_byte_offset": 4152,
+          "before": "## Normative conflict and verification limits",
+          "after": "## Historical normative conflict and verification limits"
+        },
+        {
+          "historical_utf8_byte_offset": 5198,
+          "before": "## Source anchors",
+          "after": "## Bounded current-baseline observations\n\nThe permission service now composes agent and Session policy and rechecks the effective policy before positive settlement. The question source identity is unchanged. The inherited runner comparison is targeted only, so no universal policy-enforcement or lifecycle conclusion is admitted. The historical scope discrepancy above is not certified as current.\n\nToolSafety now delegates contract and inspection responsibilities and integrates hosted settlement; the shell and sandbox sources revise policy/environment composition, process acquisition and bounded capture. The agent-terminal source adopts explicit timeout results and bounded output accounting. These are file-local observations, not evidence of platform confinement or complete secret handling. Controlled defensive regression evidence remains required.\n\nCredential cipher delegates keychain lifecycle and distinguishes pre-migration absence from other storage errors; the credential service source identity is unchanged. Neither observation certifies live keychain protection, preservation, or migration behavior.\n\nThe Session specification now describes conditional profile/backend-dependent confinement instead of categorical unsandboxed behavior. Root terminal attachment guidance and the Session request skill have changed; current request/permission lifecycle wording requires reconciliation with the exact implementation and tests. Retain the original citations as historical anchors.\n\n## Historical source anchors"
+        }
+      ],
+      "claim_families": [
+        {
+          "claim": "Permission, question and runner applicability",
+          "indexes": [
+            0,
+            1,
+            2
+          ],
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Targeted runner comparison remains open; controlled policy-composition, authorization and cancellation evidence required."
+        },
+        {
+          "claim": "Safety composition and confined process lifecycle",
+          "indexes": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Delegated policy, environment and execution integration and platform regression evidence required."
+        },
+        {
+          "claim": "Credential lifecycle and protection",
+          "indexes": [
+            7,
+            8
+          ],
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Controlled keychain and migration/failure evidence required."
+        },
+        {
+          "claim": "Normative security and request guidance",
+          "indexes": [
+            9,
+            10,
+            11
+          ],
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Reconcile authored guidance with exact runtime and request-lifecycle tests."
+        }
+      ],
+      "occurrence_dispositions": [
+        {
+          "index": 0,
+          "id": "S1-R-0808",
+          "path": "packages/core/src/permission.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "2e3d29d3f1ec1fe805d21af091029721c9fa738e",
+          "current_git_blob": "033e26389c2a4fe9e0d58548995f6dc9db941aa2",
+          "route": "CURRENT_DELTA_PRIOR_NOTE_REUSE_CANDIDATE",
+          "claim_family": "Permission, question and runner applicability",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "reuse_notes": [
+            {
+              "id": "S3-R-246",
+              "path": "docs/atlas-genesis-requalification/s3-runtime-integration-deltas-24.json",
+              "git_blob_sha": "0f3a12417c46d7fcdbf549c6ae30cc470463dc2c",
+              "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+            }
+          ],
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 1,
+          "id": "S1-R-0880",
+          "path": "packages/core/src/question.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "cb64c1eb972bc01c6019f52a4fb2e71f37110457",
+          "current_git_blob": "cb64c1eb972bc01c6019f52a4fb2e71f37110457",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Permission, question and runner applicability",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 2,
+          "id": "S1-R-0988",
+          "path": "packages/core/src/session/runner/llm.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "c3ad8d87a58923d40797d38a77ff65367bbe66b6",
+          "current_git_blob": "d5977776acda5e85f370bdcbe98e036e3abde280",
+          "route": "CURRENT_DELTA_PRIOR_NOTE_REUSE_CANDIDATE",
+          "claim_family": "Permission, question and runner applicability",
+          "disposition": "TARGETED_PRIOR_NOTE_HOLD",
+          "reuse_notes": [
+            {
+              "id": "S4-N-063",
+              "path": "docs/atlas-genesis-requalification/s4-host-rag-integration-deltas-13.json",
+              "git_blob_sha": "d7d01bfab5df4f32d7223e8a43ddd8fedb0fa738",
+              "scope": "TARGETED_DELTA_COMPARISON"
+            }
+          ],
+          "explicit_hold": "PRIOR_TARGETED_COMPARISON_NOT_COMPLETE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 3,
+          "id": "S1-R-1014",
+          "path": "packages/core/src/tool-safety.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "effd9af70e95a38de93c9e472bd03728666c4da8",
+          "current_git_blob": "fbfdb6de6bb8fcf82961073e675ca951b469c59d",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Safety composition and confined process lifecycle",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-77.json",
+            "git_blob_sha": "00a902836830a37a7b3659efb3955e34b7da8868",
+            "entry_index": 2,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 4,
+          "id": "S1-R-1021",
+          "path": "packages/core/src/tool/bash.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "6f047c8ba423c3656bbd03ef12f5f41ea6b0c68b",
+          "current_git_blob": "64fc97a002caea5b9408fc4f0e6161d6b2f894ea",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Safety composition and confined process lifecycle",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-static-comparison-followup-71.json",
+            "git_blob_sha": "219be26cd2d8bda340c045d8866fa3a2b2d3a615",
+            "entry_index": 10,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "base_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-66.json",
+            "git_blob_sha": "4fe8f7227d044f0e9e02ea8dc0b72185283fa420",
+            "entry_index": 17,
+            "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 5,
+          "id": "S1-R-1013",
+          "path": "packages/core/src/tool-safety-sandbox.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "61a252c15cc35fa534593413045a6f54a15b6665",
+          "current_git_blob": "f4816ce6927035c879e5cfa8a21d0b90fdb60a73",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Safety composition and confined process lifecycle",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-77.json",
+            "git_blob_sha": "00a902836830a37a7b3659efb3955e34b7da8868",
+            "entry_index": 1,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 6,
+          "id": "S1-R-1018",
+          "path": "packages/core/src/tool/agent-terminal.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "d8cbde3d8436081eb9c3815bea334915e6efef0b",
+          "current_git_blob": "00518053b0cb174c71cc9f7a1053e0cfecd2ab55",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Safety composition and confined process lifecycle",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-77.json",
+            "git_blob_sha": "00a902836830a37a7b3659efb3955e34b7da8868",
+            "entry_index": 3,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 7,
+          "id": "S1-R-0617",
+          "path": "packages/core/src/credential/cipher.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "829dd497e04ee5729a6ab45cd5164bee9430a641",
+          "current_git_blob": "7266b5c695e9cc0213dbf2bd7f741c4f610c033d",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Credential lifecycle and protection",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-73.json",
+            "git_blob_sha": "07708221e40176bad6964e85b372a135d4f0985e",
+            "entry_index": 19,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 8,
+          "id": "S1-R-0616",
+          "path": "packages/core/src/credential.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "3161ca0d7f1e4c68a372acb97234eab80a9024b2",
+          "current_git_blob": "3161ca0d7f1e4c68a372acb97234eab80a9024b2",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Credential lifecycle and protection",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 9,
+          "id": "S1-R-0066",
+          "path": "docs/specs/v2/session.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "e3574b87bc3b12c0eca603f96821a16ec89399fc",
+          "current_git_blob": "056858fcf1275fc7f65b0d98849588f5e457a4d4",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Normative security and request guidance",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-63.json",
+            "git_blob_sha": "9ead602dac479a2beba03f8ff7be0ba9e0989b6f",
+            "entry_index": 0,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 10,
+          "id": "S1-R-0015",
+          "path": "AGENTS.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "ef3b523b0c00aed722582b870c1919188edc4c4f",
+          "current_git_blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+          "route": "CURRENT_DELTA_PRIOR_NOTE_REUSE_CANDIDATE",
+          "claim_family": "Normative security and request guidance",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "reuse_notes": [
+            {
+              "id": "S2-R-014",
+              "path": "docs/atlas-genesis-requalification/s2-locator-and-reuse-overlay-33.json",
+              "git_blob_sha": "9ef44708e4ca150c7ba7d443c448cf5e36121aac",
+              "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+            },
+            {
+              "id": "S3-R-008",
+              "path": "docs/atlas-genesis-requalification/s3-relay-l1-intake-20.json",
+              "git_blob_sha": "586d39962538789465fb9ccbd28e0d144f51ce7f",
+              "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+            },
+            {
+              "id": "S4-R-012",
+              "path": "docs/atlas-genesis-requalification/s4-current-source-delta-notes-05.json",
+              "git_blob_sha": "f70aa7912049a0ec36d655e244287539f9ffb20b",
+              "scope": "COMPLETE_TEXT_DELTA_REVIEW"
+            }
+          ],
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 11,
+          "id": "S1-R-0013",
+          "path": ".orchestra/skills/session-requests-usage/SKILL.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "681da4ff9bd3ae17e8181a7d5ed588aa33d4e1e3",
+          "current_git_blob": "4d121b6e7cec49c2090a8d84eb292483c7649309",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Normative security and request guidance",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-68.json",
+            "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942",
+            "entry_index": 4,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        }
+      ],
+      "build_dependencies": [],
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/reviews/wave-targeted-evidence/source-review-permission-citations/J1-response.json",
+          "sha256": "85587cf4381cb94bb5619d549db487db371389aea5f0308956c9acc33c6104e3"
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/reviews/wave-targeted-evidence/source-review-permission-citations/J2-response.json",
+          "sha256": "fe24c689a16f2041734df1731d9c9463692a11a2a3126aa0c611709984d87554"
+        }
+      ],
+      "retained_historical_gaps": [
+        "Per-Session rules are consumed differently by materialization/capability context and ordinary PermissionV2.configured; universal enforcement is not established.",
+        "The Session spec contains an overbroad unsandboxed-Bash statement.",
+        "Confinement and secret recognition were inspected but not exercised on any OS.",
+        "Fallback credential key-file storage and readable legacy plaintext are explicit implementation limits.",
+        "Current exact semantic scope adjudicated in final/reviews. Historical status text keeps its original time and is not a current runtime verdict."
+      ],
+      "additional_current_evidence_holds": [
+        "Targeted runner comparison remains open; controlled policy-composition, authorization and cancellation evidence required.",
+        "Delegated policy, environment and execution integration and platform regression evidence required.",
+        "Controlled keychain and migration/failure evidence required.",
+        "Reconcile authored guidance with exact runtime and request-lifecycle tests."
+      ],
+      "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED"
+    },
+    {
+      "key": "s1.core.session-admission",
+      "layer": 1,
+      "need": "component",
+      "original": {
+        "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/selected/bodies/s1.core.session-admission.md",
+        "git_blob_sha": "4b793ae3087ef6003f081c56b8db1de3dc1acc80",
+        "sha256": "2535bba77505ed74e7dc2759dce815c8e9684e68e2f0a10fa75f9813192e7ae1",
+        "byte_length": 4261
+      },
+      "candidate": {
+        "encoding": "utf-8",
+        "sha256": "6105aa67108e80f7091ee71839ef6cb2f5dff024097f6deb8a2c0f04cb69cc6d",
+        "byte_length": 6010,
+        "body": "# Session identity and durable prompt admission\n\nLayer: **L1 — pinned factual basis**. Need: `component`. Scope: `orchestra.s1`.\nHistorical source revision: `1cde2ff7a71bcf7aecb5d030917b577165135d38`. Current comparison baseline: `96f273df8a5896e6aef0343b60d5a424ba5e2f66`. Scoped static successor; historical claims retain original authority. No independent current admission or runtime binding is implied.\n\n## Observed historical implementation\n\n`SessionV2` is a process-global facade over storage, events, project resolution and execution routing. `create` chooses a new ID when omitted and returns a stored Session immediately when the supplied ID already exists. Existing identity wins even if the new call requests different creation fields. A concurrent creation that loses `SessionProjector.SessionAlreadyProjected` similarly adopts the recorded Session. A new Session resolves and records its project, emits `Created`, then runs `session-start` hooks; hook outcome does not undo the created Session. [1]\n\n`prompt` generates or uses a message ID, evaluates prompt hooks before durable admission, resolves the prompt, and defaults delivery to `steer`. Hooks are skipped when that ID already names an input or historical projected message; admission then reconciles identity. A new refusal becomes `PromptBlockedError` and is not admitted. `SessionInput.admit` publishes durable `PromptAdmitted`, requires an aggregate sequence and its projection, and returns the stored admission receipt. Only after admission does the facade call `execution.wake`, unless `resume:false` requests admission alone. Exact retry can therefore issue another advisory wake without inserting another input. [1,2]\n\nRetry equivalence compares Session ID, encoded canonical prompt JSON and delivery mode. Conflicting reuse becomes `PromptConflictError`. `promptContext` and creation time participate in projection consistency, rather than in caller retry equivalence. Historical user messages are reconciled only after checking the original durable `Prompted` event, because the projection by itself does not retain delivery. An exact historical retry creates a promoted inbox row; divergence fails. [1,2]\n\n`session_input` stores a message ID, Session foreign key, prompt, optional prompt context, delivery, admitted sequence, optional promoted sequence and creation time. It has distinct indexes for pending delivery, admitted sequence and promoted sequence. Input admission and model visibility are different states: the `PromptAdmitted` projector creates the inbox row; the `Prompted` projector updates promotion and writes the visible user-message projection inside EventV2's event transaction. [2,3,4]\n\n`promoteSteers` selects pending steer rows up to a supplied admission cutoff in sequence order. `promoteNextQueued` selects one oldest pending queue row. Each publishes `Prompted`; this module does not choose provider execution or replay side effects. [2]\n\n## Historical normative intent and limits\n\nRoot AGENTS and the current-slice portion of the Session specification require durable admission before advisory execution and distinguish steer from queue. Those requirements agree with the inspected paths. The specification also contains older V1 bridge/API material, so its entire document is not treated as a current route inventory. [5]\n\nCreation/admission are not proof of a completed model turn, durable execution ownership, exactly-once external effects, or automatic recovery after process death. The observable admission receipt answers “was this input accepted?”; execution and result evidence must be obtained separately. This L1 source reading did not run concurrent retry, storage or HTTP tests.\n\n## Bounded current-baseline observations\n\nThe Session facade comparison is inherited and targeted: archive/active-run coordination and host-boundary changes are noted, but the current creation, hook, retry and admission paths have not been fully requalified. The Session input source adds before/after commit options and integrates recovery input with admission and reconciliation. Preserve the historical durable-admission identity contract as historical until current callers and retry fixtures establish applicability.\n\nCurrent SQL adds local wake-request scheduling state and a pending-wake index, distinguished from the replayable prompt contract. The projector revises revert sequence and context-epoch handling and newest matching shell-row lookup; the message updater retains optional usage provenance and recognizes compaction failure. These declarations do not establish migration, replay or wake delivery. The event source changes transaction composition, ordered notification and durable read handling; database identity follows the canonical opened SQLite path. The two inspected SQLite driver source identities remain unchanged. Exact concurrency, migration and recovery evidence is pending.\n\nCurrent Session documentation distinguishes coalesced follow-up wake after interruption/failure and removal from ordinary interrupt, removes the historical shadow-bridge assertion and retains durable inbox promotion wording. No current route inventory or exactly-once behavior is inferred.\n\n## Historical source anchors\n\n- **1.** `packages/core/src/session.ts:402a192a69bcad6a4b08c695657e24ff5e335f93` — Service layer, create, promptHooks, prompt, lines 264–417,491–518.\n- **2.** `packages/core/src/session/input.ts:d945b00cf43d03b923cc90d51970d47e2dd3a9c2` — admit, reconcileHistorical, equivalent, promotion, lines 48–160,163–252,291–390.\n- **3.** `packages/core/src/session/sql.ts:21b589483ae47f8d924cc58b8d2377525d381cc0` — SessionMessageTable, SessionInputTable, SessionContextEpochTable, lines 133–191.\n- **4.** `packages/core/src/session/projector.ts:e5d7ca7d65d1da035a136557b08e2a264c788da5` — Prompted and PromptAdmitted projectors, lines 283–310.\n- **5.** `docs/specs/v2/session.md:e3574b87bc3b12c0eca603f96821a16ec89399fc` — Current V2 Core Slice, lines 3–52.\n"
+      },
+      "exact_patches": [
+        {
+          "historical_utf8_byte_offset": 131,
+          "before": "Source revision: `1cde2ff7a71bcf7aecb5d030917b577165135d38`.",
+          "after": "Historical source revision: `1cde2ff7a71bcf7aecb5d030917b577165135d38`. Current comparison baseline: `96f273df8a5896e6aef0343b60d5a424ba5e2f66`. Scoped static successor; historical claims retain original authority. No independent current admission or runtime binding is implied."
+        },
+        {
+          "historical_utf8_byte_offset": 193,
+          "before": "## Observed implementation",
+          "after": "## Observed historical implementation"
+        },
+        {
+          "historical_utf8_byte_offset": 2719,
+          "before": "## Normative intent and limits",
+          "after": "## Historical normative intent and limits"
+        },
+        {
+          "historical_utf8_byte_offset": 3466,
+          "before": "## Source anchors",
+          "after": "## Bounded current-baseline observations\n\nThe Session facade comparison is inherited and targeted: archive/active-run coordination and host-boundary changes are noted, but the current creation, hook, retry and admission paths have not been fully requalified. The Session input source adds before/after commit options and integrates recovery input with admission and reconciliation. Preserve the historical durable-admission identity contract as historical until current callers and retry fixtures establish applicability.\n\nCurrent SQL adds local wake-request scheduling state and a pending-wake index, distinguished from the replayable prompt contract. The projector revises revert sequence and context-epoch handling and newest matching shell-row lookup; the message updater retains optional usage provenance and recognizes compaction failure. These declarations do not establish migration, replay or wake delivery. The event source changes transaction composition, ordered notification and durable read handling; database identity follows the canonical opened SQLite path. The two inspected SQLite driver source identities remain unchanged. Exact concurrency, migration and recovery evidence is pending.\n\nCurrent Session documentation distinguishes coalesced follow-up wake after interruption/failure and removal from ordinary interrupt, removes the historical shadow-bridge assertion and retains durable inbox promotion wording. No current route inventory or exactly-once behavior is inferred.\n\n## Historical source anchors"
+        }
+      ],
+      "claim_families": [
+        {
+          "claim": "Session facade and admission identity",
+          "indexes": [
+            0,
+            1
+          ],
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Facade comparison remains targeted; verify current exact identity, retry, hook and recovery semantics."
+        },
+        {
+          "claim": "Durable storage and scheduling intent",
+          "indexes": [
+            2,
+            6,
+            7,
+            8,
+            9
+          ],
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Check migration, transaction ordering, wake delivery and controlled retry/alias evidence."
+        },
+        {
+          "claim": "Projection and message metadata",
+          "indexes": [
+            3,
+            5
+          ],
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Verify current projection, revert/epoch and accounting fixtures."
+        },
+        {
+          "claim": "Authored Session contract",
+          "indexes": [
+            4
+          ],
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Verify route and coordinator behavior rather than infer from prose."
+        }
+      ],
+      "occurrence_dispositions": [
+        {
+          "index": 0,
+          "id": "S1-R-0950",
+          "path": "packages/core/src/session.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "402a192a69bcad6a4b08c695657e24ff5e335f93",
+          "current_git_blob": "db49906e278d66d48c4384994898f8bb36b1769f",
+          "route": "CURRENT_DELTA_PRIOR_NOTE_REUSE_CANDIDATE",
+          "claim_family": "Session facade and admission identity",
+          "disposition": "TARGETED_PRIOR_NOTE_HOLD",
+          "reuse_notes": [
+            {
+              "id": "S4-N-060",
+              "path": "docs/atlas-genesis-requalification/s4-host-rag-integration-deltas-13.json",
+              "git_blob_sha": "d7d01bfab5df4f32d7223e8a43ddd8fedb0fa738",
+              "scope": "TARGETED_DELTA_COMPARISON"
+            }
+          ],
+          "explicit_hold": "PRIOR_TARGETED_COMPARISON_NOT_COMPLETE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 1,
+          "id": "S1-R-0962",
+          "path": "packages/core/src/session/input.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "d945b00cf43d03b923cc90d51970d47e2dd3a9c2",
+          "current_git_blob": "b388aed6e9e88d07e820616f8ed50818534c83db",
+          "route": "CURRENT_DELTA_PRIOR_NOTE_REUSE_CANDIDATE",
+          "claim_family": "Session facade and admission identity",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "reuse_notes": [
+            {
+              "id": "S2-R-408",
+              "path": "docs/atlas-genesis-requalification/s2-wire-shared-rendering-deltas-41.json",
+              "git_blob_sha": "96f9e5884a324061314504c6130198f1db0dfe25",
+              "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+            }
+          ],
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 2,
+          "id": "S1-R-0998",
+          "path": "packages/core/src/session/sql.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "21b589483ae47f8d924cc58b8d2377525d381cc0",
+          "current_git_blob": "21869bee5cb20bade164c2ead9cec921f7beab28",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Durable storage and scheduling intent",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-66.json",
+            "git_blob_sha": "4fe8f7227d044f0e9e02ea8dc0b72185283fa420",
+            "entry_index": 10,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 3,
+          "id": "S1-R-0980",
+          "path": "packages/core/src/session/projector.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "e5d7ca7d65d1da035a136557b08e2a264c788da5",
+          "current_git_blob": "83c0e5428cffd016de33fac8e7d684aace5b7a46",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Projection and message metadata",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-66.json",
+            "git_blob_sha": "4fe8f7227d044f0e9e02ea8dc0b72185283fa420",
+            "entry_index": 6,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 4,
+          "id": "S1-R-0066",
+          "path": "docs/specs/v2/session.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "e3574b87bc3b12c0eca603f96821a16ec89399fc",
+          "current_git_blob": "056858fcf1275fc7f65b0d98849588f5e457a4d4",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Authored Session contract",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-63.json",
+            "git_blob_sha": "9ead602dac479a2beba03f8ff7be0ba9e0989b6f",
+            "entry_index": 0,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 5,
+          "id": "S1-R-0978",
+          "path": "packages/core/src/session/message-updater.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "f0862e38b57053d318d7609d87ee2a7741ca0584",
+          "current_git_blob": "e398d5e98fc5247ddd04dbf0474fe7ac6efe7540",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Projection and message metadata",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-66.json",
+            "git_blob_sha": "4fe8f7227d044f0e9e02ea8dc0b72185283fa420",
+            "entry_index": 5,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 6,
+          "id": "S1-R-0714",
+          "path": "packages/core/src/event.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "fa7a39a0c039770d36523723e75c1f228e1142f0",
+          "current_git_blob": "f2a4537b8066f36fd2ed6fa6c5e7994af4e2b34f",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Durable storage and scheduling intent",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-static-comparison-followup-71.json",
+            "git_blob_sha": "219be26cd2d8bda340c045d8866fa3a2b2d3a615",
+            "entry_index": 0,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "base_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-63.json",
+            "git_blob_sha": "9ead602dac479a2beba03f8ff7be0ba9e0989b6f",
+            "entry_index": 2,
+            "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 7,
+          "id": "S1-R-0622",
+          "path": "packages/core/src/database/database.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "aa519134efff085e960affd9be376b0dc92456e1",
+          "current_git_blob": "8206433cc2402add027407ebaaf3995e181948cd",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Durable storage and scheduling intent",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-63.json",
+            "git_blob_sha": "9ead602dac479a2beba03f8ff7be0ba9e0989b6f",
+            "entry_index": 1,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 8,
+          "id": "S1-R-1425",
+          "path": "packages/effect-drizzle-sqlite/src/effect-sqlite/session.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "e7b9d6b32cd835bdf54d70ba39e92a5839f26968",
+          "current_git_blob": "e7b9d6b32cd835bdf54d70ba39e92a5839f26968",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Durable storage and scheduling intent",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 9,
+          "id": "S1-R-1422",
+          "path": "packages/effect-drizzle-sqlite/src/effect-sqlite/driver.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "f2ffc207d355b4227c39dbc831d7701786330256",
+          "current_git_blob": "f2ffc207d355b4227c39dbc831d7701786330256",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Durable storage and scheduling intent",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        }
+      ],
+      "build_dependencies": [],
+      "historical_review_refs": [
+        {
+          "commit": "9fd024a34e76d2e9328e1f793ef1f69fbf606e51",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/01-sessions/judgments/a1-config-v1-j1.json",
+          "sha256": "a32b7bec928315cdd77f7fdb32909f5ee5d316eb576816a1cce9985b632d8ff7"
+        },
+        {
+          "commit": "9fd024a34e76d2e9328e1f793ef1f69fbf606e51",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/01-sessions/judgments/a1-config-v1-j2.json",
+          "sha256": "fd2dd0e2d76379e7d4e128b1fa1e77ce81cf95dd8bc5ef18051475f641187349"
+        }
+      ],
+      "retained_historical_gaps": [
+        "Runtime retry races and crash behavior were not executed; source evidence only.",
+        "The Session spec contains historical V1/route sections and must not be promoted wholesale to current API authority."
+      ],
+      "additional_current_evidence_holds": [
+        "Facade comparison remains targeted; verify current exact identity, retry, hook and recovery semantics.",
+        "Check migration, transaction ordering, wake delivery and controlled retry/alias evidence.",
+        "Verify current projection, revert/epoch and accounting fixtures.",
+        "Verify route and coordinator behavior rather than infer from prose."
+      ],
+      "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED"
+    },
+    {
+      "key": "s1.core.session-execution",
+      "layer": 1,
+      "need": "flow",
+      "original": {
+        "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/selected/bodies/s1.core.session-execution.md",
+        "git_blob_sha": "c29cc10dae24821077c769d286c6e3ec6ce0fa9a",
+        "sha256": "470ddb1eacfe7294071893968d7de999c90ea98cb0fd48c48e0730ded51d1663",
+        "byte_length": 4574
+      },
+      "candidate": {
+        "encoding": "utf-8",
+        "sha256": "7aa097d4de37d20d1361b9566ebddd0b3e1b124b5c539653c944e7b7dbf478c2",
+        "byte_length": 5963,
+        "body": "# Local Session execution, continuation and interruption\n\nLayer: **L1 — pinned factual basis**. Need: `flow`. Scope: `orchestra.s1`.\nHistorical source revision: `1cde2ff7a71bcf7aecb5d030917b577165135d38`. Current comparison baseline: `96f273df8a5896e6aef0343b60d5a424ba5e2f66`. Scoped static successor; historical claims retain original authority. No independent current admission or runtime binding is implied.\n\n## Observed historical implementation\n\n`SessionExecution` exposes active IDs, explicit resume, advisory wake, interrupt, exclusive operations and `withRunner`. The local implementation owns one `SessionRunCoordinator`; a drain looks up the Session through `SessionStore`, then obtains the runner from `LocationServiceMap.get(session.location)`. No Session ID is a layer-construction input. The recording-only `noopLayer` does not execute; requesting its runner dies explicitly. [1,2]\n\nThe coordinator keeps an in-memory map keyed by Session. Explicit `run` starts idle work with `force:true` or joins an active entry. Only a starter opting into `interruptOnCancel` owns cancellation; a joining waiter does not. `wake` coalesces pending work and starts non-forced drains when idle. `exclusive` refuses busy work or waits when requested. `stop` clears the pending wake and interrupts the exact current entry. Different keys can execute concurrently; none of this state is a durable cluster lease. [3]\n\nAt the start of a provider attempt the runner checks the stored Location against its bound Location, consults `TaskGovernance.beforeTurn`, selects the agent, initializes missing System Context before promotion, then promotes eligible inputs. New input resets the provider-turn allowance. A queue promotion takes one queued input and the eligible steer batch. It loads projected history using the context baseline sequence and prepares catalog definitions. The last allowed provider turn advertises no tools. [4]\n\nThe ordinary turn has one explicit `llm.stream(request)`. A selected registered `ExecutionHost` instead receives one host stream with history and controlled execution/authorization ports. A missing named host is a defect. For ordinary local tools, the publisher records the complete call before its child settlement starts. The runner waits for all started settlements after provider-stream completion before continuation. Hosted-engine Orchestra calls also pass through registry settlement, but are projected as provider-executed events. [4]\n\nNon-forced drains do nothing when neither steer nor queue is pending. Before productive work they fail tools left projected as running by an earlier process. The inner loop continues for settled local calls or pending steering; only when it would become idle does the outer loop promote the next queue input. Interruption clears tool fibers, records interruption outcomes where appropriate, and cancels the Session's open permission and question requests. A runner failure outside a provider turn records a failed assistant step when possible. [4,5]\n\n## Historical normative intent and real limits\n\nThe process-local map is the execution ownership boundary. EventV2 replay-owner fields do not make it clustered. Root AGENTS and the runner comments reserve durable multi-node ownership, durable execution status and post-crash provider continuation for future work. An interrupted drain preserves already admitted inbox data for later wake/resume; it does not silently rerun abandoned side effects. [3,4,5]\n\nThe runner's checkbox comment is not a complete feature census: later code implements snapshots and compaction paths that older unchecked items still mention. Statements here follow executable branches. General retry bounding, identical-tool-loop control and stale runtime-attachment semantics are not established merely by the provider-turn step limit. Hosted engine internals are outside this L1 authority; their implementations belong to the engine-adapter owner. No provider request, shell command or product test was executed for this evidence.\n\n## Bounded current-baseline observations\n\nThe current SessionExecution interface adds a typed missing-session resume error and explicit interrupt/exclusive options. The former inline local implementation is now a compatibility re-export from host/session-execution; a stable import path is not proof that the historical drain implementation remains identical. The coordinator adds opt-in pending-wake discard for interruption and exclusivity; default handling retains a recorded follow-up wake. Exclusive completion joins its actual owner and handles interruption before work starts. Controlled lifecycle fixtures and delegated host composition remain unqualified.\n\nThe inherited runner comparison is targeted and records hosted-context/recovery composition changes only. Historical provider-turn, settlement, interruption and side-effect claims are not carried forward as current behavior without the remaining runner and consumer evidence. The Session spec now distinguishes coalesced follow-up wake and removal from ordinary interruption. This authored contract is not execution evidence and does not establish distributed ownership.\n\n## Historical source anchors\n\n- **1.** `packages/core/src/session/execution.ts:a0af7f2c15cb10366d493b3d4eb971d3d28c1618` — Interface, noopLayer, lines 12–53.\n- **2.** `packages/core/src/session/execution/local.ts:e7b758462abfd388f937fb18b79f82f2733dffad` — local drain routing, lines 10–55.\n- **3.** `packages/core/src/session/run-coordinator.ts:526a1e28f6027d744a95f145159be9cc59109ac2` — make, run, wake, exclusive, stop, lines 10–153.\n- **4.** `packages/core/src/session/runner/llm.ts:c3ad8d87a58923d40797d38a77ff65367bbe66b6` — runTurnAttempt, providerStream, drain, interruption, lines 67–115,185–270,289–357,427–580,616–682.\n- **5.** `docs/specs/v2/session.md:e3574b87bc3b12c0eca603f96821a16ec89399fc` — execution and follow-up contract, lines 22–52,212–219.\n"
+      },
+      "exact_patches": [
+        {
+          "historical_utf8_byte_offset": 135,
+          "before": "Source revision: `1cde2ff7a71bcf7aecb5d030917b577165135d38`.",
+          "after": "Historical source revision: `1cde2ff7a71bcf7aecb5d030917b577165135d38`. Current comparison baseline: `96f273df8a5896e6aef0343b60d5a424ba5e2f66`. Scoped static successor; historical claims retain original authority. No independent current admission or runtime binding is implied."
+        },
+        {
+          "historical_utf8_byte_offset": 197,
+          "before": "## Observed implementation",
+          "after": "## Observed historical implementation"
+        },
+        {
+          "historical_utf8_byte_offset": 2794,
+          "before": "## Normative intent and real limits",
+          "after": "## Historical normative intent and real limits"
+        },
+        {
+          "historical_utf8_byte_offset": 3790,
+          "before": "## Source anchors",
+          "after": "## Bounded current-baseline observations\n\nThe current SessionExecution interface adds a typed missing-session resume error and explicit interrupt/exclusive options. The former inline local implementation is now a compatibility re-export from host/session-execution; a stable import path is not proof that the historical drain implementation remains identical. The coordinator adds opt-in pending-wake discard for interruption and exclusivity; default handling retains a recorded follow-up wake. Exclusive completion joins its actual owner and handles interruption before work starts. Controlled lifecycle fixtures and delegated host composition remain unqualified.\n\nThe inherited runner comparison is targeted and records hosted-context/recovery composition changes only. Historical provider-turn, settlement, interruption and side-effect claims are not carried forward as current behavior without the remaining runner and consumer evidence. The Session spec now distinguishes coalesced follow-up wake and removal from ordinary interruption. This authored contract is not execution evidence and does not establish distributed ownership.\n\n## Historical source anchors"
+        }
+      ],
+      "claim_families": [
+        {
+          "claim": "Execution contract, local host routing and coordinator",
+          "indexes": [
+            0,
+            1,
+            2
+          ],
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Inspect delegated host and validate exact wake, exclusive-owner and interruption fixtures."
+        },
+        {
+          "claim": "Runner and continuation applicability",
+          "indexes": [
+            3
+          ],
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Inherited targeted comparison is incomplete; no current provider/host or side-effect behavior certified."
+        },
+        {
+          "claim": "Authored lifecycle guidance",
+          "indexes": [
+            4
+          ],
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Verify exact route, runner and coordinator behavior with controlled receipts."
+        }
+      ],
+      "occurrence_dispositions": [
+        {
+          "index": 0,
+          "id": "S1-R-0958",
+          "path": "packages/core/src/session/execution.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "a0af7f2c15cb10366d493b3d4eb971d3d28c1618",
+          "current_git_blob": "3ed950f9413ae75e7d4cacb0323a983097d37575",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Execution contract, local host routing and coordinator",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-66.json",
+            "git_blob_sha": "4fe8f7227d044f0e9e02ea8dc0b72185283fa420",
+            "entry_index": 4,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 1,
+          "id": "S1-R-0959",
+          "path": "packages/core/src/session/execution/local.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "e7b758462abfd388f937fb18b79f82f2733dffad",
+          "current_git_blob": "6a4b4a2ac9e5a319ed7606347356af136c26fc7a",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Execution contract, local host routing and coordinator",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-64.json",
+            "git_blob_sha": "71a517d2bdc8da44450a7d7a2d77f5ebc7b0bd15",
+            "entry_index": 5,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 2,
+          "id": "S1-R-0983",
+          "path": "packages/core/src/session/run-coordinator.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "526a1e28f6027d744a95f145159be9cc59109ac2",
+          "current_git_blob": "3cfc203b1aec833c94d115482aef48269da0782a",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Execution contract, local host routing and coordinator",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-66.json",
+            "git_blob_sha": "4fe8f7227d044f0e9e02ea8dc0b72185283fa420",
+            "entry_index": 7,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 3,
+          "id": "S1-R-0988",
+          "path": "packages/core/src/session/runner/llm.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "c3ad8d87a58923d40797d38a77ff65367bbe66b6",
+          "current_git_blob": "d5977776acda5e85f370bdcbe98e036e3abde280",
+          "route": "CURRENT_DELTA_PRIOR_NOTE_REUSE_CANDIDATE",
+          "claim_family": "Runner and continuation applicability",
+          "disposition": "TARGETED_PRIOR_NOTE_HOLD",
+          "reuse_notes": [
+            {
+              "id": "S4-N-063",
+              "path": "docs/atlas-genesis-requalification/s4-host-rag-integration-deltas-13.json",
+              "git_blob_sha": "d7d01bfab5df4f32d7223e8a43ddd8fedb0fa738",
+              "scope": "TARGETED_DELTA_COMPARISON"
+            }
+          ],
+          "explicit_hold": "PRIOR_TARGETED_COMPARISON_NOT_COMPLETE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 4,
+          "id": "S1-R-0066",
+          "path": "docs/specs/v2/session.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "e3574b87bc3b12c0eca603f96821a16ec89399fc",
+          "current_git_blob": "056858fcf1275fc7f65b0d98849588f5e457a4d4",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Authored lifecycle guidance",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-63.json",
+            "git_blob_sha": "9ead602dac479a2beba03f8ff7be0ba9e0989b6f",
+            "entry_index": 0,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        }
+      ],
+      "build_dependencies": [],
+      "historical_review_refs": [
+        {
+          "commit": "9fd024a34e76d2e9328e1f793ef1f69fbf606e51",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/01-sessions/judgments/a1-config-v1-j1.json",
+          "sha256": "a32b7bec928315cdd77f7fdb32909f5ee5d316eb576816a1cce9985b632d8ff7"
+        },
+        {
+          "commit": "9fd024a34e76d2e9328e1f793ef1f69fbf606e51",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/01-sessions/judgments/a1-config-v1-j2.json",
+          "sha256": "fd2dd0e2d76379e7d4e128b1fa1e77ce81cf95dd8bc5ef18051475f641187349"
+        }
+      ],
+      "retained_historical_gaps": [
+        "Durable multi-node ownership and automatic post-crash provider recovery are explicitly not implemented by this local coordinator.",
+        "ExecutionHost internals are a separate owner boundary; only the Core port and invocation path are inspected.",
+        "No runtime or product test result was obtained."
+      ],
+      "additional_current_evidence_holds": [
+        "Inspect delegated host and validate exact wake, exclusive-owner and interruption fixtures.",
+        "Inherited targeted comparison is incomplete; no current provider/host or side-effect behavior certified.",
+        "Verify exact route, runner and coordinator behavior with controlled receipts."
+      ],
+      "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED"
+    },
+    {
+      "key": "s1.core.tools",
+      "layer": 1,
+      "need": "component",
+      "original": {
+        "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/bodies/s1.core.tools.md",
+        "git_blob_sha": "de02ce954792dc01b625d6c07271c686f2ac236d",
+        "sha256": "338e9c518fe457475f26988d440659531651c0886a3f56bf117bc955b27a1787",
+        "byte_length": 5492
+      },
+      "candidate": {
+        "encoding": "utf-8",
+        "sha256": "a07224cd77ffb52dd1b75f8026fd5dda0dc1962966f908c2c5fb2ca5932f2ab8",
+        "byte_length": 7073,
+        "body": "# Canonical tools, settlement and output retention\n\nLayer: **L1 — pinned factual basis**. Need: `component`. Scope: `orchestra.s1`.\nHistorical source revision: `1cde2ff7a71bcf7aecb5d030917b577165135d38`. Current comparison baseline: `96f273df8a5896e6aef0343b60d5a424ba5e2f66`. Scoped static successor; historical claims retain original authority. No independent current admission or runtime binding is implied.\n\n## Observed historical implementation\n\n`Tool.make` produces an opaque value whose private runtime derives a definition, decodes input, executes the leaf, validates/encodes output and produces structured/model content. Invalid input or output becomes `ToolFailure`. `Tool.dynamic` deliberately passes input through undecoded because its external owner, such as an MCP server, owns JSON Schema validation. A dynamic definition therefore is not evidence of local input decoding. Tool names must match the declared 1–64-character identifier pattern. On-demand and whole-tool permission metadata affect catalog presentation; they do not grant execution authority. [1]\n\nApplication registration replaces the entry for the same name in its process-level map. Location registrations overlay that map; the latest active Location entry wins, and its Scope cleanup removes only its token. The nested tool AGENTS states broader scoped-registration intent. The application registration implementation shown does not provide a scoped stack or token cleanup. Materialization captures eligible registration identities and derived definitions. Settlement checks the current identity against the captured identity and returns a stale-call error after replacement/removal, instead of dispatching to a different tool under an old definition. It captures the selected executable at settlement start. [2,3]\n\n`ToolRegistry` wraps canonical settlement in `ToolSafety`, inspects outputs, bounds contextual output through `ToolOutputStore`, then applies optional Lean projection only where the generic bound left the result whole. Declared typed tool failures become tool results; mixed interruption/defect causes are preserved. Failed text is bounded through the same managed-output path. Registry code does not acquire `PermissionV2.Service`; resource/action permission remains the leaf's responsibility, distinct from the registry's safety wrapper and catalog filtering. [3,4]\n\nThe output store defaults to 2,000 lines and 50 KiB of contextual text, with configuration overrides. It keeps a bounded head/tail preview and saves full contextual text under the managed `tool-output` directory when exceeded. Structured output and file parts are retained in the returned output shape; this is not a global cap on every possible payload. Retention scans delete old `tool_*` files after seven days, with an hourly globally composed cleanup layer. Managed paths remain observable in public settlement results. [5]\n\n`read` resolves paths through `LocationMutation`, authorizes an external directory when required, inspects the target, then asks the `read` permission before content retrieval. It pages text/directories and supports JPEG/PNG/GIF/WebP attachments; other base64 binary content is rejected. Its own advertised description refuses PDFs, Office files, archives and non-UTF-8 text. The older Session spec's broad “base64 binary content” description is not the current leaf contract. [6,8]\n\n`apply_patch` parses all hunks, rejects moves, resolves all targets, approves external directories and one `edit` batch, and preflights existing update/delete targets. Commits are sequential; updates use `writeIfUnchanged`. A later failure reports the earlier applied resources. This is intentionally not an atomic multi-file rollback API. [7]\n\n## Historical normative intent and limits\n\nThe nested tool AGENTS requires one canonical representation, scoped registration, captured leaf policy and generic output bounding at settlement. It identifies plugin canonical registration and Session-scoped MCP registrations as unfinished designs, and an opaque replacement for exposed managed paths as future work. [4]\n\nThese sources establish the dispatch and representative leaf boundaries. Other tool leaves, Lean producer attestation/recall and platform-specific file mutation remain separately owned leaf detail. Producer capture loss, generic model truncation and Lean summarization are different operations; a model preview is not proof of complete original capture. No tool invocation or tool test ran here.\n\n## Bounded current-baseline observations\n\nTool definitions now expose an opt-in strict input-property policy; this is not a blanket decoding contract. Application registration delegates ordinary name validation. Current registry composition introduces scoped provenance, registration identity, hosted authorization, retained read handling and success-bound observations. Caller adoption, authority checks, collision and settlement behavior remain subject to exact controlled evidence.\n\nThe output store introduces bounded retained artifacts, ownership receipts, identity-checked retrieval/removal and projection-aware sampling. Internal retention does not establish source authorization or guarantee full producer capture. Current ownership guidance distinguishes producer capture from the common model-output bound. Cleanup, recovery and receipt consumers require separate validation.\n\nThe read contract now covers typed selections, source/revision evidence, retained rendering and comparisons, distinguishing retained content from live source. Apply patch records successful target changes and preserves permission-specific errors. Exact current file authority, revision, content format, retention, transaction and consumer behavior remains unqualified. Session and tool guidance are authored intent, not operational evidence.\n\n## Historical source anchors\n\n- **1.** `packages/core/src/tool/tool.ts:2ecde42373ef59b1bf2352e6272141a610feea16` — Tool.make, dynamic, registration and metadata, lines 11–77,82–177,180–216.\n- **2.** `packages/core/src/tool/application-tools.ts:1633897cd6c71cc3abdd22901829b95af2dd96aa` — process-scoped register, lines 21–57.\n- **3.** `packages/core/src/tool/registry.ts:ab6a6dc2f8c993aec804ebdfc73d89885e8a1453` — settleWith and materialize, lines 90–180,243–296,314–337.\n- **4.** `packages/core/src/tool/AGENTS.md:98ab3e6cc58259a418b7ab80d939295a21eeba2e` — architecture, permission/output boundaries and gaps, lines 1–63.\n- **5.** `packages/core/src/tool-output-store.ts:605a99e72e0482a998e2521a26f025589f81da68` — limits, bound and retention, lines 16–59,126–140,156–238.\n- **6.** `packages/core/src/tool/read.ts:1e38e74b7231691a31d2ba217267326e74189558` — advertised contract and leaf execution, lines 17–29,41–109.\n- **7.** `packages/core/src/tool/apply-patch.ts:c8ba6c68abbd121db47475f17163d72c381f55f9` — preflight, permission and sequential commit, lines 93–219.\n- **8.** `docs/specs/v2/session.md:e3574b87bc3b12c0eca603f96821a16ec89399fc` — earlier tool slice descriptions, lines 193–210.\n"
+      },
+      "exact_patches": [
+        {
+          "historical_utf8_byte_offset": 134,
+          "before": "Source revision: `1cde2ff7a71bcf7aecb5d030917b577165135d38`.",
+          "after": "Historical source revision: `1cde2ff7a71bcf7aecb5d030917b577165135d38`. Current comparison baseline: `96f273df8a5896e6aef0343b60d5a424ba5e2f66`. Scoped static successor; historical claims retain original authority. No independent current admission or runtime binding is implied."
+        },
+        {
+          "historical_utf8_byte_offset": 196,
+          "before": "## Observed implementation",
+          "after": "## Observed historical implementation"
+        },
+        {
+          "historical_utf8_byte_offset": 3505,
+          "before": "## Normative intent and limits",
+          "after": "## Historical normative intent and limits"
+        },
+        {
+          "historical_utf8_byte_offset": 4258,
+          "before": "## Source anchors",
+          "after": "## Bounded current-baseline observations\n\nTool definitions now expose an opt-in strict input-property policy; this is not a blanket decoding contract. Application registration delegates ordinary name validation. Current registry composition introduces scoped provenance, registration identity, hosted authorization, retained read handling and success-bound observations. Caller adoption, authority checks, collision and settlement behavior remain subject to exact controlled evidence.\n\nThe output store introduces bounded retained artifacts, ownership receipts, identity-checked retrieval/removal and projection-aware sampling. Internal retention does not establish source authorization or guarantee full producer capture. Current ownership guidance distinguishes producer capture from the common model-output bound. Cleanup, recovery and receipt consumers require separate validation.\n\nThe read contract now covers typed selections, source/revision evidence, retained rendering and comparisons, distinguishing retained content from live source. Apply patch records successful target changes and preserves permission-specific errors. Exact current file authority, revision, content format, retention, transaction and consumer behavior remains unqualified. Session and tool guidance are authored intent, not operational evidence.\n\n## Historical source anchors"
+        }
+      ],
+      "claim_families": [
+        {
+          "claim": "Canonical definitions and registration",
+          "indexes": [
+            0,
+            1
+          ],
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Verify caller opt-in, schema decoding, name policy and collision tests."
+        },
+        {
+          "claim": "Canonical settlement and managed retention",
+          "indexes": [
+            2,
+            3,
+            4
+          ],
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Verify delegated settlement, authority, output retention, cleanup and reference lifecycle."
+        },
+        {
+          "claim": "Representative file tool boundaries",
+          "indexes": [
+            5,
+            6
+          ],
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Verify current source/revision, permission, read-record and mutation regressions."
+        },
+        {
+          "claim": "Authored Session/tool guidance",
+          "indexes": [
+            7
+          ],
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Reconcile current normative text with exact current leaf and registry behavior."
+        }
+      ],
+      "occurrence_dispositions": [
+        {
+          "index": 0,
+          "id": "S1-R-1039",
+          "path": "packages/core/src/tool/tool.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "2ecde42373ef59b1bf2352e6272141a610feea16",
+          "current_git_blob": "76449eded478349fcaf62b197b7a3d593b4ec7d2",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Canonical definitions and registration",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-66.json",
+            "git_blob_sha": "4fe8f7227d044f0e9e02ea8dc0b72185283fa420",
+            "entry_index": 19,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 1,
+          "id": "S1-R-1019",
+          "path": "packages/core/src/tool/application-tools.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "1633897cd6c71cc3abdd22901829b95af2dd96aa",
+          "current_git_blob": "cbd002ff6833d2fb8b1497b4177b6191362b0a8d",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Canonical definitions and registration",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-77.json",
+            "git_blob_sha": "00a902836830a37a7b3659efb3955e34b7da8868",
+            "entry_index": 4,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 2,
+          "id": "S1-R-1036",
+          "path": "packages/core/src/tool/registry.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "ab6a6dc2f8c993aec804ebdfc73d89885e8a1453",
+          "current_git_blob": "114c78c674792cfca6ce06ddc3528015afc9f19a",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Canonical settlement and managed retention",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-static-comparison-followup-71.json",
+            "git_blob_sha": "219be26cd2d8bda340c045d8866fa3a2b2d3a615",
+            "entry_index": 11,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "base_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-66.json",
+            "git_blob_sha": "4fe8f7227d044f0e9e02ea8dc0b72185283fa420",
+            "entry_index": 18,
+            "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 3,
+          "id": "S1-R-1015",
+          "path": "packages/core/src/tool/AGENTS.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "98ab3e6cc58259a418b7ab80d939295a21eeba2e",
+          "current_git_blob": "be8f7a3182aed6554fe9767002743e825a27fe69",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Canonical settlement and managed retention",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-static-comparison-followup-70.json",
+            "git_blob_sha": "7934dae60000cb119a36068659d41bda0fe677fd",
+            "entry_index": 1,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "base_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-66.json",
+            "git_blob_sha": "4fe8f7227d044f0e9e02ea8dc0b72185283fa420",
+            "entry_index": 16,
+            "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 4,
+          "id": "S1-R-1012",
+          "path": "packages/core/src/tool-output-store.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "605a99e72e0482a998e2521a26f025589f81da68",
+          "current_git_blob": "0f3254365c63fe2bb38672af4dbba19a0b1c3dad",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Canonical settlement and managed retention",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-static-comparison-followup-71.json",
+            "git_blob_sha": "219be26cd2d8bda340c045d8866fa3a2b2d3a615",
+            "entry_index": 9,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "base_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-66.json",
+            "git_blob_sha": "4fe8f7227d044f0e9e02ea8dc0b72185283fa420",
+            "entry_index": 15,
+            "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 5,
+          "id": "S1-R-1035",
+          "path": "packages/core/src/tool/read.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "1e38e74b7231691a31d2ba217267326e74189558",
+          "current_git_blob": "3ba303aab14f9b28595b90c5c2871d91fc066085",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Representative file tool boundaries",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-static-comparison-followup-71.json",
+            "git_blob_sha": "219be26cd2d8bda340c045d8866fa3a2b2d3a615",
+            "entry_index": 1,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "base_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-63.json",
+            "git_blob_sha": "9ead602dac479a2beba03f8ff7be0ba9e0989b6f",
+            "entry_index": 4,
+            "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 6,
+          "id": "S1-R-1020",
+          "path": "packages/core/src/tool/apply-patch.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "c8ba6c68abbd121db47475f17163d72c381f55f9",
+          "current_git_blob": "f1699d12b8710b199737a7744b1fac1c19e71915",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Representative file tool boundaries",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-77.json",
+            "git_blob_sha": "00a902836830a37a7b3659efb3955e34b7da8868",
+            "entry_index": 5,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 7,
+          "id": "S1-R-0066",
+          "path": "docs/specs/v2/session.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "e3574b87bc3b12c0eca603f96821a16ec89399fc",
+          "current_git_blob": "056858fcf1275fc7f65b0d98849588f5e457a4d4",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Authored Session/tool guidance",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-63.json",
+            "git_blob_sha": "9ead602dac479a2beba03f8ff7be0ba9e0989b6f",
+            "entry_index": 0,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        }
+      ],
+      "build_dependencies": [],
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/reviews/wave-corrected-deltas/source-review-tools-core-delta/J1-response.json",
+          "sha256": "92835c7aa30a96b9b4bf994f6d32e34b78a56ebb38345f034543f9c1533bbefc"
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/reviews/wave-corrected-deltas/source-review-tools-core-delta/J2-response.json",
+          "sha256": "10a61a2eed8d1a668ebda78ff578b0b4749a0a08986a62a971aca124b80bf667"
+        }
+      ],
+      "retained_historical_gaps": [
+        "Plugin canonical tool registration, Session-scoped MCP registration and opaque managed-output references are documented future work.",
+        "The older Session spec overstates arbitrary binary read support.",
+        "Other leaf implementations and Lean attestation internals need targeted source reads before behavior-specific modifications.",
+        "Current exact semantic scope adjudicated in final/reviews. Historical status text keeps its original time and is not a current runtime verdict."
+      ],
+      "additional_current_evidence_holds": [
+        "Verify caller opt-in, schema decoding, name policy and collision tests.",
+        "Verify delegated settlement, authority, output retention, cleanup and reference lifecycle.",
+        "Verify current source/revision, permission, read-record and mutation regressions.",
+        "Reconcile current normative text with exact current leaf and registry behavior."
+      ],
+      "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED"
+    }
+  ],
+  "limits": [
+    "Original bodies verified by SHA-256 and UTF-8 length. Historical anchors retained; current notes are explicitly scoped and no historical body is overwritten.",
+    "Every original ordered occurrence has a claim family and route disposition. Targeted prior evidence is not upgraded to complete comparison. No semantic admission or runtime authority inferred.",
+    "No product code edits, CI, independent votes, native binding, publication or activation."
+  ],
+  "state": "SCOPED_BODY_CANDIDATES_NOT_ADMITTED"
+}
