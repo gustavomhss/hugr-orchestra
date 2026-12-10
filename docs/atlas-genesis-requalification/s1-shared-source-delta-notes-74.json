@@ -1,0 +1,604 @@
+{
+  "schema": "genesis-s1-shared-source-delta-notes/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "routing": {
+    "path": "docs/atlas-genesis-requalification/s1-shared-source-routing-61.json",
+    "git_blob_sha": "0f070907138762ce8dd160bdcc98edd0ff1d0b29",
+    "commit": "a9479030bc53e8f264dfdba2418f1373fd3ad27e"
+  },
+  "previous": {
+    "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-73.json",
+    "git_blob_sha": "07708221e40176bad6964e85b372a135d4f0985e",
+    "commit": "a9479030bc53e8f264dfdba2418f1373fd3ad27e"
+  },
+  "counts": {
+    "noted_groups": 17,
+    "noted_edges": 17,
+    "complete_static_comparisons": 17,
+    "targeted_static_comparisons": 0,
+    "targeted_edges": 0,
+    "cumulative_noted_groups": 212,
+    "cumulative_noted_edges": 376,
+    "cumulative_complete_static_comparisons": 212,
+    "cumulative_targeted_static_comparisons": 0,
+    "cumulative_targeted_edges": 0,
+    "groups_without_notes": 179,
+    "edges_without_notes": 179
+  },
+  "entries": [
+    {
+      "id": "S1-R-0698",
+      "path": "packages/core/src/database/schema.gen.ts",
+      "historical_git_blob": "2e01fa23299801b9ff3d19959cad33b7c87ae972",
+      "historical_sha256": "f5213fd40afee89a700bb85a071cc932f697e0cd6206417f78f9b134d580b05e",
+      "current_git_blob": "62541f2d1c8e6ecbb40d37555d49dd2ed4413beb",
+      "consumers": [
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 79,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_STRUCTURAL_COMPARISON",
+      "comparison": {
+        "method": "complete expanded DDL entity comparison; separate physical full-text LCS counts",
+        "historical_line_slots": 1072,
+        "current_line_slots": 1029,
+        "removed_line_operations": 386,
+        "added_line_operations": 343,
+        "git_blob_pair_matched": true,
+        "structure": {
+          "method": "Exhaustive extraction of literal tx.run DDL from both primary files and current Board helper; expand board.tables(tx) and board.indexes(tx) at exact call positions. Compare by unique entity kind/name, trimming line boundaries and joining nonempty lines; preserve content inside lines. Enumerate residual wrapper and delegation statements. This is static normalized DDL equality, not byte equality or runtime SQL execution.",
+          "current_board": {
+            "path": "packages/core/src/database/schema-board.gen.ts",
+            "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+            "git_blob_sha": "1c1a9e642cd911516ed754259a8e3a8a71c6ae74",
+            "table_statements": 17,
+            "index_statements": 13
+          },
+          "historical": {
+            "total": 115,
+            "tables": 63,
+            "indexes": 52
+          },
+          "current": {
+            "primary_statements": 118,
+            "expanded_statements": 148,
+            "tables": 87,
+            "indexes": 61
+          },
+          "unknown_statements": 0,
+          "duplicate_entity_keys": 0,
+          "unchanged_normalized_statements": 101,
+          "changed_statements": 10,
+          "added_statements": 37,
+          "removed_statements": 4,
+          "shared_entities": 111,
+          "shared_order_lcs": 111,
+          "added_tables": [
+            "activity_action_ledger",
+            "activity_apply",
+            "activity_arm",
+            "activity_artifact_move_attempt",
+            "activity_artifact_move",
+            "activity_attestation_ledger",
+            "activity_empty_batch",
+            "activity_empty_member",
+            "activity_quarantine_custody",
+            "activity_restore",
+            "activity_stop_reservation",
+            "activity_stop_reservation_target",
+            "activity_suspension_ledger",
+            "artifact_worktree_opt_in",
+            "artifact_worktree_placement",
+            "session_execution_attempt",
+            "session_execution_state",
+            "session_execution_tool",
+            "inbox_account",
+            "inbox_calendar",
+            "inbox_draft",
+            "inbox_egress",
+            "inbox_feed",
+            "inbox_row",
+            "inbox_slack",
+            "rag_vector"
+          ],
+          "added_indexes": [
+            "activity_apply_target_generation_idx",
+            "activity_arm_target_generation_idx",
+            "activity_artifact_move_registration_hash_idx",
+            "activity_attestation_ledger_approval_id_idx",
+            "activity_empty_member_reservation_target_idx",
+            "activity_stop_reservation_target_idx",
+            "session_execution_attempt_session_idx",
+            "session_execution_attempt_phase_idx",
+            "session_execution_open_attempt_idx",
+            "rag_vector_location_idx",
+            "session_input_wake_pending_idx"
+          ],
+          "removed_tables": [
+            "economy_attempt",
+            "economy_envelope"
+          ],
+          "removed_indexes": [
+            "economy_attempt_admission_key_idx",
+            "economy_attempt_envelope_idx"
+          ],
+          "changed_tables": {
+            "board_check": [
+              "receipt"
+            ],
+            "board_ci_run": [
+              "billing_known",
+              "discovered_pr",
+              "observed_pr"
+            ],
+            "board_issue": [
+              "ci_scanned_pr",
+              "ci_pr_revision",
+              "ci_scanned_revision"
+            ],
+            "board_note": [
+              "attempt",
+              "session_id"
+            ],
+            "board_project": [
+              "review_tier",
+              "review_accepted_unavailable"
+            ],
+            "capability_artifact": [
+              "placement"
+            ],
+            "project_directory": [
+              "registration_id",
+              "nonempty registration constraint"
+            ],
+            "rag_pipeline": [
+              "embedding_model",
+              "query_model",
+              "dimension",
+              "numeric_type",
+              "metric"
+            ],
+            "rag_revision": [
+              "embedding_model"
+            ],
+            "session_input": [
+              "wake_requested"
+            ]
+          },
+          "wrapper_changes": [
+            "imports current schema-board.gen",
+            "delegates Board tables and indexes at their former positions",
+            "helper exposes tables and indexes Effect methods; all literal SQL accounted for"
+          ]
+        }
+      },
+      "note": "Generated database schema is now split with Board table/index calls. Exhaustive extraction and comparison of the full expanded DDL accounted for all 115 historical and 148 current unique named entities; 101 identical normalized statements, ten changed tables, 37 additions and four removals. All 111 shared entities preserve their relative order. See structured evidence for exact entity accounting and changed DDL.",
+      "remaining": "Migration history, persisted data compatibility, service-level behavior and upgrade/fresh-install parity are not established by a static DDL comparison.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0707",
+      "path": "packages/core/src/effect/app-node-platform.ts",
+      "historical_git_blob": "3238fc642c5124e9de82de23d4c6a8bbb0107f00",
+      "historical_sha256": "3607751ac0c9cfeb54d3d94f13eb66175d58c3e1dd648328d22d63f85e954ffe",
+      "current_git_blob": "b361559b251bda0d5186f20d5340aeeb4580b83e",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 21,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 19,
+        "current_line_slots": 17,
+        "removed_line_operations": 6,
+        "added_line_operations": 4,
+        "git_blob_pair_matched": true
+      },
+      "note": "Filesystem and path layer definitions are re-exported from app-node-files. Adds RequestAdmission as an explicit global node and dependency of llmClient in addition to RequestExecutor.",
+      "remaining": "Inspect relocated file nodes, RequestAdmission implementation and layer wiring/runtime tests; no economy-ledger equivalence inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0710",
+      "path": "packages/core/src/effect/layer-node.ts",
+      "historical_git_blob": "ca703af7aa7ad50217eead2d5b34030a0d6e4e33",
+      "historical_sha256": "012e5e57b186ee0ec13451edcc4f9205d3a3a793f050d56fa040e443567795f4",
+      "current_git_blob": "a61e5a75d80911111c24a1204e10e03edbf64bca",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 24,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 336,
+        "current_line_slots": 373,
+        "removed_line_operations": 3,
+        "added_line_operations": 40,
+        "git_blob_pair_matched": true
+      },
+      "note": "Hoisting compares structurally equivalent nodes after rewriting replacement dependencies rather than requiring the same object reference; recursive equivalence checks node metadata, implementation identity and ordered dependencies, memoizes completed pairs and detects cycles. Removes the early return for empty replacement maps.",
+      "remaining": "Verify graph construction, duplicate node handling, cycle detection and scope/identity behavior with dedicated regressions.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0725",
+      "path": "packages/core/src/filesystem/search.ts",
+      "historical_git_blob": "4a5ff27504876a2766ae2ee90c42c864aa5aaabc",
+      "historical_sha256": "aeafe401f997e9fd27ad2601fa147c37ed285bc33ccf708e2f7b36882c6c68f7",
+      "current_git_blob": "daca1c1684d7465f420c6e759c8810973aacd4ee",
+      "consumers": [
+        {
+          "key": "s1.subslice01.config-project-supplement",
+          "index": 50,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 309,
+        "current_line_slots": 315,
+        "removed_line_operations": 18,
+        "added_line_operations": 24,
+        "git_blob_pair_matched": true
+      },
+      "note": "Filesystem search moves Entry/Match schemas to the shared package, tracks successful scan timestamps with Clock and a two-second refresh threshold, and uses forward-slash directory suffixes in search result normalization.",
+      "remaining": "Verify filesystem schema compatibility, scan invalidation and concurrent refresh, ripgrep/fallback parity and platform-specific path behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0726",
+      "path": "packages/core/src/filesystem/watcher.ts",
+      "historical_git_blob": "4983f9de6580fff07e3359692304c2fcea966dc0",
+      "historical_sha256": "9792349b86b6fbda623f16c86d9ddad5ac619f467788545476ff249e2303bfb0",
+      "current_git_blob": "a6902f8e2eaa1095b411b789518840414317485e",
+      "consumers": [
+        {
+          "key": "s1.subslice01.config-project-supplement",
+          "index": 51,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 185,
+        "current_line_slots": 191,
+        "removed_line_operations": 5,
+        "added_line_operations": 11,
+        "git_blob_pair_matched": true
+      },
+      "note": "Watcher chooses the Windows-specific adapter on Windows, reports callback errors and permits scoped subscription receivers; VCS subscription now forwards only updates matching the HEAD file.",
+      "remaining": "Verify Windows adapter contract, VCS path normalization, errors, lifecycle and watcher regression evidence.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0727",
+      "path": "packages/core/src/flag/flag.ts",
+      "historical_git_blob": "c189af8a66d69e7d755a1ef0a0e8e36a32e71ff2",
+      "historical_sha256": "94fd46ee9897ab4c3350ad90915f6abeb653272237cd61e4823db02f6572cbdc",
+      "current_git_blob": "8c5c690353814141413df92ff8dcfed3e4c8b477",
+      "consumers": [
+        {
+          "key": "s1.subslice01.config-project-supplement",
+          "index": 53,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 141,
+        "current_line_slots": 127,
+        "removed_line_operations": 26,
+        "added_line_operations": 12,
+        "git_blob_pair_matched": true
+      },
+      "note": "Flag inventory removes multiple former configuration and experimental exports, adds trace endpoint/header and Activity/Atlas Genesis declarations, and evaluates the automatic-compaction override dynamically. These are changes in the exported flag registry, not proof that all formerly referenced environment inputs are gone.",
+      "remaining": "Trace every relevant removed flag to consumers or replacement ownership before retiring historical claims; verify flag timing and config precedence.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0732",
+      "path": "packages/core/src/git-cli.ts",
+      "historical_git_blob": "16794c1268c48aac93e894777a37e676a2b44c2a",
+      "historical_sha256": "338e900d0432677f5557c8275cdb4777dbd780735146dcfcb1a24aa450902e6b",
+      "current_git_blob": "48ece1c1a7ab3979e6622427b30d8cf586d00b80",
+      "consumers": [
+        {
+          "key": "s1.subslice01.config-project-supplement",
+          "index": 55,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 583,
+        "current_line_slots": 583,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true
+      },
+      "note": "Numstat Git diff invocation adds a command-scoped diff.autoRefreshIndex=false setting.",
+      "remaining": "Verify Git adapter behavior and index side-effect regressions under the supported Git versions.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0733",
+      "path": "packages/core/src/git.ts",
+      "historical_git_blob": "a90b3707a8d125ea8d4f78b70e03575a45a2fce3",
+      "historical_sha256": "097e4477983842cddc5edebd6826767f8bbda9753c68eb7255165019fbbdbeaf",
+      "current_git_blob": "22a79cb010f15799269ca2b1c1ccf4ee999d3c86",
+      "consumers": [
+        {
+          "key": "s1.subslice01.config-project-supplement",
+          "index": 56,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 988,
+        "current_line_slots": 994,
+        "removed_line_operations": 5,
+        "added_line_operations": 11,
+        "git_blob_pair_matched": true
+      },
+      "note": "Tree refresh reports whether staging/removal changed; capture caches the previous tree per Repository object and reuses it when all refreshed scopes report no changes. Binary patch generation uses command-scoped index auto-refresh suppression.",
+      "remaining": "Verify cache lifecycle, external index changes, scope identity and tree correctness in dedicated Git regressions.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0769",
+      "path": "packages/core/src/installation/version.ts",
+      "historical_git_blob": "4a9e042db11073f58449a53f048a2da07585ef00",
+      "historical_sha256": "83358ecf94b61aa021d24f902a56c14111ce8a245c34d5c5f27769788e53210f",
+      "current_git_blob": "1156468417e2e34a69eedcc28c853c49fd53c77d",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 65,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 9,
+        "current_line_slots": 10,
+        "removed_line_operations": 0,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true
+      },
+      "note": "Adds a named DesktopExpectedCLIVersionEnv constant for the Desktop expected CLI version input.",
+      "remaining": "Trace the consumers and version-admission behavior; constant declaration alone is not compatibility evidence.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0771",
+      "path": "packages/core/src/integration.ts",
+      "historical_git_blob": "d6d9a85e8c9b2737b1f09f95700c05663735e6e4",
+      "historical_sha256": "d1952b88c361ed35ac1dd3b2f736b6aa9588bd7e82db37c1f88fb878f09f9796",
+      "current_git_blob": "397b744002ef9a1ceb2b5ebfcbeb4093849f2b3c",
+      "consumers": [
+        {
+          "key": "s1.core.extensions",
+          "index": 2,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 560,
+        "current_line_slots": 560,
+        "removed_line_operations": 3,
+        "added_line_operations": 3,
+        "git_blob_pair_matched": true
+      },
+      "note": "Integration.list optionally takes preloaded Credential.Info records; when absent it retains the prior credentials.all() read and grouping by integration ID.",
+      "remaining": "Verify caller freshness and correct ownership/provenance of supplied snapshots; no live integration outcome inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0778",
+      "path": "packages/core/src/lsp/client.ts",
+      "historical_git_blob": "aa329773a2fe3a0665b292bf984cc1bdce7724f5",
+      "historical_sha256": "4de3dfa35a046fee6b85ebfd0766f713e8e18a7720e96dc0703c23efd4a9679b",
+      "current_git_blob": "5af6a1fdd832ee1282ce563201e54452a5a2eab6",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 68,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 650,
+        "current_line_slots": 679,
+        "removed_line_operations": 68,
+        "added_line_operations": 97,
+        "git_blob_pair_matched": true
+      },
+      "note": "LSP adds negotiated exact-document symbol snapshots, a shared per-document synchronization queue, version/text checks, bounded requests with cancellation, and explicit unverified-document state on notification failure. Refactors ordinary document-open synchronization through the same queue while retaining diagnostics across no-op changes.",
+      "remaining": "Verify LSP capability negotiation, synchronization failure and cancellation races, UTF-16 snapshot consumers and fallback behavior in controlled regressions.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0790",
+      "path": "packages/core/src/mcp/auth.ts",
+      "historical_git_blob": "bfdafead0d7c0b2cab504750438a4ae13ec24293",
+      "historical_sha256": "c91be81b5f6b269adf3f19c6ff72bb0d5396ffd4a8ef20e27c6384ff873ce29a",
+      "current_git_blob": "8f4cd85d02553bbec2077edfd52356305f2e0706",
+      "consumers": [
+        {
+          "key": "s1.subslice02.extensions-completion",
+          "index": 1,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 213,
+        "current_line_slots": 384,
+        "removed_line_operations": 82,
+        "added_line_operations": 253,
+        "git_blob_pair_matched": true
+      },
+      "note": "MCP auth storage replaces independent field writes with generation-bound operations and locked validation/publication; adds issuer-stamped token/client records, configured-client identity binding, explicit reauth outcome, state consumption, commit and removal lifecycle.",
+      "remaining": "Verify credential custody, migration/reauth behavior, concurrency, persistence failure and transport integration through controlled defensive tests; no security guarantee inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0791",
+      "path": "packages/core/src/mcp/oauth-callback.ts",
+      "historical_git_blob": "8005eb69adf8a652162bf299599c241a4865c6e9",
+      "historical_sha256": "24414db2352bbea82c4f20c53d6e25d6cf4e7485ad825630c1d310e671435fcf",
+      "current_git_blob": "c4f0c1601ba7198aad3e3d157700d32dbc4cd342",
+      "consumers": [
+        {
+          "key": "s1.subslice02.extensions-completion",
+          "index": 2,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 208,
+        "current_line_slots": 196,
+        "removed_line_operations": 54,
+        "added_line_operations": 42,
+        "git_blob_pair_matched": true
+      },
+      "note": "OAuth callback pending entries now settle through one identity-checked helper, track names in the entries instead of a reverse index, reject duplicate registrations, support a testable timeout scheduler and require exact pending identity for cancellation. Stop settles pending entries before awaiting listener closure.",
+      "remaining": "Verify callback lifecycle, timeouts, cancellation and overlapping authorization regression evidence; no live auth outcome inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0792",
+      "path": "packages/core/src/mcp/oauth-provider.ts",
+      "historical_git_blob": "42e9e3f711cbb7f152166b695e897345143417fa",
+      "historical_sha256": "aa8b5041aa31b75dd2934723d8e11240f7a58d615be52cad257a740c6249d62f",
+      "current_git_blob": "7bbd9b9b5255d195511e32d7e09768f1dd86de36",
+      "consumers": [
+        {
+          "key": "s1.subslice02.extensions-completion",
+          "index": 3,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 287,
+        "current_line_slots": 342,
+        "removed_line_operations": 110,
+        "added_line_operations": 165,
+        "git_blob_pair_matched": true
+      },
+      "note": "OAuth provider integrates the new auth binding API and discovery issuer checks; uses stamped client/token entries and consistent configured/dynamic client identity. Staged exchanges validate pending entries and commit through the binding API; reauth maps to needs_auth.",
+      "remaining": "Verify SDK compatibility, discovery and exchange contracts, cancellation/reauth flows and credential handling under controlled tests; no real provider outcome inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0796",
+      "path": "packages/core/src/npm.ts",
+      "historical_git_blob": "4ca07a184fd99dc6e6ce8b42dfa42d2f5979ca79",
+      "historical_sha256": "984a3fdcfb1f4c56dc42ec742b9b7875542e873d820a780dcb45631c57a7f0a9",
+      "current_git_blob": "7da8570131855b43dce4297ec2c0fca35205b7f3",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 82,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 335,
+        "current_line_slots": 369,
+        "removed_line_operations": 4,
+        "added_line_operations": 38,
+        "git_blob_pair_matched": true
+      },
+      "note": "Npm.which adds optional explicit package entrypoint resolution rather than always returning a bin shim. Validates package manifest identity/version where applicable, declared bin path, resolved path membership and file type.",
+      "remaining": "Verify platform-specific package/shim layouts, filesystem behavior and consumer tests; no arbitrary package or real installation result inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0797",
+      "path": "packages/core/src/observability.ts",
+      "historical_git_blob": "22285974d83ab0517fbba1c30c788f1279106aa8",
+      "historical_sha256": "e563cabf5ced60377b14c0b1bfbb4b4d76308872a680485fbf3835f8af4a74ce",
+      "current_git_blob": "727304b317551591905fb3e961ae1603ea6ef4ee",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 83,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 25,
+        "current_line_slots": 29,
+        "removed_line_operations": 0,
+        "added_line_operations": 4,
+        "git_blob_pair_matched": true
+      },
+      "note": "Adds metricsLayer export and a dedicated observability.metrics layer node; comment assigns the exporter to the application graph rather than auxiliary ManagedRuntime.",
+      "remaining": "Verify application wiring, exporter lifecycle and telemetry configuration; no actual metric delivery inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0803",
+      "path": "packages/core/src/omni-output.ts",
+      "historical_git_blob": "1410c5bf73c9e76225b0fbe1e7290096073854e1",
+      "historical_sha256": "d768e4ab31a1f3765f47f4f2b7c3d0e0a59c2c26e6c29a2a7a88f24219fab7cf",
+      "current_git_blob": "db7948553910d9dadd2cc4418b35748d0cc60909",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 89,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 203,
+        "current_line_slots": 230,
+        "removed_line_operations": 5,
+        "added_line_operations": 32,
+        "git_blob_pair_matched": true
+      },
+      "note": "Omni output pump adds explicit completion witness states and per-stream received-byte counts, distinguishes gaps/errors/ignored streams and termination reasons, and exposes owner-stop and scope-close handling. Successful stream termination is explicitly not physical EOF evidence.",
+      "remaining": "Verify witness propagation through wrappers, byte counts and lossless/partial output, cancellation and stream termination regressions.",
+      "semantic_admission": "PENDING"
+    }
+  ],
+  "limits": [
+    "All 17 frozen historical/current Git blob identities matched; 16 complete line LCS comparisons and one exhaustive expanded DDL structural comparison. Schema helper identity recorded separately; no claim that all 729 physical line operations individually reviewed or that normalized DDL equality is byte identity.",
+    "Cumulative depth includes append-only overlays 70–72. Queue positions 196–212 (one-based) completed with no targeted comparison debt.",
+    "Delegated implementation, migration/test evidence, original body claim applicability, independent semantic judgments, native binding, publication and activation remain pending. No product code edits, CI rerun or independent model judgment."
+  ],
+  "state": "STATIC_SOURCE_NOTES_PARTIAL_NOT_ADMITTED"
+}
