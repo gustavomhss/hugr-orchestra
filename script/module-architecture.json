@@ -196,6 +196,14 @@
       "exportsPolicy": "demanded",
       "sourceWildcards": { "./*": "./src/*.ts" }
     },
+    "engine-glm": {
+      "layer": "product",
+      "status": "canonical",
+      "owner": "GLM engine maintainer",
+      "summary": "GLM ZCode standalone harness adapter: read-only protocol qualification; not registered for production.",
+      "exportsPolicy": "demanded",
+      "sourceWildcards": { "./*": "./src/*.ts" }
+    },
     "engine-claude-code": {
       "layer": "product",
       "status": "canonical",

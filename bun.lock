@@ -272,6 +272,21 @@
         "typescript": "catalog:",
       },
     },
+    "modules/engine-adapters/glm": {
+      "name": "@orchestra/engine-glm",
+      "version": "0.0.0",
+      "dependencies": {
+        "@orchestra/core": "workspace:*",
+        "@orchestra/engine-common": "workspace:*",
+        "effect": "catalog:",
+      },
+      "devDependencies": {
+        "@tsconfig/bun": "catalog:",
+        "@types/bun": "catalog:",
+        "@typescript/native-preview": "catalog:",
+        "typescript": "catalog:",
+      },
+    },
     "modules/janitor": {
       "name": "@orchestra/janitor",
       "version": "0.0.0",
@@ -1610,6 +1625,8 @@
     "@orchestra/engine-common": ["@orchestra/engine-common@workspace:modules/engine-adapters/common"],
 
     "@orchestra/engine-gemini": ["@orchestra/engine-gemini@workspace:modules/engine-adapters/gemini"],
+
+    "@orchestra/engine-glm": ["@orchestra/engine-glm@workspace:modules/engine-adapters/glm"],
 
     "@orchestra/http-recorder": ["@orchestra/http-recorder@workspace:tooling/http-recorder"],
 
