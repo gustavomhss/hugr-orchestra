@@ -206,3 +206,17 @@ Official Google references checked 2026-12-10: [ACP integration](https://antigra
 The new internal account observation uses a bounded, fixed CLI query for version and, where documented, quota JSON. It does not infer authentication or entitlement from executable presence, successful structured quota response or a failure. No real account is queried in CI. Qualification tests execute a local credential-free command fixture; account status projection and product registration remain blocked on live evidence. No global/project settings or credentials are modified.
 
 The managed Gemini delivery regression at `8262a79` passed: [48465825291](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48465825291). The generic account action cut adds registry-owned dispatch for the existing browser-code flow with adapter-owned execution, HTTPS fallback validation, bounded single-code input and sanitized errors. Claude's existing global account service and legacy HTTP routes are preserved. A status-only legacy adapter cannot invoke the new generic action; no Gemini sign-in action is advertised or registered. Protocol changes require official deterministic Client generation and focused Core, Claude, Server and exerciser qualification before the generated clients or UI can be considered ready.
+
+## WP03/WP06 — official sign-in dispatch and generated clients
+
+| Revision / run | Scope | Result |
+| --- | --- | --- |
+| `6e97d1a` / [48466594739](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48466594739) | Gemini bounded account observation and managed peer delivery | Success. |
+| `6e97d1a` / [48466598146](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48466598146) | Core official sign-in registry, negative controls and boundaries | Success. |
+| `6e97d1a` / [48466603601](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48466603601) | Claude official account and shared login path regression | Success. |
+| `6e97d1a` / [48466608287](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48466608287) | Real HTTP login wire and exerciser, legacy compatibility | Success. |
+| `6e97d1a` / [48466610577](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48466610577) | Official deterministic Client generation, Promise/Effect and codegen tests | Success; artifact 16364470649. |
+
+Artifact ZIP SHA-256 `5832c3a0431b94792fb9e27bfdfba9873f9e2f9e1302a27b547a608323c040cd`; 74 file hashes and both generation passes verified; cleanup joined. Only three outputs differed. The integrated commit `b609d04` uses the exact generated Git blobs: Effect client `e098853944939945e3c4e70f32d0226da2ad5513`, Promise client `e8671a22f842510bc881e55dadb49a7e2ec62492`, types `668564aaf75541837423c147df39688bffa91342`.
+
+The UI cut dispatches sign-in by registered engine and captured Location. Only a missing modern Claude start route or explicitly legacy inventory may use the old Claude action; code submission never changes routes after a flow has opened. Scope/action epochs prevent stale login responses from updating a cancelled or changed Location. Additional registered hosts use the same form; authentication does not qualify execution or auto-select another host. The browser and generated-client HTTP regressions remain required for this cut. No new production adapter registered.

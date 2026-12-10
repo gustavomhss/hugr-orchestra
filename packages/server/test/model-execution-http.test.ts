@@ -699,6 +699,18 @@ it.live("Plugin Mode generic login wire: selected adapter owns sign-in and legac
       location: { directory: fixture.directory },
       data: { kind: "browser-code", url: "https://login.example.test/authorize?state=fixture" },
     })
+    const promise = Orchestra.make({ baseUrl: fixture.baseUrl })
+    expect((yield* Effect.promise(() => promise.providers.executionHostLogin({
+      engine: "claude-code", location: { directory: fixture.directory },
+    }))).data).toEqual({ kind: "browser-code", url: "https://login.example.test/authorize?state=fixture" })
+    const effect = yield* Effect.gen(function* () {
+      const { Orchestra } = yield* Effect.promise(() => import("@orchestra/client/effect"))
+      const client = yield* Orchestra.make({ baseUrl: fixture.baseUrl })
+      return yield* client.providers.executionHostLoginCode({
+        engine: "claude-code", location: { directory: fixture.directory }, code: "fixture#state",
+      })
+    }).pipe(Effect.provide(FetchHttpClient.layer))
+    expect(effect.data).toBe(true)
     for (const code of ["fixture#state", "other"]) {
       const submitted = yield* fixture.request(base + "/claude-code/login/code", { code })
       expect(submitted.status).toBe(200)

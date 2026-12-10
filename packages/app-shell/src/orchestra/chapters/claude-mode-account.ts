@@ -1,4 +1,8 @@
-import { ClientError, type ProvidersExecutionHostsInput, type ProvidersExecutionHostsOutput } from "@orchestra/client"
+import {
+  ClientError, type ProvidersExecutionHostsInput, type ProvidersExecutionHostsOutput,
+  type ProvidersExecutionHostLoginInput, type ProvidersExecutionHostLoginOutput,
+  type ProvidersExecutionHostLoginCodeInput, type ProvidersExecutionHostLoginCodeOutput,
+} from "@orchestra/client"
 import { ModelExecution } from "@orchestra/schema/model-execution"
 import { Schema } from "effect"
 
@@ -35,6 +39,8 @@ export function sendCode(providers: ClaudeProviders, code: string) {
 
 export type HostProviders = {
   executionHosts?: (input?: ProvidersExecutionHostsInput) => Promise<ProvidersExecutionHostsOutput>
+  executionHostLogin?: (input: ProvidersExecutionHostLoginInput) => Promise<ProvidersExecutionHostLoginOutput>
+  executionHostLoginCode?: (input: ProvidersExecutionHostLoginCodeInput) => Promise<ProvidersExecutionHostLoginCodeOutput>
 }
 export type HostInventory =
   | { readonly kind: "known"; readonly hosts: readonly ModelExecution.HostStatus[] }
@@ -52,8 +58,7 @@ export async function readHostInventory(providers: HostProviders, directory?: st
     return { kind: "known", hosts }
   } catch (error) {
     // An older server may lack discovery; an offline/unauthorized/broken response is not evidence of legacy support.
-    if (error instanceof ClientError && error.reason === "UnexpectedStatus" &&
-      typeof error.cause === "object" && error.cause !== null && "status" in error.cause && error.cause.status === 404)
+    if (missingRoute(error))
       return { kind: "legacy" }
     return { kind: "unavailable" }
   }
@@ -85,4 +90,89 @@ export function hostChoices(inventory: HostInventory | undefined, selected: stri
 
 export function mayChooseHost(inventory: HostInventory | undefined, engine: string, legacySignedIn?: boolean) {
   return engine === "orchestra" || hostChoices(inventory, engine, legacySignedIn).some((choice) => choice.id === engine && choice.reason === undefined)
+}
+
+
+function missingRoute(error: unknown) {
+  return error instanceof ClientError && error.reason === "UnexpectedStatus" &&
+    typeof error.cause === "object" && error.cause !== null && "status" in error.cause && error.cause.status === 404
+}
+
+export type RegisteredHost = Extract<ModelExecution.HostStatus, { registration: "registered" }>
+
+export function registeredHosts(inventory: HostInventory | undefined): readonly RegisteredHost[] {
+  return inventory?.kind === "known" ? inventory.hosts.filter((host): host is RegisteredHost => host.registration === "registered") : []
+}
+
+export function canSignInHost(inventory: HostInventory | undefined, engine: string) {
+  if (inventory?.kind === "legacy") return engine === "claude-code"
+  const host = registeredHosts(inventory).find((item) => item.id === engine)
+  return host?.login === "supported" && host.account.installation !== "uninstalled" &&
+    host.account.authentication !== "signed-in" && host.account.authentication !== "not-applicable"
+}
+
+export function hostSignedIn(inventory: HostInventory | undefined, engine: string, legacySignedIn?: boolean) {
+  if (inventory?.kind === "legacy") return engine === "claude-code" && legacySignedIn === true
+  return registeredHosts(inventory).find((host) => host.id === engine)?.account.authentication === "signed-in"
+}
+
+export type HostLoginAttempt = {
+  readonly engine: string
+  readonly directory?: string
+  readonly route: "host" | "legacy"
+  readonly url: string
+}
+
+function safeURL(value: unknown) {
+  if (typeof value !== "string" || value.length > 8192) throw new Error("Invalid sign-in URL")
+  const url = new URL(value)
+  if (url.protocol !== "https:" || url.username || url.password) throw new Error("Invalid sign-in URL")
+  return value
+}
+
+/** Resolve exactly one official browser-code flow. A missing modern Claude route permits a legacy start;
+ * a refused, failed, malformed or ambiguous request must never start another sign-in.
+ */
+export async function startHostSignIn(providers: ClaudeProviders & HostProviders, inventory: HostInventory | undefined,
+  engine: string, directory?: string): Promise<{ attempt: HostLoginAttempt } | { error: unknown }> {
+  if (!canSignInHost(inventory, engine)) return { error: undefined }
+  const location = directory ? { directory } : undefined
+  const legacy = async () => {
+    if (engine !== "claude-code") return { error: undefined }
+    try {
+      const response = await providers.claudeCodeLogin()
+      return { attempt: { engine, directory, route: "legacy" as const, url: safeURL(response.url) } }
+    } catch (error) {
+      return { error }
+    }
+  }
+  if (inventory?.kind === "legacy") return legacy()
+  if (!providers.executionHostLogin || !providers.executionHostLoginCode) return legacy()
+  try {
+    const response = await providers.executionHostLogin({ engine, location })
+    const data = Schema.decodeUnknownSync(ModelExecution.HostLoginStart)(response.data)
+    return { attempt: { engine, directory, route: "host", url: safeURL(data.url) } }
+  } catch (error) {
+    if (engine === "claude-code" && missingRoute(error)) return legacy()
+    return { error }
+  }
+}
+
+/** The code must follow the exact route and Location that opened the sign-in. Never retry on a different route. */
+export async function submitHostSignIn(providers: ClaudeProviders & HostProviders, attempt: HostLoginAttempt, code: string) {
+  const clean = code.trim()
+  if (!clean || clean.length > 4096 || /[\x00-\x1f\x7f]/.test(clean)) return { error: undefined } as const
+  if (attempt.route === "legacy")
+    return attempt.engine === "claude-code" ? sendCode(providers, clean) : { error: undefined } as const
+  if (!providers.executionHostLoginCode) return { error: undefined } as const
+  try {
+    const response = await providers.executionHostLoginCode({
+      engine: attempt.engine,
+      location: attempt.directory ? { directory: attempt.directory } : undefined,
+      code: clean,
+    })
+    return response.data === true ? { delivered: true } as const : { error: undefined } as const
+  } catch (error) {
+    return { error } as const
+  }
 }

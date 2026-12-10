@@ -7,13 +7,17 @@ import { useServerSDK } from "@/context/server-sdk"
 import { useServerSync } from "@/context/server-sync"
 import { type ClaudeModeIntent, setMaestroEngine } from "@/orchestra/claude-mode-entry"
 import { showToast } from "@/utils/toast"
-import { type ClaudeAccount, type HostInventory, hostChoices, mayChooseHost, readAccount, readHostInventory, sendCode, startSignIn } from "./claude-mode-account"
+import {
+  type ClaudeAccount, type HostInventory, type HostLoginAttempt,
+  hostChoices, mayChooseHost, readAccount, readHostInventory,
+  registeredHosts, canSignInHost, hostSignedIn, startHostSignIn, submitHostSignIn,
+} from "./claude-mode-account"
 import { errorMessage } from "./providers-data"
 
 const POLL_MS = 2500
 
-// Maestro on Claude Code: pick the engine and sign in to Claude from the app. Claude Code opens the browser itself
-// when sign-in starts, so the returned URL is only the "Browser didn't open?" fallback and is never opened here.
+// Plugin Mode: discover registered harnesses and use their official sign-in. The fallback browser URL is opened
+// only at the owner's request; the adapter owns authentication and the status observation confirms completion.
 export function ClaudeModeSection(props: { directory?: string }) {
   const language = useLanguage()
   const platform = usePlatform()
@@ -31,8 +35,8 @@ export function ClaudeModeSection(props: { directory?: string }) {
     loaded: false,
     // The status call failed: unknown, not signed out.
     checkFailed: false,
-    signing: false,
-    url: undefined as string | undefined,
+    signing: undefined as string | undefined,
+    attempt: undefined as HostLoginAttempt | undefined,
     code: "",
     sending: false,
     error: undefined as string | undefined,
@@ -47,13 +51,18 @@ export function ClaudeModeSection(props: { directory?: string }) {
     return host?.registration === "registered" ? host : undefined
   }
   const showClaude = () => state.inventory?.kind === "legacy" || claude() !== undefined
-  const canLogin = () => state.inventory?.kind === "legacy" ||
-    (claude()?.login === "supported" && claude()?.account.installation !== "uninstalled")
-  const signedIn = () => state.inventory?.kind === "legacy"
-    ? state.account?.signedIn === true
-    : claude()?.account.authentication === "signed-in"
+  const otherHosts = () => registeredHosts(state.inventory).filter((host) => host.id !== "claude-code")
+  const canLogin = (id: string) => canSignInHost(state.inventory, id)
+  const signedIn = () => hostSignedIn(state.inventory, "claude-code", state.account?.signedIn)
   let refreshEpoch = 0
-  onCleanup(() => { refreshEpoch++ })
+  let scopeEpoch = 0
+  let actionEpoch = 0
+  let mounted = false
+  const clearSignIn = () => {
+    actionEpoch++
+    setState({ signing: undefined, attempt: undefined, code: "", sending: false, error: undefined })
+  }
+  onCleanup(() => { refreshEpoch++; scopeEpoch++; actionEpoch++ })
   // Sign-in failures arrive as `{ name, data: { message } }`; the message is Claude Code's own stderr.
   const failed = (error: unknown) =>
     language.t("orchestra.providers.claudeMode.failed", {
@@ -74,23 +83,32 @@ export function ClaudeModeSection(props: { directory?: string }) {
       checkFailed: inventory.kind === "unavailable" || (inventory.kind === "legacy" && !result) ||
         (observed?.registration === "registered" && observed.account.authentication === "unknown"),
     })
-    if (!signedIn()) return
-    setState({ signing: false, url: undefined, code: "", error: undefined })
+    const signing = state.signing
+    if (signing && hostSignedIn(inventory, signing, result?.signedIn)) clearSignIn()
     if (!mayChooseHost(inventory, "claude-code", result?.signedIn)) return
-    // Sign-in succeeded: now switch the engine, then send the person back to the task they came from.
-    if (!intent?.engine || switched) return
+    // The legacy entrypoint requests Claude specifically. Do not overwrite another manual choice or a changed Location.
+    if (!intent?.engine || switched || state.engine !== undefined || (signing && signing !== "claude-code")) return
     switched = true
+    const scope = scopeEpoch
+    setState("engine", "claude-code")
     await setMaestroEngine(sync(), "claude-code")
       .then(() => {
-        if (intent.returnTo) navigate(intent.returnTo)
+        if (scope === scopeEpoch && intent.returnTo) navigate(intent.returnTo)
       })
       .catch((error: unknown) => {
+        if (scope !== scopeEpoch) return
         switched = false
         showToast({ title: language.t("common.requestFailed"), description: errorMessage(error, language.t("common.requestFailed")) })
       })
+      .finally(() => { if (scope === scopeEpoch) setState("engine", undefined) })
   }
   createEffect(on(() => [sdk(), props.directory] as const, () => {
-    setState({ inventory: undefined, loaded: false, account: undefined, checkFailed: false, signing: false, url: undefined, code: "", error: undefined })
+    if (mounted) switched = true
+    mounted = true
+    scopeEpoch++
+    refreshEpoch++
+    clearSignIn()
+    setState({ inventory: undefined, loaded: false, account: undefined, checkFailed: false, engine: undefined })
     void refresh()
   }))
   // The CLI stores the login itself, so the status is the only signal that a browser or pasted-code sign-in finished.
@@ -101,32 +119,41 @@ export function ClaudeModeSection(props: { directory?: string }) {
   })
 
   const chooseEngine = async (value: string) => {
-    if (!mayChooseHost(state.inventory, value, state.account?.signedIn)) return
+    if (state.engine !== undefined || !mayChooseHost(state.inventory, value, state.account?.signedIn)) return
+    switched = true
+    const scope = scopeEpoch
     setState("engine", value)
     await setMaestroEngine(sync(), value)
-      .then(() => { switched = true })
-      .catch((error: unknown) =>
+      .catch((error: unknown) => {
+        if (scope !== scopeEpoch) return
         showToast({
           title: language.t("common.requestFailed"),
           description: errorMessage(error, language.t("common.requestFailed")),
-        }),
-      )
-      .finally(() => setState("engine", undefined))
+        })
+      })
+      .finally(() => { if (scope === scopeEpoch) setState("engine", undefined) })
   }
 
-  const signIn = async () => {
-    if (!canLogin()) return
-    setState({ signing: true, url: undefined, code: "", error: undefined })
-    const result = await startSignIn(providers())
-    if ("url" in result) return setState("url", result.url)
-    setState({ signing: false, error: failed(result.error) })
+  const signIn = async (id: string) => {
+    if (state.signing || !canLogin(id)) return
+    if (id !== "claude-code") switched = true
+    const epoch = ++actionEpoch
+    setState({ signing: id, attempt: undefined, code: "", sending: false, error: undefined })
+    const result = await startHostSignIn(providers(), state.inventory, id, props.directory)
+    if (epoch !== actionEpoch) return
+    if ("attempt" in result) return setState("attempt", result.attempt)
+    clearSignIn()
+    setState("error", failed(result.error))
   }
-  const cancel = () => setState({ signing: false, url: undefined, code: "", error: undefined })
+  const cancel = clearSignIn
   const submit = async () => {
+    const attempt = state.attempt
     const code = state.code.trim()
-    if (!code || state.sending) return
+    if (!attempt || state.signing !== attempt.engine || !code || state.sending) return
+    const epoch = actionEpoch
     setState({ sending: true, error: undefined })
-    const result = await sendCode(providers(), code)
+    const result = await submitHostSignIn(providers(), attempt, code)
+    if (epoch !== actionEpoch) return
     setState("sending", false)
     if ("error" in result) return setState("error", failed(result.error))
     setState("code", "")
@@ -192,7 +219,7 @@ export function ClaudeModeSection(props: { directory?: string }) {
         <div class="mx-row" data-providers-claude-account aria-busy={!state.loaded}>
           <div class="mx-grow">
             <strong>{language.t("orchestra.providers.claudeMode.account")}</strong>
-            <small dir="auto" aria-live={state.signing ? "off" : "polite"}>
+            <small dir="auto" aria-live={state.signing === "claude-code" ? "off" : "polite"}>
               {signedIn()
                 ? account()
                 : language.t(
@@ -203,7 +230,7 @@ export function ClaudeModeSection(props: { directory?: string }) {
                         : "orchestra.providers.claudeMode.checking",
                   )}
             </small>
-            <Show when={state.signing}>
+            <Show when={state.signing === "claude-code"}>
               <small role="status">{language.t("orchestra.providers.claudeMode.waiting")}</small>
             </Show>
           </div>
@@ -212,24 +239,49 @@ export function ClaudeModeSection(props: { directory?: string }) {
               {language.t("orchestra.providers.retry")}
             </button>
           </Show>
-          <Show when={state.loaded && !signedIn() && !state.signing && canLogin()}>
-            <button type="button" class="mx-btn primary" onClick={() => void signIn()}>
+          <Show when={state.loaded && !signedIn() && !state.signing && canLogin("claude-code")}>
+            <button type="button" class="mx-btn primary" onClick={() => void signIn("claude-code")}>
               {language.t("orchestra.providers.claudeMode.signIn")}
             </button>
           </Show>
         </div>
         </Show>
-        <Show when={state.signing && showClaude()}>
+        <For each={otherHosts()}>
+          {(host) => (
+            <div class="mx-row" data-providers-host-account={host.id}>
+              <div class="mx-grow">
+                <strong>{language.t("orchestra.providers.claudeMode.host.account", { host: host.id })}</strong>
+                <small dir="auto" aria-live="polite">
+                  {host.account.authentication === "signed-in" ? language.t("orchestra.providers.claudeMode.signedInAnonymous")
+                    : language.t(host.account.installation === "uninstalled" ? "orchestra.providers.claudeMode.host.uninstalled"
+                      : host.account.authentication === "unknown" ? "orchestra.providers.claudeMode.host.unknown"
+                      : host.account.authentication === "not-applicable" ? "orchestra.providers.claudeMode.host.noAccount"
+                      : "orchestra.providers.claudeMode.host.signedOut")}
+                </small>
+                <Show when={state.signing === host.id}>
+                  <small role="status">{language.t("orchestra.providers.claudeMode.waiting")}</small>
+                </Show>
+              </div>
+              <Show when={!state.signing && canLogin(host.id)}>
+                <button type="button" class="mx-btn primary" onClick={() => void signIn(host.id)}>
+                  {language.t("orchestra.providers.claudeMode.host.signIn", { host: host.id })}
+                </button>
+              </Show>
+            </div>
+          )}
+        </For>
+        <Show when={state.signing}>
           <form
             class="mx-row providers-claude-signin"
-            aria-busy={state.sending}
+            data-providers-host-signin={state.signing}
+            aria-busy={state.sending || !state.attempt}
             onSubmit={(event) => {
               event.preventDefault()
               void submit()
             }}
           >
             <div class="mx-grow">
-              <Show when={state.url}>
+              <Show when={state.attempt?.url}>
                 {(url) => (
                   <button type="button" class="mx-link" onClick={() => platform.openExternal(url())}>
                     {language.t("orchestra.providers.claudeMode.fallback")}
@@ -243,11 +295,12 @@ export function ClaudeModeSection(props: { directory?: string }) {
                   dir="ltr"
                   spellcheck={false}
                   value={state.code}
+                  disabled={!state.attempt || state.sending}
                   onInput={(event) => setState("code", event.currentTarget.value)}
                 />
               </label>
             </div>
-            <button type="submit" class="mx-btn primary" disabled={!state.code.trim() || state.sending}>
+            <button type="submit" class="mx-btn primary" disabled={!state.attempt || !state.code.trim() || state.sending}>
               {language.t("orchestra.providers.claudeMode.submit")}
             </button>
             <button type="button" class="mx-btn" onClick={cancel}>
