@@ -1,0 +1,657 @@
+{
+  "schema": "genesis-s1-shared-source-delta-notes/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "routing": {
+    "path": "docs/atlas-genesis-requalification/s1-shared-source-routing-61.json",
+    "git_blob_sha": "0f070907138762ce8dd160bdcc98edd0ff1d0b29",
+    "commit": "ed6064ec50b03e7c74e57059a0afd6defcaa16c0"
+  },
+  "previous": {
+    "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-64.json",
+    "git_blob_sha": "71a517d2bdc8da44450a7d7a2d77f5ebc7b0bd15",
+    "commit": "ed6064ec50b03e7c74e57059a0afd6defcaa16c0"
+  },
+  "counts": {
+    "noted_groups": 27,
+    "noted_edges": 54,
+    "complete_static_comparisons": 19,
+    "targeted_static_comparisons": 8,
+    "targeted_edges": 16,
+    "cumulative_noted_groups": 64,
+    "cumulative_noted_edges": 173,
+    "cumulative_complete_static_comparisons": 49,
+    "cumulative_targeted_static_comparisons": 15,
+    "cumulative_targeted_edges": 39,
+    "groups_without_notes": 327,
+    "edges_without_notes": 382
+  },
+  "entries": [
+    {
+      "id": "S1-R-0014",
+      "path": ".orchestra/skills/terminal-maintenance/SKILL.md",
+      "historical_git_blob": "610fa93e3ec385790509b0c7fd0181fd30adc727",
+      "historical_sha256": "62265a02943d78fb6922b806888a9193dc1f7007d5dd1e6114a63438bea2d553",
+      "current_git_blob": "7865573537c1948b9bb33a4577ae4a79d16af3cc",
+      "consumers": [
+        {
+          "key": "s1.core.runtime",
+          "index": 6,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Terminal maintenance guidance revises ownership of title matching, current PTY HTTP surface, native tool output/failure behavior and test execution expectations. The ring cursor is described in UTF-16 characters and opt-in flags have a named configuration boundary. The new native tool section discusses preserving text, bounded output and stale-content checks. Historical local testing instructions and legacy transport assumptions should remain H-scoped.",
+      "remaining": "Read remaining exact prose and corresponding implementation/test contracts before adopting current behavior; respect the owner-controlled CI workflow.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0041",
+      "path": "docs/guides/models.md",
+      "historical_git_blob": "1acc49061d975b65c05cb2c194cd612b802914d8",
+      "historical_sha256": "5821a5ac3a5cc3090224989a2b94e32d80b55f4dbc6f3b296272b63e32c8d399",
+      "current_git_blob": "be32535597ffcf789cb9de3e113aab43eded330f",
+      "consumers": [
+        {
+          "key": "s1.runtime.guides_intent.l1",
+          "index": 10,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.runtime.llm_providers.l1",
+          "index": 1,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Current models guide substantially expands authored contracts for concurrent admission and queue cancellation, provider configuration authority, contextual execution assessment, variant lowering and client draft preservation. It distinguishes explicit model/variant choice from inherited defaults, cached text-encoding estimates from token savings, and response inactivity from total turn deadlines. The guide does not establish provider support, performance, or successful execution.",
+      "remaining": "Cross-check model execution, admission, configuration, transport and UI consumers; compare remaining guide hunks and focused receipts. Do not infer a live provider test.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0062",
+      "path": "docs/specs/v2/config.md",
+      "historical_git_blob": "81353980473012b1b3d311f0a638e3d65ba8cbcd",
+      "historical_sha256": "5b8df788e30f2120eaa1c12c94d9ca19738fb16d14ddc4cc372b129d535d37f8",
+      "current_git_blob": "5a1832a3cf0b43ccc84cfb24bca6d45d8af69d90",
+      "consumers": [
+        {
+          "key": "s1.core.configuration",
+          "index": 4,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.config-project-supplement",
+          "index": 3,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "V2 config spec adds a separate Orchestra Additions group covering Relay, research, continuity, Maestro Atlas and trusted-project settings with named owners; it explicitly distinguishes these from the historical legacy-schema review. The group is added to the disposition list.",
+      "remaining": "Verify each current schema and consumer; this documentation is not a comprehensive generated-schema inventory or a runtime result.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0316",
+      "path": "packages/client/README.md",
+      "historical_git_blob": "6b5cf80aff0f077666ffcadbf177671a3bc4032f",
+      "historical_sha256": "009a53b5d4a32543b3a6574a9bf6229081474d07555b062cd3089e5eacba855e",
+      "current_git_blob": "fb3e4ba5c2ee79adb82a9fd088f80b5e769f1db7",
+      "consumers": [
+        {
+          "key": "s1.api.client-projection",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 5,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Client README now describes incremental Promise event decoding, absence of a fixed frame-size ceiling, explicit cancellation/iteration cleanup, and no automatic reconnect. It explicitly disclaims a bounded-memory guarantee.",
+      "remaining": "Cross-check decoder and reader lifecycle tests; do not infer memory bounds from incremental parsing.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0318",
+      "path": "packages/client/script/build.ts",
+      "historical_git_blob": "99ae2184b9c13f6175d7ba8e3025068bee07ee4f",
+      "historical_sha256": "fd65a385446d9e691d2c07a1bed20a1cd828d4c13ae3531d2a6a48db941e2158",
+      "current_git_blob": "4daee9edf2f7833481d3215924016725d215c75f",
+      "consumers": [
+        {
+          "key": "s1.api.codegen",
+          "index": 2,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 7,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Client build script adds Atlas, Models and Activity to split generation groups and supplies an explicit Atlas workspace-impact encoded type import for the endpoint.",
+      "remaining": "Verify deterministic generated output and wire-type conformance separately.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0325",
+      "path": "packages/client/src/generated-effect/client.ts",
+      "historical_git_blob": "97d52b0a17eece1a7ddf6a52904a88d047e2b51f",
+      "historical_sha256": "24114bfba58645693c8db03ffca4f04b3c6ecbb0d6a9d18f82de15addd1556f6",
+      "current_git_blob": "841eb5ea3207fb66438e79be496b8a38ef98783f",
+      "consumers": [
+        {
+          "key": "s1.api.client-projection",
+          "index": 8,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 14,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Generated Effect client composes extracted model, Atlas and Activity group adapters; the inspected current declarations include Session recovery/reconciliation, exact Skill retrieval and Inbox operations. Generated ordinal changes make a line-set difference insufficient for complete endpoint equivalence.",
+      "remaining": "Compare split modules, complete endpoint signatures and authored protocol; run only relevant codegen/conformance tests when qualifying.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0329",
+      "path": "packages/client/src/generated/errors.ts",
+      "historical_git_blob": "eb47aac1f1581a769b7ce32a20bf5745a7d51a6b",
+      "historical_sha256": "171aca5d39af814b9bb62d1acef03a97d7816a7fe755ccb06abd2ded89ddc8a6",
+      "current_git_blob": "7f89a81ab3bff327569e858bf8bd33263b392ca8",
+      "consumers": [
+        {
+          "key": "s1.api.client-projection",
+          "index": 12,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 18,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Generated client errors add model-execution-context and Inbox error types and corresponding discriminant predicates. These are declaration/recognition shapes, not complete runtime validation.",
+      "remaining": "Verify protocol error definitions, server mapping and actual typed client decoding.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0333",
+      "path": "packages/client/src/wire.ts",
+      "historical_git_blob": "8ff88190163e1254d4c92ea5c70ef0f9c8fc8d04",
+      "historical_sha256": "0f4373c1e09abbaa92b6769a80c2a9e9de8a1193ed99b9c9e404263c61388fdf",
+      "current_git_blob": "7891cecf4191e3935712a7f2dfcd3b8d6594c4f1",
+      "consumers": [
+        {
+          "key": "s1.api.client-projection",
+          "index": 16,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 22,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Client wire module derives AtlasWorkspaceImpactEncoded directly from the pre-transport protocol response schema to preserve precise fields otherwise widened by the JSON wrapper.",
+      "remaining": "Check generated imports and bidirectional structural conformance tests.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0334",
+      "path": "packages/client/test/effect.test.ts",
+      "historical_git_blob": "84ec5ea971c9599163b7a8ac45576337bdf380a8",
+      "historical_sha256": "5c92d1972ecc58f1b6c918341af29a0f6240ffa61b14f1f6b9dd74c9a2c943ac",
+      "current_git_blob": "63b5aab18dacd0867f0003b883c63bf1ee9245d6",
+      "consumers": [
+        {
+          "key": "s1.api.client-projection",
+          "index": 17,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 23,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Effect client tests add fixture cases for decoding declared busy conflicts from Session stage, clear and commit operations. Assertions target the typed conflict instance and declared body.",
+      "remaining": "Locate exact-head CI evidence; source inspection confirms assertions only, not passed tests or live server behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0335",
+      "path": "packages/client/test/promise.test.ts",
+      "historical_git_blob": "a7afeff494a0f19c84eb53b90c716112b8a956f1",
+      "historical_sha256": "6327e27a858011cb7d10c752c589ff49fa6e5a3ee8e4a14ba7569fdc85b1b21f",
+      "current_git_blob": "1d54feb179564885693d6df8ee87d814f82b95a1",
+      "consumers": [
+        {
+          "key": "s1.api.client-projection",
+          "index": 18,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 24,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Promise client tests add or extend controlled cases for separate Skills catalog/body requests with legacy list compatibility, incremental event frame and EOF handling, and stream cancellation/reader cleanup. Current test names and selected additions were inspected; the entire changed suite was not semantically compared.",
+      "remaining": "Inspect remaining assertions and exact-head receipts, including declared errors; do not equate mocked transport with production behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0336",
+      "path": "packages/client/test/type-conformance.test.ts",
+      "historical_git_blob": "cca5cfad6fe95933ca26cf045719004ee49711d3",
+      "historical_sha256": "f7d3cc35173b82d2e906a5c494fb2716ebdc0f67d3defbfb8cc9e04154a09e12",
+      "current_git_blob": "64f98d31bfc798b556e7d88f34d35116e89d9353",
+      "consumers": [
+        {
+          "key": "s1.api.client-projection",
+          "index": 19,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 25,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Type-conformance fixture extends Session encoded-output checks to Atlas workspace impact. It adds bidirectional structural assertions and checks that orientation kinds and delivery operation identities retain precise types.",
+      "remaining": "Verify the typecheck/generator execution receipt; source declarations are not a successful compilation.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0341",
+      "path": "packages/codemode/package.json",
+      "historical_git_blob": "1e1facca4d10cd39a12772af5c454236774c9c52",
+      "historical_sha256": "489b59dfe1a57da39a4314a45a7ca806a94b7b7ba98985e7f4c6de99abce8d2f",
+      "current_git_blob": "7604e321d35bcb4ea337398b1e8e8568b0348c6e",
+      "consumers": [
+        {
+          "key": "s1.runtime.codemode.l1",
+          "index": 5,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.runtime.maintenance_intent.l1",
+          "index": 15,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Codemode package adds an explicit native-regex-driver subpath export while preserving the root entry.",
+      "remaining": "Verify implementation and supported callers; package export alone does not prove runtime availability.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0364",
+      "path": "packages/codemode/src/tool-runtime.ts",
+      "historical_git_blob": "f4ccc61d4c49a4f7572906559e5a4e2a11acdec9",
+      "historical_sha256": "4b10bd31a9c10104a0248e8f614cb7274c964eb8efddcce749382361bcd65d20",
+      "current_git_blob": "5c721d39586c8baf2ff8aab56b22dba0024540ea",
+      "consumers": [
+        {
+          "key": "s1.runtime.codemode.l1",
+          "index": 23,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice05.integration.l3",
+          "index": 4,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Tool runtime changes regex reconstruction to its explicit state constructor and adds an injectable guard effect at two execution checkpoints. Guard defaults to a no-op unless supplied.",
+      "remaining": "Check caller injection and runtime regression coverage; do not infer isolation or enforced authorization from this API alone.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0471",
+      "path": "packages/core/src/aisdk.ts",
+      "historical_git_blob": "c5f21baea562c0a8eeeb568929d7971f4c80a3dd",
+      "historical_sha256": "b9352f91d4dd078df2416b83e147273396cf0087d5b05d4c62031fb5664eb8df",
+      "current_git_blob": "cc7bfc0a1ef65b61fa2b045627419b4ebeb7a1c7",
+      "consumers": [
+        {
+          "key": "s1.core.models",
+          "index": 4,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 9,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "AI SDK model cache key changes from delimiter-concatenated text to serialized provider/model/variant tuple, with absent variant represented separately.",
+      "remaining": "Verify cache identity behavior in model selection tests.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0563",
+      "path": "packages/core/src/capability/policy.ts",
+      "historical_git_blob": "d75718a6ac8d6d3e36c5b791301a68a728be26b0",
+      "historical_sha256": "9ae8ac1edc77785058071356c0927b1d8c1a019a2b6be5cdf564c3b0dad65022",
+      "current_git_blob": "d7a219a533266b2fde47fc48badd540ca3b8579d",
+      "consumers": [
+        {
+          "key": "s1.core.capability",
+          "index": 1,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice02.capability-completion",
+          "index": 15,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Capability policy decline handling now revalidates the binding before returning the denial result, rather than returning that denial immediately.",
+      "remaining": "Verify current binding lifecycle, error propagation and approval regression coverage; no authorization outcome inferred from source alone.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0572",
+      "path": "packages/core/src/capability/tools.ts",
+      "historical_git_blob": "1103ab0c8eb3d9d79cc5ff295cb267847eab629e",
+      "historical_sha256": "7704b7d8c7742deece88da2fd87f6fb2064eb580659548d159565f10893d3b46",
+      "current_git_blob": "5166ea8ac535ee8a468f2bdd1180be8c1dd21a25",
+      "consumers": [
+        {
+          "key": "s1.core.capability",
+          "index": 2,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice02.capability-completion",
+          "index": 24,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Capability tool composition becomes an option-bearing node factory. Artifact options propagate to artifact, media, document and sheet services; default node remains explicitly without worktree custody authority.",
+      "remaining": "Trace host construction and delegated service options; default declaration does not establish production configuration.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0573",
+      "path": "packages/core/src/catalog.ts",
+      "historical_git_blob": "86acb93f550bc2b941e85d42cc4d62d73cbf64ba",
+      "historical_sha256": "5c1ca6d62c4116070583f9c443be2e15c5913039415dca0bfad4c1c52508d562",
+      "current_git_blob": "63904c33b7091985bac791b894ebd8d4f1a621f7",
+      "consumers": [
+        {
+          "key": "s1.core.models",
+          "index": 2,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 13,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Catalog availability uses one credential snapshot for base and virtual provider resolution and returns providers plus virtual entries together; available-model filtering uses the same availability result.",
+      "remaining": "Verify credential-change lifecycle and enabled-model filtering tests; no live credentials accessed.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0621",
+      "path": "packages/core/src/database/README.md",
+      "historical_git_blob": "272a4d3d363f4871b5288d8fb879b9d9b9710d65",
+      "historical_sha256": "5bd3a917366391323a94bec85ace411f4d8ce1ee098a4ea062bd2f75b1fcaf83",
+      "current_git_blob": "4f6a37762becacf000bc3730c9c91a4990adf9b5",
+      "consumers": [
+        {
+          "key": "s1.core.persistence",
+          "index": 5,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 2,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Database README documents generator inputs, temporary generation directory, incremental TypeScript and full generated schema outputs, and distinguishes the generator's memory default from runtime/deployed storage.",
+      "remaining": "Verify generator and migration artifacts against exact source; no deployed database inspected.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0624",
+      "path": "packages/core/src/database/migration.ts",
+      "historical_git_blob": "b3d38c72425f3bae7f5730140070b251a8a4c8e7",
+      "historical_sha256": "3586274f5aa72a80d5645f5caea718d3c9234f69c15ca8ddbfbb8c0b5f37186d",
+      "current_git_blob": "efbf8fef54b5b3c84b8f8686379870d57a72bf52",
+      "consumers": [
+        {
+          "key": "s1.core.persistence",
+          "index": 1,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 5,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Migration implementation adds explicit backup options, incremental applyOnly with full shipped-journal recognition, transaction-scoped journal classification and a separate post-commit backup finalization/recovery phase. The inspected changes concern migration lifecycle and evidence; no data was migrated.",
+      "remaining": "Review remaining journal validation, backup/recovery helpers and migration fixtures before making compatibility, recovery or durability claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0718",
+      "path": "packages/core/src/file-mutation.ts",
+      "historical_git_blob": "1a1af7ca0edd6b51db81820cbd8b45cad1eb7a3a",
+      "historical_sha256": "ce3a0492d328541fec740d127abfa7cbfe5fb50a952cf5cf459c423d25e1a9bf",
+      "current_git_blob": "9889263ed72e9094bd21a741232ad560167893fa",
+      "consumers": [
+        {
+          "key": "s1.subslice01.config-project-supplement",
+          "index": 44,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice02.tools-security-completion",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "File mutation adds an optional stale-content predicate evaluated inside the write lock, a typed stale-content result, and shared local physical-target lock ownership across Locations.",
+      "remaining": "Verify caller behavior and concurrent mutation tests; distinguish process-local serialization from cross-process guarantees.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0720",
+      "path": "packages/core/src/filesystem.ts",
+      "historical_git_blob": "46791eb40338be5fcc31bc22d110a9899d6b5d80",
+      "historical_sha256": "035a149e885fb7bb69b4c9a5ce42ee5368eef0d6b23d8140062d5a086ba8135f",
+      "current_git_blob": "29693d750016c9fe99895ef006b1256cef6bee76",
+      "consumers": [
+        {
+          "key": "s1.core.project",
+          "index": 3,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.config-project-supplement",
+          "index": 52,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "File viewer filesystem service adds a 25 MiB read ceiling with typed too-large result and bounded streaming acquisition; listing error propagation is adjusted. This service is distinct from the agent Read tool.",
+      "remaining": "Check boundary-size, concurrent file changes and server error mapping tests; do not imply a whole-process memory bound.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0731",
+      "path": "packages/core/src/fs-util.ts",
+      "historical_git_blob": "695361a7b2812386ceb0dfcc0f535c146e744a9e",
+      "historical_sha256": "075165942ad976929aa9e3257d63f6812a3f943472aeb960ffeb9be81ecc312a",
+      "current_git_blob": "9161ab55fdeb59bade59b5aaf43a57ad8a8142b6",
+      "consumers": [
+        {
+          "key": "s1.subslice01.config-project-supplement",
+          "index": 54,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice02.tools-security-completion",
+          "index": 1,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Filesystem utility revises atomic write temporary-file creation and restrictive mode application and imports the platform file-service boundary from its new module.",
+      "remaining": "Validate atomic write and permission behavior on supported platforms; no host security guarantee inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0770",
+      "path": "packages/core/src/instruction-context.ts",
+      "historical_git_blob": "6ba99cade2574448b9a8008b544791581b22bb11",
+      "historical_sha256": "1ad05d900edbf814b3ed68200eb5f452089a112de60cf8b8eae0d1553d0896e1",
+      "current_git_blob": "8012768493bbbcb71b46a97d8a7bbff5282e6494",
+      "consumers": [
+        {
+          "key": "s1.core.context",
+          "index": 3,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 88,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Instruction-context composition changes configured instruction discovery, native/alias identity, hosted-turn context and protected Location handling. The reviewed sections distinguish project/global instruction authority and custody-specific native documents.",
+      "remaining": "Read remaining discovery and context registry deltas and supporting tests; no broad containment or production behavior claim made.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0774",
+      "path": "packages/core/src/location-services.ts",
+      "historical_git_blob": "c754426dde31acad2dbbfd96459b32624cfdd2e4",
+      "historical_sha256": "1b44f26207ca9fed468fb440d3b8fe0b55cabd5207958f097a7fd2d1488d9131",
+      "current_git_blob": "9afd78a62598b3ae38b557fbcc0e023b54f01e82",
+      "consumers": [
+        {
+          "key": "s1.core.configuration",
+          "index": 2,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.config-project-supplement",
+          "index": 60,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Location service composition adds ModelExecution, FileReads, Inbox and InboxHandoff nodes and moves the ProjectCopy import to its current boundary.",
+      "remaining": "Verify node dependencies, host composition and caller scope; imports are not deployment evidence.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0782",
+      "path": "packages/core/src/lsp/lsp.ts",
+      "historical_git_blob": "7848ef568344421190171962367fe2836170d084",
+      "historical_sha256": "e7500203a6b6dc05949917252e32d6e50a605b80d186f7b596c7a294654cb3f6",
+      "current_git_blob": "c29a2454b50383362d30e0caadb609434956de50",
+      "consumers": [
+        {
+          "key": "s1.core.runtime",
+          "index": 7,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 72,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "LSP adds a document-symbol snapshot interface for already active matching clients, with no discovery/start or file reread in that interface, and exports diagnostic read helpers.",
+      "remaining": "Check client implementation, matching/lifecycle behavior and regression receipts; do not infer actual symbol completeness.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0799",
+      "path": "packages/core/src/observability/otlp.ts",
+      "historical_git_blob": "4d403d30bded809a37d426a8c56361ca8d66ddf7",
+      "historical_sha256": "4a76113bce60f765e3d431eb6c5c46e3d224d889da83a8cfd00143d1c52a3003",
+      "current_git_blob": "c3dc74069046cb88dc1a9cbceb455eabee01f2ce",
+      "consumers": [
+        {
+          "key": "s1.core.runtime",
+          "index": 10,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 85,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "OTLP module adds a scoped metrics exporter, signal-specific tracing endpoint/header selection and configurable export lifecycle. The current module and selected changed lines were inspected.",
+      "remaining": "Compare remaining historical hunks and server observability composition; verify exporter configuration and controlled lifecycle tests without claiming actual telemetry delivery.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0805",
+      "path": "packages/core/src/omni.ts",
+      "historical_git_blob": "94a19789cef782806a80432c9a86f28bccbdecac",
+      "historical_sha256": "b032344ff11c078ecdc062bd796a5ad75ccb046a319d674ab7faba659d84b3ab",
+      "current_git_blob": "afbaf3773db113d294957e46b4aec298509dc6e7",
+      "consumers": [
+        {
+          "key": "s1.core.runtime",
+          "index": 4,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 91,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Omni host binding expands Linux-specific protected custody and process-memory interfaces with capability availability checks and typed native operations. Selected wrapper declarations were inspected, not the underlying native implementation.",
+      "remaining": "Review remaining wrapper and native boundary changes plus authorized defensive regression evidence; no live custody operation or security assurance inferred.",
+      "semantic_admission": "PENDING"
+    }
+  ],
+  "limits": [
+    "All 27 historical/current Git blob identities matched the frozen source routing. Complete file-level text comparisons and targeted inspection of larger source/documentation changes are explicitly distinguished.",
+    "Test source declarations are not execution receipts; no runtime/provider calls, live database operations or telemetry delivery are inferred. Current authorization and custody boundaries require separate defensive verification.",
+    "No originals, earlier notes or historical approvals changed. Body-level claim applicability, independent judgments, fresh native binding, publication and activation remain separate gates."
+  ],
+  "state": "STATIC_SOURCE_NOTES_PARTIAL_NOT_ADMITTED"
+}
