@@ -1,0 +1,660 @@
+{
+  "schema": "genesis-s1-shared-source-delta-notes/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "routing": {
+    "path": "docs/atlas-genesis-requalification/s1-shared-source-routing-61.json",
+    "git_blob_sha": "0f070907138762ce8dd160bdcc98edd0ff1d0b29",
+    "commit": "876d74df1a4902f45e83eb21d407ed2e1024ef04"
+  },
+  "previous": {
+    "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-78.json",
+    "git_blob_sha": "b0757b0462d49eeb697f8fd74f7451e1ea75378a",
+    "commit": "876d74df1a4902f45e83eb21d407ed2e1024ef04"
+  },
+  "counts": {
+    "noted_groups": 24,
+    "noted_edges": 24,
+    "complete_static_comparisons": 24,
+    "targeted_static_comparisons": 0,
+    "targeted_edges": 0,
+    "cumulative_noted_groups": 364,
+    "cumulative_noted_edges": 528,
+    "cumulative_complete_static_comparisons": 364,
+    "cumulative_targeted_static_comparisons": 0,
+    "cumulative_targeted_edges": 0,
+    "groups_without_notes": 27,
+    "edges_without_notes": 27
+  },
+  "entries": [
+    {
+      "id": "S1-R-1301",
+      "path": "packages/core/test/project-copy.test.ts",
+      "historical_git_blob": "577810932d3ae2d6e9cb6c2e897a7717cce74491",
+      "historical_sha256": "05e89cef6bad195680624396382507dd6548b2ec4bfeb0319be95a0cd88fdc74",
+      "current_git_blob": "c210e18e67b015d3bbea252a9f382e97b767da0f",
+      "consumers": [
+        {
+          "key": "s1.subslice01.config-project-supplement",
+          "index": 88,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 477,
+        "current_line_slots": 513,
+        "removed_line_operations": 25,
+        "added_line_operations": 61,
+        "git_blob_pair_matched": true
+      },
+      "note": "Project copy tests retain duplicate/unavailable strategy cases and add source, copied and discovered directory registration identity assertions, stability across repeated discovery and removal.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1302",
+      "path": "packages/core/test/prompt-context-compaction.test.ts",
+      "historical_git_blob": "6c400d0b775cbc3fa7ca0c150ec7b3712a6adbe2",
+      "historical_sha256": "f18c53a4864918cf3111031aa96a7716483328e41c785723f45e6d6bdeedf6d5",
+      "current_git_blob": "666ec751aafc829bc4033b9d1676f2a5d9910884",
+      "consumers": [
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 158,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 218,
+        "current_line_slots": 267,
+        "removed_line_operations": 0,
+        "added_line_operations": 49,
+        "git_blob_pair_matched": true
+      },
+      "note": "Prompt-context compaction tests add dynamic automatic-compaction disable flag cases, preserving explicit manual and overflow paths and verifying behavior after flag removal or zero value.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1320",
+      "path": "packages/core/test/relay-hook-session.test.ts",
+      "historical_git_blob": "9bbd6f9e04e42d430d787551b0c817ae752cd4fa",
+      "historical_sha256": "0b3d9c08be21fdb3a10dac2c9edc06fe0b03289bac0b18ce419607bb045abca7",
+      "current_git_blob": "eb7a7f9bb545b1a3a1e5c54972544d277f72eb9a",
+      "consumers": [
+        {
+          "key": "s1.core.boundaries",
+          "index": 55,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 496,
+        "current_line_slots": 498,
+        "removed_line_operations": 7,
+        "added_line_operations": 9,
+        "git_blob_pair_matched": true
+      },
+      "note": "Relay session-hook test fixture generalizes profiled registry nodes and supplies both the native registry and native tools layers.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1322",
+      "path": "packages/core/test/relay-workflow-binding.test.ts",
+      "historical_git_blob": "6205649eb98d965768999475a475a4578b15f0e9",
+      "historical_sha256": "7205cb7c76733f23dcec5d98b3f9fcb7413d494272627d8b1007a38ae681fc8c",
+      "current_git_blob": "82447c047306f6b7672058ef3c94c2176660a629",
+      "consumers": [
+        {
+          "key": "s1.core.boundaries",
+          "index": 57,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 528,
+        "current_line_slots": 528,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true
+      },
+      "note": "Relay workflow binding test replaces relative ARM harness import with the shared Relay package export.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1323",
+      "path": "packages/core/test/relay-workflow-evaluator.test.ts",
+      "historical_git_blob": "1bb5b9805043d297395a551d6e10a679cfb1c94e",
+      "historical_sha256": "42c3b75989f047a24903de8aba524a56099fa228652cb48e364f517f69d299b3",
+      "current_git_blob": "c535afce201bbd1c6204f88aa21900881778eefb",
+      "consumers": [
+        {
+          "key": "s1.core.boundaries",
+          "index": 58,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 282,
+        "current_line_slots": 282,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true
+      },
+      "note": "Relay workflow evaluator test replaces relative ARM harness import with shared Relay package export.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1324",
+      "path": "packages/core/test/relay.test.ts",
+      "historical_git_blob": "3acdc0d11e60ed2119059ac59eab60184a341795",
+      "historical_sha256": "e54d1c70ad6dc2affe31ac1f8ea231acb5745664eb9e724f3d8df76d22e0118f",
+      "current_git_blob": "9b76894196e6a5648322bb3c086f43c2ff31e73b",
+      "consumers": [
+        {
+          "key": "s1.core.boundaries",
+          "index": 59,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 672,
+        "current_line_slots": 679,
+        "removed_line_operations": 4,
+        "added_line_operations": 11,
+        "git_blob_pair_matched": true
+      },
+      "note": "Relay verification serialization test replaces timing-based negative observation with a witness check and explicit early/late marker observed by the second serialized check.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1325",
+      "path": "packages/core/test/rename-guard.test.ts",
+      "historical_git_blob": "5a80c144c2ea7823383f37d86795d7198e5badc8",
+      "historical_sha256": "61c9366aedb6076ebddfff7aba2e0274d8c9547489f8cbc86eeb85117625f368",
+      "current_git_blob": "d2d2ede32071bb0137cc60e3a832959dbb7fc04f",
+      "consumers": [
+        {
+          "key": "s1.subslice03.support",
+          "index": 127,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 128,
+        "current_line_slots": 140,
+        "removed_line_operations": 42,
+        "added_line_operations": 54,
+        "git_blob_pair_matched": true
+      },
+      "note": "Rename guard tests move to the shared script export, replace broad frozen-campaign exception checks with exact path/content historical evidence cases, and refine match detection. Historical component and S4 evidence cases distinguish retained provenance from adjacent or altered content.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1331",
+      "path": "packages/core/test/research-probe-units.test.ts",
+      "historical_git_blob": "6ccd6d8718c8ffdee26279aef39e25a2dc479b05",
+      "historical_sha256": "a0acf57278b74d352af8448be69dff6d7c6a9ac214007301ddd436f1e79d87c4",
+      "current_git_blob": "4c1251d76b29c84f4d5a3354c55b44880e39ba9a",
+      "consumers": [
+        {
+          "key": "s1.core.research",
+          "index": 133,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 119,
+        "current_line_slots": 122,
+        "removed_line_operations": 4,
+        "added_line_operations": 7,
+        "git_blob_pair_matched": true
+      },
+      "note": "Research probe unit test updates environment inheritance expectations to operational context only and asserts the original input object is unchanged.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1332",
+      "path": "packages/core/test/research-probe.test.ts",
+      "historical_git_blob": "92f668b9b22842f2210103138cbdb7a95fa4c3a5",
+      "historical_sha256": "8b68cb18e71ba3291b86e2943b754ae701bb4f9ed8db0be059aaca3e57935bfb",
+      "current_git_blob": "11d230a4f0cae89be6b0fd96c2ce678e3981b066",
+      "consumers": [
+        {
+          "key": "s1.core.research",
+          "index": 134,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 189,
+        "current_line_slots": 193,
+        "removed_line_operations": 3,
+        "added_line_operations": 7,
+        "git_blob_pair_matched": true
+      },
+      "note": "Research probe fixture copies its TypeScript dependency into the temporary repository instead of linking outside it, aligning with dependency-shadow boundary behavior.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1351",
+      "path": "packages/core/test/ripgrep-binary.test.ts",
+      "historical_git_blob": "7f399f33b4b49d3d6586e7e0a4092230d8a87055",
+      "historical_sha256": "bbeb683963c5d1cf8f6777680a57c3bed5ee15bec0387d56af8c020a7fbebe02",
+      "current_git_blob": "6a6d7ca31cb9aa485c30f78893edfd953cbf65ff",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 223,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 447,
+        "current_line_slots": 451,
+        "removed_line_operations": 1,
+        "added_line_operations": 5,
+        "git_blob_pair_matched": true
+      },
+      "note": "Ripgrep binary test replaces permanently pending fixture response with a controlled gate released before server teardown.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1359",
+      "path": "packages/core/test/session-archive.test.ts",
+      "historical_git_blob": "b027d18281291610cd3e5df69662d25e031b3384",
+      "historical_sha256": "6ce9f5e11cc778e424a2d08ac3edc1638f80ec66d95844d703a2a201b44256c5",
+      "current_git_blob": "7bbba6a8509a86311d5c129274fda7e21d50501e",
+      "consumers": [
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 161,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 541,
+        "current_line_slots": 552,
+        "removed_line_operations": 10,
+        "added_line_operations": 21,
+        "git_blob_pair_matched": true
+      },
+      "note": "Session archive test changes active-ownership expectation: archive interrupts and awaits active execution, restore does not interrupt a restarted run. Adds explicit interruption observations.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1360",
+      "path": "packages/core/test/session-compaction.test.ts",
+      "historical_git_blob": "de325fea3b9ce03e5f8328738c697c45e8e65179",
+      "historical_sha256": "cb76090604cbe614f5b7ce4b6b88ebaf8cd637fd7c8b915402842e4b52ba6820",
+      "current_git_blob": "fdd45ba1d37c30cf9bd1fa6807e695cbdff01777",
+      "consumers": [
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 162,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 57,
+        "current_line_slots": 105,
+        "removed_line_operations": 0,
+        "added_line_operations": 48,
+        "git_blob_pair_matched": true
+      },
+      "note": "Compaction test adds carried prompt-measure assertions for reusable prefix, replaced prefix and full remeasurement near the budget.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1361",
+      "path": "packages/core/test/session-create.test.ts",
+      "historical_git_blob": "ea81222d683c9c2bef1d0fcdaad474f26d328371",
+      "historical_sha256": "a20d632081b7299b23f585c368e5407dab6e3481c83883416fdfba69f92ceae2",
+      "current_git_blob": "3b9f58d5d64e793ab6e0d901b18392af6a7210b7",
+      "consumers": [
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 163,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 429,
+        "current_line_slots": 472,
+        "removed_line_operations": 6,
+        "added_line_operations": 49,
+        "git_blob_pair_matched": true
+      },
+      "note": "Session create/fork/history tests preserve literal model variants, empty and omitted values distinctly; switching between omitted and literal default produces separate durable selections while an exact repeat does not.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1363",
+      "path": "packages/core/test/session-legacy-import.test.ts",
+      "historical_git_blob": "5fffaadbb4f1d8e1abd0c99f5c180f27d401fd5f",
+      "historical_sha256": "f76c9682798ad9673d1a83c04b4ad195a1e1d799ff743a92133046b1a5216d14",
+      "current_git_blob": "e60ed0f4bddf1cc7103e20a17df27a1f38d14c23",
+      "consumers": [
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 165,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 261,
+        "current_line_slots": 296,
+        "removed_line_operations": 0,
+        "added_line_operations": 35,
+        "git_blob_pair_matched": true
+      },
+      "note": "Legacy import tests add literal, empty and omitted variant preservation, idempotent reimport and unchanged retained legacy rows.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1365",
+      "path": "packages/core/test/session-persistence.test.ts",
+      "historical_git_blob": "77a0f7663ae1260cb0a1154d5f851262d750c94b",
+      "historical_sha256": "37181a217e21d1e979219c0c18f74e094c29fb249953f918738cfbfecbcb3f9b",
+      "current_git_blob": "3874bd6fc1e6fa9329658bdd912ecf447d307530",
+      "consumers": [
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 167,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 281,
+        "current_line_slots": 330,
+        "removed_line_operations": 1,
+        "added_line_operations": 50,
+        "git_blob_pair_matched": true
+      },
+      "note": "Session persistence test adds commit-check rollback of creation and prompt admission, exact retry behavior, and committed-admission confirmation across interruption.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1367",
+      "path": "packages/core/test/session-projector.test.ts",
+      "historical_git_blob": "237c3547837ac032ba439346b5ad6a0f6b6923cb",
+      "historical_sha256": "8eaf85942ceee90b2db4b268d1427d6abdb2b4c582eaa6745ab6fb0245950c0e",
+      "current_git_blob": "4595e3d179d05b3fb834e72d5cf5f5ed35730b02",
+      "consumers": [
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 169,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 570,
+        "current_line_slots": 841,
+        "removed_line_operations": 1,
+        "added_line_operations": 272,
+        "git_blob_pair_matched": true
+      },
+      "note": "Session projector tests change the boundary expectation and add failed compaction durable-codec/replay coverage, preservation of the prior successful checkpoint, targeted shell-row completion despite unrelated undecodable rows, and newest-shell selection for repeated call identity.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1368",
+      "path": "packages/core/test/session-prompt.test.ts",
+      "historical_git_blob": "6fb2614fd7e98d29afe6a8a760ac929e58f73a82",
+      "historical_sha256": "b56fe9353cb42db78b2d3452caab43f887685bfcdf9c10881f7c8e8e613a3de1",
+      "current_git_blob": "b8db1c5aa16951e1a383432ad82eec05722bcb07",
+      "consumers": [
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 170,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 587,
+        "current_line_slots": 727,
+        "removed_line_operations": 3,
+        "added_line_operations": 143,
+        "git_blob_pair_matched": true
+      },
+      "note": "Session prompt test fixture models exclusive execution ownership; new cases cover replacement of staged undo history, busy revert refusal, exact/conflicting retry preserving staged state, and global message identity contention during replacement.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1370",
+      "path": "packages/core/test/session-run-coordinator.test.ts",
+      "historical_git_blob": "5397cd6d38b92afbf16f47aef39e933c38fc0360",
+      "historical_sha256": "47077db6c00a6fac76e3f23f009e34884b75ec9c39ad039baf0211079deeee80",
+      "current_git_blob": "d65f824c3cf0a783d70d02b303d03e6783e68b62",
+      "consumers": [
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 172,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 479,
+        "current_line_slots": 862,
+        "removed_line_operations": 6,
+        "added_line_operations": 389,
+        "git_blob_pair_matched": true
+      },
+      "note": "Run coordinator tests expand deterministic owner cleanup and interruption coverage, early interruption before work, coalesced/discarded wakes during exclusive holds, follow-up promotion after interruption or failure, bounded successor chaining, and distinct wake arrival during cleanup.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1371",
+      "path": "packages/core/test/session-runner-execution-host-mcp.test.ts",
+      "historical_git_blob": "33bf257b1ff896d0e3d04a3ebaa6116e1f4cda4a",
+      "historical_sha256": "14295b2223125b8c54a4f4d7d2b60d5cd3655124e75e88aeefcdf65c74f3547c",
+      "current_git_blob": "9843d6f9f9046663ce164e91723324a6e7d87909",
+      "consumers": [
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 173,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 100,
+        "current_line_slots": 107,
+        "removed_line_operations": 1,
+        "added_line_operations": 8,
+        "git_blob_pair_matched": true
+      },
+      "note": "Hosted MCP runner test adds model readiness fixture and MCP node, and resolves the registered opaque tool ID from the effective inventory rather than asserting a reconstructed display name.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1372",
+      "path": "packages/core/test/session-runner-execution-host-ports.test.ts",
+      "historical_git_blob": "0c7483d93de9ad925b48038deec677cc01a69a22",
+      "historical_sha256": "40e40d27a447a1885476d180de0db3a597b2a969c677dba8d5d526d85a7770e7",
+      "current_git_blob": "242d3c65051755fc324b73d61f04468b730d220f",
+      "consumers": [
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 174,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 444,
+        "current_line_slots": 593,
+        "removed_line_operations": 22,
+        "added_line_operations": 171,
+        "git_blob_pair_matched": true
+      },
+      "note": "Hosted runner ports tests add explicit authorization and terminal-call evidence fixtures, installed hook lifecycle with before/after outcomes, SDK callback verification through the Location service, exact archive message identity, unresolved hosted-call recovery holds after retraction, and usage/cost provenance assertions.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1373",
+      "path": "packages/core/test/session-runner-execution-host.test.ts",
+      "historical_git_blob": "20eb0e8df0dfeb989320c6e252cf328ec1858829",
+      "historical_sha256": "3d0c6637d0da1c7bc84e8895b71fe3de8c13a8e3df50b21fc851a3a0ba1cf4aa",
+      "current_git_blob": "9153850637be57e006416d85dc0d83ef561a4504",
+      "consumers": [
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 175,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 189,
+        "current_line_slots": 209,
+        "removed_line_operations": 1,
+        "added_line_operations": 21,
+        "git_blob_pair_matched": true
+      },
+      "note": "Hosted runner test adds model readiness and provider-executed tool lifecycle events, completed tool projection and concurrent metadata update preservation.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1378",
+      "path": "packages/core/test/session-runner-model.test.ts",
+      "historical_git_blob": "3e884a42fb1196df66a9607d3b1d7ce378a0747f",
+      "historical_sha256": "1f8cd9b66cafb0638215e1762e4d4fe9304684e367063361975e6b82b7d35674",
+      "current_git_blob": "330edc1fd2300be1dcb51d980a5e9138f25e09c6",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 226,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 538,
+        "current_line_slots": 545,
+        "removed_line_operations": 10,
+        "added_line_operations": 17,
+        "git_blob_pair_matched": true
+      },
+      "note": "Runner model tests move protocol-owned overlay refusal to catalog model resolution, add unavailable/zero price estimate cases, and distinguish generation and Anthropic provider options from raw body overlays.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1380",
+      "path": "packages/core/test/session-runner-recorded.test.ts",
+      "historical_git_blob": "913ec5b3cfabff206dc11909b468d2ccbb23a0cd",
+      "historical_sha256": "164fdc8b11cc62b5bb9a448945d9b0baf4bcae60f8902b90bf450a4450a7ab52",
+      "current_git_blob": "73d16f8293b7766191c23418b78e1baedfbb3f03",
+      "consumers": [
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 181,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 187,
+        "current_line_slots": 188,
+        "removed_line_operations": 1,
+        "added_line_operations": 2,
+        "git_blob_pair_matched": true
+      },
+      "note": "Recorded runner test distinguishes reported input/output tokens from unavailable complete usage/cost provenance.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1381",
+      "path": "packages/core/test/session-runner-tool-events.test.ts",
+      "historical_git_blob": "520278045b3a4946555ecd9bb975a3373690c8da",
+      "historical_sha256": "91f8f5ff61d89d16c1ba172ee93e4bf8c3cad72fd669378ec837d032e6d1fc8b",
+      "current_git_blob": "3c83c2e7ca4cb390baecede0b9d6d7266616020e",
+      "consumers": [
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 182,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 138,
+        "current_line_slots": 139,
+        "removed_line_operations": 0,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true
+      },
+      "note": "Runner tool-event capture fixture explicitly rejects unsupported durable SQL transactions.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    }
+  ],
+  "limits": [
+    "All 24 frozen H/P Git blob pairs matched; all unmatched line operations inspected, including full changed regions of larger projector, prompt, coordinator and hosted-port tests.",
+    "Queue positions 341–364 (one-based) complete, with zero targeted file-local debt.",
+    "Test and fixture declarations are not successful test runs. No product edits, CI rerun or independent model calls. Behavioral evidence, delegated implementation, body applicability, independent semantic judgment, native binding, publication and activation remain pending."
+  ],
+  "state": "STATIC_SOURCE_NOTES_PARTIAL_NOT_ADMITTED"
+}
