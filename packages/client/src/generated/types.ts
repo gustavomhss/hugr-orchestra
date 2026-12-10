@@ -2460,6 +2460,39 @@ export type ProvidersExecutionHostStatusOutput = {
       }
 }
 
+export type ProvidersExecutionHostLoginInput = {
+  readonly engine: { readonly engine: string }["engine"]
+  readonly location?: {
+    readonly location?: { readonly directory?: string | undefined; readonly workspace?: string | undefined } | undefined
+  }["location"]
+}
+
+export type ProvidersExecutionHostLoginOutput = {
+  readonly location: {
+    readonly directory: string
+    readonly workspaceID?: string
+    readonly project: { readonly id: string; readonly directory: string }
+  }
+  readonly data: { readonly kind: "browser-code"; readonly url: string }
+}
+
+export type ProvidersExecutionHostLoginCodeInput = {
+  readonly engine: { readonly engine: string }["engine"]
+  readonly location?: {
+    readonly location?: { readonly directory?: string | undefined; readonly workspace?: string | undefined } | undefined
+  }["location"]
+  readonly code: { readonly code: string }["code"]
+}
+
+export type ProvidersExecutionHostLoginCodeOutput = {
+  readonly location: {
+    readonly directory: string
+    readonly workspaceID?: string
+    readonly project: { readonly id: string; readonly directory: string }
+  }
+  readonly data: boolean
+}
+
 export type ProvidersClaudeCodeAccountOutput = {
   readonly signedIn: boolean
   readonly email?: string | undefined

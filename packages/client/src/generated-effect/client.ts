@@ -659,15 +659,39 @@ const Endpoint7_3 = (raw: RawClient["server.provider"]) => (input: Endpoint7_3In
     query: { ...(input["location"] === undefined ? {} : { location: input["location"] }) },
   }).pipe(Effect.mapError(mapClientError))
 
-const Endpoint7_4 = (raw: RawClient["server.provider"]) => () =>
+type Endpoint7_4Request = Parameters<RawClient["server.provider"]["provider.executionHosts.login"]>[0]
+type Endpoint7_4Input = {
+  readonly engine: Endpoint7_4Request["params"]["engine"]
+  readonly location?: Endpoint7_4Request["query"]["location"]
+}
+const Endpoint7_4 = (raw: RawClient["server.provider"]) => (input: Endpoint7_4Input) =>
+  raw["provider.executionHosts.login"]({
+    params: { engine: input["engine"] },
+    query: { ...(input["location"] === undefined ? {} : { location: input["location"] }) },
+  }).pipe(Effect.mapError(mapClientError))
+
+type Endpoint7_5Request = Parameters<RawClient["server.provider"]["provider.executionHosts.loginCode"]>[0]
+type Endpoint7_5Input = {
+  readonly engine: Endpoint7_5Request["params"]["engine"]
+  readonly location?: Endpoint7_5Request["query"]["location"]
+  readonly code: Endpoint7_5Request["payload"]["code"]
+}
+const Endpoint7_5 = (raw: RawClient["server.provider"]) => (input: Endpoint7_5Input) =>
+  raw["provider.executionHosts.loginCode"]({
+    params: { engine: input["engine"] },
+    query: { ...(input["location"] === undefined ? {} : { location: input["location"] }) },
+    payload: { code: input["code"] },
+  }).pipe(Effect.mapError(mapClientError))
+
+const Endpoint7_6 = (raw: RawClient["server.provider"]) => () =>
   raw["provider.claudeCode.account"]({}).pipe(Effect.mapError(mapClientError))
 
-const Endpoint7_5 = (raw: RawClient["server.provider"]) => () =>
+const Endpoint7_7 = (raw: RawClient["server.provider"]) => () =>
   raw["provider.claudeCode.login"]({}).pipe(Effect.mapError(mapClientError))
 
-type Endpoint7_6Request = Parameters<RawClient["server.provider"]["provider.claudeCode.loginCode"]>[0]
-type Endpoint7_6Input = { readonly code: Endpoint7_6Request["payload"]["code"] }
-const Endpoint7_6 = (raw: RawClient["server.provider"]) => (input: Endpoint7_6Input) =>
+type Endpoint7_8Request = Parameters<RawClient["server.provider"]["provider.claudeCode.loginCode"]>[0]
+type Endpoint7_8Input = { readonly code: Endpoint7_8Request["payload"]["code"] }
+const Endpoint7_8 = (raw: RawClient["server.provider"]) => (input: Endpoint7_8Input) =>
   raw["provider.claudeCode.loginCode"]({ payload: { code: input["code"] } }).pipe(Effect.mapError(mapClientError))
 
 const adaptGroup7 = (raw: RawClient["server.provider"]) => ({
@@ -675,9 +699,11 @@ const adaptGroup7 = (raw: RawClient["server.provider"]) => ({
   get: Endpoint7_1(raw),
   executionHosts: Endpoint7_2(raw),
   executionHostStatus: Endpoint7_3(raw),
-  claudeCodeAccount: Endpoint7_4(raw),
-  claudeCodeLogin: Endpoint7_5(raw),
-  claudeCodeLoginCode: Endpoint7_6(raw),
+  executionHostLogin: Endpoint7_4(raw),
+  executionHostLoginCode: Endpoint7_5(raw),
+  claudeCodeAccount: Endpoint7_6(raw),
+  claudeCodeLogin: Endpoint7_7(raw),
+  claudeCodeLoginCode: Endpoint7_8(raw),
 })
 
 type Endpoint8_0Request = Parameters<RawClient["server.integration"]["integration.list"]>[0]
