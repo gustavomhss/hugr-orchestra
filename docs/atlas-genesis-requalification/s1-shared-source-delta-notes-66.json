@@ -1,0 +1,657 @@
+{
+  "schema": "genesis-s1-shared-source-delta-notes/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "routing": {
+    "path": "docs/atlas-genesis-requalification/s1-shared-source-routing-61.json",
+    "git_blob_sha": "0f070907138762ce8dd160bdcc98edd0ff1d0b29",
+    "commit": "b02261b694b65143b69c07aa763b745400281e8a"
+  },
+  "previous": {
+    "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-65.json",
+    "git_blob_sha": "aefb34f634335f90c4058b9d3dd26b29e90d43aa",
+    "commit": "b02261b694b65143b69c07aa763b745400281e8a"
+  },
+  "counts": {
+    "noted_groups": 27,
+    "noted_edges": 54,
+    "complete_static_comparisons": 17,
+    "targeted_static_comparisons": 10,
+    "targeted_edges": 20,
+    "cumulative_noted_groups": 91,
+    "cumulative_noted_edges": 227,
+    "cumulative_complete_static_comparisons": 66,
+    "cumulative_targeted_static_comparisons": 25,
+    "cumulative_targeted_edges": 59,
+    "groups_without_notes": 300,
+    "edges_without_notes": 328
+  },
+  "entries": [
+    {
+      "id": "S1-R-0857",
+      "path": "packages/core/src/process.ts",
+      "historical_git_blob": "a2c29d4a18c44ff407e6055b27830fade5d43f20",
+      "historical_sha256": "7bfd3adf7274bd90bfe4cf1d7fd3f4bb256f6914dbd74cea00127e33704a6875",
+      "current_git_blob": "950b81d1e9e026b23c237aa98b80e7538412850b",
+      "consumers": [
+        {
+          "key": "s1.core.runtime",
+          "index": 3,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 128,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "AppProcess adds signal-status reporting, stream truncation bookkeeping, typed timeout metadata, and an option to require complete output. Selected stream collection and native collector integration were examined. Distinguish combined output from separate stdout/stderr and retained truncation metadata from full captured bytes.",
+      "remaining": "Review complete native/fallback collector deltas and process lifecycle, output-limit and timeout regression evidence.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0863",
+      "path": "packages/core/src/project/directories.ts",
+      "historical_git_blob": "7863f4d2640a9b4bd85febab338610446bf839ef",
+      "historical_sha256": "2b4d307a7098dd77da07bcd6dfcdd3bc552b7f6a585e35ff49aba6f320985d4a",
+      "current_git_blob": "8f5057bf77715e9f712f40ed99adadaaf00c14b3",
+      "consumers": [
+        {
+          "key": "s1.core.project",
+          "index": 1,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.config-project-supplement",
+          "index": 68,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "ProjectDirectories introduces registration identity separate from directory/strategy presentation, with registration-aware list and lookup and creation/replacement handling. Selected persistence and query paths inspected.",
+      "remaining": "Verify all creation/removal paths, database migration and consumers; do not infer identity continuity across every lifecycle transition.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0867",
+      "path": "packages/core/src/pty.ts",
+      "historical_git_blob": "fc08cb64d832f77b145c4c9702d417d7db49c14f",
+      "historical_sha256": "03f62b4e17ac231291eb4c726d92415f63fa4b08eb66ced6d5c60cb9a3d0b4be",
+      "current_git_blob": "d000b8a5bfa7808b513ce06acceeab2b84dc546d",
+      "consumers": [
+        {
+          "key": "s1.core.runtime",
+          "index": 5,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 130,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "PTY entrypoint adds exports for PtyTicket and PtyProtocol without changing the observed implementation body.",
+      "remaining": "Verify underlying definitions, caller ownership and terminal lifecycle separately; exports do not prove behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0955",
+      "path": "packages/core/src/session/context-epoch.ts",
+      "historical_git_blob": "65b17a86a4fb131d427e12d489cec2c06a088094",
+      "historical_sha256": "b6e07dccc330779192975a58d763941a9b8ae458cc6974e040c26cd149ff7fd8",
+      "current_git_blob": "bc476eb71e0d83a7415557aa3595bc82809a0a7b",
+      "consumers": [
+        {
+          "key": "s1.core.context",
+          "index": 4,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 96,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Session context epoch adds durable-context rebasing and a repair path for committed revert operations. Selected implementation folds decoded prior context deltas into the baseline before projection removal and updates its sequence; repair uses a transaction. This is source-level evidence, not proof of every historic revert.",
+      "remaining": "Review initialization/load integration and replay, migration and repair tests; preserve historical snapshot semantics.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0958",
+      "path": "packages/core/src/session/execution.ts",
+      "historical_git_blob": "a0af7f2c15cb10366d493b3d4eb971d3d28c1618",
+      "historical_sha256": "11bf5af36d6949a39edfb4bc8ca16a999fe5fcee881fb50da05c289569209fee",
+      "current_git_blob": "3ed950f9413ae75e7d4cacb0323a983097d37575",
+      "consumers": [
+        {
+          "key": "s1.core.session-execution",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 99,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "SessionExecution contract adds a typed missing-session error to resume and explicit coordinator interrupt/exclusive options. Documentation distinguishes local interruption from durable inbox work and an opt-in pending-wake discard for removal.",
+      "remaining": "Verify host implementation and lifecycle tests, including cleanup and pending work.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0978",
+      "path": "packages/core/src/session/message-updater.ts",
+      "historical_git_blob": "f0862e38b57053d318d7609d87ee2a7741ca0584",
+      "historical_sha256": "c0e1e9ac9c6c01389a8f47fe1c169ad7f395a772d9d1ef959696ed597be7cbb1",
+      "current_git_blob": "e398d5e98fc5247ddd04dbf0474fe7ac6efe7540",
+      "consumers": [
+        {
+          "key": "s1.core.session-admission",
+          "index": 5,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 119,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Message updater now retains costSource and usageKnown when provided and explicitly recognizes compaction failure as a no-op in this updater.",
+      "remaining": "Check event producers, other projections and accounting/recovery tests before runtime claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0980",
+      "path": "packages/core/src/session/projector.ts",
+      "historical_git_blob": "e5d7ca7d65d1da035a136557b08e2a264c788da5",
+      "historical_sha256": "41e2b996cc570b3db0cc844619454f61234fd499390d5cefa340a6ad2cb0a6ba",
+      "current_git_blob": "83c0e5428cffd016de33fac8e7d684aace5b7a46",
+      "consumers": [
+        {
+          "key": "s1.core.session-admission",
+          "index": 3,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 121,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Session projector changes shell-message lookup to the newest matching row rather than decoding all candidates. Revert commit now requires its durable sequence, rebases the context epoch, and includes the boundary row in removal predicates for message/input projection.",
+      "remaining": "Verify ordering, indexing and durable replay against fixtures; the source explicitly does not promise constant-time lookup.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0983",
+      "path": "packages/core/src/session/run-coordinator.ts",
+      "historical_git_blob": "526a1e28f6027d744a95f145159be9cc59109ac2",
+      "historical_sha256": "369d3e9a2f8769b363b50937c628a291dab3f874b6a2d5f31b9a307fbf349cfa",
+      "current_git_blob": "3cfc203b1aec833c94d115482aef48269da0782a",
+      "consumers": [
+        {
+          "key": "s1.core.session-execution",
+          "index": 2,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 124,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Run coordinator adds opt-in discardPending for interruption and exclusive operations; default behavior retains a recorded follow-up wake. Exclusive completion joins its actual owner fiber rather than a potentially reused entry and handles interruption before work starts.",
+      "remaining": "Verify pending-wake, exclusive-owner and interruption fixtures at the pinned baseline; do not infer distributed execution guarantees from this coordinator.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0991",
+      "path": "packages/core/src/session/runner/model.ts",
+      "historical_git_blob": "188abc7053f9a02b8dd84ce7bdc30e0e7c001b3b",
+      "historical_sha256": "25c8400ee9162fb798aafa3cf2c540b7364c097e669a7b361489e5cf1610db5f",
+      "current_git_blob": "bdbc5a0012afbbe8e811964b0621db7965f725e9",
+      "consumers": [
+        {
+          "key": "s1.core.models",
+          "index": 3,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 146,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Model runner introduces explicit unavailable-cost handling and a numeric compatibility view, separates generation/provider option lowering into ModelExecutionOptions, and preserves catalog reference identity when resolving a route. Selected cost and native-route resolution paths were inspected.",
+      "remaining": "Compare remaining old/new hunks and delegated option validation, variant/provider support and cost-accounting tests; no live provider call or billing proof.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0992",
+      "path": "packages/core/src/session/runner/publish-llm-event.ts",
+      "historical_git_blob": "f18951e3f5d349500e82aba646e7e00ac624eae4",
+      "historical_sha256": "517410d4d2446db3adf7b4a94f6007f2f41ead4ef4c93d0259b79809a5752bf4",
+      "current_git_blob": "ed5ddee52b8eda0ffbcbad6f73cf89e505d21871",
+      "consumers": [
+        {
+          "key": "s1.core.context",
+          "index": 10,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 132,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "LLM event publisher can join a deferred snapshot before the step-start event and emits activity completion observations on tool settlement branches, using the settled timestamp.",
+      "remaining": "Trace snapshot acquisition, event identity and activity sink tests; no telemetry delivery or durable completion guarantee inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0998",
+      "path": "packages/core/src/session/sql.ts",
+      "historical_git_blob": "21b589483ae47f8d924cc58b8d2377525d381cc0",
+      "historical_sha256": "b531c440629c4bb136e4468f50c12208911357448defe0514a2fd61840f09173",
+      "current_git_blob": "21869bee5cb20bade164c2ead9cec921f7beab28",
+      "consumers": [
+        {
+          "key": "s1.core.session-admission",
+          "index": 2,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 138,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Session input SQL adds local wake_requested scheduling state and an index over pending wake state. The comment distinguishes this local intent from the replayable prompt contract.",
+      "remaining": "Check actual migration, scheduler recovery and replay fixtures; schema alone does not prove wake delivery.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1000",
+      "path": "packages/core/src/session/subagent-models.ts",
+      "historical_git_blob": "18c24ee3248a7f3de398077d44c4282e80214041",
+      "historical_sha256": "d4a93874cee96eeb2c396f7588ab7b126d7643b41b8571ab762d28e6c86aaeba",
+      "current_git_blob": "bbccc4bcf3c1c5dfe4d9c0c7a9a98fa655317d02",
+      "consumers": [
+        {
+          "key": "s1.core.models",
+          "index": 8,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 147,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Subagent-model storage error handling extracts recognized storage-cause normalization and a public recovery helper for SessionStore.get. Expected not-found, invalid-chain and model-denied errors remain distinguished from storage handling.",
+      "remaining": "Check consumer error mapping and failure fixtures; unexpected defects must not be treated as ordinary absence.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1008",
+      "path": "packages/core/src/system-context/builtins.ts",
+      "historical_git_blob": "66a1874ec8aca00c305583b60a66cd5e882d4eae",
+      "historical_sha256": "57520a5beaea3ceee69dbfa4e2e0360a713082ba7376a3fd8a9ab1626d08abac",
+      "current_git_blob": "64913efd1e388e69a522f85881e6a6da154bbe1a",
+      "consumers": [
+        {
+          "key": "s1.core.context",
+          "index": 2,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 141,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Built-in system context registration becomes turn-aware and returns empty context for a hosted turn rather than always injecting the native built-ins.",
+      "remaining": "Verify host composition and actual context supplied by each engine; no hosted runtime test inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1009",
+      "path": "packages/core/src/system-context/index.ts",
+      "historical_git_blob": "af6e4b8397ac971476c63ca8c0e0d65273ddc933",
+      "historical_sha256": "1f75c1982f73364cd29d5b5a5d0e34e2c848b83de0d5024be63ae61d24e448b1",
+      "current_git_blob": "498b153745d83aa34bc106d911daab6408244fde",
+      "consumers": [
+        {
+          "key": "s1.core.context",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 142,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "System-context public entrypoint now re-exports its algebra implementation and type from a separate module while retaining registry export and namespace surface. The old inline algebra was removed from this entrypoint.",
+      "remaining": "Compare moved algebra definitions and consumer imports for semantic equivalence; entrypoint relocation alone is not proof.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1010",
+      "path": "packages/core/src/system-context/registry.ts",
+      "historical_git_blob": "9402523a4b03cb21465da1285e2488eb7d2c11bd",
+      "historical_sha256": "27505e7f29016e62fc521c6d20a132003d1487c9e7099859cd7c1cab4ff1952e",
+      "current_git_blob": "db472d0a07cb24583ebf1224da992a6b29b38ecb",
+      "consumers": [
+        {
+          "key": "s1.core.context",
+          "index": 1,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 143,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "SystemContextRegistry imports the algebra types and combine helper directly instead of the barrel, and TurnInfo adds an optional hosted discriminator documenting host-provided environment/date.",
+      "remaining": "Check hosted and native context loading and merge tests; registry contract is not proof of a complete prompt.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1012",
+      "path": "packages/core/src/tool-output-store.ts",
+      "historical_git_blob": "605a99e72e0482a998e2521a26f025589f81da68",
+      "historical_sha256": "179b486daca21ebf7aa9302cd7c5135f8afd0d2df1d719ad9826da0fdcbb50d8",
+      "current_git_blob": "0f3254365c63fe2bb38672af4dbba19a0b1c3dad",
+      "consumers": [
+        {
+          "key": "s1.core.tools",
+          "index": 4,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice02.tools-security-completion",
+          "index": 5,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "ToolOutputStore adds bounded retained artifact handles and ownership receipts, retained load/remove operations, digest/size identity and text-projection-aware head/tail sampling. Selected retention acquisition and rendering paths inspected; internal handles are not source authorization.",
+      "remaining": "Review remaining verification, cleanup, retention/reference consumers and lifecycle tests. No live file access or complete retention guarantee inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1015",
+      "path": "packages/core/src/tool/AGENTS.md",
+      "historical_git_blob": "98ab3e6cc58259a418b7ab80d939295a21eeba2e",
+      "historical_sha256": "381bcdefe9f3f40426c8e955ce3cdbc2295d067a46f568e7623671dfaabf7f24",
+      "current_git_blob": "be8f7a3182aed6554fe9767002743e825a27fe69",
+      "consumers": [
+        {
+          "key": "s1.core.tools",
+          "index": 3,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice02.tools-security-completion",
+          "index": 6,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Tool ownership guidance revises producer capture versus final model-output bounds and describes actionable tool refusals and stale-content checks. Selected changed prose was inspected.",
+      "remaining": "Re-read complete changed guidance and reconcile with tool registry, output-window and file mutation implementation; documentation is not runtime proof.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1021",
+      "path": "packages/core/src/tool/bash.ts",
+      "historical_git_blob": "6f047c8ba423c3656bbd03ef12f5f41ea6b0c68b",
+      "historical_sha256": "e16afdfbf390d4350be701b010c5c6be44e36c313deffd2a4761ee827a618473",
+      "current_git_blob": "64fc97a002caea5b9408fc4f0e6161d6b2f894ea",
+      "consumers": [
+        {
+          "key": "s1.core.security",
+          "index": 4,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice02.tools-security-completion",
+          "index": 9,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Bash tool changes configured shell selection, tool safety composition, agent/toolkit context and bounded output retention including timeout results. Selected declarations, preparation and output handling paths inspected.",
+      "remaining": "Review remaining implementation and defensive permission, process lifecycle, output-window and timeout tests; do not infer confinement or cross-platform behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1036",
+      "path": "packages/core/src/tool/registry.ts",
+      "historical_git_blob": "ab6a6dc2f8c993aec804ebdfc73d89885e8a1453",
+      "historical_sha256": "276f5d6bc32ca3020058a0e8acb429301a834d77d0a4382c09c3ebe8b647f085",
+      "current_git_blob": "114c78c674792cfca6ce06ddc3528015afc9f19a",
+      "consumers": [
+        {
+          "key": "s1.core.tools",
+          "index": 2,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice02.tools-security-completion",
+          "index": 24,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Tool registry incorporates session-scoped provenance, MCP registration identity, file-read evidence and retained reference creation, and exposes a hosted tool-safety integration. Selected registration, call context and recovery declarations inspected.",
+      "remaining": "Review remaining settlement and cleanup paths and delegated services; verify current behavior with authorized regression fixtures rather than infer enforcement.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1039",
+      "path": "packages/core/src/tool/tool.ts",
+      "historical_git_blob": "2ecde42373ef59b1bf2352e6272141a610feea16",
+      "historical_sha256": "69633b1e0a9932a7b6d7126f7f9c86a2147869544c295416dfae817e4639643e",
+      "current_git_blob": "76449eded478349fcaf62b197b7a3d593b4ec7d2",
+      "consumers": [
+        {
+          "key": "s1.core.tools",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice02.tools-security-completion",
+          "index": 27,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Tool definition adds opt-in rejection of undeclared input properties and passes the selected parse option into schema decoding.",
+      "remaining": "Check caller adoption and schema decoding fixtures; this is opt-in rather than a blanket tool contract.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1498",
+      "path": "packages/llm/src/route/executor.ts",
+      "historical_git_blob": "aaf189c0493309d998b1c8647f308aff57a6644e",
+      "historical_sha256": "5d79a756e023054cfdd9995f4ff117cc0d2ee876ff7afb5eb9b27da6badc953c",
+      "current_git_blob": "c176eb69ea9050fea61e05e1eeda467874402939",
+      "consumers": [
+        {
+          "key": "s1.runtime.llm_providers.l1",
+          "index": 35,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.runtime.llm_turns.l1",
+          "index": 17,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "LLM route executor changes classification ordering among provider failure, request and context errors and records provider errors/wait metrics. Provider-requested retry delay is respected separately from the executor's own capped exponential backoff.",
+      "remaining": "Verify classification and cancellation/backoff tests against controlled responses; no provider behavior or retry success inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1502",
+      "path": "packages/llm/src/route/transport/http.ts",
+      "historical_git_blob": "acc52c6ea173c28f92247b0fd31d58ea688df7e5",
+      "historical_sha256": "7f956da303ff5d0532498901845ee0e64a26fa78dd25697b229d3855c9483dd7",
+      "current_git_blob": "154a521917f914f9dd2ecbde83cb1d7fc8483e94",
+      "consumers": [
+        {
+          "key": "s1.runtime.llm_providers.l1",
+          "index": 36,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.runtime.llm_turns.l1",
+          "index": 21,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "HTTP transport integrates request admission and a configurable response-body inactivity timeout; empty chunks do not count as progress, and timeout is mapped to a typed transport failure. The body overlay validation helper becomes exported.",
+      "remaining": "Verify admission release and stream inactivity tests; this is a per-read inactivity limit, not an entire request deadline.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1504",
+      "path": "packages/llm/src/route/transport/websocket.ts",
+      "historical_git_blob": "edb8aafa28922cbe1dda18c28367e0b3487297b7",
+      "historical_sha256": "faf505cee9cb136244b6dd36db4209770243028f0fbd48bb2463e4b694a3a6e9",
+      "current_git_blob": "ec02e834388353ac5ca6f9eb4452438686d64bc6",
+      "consumers": [
+        {
+          "key": "s1.runtime.llm_providers.l1",
+          "index": 37,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.runtime.llm_turns.l1",
+          "index": 23,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "WebSocket transport adds request admission, explicit terminal/closing state, bounded receive queue failure handling and listener/queue cleanup. Selected lifecycle and frame acquisition paths inspected.",
+      "remaining": "Compare all changed lifecycle hunks and validate controlled close, error and cancellation behavior; no actual socket or provider execution.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1608",
+      "path": "packages/plugin/tsconfig.json",
+      "historical_git_blob": "553713f7d4a0282a527c91819be964fbfb722ebe",
+      "historical_sha256": "8e782b495d3075a68f2b9593d3a4dbb5d1f8e1c421cacda648b69cc30382db29",
+      "current_git_blob": "7b0bbec68322e0a8f964877e8f237e1908a879f0",
+      "consumers": [
+        {
+          "key": "s1.runtime.maintenance_intent.l1",
+          "index": 29,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.runtime.plugin.l1",
+          "index": 44,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Plugin TypeScript configuration enables resolveJsonModule.",
+      "remaining": "Verify package compilation and module resolution at the pinned baseline.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1609",
+      "path": "packages/protocol/README.md",
+      "historical_git_blob": "b1c04dd44e1dda7bc74dda202cbe9007746f5572",
+      "historical_sha256": "acb378650a6f11a953b97074b492ff009e985bd00996aba114e36426b57389d8",
+      "current_git_blob": "5fb1c3e9af475baad9684d0162b1316466d79bf7",
+      "consumers": [
+        {
+          "key": "s1.api.boundaries",
+          "index": 8,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 29,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Protocol README adds domain-to-group inventory and clarifies API composition and middleware source of truth is src/api.ts rather than its table. It documents the matching server handler convention.",
+      "remaining": "Reconcile documentation against current registered groups and actual handlers; the table is explicitly not authoritative.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1610",
+      "path": "packages/protocol/package.json",
+      "historical_git_blob": "517e462e6c645c726c26b9027d03ee55d6bc2dfc",
+      "historical_sha256": "5a4ebf20d2a3b35324cb757d4cf5e7c4dc007d468c27a983bb76d992b2bafb7d",
+      "current_git_blob": "3cc21997dfb0b33d011af7c7da765363ccd2bd44",
+      "consumers": [
+        {
+          "key": "s1.api.boundaries",
+          "index": 9,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 30,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Protocol package adds activity, formatter, rag-studio and inbox group subpath exports.",
+      "remaining": "Verify package consumers and registered endpoint groups; an export is not a deployed endpoint.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1612",
+      "path": "packages/protocol/src/errors.ts",
+      "historical_git_blob": "040460309fbd868f937b7511ddd378942c0c2ac9",
+      "historical_sha256": "a720613efbc90a62f91101e65199fab2570686ee5711cec235ec4fec2b1879d3",
+      "current_git_blob": "8598ac751b61ef957dbd34b00204a9b080a68c46",
+      "consumers": [
+        {
+          "key": "s1.api.server-edge",
+          "index": 1,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 32,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Protocol errors add a typed ModelExecutionContextNotFoundError with structured context reason, message and declared HTTP 404.",
+      "remaining": "Verify model assessment handler and generated client error decoding; no live HTTP result inferred.",
+      "semantic_admission": "PENDING"
+    }
+  ],
+  "limits": [
+    "All 27 historical/current Git blob identities matched frozen routing. Complete displayed text differences are distinguished from targeted inspection of larger changes; moved definitions and delegated behavior remain separate.",
+    "No execution evidence or production behavior inferred from static declarations; no live process, provider, socket or security-sensitive operations performed. Defensive verification remains necessary for runtime and tool authority claims.",
+    "No original sources, historical approvals or earlier notes edited. Body-level applicability, independent judgments, native binding, publication and activation remain separate."
+  ],
+  "state": "STATIC_SOURCE_NOTES_PARTIAL_NOT_ADMITTED"
+}
