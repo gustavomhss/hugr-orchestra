@@ -278,6 +278,7 @@
       "dependencies": {
         "@orchestra/core": "workspace:*",
         "@orchestra/engine-common": "workspace:*",
+        "@orchestra/llm": "workspace:*",
         "effect": "catalog:",
       },
       "devDependencies": {
