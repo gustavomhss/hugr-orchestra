@@ -1,5 +1,5 @@
 // A standalone, deliberately credential-free JSON-RPC peer. It only answers the qualification protocol.
-import { writeFileSync } from "node:fs"
+import { appendFileSync, writeFileSync } from "node:fs"
 import { createInterface } from "node:readline"
 import { PROTOCOL_VERSION } from "@agentclientprotocol/sdk"
 
@@ -16,6 +16,8 @@ let pending: number | undefined
 const lines = createInterface({ input: process.stdin })
 for await (const line of lines) {
   const request = JSON.parse(line)
+  const log = process.env.FIXTURE_REQUESTS
+  if (log) appendFileSync(log, JSON.stringify(request) + "\n")
   switch (request.method) {
     case "initialize":
       // Exceed an ordinary pipe buffer to prove stderr drains independently.
@@ -36,6 +38,10 @@ for await (const line of lines) {
     case "session/prompt":
       if (mode === "exit") process.exit(17)
       update(request.params.sessionId, "fixture answer")
+      if (mode === "refusal") {
+        reply(request.id, { stopReason: "refusal" })
+        break
+      }
       if (mode === "cancel") pending = request.id
       else reply(request.id, { stopReason: "end_turn" })
       break

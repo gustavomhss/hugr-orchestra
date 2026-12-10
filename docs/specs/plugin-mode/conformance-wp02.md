@@ -188,3 +188,13 @@ The shared module owns ACP framing, exact session/option negotiation, cancellati
 | `2308064` / [48408719663](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48408719663) | All existing Gemini ACP session/process fixtures through the new common module | Success. |
 
 Guards and Atlas Guard passed. The next cut projects text/reasoning and terminal responses to existing LLM events; it rejects unsupported updates instead of pretending that native tool notifications constitute authorized execution. Existing Gemini peer fixtures exercise this same projection. No live vendor account, model identity mapping, entitlement, native tool boundary, or ExecutionHost registration is qualified by these tests. Google's current official ACP reference and changelog are recorded in the Gemini module README.
+
+
+## WP05 — canonical ACP output and fixture-only durable Gemini turn
+
+| Revision / run | Scope | Result |
+| --- | --- | --- |
+| `670e346` / [48409627378](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48409627378) | ACP canonical output and neutral process fixtures | Success. |
+| `670e346` / [48409632934](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48409632934) | Gemini transport, actual peer and normalized output | Success. |
+
+Guards, Atlas Guard and Nix also passed. The next cut connects Gemini's private text qualification seam to Core HostedDelivery, exact native identity, scoped process and canonical ACP output. It deliberately does not equate the ACP user channel with a privileged context channel or enable native compaction. It writes the native handoff marker before prompt dispatch and clears it only after successful terminal evidence and process-scope cleanup. An unresolved marker is preserved, with no automatic resend. This is evidence bookkeeping in the existing host namespace, not a second runner or recovery policy; a real product recovery integration remains unqualified. New managed-peer regressions must pass before claiming the cut is qualified.

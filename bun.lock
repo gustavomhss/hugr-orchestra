@@ -262,6 +262,7 @@
         "@agentclientprotocol/sdk": "0.21.0",
         "@orchestra/core": "workspace:*",
         "@orchestra/engine-common": "workspace:*",
+        "@orchestra/llm": "workspace:*",
         "effect": "catalog:",
       },
       "devDependencies": {
