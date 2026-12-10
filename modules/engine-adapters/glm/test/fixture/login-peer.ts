@@ -1,9 +1,10 @@
 // Synthetic stand-in for the upstream official CLI. No network, credentials or model invocation.
-import { writeFileSync } from "node:fs"
+import { appendFileSync, writeFileSync } from "node:fs"
 
 const args = process.argv.slice(2)
 if (args.join(" ") !== "login zai --no-browser --json") process.exit(97)
 writeFileSync(process.env.FIXTURE_PID!, String(process.pid))
+appendFileSync(process.env.FIXTURE_SPAWNS!, String(process.pid) + "\n")
 writeFileSync(process.env.FIXTURE_REQUESTS!, JSON.stringify(args))
 const mode = process.env.FIXTURE_MODE
 const url = "https://zcode.z.ai/fixture-only?state=not-a-real-authorization"
@@ -11,6 +12,9 @@ const pause = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve,
 if (mode === "early-exit") {
   process.stderr.write("private fixture diagnostic\n")
   process.exit(1)
+}
+if (mode === "stall-before-url") {
+  await new Promise<void>(() => { setInterval(() => {}, 1000) })
 }
 const line = mode === "unsafe-url" ? "http://zcode.z.ai/fixture" :
   mode === "foreign-url" ? "https://zcode.z.ai.example.test/fixture" :

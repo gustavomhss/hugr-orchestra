@@ -20,15 +20,20 @@ async function fixture(mode: string) {
   const executable = path.join(cwd, "fixture-zcode")
   const pidFile = path.join(cwd, "pid")
   const requests = path.join(cwd, "requests")
+  const spawns = path.join(cwd, "spawns")
   await writeFile(executable, '#!/bin/sh\nexec "$FIXTURE_BUN" "$FIXTURE_PEER" "$@"\n')
   await chmod(executable, 0o700)
   return {
     options: { executable, cwd, env: {
       FIXTURE_BUN: process.execPath, FIXTURE_PEER: fileURLToPath(new URL("./fixture/login-peer.ts", import.meta.url)),
-      FIXTURE_PID: pidFile, FIXTURE_REQUESTS: requests, FIXTURE_MODE: mode,
+      FIXTURE_PID: pidFile, FIXTURE_REQUESTS: requests, FIXTURE_MODE: mode, FIXTURE_SPAWNS: spawns,
     } },
     pid: async () => Number(await readFile(pidFile, "utf8")),
     requests: async () => JSON.parse(await readFile(requests, "utf8")),
+    spawns: async () => {
+      try { return (await readFile(spawns, "utf8")).trim().split("\n").filter(Boolean).map(Number) }
+      catch (error) { if ((error as { code?: string }).code === "ENOENT") return []; throw error }
+    },
     [Symbol.asyncDispose]: () => rm(cwd, { recursive: true, force: true }),
   }
 }
@@ -189,4 +194,58 @@ test.skipIf(process.platform !== "linux")("exit before URL cannot create a succe
     if (Exit.isFailure(result)) expect(String(Cause.squash(result.cause))).not.toContain("private fixture")
     expect(gone(yield* awaitPid(f))).toBe(true)
   })).pipe(Effect.timeout("10 seconds")))
+})
+
+
+test.skipIf(process.platform !== "linux")("simultaneous browser starts admit exactly one native process and joined cancellation is idempotent", async () => {
+  expectSpawn(import.meta.path)
+  await using f = await fixture("stall")
+  await run(Effect.scoped(Effect.gen(function* () {
+    const owner = yield* ZCodeLogin.makeAuthorization(f.options)
+    const results = yield* Effect.all([
+      owner.start.pipe(Effect.exit),
+      owner.start.pipe(Effect.exit),
+    ], { concurrency: "unbounded" })
+    const admitted = results.filter(Exit.isSuccess)
+    const rejected = results.filter(Exit.isFailure)
+    expect(admitted).toHaveLength(1)
+    expect(rejected).toHaveLength(1)
+    expect(String(Cause.squash(rejected[0].cause))).toContain("busy")
+    const id = admitted[0].value.id
+    const pids = yield* Effect.promise(f.spawns)
+    expect(pids).toHaveLength(1)
+    expect(gone(pids[0])).toBe(false)
+    expect(yield* Effect.all([owner.cancel(id), owner.cancel(id)], { concurrency: "unbounded" }))
+      .toEqual(["cancelled", "cancelled"])
+    expect(gone(pids[0])).toBe(true)
+  })).pipe(Effect.timeout("15 seconds")))
+})
+
+test.skipIf(process.platform !== "linux")("interrupted startup before URL joins its child and releases the authorization slot", async () => {
+  expectSpawn(import.meta.path)
+  await using f = await fixture("stall-before-url")
+  const spawned = (count: number) => Effect.gen(function* () {
+    for (;;) {
+      const pids = yield* Effect.promise(f.spawns)
+      if (pids.length >= count) return pids
+      yield* Effect.sleep("20 millis")
+    }
+  })
+  await run(Effect.scoped(Effect.gen(function* () {
+    const owner = yield* ZCodeLogin.makeAuthorization(f.options)
+    const first = yield* owner.start.pipe(Effect.forkChild)
+    const initial = yield* spawned(1)
+    expect(gone(initial[0])).toBe(false)
+    yield* Fiber.interrupt(first)
+    expect(Exit.isFailure(yield* Fiber.await(first))).toBe(true)
+    expect(gone(initial[0])).toBe(true)
+    // Retry only after joined interruption. It must create its own child, not hang behind a stale slot.
+    const second = yield* owner.start.pipe(Effect.forkChild)
+    const all = yield* spawned(2)
+    expect(all).toHaveLength(2)
+    expect(gone(all[1])).toBe(false)
+    yield* Fiber.interrupt(second)
+    expect(Exit.isFailure(yield* Fiber.await(second))).toBe(true)
+    expect(gone(all[1])).toBe(true)
+  })).pipe(Effect.timeout("15 seconds")))
 })
