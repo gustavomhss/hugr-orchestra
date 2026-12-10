@@ -1,0 +1,872 @@
+{
+  "schema": "genesis-s1-static-comparison-followup/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "parent_checkpoint": "673dfa1ab7c5544c11e1c114e56c57c7a272cdfe",
+  "prior_notes": [
+    {
+      "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-63.json",
+      "git_blob_sha": "9ead602dac479a2beba03f8ff7be0ba9e0989b6f"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-64.json",
+      "git_blob_sha": "71a517d2bdc8da44450a7d7a2d77f5ebc7b0bd15"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-65.json",
+      "git_blob_sha": "aefb34f634335f90c4058b9d3dd26b29e90d43aa"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-66.json",
+      "git_blob_sha": "4fe8f7227d044f0e9e02ea8dc0b72185283fa420"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-67.json",
+      "git_blob_sha": "3c01799dc7177f1796450fd60cb1003d82e27cc4"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-68.json",
+      "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-69.json",
+      "git_blob_sha": "dcae7b097fa204dfed8f10a4242eb5ac51a33c87"
+    }
+  ],
+  "counts": {
+    "noted_groups": 173,
+    "noted_edges": 337,
+    "previous_complete_static_comparisons": 132,
+    "previous_targeted_static_comparisons": 41,
+    "previous_targeted_edges": 79,
+    "completed_static_followups": 16,
+    "completed_static_followup_edges": 29,
+    "cumulative_complete_static_comparisons": 148,
+    "cumulative_targeted_static_comparisons": 25,
+    "cumulative_targeted_edges": 50,
+    "groups_without_notes": 218,
+    "edges_without_notes": 218
+  },
+  "entries": [
+    {
+      "id": "S1-R-0014",
+      "path": ".orchestra/skills/terminal-maintenance/SKILL.md",
+      "previous_note": {
+        "batch": 65,
+        "git_blob_sha": "aefb34f634335f90c4058b9d3dd26b29e90d43aa",
+        "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+      },
+      "historical_git_blob": "610fa93e3ec385790509b0c7fd0181fd30adc727",
+      "historical_sha256": "62265a02943d78fb6922b806888a9193dc1f7007d5dd1e6114a63438bea2d553",
+      "current_git_blob": "7865573537c1948b9bb33a4577ae4a79d16af3cc",
+      "consumers": [
+        {
+          "key": "s1.core.runtime",
+          "index": 6,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "comparison": {
+        "method": "FULL_LCS_CHANGED_LINES_INSPECTED",
+        "old_split_lines": 44,
+        "current_split_lines": 58,
+        "changed_line_operations": 26
+      },
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "completion": "All changed prose, including complete native tool failure, output-window, final registry bound, stale-write and PTY replay descriptions, was read. The historical V1 transport wording and local test advice are explicitly replaced. Separate producer capture from the registry's later retention; do not infer retention of bytes already lost at the producer.",
+      "remaining": "Read remaining exact prose and corresponding implementation/test contracts before adopting current behavior; respect the owner-controlled CI workflow.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1015",
+      "path": "packages/core/src/tool/AGENTS.md",
+      "previous_note": {
+        "batch": 66,
+        "git_blob_sha": "4fe8f7227d044f0e9e02ea8dc0b72185283fa420",
+        "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+      },
+      "historical_git_blob": "98ab3e6cc58259a418b7ab80d939295a21eeba2e",
+      "historical_sha256": "381bcdefe9f3f40426c8e955ce3cdbc2295d067a46f568e7623671dfaabf7f24",
+      "current_git_blob": "be8f7a3182aed6554fe9767002743e825a27fe69",
+      "consumers": [
+        {
+          "key": "s1.core.tools",
+          "index": 3,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice02.tools-security-completion",
+          "index": 6,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "comparison": {
+        "method": "FULL_LCS_CHANGED_LINES_INSPECTED",
+        "old_split_lines": 64,
+        "current_split_lines": 66,
+        "changed_line_operations": 4
+      },
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "completion": "Both changed long paragraphs were read in full. The old statement excluding Bash from managed output is replaced by producer head/tail capture followed by the common registry bound, plus native error mapping and stale-content guidance. This is the authored contract, not an implementation receipt.",
+      "remaining": "Re-read complete changed guidance and reconcile with tool registry, output-window and file mutation implementation; documentation is not runtime proof.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0042",
+      "path": "docs/guides/permissions.md",
+      "previous_note": {
+        "batch": 68,
+        "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942",
+        "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+      },
+      "historical_git_blob": "4ece5d1d331da22ad5d67441e01f6ccef6717eb8",
+      "historical_sha256": "3617f418e1f8e8c32f7c9c5eacdcfebc8f255a406ec2b227a86342a7b5a569e1",
+      "current_git_blob": "3d312d98375308b16712ed2b0885e450451e7798",
+      "consumers": [
+        {
+          "key": "s1.runtime.guides_intent.l1",
+          "index": 11,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "comparison": {
+        "method": "FULL_LCS_CHANGED_LINES_INSPECTED",
+        "old_split_lines": 35,
+        "current_split_lines": 52,
+        "changed_line_operations": 21
+      },
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "completion": "All changed approval guidance was read, including the previously truncated pattern/legacy compatibility paragraph. The text distinguishes effective rule reevaluation before pending approval, already-started work, and authority-bound MCP identities; do not generalize the pending decision contract to revocation of running work.",
+      "remaining": "Inspect complete remaining text and corresponding rule/identity implementation and defensive tests; no approval outcome inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0475",
+      "path": "packages/core/src/backend-toolkit/README.md",
+      "previous_note": {
+        "batch": 69,
+        "git_blob_sha": "dcae7b097fa204dfed8f10a4242eb5ac51a33c87",
+        "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+      },
+      "historical_git_blob": "a7efc8b49f165ad767f51cb49ad9bdbb220215d1",
+      "historical_sha256": "c121de28e34b278db6e4868eeea3b09ab793c1aca1cdf0b5c304cc9d8a12529d",
+      "current_git_blob": "ec41a3c5433021c370a750835c01260b2667db01",
+      "consumers": [
+        {
+          "key": "s1.core.research",
+          "index": 23,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "comparison": {
+        "method": "FULL_LCS_CHANGED_LINES_INSPECTED",
+        "old_split_lines": 33,
+        "current_split_lines": 43,
+        "changed_line_operations": 10
+      },
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "completion": "All ten additions were read. The complete new section describes the host-selected toolkit, per-command preparation, separate native/hosted execution ownership and bounded cold acquisition. It expressly disclaims additional authority or credential filtering from preparation alone.",
+      "remaining": "Read the full changed paragraphs and corroborate with toolkit preparation, authorization and host implementation/tests. No tool installed or command run.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0367",
+      "path": "packages/codemode/src/values.ts",
+      "previous_note": {
+        "batch": 69,
+        "git_blob_sha": "dcae7b097fa204dfed8f10a4242eb5ac51a33c87",
+        "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+      },
+      "historical_git_blob": "4ca305d815ebf5cce00f396e79e657a88fcb26a0",
+      "historical_sha256": "61069ee6cec59ded1c14f1214d243e91fd59cd27ab78d3851ca2112aade745a9",
+      "current_git_blob": "f3c309caf50152bfb6cd81c69474b41ad8954c3d",
+      "consumers": [
+        {
+          "key": "s1.runtime.codemode.l1",
+          "index": 26,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "comparison": {
+        "method": "FULL_LCS_CHANGED_LINES_INSPECTED",
+        "old_split_lines": 50,
+        "current_split_lines": 102,
+        "changed_line_operations": 58
+      },
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "completion": "Read all changes to SandboxRegExp representation, including the compatibility getter, metadata-only construction, explicit untimed native access, state updates, lastIndex and flag reads. Other value classes are unchanged. Finite interpreter call-site discipline still requires independent verification.",
+      "remaining": "Compare all changed historical fields and delegated interpreter/driver behavior, particularly finite versus untimed execution. No isolation or deadline guarantee inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0799",
+      "path": "packages/core/src/observability/otlp.ts",
+      "previous_note": {
+        "batch": 65,
+        "git_blob_sha": "aefb34f634335f90c4058b9d3dd26b29e90d43aa",
+        "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+      },
+      "historical_git_blob": "4d403d30bded809a37d426a8c56361ca8d66ddf7",
+      "historical_sha256": "4a76113bce60f765e3d431eb6c5c46e3d224d889da83a8cfd00143d1c52a3003",
+      "current_git_blob": "c3dc74069046cb88dc1a9cbceb455eabee01f2ce",
+      "consumers": [
+        {
+          "key": "s1.core.runtime",
+          "index": 10,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 85,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "comparison": {
+        "method": "FULL_LCS_CHANGED_LINES_INSPECTED",
+        "old_split_lines": 80,
+        "current_split_lines": 119,
+        "changed_line_operations": 57
+      },
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "completion": "All old/new hunks read: metrics exporter is optional, uses inherited registry with configured interval/shutdown, and provides its serialization/client layers. Tracing now supports signal-specific configuration; legacy common settings remain the fallback. Existing logger/resource code is unchanged.",
+      "remaining": "Compare remaining historical hunks and server observability composition; verify exporter configuration and controlled lifecycle tests without claiming actual telemetry delivery.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0863",
+      "path": "packages/core/src/project/directories.ts",
+      "previous_note": {
+        "batch": 66,
+        "git_blob_sha": "4fe8f7227d044f0e9e02ea8dc0b72185283fa420",
+        "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+      },
+      "historical_git_blob": "7863f4d2640a9b4bd85febab338610446bf839ef",
+      "historical_sha256": "2b4d307a7098dd77da07bcd6dfcdd3bc552b7f6a585e35ff49aba6f320985d4a",
+      "current_git_blob": "8f5057bf77715e9f712f40ed99adadaaf00c14b3",
+      "consumers": [
+        {
+          "key": "s1.core.project",
+          "index": 1,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.config-project-supplement",
+          "index": 68,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "comparison": {
+        "method": "FULL_LCS_CHANGED_LINES_INSPECTED",
+        "old_split_lines": 159,
+        "current_split_lines": 214,
+        "changed_line_operations": 69
+      },
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "completion": "All changes read. New registration IDs are generated on insertion or changed-strategy replacement; unchanged-strategy conflicts do not update the row. Registration-aware list/get expose identity while existing Directory views remain. No changes in other removal code were found by the line comparison.",
+      "remaining": "Verify all creation/removal paths, database migration and consumers; do not infer identity continuity across every lifecycle transition.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0544",
+      "path": "packages/core/src/board/thread.ts",
+      "previous_note": {
+        "batch": 69,
+        "git_blob_sha": "dcae7b097fa204dfed8f10a4242eb5ac51a33c87",
+        "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+      },
+      "historical_git_blob": "8c6fd3f62aeabca7d652f38cdc8740fbbd1abeba",
+      "historical_sha256": "e3cb87f165438aba44cf9cde3ab49be59975fed42d45d4d71317016dfec60ad9",
+      "current_git_blob": "f57d6985065d0540915501bb6c2d617f90f087d7",
+      "consumers": [
+        {
+          "key": "s1.core.automation",
+          "index": 156,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "comparison": {
+        "method": "FULL_LCS_CHANGED_LINES_INSPECTED",
+        "old_split_lines": 58,
+        "current_split_lines": 99,
+        "changed_line_operations": 49
+      },
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "completion": "All changes read. Ambiguous Session lookup now yields no unique card; Task brief uses a preexisting note association when present, otherwise captures a matching open attempt before writing. General association and note writes retain explicit attempt/session fields. Idempotence depends on the caller's transaction and existing conflict policy.",
+      "remaining": "Compare remaining changes and caller lifecycle, idempotence and rework fixtures. No live notes or Task execution.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1865",
+      "path": "packages/server/test/event-stream.test.ts",
+      "previous_note": {
+        "batch": 67,
+        "git_blob_sha": "3c01799dc7177f1796450fd60cb1003d82e27cc4",
+        "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+      },
+      "historical_git_blob": "fbff2eb0f6d4e4affd069c662da7c61c4ead7a2a",
+      "historical_sha256": "fb7b290eab795201302829f1e2b78a7a836b0eec42af50a03c96e3dd68681be6",
+      "current_git_blob": "ea60b7b3fac020ce17078dea6b8884fa9b54a63e",
+      "consumers": [
+        {
+          "key": "s1.api.stream-contract",
+          "index": 7,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 285,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "comparison": {
+        "method": "FULL_LCS_CHANGED_LINES_INSPECTED",
+        "old_split_lines": 97,
+        "current_split_lines": 171,
+        "changed_line_operations": 78
+      },
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "completion": "All test-source additions and removals read: unknown public event fixture checks continued subscription; scoped heartbeat fixture checks connected frame and deterministic 15-second increments with a test clock. No existing test execution result was obtained.",
+      "remaining": "Read remaining test setup and changed lifecycle assertions, then locate exact-head CI evidence; fixture source alone is not execution proof.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1862",
+      "path": "packages/server/src/routes.ts",
+      "previous_note": {
+        "batch": 64,
+        "git_blob_sha": "71a517d2bdc8da44450a7d7a2d77f5ebc7b0bd15",
+        "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+      },
+      "historical_git_blob": "75b0f9753e4c879767ef186f5003519e2b681025",
+      "historical_sha256": "60dee30b7277f501a2713f223db365e290119dcfd03b9d0ec634c9c599686155",
+      "current_git_blob": "70ad073d310d48ddf01435807714645bf1650cf5",
+      "consumers": [
+        {
+          "key": "s1.api.sdk-composition",
+          "index": 9,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.server-edge",
+          "index": 24,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 282,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "comparison": {
+        "method": "FULL_LCS_CHANGED_LINES_INSPECTED",
+        "old_split_lines": 146,
+        "current_split_lines": 176,
+        "changed_line_operations": 54
+      },
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "completion": "All route composition changes read, including imports, global recovery/metrics nodes, option surface, middleware and extension provision, lazy cached OpenAPI route and suspended export. Embedded options expose host and extension controls; declaration is not a deployed policy or server startup proof.",
+      "remaining": "Inspect full host/server dependency composition, embedded route policy and cancellation tests. No actual server start, availability or enforcement inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0955",
+      "path": "packages/core/src/session/context-epoch.ts",
+      "previous_note": {
+        "batch": 66,
+        "git_blob_sha": "4fe8f7227d044f0e9e02ea8dc0b72185283fa420",
+        "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+      },
+      "historical_git_blob": "65b17a86a4fb131d427e12d489cec2c06a088094",
+      "historical_sha256": "b6e07dccc330779192975a58d763941a9b8ae458cc6974e040c26cd149ff7fd8",
+      "current_git_blob": "bc476eb71e0d83a7415557aa3595bc82809a0a7b",
+      "consumers": [
+        {
+          "key": "s1.core.context",
+          "index": 4,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 96,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "comparison": {
+        "method": "FULL_LCS_CHANGED_LINES_INSPECTED",
+        "old_split_lines": 175,
+        "current_split_lines": 256,
+        "changed_line_operations": 97
+      },
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "completion": "All epoch changes read, including load integration (repairRevert replaces direct find), snapshot return paths, ordered durable-delta rebase and transactional repair of latest committed revert. The current projector invokes the new rebase before projection removal (S1-R-0980); replay/repair tests remain required.",
+      "remaining": "Review initialization/load integration and replay, migration and repair tests; preserve historical snapshot semantics.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1504",
+      "path": "packages/llm/src/route/transport/websocket.ts",
+      "previous_note": {
+        "batch": 66,
+        "git_blob_sha": "4fe8f7227d044f0e9e02ea8dc0b72185283fa420",
+        "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+      },
+      "historical_git_blob": "edb8aafa28922cbe1dda18c28367e0b3487297b7",
+      "historical_sha256": "faf505cee9cb136244b6dd36db4209770243028f0fbd48bb2463e4b694a3a6e9",
+      "current_git_blob": "ec02e834388353ac5ca6f9eb4452438686d64bc6",
+      "consumers": [
+        {
+          "key": "s1.runtime.llm_providers.l1",
+          "index": 37,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.runtime.llm_turns.l1",
+          "index": 23,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "comparison": {
+        "method": "FULL_LCS_CHANGED_LINES_INSPECTED",
+        "old_split_lines": 281,
+        "current_split_lines": 312,
+        "changed_line_operations": 105
+      },
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "completion": "All WebSocket transport changes read: terminal/closing state, failure/close coordination, queue overflow handling, listener removal, cleanup and request admission. The retained queue capacity is not a byte or whole-process memory guarantee. Controlled runtime tests remain required.",
+      "remaining": "Compare all changed lifecycle hunks and validate controlled close, error and cancellation behavior; no actual socket or provider execution.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0857",
+      "path": "packages/core/src/process.ts",
+      "previous_note": {
+        "batch": 66,
+        "git_blob_sha": "4fe8f7227d044f0e9e02ea8dc0b72185283fa420",
+        "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+      },
+      "historical_git_blob": "a2c29d4a18c44ff407e6055b27830fade5d43f20",
+      "historical_sha256": "7bfd3adf7274bd90bfe4cf1d7fd3f4bb256f6914dbd74cea00127e33704a6875",
+      "current_git_blob": "950b81d1e9e026b23c237aa98b80e7538412850b",
+      "consumers": [
+        {
+          "key": "s1.core.runtime",
+          "index": 3,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 128,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "comparison": {
+        "method": "FULL_LCS_CHANGED_LINES_INSPECTED",
+        "old_split_lines": 325,
+        "current_split_lines": 369,
+        "changed_line_operations": 64
+      },
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "completion": "All AppProcess changes read. Collectors record truncation at the transition, timeout carries truncation metadata, successful output can be required complete, and signal-status requests route through the non-native collector path. Native collect receives the output cap; actual backend behavior and tests are separate.",
+      "remaining": "Review complete native/fallback collector deltas and process lifecycle, output-limit and timeout regression evidence.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1009",
+      "path": "packages/core/src/system-context/index.ts",
+      "previous_note": {
+        "batch": 66,
+        "git_blob_sha": "4fe8f7227d044f0e9e02ea8dc0b72185283fa420",
+        "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+      },
+      "historical_git_blob": "af6e4b8397ac971476c63ca8c0e0d65273ddc933",
+      "historical_sha256": "1f75c1982f73364cd29d5b5a5d0e34e2c848b83de0d5024be63ae61d24e448b1",
+      "current_git_blob": "498b153745d83aa34bc106d911daab6408244fde",
+      "consumers": [
+        {
+          "key": "s1.core.context",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 142,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "comparison": {
+        "method": "FULL_LCS_CHANGED_LINES_INSPECTED",
+        "old_split_lines": 324,
+        "current_split_lines": 7,
+        "changed_line_operations": 320,
+        "relocation": {
+          "path": "packages/core/src/system-context/algebra.ts",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "git_blob_sha": "35bc9c70ac55e5cae3a549da727196321c03b23b",
+          "old_to_algebra_line_operations": 5,
+          "algebra_split_lines": 319
+        }
+      },
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "completion": "Verified the moved algebra against historical source: old index 324 split lines versus current algebra 319, with only five deleted lines (namespace export, registry export/comment and two blanks); all remaining split lines match exactly. New index is a seven-line public re-export wrapper. No claim about runtime consumer resolution or byte normalization beyond this line comparison.",
+      "remaining": "Compare moved algebra definitions and consumer imports for semantic equivalence; entrypoint relocation alone is not proof.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1624",
+      "path": "packages/protocol/src/groups/atlas.ts",
+      "previous_note": {
+        "batch": 67,
+        "git_blob_sha": "3c01799dc7177f1796450fd60cb1003d82e27cc4",
+        "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+      },
+      "historical_git_blob": "1ad5dee72e17105d118eef8974cc283b68ea64ce",
+      "historical_sha256": "561bc5cfa8116287a20513d4f31c3294aaf92a12deb78ac1248e9835d26b072d",
+      "current_git_blob": "5fb529eeeb7212e2261fb6d8fcee48ce77810185",
+      "consumers": [
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 44,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice04.domains",
+          "index": 10,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "comparison": {
+        "method": "FULL_LCS_CHANGED_LINES_INSPECTED",
+        "old_split_lines": 382,
+        "current_split_lines": 506,
+        "changed_line_operations": 126
+      },
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "completion": "All Atlas protocol changes read: eleven added endpoint declarations (Genesis knowledge plus ten workspace operations) and a revised proposal ratification description with optional exact-fact precondition. Named workspace impact response preserves encoded identity; current endpoint descriptions remain authored contracts only.",
+      "remaining": "Reconcile remaining protocol changes with Atlas host handlers, authoritative read operations and receipt fixtures; endpoint descriptions are not publication or activation evidence.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0335",
+      "path": "packages/client/test/promise.test.ts",
+      "previous_note": {
+        "batch": 65,
+        "git_blob_sha": "aefb34f634335f90c4058b9d3dd26b29e90d43aa",
+        "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+      },
+      "historical_git_blob": "a7afeff494a0f19c84eb53b90c716112b8a956f1",
+      "historical_sha256": "6327e27a858011cb7d10c752c589ff49fa6e5a3ee8e4a14ba7569fdc85b1b21f",
+      "current_git_blob": "1d54feb179564885693d6df8ee87d814f82b95a1",
+      "consumers": [
+        {
+          "key": "s1.api.client-projection",
+          "index": 18,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 24,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "comparison": {
+        "method": "FULL_LCS_CHANGED_LINES_INSPECTED",
+        "old_split_lines": 425,
+        "current_split_lines": 537,
+        "changed_line_operations": 112
+      },
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "completion": "All Promise test additions read, including group inventory, exact-name and Location query preservation for catalog/body/list, large valid frames and final EOF handling, ignored non-data remainder, cancellation on consumer return/malformed data, reader lock release and underlying cancel count. No tests executed in this cut.",
+      "remaining": "Inspect remaining assertions and exact-head receipts, including declared errors; do not equate mocked transport with production behavior.",
+      "semantic_admission": "PENDING"
+    }
+  ],
+  "residual_targeted_queue": [
+    {
+      "id": "S1-R-0714",
+      "path": "packages/core/src/event.ts",
+      "consumer_count": 4,
+      "previous_note": {
+        "batch": 63,
+        "git_blob_sha": "9ead602dac479a2beba03f8ff7be0ba9e0989b6f"
+      },
+      "outstanding": "Review event/order and event/read implementations, remaining diff hunks and commit/cancellation/replay tests; no exactly-once or concurrent delivery guarantee inferred.",
+      "status": "TARGETED_STATIC_COMPARISON_REMAINS"
+    },
+    {
+      "id": "S1-R-1035",
+      "path": "packages/core/src/tool/read.ts",
+      "consumer_count": 4,
+      "previous_note": {
+        "batch": 63,
+        "git_blob_sha": "9ead602dac479a2beba03f8ff7be0ba9e0989b6f"
+      },
+      "outstanding": "Review remaining implementation hunks and delegated reference, filesystem, evidence, format, retention and permission tests before asserting comprehensive behavior.",
+      "status": "TARGETED_STATIC_COMPARISON_REMAINS"
+    },
+    {
+      "id": "S1-R-0328",
+      "path": "packages/client/src/generated/client.ts",
+      "consumer_count": 3,
+      "previous_note": {
+        "batch": 64,
+        "git_blob_sha": "71a517d2bdc8da44450a7d7a2d77f5ebc7b0bd15"
+      },
+      "outstanding": "Inspect the split modules and compare authored protocol, complete generated signatures and request behavior; rerun deterministic codegen only when qualifying this contract.",
+      "status": "TARGETED_STATIC_COMPARISON_REMAINS"
+    },
+    {
+      "id": "S1-R-0331",
+      "path": "packages/client/src/generated/types.ts",
+      "consumer_count": 3,
+      "previous_note": {
+        "batch": 64,
+        "git_blob_sha": "71a517d2bdc8da44450a7d7a2d77f5ebc7b0bd15"
+      },
+      "outstanding": "Reconcile exports with split modules and authored schema; verify consumer type conformance and generation outputs.",
+      "status": "TARGETED_STATIC_COMPARISON_REMAINS"
+    },
+    {
+      "id": "S1-R-0575",
+      "path": "packages/core/src/config.ts",
+      "consumer_count": 3,
+      "previous_note": {
+        "batch": 64,
+        "git_blob_sha": "71a517d2bdc8da44450a7d7a2d77f5ebc7b0bd15"
+      },
+      "outstanding": "Review remaining diff hunks, agent-file boundary, config discovery and settings invalidation tests before asserting behavior or policy equivalence.",
+      "status": "TARGETED_STATIC_COMPARISON_REMAINS"
+    },
+    {
+      "id": "S1-R-1034",
+      "path": "packages/core/src/tool/read-filesystem.ts",
+      "consumer_count": 3,
+      "previous_note": {
+        "batch": 64,
+        "git_blob_sha": "71a517d2bdc8da44450a7d7a2d77f5ebc7b0bd15"
+      },
+      "outstanding": "Review full paging and directory behavior, retained references and evidence consumers, and format/encoding/budget regression tests before comprehensive claims.",
+      "status": "TARGETED_STATIC_COMPARISON_REMAINS"
+    },
+    {
+      "id": "S1-R-0041",
+      "path": "docs/guides/models.md",
+      "consumer_count": 2,
+      "previous_note": {
+        "batch": 65,
+        "git_blob_sha": "aefb34f634335f90c4058b9d3dd26b29e90d43aa"
+      },
+      "outstanding": "Cross-check model execution, admission, configuration, transport and UI consumers; compare remaining guide hunks and focused receipts. Do not infer a live provider test.",
+      "status": "TARGETED_STATIC_COMPARISON_REMAINS"
+    },
+    {
+      "id": "S1-R-0325",
+      "path": "packages/client/src/generated-effect/client.ts",
+      "consumer_count": 2,
+      "previous_note": {
+        "batch": 65,
+        "git_blob_sha": "aefb34f634335f90c4058b9d3dd26b29e90d43aa"
+      },
+      "outstanding": "Compare split modules, complete endpoint signatures and authored protocol; run only relevant codegen/conformance tests when qualifying.",
+      "status": "TARGETED_STATIC_COMPARISON_REMAINS"
+    },
+    {
+      "id": "S1-R-0624",
+      "path": "packages/core/src/database/migration.ts",
+      "consumer_count": 2,
+      "previous_note": {
+        "batch": 65,
+        "git_blob_sha": "aefb34f634335f90c4058b9d3dd26b29e90d43aa"
+      },
+      "outstanding": "Review remaining journal validation, backup/recovery helpers and migration fixtures before making compatibility, recovery or durability claims.",
+      "status": "TARGETED_STATIC_COMPARISON_REMAINS"
+    },
+    {
+      "id": "S1-R-0770",
+      "path": "packages/core/src/instruction-context.ts",
+      "consumer_count": 2,
+      "previous_note": {
+        "batch": 65,
+        "git_blob_sha": "aefb34f634335f90c4058b9d3dd26b29e90d43aa"
+      },
+      "outstanding": "Read remaining discovery and context registry deltas and supporting tests; no broad containment or production behavior claim made.",
+      "status": "TARGETED_STATIC_COMPARISON_REMAINS"
+    },
+    {
+      "id": "S1-R-0805",
+      "path": "packages/core/src/omni.ts",
+      "consumer_count": 2,
+      "previous_note": {
+        "batch": 65,
+        "git_blob_sha": "aefb34f634335f90c4058b9d3dd26b29e90d43aa"
+      },
+      "outstanding": "Review remaining wrapper and native boundary changes plus authorized defensive regression evidence; no live custody operation or security assurance inferred.",
+      "status": "TARGETED_STATIC_COMPARISON_REMAINS"
+    },
+    {
+      "id": "S1-R-0991",
+      "path": "packages/core/src/session/runner/model.ts",
+      "consumer_count": 2,
+      "previous_note": {
+        "batch": 66,
+        "git_blob_sha": "4fe8f7227d044f0e9e02ea8dc0b72185283fa420"
+      },
+      "outstanding": "Compare remaining old/new hunks and delegated option validation, variant/provider support and cost-accounting tests; no live provider call or billing proof.",
+      "status": "TARGETED_STATIC_COMPARISON_REMAINS"
+    },
+    {
+      "id": "S1-R-1012",
+      "path": "packages/core/src/tool-output-store.ts",
+      "consumer_count": 2,
+      "previous_note": {
+        "batch": 66,
+        "git_blob_sha": "4fe8f7227d044f0e9e02ea8dc0b72185283fa420"
+      },
+      "outstanding": "Review remaining verification, cleanup, retention/reference consumers and lifecycle tests. No live file access or complete retention guarantee inferred.",
+      "status": "TARGETED_STATIC_COMPARISON_REMAINS"
+    },
+    {
+      "id": "S1-R-1021",
+      "path": "packages/core/src/tool/bash.ts",
+      "consumer_count": 2,
+      "previous_note": {
+        "batch": 66,
+        "git_blob_sha": "4fe8f7227d044f0e9e02ea8dc0b72185283fa420"
+      },
+      "outstanding": "Review remaining implementation and defensive permission, process lifecycle, output-window and timeout tests; do not infer confinement or cross-platform behavior.",
+      "status": "TARGETED_STATIC_COMPARISON_REMAINS"
+    },
+    {
+      "id": "S1-R-1036",
+      "path": "packages/core/src/tool/registry.ts",
+      "consumer_count": 2,
+      "previous_note": {
+        "batch": 66,
+        "git_blob_sha": "4fe8f7227d044f0e9e02ea8dc0b72185283fa420"
+      },
+      "outstanding": "Review remaining settlement and cleanup paths and delegated services; verify current behavior with authorized regression fixtures rather than infer enforcement.",
+      "status": "TARGETED_STATIC_COMPARISON_REMAINS"
+    },
+    {
+      "id": "S1-R-1788",
+      "path": "packages/sdk-next/src/orchestra.ts",
+      "consumer_count": 2,
+      "previous_note": {
+        "batch": 67,
+        "git_blob_sha": "3c01799dc7177f1796450fd60cb1003d82e27cc4"
+      },
+      "outstanding": "Review remaining constructor deltas, storage custody implementation, host contribution validation and teardown/failure fixtures; no live store ownership guarantee inferred.",
+      "status": "TARGETED_STATIC_COMPARISON_REMAINS"
+    },
+    {
+      "id": "S1-R-1895",
+      "path": "tooling/httpapi-codegen/src/index.ts",
+      "consumer_count": 2,
+      "previous_note": {
+        "batch": 67,
+        "git_blob_sha": "3c01799dc7177f1796450fd60cb1003d82e27cc4"
+      },
+      "outstanding": "Expand escaped template contents into logical lines, reconcile generated outputs, then verify codegen and stream lifecycle fixtures; no generation run or client success claimed.",
+      "status": "TARGETED_STATIC_COMPARISON_REMAINS"
+    },
+    {
+      "id": "S1-R-0001",
+      "path": ".orchestra/skills/claude-code-maintenance/SKILL.md",
+      "consumer_count": 1,
+      "previous_note": {
+        "batch": 68,
+        "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942"
+      },
+      "outstanding": "Review complete skill delta and applicable host implementation/test evidence; do not infer runtime behavior, authorization assurance or measured performance from a maintenance document.",
+      "status": "TARGETED_STATIC_COMPARISON_REMAINS"
+    },
+    {
+      "id": "S1-R-0032",
+      "path": "docs/guides/claude-mode.md",
+      "consumer_count": 1,
+      "previous_note": {
+        "batch": 68,
+        "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942"
+      },
+      "outstanding": "Compare remaining full prose and exact host/UI sources. Preserve the frozen Claude-mode baseline without assuming later plugin-mode work is included.",
+      "status": "TARGETED_STATIC_COMPARISON_REMAINS"
+    },
+    {
+      "id": "S1-R-0044",
+      "path": "docs/guides/tools.md",
+      "consumer_count": 1,
+      "previous_note": {
+        "batch": 68,
+        "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942"
+      },
+      "outstanding": "Reconcile remaining prose with Read acquisition/reference/format and webfetch implementations and controlled regression evidence; no live network or file operation.",
+      "status": "TARGETED_STATIC_COMPARISON_REMAINS"
+    },
+    {
+      "id": "S1-R-0345",
+      "path": "packages/codemode/src/interpreter/runtime.ts",
+      "consumer_count": 1,
+      "previous_note": {
+        "batch": 68,
+        "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942"
+      },
+      "outstanding": "Review complete structural changes and delegated native driver, parser, value and deadline fixtures; no claim of general preemption or sandbox security.",
+      "status": "TARGETED_STATIC_COMPARISON_REMAINS"
+    },
+    {
+      "id": "S1-R-0382",
+      "path": "packages/core/schema.json",
+      "consumer_count": 1,
+      "previous_note": {
+        "batch": 69,
+        "git_blob_sha": "dcae7b097fa204dfed8f10a4242eb5ac51a33c87"
+      },
+      "outstanding": "Compare nested DDL entities, constraints and authoritative migrations before compatibility claims. Do not infer data deletion or equivalence of the removed economy tables.",
+      "status": "TARGETED_STATIC_COMPARISON_REMAINS"
+    },
+    {
+      "id": "S1-R-0522",
+      "path": "packages/core/src/board/board.ts",
+      "consumer_count": 1,
+      "previous_note": {
+        "batch": 69,
+        "git_blob_sha": "dcae7b097fa204dfed8f10a4242eb5ac51a33c87"
+      },
+      "outstanding": "Compare remaining service behavior and delegates, owner/Maestro authority and terminal receipt tests. No Board mutation or operation executed.",
+      "status": "TARGETED_STATIC_COMPARISON_REMAINS"
+    },
+    {
+      "id": "S1-R-0523",
+      "path": "packages/core/src/board/ci.ts",
+      "consumer_count": 1,
+      "previous_note": {
+        "batch": 69,
+        "git_blob_sha": "dcae7b097fa204dfed8f10a4242eb5ac51a33c87"
+      },
+      "outstanding": "Compare remaining check, scope, workflow and receipt validation modules and controlled execution fixtures; no CI run or green verdict inferred.",
+      "status": "TARGETED_STATIC_COMPARISON_REMAINS"
+    },
+    {
+      "id": "S1-R-0527",
+      "path": "packages/core/src/board/github.ts",
+      "consumer_count": 1,
+      "previous_note": {
+        "batch": 69,
+        "git_blob_sha": "dcae7b097fa204dfed8f10a4242eb5ac51a33c87"
+      },
+      "outstanding": "Review complete scan/association and persistence paths and controlled API fixtures. No GitHub billing data or live run metrics obtained by this comparison.",
+      "status": "TARGETED_STATIC_COMPARISON_REMAINS"
+    }
+  ],
+  "execution_policy": {
+    "next": "Complete residual targeted static comparisons before expanding the 218-group untouched queue; process large sources by bounded changed hunks with exact identities. A source remains targeted if any changed hunk is unexamined. Record delegated implementation, runtime evidence, and body applicability as separate gates, never convert them into semantic PASS from source inspection. Group shared evidence and run focused CI at coherent gates rather than per source.",
+    "limits": [
+      "Every completed entry was re-read against exact old/current Git blobs and all changed lines were inspected without truncating their text. The relocated algebra comparison is explicitly bounded to split-line identity. Original notes remain immutable.",
+      "No underlying test, provider operation, security operation, native binding, publication or activation was executed. All original follow-up requirements remain in the ledger; the overlay closes file-local reading debt only. Independent judgments are pending."
+    ]
+  },
+  "state": "STATIC_READING_DEBT_REDUCED_NOT_ADMITTED"
+}
