@@ -1,0 +1,403 @@
+{
+  "schema": "genesis-s1-scoped-body-candidates/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "evidence_commit": "41e654b4b276bf54a85b0983465521c7f2baabb1",
+  "original_package": {
+    "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/native-package-final-o7.json",
+    "git_blob_sha": "fc633d72050be6a6868efe83670409a4eb5ecb3e"
+  },
+  "intake": {
+    "path": "docs/atlas-genesis-requalification/s1-body-review-intake-81.json",
+    "git_blob_sha": "462f4538af5574f8896764bfa9db28b5ae40c0ca"
+  },
+  "routing": {
+    "path": "docs/atlas-genesis-requalification/s1-shared-source-routing-61.json",
+    "git_blob_sha": "0f070907138762ce8dd160bdcc98edd0ff1d0b29"
+  },
+  "effective_notes": {
+    "path": "docs/atlas-genesis-requalification/s1-effective-delta-index-81.json",
+    "git_blob_sha": "3f7a98631b47d32122dbe636382a81ae0939a670"
+  },
+  "counts": {
+    "body_candidates": 1,
+    "reference_occurrences": 13,
+    "exact_patches": 9,
+    "claims": 3,
+    "original_body_sha256_verified": 1
+  },
+  "documents": [
+    {
+      "key": "s1.api.codegen",
+      "layer": 1,
+      "need": "maintenance",
+      "original": {
+        "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/selected/bodies/s1.api.codegen.md",
+        "git_blob_sha": "b88989e670070ff151107ed9b9b3bf9d8e739240",
+        "sha256": "2ec55afad54a871de673a252b6b7c604a8ecdb648cc1df9c80128d83a3f8e270",
+        "byte_length": 4752
+      },
+      "candidate": {
+        "encoding": "utf-8",
+        "sha256": "63795a7fdb9e00af7c9e78965a66e655d6040d553fbc42e3b2e6f560b2b74aac",
+        "byte_length": 7303,
+        "body": "# L1: HTTP client generation authority and failure boundaries\n\nKey: `s1.api.codegen`. Historical source pin: `1cde2ff7a71bcf7aecb5d030917b577165135d38`. Current comparison baseline: `96f273df8a5896e6aef0343b60d5a424ba5e2f66`. Bounded static successor draft; independent semantic admission and runtime qualification remain pending.\n\n## Regeneration authority\n\nRoot `AGENTS.md` requires regeneration after public Protocol or Server HttpApi changes and prohibits manual edits under Client `src/generated` and `src/generated-effect`. Client `package.json` defines `generate` as its build script, and `check:generated` as generation followed by a Git diff check of those two directories. The maintenance action is `bun run generate` from `packages/client`; it was not executed during this evidence task.\n\n`packages/client/script/build.ts` compiles one reflected contract from `ClientApi`, product group/endpoint naming functions, and the omission set. It emits a Promise product and an Effect imported-contract product. It supplies selected encoded event type references, a configured set of split groups, and output paths. The current build adds Atlas, Models and Activity to the split groups and declares an Atlas workspace-impact encoded type import for the endpoint. Filesystem services are used by this build-time script, not proof that the generated browser transport imports the Server runtime.\n\nThe generic `tooling/httpapi-codegen` package owns compile/emitter/writer behavior. Product naming and endpoint policy remain in Client. The generic README's separation of policy from generation does not mean the compiler lacks an omission parameter; Client deliberately supplies one. The current generator manifest additionally declares an explicit `@orchestra/schema` workspace dependency; declaration does not prove package resolution or reproducible generation.\n\n## Compiler constraints\n\nThe compiler reflects the HttpApi definition. It rejects required client middleware without a supplied adapter; accepts a single success schema (defaulting an absent one to no content); rejects multiple success or payload schemas; and flattens params/query/headers/payload into one public input object. Those inputs must be supported object shapes, and duplicate field names are rejected. It derives no-input, optional-input, or required-input signatures from the actual fields.\n\nOnly an exact `{data: A}` success envelope is unwrapped. Responses with location, pagination cursors, or `hasMore` retain their envelopes. Public name collisions are rejected. This is an explicit generator rule, not a general rule that every API response is unwrapped.\n\nThe Promise emitter supports JSON payloads, JSON/no-content/binary success, and supported SSE forms; declared transport errors must have supported JSON/tagged shapes. Structural type emission has explicit unsupported cases, including recursive references. The Effect imported mode imports the original API value so codecs and transformations remain authoritative. Current imported Effect generation preserves declared empty query and payload objects; its field-generation helper omits undefined optional fields across applicable sources, rather than query alone. The Promise generator now supplies an empty object for a declared fieldless payload. These are static generator rules, not HTTP encoding receipts. A portable emitter cannot silently reconstruct unsupported transformations and is allowed to fail. Current Promise SSE template and README remove the former fixed buffer ceiling and describe incremental decoding; the README explicitly disclaims a memory bound and describes reader cancellation and lock release. This does not establish bounded memory, stream lifecycle correctness or successful client execution.\n\n## Output ownership and layout\n\nThe writer validates flat safe filenames, rejects path traversal/reserved/absolute forms and case-folded name collisions, parses the previous ownership manifest, removes stale files only from that owned list, rejects output symlinks, formats with Prettier, and writes a sorted generation manifest. These safeguards establish intended file ownership. The observed procedure is not an atomic transaction: this packet makes no atomicity or crash-recovery claim for generation.\n\n`layout.ts` splits selected oversized generated type modules at complete declaration boundaries with its configured line targets (400-line threshold, 350-line target in the inspected helper). This is not a global source byte-size ceiling. At the historical pin, generated main `types.ts` was 462,732 bytes, exceeding the historical observer's stated 256,000-byte input limit. At the current comparison baseline the generated root is 485,537 bytes (the exact root-blob comparison and the prior Client projection candidate record this population and size). Atlas, Models and Activity are now split families; static comparison found 497 identical and 22 changed historical declarations, 131 added declarations, and no removed historical declarations in the compared root/new-split population. This is not proof of full generated-schema parity or of the current observer's applicable limit.\n\nThe preserved generated manifests list the exact producer-owned output names at their respective pins. The current Promise manifest adds Activity, Atlas and Models modules/types, including split parts; the Effect manifest adds `activity.ts`, `atlas.ts` and `models.ts`. Prior manifest entries are retained. Membership is not proof of freshness, runtime coverage or deterministic regeneration. Generated outputs are classified as a family with these manifests and the build script as authority. Representative clients and error/request modules were read; the other generated modules are inventory entries, not separately inferred semantic facts. The generator's test fixtures and generated fixture outputs are also grouped separately from production outputs.\n\n## Evidence and gaps\n\nHistorical full generator reads: `src/index.ts`, `src/layout.ts`, `src/imported-effect.ts`, `src/effect-headers.ts`, `src/error-symbol.ts`, README and manifest. Current comparison reuses the exact unchanged error-symbol and layout sources, and the complete static deltas (including expanded generated-template and named type declaration comparisons); the original citations and review scope remain historical. Product authority: Client build, contract, manifest, and root instruction. Exact compile, emitter, writer, layout, and generation-command excerpts are provided to the judges in `review-evidence.md`.\n\nNo new build, generation, formatting run, test, or Git diff freshness check was executed for this successor. The changed generator, manifests and types require exact-baseline regeneration/freshness, authored-schema and typed-consumer conformance, optional/empty field encoding and SSE lifecycle evidence before stronger behavioral claims. Observer applicability requires its own current proof. The captured generated output is evidence of the pin's bytes, not a locally reproduced result. Browser transitive imports, codegen compatibility across Effect upgrades, filesystem failure behavior, and all unsupported-schema branches need their own real checks when that work is authorized. No fabricated build dependency or runtime version is supplied here.\n"
+      },
+      "exact_patches": [
+        {
+          "historical_utf8_byte_offset": 63,
+          "before": "Key: `s1.api.codegen`. Source pin: `1cde2ff7a71bcf7aecb5d030917b577165135d38`.",
+          "after": "Key: `s1.api.codegen`. Historical source pin: `1cde2ff7a71bcf7aecb5d030917b577165135d38`. Current comparison baseline: `96f273df8a5896e6aef0343b60d5a424ba5e2f66`. Bounded static successor draft; independent semantic admission and runtime qualification remain pending."
+        },
+        {
+          "historical_utf8_byte_offset": 826,
+          "before": "It supplies selected encoded event type references, a configured set of split groups, and output paths.",
+          "after": "It supplies selected encoded event type references, a configured set of split groups, and output paths. The current build adds Atlas, Models and Activity to the split groups and declares an Atlas workspace-impact encoded type import for the endpoint."
+        },
+        {
+          "historical_utf8_byte_offset": 1199,
+          "before": "The generic README's separation of policy from generation does not mean the compiler lacks an omission parameter; Client deliberately supplies one.",
+          "after": "The generic README's separation of policy from generation does not mean the compiler lacks an omission parameter; Client deliberately supplies one. The current generator manifest additionally declares an explicit `@orchestra/schema` workspace dependency; declaration does not prove package resolution or reproducible generation."
+        },
+        {
+          "historical_utf8_byte_offset": 2379,
+          "before": "The Effect imported mode imports the original API value so codecs and transformations remain authoritative.",
+          "after": "The Effect imported mode imports the original API value so codecs and transformations remain authoritative. Current imported Effect generation preserves declared empty query and payload objects; its field-generation helper omits undefined optional fields across applicable sources, rather than query alone. The Promise generator now supplies an empty object for a declared fieldless payload. These are static generator rules, not HTTP encoding receipts."
+        },
+        {
+          "historical_utf8_byte_offset": 2487,
+          "before": "A portable emitter cannot silently reconstruct unsupported transformations and is allowed to fail.",
+          "after": "A portable emitter cannot silently reconstruct unsupported transformations and is allowed to fail. Current Promise SSE template and README remove the former fixed buffer ceiling and describe incremental decoding; the README explicitly disclaims a memory bound and describes reader cancellation and lock release. This does not establish bounded memory, stream lifecycle correctness or successful client execution."
+        },
+        {
+          "historical_utf8_byte_offset": 3333,
+          "before": "The actual generated main `types.ts` remains 462,732 bytes; the line-layout helper therefore does not solve the runtime observer's 256,000-byte input limit.",
+          "after": "At the historical pin, generated main `types.ts` was 462,732 bytes, exceeding the historical observer's stated 256,000-byte input limit. At the current comparison baseline the generated root is 485,537 bytes (the exact root-blob comparison and the prior Client projection candidate record this population and size). Atlas, Models and Activity are now split families; static comparison found 497 identical and 22 changed historical declarations, 131 added declarations, and no removed historical declarations in the compared root/new-split population. This is not proof of full generated-schema parity or of the current observer's applicable limit."
+        },
+        {
+          "historical_utf8_byte_offset": 3491,
+          "before": "The preserved generated manifests list the exact producer-owned output names.",
+          "after": "The preserved generated manifests list the exact producer-owned output names at their respective pins. The current Promise manifest adds Activity, Atlas and Models modules/types, including split parts; the Effect manifest adds `activity.ts`, `atlas.ts` and `models.ts`. Prior manifest entries are retained. Membership is not proof of freshness, runtime coverage or deterministic regeneration."
+        },
+        {
+          "historical_utf8_byte_offset": 3957,
+          "before": "Full generator reads: `src/index.ts`, `src/layout.ts`, `src/imported-effect.ts`, `src/effect-headers.ts`, `src/error-symbol.ts`, README and manifest.",
+          "after": "Historical full generator reads: `src/index.ts`, `src/layout.ts`, `src/imported-effect.ts`, `src/effect-headers.ts`, `src/error-symbol.ts`, README and manifest. Current comparison reuses the exact unchanged error-symbol and layout sources, and the complete static deltas (including expanded generated-template and named type declaration comparisons); the original citations and review scope remain historical."
+        },
+        {
+          "historical_utf8_byte_offset": 4307,
+          "before": "No build, generation, formatting run, test, or Git diff freshness check was executed.",
+          "after": "No new build, generation, formatting run, test, or Git diff freshness check was executed for this successor. The changed generator, manifests and types require exact-baseline regeneration/freshness, authored-schema and typed-consumer conformance, optional/empty field encoding and SSE lifecycle evidence before stronger behavioral claims. Observer applicability requires its own current proof."
+        }
+      ],
+      "claim_families": [
+        {
+          "claim": "Regeneration authority and product generator composition",
+          "indexes": [
+            0,
+            1,
+            2,
+            7
+          ],
+          "disposition": "PRESERVE_BOUNDED_INTENT_UPDATE_DECLARATIONS",
+          "hold": "Exact-baseline regeneration, deterministic output and dependency resolution remain unproved."
+        },
+        {
+          "claim": "Generated output manifest and type inventory",
+          "indexes": [
+            3,
+            4,
+            5,
+            12
+          ],
+          "disposition": "UPDATE_STATIC_INVENTORY_RETAIN_OBSERVER_HOLD",
+          "hold": "Full authored-schema parity, consumer conformance, codegen freshness and current observer applicability remain unproved."
+        },
+        {
+          "claim": "Generator compiler, transport templates and Effect input encoding",
+          "indexes": [
+            6,
+            8,
+            9,
+            10,
+            11
+          ],
+          "disposition": "UPDATE_BOUNDED_STATIC_CLAIM",
+          "hold": "No HTTP request, optional or empty field encoding, SSE lifecycle or bounded resource-use proof inferred."
+        }
+      ],
+      "occurrence_dispositions": [
+        {
+          "index": 0,
+          "id": "S1-R-0015",
+          "path": "AGENTS.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "ef3b523b0c00aed722582b870c1919188edc4c4f",
+          "current_git_blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+          "route": "CURRENT_DELTA_PRIOR_NOTE_REUSE_CANDIDATE",
+          "claim_family": "Regeneration authority and product generator composition",
+          "disposition": "PRESERVE_BOUNDED_INTENT_UPDATE_DECLARATIONS",
+          "reuse_notes": [
+            {
+              "id": "S2-R-014",
+              "path": "docs/atlas-genesis-requalification/s2-locator-and-reuse-overlay-33.json",
+              "git_blob_sha": "9ef44708e4ca150c7ba7d443c448cf5e36121aac",
+              "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+            },
+            {
+              "id": "S3-R-008",
+              "path": "docs/atlas-genesis-requalification/s3-relay-l1-intake-20.json",
+              "git_blob_sha": "586d39962538789465fb9ccbd28e0d144f51ce7f",
+              "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+            },
+            {
+              "id": "S4-R-012",
+              "path": "docs/atlas-genesis-requalification/s4-current-source-delta-notes-05.json",
+              "git_blob_sha": "f70aa7912049a0ec36d655e244287539f9ffb20b",
+              "scope": "COMPLETE_TEXT_DELTA_REVIEW"
+            }
+          ],
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 1,
+          "id": "S1-R-0317",
+          "path": "packages/client/package.json",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "4cd0244e98ff18b5e65d3c2808196705095b6691",
+          "current_git_blob": "4cd0244e98ff18b5e65d3c2808196705095b6691",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Regeneration authority and product generator composition",
+          "disposition": "PRESERVE_BOUNDED_INTENT_UPDATE_DECLARATIONS",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 2,
+          "id": "S1-R-0318",
+          "path": "packages/client/script/build.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "99ae2184b9c13f6175d7ba8e3025068bee07ee4f",
+          "current_git_blob": "4daee9edf2f7833481d3215924016725d215c75f",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Regeneration authority and product generator composition",
+          "disposition": "PRESERVE_BOUNDED_INTENT_UPDATE_DECLARATIONS",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-65.json",
+            "git_blob_sha": "aefb34f634335f90c4058b9d3dd26b29e90d43aa",
+            "entry_index": 4,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 3,
+          "id": "S1-R-0323",
+          "path": "packages/client/src/generated-effect/.httpapi-codegen.json",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "4caf4225fe4d24c569bcdc5b4c4310580cea4bbb",
+          "current_git_blob": "649f772e74fe8eec764fe221700d11853962d9c6",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Generated output manifest and type inventory",
+          "disposition": "UPDATE_STATIC_INVENTORY_RETAIN_OBSERVER_HOLD",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-63.json",
+            "git_blob_sha": "9ead602dac479a2beba03f8ff7be0ba9e0989b6f",
+            "entry_index": 8,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 4,
+          "id": "S1-R-0326",
+          "path": "packages/client/src/generated/.httpapi-codegen.json",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "190f92c2c10e6b0126e10ef23b217ef33688dd68",
+          "current_git_blob": "9fcb59790658a841edc7ba21ed8b2576f398c04b",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Generated output manifest and type inventory",
+          "disposition": "UPDATE_STATIC_INVENTORY_RETAIN_OBSERVER_HOLD",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-63.json",
+            "git_blob_sha": "9ead602dac479a2beba03f8ff7be0ba9e0989b6f",
+            "entry_index": 9,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 5,
+          "id": "S1-R-0331",
+          "path": "packages/client/src/generated/types.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "fca4633666a639d550065312a13e48c6ce221d12",
+          "current_git_blob": "bb4c294bd85258ba116ee03a58cc7a704fd3f878",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Generated output manifest and type inventory",
+          "disposition": "UPDATE_STATIC_INVENTORY_RETAIN_OBSERVER_HOLD",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-static-comparison-followup-72.json",
+            "git_blob_sha": "823421461ea31a0bc8ce6f42c11d64a0f7c8933b",
+            "entry_index": 1,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "base_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-64.json",
+            "git_blob_sha": "71a517d2bdc8da44450a7d7a2d77f5ebc7b0bd15",
+            "entry_index": 1,
+            "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 6,
+          "id": "S1-R-1890",
+          "path": "tooling/httpapi-codegen/README.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "188889d88530d18d188511fcd8a5774c1c4c42e9",
+          "current_git_blob": "4672df986e776957af40a5368352221d99641f3c",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Generator compiler, transport templates and Effect input encoding",
+          "disposition": "UPDATE_BOUNDED_STATIC_CLAIM",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-67.json",
+            "git_blob_sha": "3c01799dc7177f1796450fd60cb1003d82e27cc4",
+            "entry_index": 26,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 7,
+          "id": "S1-R-1891",
+          "path": "tooling/httpapi-codegen/package.json",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "72c383d240c98fbc21e463cb60b3b3533fbd7553",
+          "current_git_blob": "df532cc32b5b3f4dd263829de12b90c527423d36",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Regeneration authority and product generator composition",
+          "disposition": "PRESERVE_BOUNDED_INTENT_UPDATE_DECLARATIONS",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-64.json",
+            "git_blob_sha": "71a517d2bdc8da44450a7d7a2d77f5ebc7b0bd15",
+            "entry_index": 24,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 8,
+          "id": "S1-R-1892",
+          "path": "tooling/httpapi-codegen/src/effect-headers.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "e2e2c1da3504df7c8080aa2a9efe31d00816f92c",
+          "current_git_blob": "cd6db4e5b5128fe0464830b4e971b79d0cdaca5d",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Generator compiler, transport templates and Effect input encoding",
+          "disposition": "UPDATE_BOUNDED_STATIC_CLAIM",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-64.json",
+            "git_blob_sha": "71a517d2bdc8da44450a7d7a2d77f5ebc7b0bd15",
+            "entry_index": 25,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 9,
+          "id": "S1-R-1893",
+          "path": "tooling/httpapi-codegen/src/error-symbol.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "be665847a706a68b485b401fdb1a0ed0de05c6a6",
+          "current_git_blob": "be665847a706a68b485b401fdb1a0ed0de05c6a6",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Generator compiler, transport templates and Effect input encoding",
+          "disposition": "UPDATE_BOUNDED_STATIC_CLAIM",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 10,
+          "id": "S1-R-1894",
+          "path": "tooling/httpapi-codegen/src/imported-effect.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "6434e356b20197746aa9f0bbd5727ab80dcdd831",
+          "current_git_blob": "31a83c34a3503ef25efc08a117d6dfb1e8e12e42",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Generator compiler, transport templates and Effect input encoding",
+          "disposition": "UPDATE_BOUNDED_STATIC_CLAIM",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-64.json",
+            "git_blob_sha": "71a517d2bdc8da44450a7d7a2d77f5ebc7b0bd15",
+            "entry_index": 26,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 11,
+          "id": "S1-R-1895",
+          "path": "tooling/httpapi-codegen/src/index.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "0467e68001715795e0851cf5d8a8b3dad1d75126",
+          "current_git_blob": "bc1fb010eb8b6856a1dee1720caf3b142395db4f",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Generator compiler, transport templates and Effect input encoding",
+          "disposition": "UPDATE_BOUNDED_STATIC_CLAIM",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-static-comparison-followup-72.json",
+            "git_blob_sha": "823421461ea31a0bc8ce6f42c11d64a0f7c8933b",
+            "entry_index": 3,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "base_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-67.json",
+            "git_blob_sha": "3c01799dc7177f1796450fd60cb1003d82e27cc4",
+            "entry_index": 27,
+            "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 12,
+          "id": "S1-R-1896",
+          "path": "tooling/httpapi-codegen/src/layout.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "b14d3a3f669e096c4e72d1fd2ad65ed8c483826f",
+          "current_git_blob": "b14d3a3f669e096c4e72d1fd2ad65ed8c483826f",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Generated output manifest and type inventory",
+          "disposition": "UPDATE_STATIC_INVENTORY_RETAIN_OBSERVER_HOLD",
+          "semantic_admission": "PENDING"
+        }
+      ],
+      "build_dependencies": [],
+      "historical_review_refs": [
+        {
+          "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/judgments/response-05-j1.md",
+          "sha256": "286c3d6b49e62c9de7b3b3bf81930b5ed29afc9b05305075b8c49947b2f70892"
+        },
+        {
+          "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/judgments/response-05-j2.md",
+          "sha256": "81e4b95ac933d8e7b4bf1766389173fc1e943c61da460f342c198c8725d6055b"
+        }
+      ],
+      "retained_historical_gaps": [
+        "Historical B-v3 gap record (current review status is in authority.basis): No semantic judge acceptance or runtime receipt yet; downstream L2-L4 work remains gated.",
+        "Historical B-v3 gap record (current review status is in authority.basis): No local product tests, generation, builds, or runtime operations were executed.",
+        "Historical B-v3 gap record (current review status is in authority.basis): Regeneration/freshness and generator test fixtures were not executed.",
+        "Historical B-v3 gap record (current review status is in authority.basis): Line-bounded selected type modules do not guarantee every generated input is below the runtime observer byte limit.",
+        "No current Atlas publication or consumer acceptance is conferred by source-content acceptance."
+      ],
+      "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED"
+    }
+  ],
+  "limits": [
+    "Original source body hashes verified by SHA-256 and exact byte lengths; candidate bodies mechanically assembled from uniquely matched historical anchors with original bytes retained outside replacements. No original package, body or acceptance altered.",
+    "Every original occurrence assigned to a claim family; disposition is author preparation, not independent semantic judgment. Preserve historical citations and gaps; current locators are comparison evidence, not runtime binding.",
+    "No test run, codegen, product change, review vote, publication or activation. Further qualification requires applicable evidence and independent judgments."
+  ],
+  "state": "SCOPED_BODY_CANDIDATES_NOT_ADMITTED"
+}
