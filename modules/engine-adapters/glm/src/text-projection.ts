@@ -43,6 +43,8 @@ export function make(options: {
   readonly commandId: string
   readonly turnId: string
   readonly blockPrefix: string
+  /** For a delivery transaction, the native user row must carry exactly the submitted text. */
+  readonly expectedText?: string
   readonly now?: () => number
 }) {
   let state: State = {
@@ -196,6 +198,7 @@ export function make(options: {
           } else if (row.kind === "userInput") {
             if (!appended || next.header === undefined || next.userSeen || row.sourceCommandId !== options.commandId ||
                 row.origin !== "realUser" || row.inputKind !== "sendText" || typeof row.text !== "string" ||
+                (options.expectedText !== undefined && row.text !== options.expectedText) ||
                 (row.attachments !== undefined && (!Array.isArray(row.attachments) || row.attachments.length))) return invalid()
             next.userSeen = true
             next.userRow = { id, digest: digest(row) }

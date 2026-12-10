@@ -9,7 +9,8 @@
     "./acp-session": "./src/acp-session.ts",
     "./acp-process": "./src/acp-process.ts",
     "./acp-output": "./src/acp-output.ts",
-    "./ndjson-process": "./src/ndjson-process.ts"
+    "./ndjson-process": "./src/ndjson-process.ts",
+    "./hosted-text": "./src/hosted-text.ts"
   },
   "scripts": {
     "test": "bun test --timeout 30000",
