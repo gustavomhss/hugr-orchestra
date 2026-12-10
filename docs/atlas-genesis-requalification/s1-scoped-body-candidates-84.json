@@ -1,0 +1,1791 @@
+{
+  "schema": "genesis-s1-scoped-body-candidates/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "evidence_commit": "f760b7cb85352b4d271010a2d68d6cadd72607f1",
+  "original_package": {
+    "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/native-package-final-o7.json",
+    "git_blob_sha": "fc633d72050be6a6868efe83670409a4eb5ecb3e"
+  },
+  "intake": {
+    "path": "docs/atlas-genesis-requalification/s1-body-review-intake-81.json",
+    "git_blob_sha": "462f4538af5574f8896764bfa9db28b5ae40c0ca"
+  },
+  "routing": {
+    "path": "docs/atlas-genesis-requalification/s1-shared-source-routing-61.json",
+    "git_blob_sha": "0f070907138762ce8dd160bdcc98edd0ff1d0b29"
+  },
+  "effective_notes": {
+    "path": "docs/atlas-genesis-requalification/s1-effective-delta-index-81.json",
+    "git_blob_sha": "3f7a98631b47d32122dbe636382a81ae0939a670"
+  },
+  "counts": {
+    "body_candidates": 1,
+    "reference_occurrences": 114,
+    "exact_patches": 9,
+    "claims": 10,
+    "original_body_sha256_verified": 1
+  },
+  "documents": [
+    {
+      "key": "s1.api.schema-contracts",
+      "layer": 1,
+      "need": "component",
+      "original": {
+        "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/selected/bodies/s1.api.schema-contracts.md",
+        "git_blob_sha": "fed24979c1906c753754b22c3b528631849e3cab",
+        "sha256": "c6ebd6124d89092e859aaa6a6a07c2a6fca5e2cdc82a62254b701b2de60266b2",
+        "byte_length": 5188
+      },
+      "candidate": {
+        "encoding": "utf-8",
+        "sha256": "1206109b07417146217dedcdf90904f2df18efbad8b6a5dd48e5663d04fe9858",
+        "byte_length": 10075,
+        "body": "# L1: shared DTO and event schema contracts\n\nKey: `s1.api.schema-contracts`. Historical source pin: `1cde2ff7a71bcf7aecb5d030917b577165135d38`. Current comparison baseline: `96f273df8a5896e6aef0343b60d5a424ba5e2f66`. Observations concern the inspected definitions and their encoded/decoded shapes. This is a bounded static successor draft, not current semantic admission, runtime binding or compatibility certification.\n\n## Primitive and location contracts\n\n`packages/schema/src/schema.ts` defines branded `AbsolutePath` and `RelativePath` strings. Branding alone does not validate an absolute path, enforce a root, or authorize file access. `DateTimeUtcFromMillis` decodes finite epoch-millisecond numbers to Effect UTC DateTime values and encodes them back to milliseconds. The `optional` helper uses optional keys and filters undefined on encoding; callers must distinguish a missing property from a supplied value according to the actual schema.\n\n`SessionID` accepts strings starting with `ses`; its constructor emits `ses_` plus a descending identifier. This is looser than a claim that every accepted session ID must have the exact `ses_` prefix. Message and event IDs have their own `msg_` and `evt_` prefix checks. Schema constraints, rather than naming intuition, are the authority.\n\n`Location.Ref` contains directory and an optional workspace ID. `Location.Info` contains location/project context. `Location.response(A)` wraps data together with location. This matters to generation: `{location, data}` is retained as an envelope, while the generator can unwrap an exact single-field `{data: A}` response.\n\n## Session and message records\n\n`Session.Info` carries session identity and parentage, project/location, agent/model and subagent policy, cost/token information, created/updated/archived times, title, subpath, and revert state. Its annotation is `SessionV2.Info` at both compared pins. The current Schema maintenance guidance treats shipped V2 identifiers as wire-visible: deliberate contract migration, generated-client updates and stored-data migration are required for changes. This is maintenance intent, not proof that a migration ran. `Prompt` and `PromptInput.Prompt` are separate contracts: the canonical prompt includes richer file metadata, while the prompt admission input has its own attachment shape. They must not be collapsed by name alone.\n\n`SessionInput.Admitted` contains the admitted sequence, message and session IDs, canonical prompt, optional prompt context, delivery, creation time, and optional promoted sequence. The delivery union is `steer | queue`. The DTO represents admission; it is not a guarantee that a model turn completed.\n\n`SessionMessage.Message` is a tagged union covering agent/model switches, user, synthetic, system, shell, assistant, and compaction messages. Assistant content includes text, reasoning, and tool parts. Tool states include pending, running, completed, and error, with optional provider-execution facts. These declarations describe representable records; they do not prove that a provider or tool was invoked in this session. The current message schema adds optional `costSource` and `usageKnown`; cost source distinguishes provider, catalog and unavailable, not invoiced-charge attestation. Absent historical fields must not be interpreted as measured zero.\n\n## Event identity and persistence distinctions\n\n`Event.define` constructs an envelope with `id`, `type`, `data`, optional metadata, optional location, and optional durable aggregate ID, sequence, and version. `Event.inventory` freezes its definition inventory. The separate `Event.latest` selects the latest durable version for each type and rejects ambiguous duplicate latest definitions; `Event.durable` rejects duplicate durable `type.version` keys.\n\nThe Session event module separates durable facts from live deltas. Text, reasoning, tool-input, and compaction deltas belong to the complete session event definitions but not to `DurableDefinitions`. Their corresponding completed records carry final values. Step ended/failed definitions use durable version 2; many other session facts remain version 1. `Step.Ended.usageKnown` is optional to preserve historical absence as unknown, rather than interpreting absence as zero usage. The current session event schema adds optional usage `costSource` and a typed `Compaction.Failed` event carrying message identity, reason and error, listed in the relevant complete and durable definition collections. Event registration does not establish actual emission, projection, recovery or replay.\n\n`event-manifest.ts` has distinct server-public, complete public, and durable inventories. The durable manifest also includes domains beyond Session, including Maestro, Relay Hook, and Research. Current durable registration additionally includes `ReviewPrecisionEvent` definitions. The Maestro module delegates the formerly inline Review namespace to `maestro-review` and imports/re-exports it; `Review.Received` and `Review.ReceivedV2` remain listed, but the extracted definitions and their compatibility are not established merely by that retained listing. “Public event” therefore does not mean “persisted event,” and the global live event contract must not be substituted for a session replay contract. No event counts are asserted from test expectations as measured runtime facts.\n\n## Current bounded domain deltas\n\n- Agent and model: Agent adds an optional native identity flag, with factory default false and documented runtime-owned identity/mode intent. LLM adds canonical `GenerationOptions` with optional token, sampling, penalty, seed and stop fields and a normalizer; `ProviderOptions` is a provider-keyed record of unknown values. Model variants add optional generation and provider options, with excess-property rejection declared for generation parsing. These shapes do not establish identity enforcement, effective option merging, provider capabilities or model execution.\n- Atlas: review input adds an optional, bounded nonempty `expectedHash`; the screen schema declares Genesis knowledge/not-configured results, digest- and scope-bound document identity, authority, inputs, evidence, gaps, body and review/receipt fields. Optional `readManifest`, `readOperation` and `catalog` accommodate older wire/capture shapes. Exact receipt verification, reader-generation binding, UI behavior and publication/activation remain unproved.\n- Board: queue contracts add scoped/workflow check receipts with plan/scope/workflow identities, required work, job/attempt and optional artifact identity. Historical missing/null receipts are not coverage evidence. Board re-exports board-execution and adds seat actor, move-request event, owner-pinned review tier, accepted-unavailable metadata and optional attempt/session note associations. Receipt shape or accepted-unavailable status is not successful execution or review; producer, verifier, persistence and projection remain separate.\n- Lean and Skills: Lean's schema stamp moves to 0.6.0, preserving 0.4.0, 0.4.1 and 0.5.0 among accepted historical identifiers. The short digest agrees with the separately verified vendor successor; this does not prove current engine behavior or equivalence. `SkillV2.Metadata` separates catalog metadata (name, description, slash, internal, location, mtime) from the full body; service/wire and exact-name lookup remain unqualified.\n- RAG Studio and shared exports: the reused S4 static delta identifies numeric type, metric, sense, expanded pipeline fields, boolean embedding, saved-question text and `no_key` in redo-numbers output. The current Schema barrel adds ActivityMonitor, ModelExecution and SessionRecovery exports; the named exported modules and their consumers require separate definition/behavior evidence. The permission schema adds a declared owner-reply decision helper; no assertion is made that every caller enforces it.\n\nThese are deltas within the original reference population, not a new exhaustive current-module inventory or domain-service qualification.\n\n## Evidence and limits\n\nHistorical full reads: `schema.ts`, `session-id.ts`, `session.ts`, `prompt.ts`, `prompt-input.ts`, `session-input.ts`, `session-delivery.ts`, `session-message.ts`, `event.ts`, `session-event.ts`, `session-status-event.ts`, `event-manifest.ts`, `durable-event-manifest.ts`, `location.ts`, and `model.ts`. Exact representative excerpts appear in `review-evidence.md`. The frozen `coverage.json` recorded the remaining 94 Schema production modules as captured and literally indexed. B-v3 preserves that historical record and adds full literal reads with bounded domain purpose, contract and ownership triage in `revisions/b-l1-v3/review-domain-disposition.md`. That supplement distinguishes DTO declarations, executable helpers and attributed service intent; it does not establish unobserved service execution or a semantic PASS.\n\nThe compatibility, contract-hygiene, and event-manifest tests were read as source only. The first two retain exact source identity; the current event-manifest test changes expected server/public/durable counts and adds assertions for compaction failure and durable-only review precision registration. These are fixture assertions, not executed test outcomes. Within the 114 original ordered references, 96 have exact current Git blob identity, 16 have complete file-local delta notes and two reuse complete prior-lane notes. Exact identity preserves only the applicable source observation; it does not automatically renew semantic acceptance or establish present domain behavior. This successor does not assert that every current schema meets every guide rule, that all historical rows decode, that extracted/new definitions are fully covered by the historical inventory, or that schema generation/tests passed. Current compatibility, projection, encoding, migration and consumer proof require exact applicable evidence and independent semantic admission. Legacy persistence migration and domain-service behavior require the relevant Core sources and later accepted work.\n"
+      },
+      "exact_patches": [
+        {
+          "historical_utf8_byte_offset": 45,
+          "before": "Key: `s1.api.schema-contracts`. Source pin: `1cde2ff7a71bcf7aecb5d030917b577165135d38`. Observations concern the inspected definitions and their encoded/decoded shapes.",
+          "after": "Key: `s1.api.schema-contracts`. Historical source pin: `1cde2ff7a71bcf7aecb5d030917b577165135d38`. Current comparison baseline: `96f273df8a5896e6aef0343b60d5a424ba5e2f66`. Observations concern the inspected definitions and their encoded/decoded shapes. This is a bounded static successor draft, not current semantic admission, runtime binding or compatibility certification."
+        },
+        {
+          "historical_utf8_byte_offset": 1639,
+          "before": "Its current annotation is `SessionV2.Info`.",
+          "after": "Its annotation is `SessionV2.Info` at both compared pins. The current Schema maintenance guidance treats shipped V2 identifiers as wire-visible: deliberate contract migration, generated-client updates and stored-data migration are required for changes. This is maintenance intent, not proof that a migration ran."
+        },
+        {
+          "historical_utf8_byte_offset": 2503,
+          "before": "These declarations describe representable records; they do not prove that a provider or tool was invoked in this session.",
+          "after": "These declarations describe representable records; they do not prove that a provider or tool was invoked in this session. The current message schema adds optional `costSource` and `usageKnown`; cost source distinguishes provider, catalog and unavailable, not invoiced-charge attestation. Absent historical fields must not be interpreted as measured zero."
+        },
+        {
+          "historical_utf8_byte_offset": 3434,
+          "before": "`Step.Ended.usageKnown` is optional to preserve historical absence as unknown, rather than interpreting absence as zero usage.",
+          "after": "`Step.Ended.usageKnown` is optional to preserve historical absence as unknown, rather than interpreting absence as zero usage. The current session event schema adds optional usage `costSource` and a typed `Compaction.Failed` event carrying message identity, reason and error, listed in the relevant complete and durable definition collections. Event registration does not establish actual emission, projection, recovery or replay."
+        },
+        {
+          "historical_utf8_byte_offset": 3652,
+          "before": "The durable manifest also includes domains beyond Session, including Maestro, Relay Hook, and Research.",
+          "after": "The durable manifest also includes domains beyond Session, including Maestro, Relay Hook, and Research. Current durable registration additionally includes `ReviewPrecisionEvent` definitions. The Maestro module delegates the formerly inline Review namespace to `maestro-review` and imports/re-exports it; `Review.Received` and `Review.ReceivedV2` remain listed, but the extracted definitions and their compatibility are not established merely by that retained listing."
+        },
+        {
+          "historical_utf8_byte_offset": 3992,
+          "before": "## Evidence and limits",
+          "after": "## Current bounded domain deltas\n\n- Agent and model: Agent adds an optional native identity flag, with factory default false and documented runtime-owned identity/mode intent. LLM adds canonical `GenerationOptions` with optional token, sampling, penalty, seed and stop fields and a normalizer; `ProviderOptions` is a provider-keyed record of unknown values. Model variants add optional generation and provider options, with excess-property rejection declared for generation parsing. These shapes do not establish identity enforcement, effective option merging, provider capabilities or model execution.\n- Atlas: review input adds an optional, bounded nonempty `expectedHash`; the screen schema declares Genesis knowledge/not-configured results, digest- and scope-bound document identity, authority, inputs, evidence, gaps, body and review/receipt fields. Optional `readManifest`, `readOperation` and `catalog` accommodate older wire/capture shapes. Exact receipt verification, reader-generation binding, UI behavior and publication/activation remain unproved.\n- Board: queue contracts add scoped/workflow check receipts with plan/scope/workflow identities, required work, job/attempt and optional artifact identity. Historical missing/null receipts are not coverage evidence. Board re-exports board-execution and adds seat actor, move-request event, owner-pinned review tier, accepted-unavailable metadata and optional attempt/session note associations. Receipt shape or accepted-unavailable status is not successful execution or review; producer, verifier, persistence and projection remain separate.\n- Lean and Skills: Lean's schema stamp moves to 0.6.0, preserving 0.4.0, 0.4.1 and 0.5.0 among accepted historical identifiers. The short digest agrees with the separately verified vendor successor; this does not prove current engine behavior or equivalence. `SkillV2.Metadata` separates catalog metadata (name, description, slash, internal, location, mtime) from the full body; service/wire and exact-name lookup remain unqualified.\n- RAG Studio and shared exports: the reused S4 static delta identifies numeric type, metric, sense, expanded pipeline fields, boolean embedding, saved-question text and `no_key` in redo-numbers output. The current Schema barrel adds ActivityMonitor, ModelExecution and SessionRecovery exports; the named exported modules and their consumers require separate definition/behavior evidence. The permission schema adds a declared owner-reply decision helper; no assertion is made that every caller enforces it.\n\nThese are deltas within the original reference population, not a new exhaustive current-module inventory or domain-service qualification.\n\n## Evidence and limits"
+        },
+        {
+          "historical_utf8_byte_offset": 4016,
+          "before": "Full reads: `schema.ts`",
+          "after": "Historical full reads: `schema.ts`"
+        },
+        {
+          "historical_utf8_byte_offset": 4833,
+          "before": "The compatibility, contract-hygiene, and event-manifest tests were read as source only.",
+          "after": "The compatibility, contract-hygiene, and event-manifest tests were read as source only. The first two retain exact source identity; the current event-manifest test changes expected server/public/durable counts and adds assertions for compaction failure and durable-only review precision registration. These are fixture assertions, not executed test outcomes. Within the 114 original ordered references, 96 have exact current Git blob identity, 16 have complete file-local delta notes and two reuse complete prior-lane notes. Exact identity preserves only the applicable source observation; it does not automatically renew semantic acceptance or establish present domain behavior."
+        },
+        {
+          "historical_utf8_byte_offset": 4921,
+          "before": "This packet does not assert that every current schema meets every guide rule, that all historical rows decode, or that schema generation/tests passed.",
+          "after": "This successor does not assert that every current schema meets every guide rule, that all historical rows decode, that extracted/new definitions are fully covered by the historical inventory, or that schema generation/tests passed. Current compatibility, projection, encoding, migration and consumer proof require exact applicable evidence and independent semantic admission."
+        }
+      ],
+      "claim_families": [
+        {
+          "claim": "Schema maintenance guidance and primitive/location identity",
+          "indexes": [
+            0,
+            1,
+            41,
+            44,
+            51,
+            66,
+            89,
+            95,
+            108
+          ],
+          "disposition": "PRESERVE_BOUNDED_STATIC_OBSERVATION_AND_UPDATE_INTENT",
+          "hold": "Branding and wire names are not runtime authorization, migration or consumer compatibility evidence."
+        },
+        {
+          "claim": "Session, prompt, message and compaction contract",
+          "indexes": [
+            68,
+            69,
+            70,
+            87,
+            91,
+            92,
+            93,
+            94,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101
+          ],
+          "disposition": "PRESERVE_AND_UPDATE_STATIC_DTO_FIELDS",
+          "hold": "No event emission, message projection, persistence migration, recovery or actual measured usage receipt inferred."
+        },
+        {
+          "claim": "Event definitions and public/durable inventory",
+          "indexes": [
+            29,
+            31,
+            32,
+            40,
+            43,
+            52,
+            55,
+            56,
+            85,
+            90,
+            103,
+            105,
+            107,
+            110
+          ],
+          "disposition": "UPDATE_REGISTRATION_AND_RETAIN_HISTORICAL_SCOPE",
+          "hold": "Extracted definitions, event compatibility, emission, durable projection and replay remain unproved."
+        },
+        {
+          "claim": "Agent and model generation contracts",
+          "indexes": [
+            9,
+            10,
+            50,
+            59,
+            60,
+            71
+          ],
+          "disposition": "UPDATE_BOUNDED_STATIC_DTO_FIELDS",
+          "hold": "Runtime-owned identity, effective generation options and provider behavior require delegated evidence."
+        },
+        {
+          "claim": "Atlas knowledge and review payload contracts",
+          "indexes": [
+            11,
+            12,
+            13,
+            14
+          ],
+          "disposition": "UPDATE_BOUNDED_STATIC_DTO_FIELDS",
+          "hold": "Exact receipt and fact verification, reader binding, consumer rendering and activation not established."
+        },
+        {
+          "claim": "Board execution and receipt contracts",
+          "indexes": [
+            16,
+            17
+          ],
+          "disposition": "UPDATE_BOUNDED_STATIC_DTO_FIELDS",
+          "hold": "Receipt producer, verifier, storage, projection and independent coverage proof pending."
+        },
+        {
+          "claim": "Lean and Skills metadata",
+          "indexes": [
+            46,
+            47,
+            48,
+            49,
+            102
+          ],
+          "disposition": "UPDATE_STAMP_AND_CATALOG_DECLARATIONS",
+          "hold": "Engine behavior, integration, catalog and read service parity remain unproved."
+        },
+        {
+          "claim": "RAG schema, barrel exports and declared owner-reply helper",
+          "indexes": [
+            42,
+            62,
+            76
+          ],
+          "disposition": "UPDATE_BOUNDED_DECLARATIONS_REUSE_APPLICABLE_NOTE",
+          "hold": "No exported module behavior, configured RAG execution or owner-reply enforcement inferred."
+        },
+        {
+          "claim": "Compatibility and event inventory test declarations",
+          "indexes": [
+            111,
+            112,
+            113
+          ],
+          "disposition": "TEST_DECLARATIONS_ONLY",
+          "hold": "No passing test, historical-row migration or replay receipt inferred."
+        },
+        {
+          "claim": "Other original domain inventory and historical full-read disposition",
+          "indexes": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            15,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            30,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            45,
+            53,
+            54,
+            57,
+            58,
+            61,
+            63,
+            64,
+            65,
+            67,
+            72,
+            73,
+            74,
+            75,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            86,
+            88,
+            104,
+            106,
+            109
+          ],
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "hold": "Do not infer unobserved service behavior or expand the historical domain inventory into a complete current schema audit."
+        }
+      ],
+      "occurrence_dispositions": [
+        {
+          "index": 0,
+          "id": "S1-R-1669",
+          "path": "packages/schema/AGENTS.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "88ff8b244e3fca3c8b23950514b7eff3cf37e85b",
+          "current_git_blob": "2dc577ff394a02b4c6812d78e23ef43da869f850",
+          "route": "CURRENT_DELTA_PRIOR_NOTE_REUSE_CANDIDATE",
+          "claim_family": "Schema maintenance guidance and primitive/location identity",
+          "disposition": "PRESERVE_BOUNDED_STATIC_OBSERVATION_AND_UPDATE_INTENT",
+          "reuse_notes": [
+            {
+              "id": "S2-R-413",
+              "path": "docs/atlas-genesis-requalification/s2-wire-shared-rendering-deltas-41.json",
+              "git_blob_sha": "96f9e5884a324061314504c6130198f1db0dfe25",
+              "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+            }
+          ],
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 1,
+          "id": "S1-R-1670",
+          "path": "packages/schema/README.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "06259dbc79256b312144e96629e578725a6c2622",
+          "current_git_blob": "06259dbc79256b312144e96629e578725a6c2622",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Schema maintenance guidance and primitive/location identity",
+          "disposition": "PRESERVE_BOUNDED_STATIC_OBSERVATION_AND_UPDATE_INTENT",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 2,
+          "id": "S1-R-1672",
+          "path": "packages/schema/src/actions.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "3b9c5cc47c6e043e9e5d6f013a8201c4258abe0b",
+          "current_git_blob": "3b9c5cc47c6e043e9e5d6f013a8201c4258abe0b",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 3,
+          "id": "S1-R-1673",
+          "path": "packages/schema/src/actions/command.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "763fc67220a5a5962794593062f4705840e7598b",
+          "current_git_blob": "763fc67220a5a5962794593062f4705840e7598b",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 4,
+          "id": "S1-R-1674",
+          "path": "packages/schema/src/actions/identity.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "273b77520f81c755f62979b9609f45917e72e062",
+          "current_git_blob": "273b77520f81c755f62979b9609f45917e72e062",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 5,
+          "id": "S1-R-1675",
+          "path": "packages/schema/src/actions/operation.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "da7b1bdfb6bd5f7dd8fd368adb5eb5402c37c6fe",
+          "current_git_blob": "da7b1bdfb6bd5f7dd8fd368adb5eb5402c37c6fe",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 6,
+          "id": "S1-R-1676",
+          "path": "packages/schema/src/actions/resource.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "1346f69568a3796c88a55ed9d06ed4cc762aa93b",
+          "current_git_blob": "1346f69568a3796c88a55ed9d06ed4cc762aa93b",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 7,
+          "id": "S1-R-1677",
+          "path": "packages/schema/src/actions/run.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "830d6f13f362e0616160da6219f3eba8a9ab83df",
+          "current_git_blob": "830d6f13f362e0616160da6219f3eba8a9ab83df",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 8,
+          "id": "S1-R-1678",
+          "path": "packages/schema/src/actions/workflow.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "a061e32b53f984a7e103e836fdfac97e5f6e98ce",
+          "current_git_blob": "a061e32b53f984a7e103e836fdfac97e5f6e98ce",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 9,
+          "id": "S1-R-1679",
+          "path": "packages/schema/src/agent-file.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "1fd3774ad15a772b5895ffd4351fc55206cb30c4",
+          "current_git_blob": "1fd3774ad15a772b5895ffd4351fc55206cb30c4",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Agent and model generation contracts",
+          "disposition": "UPDATE_BOUNDED_STATIC_DTO_FIELDS",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 10,
+          "id": "S1-R-1680",
+          "path": "packages/schema/src/agent.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "6d20c9672dd5d72fcca1ef86593199673b742acb",
+          "current_git_blob": "1b64cbbe1f26ac6fe217c5e6e2cff5c8e565ac74",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Agent and model generation contracts",
+          "disposition": "UPDATE_BOUNDED_STATIC_DTO_FIELDS",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-64.json",
+            "git_blob_sha": "71a517d2bdc8da44450a7d7a2d77f5ebc7b0bd15",
+            "entry_index": 10,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 11,
+          "id": "S1-R-1681",
+          "path": "packages/schema/src/atlas-knowledge.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "264e38436fbf1550dd6228b43caba77e2944ec02",
+          "current_git_blob": "264e38436fbf1550dd6228b43caba77e2944ec02",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Atlas knowledge and review payload contracts",
+          "disposition": "UPDATE_BOUNDED_STATIC_DTO_FIELDS",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 12,
+          "id": "S1-R-1682",
+          "path": "packages/schema/src/atlas-review.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "55c49f96b1b4d4ad187cef5d056e96a555c90a33",
+          "current_git_blob": "11d083ab7df9d6d4aa5800f78b4f8010e9cc84b4",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Atlas knowledge and review payload contracts",
+          "disposition": "UPDATE_BOUNDED_STATIC_DTO_FIELDS",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-64.json",
+            "git_blob_sha": "71a517d2bdc8da44450a7d7a2d77f5ebc7b0bd15",
+            "entry_index": 11,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 13,
+          "id": "S1-R-1683",
+          "path": "packages/schema/src/atlas-screen.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "e1709c1d7f25b68a8c7e2e0a86388994703112c6",
+          "current_git_blob": "894f650e17831e8ab650f33a7595576551c7fba8",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Atlas knowledge and review payload contracts",
+          "disposition": "UPDATE_BOUNDED_STATIC_DTO_FIELDS",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-64.json",
+            "git_blob_sha": "71a517d2bdc8da44450a7d7a2d77f5ebc7b0bd15",
+            "entry_index": 12,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 14,
+          "id": "S1-R-1684",
+          "path": "packages/schema/src/atlas-setup.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "73f8ceecf7a353f7b7952c146cf8885dde18c144",
+          "current_git_blob": "73f8ceecf7a353f7b7952c146cf8885dde18c144",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Atlas knowledge and review payload contracts",
+          "disposition": "UPDATE_BOUNDED_STATIC_DTO_FIELDS",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 15,
+          "id": "S1-R-1685",
+          "path": "packages/schema/src/behavior.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "7209e235841eed521f721c61423b297fa0e18bd7",
+          "current_git_blob": "7209e235841eed521f721c61423b297fa0e18bd7",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 16,
+          "id": "S1-R-1686",
+          "path": "packages/schema/src/board-queue.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "69f607bb08fda8f0bd4530ce31655009d477abc1",
+          "current_git_blob": "1f2c463fbd299001ca738f7ce004e0c586a3b6f3",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Board execution and receipt contracts",
+          "disposition": "UPDATE_BOUNDED_STATIC_DTO_FIELDS",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-64.json",
+            "git_blob_sha": "71a517d2bdc8da44450a7d7a2d77f5ebc7b0bd15",
+            "entry_index": 13,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 17,
+          "id": "S1-R-1687",
+          "path": "packages/schema/src/board.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "a6c4f61ba821da08f9b972df0236dc5cbfc7eb5a",
+          "current_git_blob": "8b985c9e987d469ee2c6a267e142d7ae14ae390a",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Board execution and receipt contracts",
+          "disposition": "UPDATE_BOUNDED_STATIC_DTO_FIELDS",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-64.json",
+            "git_blob_sha": "71a517d2bdc8da44450a7d7a2d77f5ebc7b0bd15",
+            "entry_index": 14,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 18,
+          "id": "S1-R-1688",
+          "path": "packages/schema/src/capability-artifact-management.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "6736a109b67917285ebe44ab80b5f3b2ed16d661",
+          "current_git_blob": "6736a109b67917285ebe44ab80b5f3b2ed16d661",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 19,
+          "id": "S1-R-1689",
+          "path": "packages/schema/src/capability-management.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "8050ce6ede2c120d4f1a6193ec2fe4e702db457c",
+          "current_git_blob": "8050ce6ede2c120d4f1a6193ec2fe4e702db457c",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 20,
+          "id": "S1-R-1690",
+          "path": "packages/schema/src/capability-schedule-management.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "4572fecf0427d671d605ea4839640247e898632e",
+          "current_git_blob": "4572fecf0427d671d605ea4839640247e898632e",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 21,
+          "id": "S1-R-1691",
+          "path": "packages/schema/src/capability-setup.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "2aa7562006a006c3f2a2a024167a15c52af83a28",
+          "current_git_blob": "2aa7562006a006c3f2a2a024167a15c52af83a28",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 22,
+          "id": "S1-R-1692",
+          "path": "packages/schema/src/capability.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "f2d1bf5a52f9995257c296edd4f606e935cac90e",
+          "current_git_blob": "f2d1bf5a52f9995257c296edd4f606e935cac90e",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 23,
+          "id": "S1-R-1693",
+          "path": "packages/schema/src/catalog.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "54abb5b1280b8e119173d6503e29fee25e49940e",
+          "current_git_blob": "54abb5b1280b8e119173d6503e29fee25e49940e",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 24,
+          "id": "S1-R-1694",
+          "path": "packages/schema/src/command.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "2bdf3a95c501408ecca807a9b315c79c121216b7",
+          "current_git_blob": "2bdf3a95c501408ecca807a9b315c79c121216b7",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 25,
+          "id": "S1-R-1695",
+          "path": "packages/schema/src/config-maestro.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "31a8d9041e63515a9a28615d3e8cbe23a238d8e5",
+          "current_git_blob": "31a8d9041e63515a9a28615d3e8cbe23a238d8e5",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 26,
+          "id": "S1-R-1696",
+          "path": "packages/schema/src/config-mcp.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "5ef3ad45be47a75d78c7ef9c68b0f3ab34c7dfcb",
+          "current_git_blob": "5ef3ad45be47a75d78c7ef9c68b0f3ab34c7dfcb",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 27,
+          "id": "S1-R-1697",
+          "path": "packages/schema/src/connection.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "2bacb977a870b5515d4745b16e3748c7b4d79e93",
+          "current_git_blob": "2bacb977a870b5515d4745b16e3748c7b4d79e93",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 28,
+          "id": "S1-R-1698",
+          "path": "packages/schema/src/credential.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "e54e2f680b7b3179a28996078d670def3012c3dd",
+          "current_git_blob": "e54e2f680b7b3179a28996078d670def3012c3dd",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 29,
+          "id": "S1-R-1699",
+          "path": "packages/schema/src/durable-event-manifest.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "e9c9f78dd4defc0bf2299ac2f9214d45fd67ead9",
+          "current_git_blob": "5cae2642fa7997a9f845464c4073533bfe79390b",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Event definitions and public/durable inventory",
+          "disposition": "UPDATE_REGISTRATION_AND_RETAIN_HISTORICAL_SCOPE",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-63.json",
+            "git_blob_sha": "9ead602dac479a2beba03f8ff7be0ba9e0989b6f",
+            "entry_index": 5,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 30,
+          "id": "S1-R-1700",
+          "path": "packages/schema/src/elf.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "18147b545a3acecee29244bfa5c7ca26e4c9c323",
+          "current_git_blob": "18147b545a3acecee29244bfa5c7ca26e4c9c323",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 31,
+          "id": "S1-R-1701",
+          "path": "packages/schema/src/event-manifest.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "12c988bd667a781e53928fc86cf2e1af99c185cc",
+          "current_git_blob": "12c988bd667a781e53928fc86cf2e1af99c185cc",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Event definitions and public/durable inventory",
+          "disposition": "UPDATE_REGISTRATION_AND_RETAIN_HISTORICAL_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 32,
+          "id": "S1-R-1702",
+          "path": "packages/schema/src/event.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "21d0aceeaeb06247f4b2f2ceaeee53f81e1b9cf6",
+          "current_git_blob": "21d0aceeaeb06247f4b2f2ceaeee53f81e1b9cf6",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Event definitions and public/durable inventory",
+          "disposition": "UPDATE_REGISTRATION_AND_RETAIN_HISTORICAL_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 33,
+          "id": "S1-R-1703",
+          "path": "packages/schema/src/file-diff.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "45226df28ee3f809b2bd5aa2daa289ca2d565eb6",
+          "current_git_blob": "45226df28ee3f809b2bd5aa2daa289ca2d565eb6",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 34,
+          "id": "S1-R-1704",
+          "path": "packages/schema/src/filesystem-watcher.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "5e4da777cae846e639f0288e48996acf43ae71ec",
+          "current_git_blob": "5e4da777cae846e639f0288e48996acf43ae71ec",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 35,
+          "id": "S1-R-1705",
+          "path": "packages/schema/src/filesystem.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "1998c1b9fd688f93f81201cdec8fa8d860d8ed87",
+          "current_git_blob": "1998c1b9fd688f93f81201cdec8fa8d860d8ed87",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 36,
+          "id": "S1-R-1706",
+          "path": "packages/schema/src/formatter.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "21bac081022f90f7304307665daf2c9b021a06b9",
+          "current_git_blob": "21bac081022f90f7304307665daf2c9b021a06b9",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 37,
+          "id": "S1-R-1707",
+          "path": "packages/schema/src/guardrail.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "1f9e89fb3ec9259b12d268e17103bd19a2658bee",
+          "current_git_blob": "1f9e89fb3ec9259b12d268e17103bd19a2658bee",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 38,
+          "id": "S1-R-1708",
+          "path": "packages/schema/src/hook-glob.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "32d8d1cf8979807b673fb0ff053d96f59bed766a",
+          "current_git_blob": "32d8d1cf8979807b673fb0ff053d96f59bed766a",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 39,
+          "id": "S1-R-1709",
+          "path": "packages/schema/src/hook-match.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "0f64acf307d37cc37e949de4a3ed215491f5ecb5",
+          "current_git_blob": "0f64acf307d37cc37e949de4a3ed215491f5ecb5",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 40,
+          "id": "S1-R-1710",
+          "path": "packages/schema/src/ide-event.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "ca4218602143882beaff4dc3f2990497a6f025e9",
+          "current_git_blob": "ca4218602143882beaff4dc3f2990497a6f025e9",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Event definitions and public/durable inventory",
+          "disposition": "UPDATE_REGISTRATION_AND_RETAIN_HISTORICAL_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 41,
+          "id": "S1-R-1711",
+          "path": "packages/schema/src/identifier.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "9812a673fb06d00a262de2a6dba6d674ecd52365",
+          "current_git_blob": "9812a673fb06d00a262de2a6dba6d674ecd52365",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Schema maintenance guidance and primitive/location identity",
+          "disposition": "PRESERVE_BOUNDED_STATIC_OBSERVATION_AND_UPDATE_INTENT",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 42,
+          "id": "S1-R-1712",
+          "path": "packages/schema/src/index.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "cfd60052ec047b947dd7c9cb9bc534cc02b9d1c5",
+          "current_git_blob": "08b876d67435a10d5099af6d9675e95d619c42fa",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "RAG schema, barrel exports and declared owner-reply helper",
+          "disposition": "UPDATE_BOUNDED_DECLARATIONS_REUSE_APPLICABLE_NOTE",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-64.json",
+            "git_blob_sha": "71a517d2bdc8da44450a7d7a2d77f5ebc7b0bd15",
+            "entry_index": 15,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 43,
+          "id": "S1-R-1713",
+          "path": "packages/schema/src/installation-event.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "69ecf670846871ca50cbefe66de442fe0faea754",
+          "current_git_blob": "69ecf670846871ca50cbefe66de442fe0faea754",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Event definitions and public/durable inventory",
+          "disposition": "UPDATE_REGISTRATION_AND_RETAIN_HISTORICAL_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 44,
+          "id": "S1-R-1714",
+          "path": "packages/schema/src/integration-id.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "2590dfe9f691c0410a419326e03587e554e6ac88",
+          "current_git_blob": "2590dfe9f691c0410a419326e03587e554e6ac88",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Schema maintenance guidance and primitive/location identity",
+          "disposition": "PRESERVE_BOUNDED_STATIC_OBSERVATION_AND_UPDATE_INTENT",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 45,
+          "id": "S1-R-1715",
+          "path": "packages/schema/src/integration.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "a7db6b20885bba9a3d72cfd3da3e9938f0656968",
+          "current_git_blob": "a7db6b20885bba9a3d72cfd3da3e9938f0656968",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 46,
+          "id": "S1-R-1716",
+          "path": "packages/schema/src/lean-coverage.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "19016bbda0d6f8838eadea8d76dc5fc7f3fcd545",
+          "current_git_blob": "19016bbda0d6f8838eadea8d76dc5fc7f3fcd545",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Lean and Skills metadata",
+          "disposition": "UPDATE_STAMP_AND_CATALOG_DECLARATIONS",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 47,
+          "id": "S1-R-1717",
+          "path": "packages/schema/src/lean-dashboard.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "7c679f6d69fb586a71b232214e3b5178fda90c54",
+          "current_git_blob": "7c679f6d69fb586a71b232214e3b5178fda90c54",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Lean and Skills metadata",
+          "disposition": "UPDATE_STAMP_AND_CATALOG_DECLARATIONS",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 48,
+          "id": "S1-R-1718",
+          "path": "packages/schema/src/lean-engine.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "e18ba44de9dcc2dbeb674f7fb90c2897f731bb43",
+          "current_git_blob": "96a38c7cf2b44642ab4495cca7fc6850055fc3ab",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Lean and Skills metadata",
+          "disposition": "UPDATE_STAMP_AND_CATALOG_DECLARATIONS",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-64.json",
+            "git_blob_sha": "71a517d2bdc8da44450a7d7a2d77f5ebc7b0bd15",
+            "entry_index": 16,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 49,
+          "id": "S1-R-1719",
+          "path": "packages/schema/src/lean-metrics.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "ece2b32793cf3de837103ef42e34814b64287837",
+          "current_git_blob": "ece2b32793cf3de837103ef42e34814b64287837",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Lean and Skills metadata",
+          "disposition": "UPDATE_STAMP_AND_CATALOG_DECLARATIONS",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 50,
+          "id": "S1-R-1720",
+          "path": "packages/schema/src/llm.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "44101dd87671745c56151d74417a9e6ba6ade97d",
+          "current_git_blob": "2e0e476785d966e25f474ad18f0746925cdfd4ac",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Agent and model generation contracts",
+          "disposition": "UPDATE_BOUNDED_STATIC_DTO_FIELDS",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-64.json",
+            "git_blob_sha": "71a517d2bdc8da44450a7d7a2d77f5ebc7b0bd15",
+            "entry_index": 17,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 51,
+          "id": "S1-R-1721",
+          "path": "packages/schema/src/location.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "c01ce36372a698a289b1591466d4b01b323543d9",
+          "current_git_blob": "c01ce36372a698a289b1591466d4b01b323543d9",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Schema maintenance guidance and primitive/location identity",
+          "disposition": "PRESERVE_BOUNDED_STATIC_OBSERVATION_AND_UPDATE_INTENT",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 52,
+          "id": "S1-R-1722",
+          "path": "packages/schema/src/lsp-event.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "b6908469663afaba35adca0e94f468c1b530a9aa",
+          "current_git_blob": "b6908469663afaba35adca0e94f468c1b530a9aa",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Event definitions and public/durable inventory",
+          "disposition": "UPDATE_REGISTRATION_AND_RETAIN_HISTORICAL_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 53,
+          "id": "S1-R-1723",
+          "path": "packages/schema/src/lsp.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "8aaa0b33b04c37f18dec6f0f3f4cf37cebdc3358",
+          "current_git_blob": "8aaa0b33b04c37f18dec6f0f3f4cf37cebdc3358",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 54,
+          "id": "S1-R-1724",
+          "path": "packages/schema/src/maestro-context.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "1647502c6edd14b8afa0569d553dfea73398ea59",
+          "current_git_blob": "1647502c6edd14b8afa0569d553dfea73398ea59",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 55,
+          "id": "S1-R-1725",
+          "path": "packages/schema/src/maestro-event.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "e4792cc8bbbdf6d11b8caf503fbd09b0b2688fb2",
+          "current_git_blob": "e6b614beca3af95b53e294055af2e3a885794f27",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Event definitions and public/durable inventory",
+          "disposition": "UPDATE_REGISTRATION_AND_RETAIN_HISTORICAL_SCOPE",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-64.json",
+            "git_blob_sha": "71a517d2bdc8da44450a7d7a2d77f5ebc7b0bd15",
+            "entry_index": 18,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 56,
+          "id": "S1-R-1726",
+          "path": "packages/schema/src/mcp-event.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "4cdf2a29a859779944ec1698016738dc29e82bb8",
+          "current_git_blob": "4cdf2a29a859779944ec1698016738dc29e82bb8",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Event definitions and public/durable inventory",
+          "disposition": "UPDATE_REGISTRATION_AND_RETAIN_HISTORICAL_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 57,
+          "id": "S1-R-1727",
+          "path": "packages/schema/src/mcp.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "bef08e6425d75218a6359c0c499ab7cb190dadf8",
+          "current_git_blob": "bef08e6425d75218a6359c0c499ab7cb190dadf8",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 58,
+          "id": "S1-R-1728",
+          "path": "packages/schema/src/meeting.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "7244e6ac95cc935a1fb11817c6fe8647823db7e3",
+          "current_git_blob": "7244e6ac95cc935a1fb11817c6fe8647823db7e3",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 59,
+          "id": "S1-R-1729",
+          "path": "packages/schema/src/model.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "10fa175e247bfcbaa968e41fd7d61bd57945896a",
+          "current_git_blob": "d14f8da9628499f8e9f6f8b5877c9e88903371d9",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Agent and model generation contracts",
+          "disposition": "UPDATE_BOUNDED_STATIC_DTO_FIELDS",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-67.json",
+            "git_blob_sha": "3c01799dc7177f1796450fd60cb1003d82e27cc4",
+            "entry_index": 4,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 60,
+          "id": "S1-R-1730",
+          "path": "packages/schema/src/models-dev.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "4432bc4591ec656439ecd148300ccbb2bd0becd5",
+          "current_git_blob": "4432bc4591ec656439ecd148300ccbb2bd0becd5",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Agent and model generation contracts",
+          "disposition": "UPDATE_BOUNDED_STATIC_DTO_FIELDS",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 61,
+          "id": "S1-R-1731",
+          "path": "packages/schema/src/permission-saved.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "969a6dc25cad87bff7309ad7444f5c997ad0913b",
+          "current_git_blob": "969a6dc25cad87bff7309ad7444f5c997ad0913b",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 62,
+          "id": "S1-R-1732",
+          "path": "packages/schema/src/permission.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "17e4e4060b246d488c16cad4404a4bed956d8457",
+          "current_git_blob": "7ad72fc045a44a01ca522842278c0a32a6e0b4de",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "RAG schema, barrel exports and declared owner-reply helper",
+          "disposition": "UPDATE_BOUNDED_DECLARATIONS_REUSE_APPLICABLE_NOTE",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-64.json",
+            "git_blob_sha": "71a517d2bdc8da44450a7d7a2d77f5ebc7b0bd15",
+            "entry_index": 19,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 63,
+          "id": "S1-R-1733",
+          "path": "packages/schema/src/plugin.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "c23f79582e37f4d2924d5b6cf869fa0ad0f5f629",
+          "current_git_blob": "c23f79582e37f4d2924d5b6cf869fa0ad0f5f629",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 64,
+          "id": "S1-R-1734",
+          "path": "packages/schema/src/project-copy.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "850b87bcb35654013ad247ebf0fe0c0b03943739",
+          "current_git_blob": "850b87bcb35654013ad247ebf0fe0c0b03943739",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 65,
+          "id": "S1-R-1735",
+          "path": "packages/schema/src/project-directories.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "e6cbde86499bcc38afa52c55f5381ce337d110b9",
+          "current_git_blob": "e6cbde86499bcc38afa52c55f5381ce337d110b9",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 66,
+          "id": "S1-R-1736",
+          "path": "packages/schema/src/project-id.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "8d2f061517475e03cad1259e33af5576b174dbc6",
+          "current_git_blob": "8d2f061517475e03cad1259e33af5576b174dbc6",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Schema maintenance guidance and primitive/location identity",
+          "disposition": "PRESERVE_BOUNDED_STATIC_OBSERVATION_AND_UPDATE_INTENT",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 67,
+          "id": "S1-R-1737",
+          "path": "packages/schema/src/project.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "7e73530a6d5624127c9086d3b6e783ca8072461b",
+          "current_git_blob": "7e73530a6d5624127c9086d3b6e783ca8072461b",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 68,
+          "id": "S1-R-1738",
+          "path": "packages/schema/src/prompt-context.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "b763d2d57ae72b3c0cb76b3aedc962026fc7472c",
+          "current_git_blob": "b763d2d57ae72b3c0cb76b3aedc962026fc7472c",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Session, prompt, message and compaction contract",
+          "disposition": "PRESERVE_AND_UPDATE_STATIC_DTO_FIELDS",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 69,
+          "id": "S1-R-1739",
+          "path": "packages/schema/src/prompt-input.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "f2a0d460dfdd10275fc7b7c3e13c49ec80151e64",
+          "current_git_blob": "f2a0d460dfdd10275fc7b7c3e13c49ec80151e64",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Session, prompt, message and compaction contract",
+          "disposition": "PRESERVE_AND_UPDATE_STATIC_DTO_FIELDS",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 70,
+          "id": "S1-R-1740",
+          "path": "packages/schema/src/prompt.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "376700cc7a6ccc0613da1ff470b00aeba803a74e",
+          "current_git_blob": "376700cc7a6ccc0613da1ff470b00aeba803a74e",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Session, prompt, message and compaction contract",
+          "disposition": "PRESERVE_AND_UPDATE_STATIC_DTO_FIELDS",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 71,
+          "id": "S1-R-1741",
+          "path": "packages/schema/src/provider.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "51ff4b37913d568e9c59aef54e64041d9db14de8",
+          "current_git_blob": "51ff4b37913d568e9c59aef54e64041d9db14de8",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Agent and model generation contracts",
+          "disposition": "UPDATE_BOUNDED_STATIC_DTO_FIELDS",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 72,
+          "id": "S1-R-1742",
+          "path": "packages/schema/src/pty-ticket.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "9b258575a902bd62826e5f30214d236cfa36e8b5",
+          "current_git_blob": "9b258575a902bd62826e5f30214d236cfa36e8b5",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 73,
+          "id": "S1-R-1743",
+          "path": "packages/schema/src/pty.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "269364bded85901e4c30b79da012f19d31d68f31",
+          "current_git_blob": "269364bded85901e4c30b79da012f19d31d68f31",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 74,
+          "id": "S1-R-1744",
+          "path": "packages/schema/src/pull-request.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "a5c8a3fe10572520b9769a5c7ccd1547063fdd33",
+          "current_git_blob": "a5c8a3fe10572520b9769a5c7ccd1547063fdd33",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 75,
+          "id": "S1-R-1745",
+          "path": "packages/schema/src/question.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "aba5ebfbaf275cfb715cc0ef4b07623e165e4fe0",
+          "current_git_blob": "aba5ebfbaf275cfb715cc0ef4b07623e165e4fe0",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 76,
+          "id": "S1-R-1746",
+          "path": "packages/schema/src/rag-studio.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "b553ee9dc72cbb7d87ff01eba7cb7608a5ab89df",
+          "current_git_blob": "b961fae706a53c44d1607ad8e4ee18564f18f642",
+          "route": "CURRENT_DELTA_PRIOR_NOTE_REUSE_CANDIDATE",
+          "claim_family": "RAG schema, barrel exports and declared owner-reply helper",
+          "disposition": "UPDATE_BOUNDED_DECLARATIONS_REUSE_APPLICABLE_NOTE",
+          "reuse_notes": [
+            {
+              "id": "S4-N-065",
+              "path": "docs/atlas-genesis-requalification/s4-host-rag-integration-deltas-13.json",
+              "git_blob_sha": "d7d01bfab5df4f32d7223e8a43ddd8fedb0fa738",
+              "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+            }
+          ],
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 77,
+          "id": "S1-R-1747",
+          "path": "packages/schema/src/reference.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "84b623a2742f9de3ea1cea82342e6f32b10cb532",
+          "current_git_blob": "84b623a2742f9de3ea1cea82342e6f32b10cb532",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 78,
+          "id": "S1-R-1748",
+          "path": "packages/schema/src/relay-arm.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "9f08a74f49e3d1de47e5679a11c61482818360d6",
+          "current_git_blob": "9f08a74f49e3d1de47e5679a11c61482818360d6",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 79,
+          "id": "S1-R-1749",
+          "path": "packages/schema/src/relay-authoring.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "5582a1f0bd68eed7c2b7cbc9b89fdb61f66cd3f0",
+          "current_git_blob": "5582a1f0bd68eed7c2b7cbc9b89fdb61f66cd3f0",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 80,
+          "id": "S1-R-1750",
+          "path": "packages/schema/src/relay-external.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "789689060f9a2e572a6c0c4d039a2125dcf94b12",
+          "current_git_blob": "789689060f9a2e572a6c0c4d039a2125dcf94b12",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 81,
+          "id": "S1-R-1751",
+          "path": "packages/schema/src/relay-hook.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "bbb8d99e0cd45965a82be8bc7ab228feb949e9d2",
+          "current_git_blob": "bbb8d99e0cd45965a82be8bc7ab228feb949e9d2",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 82,
+          "id": "S1-R-1752",
+          "path": "packages/schema/src/relay-ledger.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "7f4d6dc91d39f3df30ff9f4ee097ec77d4e758f5",
+          "current_git_blob": "7f4d6dc91d39f3df30ff9f4ee097ec77d4e758f5",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 83,
+          "id": "S1-R-1753",
+          "path": "packages/schema/src/relay-run.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "37c6b62baef5ccff525369651cb2098733f0183d",
+          "current_git_blob": "37c6b62baef5ccff525369651cb2098733f0183d",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 84,
+          "id": "S1-R-1754",
+          "path": "packages/schema/src/relay-sprint.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "ef5f26e66e7e45db4b018a98bd33107fe34cfeca",
+          "current_git_blob": "ef5f26e66e7e45db4b018a98bd33107fe34cfeca",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 85,
+          "id": "S1-R-1755",
+          "path": "packages/schema/src/research-event.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "b56f5ea8ffae64cf95de91e8a9b48e932edfe241",
+          "current_git_blob": "b56f5ea8ffae64cf95de91e8a9b48e932edfe241",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Event definitions and public/durable inventory",
+          "disposition": "UPDATE_REGISTRATION_AND_RETAIN_HISTORICAL_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 86,
+          "id": "S1-R-1756",
+          "path": "packages/schema/src/research.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "f865f7cd4cd76eb7e89f562c155d8593b69af369",
+          "current_git_blob": "f865f7cd4cd76eb7e89f562c155d8593b69af369",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 87,
+          "id": "S1-R-1757",
+          "path": "packages/schema/src/revert.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "05222d539819ee243c17cb4fd03e8ee6a1eeab69",
+          "current_git_blob": "05222d539819ee243c17cb4fd03e8ee6a1eeab69",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Session, prompt, message and compaction contract",
+          "disposition": "PRESERVE_AND_UPDATE_STATIC_DTO_FIELDS",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 88,
+          "id": "S1-R-1758",
+          "path": "packages/schema/src/scheduled-task.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "431d1b8c178802a6724945309fde78d2144b88b6",
+          "current_git_blob": "431d1b8c178802a6724945309fde78d2144b88b6",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 89,
+          "id": "S1-R-1759",
+          "path": "packages/schema/src/schema.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "d19a39b9708cfcaeedc1d7c62503afbadfee5dd7",
+          "current_git_blob": "d19a39b9708cfcaeedc1d7c62503afbadfee5dd7",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Schema maintenance guidance and primitive/location identity",
+          "disposition": "PRESERVE_BOUNDED_STATIC_OBSERVATION_AND_UPDATE_INTENT",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 90,
+          "id": "S1-R-1760",
+          "path": "packages/schema/src/server-event.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "138d0cf5f699b775af573b32d99e924af4a54a4f",
+          "current_git_blob": "138d0cf5f699b775af573b32d99e924af4a54a4f",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Event definitions and public/durable inventory",
+          "disposition": "UPDATE_REGISTRATION_AND_RETAIN_HISTORICAL_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 91,
+          "id": "S1-R-1761",
+          "path": "packages/schema/src/session-activity.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "acf49caf59b4553975536c74901855163ad08961",
+          "current_git_blob": "acf49caf59b4553975536c74901855163ad08961",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Session, prompt, message and compaction contract",
+          "disposition": "PRESERVE_AND_UPDATE_STATIC_DTO_FIELDS",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 92,
+          "id": "S1-R-1762",
+          "path": "packages/schema/src/session-compaction-event.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "ed1169ea6757ee981fc425219b2e82442db7c8b0",
+          "current_git_blob": "ed1169ea6757ee981fc425219b2e82442db7c8b0",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Session, prompt, message and compaction contract",
+          "disposition": "PRESERVE_AND_UPDATE_STATIC_DTO_FIELDS",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 93,
+          "id": "S1-R-1763",
+          "path": "packages/schema/src/session-delivery.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "9b678dabf9f910b173f2b2cfddebacbd11922264",
+          "current_git_blob": "9b678dabf9f910b173f2b2cfddebacbd11922264",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Session, prompt, message and compaction contract",
+          "disposition": "PRESERVE_AND_UPDATE_STATIC_DTO_FIELDS",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 94,
+          "id": "S1-R-1764",
+          "path": "packages/schema/src/session-event.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "e314b7942bd0d7d56328a27d2cc11a0fa53da481",
+          "current_git_blob": "3a4a13afdcadfca857415de1cbaa7efe1e4411e5",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Session, prompt, message and compaction contract",
+          "disposition": "PRESERVE_AND_UPDATE_STATIC_DTO_FIELDS",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-64.json",
+            "git_blob_sha": "71a517d2bdc8da44450a7d7a2d77f5ebc7b0bd15",
+            "entry_index": 20,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 95,
+          "id": "S1-R-1765",
+          "path": "packages/schema/src/session-id.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "3603ebe703b7b350018626a74e794f94e33079a3",
+          "current_git_blob": "3603ebe703b7b350018626a74e794f94e33079a3",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Schema maintenance guidance and primitive/location identity",
+          "disposition": "PRESERVE_BOUNDED_STATIC_OBSERVATION_AND_UPDATE_INTENT",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 96,
+          "id": "S1-R-1766",
+          "path": "packages/schema/src/session-input.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "b024750506e151e7f14f559f979e5c52d46e3833",
+          "current_git_blob": "b024750506e151e7f14f559f979e5c52d46e3833",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Session, prompt, message and compaction contract",
+          "disposition": "PRESERVE_AND_UPDATE_STATIC_DTO_FIELDS",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 97,
+          "id": "S1-R-1767",
+          "path": "packages/schema/src/session-message.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "62aeee3e61a1a2c3dcb0b6de15711357093f7e79",
+          "current_git_blob": "7d5c2866f2a2ad6de9e058bfb447cd9d3fdc852c",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Session, prompt, message and compaction contract",
+          "disposition": "PRESERVE_AND_UPDATE_STATIC_DTO_FIELDS",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-67.json",
+            "git_blob_sha": "3c01799dc7177f1796450fd60cb1003d82e27cc4",
+            "entry_index": 5,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 98,
+          "id": "S1-R-1768",
+          "path": "packages/schema/src/session-status-event.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "f6a3022bcb1d87dfe5c5d07be65588e225f6fe5b",
+          "current_git_blob": "f6a3022bcb1d87dfe5c5d07be65588e225f6fe5b",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Session, prompt, message and compaction contract",
+          "disposition": "PRESERVE_AND_UPDATE_STATIC_DTO_FIELDS",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 99,
+          "id": "S1-R-1769",
+          "path": "packages/schema/src/session-subagent-models.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "8f233c6e13ea9bc37a13a5bb29ea17983eb6862c",
+          "current_git_blob": "8f233c6e13ea9bc37a13a5bb29ea17983eb6862c",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Session, prompt, message and compaction contract",
+          "disposition": "PRESERVE_AND_UPDATE_STATIC_DTO_FIELDS",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 100,
+          "id": "S1-R-1770",
+          "path": "packages/schema/src/session-todo.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "7f6a72bf000617eb14ee8bedebd9dc0800260510",
+          "current_git_blob": "7f6a72bf000617eb14ee8bedebd9dc0800260510",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Session, prompt, message and compaction contract",
+          "disposition": "PRESERVE_AND_UPDATE_STATIC_DTO_FIELDS",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 101,
+          "id": "S1-R-1771",
+          "path": "packages/schema/src/session.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "8319d3369ebf6ac5952dd390b3ff8844e995b280",
+          "current_git_blob": "8319d3369ebf6ac5952dd390b3ff8844e995b280",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Session, prompt, message and compaction contract",
+          "disposition": "PRESERVE_AND_UPDATE_STATIC_DTO_FIELDS",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 102,
+          "id": "S1-R-1772",
+          "path": "packages/schema/src/skill.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "6289f4503125ae14390871cc26bed114012f6b33",
+          "current_git_blob": "32b8818b030402c63b9e5f49c11a92eff4aeebca",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Lean and Skills metadata",
+          "disposition": "UPDATE_STAMP_AND_CATALOG_DECLARATIONS",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-64.json",
+            "git_blob_sha": "71a517d2bdc8da44450a7d7a2d77f5ebc7b0bd15",
+            "entry_index": 21,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 103,
+          "id": "S1-R-1773",
+          "path": "packages/schema/src/tui-event.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "28952dcfa3197d670e072f542ab758c45cc4be70",
+          "current_git_blob": "28952dcfa3197d670e072f542ab758c45cc4be70",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Event definitions and public/durable inventory",
+          "disposition": "UPDATE_REGISTRATION_AND_RETAIN_HISTORICAL_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 104,
+          "id": "S1-R-1774",
+          "path": "packages/schema/src/upstream-attribution.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "73fa1773f7f9578eb6099fe10fde3d69d95a2d00",
+          "current_git_blob": "73fa1773f7f9578eb6099fe10fde3d69d95a2d00",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 105,
+          "id": "S1-R-1775",
+          "path": "packages/schema/src/vcs-event.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "1c0d720dc4bea65255037b339a143c5bc050b06f",
+          "current_git_blob": "1c0d720dc4bea65255037b339a143c5bc050b06f",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Event definitions and public/durable inventory",
+          "disposition": "UPDATE_REGISTRATION_AND_RETAIN_HISTORICAL_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 106,
+          "id": "S1-R-1776",
+          "path": "packages/schema/src/vcs.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "d1955f25a4e504ade467921f39b479fd2044881a",
+          "current_git_blob": "d1955f25a4e504ade467921f39b479fd2044881a",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 107,
+          "id": "S1-R-1777",
+          "path": "packages/schema/src/workspace-event.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "82e15e077190630ba023e6a16907ccc4555e2e6c",
+          "current_git_blob": "82e15e077190630ba023e6a16907ccc4555e2e6c",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Event definitions and public/durable inventory",
+          "disposition": "UPDATE_REGISTRATION_AND_RETAIN_HISTORICAL_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 108,
+          "id": "S1-R-1778",
+          "path": "packages/schema/src/workspace-id.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "e43e9673f6395fae50aa7f8fc1e727d2af8b7fb4",
+          "current_git_blob": "e43e9673f6395fae50aa7f8fc1e727d2af8b7fb4",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Schema maintenance guidance and primitive/location identity",
+          "disposition": "PRESERVE_BOUNDED_STATIC_OBSERVATION_AND_UPDATE_INTENT",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 109,
+          "id": "S1-R-1779",
+          "path": "packages/schema/src/workspace.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "ce35bf3b245234f33d9322ec0d9b8fd4acfd803e",
+          "current_git_blob": "ce35bf3b245234f33d9322ec0d9b8fd4acfd803e",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Other original domain inventory and historical full-read disposition",
+          "disposition": "PRESERVE_EXACT_SOURCE_IDENTITY_WITH_ORIGINAL_INVENTORY_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 110,
+          "id": "S1-R-1780",
+          "path": "packages/schema/src/worktree-event.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "c42ea5821e1325a08fba6d00c62f9651f99adb58",
+          "current_git_blob": "c42ea5821e1325a08fba6d00c62f9651f99adb58",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Event definitions and public/durable inventory",
+          "disposition": "UPDATE_REGISTRATION_AND_RETAIN_HISTORICAL_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 111,
+          "id": "S1-R-1781",
+          "path": "packages/schema/test/compatibility.test.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "fa2cf265c429fca3a47075bc394b80602c3fcf54",
+          "current_git_blob": "fa2cf265c429fca3a47075bc394b80602c3fcf54",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Compatibility and event inventory test declarations",
+          "disposition": "TEST_DECLARATIONS_ONLY",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 112,
+          "id": "S1-R-1782",
+          "path": "packages/schema/test/contract-hygiene.test.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "c10c1ff7b7ea321d141959ad05f1c3c21a84cd08",
+          "current_git_blob": "c10c1ff7b7ea321d141959ad05f1c3c21a84cd08",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Compatibility and event inventory test declarations",
+          "disposition": "TEST_DECLARATIONS_ONLY",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 113,
+          "id": "S1-R-1783",
+          "path": "packages/schema/test/event-manifest.test.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "56a580d0bd23325efe83eb73c61e200b1fb11153",
+          "current_git_blob": "ba3ab8ba25240a99915f7c301b375c0f49d629e2",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Compatibility and event inventory test declarations",
+          "disposition": "TEST_DECLARATIONS_ONLY",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-67.json",
+            "git_blob_sha": "3c01799dc7177f1796450fd60cb1003d82e27cc4",
+            "entry_index": 6,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        }
+      ],
+      "build_dependencies": [],
+      "historical_review_refs": [
+        {
+          "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/judgments/response-05-j1.md",
+          "sha256": "286c3d6b49e62c9de7b3b3bf81930b5ed29afc9b05305075b8c49947b2f70892"
+        },
+        {
+          "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/judgments/response-05-j2.md",
+          "sha256": "81e4b95ac933d8e7b4bf1766389173fc1e943c61da460f342c198c8725d6055b"
+        }
+      ],
+      "retained_historical_gaps": [
+        "Historical B-v3 gap record (current review status is in authority.basis): No semantic judge acceptance or runtime receipt yet; downstream L2-L4 work remains gated.",
+        "Historical B-v3 gap record (current review status is in authority.basis): No local product tests, generation, builds, or runtime operations were executed.",
+        "Historical B-v3 gap record (current review status is in authority.basis): Historical 94-domain surface-only state preserved; B-v3 full reads supply bounded purpose/contract/ownership triage for review. Broader service/runtime claims remain conditional.",
+        "Historical B-v3 gap record (current review status is in authority.basis): V2 annotations/brands remain despite unversioned naming intent.",
+        "No current Atlas publication or consumer acceptance is conferred by source-content acceptance."
+      ],
+      "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED"
+    }
+  ],
+  "limits": [
+    "Original source body hashes verified by SHA-256 and exact byte lengths; candidate bodies mechanically assembled from uniquely matched historical anchors with original bytes retained outside replacements. No original package, body or acceptance altered.",
+    "Every original occurrence assigned to a claim family; disposition is author preparation, not independent semantic judgment. Preserve historical citations and gaps; current locators are comparison evidence, not runtime binding.",
+    "No test run, codegen, product change, review vote, publication or activation. Further qualification requires applicable evidence and independent judgments."
+  ],
+  "state": "SCOPED_BODY_CANDIDATES_NOT_ADMITTED"
+}
