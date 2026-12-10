@@ -1,0 +1,792 @@
+{
+  "schema": "genesis-s1-shared-source-delta-notes/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "routing": {
+    "path": "docs/atlas-genesis-requalification/s1-shared-source-routing-61.json",
+    "git_blob_sha": "0f070907138762ce8dd160bdcc98edd0ff1d0b29",
+    "commit": "75166172d0d3f73ecf7fd965b8687d1b77c2c3b8"
+  },
+  "previous": {
+    "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-63.json",
+    "git_blob_sha": "9ead602dac479a2beba03f8ff7be0ba9e0989b6f",
+    "commit": "75166172d0d3f73ecf7fd965b8687d1b77c2c3b8"
+  },
+  "counts": {
+    "noted_groups": 27,
+    "noted_edges": 81,
+    "complete_static_comparisons": 22,
+    "targeted_static_comparisons": 5,
+    "targeted_edges": 15,
+    "cumulative_noted_groups": 37,
+    "cumulative_noted_edges": 119,
+    "cumulative_complete_static_comparisons": 30,
+    "cumulative_targeted_static_comparisons": 7,
+    "cumulative_targeted_edges": 23,
+    "groups_without_notes": 354,
+    "edges_without_notes": 436
+  },
+  "entries": [
+    {
+      "id": "S1-R-0328",
+      "path": "packages/client/src/generated/client.ts",
+      "historical_git_blob": "93cab27e0b902d6e8fbd21d6aaec320a2b9fe09c",
+      "historical_sha256": "f032a64d8223ac1b584ba17cf39e7f8da9e0be05f88682425692304a3a8ba20b",
+      "current_git_blob": "e39b4833b48288e04fc6cb33cc1b590157cbc643",
+      "consumers": [
+        {
+          "key": "s1.api.client-projection",
+          "index": 11,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.stream-contract",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 17,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Generated Promise client delegates the models and Atlas groups to imported makeModels/makeAtlas modules rather than the old inline blocks; activity is composed through makeActivity. New Inbox operations and generation-bearing requests appear. This is a targeted comparison of generated composition and selected request shapes, not exhaustive endpoint parity.",
+      "remaining": "Inspect the split modules and compare authored protocol, complete generated signatures and request behavior; rerun deterministic codegen only when qualifying this contract.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0331",
+      "path": "packages/client/src/generated/types.ts",
+      "historical_git_blob": "fca4633666a639d550065312a13e48c6ce221d12",
+      "historical_sha256": "2763d389d2694a6737719865cbabbbdfee937d81a86497b783c246cdaf76ef0f",
+      "current_git_blob": "bb4c294bd85258ba116ee03a58cc7a704fd3f878",
+      "consumers": [
+        {
+          "key": "s1.api.client-projection",
+          "index": 14,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.codegen",
+          "index": 5,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 20,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Generated types move former inline Models and Atlas declarations into split codegen modules and add or change Session recovery, cost-source, Skills catalog/get, RAG embedding, Board and Inbox types. The old and new files have substantially different generated layouts; selected type definitions were inspected, not all exported members.",
+      "remaining": "Reconcile exports with split modules and authored schema; verify consumer type conformance and generation outputs.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0378",
+      "path": "packages/core/README.md",
+      "historical_git_blob": "742921238462659e1a5a314f2e0238102c6e9f3a",
+      "historical_sha256": "e74885e18e96297fd931989505937559ecbdce42c595cf8846411d4f0c4de324",
+      "current_git_blob": "d7b90e5b149ca6808b30ea2d7bb671dc9bfb11a9",
+      "consumers": [
+        {
+          "key": "s1.core.boundaries",
+          "index": 35,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.core.models",
+          "index": 5,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice03.support",
+          "index": 48,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Core README adds Location-owned project-copy workflow documentation and describes expanded Activity Monitor, Atlas, tool environment, project/process and model execution surfaces; Review and Inbox are newly named ownership families. This is an authored ownership index, not a live module inventory.",
+      "remaining": "Check actual package owners and dependency edges; do not equate README declarations with implemented or deployed behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0575",
+      "path": "packages/core/src/config.ts",
+      "historical_git_blob": "52985a1dfc3575efca662dcb0667d81a1ab6f1de",
+      "historical_sha256": "bc4ce670f2214fcecab7f7a705f04aecd0f48c7cf03076c67e55421956a625e6",
+      "current_git_blob": "43fe33219fd13f1eca88bc47c537bd509bbfb9c3",
+      "consumers": [
+        {
+          "key": "s1.core.configuration",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.core.context",
+          "index": 9,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.config-project-supplement",
+          "index": 43,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Config exports a standalone agent-file boundary and readDocument loader; the current source separates protected-directory discovery and adds caching for directory entries and global settings. The two caches use different identity schemes: directory metadata signature versus selected global file and text digest. updateGlobal invalidates both; callers receive cloned global settings. Project document snapshot scope is retained in the authored contract. No runtime cache equivalence inferred.",
+      "remaining": "Review remaining diff hunks, agent-file boundary, config discovery and settings invalidation tests before asserting behavior or policy equivalence.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0772",
+      "path": "packages/core/src/location-mutation.ts",
+      "historical_git_blob": "5c80742365c78301f296d5fe87fd8844a1efc44c",
+      "historical_sha256": "1eef86e372d56b4137ea0b6576b13f8eff655737d451e2446f87f97c8a02001a",
+      "current_git_blob": "84b00c1af3fd762cb9c04a905fff4ef09733357c",
+      "consumers": [
+        {
+          "key": "s1.core.project",
+          "index": 2,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.config-project-supplement",
+          "index": 58,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice02.tools-security-completion",
+          "index": 2,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Location mutation resolves the physical root lazily and revises bounded symbolic-link traversal and missing-ancestor resolution, with an explicit typed limit failure. Resource identity continues to distinguish external from internal paths.",
+      "remaining": "Verify filesystem fixture behavior, root lifecycle and error/permission propagation; do not equate static path handling with production safety.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0959",
+      "path": "packages/core/src/session/execution/local.ts",
+      "historical_git_blob": "e7b758462abfd388f937fb18b79f82f2733dffad",
+      "historical_sha256": "74621798a88cf5f9cb05306616d1896b752b4f4f001c3ae03bafc2e0b3910f97",
+      "current_git_blob": "6a4b4a2ac9e5a319ed7606347356af136c26fc7a",
+      "consumers": [
+        {
+          "key": "s1.core.session-execution",
+          "index": 1,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.config-project-supplement",
+          "index": 75,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 100,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "The former inline local SessionExecution implementation is replaced by a two-symbol compatibility re-export from host/session-execution. The historic coordinator implementation remains evidence for H only.",
+      "remaining": "Read and compare the successor host implementation and its callers; a stable import path does not establish behavior equivalence.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0960",
+      "path": "packages/core/src/session/history.ts",
+      "historical_git_blob": "60f31114138a8920e8e81a031815897568dba211",
+      "historical_sha256": "1989745f9737d404950f166faf43df5890ccb13df6561eeae106032dc79ae79a",
+      "current_git_blob": "77eb78c156abe47110c93bbc5ac8720b672872fb",
+      "consumers": [
+        {
+          "key": "s1.core.context",
+          "index": 5,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.core.persistence",
+          "index": 8,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 101,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Runner history adds an incremental decoded window per database and session, keyed by baseline and compaction sequence. It re-decodes the last potentially mutable row and appended tail, otherwise reloads. Retention is capped by estimated 32 MiB and 64 sessions, with oversized history returned without pinning it; decoded rows/bytes counters are exposed. This is a retained-cost estimate, not measured heap.",
+      "remaining": "Verify the durable append/last-row mutation invariant, compaction and cache invalidation, tests and actual performance separately.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1034",
+      "path": "packages/core/src/tool/read-filesystem.ts",
+      "historical_git_blob": "651e3b5f8852ed7a135763e0a32a12c897ef2da7",
+      "historical_sha256": "d219062814c8e3e1eaedbd59b025836acac1c73cd480e4c470c25f61231c156f",
+      "current_git_blob": "e38e5958aa1eb3491dab6efa904318fc12a96334",
+      "consumers": [
+        {
+          "key": "s1.core.project",
+          "index": 8,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.config-project-supplement",
+          "index": 92,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice02.tools-security-completion",
+          "index": 22,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Filesystem read changes include bounded same-acquisition hashing/rendering, explicit acquisition/selection/output budget errors, source observations, budget-aware paging and lossless source-line fragment representation. Current implementation retains BOM and distinguishes verified acquisition from unverified input; the line-fragment contract preserves source terminators. Only selected acquisition and rendering hunks were inspected.",
+      "remaining": "Review full paging and directory behavior, retained references and evidence consumers, and format/encoding/budget regression tests before comprehensive claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1611",
+      "path": "packages/protocol/src/api.ts",
+      "historical_git_blob": "40b5b5bd266b8a9bd3893f74d5429bf535dc01d7",
+      "historical_sha256": "9c15c2fa2c9fed1a636eca8f1a23ed00330a409b80514f548bef742fb38aa752",
+      "current_git_blob": "6cc658a87209de58667cd4ddf897134305646751",
+      "consumers": [
+        {
+          "key": "s1.api.boundaries",
+          "index": 10,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.server-edge",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 31,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Protocol API imports ActivityGroup and InboxGroup, adds an explicit inbox location middleware type/service parameter to API factories and composes the Inbox and Activity groups. The two existing location middleware roles remain separate.",
+      "remaining": "Check group implementations, host/server wiring and client generation before claiming end-to-end behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1636",
+      "path": "packages/protocol/src/groups/fs.ts",
+      "historical_git_blob": "5702e0dc78bba10bedd25bb171cbf3edec70928a",
+      "historical_sha256": "bc14f8a8815ed668842142cca2424bce72f4e7774352eb20ba4b7427e605ddba",
+      "current_git_blob": "eccec0c8ed488b71958a7e93f9ab13450c1cfacd",
+      "consumers": [
+        {
+          "key": "s1.api.client-projection",
+          "index": 21,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.server-edge",
+          "index": 3,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 56,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "fs.list endpoint now declares InvalidRequestError in its protocol schema; existing query, success and OpenAPI annotations remain.",
+      "remaining": "Verify server error mapping and generated client response handling; the declaration alone does not prove runtime behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1680",
+      "path": "packages/schema/src/agent.ts",
+      "historical_git_blob": "6d20c9672dd5d72fcca1ef86593199673b742acb",
+      "historical_sha256": "af5eb18c92b031ccac8b44c48d260e2f5edb4913c0e789763ecbda21922266eb",
+      "current_git_blob": "1b64cbbe1f26ac6fe217c5e6e2cff5c8e565ac74",
+      "consumers": [
+        {
+          "key": "s1.api.schema-contracts",
+          "index": 10,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 100,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice04.domains",
+          "index": 52,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Agent schema adds optional native identity flag with a comment distinguishing runtime-owned identity/mode from customizable configuration. Factory defaults native to false.",
+      "remaining": "Check runtime agent creation/merge behavior and the corresponding config consumers; schema alone does not enforce identity ownership.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1682",
+      "path": "packages/schema/src/atlas-review.ts",
+      "historical_git_blob": "55c49f96b1b4d4ad187cef5d056e96a555c90a33",
+      "historical_sha256": "7f0c69058477f6860f34dc88ef183bc273e337f92ae8dc43aa31e8caaeef0ca8",
+      "current_git_blob": "11d083ab7df9d6d4aa5800f78b4f8010e9cc84b4",
+      "consumers": [
+        {
+          "key": "s1.api.schema-contracts",
+          "index": 12,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 102,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice04.domains",
+          "index": 54,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Atlas review input adds optional nonempty bounded expectedHash so the workspace can attach the exact reviewed fact identity while retaining legacy clients' wire compatibility.",
+      "remaining": "Trace host receipt verification and compatibility tests; optional schema field alone does not prove enforcement.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1683",
+      "path": "packages/schema/src/atlas-screen.ts",
+      "historical_git_blob": "e1709c1d7f25b68a8c7e2e0a86388994703112c6",
+      "historical_sha256": "98bcb28c924bf204251cbbb0d4f47d0210d10e07f138fd2186dcc9350daa3fea",
+      "current_git_blob": "894f650e17831e8ab650f33a7595576551c7fba8",
+      "consumers": [
+        {
+          "key": "s1.api.schema-contracts",
+          "index": 13,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 103,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice04.domains",
+          "index": 55,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Atlas screen schema adds Genesis knowledge result (knowledge or not-configured), digest- and scope-bound document identities, layers, authority, receipts, reviews, inputs, evidence, gaps and body text. Existing screen payload gains optional readManifest, readOperation and catalog for older wire/capture compatibility.",
+      "remaining": "Verify reader generation binding, actual receipt provenance and UI consumers; schema does not establish published knowledge or successful activation.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1686",
+      "path": "packages/schema/src/board-queue.ts",
+      "historical_git_blob": "69f607bb08fda8f0bd4530ce31655009d477abc1",
+      "historical_sha256": "393a085abeddbbcdba2cbdfff023a114f525d402cc531a3b75e94036893693d6",
+      "current_git_blob": "1f2c463fbd299001ca738f7ce004e0c586a3b6f3",
+      "consumers": [
+        {
+          "key": "s1.api.schema-contracts",
+          "index": 16,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 106,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice04.domains",
+          "index": 58,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Board queue adds CheckReceipt union for scoped or workflow checks, including exact scope/plan/workflow identities, required work, job/attempt and optional artifact identity. Queue receipt may be absent/null for historical rows; declaration explicitly does not make legacy rows coverage proof.",
+      "remaining": "Check producer, verifier, storage compatibility and actual recorded CI receipts; no coverage inferred from receipt shape.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1687",
+      "path": "packages/schema/src/board.ts",
+      "historical_git_blob": "a6c4f61ba821da08f9b972df0236dc5cbfc7eb5a",
+      "historical_sha256": "2bc0209c7133f1210ee4dc380742b297c280a1a1b18244eb2c0f5f2de0b0df43",
+      "current_git_blob": "8b985c9e987d469ee2c6a267e142d7ae14ae390a",
+      "consumers": [
+        {
+          "key": "s1.api.schema-contracts",
+          "index": 17,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 107,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice04.domains",
+          "index": 59,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Board schema re-exports board-execution, adds seat actor and move-request event, owner-pinned review tier and accepted-unavailable metadata, optional attempt/session association for notes and corresponding project patch/response fields.",
+      "remaining": "Trace owner policy, event projection, execution and compatibility consumers; an accepted-unavailable designation is not successful review execution.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1712",
+      "path": "packages/schema/src/index.ts",
+      "historical_git_blob": "cfd60052ec047b947dd7c9cb9bc534cc02b9d1c5",
+      "historical_sha256": "75954b80578c1daf1edd4736ae6447b08d928dc8a076ac85ac09997202b068dc",
+      "current_git_blob": "08b876d67435a10d5099af6d9675e95d619c42fa",
+      "consumers": [
+        {
+          "key": "s1.api.schema-contracts",
+          "index": 42,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 132,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice04.domains",
+          "index": 81,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Schema barrel adds ActivityMonitor, ModelExecution and SessionRecovery exports.",
+      "remaining": "Review actual module definitions and consumer import contracts; exports alone are not runtime features.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1718",
+      "path": "packages/schema/src/lean-engine.ts",
+      "historical_git_blob": "e18ba44de9dcc2dbeb674f7fb90c2897f731bb43",
+      "historical_sha256": "9aa2cb9bcb69da5d6e6ea6a3e16a4c3d19d776e5c89a14f177baa202a044c5da",
+      "current_git_blob": "96a38c7cf2b44642ab4495cca7fc6850055fc3ab",
+      "consumers": [
+        {
+          "key": "s1.api.schema-contracts",
+          "index": 48,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 138,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice04.domains",
+          "index": 87,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Lean engine stamp advances from 0.4.0 to 0.6.0 and preserves 0.4.0, 0.4.1 and 0.5.0 as accepted historical identifiers alongside legacy and lossless stamps. The 0.6.0 short digest agrees with the separately verified vendor successor in overlay 62.",
+      "remaining": "Do not treat accepted historical identifiers as proof of current compression behavior or equivalence; verify actual engine artifact and integration tests.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1720",
+      "path": "packages/schema/src/llm.ts",
+      "historical_git_blob": "44101dd87671745c56151d74417a9e6ba6ade97d",
+      "historical_sha256": "2fe451dc9d1c854d6aeaa64a61a25df3d1c4886de36ac3217a04f99a8d14a527",
+      "current_git_blob": "2e0e476785d966e25f474ad18f0746925cdfd4ac",
+      "consumers": [
+        {
+          "key": "s1.api.schema-contracts",
+          "index": 50,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 140,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice04.domains",
+          "index": 89,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "LLM schema adds canonical GenerationOptions class with optional token, sampling, penalty, seed and stop fields plus a normalizer; ProviderOptions is a provider-keyed record of unknown values. This corroborates the generated config change in S1-R-1866.",
+      "remaining": "Check model configuration merge, normalization and actual provider adapter behavior; schema is not a support matrix.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1725",
+      "path": "packages/schema/src/maestro-event.ts",
+      "historical_git_blob": "e4792cc8bbbdf6d11b8caf503fbd09b0b2688fb2",
+      "historical_sha256": "d1d4ff601b422f55e6579f06b79805af24bdccda295fdcaa70b038afef0cdb8c",
+      "current_git_blob": "e6b614beca3af95b53e294055af2e3a885794f27",
+      "consumers": [
+        {
+          "key": "s1.api.schema-contracts",
+          "index": 55,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 145,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice04.domains",
+          "index": 93,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Maestro event module extracts the previously inline Review namespace into maestro-review and imports/re-exports it. Review.Received and Review.ReceivedV2 remain listed in the manifest. The extraction is not proof that the successor schemas are unchanged.",
+      "remaining": "Inspect the moved review definitions and exact durable event compatibility; preserve historic receipt scope.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1732",
+      "path": "packages/schema/src/permission.ts",
+      "historical_git_blob": "17e4e4060b246d488c16cad4404a4bed956d8457",
+      "historical_sha256": "21d4bd4fae0f63d6c254b85160a5dbe2e9f5d136a7460ed715f57adc9fcffb43",
+      "current_git_blob": "7ad72fc045a44a01ca522842278c0a32a6e0b4de",
+      "consumers": [
+        {
+          "key": "s1.api.schema-contracts",
+          "index": 62,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 152,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice04.domains",
+          "index": 99,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Permission schema adds a requiresOwnerReply predicate identifying invocations requiring an owner response. This is a declared decision helper, not proof that all callers enforce it.",
+      "remaining": "Review call sites and owner-approval regression coverage before qualifying the permission contract.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1764",
+      "path": "packages/schema/src/session-event.ts",
+      "historical_git_blob": "e314b7942bd0d7d56328a27d2cc11a0fa53da481",
+      "historical_sha256": "790f1b779fda44be41138208c7b855fcf2e5ab3ff84070307155d7025b6b855d",
+      "current_git_blob": "3a4a13afdcadfca857415de1cbaa7efe1e4411e5",
+      "consumers": [
+        {
+          "key": "s1.api.schema-contracts",
+          "index": 94,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.stream-contract",
+          "index": 5,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 184,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Session event schema adds optional costSource to usage information and a typed Compaction.Failed event carrying message ID, reason and error; the new event is listed in both relevant definition collections.",
+      "remaining": "Check projection, recovery, stream clients and event emission tests; declaration alone is not operational evidence.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1772",
+      "path": "packages/schema/src/skill.ts",
+      "historical_git_blob": "6289f4503125ae14390871cc26bed114012f6b33",
+      "historical_sha256": "0e808d17b84e5435dcdf6e89ef41a6f9830f158772212d2dcf154b5e63de46b5",
+      "current_git_blob": "32b8818b030402c63b9e5f49c11a92eff4aeebca",
+      "consumers": [
+        {
+          "key": "s1.api.schema-contracts",
+          "index": 102,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 192,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice04.domains",
+          "index": 129,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "SkillV2 adds a catalog Metadata struct with name, description, slash, internal, location and mtime, distinct from the complete body. This aligns with the existing S2 catalog/read separation evidence without importing its acceptance.",
+      "remaining": "Verify service and wire mapping and exact-name body lookup in S1; reuse S2 evidence only at identical applicable scope.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1793",
+      "path": "packages/server/package.json",
+      "historical_git_blob": "1e2d83907eaac06d0da1571ac7ceab9f528102b7",
+      "historical_sha256": "4661bb16ff40856fa0320ed8cd54ba9b8b75ea84fdd93741360e94e279f6f860",
+      "current_git_blob": "24d03614559dd2592d2aeca8f948df3becd38410",
+      "consumers": [
+        {
+          "key": "s1.api.boundaries",
+          "index": 15,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.server-edge",
+          "index": 11,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 213,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Server package exports activity-private-channel and node-server and adds workspace script dependency.",
+      "remaining": "Verify build and package consumers; metadata alone is not server exposure or deployment evidence.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1862",
+      "path": "packages/server/src/routes.ts",
+      "historical_git_blob": "75b0f9753e4c879767ef186f5003519e2b681025",
+      "historical_sha256": "60dee30b7277f501a2713f223db365e290119dcfd03b9d0ec634c9c599686155",
+      "current_git_blob": "70ad073d310d48ddf01435807714645bf1650cf5",
+      "consumers": [
+        {
+          "key": "s1.api.sdk-composition",
+          "index": 9,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.server-edge",
+          "index": 24,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 282,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Server route composition switches local execution import to the host boundary and adds Session recovery, observability, worktree registry and inbox middleware. It introduces extension/artifact injection, host policy, request limits/cancellation layers and deferred cached OpenAPI generation; exported routes become suspended. Selected import, composition and public option deltas inspected.",
+      "remaining": "Inspect full host/server dependency composition, embedded route policy and cancellation tests. No actual server start, availability or enforcement inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1891",
+      "path": "tooling/httpapi-codegen/package.json",
+      "historical_git_blob": "72c383d240c98fbc21e463cb60b3b3533fbd7553",
+      "historical_sha256": "6f3d32f8c7c677ff31416438c83bb4df5c55a484fae0e8d463bde0d32565706d",
+      "current_git_blob": "df532cc32b5b3f4dd263829de12b90c527423d36",
+      "consumers": [
+        {
+          "key": "s1.api.boundaries",
+          "index": 19,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.codegen",
+          "index": 7,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 287,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "HTTP API codegen package adds an explicit @orchestra/schema workspace dependency.",
+      "remaining": "Verify generator resolution and reproducibility, not just package declaration.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1892",
+      "path": "tooling/httpapi-codegen/src/effect-headers.ts",
+      "historical_git_blob": "e2e2c1da3504df7c8080aa2a9efe31d00816f92c",
+      "historical_sha256": "e58ebe2a406be4641bffe3d1db7debcecd042fb115d1d93f36804d0c054ac2d8",
+      "current_git_blob": "cd6db4e5b5128fe0464830b4e971b79d0cdaca5d",
+      "consumers": [
+        {
+          "key": "s1.api.client-projection",
+          "index": 24,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.codegen",
+          "index": 8,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 288,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Effect header/object field generation omits undefined optional fields for all applicable sources instead of restricting omission to query fields.",
+      "remaining": "Check generated snapshots, typed client input and actual request encoding, including absent optional fields.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1894",
+      "path": "tooling/httpapi-codegen/src/imported-effect.ts",
+      "historical_git_blob": "6434e356b20197746aa9f0bbd5727ab80dcdd831",
+      "historical_sha256": "b8a62663b4a9fe080393ec167b3e842d3b8d4887afed7fe6f3f9b279d6a42854",
+      "current_git_blob": "31a83c34a3503ef25efc08a117d6dfb1e8e12e42",
+      "consumers": [
+        {
+          "key": "s1.api.client-projection",
+          "index": 25,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.codegen",
+          "index": 10,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 290,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Imported Effect generation now preserves declared empty payload objects as well as declared empty query objects, instead of omitting fieldless payloads unconditionally.",
+      "remaining": "Verify raw Effect client encoding and deterministic generated clients; declaration is not an HTTP integration test.",
+      "semantic_admission": "PENDING"
+    }
+  ],
+  "limits": [
+    "All 27 exact historical/current Git blob pairs matched routing. Notes distinguish complete file-level static text comparisons from targeted comparisons of large generated/client and implementation files.",
+    "Relocated implementations and delegated helper contracts remain follow-up work; no semantic vote, production equivalence, independent judge, runtime binding or activation inferred. No originals or previous receipts changed.",
+    "The 27 groups were selected in frozen shared-impact priority order. Claim applicability to all named body consumers and later source drift remain separate gates."
+  ],
+  "state": "STATIC_SOURCE_NOTES_PARTIAL_NOT_ADMITTED"
+}
