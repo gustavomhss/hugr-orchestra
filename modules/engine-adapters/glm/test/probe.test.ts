@@ -91,3 +91,68 @@ test.skipIf(process.platform !== "linux")("interrupting a blocked capability obs
   expect(await f.requests()).toEqual(exact)
   expect(gone(await f.pid())).toBe(true)
 })
+
+
+const commandKeys = [
+  { sessionId: null, commandId: "create" },
+  ...["accepted", "duplicate", "unknown", "unavailable", "failed"].map((commandId) => ({ sessionId: "fixture-session", commandId })),
+]
+const queryRequests = [...exact, { id: 2, method: "v4/commands/query", params: { commands: commandKeys } }]
+
+test.skipIf(process.platform !== "linux")("V4 reconciliation keeps command admission, projection completion and unknown evidence distinct", async () => {
+  expectSpawn(import.meta.path)
+  await using f = await fixture("query-normal")
+  const observed = await run(ZCodeProbe.queryCommands(f.options, commandKeys))
+  expect(observed).toEqual({
+    source: ZCodeProbe.UPSTREAM_REVISION,
+    results: [
+      { key: commandKeys[0], acknowledgement: "accepted", revisionAtDecision: 7,
+        receipt: { type: "createSession", sessionId: "fixture-session" } },
+      { key: commandKeys[1], acknowledgement: "accepted", revisionAtDecision: 7,
+        receipt: { type: "inputAccepted", input: { delivery: "startNow", inputId: "input-1" } },
+        turn: { turnId: "turn-1", state: "running" } },
+      { key: commandKeys[2], acknowledgement: "duplicate", revisionAtDecision: 7,
+        receipt: { type: "inputAccepted", input: { delivery: "queue", inputId: "input-2", messageId: "msg-2" } },
+        turn: { turnId: "turn-2", state: "completedSuccess" } },
+      { key: commandKeys[3], acknowledgement: "unknown" },
+      { key: commandKeys[4], acknowledgement: "query-unavailable" },
+      { key: commandKeys[5], acknowledgement: "failed", revisionAtDecision: 7,
+        turn: { turnId: "turn-3", state: "failed" } },
+    ],
+  })
+  expect(JSON.stringify(observed)).not.toContain("private fixture diagnostic")
+  expect(await f.requests()).toEqual(queryRequests)
+  expect(gone(await f.pid())).toBe(true)
+})
+
+for (const [mode, reason] of [
+  ["query-wrong-id", "Unmatched ZCode command query response"],
+  ["query-reverse", "Unexpected ZCode reverse request"],
+  ["query-wrong-key", "Invalid ZCode command evidence"],
+  ["query-duplicate", "Invalid ZCode command evidence"],
+  ["query-missing", "Invalid ZCode command evidence"],
+  ["query-wrong-ack", "Invalid ZCode command evidence"],
+  ["query-bad-turn", "Invalid ZCode command evidence"],
+  ["query-exit", "ZCode closed before its command query response"],
+] as const) {
+  test.skipIf(process.platform !== "linux")("V4 reconciliation refuses " + mode + " without replay", async () => {
+    expectSpawn(import.meta.path)
+    await using f = await fixture(mode)
+    const result = await run(ZCodeProbe.queryCommands(f.options, commandKeys).pipe(Effect.exit))
+    expect(Exit.isFailure(result)).toBe(true)
+    if (Exit.isFailure(result)) expect(String(Cause.squash(result.cause))).toContain(reason)
+    expect(await f.requests()).toEqual(queryRequests)
+    expect(gone(await f.pid())).toBe(true)
+  })
+}
+
+test("invalid query keys are refused before process acquisition", async () => {
+  const options = { executable: "/not-installed", cwd: "/fixture", env: {} }
+  for (const keys of [[], [commandKeys[0]!, commandKeys[0]!],
+    Array.from({ length: 65 }, (_, index) => ({ sessionId: null, commandId: String(index) })),
+    [{ sessionId: "", commandId: "invalid" }], [{ sessionId: null, commandId: "" }]]) {
+    const result = await run(ZCodeProbe.queryCommands(options, keys).pipe(Effect.exit))
+    expect(Exit.isFailure(result)).toBe(true)
+    if (Exit.isFailure(result)) expect(String(Cause.squash(result.cause))).toContain("Invalid ZCode command keys")
+  }
+})
