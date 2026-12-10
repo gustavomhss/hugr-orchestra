@@ -1,0 +1,140 @@
+{
+  "schema": "genesis-s1-static-source-queue-reconciliation/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "evidence_commit": "4746513738710733721d05613f535a0bda4f404a",
+  "routing": {
+    "path": "docs/atlas-genesis-requalification/s1-shared-source-routing-61.json",
+    "git_blob_sha": "0f070907138762ce8dd160bdcc98edd0ff1d0b29"
+  },
+  "base_ledgers": [
+    {
+      "batch": 63,
+      "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-63.json",
+      "git_blob_sha": "9ead602dac479a2beba03f8ff7be0ba9e0989b6f"
+    },
+    {
+      "batch": 64,
+      "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-64.json",
+      "git_blob_sha": "71a517d2bdc8da44450a7d7a2d77f5ebc7b0bd15"
+    },
+    {
+      "batch": 65,
+      "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-65.json",
+      "git_blob_sha": "aefb34f634335f90c4058b9d3dd26b29e90d43aa"
+    },
+    {
+      "batch": 66,
+      "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-66.json",
+      "git_blob_sha": "4fe8f7227d044f0e9e02ea8dc0b72185283fa420"
+    },
+    {
+      "batch": 67,
+      "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-67.json",
+      "git_blob_sha": "3c01799dc7177f1796450fd60cb1003d82e27cc4"
+    },
+    {
+      "batch": 68,
+      "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-68.json",
+      "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942"
+    },
+    {
+      "batch": 69,
+      "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-69.json",
+      "git_blob_sha": "dcae7b097fa204dfed8f10a4242eb5ac51a33c87"
+    },
+    {
+      "batch": 73,
+      "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-73.json",
+      "git_blob_sha": "07708221e40176bad6964e85b372a135d4f0985e"
+    },
+    {
+      "batch": 74,
+      "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-74.json",
+      "git_blob_sha": "52d6ba865e93d122b5e6c1932084db6e94f7a5fe"
+    },
+    {
+      "batch": 75,
+      "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-75.json",
+      "git_blob_sha": "e3e5d216649790b7b66abb24c7f0a1df5c9d2329"
+    },
+    {
+      "batch": 76,
+      "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-76.json",
+      "git_blob_sha": "96ecae6166fcbdfea7e23e6d849c134f869db111"
+    },
+    {
+      "batch": 77,
+      "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-77.json",
+      "git_blob_sha": "00a902836830a37a7b3659efb3955e34b7da8868"
+    },
+    {
+      "batch": 78,
+      "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-78.json",
+      "git_blob_sha": "b0757b0462d49eeb697f8fd74f7451e1ea75378a"
+    },
+    {
+      "batch": 79,
+      "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-79.json",
+      "git_blob_sha": "81ae667dd6dd998b84c8cbfe6739e2a4777a3a33"
+    },
+    {
+      "batch": 80,
+      "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-80.json",
+      "git_blob_sha": "4cae568a3fce420bee863f02e9648d35acf65ff1"
+    }
+  ],
+  "closure_overlays": [
+    {
+      "batch": 70,
+      "path": "docs/atlas-genesis-requalification/s1-static-comparison-followup-70.json",
+      "git_blob_sha": "7934dae60000cb119a36068659d41bda0fe677fd",
+      "groups": 16,
+      "occurrences": 29
+    },
+    {
+      "batch": 71,
+      "path": "docs/atlas-genesis-requalification/s1-static-comparison-followup-71.json",
+      "git_blob_sha": "219be26cd2d8bda340c045d8866fa3a2b2d3a615",
+      "groups": 19,
+      "occurrences": 38
+    },
+    {
+      "batch": 72,
+      "path": "docs/atlas-genesis-requalification/s1-static-comparison-followup-72.json",
+      "git_blob_sha": "823421461ea31a0bc8ce6f42c11d64a0f7c8933b",
+      "groups": 6,
+      "occurrences": 12
+    }
+  ],
+  "counts": {
+    "frozen_new_delta_groups": 391,
+    "unique_covered_groups": 391,
+    "covered_reference_occurrences": 555,
+    "initial_targeted_groups": 41,
+    "closed_targeted_groups": 41,
+    "effective_complete_static_groups": 391,
+    "effective_targeted_groups": 0,
+    "uncovered_groups": 0,
+    "uncovered_occurrences": 0,
+    "base_ledgers": 15,
+    "closure_overlays": 3
+  },
+  "checks": {
+    "exact_queue_order": true,
+    "duplicate_groups": 0,
+    "baseline_match": true,
+    "path_historical_blob_sha256_current_blob_and_consumer_identity_match": true,
+    "overlay_prior_batch_blob_and_scope_anchor_match": true,
+    "all_effective_scopes_complete": true,
+    "all_semantic_admissions_pending": true,
+    "errors": []
+  },
+  "scope": "Complete file-local static comparison coverage of the frozen new-delta queue, as documented by original notes and closure overlays. Reconciliation verifies ledger identity and coverage, not correctness of every semantic statement or runtime behavior. Inherited structural normalization limitations remain explicit.",
+  "remaining": [
+    "Consolidate delegated implementation and behavioral evidence holds against exact pinned inputs; do not infer pass from test source.",
+    "Propagate only supported claims to original S1 body/reference occurrences and preserve historical identity and limits.",
+    "Prepare independent semantic review packets and admission gates; do not treat static coverage as admission.",
+    "Native binding, publication and activation remain pending; S2–S4 independent gates remain pending."
+  ],
+  "state": "STATIC_SOURCE_QUEUE_RECONCILED_NOT_ADMITTED"
+}
