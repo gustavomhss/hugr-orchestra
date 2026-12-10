@@ -690,6 +690,51 @@ it.live("Plugin Mode status wire: real Location registry, isolated host observat
   }),
 )
 
+it.live("Plugin Mode qualification is mandatory at discovery and admission; a usable native API cannot replace an explicit unqualified host", () =>
+  Effect.gen(function* () {
+    const fixture = yield* ModelExecutionFixture.setup
+    const before = yield* fixture.snapshot()
+    const core = Context.get(fixture.context, ModelExecution.Service)
+    const native = yield* reachable(fixture)
+    expect(native.data.selection).toMatchObject({ engine: "orchestra", status: "ready" })
+    const seat = AgentV2.ID.make("host-seat")
+    yield* fixture.agents.transform((draft) => {
+      draft.update(seat, (agent) => { agent.engine = "wire-browser-only" })
+    })
+    const agent = yield* fixture.agents.select(seat)
+    expect(agent.info?.engine).toBe("wire-browser-only")
+    const wire = yield* Effect.promise(() => import("@orchestra/schema/model-execution"))
+    for (const context of [
+      { type: "draft", agentID: seat } as const,
+      { type: "session", sessionID: fixture.session.id, agentID: seat } as const,
+    ]) {
+      for (const model of [ref("openai"), ref("anthropic", "wire-model", "high")]) {
+        const response = yield* fixture.request("/api/model/execution", { context, model })
+        expect(response.status).toBe(200)
+        const decoded = yield* json(response).pipe(
+          Effect.flatMap(Schema.decodeUnknownEffect(Location.response(wire.ModelExecution.Response))),
+        )
+        expect(decoded.data.selection).toEqual({
+          engine: "wire-browser-only", ref: model, status: "unavailable", reason: "host-unavailable",
+        })
+        expect(decoded.data.models.every((entry) => entry.status !== "ready")).toBe(true)
+      }
+    }
+    const refusal = yield* core.assertHost({
+      session: fixture.session, agent, engine: "wire-browser-only",
+    }).pipe(Effect.flip)
+    expect(refusal).toBeInstanceOf(ModelExecution.ExecutionUnavailableError)
+    expect(refusal).toMatchObject({ engine: "wire-browser-only", reason: "host-unavailable" })
+    const status = yield* fixture.request("/api/provider/execution-hosts/wire-browser-only/status")
+    expect(status.status).toBe(200)
+    expect(yield* json(status)).toMatchObject({
+      data: { qualification: "unqualified", login: "supported" },
+    })
+    expect(yield* fixture.snapshot()).toEqual(before)
+    untouched()
+  }),
+)
+
 it.live("Plugin Mode generic login wire: selected adapter owns sign-in and legacy routes are unchanged", () =>
   Effect.gen(function* () {
     const fixture = yield* ModelExecutionFixture.setup

@@ -72,7 +72,7 @@ export function resolve(request: Request): Native {
       return entry.value
     })
     if (new Set(levels).size !== levels.length ||
-        (reasoning.defaultLevel !== undefined && !levels.includes(reasoning.defaultLevel)) ||
+        (reasoning.defaultLevel !== undefined && (!identity(reasoning.defaultLevel) || !levels.includes(reasoning.defaultLevel))) ||
         (levels.length > 0 && (level === undefined || !levels.includes(level))) ||
         (levels.length === 0 && level !== undefined) ||
         (candidate.ref.options !== undefined && candidate.ref.options.reasoningLevel !== level)) return invalid()
