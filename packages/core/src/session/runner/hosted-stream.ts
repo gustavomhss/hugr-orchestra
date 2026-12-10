@@ -2,7 +2,7 @@ import { InvalidProviderOutputReason, LLMError, type LLMEvent } from "@orchestra
 import { Stream } from "effect"
 
 /** Validate the host's stream, not the separate durable events emitted by runner-owned tool ports. */
-export function validateHostedStream(hostID: string, source: Stream.Stream<LLMEvent, LLMError>) {
+export function validateHostedStream(hostID: string, source: Stream.Stream<LLMEvent, LLMError>, nativeTools: boolean) {
   return Stream.suspend(() => {
     let started: number | undefined
     let settlement: Extract<LLMEvent, { type: "step-finish" }> | undefined
@@ -30,6 +30,12 @@ export function validateHostedStream(hostID: string, source: Stream.Stream<LLMEv
           return Stream.make(event)
         }
         if (started === undefined) return invalid("Hosted stream emitted an event before its step start")
+        // The host stream is not the runner-owned execute port. Only a host with qualified,
+        // negotiated native tools may report native tool observations. Reject before publication;
+        // a rejected observation does not prove that an external effect was prevented.
+        if (!nativeTools && (event.type === "tool-input-start" || event.type === "tool-input-delta" ||
+            event.type === "tool-input-end" || event.type === "tool-call" || event.type === "tool-result" ||
+            event.type === "tool-error")) return invalid("Hosted stream emitted an unqualified native tool event")
         if (event.type === "step-finish") {
           if (settlement) return invalid("Hosted stream emitted a duplicate step finish")
           if (event.index !== started) return invalid("Hosted stream ended a different step")

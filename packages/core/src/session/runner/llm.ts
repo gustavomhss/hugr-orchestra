@@ -433,7 +433,7 @@ const layer = Layer.effect(
               state: ExecutionHost.state(db, session.id, host.stateKey),
             })
           : Stream.die("SessionRunner: no provider for this turn")
-      const providerStream = RequestAdmission.gate(host ? validateHostedStream(host.id, source) : source, admission,
+      const providerStream = RequestAdmission.gate(host ? validateHostedStream(host.id, source, nativeTools) : source, admission,
         host ? { provider: host.id, url: "https://hosted-engine.local", headers: {} } : undefined).pipe(
         Stream.runForEach((event) =>
           Effect.gen(function* () {

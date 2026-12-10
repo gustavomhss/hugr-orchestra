@@ -92,6 +92,69 @@ describe("Plugin Mode C09 — real runner admission and tool boundary", () => {
   }))
 })
 
+// These are inert event fixtures, not executable tool requests. A text-only host must not
+// publish any of these records as native work or settle a successful step.
+const unsupportedToolEvents = [
+  LLMEvent.toolInputStart({ id: "fixture-tool", name: "echo" }),
+  LLMEvent.toolInputDelta({ id: "fixture-tool", name: "echo", text: "{}" }),
+  LLMEvent.toolInputEnd({ id: "fixture-tool", name: "echo" }),
+  LLMEvent.toolCall({ id: "fixture-tool", name: "echo", input: {}, providerExecuted: true }),
+  LLMEvent.toolResult({ id: "fixture-tool", name: "echo", result: { type: "text", value: "unqualified" }, providerExecuted: true }),
+  LLMEvent.toolError({ id: "fixture-tool", name: "echo", message: "unqualified" }),
+] as const
+
+for (const event of unsupportedToolEvents) {
+  qualified.it.effect("an unqualified native tool event is refused before publication: " + event.type, () => Effect.gen(function* () {
+    const { sessions } = yield* qualified.setup
+    qualified.setScript(() => Stream.make(
+      LLMEvent.stepStart({ index: 0 }),
+      event,
+      LLMEvent.stepFinish({ index: 0, reason: "stop" }),
+    ))
+    yield* sessions.prompt({ sessionID: Harness.otherSessionID, prompt: Prompt.make({ text: "text-only fixture" }), resume: false })
+    const exit = yield* sessions.resume(Harness.otherSessionID).pipe(Effect.exit)
+    expect(Exit.isFailure(exit)).toBe(true)
+    if (Exit.isFailure(exit)) {
+      const error = Option.getOrUndefined(Cause.findErrorOption(exit.cause))
+      expect(error).toBeInstanceOf(LLMError)
+      if (error instanceof LLMError) expect(error.reason).toBeInstanceOf(InvalidProviderOutputReason)
+    }
+    const { db } = yield* Database.Service
+    const rows = yield* db.select().from(EventTable).where(eq(EventTable.aggregate_id, Harness.otherSessionID)).all().pipe(Effect.orDie)
+    const ended = EventV2.versionedType(SessionEvent.Step.Ended.type, SessionEvent.Step.Ended.durable!.version)
+    const failed = EventV2.versionedType(SessionEvent.Step.Failed.type, SessionEvent.Step.Failed.durable!.version)
+    expect(rows.filter((row) => row.type === ended)).toHaveLength(0)
+    expect(rows.filter((row) => row.type === failed)).toHaveLength(1)
+    const messages = yield* sessions.messages({ sessionID: Harness.otherSessionID })
+    expect(messages.flatMap((message) => message.type === "assistant" ? message.content : [])
+      .filter((part) => part.type === "tool")).toEqual([])
+    expect(qualified.executions).toEqual([])
+    expect(qualified.approvals).toEqual([])
+    expect(qualified.native()).toEqual({ calls: 0, resolves: 0 })
+  }))
+}
+
+const localOnly = fixture({
+  [alpha]: { documented: full, qualified: [...required, "orchestra-tools"] },
+  [beta]: { documented: full, qualified: required },
+})
+localOnly.it.effect("runner-owned Orchestra tool settlement is independent of unqualified native stream events", () => Effect.gen(function* () {
+  const { sessions } = yield* localOnly.setup
+  localOnly.setScript((_id, turn) => Stream.unwrap(Effect.gen(function* () {
+    expect(turn.tools.map((tool) => tool.name)).toContain("echo")
+    const settlement = yield* turn.execute({ id: "fixture-local-echo", name: "echo", input: { text: "once" } })
+    expect(settlement.result.type).toBe("text")
+    return response("local tool completed")
+  })))
+  yield* localOnly.send(sessions, Harness.sessionID, "local tool fixture")
+  expect(localOnly.executions).toEqual(["once"])
+  const messages = yield* sessions.messages({ sessionID: Harness.sessionID })
+  const calls = messages.flatMap((message) => message.type === "assistant" ? message.content.filter((part) => part.type === "tool") : [])
+  expect(calls).toHaveLength(1)
+  expect(calls[0]).toMatchObject({ id: "fixture-local-echo", state: { status: "completed" } })
+  expect(localOnly.native()).toEqual({ calls: 0, resolves: 0 })
+}))
+
 const optional = [...full, "questions", "live-steering", "native-compaction", "background-notifications", "todos"] as const
 const narrowed = fixture({
   [alpha]: { documented: optional, qualified: optional },
