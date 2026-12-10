@@ -1,6 +1,8 @@
 export * as ZCodeTextProjection from "./text-projection"
 
 import { LLMEvent } from "@orchestra/llm"
+import { createHash } from "node:crypto"
+import { ZCodeWireAssembly } from "./wire-assembly"
 import type { ZCodeCommandEvidence } from "./command-evidence"
 
 type TextRow = { readonly id: number; readonly type: "text" | "reasoning"; readonly text: string; readonly complete: boolean }
@@ -11,6 +13,8 @@ type State = {
   header: number | undefined
   terminal: "completedSuccess" | "completedInterrupted" | "failed" | undefined
   userSeen: boolean
+  userRow: { readonly id: number; readonly digest: string } | undefined
+  history: readonly { readonly id: number; readonly digest: string }[]
   rows: Map<number, TextRow>
   textBytes: number
 }
@@ -21,11 +25,16 @@ function nat(value: unknown): value is number {
   return typeof value === "number" && Number.isSafeInteger(value) && value >= 0
 }
 function invalid(): never { throw new Error("Invalid or unsupported ZCode text projection") }
+function digest(value: unknown) {
+  return createHash("sha256").update(JSON.stringify(value)).digest("hex")
+}
 
 /**
  * Internal qualification of the pinned V4 COMPLETE frame subset. Not a full vendor wire assembler,
  * transcript store, or live tool boundary. An existing idle snapshot is a watermark, never output.
- * Fragments, resync, tools, background work and row rewrites require independent qualification.
+ * Wire assembly is staged before this projection. Recovery is limited to a fully visible, quiescent,
+ * same-epoch completed snapshot that preserves every already-observed row and text prefix.
+ * Tools, background work, arbitrary resync and row rewrites require independent qualification.
  */
 export function make(options: {
   readonly sessionId: string
@@ -34,10 +43,11 @@ export function make(options: {
   readonly commandId: string
   readonly turnId: string
   readonly blockPrefix: string
+  readonly now?: () => number
 }) {
   let state: State = {
     seq: undefined, ordinal: undefined, lastRow: -1, header: undefined,
-    terminal: undefined, userSeen: false, rows: new Map(), textBytes: 0,
+    terminal: undefined, userSeen: false, userRow: undefined, history: [], rows: new Map(), textBytes: 0,
   }
   let unavailable = false
   let settled = false
@@ -49,6 +59,77 @@ export function make(options: {
   const end = (row: TextRow) => row.type === "text" ? LLMEvent.textEnd({ id: blockID(row.id) })
     : LLMEvent.reasoningEnd({ id: blockID(row.id) })
   const topic = "conversation/" + options.sessionId
+  const assembly = ZCodeWireAssembly.make({ topic, subscriptionId: options.subscriptionId, now: options.now })
+
+  /** Full snapshot is required here, not the normal tail-only history window. */
+  function snapshotRows(snapshot: unknown, seq: number) {
+    if (!record(snapshot) || snapshot.protocolVersion !== 1 || snapshot.sessionId !== options.sessionId ||
+        snapshot.logEpoch !== options.logEpoch || snapshot.seq !== seq ||
+        !record(snapshot.control) || !Array.isArray(snapshot.control.activeWorks) || snapshot.control.activeWorks.length ||
+        !Array.isArray(snapshot.pendingInteractions) || snapshot.pendingInteractions.length ||
+        (snapshot.pendingCommands !== undefined && (!Array.isArray(snapshot.pendingCommands) || snapshot.pendingCommands.length)) ||
+        (snapshot.backgroundWorks !== undefined && (!Array.isArray(snapshot.backgroundWorks) || snapshot.backgroundWorks.length)) ||
+        !record(snapshot.rows) || !Array.isArray(snapshot.rows.window) ||
+        snapshot.rows.totalCount !== snapshot.rows.window.length || snapshot.rows.window.length > 4096)
+      return invalid()
+    const rows: Record<string, unknown>[] = []
+    let previous = -1
+    for (const row of snapshot.rows.window) {
+      if (!record(row) || !nat(row.rowId) || row.rowId <= previous) return invalid()
+      previous = row.rowId
+      rows.push(row)
+    }
+    if (snapshot.rows.firstRowId !== (rows[0]?.rowId ?? null)) return invalid()
+    return rows
+  }
+
+  function recover(snapshot: unknown, next: State, seq: number, events: LLMEvent[]) {
+    if (!record(snapshot) || !record(snapshot.control) || snapshot.control.sessionEnded !== true ||
+        !next.userRow || next.header === undefined || next.terminal !== undefined) return invalid()
+    const rows = snapshotRows(snapshot, seq)
+    if (rows.length < next.history.length + 2) return invalid()
+    for (const [index, prior] of next.history.entries()) {
+      const row = rows[index]
+      if (!row || row.rowId !== prior.id || digest(row) !== prior.digest) return invalid()
+    }
+    const current = rows.slice(next.history.length)
+    const header = current[0]
+    const user = current[1]
+    if (!header || header.rowId !== next.header || header.turnId !== options.turnId ||
+        header.kind !== "turnHeader" || header.origin !== "userInput" || header.executionKind !== "agent" ||
+        header.sourceCommandId !== options.commandId || header.state !== "completedSuccess" ||
+        !user || user.rowId !== next.userRow.id || digest(user) !== next.userRow.digest) return invalid()
+    const seen = new Set<number>()
+    for (const row of current.slice(2)) {
+      if (!nat(row.rowId) || row.turnId !== options.turnId ||
+          (row.kind !== "assistantText" && row.kind !== "reasoning") || row.state !== "complete" ||
+          typeof row.text !== "string") return invalid()
+      const id = row.rowId
+      const type = row.kind === "assistantText" ? "text" : "reasoning"
+      const restored: TextRow = { id, type, text: row.text, complete: true }
+      const prior = next.rows.get(id)
+      if (prior) {
+        if (prior.type !== type || !restored.text.startsWith(prior.text) ||
+            (prior.complete && restored.text !== prior.text)) return invalid()
+        const added = restored.text.slice(prior.text.length)
+        next.textBytes += Buffer.byteLength(added, "utf8")
+        if (added) events.push(delta(restored, added))
+        if (!prior.complete) events.push(end(restored))
+      } else {
+        if (id <= next.lastRow || next.rows.size >= 1024) return invalid()
+        next.lastRow = id
+        next.textBytes += Buffer.byteLength(restored.text, "utf8")
+        events.push(start(restored))
+        if (restored.text) events.push(delta(restored, restored.text))
+        events.push(end(restored))
+      }
+      next.rows.set(id, restored)
+      seen.add(id)
+      if (next.textBytes > 4 * 1024 * 1024) return invalid()
+    }
+    if (seen.size !== next.rows.size || [...next.rows.keys()].some((id) => !seen.has(id))) return invalid()
+    next.terminal = "completedSuccess"
+  }
 
   function applyFrame(value: unknown): LLMEvent[] {
     if (!record(value) || value.wireVersion !== 3 || value.kind !== "complete" ||
@@ -64,19 +145,17 @@ export function make(options: {
     // Stage the whole frame; do not commit partial row state or events from a malformed frame.
     const next = { ...state, rows: new Map(state.rows) }
     if (next.seq === undefined) {
-      const snapshot = payload.snapshot
-      if (value.deliveryKind !== "initial" || payload.kind !== "snapshot" || frame.fromSeq !== 0 ||
-          !record(snapshot) || snapshot.protocolVersion !== 1 || snapshot.sessionId !== options.sessionId ||
-          snapshot.logEpoch !== options.logEpoch || snapshot.seq !== frame.toSeq ||
-          !record(snapshot.control) || !Array.isArray(snapshot.control.activeWorks) || snapshot.control.activeWorks.length ||
-          !Array.isArray(snapshot.pendingInteractions) || snapshot.pendingInteractions.length ||
-          !record(snapshot.rows) || !Array.isArray(snapshot.rows.window) ||
-          snapshot.rows.totalCount !== snapshot.rows.window.length) return invalid()
-      for (const row of snapshot.rows.window) {
-        if (!record(row) || !nat(row.rowId) || row.rowId <= next.lastRow ||
-            row.turnId === options.turnId || row.sourceCommandId === options.commandId) return invalid()
+      if (value.deliveryKind !== "initial" || payload.kind !== "snapshot" || frame.fromSeq !== 0) return invalid()
+      const rows = snapshotRows(payload.snapshot, frame.toSeq)
+      for (const row of rows) {
+        if (!nat(row.rowId) || row.turnId === options.turnId || row.sourceCommandId === options.commandId) return invalid()
         next.lastRow = row.rowId
       }
+      next.history = rows.map((row) => ({ id: row.rowId as number, digest: digest(row) }))
+    } else if (value.deliveryKind === "recovery") {
+      if (payload.kind !== "snapshot" || frame.fromSeq !== 0 || frame.toSeq <= next.seq ||
+          value.logicalFrameOrdinal <= next.ordinal!) return invalid()
+      recover(payload.snapshot, next, frame.toSeq, events)
     } else {
       if (value.deliveryKind !== "online" || value.logicalFrameOrdinal !== next.ordinal! + 1 ||
           frame.fromSeq !== next.seq || frame.toSeq <= next.seq || payload.kind !== "deltas" ||
@@ -119,6 +198,7 @@ export function make(options: {
                 row.origin !== "realUser" || row.inputKind !== "sendText" || typeof row.text !== "string" ||
                 (row.attachments !== undefined && (!Array.isArray(row.attachments) || row.attachments.length))) return invalid()
             next.userSeen = true
+            next.userRow = { id, digest: digest(row) }
           } else if (row.kind === "assistantText" || row.kind === "reasoning") {
             if (!next.userSeen || typeof row.text !== "string" || (row.state !== "streaming" && row.state !== "complete")) return invalid()
             const type = row.kind === "assistantText" ? "text" : "reasoning"
@@ -153,11 +233,15 @@ export function make(options: {
   return {
     apply(value: unknown) {
       if (unavailable || settled) return invalid()
-      try { return applyFrame(value) } catch (error) { unavailable = true; throw error }
+      try {
+        const frame = assembly.accept(value)
+        return frame ? applyFrame(frame) : []
+      } catch (error) { unavailable = true; throw error }
     },
     /** Independent command ledger and turn-header terminal observations must agree. No invented usage or success. */
     settle(evidence: ZCodeCommandEvidence.Observation): LLMEvent {
       if (unavailable || settled) return invalid()
+      try { assembly.assertDrained() } catch (error) { unavailable = true; throw error }
       if (state.terminal !== "completedSuccess" || !state.userSeen ||
           ![...state.rows.values()].some((row) => row.type === "text" && row.complete && row.text.trim()) ||
           evidence.key.sessionId !== options.sessionId || evidence.key.commandId !== options.commandId ||

@@ -3,6 +3,7 @@ import { LLMEvent } from "@orchestra/llm"
 import { ZCodeCommand } from "../src/command"
 import { ZCodeCommandEvidence } from "../src/command-evidence"
 import { ZCodeTextProjection } from "../src/text-projection"
+import { ZCodeWireAssembly } from "../src/wire-assembly"
 
 const commandId = "019b0000-0000-7000-8000-000000000001"
 const common = { commandId, clientId: "fixture-client", issuedAt: 123,
@@ -65,7 +66,7 @@ const upsert = (row: unknown) => ({ op: "row.upserted", row })
 const chunk = (rowId: number, text: string) => ({ op: "row.delta", rowId, path: "text", append: text })
 const deltas = (ordinal: number, from: number, to: number, ...items: unknown[]) =>
   wire(ordinal, from, to, { kind: "deltas", deltas: items })
-const f = () => ZCodeTextProjection.make({ sessionId, turnId, commandId, subscriptionId, logEpoch, blockPrefix: "fixture" })
+const f = (now?: () => number) => ZCodeTextProjection.make({ sessionId, turnId, commandId, subscriptionId, logEpoch, blockPrefix: "fixture", now })
 function evidence(state = "completedSuccess", delivery = "startNow") {
   const key = { sessionId, commandId }
   return ZCodeCommandEvidence.decode([key], { results: [{ key, result: ack({ ...receipt, delivery }),
@@ -130,4 +131,124 @@ test("a terminal row alone, queued receipt, unknown outcome or disagreement cann
   interrupted.apply(deltas(2, 5, 9, append(header()), append(user), append({ ...answer, state: "complete" }),
     upsert(header("completedInterrupted"))))
   expect(() => interrupted.settle(evidence())).toThrow()
+})
+
+
+// Independent reference CRC fixture implementation. Check the standard published vector as a negative
+// control against an encoder/decoder that merely agree on the same wrong checksum.
+function crc32(bytes: Uint8Array) {
+  let value = 0xffffffff
+  for (const byte of bytes) {
+    value ^= byte
+    for (let bit = 0; bit < 8; bit++) value = value >>> 1 ^ (value & 1 ? 0xedb88320 : 0)
+  }
+  return ((value ^ 0xffffffff) >>> 0).toString(16).padStart(8, "0")
+}
+function fragments(input: ReturnType<typeof wire>) {
+  const { frame, kind: _kind, ...envelope } = input
+  const bytes = Buffer.from(JSON.stringify(frame), "utf8")
+  const split = Math.max(1, bytes.indexOf(Buffer.from("☕")) + 1)
+  const pieces = [bytes.subarray(0, split), bytes.subarray(split)]
+  return pieces.map((piece, fragmentIndex) => ({
+    ...envelope, kind: "fragment", fragmentIndex, fragmentCount: pieces.length,
+    logicalBytes: bytes.length, checksum: { algorithm: "crc32", value: crc32(bytes) }, dataBase64: piece.toString("base64"),
+  }))
+}
+
+test("fragmented UTF-8 is staged atomically; out-of-order and identical in-flight duplicates produce one frame", () => {
+  expect(crc32(Buffer.from("123456789"))).toBe("cbf43926")
+  const p = f()
+  p.apply(snapshot())
+  const pieces = fragments(deltas(2, 5, 9, append(header()), append(user),
+    append({ ...answer, text: "café ☕", state: "complete" }), upsert(header("completedSuccess"))))
+  expect(p.apply(pieces[1])).toEqual([])
+  expect(p.apply(pieces[1])).toEqual([])
+  expect(p.apply(pieces[0])).toEqual([
+    LLMEvent.stepStart({ index: 0 }), LLMEvent.textStart({ id: "fixture:5" }),
+    LLMEvent.textDelta({ id: "fixture:5", text: "café ☕" }), LLMEvent.textEnd({ id: "fixture:5" }),
+  ])
+  expect(p.settle(evidence())).toEqual(LLMEvent.stepFinish({ index: 0, reason: "stop" }))
+})
+
+test("assembly refuses conflicts, invalid checksums, malformed metadata, expired or incomplete frames", () => {
+  const parts = fragments(deltas(2, 5, 9, append(header()), append(user),
+    append({ ...answer, text: "café ☕", state: "complete" }), upsert(header("completedSuccess"))))
+  const first = parts[0]!, second = parts[1]!
+  for (const corrupted of [
+    { ...first, dataBase64: "AA==" },
+    { ...second, checksum: { algorithm: "crc32", value: "00000000" } },
+    { ...second, fragmentCount: 1025 }, { ...second, logicalBytes: 16 * 1024 * 1024 + 1 },
+    { ...second, fragmentIndex: 2 }, { ...second, subscriptionId: "foreign" },
+    { ...second, dataBase64: "!!!!" }, { ...second, logicalFrameId: "other" },
+    { ...second, logicalFrameOrdinal: 3 },
+  ]) {
+    const a = ZCodeWireAssembly.make({ topic, subscriptionId })
+    expect(a.accept(first)).toBeUndefined()
+    expect(() => a.accept(corrupted)).toThrow()
+    expect(() => a.accept(second)).toThrow()
+  }
+  const a = ZCodeWireAssembly.make({ topic, subscriptionId })
+  expect(a.accept(first)).toBeUndefined()
+  expect(() => a.assertDrained()).toThrow()
+  const badCRC = ZCodeWireAssembly.make({ topic, subscriptionId })
+  const checksum = { algorithm: "crc32", value: "00000000" }
+  expect(badCRC.accept({ ...first, checksum })).toBeUndefined()
+  expect(() => badCRC.accept({ ...second, checksum })).toThrow("checksum")
+  let time = 0
+  const p = f(() => time)
+  p.apply(snapshot())
+  p.apply(first)
+  time = 30_000
+  expect(() => p.apply(second)).toThrow("expired")
+  expect(() => p.settle(evidence())).toThrow()
+})
+
+function recovery(override: Record<string, unknown> = {}, rows: unknown[] = [
+  { rowId: 1, turnId: "historical", kind: "assistantText", text: "do not replay", state: "complete" },
+  header("completedSuccess"), user, { ...answer, state: "complete", text: "hello world" },
+]) {
+  return wire(7, 0, 20, { kind: "snapshot", snapshot: {
+    protocolVersion: 1, sessionId, logEpoch, seq: 20, revision: 20, control: { activeWorks: [], sessionEnded: true },
+    pendingInteractions: [], rows: { totalCount: rows.length, firstRowId: 1, window: rows }, ...override,
+  } }, "recovery")
+}
+
+test("a completed same-epoch recovery snapshot can fill only the missing append-only suffix", () => {
+  const p = f()
+  p.apply(snapshot())
+  const first = p.apply(deltas(2, 5, 8, append(header()), append(user), append(answer)))
+  expect(first.filter(LLMEvent.is.textDelta).map((event) => event.text)).toEqual(["hello"])
+  expect(p.apply(recovery())).toEqual([
+    LLMEvent.textDelta({ id: "fixture:5", text: " world" }), LLMEvent.textEnd({ id: "fixture:5" }),
+  ])
+  expect(p.settle(evidence())).toEqual(LLMEvent.stepFinish({ index: 0, reason: "stop" }))
+})
+
+test("recovery cannot invent completion for an altered prefix, incomplete history, foreign epoch or active work", () => {
+  const history = { rowId: 1, turnId: "historical", kind: "assistantText", text: "do not replay", state: "complete" }
+  const rows = [history, header("completedSuccess"), user, { ...answer, state: "complete", text: "hello world" }]
+  const cases = [
+    recovery({ logEpoch: "foreign" }), recovery({ control: { activeWorks: [], sessionEnded: false } }),
+    recovery({ pendingInteractions: [{}] }), recovery({ pendingCommands: [{}] }), recovery({ backgroundWorks: [{}] }),
+    recovery({}, rows.slice(1)), recovery({}, [{ ...history, text: "rewritten" }, ...rows.slice(1)]),
+    recovery({}, [history, header("completedSuccess"), { ...user, text: "different input" }, rows[3]]),
+    recovery({}, [history, header("completedSuccess"), user, { ...answer, state: "complete", text: "rewritten" }]),
+    recovery({}, [history, header("completedSuccess"), user, { rowId: 4, turnId, kind: "toolCall" }, rows[3]]),
+    recovery({}, [history, header("completedSuccess"), user]),
+  ]
+  for (const bad of cases) {
+    const p = f()
+    p.apply(snapshot())
+    p.apply(deltas(2, 5, 8, append(header()), append(user), append(answer)))
+    expect(() => p.apply(bad)).toThrow()
+    expect(() => p.settle(evidence())).toThrow()
+  }
+})
+
+test("a successful terminal row cannot settle while a following logical frame remains incomplete", () => {
+  const p = f()
+  p.apply(snapshot())
+  p.apply(deltas(2, 5, 9, append(header()), append(user), append({ ...answer, state: "complete" }), upsert(header("completedSuccess"))))
+  expect(p.apply(fragments(deltas(3, 9, 10, chunk(5, "late")))[0])).toEqual([])
+  expect(() => p.settle(evidence())).toThrow("incomplete logical frame")
 })
