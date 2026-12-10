@@ -1,0 +1,766 @@
+{
+  "schema": "genesis-s1-shared-source-delta-notes/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "routing": {
+    "path": "docs/atlas-genesis-requalification/s1-shared-source-routing-61.json",
+    "git_blob_sha": "0f070907138762ce8dd160bdcc98edd0ff1d0b29",
+    "commit": "7ef70108f56133ac70aa1feedd5ed6c0b88ed000"
+  },
+  "previous": {
+    "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-79.json",
+    "git_blob_sha": "81ae667dd6dd998b84c8cbfe6739e2a4777a3a33",
+    "commit": "7ef70108f56133ac70aa1feedd5ed6c0b88ed000"
+  },
+  "counts": {
+    "noted_groups": 27,
+    "noted_edges": 27,
+    "complete_static_comparisons": 27,
+    "targeted_static_comparisons": 0,
+    "targeted_edges": 0,
+    "cumulative_noted_groups": 391,
+    "cumulative_noted_edges": 555,
+    "cumulative_complete_static_comparisons": 391,
+    "cumulative_targeted_static_comparisons": 0,
+    "cumulative_targeted_edges": 0,
+    "groups_without_notes": 0,
+    "edges_without_notes": 0
+  },
+  "entries": [
+    {
+      "id": "S1-R-1382",
+      "path": "packages/core/test/session-runner-tool-registry.test.ts",
+      "historical_git_blob": "63774964aee18d453fd27f576b22e1325acd7246",
+      "historical_sha256": "5e9efaa3c5fa707efccd60c5dc09b2fb3f18bb4d50f51879205401ec0f79baa5",
+      "current_git_blob": "df9ebc294a5600dc4fb79d48b351b93b5c4fd969",
+      "consumers": [
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 183,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 461,
+        "current_line_slots": 734,
+        "removed_line_operations": 1,
+        "added_line_operations": 274,
+        "git_blob_pair_matched": true
+      },
+      "note": "Runner registry tests add invocation-scoped persisted provenance checks and native/hosted session scope fixtures. Assertions cover advertised versus refused tools, shared call-budget accounting, terminal tool disablement, unscoped control, and hosted terminal-call evidence.",
+      "remaining": "Test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, fixture dependencies, actual assertions and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1383",
+      "path": "packages/core/test/session-runner.test.ts",
+      "historical_git_blob": "8f3e33b7ae7fdda6c05080d77ff7c96f9b0c44e1",
+      "historical_sha256": "04c8b36b11acd761c72b97b7f0fc94618469bc1e3c0f95b62e19c523abf44cd0",
+      "current_git_blob": "b7884b28621ca910e228fa6ad5a1b3c58eaa3660",
+      "consumers": [
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 184,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_STRUCTURAL_COMPARISON",
+      "comparison": {
+        "method": "full-file normalized line LCS removing only runnerFixture. qualifiers; all 528 residual operations inspected; physical counts also retained",
+        "historical_line_slots": 3296,
+        "current_line_slots": 3400,
+        "removed_line_operations": 452,
+        "added_line_operations": 556,
+        "git_blob_pair_matched": true,
+        "exact_line_matches": 2844,
+        "qualifier_only_line_matches": 240,
+        "normalized_removed": 212,
+        "normalized_added": 316,
+        "normalization_counts": {
+          "response": 48,
+          "responseStream": 9,
+          "responses": 42,
+          "streamGate": 52,
+          "streamStarted": 46,
+          "systemUnavailable": 5,
+          "systemBaseline": 7,
+          "systemLoadHook": 1,
+          "modelResolveHook": 1,
+          "systemRemoved": 1,
+          "currentModel": 3,
+          "toolExecutionGate": 12,
+          "toolExecutionsStarted": 5,
+          "toolExecutionsReady": 1,
+          "maxActiveToolExecutions": 2,
+          "streamFailure": 5
+        },
+        "supplemental_identity": {
+          "path": "packages/core/test/session-runner-fixture.ts",
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "git_blob_sha": "55894270298ff6bf9d04bda638c3073978a803d7",
+          "scope": "destination identity only; not fixture behavioral equivalence"
+        }
+      },
+      "note": "Session runner test extracts the inline harness into SessionRunnerFixture, qualifying fixture-field references; normalized comparison accounts for every line slot. New or changed cases cover durable pending wake promotion after interruption/failure, hidden unsettled calls behind compaction, runtime failure receipts, explicit recovery holds and reconciliation, rejected-question terminal assistant, interrupted and incomplete hosted-call outcomes. The extracted fixture implementation remains a separate delegated verification.",
+      "remaining": "Test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, fixture dependencies, actual assertions and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1384",
+      "path": "packages/core/test/session-store-permissions.test.ts",
+      "historical_git_blob": "8c6a122c10922aeb670e4ce5ce56eb8dced81a47",
+      "historical_sha256": "09cce195be7361b06ccedb5dfc1388bcdb072b222307aba84961f84539389fbd",
+      "current_git_blob": "486af6d291154f56e59d7a9d4a198f47c0b853d6",
+      "consumers": [
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 185,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 52,
+        "current_line_slots": 67,
+        "removed_line_operations": 0,
+        "added_line_operations": 15,
+        "git_blob_pair_matched": true
+      },
+      "note": "Session store permission test adds persisted scope narrowing alongside unchanged existing permission rules.",
+      "remaining": "Test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, fixture dependencies, actual assertions and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1385",
+      "path": "packages/core/test/session-subagent-models.test.ts",
+      "historical_git_blob": "19a6b7dc0ce2db506cb98133d65ea13cd0cd2496",
+      "historical_sha256": "6dcd2e85323bdbcf2e477906a3b163bfb885678c6d7e53fe8099ca589d1e4601",
+      "current_git_blob": "5cf2a26a98de2009a2a572a77885526f6b0dcadb",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 227,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 707,
+        "current_line_slots": 708,
+        "removed_line_operations": 0,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true
+      },
+      "note": "Subagent model fixture adds an explicit default variant on one selected model.",
+      "remaining": "Test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, fixture dependencies, actual assertions and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1394",
+      "path": "packages/core/test/setup-bun-cache.test.ts",
+      "historical_git_blob": "6497623ffb392b7b00eb4875ebf9f92080d50b45",
+      "historical_sha256": "e6d0ca2d91d73b5dbe442317286c6914f946537d3dc03347bc2745d96293853a",
+      "current_git_blob": "b7274cdb528b7e24dd4dc7080abdae9984d8b793",
+      "consumers": [
+        {
+          "key": "s1.subslice03.support",
+          "index": 128,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 234,
+        "current_line_slots": 421,
+        "removed_line_operations": 8,
+        "added_line_operations": 195,
+        "git_blob_pair_matched": true
+      },
+      "note": "Bun cache tests update cache-key versions and add real action-command fixture checks for lock preflight, warm/cold installs, unrecorded manifest/workspace changes and patch reference consistency. Positive controls and unchanged lockfile assertions accompany refusals.",
+      "remaining": "Test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, fixture dependencies, actual assertions and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1396",
+      "path": "packages/core/test/shell.test.ts",
+      "historical_git_blob": "7993c858de3bab4d886ba0ee5ab0e6d758d5e644",
+      "historical_sha256": "ca216e4c621b780d7abf34786892e16d312aa949d48f5dde396e179ef9c8f1c9",
+      "current_git_blob": "6799599050f8a645a8627c5d154dd5e6b9e49b95",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 228,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 109,
+        "current_line_slots": 140,
+        "removed_line_operations": 0,
+        "added_line_operations": 31,
+        "git_blob_pair_matched": true
+      },
+      "note": "Shell tests add host interpreter selection cases and workspace/physical-path exclusion controls, with safe fallback expectations and a non-Windows test condition.",
+      "remaining": "Test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, fixture dependencies, actual assertions and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1398",
+      "path": "packages/core/test/system-context/builtins.test.ts",
+      "historical_git_blob": "7bf41758257a1ce20642d9d3c30348c13a71cf54",
+      "historical_sha256": "057dc54bed031fd21192abe11e10b5a3ef913784dbd1b05c1a38a7e9665cf927",
+      "current_git_blob": "e1b29229ce6d5d18d88a7508838d20334d46679c",
+      "consumers": [
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 194,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 159,
+        "current_line_slots": 172,
+        "removed_line_operations": 0,
+        "added_line_operations": 13,
+        "git_blob_pair_matched": true
+      },
+      "note": "System context tests distinguish native and hosted turns: hosted environment/date context is left to the engine.",
+      "remaining": "Test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, fixture dependencies, actual assertions and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1403",
+      "path": "packages/core/test/test-ci-request.test.ts",
+      "historical_git_blob": "bb26003da8bc849ecd562789cc8847469297e49f",
+      "historical_sha256": "2295faed2168e2f3063797b95c0ab1f1304c0253efc4570e2946af5a40237bbb",
+      "current_git_blob": "d8864bab88784e6b39933120fae34611b4f21506",
+      "consumers": [
+        {
+          "key": "s1.subslice03.support",
+          "index": 131,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 296,
+        "current_line_slots": 296,
+        "removed_line_operations": 5,
+        "added_line_operations": 5,
+        "git_blob_pair_matched": true
+      },
+      "note": "CI request tests use shared script package import and update expected macOS runner identity to macos-15.",
+      "remaining": "Test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, fixture dependencies, actual assertions and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1404",
+      "path": "packages/core/test/test-ci-upload.test.ts",
+      "historical_git_blob": "b6b678f6d3281ac88d5a58f644d2535c07b4a031",
+      "historical_sha256": "c0f7b483ea9209b9efc53bc68c32dffc6f59b352b50e45ce6716e676291165f8",
+      "current_git_blob": "910d02f25f80f0ad5e7ef83b0f41ee01ab6b1891",
+      "consumers": [
+        {
+          "key": "s1.subslice03.support",
+          "index": 132,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 184,
+        "current_line_slots": 184,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true
+      },
+      "note": "CI upload test moves its script import to the shared package export.",
+      "remaining": "Test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, fixture dependencies, actual assertions and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1405",
+      "path": "packages/core/test/test-omni-control.test.ts",
+      "historical_git_blob": "6aa22b6b07807a4f9fd3fca3a16da10fe7519c05",
+      "historical_sha256": "554f811655d221d7c8e7e7348c37d437cff9c498046bafd8deebdd257dd52ef5",
+      "current_git_blob": "b44850cf49931bf805ffc82d32d9a405aae88beb",
+      "consumers": [
+        {
+          "key": "s1.subslice03.support",
+          "index": 133,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 333,
+        "current_line_slots": 607,
+        "removed_line_operations": 6,
+        "added_line_operations": 280,
+        "git_blob_pair_matched": true
+      },
+      "note": "Omni control test expands declared-scope inventory and assertions for owned browser scripts, focused Linux sidecar/Activity/Atlas runtime workflows, exact workflow command identity and historical log receipt identity. Includes mutation controls and exact path/byte-bound evidence classification; this is static wiring/test-source coverage, not native execution evidence.",
+      "remaining": "Test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, fixture dependencies, actual assertions and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1408",
+      "path": "packages/core/test/util/effect-flock.test.ts",
+      "historical_git_blob": "22cdec972eae5f0d7e9c8e7dd77ea249162433ce",
+      "historical_sha256": "a2675c3a70074ba47e1845c8d4af86751a15b803478a93d1d1caeddb4fcf18c3",
+      "current_git_blob": "852237d842676e669a737e5f4436de258cd1e8ed",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 231,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 392,
+        "current_line_slots": 395,
+        "removed_line_operations": 1,
+        "added_line_operations": 4,
+        "git_blob_pair_matched": true
+      },
+      "note": "Effect flock test improves failed-worker diagnostics by including stderr in the assertion output.",
+      "remaining": "Test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, fixture dependencies, actual assertions and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1409",
+      "path": "packages/core/test/util/flock.test.ts",
+      "historical_git_blob": "aa15d5db0f630a326a810ec7fb5ae9fbb5510d33",
+      "historical_sha256": "5c1c9933f32b9d10dc553d906de750e2e28149ce584b130cc181f00587f58c62",
+      "current_git_blob": "f98632daa2316d9c3154550cefff9bbbdf9bd587",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 232,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 430,
+        "current_line_slots": 533,
+        "removed_line_operations": 2,
+        "added_line_operations": 105,
+        "git_blob_pair_matched": true
+      },
+      "note": "Flock tests add scoped exclusive-lock cases for independent process serialization, stable inode, paused live owner and crash recovery, cancelled waiting, bounded observer and corrupted lock refusal.",
+      "remaining": "Test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, fixture dependencies, actual assertions and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1412",
+      "path": "packages/core/test/windows-process-query.hosted.ts",
+      "historical_git_blob": "76605fa025e9d7b388a6e6ebc99fff8ad7d20db3",
+      "historical_sha256": "5f27857477bcdf5cbd93d305dcfe488895f4249de5aac689300dfa2a859a2f17",
+      "current_git_blob": "dd103a0155b3daef014945dc7e0d99448b74ee23",
+      "consumers": [
+        {
+          "key": "s1.subslice03.support",
+          "index": 136,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 399,
+        "current_line_slots": 399,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true
+      },
+      "note": "Hosted Windows process-query fixture adds bounded filesystem cleanup retries.",
+      "remaining": "Test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, fixture dependencies, actual assertions and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1414",
+      "path": "packages/core/vendor/README.md",
+      "historical_git_blob": "40d0c2b0a8e54790420010d8b2a7d75990a5c091",
+      "historical_sha256": "7a9db9610c6d43bedcf630e4dfe3e831cf31128adf88b165337750923db0351f",
+      "current_git_blob": "ee3e8515694a7a5588f7aed14ce39096a186b410",
+      "consumers": [
+        {
+          "key": "s1.subslice03.support",
+          "index": 138,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 44,
+        "current_line_slots": 44,
+        "removed_line_operations": 19,
+        "added_line_operations": 19,
+        "git_blob_pair_matched": true
+      },
+      "note": "Vendor documentation advances HuGR-Lean pin 0.4.0 to 0.6.0 and updates source commit/tree, archive identity, digest and attestation references, verification examples and backward-readable engine stamps. Prior overlay 62 records the pinned vendor archive SHA-256 check; this comparison does not independently attest all registry claims.",
+      "remaining": "Verify delegated implementation, actual contract conformance or applicable runtime/test evidence before body claim admission; documentation and static source do not establish deployed behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1450",
+      "path": "packages/llm/README.md",
+      "historical_git_blob": "e2802692a2f1f079a4157ae8eee301a68e29e5e1",
+      "historical_sha256": "148618e2abd7655c2baf25fa2157d6ea6792be1dbc27222eb97549e5e57cdc16",
+      "current_git_blob": "a3ccf1f4a07fac6d567bcd35e131e590987b984a",
+      "consumers": [
+        {
+          "key": "s1.runtime.llm_turns.l1",
+          "index": 3,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 63,
+        "current_line_slots": 96,
+        "removed_line_operations": 0,
+        "added_line_operations": 33,
+        "git_blob_pair_matched": true
+      },
+      "note": "LLM README adds terminal stream completion, bounded WebSocket receive buffering, request admission and fairness, retry-delay policy and request metric semantics. These are documented contracts, not deployed behavior or benchmark results.",
+      "remaining": "Verify delegated implementation, actual contract conformance or applicable runtime/test evidence before body claim admission; documentation and static source do not establish deployed behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1452",
+      "path": "packages/llm/example/call-sites.md",
+      "historical_git_blob": "a63a13f98679dfee882640876b700397e09f8c4f",
+      "historical_sha256": "a50169cb3c92bf667e98dabb0c30cd3728dac8f8191dc1f1368c930c035e67b8",
+      "current_git_blob": "6bb3dee055db97bbc6136abbdd5f8ec04cb94d43",
+      "consumers": [
+        {
+          "key": "s1.runtime.llm_turns.l1",
+          "index": 5,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 592,
+        "current_line_slots": 594,
+        "removed_line_operations": 0,
+        "added_line_operations": 2,
+        "git_blob_pair_matched": true
+      },
+      "note": "LLM call-site guide adds historical-path advisory for removed monolith paths; old line references are not current implementation anchors.",
+      "remaining": "Verify delegated implementation, actual contract conformance or applicable runtime/test evidence before body claim admission; documentation and static source do not establish deployed behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1461",
+      "path": "packages/llm/src/protocols/bedrock-converse.ts",
+      "historical_git_blob": "c447a1a39d346a39dd29eab59e2f3413ab9f8850",
+      "historical_sha256": "cecbf39d8ec9a0d0837a9eb8e1f9a9966d16fc2c3d284c9e82806f8f0a5989df",
+      "current_git_blob": "bb9ab93d46420c45d3c4967913ebbf40b5ec43aa",
+      "consumers": [
+        {
+          "key": "s1.runtime.llm_providers.l1",
+          "index": 4,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 675,
+        "current_line_slots": 695,
+        "removed_line_operations": 15,
+        "added_line_operations": 35,
+        "git_blob_pair_matched": true
+      },
+      "note": "Bedrock Converse parser distinguishes usage-only metadata from terminal message reason, adds explicit timeout/access/resource/unrecognized provider error mapping and emits finish only with a recorded reason.",
+      "remaining": "Verify delegated implementation, actual contract conformance or applicable runtime/test evidence before body claim admission; documentation and static source do not establish deployed behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1462",
+      "path": "packages/llm/src/protocols/bedrock-event-stream.ts",
+      "historical_git_blob": "d07d7de475993df317e4018b235b094ac9ec25d4",
+      "historical_sha256": "a5f10a507f7ffd7c0c0382ef7a772aaf2b5037791d31bcef1d775d3f28be45a8",
+      "current_git_blob": "6fc770a4abda031e9abf76125b181b61c17e3171",
+      "consumers": [
+        {
+          "key": "s1.runtime.llm_providers.l1",
+          "index": 5,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 88,
+        "current_line_slots": 109,
+        "removed_line_operations": 0,
+        "added_line_operations": 21,
+        "git_blob_pair_matched": true
+      },
+      "note": "Bedrock event-stream decoder maps unknown exception-type frames to explicit unrecognized exception events while retaining known event types.",
+      "remaining": "Verify delegated implementation, actual contract conformance or applicable runtime/test evidence before body claim admission; documentation and static source do not establish deployed behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1463",
+      "path": "packages/llm/src/protocols/gemini.ts",
+      "historical_git_blob": "c4bb9476a49dd6f53d98f323063cb67794b45f16",
+      "historical_sha256": "4e68b8c697969cdfdcd8324fd395e8af30fb0f09797fad1453d97c3efee5b610",
+      "current_git_blob": "115d88729b7c2cd39715e751f540a9009c66e023",
+      "consumers": [
+        {
+          "key": "s1.runtime.llm_providers.l1",
+          "index": 6,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 513,
+        "current_line_slots": 526,
+        "removed_line_operations": 1,
+        "added_line_operations": 14,
+        "git_blob_pair_matched": true
+      },
+      "note": "Gemini parser recognizes prompt-feedback block reason, records blocked state and maps otherwise unknown blocked finish to content-filter.",
+      "remaining": "Verify delegated implementation, actual contract conformance or applicable runtime/test evidence before body claim admission; documentation and static source do not establish deployed behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1467",
+      "path": "packages/llm/src/protocols/openai-responses.ts",
+      "historical_git_blob": "7281d1ba2fe664db26a0ff5fbf2cb0eb99aca503",
+      "historical_sha256": "3f097c0228e1d579c602569292b443459dc802bc8b9f10387e66c0c67beda46e",
+      "current_git_blob": "e694599a9bc043c0be8b96f9daa8d18f9126a9b9",
+      "consumers": [
+        {
+          "key": "s1.runtime.llm_providers.l1",
+          "index": 10,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 1016,
+        "current_line_slots": 1020,
+        "removed_line_operations": 2,
+        "added_line_operations": 6,
+        "git_blob_pair_matched": true
+      },
+      "note": "OpenAI Responses hosted-item result conversion treats failed or incomplete status as an error, including a status fallback when explicit error data is absent.",
+      "remaining": "Verify delegated implementation, actual contract conformance or applicable runtime/test evidence before body claim admission; documentation and static source do not establish deployed behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1496",
+      "path": "packages/llm/src/route/client.ts",
+      "historical_git_blob": "5f064512f9ff1b449137778440eb0fd6b86c8131",
+      "historical_sha256": "d5dea2096bdab9ef55e1d9593d5eb5e05adf0c7c873b5cfc8671b73b322e37c1",
+      "current_git_blob": "e6eb2b6f4ee00d1989b56683f862b19532d6f60d",
+      "consumers": [
+        {
+          "key": "s1.runtime.llm_turns.l1",
+          "index": 15,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 437,
+        "current_line_slots": 462,
+        "removed_line_operations": 9,
+        "added_line_operations": 34,
+        "git_blob_pair_matched": true
+      },
+      "note": "LLM client wraps parsed streams in per-consumption terminal tracking, rejects full streams ending without finish/provider-error, preserves interruption-only causes and emits provider error metrics. Client runtime obtains shared admission service or constructs a default.",
+      "remaining": "Verify delegated implementation, actual contract conformance or applicable runtime/test evidence before body claim admission; documentation and static source do not establish deployed behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1500",
+      "path": "packages/llm/src/route/index.ts",
+      "historical_git_blob": "48f4b7bc33929c464d37e87425bfe0ffb18a9b71",
+      "historical_sha256": "ffe5b726c5188cda1655ab4bad7b1dc185d2df791681173bd438d0adc1f95b46",
+      "current_git_blob": "d269f87ff7507080301ce2cad2887eb976a99fd6",
+      "consumers": [
+        {
+          "key": "s1.runtime.llm_turns.l1",
+          "index": 19,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 26,
+        "current_line_slots": 27,
+        "removed_line_operations": 0,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true
+      },
+      "note": "Route public index exports RequestAdmission.",
+      "remaining": "Verify delegated implementation, actual contract conformance or applicable runtime/test evidence before body claim admission; documentation and static source do not establish deployed behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1503",
+      "path": "packages/llm/src/route/transport/index.ts",
+      "historical_git_blob": "fde9d6c4154aaff56c7f908d153f03a0a5a7617a",
+      "historical_sha256": "037451e37c0cf36a5be4b030370c9a3e749c98cf9f5b3e43f34ffc491c4e75b4",
+      "current_git_blob": "e405b20aa93d5bf201cc530eaf2eb0cab98d62ff",
+      "consumers": [
+        {
+          "key": "s1.runtime.llm_turns.l1",
+          "index": 22,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 34,
+        "current_line_slots": 36,
+        "removed_line_operations": 0,
+        "added_line_operations": 2,
+        "git_blob_pair_matched": true
+      },
+      "note": "Transport context interface adds optional RequestAdmission interface.",
+      "remaining": "Verify delegated implementation, actual contract conformance or applicable runtime/test evidence before body claim admission; documentation and static source do not establish deployed behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1510",
+      "path": "packages/llm/src/schema/options.ts",
+      "historical_git_blob": "fd4f8891921ca458ff6ffe9602e15f1732e6547a",
+      "historical_sha256": "e0d71751715d707c735e927be0e1f30488fbd98ed3630675acc16fd531b1b867",
+      "current_git_blob": "5f22f56dd7fd58d0b78d578f9b743b430178444d",
+      "consumers": [
+        {
+          "key": "s1.runtime.llm_turns.l1",
+          "index": 29,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 279,
+        "current_line_slots": 261,
+        "removed_line_operations": 21,
+        "added_line_operations": 3,
+        "git_blob_pair_matched": true
+      },
+      "note": "LLM options module replaces local GenerationOptions and ProviderOptions declarations with imports/re-exports from shared schema. The local declarations are removed; shared schema equivalence remains a delegated comparison.",
+      "remaining": "Verify delegated implementation, actual contract conformance or applicable runtime/test evidence before body claim admission; documentation and static source do not establish deployed behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1520",
+      "path": "packages/llm/test/executor.test.ts",
+      "historical_git_blob": "811f7a9ffe7b606a4f42fb34175d7f35325f8525",
+      "historical_sha256": "bdfd2c5d775f7c4663ae4b146a759842f13b1f245e4619160e5128fd759b2e09",
+      "current_git_blob": "2083b2f1c3bdc9224e8ef053916c91ad1a8c28ef",
+      "consumers": [
+        {
+          "key": "s1.runtime.llm_recording.l1",
+          "index": 10,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 459,
+        "current_line_slots": 463,
+        "removed_line_operations": 3,
+        "added_line_operations": 7,
+        "git_blob_pair_matched": true
+      },
+      "note": "Executor test extends Retry-After case beyond the exponential backoff cap and asserts no early request before the full delay.",
+      "remaining": "Test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, fixture dependencies, actual assertions and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1546",
+      "path": "packages/llm/test/provider/openai-chat.test.ts",
+      "historical_git_blob": "2cc0429d2c9355b654ff2bd12571c89fd4c1cb0f",
+      "historical_sha256": "95df860b550dd2b499a9d8f07ce5f5e2510805eb68f26a17deed534821ded29b",
+      "current_git_blob": "00df58d4b72c9edf19d41257511b25f84ebb51b8",
+      "consumers": [
+        {
+          "key": "s1.runtime.llm_recording.l1",
+          "index": 36,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 675,
+        "current_line_slots": 684,
+        "removed_line_operations": 4,
+        "added_line_operations": 13,
+        "git_blob_pair_matched": true
+      },
+      "note": "OpenAI chat test now captures streamed events before terminal failure and independently asserts both stream and generate reject missing finish.",
+      "remaining": "Test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, fixture dependencies, actual assertions and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1571",
+      "path": "packages/plugin/src/tool.ts",
+      "historical_git_blob": "cdf9a933f496db2a00907a4f388220715aec0097",
+      "historical_sha256": "62423741f0e96fece2e8292e724774717c16f6cdc9ffbfcf1dd3a37d261a2c3c",
+      "current_git_blob": "00591ce91d9cc4cce8c73f1f2e049b620f4f46b7",
+      "consumers": [
+        {
+          "key": "s1.runtime.plugin.l1",
+          "index": 7,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 78,
+        "current_line_slots": 80,
+        "removed_line_operations": 0,
+        "added_line_operations": 2,
+        "git_blob_pair_matched": true
+      },
+      "note": "Plugin tool public entry exports sdkPackageMetadata from package-metadata.js; implementation and package resolution remain delegated.",
+      "remaining": "Verify delegated implementation, actual contract conformance or applicable runtime/test evidence before body claim admission; documentation and static source do not establish deployed behavior.",
+      "semantic_admission": "PENDING"
+    }
+  ],
+  "limits": [
+    "All 27 frozen H/P Git blob pairs matched. 26 full changed-line comparisons and one full normalized line comparison accounting for 3,296 historical and 3,400 current line slots, 240 qualifier-only line matches and every residual operation. Normalization is not semantic or fixture equivalence.",
+    "Queue positions 365–391 (one-based) complete. Prior targeted groups closed by overlays 70–72; global reconciliation of all ledger identities and overlays is separate.",
+    "Test sources are not passing tests. No product edits, CI rerun or independent model calls. Delegated implementation, behavioral evidence, body applicability, independent semantic judgment, native binding, publication and activation remain pending."
+  ],
+  "state": "STATIC_SOURCE_QUEUE_COMPLETE_NOT_ADMITTED"
+}
