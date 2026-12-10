@@ -687,3 +687,34 @@ it.live("Plugin Mode status wire: real Location registry, isolated host observat
     untouched()
   }),
 )
+
+it.live("Plugin Mode generic login wire: selected adapter owns sign-in and legacy routes are unchanged", () =>
+  Effect.gen(function* () {
+    const fixture = yield* ModelExecutionFixture.setup
+    const before = yield* fixture.snapshot()
+    const base = "/api/provider/execution-hosts"
+    const started = yield* fixture.request(base + "/claude-code/login", {})
+    expect(started.status).toBe(200)
+    expect(yield* json(started)).toMatchObject({
+      location: { directory: fixture.directory },
+      data: { kind: "browser-code", url: "https://login.example.test/authorize?state=fixture" },
+    })
+    for (const code of ["fixture#state", "other"]) {
+      const submitted = yield* fixture.request(base + "/claude-code/login/code", { code })
+      expect(submitted.status).toBe(200)
+      expect(yield* json(submitted)).toMatchObject({ data: code === "fixture#state" })
+    }
+    for (const engine of ["wire-unqualified", "fixture-missing"]) {
+      expect((yield* fixture.request(base + "/" + engine + "/login", {})).status).toBe(503)
+      expect((yield* fixture.request(base + "/" + engine + "/login/code", { code: "fixture" })).status).toBe(503)
+    }
+    expect((yield* fixture.request(base + "/Bad%20Engine/login", {})).status).toBe(400)
+    const invalid = yield* fixture.request(base + "/claude-code/login/code", { code: "private\nfixture" })
+    expect(invalid.status).toBe(503)
+    expect(JSON.stringify(yield* json(invalid))).not.toContain("private")
+    expect((yield* fixture.request("/api/provider/claude-code/login", {})).status).toBe(503)
+    expect(yield* json(yield* fixture.request("/api/provider/claude-code/login/code", { code: "fixture#state" }))).toBe(false)
+    expect(yield* fixture.snapshot()).toEqual(before)
+    untouched()
+  }),
+)

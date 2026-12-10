@@ -384,3 +384,22 @@ test("the real Claude adapter reports fresh account observations through the sha
     expect(state.reads).toBe(5)
   }).pipe(Effect.provide(TestClock.layer())), observedSDK)
 })
+
+test.skipIf(process.platform === "win32")("registry login dispatch uses the same official Claude account service as the legacy route", async () => {
+  await using fake = await cli()
+  const result = await withAccount({ ORCHESTRA_CLAUDE_CODE_EXECUTABLE: fake.file, PATH: process.env.PATH }, (account) =>
+    Effect.gen(function* () {
+      const host = yield* ClaudeCodeHost.make.pipe(
+        Effect.provide(sdk),
+        Effect.provideService(ClaudeCodeAccount.Service, account),
+        Effect.provideService(ClaudeCodeSDK.Environment, {}),
+      )
+      const registry = ExecutionHost.of([host])
+      const idle = yield* ExecutionHost.submitLoginCode(registry, host.id, "good#state")
+      const started = yield* ExecutionHost.startLogin(registry, host.id)
+      const sent = yield* account.sendCode("good#state")
+      return { idle, started, sent }
+    }),
+  )
+  expect(result).toEqual({ idle: false, started: { kind: "browser-code", url: URL }, sent: true })
+})

@@ -240,9 +240,29 @@ export interface AccountPort {
   readonly observe: Effect.Effect<AccountObservation>
   /** Whether the registered adapter implements an official sign-in action; not an entitlement claim. */
   readonly login: ModelExecution.HostLoginSupport
+  /** Optional for legacy adapters. The official harness owns the sign-in process and credential storage. */
+  readonly signIn?: {
+    readonly kind: "browser-code"
+    readonly start: Effect.Effect<{ readonly url: string }, unknown>
+    readonly submitCode: (code: string) => Effect.Effect<boolean, unknown>
+  }
 }
 
 export type Status = ModelExecution.HostStatus
+
+/** A public login failure never carries the adapter's stderr, OAuth code, credential or raw error. */
+export class LoginError extends Schema.TaggedErrorClass<LoginError>()("ExecutionHost.LoginError", {
+  reason: Schema.Literals(["unavailable", "failed", "invalid-response", "invalid-code"]),
+}) {
+  override get message() {
+    switch (this.reason) {
+      case "unavailable": return "Official harness sign-in is unavailable"
+      case "failed": return "Official harness sign-in failed"
+      case "invalid-response": return "The harness returned an invalid sign-in URL"
+      case "invalid-code": return "The sign-in code is invalid"
+    }
+  }
+}
 
 export interface Interface {
   readonly id: string
@@ -298,6 +318,53 @@ export interface Registry {
   /** Legacy embedding registries may only implement lookup. */
   readonly all?: () => ReadonlyArray<Interface>
 }
+
+/** Resolve by registered engine identity only, without catalog, execution, or a second registry. */
+function signIn(registry: Registry, engine: string) {
+  return Effect.suspend(() => {
+    const host = registry.get(engine)
+    const action = host?.account?.signIn
+    return host?.id === engine && host.account?.login === "supported" && action?.kind === "browser-code"
+      ? Effect.succeed(action)
+      : Effect.fail(new LoginError({ reason: "unavailable" }))
+  })
+}
+
+function safeLogin<A>(effect: Effect.Effect<A, unknown>) {
+  return effect.pipe(Effect.catchCause((cause) =>
+    Cause.hasInterrupts(cause)
+      ? Effect.failCause(cause).pipe(Effect.orDie)
+      : Effect.fail(new LoginError({ reason: "failed" })),
+  ))
+}
+
+export const startLogin = Effect.fn("ExecutionHost.startLogin")(function* (
+  registry: Registry, engine: string,
+): Effect.fn.Return<ModelExecution.HostLoginStart, LoginError> {
+  const action = yield* signIn(registry, engine)
+  const result = yield* safeLogin(action.start)
+  const url = yield* Effect.try({
+    try: () => {
+      if (typeof result.url !== "string" || result.url.length > 8192) throw new Error("Invalid URL")
+      const parsed = new URL(result.url)
+      if (parsed.protocol !== "https:" || parsed.username || parsed.password) throw new Error("Invalid URL")
+      return result.url
+    },
+    catch: () => new LoginError({ reason: "invalid-response" }),
+  })
+  return { kind: action.kind, url }
+})
+
+export const submitLoginCode = Effect.fn("ExecutionHost.submitLoginCode")(function* (
+  registry: Registry, engine: string, code: string,
+): Effect.fn.Return<boolean, LoginError> {
+  const action = yield* signIn(registry, engine)
+  // A pasted code belongs to one official sign-in. Do not admit multi-line input or echo it in any error.
+  const clean = code.trim()
+  if (!clean || clean.length > 4096 || /[\x00-\x1f\x7f]/.test(clean))
+    return yield* Effect.fail(new LoginError({ reason: "invalid-code" }))
+  return yield* safeLogin(Effect.suspend(() => action.submitCode(clean)))
+})
 
 /** The status view uses the execution registry itself; it never owns a second host or credential registry. */
 export const status = Effect.fn("ExecutionHost.status")(function* (registry: Registry, engine: string): Effect.fn.Return<Status> {

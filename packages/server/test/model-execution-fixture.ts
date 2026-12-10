@@ -66,7 +66,15 @@ const hosts = Layer.succeed(
     {
       id: "claude-code",
       stateKey: "wireFixture",
-      account: { observe: Effect.succeed({ installation: "installed", authentication: "signed-in" }), login: "supported" },
+      account: {
+        observe: Effect.succeed({ installation: "installed", authentication: "signed-in" }),
+        login: "supported",
+        signIn: {
+          kind: "browser-code",
+          start: Effect.succeed({ url: "https://login.example.test/authorize?state=fixture" }),
+          submitCode: (code) => Effect.succeed(code === "fixture#state"),
+        },
+      },
       // This fixture declares a registered host's answer. Actual Claude eligibility was verified in its own package.
       describeModel: () =>
         Effect.suspend((): Effect.Effect<ExecutionHost.Decision> => {

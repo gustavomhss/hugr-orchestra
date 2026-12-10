@@ -117,6 +117,11 @@ export const make = Effect.gen(function* () {
     account: {
       observe: account.observation ?? Effect.succeed(ExecutionHost.UNKNOWN_ACCOUNT),
       login: account.observation ? "supported" : "unknown",
+      ...(account.observation ? { signIn: {
+        kind: "browser-code" as const,
+        start: account.startLogin,
+        submitCode: account.sendCode,
+      } } : {}),
     } satisfies ExecutionHost.AccountPort,
     describeModel: Effect.fn("ClaudeCodeHost.describeModel")(function* (
       input: Parameters<ExecutionHost.Interface["describeModel"]>[0],

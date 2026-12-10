@@ -73,6 +73,35 @@ export const ProviderGroup = HttpApiGroup.make("server.provider")
       })),
   )
   .add(
+    HttpApiEndpoint.post("provider.executionHosts.login", "/api/provider/execution-hosts/:engine/login", {
+      params: { engine: Agent.EngineID },
+      query: LocationQuery,
+      success: Location.response(ModelExecution.HostLoginStart),
+      error: ServiceUnavailableError,
+    })
+      .annotateMerge(locationQueryOpenApi)
+      .annotateMerge(OpenApi.annotations({
+        identifier: "v2.provider.executionHosts.login",
+        summary: "Start the registered harness's official sign-in",
+        description: "Only an implemented adapter-owned sign-in flow is available. No credential or model prompt is returned.",
+      })),
+  )
+  .add(
+    HttpApiEndpoint.post("provider.executionHosts.loginCode", "/api/provider/execution-hosts/:engine/login/code", {
+      params: { engine: Agent.EngineID },
+      query: LocationQuery,
+      payload: Schema.Struct({ code: Schema.String }),
+      success: Location.response(Schema.Boolean),
+      error: ServiceUnavailableError,
+    })
+      .annotateMerge(locationQueryOpenApi)
+      .annotateMerge(OpenApi.annotations({
+        identifier: "v2.provider.executionHosts.loginCode",
+        summary: "Submit an official harness sign-in code",
+        description: "Pass the owner's code to the registered adapter's running sign-in. Never echo the code in the response.",
+      })),
+  )
+  .add(
     HttpApiEndpoint.get("provider.claudeCode.account", "/api/provider/claude-code/account", {
       success: ClaudeCodeAccount,
     }).annotateMerge(

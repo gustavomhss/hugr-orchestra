@@ -83,3 +83,10 @@ export type HostStatus = typeof HostStatus.Type
 
 /** Null is a legacy registry without enumeration; an empty array means there are no registered hosts. */
 export const HostStatusList = Schema.NullOr(Schema.Array(HostStatus)).annotate({ identifier: "ExecutionHost.StatusList" })
+
+/** The only currently implemented official login flow; no provider tokens or credential source are returned. */
+export const HostLoginStart = Schema.Struct({
+  kind: Schema.Literal("browser-code"),
+  url: Schema.String,
+}).annotate({ identifier: "ExecutionHost.LoginStart" })
+export type HostLoginStart = typeof HostLoginStart.Type

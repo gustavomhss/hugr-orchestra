@@ -97,3 +97,49 @@ describe("Plugin Mode account observations", () => {
     expect(await Effect.runPromise(ExecutionHost.statuses({ get: () => undefined }))).toBeUndefined()
   })
 })
+
+test("official login dispatch resolves only the selected host, sanitizes failures and never evaluates model readiness", async () => {
+  const calls: string[] = []
+  const first: ExecutionHost.Interface = {
+    ...host("fixture-browser", "browserState"),
+    describeModel: () => Effect.die("Unexpected model assessment"),
+    account: {
+      observe: Effect.die("Unexpected observation"),
+      login: "supported",
+      signIn: {
+        kind: "browser-code",
+        start: Effect.sync(() => { calls.push("start"); return { url: "https://login.example.test/authorize?state=fixture" } }),
+        submitCode: (code) => Effect.sync(() => { calls.push("code"); return code === "fixture#state" }),
+      },
+    },
+  }
+  const unsupported: ExecutionHost.Interface = {
+    ...host("fixture-metadata-only", "metadataState"),
+    account: { observe: Effect.succeed(ExecutionHost.UNKNOWN_ACCOUNT), login: "supported" },
+  }
+  const invalid: ExecutionHost.Interface = {
+    ...host("fixture-invalid", "invalidState"),
+    account: { ...first.account!, signIn: { ...first.account!.signIn!, start: Effect.succeed({ url: "javascript:alert(1)" }) } },
+  }
+  const failing: ExecutionHost.Interface = {
+    ...host("fixture-failing", "failingState"),
+    account: { ...first.account!, signIn: { ...first.account!.signIn!, start: Effect.fail(new Error("private fixture diagnostics")) } },
+  }
+  const registry = ExecutionHost.of([first, unsupported, invalid, failing])
+  expect(await Effect.runPromise(ExecutionHost.startLogin(registry, first.id))).toEqual({
+    kind: "browser-code", url: "https://login.example.test/authorize?state=fixture",
+  })
+  expect(await Effect.runPromise(ExecutionHost.submitLoginCode(registry, first.id, " fixture#state "))).toBe(true)
+  expect(await Effect.runPromise(ExecutionHost.submitLoginCode(registry, first.id, "other"))).toBe(false)
+  for (const id of ["fixture-missing", unsupported.id, "orchestra"]) {
+    expect((await Effect.runPromise(ExecutionHost.startLogin(registry, id).pipe(Effect.flip))).reason).toBe("unavailable")
+    expect((await Effect.runPromise(ExecutionHost.submitLoginCode(registry, id, "fixture").pipe(Effect.flip))).reason).toBe("unavailable")
+  }
+  for (const code of ["", "one\ntwo", "x".repeat(4097)])
+    expect((await Effect.runPromise(ExecutionHost.submitLoginCode(registry, first.id, code).pipe(Effect.flip))).reason).toBe("invalid-code")
+  expect((await Effect.runPromise(ExecutionHost.startLogin(registry, invalid.id).pipe(Effect.flip))).reason).toBe("invalid-response")
+  const error = await Effect.runPromise(ExecutionHost.startLogin(registry, failing.id).pipe(Effect.flip))
+  expect(error.reason).toBe("failed")
+  expect(error.message).not.toContain("private fixture diagnostics")
+  expect(calls).toEqual(["start", "code", "code"])
+})

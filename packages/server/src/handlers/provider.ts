@@ -38,6 +38,28 @@ export const ProviderHandler = HttpApiBuilder.group(Api, "server.provider", (han
         }),
       )
       .handle(
+        "provider.executionHosts.login",
+        Effect.fn(function* (ctx) {
+          const hosts = yield* ExecutionHost.Service
+          return yield* response(ExecutionHost.startLogin(hosts, ctx.params.engine).pipe(
+            Effect.catchTag("ExecutionHost.LoginError", (error) =>
+              Effect.fail(new ServiceUnavailableError({ message: error.message, service: ctx.params.engine })),
+            ),
+          ))
+        }),
+      )
+      .handle(
+        "provider.executionHosts.loginCode",
+        Effect.fn(function* (ctx) {
+          const hosts = yield* ExecutionHost.Service
+          return yield* response(ExecutionHost.submitLoginCode(hosts, ctx.params.engine, ctx.payload.code).pipe(
+            Effect.catchTag("ExecutionHost.LoginError", (error) =>
+              Effect.fail(new ServiceUnavailableError({ message: error.message, service: ctx.params.engine })),
+            ),
+          ))
+        }),
+      )
+      .handle(
         "provider.claudeCode.account",
         Effect.fn(function* () {
           const account = yield* ClaudeCodeAccount.Service

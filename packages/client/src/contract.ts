@@ -105,6 +105,8 @@ export const endpointNames = {
   "integration.disconnect": "disconnect",
   "provider.executionHosts.list": "executionHosts",
   "provider.executionHosts.status": "executionHostStatus",
+  "provider.executionHosts.login": "executionHostLogin",
+  "provider.executionHosts.loginCode": "executionHostLoginCode",
   "provider.claudeCode.account": "claudeCodeAccount",
   "provider.claudeCode.login": "claudeCodeLogin",
   "provider.claudeCode.loginCode": "claudeCodeLoginCode",

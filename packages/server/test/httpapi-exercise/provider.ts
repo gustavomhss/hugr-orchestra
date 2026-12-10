@@ -20,4 +20,19 @@ export const providerScenarios: Scenario[] = [
       const decoded = Schema.decodeUnknownSync(ModelExecution.HostStatus)(value)
       check(decoded.id === "fixture-missing" && decoded.registration === "unregistered", "unknown identity stays unregistered")
     })),
+  http.protected.post("/api/provider/execution-hosts/{engine}/login", "v2.provider.executionHosts.login")
+    .at((ctx) => ({
+      path: route("/api/provider/execution-hosts/{engine}/login", { engine: "fixture-missing" }),
+      headers: ctx.headers(),
+    }))
+    .probe({ path: "/api/provider/execution-hosts/fixture-missing/login" })
+    .status(503),
+  http.protected.post("/api/provider/execution-hosts/{engine}/login/code", "v2.provider.executionHosts.loginCode")
+    .at((ctx) => ({
+      path: route("/api/provider/execution-hosts/{engine}/login/code", { engine: "fixture-missing" }),
+      headers: ctx.headers(),
+      body: { code: "fixture" },
+    }))
+    .probe({ path: "/api/provider/execution-hosts/fixture-missing/login/code", body: { code: "fixture" } })
+    .status(503),
 ]
