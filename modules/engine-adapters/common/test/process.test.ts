@@ -6,8 +6,9 @@ import { fileURLToPath } from "node:url"
 import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
 import { AppProcess } from "@orchestra/core/process"
 import { expectSpawn } from "@orchestra/core/test/fixture/omni-expect"
-import { Effect, Exit, Fiber } from "effect"
+import { Cause, Effect, Exit, Fiber } from "effect"
 import { AcpProcess } from "../src/acp-process"
+import { NdjsonProcess } from "../src/ndjson-process"
 
 const processes = AppNodeBuilder.build(AppProcess.node)
 
@@ -96,5 +97,49 @@ test.skipIf(process.platform !== "linux")("unexpected subprocess exit rejects th
     executable: f.executable, args: ["fixture-acp", "--stdio"], cwd: f.directory, env: f.env, onUpdate: () => {},
   }, (session) => attempt(() => session.prompt("exit"))).pipe(Effect.exit))
   expect(Exit.isFailure(result)).toBe(true)
+  expect(gone(await f.pid())).toBe(true)
+})
+
+
+test.skipIf(process.platform !== "linux")("fragmented UTF-8 notifications survive unchanged across the common process bridge", async () => {
+  expectSpawn(import.meta.path)
+  await using f = await fixture("split")
+  const updates: string[] = []
+  const answer = await run(AcpProcess.withSession({
+    executable: f.executable, args: ["fixture-acp", "--stdio"], cwd: f.directory, env: f.env,
+    onUpdate: ({ update }) => {
+      if (update.sessionUpdate === "agent_message_chunk" && update.content.type === "text") updates.push(update.content.text)
+    },
+  }, (session) => attempt(() => session.prompt("fragmented"))))
+  expect(answer.stopReason).toBe("end_turn")
+  expect(updates).toEqual(["fixture café ☕"])
+  expect(gone(await f.pid())).toBe(true)
+})
+
+test.skipIf(process.platform !== "linux")("an oversized partial NDJSON frame fails the owning ACP scope without waiting for a newline", async () => {
+  expectSpawn(import.meta.path)
+  await using f = await fixture("oversized")
+  const result = await run(AcpProcess.withSession({
+    executable: f.executable, args: ["fixture-acp", "--stdio"], cwd: f.directory, env: f.env, onUpdate: () => {},
+  }, (session) => attempt(() => session.prompt("bounded"))).pipe(
+    Effect.timeout("10 seconds"),
+    Effect.exit,
+  ))
+  expect(Exit.isFailure(result)).toBe(true)
+  if (Exit.isFailure(result)) expect(String(Cause.squash(result.cause))).toContain("stdout exceeded the NDJSON frame budget")
+  expect(gone(await f.pid())).toBe(true)
+})
+
+test.skipIf(process.platform !== "linux")("outbound frame budget fails before an oversized request can be written in full", async () => {
+  expectSpawn(import.meta.path)
+  await using f = await fixture("normal")
+  const result = await run(AcpProcess.withSession({
+    executable: f.executable, args: ["fixture-acp", "--stdio"], cwd: f.directory, env: f.env, onUpdate: () => {},
+  }, (session) => attempt(() => session.prompt("x".repeat(NdjsonProcess.MAX_FRAME_BYTES)))).pipe(
+    Effect.timeout("10 seconds"),
+    Effect.exit,
+  ))
+  expect(Exit.isFailure(result)).toBe(true)
+  if (Exit.isFailure(result)) expect(String(Cause.squash(result.cause))).toContain("stdin exceeded the NDJSON frame budget")
   expect(gone(await f.pid())).toBe(true)
 })

@@ -7,7 +7,7 @@ Shared ACP transport for Plugin Mode: connection negotiation, exact session resu
 ## Public entry points and consumers
 
 - `./acp-session`: one native conversation over caller-owned byte streams; the adapter chooses exact model/thought-level values and receives native notifications.
-- `./acp-process`: one scoped subprocess, with a resolved executable, fixed trusted arguments and caller-owned environment.
+- `./acp-process`: ACP setup and use over an internal protocol-neutral NDJSON subprocess bridge, with a resolved executable, fixed trusted arguments and caller-owned environment. The bridge enforces a 4 MiB per-line byte budget in each direction, independent of the SDK, and fails the owning scope when the budget or input pipe fails.
 - `./acp-output`: text/reasoning qualification projection to canonical LLM events; unsupported content or native tool observations fail qualification. No inferred usage or tool settlement.
 - Gemini uses the transport through its existing entrypoints; its scripted peer also exercises the shared projection. No provider is enabled by this module.
 
