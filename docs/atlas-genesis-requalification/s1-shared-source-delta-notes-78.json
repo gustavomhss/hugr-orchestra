@@ -1,0 +1,908 @@
+{
+  "schema": "genesis-s1-shared-source-delta-notes/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "routing": {
+    "path": "docs/atlas-genesis-requalification/s1-shared-source-routing-61.json",
+    "git_blob_sha": "0f070907138762ce8dd160bdcc98edd0ff1d0b29",
+    "commit": "18f4a662d2bd5457922418c40facaf804dd5396b"
+  },
+  "previous": {
+    "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-77.json",
+    "git_blob_sha": "00a902836830a37a7b3659efb3955e34b7da8868",
+    "commit": "18f4a662d2bd5457922418c40facaf804dd5396b"
+  },
+  "counts": {
+    "noted_groups": 32,
+    "noted_edges": 32,
+    "complete_static_comparisons": 32,
+    "targeted_static_comparisons": 0,
+    "targeted_edges": 0,
+    "cumulative_noted_groups": 340,
+    "cumulative_noted_edges": 504,
+    "cumulative_complete_static_comparisons": 340,
+    "cumulative_targeted_static_comparisons": 0,
+    "cumulative_targeted_edges": 0,
+    "groups_without_notes": 51,
+    "edges_without_notes": 51
+  },
+  "entries": [
+    {
+      "id": "S1-R-1158",
+      "path": "packages/core/test/board-ci.test.ts",
+      "historical_git_blob": "01e200e7bf1208426e7964cc50169c9a7054642f",
+      "historical_sha256": "6eea235bf5a8c411d1dc7b32474a824890c3c507ec4808067e8cd15dbdd71793",
+      "current_git_blob": "ecd5b09984f04dfd289e2a36cefef9ab582ddaa4",
+      "consumers": [
+        {
+          "key": "s1.core.automation",
+          "index": 239,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 178,
+        "current_line_slots": 357,
+        "removed_line_operations": 2,
+        "added_line_operations": 181,
+        "git_blob_pair_matched": true
+      },
+      "note": "Board CI tests add a mocked workflow/receipt transport and cases for input tree drift, complete affected-package qualification, partial versus full workflow dispatch identity, retry attempt identity, unsupported receipt capability, missing matrix members and artifact eligibility. Producer completion assertions distinguish request IDs, attempts and input/job mismatches.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1160",
+      "path": "packages/core/test/board-github.test.ts",
+      "historical_git_blob": "121f0daad1e34747c36c17cbb464348fa0fbfe8f",
+      "historical_sha256": "a2f2863a4da345bc555dd64f42690611ea1f842e995b7e5d353e44b6d9883a66",
+      "current_git_blob": "4fc1218510c1305a54b4782481a21fa38e3ac2bf",
+      "consumers": [
+        {
+          "key": "s1.core.automation",
+          "index": 241,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 534,
+        "current_line_slots": 622,
+        "removed_line_operations": 183,
+        "added_line_operations": 271,
+        "git_blob_pair_matched": true,
+        "supplemental_identities": [
+          {
+            "path": "packages/core/test/fixture/board-github.ts",
+            "git_blob_sha": "797a9678d409f39e091bda385c398be8420cfcaa",
+            "scope": "destination identity only",
+            "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66"
+          }
+        ]
+      },
+      "note": "Board GitHub tests extract the inline mock into fixture/board-github and add revision-attested PR association and billing tests: legacy watermarks, concurrent edit/undo, invalid attempt metadata, historical reruns, PR reassociation, unknown timing, pagination and malformed listings, and terminal-move concurrency. Prior measured values and attestation freshness are treated separately.",
+      "remaining": "The imported fixture destination is identified at the frozen baseline, but its expanded behavior is not qualified by the original-path comparison. This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1163",
+      "path": "packages/core/test/board-queue-scoped.test.ts",
+      "historical_git_blob": "9afea5b88de188782979a6fc6850c7403e6ec15c",
+      "historical_sha256": "523859f420cd81568c970b2978890dbd59e2f6b7a56b4c28d88d7bbd4c32b52a",
+      "current_git_blob": "96b6858f088b7a7a11877e071e84d712c79c48a5",
+      "consumers": [
+        {
+          "key": "s1.core.automation",
+          "index": 244,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 276,
+        "current_line_slots": 304,
+        "removed_line_operations": 11,
+        "added_line_operations": 39,
+        "git_blob_pair_matched": true
+      },
+      "note": "Scoped Board queue tests switch to the scoped fixture and add admission assertions for whole-package, current-plan receipts; null, file-subset and wrong-plan evidence are refused.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1164",
+      "path": "packages/core/test/board-queue.test.ts",
+      "historical_git_blob": "8ded9fcbbcd0b414bbea9ed2e43a6e36ab931f78",
+      "historical_sha256": "9f75b5fe9d6cea03242d2e40a1db43602fe984a48134e1635c6d3510c010aec8",
+      "current_git_blob": "17fb55aec5479a0787a37197ccbac6bcf63de3ee",
+      "consumers": [
+        {
+          "key": "s1.core.automation",
+          "index": 245,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 324,
+        "current_line_slots": 502,
+        "removed_line_operations": 3,
+        "added_line_operations": 181,
+        "git_blob_pair_matched": true
+      },
+      "note": "Board queue tests add review receipt fixtures and admission cases for open FIX_FIRST/REJECT, completed host request ordering, admission-time recheck, independent plan/code gates, malformed or unlinked evidence and legacy v1 projection. Shipped receipt assertion added.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1166",
+      "path": "packages/core/test/board-spend.test.ts",
+      "historical_git_blob": "b66779a62d23d57f31cb00ddc6dfc8c638277ce1",
+      "historical_sha256": "420488825462c710fc3ea6ecb5044dbedab3561aff545fd026864de0320dec88",
+      "current_git_blob": "85e05cc8ceeca8f9c67539cd0df85d58828bd362",
+      "consumers": [
+        {
+          "key": "s1.core.automation",
+          "index": 247,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 81,
+        "current_line_slots": 81,
+        "removed_line_operations": 2,
+        "added_line_operations": 2,
+        "git_blob_pair_matched": true
+      },
+      "note": "Board spend test updates unavailable GitHub Actions measurements terminology while preserving explicit not-metered state.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1167",
+      "path": "packages/core/test/board-tools.test.ts",
+      "historical_git_blob": "9e86af6b0352c1649a26ad2a67a0eab9a90ea7c7",
+      "historical_sha256": "9fb29c97356ace68047929b92c90d35a5927a0f59c93a5c927a7f92693ffa365",
+      "current_git_blob": "25b83583aedcc67c3139f502d2cc50593b44d3a7",
+      "consumers": [
+        {
+          "key": "s1.core.automation",
+          "index": 248,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 100,
+        "current_line_slots": 205,
+        "removed_line_operations": 1,
+        "added_line_operations": 106,
+        "git_blob_pair_matched": true
+      },
+      "note": "Board tool tests add request-move registration and cases for host-attributed proposals, Maestro-only mutation, requests without stage changes, paused project behavior, immutable creator/model attribution and review settings roundtrip/clear.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1170",
+      "path": "packages/core/test/bun-test-timeout.test.ts",
+      "historical_git_blob": "6fa2a20298d1333a84d2b05ee371450134c13388",
+      "historical_sha256": "091c7bce75e51c4a4bcf990ec1718b3b8f43c1c87bdd421da0a3737e847756ea",
+      "current_git_blob": "446708fa993cc937c4a767244cc63d0e76469459",
+      "consumers": [
+        {
+          "key": "s1.subslice03.support",
+          "index": 58,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 79,
+        "current_line_slots": 80,
+        "removed_line_operations": 2,
+        "added_line_operations": 3,
+        "git_blob_pair_matched": true
+      },
+      "note": "Bun timeout inventory test excludes Atlas docs as well as Atlas packages and explicitly checks the Atlas boundary Bun configuration.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1171",
+      "path": "packages/core/test/catalog.test.ts",
+      "historical_git_blob": "174947905eb1ecaec940527688618056cd5341d9",
+      "historical_sha256": "cc676e23d22aac4c774bc9a5c62e1f22a3166e9d03436c50468a8ee16fe98271",
+      "current_git_blob": "c4834e25b189fc653d6c7ef151f0544cfbadcc8f",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 175,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 519,
+        "current_line_slots": 518,
+        "removed_line_operations": 3,
+        "added_line_operations": 2,
+        "git_blob_pair_matched": true
+      },
+      "note": "Catalog tests reduce expected credential-read count from two to one on both observations, removing the old explanatory comment.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1175",
+      "path": "packages/core/test/config/config-global.test.ts",
+      "historical_git_blob": "c588a2faa706a57795ec5bb84b4e18ac1b1f1d32",
+      "historical_sha256": "7a05205786425d828cfb50f3e06e5a13e29379522fb8500f9c4753ea5fdaf2c7",
+      "current_git_blob": "1dd6bf2a77317d3a88ef17be64519d32d6740657",
+      "consumers": [
+        {
+          "key": "s1.subslice01.config-project-supplement",
+          "index": 81,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 233,
+        "current_line_slots": 276,
+        "removed_line_operations": 3,
+        "added_line_operations": 46,
+        "git_blob_pair_matched": true
+      },
+      "note": "Global configuration tests add JSON/JSONC external edits preserving file metadata and reverse the old expectation that unchanged metadata permits stale decoded settings.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1179",
+      "path": "packages/core/test/database-migration-backup.test.ts",
+      "historical_git_blob": "e4b151ef0f879dd5d2c69a4ebe6b5586d209ebf5",
+      "historical_sha256": "2a1ace9191bded90e56087aeadf7cce665528104094aeff6ef53741c5c85205e",
+      "current_git_blob": "f8c3404f69e30f4540d297c1a4986fed05842428",
+      "consumers": [
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 144,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 117,
+        "current_line_slots": 250,
+        "removed_line_operations": 12,
+        "added_line_operations": 145,
+        "git_blob_pair_matched": true
+      },
+      "note": "Migration backup tests add read-only backup inspection, documented restore and newer-version refusal, fingerprint checks, corruption/truncation detection, interrupted manifest publication handling, invalid legacy backup preservation and multi-chunk SQLite byte/header/hash verification. Replaces previous simple three-backup pruning expectation with protected backup protocol assertions.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1182",
+      "path": "packages/core/test/database-migration.test.ts",
+      "historical_git_blob": "ec9bf2c08b1f75c77f49c7eed460e0e17494bdb0",
+      "historical_sha256": "36e24a5efaf360bc73f044e99a87e6376c6eac6c389689e17d90851ac31d2feb",
+      "current_git_blob": "5869e47d1054803477bf0306af074e73d06c6d6f",
+      "consumers": [
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 147,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 790,
+        "current_line_slots": 795,
+        "removed_line_operations": 3,
+        "added_line_operations": 8,
+        "git_blob_pair_matched": true
+      },
+      "note": "Migration tests add Board review setting columns and replace the previous skip-legacy-import case with known legacy fact reconciliation when a migration table already has state.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1186",
+      "path": "packages/core/test/distribution-bundle-deno.test.ts",
+      "historical_git_blob": "6ce00d3283fd0da58c3dcfb455655e33536eeea4",
+      "historical_sha256": "79ce4546acce744631a635e4a0d237268aa7362de79778e9aa9dfb8a20e8800e",
+      "current_git_blob": "a83959b2eb30c3116482accae2b4f2d5ed6b1d57",
+      "consumers": [
+        {
+          "key": "s1.subslice03.support",
+          "index": 60,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 187,
+        "current_line_slots": 187,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true
+      },
+      "note": "Deno distribution test changes its script import from relative path to the shared @orchestra/script package.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1189",
+      "path": "packages/core/test/distribution-bundle-workflow.test.ts",
+      "historical_git_blob": "3e95940d6d99808919981d35d455ed5b6d457b30",
+      "historical_sha256": "1089bdac6f924958c7e9dd93a3041a380ad61be6004880b42229bc70dc73d539",
+      "current_git_blob": "f5e978b336fa056299280c2d9e6540b594c2cfa9",
+      "consumers": [
+        {
+          "key": "s1.subslice03.support",
+          "index": 63,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 211,
+        "current_line_slots": 213,
+        "removed_line_operations": 4,
+        "added_line_operations": 6,
+        "git_blob_pair_matched": true
+      },
+      "note": "Distribution workflow test changes shared-script import, updates the declared ARM macOS runner, includes http-guarded-client in expected core tests and requires full history for the static gate.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1198",
+      "path": "packages/core/test/effect/layer-node/layer-node.test.ts",
+      "historical_git_blob": "9d6888b0d96ee393483a62364924d56b444ffd82",
+      "historical_sha256": "7845f9432c159bb24ef42eaf26b60c924eccb8949913d36b0b4711e89f1c7c80",
+      "current_git_blob": "c3503636d95f1dcd12bfecf35a1605a4ad138580",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 184,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 262,
+        "current_line_slots": 381,
+        "removed_line_operations": 0,
+        "added_line_operations": 119,
+        "git_blob_pair_matched": true
+      },
+      "note": "LayerNode tests add equivalent rewritten clone hoisting with single global acquisition in both replacement orders, reject differing dependency/service identities and assert cycle rejection.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1214",
+      "path": "packages/core/test/fixture/actions-network.ts",
+      "historical_git_blob": "2514f128a087fc20f2913dac2b5954f8e048e8b2",
+      "historical_sha256": "00e06a4b4a34d48946dbc5225f5444f479903d0afe52f71d6ba284dd34938905",
+      "current_git_blob": "fce394a46b928f5b6fa67a21a5579033f651fb05",
+      "consumers": [
+        {
+          "key": "s1.subslice03.support",
+          "index": 66,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 148,
+        "current_line_slots": 151,
+        "removed_line_operations": 1,
+        "added_line_operations": 4,
+        "git_blob_pair_matched": true
+      },
+      "note": "Actions network fixture adds a bounded retry for executable version readiness after writing a fixture executable.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1217",
+      "path": "packages/core/test/fixture/board-queue.ts",
+      "historical_git_blob": "7aae79dd6d22b26fa281e52ced58c7dd529e1823",
+      "historical_sha256": "a40f86b4e3a4e55dbef08f1ce7e7c9319211746f2d590d04d92e38987987a449",
+      "current_git_blob": "7283f875171c851b508761ed42e19404fb4b62fa",
+      "consumers": [
+        {
+          "key": "s1.subslice03.support",
+          "index": 69,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 369,
+        "current_line_slots": 390,
+        "removed_line_operations": 34,
+        "added_line_operations": 55,
+        "git_blob_pair_matched": true
+      },
+      "note": "Board queue fixture adds a PR-head observation hook, distinct affected-package adapters, process-service wiring, and receipt seeding from actual plan/contract construction. The prior passing outcome remains synthetic fixture data.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1231",
+      "path": "packages/core/test/fixture/distribution-bundle.ts",
+      "historical_git_blob": "a319bf88a51a602836373919d0ed8324263138d7",
+      "historical_sha256": "f259f1102e8077408675e02ee1f565517753573a5e6e12e27756f5d800473885",
+      "current_git_blob": "feb63c08e5d27abf53a4341ee007aa7430c0d2cb",
+      "consumers": [
+        {
+          "key": "s1.subslice03.support",
+          "index": 83,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 187,
+        "current_line_slots": 190,
+        "removed_line_operations": 0,
+        "added_line_operations": 3,
+        "git_blob_pair_matched": true
+      },
+      "note": "Distribution fixture copies the relocated shared script sources into fixture package layout.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1233",
+      "path": "packages/core/test/fixture/flock-worker.ts",
+      "historical_git_blob": "4d375f38b74b2b0fb04c1c529eb810b899146be5",
+      "historical_sha256": "6f40dcfa93a97db5830c3361ca750bcf6f1adae81892a56000a528821d1e623c",
+      "current_git_blob": "5244c7b422f31cf5b59f71926dae7d64d3568ab4",
+      "consumers": [
+        {
+          "key": "s1.subslice03.support",
+          "index": 85,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 73,
+        "current_line_slots": 82,
+        "removed_line_operations": 0,
+        "added_line_operations": 9,
+        "git_blob_pair_matched": true
+      },
+      "note": "Flock worker fixture adds an optional scoped exclusive-lock mode while preserving existing path.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1244",
+      "path": "packages/core/test/fixture/monolith-inventory.ts",
+      "historical_git_blob": "7039bca4a9619c2abeac9ba3ed0d0323ec2a0242",
+      "historical_sha256": "43221c3a232c99e9feaa193f0f537411022e82dc75faabe71766e35e09c483ea",
+      "current_git_blob": "f96d5bbcf1ea24c256bc65a00175665b66eeae16",
+      "consumers": [
+        {
+          "key": "s1.subslice03.support",
+          "index": 96,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 29,
+        "current_line_slots": 2,
+        "removed_line_operations": 28,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true,
+        "supplemental_identities": [
+          {
+            "path": "packages/script/package.json",
+            "git_blob_sha": "2d54ec54a3374a1d2e059e4ff8c677df72e0bd9b",
+            "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66"
+          },
+          {
+            "path": "packages/script/src/test/monolith-inventory.ts",
+            "git_blob_sha": "7039bca4a9619c2abeac9ba3ed0d0323ec2a0242",
+            "historical_line_slots": 29,
+            "current_line_slots": 29,
+            "removed_line_operations": 0,
+            "added_line_operations": 0,
+            "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66"
+          }
+        ]
+      },
+      "note": "Monolith inventory fixture becomes a package re-export; historical and relocated destination text match exactly.",
+      "remaining": "Package export mapping and destination were inspected; test execution remains unverified. This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1253",
+      "path": "packages/core/test/fixture/sdk-registry.ts",
+      "historical_git_blob": "da67e07241321d2eed35dfd3786b17939cf21802",
+      "historical_sha256": "3bbbc19a42bf97a83e39e19243f435ea1665c94f1a01b495508c5b0510ea7b40",
+      "current_git_blob": "eea47709c034f7ee8517d3e05a6a22861a72b60f",
+      "consumers": [
+        {
+          "key": "s1.subslice03.support",
+          "index": 105,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 76,
+        "current_line_slots": 78,
+        "removed_line_operations": 1,
+        "added_line_operations": 3,
+        "git_blob_pair_matched": true
+      },
+      "note": "SDK registry fixture replaces direct package.json import with sdkPackageMetadata() from the shared tool export.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1254",
+      "path": "packages/core/test/fixture/tmpdir.ts",
+      "historical_git_blob": "f15d9766a2cd72f9bd0164308c3fe25c0900b289",
+      "historical_sha256": "538b6d77e4bcbe10bdd342d7b20b37c9130d371eff304513039fc211fd7d26fe",
+      "current_git_blob": "eb79bc58f42d4a44c0e6efa1a23adb66600daef1",
+      "consumers": [
+        {
+          "key": "s1.subslice03.support",
+          "index": 106,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 44,
+        "current_line_slots": 2,
+        "removed_line_operations": 43,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true,
+        "supplemental_identities": [
+          {
+            "path": "packages/script/package.json",
+            "git_blob_sha": "2d54ec54a3374a1d2e059e4ff8c677df72e0bd9b",
+            "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66"
+          },
+          {
+            "path": "packages/script/src/test/tmpdir.ts",
+            "git_blob_sha": "f15d9766a2cd72f9bd0164308c3fe25c0900b289",
+            "historical_line_slots": 44,
+            "current_line_slots": 44,
+            "removed_line_operations": 0,
+            "added_line_operations": 0,
+            "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66"
+          }
+        ]
+      },
+      "note": "Temporary directory fixture becomes a package re-export; full historical and relocated destination text match exactly.",
+      "remaining": "Package export mapping and destination were inspected; test execution remains unverified. This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1258",
+      "path": "packages/core/test/fixture/windows-process-query.ts",
+      "historical_git_blob": "f24e303349266553e9c3ba3c40f16ac7daab078a",
+      "historical_sha256": "8293cc5be741860c8966a21da8418feb3beb96a24e334bf5d957c77c054a1b75",
+      "current_git_blob": "ba236cddf2d82688c7269efcfca138ef9315ea98",
+      "consumers": [
+        {
+          "key": "s1.subslice03.support",
+          "index": 110,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 263,
+        "current_line_slots": 270,
+        "removed_line_operations": 1,
+        "added_line_operations": 8,
+        "git_blob_pair_matched": true
+      },
+      "note": "Windows process-query fixture re-arms the operation deadline when the timer fires before the monotonic deadline.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1267",
+      "path": "packages/core/test/godfile.test.ts",
+      "historical_git_blob": "c9e34d00eeab93e7a8510db97fecd565f267cd81",
+      "historical_sha256": "eb959c5d9b6e514b3a5d5860e90ad9f5fc8e11c5e85600d3a85e7e5dde8e1830",
+      "current_git_blob": "729db9a1b874e19a6099b707f2c558b6a5313e2e",
+      "consumers": [
+        {
+          "key": "s1.subslice03.support",
+          "index": 114,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 328,
+        "current_line_slots": 396,
+        "removed_line_operations": 1,
+        "added_line_operations": 69,
+        "git_blob_pair_matched": true
+      },
+      "note": "Godfile gate tests adopt the shared script export and add large inventory coverage, merge-base versus target-tip handling and unrelated-history refusal.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1268",
+      "path": "packages/core/test/hook-prompt-context.test.ts",
+      "historical_git_blob": "8cb4f04efe95dddf23d9634f1341fe1e7173894d",
+      "historical_sha256": "a255afd071bc393255a1e71c50a6b16944335c2811b42847b52148d5f7995c43",
+      "current_git_blob": "6f8dbc8da93ac46c7f99021c414e191ff9fb7649",
+      "consumers": [
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 156,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 559,
+        "current_line_slots": 560,
+        "removed_line_operations": 6,
+        "added_line_operations": 7,
+        "git_blob_pair_matched": true
+      },
+      "note": "Hook prompt-context tests generalize the profiled registry node fixture and apply it to native tools and registry nodes.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1271",
+      "path": "packages/core/test/instruction-context.test.ts",
+      "historical_git_blob": "d8c9388256b7d05237d18550a6ced00bb1f4e3be",
+      "historical_sha256": "ae112ce0492a61c0664ef056cec22929a897feb17586a8427dc5d0e1b5329bd2",
+      "current_git_blob": "78206337e9d4bec12654d5fdcde000766d66f278",
+      "consumers": [
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 157,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 388,
+        "current_line_slots": 490,
+        "removed_line_operations": 8,
+        "added_line_operations": 110,
+        "git_blob_pair_matched": true
+      },
+      "note": "Instruction-context tests add agents-path projection assertions, hosted Location boundary refusal and physical project instruction discovery checks, distinguishing approved configured/global instructions from out-of-scope ones.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1272",
+      "path": "packages/core/test/lib/effect.ts",
+      "historical_git_blob": "4e9a5c195d29d621f96f326041fa1d8a52be7147",
+      "historical_sha256": "835060b44a2229edd851c34a7f648f062d54aea2babb4f1e3e63197a48402d6f",
+      "current_git_blob": "26effa581ccb9940dfeacaa6a35693ff95529584",
+      "consumers": [
+        {
+          "key": "s1.subslice03.support",
+          "index": 115,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 61,
+        "current_line_slots": 66,
+        "removed_line_operations": 9,
+        "added_line_operations": 14,
+        "git_blob_pair_matched": true
+      },
+      "note": "Effect test helper adds an optional failure callback covering user-effect and scope-release rejection, preserving error propagation through live/test/only/skipIf variants.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1277",
+      "path": "packages/core/test/location-mutation.test.ts",
+      "historical_git_blob": "59f0fea398b7c2ab71735b701d41f592e82878ea",
+      "historical_sha256": "8950040b688aa59fb2fe12bad299ba465b5f4409ea689776a049156d0f460c91",
+      "current_git_blob": "ec244de79481be8132034cd3d6272e3376db34c3",
+      "consumers": [
+        {
+          "key": "s1.subslice01.config-project-supplement",
+          "index": 86,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 197,
+        "current_line_slots": 314,
+        "removed_line_operations": 0,
+        "added_line_operations": 117,
+        "git_blob_pair_matched": true
+      },
+      "note": "Location mutation tests add lazy missing-Location resolution and cached failure, physical ancestor mapping, internal versus explicit external target handling and typed failure for invalid link resolution.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1279",
+      "path": "packages/core/test/maestro-arsenal-package.test.ts",
+      "historical_git_blob": "5bf1d485083c3f565d5bb68a5c96f2541a88cd58",
+      "historical_sha256": "dffb0186308dcae05d6e13405a55ed662b0ef0b74c252411f81cf1f063ee88e3",
+      "current_git_blob": "f35e8caa3d97673b5e1b8d15d561e4f732a95bff",
+      "consumers": [
+        {
+          "key": "s1.subslice03.support",
+          "index": 119,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 167,
+        "current_line_slots": 175,
+        "removed_line_operations": 0,
+        "added_line_operations": 8,
+        "git_blob_pair_matched": true
+      },
+      "note": "Maestro Arsenal package tests add tool-specific protected registration binding checks for a native sheet operation and distinguish unrelated shell profile resolution.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1283",
+      "path": "packages/core/test/monolith-inventory-source.test.ts",
+      "historical_git_blob": "004f0e1916c52a847d7310f1104a79e1996021d0",
+      "historical_sha256": "872fe48a2837277e461ccaeee662bcd392810074a019c01046c14231977e4c25",
+      "current_git_blob": "3274fc07d669d0e6034db55f884d8230425a7a74",
+      "consumers": [
+        {
+          "key": "s1.subslice03.support",
+          "index": 121,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 67,
+        "current_line_slots": 67,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true
+      },
+      "note": "Monolith inventory source test changes relative script import to the shared @orchestra/script export.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1284",
+      "path": "packages/core/test/monolith-inventory.test.ts",
+      "historical_git_blob": "d5b4e844b8f54c22ef7c6bfe267d86f5a5118b1e",
+      "historical_sha256": "9290f6a217560d9bc98a322c9de672c716b79903d9cd89a0a651603c81f15883",
+      "current_git_blob": "9f364aa124b168ba17287c8d3618feb2a43dd98a",
+      "consumers": [
+        {
+          "key": "s1.subslice03.support",
+          "index": 122,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 192,
+        "current_line_slots": 192,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true
+      },
+      "note": "Monolith inventory test changes relative script import to the shared @orchestra/script export.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1285",
+      "path": "packages/core/test/move-session.test.ts",
+      "historical_git_blob": "187f0dd72465af96e8bcebf8242756a88b99228b",
+      "historical_sha256": "114b271ad80fb562ccc3965a06beb22476ab6d41fbeb9e430712cc1c9cbac2fa",
+      "current_git_blob": "59d05028493588381b9046c3e7e771456095fd17",
+      "consumers": [
+        {
+          "key": "s1.core.boundaries",
+          "index": 50,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 240,
+        "current_line_slots": 401,
+        "removed_line_operations": 7,
+        "added_line_operations": 168,
+        "git_blob_pair_matched": true
+      },
+      "note": "Move Session tests reverse former source cleanup expectations to retain original tracked/untracked changes; add writer failure and acknowledged concurrent-writer preservation, index identity and destination snapshot assertions, plus movement without copying changes.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1291",
+      "path": "packages/core/test/omni-expect-guard.test.ts",
+      "historical_git_blob": "ef2bba9b935870ed5f41f7fd65f64f7ba7908583",
+      "historical_sha256": "8d65e4ddfd0400f8b025b0a3ba145f21980a0488cadd0d70c8f4d1ca1bbe8452",
+      "current_git_blob": "c7eb93acaa8721e25de38d2985a868dcd3a5c6c7",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 207,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 342,
+        "current_line_slots": 387,
+        "removed_line_operations": 2,
+        "added_line_operations": 47,
+        "git_blob_pair_matched": true
+      },
+      "note": "Omni expectation guard tests adopt the shared script import and add a specific declared app browser runner wiring check with negative controls. The test explicitly limits this to wiring evidence rather than process behavior.",
+      "remaining": "This is a test/fixture source declaration, not execution evidence. Correlate exact baseline CI receipts, actual assertions, fixture dependencies and relevant coverage before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    }
+  ],
+  "limits": [
+    "All 32 frozen H/P Git blob pairs matched; all unmatched line operations inspected. Supplemental re-export destinations for two fixtures are full-text identical; Board GitHub fixture identity is recorded without qualifying its expanded behavior.",
+    "Queue positions 309–340 (one-based) complete, with zero targeted file-local debt.",
+    "Test and fixture declarations are not successful test runs. No product edits, CI rerun or independent model calls. Behavioral evidence, delegated implementation, body applicability, independent semantic judgment, native binding, publication and activation remain pending."
+  ],
+  "state": "STATIC_SOURCE_NOTES_PARTIAL_NOT_ADMITTED"
+}
