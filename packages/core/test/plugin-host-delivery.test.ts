@@ -24,7 +24,7 @@ test("shared cursor advances only across acknowledged input and preserves unrela
   const selection = HostedDelivery.select(turn, initial)
   const late = selection.acknowledge(initial, ["msg_last"])
   expect(late).toEqual({ ...initial, delivery: { version: 1, through: -1, exceptions: ["msg_last"] } })
-  expect(HostedDelivery.select(turn, late).pending.map((message) => message.id)).toEqual(["msg_first", "msg_gap"])
+  expect(HostedDelivery.select(turn, late).pending.map((message) => String(message.id))).toEqual(["msg_first", "msg_gap"])
   const partial = selection.acknowledge(late, ["msg_first"])
   expect(partial).toMatchObject({ delivery: { through: 0, exceptions: ["msg_last"] } })
   expect(selection.acknowledge(partial, ["msg_gap"])).toEqual({ ...initial, delivery: { version: 1, through: 20, exceptions: [] } })
@@ -34,7 +34,7 @@ test("legacy embeddings retain delivered IDs without fabricating aggregate seque
   const turn = { history: history(["msg_first", "msg_second"]).history }
   const stored = { nativeConversation: "old", delivered: ["msg_first"] }
   const selected = HostedDelivery.select(turn, stored)
-  expect(selected.pending.map((message) => message.id)).toEqual(["msg_second"])
+  expect(selected.pending.map((message) => String(message.id))).toEqual(["msg_second"])
   expect(selected.acknowledge(stored, ["msg_second"])).toEqual({ nativeConversation: "old", delivered: ["msg_first", "msg_second"] })
 })
 
@@ -75,7 +75,7 @@ function contextFixture(stored: unknown = {}) {
 test("taking context reserves its native payload but does not acknowledge delivery", () => {
   const fixture = contextFixture({ nativeConversation: "legacy", custom: true })
   const delivery = HostedDelivery.prepare(fixture.turn, fixture.state.value)
-  expect(delivery.pending.map((message) => message.id)).toEqual(["msg_first", "msg_last"])
+  expect(delivery.pending.map((message) => String(message.id))).toEqual(["msg_first", "msg_last"])
   expect(delivery.takeContext()).toBe("Baseline\n\nWorkflow\n\nBoard changed")
   expect(delivery.takeContext()).toBeUndefined()
   expect(fixture.state.value).toEqual({ nativeConversation: "legacy", custom: true })
@@ -113,7 +113,7 @@ test("native archives are acknowledged independently; only confirmed steering ID
   const archived = fixture.archives[0]?.messageID
   expect(archived).toBeDefined()
   expect(fixture.state.value).toEqual({ nativeConversation: "fixture", delivery: { version: 1, through: -1, exceptions: [archived] } })
-  expect(HostedDelivery.prepare(fixture.turn, fixture.state.value).pending.map((message) => message.id)).toEqual(["msg_first", "msg_last"])
+  expect(HostedDelivery.prepare(fixture.turn, fixture.state.value).pending.map((message) => String(message.id))).toEqual(["msg_first", "msg_last"])
   delivery.recordConsumed(["msg_steer_confirmed", "msg_steer_confirmed"])
   delivery.takeContext()
   expect(delivery.acknowledgeTurn(fixture.state.value)).toMatchObject({

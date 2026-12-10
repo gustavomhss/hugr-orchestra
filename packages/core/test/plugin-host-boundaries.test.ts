@@ -185,7 +185,7 @@ describe("Plugin Mode C09 — negotiated runtime descriptor and optional ports",
     narrowed.setScript((_id, turn) => Stream.unwrap(Effect.gen(function* () {
       expect(turn.tools).toEqual([])
       expect(yield* turn.steers.pipe(Stream.runCollect)).toEqual([])
-      const refused = [
+      const refused: Exit.Exit<unknown, unknown>[] = [
         yield* turn.question({ callID: "not-qualified", questions: [] }).pipe(Effect.exit),
         yield* turn.memory.recall.pipe(Effect.exit),
         yield* turn.memory.archive({ summary: "must not persist", trigger: "auto", nativeSessionID: "fixture" }).pipe(Effect.exit),
@@ -264,7 +264,7 @@ describe("Plugin Mode C01/C03 — remaining strict runner boundaries", () => {
   for (const [name, frames] of malformedCases) {
     f.it.effect("malformed hosted stream " + name + " cannot complete successfully", () => Effect.gen(function* () {
       const { sessions } = yield* f.setup
-      f.setScript(() => Stream.fromIterable(frames))
+      f.setScript(() => Stream.fromIterable<LLMEvent>(frames))
       yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "malformed turn" }), resume: false })
       const exit = yield* sessions.resume(Harness.sessionID).pipe(Effect.exit)
       const { db } = yield* Database.Service

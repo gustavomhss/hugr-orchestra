@@ -49,10 +49,9 @@ export function withTransport<A, E, R>(options: Options, use: (transport: Transp
     const toChild = new TransformStream<Uint8Array, Uint8Array>()
     const fail = (error: Error) => Deferred.fail(failed, error).pipe(Effect.asVoid)
     // Preserve byte boundaries exactly. The protocol SDK still owns decoding, framing and JSON validation.
-    const fromChild = bounded(child.stdout, label, "stdout", fail).pipe(
+    const fromChild = Stream.toReadableStream(bounded(child.stdout, label, "stdout", fail).pipe(
       Stream.interruptWhen(Deferred.await(closed)),
-      Stream.toReadableStream,
-    )
+    ))
     yield* bounded(Stream.fromReadableStream({
       evaluate: () => toChild.readable,
       onError: () => new Error(`${label} input failed`),

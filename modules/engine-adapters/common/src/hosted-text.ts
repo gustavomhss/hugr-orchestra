@@ -7,7 +7,7 @@ export type Turn = Pick<ExecutionHost.Turn, "history" | "historyEntries" | "cont
 function input(message: Turn["history"][number]) {
   switch (message.type) {
     case "user":
-      if (message.files.length || message.agents.length)
+      if (message.files?.length || message.agents?.length)
         throw new Error("Hosted text qualification does not support attachments or seat delegation")
       return { id: message.id, type: message.type, text: message.text, reminders: message.promptContext?.reminders ?? [] }
     case "synthetic":

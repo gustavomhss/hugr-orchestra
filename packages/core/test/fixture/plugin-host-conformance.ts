@@ -1,4 +1,4 @@
-import { LLMClient, LLMEvent, type LLMClientShape } from "@orchestra/llm"
+import { LLMClient, LLMEvent, type LLMClientShape, type LLMError } from "@orchestra/llm"
 import { AgentV2 } from "@orchestra/core/agent"
 import { Database } from "@orchestra/core/database/database"
 import { ModelV2 } from "@orchestra/core/model"
@@ -59,7 +59,7 @@ export function fixture(profiles: Readonly<Record<string, QualificationProfile>>
   const denied = new Set<string>()
   let nativeCalls = 0
   let nativeResolves = 0
-  let script: ((id: string, turn: ExecutionHost.Turn) => Stream.Stream<LLMEvent>) | undefined
+  let script: ((id: string, turn: ExecutionHost.Turn) => Stream.Stream<LLMEvent, LLMError>) | undefined
   const makeHost = (id: string, stateKey: string, providerID: ProviderV2.ID): ExecutionHost.Interface => ({
     id,
     stateKey,

@@ -426,7 +426,7 @@ export const status = Effect.fn("ExecutionHost.status")(function* (registry: Reg
 })
 
 /** Undefined means enumeration is not supported by this legacy embedding, not an empty product registry. */
-export function statuses(registry: Registry) {
+export function statuses(registry: Registry): Effect.Effect<ReadonlyArray<Status> | undefined> {
   return registry.all
     ? Effect.forEach(registry.all(), (host) => status(registry, host.id))
     : Effect.succeed(undefined)

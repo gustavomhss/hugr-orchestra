@@ -60,7 +60,7 @@ function resolve(input: { info: object; signedIn?: boolean; catalog?: Catalog.In
       const additionalModels = yield* CatalogAvailability.AdditionalModels
       return {
         providers: (yield* additional(target).pipe(Effect.provide(location))).map((item) => item.api.settings),
-        models: (yield* additionalModels(target).pipe(Effect.provide(location)))?.map((item) => item.id),
+        models: (yield* additionalModels(target).pipe(Effect.provide(location)))?.map((item) => String(item.id)),
         model: (yield* preferred(target).pipe(Effect.provide(location)))?.id as string | undefined,
       }
     }).pipe(Effect.provide(ClaudeCodeCatalog.layer.pipe(Layer.provideMerge(Layer.mergeAll(locations, account))))),

@@ -123,7 +123,7 @@ export function prepare(
       for (const id of ids) consumed.add(id)
     },
     /** The adapter calls this inside its serialized state update after native handoff evidence. */
-    acknowledgeTurn(value: unknown) {
+    acknowledgeTurn(value: unknown): Record<string, unknown> & { readonly contextHash?: string } {
       return {
         ...delivery.acknowledge(value, [
           ...delivery.pending.map((item) => item.id),

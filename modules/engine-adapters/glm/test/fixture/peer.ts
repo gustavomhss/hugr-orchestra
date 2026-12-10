@@ -18,7 +18,7 @@ for await (const line of lines) {
   if (request.id === 2 && request.method === "v4/commands/query" && mode?.startsWith("query-")) {
     if (Object.keys(request).length !== 3 || !Array.isArray(request.params?.commands)) process.exit(94)
     const commands = request.params.commands as { sessionId: string | null; commandId: string }[]
-    const rows = commands.map((key) => {
+    const rows = commands.map<{ key: { sessionId: string | null; commandId: string }; result: unknown; turn?: unknown }>((key) => {
       const ack = (status: string, extra: Record<string, unknown> = {}) => ({
         commandId: key.commandId, status, revisionAtDecision: 7, message: "private fixture diagnostic", ...extra,
       })

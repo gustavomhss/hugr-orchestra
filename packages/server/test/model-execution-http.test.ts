@@ -2,6 +2,7 @@ import { expect } from "bun:test"
 import { Orchestra } from "@orchestra/client"
 import { AgentV2 } from "@orchestra/core/agent"
 import { Credential } from "@orchestra/core/credential"
+import { ProviderV2 } from "@orchestra/core/provider"
 import { Integration } from "@orchestra/core/integration"
 import { Mcp } from "@orchestra/core/mcp"
 import { ModelExecution } from "@orchestra/core/model-execution"
@@ -655,13 +656,13 @@ it.live("Plugin Mode status wire: real Location registry, isolated host observat
     const before = yield* fixture.snapshot()
     const wire = yield* Effect.promise(() => import("@orchestra/schema/model-execution"))
     const registered = [
-      { id: "claude-code", registration: "registered", providerID: "anthropic", qualification: "qualified",
+      { id: "claude-code", registration: "registered", providerID: ProviderV2.ID.anthropic, qualification: "qualified",
         account: { installation: "installed", authentication: "signed-in" }, login: "supported" },
-      { id: "wire-unqualified", registration: "registered", providerID: "anthropic", qualification: "unqualified",
+      { id: "wire-unqualified", registration: "registered", providerID: ProviderV2.ID.anthropic, qualification: "unqualified",
         account: { installation: "unknown", authentication: "unknown" }, login: "unsupported" },
-      { id: "wire-browser-only", registration: "registered", providerID: "anthropic", qualification: "unqualified",
+      { id: "wire-browser-only", registration: "registered", providerID: ProviderV2.ID.anthropic, qualification: "unqualified",
         account: { installation: "installed", authentication: "unknown" }, login: "supported" },
-    ]
+    ] as const
     const list = yield* fixture.request("/api/provider/execution-hosts/status")
     expect(list.status).toBe(200)
     const decoded = yield* json(list).pipe(Effect.flatMap(Schema.decodeUnknownEffect(Location.response(wire.ModelExecution.HostStatusList))))

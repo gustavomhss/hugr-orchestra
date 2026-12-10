@@ -106,17 +106,17 @@ test.skipIf(process.platform !== "linux")("V4 reconciliation keeps command admis
   expect(observed).toEqual({
     source: ZCodeProbe.UPSTREAM_REVISION,
     results: [
-      { key: commandKeys[0], acknowledgement: "accepted", revisionAtDecision: 7,
+      { key: commandKeys[0]!, acknowledgement: "accepted", revisionAtDecision: 7,
         receipt: { type: "createSession", sessionId: "fixture-session" } },
-      { key: commandKeys[1], acknowledgement: "accepted", revisionAtDecision: 7,
+      { key: commandKeys[1]!, acknowledgement: "accepted", revisionAtDecision: 7,
         receipt: { type: "inputAccepted", input: { delivery: "startNow", inputId: "input-1" } },
         turn: { turnId: "turn-1", state: "running" } },
-      { key: commandKeys[2], acknowledgement: "duplicate", revisionAtDecision: 7,
+      { key: commandKeys[2]!, acknowledgement: "duplicate", revisionAtDecision: 7,
         receipt: { type: "inputAccepted", input: { delivery: "queue", inputId: "input-2", messageId: "msg-2" } },
         turn: { turnId: "turn-2", state: "completedSuccess" } },
-      { key: commandKeys[3], acknowledgement: "unknown" },
-      { key: commandKeys[4], acknowledgement: "query-unavailable" },
-      { key: commandKeys[5], acknowledgement: "failed", revisionAtDecision: 7,
+      { key: commandKeys[3]!, acknowledgement: "unknown" },
+      { key: commandKeys[4]!, acknowledgement: "query-unavailable" },
+      { key: commandKeys[5]!, acknowledgement: "failed", revisionAtDecision: 7,
         turn: { turnId: "turn-3", state: "failed" } },
     ],
   })
