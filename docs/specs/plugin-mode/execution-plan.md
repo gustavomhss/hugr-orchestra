@@ -163,3 +163,17 @@ Three simulated review lenses, not independent external reviewers. WP01 must res
 ## 8. Stop conditions and next action
 
 WP00 closes the baseline and responsibility inventory; it is not product qualification. WP01 completed the pinned tracked-symbol inventory, simulated review and semantic contract. WP02 creates the shared conformance suite and negative controls before runtime extraction. See [review](review-wp01.md) for remaining evidence obligations. Do not continue adapter-first Gemini development, change its public availability, or begin GLM until the shared core and Claude migration are qualified.
+
+## 9. Current integration checkpoint (2026-12-10)
+
+The baseline sections above are historical. The shared registry, account surface, generated clients, UI lifecycle, common ACP/process/hosted text helpers, GLM private account and V4 fixture qualification, and runner-side capability enforcement have advanced. Only Claude is production-registered. Do not confuse fixture-green with live qualification. See the detailed receipts in the [conformance ledger](conformance-wp02.md).
+
+| Gate | Current decision |
+| --- | --- |
+| WP03–05 common/Claude/ACP | Scoped regression evidence exists; full Linux suite and package typecheck sweep remain release gates. |
+| WP06 Gemini | Blocked for production pending documented, installed-harness subscription, exact execution identity and pre-effect tool enforcement evidence. |
+| WP07 GLM | Bounded protocol, login lifecycle, exact requested model intent and delivery qualified with scripted peers; actual official account status/entitlement, model attribution and native pre-effect boundary unqualified. |
+| WP08 C12 | A fourth scripted adapter now composes through the existing runner and registry; test-only cut, independent from the product adapter registrations. Linux qualification pending. |
+| Release | Draft PR; no new vendor enabled and no merge before the required release evidence. |
+
+Do not change Core to accommodate the reference fixture. Use the official installed harness with owner-authorized qualification only; never inspect or transfer credentials, infer entitlement from a login receipt, or replace a refused subscription with a native API.

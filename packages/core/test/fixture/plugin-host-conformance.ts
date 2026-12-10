@@ -49,6 +49,8 @@ const fixtureProfile: QualificationProfile = {
 
 export function fixture(profiles: Readonly<Record<string, QualificationProfile>> = {}, options?: {
   readonly scriptOwnsState?: boolean
+  /** Test composition only; the runner and product composition are not changed. */
+  readonly additionalHosts?: readonly ExecutionHost.Interface[]
   readonly negotiated?: Readonly<Record<string, ReadonlyArray<string>>>
 }) {
   const turns: { host: string; session: string; users: string[]; prior: unknown }[] = []
@@ -77,7 +79,7 @@ export function fixture(profiles: Readonly<Record<string, QualificationProfile>>
       return script ? script(id, turn) : response(id + ":" + users.at(-1))
     })),
   })
-  const hosts = [makeHost(alpha, stateA, providerA), makeHost(beta, stateB, providerB)]
+  const hosts = [makeHost(alpha, stateA, providerA), makeHost(beta, stateB, providerB), ...(options?.additionalHosts ?? [])]
   const registry = ExecutionHost.of(hosts)
   const it = Harness.make({
     client: Layer.succeed(LLMClient.Service, LLMClient.Service.of({
