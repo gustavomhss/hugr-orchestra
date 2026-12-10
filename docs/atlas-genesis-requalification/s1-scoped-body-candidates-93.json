@@ -1,0 +1,1611 @@
+{
+  "schema": "genesis-s1-scoped-body-candidates/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "evidence_commit": "ab9416d07debb060c5c4c912971d38d2e9d77b39",
+  "original_package": {
+    "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/native-package-final-o7.json",
+    "git_blob_sha": "fc633d72050be6a6868efe83670409a4eb5ecb3e"
+  },
+  "intake": {
+    "path": "docs/atlas-genesis-requalification/s1-body-review-intake-81.json",
+    "git_blob_sha": "462f4538af5574f8896764bfa9db28b5ae40c0ca"
+  },
+  "routing": {
+    "path": "docs/atlas-genesis-requalification/s1-shared-source-routing-61.json",
+    "git_blob_sha": "0f070907138762ce8dd160bdcc98edd0ff1d0b29"
+  },
+  "effective_notes": {
+    "path": "docs/atlas-genesis-requalification/s1-effective-delta-index-81.json",
+    "git_blob_sha": "3f7a98631b47d32122dbe636382a81ae0939a670"
+  },
+  "counts": {
+    "body_candidates": 1,
+    "reference_occurrences": 93,
+    "exact_patches": 4,
+    "claims": 7,
+    "original_body_sha256_verified": 1
+  },
+  "documents": [
+    {
+      "key": "s1.subslice01.config-project-supplement",
+      "layer": 1,
+      "need": "component",
+      "original": {
+        "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/selected/bodies/s1.subslice01.config-project-supplement.md",
+        "git_blob_sha": "3c5641ab03ce65c3d6a35794de55993f721a4d37",
+        "sha256": "555549f9971e6b6d8c8edd4799841e3f54259c9289b399da0eeb84336a896b13",
+        "byte_length": 18797
+      },
+      "candidate": {
+        "encoding": "utf-8",
+        "sha256": "3838142d608f2084d1cf686082ee20a5fe94acfa6aaffa1ca2ecb9c7b3e0d7a7",
+        "byte_length": 23313,
+        "body": "# Configuration and project source supplement\n\nLayer: **L1**. Need: `component`. Key: `s1.subslice01.config-project-supplement`. Scope: `orchestra.s1`.\nHistorical source: `gustavomhss/hugr-orchestra@1cde2ff7a71bcf7aecb5d030917b577165135d38`. Current static comparison baseline: `96f273df8a5896e6aef0343b60d5a424ba5e2f66`. This is a scoped successor candidate; original source descriptions, coverage denominators and inherited decisions retain their historical scope. Independent current admission and runtime binding remain pending.\n\n## Authority and finite delta\n\nThis supplement supplies three finite additions: **A**, configuration decoding, settings publication and supporting leaves; **B**, Location, mutation, checkpoint, copy, snapshot and repository boundaries; **C**, an honest disposition for all 123 configuration/project inventory rows. It was produced after the public contract was frozen. It is independently grounded in captured source, with no build dependency on an unaccepted historical artifact. References E01–E26 identify exact excerpts in `evidence.md`; E27–E35 identify the narrowly requested correction evidence in `revisions/v2/evidence.md`. `source-capture-manifest.json` binds each complete captured file to its Git blob and SHA-256. Revision v2 corrects four source descriptions and supplies the same judges’ missing evidence; it does not assert a new acceptance decision.\n\nThe inherited `s1.core.configuration` and `s1.core.project` bodies remain byte-identical, with their original authorship, request, recipe and response. The pinned history labels them `supported` but contains no preserved dual acceptance for these exact A3 bodies in the inspected judgment, transport and revision trees. The A3 dossier is a submission, not a verdict. Neither reuse nor this supplement supplies a missing acceptance decision. `inherited/provenance.json` records the bounded search and hashes.\n\n## A. Historical configuration: decoder, settings writer and publication\n\n**Admission and lifetime.** `Config.Info` is the current schema. The Location loader parses JSONC with trailing commas, decodes with `onExcessProperty: \"ignore\"`, and uses the live legacy schema and migration when `needsUpgrade` detects old keys or MCP shape. After legacy migration it appends current `permissions` recovered from the same text, then decodes the current result. Remote instruction URLs are rejected. A nonempty readable file with parse/schema errors fails loading; empty text returns no document, and `readFileStringSafe` maps both missing and permission-denied reads to `undefined`. Consequently, “every invalid or inaccessible file must fail” is too strong. Required packaged-skill materialization precedes recoverable plugin boot. [E01, E03]\n\nOrdinary settings order is global documents, direct ancestor/project documents, then `.orchestra` documents, with nearer discoveries applied later. Within a directory JSON precedes JSONC. Project discovery and parsed project documents are retained from Location opening. `entries()` rereads global documents and reloads policy, but does not rediscover all project configuration. `Policy.evaluate` takes the last matching wildcard statement or the caller's fallback; policy documents are reversed before loading so a user-global policy can override a repository policy. These policy statements and tool permission rules are distinct surfaces. `Config.latest` selects the last document whose requested field is defined. The exact directory loader and upward discovery loop substantiate the stated iteration order. [E01, E05, E27]\n\n**Settings publication is a separate path.** `updateGlobal` chooses the highest-priority existing readable global JSONC/JSON document, otherwise creates JSON. It edits JSONC properties, replaces each supplied provider definition, and replaces the entire permissions/trusted-projects arrays so removed tails do not survive. Disabled-provider edits remove every statement whose action is exactly `provider.use`, effect is `deny`, and resource is a string other than the literal `\"*\"`, then append denials for the supplied disabled strings. A pattern such as `\"open*\"` also meets that removal predicate. Only the literal `\"*\"` denial and statements that do not meet the predicate are retained; the selection is not limited to exact provider IDs. A legacy `disabled_providers` list is also rewritten when present. The write uses the filesystem's temporary-file/rename helper and invalidates the global settings cache. This helper follows an existing symlink to its real target; it is not the Location mutation admission service. [E02, E03, E31]\n\n`readGlobal` is a limited settings reader with a process cache keyed by config directory and both files' mtime/size/inode signatures. It returns cloned values. A same-signature external edit can remain stale; `updateGlobal` explicitly drops the entry. `entries()` follows its own reread path. Stat failures are folded into an `\"absent\"` signature by this implementation; that sentinel is not evidence that an inaccessible file was physically removed. [E02, E26]\n\n**Compatibility is active code.** Migration maps singular legacy families to current fields, including agents/mode, commands, plugins, providers, MCP, permissions, snapshots and compaction. Legacy allowlists first add a wildcard denial, then per-ID allowances that retain a matching existing denial; disabled IDs are appended last. An explicitly empty allowlist therefore differs from an omitted allowlist. Legacy schema leaves are decoded inputs to these mappings, not dead/generated material. The migration constructs an explicit result, so lossless preservation of every unknown or current-only field is not promised. The 12 upgrade source files and current leaf schemas are individually captured and mapped in coverage. [E04]\n\n**Trust and plugin admission.** Only user-owned entries—pathless documents or paths under global config—contribute `trusted_projects`. A project cannot approve itself. Approval requires an existing absolute canonical directory and rejects a filesystem root; revoking a child entry does not remove a parent's coverage. `ConfigTrust.runnable` selects repository entries only when the directory is trusted. The external plugin loader actually applies that selection before preparing/importing project plugins, while individual setup failures are logged and recovered. This establishes that consumer's admission point, not universal authorization of every command or a grant of tool permission. [E05, E07]\n\nThe other configuration writers have their own contracts. `ConfigAgentFile.write` checks a supplied revision, protects Maestro from disable/non-primary edits, confines existing profile paths and performs a temporary rename. The revision check is optional; the exported name validator is not automatically invoked by `write`. `ConfigPluginFile.add` chooses the first existing file in its own low-to-high file list, retains an existing package unless forced, and writes through Bun. Its selection order and installation behavior should not be inferred from `updateGlobal`. [E08]\n\n**Published schema boundary for S1-05.** The actual exported `schema/config.json` points to `Config.Info`, advertises comments/trailing commas, and declares `additionalProperties: false` for that object. The runtime loader's explicit excess-property ignore option has a different acceptance policy. `apps/cli/script/schema-files.ts` exports `configSchemaText()` from `Config.Info`, normalizes generated schema and restores model references; its main path writes config, TUI and theme outputs. The separate `schema.ts` validates one output argument, converts `Config.Info` directly and appends a newline. These are two source-visible publication paths; equality, freshness and regeneration were not executed. Both scripts, the exported schema and the schema-package Location contract are outside the 123-row ownership set. Any generated-output change must go to its owner through the official generator. No generated file was edited. [E06]\n\n## B. Historical Location and project boundaries\n\n**Identity and execution placement.** `Location.Ref` contains an absolute directory and optional workspace ID; the bound Location preserves those fields and resolves its project. Project identity prefers a normalized remote hash, then the common-directory cache, then a root commit. A directory with no discovered repository resolves to the global project and filesystem root; that project root does not enlarge the active Location's file boundary. Exact project/directory membership and copy strategy are stored separately. [E09, E12]\n\nThe Location map applies replacements before hoisting globals, substitutes native tool nodes, compiles a fresh graph and uses a 60-minute idle TTL. Recovery starts only after graph construction succeeds, in its scope. `withGlobalContext` waits for completed global exports before lazy cache acquisition. Graph membership alone proves neither successful external initialization nor credentials. The current `SessionExecutionLocal` is global and Session-ID based: at drain or `withRunner` time it reads the stored Session and provides `locations.get(session.location)`. Session move resolves the destination project and rejects a different project ID before exclusive event publication. These source paths support the S1-04 Location/session handoff; optional workspace identity is not proof of remote placement or clustered ownership. [E10, E11]\n\n**Path resolution and mutation remain separate.** `LocationMutation.resolve` rejects relative lexical escape and an internal-looking path whose resolved physical target escapes the Location root. Missing targets resolve through an existing real ancestor; dangling links have bounded traversal. Absolute external targets produce canonical `external_directory` permission resources. This function expressly does not approve the mutation. `FileSystem` independently enforces containment/type for read/list while delegating search; it is not the model tool's permission layer. [E13, E14]\n\nThe `read` tool crosses that separate boundary: it resolves a canonical target, asserts `external_directory` permission when needed, inspects target kind, then asserts the `read` action before reading or listing. Its reader distinguishes whole text using the initially observed 50 KiB size threshold from paged text capped at 2,000 lines and 50 KiB, truncating long lines to 2,000 JavaScript string units plus a marker. Explicit offset/limit also selects paging. Recognized JPEG/PNG/GIF/WebP inputs have a 20 MiB ingestion bound checked against size and accumulated bytes. In the non-image path, PDF signatures, listed binary extensions, encountered binary content and malformed UTF-8 text are refused. These are the inspected leaf/helper controls, not a claim of universal authorization or OS race safety. This cross-read adds evidence only; tool ownership remains outside these two assigned families. [E35]\n\n`FileMutation` uses a KeyedMutex in its service instance, keyed by canonical target. Conditional writes compare bytes and write under that lock, then run the configured formatter before releasing it. The write delegates to `FSUtil.writePhysical` and onward to `PhysicalPath`; this packet does not inspect that transitive implementation or establish every OS race guarantee. These cooperating, process-local mutations do not provide cross-process locking. The source explicitly leaves multi-file rollback, watcher/edit events, LSP integration, side-effect recovery and idempotency deferred; sequential edits may be partially applied. The shared patch parser is an input grammar, not a transaction or authorization layer. [E15]\n\n**Checkpoints retain original ownership.** Save admits nonempty UTF-8 JSON, attempt 0/1 and a nonempty fork/boundary. Identity is `forkID:attempt`. Inside a transaction, an existing record must match Session, fork, boundary, attempt and exact payload, with a matching digest; that retained record returns before consulting the current Session. Only insertion derives project/directory from the Session. An exact retry can therefore survive Session deletion or movement without assigning the old checkpoint to its new location. The table retains the Session ID without a Session foreign key, while project deletion cascades. Read requires project ID plus checkpoint ID and checks the digest; list has bounded pagination. Driver errors/defects are sanitized to a storage reason. The digest does not prove payload meaning, consumer authorization, restore success or crash recovery. The decoder is `Schema.UnknownFromJsonString`; the digest is SHA-256 over the payload encoded as UTF-8. [E16, E26, E29]\n\n**Copies register the destination after physical creation.** The default strategy delegates to Git worktrees. Create first selects the strategy with `getStrategy`, then resolves and admits its source. If the canonical source lacks membership but matches the project's stored worktree, `source` can register that origin and publish `changed` before physical copy creation. Create then prepares the destination parent and collision candidate, invokes the selected strategy's physical creation, and records the returned destination's exact directory/strategy membership followed by its change publication. Remove requires stored strategy membership and performs physical removal before deleting membership. Refresh reconciles existence and strategy discoveries with membership in a database transaction. These orderings expose a filesystem/database boundary; they are not a transaction covering both physical worktrees and SQL. Registry duplication and strategy errors have explicit failure paths. [E17, E32]\n\n**Snapshots are selective and best effort.** Capture uses a separate Git directory under global data, checks Git/config enablement, scopes collection to the Location and limits untracked files to 2 MiB; capture failure may yield `undefined`. Preview/restore map selected project-relative paths to trees and reject lexical project escape. Restore removes a selected path absent from its tree. Checkout uses `read-tree` plus `checkout-index --all` and leaves other paths untouched; unlike preview/restore, the wrapper has no `enabled()` check. None of these observations establishes atomic rollback of arbitrary multi-file tool side effects. [E18, E19]\n\n**Repository caches are mutable checkouts.** Reference parsing and branch validation define cache identity; branch-specific references have separate cache paths. `RepositoryCache.ensure` uses a per-path flock. Reuse requires a checkout exactly at the canonical cache path and a matching origin, since upward repository discovery alone could select an enclosing checkout. Invalid existing cache entries can be removed and cloned again. On refresh, the cache fetches remotes and, when supplied, the requested branch. It selects that branch or the default remote branch and checks it out when available, then chooses `target` from that selection or the checkout's current branch. `resetHard` receives `origin/${target}` when target exists and `HEAD` otherwise; refresh does not unconditionally advance to a remote branch. The return rediscovers the cache checkout and provides its head/branch when discovery succeeds, otherwise `undefined`, together with the selected cloned/cached/refreshed status. This is not immutable versioned knowledge: readers can see the latest refreshed checkout. Git operations delegate through AppProcess; native process, locking and Git behavior were not executed here. [E20, E34]\n\n## Current configuration and project comparison\n\nThe 93 original ordered references are routed against the frozen comparison baseline, not a new inventory of all configuration or project sources. The original 123-row historical inventory, excerpt locators and exact inherited body identities below retain their earlier scope; this successor adds bounded current observations only.\n\n**Configuration loading, settings and agent documents.** Current file-local deltas record content-digest-aware global settings selection, clone-on-read, explicit document reading/error mapping, writer invalidation, directory cache and a public node factory. Directory discovery metadata and global content identity remain distinct. Agent-file updates adopt physical project identity, serialized writes and revision handling. Frontmatter language handling and flag declarations have changed. The changed global-config test declares metadata-preserving edit cases, not a passing execution. Current writer, parser, cache and downstream event behavior remain unqualified.\n\n**Trust, providers and migration.** Agent/provider configuration now references runnable-document trust selection, with explicit variant generation and provider-option merging in the provider configuration. Four definition helpers move their imports to the dedicated definition module. The provider schema and generated config add optional variant generation/provider options; actual generation, decoder compatibility and provider support are not inferred. Legacy MCP upgrade declarations and conversions distinguish numeric request timeouts from object-shaped timeouts. Current trust-policy, merge, upgrade and application behavior still require independently controlled evidence. The original historical permission and configuration descriptions must not be generalized to a new current security guarantee.\n\n**Published schema and documentation.** The CLI schema generator's prior-lane note identifies a dedicated config-schema export. The V2 config spec adds a separate Orchestra-specific additions group and owner mapping; its historical legacy-schema review is not an exhaustive current schema inventory. The generated schema delta is a complete structural comparison, not a regeneration or decoder test.\n\n**Physical files and Location.** File mutation changes stale-content checking and shared physical-target lock composition. Location resolution, search refresh metadata, watcher adapters, atomic-write utilities and the file viewer's bounded acquisition have changed. Location service composition adds ModelExecution, FileReads, Inbox and InboxHandoff. Read and ReadFilesystem add or revise bounded retained-content, source-revision, paging and evidence representation; staged evidence and final delivery remain distinct. These are scoped source observations only. Controlled platform, file authority, mutation and evidence-consumer tests are required; the historical filesystem and tool contracts are not blanket present guarantees.\n\n**Projects and Session placement.** Project copy/strategy compatibility re-exports resolve to the separately compared destination sources, with original logic preserved within that comparison. Directory registration and SQL gain explicit registration identity; actual migration, discovery and copy behavior remain open. Git capture revises tree-refresh reuse and index-refresh settings. The former inline local Session execution source now re-exports the host implementation; the Session facade has only an inherited targeted comparison (S1-R-0950). Do not claim current Session placement, lifecycle or delegated host equivalence from these observations. Historical checkpoint, snapshot and repository descriptions retain their bounded original evidence.\n\n**Test and admission boundary.** Changed Location-mutation and Project-copy tests declare additional identity/lifecycle assertions. No product test or schema-generation command was executed for this successor. No historical judgment or predecessor acceptance is extended by source identity, note reuse or this candidate. The prior unresolved judgments, current behavioral evidence holds and exact native binding remain separate.\n\n## C. Historical coverage, supporting leaves and remaining evidence limits\n\n`coverage.json` reconciles **all 123 original rows**, preserving each path/blob, legacy key and inherited read status. It adds this execution's exact capture status, semantic read ranges, responsibility group, required-needs mapping and next-read boundary. The 75 implementation files and two documents were captured; complete versus partial semantic reads are distinguished. Eight test files were also captured, with only inspected case ranges or declarations counted as read. The other 37 test files and one fixture are explicitly grouped as indexed, uncaptured regression/support material; no behavior is inferred merely from their filenames. Six original additional captures establish cross-owner boundaries; v2 adds two read-tool boundary captures without changing the assigned 123-row population. Counts and byte identities are mechanical checks, not comprehension or runtime receipts.\n\nThe supporting families have distinct roles: current config schemas constrain decoded shapes; upgrade schemas supply live compatibility inputs; agent/command/provider/reference/skill plugins translate entries for their specific registries; provider option lowering separates API configuration from request options without proving native adapter compatibility. Behavior storage chooses `project:<id>` as owner for a non-global project, but `directory:<location.directory>` when the project is `Project.ID.global`, separating directories that share the global project identity. TUI config discovery has its own project-config flag handling, so its behavior is not automatically Core Config behavior. These files are individually accounted for, with field-presence claims kept separate from consumer execution. [E21, E33, coverage groups C02–C06]\n\nProject support is likewise bounded. GitCLI caches a limited result set for 1.5 seconds and clears it after its patch application path; VCS exposes bounded/truncated views. Search has FFF/ripgrep integration, platform wrappers and fallback; watcher availability, enablement and failure handling are explicit, so “all files always watched” is unsupported. Ignore/protected lists are scan filters, not a permission sandbox. Guardrail and pull-request adapters invoke external process surfaces in product code; no such command was invoked in this investigation. Thin `file`/`workspace` exports and SQL/schema leaves are mapped to their owner rather than inflated into independent services. [E22–E25, coverage groups P03–P08]\n\nFor a change, first follow the specific owner and inspected ranges in coverage. A decoder/settings change must reconcile current schema, migration, settings writer, policy ordering and the unowned publisher. A Location change must preserve stored Session placement and process-global routing. A physical mutation or cache change must inspect the named transitive process/path/locking implementation and relevant test assertions before claiming stronger guarantees. Partial Git/search/VCS/adapter reads remain partial; the public interface is not a substitute for those leaves.\n\nAll product tests, CI, typechecks, guards, Atlas operations, provider calls and filesystem/Git side effects are **NOT_RUN** in this producer task. The test excerpts record intended cases only, including same-signature global-cache staleness, legacy policy precedence and sanitized checkpoint storage failure. New semantic acceptance, runtime use and subsequent L2–L4 remain separate work for the principal and independent judges. [E26]\n"
+      },
+      "exact_patches": [
+        {
+          "historical_utf8_byte_offset": 152,
+          "before": "Source: `gustavomhss/hugr-orchestra@1cde2ff7a71bcf7aecb5d030917b577165135d38`.",
+          "after": "Historical source: `gustavomhss/hugr-orchestra@1cde2ff7a71bcf7aecb5d030917b577165135d38`. Current static comparison baseline: `96f273df8a5896e6aef0343b60d5a424ba5e2f66`. This is a scoped successor candidate; original source descriptions, coverage denominators and inherited decisions retain their historical scope. Independent current admission and runtime binding remain pending."
+        },
+        {
+          "historical_utf8_byte_offset": 1615,
+          "before": "## A. Configuration: decoder, settings writer and publication",
+          "after": "## A. Historical configuration: decoder, settings writer and publication"
+        },
+        {
+          "historical_utf8_byte_offset": 7735,
+          "before": "## B. Location and project boundaries",
+          "after": "## B. Historical Location and project boundaries"
+        },
+        {
+          "historical_utf8_byte_offset": 15245,
+          "before": "## C. Coverage, supporting leaves and remaining evidence limits",
+          "after": "## Current configuration and project comparison\n\nThe 93 original ordered references are routed against the frozen comparison baseline, not a new inventory of all configuration or project sources. The original 123-row historical inventory, excerpt locators and exact inherited body identities below retain their earlier scope; this successor adds bounded current observations only.\n\n**Configuration loading, settings and agent documents.** Current file-local deltas record content-digest-aware global settings selection, clone-on-read, explicit document reading/error mapping, writer invalidation, directory cache and a public node factory. Directory discovery metadata and global content identity remain distinct. Agent-file updates adopt physical project identity, serialized writes and revision handling. Frontmatter language handling and flag declarations have changed. The changed global-config test declares metadata-preserving edit cases, not a passing execution. Current writer, parser, cache and downstream event behavior remain unqualified.\n\n**Trust, providers and migration.** Agent/provider configuration now references runnable-document trust selection, with explicit variant generation and provider-option merging in the provider configuration. Four definition helpers move their imports to the dedicated definition module. The provider schema and generated config add optional variant generation/provider options; actual generation, decoder compatibility and provider support are not inferred. Legacy MCP upgrade declarations and conversions distinguish numeric request timeouts from object-shaped timeouts. Current trust-policy, merge, upgrade and application behavior still require independently controlled evidence. The original historical permission and configuration descriptions must not be generalized to a new current security guarantee.\n\n**Published schema and documentation.** The CLI schema generator's prior-lane note identifies a dedicated config-schema export. The V2 config spec adds a separate Orchestra-specific additions group and owner mapping; its historical legacy-schema review is not an exhaustive current schema inventory. The generated schema delta is a complete structural comparison, not a regeneration or decoder test.\n\n**Physical files and Location.** File mutation changes stale-content checking and shared physical-target lock composition. Location resolution, search refresh metadata, watcher adapters, atomic-write utilities and the file viewer's bounded acquisition have changed. Location service composition adds ModelExecution, FileReads, Inbox and InboxHandoff. Read and ReadFilesystem add or revise bounded retained-content, source-revision, paging and evidence representation; staged evidence and final delivery remain distinct. These are scoped source observations only. Controlled platform, file authority, mutation and evidence-consumer tests are required; the historical filesystem and tool contracts are not blanket present guarantees.\n\n**Projects and Session placement.** Project copy/strategy compatibility re-exports resolve to the separately compared destination sources, with original logic preserved within that comparison. Directory registration and SQL gain explicit registration identity; actual migration, discovery and copy behavior remain open. Git capture revises tree-refresh reuse and index-refresh settings. The former inline local Session execution source now re-exports the host implementation; the Session facade has only an inherited targeted comparison (S1-R-0950). Do not claim current Session placement, lifecycle or delegated host equivalence from these observations. Historical checkpoint, snapshot and repository descriptions retain their bounded original evidence.\n\n**Test and admission boundary.** Changed Location-mutation and Project-copy tests declare additional identity/lifecycle assertions. No product test or schema-generation command was executed for this successor. No historical judgment or predecessor acceptance is extended by source identity, note reuse or this candidate. The prior unresolved judgments, current behavioral evidence holds and exact native binding remain separate.\n\n## C. Historical coverage, supporting leaves and remaining evidence limits"
+        }
+      ],
+      "claim_families": [
+        {
+          "claim": "Configuration loading, settings and agent documents",
+          "indexes": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            21,
+            22,
+            25,
+            26,
+            27,
+            28,
+            42,
+            43,
+            53,
+            81,
+            82
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Current digest/cache, physical identity, settings publication, parser, write serialization and flag behavior need controlled evidence."
+        },
+        {
+          "claim": "Configuration trust, provider options and plugin definitions",
+          "indexes": [
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            23,
+            24,
+            29,
+            63,
+            83,
+            84
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Trust composition, provider option merging and policy lifecycle remain delegated; no actual authorization verdict."
+        },
+        {
+          "claim": "Legacy config migration",
+          "indexes": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Verify numeric/object MCP migration and legacy-policy compatibility with actual fixtures."
+        },
+        {
+          "claim": "Published schema and generated declaration ownership",
+          "indexes": [
+            0,
+            1,
+            3,
+            90
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Current schema-generation receipt and decoder/schema parity remain separate."
+        },
+        {
+          "claim": "File, viewer, search, watcher and mutation contracts",
+          "indexes": [
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            54,
+            58,
+            62,
+            86,
+            91,
+            92
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Verify physical identity, stale-content handling, bounded acquisition, platform behavior, evidence and permission integration in controlled tests."
+        },
+        {
+          "claim": "Location, project and Session placement",
+          "indexes": [
+            2,
+            59,
+            60,
+            61,
+            69,
+            70,
+            71,
+            75,
+            76,
+            78,
+            80,
+            85,
+            89
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Session facade remains targeted; current host delegation, project placement and directory-registration adoption require proof."
+        },
+        {
+          "claim": "Project copy, checkpoint, snapshot and repository contracts",
+          "indexes": [
+            55,
+            56,
+            57,
+            64,
+            65,
+            66,
+            67,
+            68,
+            72,
+            73,
+            74,
+            77,
+            79,
+            87,
+            88
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Current relocation is not complete behavioral qualification; check registration, copy, snapshot, locking, migration and Git evidence."
+        }
+      ],
+      "occurrence_dispositions": [
+        {
+          "index": 0,
+          "id": "S1-R-0016",
+          "path": "apps/cli/script/schema-files.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "b965bf921f0a75ab6abfd2149e1d24b50f86f83b",
+          "current_git_blob": "d1a9e77f8ad23f969b989df71f3fb6176e2d217f",
+          "route": "CURRENT_DELTA_PRIOR_NOTE_REUSE_CANDIDATE",
+          "claim_family": "Published schema and generated declaration ownership",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "reuse_notes": [
+            {
+              "id": "S2-R-016",
+              "path": "docs/atlas-genesis-requalification/s2-wire-shared-rendering-deltas-41.json",
+              "git_blob_sha": "96f9e5884a324061314504c6130198f1db0dfe25",
+              "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+            }
+          ],
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 1,
+          "id": "S1-R-0017",
+          "path": "apps/cli/script/schema.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "d590a1671d7c3034652b842fc330080f2ae21086",
+          "current_git_blob": "d590a1671d7c3034652b842fc330080f2ae21086",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Published schema and generated declaration ownership",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 2,
+          "id": "S1-R-0046",
+          "path": "docs/specs/project.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "35adeb94cff7e1d24adc9844f9e25fdb17df08a5",
+          "current_git_blob": "35adeb94cff7e1d24adc9844f9e25fdb17df08a5",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Location, project and Session placement",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 3,
+          "id": "S1-R-0062",
+          "path": "docs/specs/v2/config.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "81353980473012b1b3d311f0a638e3d65ba8cbcd",
+          "current_git_blob": "5a1832a3cf0b43ccc84cfb24bca6d45d8af69d90",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Published schema and generated declaration ownership",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-65.json",
+            "git_blob_sha": "aefb34f634335f90c4058b9d3dd26b29e90d43aa",
+            "entry_index": 2,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 4,
+          "id": "S1-R-0521",
+          "path": "packages/core/src/behavior.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "4d678d8b4b34b01d1dd6cb828963ae2bed223697",
+          "current_git_blob": "4d678d8b4b34b01d1dd6cb828963ae2bed223697",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Configuration loading, settings and agent documents",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 5,
+          "id": "S1-R-0576",
+          "path": "packages/core/src/config/agent-file.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "a9c4b087c78a6e6de5cc809091d583d16838b662",
+          "current_git_blob": "8a17f3a90007eafad4adaecb43cf72a1c050e9cc",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Configuration loading, settings and agent documents",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-73.json",
+            "git_blob_sha": "07708221e40176bad6964e85b372a135d4f0985e",
+            "entry_index": 7,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 6,
+          "id": "S1-R-0577",
+          "path": "packages/core/src/config/agent.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "43c40ed0ca24c5c8e9450b82c973d246756a7eeb",
+          "current_git_blob": "43c40ed0ca24c5c8e9450b82c973d246756a7eeb",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Configuration loading, settings and agent documents",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 7,
+          "id": "S1-R-0578",
+          "path": "packages/core/src/config/attachments.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "f14775ff3f7d24cab32662498d93d9ff19582e13",
+          "current_git_blob": "f14775ff3f7d24cab32662498d93d9ff19582e13",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Configuration loading, settings and agent documents",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 8,
+          "id": "S1-R-0579",
+          "path": "packages/core/src/config/command.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "394079b1e983a33aa0ca7243b9672a22cc78c28c",
+          "current_git_blob": "394079b1e983a33aa0ca7243b9672a22cc78c28c",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Configuration loading, settings and agent documents",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 9,
+          "id": "S1-R-0580",
+          "path": "packages/core/src/config/compaction.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "3c5960c835568c73ef4167b90b2869e8e1a3b378",
+          "current_git_blob": "3c5960c835568c73ef4167b90b2869e8e1a3b378",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Configuration loading, settings and agent documents",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 10,
+          "id": "S1-R-0581",
+          "path": "packages/core/src/config/continuity.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "c39bf1fb9b0582535874cf9e52d0fb84b0101cb4",
+          "current_git_blob": "c39bf1fb9b0582535874cf9e52d0fb84b0101cb4",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Configuration loading, settings and agent documents",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 11,
+          "id": "S1-R-0582",
+          "path": "packages/core/src/config/experimental.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "90793b7bfbe725cb44e0c8f15db01523657b2ce3",
+          "current_git_blob": "90793b7bfbe725cb44e0c8f15db01523657b2ce3",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Configuration loading, settings and agent documents",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 12,
+          "id": "S1-R-0583",
+          "path": "packages/core/src/config/formatter.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "e1f90302d1a99b5e06040725428f19f15b93bdc7",
+          "current_git_blob": "e1f90302d1a99b5e06040725428f19f15b93bdc7",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Configuration loading, settings and agent documents",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 13,
+          "id": "S1-R-0584",
+          "path": "packages/core/src/config/lsp.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "651597befddec760addf139c0edc82bb3e65910e",
+          "current_git_blob": "651597befddec760addf139c0edc82bb3e65910e",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Configuration loading, settings and agent documents",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 14,
+          "id": "S1-R-0585",
+          "path": "packages/core/src/config/markdown.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "41607478aec6bad2a958fa666de49d7775fb6206",
+          "current_git_blob": "1fa31942137ef5313aa54dc74d882886de442723",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Configuration loading, settings and agent documents",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-73.json",
+            "git_blob_sha": "07708221e40176bad6964e85b372a135d4f0985e",
+            "entry_index": 8,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 15,
+          "id": "S1-R-0588",
+          "path": "packages/core/src/config/plugin/agent.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "5d95b5ffc582e6f841cb1245099d9c0b2b7c9b5b",
+          "current_git_blob": "d17e26de9d67d2d50ab796cce94dd92bda6119aa",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Configuration trust, provider options and plugin definitions",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-73.json",
+            "git_blob_sha": "07708221e40176bad6964e85b372a135d4f0985e",
+            "entry_index": 9,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 16,
+          "id": "S1-R-0589",
+          "path": "packages/core/src/config/plugin/command.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "f9b31f8e45a1ad10c3543b4ba700ddb178ddd227",
+          "current_git_blob": "a47491af010c56a2638b1a5154effa271055b2d6",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Configuration trust, provider options and plugin definitions",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-73.json",
+            "git_blob_sha": "07708221e40176bad6964e85b372a135d4f0985e",
+            "entry_index": 10,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 17,
+          "id": "S1-R-0590",
+          "path": "packages/core/src/config/plugin/external.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "cb47c685fb303085f39ba1b520c9c740701941fe",
+          "current_git_blob": "3ba22b6dedd59876c11cb4c6b38ff54bba627881",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Configuration trust, provider options and plugin definitions",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-73.json",
+            "git_blob_sha": "07708221e40176bad6964e85b372a135d4f0985e",
+            "entry_index": 11,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 18,
+          "id": "S1-R-0591",
+          "path": "packages/core/src/config/plugin/provider.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "6f6e0528da7334228da7b5238ea9319c3b2247d4",
+          "current_git_blob": "bacb9b4e92ce7abbbfc98fbc87bd00809129aa50",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Configuration trust, provider options and plugin definitions",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-73.json",
+            "git_blob_sha": "07708221e40176bad6964e85b372a135d4f0985e",
+            "entry_index": 12,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 19,
+          "id": "S1-R-0592",
+          "path": "packages/core/src/config/plugin/reference.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "d5fa53c41129ccfabb91d077ec7c2c1fdb3b68ba",
+          "current_git_blob": "f5bcf659d6979eb4ee4f3976144279ee704b9e96",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Configuration trust, provider options and plugin definitions",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-73.json",
+            "git_blob_sha": "07708221e40176bad6964e85b372a135d4f0985e",
+            "entry_index": 13,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 20,
+          "id": "S1-R-0593",
+          "path": "packages/core/src/config/plugin/skill.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "ee16e6694a52221899b2853f5bd85dd686f95bb6",
+          "current_git_blob": "020dd3ce560a10d06e2a3fbdf4bfe814f3373c52",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Configuration trust, provider options and plugin definitions",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-73.json",
+            "git_blob_sha": "07708221e40176bad6964e85b372a135d4f0985e",
+            "entry_index": 14,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 21,
+          "id": "S1-R-0586",
+          "path": "packages/core/src/config/plugin-file.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "5a17a19e04defc4a2fccfd1b2b7be113528d45df",
+          "current_git_blob": "5a17a19e04defc4a2fccfd1b2b7be113528d45df",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Configuration loading, settings and agent documents",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 22,
+          "id": "S1-R-0587",
+          "path": "packages/core/src/config/plugin.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "e5fd6661ff52d001b15c967d935c8e0ede2f73a3",
+          "current_git_blob": "e5fd6661ff52d001b15c967d935c8e0ede2f73a3",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Configuration loading, settings and agent documents",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 23,
+          "id": "S1-R-0594",
+          "path": "packages/core/src/config/provider-options.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "8d2b70ec531a941db108918edf49c687a9788a82",
+          "current_git_blob": "8d2b70ec531a941db108918edf49c687a9788a82",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Configuration trust, provider options and plugin definitions",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 24,
+          "id": "S1-R-0595",
+          "path": "packages/core/src/config/provider.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "1b547570783a08f90db666e1eee37b4a66cc3e5c",
+          "current_git_blob": "0c17b22cc5b3515409f751411bdc7a14d2b7dc63",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Configuration trust, provider options and plugin definitions",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-73.json",
+            "git_blob_sha": "07708221e40176bad6964e85b372a135d4f0985e",
+            "entry_index": 15,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 25,
+          "id": "S1-R-0596",
+          "path": "packages/core/src/config/reference.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "4518eb4f87d630c469d99a761ca9d97690c690c3",
+          "current_git_blob": "4518eb4f87d630c469d99a761ca9d97690c690c3",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Configuration loading, settings and agent documents",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 26,
+          "id": "S1-R-0597",
+          "path": "packages/core/src/config/relay.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "93a668aaca401305b76af9b33ba4618038497084",
+          "current_git_blob": "93a668aaca401305b76af9b33ba4618038497084",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Configuration loading, settings and agent documents",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 27,
+          "id": "S1-R-0598",
+          "path": "packages/core/src/config/research.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "f25e8f9b0bf290b3d49d449b9b1da95e4d127c02",
+          "current_git_blob": "f25e8f9b0bf290b3d49d449b9b1da95e4d127c02",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Configuration loading, settings and agent documents",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 28,
+          "id": "S1-R-0599",
+          "path": "packages/core/src/config/tool-output.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "12358540c334e30729629816da9a7b75e1a7adcd",
+          "current_git_blob": "12358540c334e30729629816da9a7b75e1a7adcd",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Configuration loading, settings and agent documents",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 29,
+          "id": "S1-R-0600",
+          "path": "packages/core/src/config/trust.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "a8b068f1fdb5c01e59ad43c56b9e6241ec3dfc78",
+          "current_git_blob": "a8b068f1fdb5c01e59ad43c56b9e6241ec3dfc78",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Configuration trust, provider options and plugin definitions",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 30,
+          "id": "S1-R-0601",
+          "path": "packages/core/src/config/upgrade/agent.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "8274dc4b186c9d18e9b86f3c88f760d6238e1cd8",
+          "current_git_blob": "8274dc4b186c9d18e9b86f3c88f760d6238e1cd8",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Legacy config migration",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 31,
+          "id": "S1-R-0602",
+          "path": "packages/core/src/config/upgrade/attachment.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "0b90bbf8224f63f3b3e404a59733f7657890494d",
+          "current_git_blob": "0b90bbf8224f63f3b3e404a59733f7657890494d",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Legacy config migration",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 32,
+          "id": "S1-R-0603",
+          "path": "packages/core/src/config/upgrade/command.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "f3c9a8fdc5abacab5f31e7678cad0ba344b5b34f",
+          "current_git_blob": "f3c9a8fdc5abacab5f31e7678cad0ba344b5b34f",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Legacy config migration",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 33,
+          "id": "S1-R-0604",
+          "path": "packages/core/src/config/upgrade/formatter.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "e8b723afd807cd0fe16ba2e403f6e3ce7bc52be8",
+          "current_git_blob": "e8b723afd807cd0fe16ba2e403f6e3ce7bc52be8",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Legacy config migration",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 34,
+          "id": "S1-R-0605",
+          "path": "packages/core/src/config/upgrade/lsp.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "dc4e9fb2188e58409957ec57ae27df918059767a",
+          "current_git_blob": "dc4e9fb2188e58409957ec57ae27df918059767a",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Legacy config migration",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 35,
+          "id": "S1-R-0606",
+          "path": "packages/core/src/config/upgrade/mcp.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "85c6c2089cf69f7eb9b7e0884ab1f6abe0694b21",
+          "current_git_blob": "019824b274973f8aa8cc2bdc895df15bcda52a0b",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Legacy config migration",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-73.json",
+            "git_blob_sha": "07708221e40176bad6964e85b372a135d4f0985e",
+            "entry_index": 16,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 36,
+          "id": "S1-R-0607",
+          "path": "packages/core/src/config/upgrade/permission.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "1397266474ef6b43eaccac49375eb0a5c4a0684d",
+          "current_git_blob": "1397266474ef6b43eaccac49375eb0a5c4a0684d",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Legacy config migration",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 37,
+          "id": "S1-R-0608",
+          "path": "packages/core/src/config/upgrade/plugin.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "7c5bf561985ee4a0c96e53267aafecc9c244f505",
+          "current_git_blob": "7c5bf561985ee4a0c96e53267aafecc9c244f505",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Legacy config migration",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 38,
+          "id": "S1-R-0609",
+          "path": "packages/core/src/config/upgrade/provider.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "3dc9448f95cad0246ec92acb4f5b122b6ee80f80",
+          "current_git_blob": "3dc9448f95cad0246ec92acb4f5b122b6ee80f80",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Legacy config migration",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 39,
+          "id": "S1-R-0610",
+          "path": "packages/core/src/config/upgrade/skills.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "7a72bd6652d66616c01298a36dd3bccf1752581e",
+          "current_git_blob": "7a72bd6652d66616c01298a36dd3bccf1752581e",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Legacy config migration",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 40,
+          "id": "S1-R-0611",
+          "path": "packages/core/src/config/upgrade/source.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "df3f45e41effe725e09fd540048c85432cec15ca",
+          "current_git_blob": "df3f45e41effe725e09fd540048c85432cec15ca",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Legacy config migration",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 41,
+          "id": "S1-R-0612",
+          "path": "packages/core/src/config/upgrade/upgrade.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "581d2e879c6a70587a2a0c675c7433eddb9e85d7",
+          "current_git_blob": "eb6981a06d6036e3b2266d19e04bf666cd78b782",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Legacy config migration",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-73.json",
+            "git_blob_sha": "07708221e40176bad6964e85b372a135d4f0985e",
+            "entry_index": 17,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 42,
+          "id": "S1-R-0613",
+          "path": "packages/core/src/config/watcher.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "2df6c876bfc65bd7c10d8fcda91c97eaf888554d",
+          "current_git_blob": "2df6c876bfc65bd7c10d8fcda91c97eaf888554d",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Configuration loading, settings and agent documents",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 43,
+          "id": "S1-R-0575",
+          "path": "packages/core/src/config.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "52985a1dfc3575efca662dcb0667d81a1ab6f1de",
+          "current_git_blob": "43fe33219fd13f1eca88bc47c537bd509bbfb9c3",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Configuration loading, settings and agent documents",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-static-comparison-followup-71.json",
+            "git_blob_sha": "219be26cd2d8bda340c045d8866fa3a2b2d3a615",
+            "entry_index": 2,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "base_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-64.json",
+            "git_blob_sha": "71a517d2bdc8da44450a7d7a2d77f5ebc7b0bd15",
+            "entry_index": 3,
+            "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 44,
+          "id": "S1-R-0718",
+          "path": "packages/core/src/file-mutation.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "1a1af7ca0edd6b51db81820cbd8b45cad1eb7a3a",
+          "current_git_blob": "9889263ed72e9094bd21a741232ad560167893fa",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "File, viewer, search, watcher and mutation contracts",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-65.json",
+            "git_blob_sha": "aefb34f634335f90c4058b9d3dd26b29e90d43aa",
+            "entry_index": 19,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 45,
+          "id": "S1-R-0719",
+          "path": "packages/core/src/file.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "84f181e0300b3be31cca73625f77d15154df4e8f",
+          "current_git_blob": "84f181e0300b3be31cca73625f77d15154df4e8f",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "File, viewer, search, watcher and mutation contracts",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 46,
+          "id": "S1-R-0721",
+          "path": "packages/core/src/filesystem/fff.bun.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "4a6bd0e70782fa550d6c856e588a38e45d2de603",
+          "current_git_blob": "4a6bd0e70782fa550d6c856e588a38e45d2de603",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "File, viewer, search, watcher and mutation contracts",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 47,
+          "id": "S1-R-0722",
+          "path": "packages/core/src/filesystem/fff.node.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "22e97469a02a529d4717499ae0fcdc81329c6f3e",
+          "current_git_blob": "22e97469a02a529d4717499ae0fcdc81329c6f3e",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "File, viewer, search, watcher and mutation contracts",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 48,
+          "id": "S1-R-0723",
+          "path": "packages/core/src/filesystem/ignore.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "7d68c38e192b926ac0c8bebc3ede6fe0a1b65387",
+          "current_git_blob": "7d68c38e192b926ac0c8bebc3ede6fe0a1b65387",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "File, viewer, search, watcher and mutation contracts",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 49,
+          "id": "S1-R-0724",
+          "path": "packages/core/src/filesystem/protected.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "a7646dfb48f2103bac170a983af45647e48e1be4",
+          "current_git_blob": "a7646dfb48f2103bac170a983af45647e48e1be4",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "File, viewer, search, watcher and mutation contracts",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 50,
+          "id": "S1-R-0725",
+          "path": "packages/core/src/filesystem/search.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "4a5ff27504876a2766ae2ee90c42c864aa5aaabc",
+          "current_git_blob": "daca1c1684d7465f420c6e759c8810973aacd4ee",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "File, viewer, search, watcher and mutation contracts",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-74.json",
+            "git_blob_sha": "52d6ba865e93d122b5e6c1932084db6e94f7a5fe",
+            "entry_index": 3,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 51,
+          "id": "S1-R-0726",
+          "path": "packages/core/src/filesystem/watcher.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "4983f9de6580fff07e3359692304c2fcea966dc0",
+          "current_git_blob": "a6902f8e2eaa1095b411b789518840414317485e",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "File, viewer, search, watcher and mutation contracts",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-74.json",
+            "git_blob_sha": "52d6ba865e93d122b5e6c1932084db6e94f7a5fe",
+            "entry_index": 4,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 52,
+          "id": "S1-R-0720",
+          "path": "packages/core/src/filesystem.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "46791eb40338be5fcc31bc22d110a9899d6b5d80",
+          "current_git_blob": "29693d750016c9fe99895ef006b1256cef6bee76",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "File, viewer, search, watcher and mutation contracts",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-65.json",
+            "git_blob_sha": "aefb34f634335f90c4058b9d3dd26b29e90d43aa",
+            "entry_index": 20,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 53,
+          "id": "S1-R-0727",
+          "path": "packages/core/src/flag/flag.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "c189af8a66d69e7d755a1ef0a0e8e36a32e71ff2",
+          "current_git_blob": "8c5c690353814141413df92ff8dcfed3e4c8b477",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Configuration loading, settings and agent documents",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-74.json",
+            "git_blob_sha": "52d6ba865e93d122b5e6c1932084db6e94f7a5fe",
+            "entry_index": 5,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 54,
+          "id": "S1-R-0731",
+          "path": "packages/core/src/fs-util.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "695361a7b2812386ceb0dfcc0f535c146e744a9e",
+          "current_git_blob": "9161ab55fdeb59bade59b5aaf43a57ad8a8142b6",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "File, viewer, search, watcher and mutation contracts",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-65.json",
+            "git_blob_sha": "aefb34f634335f90c4058b9d3dd26b29e90d43aa",
+            "entry_index": 21,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 55,
+          "id": "S1-R-0732",
+          "path": "packages/core/src/git-cli.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "16794c1268c48aac93e894777a37e676a2b44c2a",
+          "current_git_blob": "48ece1c1a7ab3979e6622427b30d8cf586d00b80",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Project copy, checkpoint, snapshot and repository contracts",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-74.json",
+            "git_blob_sha": "52d6ba865e93d122b5e6c1932084db6e94f7a5fe",
+            "entry_index": 6,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 56,
+          "id": "S1-R-0733",
+          "path": "packages/core/src/git.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "a90b3707a8d125ea8d4f78b70e03575a45a2fce3",
+          "current_git_blob": "22a79cb010f15799269ca2b1c1ccf4ee999d3c86",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Project copy, checkpoint, snapshot and repository contracts",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-74.json",
+            "git_blob_sha": "52d6ba865e93d122b5e6c1932084db6e94f7a5fe",
+            "entry_index": 7,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 57,
+          "id": "S1-R-0760",
+          "path": "packages/core/src/guardrail.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "fd60ef512f2c2250f08d9313b09052c2e1fc232c",
+          "current_git_blob": "fd60ef512f2c2250f08d9313b09052c2e1fc232c",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Project copy, checkpoint, snapshot and repository contracts",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 58,
+          "id": "S1-R-0772",
+          "path": "packages/core/src/location-mutation.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "5c80742365c78301f296d5fe87fd8844a1efc44c",
+          "current_git_blob": "84b00c1af3fd762cb9c04a905fff4ef09733357c",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "File, viewer, search, watcher and mutation contracts",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-64.json",
+            "git_blob_sha": "71a517d2bdc8da44450a7d7a2d77f5ebc7b0bd15",
+            "entry_index": 4,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 59,
+          "id": "S1-R-0773",
+          "path": "packages/core/src/location-service-map.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "2f9f70c7edf21ab9e8d57eb6966aacab13c47c33",
+          "current_git_blob": "2f9f70c7edf21ab9e8d57eb6966aacab13c47c33",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Location, project and Session placement",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 60,
+          "id": "S1-R-0774",
+          "path": "packages/core/src/location-services.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "c754426dde31acad2dbbfd96459b32624cfdd2e4",
+          "current_git_blob": "9afd78a62598b3ae38b557fbcc0e023b54f01e82",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Location, project and Session placement",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-65.json",
+            "git_blob_sha": "aefb34f634335f90c4058b9d3dd26b29e90d43aa",
+            "entry_index": 23,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 61,
+          "id": "S1-R-0775",
+          "path": "packages/core/src/location.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "af889448fe9340187266ab622cb7249751e52328",
+          "current_git_blob": "af889448fe9340187266ab622cb7249751e52328",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Location, project and Session placement",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 62,
+          "id": "S1-R-0807",
+          "path": "packages/core/src/patch.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "0a71f3a9234802dee1a20964c08f2babe69809c7",
+          "current_git_blob": "0a71f3a9234802dee1a20964c08f2babe69809c7",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "File, viewer, search, watcher and mutation contracts",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 63,
+          "id": "S1-R-0856",
+          "path": "packages/core/src/policy.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "043d52eec849a25d2f904152cbe2afd1b83a78ef",
+          "current_git_blob": "043d52eec849a25d2f904152cbe2afd1b83a78ef",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Configuration trust, provider options and plugin definitions",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 64,
+          "id": "S1-R-0859",
+          "path": "packages/core/src/project/checkpoint.sql.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "23c42d9d2198d2962024271f213cd1e5c415ab9c",
+          "current_git_blob": "23c42d9d2198d2962024271f213cd1e5c415ab9c",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Project copy, checkpoint, snapshot and repository contracts",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 65,
+          "id": "S1-R-0860",
+          "path": "packages/core/src/project/checkpoint.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "5972b18ab5b5bd6792447261cd65933aee379e99",
+          "current_git_blob": "5972b18ab5b5bd6792447261cd65933aee379e99",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Project copy, checkpoint, snapshot and repository contracts",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 66,
+          "id": "S1-R-0861",
+          "path": "packages/core/src/project/copy-strategies.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "59466b9901ae58098bf892dde8bf4bb69a970072",
+          "current_git_blob": "7228c5c7bfa86c0a5a455160f1e06ac9305e2178",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Project copy, checkpoint, snapshot and repository contracts",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-75.json",
+            "git_blob_sha": "e3e5d216649790b7b66abb24c7f0a1df5c9d2329",
+            "entry_index": 39,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 67,
+          "id": "S1-R-0862",
+          "path": "packages/core/src/project/copy.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "11e941c573dca760eb95641f45597f48412ea98c",
+          "current_git_blob": "364b75af824fc453596d68f93e24062e8ef46793",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Project copy, checkpoint, snapshot and repository contracts",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-76.json",
+            "git_blob_sha": "96ecae6166fcbdfea7e23e6d849c134f869db111",
+            "entry_index": 0,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 68,
+          "id": "S1-R-0863",
+          "path": "packages/core/src/project/directories.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "7863f4d2640a9b4bd85febab338610446bf839ef",
+          "current_git_blob": "8f5057bf77715e9f712f40ed99adadaaf00c14b3",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Project copy, checkpoint, snapshot and repository contracts",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-static-comparison-followup-70.json",
+            "git_blob_sha": "7934dae60000cb119a36068659d41bda0fe677fd",
+            "entry_index": 6,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "base_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-66.json",
+            "git_blob_sha": "4fe8f7227d044f0e9e02ea8dc0b72185283fa420",
+            "entry_index": 1,
+            "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 69,
+          "id": "S1-R-0864",
+          "path": "packages/core/src/project/schema.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "937b05a8415c94724a6e18742c790007e6f829cf",
+          "current_git_blob": "937b05a8415c94724a6e18742c790007e6f829cf",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Location, project and Session placement",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 70,
+          "id": "S1-R-0865",
+          "path": "packages/core/src/project/sql.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "ab05fdac4a1adb971ec18ecb53c80bd8859be188",
+          "current_git_blob": "73af83b56837218563eae49fbab95f6af2d94789",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Location, project and Session placement",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-76.json",
+            "git_blob_sha": "96ecae6166fcbdfea7e23e6d849c134f869db111",
+            "entry_index": 1,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 71,
+          "id": "S1-R-0858",
+          "path": "packages/core/src/project.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "bbedbbf34cbc5b431538db37993c0cc0830fa393",
+          "current_git_blob": "bbedbbf34cbc5b431538db37993c0cc0830fa393",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Location, project and Session placement",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 72,
+          "id": "S1-R-0879",
+          "path": "packages/core/src/pull-request.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "a2310fcaba3e9666056927b6c0f89d4f1629ff12",
+          "current_git_blob": "a2310fcaba3e9666056927b6c0f89d4f1629ff12",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Project copy, checkpoint, snapshot and repository contracts",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 73,
+          "id": "S1-R-0892",
+          "path": "packages/core/src/repository-cache.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "bcdc9de5686e25a71e0f83655bd19c0f87f7f29e",
+          "current_git_blob": "bcdc9de5686e25a71e0f83655bd19c0f87f7f29e",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Project copy, checkpoint, snapshot and repository contracts",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 74,
+          "id": "S1-R-0893",
+          "path": "packages/core/src/repository.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "828b5b97037ed9df925284200b61368337f2e7c2",
+          "current_git_blob": "828b5b97037ed9df925284200b61368337f2e7c2",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Project copy, checkpoint, snapshot and repository contracts",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 75,
+          "id": "S1-R-0959",
+          "path": "packages/core/src/session/execution/local.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "e7b758462abfd388f937fb18b79f82f2733dffad",
+          "current_git_blob": "6a4b4a2ac9e5a319ed7606347356af136c26fc7a",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Location, project and Session placement",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-64.json",
+            "git_blob_sha": "71a517d2bdc8da44450a7d7a2d77f5ebc7b0bd15",
+            "entry_index": 5,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 76,
+          "id": "S1-R-0950",
+          "path": "packages/core/src/session.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "402a192a69bcad6a4b08c695657e24ff5e335f93",
+          "current_git_blob": "db49906e278d66d48c4384994898f8bb36b1769f",
+          "route": "CURRENT_DELTA_PRIOR_NOTE_REUSE_CANDIDATE",
+          "claim_family": "Location, project and Session placement",
+          "disposition": "TARGETED_PRIOR_NOTE_HOLD",
+          "reuse_notes": [
+            {
+              "id": "S4-N-060",
+              "path": "docs/atlas-genesis-requalification/s4-host-rag-integration-deltas-13.json",
+              "git_blob_sha": "d7d01bfab5df4f32d7223e8a43ddd8fedb0fa738",
+              "scope": "TARGETED_DELTA_COMPARISON"
+            }
+          ],
+          "explicit_hold": "PRIOR_TARGETED_COMPARISON_NOT_COMPLETE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 77,
+          "id": "S1-R-1006",
+          "path": "packages/core/src/snapshot.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "c7e9926fb6d27804df408f628f387de890dbbd90",
+          "current_git_blob": "c7e9926fb6d27804df408f628f387de890dbbd90",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Project copy, checkpoint, snapshot and repository contracts",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 78,
+          "id": "S1-R-1045",
+          "path": "packages/core/src/tui-config-files.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "ff0af1809c35ffa6165e61a4d1fa99b8f89a364f",
+          "current_git_blob": "ff0af1809c35ffa6165e61a4d1fa99b8f89a364f",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Location, project and Session placement",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 79,
+          "id": "S1-R-1068",
+          "path": "packages/core/src/vcs.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "5576086137755e4a1b471141c71d08803f3dc1f3",
+          "current_git_blob": "5576086137755e4a1b471141c71d08803f3dc1f3",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Project copy, checkpoint, snapshot and repository contracts",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 80,
+          "id": "S1-R-1069",
+          "path": "packages/core/src/workspace.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "73fc2bfb517008424bb203e71cfc04b59ebf9460",
+          "current_git_blob": "73fc2bfb517008424bb203e71cfc04b59ebf9460",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Location, project and Session placement",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 81,
+          "id": "S1-R-1175",
+          "path": "packages/core/test/config/config-global.test.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "c588a2faa706a57795ec5bb84b4e18ac1b1f1d32",
+          "current_git_blob": "1dd6bf2a77317d3a88ef17be64519d32d6740657",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Configuration loading, settings and agent documents",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-78.json",
+            "git_blob_sha": "b0757b0462d49eeb697f8fd74f7451e1ea75378a",
+            "entry_index": 8,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 82,
+          "id": "S1-R-1176",
+          "path": "packages/core/test/config/config.test.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "32d5b5c2921edea7c72c1c47523f38439f9b7833",
+          "current_git_blob": "32d5b5c2921edea7c72c1c47523f38439f9b7833",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Configuration loading, settings and agent documents",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 83,
+          "id": "S1-R-1177",
+          "path": "packages/core/test/config/provider-policy-migration.test.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "1faf787af8df4a5dd76129487790b7f90e34dc0f",
+          "current_git_blob": "1faf787af8df4a5dd76129487790b7f90e34dc0f",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Configuration trust, provider options and plugin definitions",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 84,
+          "id": "S1-R-1178",
+          "path": "packages/core/test/config/trust.test.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "d5fdf45c158e4f3d4968a5054c53c65cf933f003",
+          "current_git_blob": "d5fdf45c158e4f3d4968a5054c53c65cf933f003",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Configuration trust, provider options and plugin definitions",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 85,
+          "id": "S1-R-1276",
+          "path": "packages/core/test/location-hoisted-map.test.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "174bd6fb36fef3bf7a91521357c1c0f35f892a4f",
+          "current_git_blob": "174bd6fb36fef3bf7a91521357c1c0f35f892a4f",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Location, project and Session placement",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 86,
+          "id": "S1-R-1277",
+          "path": "packages/core/test/location-mutation.test.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "59f0fea398b7c2ab71735b701d41f592e82878ea",
+          "current_git_blob": "ec244de79481be8132034cd3d6272e3376db34c3",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "File, viewer, search, watcher and mutation contracts",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-78.json",
+            "git_blob_sha": "b0757b0462d49eeb697f8fd74f7451e1ea75378a",
+            "entry_index": 26,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 87,
+          "id": "S1-R-1300",
+          "path": "packages/core/test/project-checkpoint-errors.test.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "9f76247a40dd62fcc64681ca86535150bc1fe3f2",
+          "current_git_blob": "9f76247a40dd62fcc64681ca86535150bc1fe3f2",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Project copy, checkpoint, snapshot and repository contracts",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 88,
+          "id": "S1-R-1301",
+          "path": "packages/core/test/project-copy.test.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "577810932d3ae2d6e9cb6c2e897a7717cce74491",
+          "current_git_blob": "c210e18e67b015d3bbea252a9f382e97b767da0f",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Project copy, checkpoint, snapshot and repository contracts",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-79.json",
+            "git_blob_sha": "81ae667dd6dd998b84c8cbfe6739e2a4777a3a33",
+            "entry_index": 0,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 89,
+          "id": "S1-R-1721",
+          "path": "packages/schema/src/location.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "c01ce36372a698a289b1591466d4b01b323543d9",
+          "current_git_blob": "c01ce36372a698a289b1591466d4b01b323543d9",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Location, project and Session placement",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 90,
+          "id": "S1-R-1866",
+          "path": "schema/config.json",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "ba9b5d2121a9a3bda733cba0459094b69757ede6",
+          "current_git_blob": "894f505f88ca3e60aa9fab9d5921f1e581a8042e",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Published schema and generated declaration ownership",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-63.json",
+            "git_blob_sha": "9ead602dac479a2beba03f8ff7be0ba9e0989b6f",
+            "entry_index": 6,
+            "scope": "COMPLETE_STATIC_JSON_STRUCTURE_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 91,
+          "id": "S1-R-1035",
+          "path": "packages/core/src/tool/read.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "1e38e74b7231691a31d2ba217267326e74189558",
+          "current_git_blob": "3ba303aab14f9b28595b90c5c2871d91fc066085",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "File, viewer, search, watcher and mutation contracts",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-static-comparison-followup-71.json",
+            "git_blob_sha": "219be26cd2d8bda340c045d8866fa3a2b2d3a615",
+            "entry_index": 1,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "base_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-63.json",
+            "git_blob_sha": "9ead602dac479a2beba03f8ff7be0ba9e0989b6f",
+            "entry_index": 4,
+            "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 92,
+          "id": "S1-R-1034",
+          "path": "packages/core/src/tool/read-filesystem.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "651e3b5f8852ed7a135763e0a32a12c897ef2da7",
+          "current_git_blob": "e38e5958aa1eb3491dab6efa904318fc12a96334",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "File, viewer, search, watcher and mutation contracts",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-static-comparison-followup-71.json",
+            "git_blob_sha": "219be26cd2d8bda340c045d8866fa3a2b2d3a615",
+            "entry_index": 3,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "base_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-64.json",
+            "git_blob_sha": "71a517d2bdc8da44450a7d7a2d77f5ebc7b0bd15",
+            "entry_index": 7,
+            "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        }
+      ],
+      "build_dependencies": [],
+      "historical_review_refs": [
+        {
+          "commit": "9fd024a34e76d2e9328e1f793ef1f69fbf606e51",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/01-sessions/judgments/config-v2-j1.json",
+          "sha256": "53172bb65049c344b0af72a6bc0c063a78207bf73e8feedc79f8ce8971096d63"
+        },
+        {
+          "commit": "9fd024a34e76d2e9328e1f793ef1f69fbf606e51",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/01-sessions/judgments/config-v2-j2.json",
+          "sha256": "dfde36a7c76031d4364703b4e8971d8d20828932656efe0ad4cea60d9c9a29f0"
+        }
+      ],
+      "retained_historical_gaps": [
+        "Source-only limits and partial reads remain explicit; all product and Atlas operations by this producer are NOT_RUN.",
+        "Runtime input versions, binding/publication and consumption receipts remain the principal's responsibility."
+      ],
+      "additional_current_evidence_holds": [
+        "Current digest/cache, physical identity, settings publication, parser, write serialization and flag behavior need controlled evidence.",
+        "Trust composition, provider option merging and policy lifecycle remain delegated; no actual authorization verdict.",
+        "Verify numeric/object MCP migration and legacy-policy compatibility with actual fixtures.",
+        "Current schema-generation receipt and decoder/schema parity remain separate.",
+        "Verify physical identity, stale-content handling, bounded acquisition, platform behavior, evidence and permission integration in controlled tests.",
+        "Session facade remains targeted; current host delegation, project placement and directory-registration adoption require proof.",
+        "Current relocation is not complete behavioral qualification; check registration, copy, snapshot, locking, migration and Git evidence."
+      ],
+      "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED"
+    }
+  ],
+  "limits": [
+    "Historical prose, exact original identity and historical inventory retained. Current bounded comparison is an anchored addition, not a rewrite of original evidence or expansion of original population.",
+    "All ordered source occurrences and effective note provenance reconciled. Targeted prior notes retain their holds. No behavior, test or independent semantic admission inferred.",
+    "No product code, CI, independent judgment, native binding, publication or activation."
+  ],
+  "state": "SCOPED_BODY_CANDIDATES_NOT_ADMITTED"
+}
