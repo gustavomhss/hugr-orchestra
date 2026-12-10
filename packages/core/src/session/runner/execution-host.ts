@@ -241,11 +241,17 @@ export interface AccountPort {
   /** Whether the registered adapter implements an official sign-in action; not an entitlement claim. */
   readonly login: ModelExecution.HostLoginSupport
   /** Optional for legacy adapters. The official harness owns the sign-in process and credential storage. */
-  readonly signIn?: {
-    readonly kind: "browser-code"
-    readonly start: Effect.Effect<{ readonly url: string }, unknown>
-    readonly submitCode: (code: string) => Effect.Effect<boolean, unknown>
-  }
+  readonly signIn?:
+    | {
+        readonly kind: "browser-code"
+        readonly start: Effect.Effect<{ readonly url: string }, unknown>
+        readonly submitCode: (code: string) => Effect.Effect<boolean, unknown>
+      }
+    | {
+        readonly kind: "browser-only"
+        /** The native harness owns browser authorization and completion; no code submission is available. */
+        readonly start: Effect.Effect<{ readonly url: string }, unknown>
+      }
 }
 
 export type Status = ModelExecution.HostStatus
@@ -324,7 +330,8 @@ function signIn(registry: Registry, engine: string) {
   return Effect.suspend(() => {
     const host = registry.get(engine)
     const action = host?.account?.signIn
-    return host?.id === engine && host.account?.login === "supported" && action?.kind === "browser-code"
+    return host?.id === engine && host.account?.login === "supported" &&
+      (action?.kind === "browser-code" || action?.kind === "browser-only")
       ? Effect.succeed(action)
       : Effect.fail(new LoginError({ reason: "unavailable" }))
   })
@@ -359,6 +366,7 @@ export const submitLoginCode = Effect.fn("ExecutionHost.submitLoginCode")(functi
   registry: Registry, engine: string, code: string,
 ): Effect.fn.Return<boolean, LoginError> {
   const action = yield* signIn(registry, engine)
+  if (action.kind !== "browser-code") return yield* Effect.fail(new LoginError({ reason: "unavailable" }))
   // A pasted code belongs to one official sign-in. Do not admit multi-line input or echo it in any error.
   const clean = code.trim()
   if (!clean || clean.length > 4096 || /[\x00-\x1f\x7f]/.test(clean))

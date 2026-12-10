@@ -107,6 +107,21 @@ const hosts = Layer.succeed(
       describeModel: () => Effect.die("Account discovery must not assess model eligibility"),
       stream: () => Stream.die("Account discovery must not execute a model"),
     },
+    {
+      id: "wire-browser-only",
+      stateKey: "wireBrowserOnly",
+      providerID: ProviderV2.ID.anthropic,
+      account: {
+        observe: Effect.succeed({ installation: "installed", authentication: "unknown" }),
+        login: "supported",
+        signIn: {
+          kind: "browser-only",
+          start: Effect.succeed({ url: "https://login.example.test/browser" }),
+        },
+      },
+      describeModel: () => Effect.die("Browser authorization must not assess model eligibility"),
+      stream: () => Stream.die("Browser authorization must not execute a model"),
+    },
   ]),
 )
 // Run after the actual Location graph finishes booting. Every real middleware acquisition gets its own seed.

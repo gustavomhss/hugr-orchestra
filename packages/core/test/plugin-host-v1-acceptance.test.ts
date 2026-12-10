@@ -143,3 +143,30 @@ test("official login dispatch resolves only the selected host, sanitizes failure
   expect(error.message).not.toContain("private fixture diagnostics")
   expect(calls).toEqual(["start", "code", "code"])
 })
+
+
+test("browser-only harness login uses the same registry dispatch and never accepts a pasted code", async () => {
+  let starts = 0
+  const browser: ExecutionHost.Interface = {
+    ...host("fixture-browser-only", "browserOnly"),
+    describeModel: () => Effect.die("Unexpected execution assessment"),
+    account: {
+      observe: Effect.succeed(ExecutionHost.UNKNOWN_ACCOUNT),
+      login: "supported",
+      signIn: {
+        kind: "browser-only",
+        start: Effect.sync(() => { starts++; return { url: "https://login.example.test/browser" } }),
+      },
+    },
+  }
+  const registry = ExecutionHost.of([browser])
+  expect(await Effect.runPromise(ExecutionHost.startLogin(registry, browser.id))).toEqual({
+    kind: "browser-only", url: "https://login.example.test/browser",
+  })
+  expect((await Effect.runPromise(ExecutionHost.submitLoginCode(registry, browser.id, "not-for-this-flow").pipe(Effect.flip))).reason)
+    .toBe("unavailable")
+  expect(starts).toBe(1)
+  expect(await Effect.runPromise(ExecutionHost.status(registry, browser.id))).toMatchObject({
+    registration: "registered", qualification: "unqualified", account: ExecutionHost.UNKNOWN_ACCOUNT, login: "supported",
+  })
+})

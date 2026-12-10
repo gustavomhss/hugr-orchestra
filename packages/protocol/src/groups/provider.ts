@@ -83,7 +83,7 @@ export const ProviderGroup = HttpApiGroup.make("server.provider")
       .annotateMerge(OpenApi.annotations({
         identifier: "v2.provider.executionHosts.login",
         summary: "Start the registered harness's official sign-in",
-        description: "Only an implemented adapter-owned sign-in flow is available. No credential or model prompt is returned.",
+        description: "Start an implemented adapter-owned browser-code or browser-only flow. No credential or model prompt is returned.",
       })),
   )
   .add(
@@ -98,7 +98,7 @@ export const ProviderGroup = HttpApiGroup.make("server.provider")
       .annotateMerge(OpenApi.annotations({
         identifier: "v2.provider.executionHosts.loginCode",
         summary: "Submit an official harness sign-in code",
-        description: "Pass the owner's code to the registered adapter's running sign-in. Never echo the code in the response.",
+        description: "Pass the owner's code only to a registered browser-code flow. Browser-only flows refuse code submission. Never echo the code.",
       })),
   )
   .add(

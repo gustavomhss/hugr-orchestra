@@ -659,6 +659,8 @@ it.live("Plugin Mode status wire: real Location registry, isolated host observat
         account: { installation: "installed", authentication: "signed-in" }, login: "supported" },
       { id: "wire-unqualified", registration: "registered", providerID: "anthropic", qualification: "unqualified",
         account: { installation: "unknown", authentication: "unknown" }, login: "unsupported" },
+      { id: "wire-browser-only", registration: "registered", providerID: "anthropic", qualification: "unqualified",
+        account: { installation: "installed", authentication: "unknown" }, login: "supported" },
     ]
     const list = yield* fixture.request("/api/provider/execution-hosts/status")
     expect(list.status).toBe(200)
@@ -716,6 +718,18 @@ it.live("Plugin Mode generic login wire: selected adapter owns sign-in and legac
       expect(submitted.status).toBe(200)
       expect(yield* json(submitted)).toMatchObject({ data: code === "fixture#state" })
     }
+    const browser = yield* fixture.request(base + "/wire-browser-only/login", {})
+    expect(browser.status).toBe(200)
+    expect(yield* json(browser)).toMatchObject({
+      location: { directory: fixture.directory },
+      data: { kind: "browser-only", url: "https://login.example.test/browser" },
+    })
+    expect((yield* Effect.promise(() => promise.providers.executionHostLogin({
+      engine: "wire-browser-only", location: { directory: fixture.directory },
+    }))).data).toEqual({ kind: "browser-only", url: "https://login.example.test/browser" })
+    const rejectedCode = yield* fixture.request(base + "/wire-browser-only/login/code", { code: "private-fixture-code" })
+    expect(rejectedCode.status).toBe(503)
+    expect(JSON.stringify(yield* json(rejectedCode))).not.toContain("private-fixture-code")
     for (const engine of ["wire-unqualified", "fixture-missing"]) {
       expect((yield* fixture.request(base + "/" + engine + "/login", {})).status).toBe(503)
       expect((yield* fixture.request(base + "/" + engine + "/login/code", { code: "fixture" })).status).toBe(503)
