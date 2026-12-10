@@ -1,0 +1,1516 @@
+{
+  "schema": "genesis-s1-locator-and-source-note-reuse/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "routing": {
+    "path": "docs/atlas-genesis-requalification/s1-shared-source-routing-61.json",
+    "git_blob_sha": "0f070907138762ce8dd160bdcc98edd0ff1d0b29",
+    "commit": "4f8dbeef683331fa7ce9134bc9531c38968ae054"
+  },
+  "counts": {
+    "reuse_groups": 30,
+    "reuse_edges": 87,
+    "distinct_prior_notes": 32,
+    "missing_groups": 11,
+    "missing_edges": 12,
+    "historical_scope_or_equivalence_holds": 10,
+    "verified_version_successors": 1,
+    "new_delta_groups_remaining": 391
+  },
+  "reused_source_notes": [
+    {
+      "id": "S1-R-0015",
+      "path": "AGENTS.md",
+      "historical_git_blob": "ef3b523b0c00aed722582b870c1919188edc4c4f",
+      "historical_sha256": "07acaefb95db4b07b4e76c4255f7d6e0ecc4c7466b46fbf6ec5e5cdf6cc01b4f",
+      "current_git_blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+      "consumers": [
+        {
+          "key": "s1.api.boundaries",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.codegen",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.core.boundaries",
+          "index": 7,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.core.context",
+          "index": 8,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.core.research",
+          "index": 7,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.core.security",
+          "index": 10,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.runtime.codemode.l1",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.runtime.codemode_openapi.l1",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.runtime.effect_sqlite.l1",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.runtime.guides_intent.l1",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.runtime.http_recorder.l1",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.runtime.llm_providers.l1",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.runtime.llm_recording.l1",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.runtime.llm_turns.l1",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.runtime.maintenance_intent.l1",
+          "index": 4,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.runtime.plugin.l1",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice03.support",
+          "index": 7,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice03.automation-flow",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice03.boundary-flow",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice03.research-flow",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice03.automation-impact",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice03.research-impact",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice04.local-contracts",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice03.automation-maintenance",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice03.research-maintenance",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice04.integrated-impact",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice03.entry",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice04.maintenance",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "prior_notes": [
+        {
+          "lane": "S2",
+          "id": "S2-R-014",
+          "note_path": "docs/atlas-genesis-requalification/s2-locator-and-reuse-overlay-33.json",
+          "note_git_blob_sha": "9ef44708e4ca150c7ba7d443c448cf5e36121aac",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "note": "Only terminal WebSocket backpressure/attachment guidance changed. It does not change the historical Relay contract. Reuse this source delta for Maestro/integrations rather than rereviewing."
+        },
+        {
+          "lane": "S3",
+          "id": "S3-R-008",
+          "note_path": "docs/atlas-genesis-requalification/s3-relay-l1-intake-20.json",
+          "note_git_blob_sha": "586d39962538789465fb9ccbd28e0d144f51ce7f",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "note": "Only terminal WebSocket backpressure/attachment guidance changed. It does not change the historical Relay contract. Reuse this source delta for Maestro/integrations rather than rereviewing."
+        },
+        {
+          "lane": "S4",
+          "id": "S4-R-012",
+          "note_path": "docs/atlas-genesis-requalification/s4-current-source-delta-notes-05.json",
+          "note_git_blob_sha": "f70aa7912049a0ec36d655e244287539f9ffb20b",
+          "scope": "COMPLETE_TEXT_DELTA_REVIEW",
+          "note": "Single changed instruction at line 192 concerns terminal WebSocket attachment buffering and detach lifecycle, not the Atlas ownership or Genesis protocol. Keep the historical AGENTS citation and its exact hash. No affected S4 ownership claim identified from this change alone; original execution scope only."
+        }
+      ],
+      "disposition": "EXACT_SOURCE_NOTE_REUSE_CLAIM_APPLICABILITY_PENDING",
+      "limits": "Apply only the recorded scope to the named S1 consumers. Multiple notes do not create multiple semantic votes. Targeted notes remain targeted."
+    },
+    {
+      "id": "S1-R-0016",
+      "path": "apps/cli/script/schema-files.ts",
+      "historical_git_blob": "b965bf921f0a75ab6abfd2149e1d24b50f86f83b",
+      "historical_sha256": "557cffde6807b3d8f038719eddc65f6eccf546d7d01347011572e5291b7ca9a3",
+      "current_git_blob": "d1a9e77f8ad23f969b989df71f3fb6176e2d217f",
+      "consumers": [
+        {
+          "key": "s1.subslice01.config-project-supplement",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "prior_notes": [
+        {
+          "lane": "S2",
+          "id": "S2-R-016",
+          "note_path": "docs/atlas-genesis-requalification/s2-wire-shared-rendering-deltas-41.json",
+          "note_git_blob_sha": "96f9e5884a324061314504c6130198f1db0dfe25",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "note": "TUI schema generation imports the dedicated configuration schema export instead of the prior runtime configuration namespace."
+        }
+      ],
+      "disposition": "EXACT_SOURCE_NOTE_REUSE_CLAIM_APPLICABILITY_PENDING",
+      "limits": "Apply only the recorded scope to the named S1 consumers. Multiple notes do not create multiple semantic votes. Targeted notes remain targeted."
+    },
+    {
+      "id": "S1-R-0332",
+      "path": "packages/client/src/index.ts",
+      "historical_git_blob": "b65f3f982384824273b9641df98671bc4392bc15",
+      "historical_sha256": "87dad8fe684c1238d025e75d3181a5da802ddd77e99b4e89b8964996d0196321",
+      "current_git_blob": "b411540241e98e995b9a43cf9dbdf82f31d0ee62",
+      "consumers": [
+        {
+          "key": "s1.api.client-projection",
+          "index": 15,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 21,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "prior_notes": [
+        {
+          "lane": "S2",
+          "id": "S2-R-407",
+          "note_path": "docs/atlas-genesis-requalification/s2-agents-skills-interface-deltas-37.json",
+          "note_git_blob_sha": "6c4b5217d47a3f3cd2cdfc7e70dd12feec7f29cf",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "note": "Client barrel exports model-execution query and state type."
+        }
+      ],
+      "disposition": "EXACT_SOURCE_NOTE_REUSE_CLAIM_APPLICABILITY_PENDING",
+      "limits": "Apply only the recorded scope to the named S1 consumers. Multiple notes do not create multiple semantic votes. Targeted notes remain targeted."
+    },
+    {
+      "id": "S1-R-0381",
+      "path": "packages/core/package.json",
+      "historical_git_blob": "8ee8ebb666051c9b5ee0fcd4a54bceb3a2cb3c43",
+      "historical_sha256": "1c58faa263c2bb931b9789722342645e94cb30f0b91613b9093aa2ed422c8385",
+      "current_git_blob": "51bad8ed2c5c3d5e159752132600a1ab4e5ab4d9",
+      "consumers": [
+        {
+          "key": "s1.subslice03.support",
+          "index": 51,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "prior_notes": [
+        {
+          "lane": "S4",
+          "id": "S4-N-057",
+          "note_path": "docs/atlas-genesis-requalification/s4-host-rag-integration-deltas-13.json",
+          "note_git_blob_sha": "d7d01bfab5df4f32d7223e8a43ddd8fedb0fa738",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "note": "Core manifest expands public exports and dependencies, including Atlas Genesis and Atlas query entries. Compare as manifest declarations, not an executed package load or proof that every new export is reachable."
+        }
+      ],
+      "disposition": "EXACT_SOURCE_NOTE_REUSE_CLAIM_APPLICABILITY_PENDING",
+      "limits": "Apply only the recorded scope to the named S1 consumers. Multiple notes do not create multiple semantic votes. Targeted notes remain targeted."
+    },
+    {
+      "id": "S1-R-0474",
+      "path": "packages/core/src/atlas.ts",
+      "historical_git_blob": "f6718654785fb155e1bb1b2acb7e9985478b983b",
+      "historical_sha256": "4a80f71532a9766f0cfaa67e4a4474ae4d49dbe30a811033ce57a1fb9c58bec4",
+      "current_git_blob": "4d9ee3092758873e6c4ba793efc2b2c6f399c2de",
+      "consumers": [
+        {
+          "key": "s1.core.boundaries",
+          "index": 36,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "prior_notes": [
+        {
+          "lane": "S4",
+          "id": "S4-N-058",
+          "note_path": "docs/atlas-genesis-requalification/s4-host-rag-integration-deltas-13.json",
+          "note_git_blob_sha": "d7d01bfab5df4f32d7223e8a43ddd8fedb0fa738",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "note": "Core Atlas facade adds workspace/query/host/impact exports and verifyRead, passes project/access-context identity into the surface and separates the managed Node runtime for TypeScript indexing from Bun for Python. Acquisition failures are represented by an unavailable result. No installed-host execution or memory-performance claim."
+        }
+      ],
+      "disposition": "EXACT_SOURCE_NOTE_REUSE_CLAIM_APPLICABILITY_PENDING",
+      "limits": "Apply only the recorded scope to the named S1 consumers. Multiple notes do not create multiple semantic votes. Targeted notes remain targeted."
+    },
+    {
+      "id": "S1-R-0483",
+      "path": "packages/core/src/backend-toolkit/index.ts",
+      "historical_git_blob": "e5c8e61d202f8a79a5b967d5abc467a97b58f4a3",
+      "historical_sha256": "d420651f26050d31c924b078a59fff12081be914cb8cb94685aad720a9275d9a",
+      "current_git_blob": "d306e93b5cce001f3cb0b81aedf101bb2c07f2bd",
+      "consumers": [
+        {
+          "key": "s1.core.research",
+          "index": 31,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "prior_notes": [
+        {
+          "lane": "S3",
+          "id": "S3-R-239",
+          "note_path": "docs/atlas-genesis-requalification/s3-runtime-integration-deltas-24.json",
+          "note_git_blob_sha": "0f3a12417c46d7fcdbf549c6ae30cc470463dc2c",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "note": "Backend toolkit extends native artifact preparation and readiness to include pinned notice files. Named engines receive explicit environment composition. Distinguish declared install/readiness checks from a completed installation, license compliance determination or sandbox proof."
+        }
+      ],
+      "disposition": "EXACT_SOURCE_NOTE_REUSE_CLAIM_APPLICABILITY_PENDING",
+      "limits": "Apply only the recorded scope to the named S1 consumers. Multiple notes do not create multiple semantic votes. Targeted notes remain targeted."
+    },
+    {
+      "id": "S1-R-0485",
+      "path": "packages/core/src/backend-toolkit/manifest.ts",
+      "historical_git_blob": "d756770cd4679a9c3c983703b2f7deae8ea1cced",
+      "historical_sha256": "2fdbb18ddc44c50456322b2fc55ed1d1c3fd7d69f15cf807c5a2a40c0231f63d",
+      "current_git_blob": "c66f148dbd479224344492c766b42c28eb600708",
+      "consumers": [
+        {
+          "key": "s1.core.research",
+          "index": 33,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "prior_notes": [
+        {
+          "lane": "S3",
+          "id": "S3-R-240",
+          "note_path": "docs/atlas-genesis-requalification/s3-runtime-integration-deltas-24.json",
+          "note_git_blob_sha": "0f3a12417c46d7fcdbf549c6ae30cc470463dc2c",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "note": "Toolkit manifest adopts shared runtime pin/floor shapes and adds optional native notice descriptors with integrity and archive-member metadata. Schema support is not proof of target availability or verified installed notice bytes."
+        }
+      ],
+      "disposition": "EXACT_SOURCE_NOTE_REUSE_CLAIM_APPLICABILITY_PENDING",
+      "limits": "Apply only the recorded scope to the named S1 consumers. Multiple notes do not create multiple semantic votes. Targeted notes remain targeted."
+    },
+    {
+      "id": "S1-R-0519",
+      "path": "packages/core/src/backend-toolkit/target.ts",
+      "historical_git_blob": "38c19f508bf3c5ab49fdfb0e10b60d762cf9a457",
+      "historical_sha256": "fc76f5c887936816fc46826cacb01a4f19d04fe823ca16a82fac83f9337bffd7",
+      "current_git_blob": "53156eea160d269cda6cb8506058c509a3e9984b",
+      "consumers": [
+        {
+          "key": "s1.core.research",
+          "index": 67,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "prior_notes": [
+        {
+          "lane": "S3",
+          "id": "S3-R-241",
+          "note_path": "docs/atlas-genesis-requalification/s3-runtime-integration-deltas-24.json",
+          "note_git_blob_sha": "0f3a12417c46d7fcdbf549c6ae30cc470463dc2c",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "note": "Target detection adds actual macOS product-version information for minor-version floors, with an explicit unavailable outcome when needed. Target type widens to include win32-arm64; this does not prove artifacts exist or run on that target."
+        }
+      ],
+      "disposition": "EXACT_SOURCE_NOTE_REUSE_CLAIM_APPLICABILITY_PENDING",
+      "limits": "Apply only the recorded scope to the named S1 consumers. Multiple notes do not create multiple semantic votes. Targeted notes remain targeted."
+    },
+    {
+      "id": "S1-R-0789",
+      "path": "packages/core/src/mcp.ts",
+      "historical_git_blob": "3d2203cb152ef733ca3b7d3231a302416a1f394b",
+      "historical_sha256": "73c99e41cceb9e58ba89ca9b7aa93049b5aa3620a962ee5166e5496fc8c78f59",
+      "current_git_blob": "3ce04a17e7c2afa30408d87dafbd235e6c1dafea",
+      "consumers": [
+        {
+          "key": "s1.core.extensions",
+          "index": 3,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice02.extensions-completion",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "prior_notes": [
+        {
+          "lane": "S3",
+          "id": "S3-R-244",
+          "note_path": "docs/atlas-genesis-requalification/s3-runtime-integration-deltas-24.json",
+          "note_git_blob_sha": "0f3a12417c46d7fcdbf549c6ae30cc470463dc2c",
+          "scope": "TARGETED_DELTA_COMPARISON",
+          "note": "MCP service changes authority-aware registration and effective tool identity, tracks scoped lifecycle state, and declares connected-prompt lookup separately from discovery. The inspected changes indicate a new identity/registration contract; the large diff was truncated, so OAuth, lifecycle, and permission correctness are not established."
+        }
+      ],
+      "disposition": "EXACT_SOURCE_NOTE_REUSE_CLAIM_APPLICABILITY_PENDING",
+      "limits": "Apply only the recorded scope to the named S1 consumers. Multiple notes do not create multiple semantic votes. Targeted notes remain targeted."
+    },
+    {
+      "id": "S1-R-0808",
+      "path": "packages/core/src/permission.ts",
+      "historical_git_blob": "2e3d29d3f1ec1fe805d21af091029721c9fa738e",
+      "historical_sha256": "19e4a3668e1689c0b9565cb4d09444e155e1a06a571484e37e642d3cff3857d6",
+      "current_git_blob": "033e26389c2a4fe9e0d58548995f6dc9db941aa2",
+      "consumers": [
+        {
+          "key": "s1.core.security",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice02.tools-security-completion",
+          "index": 3,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "prior_notes": [
+        {
+          "lane": "S3",
+          "id": "S3-R-246",
+          "note_path": "docs/atlas-genesis-requalification/s3-runtime-integration-deltas-24.json",
+          "note_git_blob_sha": "0f3a12417c46d7fcdbf549c6ae30cc470463dc2c",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "note": "Permission service composes agent and session policy and rechecks current effective policy before settling a positive permission response. Explicit blocked/declined outcomes remain distinct. No concurrency or complete authorization guarantee follows from this static delta."
+        }
+      ],
+      "disposition": "EXACT_SOURCE_NOTE_REUSE_CLAIM_APPLICABILITY_PENDING",
+      "limits": "Apply only the recorded scope to the named S1 consumers. Multiple notes do not create multiple semantic votes. Targeted notes remain targeted."
+    },
+    {
+      "id": "S1-R-0881",
+      "path": "packages/core/src/rag-studio/sql.ts",
+      "historical_git_blob": "214ab3375acc34072ee74c3123501c80615bf488",
+      "historical_sha256": "e6c3580d95d86b307624fe8c58b5790f3a07ce17ed20e5cbe851b44667c7add9",
+      "current_git_blob": "0a953186e6110bc09b1ca991cef266ec1787afbf",
+      "consumers": [
+        {
+          "key": "s1.core.boundaries",
+          "index": 39,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "prior_notes": [
+        {
+          "lane": "S4",
+          "id": "S4-N-059",
+          "note_path": "docs/atlas-genesis-requalification/s4-host-rag-integration-deltas-13.json",
+          "note_git_blob_sha": "d7d01bfab5df4f32d7223e8a43ddd8fedb0fa738",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "note": "SQLite schema introduces revision embedding model, pipeline model/query/dimension/numeric type/metric fields and a vector table keyed by chunk/model with location index. This supports the new storage contract structurally; migration, restoration and runtime transaction evidence remain required."
+        }
+      ],
+      "disposition": "EXACT_SOURCE_NOTE_REUSE_CLAIM_APPLICABILITY_PENDING",
+      "limits": "Apply only the recorded scope to the named S1 consumers. Multiple notes do not create multiple semantic votes. Targeted notes remain targeted."
+    },
+    {
+      "id": "S1-R-0891",
+      "path": "packages/core/src/relay.ts",
+      "historical_git_blob": "25fb509203f933a2e8b0f311c3fc8f9476d53e16",
+      "historical_sha256": "446774386bf8020528bdc2138a066fd9dc4b214d3288dc069cb5da9d3cef2b2a",
+      "current_git_blob": "958478f8bb3c3dfbaca62ddb545001a3aac0182b",
+      "consumers": [
+        {
+          "key": "s1.core.boundaries",
+          "index": 49,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "prior_notes": [
+        {
+          "lane": "S3",
+          "id": "S3-R-247",
+          "note_path": "docs/atlas-genesis-requalification/s3-relay-l1-intake-20.json",
+          "note_git_blob_sha": "586d39962538789465fb9ccbd28e0d144f51ce7f",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "note": "Core Relay passes explicit command environment to its sandbox boundary in two call sites; comment distinguishes command params from permission grants. Scope is a defensive boundary change; complete sandbox behavior and environment isolation require separate evidence."
+        }
+      ],
+      "disposition": "EXACT_SOURCE_NOTE_REUSE_CLAIM_APPLICABILITY_PENDING",
+      "limits": "Apply only the recorded scope to the named S1 consumers. Multiple notes do not create multiple semantic votes. Targeted notes remain targeted."
+    },
+    {
+      "id": "S1-R-0950",
+      "path": "packages/core/src/session.ts",
+      "historical_git_blob": "402a192a69bcad6a4b08c695657e24ff5e335f93",
+      "historical_sha256": "d8c38d46bc6b78ec23d7dae7525fa2ad4c4f07f3f6b5963248e0a0e96d1fbe58",
+      "current_git_blob": "db49906e278d66d48c4384994898f8bb36b1769f",
+      "consumers": [
+        {
+          "key": "s1.api.session-contract",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 27,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.core.project",
+          "index": 5,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.core.session-admission",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.config-project-supplement",
+          "index": 76,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 91,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "prior_notes": [
+        {
+          "lane": "S4",
+          "id": "S4-N-060",
+          "note_path": "docs/atlas-genesis-requalification/s4-host-rag-integration-deltas-13.json",
+          "note_git_blob_sha": "d7d01bfab5df4f32d7223e8a43ddd8fedb0fa738",
+          "scope": "TARGETED_DELTA_COMPARISON",
+          "note": "Session host changes include archive/active-run coordination and removal of the old direct context service member. The broad Session lifecycle diff is outside this targeted pass; rebind the original host-boundary claims to the relevant current session interfaces rather than inheriting the old shape."
+        }
+      ],
+      "disposition": "EXACT_SOURCE_NOTE_REUSE_CLAIM_APPLICABILITY_PENDING",
+      "limits": "Apply only the recorded scope to the named S1 consumers. Multiple notes do not create multiple semantic votes. Targeted notes remain targeted."
+    },
+    {
+      "id": "S1-R-0954",
+      "path": "packages/core/src/session/compaction.ts",
+      "historical_git_blob": "26f09bdbf2f5908199270ad5e4d24f520dee548f",
+      "historical_sha256": "d6becda5c14c0679b6d5bf509a04631309518bd0ca0ba35d1b6f7e8296266d84",
+      "current_git_blob": "80b5124789cd9ec47a99eaff772571d0f7812f99",
+      "consumers": [
+        {
+          "key": "s1.core.context",
+          "index": 6,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 95,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "prior_notes": [
+        {
+          "lane": "S4",
+          "id": "S4-N-061",
+          "note_path": "docs/atlas-genesis-requalification/s4-host-rag-integration-deltas-13.json",
+          "note_git_blob_sha": "d7d01bfab5df4f32d7223e8a43ddd8fedb0fa738",
+          "scope": "TARGETED_DELTA_COMPARISON",
+          "note": "Compaction source changes event handling and explicit failed/interrupted outcomes, keeps a no-summary condition distinct from successful compaction and revises automatic compaction gating. The selected changed areas are not a full analysis of the compaction algorithm or proof of context-continuity behavior."
+        }
+      ],
+      "disposition": "EXACT_SOURCE_NOTE_REUSE_CLAIM_APPLICABILITY_PENDING",
+      "limits": "Apply only the recorded scope to the named S1 consumers. Multiple notes do not create multiple semantic votes. Targeted notes remain targeted."
+    },
+    {
+      "id": "S1-R-0962",
+      "path": "packages/core/src/session/input.ts",
+      "historical_git_blob": "d945b00cf43d03b923cc90d51970d47e2dd3a9c2",
+      "historical_sha256": "c5c418685f90aac45034890e2f8a2e2ee9787505e0134b9331a7edbb6be6e7bc",
+      "current_git_blob": "b388aed6e9e88d07e820616f8ed50818534c83db",
+      "consumers": [
+        {
+          "key": "s1.core.session-admission",
+          "index": 1,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 103,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "prior_notes": [
+        {
+          "lane": "S2",
+          "id": "S2-R-408",
+          "note_path": "docs/atlas-genesis-requalification/s2-wire-shared-rendering-deltas-41.json",
+          "note_git_blob_sha": "96f9e5884a324061314504c6130198f1db0dfe25",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "note": "Core session input introduces internal before/after commit option interfaces and integrates recovery input requests with admission and reconciliation paths."
+        }
+      ],
+      "disposition": "EXACT_SOURCE_NOTE_REUSE_CLAIM_APPLICABILITY_PENDING",
+      "limits": "Apply only the recorded scope to the named S1 consumers. Multiple notes do not create multiple semantic votes. Targeted notes remain targeted."
+    },
+    {
+      "id": "S1-R-0985",
+      "path": "packages/core/src/session/runner/execution-host.ts",
+      "historical_git_blob": "c0d2b18d120a1b3380d8bab3ba5405cdc8f70e1e",
+      "historical_sha256": "b2fb2a1ace88be09a099f386269d71b12f3b00f838557590f2bf916a3507ced7",
+      "current_git_blob": "af4da8c6d5f97d7412405e3e5eec02d516eca62c",
+      "consumers": [
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 126,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "prior_notes": [
+        {
+          "lane": "S3",
+          "id": "S3-R-250",
+          "note_path": "docs/atlas-genesis-requalification/s3-runtime-integration-deltas-24.json",
+          "note_git_blob_sha": "0f3a12417c46d7fcdbf549c6ae30cc470463dc2c",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "note": "Execution-host interface expands instruction/history delivery, terminal and scoped execution, hosted settlement, and explicit model eligibility. Engine resolution now handles invalid ancestry, and metadata updates target one key with serialized local callbacks. These are interface/implementation changes, not proof of full hosted execution or persistence concurrency."
+        }
+      ],
+      "disposition": "EXACT_SOURCE_NOTE_REUSE_CLAIM_APPLICABILITY_PENDING",
+      "limits": "Apply only the recorded scope to the named S1 consumers. Multiple notes do not create multiple semantic votes. Targeted notes remain targeted."
+    },
+    {
+      "id": "S1-R-0987",
+      "path": "packages/core/src/session/runner/index.ts",
+      "historical_git_blob": "6da5d89f1fb9528d1d1bb53ac4a72d3aa3506845",
+      "historical_sha256": "08188f1e93d6b49e27f1b02d227516f6b2cd61f8ebc2f831ab8e6903685af109",
+      "current_git_blob": "6fb9bc7431c8f166a5ee52d2d0ddca1dcb6efd6a",
+      "consumers": [
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 128,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "prior_notes": [
+        {
+          "lane": "S4",
+          "id": "S4-N-062",
+          "note_path": "docs/atlas-genesis-requalification/s4-host-rag-integration-deltas-13.json",
+          "note_git_blob_sha": "d7d01bfab5df4f32d7223e8a43ddd8fedb0fa738",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "note": "Runner interface adds explicit busy, recovery-required and execution-unavailable error variants. This changes the declared service contract, not proof of runtime admission or retry behavior."
+        }
+      ],
+      "disposition": "EXACT_SOURCE_NOTE_REUSE_CLAIM_APPLICABILITY_PENDING",
+      "limits": "Apply only the recorded scope to the named S1 consumers. Multiple notes do not create multiple semantic votes. Targeted notes remain targeted."
+    },
+    {
+      "id": "S1-R-0988",
+      "path": "packages/core/src/session/runner/llm.ts",
+      "historical_git_blob": "c3ad8d87a58923d40797d38a77ff65367bbe66b6",
+      "historical_sha256": "03b1068354e6bc049f2f30125f413f2b2a966817ac59e69e98bce561c87305c7",
+      "current_git_blob": "d5977776acda5e85f370bdcbe98e036e3abde280",
+      "consumers": [
+        {
+          "key": "s1.core.context",
+          "index": 7,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.core.security",
+          "index": 2,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.core.session-execution",
+          "index": 3,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 235,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 129,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice02.tools-security-completion",
+          "index": 4,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "prior_notes": [
+        {
+          "lane": "S4",
+          "id": "S4-N-063",
+          "note_path": "docs/atlas-genesis-requalification/s4-host-rag-integration-deltas-13.json",
+          "note_git_blob_sha": "d7d01bfab5df4f32d7223e8a43ddd8fedb0fa738",
+          "scope": "TARGETED_DELTA_COMPARISON",
+          "note": "Session runner reorganizes system context initialization for hosted execution and introduces explicit recovery tracking, scoped execution and hosted Memory composition. The selected context/recovery changes require reanchoring historical host claims. Remaining unrelated runner diff and delegated helpers were not reviewed exhaustively."
+        }
+      ],
+      "disposition": "EXACT_SOURCE_NOTE_REUSE_CLAIM_APPLICABILITY_PENDING",
+      "limits": "Apply only the recorded scope to the named S1 consumers. Multiple notes do not create multiple semantic votes. Targeted notes remain targeted."
+    },
+    {
+      "id": "S1-R-1655",
+      "path": "packages/protocol/src/groups/rag-studio.ts",
+      "historical_git_blob": "d0abf2ac581e1e560e6cc3769bdf6b5afd51ea36",
+      "historical_sha256": "765710e476d9aad6c06abcd7b9b610e34e57a57b0e1ede116a33b64b7151da10",
+      "current_git_blob": "c71a76fdce93e769a53e51477d4f08991ef4622a",
+      "consumers": [
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 75,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice04.domains",
+          "index": 34,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "prior_notes": [
+        {
+          "lane": "S4",
+          "id": "S4-N-064",
+          "note_path": "docs/atlas-genesis-requalification/s4-host-rag-integration-deltas-13.json",
+          "note_git_blob_sha": "d7d01bfab5df4f32d7223e8a43ddd8fedb0fa738",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "note": "Protocol file changes only the explanatory comment from permanently disabled embedding to off until a model is named. No endpoint shape changes were found in this source pair."
+        }
+      ],
+      "disposition": "EXACT_SOURCE_NOTE_REUSE_CLAIM_APPLICABILITY_PENDING",
+      "limits": "Apply only the recorded scope to the named S1 consumers. Multiple notes do not create multiple semantic votes. Targeted notes remain targeted."
+    },
+    {
+      "id": "S1-R-1662",
+      "path": "packages/protocol/src/groups/session.ts",
+      "historical_git_blob": "5830f50001c8dc01227a920f04276054c0e29570",
+      "historical_sha256": "2dad331fa3b169d4eff2f870b70a4524f24497cb4a08dda3ee4a09cf3783af1f",
+      "current_git_blob": "e1eb2c953daf8022322746dfa92c17d4691f4e3d",
+      "consumers": [
+        {
+          "key": "s1.api.session-contract",
+          "index": 3,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 82,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "prior_notes": [
+        {
+          "lane": "S2",
+          "id": "S2-R-411",
+          "note_path": "docs/atlas-genesis-requalification/s2-wire-shared-rendering-deltas-41.json",
+          "note_git_blob_sha": "96f9e5884a324061314504c6130198f1db0dfe25",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "note": "Session protocol adds interrupted-execution recovery read and reconciliation operations, adds conflict outcomes to several operations, and updates move-with-changes documentation to retain source files and index."
+        }
+      ],
+      "disposition": "EXACT_SOURCE_NOTE_REUSE_CLAIM_APPLICABILITY_PENDING",
+      "limits": "Apply only the recorded scope to the named S1 consumers. Multiple notes do not create multiple semantic votes. Targeted notes remain targeted."
+    },
+    {
+      "id": "S1-R-1663",
+      "path": "packages/protocol/src/groups/skill.ts",
+      "historical_git_blob": "28b28134f9b9c751f9564737ea46034a9b36761e",
+      "historical_sha256": "290c280836fb40fbd5d963492088a4ff60c7b1d1d6315125e1317d6f58ce756f",
+      "current_git_blob": "1308b16214d5ec7a0dfbed17bd4b9c196edc8ef2",
+      "consumers": [
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 83,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice04.domains",
+          "index": 41,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "prior_notes": [
+        {
+          "lane": "S2",
+          "id": "S2-R-412",
+          "note_path": "docs/atlas-genesis-requalification/s2-agents-skills-interface-deltas-37.json",
+          "note_git_blob_sha": "6c4b5217d47a3f3cd2cdfc7e70dd12feec7f29cf",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "note": "Skill protocol adds dedicated metadata catalog and by-name full-content read contracts while retaining full list."
+        }
+      ],
+      "disposition": "EXACT_SOURCE_NOTE_REUSE_CLAIM_APPLICABILITY_PENDING",
+      "limits": "Apply only the recorded scope to the named S1 consumers. Multiple notes do not create multiple semantic votes. Targeted notes remain targeted."
+    },
+    {
+      "id": "S1-R-1669",
+      "path": "packages/schema/AGENTS.md",
+      "historical_git_blob": "88ff8b244e3fca3c8b23950514b7eff3cf37e85b",
+      "historical_sha256": "ca79ab26b6eb07d1ed35a76851852d69475ec554dad7624714d3e47c15dce057",
+      "current_git_blob": "2dc577ff394a02b4c6812d78e23ef43da869f850",
+      "consumers": [
+        {
+          "key": "s1.api.boundaries",
+          "index": 11,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.schema-contracts",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 89,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "prior_notes": [
+        {
+          "lane": "S2",
+          "id": "S2-R-413",
+          "note_path": "docs/atlas-genesis-requalification/s2-wire-shared-rendering-deltas-41.json",
+          "note_git_blob_sha": "96f9e5884a324061314504c6130198f1db0dfe25",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "note": "Schema maintenance instructions clarify that shipped V2 identifiers are wire-visible and must only change through deliberate contract migration, generated-client updates and stored-data migration."
+        }
+      ],
+      "disposition": "EXACT_SOURCE_NOTE_REUSE_CLAIM_APPLICABILITY_PENDING",
+      "limits": "Apply only the recorded scope to the named S1 consumers. Multiple notes do not create multiple semantic votes. Targeted notes remain targeted."
+    },
+    {
+      "id": "S1-R-1746",
+      "path": "packages/schema/src/rag-studio.ts",
+      "historical_git_blob": "b553ee9dc72cbb7d87ff01eba7cb7608a5ab89df",
+      "historical_sha256": "948d52ca2c846da8059bb297a8e564aa82e5cec5dc1edf97906eb010f71b9918",
+      "current_git_blob": "b961fae706a53c44d1607ad8e4ee18564f18f642",
+      "consumers": [
+        {
+          "key": "s1.api.schema-contracts",
+          "index": 76,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 166,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice04.domains",
+          "index": 111,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "prior_notes": [
+        {
+          "lane": "S4",
+          "id": "S4-N-065",
+          "note_path": "docs/atlas-genesis-requalification/s4-host-rag-integration-deltas-13.json",
+          "note_git_blob_sha": "d7d01bfab5df4f32d7223e8a43ddd8fedb0fa738",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "note": "Public schema adds numeric type, metric, sense, expanded pipeline fields, boolean embedding, saved-question text and no_key in redo-numbers output. This matches the reviewed RAG core vocabulary and declared contract, pending runtime transport tests."
+        }
+      ],
+      "disposition": "EXACT_SOURCE_NOTE_REUSE_CLAIM_APPLICABILITY_PENDING",
+      "limits": "Apply only the recorded scope to the named S1 consumers. Multiple notes do not create multiple semantic votes. Targeted notes remain targeted."
+    },
+    {
+      "id": "S1-R-1811",
+      "path": "packages/server/src/handlers/atlas.ts",
+      "historical_git_blob": "692afb828dc5c896339adfebbb5e33ef39876347",
+      "historical_sha256": "5eacbbeeea4ae154b77523f0f3bb14bd6921816ad4ebbb7ee5145050ab874267",
+      "current_git_blob": "c6b8ad0ac890460cd348736264dcc1f4b384940d",
+      "consumers": [
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 231,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice04.domains",
+          "index": 152,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "prior_notes": [
+        {
+          "lane": "S4",
+          "id": "S4-N-066",
+          "note_path": "docs/atlas-genesis-requalification/s4-host-rag-integration-deltas-13.json",
+          "note_git_blob_sha": "d7d01bfab5df4f32d7223e8a43ddd8fedb0fa738",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "note": "Atlas server handler expands workspace/query/impact/host operations, snapshot response construction and Genesis knowledge read integration using project/location context. Route declaration is not proof that every operation is supported by a packaged runtime or that production Genesis content is configured."
+        }
+      ],
+      "disposition": "EXACT_SOURCE_NOTE_REUSE_CLAIM_APPLICABILITY_PENDING",
+      "limits": "Apply only the recorded scope to the named S1 consumers. Multiple notes do not create multiple semantic votes. Targeted notes remain targeted."
+    },
+    {
+      "id": "S1-R-1821",
+      "path": "packages/server/src/handlers/event.ts",
+      "historical_git_blob": "d644f36bdd6aa93cd538f560dab63337c2436022",
+      "historical_sha256": "ca51a6d6bd47e97cda8d43b629e4a590cbe21e1a263b6146d3609d30bceae427",
+      "current_git_blob": "6992b3105f23e77ff7997d7c61d6025eab4ddbdb",
+      "consumers": [
+        {
+          "key": "s1.api.stream-contract",
+          "index": 6,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 241,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "prior_notes": [
+        {
+          "lane": "S2",
+          "id": "S2-R-416",
+          "note_path": "docs/atlas-genesis-requalification/s2-wire-shared-rendering-deltas-41.json",
+          "note_git_blob_sha": "96f9e5884a324061314504c6130198f1db0dfe25",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "note": "Server event streaming skips events outside the public schema with per-type warnings rather than ending the stream; queue commentary clarifies that item bounds are not byte bounds."
+        }
+      ],
+      "disposition": "EXACT_SOURCE_NOTE_REUSE_CLAIM_APPLICABILITY_PENDING",
+      "limits": "Apply only the recorded scope to the named S1 consumers. Multiple notes do not create multiple semantic votes. Targeted notes remain targeted."
+    },
+    {
+      "id": "S1-R-1839",
+      "path": "packages/server/src/handlers/pty.ts",
+      "historical_git_blob": "8510e41f51ddc8738229a529fdbc9382324ff94e",
+      "historical_sha256": "7f01e2f1e3c36979200fa6f3395ce8a6e448e153d5b7f027df03ee24f09e117d",
+      "current_git_blob": "73f541cb4043dabd70606e3913885e910589f9e0",
+      "consumers": [
+        {
+          "key": "s1.api.server-edge",
+          "index": 17,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 259,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "prior_notes": [
+        {
+          "lane": "S2",
+          "id": "S2-R-418",
+          "note_path": "docs/atlas-genesis-requalification/s2-wire-shared-rendering-deltas-41.json",
+          "note_git_blob_sha": "96f9e5884a324061314504c6130198f1db0dfe25",
+          "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+          "note": "PTY handler changes public import boundaries and delegates socket/output lifecycle to a dedicated outbox connector; the inspected handler also changes request-admission composition."
+        }
+      ],
+      "disposition": "EXACT_SOURCE_NOTE_REUSE_CLAIM_APPLICABILITY_PENDING",
+      "limits": "Apply only the recorded scope to the named S1 consumers. Multiple notes do not create multiple semantic votes. Targeted notes remain targeted."
+    },
+    {
+      "id": "S1-R-1842",
+      "path": "packages/server/src/handlers/rag-studio-session.ts",
+      "historical_git_blob": "42a0cb7a6250df1edc566fa0409dde0463f29639",
+      "historical_sha256": "bd3250e5604650f6f80133d3f4e5c86653eaf1f42eddb40799f40afe22aab94b",
+      "current_git_blob": "5384f40a6ba2bf94f4241dc8d46619a0e9a39c16",
+      "consumers": [
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 262,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice04.domains",
+          "index": 176,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "prior_notes": [
+        {
+          "lane": "S4",
+          "id": "S4-N-067",
+          "note_path": "docs/atlas-genesis-requalification/s4-host-rag-integration-deltas-13.json",
+          "note_git_blob_sha": "d7d01bfab5df4f32d7223e8a43ddd8fedb0fa738",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "note": "RAG host reconstructs a location-scoped store from SQLite, loads and persists pipeline/revision/vector data, and adopts canonical location aliases. It handles the outside-repository project-root placeholder separately. These are concrete host persistence call sites, not a migration or concurrency receipt; confirm transaction and alias conflict behavior with tests."
+        }
+      ],
+      "disposition": "EXACT_SOURCE_NOTE_REUSE_CLAIM_APPLICABILITY_PENDING",
+      "limits": "Apply only the recorded scope to the named S1 consumers. Multiple notes do not create multiple semantic votes. Targeted notes remain targeted."
+    },
+    {
+      "id": "S1-R-1843",
+      "path": "packages/server/src/handlers/rag-studio.ts",
+      "historical_git_blob": "b91a9e061bb8f818a34756ea7e26e9f27dace4a7",
+      "historical_sha256": "3a3143d5b3243ac78bc87bd5f9dbb56ae9ab080730dd9ac7060700809de4ef0e",
+      "current_git_blob": "1121af2b5fde7a9f85efd81eaf2c6e87f74aed5a",
+      "consumers": [
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 263,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice04.domains",
+          "index": 177,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "prior_notes": [
+        {
+          "lane": "S4",
+          "id": "S4-N-068",
+          "note_path": "docs/atlas-genesis-requalification/s4-host-rag-integration-deltas-13.json",
+          "note_git_blob_sha": "d7d01bfab5df4f32d7223e8a43ddd8fedb0fa738",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "note": "RAG HTTP handler loads runtime lazily, obtains an available configured provider integration for the encoder, and binds it to the request's RAG store. Admission delegates file loading to the session module. Named embedding and host persistence have a concrete call path, but no live provider was called and no actual embedding, network, storage or UI outcome is established."
+        }
+      ],
+      "disposition": "EXACT_SOURCE_NOTE_REUSE_CLAIM_APPLICABILITY_PENDING",
+      "limits": "Apply only the recorded scope to the named S1 consumers. Multiple notes do not create multiple semantic votes. Targeted notes remain targeted."
+    },
+    {
+      "id": "S1-R-1850",
+      "path": "packages/server/src/handlers/session.ts",
+      "historical_git_blob": "1ce1cd359f5c9bbfc12122fad3d4439655a1e5bb",
+      "historical_sha256": "8acca2bd207b45968d1540300fe7395a755249bd08ad1168d80a63863ded5b9e",
+      "current_git_blob": "12e8fc632a567d30c275ae5a83673a3dd4d73a78",
+      "consumers": [
+        {
+          "key": "s1.api.session-contract",
+          "index": 6,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 270,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "prior_notes": [
+        {
+          "lane": "S2",
+          "id": "S2-R-419",
+          "note_path": "docs/atlas-genesis-requalification/s2-wire-shared-rendering-deltas-41.json",
+          "note_git_blob_sha": "96f9e5884a324061314504c6130198f1db0dfe25",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "note": "Session server handlers wire recovery status/reconciliation, map recovery and busy conflicts, pass workspace identity during moves and check session existence before starting its event stream."
+        }
+      ],
+      "disposition": "EXACT_SOURCE_NOTE_REUSE_CLAIM_APPLICABILITY_PENDING",
+      "limits": "Apply only the recorded scope to the named S1 consumers. Multiple notes do not create multiple semantic votes. Targeted notes remain targeted."
+    },
+    {
+      "id": "S1-R-1851",
+      "path": "packages/server/src/handlers/skill.ts",
+      "historical_git_blob": "c06aa460901ac45fcfa0abee5b1d3833a9da8c88",
+      "historical_sha256": "e03ed59e0234bb6fd002db5a6e1ace5627ba1b0a70b1949ca934b2efd9d14a9c",
+      "current_git_blob": "be9cc483769452f5cb209d5712b674dd463fb613",
+      "consumers": [
+        {
+          "key": "s1.api.surface-disposition",
+          "index": 271,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice04.domains",
+          "index": 184,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "prior_notes": [
+        {
+          "lane": "S2",
+          "id": "S2-R-420",
+          "note_path": "docs/atlas-genesis-requalification/s2-agents-skills-interface-deltas-37.json",
+          "note_git_blob_sha": "6c4b5217d47a3f3cd2cdfc7e70dd12feec7f29cf",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+          "note": "Skill HTTP handlers delegate metadata catalog and individual read to SkillV2; write-error type moves to SkillV2."
+        }
+      ],
+      "disposition": "EXACT_SOURCE_NOTE_REUSE_CLAIM_APPLICABILITY_PENDING",
+      "limits": "Apply only the recorded scope to the named S1 consumers. Multiple notes do not create multiple semantic votes. Targeted notes remain targeted."
+    }
+  ],
+  "missing_path_dispositions": [
+    {
+      "id": "S1-R-0315",
+      "path": "modules/atlas/docs/design/genesis-ownership-plan.md",
+      "historical_git_blob": "b45a73f17c34341097a8c8725a1df6260cd273b5",
+      "historical_sha256": "6164db5c520fd86f12f36b0165bae8cd5b4091a62d7b80596b77774f9a26d697",
+      "consumers": [
+        {
+          "key": "s1.core.automation",
+          "index": 50,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "original_path_absent_at_baseline": true,
+      "exact_current_blob_locator_from_routing": null,
+      "state": "HISTORICAL_PLAN_ONLY_CURRENT_EQUIVALENCE_HOLD",
+      "historical_claim_scope": "Earlier Session-input ownership pilot plan, not whole-repository production publication.",
+      "current_evidence": [
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/core/src/atlas-genesis.ts",
+          "git_blob_sha": "28fa6667d07d317bba5324c031c217020a3b072a",
+          "scope": "Current Genesis configuration/reader and bundle integration declarations; not a replacement of the historical ownership pilot plan."
+        }
+      ],
+      "note": "Preserve plan as historical intent and evidence of the old pilot. Current reader/bundle declarations do not carry forward that plan's authority or acceptance. Do not infer published or activated corpus.",
+      "admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0695",
+      "path": "packages/core/src/database/migration/20261110002451_eminent_sphinx.ts",
+      "historical_git_blob": "d68b698ed84a517f54ab12e3fc7ed921741572ec",
+      "historical_sha256": "a080e7bcfdc8e9705b82c04ffbecb90df846e1c6949bd538589fd61fdf7ebb62",
+      "consumers": [
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 76,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "original_path_absent_at_baseline": true,
+      "exact_current_blob_locator_from_routing": null,
+      "state": "HISTORICAL_MIGRATION_CURRENT_COMPATIBILITY_HOLD",
+      "historical_claim_scope": "Historical migration introduced economy envelope/attempt tables and associated indexes; original bytes verified in 61.",
+      "current_evidence": [
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/core/src/database/migration.gen.ts",
+          "git_blob_sha": "eda84da6a1a2033dd3a6b471a1db1579d844b3c7",
+          "scope": "Full generated import list, lines 3–102; neither historical economy migration is present."
+        },
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/core/src/database/schema.gen.ts",
+          "git_blob_sha": "62541f2d1c8e6ecbb40d37555d49dd2ed4413beb",
+          "scope": "Generated current schema; historical economy_attempt/economy_envelope table names not found in inspected source."
+        },
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/core/src/database/migration.ts",
+          "git_blob_sha": "efbf8fef54b5b3c84b8f8686379870d57a72bf52",
+          "scope": "readJournal lines 106–120 checks known IDs; no special handling of the two old economy IDs observed."
+        }
+      ],
+      "note": "Historical source is an economy migration; the current generated migration list and schema do not retain those historical declarations. Keep historical semantics at H, and require explicit compatibility evidence before claiming successful opening or conversion of an existing database containing those IDs. No database was opened or migrated.",
+      "admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0696",
+      "path": "packages/core/src/database/migration/20261110115233_giant_terror.ts",
+      "historical_git_blob": "19c10de40703c25b492560e9802e8848e19b9398",
+      "historical_sha256": "997d5af7a1daa159846f88ba4ca39aec373a280ed55df8473bd9b8026911341b",
+      "consumers": [
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 77,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "original_path_absent_at_baseline": true,
+      "exact_current_blob_locator_from_routing": null,
+      "state": "HISTORICAL_MIGRATION_CURRENT_COMPATIBILITY_HOLD",
+      "historical_claim_scope": "Historical migration added a completion_body column to economy_attempt; original bytes verified in 61.",
+      "current_evidence": [
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/core/src/database/migration.gen.ts",
+          "git_blob_sha": "eda84da6a1a2033dd3a6b471a1db1579d844b3c7",
+          "scope": "Full generated import list, lines 3–102; neither historical economy migration is present."
+        },
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/core/src/database/schema.gen.ts",
+          "git_blob_sha": "62541f2d1c8e6ecbb40d37555d49dd2ed4413beb",
+          "scope": "Generated current schema; historical economy_attempt/economy_envelope table names not found in inspected source."
+        },
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/core/src/database/migration.ts",
+          "git_blob_sha": "efbf8fef54b5b3c84b8f8686379870d57a72bf52",
+          "scope": "readJournal lines 106–120 checks known IDs; no special handling of the two old economy IDs observed."
+        }
+      ],
+      "note": "Historical source is an economy migration; the current generated migration list and schema do not retain those historical declarations. Keep historical semantics at H, and require explicit compatibility evidence before claiming successful opening or conversion of an existing database containing those IDs. No database was opened or migrated.",
+      "admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0703",
+      "path": "packages/core/src/economy/admission.ts",
+      "historical_git_blob": "914a0b925dd282e264292b2247189c549c993a3f",
+      "historical_sha256": "4806923787eb5724f7d70f9316bec2f74e3bd94fa48e8e62f9d4674dbf469dd7",
+      "consumers": [
+        {
+          "key": "s1.core.economy",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        },
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 17,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "original_path_absent_at_baseline": true,
+      "exact_current_blob_locator_from_routing": null,
+      "state": "HISTORICAL_ECONOMY_CURRENT_EQUIVALENCE_HOLD",
+      "historical_claim_scope": "Durable admission ledger, reservations and evidence separation; s1.core.economy section Observed implementation and its supplement.",
+      "current_evidence": [
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/core/src/effect/app-node-platform.ts",
+          "git_blob_sha": "b361559b251bda0d5186f20d5340aeeb4580b83e",
+          "scope": "Current global node composition includes RequestAdmission before LLMClient."
+        },
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/llm/src/route/index.ts",
+          "git_blob_sha": "d269f87ff7507080301ce2cad2887eb976a99fd6",
+          "scope": "RequestAdmission export from ./admission."
+        },
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/llm/src/route/admission.ts",
+          "git_blob_sha": "af9763bb093ccddb89c5e65bed6716f6861d796e",
+          "scope": "Current source declares an in-process provider/credential capacity service and scoped queue; this is not evidence of the historical durable economy envelope/settlement contract."
+        },
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/core/src/database/schema.gen.ts",
+          "git_blob_sha": "62541f2d1c8e6ecbb40d37555d49dd2ed4413beb",
+          "scope": "Generated current schema; historical economy_attempt/economy_envelope table names not found in inspected source."
+        }
+      ],
+      "note": "The historical durable economy implementation is not located at its original path and has no exact current blob successor in routing 61. P wires RequestAdmission, a different declared capacity/queue service. It is not evidence for the old persisted reservation, billing, completion, retry or settlement guarantees. Hold exact current equivalence and inspect actual runtime ownership separately.",
+      "admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0704",
+      "path": "packages/core/src/economy/executor.ts",
+      "historical_git_blob": "925984643e4a4cd5b844e02e9d48c473b8d3353c",
+      "historical_sha256": "cb5b65de77236a3203ac6bb9bde259057ca9b5e87b2428a4c5330fdeaa2a8b9e",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 18,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "original_path_absent_at_baseline": true,
+      "exact_current_blob_locator_from_routing": null,
+      "state": "HISTORICAL_ECONOMY_CURRENT_EQUIVALENCE_HOLD",
+      "historical_claim_scope": "Historical economy executor/guard and associated response/receipt contracts.",
+      "current_evidence": [
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/core/src/effect/app-node-platform.ts",
+          "git_blob_sha": "b361559b251bda0d5186f20d5340aeeb4580b83e",
+          "scope": "Current global node composition includes RequestAdmission before LLMClient."
+        },
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/llm/src/route/index.ts",
+          "git_blob_sha": "d269f87ff7507080301ce2cad2887eb976a99fd6",
+          "scope": "RequestAdmission export from ./admission."
+        },
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/llm/src/route/admission.ts",
+          "git_blob_sha": "af9763bb093ccddb89c5e65bed6716f6861d796e",
+          "scope": "Current source declares an in-process provider/credential capacity service and scoped queue; this is not evidence of the historical durable economy envelope/settlement contract."
+        }
+      ],
+      "note": "The historical durable economy implementation is not located at its original path and has no exact current blob successor in routing 61. P wires RequestAdmission, a different declared capacity/queue service. It is not evidence for the old persisted reservation, billing, completion, retry or settlement guarantees. Hold exact current equivalence and inspect actual runtime ownership separately.",
+      "admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0705",
+      "path": "packages/core/src/economy/sql.ts",
+      "historical_git_blob": "1e59043d1231ac888116d96c73b2c2671b989abd",
+      "historical_sha256": "3b9d5a5c27a6bb66ba8e771c9aebe32c11e699f97f094270b0e16cfa379a3ef4",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 19,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "original_path_absent_at_baseline": true,
+      "exact_current_blob_locator_from_routing": null,
+      "state": "HISTORICAL_ECONOMY_CURRENT_EQUIVALENCE_HOLD",
+      "historical_claim_scope": "Historical SQL storage declarations supporting the old economy ledger.",
+      "current_evidence": [
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/core/src/database/migration.gen.ts",
+          "git_blob_sha": "eda84da6a1a2033dd3a6b471a1db1579d844b3c7",
+          "scope": "Full generated import list, lines 3–102; neither historical economy migration is present."
+        },
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/core/src/database/schema.gen.ts",
+          "git_blob_sha": "62541f2d1c8e6ecbb40d37555d49dd2ed4413beb",
+          "scope": "Generated current schema; historical economy_attempt/economy_envelope table names not found in inspected source."
+        },
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/llm/src/route/admission.ts",
+          "git_blob_sha": "af9763bb093ccddb89c5e65bed6716f6861d796e",
+          "scope": "Current source declares an in-process provider/credential capacity service and scoped queue; this is not evidence of the historical durable economy envelope/settlement contract."
+        }
+      ],
+      "note": "The historical durable economy implementation is not located at its original path and has no exact current blob successor in routing 61. P wires RequestAdmission, a different declared capacity/queue service. It is not evidence for the old persisted reservation, billing, completion, retry or settlement guarantees. Hold exact current equivalence and inspect actual runtime ownership separately.",
+      "admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1055",
+      "path": "packages/core/src/util/iife.ts",
+      "historical_git_blob": "ca9ae6c10b44cfcfa5241048196675039ef8f8ec",
+      "historical_sha256": "213cf282a7b20659d8e5f789feca71a0d0ac94d05426d4651d201a052552bbbc",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 160,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "original_path_absent_at_baseline": true,
+      "exact_current_blob_locator_from_routing": null,
+      "state": "HISTORICAL_HELPER_ONLY_NO_CURRENT_EQUIVALENCE",
+      "historical_claim_scope": "The old iife.ts was a four-line generic synchronous invocation helper; referenced in runtime-models-economy-completion line 155 grouped utilities.",
+      "current_evidence": [
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/core/package.json",
+          "git_blob_sha": "51bad8ed2c5c3d5e159752132600a1ab4e5ab4d9",
+          "scope": "Current package manifest: Lean 0.6.0 local tarball declaration and current export list."
+        }
+      ],
+      "note": "No exact current locator from routing 61. Preserve the historical helper and grouped intent; do not claim a current export, replacement or behavior beyond the inspected declaration. A named replacement is not needed unless a current consumer claim depends on it.",
+      "admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1190",
+      "path": "packages/core/test/economy/admission.test.ts",
+      "historical_git_blob": "652f08e7729203a447ffdff957d5dbcc396a1484",
+      "historical_sha256": "ef7b90ab4ecf32d6f0b54cc908bae0ed5f74eba420ea30df5c5daff4ff2f923a",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 176,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "original_path_absent_at_baseline": true,
+      "exact_current_blob_locator_from_routing": null,
+      "state": "HISTORICAL_TEST_SOURCE_ONLY",
+      "historical_claim_scope": "Historical economy-admission test source, not a current pass receipt.",
+      "current_evidence": [
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/core/src/effect/app-node-platform.ts",
+          "git_blob_sha": "b361559b251bda0d5186f20d5340aeeb4580b83e",
+          "scope": "Current global node composition includes RequestAdmission before LLMClient."
+        },
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/llm/src/route/admission.ts",
+          "git_blob_sha": "af9763bb093ccddb89c5e65bed6716f6861d796e",
+          "scope": "Current source declares an in-process provider/credential capacity service and scoped queue; this is not evidence of the historical durable economy envelope/settlement contract."
+        }
+      ],
+      "note": "Keep the original fixture scope at H. P capacity service has a different declared contract; no test equivalence or current coverage claimed.",
+      "admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1191",
+      "path": "packages/core/test/economy/executor.test.ts",
+      "historical_git_blob": "ec84047bc6a2064a35f88d2deac269f119f96bf2",
+      "historical_sha256": "f0d09baa7db5530605a7a4c71debca71897938809d9bdc295d081e43d21430e1",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 177,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "original_path_absent_at_baseline": true,
+      "exact_current_blob_locator_from_routing": null,
+      "state": "HISTORICAL_TEST_SOURCE_ONLY",
+      "historical_claim_scope": "Historical economy executor test source, not a current pass receipt.",
+      "current_evidence": [
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/core/src/effect/app-node-platform.ts",
+          "git_blob_sha": "b361559b251bda0d5186f20d5340aeeb4580b83e",
+          "scope": "Current global node composition includes RequestAdmission before LLMClient."
+        },
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/llm/src/route/admission.ts",
+          "git_blob_sha": "af9763bb093ccddb89c5e65bed6716f6861d796e",
+          "scope": "Current source declares an in-process provider/credential capacity service and scoped queue; this is not evidence of the historical durable economy envelope/settlement contract."
+        }
+      ],
+      "note": "Keep the original synthetic HTTP/ledger fixture scope at H; no current replay, retry, provider or settlement proof.",
+      "admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1358",
+      "path": "packages/core/test/session-archive-http.test.ts",
+      "historical_git_blob": "71ec4a07fa1b53b32d2882eb1a4052497811556f",
+      "historical_sha256": "b852d4877d04bbbc9c95d60b77e20542ea80fd50779626160b73dd1cd8c8751a",
+      "consumers": [
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 160,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "original_path_absent_at_baseline": true,
+      "exact_current_blob_locator_from_routing": null,
+      "state": "HISTORICAL_HTTP_TEST_CURRENT_COVERAGE_HOLD",
+      "historical_claim_scope": "Historical archive HTTP CRUD, visibility, malformed request and cursor fixtures.",
+      "current_evidence": [
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/core/src/session/archive.ts",
+          "git_blob_sha": "4a454662a048161859ec327dfb7a1827b87d7f00",
+          "scope": "Archive projection and list contracts; current event-driven archive path remains present."
+        },
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/server/src/handlers/session.ts",
+          "git_blob_sha": "12e8fc632a567d30c275ae5a83673a3dd4d73a78",
+          "scope": "session.archive handler delegates to SessionV2."
+        },
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/core/test/session-archive.test.ts",
+          "git_blob_sha": "7bbba6a8509a86311d5c129274fda7e21d50501e",
+          "scope": "Existing service-level test declarations for COMMIT and concurrent archive/restore; not executed here and not equivalent to old HTTP suite."
+        }
+      ],
+      "note": "Current archive implementation and handler plus service test declarations provide a bounded follow-up, not evidence that the old HTTP suite was relocated or executed. Current end-to-end archive contract remains unverified.",
+      "admission": "PENDING"
+    },
+    {
+      "id": "S1-R-1415",
+      "path": "packages/core/vendor/hugr-lean-0.4.0-0660c2b5dc92.tgz",
+      "historical_git_blob": "62cbd7c7df2ae07cdd3b623d4d3d6ee3fe3134ab",
+      "historical_sha256": "5ff983c58aa056d82059d5edd5b428478dda50a7683a201b7d844949aa1712a3",
+      "consumers": [
+        {
+          "key": "s1.subslice03.support",
+          "index": 139,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "original_path_absent_at_baseline": true,
+      "exact_current_blob_locator_from_routing": null,
+      "state": "DECLARED_VERSION_SUCCESSOR_BYTES_VERIFIED",
+      "historical_claim_scope": "s1.subslice03.support line 60 documents the historical Lean 0.4.0 tarball and 205,370-byte digest.",
+      "current_evidence": [
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/core/vendor/README.md",
+          "git_blob_sha": "ee3e8515694a7a5588f7aed14ce39096a186b410",
+          "scope": "Declares the vendored 0.6.0 version, source commit, byte length, digest and compatibility scope."
+        },
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/core/package.json",
+          "git_blob_sha": "51bad8ed2c5c3d5e159752132600a1ab4e5ab4d9",
+          "scope": "Current package manifest: Lean 0.6.0 local tarball declaration and current export list."
+        },
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/core/vendor/hugr-lean-0.6.0-aa1535d9d925.tgz",
+          "git_blob_sha": "034bf2b76923a86dbb55dbeb67fc59c00598c9e5",
+          "scope": "Fetched base64 from pinned Git blob, decoded bytes and recomputed SHA-256; not executed or extracted.",
+          "byte_length": 223399,
+          "sha256": "72b237195ec3fc2f57a391dfcadceb448bb6b3e97ee8904600f9d92f3f43f477"
+        }
+      ],
+      "note": "P declares a different vendored release, 0.6.0, with verified archive byte length and SHA-256 matching the pinned README. Preserve H 0.4.0 provenance. No installation, execution, compatibility test or profile-level behavior was established.",
+      "admission": "PENDING"
+    }
+  ],
+  "limits": [
+    "This overlays frozen routing without changing original source or body identities. The 30 exact old/new tuple matches reuse existing notes only, not current S1 semantic acceptance.",
+    "All 11 missing paths have explicit routing dispositions: ten historical-only or current-equivalence/coverage holds and one verified changed artifact successor. No missing historical bytes or old receipts were discarded.",
+    "Source observations are bounded; no new product tests, independent votes, native binding, publication or activation."
+  ],
+  "state": "LOCATOR_AND_PRIOR_NOTE_DISPOSITIONS_PREPARED_NOT_ADMITTED"
+}
