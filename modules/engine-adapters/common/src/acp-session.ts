@@ -44,12 +44,13 @@ export async function open(options: Options) {
   const label = options.diagnosticName ?? "ACP"
   if (options.resumeID !== undefined && !options.resumeID.trim()) throw new Error(`${label} conversation ID is empty`)
   let sessionID = options.resumeID
-  let active: {
+  type ActivePrompt = {
     readonly fault: Promise<Error>
     readonly fail: (error: Error) => void
     cancellationRequested: boolean
     cancellationTimer?: ReturnType<typeof setTimeout>
-  } | undefined
+  }
+  let active: ActivePrompt | undefined
   let invalid = false
   let opening = true
   const invalidate = (message: string) => {
@@ -134,7 +135,7 @@ export async function open(options: Options) {
     async prompt(text: string) {
       if (invalid || active) throw new Error(`${label} connection is unavailable or already prompting`)
       const fault = Promise.withResolvers<Error>()
-      const attempt: NonNullable<typeof active> = {
+      const attempt: ActivePrompt = {
         fault: fault.promise, fail: fault.resolve, cancellationRequested: false,
       }
       active = attempt
