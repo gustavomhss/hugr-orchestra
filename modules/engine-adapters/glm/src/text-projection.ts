@@ -3,6 +3,7 @@ export * as ZCodeTextProjection from "./text-projection"
 import { LLMEvent } from "@orchestra/llm"
 import { createHash } from "node:crypto"
 import { ZCodeWireAssembly } from "./wire-assembly"
+import { ZCodeSelection } from "./model-selection"
 import type { ZCodeCommandEvidence } from "./command-evidence"
 
 type TextRow = { readonly id: number; readonly type: "text" | "reasoning"; readonly text: string; readonly complete: boolean }
@@ -45,6 +46,7 @@ export function make(options: {
   readonly blockPrefix: string
   /** For a delivery transaction, the native user row must carry exactly the submitted text. */
   readonly expectedText?: string
+  readonly expectedSelection?: ZCodeSelection.Native
   readonly now?: () => number
 }) {
   let state: State = {
@@ -199,6 +201,7 @@ export function make(options: {
             if (!appended || next.header === undefined || next.userSeen || row.sourceCommandId !== options.commandId ||
                 row.origin !== "realUser" || row.inputKind !== "sendText" || typeof row.text !== "string" ||
                 (options.expectedText !== undefined && row.text !== options.expectedText) ||
+                (options.expectedSelection !== undefined && !ZCodeSelection.matches(options.expectedSelection, row.modelSelection)) ||
                 (row.attachments !== undefined && (!Array.isArray(row.attachments) || row.attachments.length))) return invalid()
             next.userSeen = true
             next.userRow = { id, digest: digest(row) }

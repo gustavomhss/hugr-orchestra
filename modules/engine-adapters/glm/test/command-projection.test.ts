@@ -4,10 +4,14 @@ import { ZCodeCommand } from "../src/command"
 import { ZCodeCommandEvidence } from "../src/command-evidence"
 import { ZCodeTextProjection } from "../src/text-projection"
 import { ZCodeWireAssembly } from "../src/wire-assembly"
+import { ZCodeSelection } from "../src/model-selection"
+import { ModelV2 } from "@orchestra/core/model"
+import { ProviderV2 } from "@orchestra/core/provider"
 
 const commandId = "019b0000-0000-7000-8000-000000000001"
 const common = { commandId, clientId: "fixture-client", issuedAt: 123,
   workspace: { workspacePath: "/fixture/project", workspaceKey: "fixture-workspace" } }
+const modelSelection = { providerId: "fixture-native-provider", modelId: "fixture-native-model", options: { reasoningLevel: "fixture-depth" } }
 const sessionId = "fixture-session"
 const turnId = "fixture-turn"
 const subscriptionId = "fixture-subscription"
@@ -16,14 +20,14 @@ const topic = "conversation/" + sessionId
 
 test("draft and text envelopes are pure, preserve trusted IDs, and do not include execution or permission overrides", () => {
   const draft = ZCodeCommand.createDraft({ ...common, sessionId })
-  const text = ZCodeCommand.text({ ...common, sessionId, text: "literal fixture text" })
+  const text = ZCodeCommand.text({ ...common, modelSelection, sessionId, text: "literal fixture text" })
   expect(draft).toEqual({ ...common, sessionId: null, type: "createSession",
     payload: { sessionId, workspaceId: "fixture-workspace" } })
-  expect(text).toEqual({ ...common, sessionId, type: "sendText", payload: { text: "literal fixture text" } })
-  expect(() => ZCodeCommand.text({ ...common, commandId: "bad", sessionId, text: "hi" })).toThrow()
+  expect(text).toEqual({ ...common, sessionId, type: "sendText", payload: { text: "literal fixture text", modelSelection } })
+  expect(() => ZCodeCommand.text({ ...common, modelSelection, commandId: "bad", sessionId, text: "hi" })).toThrow()
   expect(() => ZCodeCommand.createDraft({ ...common, workspace: { ...common.workspace, workspacePath: "." }, sessionId })).toThrow()
-  expect(() => ZCodeCommand.text({ ...common, sessionId, text: "" })).toThrow()
-  expect(() => ZCodeCommand.text({ ...common, sessionId, text: "x".repeat(1024 * 1024 + 1) })).toThrow()
+  expect(() => ZCodeCommand.text({ ...common, modelSelection, sessionId, text: "" })).toThrow()
+  expect(() => ZCodeCommand.text({ ...common, modelSelection, sessionId, text: "x".repeat(1024 * 1024 + 1) })).toThrow()
 })
 
 const ack = (result: unknown, status = "accepted") => ({ commandId, status, revisionAtDecision: 7, result })
@@ -36,7 +40,7 @@ test("direct receipts require exact draft identity and preserve queued admission
   expect(() => ZCodeCommand.acknowledge(draft, ack({ type: "createSession", sessionId: "foreign" }))).toThrow()
   expect(() => ZCodeCommand.acknowledge(draft, ack({ type: "createSession", sessionId,
     input: { delivery: "startNow", inputId: "unexpected" } }))).toThrow()
-  const text = ZCodeCommand.text({ ...common, sessionId, text: "literal fixture" })
+  const text = ZCodeCommand.text({ ...common, modelSelection, sessionId, text: "literal fixture" })
   expect(ZCodeCommand.acknowledge(text, ack({ ...receipt, delivery: "queue" }, "duplicate"))).toMatchObject({
     acknowledgement: "duplicate", receipt: { type: "inputAccepted", input: { delivery: "queue" } },
   })
@@ -251,4 +255,30 @@ test("a successful terminal row cannot settle while a following logical frame re
   p.apply(deltas(2, 5, 9, append(header()), append(user), append({ ...answer, state: "complete" }), upsert(header("completedSuccess"))))
   expect(p.apply(fragments(deltas(3, 9, 10, chunk(5, "late")))[0])).toEqual([])
   expect(() => p.settle(evidence())).toThrow("incomplete logical frame")
+})
+
+test("model selection is explicit, exact and supported by the current vendor options; defaults and aliases are not guessed", () => {
+  const ref = ModelV2.Ref.make({ providerID: ProviderV2.ID.make("fixture-canonical-provider"),
+    id: ModelV2.ID.make("fixture-canonical-model"), variant: ModelV2.VariantID.make("fixture-variant") })
+  const mapping = { canonical: ref, native: modelSelection }
+  const option = { ref: { providerId: modelSelection.providerId, modelId: modelSelection.modelId },
+    reasoning: { levels: [{ value: "fixture-depth", label: "Fixture" }], defaultLevel: "fixture-depth" } }
+  const request = { ref, mapping, available: [option] }
+  expect(ZCodeSelection.resolve(request)).toEqual(modelSelection)
+  for (const invalid of [
+    { ...request, ref: { ...ref, variant: undefined } },
+    { ...request, ref: { ...ref, providerID: ProviderV2.ID.make("different-provider") } },
+    { ...request, available: [] },
+    { ...request, available: [option, option] },
+    { ...request, available: [{ ...option, disabledReason: "not available" }] },
+    { ...request, available: [{ ...option, ref: { ...option.ref, providerId: "other" } }] },
+    { ...request, available: [{ ...option, reasoning: { levels: [{ value: "other" }] } }] },
+    { ...request, available: [{ ...option, reasoning: { levels: [{ value: "fixture-depth" }, { value: "fixture-depth" }] } }] },
+    { ...request, mapping: { ...mapping, native: { ...option.ref } } },
+  ]) expect(() => ZCodeSelection.resolve(invalid)).toThrow("Exact ZCode model selection is unavailable")
+  expect(() => ZCodeSelection.decode({ ...modelSelection, requestMaterial: "fixture" })).toThrow()
+  expect(() => ZCodeSelection.decode({ ...modelSelection, options: { reasoningLevel: "fixture-depth", other: true } })).toThrow()
+  expect(ZCodeSelection.matches(modelSelection, { options: { reasoningLevel: "fixture-depth" },
+    modelId: modelSelection.modelId, providerId: modelSelection.providerId })).toBe(true)
+  expect(ZCodeSelection.matches(modelSelection, { ...modelSelection, modelId: "other" })).toBe(false)
 })

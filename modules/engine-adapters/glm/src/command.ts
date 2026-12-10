@@ -2,6 +2,7 @@ export * as ZCodeCommand from "./command"
 
 import path from "node:path"
 import { ZCodeCommandEvidence } from "./command-evidence"
+import { ZCodeSelection } from "./model-selection"
 
 /** Internal, pure wire qualification. No transport, credential source, or tool dispatch. */
 interface Common {
@@ -37,12 +38,13 @@ export function createDraft(input: Common & { readonly sessionId: string }) {
 }
 
 /** Encode text only. Never request preemption, change permissions, clear a queue or include model credentials. */
-export function text(input: Common & { readonly sessionId: string; readonly text: string }) {
+export function text(input: Common & { readonly sessionId: string; readonly text: string; readonly modelSelection: ZCodeSelection.Native }) {
   if (!identity(input.sessionId) || typeof input.text !== "string" || !input.text.trim() ||
       Buffer.byteLength(input.text, "utf8") > 1024 * 1024)
     throw new Error("Invalid ZCode qualification text")
   return {
-    ...envelope(input), sessionId: input.sessionId, type: "sendText" as const, payload: { text: input.text },
+    ...envelope(input), sessionId: input.sessionId, type: "sendText" as const,
+    payload: { text: input.text, modelSelection: ZCodeSelection.decode(input.modelSelection) },
   }
 }
 

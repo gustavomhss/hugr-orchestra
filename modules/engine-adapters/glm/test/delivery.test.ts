@@ -4,11 +4,18 @@ import type { ExecutionHost } from "@orchestra/core/session/runner"
 import { LLMEvent } from "@orchestra/llm"
 import { DateTime, Effect, Exit, Fiber } from "effect"
 import { ZCodeDelivery } from "../src/delivery"
+import { ModelV2 } from "@orchestra/core/model"
+import { ProviderV2 } from "@orchestra/core/provider"
 
 const uuid = (index: number) => "019b0000-0000-7000-8000-" + String(index).padStart(12, "0")
 const sessionId = "fixture-session"
 const workspace = { workspacePath: "/fixture/project", workspaceKey: "fixture-workspace" }
+const ref = ModelV2.Ref.make({ providerID: ProviderV2.ID.make("fixture-canonical"), id: ModelV2.ID.make("fixture-model"), variant: ModelV2.VariantID.make("fixture-variant") })
+const native = { providerId: "fixture-native", modelId: "fixture-native-model", options: { reasoningLevel: "fixture-depth" } }
+const selection = { ref, mapping: { canonical: ref, native }, available: [{ ref: { providerId: native.providerId, modelId: native.modelId },
+  reasoning: { levels: [{ value: "fixture-depth" }], defaultLevel: "fixture-depth" } }] }
 const options = (index: number, draft = false): ZCodeDelivery.Options => ({
+  selection,
   sessionId, workspace, clientId: "fixture-client", issuedAt: 123,
   commandId: uuid(index), ...(draft ? { draftCommandId: uuid(1000 + index) } : {}),
 })
@@ -55,7 +62,9 @@ function transcript(plan: Plan, mode = "normal") {
     wire(2, 0, 4, { kind: "deltas", deltas: [
       { op: "row.appended", row: header("running") },
       { op: "row.appended", row: { rowId: 2, turnId, kind: "userInput", origin: "realUser",
-        inputKind: "sendText", sourceCommandId: key.commandId, text: mode === "different-text" ? "different text" : plan.text.payload.text } },
+        inputKind: "sendText", sourceCommandId: key.commandId, text: mode === "different-text" ? "different text" : plan.text.payload.text,
+        ...(mode === "missing-model-selection" ? {} : { modelSelection: mode === "changed-model-selection"
+          ? { ...native, modelId: "foreign-model" } : plan.text.payload.modelSelection }) } },
       { op: "row.appended", row: { rowId: 3, turnId, kind: mode === "tool-row" ? "toolCall" : "assistantText", text: "fixture answer", state: "complete" } },
       { op: "row.upserted", row: header(mode === "interrupted" ? "completedInterrupted" : "completedSuccess") },
     ] }),
@@ -93,6 +102,7 @@ test("exact GLM receipts retire the existing durable cursor and reuse the same c
   ))
   expect(await execute(1, true)).toBe(sessionId)
   expect(plans[0]?.draft?.payload.sessionId).toBe(sessionId)
+  expect(plans[0]?.text.payload.modelSelection).toEqual(native)
   const first = JSON.parse(plans[0]!.text.payload.text)
   expect(first.context).toBe("Baseline")
   expect(first.seatInstructions).toEqual(["Seat instructions"])
@@ -115,7 +125,7 @@ test("exact GLM receipts retire the existing durable cursor and reuse the same c
   expect(events.filter(LLMEvent.is.providerError)).toHaveLength(0)
 })
 
-for (const mode of ["different-text", "foreign-draft", "foreign-input", "queued", "unknown", "running", "no-terminal", "interrupted", "tool-row"]) {
+for (const mode of ["different-text", "missing-model-selection", "changed-model-selection", "foreign-draft", "foreign-input", "queued", "unknown", "running", "no-terminal", "interrupted", "tool-row"]) {
   test("unqualified GLM evidence preserves the pending delivery: " + mode, async () => {
     const f = sessionFixture()
     f.user("msg_first", "First")
@@ -166,4 +176,13 @@ test("a changed workspace or reused command identity cannot acquire a new fixtur
   }
   expect(f.state.value).not.toHaveProperty("pendingDelivery")
   expect(f.state.value).toMatchObject({ delivery: { through: 0, exceptions: [] } })
+})
+
+test("unadvertised model or variant fails before a pending delivery or fixture exchange", async () => {
+  const f = sessionFixture()
+  f.user("msg_first", "First")
+  const rejected = await Effect.runPromise(ZCodeDelivery.run(f.turn(), { ...options(1, true), selection: { ...selection, available: [] } },
+    () => Effect.die("Unexpected native exchange"), () => { throw new Error("Unexpected output") }).pipe(Effect.exit))
+  expect(Exit.isFailure(rejected)).toBe(true)
+  expect(f.state.value).toBeUndefined()
 })

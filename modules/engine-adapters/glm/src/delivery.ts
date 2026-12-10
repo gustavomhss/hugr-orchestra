@@ -7,6 +7,7 @@ import { Cause, Effect } from "effect"
 import { ZCodeCommand } from "./command"
 import { ZCodeCommandEvidence } from "./command-evidence"
 import { ZCodeTextProjection } from "./text-projection"
+import { ZCodeSelection } from "./model-selection"
 
 type Draft = ReturnType<typeof ZCodeCommand.createDraft>
 type Text = ReturnType<typeof ZCodeCommand.text>
@@ -48,7 +49,8 @@ function read(value: unknown, options: Options) {
   return state
 }
 
-export type Options = Omit<Parameters<typeof ZCodeCommand.text>[0], "text"> & {
+export type Options = Omit<Parameters<typeof ZCodeCommand.text>[0], "text" | "modelSelection"> & {
+  readonly selection: ZCodeSelection.Request
   /** Reserved by the caller before fixture handoff; never invent a replacement session on resume. */
   readonly draftCommandId?: string
 }
@@ -84,7 +86,7 @@ function qualify(plan: Plan, transcript: Transcript, prompt: string) {
   const projection = ZCodeTextProjection.make({
     sessionId: plan.text.sessionId, commandId: plan.text.commandId, turnId: transcript.turnId,
     subscriptionId: transcript.subscriptionId, logEpoch: transcript.logEpoch, blockPrefix: plan.text.commandId,
-    expectedText: prompt,
+    expectedText: prompt, expectedSelection: plan.text.payload.modelSelection,
   })
   const events: LLMEvent[] = []
   // Fixture-only batch, no model, tool or RPC executor. Use the actual bounded projection, not an inferred success.
@@ -112,13 +114,14 @@ export function run<E, R>(
       try: () => {
         const state = read(stored, options)
         const { prompt, delivery } = HostedText.prepare(turn, state, "ZCode")
-        const text = ZCodeCommand.text({ ...options, text: prompt })
+        const modelSelection = ZCodeSelection.resolve(options.selection)
+        const text = ZCodeCommand.text({ ...options, text: prompt, modelSelection })
         const draft = options.draftCommandId === undefined ? undefined
           : ZCodeCommand.createDraft({ ...options, commandId: options.draftCommandId })
         const pending = {
           version: 1, commandId: text.commandId,
           ...(draft ? { draftCommandId: draft.commandId } : {}),
-          promptHash: createHash("sha256").update(prompt).digest("hex"),
+          promptHash: createHash("sha256").update(prompt).digest("hex"), modelSelection,
         }
         return { state, prompt, delivery, plan: { ...(draft ? { draft } : {}), text }, pending }
       },
