@@ -249,8 +249,10 @@ export interface AccountPort {
       }
     | {
         readonly kind: "browser-only"
-        /** The native harness owns browser authorization and completion; no code submission is available. */
-        readonly start: Effect.Effect<{ readonly url: string }, unknown>
+        /** The account-service owner, not a Location or HTTP request, owns the native lifetime. */
+        readonly start: Effect.Effect<{ readonly url: string; readonly id: string }, unknown>
+        readonly status: (id: string) => Effect.Effect<ModelExecution.HostLoginAttemptStatus | undefined, unknown>
+        readonly cancel: (id: string) => Effect.Effect<Exclude<ModelExecution.HostLoginAttemptStatus, "pending"> | undefined, unknown>
       }
 }
 
@@ -349,17 +351,47 @@ export const startLogin = Effect.fn("ExecutionHost.startLogin")(function* (
   registry: Registry, engine: string,
 ): Effect.fn.Return<ModelExecution.HostLoginStart, LoginError> {
   const action = yield* signIn(registry, engine)
+  if (action.kind === "browser-code") {
+    const result = yield* safeLogin(action.start)
+    return { kind: action.kind, url: yield* loginURL(result.url) }
+  }
   const result = yield* safeLogin(action.start)
-  const url = yield* Effect.try({
+  if (!Schema.is(ModelExecution.HostLoginAttemptID)(result.id))
+    return yield* Effect.fail(new LoginError({ reason: "invalid-response" }))
+  const url = yield* loginURL(result.url).pipe(Effect.tapError(() =>
+    safeLogin(Effect.suspend(() => action.cancel(result.id))).pipe(Effect.ignore),
+  ))
+  return { kind: action.kind, url, attemptID: result.id }
+})
+
+function loginURL(value: unknown) {
+  return Effect.try({
     try: () => {
-      if (typeof result.url !== "string" || result.url.length > 8192) throw new Error("Invalid URL")
-      const parsed = new URL(result.url)
+      if (typeof value !== "string" || value.length > 8192 || /\s|[\x00-\x1f\x7f]/.test(value)) throw new Error("Invalid URL")
+      const parsed = new URL(value)
       if (parsed.protocol !== "https:" || parsed.username || parsed.password) throw new Error("Invalid URL")
-      return result.url
+      return value
     },
     catch: () => new LoginError({ reason: "invalid-response" }),
   })
-  return { kind: action.kind, url }
+}
+
+/** Route only the exact browser-only attempt through the already registered account port.
+ * Missing or superseded attempts remain null, never a claim about sign-in or a second native attempt.
+ */
+export const loginAttempt = Effect.fn("ExecutionHost.loginAttempt")(function* (
+  registry: Registry, engine: string, attemptID: string, operation: "status" | "cancel",
+): Effect.fn.Return<ModelExecution.HostLoginAttemptStatus | null, LoginError> {
+  const action = yield* signIn(registry, engine)
+  if (action.kind !== "browser-only" || !Schema.is(ModelExecution.HostLoginAttemptID)(attemptID))
+    return yield* Effect.fail(new LoginError({ reason: "unavailable" }))
+  const observed = yield* safeLogin(Effect.suspend(() =>
+    operation === "cancel" ? action.cancel(attemptID) : action.status(attemptID),
+  ))
+  if (observed === undefined) return null
+  if (!Schema.is(ModelExecution.HostLoginAttemptStatus)(observed) || (operation === "cancel" && observed === "pending"))
+    return yield* Effect.fail(new LoginError({ reason: "invalid-response" }))
+  return observed
 })
 
 export const submitLoginCode = Effect.fn("ExecutionHost.submitLoginCode")(function* (

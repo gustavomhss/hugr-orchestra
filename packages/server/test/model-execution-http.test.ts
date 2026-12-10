@@ -720,13 +720,29 @@ it.live("Plugin Mode generic login wire: selected adapter owns sign-in and legac
     }
     const browser = yield* fixture.request(base + "/wire-browser-only/login", {})
     expect(browser.status).toBe(200)
-    expect(yield* json(browser)).toMatchObject({
+    const receipt = (yield* json(browser)) as { location: { directory: string }; data: { attemptID: string } }
+    expect(receipt).toMatchObject({
       location: { directory: fixture.directory },
-      data: { kind: "browser-only", url: "https://login.example.test/browser" },
+      data: { kind: "browser-only", url: "https://login.example.test/browser", attemptID: expect.any(String) },
     })
-    expect((yield* Effect.promise(() => promise.providers.executionHostLogin({
+    const attempt = base + "/wire-browser-only/login/" + receipt.data.attemptID
+    expect((yield* fixture.request(base + "/wire-browser-only/login", {})).status).toBe(503)
+    expect(yield* json(yield* fixture.request(attempt + "/status"))).toMatchObject({ data: "pending" })
+    const stale = base + "/wire-browser-only/login/22222222-2222-4222-8222-222222222222"
+    expect(yield* json(yield* fixture.request(stale + "/cancel", {}))).toMatchObject({ data: null })
+    expect(yield* json(yield* fixture.request(attempt + "/status"))).toMatchObject({ data: "pending" })
+    expect((yield* fixture.request(base + "/claude-code/login/" + receipt.data.attemptID + "/cancel", {})).status).toBe(503)
+    expect((yield* fixture.request(base + "/wire-browser-only/login/invalid/cancel", {})).status).toBe(400)
+    expect(yield* json(yield* fixture.request(attempt + "/cancel", {}))).toMatchObject({ data: "cancelled" })
+    expect(yield* json(yield* fixture.request(attempt + "/cancel", {}))).toMatchObject({ data: "cancelled" })
+    const next = (yield* Effect.promise(() => promise.providers.executionHostLogin({
       engine: "wire-browser-only", location: { directory: fixture.directory },
-    }))).data).toEqual({ kind: "browser-only", url: "https://login.example.test/browser" })
+    }))).data
+    expect(next).toMatchObject({ kind: "browser-only", url: "https://login.example.test/browser" })
+    expect(yield* json(yield* fixture.request(attempt + "/cancel", {}))).toMatchObject({ data: null })
+    expect(yield* json(yield* fixture.request(base + "/wire-browser-only/status"))).toMatchObject({
+      data: { qualification: "unqualified", account: { installation: "installed", authentication: "unknown" } },
+    })
     const rejectedCode = yield* fixture.request(base + "/wire-browser-only/login/code", { code: "private-fixture-code" })
     expect(rejectedCode.status).toBe(503)
     expect(JSON.stringify(yield* json(rejectedCode))).not.toContain("private-fixture-code")

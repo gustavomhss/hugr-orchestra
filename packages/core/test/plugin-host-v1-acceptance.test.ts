@@ -119,11 +119,11 @@ test("official login dispatch resolves only the selected host, sanitizes failure
   }
   const invalid: ExecutionHost.Interface = {
     ...host("fixture-invalid", "invalidState"),
-    account: { ...first.account!, signIn: { ...first.account!.signIn!, start: Effect.succeed({ url: "javascript:alert(1)" }) } },
+    account: { ...first.account!, signIn: { kind: "browser-code", submitCode: () => Effect.succeed(false), start: Effect.succeed({ url: "javascript:alert(1)" }) } },
   }
   const failing: ExecutionHost.Interface = {
     ...host("fixture-failing", "failingState"),
-    account: { ...first.account!, signIn: { ...first.account!.signIn!, start: Effect.fail(new Error("private fixture diagnostics")) } },
+    account: { ...first.account!, signIn: { kind: "browser-code", submitCode: () => Effect.succeed(false), start: Effect.fail(new Error("private fixture diagnostics")) } },
   }
   const registry = ExecutionHost.of([first, unsupported, invalid, failing])
   expect(await Effect.runPromise(ExecutionHost.startLogin(registry, first.id))).toEqual({
@@ -147,6 +147,9 @@ test("official login dispatch resolves only the selected host, sanitizes failure
 
 test("browser-only harness login uses the same registry dispatch and never accepts a pasted code", async () => {
   let starts = 0
+  const id = "11111111-1111-4111-8111-111111111111"
+  const stale = "22222222-2222-4222-8222-222222222222"
+  const calls: string[] = []
   const browser: ExecutionHost.Interface = {
     ...host("fixture-browser-only", "browserOnly"),
     describeModel: () => Effect.die("Unexpected execution assessment"),
@@ -155,14 +158,22 @@ test("browser-only harness login uses the same registry dispatch and never accep
       login: "supported",
       signIn: {
         kind: "browser-only",
-        start: Effect.sync(() => { starts++; return { url: "https://login.example.test/browser" } }),
+        start: Effect.sync(() => { starts++; return { id, url: "https://login.example.test/browser" } }),
+        status: (requested) => Effect.sync(() => { calls.push("status:" + requested); return requested === id ? "pending" as const : undefined }),
+        cancel: (requested) => Effect.sync(() => { calls.push("cancel:" + requested); return requested === id ? "cancelled" as const : undefined }),
       },
     },
   }
   const registry = ExecutionHost.of([browser])
   expect(await Effect.runPromise(ExecutionHost.startLogin(registry, browser.id))).toEqual({
-    kind: "browser-only", url: "https://login.example.test/browser",
+    kind: "browser-only", url: "https://login.example.test/browser", attemptID: id,
   })
+  expect(await Effect.runPromise(ExecutionHost.loginAttempt(registry, browser.id, id, "status"))).toBe("pending")
+  expect(await Effect.runPromise(ExecutionHost.loginAttempt(registry, browser.id, stale, "cancel"))).toBeNull()
+  expect(await Effect.runPromise(ExecutionHost.loginAttempt(registry, browser.id, id, "cancel"))).toBe("cancelled")
+  expect((await Effect.runPromise(ExecutionHost.loginAttempt(registry, browser.id, "invalid", "cancel").pipe(Effect.flip))).reason).toBe("unavailable")
+  expect((await Effect.runPromise(ExecutionHost.loginAttempt(registry, "missing", id, "cancel").pipe(Effect.flip))).reason).toBe("unavailable")
+  expect(calls).toEqual(["status:" + id, "cancel:" + stale, "cancel:" + id])
   expect((await Effect.runPromise(ExecutionHost.submitLoginCode(registry, browser.id, "not-for-this-flow").pipe(Effect.flip))).reason)
     .toBe("unavailable")
   expect(starts).toBe(1)

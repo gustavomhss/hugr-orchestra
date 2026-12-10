@@ -56,6 +56,7 @@ export const state = {
   tools: 0,
   provider: 0,
   mcpServers: [] as McpProvided.Server[],
+  browserAttempt: undefined as { id: string; status: "pending" | "cancelled" } | undefined,
   wait: undefined as
     | { entered: Deferred.Deferred<void>; interrupted: Deferred.Deferred<void>; release: Deferred.Deferred<void> }
     | undefined,
@@ -116,7 +117,18 @@ const hosts = Layer.succeed(
         login: "supported",
         signIn: {
           kind: "browser-only",
-          start: Effect.succeed({ url: "https://login.example.test/browser" }),
+          start: Effect.suspend(() => {
+            if (state.browserAttempt?.status === "pending") return Effect.fail(new Error("Fixture attempt busy"))
+            const id = crypto.randomUUID()
+            state.browserAttempt = { id, status: "pending" }
+            return Effect.succeed({ id, url: "https://login.example.test/browser" })
+          }),
+          status: (id) => Effect.sync(() => state.browserAttempt?.id === id ? state.browserAttempt.status : undefined),
+          cancel: (id) => Effect.sync(() => {
+            if (state.browserAttempt?.id !== id) return undefined
+            state.browserAttempt.status = "cancelled"
+            return "cancelled" as const
+          }),
         },
       },
       describeModel: () => Effect.die("Browser authorization must not assess model eligibility"),
@@ -331,6 +343,7 @@ export const setup = Effect.gen(function* () {
   state.tools = 0
   state.provider = 0
   state.mcpServers = []
+  state.browserAttempt = undefined
   state.wait = undefined
   const tmp = yield* Effect.acquireRelease(
     Effect.promise(() => tmpdir()),

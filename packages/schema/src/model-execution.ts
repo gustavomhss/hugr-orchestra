@@ -84,9 +84,21 @@ export type HostStatus = typeof HostStatus.Type
 /** Null is a legacy registry without enumeration; an empty array means there are no registered hosts. */
 export const HostStatusList = Schema.NullOr(Schema.Array(HostStatus)).annotate({ identifier: "ExecutionHost.StatusList" })
 
-/** Official adapter-owned authorization; no provider tokens or credential source are returned. */
+/** Opaque native-attempt correlation. It identifies no account, token, or credential. */
+export const HostLoginAttemptID = Schema.String.check(
+  Schema.isPattern(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/),
+).annotate({ identifier: "ExecutionHost.LoginAttemptID" })
+export type HostLoginAttemptID = typeof HostLoginAttemptID.Type
+
+export const HostLoginAttemptStatus = Schema.Literals(["pending", "completed", "failed", "cancelled", "expired"])
+export type HostLoginAttemptStatus = typeof HostLoginAttemptStatus.Type
+
+/** Official adapter-owned authorization; no provider tokens or credential source are returned.
+ * Browser-only producers now supply an attempt ID; older readers and browser-code remain compatible.
+ */
 export const HostLoginStart = Schema.Struct({
   kind: Schema.Literals(["browser-code", "browser-only"]),
   url: Schema.String,
+  attemptID: HostLoginAttemptID.pipe(optional),
 }).annotate({ identifier: "ExecutionHost.LoginStart" })
 export type HostLoginStart = typeof HostLoginStart.Type

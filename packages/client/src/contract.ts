@@ -107,6 +107,8 @@ export const endpointNames = {
   "provider.executionHosts.status": "executionHostStatus",
   "provider.executionHosts.login": "executionHostLogin",
   "provider.executionHosts.loginCode": "executionHostLoginCode",
+  "provider.executionHosts.loginStatus": "executionHostLoginStatus",
+  "provider.executionHosts.loginCancel": "executionHostLoginCancel",
   "provider.claudeCode.account": "claudeCodeAccount",
   "provider.claudeCode.login": "claudeCodeLogin",
   "provider.claudeCode.loginCode": "claudeCodeLoginCode",
