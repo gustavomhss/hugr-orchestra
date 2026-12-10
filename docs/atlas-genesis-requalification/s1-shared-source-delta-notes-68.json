@@ -1,0 +1,522 @@
+{
+  "schema": "genesis-s1-shared-source-delta-notes/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "routing": {
+    "path": "docs/atlas-genesis-requalification/s1-shared-source-routing-61.json",
+    "git_blob_sha": "0f070907138762ce8dd160bdcc98edd0ff1d0b29",
+    "commit": "31a81d5e4b845f28112b530440012c357baab694"
+  },
+  "previous": {
+    "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-67.json",
+    "git_blob_sha": "3c01799dc7177f1796450fd60cb1003d82e27cc4",
+    "commit": "31a81d5e4b845f28112b530440012c357baab694"
+  },
+  "counts": {
+    "noted_groups": 27,
+    "noted_edges": 27,
+    "complete_static_comparisons": 22,
+    "targeted_static_comparisons": 5,
+    "targeted_edges": 5,
+    "cumulative_noted_groups": 146,
+    "cumulative_noted_edges": 310,
+    "cumulative_complete_static_comparisons": 112,
+    "cumulative_targeted_static_comparisons": 34,
+    "cumulative_targeted_edges": 72,
+    "groups_without_notes": 245,
+    "edges_without_notes": 245
+  },
+  "entries": [
+    {
+      "id": "S1-R-0001",
+      "path": ".orchestra/skills/claude-code-maintenance/SKILL.md",
+      "historical_git_blob": "7f3c5b9525fbe1b7bd7a34f60e6f143a8f5505d7",
+      "historical_sha256": "dfdceecf6ba2395d80332762ae9b1bbc09b83b6d9ee69ac1d0c7a68b99d5cb9c",
+      "current_git_blob": "766270410e127094393010cd1c68c92f092b46b6",
+      "consumers": [
+        {
+          "key": "s1.runtime.maintenance_intent.l1",
+          "index": 0,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Claude Code maintenance skill revises native host ownership guidance for governed playbook state, tool-request correlation, permission decision lifecycle, context delivery and replay cursor, benchmark declarations and CI-only tests. Selected changed sections inspected; the new authoring guidance distinguishes host state from durable Session history.",
+      "remaining": "Review complete skill delta and applicable host implementation/test evidence; do not infer runtime behavior, authorization assurance or measured performance from a maintenance document.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0002",
+      "path": ".orchestra/skills/claude-mode-maintenance/SKILL.md",
+      "historical_git_blob": "398b0505f2cb06d475eb4fcbf4f90f7b571d8270",
+      "historical_sha256": "51cd45d3b4e3bff7e1ac50dd5bd9354efb1e8be616f84837fbbf512cfec19c20",
+      "current_git_blob": "a1b41b4ae1fafdf18c45ef3920419c970027500f",
+      "consumers": [
+        {
+          "key": "s1.runtime.maintenance_intent.l1",
+          "index": 1,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Claude mode maintenance skill adds a cross-reference to the settings-chapters maintenance skill and identifies app-side enable, account, settings-state and hook ownership paths.",
+      "remaining": "Verify named current files and ownership applicability; navigation is not implementation evidence.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0003",
+      "path": ".orchestra/skills/effect/SKILL.md",
+      "historical_git_blob": "16271c12b0043464ad4f4dea7da7ac61f0d29722",
+      "historical_sha256": "33bbdf439159c0de331c8543f4f3bb42d4102038348ee330424c1f5e61f6543c",
+      "current_git_blob": "064b95085baf4abe1c8358b1127b47dc59bec3dc",
+      "consumers": [
+        {
+          "key": "s1.runtime.maintenance_intent.l1",
+          "index": 2,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Effect skill expands its trigger description, explains that the local effect-smol reference is absent from fresh checkouts and records an offline fallback. Test guidance changes to repository-scoped GitHub Actions and package typecheck.",
+      "remaining": "Verify current repository test guard and commands only when executing tests; no checkout or test run occurred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0012",
+      "path": ".orchestra/skills/permissions-usage/SKILL.md",
+      "historical_git_blob": "c6b2bffe3c496da0fe2f8c4c161366403710016d",
+      "historical_sha256": "ccb94b5497a29cf944b9c3eacfee9927fee8a22ab17a4e779ad44e9fed092caf",
+      "current_git_blob": "894579ba0ea8166380bdfa11b1e97237c827091e",
+      "consumers": [
+        {
+          "key": "s1.runtime.maintenance_intent.l1",
+          "index": 3,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Permission usage skill narrows its scope to permission UI and saved/session rules, delegating Stop and interruption behavior to session-requests-usage instead of duplicating implementation instructions.",
+      "remaining": "Check paired skill and UI implementation for claim applicability; a cross-reference is not proof of the stop behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0013",
+      "path": ".orchestra/skills/session-requests-usage/SKILL.md",
+      "historical_git_blob": "681da4ff9bd3ae17e8181a7d5ed588aa33d4e1e3",
+      "historical_sha256": "b8e74957b967d293723e756b3c6344813873204d20b26af73ef7ef558ab68be2",
+      "current_git_blob": "4d121b6e7cec49c2090a8d84eb292483c7649309",
+      "consumers": [
+        {
+          "key": "s1.core.security",
+          "index": 11,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Session request skill separates question/stop ownership from permissions usage; documents archive/remove/restore and descendant lifecycle, runner stop settlement, bounded shell-row decoding and compaction failure outcomes, and names relevant tests. It explicitly distinguishes a decode bound from constant-time SQL or measured latency.",
+      "remaining": "Reconcile lifecycle prose with exact current coordinator and projector behavior and execution receipts. Treat any discrepancy with the current pending-wake contract as an applicability hold rather than carrying forward a stale assertion.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0031",
+      "path": "docs/guides/artifacts-and-processes.md",
+      "historical_git_blob": "b9e9c90310318f99a1efaa3ae2952026796364c4",
+      "historical_sha256": "a9346c052cf12ffb98551361d8cba70f7784bd6eaf8b58146cd05c2c6e3d9dfd",
+      "current_git_blob": "644db122a16983852a8873fb0d77cfdaf6c9b238",
+      "consumers": [
+        {
+          "key": "s1.core.capability",
+          "index": 5,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Artifact guide adds opt-in protected worktree placement for native PDFs and spreadsheets, explicitly separating administrator-admitted artifact authority from project filesystem access. It states that unavailable worktree-bound revisions remain unavailable rather than substituting global content.",
+      "remaining": "Verify actual custody implementation, configuration and defensive fixtures. Documentation alone is not an attestation of host access or artifact availability.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0032",
+      "path": "docs/guides/claude-mode.md",
+      "historical_git_blob": "77e0c8baca27404196d3c1536003321d8ea036df",
+      "historical_sha256": "2983000d717fabb224f0bdb11d507289d2afe396abeee967758753e7d00050d3",
+      "current_git_blob": "8ba8850e459071fed715bb61f80d36230cb2a241",
+      "consumers": [
+        {
+          "key": "s1.runtime.guides_intent.l1",
+          "index": 1,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Claude mode guide expands setup, account availability, hosted tool authorization and ownership, hook handling, output/Lean limitations, host-specific context/compaction and interrupted execution guidance. Selected sections inspected.",
+      "remaining": "Compare remaining full prose and exact host/UI sources. Preserve the frozen Claude-mode baseline without assuming later plugin-mode work is included.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0033",
+      "path": "docs/guides/config-errors.md",
+      "historical_git_blob": "bf6413cf2175b7804616709506aec44b5e1f5c31",
+      "historical_sha256": "8051b0ad4d4d638d808a04d00b82193fe455cc6cb409e4fff1bcc8c59e4e4d60",
+      "current_git_blob": "f8208acfdfba01b8fce1ec35af119b3c45a8e5d3",
+      "consumers": [
+        {
+          "key": "s1.runtime.guides_intent.l1",
+          "index": 2,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Config error guide adds external global settings edit detection despite unchanged file metadata and documents JSONC precedence over JSON.",
+      "remaining": "Cross-reference config cache identity and file-selection tests; the statement is authored behavior, not a fresh execution result.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0034",
+      "path": "docs/guides/credentials.md",
+      "historical_git_blob": "9e6c450c0a51ac92c9adc5852db920b575f2150a",
+      "historical_sha256": "a0c4d1888c597f5f4ab95a36c64f4d4f897f1a6fbdcb232263c382763d2e2c2d",
+      "current_git_blob": "0ee11a1e4eb7d3b9de285bf54e2531b9357c4a50",
+      "consumers": [
+        {
+          "key": "s1.runtime.guides_intent.l1",
+          "index": 3,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Credential guide adds daemon password initialization, explicit rotation, listener/credential custody and failure preservation guidance, plus unsigned macOS credential-file behavior. These are documented lifecycle and platform distinctions.",
+      "remaining": "Verify authorized local credential lifecycle tests and platform-specific storage behavior. No credentials accessed, rotated or exposed.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0035",
+      "path": "docs/guides/database-backups.md",
+      "historical_git_blob": "a661c599a3519440fd8d990bf1d48d21d3885467",
+      "historical_sha256": "a1e33b9ab1fd151fb706b7d3d8f6d9e830b065491f91d568981249e992d1f629",
+      "current_git_blob": "b1d2bcab6c09dad8fda9126db6eb721a0493fd85",
+      "consumers": [
+        {
+          "key": "s1.runtime.guides_intent.l1",
+          "index": 4,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Database backup guide changes the naming, migration-transaction and retention/recovery contract, documents backup metadata preservation and verification before recovery, and extends newer/legacy journal checks. Recovery instructions now distinguish verified backups from unverified files.",
+      "remaining": "Verify migration backup implementation, journal compatibility and controlled recovery receipts; no live database opened, modified or restored.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0036",
+      "path": "docs/guides/hooks.md",
+      "historical_git_blob": "175b3030591420b8321395c414f935d96ca9689e",
+      "historical_sha256": "ab5441649fc1ac2d4d173b2c71f7552e65d250ca40e4aa62f8a33fddd8d9e69d",
+      "current_git_blob": "2ba545007b9985fe8fa6631c2e1238ce4ee075c3",
+      "consumers": [
+        {
+          "key": "s1.runtime.guides_intent.l1",
+          "index": 5,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Hooks guide changes project identity requirements, adds Maestro-to-Archie inactive draft authoring, distinguishes simulation from real checks, separates publication from installation, and documents Canvas/List views and project-wide installation with conditional matching.",
+      "remaining": "Cross-check Relay compiler, editor, publication/install and draft behavior using exact source and tests; a valid draft or simulation is not live enforcement.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0038",
+      "path": "docs/guides/limits.md",
+      "historical_git_blob": "1d3249ed885223d71292a90c8b50f3893302f95d",
+      "historical_sha256": "7998213c6a71b1820b8c129adf1d2d3a29533481840651ac3dcf60ac81a2768b",
+      "current_git_blob": "b1b1704a666eb8021f5bdbcd52bd8de859ca2941",
+      "consumers": [
+        {
+          "key": "s1.runtime.guides_intent.l1",
+          "index": 7,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Limits guide adds server request body ceilings (16 MiB ordinary, 64 MiB prompt/command/board attachments) and a separate 25 MiB file-viewer ceiling.",
+      "remaining": "Verify body-limit middleware, exemptions and file-viewer tests; no runtime resource measurement.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0039",
+      "path": "docs/guides/mcp-and-cli-failures.md",
+      "historical_git_blob": "c918be0376df020b50a94ba12f2e47e2504737bf",
+      "historical_sha256": "3885d0e228aac5aed2edce494117848e0264bfd97e3ab2fdbe5195ae86c942d3",
+      "current_git_blob": "7a04cd73d768e34dae7737fbf1540c6ffdc81bdb",
+      "consumers": [
+        {
+          "key": "s1.runtime.guides_intent.l1",
+          "index": 8,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "MCP/CLI failure guide adds contextual command preflight, OAuth authority lifecycle, tool identity/registration behavior, credential backup scope and platform limits, callback cleanup, Session ancestry retry and archive uninstall ownership. It distinguishes tool display labels from approval identity.",
+      "remaining": "Verify delegated current modules and controlled regressions before qualifying authority or cleanup claims. No login, credential or uninstall operation performed.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0040",
+      "path": "docs/guides/mcp-project-trust.md",
+      "historical_git_blob": "da47586309cc0c24ca4b7427b358c3706b648a46",
+      "historical_sha256": "712b0e470369f8a261b91d2ae96991fee0dfdcfca221fd66f2ff79aa2a58a9e1",
+      "current_git_blob": "8e305e7ea20608575bf0f8db32124882cafc14cd",
+      "consumers": [
+        {
+          "key": "s1.runtime.guides_intent.l1",
+          "index": 9,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Project trust guide extends authored scope from executable integrations to project provider and agent configuration authority and documents saved MCP settings and transport conversion. It distinguishes global configuration and remote integration handling from the executable-integration restrictions.",
+      "remaining": "Verify config trust policy, persistence and reload tests; no trust or approval changed.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0042",
+      "path": "docs/guides/permissions.md",
+      "historical_git_blob": "4ece5d1d331da22ad5d67441e01f6ccef6717eb8",
+      "historical_sha256": "3617f418e1f8e8c32f7c9c5eacdcfebc8f255a406ec2b227a86342a7b5a569e1",
+      "current_git_blob": "3d312d98375308b16712ed2b0885e450451e7798",
+      "consumers": [
+        {
+          "key": "s1.runtime.guides_intent.l1",
+          "index": 11,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Permissions guide adds distinctions between exact and pattern approvals, retry for unavailable saved permissions, effective Session rules and pending approval reevaluation, and MCP authority-bound identifiers. The longest changed prose is retained as a targeted reading.",
+      "remaining": "Inspect complete remaining text and corresponding rule/identity implementation and defensive tests; no approval outcome inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0044",
+      "path": "docs/guides/tools.md",
+      "historical_git_blob": "a0999eb640a65a12991e92c5cea72fd81624abd1",
+      "historical_sha256": "33c754989ff8a9a492274a8dd511661d657ce3b7019f63227983c8d4d9621b15",
+      "current_git_blob": "da76296044c8a10ae88481a90be9133ce20f44e0",
+      "consumers": [
+        {
+          "key": "s1.runtime.guides_intent.l1",
+          "index": 13,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Tools guide expands Read into structural selections, explicit comparisons, format-aware ranges, source continuations, retained replay and coverage inspection. It also revises defensive webfetch guidance. Selected tables and sections inspected.",
+      "remaining": "Reconcile remaining prose with Read acquisition/reference/format and webfetch implementations and controlled regression evidence; no live network or file operation.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0045",
+      "path": "docs/specs/database/integrity-followups.md",
+      "historical_git_blob": "23e4f2a883b42894f8cd2cfa929377acc246df16",
+      "historical_sha256": "de59e7ad05a9a323631de4ddfb8cd49125c2f4bbd0362aeb886f21d85389358b",
+      "current_git_blob": "0462ce88fd838b62371701c35503ea12031d9320",
+      "consumers": [
+        {
+          "key": "s1.runtime.maintenance_intent.l1",
+          "index": 11,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Only a historical-path advisory was added. References to the removed packages/orchestra monolith retain historical scope; the architecture source-path map is the navigation entrypoint for current code. No substantive original claim or acceptance receipt changed in the file.",
+      "remaining": "Keep original citations immutable and historical. Verify any current successor separately; the advisory neither relocates a specific source identity nor qualifies current behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0047",
+      "path": "docs/specs/runtime-closure/ARCHIE-QUALIFICATION.md",
+      "historical_git_blob": "050df1281a0c0c4822b58652ccc42d095fa7b36a",
+      "historical_sha256": "97b14dbfa1311df0d78d5e79c680d00baaa43098c60a8cbc4a07b01294c6b85d",
+      "current_git_blob": "fa6f5c0a6d1d3c071f48b0227ab730e73a84bc4a",
+      "consumers": [
+        {
+          "key": "s1.subslice03.support",
+          "index": 11,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Only a historical-path advisory was added. References to the removed packages/orchestra monolith retain historical scope; the architecture source-path map is the navigation entrypoint for current code. No substantive original claim or acceptance receipt changed in the file.",
+      "remaining": "Keep original citations immutable and historical. Verify any current successor separately; the advisory neither relocates a specific source identity nor qualifies current behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0048",
+      "path": "docs/specs/runtime-closure/CHECKPOINT.md",
+      "historical_git_blob": "58ca3cb34b0dd742debebd45c9f45f48bfd8919d",
+      "historical_sha256": "86b0d5d026816d72f4c25c895e3c38c6353c3e3d1e8671a5baf21ab4c2cb3338",
+      "current_git_blob": "cecb98f0f099d111447b8e4573d7be63f95a5ecb",
+      "consumers": [
+        {
+          "key": "s1.subslice03.support",
+          "index": 12,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Only a historical-path advisory was added. References to the removed packages/orchestra monolith retain historical scope; the architecture source-path map is the navigation entrypoint for current code. No substantive original claim or acceptance receipt changed in the file.",
+      "remaining": "Keep original citations immutable and historical. Verify any current successor separately; the advisory neither relocates a specific source identity nor qualifies current behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0053",
+      "path": "docs/specs/storage/effect-sqlite-package.md",
+      "historical_git_blob": "782350ef3e0889351d99ec7ed740ee696aaa6476",
+      "historical_sha256": "9be39cae858e02d9c489a21b81df511aa8e13a32138a83ef0be3aab71911b00f",
+      "current_git_blob": "5125a1f768699ee225c8ee5f5ae38d13cb4d4ae6",
+      "consumers": [
+        {
+          "key": "s1.runtime.maintenance_intent.l1",
+          "index": 12,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Only a historical-path advisory was added. References to the removed packages/orchestra monolith retain historical scope; the architecture source-path map is the navigation entrypoint for current code. No substantive original claim or acceptance receipt changed in the file.",
+      "remaining": "Keep original citations immutable and historical. Verify any current successor separately; the advisory neither relocates a specific source identity nor qualifies current behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0054",
+      "path": "docs/specs/storage/remove-orchestra-db.md",
+      "historical_git_blob": "85fdbfcf3d21d1d708be632dc4471fe145deadb5",
+      "historical_sha256": "984679f16782781d728a4564a1df4863472aae7c2cef777b9416f8ed64f7e9a9",
+      "current_git_blob": "aea91c7725a3b813c90713692d1d722cab06b4a1",
+      "consumers": [
+        {
+          "key": "s1.runtime.maintenance_intent.l1",
+          "index": 13,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Only a historical-path advisory was added. References to the removed packages/orchestra monolith retain historical scope; the architecture source-path map is the navigation entrypoint for current code. No substantive original claim or acceptance receipt changed in the file.",
+      "remaining": "Keep original citations immutable and historical. Verify any current successor separately; the advisory neither relocates a specific source identity nor qualifies current behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0338",
+      "path": "packages/codemode/README.md",
+      "historical_git_blob": "d4b5f125c9364b18e6f63ee811422ac750bc9cbf",
+      "historical_sha256": "b6f72abfb259c905bb00c68c587d17b78a3fbbf531bceb45cf7c961e90aaabe0",
+      "current_git_blob": "cd942137cf06212e22e82626b390cdd866aaecd8",
+      "consumers": [
+        {
+          "key": "s1.runtime.codemode.l1",
+          "index": 2,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Codemode README replaces the historical standalone/no-consumer assertion with an optional host-provided native regex executor and public NativeRegex surface. It documents finite execution requiring explicit isolated executor selection, scoped helper ownership and deadline limits, and explicitly disclaims general synchronous preemption or default memory/output caps.",
+      "remaining": "Check host composition and actual native executor/interpreter tests. Do not interpret dependency presence or a timeout declaration as comprehensive containment.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0340",
+      "path": "packages/codemode/codemode.md",
+      "historical_git_blob": "081623ed8e51efecd16883bb9270179b0ed2a28c",
+      "historical_sha256": "db217237afe0277d1153c60534baaba5b099a8a3d0ddd5436161694e2e1a4340",
+      "current_git_blob": "e2f478a70919bf094fcc41442ad77414edcf82c1",
+      "consumers": [
+        {
+          "key": "s1.runtime.codemode.l1",
+          "index": 4,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Only a historical-path advisory was added. References to the removed packages/orchestra monolith retain historical scope; the architecture source-path map is the navigation entrypoint for current code. No substantive original claim or acceptance receipt changed in the file.",
+      "remaining": "Keep original citations immutable and historical. Verify any current successor separately; the advisory neither relocates a specific source identity nor qualifies current behavior.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0343",
+      "path": "packages/codemode/src/index.ts",
+      "historical_git_blob": "92019825004b5455fe4ccdd8f168cb2051d70a57",
+      "historical_sha256": "f43389879a95b48396bd46ee10b8d42cdd410216458e05e43ec1f522e8d4cbda",
+      "current_git_blob": "408c5e4a4ad0d463cc9a78ae363bc230f438b067",
+      "consumers": [
+        {
+          "key": "s1.runtime.codemode.l1",
+          "index": 7,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Codemode public entrypoint adds NativeRegex namespace export.",
+      "remaining": "Verify exported protocol and actual consumer/compilation evidence; export alone does not enable the executor.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0345",
+      "path": "packages/codemode/src/interpreter/runtime.ts",
+      "historical_git_blob": "093f577765100e95597919986f606010fd82066e",
+      "historical_sha256": "7ee1e5c5b9c096b7d6b77e5ee7d3f9604d48e4964a33e40345a48746d08eb053",
+      "current_git_blob": "371e84f01f7ff3410b77318fd4261ff71052e355",
+      "consumers": [
+        {
+          "key": "s1.runtime.codemode.l1",
+          "index": 9,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "TARGETED_STATIC_TEXT_COMPARISON",
+      "note": "Interpreter runtime has extensive changes involving finite-execution parsing, native regex driver integration, explicit operation state/results and deadline/guard composition. Selected imports, constructors, operation and execution setup changes inspected; line-set differences are not a full semantic comparison.",
+      "remaining": "Review complete structural changes and delegated native driver, parser, value and deadline fixtures; no claim of general preemption or sandbox security.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0359",
+      "path": "packages/codemode/src/stdlib/regexp.ts",
+      "historical_git_blob": "eac123bc16c981317f508815b63922a213c16076",
+      "historical_sha256": "831df9cbf7b6ad3814a99cfaefbc520ba611b9883b6276077aa769383c94fde4",
+      "current_git_blob": "65a65a78ba17a2bbca77e1eefae7c927d6426542",
+      "consumers": [
+        {
+          "key": "s1.runtime.codemode.l1",
+          "index": 18,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Regex stdlib accesses native RegExp through the SandboxRegExp.native() method rather than its former regex property in conversion, test and exec branches.",
+      "remaining": "Compare value-state implementation and regex operation tests; this accessor change alone does not establish equivalent execution.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0362",
+      "path": "packages/codemode/src/stdlib/value.ts",
+      "historical_git_blob": "ab40dc07ddb5f41a8ad944e06c0ce34234e8b453",
+      "historical_sha256": "ab7399b36f12f51f437c81af56e4809ad4cf12cb1bf85563d882c4c248a0fccc",
+      "current_git_blob": "512f279c82785384a26450016528d5ff3b5b50e5",
+      "consumers": [
+        {
+          "key": "s1.runtime.codemode.l1",
+          "index": 21,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "note": "Value formatting now renders SandboxRegExp directly from its source and flags fields instead of accessing the former underlying regex property.",
+      "remaining": "Verify value-state and rendering fixtures; no native operation or behavioral guarantee inferred.",
+      "semantic_admission": "PENDING"
+    }
+  ],
+  "limits": [
+    "All 27 exact historical/current Git blob identities matched the frozen routing. All groups have one consumer. Six documents have only the historical path advisory; keep original historical scope and citations rather than rewriting their substance.",
+    "Five targeted comparisons preserve additional reading and delegated source follow-ups. Authored maintenance and operational guidance is not proof of implementation or test execution. No live credential, network, database, process or native executor operation performed.",
+    "No original corpus, historical receipts or earlier notes changed. Consumer claim applicability, independent judgments, binding, publication and activation remain pending."
+  ],
+  "state": "STATIC_SOURCE_NOTES_PARTIAL_NOT_ADMITTED"
+}
