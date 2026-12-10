@@ -16,6 +16,8 @@ type Mock = {
   claude?: { signedIn: boolean; loginError?: string }
   legacyLogin?: boolean
   loginKind?: "browser-code" | "browser-only"
+  managedLogin?: boolean
+  loginAttempt?: { id: string; status: "pending" | "completed" | "failed" | "cancelled" | "expired" }
   hosts?: ProvidersExecutionHostsOutput["data"]
 }
 
@@ -388,6 +390,42 @@ test("v2: browser-only harness authorization observes native completion without 
   expect(patches(mock)).toEqual([])
 })
 
+test("v2: managed browser authorization cancels exactly one attempt and separates terminal receipt from account readiness", async ({ page }) => {
+  const mock: Mock = { calls: [], loginKind: "browser-only", managedLogin: true, hosts: [
+    { id: "fixture-managed", registration: "registered", providerID: "google", qualification: "unqualified",
+      account: { installation: "installed", authentication: "unknown" }, login: "supported" },
+  ] }
+  await setup(page, mock)
+  await openProviders(page)
+  const section = page.locator("[data-providers-claude-mode]")
+  const account = section.locator('[data-providers-host-account="fixture-managed"]')
+  const signIn = account.getByRole("button", { name: "Sign in to fixture-managed" })
+  const form = section.locator('[data-providers-host-signin="fixture-managed"]')
+  await signIn.click()
+  await expect(form.getByRole("button", { name: "Cancel" })).toBeEnabled()
+  const first = mock.loginAttempt!.id
+  await expect(form.getByRole("button", { name: "Submit code" })).toHaveCount(0)
+  await form.getByRole("button", { name: "Cancel" }).click()
+  await expect(section.getByRole("status")).toHaveText("Browser authorization cancelled.")
+  await expect(form).toHaveCount(0)
+  expect(mock.loginAttempt?.status).toBe("cancelled")
+  expect(mock.calls.filter((call) => call.path.endsWith("/cancel")).map((call) => call.path)).toEqual([
+    "/api/provider/execution-hosts/fixture-managed/login/" + first + "/cancel",
+  ])
+  await signIn.click()
+  await expect(form.getByRole("button", { name: "Cancel" })).toBeEnabled()
+  expect(mock.loginAttempt?.id).not.toBe(first)
+  mock.loginAttempt!.status = "completed"
+  await expect(section.getByRole("status")).toHaveText("Browser authorization completed. Account status is verified separately.")
+  await expect(form).toHaveCount(0)
+  await expect(account.getByText("Status unknown")).toBeVisible()
+  const engine = section.getByRole("combobox", { name: "Maestro execution mode" })
+  await expect(engine).toHaveValue("orchestra")
+  await expect(engine.locator('option[value="fixture-managed"]')).toHaveJSProperty("disabled", true)
+  expect(patches(mock)).toEqual([])
+  expect(mock.calls.some((call) => call.path.endsWith("/login/code"))).toBe(false)
+})
+
 function body(call: Call) {
   return call.body as { methodID?: string; inputs?: Record<string, string> }
 }
@@ -482,6 +520,13 @@ async function setup(page: Page, mock: Mock, scheme: "dark" | "light" = "dark") 
       }] : []
       return json(route, { location, data })
     }
+    const attempt = /^\/api\/provider\/execution-hosts\/([^/]+)\/login\/([^/]+)\/(status|cancel)$/.exec(path)
+    if (attempt) {
+      if (attempt[1] !== "fixture-managed" || attempt[2] !== mock.loginAttempt?.id)
+        return json(route, { location, data: null })
+      if (attempt[3] === "cancel" && mock.loginAttempt.status === "pending") mock.loginAttempt.status = "cancelled"
+      return json(route, { location, data: mock.loginAttempt.status })
+    }
     const login = /^\/api\/provider\/execution-hosts\/([^/]+)\/login(\/code)?$/.exec(path)
     if (login) {
       if (mock.legacyLogin) return json(route, { message: "Not found" }, 404)
@@ -496,6 +541,12 @@ async function setup(page: Page, mock: Mock, scheme: "dark" | "light" = "dark") 
         if (host?.registration === "registered") mock.hosts = mock.hosts?.map((item) => item.id === id
           ? { ...host, account: { ...host.account, authentication: "signed-in" } } : item)
         return json(route, { location, data: true })
+      }
+      if (mock.managedLogin && mock.loginKind === "browser-only") {
+        if (mock.loginAttempt?.status === "pending")
+          return json(route, { _tag: "ServiceUnavailableError", message: "Attempt already running" }, 503)
+        mock.loginAttempt = { id: crypto.randomUUID(), status: "pending" }
+        return json(route, { location, data: { kind: "browser-only", url: "https://claude.example.test/login", attemptID: mock.loginAttempt.id } })
       }
       return claude?.loginError
         ? json(route, { _tag: "ServiceUnavailableError", message: claude.loginError }, 503)

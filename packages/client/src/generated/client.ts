@@ -101,6 +101,10 @@ import type {
   ProvidersExecutionHostLoginOutput,
   ProvidersExecutionHostLoginCodeInput,
   ProvidersExecutionHostLoginCodeOutput,
+  ProvidersExecutionHostLoginStatusInput,
+  ProvidersExecutionHostLoginStatusOutput,
+  ProvidersExecutionHostLoginCancelInput,
+  ProvidersExecutionHostLoginCancelOutput,
   ProvidersClaudeCodeAccountOutput,
   ProvidersClaudeCodeLoginOutput,
   ProvidersClaudeCodeLoginCodeInput,
@@ -1363,6 +1367,30 @@ export function make(options: ClientOptions) {
             path: `/api/provider/execution-hosts/${encodeURIComponent(input.engine)}/login/code`,
             query: { location: input["location"] },
             body: { code: input["code"] },
+            successStatus: 200,
+            declaredStatuses: [503, 400, 401],
+            empty: false,
+          },
+          requestOptions,
+        ),
+      executionHostLoginStatus: (input: ProvidersExecutionHostLoginStatusInput, requestOptions?: RequestOptions) =>
+        request<ProvidersExecutionHostLoginStatusOutput>(
+          {
+            method: "GET",
+            path: `/api/provider/execution-hosts/${encodeURIComponent(input.engine)}/login/${encodeURIComponent(input.attemptID)}/status`,
+            query: { location: input["location"] },
+            successStatus: 200,
+            declaredStatuses: [503, 400, 401],
+            empty: false,
+          },
+          requestOptions,
+        ),
+      executionHostLoginCancel: (input: ProvidersExecutionHostLoginCancelInput, requestOptions?: RequestOptions) =>
+        request<ProvidersExecutionHostLoginCancelOutput>(
+          {
+            method: "POST",
+            path: `/api/provider/execution-hosts/${encodeURIComponent(input.engine)}/login/${encodeURIComponent(input.attemptID)}/cancel`,
+            query: { location: input["location"] },
             successStatus: 200,
             declaredStatuses: [503, 400, 401],
             empty: false,

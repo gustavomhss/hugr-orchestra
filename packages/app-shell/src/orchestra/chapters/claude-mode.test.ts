@@ -3,7 +3,7 @@ import { CLAUDE_MODE_PATH, enableClaudeMode, setMaestroEngine } from "../claude-
 import { ClientError, type ProvidersExecutionHostsOutput } from "@orchestra/client"
 import {
   hostChoices, mayChooseHost, readHostInventory, readAccount, sendCode, startSignIn,
-  startHostSignIn, submitHostSignIn, canSignInHost, type ClaudeProviders, type HostInventory, type HostProviders,
+  startHostSignIn, submitHostSignIn, canSignInHost, browserAttempt, type ClaudeProviders, type HostInventory, type HostProviders,
 } from "./claude-mode-account"
 
 const server = "http://127.0.0.1:4096" as Parameters<typeof enableClaudeMode>[0]["server"]
@@ -301,3 +301,33 @@ test("browser-only authorization requires no code transport and never submits a 
   expect(calls).toEqual([["start", { engine: "fixture-other", location: { directory: "/repo/login" } }]])
 })
 
+
+
+test("managed browser lifecycle keeps exact engine, Location and attempt ID without fallback", async () => {
+  const attemptID = "11111111-1111-4111-8111-111111111111"
+  const calls: unknown[] = []
+  const client: ClaudeProviders & HostProviders = {
+    ...providers(),
+    executionHostLogin: async () => ({ location: loginLocation, data: { kind: "browser-only", url: loginURL, attemptID } }),
+    executionHostLoginStatus: async (input) => { calls.push(["status", input]); return { location: loginLocation, data: "pending" } },
+    executionHostLoginCancel: async (input) => { calls.push(["cancel", input]); return { location: loginLocation, data: "cancelled" } },
+  }
+  const result = await startHostSignIn(client, loginInventory, "fixture-other", "/repo/login")
+  if (!("attempt" in result)) throw new Error("Browser authorization did not start")
+  expect(result.attempt.attemptID).toBe(attemptID)
+  expect(await browserAttempt(client, result.attempt, "status")).toEqual({ status: "pending" })
+  expect(await browserAttempt(client, result.attempt, "cancel")).toEqual({ status: "cancelled" })
+  const input = { engine: "fixture-other", attemptID, location: { directory: "/repo/login" } }
+  expect(calls).toEqual([["status", input], ["cancel", input]])
+  expect(await browserAttempt(client, { ...result.attempt, attemptID: "invalid" }, "cancel")).toEqual({ error: undefined })
+  expect(await browserAttempt(client, { ...result.attempt, route: "legacy" }, "cancel")).toEqual({ error: undefined })
+  expect(await browserAttempt(client, { ...result.attempt, kind: "browser-code" }, "status")).toEqual({ error: undefined })
+  expect(calls).toHaveLength(2)
+  expect(await browserAttempt({ ...client, executionHostLoginCancel: async () => ({ location: loginLocation, data: "pending" }) },
+    result.attempt, "cancel")).toEqual({ error: undefined })
+  expect(await browserAttempt({ ...client, executionHostLoginStatus: async () => ({ location: loginLocation, data: null }) },
+    result.attempt, "status")).toEqual({ status: null })
+  const failure = new Error("offline")
+  expect(await browserAttempt({ ...client, executionHostLoginCancel: async () => { throw failure } },
+    result.attempt, "cancel")).toEqual({ error: failure })
+})

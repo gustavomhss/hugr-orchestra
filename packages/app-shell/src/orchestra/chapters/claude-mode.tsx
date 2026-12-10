@@ -10,7 +10,8 @@ import { showToast } from "@/utils/toast"
 import {
   type ClaudeAccount, type HostInventory, type HostLoginAttempt,
   hostChoices, mayChooseHost, readAccount, readHostInventory,
-  registeredHosts, canSignInHost, hostSignedIn, startHostSignIn, submitHostSignIn,
+  registeredHosts, canSignInHost, hostSignedIn, startHostSignIn, submitHostSignIn, browserAttempt,
+  type HostProviders,
 } from "./claude-mode-account"
 import { errorMessage } from "./providers-data"
 
@@ -40,6 +41,7 @@ export function ClaudeModeSection(props: { directory?: string }) {
     code: "",
     sending: false,
     error: undefined as string | undefined,
+    notice: undefined as string | undefined,
   })
   const engine = () => state.engine ?? sync().data.config.agent?.maestro?.engine ?? "orchestra"
   const providers = () => sdk().orchestra.providers
@@ -58,11 +60,21 @@ export function ClaudeModeSection(props: { directory?: string }) {
   let scopeEpoch = 0
   let actionEpoch = 0
   let mounted = false
+  let attemptClient: HostProviders | undefined
   const clearSignIn = () => {
     actionEpoch++
-    setState({ signing: undefined, attempt: undefined, code: "", sending: false, error: undefined })
+    attemptClient = undefined
+    setState({ signing: undefined, attempt: undefined, code: "", sending: false, error: undefined, notice: undefined })
   }
-  onCleanup(() => { refreshEpoch++; scopeEpoch++; actionEpoch++ })
+  // Release only this screen's exact managed attempt, using its original client and Location.
+  // A dropped response is not a cancellation receipt; the server's bounded owner remains authoritative.
+  const releaseSignIn = () => {
+    const attempt = state.attempt
+    const client = attemptClient
+    if (attempt?.attemptID && client) void browserAttempt(client, attempt, "cancel")
+    clearSignIn()
+  }
+  onCleanup(() => { refreshEpoch++; scopeEpoch++; releaseSignIn() })
   // Sign-in failures arrive as `{ name, data: { message } }`; the message is Claude Code's own stderr.
   const failed = (error: unknown) =>
     language.t("orchestra.providers.claudeMode.failed", {
@@ -84,7 +96,8 @@ export function ClaudeModeSection(props: { directory?: string }) {
         (observed?.registration === "registered" && observed.account.authentication === "unknown"),
     })
     const signing = state.signing
-    if (signing && hostSignedIn(inventory, signing, result?.signedIn)) clearSignIn()
+    if (signing && state.attempt && !state.attempt.attemptID &&
+        hostSignedIn(inventory, signing, result?.signedIn)) clearSignIn()
     if (!mayChooseHost(inventory, "claude-code", result?.signedIn)) return
     // The legacy entrypoint requests Claude specifically. Do not overwrite another manual choice or a changed Location.
     if (!intent?.engine || switched || state.engine !== undefined || (signing && signing !== "claude-code")) return
@@ -107,14 +120,53 @@ export function ClaudeModeSection(props: { directory?: string }) {
     mounted = true
     scopeEpoch++
     refreshEpoch++
-    clearSignIn()
+    releaseSignIn()
     setState({ inventory: undefined, loaded: false, account: undefined, checkFailed: false, engine: undefined })
     void refresh()
   }))
-  // The CLI stores the login itself, so the status is the only signal that a browser or pasted-code sign-in finished.
+  // The independent account observation controls engine availability, never the authorization receipt.
   createEffect(() => {
     if (!state.signing) return
     const timer = setInterval(() => void refresh(), POLL_MS)
+    onCleanup(() => clearInterval(timer))
+  })
+
+  const finishBrowser = (status: "completed" | "failed" | "cancelled" | "expired" | null) => {
+    clearSignIn()
+    const key = status === "completed" ? "completed" : status === "cancelled" ? "cancelled"
+      : status === "expired" ? "expired" : status === "failed" ? "failed" : "missing"
+    const message = language.t(`orchestra.providers.claudeMode.browserOnly.${key}`)
+    if (status === "completed" || status === "cancelled") setState("notice", message)
+    else setState("error", message)
+    void refresh()
+  }
+  createEffect(() => {
+    const attempt = state.attempt
+    const client = attemptClient
+    if (!attempt?.attemptID || !client) return
+    let polling = false
+    const poll = async () => {
+      if (polling || state.sending || state.attempt?.attemptID !== attempt.attemptID) return
+      polling = true
+      const epoch = actionEpoch
+      try {
+        const result = await browserAttempt(client, attempt, "status")
+        if (epoch !== actionEpoch) return
+        if ("error" in result) {
+          setState("error", language.t("orchestra.providers.claudeMode.browserOnly.statusUnknown"))
+          return
+        }
+        if (result.status === "pending") {
+          setState("error", undefined)
+          return
+        }
+        finishBrowser(result.status)
+      } finally {
+        polling = false
+      }
+    }
+    void poll()
+    const timer = setInterval(() => void poll(), POLL_MS)
     onCleanup(() => clearInterval(timer))
   })
 
@@ -138,14 +190,36 @@ export function ClaudeModeSection(props: { directory?: string }) {
     if (state.signing || !canLogin(id)) return
     if (id !== "claude-code") switched = true
     const epoch = ++actionEpoch
-    setState({ signing: id, attempt: undefined, code: "", sending: false, error: undefined })
-    const result = await startHostSignIn(providers(), state.inventory, id, props.directory)
-    if (epoch !== actionEpoch) return
-    if ("attempt" in result) return setState("attempt", result.attempt)
+    const client = providers()
+    setState({ signing: id, attempt: undefined, code: "", sending: false, error: undefined, notice: undefined })
+    const result = await startHostSignIn(client, state.inventory, id, props.directory)
+    if (epoch !== actionEpoch) {
+      if ("attempt" in result && result.attempt.attemptID) void browserAttempt(client, result.attempt, "cancel")
+      return
+    }
+    if ("attempt" in result) {
+      attemptClient = client
+      return setState("attempt", result.attempt)
+    }
     clearSignIn()
     setState("error", failed(result.error))
   }
-  const cancel = clearSignIn
+  const cancel = async () => {
+    const attempt = state.attempt
+    const client = attemptClient
+    if (attempt?.kind === "browser-code") { clearSignIn(); return }
+    if (!attempt?.attemptID || !client || state.sending) return
+    const epoch = ++actionEpoch
+    setState({ sending: true, error: undefined })
+    const result = await browserAttempt(client, attempt, "cancel")
+    if (epoch !== actionEpoch) return
+    setState("sending", false)
+    if ("error" in result || result.status === "pending") {
+      setState("error", language.t("orchestra.providers.claudeMode.browserOnly.cancelUnknown"))
+      return
+    }
+    finishBrowser(result.status)
+  }
   const submit = async () => {
     const attempt = state.attempt
     const code = state.code.trim()
@@ -311,11 +385,21 @@ export function ClaudeModeSection(props: { directory?: string }) {
               <button type="submit" class="mx-btn primary" disabled={!state.code.trim() || state.sending}>
                 {language.t("orchestra.providers.claudeMode.submit")}
               </button>
-              <button type="button" class="mx-btn" onClick={cancel}>
+            </Show>
+            <Show when={state.attempt?.kind === "browser-code" || (state.attempt?.attemptID && attemptClient?.executionHostLoginCancel)}>
+              <button type="button" class="mx-btn" disabled={state.attempt?.kind === "browser-only" && state.sending} onClick={() => void cancel()}>
                 {language.t("common.cancel")}
               </button>
             </Show>
           </form>
+        </Show>
+        <Show when={state.notice}>
+          {(message) => (
+            <div class="mx-row">
+              <p class="mx-note mx-grow" role="status">{message()}</p>
+              <button type="button" class="mx-btn" onClick={() => void refresh()}>{language.t("orchestra.providers.retry")}</button>
+            </div>
+          )}
         </Show>
         <Show when={state.error}>
           {(message) => (

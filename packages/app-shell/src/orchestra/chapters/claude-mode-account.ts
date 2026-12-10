@@ -2,6 +2,8 @@ import {
   ClientError, type ProvidersExecutionHostsInput, type ProvidersExecutionHostsOutput,
   type ProvidersExecutionHostLoginInput, type ProvidersExecutionHostLoginOutput,
   type ProvidersExecutionHostLoginCodeInput, type ProvidersExecutionHostLoginCodeOutput,
+  type ProvidersExecutionHostLoginStatusInput, type ProvidersExecutionHostLoginStatusOutput,
+  type ProvidersExecutionHostLoginCancelInput, type ProvidersExecutionHostLoginCancelOutput,
 } from "@orchestra/client"
 import { ModelExecution } from "@orchestra/schema/model-execution"
 import { Schema } from "effect"
@@ -41,6 +43,8 @@ export type HostProviders = {
   executionHosts?: (input?: ProvidersExecutionHostsInput) => Promise<ProvidersExecutionHostsOutput>
   executionHostLogin?: (input: ProvidersExecutionHostLoginInput) => Promise<ProvidersExecutionHostLoginOutput>
   executionHostLoginCode?: (input: ProvidersExecutionHostLoginCodeInput) => Promise<ProvidersExecutionHostLoginCodeOutput>
+  executionHostLoginStatus?: (input: ProvidersExecutionHostLoginStatusInput) => Promise<ProvidersExecutionHostLoginStatusOutput>
+  executionHostLoginCancel?: (input: ProvidersExecutionHostLoginCancelInput) => Promise<ProvidersExecutionHostLoginCancelOutput>
 }
 export type HostInventory =
   | { readonly kind: "known"; readonly hosts: readonly ModelExecution.HostStatus[] }
@@ -122,10 +126,11 @@ export type HostLoginAttempt = {
   readonly route: "host" | "legacy"
   readonly kind: ModelExecution.HostLoginStart["kind"]
   readonly url: string
+  readonly attemptID?: string
 }
 
 function safeURL(value: unknown) {
-  if (typeof value !== "string" || value.length > 8192) throw new Error("Invalid sign-in URL")
+  if (typeof value !== "string" || value.length > 8192 || /\s|[\x00-\x1f\x7f]/.test(value)) throw new Error("Invalid sign-in URL")
   const url = new URL(value)
   if (url.protocol !== "https:" || url.username || url.password) throw new Error("Invalid sign-in URL")
   return value
@@ -154,7 +159,9 @@ export async function startHostSignIn(providers: ClaudeProviders & HostProviders
     const data = Schema.decodeUnknownSync(ModelExecution.HostLoginStart)(response.data)
     // A started modern flow never falls back to a second authorization attempt.
     if (data.kind === "browser-code" && !providers.executionHostLoginCode) return { error: undefined }
-    return { attempt: { engine, directory, route: "host", kind: data.kind, url: safeURL(data.url) } }
+    if (data.kind === "browser-code" && data.attemptID !== undefined) return { error: undefined }
+    return { attempt: { engine, directory, route: "host", kind: data.kind, url: safeURL(data.url),
+      ...(data.attemptID === undefined ? {} : { attemptID: data.attemptID }) } }
   } catch (error) {
     if (engine === "claude-code" && missingRoute(error)) return legacy()
     return { error }
@@ -176,6 +183,24 @@ export async function submitHostSignIn(providers: ClaudeProviders & HostProvider
       code: clean,
     })
     return response.data === true ? { delivered: true } as const : { error: undefined } as const
+  } catch (error) {
+    return { error } as const
+  }
+}
+
+/** Observe or cancel only a correlated modern browser attempt; no account or engine inference and no fallback. */
+export async function browserAttempt(providers: HostProviders, attempt: HostLoginAttempt, operation: "status" | "cancel") {
+  if (attempt.route !== "host" || attempt.kind !== "browser-only" ||
+      !Schema.is(ModelExecution.HostLoginAttemptID)(attempt.attemptID)) return { error: undefined } as const
+  const input = { engine: attempt.engine, attemptID: attempt.attemptID,
+    location: attempt.directory ? { directory: attempt.directory } : undefined }
+  try {
+    const response = operation === "status" ? await providers.executionHostLoginStatus?.(input)
+      : await providers.executionHostLoginCancel?.(input)
+    if (!response) return { error: undefined } as const
+    const status = Schema.decodeUnknownSync(Schema.NullOr(ModelExecution.HostLoginAttemptStatus))(response.data)
+    if (operation === "cancel" && status === "pending") return { error: undefined } as const
+    return { status } as const
   } catch (error) {
     return { error } as const
   }

@@ -2473,7 +2473,7 @@ export type ProvidersExecutionHostLoginOutput = {
     readonly workspaceID?: string
     readonly project: { readonly id: string; readonly directory: string }
   }
-  readonly data: { readonly kind: "browser-code" | "browser-only"; readonly url: string }
+  readonly data: { readonly kind: "browser-code" | "browser-only"; readonly url: string; readonly attemptID?: string }
 }
 
 export type ProvidersExecutionHostLoginCodeInput = {
@@ -2491,6 +2491,40 @@ export type ProvidersExecutionHostLoginCodeOutput = {
     readonly project: { readonly id: string; readonly directory: string }
   }
   readonly data: boolean
+}
+
+export type ProvidersExecutionHostLoginStatusInput = {
+  readonly engine: { readonly engine: string; readonly attemptID: string }["engine"]
+  readonly attemptID: { readonly engine: string; readonly attemptID: string }["attemptID"]
+  readonly location?: {
+    readonly location?: { readonly directory?: string | undefined; readonly workspace?: string | undefined } | undefined
+  }["location"]
+}
+
+export type ProvidersExecutionHostLoginStatusOutput = {
+  readonly location: {
+    readonly directory: string
+    readonly workspaceID?: string
+    readonly project: { readonly id: string; readonly directory: string }
+  }
+  readonly data: "pending" | "completed" | "failed" | "cancelled" | "expired" | null
+}
+
+export type ProvidersExecutionHostLoginCancelInput = {
+  readonly engine: { readonly engine: string; readonly attemptID: string }["engine"]
+  readonly attemptID: { readonly engine: string; readonly attemptID: string }["attemptID"]
+  readonly location?: {
+    readonly location?: { readonly directory?: string | undefined; readonly workspace?: string | undefined } | undefined
+  }["location"]
+}
+
+export type ProvidersExecutionHostLoginCancelOutput = {
+  readonly location: {
+    readonly directory: string
+    readonly workspaceID?: string
+    readonly project: { readonly id: string; readonly directory: string }
+  }
+  readonly data: "pending" | "completed" | "failed" | "cancelled" | "expired" | null
 }
 
 export type ProvidersClaudeCodeAccountOutput = {
