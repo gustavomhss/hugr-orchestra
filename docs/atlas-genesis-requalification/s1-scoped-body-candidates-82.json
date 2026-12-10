@@ -1,0 +1,1073 @@
+{
+  "schema": "genesis-s1-scoped-body-candidates/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "evidence_commit": "803245e4bbe8a69ed834b4f84bc354976f1d6e4b",
+  "original_package": {
+    "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/native-package-final-o7.json",
+    "git_blob_sha": "fc633d72050be6a6868efe83670409a4eb5ecb3e"
+  },
+  "intake": {
+    "path": "docs/atlas-genesis-requalification/s1-body-review-intake-81.json",
+    "git_blob_sha": "462f4538af5574f8896764bfa9db28b5ae40c0ca"
+  },
+  "routing": {
+    "path": "docs/atlas-genesis-requalification/s1-shared-source-routing-61.json",
+    "git_blob_sha": "0f070907138762ce8dd160bdcc98edd0ff1d0b29"
+  },
+  "effective_notes": {
+    "path": "docs/atlas-genesis-requalification/s1-effective-delta-index-81.json",
+    "git_blob_sha": "3f7a98631b47d32122dbe636382a81ae0939a670"
+  },
+  "counts": {
+    "body_candidates": 2,
+    "reference_occurrences": 46,
+    "exact_patches": 17,
+    "claims": 11,
+    "original_body_sha256_verified": 2
+  },
+  "documents": [
+    {
+      "key": "s1.api.boundaries",
+      "layer": 1,
+      "need": "ownership",
+      "original": {
+        "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/selected/bodies/s1.api.boundaries.md",
+        "git_blob_sha": "dee4164e1681aa5f6f1a185ecf6b2b7c4eaae030",
+        "sha256": "f6b230ed8578b6bd9fdb1e4eaca26892df9355a58fc1f5e2e6a157bffabf7310",
+        "byte_length": 4634
+      },
+      "candidate": {
+        "encoding": "utf-8",
+        "sha256": "74ae7b7a836d25d3930060f5b932b1fcab56a150fac54a832922d67d8f90c232",
+        "byte_length": 5921,
+        "body": "# L1: package authority and runtime boundaries\n\nKey: `s1.api.boundaries`. Historical source pin: `1cde2ff7a71bcf7aecb5d030917b577165135d38`. Current comparison baseline: `96f273df8a5896e6aef0343b60d5a424ba5e2f66`. Scope: `orchestra.s1`. This successor draft is bounded static source evidence, pending independent semantic admission; it is not a successful runtime receipt.\n\n## Authorized intent and observed declarations\n\nRoot `AGENTS.md` declares the dependency direction Schema → Core and Protocol → Server. It prohibits Client runtime imports from Core or Server and permits SDK Next to compose Client, Core, and Server. The package manifests, imports in the captured entrypoints, and Client's protocol construction support that intended separation at the inspected boundary. A literal import index is preserved for the other production modules; this work did not execute a bundler or prove the complete transitive dependency graph.\n\n| Owner | Observed declared role and dependencies | Limit of this observation |\n| --- | --- | --- |\n| `@orchestra/schema` | Shared schemas; dependency on `effect`; explicit public subpath exports | Schema does not grant runtime ownership of a domain service. |\n| `@orchestra/protocol` | Imports Schema and Effect; declares HttpApi groups, errors, and transport middleware tags | No concrete Core service is needed to define the inspected API. |\n| `@orchestra/server` | Depends on Core, Protocol, Schema, LLM, RAG Studio, Relay, Drizzle, and Effect; supplies handlers and runtime middleware. Current package also declares `@orchestra/script` as a development dependency and exports activity-private-channel and node-server. | Export and composition declarations are not deployed routes or proof of Core service internals. |\n| `@orchestra/client` | Depends on Schema and Protocol; Effect is an optional peer; codegen is a development dependency | Promise and Effect projections differ in decoding and runtime requirements. |\n| `@orchestra/sdk-next` | Depends on Client, Core, Protocol, Schema, Server, and Effect | Its embedded transport still executes application services and authorization. |\n| `@orchestra/httpapi-codegen` | Generic generator depending on Effect and Prettier; the current manifest adds Schema as a development dependency. | Product naming and omission policy are supplied by the Client build; manifest metadata does not prove reproducible generation. |\n\n`packages/protocol/src/api.ts` exposes `makeDefaultApi` with caller-supplied location middleware identities. At the current pin it also composes Activity and Inbox groups and has a distinct Inbox location middleware parameter. `packages/client/src/contract.ts` constructs `ClientApi` with Client-local location, session-location and inbox-location middleware tags; `packages/server/src/api.ts` supplies the corresponding concrete server tags. Server handler composition adds ActivityHandler and InboxHandler. This is an observed composition seam, not complete endpoint conformance, middleware behavior, transitive bundle isolation or deployment evidence. Protocol's README group table is orientation; its API source owns composition. The current Schema and Protocol manifests expose additional public subpaths; the export lists alone do not confer service ownership.\n\nRoot and Schema `AGENTS.md` are maintenance authorities. Schema's guide requires browser-safe shared DTOs, canonical schema identity rather than redeclaration, domain-owned runtime effects, readonly public data, and direct event subpath entrypoints. It prefers unversioned public names. The pin still contains annotations such as `SessionV2.Info` and `ModelV2.Info` and a `ModelV2.ID` brand. The guide is intent, while those identifiers are the historical observed source and the current guide explicitly identifies shipped V2 wire-visible names. Its current rule requires a deliberate contract change, regenerated clients and stored-data migration before renaming those strings. No completed normalization or migration is inferred.\n\nThe four `docs/architecture/phase-plans/70-90-briefs/` cards in the assigned population are historical planning evidence. Their earlier baseline references and expected counts are not treated as current code facts or instructions. Current package manifests and source take precedence for the observations above.\n\n## Host composition boundary\n\nThe additionally captured `packages/core/src/host.ts` is a narrow cross-boundary authority. `Host.merge` rejects duplicate contribution IDs and global/location node names, rejects replacement of reserved runtime nodes, and rejects shadowing built-in location services. Reserved names include SessionExecution, SessionV2, LocationServiceMap, ScheduledTask, and daemon. This supports the stated composition guard; it does not establish distributed execution, worker recovery, or the implementation of every service contributed by a host.\n\n## Evidence and gaps\n\nExact declared references include `AGENTS.md`; `packages/schema/AGENTS.md`; all six package manifests; Protocol README and `src/api.ts`; Client `src/contract.ts`; Server `src/api.ts` and `src/handlers.ts`; Core `src/host.ts`; and the two test declarations. The historical body mentions SDK `src/orchestra.ts`, but that path is not a direct source reference of this artifact; this successor does not treat it as a directly pinned implementation proof. Review excerpts and historical identities remain in their original records; current delta note locators accompany this draft.\n\nNo import-boundary test, typecheck, build, bundler, or runtime observation is established by this body preparation. The captured import-boundary and client-contract identity tests are declarations, not a passing result. Deeper Core and SDK implementation claims remain separately scoped. L2–L4 synthesis must wait for the campaign's independent predecessor admission; this draft does not carry forward or invent a new vote.\n"
+      },
+      "exact_patches": [
+        {
+          "historical_utf8_byte_offset": 48,
+          "before": "Key: `s1.api.boundaries`. Source pin: `1cde2ff7a71bcf7aecb5d030917b577165135d38`. Scope: `orchestra.s1`. This is a source observation, not an accepted higher-layer architecture or a successful runtime receipt.",
+          "after": "Key: `s1.api.boundaries`. Historical source pin: `1cde2ff7a71bcf7aecb5d030917b577165135d38`. Current comparison baseline: `96f273df8a5896e6aef0343b60d5a424ba5e2f66`. Scope: `orchestra.s1`. This successor draft is bounded static source evidence, pending independent semantic admission; it is not a successful runtime receipt."
+        },
+        {
+          "historical_utf8_byte_offset": 1271,
+          "before": "| `@orchestra/server` | Depends on Core, Protocol, Schema, LLM, RAG Studio, Relay, Drizzle, and Effect; supplies handlers and runtime middleware | Server handler delegation is not proof of Core service internals. |",
+          "after": "| `@orchestra/server` | Depends on Core, Protocol, Schema, LLM, RAG Studio, Relay, Drizzle, and Effect; supplies handlers and runtime middleware. Current package also declares `@orchestra/script` as a development dependency and exports activity-private-channel and node-server. | Export and composition declarations are not deployed routes or proof of Core service internals. |"
+        },
+        {
+          "historical_utf8_byte_offset": 1856,
+          "before": "| `@orchestra/httpapi-codegen` | Generic generator depending on Effect and Prettier | Product naming and omission policy are supplied by the Client build. |",
+          "after": "| `@orchestra/httpapi-codegen` | Generic generator depending on Effect and Prettier; the current manifest adds Schema as a development dependency. | Product naming and omission policy are supplied by the Client build; manifest metadata does not prove reproducible generation. |"
+        },
+        {
+          "historical_utf8_byte_offset": 2014,
+          "before": "`packages/protocol/src/api.ts` exposes `makeDefaultApi` with caller-supplied location middleware identities. `packages/client/src/contract.ts` constructs `ClientApi` with Client-local middleware tags. `packages/server/src/api.ts` constructs the server API with the actual `LocationMiddleware` and `SessionLocationMiddleware`. These files provide a concrete seam: Protocol declares the schema contract; the server chooses Core-backed services; Client can reflect the same API shape without importing those services.",
+          "after": "`packages/protocol/src/api.ts` exposes `makeDefaultApi` with caller-supplied location middleware identities. At the current pin it also composes Activity and Inbox groups and has a distinct Inbox location middleware parameter. `packages/client/src/contract.ts` constructs `ClientApi` with Client-local location, session-location and inbox-location middleware tags; `packages/server/src/api.ts` supplies the corresponding concrete server tags. Server handler composition adds ActivityHandler and InboxHandler. This is an observed composition seam, not complete endpoint conformance, middleware behavior, transitive bundle isolation or deployment evidence. Protocol's README group table is orientation; its API source owns composition. The current Schema and Protocol manifests expose additional public subpaths; the export lists alone do not confer service ownership."
+        },
+        {
+          "historical_utf8_byte_offset": 2922,
+          "before": "The guide is intent, while those identifiers are the observed source. This packet does not silently report that normalization as complete.",
+          "after": "The guide is intent, while those identifiers are the historical observed source and the current guide explicitly identifies shipped V2 wire-visible names. Its current rule requires a deliberate contract change, regenerated clients and stored-data migration before renaming those strings. No completed normalization or migration is inferred."
+        },
+        {
+          "historical_utf8_byte_offset": 3964,
+          "before": "Exact authorities: `AGENTS.md`; `packages/schema/AGENTS.md`; all six package manifests; Protocol `src/api.ts`; Client `src/contract.ts`; Server `src/api.ts`; SDK `src/orchestra.ts`; Core `src/host.ts`. Review excerpts are indexed under this key in `review-evidence.md`; exact bytes and identities are in `source-manifest.json`.",
+          "after": "Exact declared references include `AGENTS.md`; `packages/schema/AGENTS.md`; all six package manifests; Protocol README and `src/api.ts`; Client `src/contract.ts`; Server `src/api.ts` and `src/handlers.ts`; Core `src/host.ts`; and the two test declarations. The historical body mentions SDK `src/orchestra.ts`, but that path is not a direct source reference of this artifact; this successor does not treat it as a directly pinned implementation proof. Review excerpts and historical identities remain in their original records; current delta note locators accompany this draft."
+        },
+        {
+          "historical_utf8_byte_offset": 4293,
+          "before": "No import-boundary test, typecheck, build, bundler, or runtime observation was executed. The captured import-boundary and client-contract identity tests state intended verification, not a passing result. Other producers own deeper Core runtime observations. L2–L4 synthesis must wait for the two-judge acceptance required by the campaign.",
+          "after": "No import-boundary test, typecheck, build, bundler, or runtime observation is established by this body preparation. The captured import-boundary and client-contract identity tests are declarations, not a passing result. Deeper Core and SDK implementation claims remain separately scoped. L2–L4 synthesis must wait for the campaign's independent predecessor admission; this draft does not carry forward or invent a new vote."
+        }
+      ],
+      "claim_families": [
+        {
+          "claim": "Package dependency intent and declared package edges",
+          "indexes": [
+            0,
+            5,
+            9,
+            12,
+            13,
+            15,
+            19
+          ],
+          "disposition": "PRESERVE_BOUNDED_INTENT_UPDATE_DECLARATIONS",
+          "hold": "Actual import graph, package build and browser transitive dependency proof not established."
+        },
+        {
+          "claim": "Historical planning briefs",
+          "indexes": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "disposition": "HISTORICAL_INTENT_ONLY",
+          "hold": "No current authority or count inferred."
+        },
+        {
+          "claim": "Core host composition guard",
+          "indexes": [
+            7
+          ],
+          "disposition": "PRESERVE_EXACT_SOURCE_BOUNDED",
+          "hold": "No distributed execution or recovery guarantee."
+        },
+        {
+          "claim": "Protocol, Client and Server composition seam",
+          "indexes": [
+            6,
+            8,
+            10,
+            16,
+            17
+          ],
+          "disposition": "UPDATE_STATIC_CLAIM",
+          "hold": "End-to-end middleware, route and handler behavior unproved."
+        },
+        {
+          "claim": "Schema naming and identity maintenance rule",
+          "indexes": [
+            11
+          ],
+          "disposition": "UPDATE_INTENT_NOT_IMPLEMENTATION",
+          "hold": "No successful migration or universal naming conformance inferred."
+        },
+        {
+          "claim": "Boundary and contract identity test declarations",
+          "indexes": [
+            14,
+            18
+          ],
+          "disposition": "TEST_DECLARATIONS_ONLY",
+          "hold": "Exact applicable execution receipts required for behavioral claims."
+        }
+      ],
+      "occurrence_dispositions": [
+        {
+          "index": 0,
+          "id": "S1-R-0015",
+          "path": "AGENTS.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "ef3b523b0c00aed722582b870c1919188edc4c4f",
+          "current_git_blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+          "route": "CURRENT_DELTA_PRIOR_NOTE_REUSE_CANDIDATE",
+          "claim_family": "Package dependency intent and declared package edges",
+          "disposition": "PRESERVE_BOUNDED_INTENT_UPDATE_DECLARATIONS",
+          "reuse_notes": [
+            {
+              "id": "S2-R-014",
+              "path": "docs/atlas-genesis-requalification/s2-locator-and-reuse-overlay-33.json",
+              "git_blob_sha": "9ef44708e4ca150c7ba7d443c448cf5e36121aac",
+              "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+            },
+            {
+              "id": "S3-R-008",
+              "path": "docs/atlas-genesis-requalification/s3-relay-l1-intake-20.json",
+              "git_blob_sha": "586d39962538789465fb9ccbd28e0d144f51ce7f",
+              "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+            },
+            {
+              "id": "S4-R-012",
+              "path": "docs/atlas-genesis-requalification/s4-current-source-delta-notes-05.json",
+              "git_blob_sha": "f70aa7912049a0ec36d655e244287539f9ffb20b",
+              "scope": "COMPLETE_TEXT_DELTA_REVIEW"
+            }
+          ],
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 1,
+          "id": "S1-R-0019",
+          "path": "docs/architecture/phase-plans/70-90-briefs/EXP-PROTOCOL.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "ec98f67b2646c04b3c71e0bef28f5fc121a0fe43",
+          "current_git_blob": "ec98f67b2646c04b3c71e0bef28f5fc121a0fe43",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Historical planning briefs",
+          "disposition": "HISTORICAL_INTENT_ONLY",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 2,
+          "id": "S1-R-0020",
+          "path": "docs/architecture/phase-plans/70-90-briefs/EXP-SCHEMA.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "0723a992ae4efdeec7c236c34c98d3348943fabe",
+          "current_git_blob": "0723a992ae4efdeec7c236c34c98d3348943fabe",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Historical planning briefs",
+          "disposition": "HISTORICAL_INTENT_ONLY",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 3,
+          "id": "S1-R-0021",
+          "path": "docs/architecture/phase-plans/70-90-briefs/EXP-SERVER.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "85b089a295aaaff6c0df459d7c0eb50b63b04465",
+          "current_git_blob": "85b089a295aaaff6c0df459d7c0eb50b63b04465",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Historical planning briefs",
+          "disposition": "HISTORICAL_INTENT_ONLY",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 4,
+          "id": "S1-R-0029",
+          "path": "docs/architecture/phase-plans/70-90-briefs/RN-SDK.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "debd73947ef46953ef83a743f7568d3b7e36d5e0",
+          "current_git_blob": "debd73947ef46953ef83a743f7568d3b7e36d5e0",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Historical planning briefs",
+          "disposition": "HISTORICAL_INTENT_ONLY",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 5,
+          "id": "S1-R-0317",
+          "path": "packages/client/package.json",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "4cd0244e98ff18b5e65d3c2808196705095b6691",
+          "current_git_blob": "4cd0244e98ff18b5e65d3c2808196705095b6691",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Package dependency intent and declared package edges",
+          "disposition": "PRESERVE_BOUNDED_INTENT_UPDATE_DECLARATIONS",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 6,
+          "id": "S1-R-0321",
+          "path": "packages/client/src/contract.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "1dccaeb657cc106b7a8cba93f5f5c34a8faf8680",
+          "current_git_blob": "d7bbcd221a31238cdd8fcbba354d608fb68a81a2",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Protocol, Client and Server composition seam",
+          "disposition": "UPDATE_STATIC_CLAIM",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-63.json",
+            "git_blob_sha": "9ead602dac479a2beba03f8ff7be0ba9e0989b6f",
+            "entry_index": 7,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 7,
+          "id": "S1-R-0761",
+          "path": "packages/core/src/host.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "a0fc5bc9a36e50315b0ddddf4de3566555711250",
+          "current_git_blob": "a0fc5bc9a36e50315b0ddddf4de3566555711250",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Core host composition guard",
+          "disposition": "PRESERVE_EXACT_SOURCE_BOUNDED",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 8,
+          "id": "S1-R-1609",
+          "path": "packages/protocol/README.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "b1c04dd44e1dda7bc74dda202cbe9007746f5572",
+          "current_git_blob": "5fb1c3e9af475baad9684d0162b1316466d79bf7",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Protocol, Client and Server composition seam",
+          "disposition": "UPDATE_STATIC_CLAIM",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-66.json",
+            "git_blob_sha": "4fe8f7227d044f0e9e02ea8dc0b72185283fa420",
+            "entry_index": 24,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 9,
+          "id": "S1-R-1610",
+          "path": "packages/protocol/package.json",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "517e462e6c645c726c26b9027d03ee55d6bc2dfc",
+          "current_git_blob": "3cc21997dfb0b33d011af7c7da765363ccd2bd44",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Package dependency intent and declared package edges",
+          "disposition": "PRESERVE_BOUNDED_INTENT_UPDATE_DECLARATIONS",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-66.json",
+            "git_blob_sha": "4fe8f7227d044f0e9e02ea8dc0b72185283fa420",
+            "entry_index": 25,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 10,
+          "id": "S1-R-1611",
+          "path": "packages/protocol/src/api.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "40b5b5bd266b8a9bd3893f74d5429bf535dc01d7",
+          "current_git_blob": "6cc658a87209de58667cd4ddf897134305646751",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Protocol, Client and Server composition seam",
+          "disposition": "UPDATE_STATIC_CLAIM",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-64.json",
+            "git_blob_sha": "71a517d2bdc8da44450a7d7a2d77f5ebc7b0bd15",
+            "entry_index": 8,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 11,
+          "id": "S1-R-1669",
+          "path": "packages/schema/AGENTS.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "88ff8b244e3fca3c8b23950514b7eff3cf37e85b",
+          "current_git_blob": "2dc577ff394a02b4c6812d78e23ef43da869f850",
+          "route": "CURRENT_DELTA_PRIOR_NOTE_REUSE_CANDIDATE",
+          "claim_family": "Schema naming and identity maintenance rule",
+          "disposition": "UPDATE_INTENT_NOT_IMPLEMENTATION",
+          "reuse_notes": [
+            {
+              "id": "S2-R-413",
+              "path": "docs/atlas-genesis-requalification/s2-wire-shared-rendering-deltas-41.json",
+              "git_blob_sha": "96f9e5884a324061314504c6130198f1db0dfe25",
+              "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+            }
+          ],
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 12,
+          "id": "S1-R-1671",
+          "path": "packages/schema/package.json",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "ecf66e31d4fe2d72b2e503a978cedaf09db0080f",
+          "current_git_blob": "d33f9ca6cebf6ebc635cdbcd1995f55c02fba73d",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Package dependency intent and declared package edges",
+          "disposition": "PRESERVE_BOUNDED_INTENT_UPDATE_DECLARATIONS",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-67.json",
+            "git_blob_sha": "3c01799dc7177f1796450fd60cb1003d82e27cc4",
+            "entry_index": 3,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 13,
+          "id": "S1-R-1785",
+          "path": "packages/sdk-next/package.json",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "7b96125b9aa768181cc99c19028659e6d9e72da3",
+          "current_git_blob": "7b96125b9aa768181cc99c19028659e6d9e72da3",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Package dependency intent and declared package edges",
+          "disposition": "PRESERVE_BOUNDED_INTENT_UPDATE_DECLARATIONS",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 14,
+          "id": "S1-R-1791",
+          "path": "packages/sdk-next/test/import-boundaries.test.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "67768189e194eafe084bd2296ca9075e69ac8a4b",
+          "current_git_blob": "67768189e194eafe084bd2296ca9075e69ac8a4b",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Boundary and contract identity test declarations",
+          "disposition": "TEST_DECLARATIONS_ONLY",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 15,
+          "id": "S1-R-1793",
+          "path": "packages/server/package.json",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "1e2d83907eaac06d0da1571ac7ceab9f528102b7",
+          "current_git_blob": "24d03614559dd2592d2aeca8f948df3becd38410",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Package dependency intent and declared package edges",
+          "disposition": "PRESERVE_BOUNDED_INTENT_UPDATE_DECLARATIONS",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-64.json",
+            "git_blob_sha": "71a517d2bdc8da44450a7d7a2d77f5ebc7b0bd15",
+            "entry_index": 22,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 16,
+          "id": "S1-R-1794",
+          "path": "packages/server/src/api.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "e1ab621208cf063ff1ce846ded0205e9b8dae93e",
+          "current_git_blob": "aaca192905ac5a35bce566873cc33fe2afbe58bd",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Protocol, Client and Server composition seam",
+          "disposition": "UPDATE_STATIC_CLAIM",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-67.json",
+            "git_blob_sha": "3c01799dc7177f1796450fd60cb1003d82e27cc4",
+            "entry_index": 11,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 17,
+          "id": "S1-R-1799",
+          "path": "packages/server/src/handlers.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "2a58a97a11c0cac94a63f9e7bf0dbe4c6acdcd33",
+          "current_git_blob": "67bbf04d74adb856a24eb98910ad7920e9443b0b",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Protocol, Client and Server composition seam",
+          "disposition": "UPDATE_STATIC_CLAIM",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-67.json",
+            "git_blob_sha": "3c01799dc7177f1796450fd60cb1003d82e27cc4",
+            "entry_index": 13,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 18,
+          "id": "S1-R-1864",
+          "path": "packages/server/test/client-contract-identity.test.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "6438c7f63dc24ec9406f56be0f451c0e9c49bf9c",
+          "current_git_blob": "6438c7f63dc24ec9406f56be0f451c0e9c49bf9c",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Boundary and contract identity test declarations",
+          "disposition": "TEST_DECLARATIONS_ONLY",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 19,
+          "id": "S1-R-1891",
+          "path": "tooling/httpapi-codegen/package.json",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "72c383d240c98fbc21e463cb60b3b3533fbd7553",
+          "current_git_blob": "df532cc32b5b3f4dd263829de12b90c527423d36",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Package dependency intent and declared package edges",
+          "disposition": "PRESERVE_BOUNDED_INTENT_UPDATE_DECLARATIONS",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-64.json",
+            "git_blob_sha": "71a517d2bdc8da44450a7d7a2d77f5ebc7b0bd15",
+            "entry_index": 24,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        }
+      ],
+      "build_dependencies": [],
+      "historical_review_refs": [
+        {
+          "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/judgments/response-05-j1.md",
+          "sha256": "286c3d6b49e62c9de7b3b3bf81930b5ed29afc9b05305075b8c49947b2f70892"
+        },
+        {
+          "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/judgments/response-05-j2.md",
+          "sha256": "81e4b95ac933d8e7b4bf1766389173fc1e943c61da460f342c198c8725d6055b"
+        }
+      ],
+      "retained_historical_gaps": [
+        "Historical B-v3 gap record (current review status is in authority.basis): No semantic judge acceptance or runtime receipt yet; downstream L2-L4 work remains gated.",
+        "Historical B-v3 gap record (current review status is in authority.basis): No local product tests, generation, builds, or runtime operations were executed.",
+        "Historical B-v3 gap record (current review status is in authority.basis): Package declarations and inspected imports do not prove the complete transitive browser dependency graph.",
+        "No current Atlas publication or consumer acceptance is conferred by source-content acceptance."
+      ],
+      "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED"
+    },
+    {
+      "key": "s1.api.client-projection",
+      "layer": 1,
+      "need": "component",
+      "original": {
+        "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/selected/bodies/s1.api.client-projection.md",
+        "git_blob_sha": "07576b1077c203d689684ad0e5b9927204b1e623",
+        "sha256": "089304921b004984de3b15b75af18fea3c7ebf15191f3874e9f668066569d478",
+        "byte_length": 5193
+      },
+      "candidate": {
+        "encoding": "utf-8",
+        "sha256": "96a2d0ab123e80d938522aef2287dcd2b95b7a0fedc415c57eb99b3d489b8ed5",
+        "byte_length": 6787,
+        "body": "# L1: Client projections and raw transfer boundary\n\nKey: `s1.api.client-projection`. Historical source pin: `1cde2ff7a71bcf7aecb5d030917b577165135d38`. Current comparison baseline: `96f273df8a5896e6aef0343b60d5a424ba5e2f66`. Bounded static successor draft; independent semantic admission is pending.\n\n## Shared contract, different value models\n\nThe Client package constructs `ClientApi` from Protocol with local location middleware tags and error declarations; the current contract adds an Inbox location tag and names Activity and Inbox groups. Product group/endpoint names and omissions live in `src/contract.ts`; generated output is not the authoring authority. The public Promise entrypoint exports generated clients and the handwritten transfer extension; its current barrel additionally exports the model-execution query and state type. The Effect entrypoint uses the generated imported-contract adapter. Schema/Protocol types are allowed at this boundary; Core/Server runtime imports are prohibited by root maintenance authority.\n\nThe Promise projection returns encoded wire values. For example, timestamps are epoch numbers. Its `wire.ts` exposes the encoded durable-session event view. The imported Effect projection runs the actual API schema codecs, returning decoded Effect values such as DateTime. The current wire module also derives AtlasWorkspaceImpactEncoded directly from the pre-transport protocol response schema. These projections must not be described as interchangeable merely because their method groups match; the generated type and codec parity remains a test obligation.\n\nThe build explicitly omits six names: `pty.connect`, `pty.connectToken`, `actions.transfer.read`, `actions.transfer.upload`, `capability.artifact.content`, and `capability.content.read`. This is policy input, not proof that every omitted name is present in the current reflected API. At the current baseline the Actions transfer protocol group still declares info and read, while the server read handler uses shared binding and typed query context. The unchanged handwritten upload extension targets an upload route not declared by that inspected group. This is a bounded declaration mismatch, not proof that no alternative server route exists; upload support remains unproved.\n\nThe README says raw file reads are omitted, but `fs.read` is absent from the actual omission set. Protocol declares it as Uint8Array, and generated `files.read` is emitted with `binary: true`. The current omission set still excludes neither fs.read nor its binary projection; generated source retains a binary read descriptor. The README still says raw file reads are omitted. This documentation/declaration mismatch remains open, and no transport execution or product edit is claimed.\n\n## Promise transport and errors\n\nThe inspected runtime composes URL/path/query values, applies client then endpoint then request headers, encodes JSON bodies, and invokes fetch. It distinguishes transport failures, malformed responses, unsupported content types, unexpected statuses, and declared JSON error statuses through `ClientError` plus declared error shapes. A declared error response is parsed and thrown; this code does not independently validate its full declared schema.\n\nJSON success requires a JSON or `+json` media type, nonempty well-formed JSON, and maps read failures into transport errors. No-content cancels any response body and returns undefined. Binary success reads an ArrayBuffer into Uint8Array, but that await is not wrapped by the JSON reader's catch; this packet does not claim that every binary-body failure becomes a `ClientError`. The SSE reader is described in the streaming artifact. The current generated source removes the fixed SSE frame ceiling; the README explicitly disclaims bounded-memory behavior and describes cancellation, iteration cleanup and no automatic reconnection. These are source and documentation claims, not measured memory or transport guarantees.\n\nThe imported Effect emitter calls `HttpApiClient.make` with the authoritative API value, preserving transformations rather than serializing guessed codecs. The current emitter omits undefined optional fields across applicable locations and preserves declared empty payload objects. The expanded Promise/Effect inventories agree on 69 added operation identities, including Activity and Inbox and split Atlas/Models modules; this is static endpoint inventory, not runtime parity. Its client-error mapping preserves unrelated errors. Default header snapshots are validated/frozen; unsafe descriptors, invalid header names/values, and CRLF are rejected by the implementation. A default content type is removed for FormData unless explicitly supplied by the request.\n\n## Handwritten streaming transfers\n\n`actions-transfer.ts` shares base URL/fetch/header configuration with the generated client but keeps successful response bodies streaming. The caller owns response-body consumption and cancellation. Requests use manual redirect handling so credentials are not automatically forwarded to a provider-signed redirect. Upload accepts streaming bodies through a duplex support probe and returns an explicit unsupported-streaming reason when the probe fails; this source probe is not a cross-browser compatibility result.\n\nTransfer errors use bounded capture: at most 16 KiB and a five-second read deadline, with truncation and structured reasons retained. They preserve an unknown-outcome state and parse retry information. This specialized error contract is not identical to every generated endpoint's declared error union.\n\n## Evidence and gaps\n\nHistorical coverage records retain their original read depth. The current review adds complete file-local delta notes and structural comparisons of the expanded generated clients/types, including new split modules; it does not claim full semantic comparison against all authored schemas. Current test source declares added Session busy-error, stream lifecycle and type-conformance cases. Test and generator execution remains unproved.\n\nThe historical `generated/types.ts` was 462,732 bytes and the historical packet reported a 256,000-byte observer limit. The current root file measures 485,537 UTF-8 bytes at blob `bb4c294bd85258ba116ee03a58cc7a704fd3f878`; generated declaration families also have split modules. The current native observer's applicable limit and exact full input binding still require qualification; neither the historical limit nor successful binding is inferred. Preserve exact source bytes and do not split to bypass a limit. No code-generation, type-conformance, Promise/Effect, transfer or browser execution is established by this preparation. Source-supported projection claims do not certify generated-output freshness or client interoperability.\n"
+      },
+      "exact_patches": [
+        {
+          "historical_utf8_byte_offset": 52,
+          "before": "Key: `s1.api.client-projection`. Source pin: `1cde2ff7a71bcf7aecb5d030917b577165135d38`.",
+          "after": "Key: `s1.api.client-projection`. Historical source pin: `1cde2ff7a71bcf7aecb5d030917b577165135d38`. Current comparison baseline: `96f273df8a5896e6aef0343b60d5a424ba5e2f66`. Bounded static successor draft; independent semantic admission is pending."
+        },
+        {
+          "historical_utf8_byte_offset": 186,
+          "before": "The Client package constructs `ClientApi` from Protocol with local location middleware tags and matching error declarations.",
+          "after": "The Client package constructs `ClientApi` from Protocol with local location middleware tags and error declarations; the current contract adds an Inbox location tag and names Activity and Inbox groups."
+        },
+        {
+          "historical_utf8_byte_offset": 430,
+          "before": "The public Promise entrypoint exports generated clients and the handwritten transfer extension.",
+          "after": "The public Promise entrypoint exports generated clients and the handwritten transfer extension; its current barrel additionally exports the model-execution query and state type."
+        },
+        {
+          "historical_utf8_byte_offset": 878,
+          "before": "The imported Effect projection runs the actual API schema codecs, returning decoded Effect values such as DateTime. These projections must not be described as interchangeable merely because their method groups match.",
+          "after": "The imported Effect projection runs the actual API schema codecs, returning decoded Effect values such as DateTime. The current wire module also derives AtlasWorkspaceImpactEncoded directly from the pre-transport protocol response schema. These projections must not be described as interchangeable merely because their method groups match; the generated type and codec parity remains a test obligation."
+        },
+        {
+          "historical_utf8_byte_offset": 1380,
+          "before": "Current Actions transfer Protocol/Server sources expose info and download; the handwritten upload extension targets an upload route without a corresponding declaration in that inspected group/handler. Its server support is unproved here.",
+          "after": "At the current baseline the Actions transfer protocol group still declares info and read, while the server read handler uses shared binding and typed query context. The unchanged handwritten upload extension targets an upload route not declared by that inspected group. This is a bounded declaration mismatch, not proof that no alternative server route exists; upload support remains unproved."
+        },
+        {
+          "historical_utf8_byte_offset": 1812,
+          "before": "The current generated source therefore supports a binary file-read method; documentation and implementation disagree at this pin. No source was edited to reconcile the disagreement.",
+          "after": "The current omission set still excludes neither fs.read nor its binary projection; generated source retains a binary read descriptor. The README still says raw file reads are omitted. This documentation/declaration mismatch remains open, and no transport execution or product edit is claimed."
+        },
+        {
+          "historical_utf8_byte_offset": 2858,
+          "before": "The SSE reader is described in the streaming artifact.",
+          "after": "The SSE reader is described in the streaming artifact. The current generated source removes the fixed SSE frame ceiling; the README explicitly disclaims bounded-memory behavior and describes cancellation, iteration cleanup and no automatic reconnection. These are source and documentation claims, not measured memory or transport guarantees."
+        },
+        {
+          "historical_utf8_byte_offset": 2914,
+          "before": "The imported Effect emitter calls `HttpApiClient.make` with the authoritative API value, preserving transformations rather than serializing guessed codecs.",
+          "after": "The imported Effect emitter calls `HttpApiClient.make` with the authoritative API value, preserving transformations rather than serializing guessed codecs. The current emitter omits undefined optional fields across applicable locations and preserves declared empty payload objects. The expanded Promise/Effect inventories agree on 69 added operation identities, including Activity and Inbox and split Atlas/Models modules; this is static endpoint inventory, not runtime parity."
+        },
+        {
+          "historical_utf8_byte_offset": 4234,
+          "before": "Full reads: `src/contract.ts`, `src/index.ts`, `src/effect.ts`, `src/wire.ts`, handwritten transfer/error files, build script, package manifest, README, small generated request/client-error modules and both generation manifests. Representative regions of the large generated clients were read; `generated/types.ts` and `generated/errors.ts` were captured without claiming full semantic inspection. Their identities and all omitted generated family members remain explicit in coverage.",
+          "after": "Historical coverage records retain their original read depth. The current review adds complete file-local delta notes and structural comparisons of the expanded generated clients/types, including new split modules; it does not claim full semantic comparison against all authored schemas. Current test source declares added Session busy-error, stream lifecycle and type-conformance cases. Test and generator execution remains unproved."
+        },
+        {
+          "historical_utf8_byte_offset": 4720,
+          "before": "`generated/types.ts` is 462,732 bytes. The protocol's current runtime input observer refuses files over 256,000 bytes, so faithful runtime binding of that input needs an explicit later solution. The source is retained and not split to evade the boundary. No code generation, type conformance test, Promise/Effect test, transfer request, or browser execution occurred. Source-supported projection claims do not certify generated-output freshness or client interoperability.",
+          "after": "The historical `generated/types.ts` was 462,732 bytes and the historical packet reported a 256,000-byte observer limit. The current root file measures 485,537 UTF-8 bytes at blob `bb4c294bd85258ba116ee03a58cc7a704fd3f878`; generated declaration families also have split modules. The current native observer's applicable limit and exact full input binding still require qualification; neither the historical limit nor successful binding is inferred. Preserve exact source bytes and do not split to bypass a limit. No code-generation, type-conformance, Promise/Effect, transfer or browser execution is established by this preparation. Source-supported projection claims do not certify generated-output freshness or client interoperability."
+        }
+      ],
+      "claim_families": [
+        {
+          "claim": "Client contract, imports and entrypoint",
+          "indexes": [
+            1,
+            4,
+            5,
+            15
+          ],
+          "disposition": "PRESERVE_AND_UPDATE_DECLARATION",
+          "hold": "No complete import graph or provider integration."
+        },
+        {
+          "claim": "Promise and Effect generated projections, schemas and error types",
+          "indexes": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            16,
+            22,
+            24,
+            25
+          ],
+          "disposition": "UPDATE_BOUNDED_STATIC_CLAIM",
+          "hold": "Authored schema parity, decoding/encoding conformance, deterministic generation and native observer binding not established."
+        },
+        {
+          "claim": "Raw file omission and SSE documentation",
+          "indexes": [
+            0,
+            21
+          ],
+          "disposition": "RETAIN_DOCUMENTATION_MISMATCH_AND_LIMITS",
+          "hold": "No bounded memory guarantee; binary runtime behavior unproved."
+        },
+        {
+          "claim": "Handwritten Actions transfer",
+          "indexes": [
+            2,
+            3,
+            20,
+            23
+          ],
+          "disposition": "PRESERVE_STATIC_WITH_CHANGED_HANDLER",
+          "hold": "Upload endpoint support, redirect and browser interoperability not established."
+        },
+        {
+          "claim": "Conformance test source",
+          "indexes": [
+            17,
+            18,
+            19
+          ],
+          "disposition": "TEST_DECLARATIONS_ONLY",
+          "hold": "No exact baseline passing test or compilation receipt inferred."
+        }
+      ],
+      "occurrence_dispositions": [
+        {
+          "index": 0,
+          "id": "S1-R-0316",
+          "path": "packages/client/README.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "6b5cf80aff0f077666ffcadbf177671a3bc4032f",
+          "current_git_blob": "fb3e4ba5c2ee79adb82a9fd088f80b5e769f1db7",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Raw file omission and SSE documentation",
+          "disposition": "RETAIN_DOCUMENTATION_MISMATCH_AND_LIMITS",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-65.json",
+            "git_blob_sha": "aefb34f634335f90c4058b9d3dd26b29e90d43aa",
+            "entry_index": 3,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 1,
+          "id": "S1-R-0317",
+          "path": "packages/client/package.json",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "4cd0244e98ff18b5e65d3c2808196705095b6691",
+          "current_git_blob": "4cd0244e98ff18b5e65d3c2808196705095b6691",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Client contract, imports and entrypoint",
+          "disposition": "PRESERVE_AND_UPDATE_DECLARATION",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 2,
+          "id": "S1-R-0319",
+          "path": "packages/client/src/actions-transfer-error.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "314b2dc47f3e63182dec1324c1c31f3839dc12d9",
+          "current_git_blob": "314b2dc47f3e63182dec1324c1c31f3839dc12d9",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Handwritten Actions transfer",
+          "disposition": "PRESERVE_STATIC_WITH_CHANGED_HANDLER",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 3,
+          "id": "S1-R-0320",
+          "path": "packages/client/src/actions-transfer.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "0d8607699a560ae9fb671f8bc37bc9d1b473424e",
+          "current_git_blob": "0d8607699a560ae9fb671f8bc37bc9d1b473424e",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Handwritten Actions transfer",
+          "disposition": "PRESERVE_STATIC_WITH_CHANGED_HANDLER",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 4,
+          "id": "S1-R-0321",
+          "path": "packages/client/src/contract.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "1dccaeb657cc106b7a8cba93f5f5c34a8faf8680",
+          "current_git_blob": "d7bbcd221a31238cdd8fcbba354d608fb68a81a2",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Client contract, imports and entrypoint",
+          "disposition": "PRESERVE_AND_UPDATE_DECLARATION",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-63.json",
+            "git_blob_sha": "9ead602dac479a2beba03f8ff7be0ba9e0989b6f",
+            "entry_index": 7,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 5,
+          "id": "S1-R-0322",
+          "path": "packages/client/src/effect.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "7a7ad421735c04dc5a07b51f3591862abda39119",
+          "current_git_blob": "7a7ad421735c04dc5a07b51f3591862abda39119",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Client contract, imports and entrypoint",
+          "disposition": "PRESERVE_AND_UPDATE_DECLARATION",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 6,
+          "id": "S1-R-0323",
+          "path": "packages/client/src/generated-effect/.httpapi-codegen.json",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "4caf4225fe4d24c569bcdc5b4c4310580cea4bbb",
+          "current_git_blob": "649f772e74fe8eec764fe221700d11853962d9c6",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Promise and Effect generated projections, schemas and error types",
+          "disposition": "UPDATE_BOUNDED_STATIC_CLAIM",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-63.json",
+            "git_blob_sha": "9ead602dac479a2beba03f8ff7be0ba9e0989b6f",
+            "entry_index": 8,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 7,
+          "id": "S1-R-0324",
+          "path": "packages/client/src/generated-effect/client-error.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "b8731eec8a26bd7bb8a76d16c67666e6db5af3d1",
+          "current_git_blob": "b8731eec8a26bd7bb8a76d16c67666e6db5af3d1",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Promise and Effect generated projections, schemas and error types",
+          "disposition": "UPDATE_BOUNDED_STATIC_CLAIM",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 8,
+          "id": "S1-R-0325",
+          "path": "packages/client/src/generated-effect/client.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "97d52b0a17eece1a7ddf6a52904a88d047e2b51f",
+          "current_git_blob": "841eb5ea3207fb66438e79be496b8a38ef98783f",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Promise and Effect generated projections, schemas and error types",
+          "disposition": "UPDATE_BOUNDED_STATIC_CLAIM",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-static-comparison-followup-72.json",
+            "git_blob_sha": "823421461ea31a0bc8ce6f42c11d64a0f7c8933b",
+            "entry_index": 2,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 9,
+          "id": "S1-R-0326",
+          "path": "packages/client/src/generated/.httpapi-codegen.json",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "190f92c2c10e6b0126e10ef23b217ef33688dd68",
+          "current_git_blob": "9fcb59790658a841edc7ba21ed8b2576f398c04b",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Promise and Effect generated projections, schemas and error types",
+          "disposition": "UPDATE_BOUNDED_STATIC_CLAIM",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-63.json",
+            "git_blob_sha": "9ead602dac479a2beba03f8ff7be0ba9e0989b6f",
+            "entry_index": 9,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 10,
+          "id": "S1-R-0327",
+          "path": "packages/client/src/generated/client-error.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "c278f0ddc806e3b47ff66f9d6d4b12095d73aaca",
+          "current_git_blob": "c278f0ddc806e3b47ff66f9d6d4b12095d73aaca",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Promise and Effect generated projections, schemas and error types",
+          "disposition": "UPDATE_BOUNDED_STATIC_CLAIM",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 11,
+          "id": "S1-R-0328",
+          "path": "packages/client/src/generated/client.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "93cab27e0b902d6e8fbd21d6aaec320a2b9fe09c",
+          "current_git_blob": "e39b4833b48288e04fc6cb33cc1b590157cbc643",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Promise and Effect generated projections, schemas and error types",
+          "disposition": "UPDATE_BOUNDED_STATIC_CLAIM",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-static-comparison-followup-72.json",
+            "git_blob_sha": "823421461ea31a0bc8ce6f42c11d64a0f7c8933b",
+            "entry_index": 0,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 12,
+          "id": "S1-R-0329",
+          "path": "packages/client/src/generated/errors.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "eb47aac1f1581a769b7ce32a20bf5745a7d51a6b",
+          "current_git_blob": "7f89a81ab3bff327569e858bf8bd33263b392ca8",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Promise and Effect generated projections, schemas and error types",
+          "disposition": "UPDATE_BOUNDED_STATIC_CLAIM",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-65.json",
+            "git_blob_sha": "aefb34f634335f90c4058b9d3dd26b29e90d43aa",
+            "entry_index": 6,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 13,
+          "id": "S1-R-0330",
+          "path": "packages/client/src/generated/request.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "3f4791f495716ce7446ba634a32648b594092be4",
+          "current_git_blob": "3f4791f495716ce7446ba634a32648b594092be4",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Promise and Effect generated projections, schemas and error types",
+          "disposition": "UPDATE_BOUNDED_STATIC_CLAIM",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 14,
+          "id": "S1-R-0331",
+          "path": "packages/client/src/generated/types.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "fca4633666a639d550065312a13e48c6ce221d12",
+          "current_git_blob": "bb4c294bd85258ba116ee03a58cc7a704fd3f878",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Promise and Effect generated projections, schemas and error types",
+          "disposition": "UPDATE_BOUNDED_STATIC_CLAIM",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-static-comparison-followup-72.json",
+            "git_blob_sha": "823421461ea31a0bc8ce6f42c11d64a0f7c8933b",
+            "entry_index": 1,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 15,
+          "id": "S1-R-0332",
+          "path": "packages/client/src/index.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "b65f3f982384824273b9641df98671bc4392bc15",
+          "current_git_blob": "b411540241e98e995b9a43cf9dbdf82f31d0ee62",
+          "route": "CURRENT_DELTA_PRIOR_NOTE_REUSE_CANDIDATE",
+          "claim_family": "Client contract, imports and entrypoint",
+          "disposition": "PRESERVE_AND_UPDATE_DECLARATION",
+          "reuse_notes": [
+            {
+              "id": "S2-R-407",
+              "path": "docs/atlas-genesis-requalification/s2-agents-skills-interface-deltas-37.json",
+              "git_blob_sha": "6c4b5217d47a3f3cd2cdfc7e70dd12feec7f29cf",
+              "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+            }
+          ],
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 16,
+          "id": "S1-R-0333",
+          "path": "packages/client/src/wire.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "8ff88190163e1254d4c92ea5c70ef0f9c8fc8d04",
+          "current_git_blob": "7891cecf4191e3935712a7f2dfcd3b8d6594c4f1",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Promise and Effect generated projections, schemas and error types",
+          "disposition": "UPDATE_BOUNDED_STATIC_CLAIM",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-65.json",
+            "git_blob_sha": "aefb34f634335f90c4058b9d3dd26b29e90d43aa",
+            "entry_index": 7,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 17,
+          "id": "S1-R-0334",
+          "path": "packages/client/test/effect.test.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "84ec5ea971c9599163b7a8ac45576337bdf380a8",
+          "current_git_blob": "63b5aab18dacd0867f0003b883c63bf1ee9245d6",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Conformance test source",
+          "disposition": "TEST_DECLARATIONS_ONLY",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-65.json",
+            "git_blob_sha": "aefb34f634335f90c4058b9d3dd26b29e90d43aa",
+            "entry_index": 8,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 18,
+          "id": "S1-R-0335",
+          "path": "packages/client/test/promise.test.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "a7afeff494a0f19c84eb53b90c716112b8a956f1",
+          "current_git_blob": "1d54feb179564885693d6df8ee87d814f82b95a1",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Conformance test source",
+          "disposition": "TEST_DECLARATIONS_ONLY",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-static-comparison-followup-70.json",
+            "git_blob_sha": "7934dae60000cb119a36068659d41bda0fe677fd",
+            "entry_index": 15,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 19,
+          "id": "S1-R-0336",
+          "path": "packages/client/test/type-conformance.test.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "cca5cfad6fe95933ca26cf045719004ee49711d3",
+          "current_git_blob": "64f98d31bfc798b556e7d88f34d35116e89d9353",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Conformance test source",
+          "disposition": "TEST_DECLARATIONS_ONLY",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-65.json",
+            "git_blob_sha": "aefb34f634335f90c4058b9d3dd26b29e90d43aa",
+            "entry_index": 10,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 20,
+          "id": "S1-R-1621",
+          "path": "packages/protocol/src/groups/actions-transfer.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "e39a1a8900b6808f0a80be14af702b14c3dc3c44",
+          "current_git_blob": "e39a1a8900b6808f0a80be14af702b14c3dc3c44",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Handwritten Actions transfer",
+          "disposition": "PRESERVE_STATIC_WITH_CHANGED_HANDLER",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 21,
+          "id": "S1-R-1636",
+          "path": "packages/protocol/src/groups/fs.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "5702e0dc78bba10bedd25bb171cbf3edec70928a",
+          "current_git_blob": "eccec0c8ed488b71958a7e93f9ab13450c1cfacd",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Raw file omission and SSE documentation",
+          "disposition": "RETAIN_DOCUMENTATION_MISMATCH_AND_LIMITS",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-64.json",
+            "git_blob_sha": "71a517d2bdc8da44450a7d7a2d77f5ebc7b0bd15",
+            "entry_index": 9,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 22,
+          "id": "S1-R-1721",
+          "path": "packages/schema/src/location.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "c01ce36372a698a289b1591466d4b01b323543d9",
+          "current_git_blob": "c01ce36372a698a289b1591466d4b01b323543d9",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Promise and Effect generated projections, schemas and error types",
+          "disposition": "UPDATE_BOUNDED_STATIC_CLAIM",
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 23,
+          "id": "S1-R-1808",
+          "path": "packages/server/src/handlers/actions-transfer.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "50b7434c5595f4868cd3bd2429ec39b6441cba1c",
+          "current_git_blob": "4ebc1caf9fff2f31137697f479d873640108bdf4",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Handwritten Actions transfer",
+          "disposition": "PRESERVE_STATIC_WITH_CHANGED_HANDLER",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-67.json",
+            "git_blob_sha": "3c01799dc7177f1796450fd60cb1003d82e27cc4",
+            "entry_index": 14,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 24,
+          "id": "S1-R-1892",
+          "path": "tooling/httpapi-codegen/src/effect-headers.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "e2e2c1da3504df7c8080aa2a9efe31d00816f92c",
+          "current_git_blob": "cd6db4e5b5128fe0464830b4e971b79d0cdaca5d",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Promise and Effect generated projections, schemas and error types",
+          "disposition": "UPDATE_BOUNDED_STATIC_CLAIM",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-64.json",
+            "git_blob_sha": "71a517d2bdc8da44450a7d7a2d77f5ebc7b0bd15",
+            "entry_index": 25,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        },
+        {
+          "index": 25,
+          "id": "S1-R-1894",
+          "path": "tooling/httpapi-codegen/src/imported-effect.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "6434e356b20197746aa9f0bbd5727ab80dcdd831",
+          "current_git_blob": "31a83c34a3503ef25efc08a117d6dfb1e8e12e42",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "Promise and Effect generated projections, schemas and error types",
+          "disposition": "UPDATE_BOUNDED_STATIC_CLAIM",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-64.json",
+            "git_blob_sha": "71a517d2bdc8da44450a7d7a2d77f5ebc7b0bd15",
+            "entry_index": 26,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          },
+          "semantic_admission": "PENDING"
+        }
+      ],
+      "build_dependencies": [],
+      "historical_review_refs": [
+        {
+          "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/judgments/response-05-j1.md",
+          "sha256": "286c3d6b49e62c9de7b3b3bf81930b5ed29afc9b05305075b8c49947b2f70892"
+        },
+        {
+          "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/judgments/response-05-j2.md",
+          "sha256": "81e4b95ac933d8e7b4bf1766389173fc1e943c61da460f342c198c8725d6055b"
+        }
+      ],
+      "retained_historical_gaps": [
+        "Historical B-v3 gap record (current review status is in authority.basis): No semantic judge acceptance or runtime receipt yet; downstream L2-L4 work remains gated.",
+        "Historical B-v3 gap record (current review status is in authority.basis): No local product tests, generation, builds, or runtime operations were executed.",
+        "Historical B-v3 gap record (current review status is in authority.basis): Generated freshness unverified; most generated modules are inventory-only.",
+        "Historical B-v3 gap record (current review status is in authority.basis): generated/types.ts is 462732 bytes; current runtime observer refuses inputs above 256000 bytes, so its binding remains unresolved.",
+        "Historical B-v3 gap record (current review status is in authority.basis): README raw-file omission conflicts with generated fs.read; handwritten upload route lacks a corresponding declaration in the inspected Actions transfer group/handler.",
+        "No current Atlas publication or consumer acceptance is conferred by source-content acceptance."
+      ],
+      "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED"
+    }
+  ],
+  "limits": [
+    "Original source body hashes verified by SHA-256 and exact byte lengths; candidate bodies mechanically assembled from uniquely matched historical anchors with original bytes retained outside replacements. No original package, body or acceptance altered.",
+    "Every original occurrence assigned to a claim family; disposition is author preparation, not independent semantic judgment. Preserve historical citations and gaps; current locators are comparison evidence, not runtime binding.",
+    "No test run, codegen, product change, review vote, publication or activation. Further qualification requires applicable evidence and independent judgments."
+  ],
+  "state": "SCOPED_BODY_CANDIDATES_NOT_ADMITTED"
+}
