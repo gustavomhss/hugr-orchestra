@@ -1,0 +1,1934 @@
+{
+  "schema": "genesis-s1-body-review-intake/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "evidence_commit": "c7b039055281a9de9406334397e0ea2ecfb91e12",
+  "original_package": {
+    "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/native-package-final-o7.json",
+    "git_blob_sha": "fc633d72050be6a6868efe83670409a4eb5ecb3e"
+  },
+  "routing": {
+    "path": "docs/atlas-genesis-requalification/s1-shared-source-routing-61.json",
+    "git_blob_sha": "0f070907138762ce8dd160bdcc98edd0ff1d0b29"
+  },
+  "locator_reuse": {
+    "path": "docs/atlas-genesis-requalification/s1-locator-and-reuse-overlay-62.json",
+    "git_blob_sha": "73377788a4e42e9e6b56c2724c5e2797068b0911"
+  },
+  "effective_notes": {
+    "path": "docs/atlas-genesis-requalification/s1-effective-delta-index-81.json",
+    "git_blob_sha": "3f7a98631b47d32122dbe636382a81ae0939a670"
+  },
+  "counts": {
+    "documents": 69,
+    "references": 2787,
+    "groups": 1896,
+    "build_edges": 121,
+    "predecessor_free": 42,
+    "explicit_hold_documents": 16,
+    "prior_targeted_groups": 5,
+    "body_reviews_completed": 0
+  },
+  "occurrence_status_counts": {
+    "REUSED_COMPLETE_NOTE_CLAIM_PENDING": 69,
+    "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 1584,
+    "COMPLETE_FILE_LOCAL_DELTA_CLAIM_PENDING": 555,
+    "REUSED_TARGETED_NOTE_EVIDENCE_HOLD": 18,
+    "HISTORICAL_PROTOCOL_ONLY": 82,
+    "HISTORICAL_GENESIS_RECORD_ONLY": 467,
+    "MISSING_PATH_HISTORICAL_OR_EQUIVALENCE_HOLD": 11,
+    "VERSION_SUCCESSOR_BYTES_VERIFIED_CLAIM_PENDING": 1
+  },
+  "documents": [
+    {
+      "key": "s1.api.boundaries",
+      "layer": 1,
+      "need": "ownership",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.api.boundaries.md",
+        "encoding": "utf-8",
+        "byte_length": 4634,
+        "sha256": "f6b230ed8578b6bd9fdb1e4eaca26892df9355a58fc1f5e2e6a157bffabf7310"
+      },
+      "original_validity": "supported",
+      "reference_count": 20,
+      "source_status_counts": {
+        "REUSED_COMPLETE_NOTE_CLAIM_PENDING": 2,
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 9,
+        "COMPLETE_FILE_LOCAL_DELTA_CLAIM_PENDING": 9
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS"
+    },
+    {
+      "key": "s1.api.client-projection",
+      "layer": 1,
+      "need": "component",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.api.client-projection.md",
+        "encoding": "utf-8",
+        "byte_length": 5193,
+        "sha256": "089304921b004984de3b15b75af18fea3c7ebf15191f3874e9f668066569d478"
+      },
+      "original_validity": "supported",
+      "reference_count": 26,
+      "source_status_counts": {
+        "COMPLETE_FILE_LOCAL_DELTA_CLAIM_PENDING": 16,
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 9,
+        "REUSED_COMPLETE_NOTE_CLAIM_PENDING": 1
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS"
+    },
+    {
+      "key": "s1.api.codegen",
+      "layer": 1,
+      "need": "maintenance",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.api.codegen.md",
+        "encoding": "utf-8",
+        "byte_length": 4752,
+        "sha256": "2ec55afad54a871de673a252b6b7c604a8ecdb648cc1df9c80128d83a3f8e270"
+      },
+      "original_validity": "supported",
+      "reference_count": 13,
+      "source_status_counts": {
+        "REUSED_COMPLETE_NOTE_CLAIM_PENDING": 1,
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 3,
+        "COMPLETE_FILE_LOCAL_DELTA_CLAIM_PENDING": 9
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS"
+    },
+    {
+      "key": "s1.api.schema-contracts",
+      "layer": 1,
+      "need": "component",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.api.schema-contracts.md",
+        "encoding": "utf-8",
+        "byte_length": 5188,
+        "sha256": "c6ebd6124d89092e859aaa6a6a07c2a6fca5e2cdc82a62254b701b2de60266b2"
+      },
+      "original_validity": "supported",
+      "reference_count": 114,
+      "source_status_counts": {
+        "REUSED_COMPLETE_NOTE_CLAIM_PENDING": 2,
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 96,
+        "COMPLETE_FILE_LOCAL_DELTA_CLAIM_PENDING": 16
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS"
+    },
+    {
+      "key": "s1.api.sdk-composition",
+      "layer": 1,
+      "need": "component",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.api.sdk-composition.md",
+        "encoding": "utf-8",
+        "byte_length": 3478,
+        "sha256": "a2cb2fc21fc1a771d81cd83e75dfe8b07c82c1712b15396ff4e40774f861d4d3"
+      },
+      "original_validity": "supported",
+      "reference_count": 10,
+      "source_status_counts": {
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 5,
+        "COMPLETE_FILE_LOCAL_DELTA_CLAIM_PENDING": 5
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS"
+    },
+    {
+      "key": "s1.api.server-edge",
+      "layer": 1,
+      "need": "operational",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.api.server-edge.md",
+        "encoding": "utf-8",
+        "byte_length": 5596,
+        "sha256": "711c744e089e59a11ee0b56ba4ec495277993dc7a58e351c8e2af4dc557ce404"
+      },
+      "original_validity": "supported",
+      "reference_count": 25,
+      "source_status_counts": {
+        "COMPLETE_FILE_LOCAL_DELTA_CLAIM_PENDING": 11,
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 13,
+        "REUSED_TARGETED_NOTE_EVIDENCE_HOLD": 1
+      },
+      "explicit_locator_or_prior_depth_holds": {
+        "REUSED_TARGETED_NOTE_EVIDENCE_HOLD": [
+          {
+            "index": 17,
+            "id": "S1-R-1839"
+          }
+        ]
+      },
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS"
+    },
+    {
+      "key": "s1.api.session-contract",
+      "layer": 1,
+      "need": "flow",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.api.session-contract.md",
+        "encoding": "utf-8",
+        "byte_length": 5155,
+        "sha256": "22b526a2423572f2bbc17f3bfccd2eb0ea8f7fb16f2215bb0904f1cc5c2125bc"
+      },
+      "original_validity": "supported",
+      "reference_count": 8,
+      "source_status_counts": {
+        "REUSED_TARGETED_NOTE_EVIDENCE_HOLD": 1,
+        "COMPLETE_FILE_LOCAL_DELTA_CLAIM_PENDING": 1,
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 4,
+        "REUSED_COMPLETE_NOTE_CLAIM_PENDING": 2
+      },
+      "explicit_locator_or_prior_depth_holds": {
+        "REUSED_TARGETED_NOTE_EVIDENCE_HOLD": [
+          {
+            "index": 0,
+            "id": "S1-R-0950"
+          }
+        ]
+      },
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS"
+    },
+    {
+      "key": "s1.api.stream-contract",
+      "layer": 1,
+      "need": "flow",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.api.stream-contract.md",
+        "encoding": "utf-8",
+        "byte_length": 3883,
+        "sha256": "8aac12750cd96c30f9bee287bdab2fdbb61ca67903b604aa8a0c1809e7c4bdfa"
+      },
+      "original_validity": "supported",
+      "reference_count": 8,
+      "source_status_counts": {
+        "COMPLETE_FILE_LOCAL_DELTA_CLAIM_PENDING": 4,
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 3,
+        "REUSED_COMPLETE_NOTE_CLAIM_PENDING": 1
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS"
+    },
+    {
+      "key": "s1.api.surface-disposition",
+      "layer": 1,
+      "need": "entry",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.api.surface-disposition.md",
+        "encoding": "utf-8",
+        "byte_length": 6726,
+        "sha256": "595e0d404064429a953b276141f5601a1bbecceb30242a9914132ebdd26ed5c0"
+      },
+      "original_validity": "supported",
+      "reference_count": 293,
+      "source_status_counts": {
+        "REUSED_COMPLETE_NOTE_CLAIM_PENDING": 13,
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 213,
+        "COMPLETE_FILE_LOCAL_DELTA_CLAIM_PENDING": 65,
+        "REUSED_TARGETED_NOTE_EVIDENCE_HOLD": 2
+      },
+      "explicit_locator_or_prior_depth_holds": {
+        "REUSED_TARGETED_NOTE_EVIDENCE_HOLD": [
+          {
+            "index": 27,
+            "id": "S1-R-0950"
+          },
+          {
+            "index": 259,
+            "id": "S1-R-1839"
+          }
+        ]
+      },
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS"
+    },
+    {
+      "key": "s1.core.automation",
+      "layer": 1,
+      "need": "flow",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.core.automation.md",
+        "encoding": "utf-8",
+        "byte_length": 60767,
+        "sha256": "968965f1b15d633cefc8a78868d9d1049147f23dff409c6cb05c7a75e3561cae"
+      },
+      "original_validity": "supported",
+      "reference_count": 263,
+      "source_status_counts": {
+        "HISTORICAL_PROTOCOL_ONLY": 5,
+        "HISTORICAL_GENESIS_RECORD_ONLY": 45,
+        "MISSING_PATH_HISTORICAL_OR_EQUIVALENCE_HOLD": 1,
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 185,
+        "COMPLETE_FILE_LOCAL_DELTA_CLAIM_PENDING": 27
+      },
+      "explicit_locator_or_prior_depth_holds": {
+        "MISSING_PATH_HISTORICAL_OR_EQUIVALENCE_HOLD": [
+          {
+            "index": 50,
+            "id": "S1-R-0315"
+          }
+        ]
+      },
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS"
+    },
+    {
+      "key": "s1.core.boundaries",
+      "layer": 1,
+      "need": "component",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.core.boundaries.md",
+        "encoding": "utf-8",
+        "byte_length": 23769,
+        "sha256": "937208953bb286da7bcefad8fd145d935a0ed00ee7d8f87d87c840973033d070"
+      },
+      "original_validity": "supported",
+      "reference_count": 69,
+      "source_status_counts": {
+        "HISTORICAL_PROTOCOL_ONLY": 7,
+        "REUSED_COMPLETE_NOTE_CLAIM_PENDING": 4,
+        "HISTORICAL_GENESIS_RECORD_ONLY": 36,
+        "COMPLETE_FILE_LOCAL_DELTA_CLAIM_PENDING": 7,
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 15
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS"
+    },
+    {
+      "key": "s1.core.capability",
+      "layer": 1,
+      "need": "component",
+      "body": {
+        "path": "resume-20261128/final/bodies/s1.core.capability.md",
+        "encoding": "utf-8",
+        "byte_length": 4599,
+        "sha256": "5ee66e805a1a8f51007f2c4462adb1f013115e5becdf1c654bda80b89172f4fd"
+      },
+      "original_validity": "supported",
+      "reference_count": 6,
+      "source_status_counts": {
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 2,
+        "COMPLETE_FILE_LOCAL_DELTA_CLAIM_PENDING": 4
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS"
+    },
+    {
+      "key": "s1.core.configuration",
+      "layer": 1,
+      "need": "component",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.core.configuration.md",
+        "encoding": "utf-8",
+        "byte_length": 4414,
+        "sha256": "eed22f8ddd9f3fdad18b39cfb8e52ca5f412bad8b21de10fef58ce113ba60ab1"
+      },
+      "original_validity": "supported",
+      "reference_count": 5,
+      "source_status_counts": {
+        "COMPLETE_FILE_LOCAL_DELTA_CLAIM_PENDING": 3,
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 2
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS"
+    },
+    {
+      "key": "s1.core.context",
+      "layer": 1,
+      "need": "component",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.core.context.md",
+        "encoding": "utf-8",
+        "byte_length": 5909,
+        "sha256": "94e04589d726a017c3cbeb8f758d5d23aae773733597a15ea5236e8e1288aea7"
+      },
+      "original_validity": "supported",
+      "reference_count": 15,
+      "source_status_counts": {
+        "COMPLETE_FILE_LOCAL_DELTA_CLAIM_PENDING": 10,
+        "REUSED_TARGETED_NOTE_EVIDENCE_HOLD": 2,
+        "REUSED_COMPLETE_NOTE_CLAIM_PENDING": 1,
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 2
+      },
+      "explicit_locator_or_prior_depth_holds": {
+        "REUSED_TARGETED_NOTE_EVIDENCE_HOLD": [
+          {
+            "index": 6,
+            "id": "S1-R-0954"
+          },
+          {
+            "index": 7,
+            "id": "S1-R-0988"
+          }
+        ]
+      },
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS"
+    },
+    {
+      "key": "s1.core.economy",
+      "layer": 1,
+      "need": "evidence",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.core.economy.md",
+        "encoding": "utf-8",
+        "byte_length": 3288,
+        "sha256": "74a59d062ae560dc633abd7561b1a763a7a9982db587d5c0076b8fc8f4a9b6bf"
+      },
+      "original_validity": "supported",
+      "reference_count": 1,
+      "source_status_counts": {
+        "MISSING_PATH_HISTORICAL_OR_EQUIVALENCE_HOLD": 1
+      },
+      "explicit_locator_or_prior_depth_holds": {
+        "MISSING_PATH_HISTORICAL_OR_EQUIVALENCE_HOLD": [
+          {
+            "index": 0,
+            "id": "S1-R-0703"
+          }
+        ]
+      },
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS"
+    },
+    {
+      "key": "s1.core.extensions",
+      "layer": 1,
+      "need": "component",
+      "body": {
+        "path": "resume-20261128/final/bodies/s1.core.extensions.md",
+        "encoding": "utf-8",
+        "byte_length": 5133,
+        "sha256": "72b8de263f7d980dbbcfc6e586110a19b1a35d6d0d9bc43a73050056ad2c25eb"
+      },
+      "original_validity": "supported",
+      "reference_count": 7,
+      "source_status_counts": {
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 3,
+        "COMPLETE_FILE_LOCAL_DELTA_CLAIM_PENDING": 3,
+        "REUSED_TARGETED_NOTE_EVIDENCE_HOLD": 1
+      },
+      "explicit_locator_or_prior_depth_holds": {
+        "REUSED_TARGETED_NOTE_EVIDENCE_HOLD": [
+          {
+            "index": 3,
+            "id": "S1-R-0789"
+          }
+        ]
+      },
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS"
+    },
+    {
+      "key": "s1.core.models",
+      "layer": 1,
+      "need": "component",
+      "body": {
+        "path": "resume-20261128/producers/models-v2/body.md",
+        "encoding": "utf-8",
+        "byte_length": 4200,
+        "sha256": "5a789d39a00798ca0f99384f38315b58a1bbe7dbe0e0d3f9366104a1d0b98091"
+      },
+      "original_validity": "supported",
+      "reference_count": 9,
+      "source_status_counts": {
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 3,
+        "COMPLETE_FILE_LOCAL_DELTA_CLAIM_PENDING": 5,
+        "HISTORICAL_GENESIS_RECORD_ONLY": 1
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS"
+    },
+    {
+      "key": "s1.core.persistence",
+      "layer": 1,
+      "need": "evidence",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.core.persistence.md",
+        "encoding": "utf-8",
+        "byte_length": 5290,
+        "sha256": "0b43f9bd316aca25361f934e63723f2aa6220a3deb97a4447266fbbc5d350762"
+      },
+      "original_validity": "supported",
+      "reference_count": 11,
+      "source_status_counts": {
+        "COMPLETE_FILE_LOCAL_DELTA_CLAIM_PENDING": 7,
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 4
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS"
+    },
+    {
+      "key": "s1.core.project",
+      "layer": 1,
+      "need": "component",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.core.project.md",
+        "encoding": "utf-8",
+        "byte_length": 4569,
+        "sha256": "937f99ba01085530af69abf620793e1b518c32867b956e805a5c68d65f950c43"
+      },
+      "original_validity": "supported",
+      "reference_count": 9,
+      "source_status_counts": {
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 3,
+        "COMPLETE_FILE_LOCAL_DELTA_CLAIM_PENDING": 5,
+        "REUSED_TARGETED_NOTE_EVIDENCE_HOLD": 1
+      },
+      "explicit_locator_or_prior_depth_holds": {
+        "REUSED_TARGETED_NOTE_EVIDENCE_HOLD": [
+          {
+            "index": 5,
+            "id": "S1-R-0950"
+          }
+        ]
+      },
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS"
+    },
+    {
+      "key": "s1.core.research",
+      "layer": 1,
+      "need": "component",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.core.research.md",
+        "encoding": "utf-8",
+        "byte_length": 64106,
+        "sha256": "c3925ca6e27465598796ef21815e79980277d4c3194a8b2fda7cf433700675d1"
+      },
+      "original_validity": "supported",
+      "reference_count": 168,
+      "source_status_counts": {
+        "HISTORICAL_PROTOCOL_ONLY": 7,
+        "REUSED_COMPLETE_NOTE_CLAIM_PENDING": 4,
+        "HISTORICAL_GENESIS_RECORD_ONLY": 30,
+        "COMPLETE_FILE_LOCAL_DELTA_CLAIM_PENDING": 26,
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 101
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS",
+      "reader_budget_hold": "Historical body exceeds deep reader limit; retain exact bytes, do not bypass limit."
+    },
+    {
+      "key": "s1.core.runtime",
+      "layer": 1,
+      "need": "component",
+      "body": {
+        "path": "resume-20261128/producers/runtime-v2/body.md",
+        "encoding": "utf-8",
+        "byte_length": 6974,
+        "sha256": "01fddc30b43eca26c191999b44e5cebb030aa7d770743827aa4fd0f5794c5108"
+      },
+      "original_validity": "supported",
+      "reference_count": 13,
+      "source_status_counts": {
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 6,
+        "COMPLETE_FILE_LOCAL_DELTA_CLAIM_PENDING": 6,
+        "HISTORICAL_GENESIS_RECORD_ONLY": 1
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS"
+    },
+    {
+      "key": "s1.core.security",
+      "layer": 1,
+      "need": "evidence",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.core.security.md",
+        "encoding": "utf-8",
+        "byte_length": 7043,
+        "sha256": "dd6e7372b2c26c8c05435db8a55dfa05cd42813a9f105f48dc8b5d702bacbbcf"
+      },
+      "original_validity": "supported",
+      "reference_count": 12,
+      "source_status_counts": {
+        "REUSED_COMPLETE_NOTE_CLAIM_PENDING": 2,
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 2,
+        "REUSED_TARGETED_NOTE_EVIDENCE_HOLD": 1,
+        "COMPLETE_FILE_LOCAL_DELTA_CLAIM_PENDING": 7
+      },
+      "explicit_locator_or_prior_depth_holds": {
+        "REUSED_TARGETED_NOTE_EVIDENCE_HOLD": [
+          {
+            "index": 2,
+            "id": "S1-R-0988"
+          }
+        ]
+      },
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS"
+    },
+    {
+      "key": "s1.core.session-admission",
+      "layer": 1,
+      "need": "component",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.core.session-admission.md",
+        "encoding": "utf-8",
+        "byte_length": 4261,
+        "sha256": "2535bba77505ed74e7dc2759dce815c8e9684e68e2f0a10fa75f9813192e7ae1"
+      },
+      "original_validity": "supported",
+      "reference_count": 10,
+      "source_status_counts": {
+        "REUSED_TARGETED_NOTE_EVIDENCE_HOLD": 1,
+        "REUSED_COMPLETE_NOTE_CLAIM_PENDING": 1,
+        "COMPLETE_FILE_LOCAL_DELTA_CLAIM_PENDING": 6,
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 2
+      },
+      "explicit_locator_or_prior_depth_holds": {
+        "REUSED_TARGETED_NOTE_EVIDENCE_HOLD": [
+          {
+            "index": 0,
+            "id": "S1-R-0950"
+          }
+        ]
+      },
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS"
+    },
+    {
+      "key": "s1.core.session-execution",
+      "layer": 1,
+      "need": "flow",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.core.session-execution.md",
+        "encoding": "utf-8",
+        "byte_length": 4574,
+        "sha256": "470ddb1eacfe7294071893968d7de999c90ea98cb0fd48c48e0730ded51d1663"
+      },
+      "original_validity": "supported",
+      "reference_count": 5,
+      "source_status_counts": {
+        "COMPLETE_FILE_LOCAL_DELTA_CLAIM_PENDING": 4,
+        "REUSED_TARGETED_NOTE_EVIDENCE_HOLD": 1
+      },
+      "explicit_locator_or_prior_depth_holds": {
+        "REUSED_TARGETED_NOTE_EVIDENCE_HOLD": [
+          {
+            "index": 3,
+            "id": "S1-R-0988"
+          }
+        ]
+      },
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS"
+    },
+    {
+      "key": "s1.core.tools",
+      "layer": 1,
+      "need": "component",
+      "body": {
+        "path": "resume-20261128/final/bodies/s1.core.tools.md",
+        "encoding": "utf-8",
+        "byte_length": 5492,
+        "sha256": "338e9c518fe457475f26988d440659531651c0886a3f56bf117bc955b27a1787"
+      },
+      "original_validity": "supported",
+      "reference_count": 8,
+      "source_status_counts": {
+        "COMPLETE_FILE_LOCAL_DELTA_CLAIM_PENDING": 8
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS"
+    },
+    {
+      "key": "s1.runtime.codemode.l1",
+      "layer": 1,
+      "need": "component",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.runtime.codemode.l1.md",
+        "encoding": "utf-8",
+        "byte_length": 3480,
+        "sha256": "be8899d897dec584e7e74c597483dff9417dd1511e00e757e86a05378248487f"
+      },
+      "original_validity": "supported",
+      "reference_count": 35,
+      "source_status_counts": {
+        "REUSED_COMPLETE_NOTE_CLAIM_PENDING": 1,
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 25,
+        "COMPLETE_FILE_LOCAL_DELTA_CLAIM_PENDING": 9
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS"
+    },
+    {
+      "key": "s1.runtime.codemode_openapi.l1",
+      "layer": 1,
+      "need": "component",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.runtime.codemode_openapi.l1.md",
+        "encoding": "utf-8",
+        "byte_length": 2698,
+        "sha256": "0f906322c8952eb43396870be8fea15b2d47146df43a9d604cfd39c9cb293977"
+      },
+      "original_validity": "supported",
+      "reference_count": 10,
+      "source_status_counts": {
+        "REUSED_COMPLETE_NOTE_CLAIM_PENDING": 1,
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 9
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS"
+    },
+    {
+      "key": "s1.runtime.effect_sqlite.l1",
+      "layer": 1,
+      "need": "component",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.runtime.effect_sqlite.l1.md",
+        "encoding": "utf-8",
+        "byte_length": 3558,
+        "sha256": "b1dc22165fbdcee0a5811dc983548ac26f1189adc311e9855cfc22763b7d9597"
+      },
+      "original_validity": "supported",
+      "reference_count": 33,
+      "source_status_counts": {
+        "REUSED_COMPLETE_NOTE_CLAIM_PENDING": 1,
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 32
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS"
+    },
+    {
+      "key": "s1.runtime.guides_intent.l1",
+      "layer": 1,
+      "need": "operational",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.runtime.guides_intent.l1.md",
+        "encoding": "utf-8",
+        "byte_length": 3362,
+        "sha256": "22303bf38d880468d845ec54732c2138f293243058d8cf8f1c6b9152c2587488"
+      },
+      "original_validity": "supported",
+      "reference_count": 15,
+      "source_status_counts": {
+        "REUSED_COMPLETE_NOTE_CLAIM_PENDING": 1,
+        "COMPLETE_FILE_LOCAL_DELTA_CLAIM_PENDING": 12,
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 2
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS"
+    },
+    {
+      "key": "s1.runtime.http_recorder.l1",
+      "layer": 1,
+      "need": "component",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.runtime.http_recorder.l1.md",
+        "encoding": "utf-8",
+        "byte_length": 3464,
+        "sha256": "4857371404625869016238e6ac23fbf7aad5ab0c7538f64df2ebfe91f1935fe7"
+      },
+      "original_validity": "supported",
+      "reference_count": 25,
+      "source_status_counts": {
+        "REUSED_COMPLETE_NOTE_CLAIM_PENDING": 1,
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 24
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS"
+    },
+    {
+      "key": "s1.runtime.llm_providers.l1",
+      "layer": 1,
+      "need": "component",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.runtime.llm_providers.l1.md",
+        "encoding": "utf-8",
+        "byte_length": 4043,
+        "sha256": "5847b8777ad56f974685bf956a2fcf5ea0b189a6aae14721e544336871e1360f"
+      },
+      "original_validity": "supported",
+      "reference_count": 39,
+      "source_status_counts": {
+        "REUSED_COMPLETE_NOTE_CLAIM_PENDING": 1,
+        "COMPLETE_FILE_LOCAL_DELTA_CLAIM_PENDING": 8,
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 30
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS"
+    },
+    {
+      "key": "s1.runtime.llm_recording.l1",
+      "layer": 1,
+      "need": "evidence",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.runtime.llm_recording.l1.md",
+        "encoding": "utf-8",
+        "byte_length": 3042,
+        "sha256": "28e1d579f17b5463c58c701c8f98c0b131bef0b1bbb2390317d30655c837519d"
+      },
+      "original_validity": "supported",
+      "reference_count": 57,
+      "source_status_counts": {
+        "REUSED_COMPLETE_NOTE_CLAIM_PENDING": 1,
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 54,
+        "COMPLETE_FILE_LOCAL_DELTA_CLAIM_PENDING": 2
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS"
+    },
+    {
+      "key": "s1.runtime.llm_turns.l1",
+      "layer": 1,
+      "need": "component",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.runtime.llm_turns.l1.md",
+        "encoding": "utf-8",
+        "byte_length": 3025,
+        "sha256": "c2dacdb2638ff47ffa60a7bb2d7f3e3403f574c0470fc853d45983020d66b831"
+      },
+      "original_validity": "supported",
+      "reference_count": 34,
+      "source_status_counts": {
+        "REUSED_COMPLETE_NOTE_CLAIM_PENDING": 1,
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 24,
+        "COMPLETE_FILE_LOCAL_DELTA_CLAIM_PENDING": 9
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS"
+    },
+    {
+      "key": "s1.runtime.maintenance_intent.l1",
+      "layer": 1,
+      "need": "maintenance",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.runtime.maintenance_intent.l1.md",
+        "encoding": "utf-8",
+        "byte_length": 3852,
+        "sha256": "98d6626bcf2ae923fb8a905cef874bc3e086a42a71abc129a2e9471c0864bcb8"
+      },
+      "original_validity": "supported",
+      "reference_count": 34,
+      "source_status_counts": {
+        "COMPLETE_FILE_LOCAL_DELTA_CLAIM_PENDING": 10,
+        "REUSED_COMPLETE_NOTE_CLAIM_PENDING": 1,
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 23
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS"
+    },
+    {
+      "key": "s1.runtime.plugin.l1",
+      "layer": 1,
+      "need": "component",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.runtime.plugin.l1.md",
+        "encoding": "utf-8",
+        "byte_length": 3392,
+        "sha256": "9c3110e3b15b35e85285cab7f9440b6711110aaac8a1ca936c7ca86263c1e382"
+      },
+      "original_validity": "supported",
+      "reference_count": 46,
+      "source_status_counts": {
+        "REUSED_COMPLETE_NOTE_CLAIM_PENDING": 1,
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 42,
+        "COMPLETE_FILE_LOCAL_DELTA_CLAIM_PENDING": 3
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS"
+    },
+    {
+      "key": "s1.subslice01.config-project-supplement",
+      "layer": 1,
+      "need": "component",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.subslice01.config-project-supplement.md",
+        "encoding": "utf-8",
+        "byte_length": 18797,
+        "sha256": "555549f9971e6b6d8c8edd4799841e3f54259c9289b399da0eeb84336a896b13"
+      },
+      "original_validity": "supported",
+      "reference_count": 93,
+      "source_status_counts": {
+        "REUSED_COMPLETE_NOTE_CLAIM_PENDING": 1,
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 57,
+        "COMPLETE_FILE_LOCAL_DELTA_CLAIM_PENDING": 34,
+        "REUSED_TARGETED_NOTE_EVIDENCE_HOLD": 1
+      },
+      "explicit_locator_or_prior_depth_holds": {
+        "REUSED_TARGETED_NOTE_EVIDENCE_HOLD": [
+          {
+            "index": 76,
+            "id": "S1-R-0950"
+          }
+        ]
+      },
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS"
+    },
+    {
+      "key": "s1.subslice01.runtime-models-economy-completion",
+      "layer": 1,
+      "need": "component",
+      "body": {
+        "path": "resume-20261128/final/bodies/s1.subslice01.runtime-models-economy-completion.md",
+        "encoding": "utf-8",
+        "byte_length": 37774,
+        "sha256": "b508a88285219a8afac0066e5ef80eda06d8397c266dfb6e9294311d74fc659a"
+      },
+      "original_validity": "supported",
+      "reference_count": 236,
+      "source_status_counts": {
+        "COMPLETE_FILE_LOCAL_DELTA_CLAIM_PENDING": 70,
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 159,
+        "MISSING_PATH_HISTORICAL_OR_EQUIVALENCE_HOLD": 6,
+        "REUSED_TARGETED_NOTE_EVIDENCE_HOLD": 1
+      },
+      "explicit_locator_or_prior_depth_holds": {
+        "MISSING_PATH_HISTORICAL_OR_EQUIVALENCE_HOLD": [
+          {
+            "index": 17,
+            "id": "S1-R-0703"
+          },
+          {
+            "index": 18,
+            "id": "S1-R-0704"
+          },
+          {
+            "index": 19,
+            "id": "S1-R-0705"
+          },
+          {
+            "index": 160,
+            "id": "S1-R-1055"
+          },
+          {
+            "index": 176,
+            "id": "S1-R-1190"
+          },
+          {
+            "index": 177,
+            "id": "S1-R-1191"
+          }
+        ],
+        "REUSED_TARGETED_NOTE_EVIDENCE_HOLD": [
+          {
+            "index": 235,
+            "id": "S1-R-0988"
+          }
+        ]
+      },
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS"
+    },
+    {
+      "key": "s1.subslice01.session-state-completion",
+      "layer": 1,
+      "need": "evidence",
+      "body": {
+        "path": "resume-20261128/final/bodies/s1.subslice01.session-state-completion.md",
+        "encoding": "utf-8",
+        "byte_length": 25545,
+        "sha256": "63e94f9f51888a6da00033ebc5c02c76ba24da2a1671b50bc3b57174691920a6"
+      },
+      "original_validity": "supported",
+      "reference_count": 199,
+      "source_status_counts": {
+        "COMPLETE_FILE_LOCAL_DELTA_CLAIM_PENDING": 54,
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 136,
+        "MISSING_PATH_HISTORICAL_OR_EQUIVALENCE_HOLD": 3,
+        "REUSED_TARGETED_NOTE_EVIDENCE_HOLD": 3,
+        "REUSED_COMPLETE_NOTE_CLAIM_PENDING": 3
+      },
+      "explicit_locator_or_prior_depth_holds": {
+        "MISSING_PATH_HISTORICAL_OR_EQUIVALENCE_HOLD": [
+          {
+            "index": 76,
+            "id": "S1-R-0695"
+          },
+          {
+            "index": 77,
+            "id": "S1-R-0696"
+          },
+          {
+            "index": 160,
+            "id": "S1-R-1358"
+          }
+        ],
+        "REUSED_TARGETED_NOTE_EVIDENCE_HOLD": [
+          {
+            "index": 91,
+            "id": "S1-R-0950"
+          },
+          {
+            "index": 95,
+            "id": "S1-R-0954"
+          },
+          {
+            "index": 129,
+            "id": "S1-R-0988"
+          }
+        ]
+      },
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS"
+    },
+    {
+      "key": "s1.subslice03.support",
+      "layer": 1,
+      "need": "entry",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.subslice03.support.md",
+        "encoding": "utf-8",
+        "byte_length": 23025,
+        "sha256": "498a0454418a14977b9b2f4c4f515711d941b6d4bbece13f1baaa8feaa76d378"
+      },
+      "original_validity": "supported",
+      "reference_count": 140,
+      "source_status_counts": {
+        "HISTORICAL_PROTOCOL_ONLY": 7,
+        "REUSED_COMPLETE_NOTE_CLAIM_PENDING": 2,
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 73,
+        "COMPLETE_FILE_LOCAL_DELTA_CLAIM_PENDING": 29,
+        "HISTORICAL_GENESIS_RECORD_ONLY": 28,
+        "VERSION_SUCCESSOR_BYTES_VERIFIED_CLAIM_PENDING": 1
+      },
+      "explicit_locator_or_prior_depth_holds": {
+        "VERSION_SUCCESSOR_BYTES_VERIFIED_CLAIM_PENDING": [
+          {
+            "index": 139,
+            "id": "S1-R-1415"
+          }
+        ]
+      },
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS"
+    },
+    {
+      "key": "s1.subslice02.tools-security-completion",
+      "layer": 1,
+      "need": "component",
+      "body": {
+        "path": "resume-20261128/final/bodies/s1.subslice02.tools-security-completion.md",
+        "encoding": "utf-8",
+        "byte_length": 14154,
+        "sha256": "ea7b09e4a88d3e0d1670b6fa2a2ec91bc14e5dd7da30a26735a2da9e4bc48089"
+      },
+      "original_validity": "supported",
+      "reference_count": 32,
+      "source_status_counts": {
+        "COMPLETE_FILE_LOCAL_DELTA_CLAIM_PENDING": 17,
+        "REUSED_COMPLETE_NOTE_CLAIM_PENDING": 1,
+        "REUSED_TARGETED_NOTE_EVIDENCE_HOLD": 1,
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 13
+      },
+      "explicit_locator_or_prior_depth_holds": {
+        "REUSED_TARGETED_NOTE_EVIDENCE_HOLD": [
+          {
+            "index": 4,
+            "id": "S1-R-0988"
+          }
+        ]
+      },
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS"
+    },
+    {
+      "key": "s1.subslice02.extensions-completion",
+      "layer": 1,
+      "need": "component",
+      "body": {
+        "path": "resume-20261128/final/bodies/s1.subslice02.extensions-completion.md",
+        "encoding": "utf-8",
+        "byte_length": 12543,
+        "sha256": "801e4fb6ab4847fe1161ccc6037b4cce81ac090800312378fc678ce12ee6c796"
+      },
+      "original_validity": "supported",
+      "reference_count": 16,
+      "source_status_counts": {
+        "REUSED_TARGETED_NOTE_EVIDENCE_HOLD": 1,
+        "COMPLETE_FILE_LOCAL_DELTA_CLAIM_PENDING": 8,
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 7
+      },
+      "explicit_locator_or_prior_depth_holds": {
+        "REUSED_TARGETED_NOTE_EVIDENCE_HOLD": [
+          {
+            "index": 0,
+            "id": "S1-R-0789"
+          }
+        ]
+      },
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS"
+    },
+    {
+      "key": "s1.subslice02.capability-completion",
+      "layer": 1,
+      "need": "component",
+      "body": {
+        "path": "resume-20261128/final/bodies/s1.subslice02.capability-completion.md",
+        "encoding": "utf-8",
+        "byte_length": 16925,
+        "sha256": "c97fa6532f7a380090725c57bd1791978258612a80b621889ffe86abdef4df18"
+      },
+      "original_validity": "supported",
+      "reference_count": 28,
+      "source_status_counts": {
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 22,
+        "COMPLETE_FILE_LOCAL_DELTA_CLAIM_PENDING": 6
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "NO_BUILD_PREDECESSORS"
+    },
+    {
+      "key": "s1.subslice03.automation-flow",
+      "layer": 2,
+      "need": "flow",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.subslice03.automation-flow.md",
+        "encoding": "utf-8",
+        "byte_length": 16570,
+        "sha256": "64d97f6da72c92a00ad8e3d91e20a42fd360dbedb502733c0548746462442287"
+      },
+      "original_validity": "supported",
+      "reference_count": 31,
+      "source_status_counts": {
+        "REUSED_COMPLETE_NOTE_CLAIM_PENDING": 1,
+        "HISTORICAL_GENESIS_RECORD_ONLY": 23,
+        "HISTORICAL_PROTOCOL_ONLY": 7
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [
+        "s1.core.automation"
+      ],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice03.boundary-flow",
+      "layer": 2,
+      "need": "flow",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.subslice03.boundary-flow.md",
+        "encoding": "utf-8",
+        "byte_length": 16484,
+        "sha256": "e18fe141b88a3aba6ede8e8a0dd138876161984db36d4b8e5540f9ab329c0771"
+      },
+      "original_validity": "supported",
+      "reference_count": 28,
+      "source_status_counts": {
+        "REUSED_COMPLETE_NOTE_CLAIM_PENDING": 1,
+        "HISTORICAL_GENESIS_RECORD_ONLY": 20,
+        "HISTORICAL_PROTOCOL_ONLY": 7
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [
+        "s1.core.boundaries"
+      ],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice03.research-flow",
+      "layer": 2,
+      "need": "flow",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.subslice03.research-flow.md",
+        "encoding": "utf-8",
+        "byte_length": 17124,
+        "sha256": "f2c19caaa501ea0e135cbbfb4768b4bd68c4e729e5545cb5f80e45c655f52ab7"
+      },
+      "original_validity": "supported",
+      "reference_count": 45,
+      "source_status_counts": {
+        "REUSED_COMPLETE_NOTE_CLAIM_PENDING": 1,
+        "HISTORICAL_GENESIS_RECORD_ONLY": 37,
+        "HISTORICAL_PROTOCOL_ONLY": 7
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [
+        "s1.core.research"
+      ],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice04.domains",
+      "layer": 1,
+      "need": "component",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.subslice04.domains.md",
+        "encoding": "utf-8",
+        "byte_length": 38080,
+        "sha256": "12248d1cc39a27b1655f1a683f02cd1af864f87945300a86b0ee4326227a4edd"
+      },
+      "original_validity": "supported",
+      "reference_count": 190,
+      "source_status_counts": {
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 164,
+        "COMPLETE_FILE_LOCAL_DELTA_CLAIM_PENDING": 19,
+        "REUSED_COMPLETE_NOTE_CLAIM_PENDING": 7
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [
+        "s1.api.server-edge",
+        "s1.api.stream-contract",
+        "s1.api.sdk-composition"
+      ],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice05.extension-contracts.l2",
+      "layer": 2,
+      "need": "component",
+      "body": {
+        "path": "subslices/05-libraries/producers/l2-resume/bodies/extension-contracts.md",
+        "encoding": "utf-8",
+        "byte_length": 9532,
+        "sha256": "59a9f41829855df521efcaf45ff42026f4bf0ff5c227a99a42624808e399d00e"
+      },
+      "original_validity": "supported",
+      "reference_count": 3,
+      "source_status_counts": {
+        "HISTORICAL_GENESIS_RECORD_ONLY": 3
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [
+        "s1.runtime.plugin.l1",
+        "s1.runtime.codemode.l1",
+        "s1.runtime.codemode_openapi.l1"
+      ],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice05.intent-authority.l2",
+      "layer": 2,
+      "need": "maintenance",
+      "body": {
+        "path": "subslices/05-libraries/producers/l2-resume/bodies/intent-authority.md",
+        "encoding": "utf-8",
+        "byte_length": 10351,
+        "sha256": "6a11153074477b25fcc7e10bb40946ef36208449cee279b061bb71dd5880d6f9"
+      },
+      "original_validity": "supported",
+      "reference_count": 4,
+      "source_status_counts": {
+        "HISTORICAL_GENESIS_RECORD_ONLY": 4
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [
+        "s1.runtime.guides_intent.l1",
+        "s1.runtime.maintenance_intent.l1",
+        "s1.core.configuration",
+        "s1.subslice01.config-project-supplement"
+      ],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice05.llm-contracts.l2",
+      "layer": 2,
+      "need": "component",
+      "body": {
+        "path": "subslices/05-libraries/producers/l2-resume/bodies/llm-contracts.md",
+        "encoding": "utf-8",
+        "byte_length": 8399,
+        "sha256": "5a65c4a80bf142d54a5e7eab30718090975d7d0e8d10cd6119340dfc134ed814"
+      },
+      "original_validity": "supported",
+      "reference_count": 5,
+      "source_status_counts": {
+        "HISTORICAL_GENESIS_RECORD_ONLY": 3,
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 2
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [
+        "s1.runtime.llm_turns.l1",
+        "s1.runtime.llm_providers.l1",
+        "s1.core.session-execution"
+      ],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice05.storage-evidence.l2",
+      "layer": 2,
+      "need": "operational",
+      "body": {
+        "path": "subslices/05-libraries/producers/l2-resume/bodies/storage-evidence.md",
+        "encoding": "utf-8",
+        "byte_length": 10414,
+        "sha256": "00d7d75ec6663c382bc8655c6b993d9da29dc4a205691a5f5158c882e1672d40"
+      },
+      "original_validity": "supported",
+      "reference_count": 4,
+      "source_status_counts": {
+        "HISTORICAL_GENESIS_RECORD_ONLY": 4
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [
+        "s1.runtime.effect_sqlite.l1",
+        "s1.runtime.http_recorder.l1",
+        "s1.runtime.llm_recording.l1",
+        "s1.core.persistence"
+      ],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.l2.runtime-ownership",
+      "layer": 2,
+      "need": "component",
+      "body": {
+        "path": "resume-20261128/final/bodies/s1.l2.runtime-ownership.md",
+        "encoding": "utf-8",
+        "byte_length": 9630,
+        "sha256": "aafac31bec0f6830bed0bf0dc5496dacd9284422c2cedad3872beddd9a17a9be"
+      },
+      "original_validity": "supported",
+      "reference_count": 4,
+      "source_status_counts": {
+        "HISTORICAL_GENESIS_RECORD_ONLY": 4
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [
+        "s1.core.runtime",
+        "s1.core.economy",
+        "s1.core.boundaries",
+        "s1.subslice01.runtime-models-economy-completion"
+      ],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice01.session-lifecycle.l2",
+      "layer": 2,
+      "need": "flow",
+      "body": {
+        "path": "resume-20261128/final/bodies/s1.subslice01.session-lifecycle.l2.md",
+        "encoding": "utf-8",
+        "byte_length": 3917,
+        "sha256": "4fe8542015f2639ae9089b9e6c7a35bb5091acc47d968b39f4e67764674264e9"
+      },
+      "original_validity": "supported",
+      "reference_count": 6,
+      "source_status_counts": {
+        "HISTORICAL_GENESIS_RECORD_ONLY": 6
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [
+        "s1.core.session-admission",
+        "s1.core.session-execution",
+        "s1.core.context",
+        "s1.core.persistence",
+        "s1.core.configuration",
+        "s1.api.session-contract",
+        "s1.subslice01.session-state-completion"
+      ],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice02.authority.l2",
+      "layer": 2,
+      "need": "component",
+      "body": {
+        "path": "resume-20261128/final/bodies/s1.subslice02.authority.l2.md",
+        "encoding": "utf-8",
+        "byte_length": 2967,
+        "sha256": "27d7cc16e08f55ac91dea6eebffcb24335a4cba7e41b778497656c8774797aa9"
+      },
+      "original_validity": "supported",
+      "reference_count": 1,
+      "source_status_counts": {
+        "HISTORICAL_GENESIS_RECORD_ONLY": 1
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [
+        "s1.core.tools",
+        "s1.core.security",
+        "s1.core.capability",
+        "s1.core.extensions",
+        "s1.subslice02.tools-security-completion",
+        "s1.subslice02.extensions-completion",
+        "s1.subslice02.capability-completion"
+      ],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice03.automation-impact",
+      "layer": 3,
+      "need": "operational",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.subslice03.automation-impact.md",
+        "encoding": "utf-8",
+        "byte_length": 13666,
+        "sha256": "05aeecb75fb2c4f8afb34fc44cf315490d800ac976eed82100f279ec2402044d"
+      },
+      "original_validity": "supported",
+      "reference_count": 43,
+      "source_status_counts": {
+        "REUSED_COMPLETE_NOTE_CLAIM_PENDING": 1,
+        "HISTORICAL_GENESIS_RECORD_ONLY": 35,
+        "HISTORICAL_PROTOCOL_ONLY": 7
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [
+        "s1.subslice03.automation-flow"
+      ],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice03.research-impact",
+      "layer": 3,
+      "need": "operational",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.subslice03.research-impact.md",
+        "encoding": "utf-8",
+        "byte_length": 13972,
+        "sha256": "4fe6c73bc209b2461f8ef3a342832dd79b5541cf8b2d43afd958bab0327a3d3f"
+      },
+      "original_validity": "supported",
+      "reference_count": 58,
+      "source_status_counts": {
+        "REUSED_COMPLETE_NOTE_CLAIM_PENDING": 1,
+        "HISTORICAL_GENESIS_RECORD_ONLY": 50,
+        "HISTORICAL_PROTOCOL_ONLY": 7
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [
+        "s1.subslice03.research-flow"
+      ],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice04.local-contracts",
+      "layer": 2,
+      "need": "component",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.subslice04.local-contracts.md",
+        "encoding": "utf-8",
+        "byte_length": 6218,
+        "sha256": "5f5ae9a915ec9a43940963ce69f4563a9a85d51e15d111237ff8b5e02a2d5170"
+      },
+      "original_validity": "supported",
+      "reference_count": 1,
+      "source_status_counts": {
+        "REUSED_COMPLETE_NOTE_CLAIM_PENDING": 1
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [
+        "s1.api.codegen",
+        "s1.api.boundaries",
+        "s1.api.client-projection",
+        "s1.api.server-edge",
+        "s1.api.stream-contract",
+        "s1.api.schema-contracts",
+        "s1.api.session-contract",
+        "s1.api.sdk-composition",
+        "s1.api.surface-disposition",
+        "s1.subslice04.domains"
+      ],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.l3.session-provider-flow",
+      "layer": 3,
+      "need": "flow",
+      "body": {
+        "path": "resume-20261128/final/bodies/s1.l3.session-provider-flow.md",
+        "encoding": "utf-8",
+        "byte_length": 8170,
+        "sha256": "07b4766a1d95dce78204b53febafc523cc46e0264733b793a7b8f7cd330eb7ee"
+      },
+      "original_validity": "supported",
+      "reference_count": 2,
+      "source_status_counts": {
+        "HISTORICAL_GENESIS_RECORD_ONLY": 2
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [
+        "s1.subslice01.session-lifecycle.l2",
+        "s1.subslice02.authority.l2",
+        "s1.l2.runtime-ownership",
+        "s1.subslice05.llm-contracts.l2",
+        "s1.core.tools",
+        "s1.core.session-execution"
+      ],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice02.integration.l3",
+      "layer": 3,
+      "need": "flow",
+      "body": {
+        "path": "resume-20261128/final/bodies/s1.subslice02.integration.l3.md",
+        "encoding": "utf-8",
+        "byte_length": 2451,
+        "sha256": "5b6007dfcc857a0c8e049fa5ee1976e94e609022ae85a04f60eaaa2813749a4b"
+      },
+      "original_validity": "supported",
+      "reference_count": 1,
+      "source_status_counts": {
+        "HISTORICAL_GENESIS_RECORD_ONLY": 1
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [
+        "s1.subslice02.authority.l2",
+        "s1.subslice05.extension-contracts.l2"
+      ],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice03.automation-maintenance",
+      "layer": 4,
+      "need": "maintenance",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.subslice03.automation-maintenance.md",
+        "encoding": "utf-8",
+        "byte_length": 13840,
+        "sha256": "8cb4befb0cef6a35002679580d60f1746fdeac26acf45ff08e04942cff83abc7"
+      },
+      "original_validity": "supported",
+      "reference_count": 48,
+      "source_status_counts": {
+        "REUSED_COMPLETE_NOTE_CLAIM_PENDING": 1,
+        "HISTORICAL_GENESIS_RECORD_ONLY": 40,
+        "HISTORICAL_PROTOCOL_ONLY": 7
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [
+        "s1.subslice03.automation-impact"
+      ],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice03.research-maintenance",
+      "layer": 4,
+      "need": "maintenance",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.subslice03.research-maintenance.md",
+        "encoding": "utf-8",
+        "byte_length": 13958,
+        "sha256": "b57970febca6ecd87e6df64586e8a1bf557e112a0761ddc3afc58a92f4fc8025"
+      },
+      "original_validity": "supported",
+      "reference_count": 65,
+      "source_status_counts": {
+        "REUSED_COMPLETE_NOTE_CLAIM_PENDING": 1,
+        "HISTORICAL_GENESIS_RECORD_ONLY": 57,
+        "HISTORICAL_PROTOCOL_ONLY": 7
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [
+        "s1.subslice03.research-impact"
+      ],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice04.integrated-impact",
+      "layer": 3,
+      "need": "flow",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.subslice04.integrated-impact.md",
+        "encoding": "utf-8",
+        "byte_length": 13657,
+        "sha256": "ba532f772f8f2f08be5938caf3ba9856c6f185e79d18fb0ed9d016b9d176f0bd"
+      },
+      "original_validity": "supported",
+      "reference_count": 1,
+      "source_status_counts": {
+        "REUSED_COMPLETE_NOTE_CLAIM_PENDING": 1
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [
+        "s1.subslice04.local-contracts",
+        "s1.api.boundaries",
+        "s1.api.schema-contracts",
+        "s1.api.session-contract",
+        "s1.api.client-projection",
+        "s1.api.codegen",
+        "s1.core.session-admission",
+        "s1.core.session-execution",
+        "s1.core.persistence"
+      ],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice02.ownership.l4",
+      "layer": 4,
+      "need": "operational",
+      "body": {
+        "path": "resume-20261128/final/bodies/s1.subslice02.ownership.l4.md",
+        "encoding": "utf-8",
+        "byte_length": 4259,
+        "sha256": "04413e4b430a8b8040de8028adb7426ddc2459fc8e8c83f68df301b2cd7fed55"
+      },
+      "original_validity": "supported",
+      "reference_count": 1,
+      "source_status_counts": {
+        "HISTORICAL_GENESIS_RECORD_ONLY": 1
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [
+        "s1.subslice02.authority.l2",
+        "s1.subslice02.integration.l3",
+        "s1.subslice02.tools-security-completion"
+      ],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice05.integration.l3",
+      "layer": 3,
+      "need": "flow",
+      "body": {
+        "path": "resume-20261128/final/codemode-o7/integration.l3.md",
+        "encoding": "utf-8",
+        "byte_length": 3944,
+        "sha256": "f7c8cf2d976dad06e4d274d5beb16219672c05441ea82f48ed59e46ea3f2234f"
+      },
+      "original_validity": "supported",
+      "reference_count": 6,
+      "source_status_counts": {
+        "HISTORICAL_GENESIS_RECORD_ONLY": 4,
+        "COMPLETE_FILE_LOCAL_DELTA_CLAIM_PENDING": 1,
+        "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE": 1
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [
+        "s1.subslice05.llm-contracts.l2",
+        "s1.subslice05.extension-contracts.l2",
+        "s1.subslice05.storage-evidence.l2",
+        "s1.subslice05.intent-authority.l2",
+        "s1.subslice02.integration.l3"
+      ],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice03.entry",
+      "layer": 4,
+      "need": "entry",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.subslice03.entry.md",
+        "encoding": "utf-8",
+        "byte_length": 15409,
+        "sha256": "e167d2bc65603a3caffe094f5be269bb428f0636a03e00b66383769566657503"
+      },
+      "original_validity": "supported",
+      "reference_count": 21,
+      "source_status_counts": {
+        "REUSED_COMPLETE_NOTE_CLAIM_PENDING": 1,
+        "HISTORICAL_GENESIS_RECORD_ONLY": 13,
+        "HISTORICAL_PROTOCOL_ONLY": 7
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [
+        "s1.subslice03.support",
+        "s1.subslice03.boundary-flow",
+        "s1.subslice03.automation-maintenance",
+        "s1.subslice03.research-maintenance"
+      ],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice04.maintenance",
+      "layer": 4,
+      "need": "maintenance",
+      "body": {
+        "path": "resume-20261128/selected/bodies/s1.subslice04.maintenance.md",
+        "encoding": "utf-8",
+        "byte_length": 10033,
+        "sha256": "ce0f86d365df573cf89218da7fee86009d1a37c65c775735c02a68079d38160e"
+      },
+      "original_validity": "supported",
+      "reference_count": 1,
+      "source_status_counts": {
+        "REUSED_COMPLETE_NOTE_CLAIM_PENDING": 1
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [
+        "s1.subslice04.integrated-impact",
+        "s1.subslice04.local-contracts",
+        "s1.api.boundaries",
+        "s1.api.codegen",
+        "s1.core.session-admission",
+        "s1.core.session-execution",
+        "s1.core.persistence"
+      ],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice05.ownership.l4",
+      "layer": 4,
+      "need": "maintenance",
+      "body": {
+        "path": "resume-20261128/final/bodies/s1.subslice05.ownership.l4.md",
+        "encoding": "utf-8",
+        "byte_length": 3118,
+        "sha256": "7f1b6d4ab4d3c7bc1c9c83cef75d1fdc2f433b50c1020ab6ef886a62ec4886e7"
+      },
+      "original_validity": "supported",
+      "reference_count": 2,
+      "source_status_counts": {
+        "HISTORICAL_GENESIS_RECORD_ONLY": 2
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [
+        "s1.subslice05.integration.l3",
+        "s1.subslice05.storage-evidence.l2"
+      ],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.l3.ownership-impact-map",
+      "layer": 3,
+      "need": "ownership",
+      "body": {
+        "path": "resume-20261128/final/bodies/s1.l3.ownership-impact-map.md",
+        "encoding": "utf-8",
+        "byte_length": 9192,
+        "sha256": "7c5d80d7fefbd788c2573f7c2d57c0f645a67814999086a53aad81bd428bf2fe"
+      },
+      "original_validity": "supported",
+      "reference_count": 9,
+      "source_status_counts": {
+        "HISTORICAL_GENESIS_RECORD_ONLY": 9
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [
+        "s1.subslice01.session-lifecycle.l2",
+        "s1.subslice02.authority.l2",
+        "s1.subslice03.automation-flow",
+        "s1.subslice03.research-flow",
+        "s1.l2.runtime-ownership",
+        "s1.subslice04.local-contracts",
+        "s1.subslice04.integrated-impact",
+        "s1.subslice05.llm-contracts.l2",
+        "s1.subslice05.integration.l3",
+        "s1.subslice01.config-project-supplement",
+        "s1.api.codegen",
+        "s1.api.stream-contract",
+        "s1.subslice05.storage-evidence.l2"
+      ],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.l4.safe-change",
+      "layer": 4,
+      "need": "maintenance",
+      "body": {
+        "path": "resume-20261128/final/bodies/s1.l4.safe-change.md",
+        "encoding": "utf-8",
+        "byte_length": 13470,
+        "sha256": "1dfc5d41cbc5fc54019337052efe7beeff8fe695b81e41f23760c40adb715e09"
+      },
+      "original_validity": "supported",
+      "reference_count": 4,
+      "source_status_counts": {
+        "HISTORICAL_GENESIS_RECORD_ONLY": 4
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [
+        "s1.l3.session-provider-flow",
+        "s1.subslice04.integrated-impact",
+        "s1.subslice01.session-lifecycle.l2",
+        "s1.subslice05.integration.l3",
+        "s1.l3.ownership-impact-map",
+        "s1.l2.runtime-ownership",
+        "s1.api.codegen",
+        "s1.core.persistence",
+        "s1.subslice01.session-state-completion",
+        "s1.subslice05.storage-evidence.l2"
+      ],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.l4.ownership-entry",
+      "layer": 4,
+      "need": "entry",
+      "body": {
+        "path": "resume-20261128/final/bodies/s1.l4.ownership-entry.md",
+        "encoding": "utf-8",
+        "byte_length": 11204,
+        "sha256": "22f59f0b4935ad6ffbceca24fe6e83d50031479c0b34e06b9805479dad1ecd65"
+      },
+      "original_validity": "supported",
+      "reference_count": 3,
+      "source_status_counts": {
+        "HISTORICAL_GENESIS_RECORD_ONLY": 3
+      },
+      "explicit_locator_or_prior_depth_holds": {},
+      "build_predecessors": [
+        "s1.l3.session-provider-flow",
+        "s1.subslice04.integrated-impact",
+        "s1.subslice01.session-lifecycle.l2",
+        "s1.subslice05.integration.l3",
+        "s1.l3.ownership-impact-map",
+        "s1.l2.runtime-ownership",
+        "s1.subslice03.research-flow",
+        "s1.subslice03.automation-flow"
+      ],
+      "body_review_status": "NOT_STARTED",
+      "admission": "PENDING",
+      "predecessor_gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION"
+    }
+  ],
+  "limits": [
+    "These are evidence routing and dependency states, not claim adjudications. An identical source may support only a subset of a historical claim. Test declarations and historical review receipts do not prove present execution or new semantic acceptance.",
+    "All 69 original artifact identities, ordered occurrence counts and predecessor links are retained. Occurrence-level detail remains in the immutable routing/package, not copied into a second source of truth.",
+    "For changed and reused sources use exact note locators; do not silently promote targeted prior notes. Missing-current-path entries must retain historical status or explicit hold. No product source changes, model judgments, runtime binding, publication or activation."
+  ],
+  "state": "BODY_REVIEW_INTAKE_RECONCILED_NOT_ADMITTED"
+}
