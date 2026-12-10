@@ -1,9 +1,10 @@
 export * as ZCodeAccount from "./account"
 
-import type { AppProcess } from "@orchestra/core/process"
+import { AppProcess } from "@orchestra/core/process"
 import { ExecutionHost } from "@orchestra/core/session/runner"
 import { CliObservation } from "@orchestra/engine-common/cli-observation"
 import { Effect } from "effect"
+import { ZCodeLogin } from "./login"
 
 export type Options = CliObservation.Options
 export type Observation = {
@@ -36,4 +37,36 @@ export function observe(options: Options): Effect.Effect<Observation, never, App
       return unknown
     }
   }))
+}
+
+/**
+ * Private account-service factory for qualification. The caller must instantiate it once in a
+ * global account-service Scope, not once per Location, and supply a trusted executable and cwd.
+ * The existing native process owner performs all login operations. The doctor observation remains
+ * installation-only even after a completed login; no cached authentication or credential access.
+ */
+export function make(options: Options) {
+  return Effect.gen(function* () {
+    const processes = yield* AppProcess.Service
+    const fixed: Options = { executable: options.executable, cwd: options.cwd, env: { ...options.env } }
+    const authorization = yield* ZCodeLogin.makeAuthorization(fixed)
+    let closed = false
+    yield* Effect.addFinalizer(() => Effect.sync(() => { closed = true }))
+    const observation = Effect.suspend(() => closed ? Effect.succeed(unknown) : observe(fixed))
+      .pipe(Effect.provideService(AppProcess.Service, processes))
+    return {
+      observe: observation.pipe(Effect.map((value) => value.account)),
+      login: "supported",
+      signIn: {
+        kind: "browser-only",
+        start: Effect.gen(function* () {
+          if ((yield* observation).account.installation !== "installed" || closed)
+            return yield* Effect.fail(new Error("Official ZCode installation could not be verified"))
+          return yield* authorization.start
+        }).pipe(Effect.provideService(AppProcess.Service, processes)),
+        status: (id) => Effect.suspend(() => closed ? Effect.succeed(undefined) : authorization.status(id)),
+        cancel: (id) => Effect.suspend(() => closed ? Effect.succeed(undefined) : authorization.cancel(id)),
+      },
+    } satisfies ExecutionHost.AccountPort
+  })
 }

@@ -2,6 +2,16 @@
 import { appendFileSync, writeFileSync } from "node:fs"
 
 const args = process.argv.slice(2)
+if (args.join(" ") === "doctor --json") {
+  appendFileSync(process.env.FIXTURE_DOCTORS!, String(process.pid) + "\n")
+  if (process.env.FIXTURE_MODE === "doctor-unavailable") process.exit(1)
+  process.stdout.write(JSON.stringify({
+    cli: { name: "zcode", processName: "zcode-cli", version: "1.2.3" },
+    runtime: { sea: true, cwd: "/private-fixture" },
+    packaging: { default: "node-bundle", sea: "optional" },
+  }) + "\n")
+  process.exit(0)
+}
 if (args.join(" ") !== "login zai --no-browser --json") process.exit(97)
 writeFileSync(process.env.FIXTURE_PID!, String(process.pid))
 appendFileSync(process.env.FIXTURE_SPAWNS!, String(process.pid) + "\n")

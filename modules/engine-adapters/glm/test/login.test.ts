@@ -8,6 +8,10 @@ import { AppProcess } from "@orchestra/core/process"
 import { expectSpawn } from "@orchestra/core/test/fixture/omni-expect"
 import { Cause, Effect, Exit, Fiber } from "effect"
 import { ZCodeLogin } from "../src/login"
+import { ZCodeAccount } from "../src/account"
+import { ZCodeHost } from "../src/host"
+import { ExecutionHost } from "@orchestra/core/session/runner"
+import { ProviderV2 } from "@orchestra/core/provider"
 
 const processes = AppNodeBuilder.build(AppProcess.node)
 const run = <A, E>(effect: Effect.Effect<A, E, AppProcess.Service>) =>
@@ -21,15 +25,17 @@ async function fixture(mode: string) {
   const pidFile = path.join(cwd, "pid")
   const requests = path.join(cwd, "requests")
   const spawns = path.join(cwd, "spawns")
+  const doctors = path.join(cwd, "doctors")
   await writeFile(executable, '#!/bin/sh\nexec "$FIXTURE_BUN" "$FIXTURE_PEER" "$@"\n')
   await chmod(executable, 0o700)
   return {
     options: { executable, cwd, env: {
       FIXTURE_BUN: process.execPath, FIXTURE_PEER: fileURLToPath(new URL("./fixture/login-peer.ts", import.meta.url)),
-      FIXTURE_PID: pidFile, FIXTURE_REQUESTS: requests, FIXTURE_MODE: mode, FIXTURE_SPAWNS: spawns,
+      FIXTURE_PID: pidFile, FIXTURE_REQUESTS: requests, FIXTURE_MODE: mode, FIXTURE_SPAWNS: spawns, FIXTURE_DOCTORS: doctors,
     } },
     pid: async () => Number(await readFile(pidFile, "utf8")),
     requests: async () => JSON.parse(await readFile(requests, "utf8")),
+    doctors: async () => (await readFile(doctors, "utf8")).trim().split("\n").filter(Boolean).map(Number),
     spawns: async () => {
       try { return (await readFile(spawns, "utf8")).trim().split("\n").filter(Boolean).map(Number) }
       catch (error) { if ((error as { code?: string }).code === "ENOENT") return []; throw error }
@@ -248,4 +254,87 @@ test.skipIf(process.platform !== "linux")("interrupted startup before URL joins 
     expect(Exit.isFailure(yield* Fiber.await(second))).toBe(true)
     expect(gone(all[1])).toBe(true)
   })).pipe(Effect.timeout("15 seconds")))
+})
+
+
+test.skipIf(process.platform !== "linux")("one account service owns authorization across two real ExecutionHost registries", async () => {
+  expectSpawn(import.meta.path)
+  await using f = await fixture("stall")
+  await run(Effect.scoped(Effect.gen(function* () {
+    const account = yield* ZCodeAccount.make(f.options)
+    const providerID = ProviderV2.ID.make("fixture-zai")
+    const firstHost = ZCodeHost.make(account, providerID)
+    const secondHost = ZCodeHost.make(account, providerID)
+    const first = ExecutionHost.of([firstHost])
+    const second = ExecutionHost.of([secondHost])
+    expect(firstHost).not.toBe(secondHost)
+    expect(firstHost.account).toBe(secondHost.account)
+    expect(ExecutionHost.qualified(firstHost)).toBe(false)
+    expect(yield* firstHost.describeModel({})).toEqual({ status: "unavailable", reason: "host-unavailable" })
+    expect(yield* ExecutionHost.status(first, ZCodeHost.ID)).toEqual({
+      id: ZCodeHost.ID, providerID, registration: "registered", qualification: "unqualified",
+      account: { installation: "installed", authentication: "unknown" }, login: "supported",
+    })
+    expect(yield* Effect.promise(f.spawns)).toEqual([])
+    const receipt = yield* ExecutionHost.startLogin(first, ZCodeHost.ID)
+    expect(receipt.kind).toBe("browser-only")
+    expect(receipt.url).toBe(expectedURL)
+    const attemptID = receipt.attemptID
+    if (!attemptID) throw new Error("Missing exact attempt identity")
+    expect(yield* ExecutionHost.loginAttempt(second, ZCodeHost.ID, attemptID, "status")).toBe("pending")
+    expect((yield* ExecutionHost.startLogin(second, ZCodeHost.ID).pipe(Effect.flip)).reason).toBe("failed")
+    expect((yield* ExecutionHost.submitLoginCode(second, ZCodeHost.ID, "fixture").pipe(Effect.flip)).reason).toBe("unavailable")
+    const pids = yield* Effect.promise(f.spawns)
+    expect(pids).toHaveLength(1)
+    expect(gone(pids[0])).toBe(false)
+    expect(yield* ExecutionHost.loginAttempt(second, ZCodeHost.ID, attemptID, "cancel")).toBe("cancelled")
+    expect(gone(pids[0])).toBe(true)
+    expect(yield* ExecutionHost.loginAttempt(first, ZCodeHost.ID, attemptID, "status")).toBe("cancelled")
+    expect(yield* account.observe).toEqual({ installation: "installed", authentication: "unknown" })
+    expect((yield* Effect.promise(f.doctors)).every(gone)).toBe(true)
+    expect(ExecutionHost.qualified(secondHost)).toBe(false)
+  })).pipe(Effect.timeout("20 seconds")))
+})
+
+test.skipIf(process.platform !== "linux")("account service requires verified installation before starting native authorization", async () => {
+  expectSpawn(import.meta.path)
+  await using f = await fixture("doctor-unavailable")
+  await run(Effect.scoped(Effect.gen(function* () {
+    const account = yield* ZCodeAccount.make(f.options)
+    const registry = ExecutionHost.of([ZCodeHost.make(account, ProviderV2.ID.make("fixture-zai"))])
+    expect(yield* account.observe).toEqual(ExecutionHost.UNKNOWN_ACCOUNT)
+    expect((yield* ExecutionHost.startLogin(registry, ZCodeHost.ID).pipe(Effect.flip)).reason).toBe("failed")
+    expect(yield* Effect.promise(f.spawns)).toEqual([])
+    expect((yield* Effect.promise(f.doctors)).every(gone)).toBe(true)
+  })).pipe(Effect.timeout("10 seconds")))
+})
+
+test.skipIf(process.platform !== "linux")("native completion does not establish account authentication or model qualification", async () => {
+  expectSpawn(import.meta.path)
+  await using f = await fixture("normal")
+  const account = await run(Effect.scoped(Effect.gen(function* () {
+    const account = yield* ZCodeAccount.make(f.options)
+    const host = ZCodeHost.make(account, ProviderV2.ID.make("fixture-zai"))
+    const registry = ExecutionHost.of([host])
+    const receipt = yield* ExecutionHost.startLogin(registry, ZCodeHost.ID)
+    if (!receipt.attemptID) throw new Error("Missing exact attempt identity")
+    for (;;) {
+      const status = yield* ExecutionHost.loginAttempt(registry, ZCodeHost.ID, receipt.attemptID, "status")
+      if (status !== "pending") {
+        expect(status).toBe("completed")
+        break
+      }
+      yield* Effect.sleep("20 millis")
+    }
+    expect((yield* ExecutionHost.status(registry, ZCodeHost.ID))).toMatchObject({
+      account: { installation: "installed", authentication: "unknown" }, qualification: "unqualified",
+    })
+    expect(yield* host.describeModel({})).toEqual({ status: "unavailable", reason: "host-unavailable" })
+    expect(gone(yield* awaitPid(f))).toBe(true)
+    return account
+  })).pipe(Effect.timeout("15 seconds")))
+  expect(await run(account.observe)).toEqual(ExecutionHost.UNKNOWN_ACCOUNT)
+  const registry = ExecutionHost.of([ZCodeHost.make(account, ProviderV2.ID.make("fixture-zai"))])
+  expect((await run(ExecutionHost.startLogin(registry, ZCodeHost.ID).pipe(Effect.flip))).reason).toBe("failed")
+  expect(await f.spawns()).toHaveLength(1)
 })
