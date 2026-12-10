@@ -721,17 +721,22 @@ it.live("Plugin Mode generic login wire: selected adapter owns sign-in and legac
     const browser = yield* fixture.request(base + "/wire-browser-only/login", {})
     expect(browser.status).toBe(200)
     const receipt = (yield* json(browser)) as { location: { directory: string }; data: { attemptID: string } }
+    // Bun's asymmetric object matcher can mutate the received nested value. Keep the actual
+    // opaque ID for subsequent wire requests and validate it with the canonical schema.
+    const attemptID = receipt.data.attemptID
+    const wire = yield* Effect.promise(() => import("@orchestra/schema/model-execution"))
+    expect(Schema.is(wire.ModelExecution.HostLoginAttemptID)(attemptID)).toBe(true)
     expect(receipt).toMatchObject({
       location: { directory: fixture.directory },
-      data: { kind: "browser-only", url: "https://login.example.test/browser", attemptID: expect.any(String) },
+      data: { kind: "browser-only", url: "https://login.example.test/browser", attemptID },
     })
-    const attempt = base + "/wire-browser-only/login/" + receipt.data.attemptID
+    const attempt = base + "/wire-browser-only/login/" + attemptID
     expect((yield* fixture.request(base + "/wire-browser-only/login", {})).status).toBe(503)
     expect(yield* json(yield* fixture.request(attempt + "/status"))).toMatchObject({ data: "pending" })
     const stale = base + "/wire-browser-only/login/22222222-2222-4222-8222-222222222222"
     expect(yield* json(yield* fixture.request(stale + "/cancel", {}))).toMatchObject({ data: null })
     expect(yield* json(yield* fixture.request(attempt + "/status"))).toMatchObject({ data: "pending" })
-    expect((yield* fixture.request(base + "/claude-code/login/" + receipt.data.attemptID + "/cancel", {})).status).toBe(503)
+    expect((yield* fixture.request(base + "/claude-code/login/" + attemptID + "/cancel", {})).status).toBe(503)
     expect((yield* fixture.request(base + "/wire-browser-only/login/invalid/cancel", {})).status).toBe(400)
     expect(yield* json(yield* fixture.request(attempt + "/cancel", {}))).toMatchObject({ data: "cancelled" })
     expect(yield* json(yield* fixture.request(attempt + "/cancel", {}))).toMatchObject({ data: "cancelled" })
