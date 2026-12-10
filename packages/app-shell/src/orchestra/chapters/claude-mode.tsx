@@ -149,7 +149,7 @@ export function ClaudeModeSection(props: { directory?: string }) {
   const submit = async () => {
     const attempt = state.attempt
     const code = state.code.trim()
-    if (!attempt || state.signing !== attempt.engine || !code || state.sending) return
+    if (attempt?.kind !== "browser-code" || state.signing !== attempt.engine || !code || state.sending) return
     const epoch = actionEpoch
     setState({ sending: true, error: undefined })
     const result = await submitHostSignIn(providers(), attempt, code)
@@ -284,28 +284,37 @@ export function ClaudeModeSection(props: { directory?: string }) {
               <Show when={state.attempt?.url}>
                 {(url) => (
                   <button type="button" class="mx-link" onClick={() => platform.openExternal(url())}>
-                    {language.t("orchestra.providers.claudeMode.fallback")}
+                    {language.t(state.attempt?.kind === "browser-only"
+                      ? "orchestra.providers.claudeMode.browserOnly.open"
+                      : "orchestra.providers.claudeMode.fallback")}
                   </button>
                 )}
               </Show>
-              <label class="mx-field">
-                <span>{language.t("orchestra.providers.claudeMode.code")}</span>
-                <input
-                  autocomplete="off"
-                  dir="ltr"
-                  spellcheck={false}
-                  value={state.code}
-                  disabled={!state.attempt || state.sending}
-                  onInput={(event) => setState("code", event.currentTarget.value)}
-                />
-              </label>
+              <Show when={state.attempt?.kind === "browser-code"}>
+                <label class="mx-field">
+                  <span>{language.t("orchestra.providers.claudeMode.code")}</span>
+                  <input
+                    autocomplete="off"
+                    dir="ltr"
+                    spellcheck={false}
+                    value={state.code}
+                    disabled={state.sending}
+                    onInput={(event) => setState("code", event.currentTarget.value)}
+                  />
+                </label>
+              </Show>
+              <Show when={state.attempt?.kind === "browser-only"}>
+                <small>{language.t("orchestra.providers.claudeMode.browserOnly.instructions")}</small>
+              </Show>
             </div>
-            <button type="submit" class="mx-btn primary" disabled={!state.attempt || !state.code.trim() || state.sending}>
-              {language.t("orchestra.providers.claudeMode.submit")}
-            </button>
-            <button type="button" class="mx-btn" onClick={cancel}>
-              {language.t("common.cancel")}
-            </button>
+            <Show when={state.attempt?.kind === "browser-code"}>
+              <button type="submit" class="mx-btn primary" disabled={!state.code.trim() || state.sending}>
+                {language.t("orchestra.providers.claudeMode.submit")}
+              </button>
+              <button type="button" class="mx-btn" onClick={cancel}>
+                {language.t("common.cancel")}
+              </button>
+            </Show>
           </form>
         </Show>
         <Show when={state.error}>

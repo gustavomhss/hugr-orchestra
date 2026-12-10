@@ -120,6 +120,7 @@ export type HostLoginAttempt = {
   readonly engine: string
   readonly directory?: string
   readonly route: "host" | "legacy"
+  readonly kind: ModelExecution.HostLoginStart["kind"]
   readonly url: string
 }
 
@@ -130,7 +131,7 @@ function safeURL(value: unknown) {
   return value
 }
 
-/** Resolve exactly one official browser-code flow. A missing modern Claude route permits a legacy start;
+/** Resolve exactly one official browser authorization flow. A missing modern Claude route permits a legacy start;
  * a refused, failed, malformed or ambiguous request must never start another sign-in.
  */
 export async function startHostSignIn(providers: ClaudeProviders & HostProviders, inventory: HostInventory | undefined,
@@ -141,17 +142,19 @@ export async function startHostSignIn(providers: ClaudeProviders & HostProviders
     if (engine !== "claude-code") return { error: undefined }
     try {
       const response = await providers.claudeCodeLogin()
-      return { attempt: { engine, directory, route: "legacy" as const, url: safeURL(response.url) } }
+      return { attempt: { engine, directory, route: "legacy" as const, kind: "browser-code" as const, url: safeURL(response.url) } }
     } catch (error) {
       return { error }
     }
   }
   if (inventory?.kind === "legacy") return legacy()
-  if (!providers.executionHostLogin || !providers.executionHostLoginCode) return legacy()
+  if (!providers.executionHostLogin) return legacy()
   try {
     const response = await providers.executionHostLogin({ engine, location })
     const data = Schema.decodeUnknownSync(ModelExecution.HostLoginStart)(response.data)
-    return { attempt: { engine, directory, route: "host", url: safeURL(data.url) } }
+    // A started modern flow never falls back to a second authorization attempt.
+    if (data.kind === "browser-code" && !providers.executionHostLoginCode) return { error: undefined }
+    return { attempt: { engine, directory, route: "host", kind: data.kind, url: safeURL(data.url) } }
   } catch (error) {
     if (engine === "claude-code" && missingRoute(error)) return legacy()
     return { error }
@@ -160,6 +163,7 @@ export async function startHostSignIn(providers: ClaudeProviders & HostProviders
 
 /** The code must follow the exact route and Location that opened the sign-in. Never retry on a different route. */
 export async function submitHostSignIn(providers: ClaudeProviders & HostProviders, attempt: HostLoginAttempt, code: string) {
+  if (attempt.kind !== "browser-code") return { error: undefined } as const
   const clean = code.trim()
   if (!clean || clean.length > 4096 || /[\x00-\x1f\x7f]/.test(clean)) return { error: undefined } as const
   if (attempt.route === "legacy")

@@ -15,6 +15,7 @@ type Mock = {
   engine?: string
   claude?: { signedIn: boolean; loginError?: string }
   legacyLogin?: boolean
+  loginKind?: "browser-code" | "browser-only"
   hosts?: ProvidersExecutionHostsOutput["data"]
 }
 
@@ -349,6 +350,44 @@ test("v2: another registered harness signs in without selecting an unqualified e
   expect(patches(mock)).toEqual([])
 })
 
+test("v2: browser-only harness authorization observes native completion without a code or engine switch", async ({ page }) => {
+  const mock: Mock = { calls: [], loginKind: "browser-only", hosts: [
+    { id: "fixture-browser", registration: "registered", providerID: "google", qualification: "unqualified",
+      account: { installation: "installed", authentication: "signed-out" }, login: "supported" },
+  ] }
+  await setup(page, mock)
+  await openProviders(page)
+  const section = page.locator("[data-providers-claude-mode]")
+  const account = section.locator('[data-providers-host-account="fixture-browser"]')
+  await page.evaluate(() => {
+    const opened: string[] = []
+    Object.assign(window, { opened })
+    window.open = (url) => { opened.push(String(url)); return null }
+  })
+  const opened = () => page.evaluate(() => (window as unknown as { opened: string[] }).opened)
+  await account.getByRole("button", { name: "Sign in to fixture-browser" }).click()
+  const form = section.locator('[data-providers-host-signin="fixture-browser"]')
+  await expect(form.getByRole("button", { name: "Open the sign-in page" })).toBeEnabled()
+  expect(await opened()).toEqual([])
+  await expect(form.getByLabel("Paste the code from the sign-in page")).toHaveCount(0)
+  await expect(form.getByRole("button", { name: "Submit code" })).toHaveCount(0)
+  await expect(form.getByRole("button", { name: "Cancel" })).toHaveCount(0)
+  await form.getByRole("button", { name: "Open the sign-in page" }).click()
+  await expect.poll(opened).toEqual(["https://claude.example.test/login"])
+  await expect(account.getByText("Not signed in")).toBeVisible()
+  mock.hosts = mock.hosts?.map((host) => host.registration === "registered"
+    ? { ...host, account: { ...host.account, authentication: "signed-in" } } : host)
+  await expect(account.getByText("Signed in", { exact: true })).toBeVisible()
+  await expect(form).toHaveCount(0)
+  const engine = section.getByRole("combobox", { name: "Maestro execution mode" })
+  await expect(engine).toHaveValue("orchestra")
+  await expect(engine.locator('option[value="fixture-browser"]')).toHaveJSProperty("disabled", true)
+  expect(mock.calls.filter((call) => call.path.includes("/login")).map((call) => call.path)).toEqual([
+    "/api/provider/execution-hosts/fixture-browser/login",
+  ])
+  expect(patches(mock)).toEqual([])
+})
+
 function body(call: Call) {
   return call.body as { methodID?: string; inputs?: Record<string, string> }
 }
@@ -452,6 +491,7 @@ async function setup(page: Page, mock: Mock, scheme: "dark" | "light" = "dark") 
       if (!claude && (!host || host.registration !== "registered" || host.login !== "supported"))
         return json(route, { _tag: "ServiceUnavailableError", message: "Official harness sign-in is unavailable" }, 503)
       if (login[2]) {
+        if (mock.loginKind === "browser-only") return json(route, { _tag: "ServiceUnavailableError", message: "Code submission is unavailable" }, 503)
         if (claude) claude.signedIn = true
         if (host?.registration === "registered") mock.hosts = mock.hosts?.map((item) => item.id === id
           ? { ...host, account: { ...host.account, authentication: "signed-in" } } : item)
@@ -459,7 +499,7 @@ async function setup(page: Page, mock: Mock, scheme: "dark" | "light" = "dark") 
       }
       return claude?.loginError
         ? json(route, { _tag: "ServiceUnavailableError", message: claude.loginError }, 503)
-        : json(route, { location, data: { kind: "browser-code", url: "https://claude.example.test/login" } })
+        : json(route, { location, data: { kind: mock.loginKind ?? "browser-code", url: "https://claude.example.test/login" } })
     }
     if (path === "/api/provider/claude-code/account" && mock.claude)
       return json(

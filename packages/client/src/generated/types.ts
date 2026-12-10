@@ -2473,7 +2473,7 @@ export type ProvidersExecutionHostLoginOutput = {
     readonly workspaceID?: string
     readonly project: { readonly id: string; readonly directory: string }
   }
-  readonly data: { readonly kind: "browser-code"; readonly url: string }
+  readonly data: { readonly kind: "browser-code" | "browser-only"; readonly url: string }
 }
 
 export type ProvidersExecutionHostLoginCodeInput = {

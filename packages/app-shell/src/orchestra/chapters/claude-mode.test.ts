@@ -235,7 +235,7 @@ test("generic login and code use the selected registered host and captured Locat
   }
   expect(canSignInHost(loginInventory, "fixture-other")).toBe(true)
   const result = await startHostSignIn(client, loginInventory, "fixture-other", "/repo/login")
-  expect(result).toEqual({ attempt: { engine: "fixture-other", directory: "/repo/login", route: "host", url: loginURL } })
+  expect(result).toEqual({ attempt: { engine: "fixture-other", directory: "/repo/login", route: "host", kind: "browser-code", url: loginURL } })
   if (!("attempt" in result)) throw new Error("Login did not start")
   expect(await submitHostSignIn(client, result.attempt, " fixture#state ")).toEqual({ delivered: true })
   for (const id of ["fixture-blocked", "missing", "orchestra"])
@@ -274,3 +274,30 @@ test("only an explicitly missing modern Claude start can fall back; code remains
   expect(await startHostSignIn(client, { kind: "unavailable" }, "claude-code")).toEqual({ error: undefined })
   expect(legacyCalls).toEqual(["start", "code"])
 })
+
+
+test("browser-only authorization requires no code transport and never submits a code or selects an engine", async () => {
+  const calls: unknown[] = []
+  const client: ClaudeProviders & HostProviders = {
+    ...providers({
+      claudeCodeLogin: async () => { calls.push("legacy-start"); return { url: loginURL } },
+      claudeCodeLoginCode: async () => { calls.push("legacy-code"); return true },
+    }),
+    executionHostLogin: async (input) => {
+      calls.push(["start", input])
+      return { location: loginLocation, data: { kind: "browser-only", url: loginURL } }
+    },
+  }
+  const result = await startHostSignIn(client, loginInventory, "fixture-other", "/repo/login")
+  expect(result).toEqual({ attempt: { engine: "fixture-other", directory: "/repo/login", route: "host",
+    kind: "browser-only", url: loginURL } })
+  if (!("attempt" in result)) throw new Error("Browser authorization did not start")
+  expect(await submitHostSignIn({ ...client, executionHostLoginCode: async () => {
+    calls.push("modern-code"); return { location: loginLocation, data: true }
+  } }, result.attempt, "fixture#state")).toEqual({ error: undefined })
+  expect(await submitHostSignIn(client, { ...result.attempt, engine: "claude-code", route: "legacy" }, "fixture"))
+    .toEqual({ error: undefined })
+  expect(mayChooseHost(loginInventory, "fixture-other")).toBe(false)
+  expect(calls).toEqual([["start", { engine: "fixture-other", location: { directory: "/repo/login" } }]])
+})
+
