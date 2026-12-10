@@ -1,0 +1,608 @@
+{
+  "schema": "genesis-s1-shared-source-delta-notes/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "routing": {
+    "path": "docs/atlas-genesis-requalification/s1-shared-source-routing-61.json",
+    "git_blob_sha": "0f070907138762ce8dd160bdcc98edd0ff1d0b29",
+    "commit": "59abbd7b1945fe21754e069069f9bfc808412e17"
+  },
+  "previous": {
+    "path": "docs/atlas-genesis-requalification/s1-static-comparison-followup-72.json",
+    "git_blob_sha": "823421461ea31a0bc8ce6f42c11d64a0f7c8933b",
+    "commit": "59abbd7b1945fe21754e069069f9bfc808412e17"
+  },
+  "counts": {
+    "noted_groups": 22,
+    "noted_edges": 22,
+    "complete_static_comparisons": 22,
+    "targeted_static_comparisons": 0,
+    "targeted_edges": 0,
+    "cumulative_noted_groups": 195,
+    "cumulative_noted_edges": 359,
+    "cumulative_complete_static_comparisons": 195,
+    "cumulative_targeted_static_comparisons": 0,
+    "cumulative_targeted_edges": 0,
+    "groups_without_notes": 196,
+    "edges_without_notes": 196
+  },
+  "entries": [
+    {
+      "id": "S1-R-0545",
+      "path": "packages/core/src/board/tools.ts",
+      "historical_git_blob": "d1ba07e4231da173fb5aa5478375cba7f99c00b4",
+      "historical_sha256": "87638e1e13b803490987df2a5d33fd39e9c899ad7208a7b9d54d6f0635463eb5",
+      "current_git_blob": "2315222030f00a871b788ebe8513b4c7309feddf",
+      "consumers": [
+        {
+          "key": "s1.core.automation",
+          "index": 157,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 162,
+        "current_line_slots": 196,
+        "removed_line_operations": 8,
+        "added_line_operations": 42,
+        "git_blob_pair_matched": true
+      },
+      "note": "Board tool declarations now distinguish creation and move requests by any seat from Maestro-only updates and movement. Invocation-derived writer identity is passed to Board; review-tier/unavailable settings and scoped CI obligation descriptions expand, including workflow request and attempt evidence and diagnostic file selections.",
+      "remaining": "Board service authorization, request projection, provenance and receipt behavior need separate implementation/behavioral verification; descriptions are not enforcement evidence.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0546",
+      "path": "packages/core/src/board/tree.ts",
+      "historical_git_blob": "9a14e96aa37e6135380b730025756b0e80bfe661",
+      "historical_sha256": "68edc94c79b05a0225c269efd0a8550ba05def07d4b8f9492766676eef99a8ed",
+      "current_git_blob": "3237b8f5ef964dbdc5cedecdc5e941fe856abd18",
+      "consumers": [
+        {
+          "key": "s1.core.automation",
+          "index": 158,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 473,
+        "current_line_slots": 484,
+        "removed_line_operations": 1,
+        "added_line_operations": 12,
+        "git_blob_pair_matched": true
+      },
+      "note": "Project tree projection adds review_tier and review_accepted_unavailable columns; issue.move.request maps to no tree mutation. All other lines retained under the selected LCS alignment.",
+      "remaining": "Verify schema migration, event replay and downstream consumers before qualifying the review settings or request lifecycle.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0548",
+      "path": "packages/core/src/capability/artifact/index.ts",
+      "historical_git_blob": "62072c7c8d3152ac991c34be5520160527b62623",
+      "historical_sha256": "8e07dc7298f1e97870fa459a8b26b78f01f27625b48dc1a7162aa9123cad92d0",
+      "current_git_blob": "df5c3ffc00862de68bbf30f62f16a6dd4897169e",
+      "consumers": [
+        {
+          "key": "s1.subslice02.capability-completion",
+          "index": 1,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 337,
+        "current_line_slots": 412,
+        "removed_line_operations": 15,
+        "added_line_operations": 90,
+        "git_blob_pair_matched": true
+      },
+      "note": "Artifact storage gains host-provided worktree placement and registration authority, placement-aware read and publish with readback checks, native-only placement entry points, and placement-aware updates/retention. Ordinary publish/update wrappers retain their non-native call shape. Comments explicitly delimit filesystem rollback and orphan cleanup responsibility.",
+      "remaining": "Inspect provider/placement authorization and durable binding, native call sites, transaction/failure behavior and lifecycle tests; do not infer deployed custody or orphan recovery.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0550",
+      "path": "packages/core/src/capability/artifact/management.ts",
+      "historical_git_blob": "9dd01f62adbe4b195705c6e02b34b475344c3a6e",
+      "historical_sha256": "f851f4da628e246b9046756b5dd398c82d31f36b8c1d75cf9981e1517832152e",
+      "current_git_blob": "768638f24d618c827d4e0552a52046b4de520c23",
+      "consumers": [
+        {
+          "key": "s1.subslice02.capability-completion",
+          "index": 3,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 128,
+        "current_line_slots": 135,
+        "removed_line_operations": 1,
+        "added_line_operations": 8,
+        "git_blob_pair_matched": true
+      },
+      "note": "Management read now reselects the exact artifact revision in an immediate transaction, checks stored hash/size/MIME/owner identity, and uses placement-aware storage.read instead of direct global blob reads.",
+      "remaining": "Verify transaction and placement provider behavior and management read regressions separately.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0557",
+      "path": "packages/core/src/capability/mcp/README.md",
+      "historical_git_blob": "95f3154aef1625eaac3cd8feb500504996eb074f",
+      "historical_sha256": "f9b7b9df6645714b942f2adc46c9c1a727def9ea39a1f9e33782519bb14ca662",
+      "current_git_blob": "bea5030e0033b0dff0f2f77b5a83ccca5c13fa33",
+      "consumers": [
+        {
+          "key": "s1.core.capability",
+          "index": 4,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 175,
+        "current_line_slots": 176,
+        "removed_line_operations": 4,
+        "added_line_operations": 5,
+        "git_blob_pair_matched": true
+      },
+      "note": "MCP guide changes the provider catalog path from packages to modules and replaces the local single test command with three named repository-root CI suites; local typecheck requires owner permission and local tests are disallowed.",
+      "remaining": "Documentation declarations are not evidence that the three suites ran or that provider catalog behavior is equivalent.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0564",
+      "path": "packages/core/src/capability/process-control/index.ts",
+      "historical_git_blob": "fd8814dc3823f2b87b79971bbc3ff22f24662c43",
+      "historical_sha256": "764f9abcfac5ca7d22827c8dc510af0db358ad3dc2b3345abd7f1bfbde098d8d",
+      "current_git_blob": "086c361fb40ad5f6afe936bada2af56e7bb6bdff",
+      "consumers": [
+        {
+          "key": "s1.subslice02.capability-completion",
+          "index": 16,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 206,
+        "current_line_slots": 211,
+        "removed_line_operations": 7,
+        "added_line_operations": 12,
+        "git_blob_pair_matched": true
+      },
+      "note": "Process-control command environments are now validated by ToolEnvironment and profile-scoped inherited-environment preparation, with explicit command values delegated to sandbox wrapping. Previous post-wrap restoration is removed.",
+      "remaining": "Validate delegated environment policy, sandbox boundary and process-control tests before admitting behavioral claims.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0574",
+      "path": "packages/core/src/child-process-common.ts",
+      "historical_git_blob": "3c213fa99b86a53d7e045c911f23a2361c9b76ae",
+      "historical_sha256": "e88e4dee1350e66e1a4a420ce185b7d5d443ab874a1bed803460f5f647da5d55",
+      "current_git_blob": "57a89eaf4cef30cfe271bed47156d7195c62d9db",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 14,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 125,
+        "current_line_slots": 142,
+        "removed_line_operations": 0,
+        "added_line_operations": 17,
+        "git_blob_pair_matched": true
+      },
+      "note": "Child-process common module adds an opt-in ReportSignalExitCode context reference; supported non-Windows signals can map to a conventional numeric exit code, otherwise a platform error is returned.",
+      "remaining": "Check consumers, signal handling and cross-platform tests; the default reference value is false.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0576",
+      "path": "packages/core/src/config/agent-file.ts",
+      "historical_git_blob": "a9c4b087c78a6e6de5cc809091d583d16838b662",
+      "historical_sha256": "4945496acac980f49dad47d87733ea1e118ea3402d502e4db5f2ff70f2bcb052",
+      "current_git_blob": "8a17f3a90007eafad4adaecb43cf72a1c050e9cc",
+      "consumers": [
+        {
+          "key": "s1.subslice01.config-project-supplement",
+          "index": 5,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 300,
+        "current_line_slots": 317,
+        "removed_line_operations": 27,
+        "added_line_operations": 44,
+        "git_blob_pair_matched": true
+      },
+      "note": "Agent-file writes now resolve the physical project root and serialize revision checking/render/replace with scoped project locking and an uninterruptible filesystem section. Rule editing preserves nonrepresentable entries while honoring incoming evaluation order rather than historical positions of edited keys.",
+      "remaining": "Verify delegated locking, physical-root/case behavior, cancellation, conflict handling and ordered-rule regression evidence. Do not infer all-platform concurrency correctness.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0585",
+      "path": "packages/core/src/config/markdown.ts",
+      "historical_git_blob": "41607478aec6bad2a958fa666de49d7775fb6206",
+      "historical_sha256": "73342be1fcc51b47bb7961dea1be5284d1b62bb8ca4623a60fea66924ffc8079",
+      "current_git_blob": "1fa31942137ef5313aa54dc74d882886de442723",
+      "consumers": [
+        {
+          "key": "s1.subslice01.config-project-supplement",
+          "index": 14,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 39,
+        "current_line_slots": 45,
+        "removed_line_operations": 1,
+        "added_line_operations": 7,
+        "git_blob_pair_matched": true
+      },
+      "note": "Markdown frontmatter parser adds an explicit data-language allowlist before parsing and YAML fallback; fallback delimiter recognition now allows YAML/YML labels.",
+      "remaining": "Verify parser dependency behavior, supported data formats, malformed input and regression tests; do not infer broader parser isolation.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0588",
+      "path": "packages/core/src/config/plugin/agent.ts",
+      "historical_git_blob": "5d95b5ffc582e6f841cb1245099d9c0b2b7c9b5b",
+      "historical_sha256": "c147c373a924480fed6d2e3e947127b44dba3a4603d9c74d0de79996bad8f91b",
+      "current_git_blob": "d17e26de9d67d2d50ab796cce94dd92bda6119aa",
+      "consumers": [
+        {
+          "key": "s1.subslice01.config-project-supplement",
+          "index": 15,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 208,
+        "current_line_slots": 215,
+        "removed_line_operations": 11,
+        "added_line_operations": 18,
+        "git_blob_pair_matched": true
+      },
+      "note": "Agent configuration plugin moves define import to plugin/definition and filters runnable configuration through ConfigTrust for permissions, default selection and execution-sensitive agent fields. Existing Maestro constraints remain in the changed branches.",
+      "remaining": "Verify ConfigTrust policy and catalog aggregation, behavior of unapproved documents, and agent configuration tests.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0589",
+      "path": "packages/core/src/config/plugin/command.ts",
+      "historical_git_blob": "f9b31f8e45a1ad10c3543b4ba700ddb178ddd227",
+      "historical_sha256": "a16fb813a004effa9379edb5fba6b8b0bdb051af38d64fc6488f9c86f0b203ea",
+      "current_git_blob": "a47491af010c56a2638b1a5154effa271055b2d6",
+      "consumers": [
+        {
+          "key": "s1.subslice01.config-project-supplement",
+          "index": 16,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 84,
+        "current_line_slots": 84,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true
+      },
+      "note": "Command plugin changes only the define import from plugin/internal to plugin/definition.",
+      "remaining": "Inspect the relocated definition export and integration before claiming runtime equivalence.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0590",
+      "path": "packages/core/src/config/plugin/external.ts",
+      "historical_git_blob": "cb47c685fb303085f39ba1b520c9c740701941fe",
+      "historical_sha256": "b87d6e60db4795c2526b5fba6054ea82033399e5702f993d83394b2d7da2239f",
+      "current_git_blob": "3ba22b6dedd59876c11cb4c6b38ff54bba627881",
+      "consumers": [
+        {
+          "key": "s1.subslice01.config-project-supplement",
+          "index": 17,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 108,
+        "current_line_slots": 108,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true
+      },
+      "note": "External plugin changes only the define import from plugin/internal to plugin/definition.",
+      "remaining": "Inspect the relocated definition export and external plugin integration before claiming runtime equivalence.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0591",
+      "path": "packages/core/src/config/plugin/provider.ts",
+      "historical_git_blob": "6f6e0528da7334228da7b5238ea9319c3b2247d4",
+      "historical_sha256": "fd5a10579ff6b12192540d82d0ca78098fad370c3267b69c8fa6f02161f85334",
+      "current_git_blob": "bacb9b4e92ce7abbbfc98fbc87bd00809129aa50",
+      "consumers": [
+        {
+          "key": "s1.subslice01.config-project-supplement",
+          "index": 18,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 114,
+        "current_line_slots": 138,
+        "removed_line_operations": 21,
+        "added_line_operations": 45,
+        "git_blob_pair_matched": true
+      },
+      "note": "Provider configuration adds runnable-document trust filtering for environment declarations, model defaults and execution options. Cost projection is moved before the existing model's trust gate; variant generation and provider options gain explicit merge helpers. Import changes introduce global/location context and the definition export.",
+      "remaining": "Verify ConfigTrust, merge helper semantics, model catalog cost/presentation policy and provider integration tests; do not infer real provider outcomes.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0592",
+      "path": "packages/core/src/config/plugin/reference.ts",
+      "historical_git_blob": "d5fa53c41129ccfabb91d077ec7c2c1fdb3b68ba",
+      "historical_sha256": "c3a387629c6f99c5ca5eb8eca8d21fa1d56f86d683713eca67e484a559671f5a",
+      "current_git_blob": "f5bcf659d6979eb4ee4f3976144279ee704b9e96",
+      "consumers": [
+        {
+          "key": "s1.subslice01.config-project-supplement",
+          "index": 19,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 71,
+        "current_line_slots": 71,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true
+      },
+      "note": "Reference plugin changes only the define import from plugin/internal to plugin/definition.",
+      "remaining": "Verify relocated export and reference plugin integration before claiming runtime equivalence.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0593",
+      "path": "packages/core/src/config/plugin/skill.ts",
+      "historical_git_blob": "ee16e6694a52221899b2853f5bd85dd686f95bb6",
+      "historical_sha256": "0ede3a6fac0677b83cb8499afaacda3ca33ab48bee5c2e5dad776c2d4494579e",
+      "current_git_blob": "020dd3ce560a10d06e2a3fbdf4bfe814f3373c52",
+      "consumers": [
+        {
+          "key": "s1.subslice01.config-project-supplement",
+          "index": 20,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 55,
+        "current_line_slots": 55,
+        "removed_line_operations": 1,
+        "added_line_operations": 1,
+        "git_blob_pair_matched": true
+      },
+      "note": "Skill configuration plugin changes only the define import from plugin/internal to plugin/definition.",
+      "remaining": "Verify relocated export and Skills consumer integration before claiming runtime equivalence.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0595",
+      "path": "packages/core/src/config/provider.ts",
+      "historical_git_blob": "1b547570783a08f90db666e1eee37b4a66cc3e5c",
+      "historical_sha256": "1cf407997171fb2ff7f870a891ac227d23240b201cda86876ed91e075da84f99",
+      "current_git_blob": "0c17b22cc5b3515409f751411bdc7a14d2b7dc63",
+      "consumers": [
+        {
+          "key": "s1.subslice01.config-project-supplement",
+          "index": 24,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 72,
+        "current_line_slots": 75,
+        "removed_line_operations": 0,
+        "added_line_operations": 3,
+        "git_blob_pair_matched": true
+      },
+      "note": "Provider config schema adds optional variant generation and providerOptions from the LLM schema; generation is annotated to reject excess properties.",
+      "remaining": "Verify schema decode, merging and actual provider adapter behavior separately.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0606",
+      "path": "packages/core/src/config/upgrade/mcp.ts",
+      "historical_git_blob": "85c6c2089cf69f7eb9b7e0884ab1f6abe0694b21",
+      "historical_sha256": "8e99de3b323601aa974c4efdcd3b571474da4f6ed1228628a59fb8010d4348fc",
+      "current_git_blob": "019824b274973f8aa8cc2bdc895df15bcda52a0b",
+      "consumers": [
+        {
+          "key": "s1.subslice01.config-project-supplement",
+          "index": 35,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 64,
+        "current_line_slots": 65,
+        "removed_line_operations": 4,
+        "added_line_operations": 5,
+        "git_blob_pair_matched": true
+      },
+      "note": "Both legacy MCP upgrade schema branches accept either the former positive numeric timeout or the ConfigMCP.Timeout object with startup/request values.",
+      "remaining": "Verify delegated ConfigMCP schema compatibility, defaults and actual timeout handling.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0612",
+      "path": "packages/core/src/config/upgrade/upgrade.ts",
+      "historical_git_blob": "581d2e879c6a70587a2a0c675c7433eddb9e85d7",
+      "historical_sha256": "4dbb3329bd0c2f4dc58d436e232332bdadf9033ca2cf14a113c3d754a59a4e68",
+      "current_git_blob": "eb6981a06d6036e3b2266d19e04bf666cd78b782",
+      "consumers": [
+        {
+          "key": "s1.subslice01.config-project-supplement",
+          "index": 41,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 293,
+        "current_line_slots": 293,
+        "removed_line_operations": 2,
+        "added_line_operations": 2,
+        "git_blob_pair_matched": true
+      },
+      "note": "Both MCP upgrade conversion paths wrap numeric timeouts as request timeouts while preserving object-valued or undefined timeouts.",
+      "remaining": "Verify real configuration migration and MCP lifecycle regressions, not just static conversion.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0614",
+      "path": "packages/core/src/control-plane/move-session.ts",
+      "historical_git_blob": "49fe728d6956ca1555a763548e9458ea5f3938dc",
+      "historical_sha256": "302fd923821d8f2d4124b8e4cca38485abe86c3f3c74e2f0b9bc420b56ec2518",
+      "current_git_blob": "d91adab93ade33f7defe90da2cf0625897ecd889",
+      "consumers": [
+        {
+          "key": "s1.core.boundaries",
+          "index": 37,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 149,
+        "current_line_slots": 146,
+        "removed_line_operations": 30,
+        "added_line_operations": 27,
+        "git_blob_pair_matched": true
+      },
+      "note": "Session move input now accepts workspace identity and distinguishes no-op from same-directory workspace movement, including project identity check and move event. Cross-directory moves share the new event shape. Source change discard is removed; legacy ResetSourceChangesError remains documented for compatibility.",
+      "remaining": "Verify project resolution, move event/projection and dirty-worktree behavior, including workspace-only moves and failures.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0617",
+      "path": "packages/core/src/credential/cipher.ts",
+      "historical_git_blob": "829dd497e04ee5729a6ab45cd5164bee9430a641",
+      "historical_sha256": "599393f98c4a3dbc80ccaaf14bbdaee62417a557dc1425f77fd4781dc8e7edd7",
+      "current_git_blob": "7266b5c695e9cc0213dbf2bd7f741c4f610c033d",
+      "consumers": [
+        {
+          "key": "s1.core.security",
+          "index": 7,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 158,
+        "current_line_slots": 166,
+        "removed_line_operations": 12,
+        "added_line_operations": 20,
+        "git_blob_pair_matched": true
+      },
+      "note": "Credential cipher delegates keychain loading to CredentialKeychain with cancellation and precreation validation; sealed-state checks distinguish an absent pre-migration table from other database errors.",
+      "remaining": "Verify delegated keychain lifecycle, cancellation, existing sealed-data preservation and migration/failure tests; no production keychain result inferred.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0619",
+      "path": "packages/core/src/cross-spawn-spawner.ts",
+      "historical_git_blob": "fc402c69792bd6b4a55bb04c0be6e72800ce871b",
+      "historical_sha256": "079a4326e22463b730da0892229e047952c61cbf067e253e3ccbb984e551140b",
+      "current_git_blob": "f11dd259d588f1a156bc529236eb2e0bf3f91777",
+      "consumers": [
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "index": 16,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 375,
+        "current_line_slots": 384,
+        "removed_line_operations": 18,
+        "added_line_operations": 27,
+        "git_blob_pair_matched": true
+      },
+      "note": "Cross-spawn module adopts relocated filesystem/path exports and direct stream adapters, delegates signal results to signalExitCode, tracks Omni spawner identity, and refuses activity-isolated commands when Omni is off.",
+      "remaining": "Verify child-process adapters, Omni integration, activity isolation and signal behavior through dedicated regression evidence.",
+      "semantic_admission": "PENDING"
+    },
+    {
+      "id": "S1-R-0623",
+      "path": "packages/core/src/database/migration.gen.ts",
+      "historical_git_blob": "0505a779d5efdec6896a06a1bb65fd0d8e9f9c78",
+      "historical_sha256": "a9977228f645dc6481b565c289f373285d9ce2cbed3c25100d46b272ec14f440",
+      "current_git_blob": "eda84da6a1a2033dd3a6b471a1db1579d844b3c7",
+      "consumers": [
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "index": 4,
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+        }
+      ],
+      "scope": "COMPLETE_STATIC_TEXT_COMPARISON",
+      "comparison": {
+        "method": "exact full-text line LCS; all unmatched lines inspected",
+        "historical_line_slots": 79,
+        "current_line_slots": 103,
+        "removed_line_operations": 2,
+        "added_line_operations": 26,
+        "git_blob_pair_matched": true
+      },
+      "note": "Generated migration import list adds 26 entries and removes two historical imports. Added entries cover Board review/receipts, Inbox, RAG embed, Activity ledgers, worktree artifact placement and session recovery/hold. The unchanged import sequence is retained under the LCS comparison.",
+      "remaining": "Reconcile removed and added migration identities and actual SQL/schema compatibility, upgrade and rollback behavior separately; import inventory is not migration proof.",
+      "semantic_admission": "PENDING"
+    }
+  ],
+  "limits": [
+    "All 22 frozen H/P Git blob identities matched. Exact full text LCS comparison including every unmatched line operation; line slots include trailing empty element where present. No product or test equivalence inferred.",
+    "Cumulative effective comparison depth includes append-only overlays 70–72. Earlier notes remain immutable. Queue positions 174–195 (one-based) are completed. The following generated schema was inspected only for size/delta count and is deliberately not admitted to this batch; it remains untouched for accounting purposes.",
+    "Delegated implementation and tests, original body claim applicability, independent semantic judgments, native binding, publication and activation remain pending. No product code edits, CI rerun or model calls."
+  ],
+  "state": "STATIC_SOURCE_NOTES_PARTIAL_NOT_ADMITTED"
+}
