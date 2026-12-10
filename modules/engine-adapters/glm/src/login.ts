@@ -3,6 +3,7 @@ export * as ZCodeLogin from "./login"
 import path from "node:path"
 import { AppProcess } from "@orchestra/core/process"
 import type { CliObservation } from "@orchestra/engine-common/cli-observation"
+import { BrowserAuthorization } from "@orchestra/engine-common/browser-authorization"
 import { Cause, Deferred, Effect, Stream } from "effect"
 import { ChildProcess } from "effect/unstable/process"
 
@@ -130,4 +131,9 @@ export function run(options: Options, onURL: (url: string) => void) {
       return Effect.fail(error instanceof LoginError ? error : new LoginError("failed"))
     }),
   )
+}
+
+/** Fixture-only owner for a browser-only attempt; the future global account service must own its Scope. */
+export function makeAuthorization(options: Options, maxDurationMs?: number) {
+  return BrowserAuthorization.make((onURL) => run(options, onURL), maxDurationMs)
 }

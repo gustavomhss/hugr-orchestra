@@ -12,6 +12,7 @@ Shared ACP transport for Plugin Mode: connection negotiation, exact session resu
 - `./ndjson-process`: protocol-neutral bounded subprocess bridge used by ACP and the GLM/ZCode capability probe. Does not implement either vendor's envelope or grant reverse requests.
 - `./hosted-text`: shared text-only qualification envelope using Core HostedDelivery, including incremental context and strict attachment refusal. The native adapter still owns receipt validation, state transaction and process lifetime. It is not a privileged system channel.
 - `./cli-observation`: shared bounded non-inference subprocess probe for adapter-owned documented CLI commands, used by Gemini account observations and ZCode installation discovery. No credential inspection, raw diagnostic publication or model execution.
+- `./browser-authorization`: one bounded, ephemeral browser-only attempt per owning account service scope; exact attempt identity, joined cancellation, terminal receipt and expiration. The adapter owns the official process and URL validation. A completion receipt is not an account observation or entitlement.
 - Gemini and GLM reuse this lowering and probe lifetime. No provider is enabled by this module.
 
 ## Dependencies and boundaries

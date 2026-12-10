@@ -106,3 +106,87 @@ test("relative executable or cwd cannot start official login", async () => {
     if (Exit.isFailure(result)) expect(String(Cause.squash(result.cause))).toContain("unavailable")
   }
 })
+
+
+test.skipIf(process.platform !== "linux")("owned browser authorization rejects overlap, joins exact cancellation and refuses stale identities", async () => {
+  expectSpawn(import.meta.path)
+  await using f = await fixture("stall")
+  await run(Effect.scoped(Effect.gen(function* () {
+    const owner = yield* ZCodeLogin.makeAuthorization(f.options)
+    const first = yield* owner.start
+    expect(first.url).toBe(expectedURL)
+    expect(yield* owner.status(first.id)).toBe("pending")
+    const second = yield* owner.start.pipe(Effect.exit)
+    expect(Exit.isFailure(second)).toBe(true)
+    if (Exit.isFailure(second)) expect(String(Cause.squash(second.cause))).toContain("busy")
+    const pid = awaitPid(f)
+    expect(yield* owner.cancel("stale-attempt")).toBeUndefined()
+    expect(gone(yield* pid)).toBe(false)
+    expect(yield* owner.cancel(first.id)).toBe("cancelled")
+    expect(gone(yield* pid)).toBe(true)
+    expect(yield* owner.cancel(first.id)).toBe("cancelled")
+    const next = yield* owner.start
+    expect(next.id).not.toBe(first.id)
+    expect(yield* owner.status(first.id)).toBeUndefined()
+    expect(yield* owner.cancel(first.id)).toBeUndefined()
+    expect(yield* owner.status(next.id)).toBe("pending")
+    const nextPid = yield* awaitPid(f)
+    expect(yield* owner.cancel(next.id)).toBe("cancelled")
+    expect(gone(nextPid)).toBe(true)
+  })).pipe(Effect.timeout("15 seconds")))
+})
+
+function awaitPid(f: Awaited<ReturnType<typeof fixture>>) {
+  return Effect.promise(f.pid)
+}
+
+test.skipIf(process.platform !== "linux")("owned browser authorization expires and joins the native process", async () => {
+  expectSpawn(import.meta.path)
+  await using f = await fixture("stall")
+  await run(Effect.scoped(Effect.gen(function* () {
+    const owner = yield* ZCodeLogin.makeAuthorization(f.options, 2_000)
+    const started = yield* owner.start
+    expect(yield* owner.awaitResult(started.id)).toBe("expired")
+    expect(yield* owner.status(started.id)).toBe("expired")
+    expect(gone(yield* awaitPid(f))).toBe(true)
+  })).pipe(Effect.timeout("10 seconds")))
+})
+
+test.skipIf(process.platform !== "linux")("closing the owner scope joins an outstanding browser authorization", async () => {
+  expectSpawn(import.meta.path)
+  await using f = await fixture("stall")
+  const pid = await run(Effect.scoped(Effect.gen(function* () {
+    const owner = yield* ZCodeLogin.makeAuthorization(f.options)
+    const started = yield* owner.start
+    expect(yield* owner.status(started.id)).toBe("pending")
+    return yield* awaitPid(f)
+  })).pipe(Effect.timeout("10 seconds")))
+  expect(gone(pid)).toBe(true)
+})
+
+test.skipIf(process.platform !== "linux")("owner reports native completion separately from URL issuance and never exposes account metadata", async () => {
+  expectSpawn(import.meta.path)
+  await using f = await fixture("normal")
+  await run(Effect.scoped(Effect.gen(function* () {
+    const owner = yield* ZCodeLogin.makeAuthorization(f.options)
+    const started = yield* owner.start
+    expect(started.url).toBe(expectedURL)
+    expect(Object.keys(started).sort()).toEqual(["id", "url"])
+    expect(yield* owner.awaitResult(started.id)).toBe("completed")
+    expect(yield* owner.status(started.id)).toBe("completed")
+    expect(yield* owner.cancel(started.id)).toBe("completed")
+    expect(gone(yield* awaitPid(f))).toBe(true)
+  })).pipe(Effect.timeout("10 seconds")))
+})
+
+test.skipIf(process.platform !== "linux")("exit before URL cannot create a successful attempt receipt", async () => {
+  expectSpawn(import.meta.path)
+  await using f = await fixture("early-exit")
+  await run(Effect.scoped(Effect.gen(function* () {
+    const owner = yield* ZCodeLogin.makeAuthorization(f.options)
+    const result = yield* owner.start.pipe(Effect.exit)
+    expect(Exit.isFailure(result)).toBe(true)
+    if (Exit.isFailure(result)) expect(String(Cause.squash(result.cause))).not.toContain("private fixture")
+    expect(gone(yield* awaitPid(f))).toBe(true)
+  })).pipe(Effect.timeout("10 seconds")))
+})

@@ -11,7 +11,8 @@
     "./acp-output": "./src/acp-output.ts",
     "./ndjson-process": "./src/ndjson-process.ts",
     "./hosted-text": "./src/hosted-text.ts",
-    "./cli-observation": "./src/cli-observation.ts"
+    "./cli-observation": "./src/cli-observation.ts",
+    "./browser-authorization": "./src/browser-authorization.ts"
   },
   "scripts": {
     "test": "bun test --timeout 30000",
