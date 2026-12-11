@@ -1,0 +1,83 @@
+{
+  "schema": "genesis-s1-review-candidate-revisions/v1",
+  "batch_id": "S1-118",
+  "review_round": 2,
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "source_review_commit": "efee531e82109807998de5cc4ba5d130bdfbc251",
+  "reason": "Respond to J1-E01/J2-E1 source scope and J1-E04/J2-E5 compiler condition; keep historical labels explicit. No historical candidate or original corpus is overwritten.",
+  "revisions": [
+    {
+      "key": "s1.api.boundaries",
+      "base_candidate": {
+        "commit": "a0e9ed5502203d2f30eb394c17236e7966da6743",
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-82.json",
+        "ledger_git_blob_sha": "3c69c289e74c517b63d8ed31a71906c2d7856eb4",
+        "body_sha256": "74ae7b7a836d25d3930060f5b932b1fcab56a150fac54a832922d67d8f90c232",
+        "body_byte_length": 5921
+      },
+      "candidate": {
+        "payload_path": "docs/atlas-genesis-requalification/review-118-r2/s1.api.boundaries.md",
+        "git_blob_sha": "099a0c82687c09a6275af82d48cbbfa8a812214d",
+        "sha256": "7e0b9b2089dde4324baf0e1420975aeb993059d117842558fd731b497b2a74cc",
+        "byte_length": 6057,
+        "encoding": "utf-8"
+      },
+      "patches": [
+        {
+          "base_candidate_utf8_byte_offset": 3568,
+          "before": "The pin still contains annotations such as `SessionV2.Info` and `ModelV2.Info` and a `ModelV2.ID` brand.",
+          "after": "The historical source definitions contain annotations such as `SessionV2.Info` and `ModelV2.Info` and a `ModelV2.ID` brand."
+        },
+        {
+          "base_candidate_utf8_byte_offset": 5174,
+          "before": "The historical body mentions SDK `src/orchestra.ts`, but that path is not a direct source reference of this artifact; this successor does not treat it as a directly pinned implementation proof. Review excerpts and historical identities remain in their original records; current delta note locators accompany this draft.",
+          "after": "SDK `src/orchestra.ts` was not an original direct source reference. This successor now includes its constructor and the relevant Server route and authorization definitions as captured supporting evidence. Their exact source identities and required future native input bindings are recorded in `s1-review-supplement-120.json`. Review excerpts, original reference order and historical identities remain preserved; no execution is claimed."
+        }
+      ],
+      "original_ordered_source_references": "PRESERVED_UNCHANGED",
+      "original_build_dependencies": [],
+      "supplemental_source_bindings": "REQUIRED_BEFORE_NATIVE_ADMISSION_SEE_SUPPLEMENT_120",
+      "state": "REVISED_CANDIDATE_PENDING_SAME_PAIR_REVIEW"
+    },
+    {
+      "key": "s1.api.codegen",
+      "base_candidate": {
+        "commit": "a0e9ed5502203d2f30eb394c17236e7966da6743",
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-83.json",
+        "ledger_git_blob_sha": "1458ccc6b78f9ec3929b74563f2f20198f889de0",
+        "body_sha256": "63795a7fdb9e00af7c9e78965a66e655d6040d553fbc42e3b2e6f560b2b74aac",
+        "body_byte_length": 7303
+      },
+      "candidate": {
+        "payload_path": "docs/atlas-genesis-requalification/review-118-r2/s1.api.codegen.md",
+        "git_blob_sha": "11d92bb06de2e5cfe335090510722d59228f684b",
+        "sha256": "d843e26a4a0c62ee8dcfb774108bf4e0572602351c1e9c8e05b19b16d445cb7f",
+        "byte_length": 7477,
+        "encoding": "utf-8"
+      },
+      "patches": [
+        {
+          "base_candidate_utf8_byte_offset": 1890,
+          "before": "The compiler reflects the HttpApi definition. It rejects required client middleware without a supplied adapter; accepts a single success schema (defaulting an absent one to no content); rejects multiple success or payload schemas; and flattens params/query/headers/payload into one public input object.",
+          "after": "The compiler reflects the HttpApi definition and skips endpoints named in the explicit omission set before further inspection. For each remaining endpoint it rejects any middleware marked `requiredForClient`; the inspected `compile` options do not expose a way to supply an adapter. It accepts a single success schema (defaulting an absent one to no content), rejects multiple success or payload schemas, and flattens params/query/headers/payload into one public input object."
+        }
+      ],
+      "original_ordered_source_references": "PRESERVED_UNCHANGED",
+      "original_build_dependencies": [],
+      "supplemental_source_bindings": "REQUIRED_BEFORE_NATIVE_ADMISSION_SEE_SUPPLEMENT_120",
+      "state": "REVISED_CANDIDATE_PENDING_SAME_PAIR_REVIEW"
+    }
+  ],
+  "unchanged_body_keys": [
+    "s1.api.client-projection"
+  ],
+  "semantic_admission": "PENDING",
+  "runtime_binding": "PENDING",
+  "publication_activation": "NOT_AUTHORIZED",
+  "mechanical_checks": {
+    "unique_exact_anchors": true,
+    "byte_patch_replay_matches_written_body": true,
+    "product_files_changed": false,
+    "original_ledgers_changed": false
+  }
+}

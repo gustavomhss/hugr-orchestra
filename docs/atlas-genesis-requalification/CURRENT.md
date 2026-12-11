@@ -1,3 +1,19 @@
+# Current review — S1-118 round 2 / supplement 120 (2026-12-11)
+
+The same two independent judges' round-1 **REQUEST_EVIDENCE** decisions remain the latest actual verdicts. The response is now frozen for their re-evaluation: all eleven localized requests have source excerpts or historical records, and two successor bodies contain three exact patches. The original bodies, ledgers and judgments remain preserved.
+
+- Effective proposed revisions: `review-118-r2/revisions.json` and its two body files. Client projection's body is unchanged.
+- Source registry and literal evidence: `s1-review-supplement-120.json`; exact recommended public delta: `s1-review-supplement-120.md`. The full intermediate prose superset is not a second claimed transmission.
+- Mechanical verification: `review-118-r2/verification.json`. All 74 captured source identities and 139 literal intervals match their recorded bytes; the three patches reproduce the two written successor bodies. These are documentary checks, not product tests.
+- Added source obligations: 35 current input occurrences, including the 12 supporting type files. They must enter future native bindings; the original 59 ordered occurrences are preserved.
+- Impact: `review-118-r2/impact.json` identifies the three revised-input candidates and six transitive build dependents. All were unadmitted; no downstream approval or rebuild follows.
+- The compiler wording now states the actual remaining-endpoint rejection of `requiredForClient`; no adapter-supply option is exposed by the inspected signature. The SDK description now has explicit source support and input obligations. Historical Schema annotations are labelled historical.
+- The two persistent judges have not yet received this frozen delta at this checkpoint. Batch 119 remains frozen and queued behind this re-evaluation.
+
+No candidate is newly admitted by preparation. Runtime binding, independent operational criteria, consumer proof, product CI, activation and merge retain their previous outstanding states. The repository guard is still **NOT_RUN**.
+
+## Preserved round-1 record and checkpoint history
+
 # Latest review continuation — 118/119 (2026-12-11)
 
 The first real independent S1 review round has completed. Both new native judges returned **REQUEST_EVIDENCE** for `s1.api.boundaries`, `s1.api.client-projection` and `s1.api.codegen`. Both evaluated the 21 applicable public criteria and identified compatible historical direct-use cases; no documentary admission, runtime binding or publication follows from this round.

@@ -1,0 +1,34 @@
+{
+  "schema": "genesis-s1-review-supplement-impact/v1",
+  "base_candidate_set_commit": "a0e9ed5502203d2f30eb394c17236e7966da6743",
+  "body_revisions": [
+    "s1.api.boundaries",
+    "s1.api.codegen"
+  ],
+  "evidence_input_change_scope": [
+    "s1.api.boundaries",
+    "s1.api.client-projection",
+    "s1.api.codegen"
+  ],
+  "transitive_build_dependents": [
+    "s1.l3.ownership-impact-map",
+    "s1.l4.ownership-entry",
+    "s1.l4.safe-change",
+    "s1.subslice04.integrated-impact",
+    "s1.subslice04.local-contracts",
+    "s1.subslice04.maintenance"
+  ],
+  "all_affected_were_unadmitted": true,
+  "policy": "Rebind required direct source inputs and predecessor versions before any native admission. Preserve old candidate records. No downstream semantic approval or rebuild is inferred.",
+  "verified_pre_revision_states": {
+    "s1.l3.ownership-impact-map": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+    "s1.l4.ownership-entry": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+    "s1.l4.safe-change": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+    "s1.subslice04.integrated-impact": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+    "s1.subslice04.local-contracts": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+    "s1.subslice04.maintenance": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+    "s1.api.boundaries": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+    "s1.api.client-projection": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+    "s1.api.codegen": "CANDIDATE_AUTHORED_NOT_ADMITTED"
+  }
+}

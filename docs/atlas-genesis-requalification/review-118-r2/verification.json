@@ -1,0 +1,21 @@
+{
+  "schema": "genesis-s1-review-supplement-verification/v1",
+  "batch_id": "S1-118",
+  "round": 2,
+  "branch_parent_commit": "f45ff00cd9ab9220f4c194e40d11db181cf7813c",
+  "supplement_sha256": "3e025d26dfb1e26ea0087f5ad1aa1e08d8445061cb94c4a5ad7bc678030885dc",
+  "recommended_public_dispatch_sha256": "94ebea6ad008b9298d26067c2ff4987dab19248258b57c50bb7a1a7a73e0110c",
+  "recommended_public_dispatch_bytes": 183689,
+  "source_blobs_verified": 74,
+  "literal_source_intervals_verified": 139,
+  "exact_candidate_patches_replayed": 3,
+  "revised_bodies_verified": 2,
+  "additional_current_input_occurrences": 35,
+  "type_comparison_supporting_input_bindings": 12,
+  "unavailable_requested_sources": [],
+  "source_population_and_candidate_order": "ORIGINAL_RECORDS_PRESERVED",
+  "actual_judge_dispatch": "NOT_YET_PERFORMED_AT_FREEZE",
+  "native_binding": "PENDING",
+  "product_execution": "NOT_RUN",
+  "verification_scope": "Local byte identity, literal interval, input-map and exact patch replay only. No product, counter, generator, test, CI, native consumer or semantic acceptance is inferred."
+}
