@@ -1,0 +1,570 @@
+{
+  "schema": "genesis-s1-scoped-body-candidates/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "evidence_commit": "a1c20426636d254c4700d061581bfa0f9ab0ac8a",
+  "original_package": {
+    "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/native-package-final-o7.json",
+    "git_blob_sha": "fc633d72050be6a6868efe83670409a4eb5ecb3e"
+  },
+  "intake": {
+    "path": "docs/atlas-genesis-requalification/s1-body-review-intake-81.json",
+    "git_blob_sha": "462f4538af5574f8896764bfa9db28b5ae40c0ca"
+  },
+  "routing": {
+    "path": "docs/atlas-genesis-requalification/s1-shared-source-routing-61.json",
+    "git_blob_sha": "0f070907138762ce8dd160bdcc98edd0ff1d0b29"
+  },
+  "effective_notes": {
+    "path": "docs/atlas-genesis-requalification/s1-effective-delta-index-81.json",
+    "git_blob_sha": "3f7a98631b47d32122dbe636382a81ae0939a670"
+  },
+  "counts": {
+    "body_candidates": 1,
+    "reference_occurrences": 31,
+    "exact_patches": 2,
+    "claims": 4,
+    "original_body_sha256_verified": 1
+  },
+  "documents": [
+    {
+      "key": "s1.subslice03.automation-flow",
+      "layer": 2,
+      "need": "flow",
+      "original": {
+        "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/selected/bodies/s1.subslice03.automation-flow.md",
+        "git_blob_sha": "5af7e410ddfb4d1da1473a990fc25d27a7580303",
+        "sha256": "64d97f6da72c92a00ad8e3d91e20a42fd360dbedb502733c0548746462442287",
+        "byte_length": 16570
+      },
+      "candidate": {
+        "encoding": "utf-8",
+        "sha256": "771b758291d384a9c98ed03c577380914cc27c04e291aba8e45ee942cfcb6d75",
+        "byte_length": 19814,
+        "body": "# Automação: da intenção ao fato observável\n\n**Chave:** `s1.subslice03.automation-flow` · **L2** · **need:** `flow` · **escopo:** S1-03 / `orchestra.s1`.\n\n**Limite temporal e de autoridade:** As seções 1–8 mantêm as afirmações, evidências e inferências do pin histórico e do predecessor original. A seção 9 registra apenas a comparação derivada no baseline congelado. Nenhum aceite histórico é transferido ao novo candidato.\n\n## 1. Escopo e escolha do ponto de entrada\n\nEste L2 explica o ciclo local de Actions, Board e admissão agendada. Seu único predecessor de build é `s1.core.automation`, corpo v4 de 60.767 bytes, SHA256 `968965f1b15d633cefc8a78868d9d1049147f23dff409c6cb05c7a75e3561cae`, referido a `1cde2ff7a71bcf7aecb5d030917b577165135d38`. O gate semântico desse predecessor foi fornecido pela receita; seus pareceres e fontes brutas não foram lidos nesta derivação. As referências `[E01]`–`[E10]` remetem às seções exatas em `evidence.md`.\n\n| Necessidade local | Fato que o mecanismo oferece | Limite da conclusão |\n| --- | --- | --- |\n| Enviar comando de CI | Intenção durável, acknowledgment e eventual readback atribuído | `accepted` é aceitação; `confirmed` vale para a pós-condição observada, que pode ser apenas existência do dispatch |\n| Levar card até integração | Plano e decisões, checks de um tree, bundle e registro após push | Prosa não prova efeito; scoped-green não substitui full gate; um bundle aceito como flaky pode conservar gate vermelho |\n| Fazer prompt chegar à Session | Claim, identidade de Session/mensagem e `started` após admissão | Não comprova conclusão da Session nem execução bem-sucedida do trabalho pedido |\n\nPara envio/readback, use §§2–4; para plano, CI e bundle, §§5–6; para atraso, admissão e retomada, §§7–8. O aprofundamento é no predecessor, sem adicionar dependências de build por simples navegação. Mecanismos descritos são achados estáticos herdados; expectativas de testes e inferências permanecem identificadas. [E01]\n\n## 2. Actions: fixar vínculo e intenção antes do envio\n\nA operação começa na Location. A fachada resolve preguiçosamente o vínculo; abrir uma Location sem Git não prova disponibilidade nem precisa falhar de imediato. O chamador fornece ID/revisão, e o serviço relê projeto nativo, provider/host e conta confiáveis. Nome de repo ou metadado do cliente não substituem essa identidade. Mudança de policy local avança a revisão, mas não configura a policy remota. Capacidade `unknown`, role desconhecido ou permissão ausente não equivalem a autorização. [E02]\n\nHá três identidades diferentes no preparo: **commit da base**, **versão nativa da fonte/recurso** e **hash do texto proposto**. `sourceBase` observa a branch; o draft fixa commit/path e SHA256 local. GitHub atualiza arquivo com SHA do blob; GitLab usa versão com `blob_id` e `last_commit_id`. O hash do draft não substitui essas precondições. Fingerprints de recurso orientam a releitura, mas não garantem CAS atômico remoto. [E03]\n\nO parser gera uma projeção da definição, com limites e estados `complete`, `partial` e `unresolved`. Matriz dinâmica, reusable workflow, includes ou regras não resolvidas não viram jobs executados por inferência. Lint GitLab com `dry_run:false`/`include_jobs:false` não simula pipeline nem completa o grafo; GitHub não ganha lint remoto equivalente. Uma proposta passa por base, validação, branch, escrita e review com identidades próprias. As fases podem ter efeitos parciais: criar PR/MR não prova merge, e perder readback depois de escrever não demonstra que nada mudou. [E03]\n\n## 3. Actions: admitir, enviar uma vez localmente e observar\n\n`prepare` persiste intenção estrita e a liga à Location, binding/revisão e client ID. A chave única é `(location_key, binding_id, client_id)`: retry idêntico reconcilia a mesma operação; conteúdo conflitante é recusado. Payload de execução, texto sensível e segredo não são persistidos como intenção/acknowledgment. [E04]\n\n| Estado do recibo | Interpretação para seguir o fluxo |\n| --- | --- |\n| `prepared` | Ainda não enviado; admissão tem lease de 24 horas |\n| `sending` | CAS durável concedeu o direito local de envio; chamada duplicada não envia novamente |\n| `accepted` | Houve acknowledgment qualificado, sem afirmar conclusão remota |\n| `rejected` | Há prova de não envio ou rejeição definitiva segundo o classificador |\n| `outcome_unknown` | Pode ter ocorrido efeito; interrupção, timeout, órfão ou confirmação incompleta impedem certeza |\n| `confirmed` | Observação atribuída estabeleceu a pós-condição implementada |\n| `expired` | Prazo/retenção alterou o recibo; a chave retida não autoriza reenvio |\n\nDeadline de execução é 30 s. Recuperação de `sending` órfão torna o resultado unknown e não repete a escrita. Retenção de 30 dias conserva chave/intenção; `outcome_unknown` não é descartado como terminal comum. São proteções locais e limites do código, sem garantia universal de exatamente um efeito externo. [E04]\n\n`reconcile` observa apenas `accepted`/`outcome_unknown`, sem `perform`, nova admissão ou replay. Dispatch com runID exige identidade/commit/workflow/ref e, no GitHub, evento `workflow_dispatch`; pode confirmar run ainda em andamento. Sem ID ou com `unattributed:true`, fica pending antes de procurar runs. Retry exige tentativa atribuída suficiente, que o ack GitHub atual não fornece; GitLab não fabrica tentativa. Cancel confirma estado nativo cancelado. Source/resource/job e outros kinds não têm pós-condição genérica implementada: readback próprio de uma fase não vira `confirmed` genérico. [E04]\n\nLogo, a próxima decisão depende do fato ausente: procurar evidência do recurso exato pode esclarecer uma operação; trocar client ID para repetir automaticamente abandona a deduplicação. Reconciliação não resolve incerteza fabricando identidade. [E04]\n\n## 4. Actions: preservar a semântica do provider e do transporte\n\nA mesma intenção superficial pode exigir provas distintas. A fachada comum não permite transferir a garantia de um adapter ao outro. [E05]\n\n| Ponto do ciclo | GitHub | GitLab |\n| --- | --- | --- |\n| Dispatch | Workflow ativo; prova de `workflow_dispatch` na branch padrão e leitura da fonte da ref selecionada; 204 fica sem atribuição. | Pipeline, trigger e MR têm endpoints/identidades próprios; includes desconhecidos não viram schema vazio |\n| Retry | Run completo; ack traz runID anterior, sem nova tentativa inventada | Retry nativo de pipeline; retry de job exige outro jobID, não equivalência por nome |\n| Schedule remoto de CI | Cron no YAML da branch padrão; edição é `source.write`, sem play/pause independente | Recurso com ID/owner/timezone/ref/active; play retorna resourceID `unattributed`, sem pipelineID |\n| Recursos | Escopo, identidade e readback particulares | Scope/ownership/versão particulares; não se pressupõe equivalência de roles, proteção ou operação |\n\nEsses schedules de CI são diferentes de ScheduledTask (§§7–8). Versão GitLab declarada no binding não qualifica funcionalidade: os gates pertinentes observam `/metadata`. Autorização, scope e precondições devem corresponder à operação efetiva. Fluxos de recurso com várias fases podem aplicar uma parte e terminar unknown, sem rollback automático. Valores secretos e tokens sensíveis não viram conteúdo do ledger. [E05]\n\nNo transporte, diagnóstico incompleto, stderr sugestivo, timeout, exit anormal, 5xx ou perda depois de possível HTTP autenticado não provam “não enviado”. O caminho GitLab usa snapshot qualificado de configuração e mantém ambiguidade após `http_possible`; a leitura estática não qualifica CLI, host ou conta presentes. [E05]\n\nSe a necessidade é ler resultado, a transferência também fixa IDs/ownership. Bytes emitidos só constituem transferência concluída com EOF/exit válido. Redirect assinado GitLab usa canal sem credenciais nativas; a única renovação read-only por expiração ocorre antes de emitir bytes e revalida identidade. Não se repete transferência parcial para esconder falha, nem se infere integridade criptográfica de mero header de digest. [E05]\n\n## 5. Board: transformar plano em trabalho elegível\n\nBoard conserva plano, decisões e evidências. Suas tools são guardadas para Maestro default; isso não autentica universalmente todo método interno. Escritas centrais persistem atividade em transação e publicam `board.changed` após commit. Decisão do owner é imutavelmente sucedida por outra quando alterada; `decisionOutcome` é relato de Maestro, sem consulta automática a PR/CI que o comprove. [E06]\n\nO fluxo usual começa em backlog; Intake remoto exige accept/decline do owner, salvo auto-accept configurado. Review requer PR. Maestro usa a fila do host para queue. Move direto a shipped com PR exige leitura fresca de merge e PR ainda correspondente; sem PR, utiliza a justificativa prevista, sem inventar merge. Pausa, hold e archive têm verificações nos caminhos definidos, não uma revogação universal de todo trabalho em voo. [E06]\n\nPara `board_queue`, o card deve estar Review, com PR/repo/worktree, sem pausa/conflito, dependências shipped ou queued e record com intent/decisions/not-covered/risk e follow-ups conhecidos. A fila busca head/commit exato, verifica scoped state quando exigido e, sob lock, reconfere stage/PR e grava o SHA. Head movido depois requer nova verificação. Card queued não troca PR/branch pelo update comum. [E07]\n\nO gate scoped pertence ao **tree** e ao contrato `.orchestra/ci.json` observado no base. Mesmo tree pode reutilizar checks; conteúdo alterado perde aquele green. `run:false` apenas relata. O cálculo usa o resultado mais recente por `(kind, command)` no tree. Scoped-green pode coexistir com outros checks scoped pending/error: quando há testes configurados, aceita algum scoped pass, além de pass por workflow exigido, e qualquer fail nesses resultados produz scoped-red. Não se conclui “todos os comandos passaram”. Ausência de contrato leva à descoberta/default; falha nessa descoberta não é prova forte de ausência de CI. [E07]\n\nBoard tem ledger e correlação próprios. Após dispatch sem ID, usa runs recentes por branch/workflow/evento, SHA e janela desde 60 s antes do envio; lane rollup escolhe run mais novo por workflow/head. Concorrência externa pode tornar essa atribuição ambígua. Essa inferência estática não transfere ao Board a atribuição exata de Actions. Mirror/PR vivo, campo narrativo e check armazenado também mantêm suas origens distintas. [E07]\n\n## 6. Board: cortar, julgar e integrar o bundle\n\nO tick corta bundles em worktree temporário e aplica filtros de owner hold/card pause/conflito. Dependencies precisam ter landed ou preceder no bundle. Lanes derivam dos packages afetados na árvore de integração; graph inconfiável recua ao escopo global. O busy-set é memória do serviço, sem lease distribuído. [E08]\n\nChecks requeridos ausentes/em andamento mantêm pending; só `source:no-ci` permite green sem checks. Full green com heads intactos habilita integração. Red qualificado de infraestrutura recebe recuperação limitada; base desconhecido abre probe; base-red preserva cards e encaminha fix; red de código pode isolar/dividir membros. Flaky aguarda decisão explícita `board_bundle merge/retry`: aceitar registra `accepted` sem transformar o teste vermelho em verde. Probes sem membros não mergeiam. [E08]\n\nAntes do push, settle compara heads de bundle/membros e reobserva base. Movimento invalida as condições correspondentes. A integração pode qualificar base nova disjunta/lanes com merge-tree e write sets/packages; “tested on” e “merged on” podem diferir. Depois do push bem-sucedido, atualiza banco/cards/attempts. Se bundle head já for ancestral do base, reconhece o caso de morte depois do push e registra sem segundo push. Essa recuperação específica não torna GitHub, Git e SQLite uma transação única. [E08]\n\n**Inferência estática preservada:** filtros de hold/pausa estão antes do corte, mas settle pode chegar ao push após gate e rechecagem de heads sem reler esses controles imediatamente antes do efeito. Pausar projeto/card ou aplicar hold não está demonstrado como revogação atômica de bundle já formado. Nenhuma corrida foi reproduzida nesta autoria. Snapshot/restore também não oferece retomada geral: import do plano não reconstrói queue, bundles, attempts, checks, sync state ou segredos. [E08]\n\n## 7. Scheduler: identificar política e slot devido\n\nScheduledTask compartilha persistência/dispatch, mas separa `legacy-browser` e `capability`. Legado filtra policy/diretório. Capability fixa owner por Session, agent, project e Location/workspace; tarefa estrangeira aparece NotFound. Leitura de operador `placed` tem outra autoridade. Host sem binding do port falha. [E09]\n\n| Decisão temporal | Legado | Capability |\n| --- | --- | --- |\n| Cadência | once/hourly/daily/weekly | once/interval/daily/weekly/cron |\n| Atraso | Último slot devido; once/weekly com mais de 24 h é skipped | Once também tem limite de 24 h; `latest` serve último e conta anteriores; `skip` não serve recorrente cujo último due passou há mais de 1 min |\n| Hora de DST inexistente | Preserva offset após o gap naquele dia | Primeiro instante local válido; 02:30 pode virar 03:00 |\n| Hora repetida | Primeira ocorrência | Uma vez no instante anterior |\n| Manual | Serve due disponível ou cria extra | Dedupe por manualKey; pode rodar paused, sem mover next nem consumir repeat |\n\nInterval mantém âncora; cron capability aceita cinco campos numéricos Vixie, com listas/ranges/steps, sem nomes/macros/segundos, e usa OR entre dia do mês/semana quando ambos restritos. Busca/contagem são limitadas. Editar uma política como se fosse a outra altera comportamento. [E09]\n\nDaemon retoma stale claims antes de slots novos, faz tick no boot e espera due/lease ou wake. Sem tarefa habilitada nem claim, aguarda Queue.take. **Inferência estática:** `capability.create` insere fora do wrapper `store.immediate` que oferece wake; o predecessor não demonstra wake para daemon já ocioso. Pontualidade da primeira tarefa nesse estado permanece sem prova até outro wake/tick ou qualificação específica. [E10]\n\n## 8. Scheduler: separar claim, admissão e trabalho concluído\n\nPlanejamento transacional cria claim `running` com lease de 120.000 ms, snapshot de prompt/messageID e identidade determinística. Capability usa task+revision+slot; manual usa task+manualKey. Lease protege posse da claim, não mede duração da Session. Histórico assentado é limitado aos últimos 20 runs por tarefa; manualKey não herda retenção ilimitada da admissão Actions. [E10]\n\nDispatch cria/adota a Session e chama `sessions.prompt` com a mensagem capturada. Em capability, verifica a presença/identidade do owner antes da Session; para claim ainda não admitida, verifica `holds` antes da Session e outra vez antes de prompt, sem reler a Session do owner. `started` registra admissão. Se wake falha depois dela, consultar SessionInput durável permite conservar esse fato. Falha de tick antes de admissão assenta `failed` e consome slot devido sem retry automático; runs só aumenta com started. Falha manual pode voidar/remover claim e devolver erro para retry. [E10]\n\nLease vencido exige takeover sob lock. Sem SessionInput, voida para replanejar; com admissão, reconcilia/wake com **o mesmo messageID e prompt**, depois assenta started. No replay de capability manualKey, `running` sem SessionInput retorna “retry shortly” e `revoked` retorna erro; nos demais casos, o ramo devolve o SessionID retido com `reused:true`, sem exigir admissão para uma row já assentada. Nova chave significa nova invocação. [E10]\n\nEdit incrementa revision/recomputa next e revoga claims antigos ainda não admitidos; owner ausente/mudado desabilita capability com `owner-missing`. Admissão anterior permanece. **Race preservada:** entre último holds e admissão, edit pode revogar e o prompt ainda entrar; settle converte revoked em started com SessionID, sem contar repeat nem mover next nesse ramo. Pode haver admissão além do repeat limit. Delete/cascade tampouco desfaz SessionInput. O teste que simula essa janela é expectativa de regressão lida no predecessor, **NOT_RUN**, e não prova nova desta derivação. [E10]\n\n## 9. Requalificação delimitada — dependência L1 pendente\n\nBaseline congelado de comparação: `96f273df8a5896e6aef0343b60d5a424ba5e2f66`. Este L2 é candidato editorial não admitido. O único predecessor de build continua sendo `s1.core.automation`; sua versão histórica permanece a identidade indicada na seção 1. O sucessor preparado no checkpoint 87, ledger `s1-scoped-body-candidates-87.json` (blob `b858950a82819eb86d6d85a10db2ae07043acbb2`), tem SHA-256 `4f30391e4efbc064b061a751426f9337c64f8bfca30f790d49294a17469fda4d` e 64.159 bytes UTF-8. Ele permanece `CANDIDATE_AUTHORED_NOT_ADMITTED`. O gate deste L2 é `BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION`; citar o candidato não constitui binding de predecessor aceito.\n\nAs 31 ocorrências diretas são sete referências de protocolo histórico, 23 registros históricos Genesis e uma reutilização completa de comparação de AGENTS. A orientação alterada de terminal não requalifica os mecanismos de automação. Este L2 não tem nova leitura direta das folhas produtivas de Actions, Board ou Scheduler; os deltas seguintes são derivados estritamente do candidato L1 preparado, ainda sujeito a avaliação.\n\n- **Actions (seções 2–4):** conservar os contratos de intenção, atribuição e resultado desconhecido como observações históricas. Não afirmar atualidade de precondições, prazos, transporte, atribuição ou operações remotas apenas pela derivação. Não há evidência de nova operação de provider.\n- **Board (seções 5–6):** o candidato L1 registra separação de composição/erros e operações delegadas, autoria e revisão de associação PR, recibos de execução/review e identidade de plano/tree. A admissão passa a reavaliar evidências e o fechamento de attempts é delegado à atividade compartilhada. O texto histórico de scoped-green e integração não é especificação suficiente do gate atual. A inferência histórica de corrida de pausa/hold não foi resolvida nem reproduzida por esses deltas.\n- **Scheduler (seções 7–8):** o candidato L1 registra resolução de agente sensível à Location, opções de commit na admissão e preservação de causas. Não há evidência nova de pontualidade, recuperação, revogação ou equivalência das políticas históricas. Preservar as hipóteses históricas de wake e race sem apresentá-las como defeitos atuais verificados.\n- **Custódia e validação:** o hold S1-R-0315 do predecessor permanece; o plano antigo não foi demonstrado equivalente à autoridade atual. As declarações de fixtures e testes no L1 não são recibos executados. O limite de ingestão do predecessor e a integração dos serviços delegados continuam abertos.\n\nO candidato L2 deve ser revisto contra a versão efetivamente admitida do L1 antes de qualquer liberação de descendentes. A cobertura editorial, os hashes e o encadeamento de identidade não autorizam publicação, ativação ou consumo.\n\nNão há aqui resultado de Session, CI/provider, consumidor Atlas ou manutenção executada. Hashes verificam os arquivos desta autoria; não qualificam runtime, atualidade fora do pin ou aceite deste L2. O mesmo par nativo deve julgar estes bytes antes de liberar camadas dependentes. [E01, E10]\n"
+      },
+      "exact_patches": [
+        {
+          "historical_utf8_byte_offset": 163,
+          "before": "## 1. Escopo e escolha do ponto de entrada",
+          "after": "**Limite temporal e de autoridade:** As seções 1–8 mantêm as afirmações, evidências e inferências do pin histórico e do predecessor original. A seção 9 registra apenas a comparação derivada no baseline congelado. Nenhum aceite histórico é transferido ao novo candidato.\n\n## 1. Escopo e escolha do ponto de entrada"
+        },
+        {
+          "historical_utf8_byte_offset": 16273,
+          "before": "Não há aqui resultado de Session, CI/provider, consumidor Atlas ou manutenção executada.",
+          "after": "## 9. Requalificação delimitada — dependência L1 pendente\n\nBaseline congelado de comparação: `96f273df8a5896e6aef0343b60d5a424ba5e2f66`. Este L2 é candidato editorial não admitido. O único predecessor de build continua sendo `s1.core.automation`; sua versão histórica permanece a identidade indicada na seção 1. O sucessor preparado no checkpoint 87, ledger `s1-scoped-body-candidates-87.json` (blob `b858950a82819eb86d6d85a10db2ae07043acbb2`), tem SHA-256 `4f30391e4efbc064b061a751426f9337c64f8bfca30f790d49294a17469fda4d` e 64.159 bytes UTF-8. Ele permanece `CANDIDATE_AUTHORED_NOT_ADMITTED`. O gate deste L2 é `BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION`; citar o candidato não constitui binding de predecessor aceito.\n\nAs 31 ocorrências diretas são sete referências de protocolo histórico, 23 registros históricos Genesis e uma reutilização completa de comparação de AGENTS. A orientação alterada de terminal não requalifica os mecanismos de automação. Este L2 não tem nova leitura direta das folhas produtivas de Actions, Board ou Scheduler; os deltas seguintes são derivados estritamente do candidato L1 preparado, ainda sujeito a avaliação.\n\n- **Actions (seções 2–4):** conservar os contratos de intenção, atribuição e resultado desconhecido como observações históricas. Não afirmar atualidade de precondições, prazos, transporte, atribuição ou operações remotas apenas pela derivação. Não há evidência de nova operação de provider.\n- **Board (seções 5–6):** o candidato L1 registra separação de composição/erros e operações delegadas, autoria e revisão de associação PR, recibos de execução/review e identidade de plano/tree. A admissão passa a reavaliar evidências e o fechamento de attempts é delegado à atividade compartilhada. O texto histórico de scoped-green e integração não é especificação suficiente do gate atual. A inferência histórica de corrida de pausa/hold não foi resolvida nem reproduzida por esses deltas.\n- **Scheduler (seções 7–8):** o candidato L1 registra resolução de agente sensível à Location, opções de commit na admissão e preservação de causas. Não há evidência nova de pontualidade, recuperação, revogação ou equivalência das políticas históricas. Preservar as hipóteses históricas de wake e race sem apresentá-las como defeitos atuais verificados.\n- **Custódia e validação:** o hold S1-R-0315 do predecessor permanece; o plano antigo não foi demonstrado equivalente à autoridade atual. As declarações de fixtures e testes no L1 não são recibos executados. O limite de ingestão do predecessor e a integração dos serviços delegados continuam abertos.\n\nO candidato L2 deve ser revisto contra a versão efetivamente admitida do L1 antes de qualquer liberação de descendentes. A cobertura editorial, os hashes e o encadeamento de identidade não autorizam publicação, ativação ou consumo.\n\nNão há aqui resultado de Session, CI/provider, consumidor Atlas ou manutenção executada."
+        }
+      ],
+      "claim_families": [
+        {
+          "claim": "Autoridade e orientação de manutenção",
+          "indexes": [
+            0
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Delta de orientação de terminal reaproveitado; não altera por si o fluxo de automação nem demonstra efeito."
+        },
+        {
+          "claim": "Protocolo histórico",
+          "indexes": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Protocolo congelado preserva proveniência; não constitui novo julgamento."
+        },
+        {
+          "claim": "Missão, plano e derivação histórica",
+          "indexes": [
+            1,
+            2,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Receitas, critérios e fonte histórica preservados; predecessor L1 preparado, não admitido."
+        },
+        {
+          "claim": "Revisões e evidências históricas do fluxo",
+          "indexes": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30
+          ],
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA",
+          "hold": "Não transferir pareceres, observações, hipóteses de corrida ou resultados do pin histórico para comportamento atual."
+        }
+      ],
+      "occurrence_dispositions": [
+        {
+          "index": 0,
+          "id": "S1-R-0015",
+          "path": "AGENTS.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "ef3b523b0c00aed722582b870c1919188edc4c4f",
+          "current_git_blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+          "route": "CURRENT_DELTA_PRIOR_NOTE_REUSE_CANDIDATE",
+          "claim_family": "Autoridade e orientação de manutenção",
+          "semantic_admission": "PENDING",
+          "reuse_notes": [
+            {
+              "id": "S2-R-014",
+              "path": "docs/atlas-genesis-requalification/s2-locator-and-reuse-overlay-33.json",
+              "git_blob_sha": "9ef44708e4ca150c7ba7d443c448cf5e36121aac",
+              "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+            },
+            {
+              "id": "S3-R-008",
+              "path": "docs/atlas-genesis-requalification/s3-relay-l1-intake-20.json",
+              "git_blob_sha": "586d39962538789465fb9ccbd28e0d144f51ce7f",
+              "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+            },
+            {
+              "id": "S4-R-012",
+              "path": "docs/atlas-genesis-requalification/s4-current-source-delta-notes-05.json",
+              "git_blob_sha": "f70aa7912049a0ec36d655e244287539f9ffb20b",
+              "scope": "COMPLETE_TEXT_DELTA_REVIEW"
+            }
+          ],
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        },
+        {
+          "index": 1,
+          "id": "S1-R-0075",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/delegation-20261114/COMMON.md",
+          "historical_commit": "70234d541a9a3539935ef16f19e33c8f2d5f30ec",
+          "historical_git_blob": "893cbb5f5eda2d0c19753606a50d1c482523f0c8",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Missão, plano e derivação histórica",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY"
+        },
+        {
+          "index": 2,
+          "id": "S1-R-0071",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/delegation-20261114/03-automation/mission.json",
+          "historical_commit": "70234d541a9a3539935ef16f19e33c8f2d5f30ec",
+          "historical_git_blob": "48fa8da131e97c50110ee76e41e79283cd9a0ac4",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Missão, plano e derivação histórica",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY"
+        },
+        {
+          "index": 3,
+          "id": "S1-R-0004",
+          "path": ".orchestra/skills/execute-genesis/SKILL.md",
+          "historical_commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+          "historical_git_blob": "852e1d66539be5df895ba4cdbd2f9ab6e2331877",
+          "current_git_blob": null,
+          "route": "HISTORICAL_PROTOCOL_ONLY",
+          "claim_family": "Protocolo histórico",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY"
+        },
+        {
+          "index": 4,
+          "id": "S1-R-0010",
+          "path": ".orchestra/skills/execute-genesis/references/principles.md",
+          "historical_commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+          "historical_git_blob": "3b4122705ef4ae4bda66fe7b5be4c93d55d32765",
+          "current_git_blob": null,
+          "route": "HISTORICAL_PROTOCOL_ONLY",
+          "claim_family": "Protocolo histórico",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY"
+        },
+        {
+          "index": 5,
+          "id": "S1-R-0006",
+          "path": ".orchestra/skills/execute-genesis/references/fatia-1.md",
+          "historical_commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+          "historical_git_blob": "78482ad7c72ec275fadb26ebece1c30bc1e5ccb9",
+          "current_git_blob": null,
+          "route": "HISTORICAL_PROTOCOL_ONLY",
+          "claim_family": "Protocolo histórico",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY"
+        },
+        {
+          "index": 6,
+          "id": "S1-R-0007",
+          "path": ".orchestra/skills/execute-genesis/references/fresh-start.md",
+          "historical_commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+          "historical_git_blob": "ca485b25e43293a309c5489279dce80ce1441ed0",
+          "current_git_blob": null,
+          "route": "HISTORICAL_PROTOCOL_ONLY",
+          "claim_family": "Protocolo histórico",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY"
+        },
+        {
+          "index": 7,
+          "id": "S1-R-0009",
+          "path": ".orchestra/skills/execute-genesis/references/orchestration.md",
+          "historical_commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+          "historical_git_blob": "4ffd37ea0015eb1d7529e23a2762aa2cec3dc8ac",
+          "current_git_blob": null,
+          "route": "HISTORICAL_PROTOCOL_ONLY",
+          "claim_family": "Protocolo histórico",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY"
+        },
+        {
+          "index": 8,
+          "id": "S1-R-0008",
+          "path": ".orchestra/skills/execute-genesis/references/judging.md",
+          "historical_commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+          "historical_git_blob": "452dc16776f84a6b0010dafa217564fc6411f183",
+          "current_git_blob": null,
+          "route": "HISTORICAL_PROTOCOL_ONLY",
+          "claim_family": "Protocolo histórico",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY"
+        },
+        {
+          "index": 9,
+          "id": "S1-R-0011",
+          "path": ".orchestra/skills/execute-genesis/references/transport.md",
+          "historical_commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+          "historical_git_blob": "e9a98619f3b0759ead0287fa54fe3ef2f22137d5",
+          "current_git_blob": null,
+          "route": "HISTORICAL_PROTOCOL_ONLY",
+          "claim_family": "Protocolo histórico",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY"
+        },
+        {
+          "index": 10,
+          "id": "S1-R-0109",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/03-automation/artifact-plan.json",
+          "historical_commit": "191a3b3a12c60a2df70c1dbf36510303c025c5ea",
+          "historical_git_blob": "8dba81b59cd093d28ea07cf4369d5842b6bdee68",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Missão, plano e derivação histórica",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY"
+        },
+        {
+          "index": 11,
+          "id": "S1-R-0292",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/03-automation/recipes/derived-contract.json",
+          "historical_commit": "191a3b3a12c60a2df70c1dbf36510303c025c5ea",
+          "historical_git_blob": "b0687d5855dd78d7ce1959d217b4ad15143565cd",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Missão, plano e derivação histórica",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY"
+        },
+        {
+          "index": 12,
+          "id": "S1-R-0293",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/03-automation/recipes/derived-public-criteria.json",
+          "historical_commit": "191a3b3a12c60a2df70c1dbf36510303c025c5ea",
+          "historical_git_blob": "d4f6b765e6d78341ba2b77186c77b9177cf3156c",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Missão, plano e derivação histórica",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY"
+        },
+        {
+          "index": 13,
+          "id": "S1-R-0112",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/03-automation/producers/automation/body.md",
+          "historical_commit": "191a3b3a12c60a2df70c1dbf36510303c025c5ea",
+          "historical_git_blob": "e26213eb2fc76dc843dca17d1111334c76f88890",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Missão, plano e derivação histórica",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY"
+        },
+        {
+          "index": 14,
+          "id": "S1-R-0296",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/03-automation/recipes/derived/automation-flow.json",
+          "historical_commit": "191a3b3a12c60a2df70c1dbf36510303c025c5ea",
+          "historical_git_blob": "a039bc6e88406694ed967c5f6c1e2b14a9428506",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Missão, plano e derivação histórica",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY"
+        },
+        {
+          "index": 15,
+          "id": "S1-R-0180",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/03-automation/producers/derived-automation-flow/request.txt",
+          "historical_commit": "191a3b3a12c60a2df70c1dbf36510303c025c5ea",
+          "historical_git_blob": "d44c3d910995f299f76a1f8e1e62af093653ed81",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Missão, plano e derivação histórica",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY"
+        },
+        {
+          "index": 16,
+          "id": "S1-R-0178",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/03-automation/producers/derived-automation-flow/dispatch-message.txt",
+          "historical_commit": "191a3b3a12c60a2df70c1dbf36510303c025c5ea",
+          "historical_git_blob": "dfe89eddbc185ad996a1fd25e18bab3786161486",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Missão, plano e derivação histórica",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY"
+        },
+        {
+          "index": 17,
+          "id": "S1-R-0182",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/03-automation/producers/derived-automation-flow/revisions/v2/history/body.md",
+          "historical_commit": "191a3b3a12c60a2df70c1dbf36510303c025c5ea",
+          "historical_git_blob": "b4874e39655e7aef9c9f6e08aeecc37718658b2f",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Revisões e evidências históricas do fluxo",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY"
+        },
+        {
+          "index": 18,
+          "id": "S1-R-0183",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/03-automation/producers/derived-automation-flow/revisions/v2/history/evidence.md",
+          "historical_commit": "191a3b3a12c60a2df70c1dbf36510303c025c5ea",
+          "historical_git_blob": "6697c34caf08d7d8d4bacd4793f3e36c1d035aa4",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Revisões e evidências históricas do fluxo",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY"
+        },
+        {
+          "index": 19,
+          "id": "S1-R-0184",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/03-automation/producers/derived-automation-flow/revisions/v2/history/production-manifest.json",
+          "historical_commit": "191a3b3a12c60a2df70c1dbf36510303c025c5ea",
+          "historical_git_blob": "ee7c2879510553e13c9c61faefdda6b9e09d8e17",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Revisões e evidências históricas do fluxo",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY"
+        },
+        {
+          "index": 20,
+          "id": "S1-R-0185",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/03-automation/producers/derived-automation-flow/revisions/v2/history/response.md",
+          "historical_commit": "191a3b3a12c60a2df70c1dbf36510303c025c5ea",
+          "historical_git_blob": "e26287f9867203f71804eecce18b6a706997539a",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Revisões e evidências históricas do fluxo",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY"
+        },
+        {
+          "index": 21,
+          "id": "S1-R-0295",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/03-automation/recipes/derived/automation-flow-source-fidelity-v2.json",
+          "historical_commit": "191a3b3a12c60a2df70c1dbf36510303c025c5ea",
+          "historical_git_blob": "d41472b948b6c1a5d2d5990c3de0a906c9d5cf47",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Revisões e evidências históricas do fluxo",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY"
+        },
+        {
+          "index": 22,
+          "id": "S1-R-0186",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/03-automation/producers/derived-automation-flow/revisions/v2/request.txt",
+          "historical_commit": "191a3b3a12c60a2df70c1dbf36510303c025c5ea",
+          "historical_git_blob": "52271ca649386b9acd36c4dc8e31153cba7f3dfb",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Revisões e evidências históricas do fluxo",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY"
+        },
+        {
+          "index": 23,
+          "id": "S1-R-0181",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/03-automation/producers/derived-automation-flow/revisions/v2/dispatch-message.txt",
+          "historical_commit": "191a3b3a12c60a2df70c1dbf36510303c025c5ea",
+          "historical_git_blob": "151ff85a32fe59b63db141eaad368d8b6a7fa55c",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Revisões e evidências históricas do fluxo",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY"
+        },
+        {
+          "index": 24,
+          "id": "S1-R-0188",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/03-automation/producers/derived-automation-flow/revisions/v3/history/body.md",
+          "historical_commit": "191a3b3a12c60a2df70c1dbf36510303c025c5ea",
+          "historical_git_blob": "378dbb4cd9f978ed9ab848136a2f4b9fdd72ca6b",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Revisões e evidências históricas do fluxo",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY"
+        },
+        {
+          "index": 25,
+          "id": "S1-R-0189",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/03-automation/producers/derived-automation-flow/revisions/v3/history/evidence.md",
+          "historical_commit": "191a3b3a12c60a2df70c1dbf36510303c025c5ea",
+          "historical_git_blob": "ec9f7f1351681788c7c58cb345e4ee6860c4c3af",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Revisões e evidências históricas do fluxo",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY"
+        },
+        {
+          "index": 26,
+          "id": "S1-R-0190",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/03-automation/producers/derived-automation-flow/revisions/v3/history/production-manifest.json",
+          "historical_commit": "191a3b3a12c60a2df70c1dbf36510303c025c5ea",
+          "historical_git_blob": "009ace4ecb5cda6ec2c3f58aec5573d1b986c205",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Revisões e evidências históricas do fluxo",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY"
+        },
+        {
+          "index": 27,
+          "id": "S1-R-0191",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/03-automation/producers/derived-automation-flow/revisions/v3/history/response.md",
+          "historical_commit": "191a3b3a12c60a2df70c1dbf36510303c025c5ea",
+          "historical_git_blob": "f07fae15e22fabc2fd4cad461fd721eab5e031d3",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Revisões e evidências históricas do fluxo",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY"
+        },
+        {
+          "index": 28,
+          "id": "S1-R-0294",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/03-automation/recipes/derived/automation-flow-dispatch-fidelity-v3.json",
+          "historical_commit": "191a3b3a12c60a2df70c1dbf36510303c025c5ea",
+          "historical_git_blob": "e7531d1cba701855e10fc46602a4ca584dffe69b",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Revisões e evidências históricas do fluxo",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY"
+        },
+        {
+          "index": 29,
+          "id": "S1-R-0192",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/03-automation/producers/derived-automation-flow/revisions/v3/request.txt",
+          "historical_commit": "191a3b3a12c60a2df70c1dbf36510303c025c5ea",
+          "historical_git_blob": "a07913c67f6b5343dca9386f3d0d4174892c5aab",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Revisões e evidências históricas do fluxo",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY"
+        },
+        {
+          "index": 30,
+          "id": "S1-R-0187",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/03-automation/producers/derived-automation-flow/revisions/v3/dispatch-message.txt",
+          "historical_commit": "191a3b3a12c60a2df70c1dbf36510303c025c5ea",
+          "historical_git_blob": "bafca800486d37ef7bef21e11d7b9b42f1c2099a",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Revisões e evidências históricas do fluxo",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY"
+        }
+      ],
+      "build_dependencies": [
+        {
+          "key": "s1.core.automation",
+          "same_package": true
+        }
+      ],
+      "predecessor_gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+      "predecessor_candidate_evidence": [
+        {
+          "key": "s1.core.automation",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-87.json",
+          "ledger_git_blob_sha": "b858950a82819eb86d6d85a10db2ae07043acbb2",
+          "original_sha256": "968965f1b15d633cefc8a78868d9d1049147f23dff409c6cb05c7a75e3561cae",
+          "candidate_sha256": "4f30391e4efbc064b061a751426f9337c64f8bfca30f790d49294a17469fda4d",
+          "candidate_byte_length": 64159,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": [
+            {
+              "id": "S1-R-0315",
+              "hold": "HISTORICAL_PLAN_ONLY_CURRENT_EQUIVALENCE_HOLD"
+            }
+          ]
+        }
+      ],
+      "historical_review_refs": [
+        {
+          "commit": "2e5b1ff067c85c66647492a9d27af5d535d4cd7e",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/03-automation/judgments/derived/derived-automation-flow-v3-delta/j1-response.md",
+          "sha256": "e690c904584be5efe3021e5ae3d8a8683c9de1d85e3851714cb321f7339f61ba"
+        },
+        {
+          "commit": "2e5b1ff067c85c66647492a9d27af5d535d4cd7e",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/03-automation/judgments/derived/derived-automation-flow-v3-delta/j2-response.md",
+          "sha256": "793452cf4731dc118de5e9b7cc0c5359c9278daedd76b18e86ae9377abade175"
+        }
+      ],
+      "retained_historical_gaps": [
+        "Own Atlas preparation, exact runtime binding, governed publication, consumers and maintenance are assessed separately; semantic PASS does not certify those operations."
+      ],
+      "additional_current_evidence_holds": [
+        "Delta de orientação de terminal reaproveitado; não altera por si o fluxo de automação nem demonstra efeito.",
+        "Protocolo congelado preserva proveniência; não constitui novo julgamento.",
+        "Receitas, critérios e fonte histórica preservados; predecessor L1 preparado, não admitido.",
+        "Não transferir pareceres, observações, hipóteses de corrida ou resultados do pin histórico para comportamento atual.",
+        "L1 admission and exact successor applicability remain mandatory; no descendant release."
+      ],
+      "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED"
+    }
+  ],
+  "limits": [
+    "Historical flow and direct source records retain original authority. Current delta is derived only from the prepared L1 candidate; no new direct product-source comparison.",
+    "All 31 ordered occurrences reconciled. L2 remains blocked until current predecessor admission; predecessor hold retained.",
+    "No product or original corpus edits, CI run, independent judgment, native binding, publication or activation."
+  ],
+  "state": "SCOPED_BODY_CANDIDATES_NOT_ADMITTED"
+}
