@@ -1,5 +1,24 @@
 # Genesis recovery — current execution state
 
+## Current checkpoint — 117 (2026-12-11)
+
+**S1 editorial preparation: 69/69 candidates; 0 unprepared.** Exact comparison baseline remains `96f273df8a5896e6aef0343b60d5a424ba5e2f66`. All 69 are `CANDIDATE_AUTHORED_NOT_ADMITTED`; source identities, historical judgments and fixtures do not confer current acceptance.
+
+Consolidated coverage: **2,787 ordered reference occurrences, 1,896 source groups, 361 anchored patches, 312 claim families and 121 build dependencies**. There are 42 predecessor-free intake candidates and 27 candidates blocked on current predecessor admission; numeric layer alone is not the review order.
+
+- [Prepared candidate index](s1-prepared-candidate-set-117.json): exact identities, ledger locations, counts and gates.
+- [Transitive limitation index](s1-transitive-hold-closure-117.json): original limitation values and their propagation, with historical gaps separated.
+- [Verification receipt](s1-preparation-verification-117.json): byte replay, ordered references, dependencies, persisted readbacks and explicit verification limits.
+- [Independent review handoff](s1-review-handoff-117.json): immutable input commit `5ea53a07e54c558458d19ceb924ca58c1c40dba4`, actual judgments still `NOT_DISPATCHED`.
+
+The canonical repository guard was attempted but could not start: `bun: command not found`, exit 127. Its state is **NOT_RUN**, with no guardrail-green or merge-ready claim. No product CI, formal J1/J2 judgment, native binding, consumer verification, publication or activation was performed in this continuation.
+
+**Next work:** start the independent scoped review intake in topological order, verifying complete reader/observer applicability and exact evidence first; obtain actual J1/J2 responses without transferring historical votes. Run the repository guard in the required environment. S2–S4 independent gates and S5 work retain their existing states.
+
+The acceptance method and historical evidence below remain preserved. Older next-body pointers describe their own checkpoints; this section and the 117 handoff are the current routing source.
+
+## Earlier checkpoint record — through 108
+
 Supersedes blanket fresh review and the manual Platform200-only queue. Preserve earlier evidence and original bodies; use the incremental worklist as the current routing source.
 
 - Product baseline: 96f273df8a5896e6aef0343b60d5a424ba5e2f66.
@@ -538,3 +557,15 @@ Prepared `s1.subslice04.local-contracts` (one direct reused AGENTS occurrence, t
 ## S1 Session-provider and integration L3 — 108
 
 Prepared `s1.l3.session-provider-flow`, `s1.subslice02.integration.l3`. Three ordered historical direct references, eight build edges, eight anchored patches and three claim families. Ledger: `s1-scoped-body-candidates-108.json` at `aaa1f7d44e631f6c695e7586b4d262de1b7da2fe` (blob `ead5eb13da8687b50355aa76ad79bbe53a460687`; SHA-256 `3289d060f5e9b5b074ba560d0b17a9af8547a189a92a6ae5559061d2d74fb978`); s1.l3.session-provider-flow: 10,985 bytes / `6394b218666f09aa8b53dd28b90a0b442ae4ddf5b71020420267faa5bc86253c`; s1.subslice02.integration.l3: 4,186 bytes / `5d1c048ce0d99dd0790409a361074e43bce65501694a4e949864fea0e417a05f`. Separate exact-commit readback reproduced patches and verified original/candidate digests, reference families, all build dependency identities against three pinned ledgers and all inherited holds by content. Session/provider deltas distinguish terminal completion, recovery and wake, hosted execution, registry/policy and historical economy from RequestAdmission. Integration delimits SDK metadata, native regex and tool authority/host execution. Targeted runner, lifecycle, compaction and ordinary MCP, missing historical economy paths, current predecessor admissions and operational proof remain open. No CI, product/original corpus edit, semantic judgment, binding, publication or activation. Cumulative S1 preparation: 58/69 candidates (including blocked, historical-only and reader-held candidates), 11 remaining; 2,626/2,787 ordered original reference dispositions, 291 anchored patches and 269 claim families. Next topological body: `s1.subslice03.automation-maintenance`; prior holds and S2–S4 independent gates remain pending.
+
+## S1 final preparation and limitation closure — 109–117
+
+Continued from `0a0d32b200f78954a0212cd3f8c06dd6c8d167ee` and persisted the eleven remaining candidates in three dependency-ordered commits: `7f16a55fbdeb85402e3b8df20b6dfceb8ac7ba3c` (109–111), `a4ea4b0f745c8e103ca0d02675e8971e5e847039` (112–115), and `a0e9ed5502203d2f30eb394c17236e7966da6743` (116). Each of the eight new ledgers was fetched again at its exact persisted commit and matched byte for byte.
+
+New work covers Automation/Research maintenance and entry, API integrated impact and maintenance, Tools ownership, Libraries integration and ownership, the S1 ownership impact map, safe change, and root ownership entry. It adds 161 original ordered reference dispositions, 70 unique anchored patches, 43 claim families and 63 build edges. Three independent editorial lanes cross-read authored changes; this was not J1/J2 admission. Two wording issues were corrected before their ledgers were committed: scope of committed-tree materialization was limited to the probe path, and post-commit migration finalization was attributed to Core coordination rather than the generic SQLite adapter.
+
+Full candidate reconciliation reproduced all 69 original bodies from the candidate/patch records, matched their original native-package hashes, lengths and Git blobs, and replayed all 361 patches. It reconciled all 2,787 ordered references and the exact identities of all 121 declared build edges, with zero dependency identity mismatch. No source or original-corpus files changed.
+
+The full dependency audit also found 27 legacy edges across ten dependent documents whose inline summaries omitted 146 individual limitation occurrences. The source values remained present in their pinned predecessors. The 117 transitive overlay now carries those values by exact typed content and origin through the complete DAG; older ledgers were not rewritten. `COVERED_BY_TRANSITIVE_OVERLAY` records restored documentary coverage, not resolution of any semantic, runtime or reader hold. Historical gaps remain separate from current limitations.
+
+The prepared set, transitive overlay and verification receipt are frozen at `5ea53a07e54c558458d19ceb924ca58c1c40dba4`. The mandatory repository guard remains NOT_RUN because Bun was unavailable in this environment. All admission, reader, operational, native-binding, publication and activation gates remain explicit in the new index and handoff. S1 has no further unprepared body; its next stage is actual independent scoped review, not another drafting checkpoint.

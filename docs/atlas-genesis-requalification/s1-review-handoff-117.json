@@ -1,0 +1,484 @@
+{
+  "schema": "genesis-s1-topological-review-handoff/v1",
+  "repository": "gustavomhss/hugr-orchestra",
+  "branch": "genesis-requalification",
+  "comparison_baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "candidate_snapshot_commit": "a0e9ed5502203d2f30eb394c17236e7966da6743",
+  "frozen_review_input_commit": "5ea53a07e54c558458d19ceb924ca58c1c40dba4",
+  "inputs": [
+    {
+      "path": "docs/atlas-genesis-requalification/s1-prepared-candidate-set-117.json",
+      "git_blob_sha": "a50037cebeb3a3a5e9f242d90b901b92134ef220",
+      "sha256": "dbc2dca0e54a70803c6ad1d96860cd2cb99a40dabcf48bc7f27733495a9e5d39",
+      "byte_length": 187289,
+      "commit": "5ea53a07e54c558458d19ceb924ca58c1c40dba4"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s1-transitive-hold-closure-117.json",
+      "git_blob_sha": "fe6de5b9fc592657372c7457a40e715b8bbc9bfa",
+      "sha256": "985c7e5a700a5fb63464edd38a1931c3641a2921b050575261f0f8870afd6e1f",
+      "byte_length": 926365,
+      "commit": "5ea53a07e54c558458d19ceb924ca58c1c40dba4"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s1-preparation-verification-117.json",
+      "git_blob_sha": "f6681f9bc9f3695024f5529d3f16d607a29086db",
+      "sha256": "1fb468b85d2aef0a7ff613d21082c51405f62a3bcce2fc92ca177da46dd6a431",
+      "byte_length": 35976,
+      "commit": "5ea53a07e54c558458d19ceb924ca58c1c40dba4"
+    }
+  ],
+  "original_package": {
+    "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/native-package-final-o7.json",
+    "git_blob_sha": "fc633d72050be6a6868efe83670409a4eb5ecb3e",
+    "sha256": "c727f9736c26eae1fc943c8c35de9030fd1da5c20ac08ee8c38cbdcf6e344bb0"
+  },
+  "counts": {
+    "candidates": 69,
+    "remaining_unprepared": 0,
+    "references": 2787,
+    "unique_source_groups": 1896,
+    "exact_patches": 361,
+    "claim_families": 312,
+    "build_edges": 121,
+    "predecessor_free": 42,
+    "predecessor_admission_blocked": 27,
+    "candidate_utf8_bytes": 921977,
+    "layers": {
+      "1": 43,
+      "2": 11,
+      "3": 7,
+      "4": 8
+    },
+    "new_semantic_judgments": 0,
+    "new_runtime_bindings": 0
+  },
+  "reviewers": [
+    {
+      "role": "J1",
+      "scope": "Fidelity, authority, exact delta, source provenance and preservation of historical scope.",
+      "dispatch_state": "NOT_DISPATCHED",
+      "actual_execution_id": null
+    },
+    {
+      "role": "J2",
+      "scope": "Completeness, section usability, ownership, dependency boundaries and explicit limitations.",
+      "dispatch_state": "NOT_DISPATCHED",
+      "actual_execution_id": null
+    }
+  ],
+  "predecessor_free_intake": {
+    "keys": [
+      "s1.api.boundaries",
+      "s1.api.client-projection",
+      "s1.api.codegen",
+      "s1.api.schema-contracts",
+      "s1.api.sdk-composition",
+      "s1.api.server-edge",
+      "s1.api.session-contract",
+      "s1.api.stream-contract",
+      "s1.api.surface-disposition",
+      "s1.core.automation",
+      "s1.core.boundaries",
+      "s1.core.capability",
+      "s1.core.configuration",
+      "s1.core.context",
+      "s1.core.economy",
+      "s1.core.extensions",
+      "s1.core.models",
+      "s1.core.persistence",
+      "s1.core.project",
+      "s1.core.research",
+      "s1.core.runtime",
+      "s1.core.security",
+      "s1.core.session-admission",
+      "s1.core.session-execution",
+      "s1.core.tools",
+      "s1.runtime.codemode.l1",
+      "s1.runtime.codemode_openapi.l1",
+      "s1.runtime.effect_sqlite.l1",
+      "s1.runtime.guides_intent.l1",
+      "s1.runtime.http_recorder.l1",
+      "s1.runtime.llm_providers.l1",
+      "s1.runtime.llm_recording.l1",
+      "s1.runtime.llm_turns.l1",
+      "s1.runtime.maintenance_intent.l1",
+      "s1.runtime.plugin.l1",
+      "s1.subslice01.config-project-supplement",
+      "s1.subslice01.runtime-models-economy-completion",
+      "s1.subslice01.session-state-completion",
+      "s1.subslice03.support",
+      "s1.subslice02.tools-security-completion",
+      "s1.subslice02.extensions-completion",
+      "s1.subslice02.capability-completion"
+    ],
+    "status": "INTAKE_POPULATION_NOT_A_READER_OR_ADMISSION_APPROVAL",
+    "first_topological_key": "s1.api.boundaries",
+    "exceptional_reader_statuses": [
+      {
+        "key": "s1.core.economy",
+        "reader_budget_status": null,
+        "current_claim_status": "HISTORICAL_ONLY_CURRENT_EQUIVALENCE_HOLD"
+      },
+      {
+        "key": "s1.core.research",
+        "reader_budget_status": "HOLD_EXCEEDS_HISTORICAL_DEEP_READER_LIMIT",
+        "current_claim_status": null
+      }
+    ]
+  },
+  "dependent_queue": [
+    {
+      "key": "s1.subslice03.automation-flow",
+      "predecessors": [
+        "s1.core.automation"
+      ],
+      "candidate_sha256": "771b758291d384a9c98ed03c577380914cc27c04e291aba8e45ee942cfcb6d75",
+      "status": "WAIT_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice03.boundary-flow",
+      "predecessors": [
+        "s1.core.boundaries"
+      ],
+      "candidate_sha256": "fa4c906d0140b06ff8f56a7462e33477ba6e283f8f526a03908836a6b7e18894",
+      "status": "WAIT_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice03.research-flow",
+      "predecessors": [
+        "s1.core.research"
+      ],
+      "candidate_sha256": "0730db61da294331d6b22451dc123949bde11dbc17c7a2e363d07cbe66222cc6",
+      "status": "WAIT_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice04.domains",
+      "predecessors": [
+        "s1.api.server-edge",
+        "s1.api.stream-contract",
+        "s1.api.sdk-composition"
+      ],
+      "candidate_sha256": "2cd8f486b5cd8bde088e92a5cd252eed45d88a281819eef8c8aac8495e4e3832",
+      "status": "WAIT_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice05.extension-contracts.l2",
+      "predecessors": [
+        "s1.runtime.plugin.l1",
+        "s1.runtime.codemode.l1",
+        "s1.runtime.codemode_openapi.l1"
+      ],
+      "candidate_sha256": "a3b7b20b10ed17ba91d6c5b2d2bbc1e2a0790b7cbf16aabdf037df6f687cd079",
+      "status": "WAIT_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice05.intent-authority.l2",
+      "predecessors": [
+        "s1.runtime.guides_intent.l1",
+        "s1.runtime.maintenance_intent.l1",
+        "s1.core.configuration",
+        "s1.subslice01.config-project-supplement"
+      ],
+      "candidate_sha256": "3a944306cc03d7db35ce7b62dc521e487e085ade64281a0d58d530b5cba43583",
+      "status": "WAIT_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice05.llm-contracts.l2",
+      "predecessors": [
+        "s1.runtime.llm_turns.l1",
+        "s1.runtime.llm_providers.l1",
+        "s1.core.session-execution"
+      ],
+      "candidate_sha256": "69d122809388ba2ca0eefcc06a95cb8a6d9af84ac6df4beadd2d9b7c4d92863f",
+      "status": "WAIT_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice05.storage-evidence.l2",
+      "predecessors": [
+        "s1.runtime.effect_sqlite.l1",
+        "s1.runtime.http_recorder.l1",
+        "s1.runtime.llm_recording.l1",
+        "s1.core.persistence"
+      ],
+      "candidate_sha256": "ebe4a3a632164af1cc9c9c1e37b49a8baff21dd46fa27a0cec81c05aa9aba04a",
+      "status": "WAIT_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.l2.runtime-ownership",
+      "predecessors": [
+        "s1.core.runtime",
+        "s1.core.economy",
+        "s1.core.boundaries",
+        "s1.subslice01.runtime-models-economy-completion"
+      ],
+      "candidate_sha256": "f454edeeab9cd559e9cc4d84d3701e8cc63d30ce0ae2738bcea575a447cacd15",
+      "status": "WAIT_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice01.session-lifecycle.l2",
+      "predecessors": [
+        "s1.core.session-admission",
+        "s1.core.session-execution",
+        "s1.core.context",
+        "s1.core.persistence",
+        "s1.core.configuration",
+        "s1.api.session-contract",
+        "s1.subslice01.session-state-completion"
+      ],
+      "candidate_sha256": "eb518aee9e634159c3dd50f2a61c66bcc2fff782abc96b447335b4da173c9142",
+      "status": "WAIT_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice02.authority.l2",
+      "predecessors": [
+        "s1.core.tools",
+        "s1.core.security",
+        "s1.core.capability",
+        "s1.core.extensions",
+        "s1.subslice02.tools-security-completion",
+        "s1.subslice02.extensions-completion",
+        "s1.subslice02.capability-completion"
+      ],
+      "candidate_sha256": "76404de7b190ece8197da57371dff5cc093e53124d613edf443a2ca4a2734993",
+      "status": "WAIT_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice03.automation-impact",
+      "predecessors": [
+        "s1.subslice03.automation-flow"
+      ],
+      "candidate_sha256": "1abba45a1801905556b49eb76ba6012ab53dcfaa61f891eb53c56f629e3d2a0e",
+      "status": "WAIT_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice03.research-impact",
+      "predecessors": [
+        "s1.subslice03.research-flow"
+      ],
+      "candidate_sha256": "40d06e600dca7db25902382c839ef1dbcb96defdcbb47c4bfde78288be1237fd",
+      "status": "WAIT_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice04.local-contracts",
+      "predecessors": [
+        "s1.api.codegen",
+        "s1.api.boundaries",
+        "s1.api.client-projection",
+        "s1.api.server-edge",
+        "s1.api.stream-contract",
+        "s1.api.schema-contracts",
+        "s1.api.session-contract",
+        "s1.api.sdk-composition",
+        "s1.api.surface-disposition",
+        "s1.subslice04.domains"
+      ],
+      "candidate_sha256": "2e68c339b78f16f0db39818b866b6e7c5bd681fb923d2ff2133aca4964eccef7",
+      "status": "WAIT_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.l3.session-provider-flow",
+      "predecessors": [
+        "s1.subslice01.session-lifecycle.l2",
+        "s1.subslice02.authority.l2",
+        "s1.l2.runtime-ownership",
+        "s1.subslice05.llm-contracts.l2",
+        "s1.core.tools",
+        "s1.core.session-execution"
+      ],
+      "candidate_sha256": "6394b218666f09aa8b53dd28b90a0b442ae4ddf5b71020420267faa5bc86253c",
+      "status": "WAIT_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice02.integration.l3",
+      "predecessors": [
+        "s1.subslice02.authority.l2",
+        "s1.subslice05.extension-contracts.l2"
+      ],
+      "candidate_sha256": "5d1c048ce0d99dd0790409a361074e43bce65501694a4e949864fea0e417a05f",
+      "status": "WAIT_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice03.automation-maintenance",
+      "predecessors": [
+        "s1.subslice03.automation-impact"
+      ],
+      "candidate_sha256": "3a05ad28f35eed350557332b1dcd3a71c6b1530775c1c861fc61d30af5cc40ea",
+      "status": "WAIT_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice03.research-maintenance",
+      "predecessors": [
+        "s1.subslice03.research-impact"
+      ],
+      "candidate_sha256": "9fcef46907a1117cf644c09c73422069ce04a8f0162e636fa7aee7772de3acc9",
+      "status": "WAIT_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice04.integrated-impact",
+      "predecessors": [
+        "s1.subslice04.local-contracts",
+        "s1.api.boundaries",
+        "s1.api.schema-contracts",
+        "s1.api.session-contract",
+        "s1.api.client-projection",
+        "s1.api.codegen",
+        "s1.core.session-admission",
+        "s1.core.session-execution",
+        "s1.core.persistence"
+      ],
+      "candidate_sha256": "2f9241b1d0a6d661cefac5dcbd3bf87b200dc49da317848b710df096f0568e22",
+      "status": "WAIT_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice02.ownership.l4",
+      "predecessors": [
+        "s1.subslice02.authority.l2",
+        "s1.subslice02.integration.l3",
+        "s1.subslice02.tools-security-completion"
+      ],
+      "candidate_sha256": "65a77d452f38b726b7018d3ebc46c0d9a9deb55643235acb6970297ea83326ce",
+      "status": "WAIT_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice05.integration.l3",
+      "predecessors": [
+        "s1.subslice05.llm-contracts.l2",
+        "s1.subslice05.extension-contracts.l2",
+        "s1.subslice05.storage-evidence.l2",
+        "s1.subslice05.intent-authority.l2",
+        "s1.subslice02.integration.l3"
+      ],
+      "candidate_sha256": "ae94fdf757df6bbe6490fe0f67ed8285b66e11bdefeaeebad5465ea2c2bf1a37",
+      "status": "WAIT_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice03.entry",
+      "predecessors": [
+        "s1.subslice03.support",
+        "s1.subslice03.boundary-flow",
+        "s1.subslice03.automation-maintenance",
+        "s1.subslice03.research-maintenance"
+      ],
+      "candidate_sha256": "ac2a5cd80d27169ffad95ed684691389d4faa8d1dc878594245b2e533dcecb17",
+      "status": "WAIT_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice04.maintenance",
+      "predecessors": [
+        "s1.subslice04.integrated-impact",
+        "s1.subslice04.local-contracts",
+        "s1.api.boundaries",
+        "s1.api.codegen",
+        "s1.core.session-admission",
+        "s1.core.session-execution",
+        "s1.core.persistence"
+      ],
+      "candidate_sha256": "70a0158fdde3d448b9f7e56b092a7625fb8d0156e571a3301cd8272192b7f884",
+      "status": "WAIT_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.subslice05.ownership.l4",
+      "predecessors": [
+        "s1.subslice05.integration.l3",
+        "s1.subslice05.storage-evidence.l2"
+      ],
+      "candidate_sha256": "1d4d7c583f0369ff73077a8a77807f81b0795aaf22ce8468c1b2bff20dc5af37",
+      "status": "WAIT_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.l3.ownership-impact-map",
+      "predecessors": [
+        "s1.subslice01.session-lifecycle.l2",
+        "s1.subslice02.authority.l2",
+        "s1.subslice03.automation-flow",
+        "s1.subslice03.research-flow",
+        "s1.l2.runtime-ownership",
+        "s1.subslice04.local-contracts",
+        "s1.subslice04.integrated-impact",
+        "s1.subslice05.llm-contracts.l2",
+        "s1.subslice05.integration.l3",
+        "s1.subslice01.config-project-supplement",
+        "s1.api.codegen",
+        "s1.api.stream-contract",
+        "s1.subslice05.storage-evidence.l2"
+      ],
+      "candidate_sha256": "37898a27b9e62ec4c1d6a86701626d6e3da0c925b8e00624c95f63cb341f211f",
+      "status": "WAIT_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.l4.safe-change",
+      "predecessors": [
+        "s1.l3.session-provider-flow",
+        "s1.subslice04.integrated-impact",
+        "s1.subslice01.session-lifecycle.l2",
+        "s1.subslice05.integration.l3",
+        "s1.l3.ownership-impact-map",
+        "s1.l2.runtime-ownership",
+        "s1.api.codegen",
+        "s1.core.persistence",
+        "s1.subslice01.session-state-completion",
+        "s1.subslice05.storage-evidence.l2"
+      ],
+      "candidate_sha256": "c6591d6ae184dc63b5ef15f07f1865a9a6f27f4058b6c38d465cbc85ab6758eb",
+      "status": "WAIT_CURRENT_PREDECESSOR_ADMISSION"
+    },
+    {
+      "key": "s1.l4.ownership-entry",
+      "predecessors": [
+        "s1.l3.session-provider-flow",
+        "s1.subslice04.integrated-impact",
+        "s1.subslice01.session-lifecycle.l2",
+        "s1.subslice05.integration.l3",
+        "s1.l3.ownership-impact-map",
+        "s1.l2.runtime-ownership",
+        "s1.subslice03.research-flow",
+        "s1.subslice03.automation-flow"
+      ],
+      "candidate_sha256": "6f4dc5f79f90220120de92085faefbb10ef91ee3080759072fc033c67c9049cd",
+      "status": "WAIT_CURRENT_PREDECESSOR_ADMISSION"
+    }
+  ],
+  "instructions": [
+    "Treat the frozen candidate index and transitive hold closure as one review input set. Resolve each ledger by exact commit/blob and extract candidate.body at its recorded JSON pointer; verify SHA-256 and complete UTF-8 byte length before review.",
+    "Review changed claims and affected dependency scope only. Preserve unaffected supported historical content and its original provenance. Original receipts, source identity, source-test declarations, editorial cross-reading and mechanical reconciliation are not new semantic votes.",
+    "Each judge must be an actual separate execution with visible response bytes and real execution identity, using the same immutable input set without consulting the other new decision. Do not manufacture executor metadata, use one execution for both roles, or reuse old votes.",
+    "Validate full-input reader/observer applicability, reserved-oracle custody and missing evidence before using a route. The 42 predecessor-free candidates are not a statement that all inputs are ingestible or that all holds can be waived. Research deep-reader and generated-source observer holds remain explicit; no bypass, unauthorized splitting or truncation.",
+    "For each unit, identify candidate digest, reviewed claims/sections and exact evidence IDs. Return PASS, FIX_FIRST or REQUEST_EVIDENCE with anchored findings and residual limitations. Missing support requires evidence, not an invented guarantee. Keep the original contract oracle separate from author-facing material.",
+    "The overlay repairs non-exhaustive legacy inline hold summaries by preserving and propagating source limitations; COVERED_BY_TRANSITIVE_OVERLAY is never semantic clearance. Inspect historical gaps as historical scope, not as new current defects.",
+    "Use the explicit topological queue, not numeric layer alone. One L1 also has build predecessors. Do not admit or release a derived candidate until its exact current predecessors are admitted under the actual review contract.",
+    "Re-freeze any corrected candidate and assess its affected successors against their exact identities. Keep original ledgers immutable; do not retrofit old judgments or change source baseline silently.",
+    "A semantic decision does not replace repository guards, exact native runtime binding, product validation, consumer verification, publication authorization or activation. S2-S4 existing independent gates and S5 work are unchanged by this S1 preparation checkpoint."
+  ],
+  "response_contract": {
+    "reviewer_role": "J1 or J2",
+    "actual_execution_id": "Real executor identity/receipt; never invented",
+    "input_commit": "5ea53a07e54c558458d19ceb924ca58c1c40dba4",
+    "candidate_index_git_blob_sha": "a50037cebeb3a3a5e9f242d90b901b92134ef220",
+    "hold_closure_git_blob_sha": "fe6de5b9fc592657372c7457a40e715b8bbc9bfa",
+    "decisions": [
+      {
+        "key": "Exact reviewed candidate key",
+        "candidate_sha256": "Exact candidate body digest",
+        "verdict": "PASS | FIX_FIRST | REQUEST_EVIDENCE",
+        "scope": "Specific reviewed claims and sections",
+        "evidence": "Exact referenced evidence paths, source groups and scopes",
+        "findings": "Anchored mandatory findings or empty when supported",
+        "remaining_gaps": "Explicit current limitations and retained historical scope"
+      }
+    ],
+    "admission_rule": "Only actual independent compatible judgments for the exact current candidate and satisfied predecessor/reader obligations can support admission; no decision is recorded by this handoff."
+  },
+  "repository_guard": {
+    "status": "NOT_RUN_BUN_UNAVAILABLE",
+    "required_command": "bun run check:guards --base origin/dev",
+    "required_environment": "Full checkout with Bun and actual origin/dev; use authorized Linux CI when needed. No mock ref or guard bypass."
+  },
+  "dispatch_state": "NOT_DISPATCHED",
+  "semantic_admission": "PENDING",
+  "runtime_binding": "PENDING",
+  "publication": "NOT_AUTHORIZED",
+  "activation": "NOT_AUTHORIZED",
+  "state": "INPUTS_FROZEN_REVIEW_HANDOFF_NOT_DISPATCHED"
+}
