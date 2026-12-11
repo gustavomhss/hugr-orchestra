@@ -1,6 +1,6 @@
 # Universal Plugin Mode — execution plan
 
-Status: the universal v1 contract is frozen. The common/Core/Claude foundation, private adapter fixtures and documented Linux source scopes are qualified through final source tree `813560fb4b5a800fc2f637b2f37d390e3d449fe3`, as described in the [current qualification report](qualification-wp08.md). All configured App E2E bins, App/E2E typing and final source Godfile checks are accepted. Full-epic acceptance remains blocked on live vendor obligations; only Claude is production-registered. The final integrated head and its required checks are recorded in [PR #1976](https://github.com/gustavomhss/hugr-orchestra/pull/1976). The historical design sequence and red/green evidence remain below; the [conformance ledger](conformance-wp02.md) preserves their original scope.
+Status: the universal v1 contract is frozen. The common/Core/Claude foundation, private adapter fixtures and documented Linux source scopes are qualified through final source tree `813560fb4b5a800fc2f637b2f37d390e3d449fe3`, as described in the [current qualification report](qualification-wp08.md). All configured App E2E bins, App/E2E typing and final source Godfile checks are accepted. On 2026-12-11, the owner approved the [foundation delivery](#foundation-delivery-approved-on-2026-12-11) independently of live WP06/WP07 qualification, including the already-qualified WP08 material and private vendor implementations/fixtures. Full-epic acceptance remains blocked on the mandatory live follow-up; only Claude is production-registered. The final integrated head and its required checks are recorded in [PR #1976](https://github.com/gustavomhss/hugr-orchestra/pull/1976). The historical design sequence and red/green evidence remain below; the [conformance ledger](conformance-wp02.md) preserves their original scope.
 
 ## 1. Frozen baseline
 
@@ -132,6 +132,8 @@ Explicitly resolve ambiguous ownership of a tool event before running it: the ru
 
 Do not count unit fixtures as live subscription qualification. At every cut record exact candidate SHA, changed paths, test scope and receipts. Use Linux CI, scoped gates between cuts, full suite once for the epic. Do not request additional Windows/macOS lanes. Never merge with missing required evidence. Keep PR #1976 draft until readiness. Other sessions may modify dev; verify lease and review conflicts before updating.
 
+The sequence above retains the full-epic evidence obligations. The [owner-approved foundation delivery](#foundation-delivery-approved-on-2026-12-11) defines the separate landing scope and readiness criteria for PR #1976. Its outstanding live WP06/WP07 follow-up does not keep this foundation in draft or block its merge once those criteria are satisfied.
+
 ## 6. Shared conformance matrix to implement before extraction
 
 | ID | Required behavior |
@@ -187,11 +189,23 @@ The reviewed tree `48426f1bf2dae6af147b85faf89d6fc519ebba59` adds a prose-only p
 | Configured App E2E | Accepted 11-bin union: 719 pass / 2 existing skips / 0 fail / 0 flaky across 120 unique selected files. All 168 tracked/planned files reconcile to 120 selected and 48 explicit native-default omissions. Original baseline 706 pass / 11 fail / 2 skip / 1 flaky is preserved; one added accessibility control produces 721 final cases. Exact source lineage, exclusions, cleanup and environment differences are in the qualification report. |
 | Production session-tab benchmark | The unchanged workload passed six executions / 90 diagnostic trials per run before and after the file-browser repair, with zero wrong/blank/unknown samples. Scenario medians are a scoped observation of one CI pair, without a causal or general performance claim. Final source production bytes match the measured candidate. |
 | Final App typing and Godfile | Native `bun run typecheck` (including E2E typing) exited 0 on source `813560fb`. [48820604299](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48820604299) remains a partial/red 1-pass/1-fail wrapper run because its separate Godfile check lacked source history and scanned zero files. The unchanged-source [Godfile successor 48821140659](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48821140659) restores history/target and passes: 7,180 files, 386 existing warnings, 0 errors; three setup/gate wrapper passes, successful cleanup and confirmed branch deletion. Typing is not repeated and no new Omni receipt is claimed. |
-| Integration and full release | Source qualification is frozen at `813560fb` (30 changed paths); integration adds only the three evidence documents. PR #1976 records the exact resulting head and required Guards/Atlas Guard/Nix outcomes. Live vendor gates remain blocked; no new vendor is enabled, and full-epic completion or merge is not asserted. |
+| Foundation landing and full epic | Source qualification remains frozen at `813560fb` (30 changed paths), with its three evidence documents. The owner approved this foundation plus the already-qualified WP08 material and private vendor implementations/fixtures as a separate delivery. PR #1976 records the exact resulting head and required Guards/Atlas Guard/Nix outcomes. Merge follows the criteria below; live WP06/WP07 remains mandatory follow-up, both vendors stay unregistered, and full-epic completion is not asserted. |
 
 The ordinary epic workflow includes Windows unit and Omni jobs; do not trigger it in violation of the owner's Linux-only instruction or modify protected workflows to hide missing evidence. Record actual Linux coverage and differences, including native environment differences, exclusions and skips. A snapshot's successful exit proves only the commands and assertions actually executed.
 
 The [qualification report](qualification-wp08.md) also records the frozen planner's distinction between the Windows-only explicit rollback step, the exact-source Omni binary producer, and conditional standalone Atlas product coverage. These are not extra unexecuted Linux test suites or additional passes.
+
+### Foundation delivery approved on 2026-12-11
+
+On 2026-12-11, the owner explicitly approved merging the current Common/Core/Claude foundation as a separate delivery, including the already-qualified WP08 changes and the private Gemini/GLM implementations and fixtures. This changes delivery sequencing; the frozen semantic contract, recorded qualification scopes and production capability requirements remain unchanged.
+
+Acceptance for this delivery requires:
+
+- Preserve the accepted Linux source and receipt lineage in the [WP08 report](qualification-wp08.md), including shared implementation, Claude compatibility/admission, private adapter fixtures and the qualified WP08 regression, UX, generated-client and documentation work. Fixture evidence remains fixture evidence.
+- Keep production registration exclusive to Claude. Gemini and GLM remain private, unregistered and unavailable for product execution; no live entitlement, execution identity or pre-effect authority is claimed.
+- Complete review and the required Guards, Atlas Guard and Nix checks on the exact integrated PR head. Record that head and the actual outcomes in [PR #1976](https://github.com/gustavomhss/hugr-orchestra/pull/1976); this decision does not assert a completed merge or results for a future commit.
+
+Once these criteria are satisfied, missing live WP06/WP07 evidence does not block this foundation's readiness or merge. WP06/WP07 remains mandatory follow-up: independently qualify each official subscription route, actual execution identity, pre-effect tool authority, continuity and process lifecycle against the [live checklist](#10-live-provider-admission-checklist-unqualified-until-proven). Both vendors remain blocked from production until their respective gates pass. The full epic remains incomplete while those obligations are outstanding.
 
 ## 10. Live provider admission checklist (unqualified until proven)
 
