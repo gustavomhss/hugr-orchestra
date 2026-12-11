@@ -1,0 +1,863 @@
+{
+  "schema": "genesis-s1-scoped-body-candidates/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "evidence_commit": "97606d725dc2efc498df5bb0cd46048a31138346",
+  "original_package": {
+    "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/native-package-final-o7.json",
+    "git_blob_sha": "fc633d72050be6a6868efe83670409a4eb5ecb3e"
+  },
+  "intake": {
+    "path": "docs/atlas-genesis-requalification/s1-body-review-intake-81.json",
+    "git_blob_sha": "462f4538af5574f8896764bfa9db28b5ae40c0ca"
+  },
+  "routing": {
+    "path": "docs/atlas-genesis-requalification/s1-shared-source-routing-61.json",
+    "git_blob_sha": "0f070907138762ce8dd160bdcc98edd0ff1d0b29"
+  },
+  "effective_notes": {
+    "path": "docs/atlas-genesis-requalification/s1-effective-delta-index-81.json",
+    "git_blob_sha": "3f7a98631b47d32122dbe636382a81ae0939a670"
+  },
+  "counts": {
+    "body_candidates": 3,
+    "reference_occurrences": 11,
+    "exact_patches": 14,
+    "claims": 8,
+    "original_body_sha256_verified": 3
+  },
+  "documents": [
+    {
+      "key": "s1.l2.runtime-ownership",
+      "layer": 2,
+      "need": "component",
+      "original": {
+        "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/bodies/s1.l2.runtime-ownership.md",
+        "git_blob_sha": "14ad9dffc03007a681d8d7bebffdcc285181734d",
+        "sha256": "aafac31bec0f6830bed0bf0dc5496dacd9284422c2cedad3872beddd9a17a9be",
+        "byte_length": 9630
+      },
+      "candidate": {
+        "encoding": "utf-8",
+        "sha256": "f454edeeab9cd559e9cc4d84d3701e8cc63d30ce0ae2738bcea575a447cacd15",
+        "byte_length": 12724,
+        "body": "# Ownership de runtime: composição, execução limitada e prova do que aconteceu\n\n**Limite temporal e de autoridade:** as afirmações e referências originais abaixo preservam o pin histórico e seu escopo. Deltas atuais rotulados derivam dos candidatos L1 no baseline `96f273df8a5896e6aef0343b60d5a424ba5e2f66`, não de nova leitura direta ou execução. Todos os predecessores atuais permanecem não admitidos; gate `BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION`. Os holds/gaps e a identidade histórica dos corpos permanecem; sem transferência de aceite, binding, publicação ou ativação.\n\n**Chave:** `s1.l2.runtime-ownership`. L2 prospectiva no baseline `1cde2ff7a71bcf7aecb5d030917b577165135d38`, derivada de Runtime, Economy, Boundaries e do complemento Runtime/Models/Economy. Não constitui teste operacional, autorização ou aceite do novo corpo.\n\n## Começar pela porta certa\n\n**Delta atual derivado (não admitido):** O complemento L1 atual registra LayerNode com mudanças de equivalência, memoização e ciclos, reexports filesystem/path, e RequestAdmission e RequestExecutor como dependências de LLMClient. Composição declarada não prova que o host instalado a utilize. Não estender as garantias de ownership reservadas do pin histórico a todos os novos serviços.\n\nCore é plataforma reutilizável, com subpaths públicos explícitos, não um entrypoint universal inferido. O maintainer deve identificar a porta exposta pela composição antes de alterar o runtime. Host contributions entram por portas; `Host.merge` recusa ownership de nós reservados de SessionExecution, Session, LocationServiceMap e scheduler. Built-ins de Location só mudam via replacements. Dependências Location→global são admitidas por tags, não o sentido contrário. **[R], âncoras 1–3; [C].**\n\nA consequência prática é separar mudança de composição de mudança de engine: adicionar um produto não autoriza recriar coordenação de Session em contribuição própria. Os caminhos globais XDG são contratos de dados do produto; o módulo cria diretórios no import, portanto importar para “só inspecionar” não é leitura sem efeito. Este documento lê evidência inferior, não importa produto. **[R]**\n\n## Um limite só protege o caminho que realmente o aplica\n\n**Delta atual derivado (não admitido):** AppProcess muda registro da transição de truncamento, metadados no timeout, opção de output completo, seleção de coletor para signal status e cap da coleta nativa. O wrapper acrescenta contratos opcionais de custódia protegida, resultados indisponível/incerto e wrapper de batch Windows. Não inferir disponibilidade nativa, isolamento, garantia de término de descendentes ou preservação universal de bytes.\n\nAppProcess centraliza spawn/collection/stream, mas não possui limite universal sem opções do chamador. Coletores limitados retêm bytes e continuam drenando, registrando truncamento. Inspector vê chunks brutos antes do cap. A coleta nativa só é selecionada para comandos e opções elegíveis. Registre separadamente o backend de spawn, a rota de coleta e os limites declarados para o chamado. Memória de árvore fornecida a Omni não é enforcement do spawner legado. **[R], âncora 4; [C], §5.1.**\n\nPara diagnóstico de consumo, anotar backend, opções e qual unidade se mede. Cap de captura não é backpressure, nem limite de memória de toda árvore; timeout/AbortSignal encerram o caminho de coleta scoped, mas garantias OS/descendentes exigem a implementação específica. Não deduzir ausência de output original de preview truncado. Antes de alterar cap/inspect, verificar também a mudança de seleção de coletor, em vez de tratar a opção como cosmética.\n\nOmni é aquisição explícita: addon e supervisor precisam carregar; a falha solicitada não cai silenciosamente no legado. Paths explícitos só são configuráveis antes do primeiro load. O controle de teste exige spawn quando esperado (default) ou quando houve delegation; com expected=false e zero delegation, enabled sem spawn não é recusa incondicional. Strict recusa delegation. Ler esse predicado não executa o controle nem qualifica o backend. **[R], âncora5.**\n\n## Terminal: replay, ambiente e término são três contratos\n\n**Delta atual derivado (não admitido):** Entrada PTY adiciona exports PtyTicket/PtyProtocol sem mudança no corpo comparado. A manutenção atual distingue capture no produtor, janela/retention no registry e replay/entrega; números antigos de ring, evicção e slow-client continuam históricos. LSP declara snapshot de símbolos para clientes ativos e diagnóstico; OTLP amplia metrics e configuração por sinal. Nenhum backend, transporte, upgrade, LSP ou exporter foi executado.\n\nO PTY tem ring limitado e uma evicção assíncrona de sessões encerradas acima de 25 após o evento de saída. Attach entrega replay e cursor antes da ativação. Replay retido através de gap recebe prefixo de reset. A primeira linha só é removida se houver newline de índice 0 a 4095. Repaint é solicitado na ativação quando há gap e a Session PTY segue executando. A fila de entrega a um WebSocket que para de ler tem comportamento próprio. Subscriber inativo acumula chunks pendentes. Portanto, ao investigar memória, separar retenção do terminal de entrega ao consumidor; a skill registra limite não resolvido de cliente WebSocket sem leitura. **[R], âncoras 6–7; [C], §5.2.**\n\n`exact:true` controla a montagem inicial: ambiente fornecido mais defaults de terminal, sem herdar processo ou adicionar login automaticamente. Porém `shellIntegration:true` explícito ainda pode substituir argumentos e acrescentar environment; depois entram defaults de locale Windows. Não prometer “argv/env intocados” por causa de exact. Teardown para ou adota descendentes Omni; finalização espera no máximo sete segundos pelos stops pendentes. Espera limitada não prova por si só que todos os descendentes morreram. **[R], âncora6.**\n\nLSP e formatter combinam trust com origem do comando: workspace-code confinado; system trusted pode usar caminho ordinário. Formatter delimita writes, mas log de falha não é formatação bem-sucedida. LSP compartilha launches in-flight e filtra fora dos roots. A origem do comando é parte do diagnóstico, não detalhe de UI. “Latest” igual à versão local pode ser fallback de lookup falho; OTLP só inicia com endpoint configurado. Não transformar ausência de observação em confirmação. **[R], âncoras8–11.**\n\nA manutenção de PTY atravessa os handlers HTTP legados e `@orchestra/server`, que servem a mesma implementação. A skill `terminal-maintenance` exige coordenar ambas as superfícies. Em mudança de wire, rode `bun run generate` em `packages/client`. São requisitos registrados na fonte; as verificações dessas superfícies e a geração permanecem NOT_RUN neste corpo. **[R], intenção e limites; [C], §5.2.**\n\n## Economia: reservar, encaminhar e liquidar não são o mesmo evento\n\n**Delta atual derivado (não admitido):** HOLD MATERIAL: a ledger histórica abaixo NÃO é contrato atual. S1-R-0703 e os paths históricos admission/executor/SQL e dois testes do complemento não têm sucessor exato demonstrado. RequestAdmission atual declara capacidade/fila em processo, não equivalência de envelope, reserva durável, settlement, billing ou obrigação após retry. Não usar os parágrafos seguintes como manual atual; preservar os limites históricos e pedir evidência de owner/accounting real. Runner S1-R-0988 continua targeted.\n\nA ledger econômica vincula envelope e request a autoridade/escopo/rota/modelo, digest final do corpo, identidade e bounds por tentativa. Fingerprint protege identidade; não mede uso do provider. Reserva em transação imediata própria recusa transação ambiente, confere envelope, ordinal e conflitos, e mantém obrigações não liquidadas. Contabilização soma uso confirmado e bounds retidos; dimensão ausente/corrompida bloqueia em vez de virar zero. Body encaminhado mas indisponível pode impedir reutilização. **[E], implementação/âncora1.**\n\nTerminal remoto observado libera slot; settlement exige esse terminal, identidade de evidência e dimensões completas/relações numéricas válidas. Estouro de bound bloqueia envelope. Erro HTTP de transporte não prova terminus remoto. Outcome semântico recusado não devolve uso confirmado ou obrigações em aberto. Ao corrigir recuperação, conservar forward intent, observação física, body/reference, terminal e aceitação semântica como dimensões distintas. Não “resolver” saldo apagando obrigação desconhecida. A existência da ledger não prova integração de todos os senders, e não mede os tokens/custo desta campanha Genesis. **[E]**\n\n## Adaptadores são fronteiras de autoridade, não motores substitutos\n\n**Delta atual derivado (não admitido):** Atlas acrescenta operações workspace/query/host/impact/verifyRead e separa runtimes de indexação; Relay passa ambiente explícito a pontos de sandbox. Correções materiais: move recebe workspace, distingue movimento no mesmo diretório e NÃO descarta mais alterações da origem; o erro ResetSourceChangesError permanece para compatibilidade. RAG acrescenta modelo/dimensão/métrica/tipo de embedding e tabela vetorial. As descrições de discard e ausência de vetor abaixo são históricas, não válidas como regras atuais. Sem evidência de move, rollback, isolamento, indexação, retrieval ou publicação governada.\n\nAtlasSurface é síncrono/in-process e transforma throws em Unavailable; tree walk pode ocupar a fiber. O adapter injeta project ID em território. A rota descrita na fonte como “Genesis mining from the screen” produz candidatos staged. Esse staging por si só não certifica promoção, import ou publicação governada. A engine Atlas e suas portas governadas continuam com seu dono. **[B], âncora1.**\n\nRelay distingue verdict de gravação: pass que não pode ser anexado vira unavailable/unrecorded; fail continua fail. Recovery local considera run-lock mais velho que o processo e não mantido nele, registra nota antes de remover; isso não prova morte de hosts remotos. Workflow progressive exige settlement nativo e não aceita generic evaluate; trial é comando confiável separado, sem grading/ledger passage. Um maintainer deve diagnosticar “gate passou, receipt ausente” como falta de evidência durável, não promover sucesso pelo retorno parcial. **[B], âncora2.**\n\nMoveSession entre worktree roots captura/aplica mudanças, publica evento e depois descarta origem. Falha tardia de reset pode ocorrer depois de destino e Session terem mudado; não há transação de rollback entre filesystems/evento. A função inspecionada não coordena runner sozinha: validar quiescência do chamador antes de mexer nesse fluxo. Schema RAG de Core tampouco é engine de retrieval: chunks sem foreign key prevêem cleanup futuro; não há embedding/vector table nesse schema. **[B], âncoras3–4.**\n\n## Roteiro de ownership e evidência\n\nPara um incidente, localizar primeiro a porta e o owner: composição/Location em Core; processo/coleta no backend selecionado; terminal e entrega de replay; accounting por ledger e sender; adaptação Atlas/Relay versus engine; transferência de workspace versus caller quiescence. Depois registrar o fato mais forte realmente observado e o que falta. Exemplos: truncado não é vazio; pedido abortado não é remoto não executado; reservation não é uso; latest fallback não é atualização confirmada; staging não é promoção; pass não gravado não é receipt válido.\n\nPara alteração, mantenha subpaths e geradores sob sua autoridade e registre a relação concreta de build. Inventário histórico orienta o aprofundamento. Migrações históricas, vendor, fixtures e gerados mantêm seu escopo próprio.\n\n## Evidência e limites\n\n[R] `s1.core.runtime`; [E] `s1.core.economy`; [B] `s1.core.boundaries`; [C] `s1.subslice01.runtime-models-economy-completion`. As identidades dos quatro predecessores constam da receita. Os diagnósticos e agrupamento acima são síntese nova ancorada nesses L1, não novas observações de execução. Continuam limites OS/nativeRust/PTY/LSP/formatter/telemetria, sender integration econômica, helpers Relay/control-plane e engines vizinhas. Nenhum spawn produto, upgrade, teste, gate, trial, move, DB ou provider foi executado aqui. Conhecimento local não substitui provas runtime de S3/S4; repository AGENTS/skills não são automaticamente instruções embarcadas. Gaps e classificação das folhas inferiores permanecem vinculados sem promoção silenciosa.\n"
+      },
+      "exact_patches": [
+        {
+          "historical_utf8_byte_offset": 0,
+          "before": "# Ownership de runtime: composição, execução limitada e prova do que aconteceu",
+          "after": "# Ownership de runtime: composição, execução limitada e prova do que aconteceu\n\n**Limite temporal e de autoridade:** as afirmações e referências originais abaixo preservam o pin histórico e seu escopo. Deltas atuais rotulados derivam dos candidatos L1 no baseline `96f273df8a5896e6aef0343b60d5a424ba5e2f66`, não de nova leitura direta ou execução. Todos os predecessores atuais permanecem não admitidos; gate `BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION`. Os holds/gaps e a identidade histórica dos corpos permanecem; sem transferência de aceite, binding, publicação ou ativação."
+        },
+        {
+          "historical_utf8_byte_offset": 349,
+          "before": "## Começar pela porta certa",
+          "after": "## Começar pela porta certa\n\n**Delta atual derivado (não admitido):** O complemento L1 atual registra LayerNode com mudanças de equivalência, memoização e ciclos, reexports filesystem/path, e RequestAdmission e RequestExecutor como dependências de LLMClient. Composição declarada não prova que o host instalado a utilize. Não estender as garantias de ownership reservadas do pin histórico a todos os novos serviços."
+        },
+        {
+          "historical_utf8_byte_offset": 1316,
+          "before": "## Um limite só protege o caminho que realmente o aplica",
+          "after": "## Um limite só protege o caminho que realmente o aplica\n\n**Delta atual derivado (não admitido):** AppProcess muda registro da transição de truncamento, metadados no timeout, opção de output completo, seleção de coletor para signal status e cap da coleta nativa. O wrapper acrescenta contratos opcionais de custódia protegida, resultados indisponível/incerto e wrapper de batch Windows. Não inferir disponibilidade nativa, isolamento, garantia de término de descendentes ou preservação universal de bytes."
+        },
+        {
+          "historical_utf8_byte_offset": 2834,
+          "before": "## Terminal: replay, ambiente e término são três contratos",
+          "after": "## Terminal: replay, ambiente e término são três contratos\n\n**Delta atual derivado (não admitido):** Entrada PTY adiciona exports PtyTicket/PtyProtocol sem mudança no corpo comparado. A manutenção atual distingue capture no produtor, janela/retention no registry e replay/entrega; números antigos de ring, evicção e slow-client continuam históricos. LSP declara snapshot de símbolos para clientes ativos e diagnóstico; OTLP amplia metrics e configuração por sinal. Nenhum backend, transporte, upgrade, LSP ou exporter foi executado."
+        },
+        {
+          "historical_utf8_byte_offset": 5099,
+          "before": "## Economia: reservar, encaminhar e liquidar não são o mesmo evento",
+          "after": "## Economia: reservar, encaminhar e liquidar não são o mesmo evento\n\n**Delta atual derivado (não admitido):** HOLD MATERIAL: a ledger histórica abaixo NÃO é contrato atual. S1-R-0703 e os paths históricos admission/executor/SQL e dois testes do complemento não têm sucessor exato demonstrado. RequestAdmission atual declara capacidade/fila em processo, não equivalência de envelope, reserva durável, settlement, billing ou obrigação após retry. Não usar os parágrafos seguintes como manual atual; preservar os limites históricos e pedir evidência de owner/accounting real. Runner S1-R-0988 continua targeted."
+        },
+        {
+          "historical_utf8_byte_offset": 6396,
+          "before": "## Adaptadores são fronteiras de autoridade, não motores substitutos",
+          "after": "## Adaptadores são fronteiras de autoridade, não motores substitutos\n\n**Delta atual derivado (não admitido):** Atlas acrescenta operações workspace/query/host/impact/verifyRead e separa runtimes de indexação; Relay passa ambiente explícito a pontos de sandbox. Correções materiais: move recebe workspace, distingue movimento no mesmo diretório e NÃO descarta mais alterações da origem; o erro ResetSourceChangesError permanece para compatibilidade. RAG acrescenta modelo/dimensão/métrica/tipo de embedding e tabela vetorial. As descrições de discard e ausência de vetor abaixo são históricas, não válidas como regras atuais. Sem evidência de move, rollback, isolamento, indexação, retrieval ou publicação governada."
+        }
+      ],
+      "claim_families": [
+        {
+          "claim": "Processos e terminal",
+          "indexes": [
+            0
+          ],
+          "hold": "Backend, retenção, captura, transporte e custody não qualificados.",
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA"
+        },
+        {
+          "claim": "Economia histórica",
+          "indexes": [
+            1
+          ],
+          "hold": "S1-R-0703 ausente; equivalência atual do ledger econômico permanece HOLD.",
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA"
+        },
+        {
+          "claim": "Adaptadores e transferência",
+          "indexes": [
+            2
+          ],
+          "hold": "Autoridade Atlas/Relay, move e RAG exigem integração e execução próprias.",
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA"
+        },
+        {
+          "claim": "Composição e runtime complementares",
+          "indexes": [
+            3
+          ],
+          "hold": "Caminhos históricos ausentes, runner targeted S1-R-0988 e dependências delegadas permanecem.",
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA"
+        }
+      ],
+      "occurrence_dispositions": [
+        {
+          "index": 0,
+          "id": "S1-R-0095",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/producers/runtime-v2/body.md",
+          "historical_commit": "e97ad705820b8a2d5e2ded43425078bd022785c7",
+          "historical_git_blob": "fe85aa084e9077ff18ef1db2117cf02872e71147",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Processos e terminal",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY",
+          "predecessor_key": "s1.core.runtime",
+          "historical_body_sha256": "01fddc30b43eca26c191999b44e5cebb030aa7d770743827aa4fd0f5794c5108"
+        },
+        {
+          "index": 1,
+          "id": "S1-R-0101",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/01-sessions/bodies/economy.md",
+          "historical_commit": "9fd024a34e76d2e9328e1f793ef1f69fbf606e51",
+          "historical_git_blob": "c46ed58dcd9b25dd0999d6cf54e8a5d09a07fc65",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Economia histórica",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY",
+          "predecessor_key": "s1.core.economy",
+          "historical_body_sha256": "74a59d062ae560dc633abd7561b1a763a7a9982db587d5c0076b8fc8f4a9b6bf"
+        },
+        {
+          "index": 2,
+          "id": "S1-R-0148",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/03-automation/producers/boundaries/bodies/boundaries.md",
+          "historical_commit": "2e5b1ff067c85c66647492a9d27af5d535d4cd7e",
+          "historical_git_blob": "d3b070015882d10f778f563438eb3f9d67cab061",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Adaptadores e transferência",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY",
+          "predecessor_key": "s1.core.boundaries",
+          "historical_body_sha256": "937208953bb286da7bcefad8fd145d935a0ed00ee7d8f87d87c840973033d070"
+        },
+        {
+          "index": 3,
+          "id": "S1-R-0094",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/producers/completion-v2/body.md",
+          "historical_commit": "e97ad705820b8a2d5e2ded43425078bd022785c7",
+          "historical_git_blob": "449150fda5c8f7be491a111f21aff8819a3feb61",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Composição e runtime complementares",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY",
+          "predecessor_key": "s1.subslice01.runtime-models-economy-completion",
+          "historical_body_sha256": "b508a88285219a8afac0066e5ef80eda06d8397c266dfb6e9294311d74fc659a"
+        }
+      ],
+      "build_dependencies": [
+        {
+          "key": "s1.core.runtime",
+          "same_package": true
+        },
+        {
+          "key": "s1.core.economy",
+          "same_package": true
+        },
+        {
+          "key": "s1.core.boundaries",
+          "same_package": true
+        },
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "same_package": true
+        }
+      ],
+      "predecessor_gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+      "predecessor_candidate_evidence": [
+        {
+          "key": "s1.core.runtime",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-89.json",
+          "ledger_git_blob_sha": "31941cba32df448c0deff2b710d88f30114dff51",
+          "original_sha256": "01fddc30b43eca26c191999b44e5cebb030aa7d770743827aa4fd0f5794c5108",
+          "candidate_sha256": "d24ea81cef34b102bdd33bd389566274aaad733b111698cd0f4ed32d3b02730e",
+          "candidate_byte_length": 8930,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": [
+            "Current slow-client memory behavior and native custody/OS adapters remain unqualified; historical gap is not certified as a current transport assessment."
+          ]
+        },
+        {
+          "key": "s1.core.economy",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-88.json",
+          "ledger_git_blob_sha": "6c16d7ab8cdbc2c6a2382f22dc52df547611ccdb",
+          "original_sha256": "74a59d062ae560dc633abd7561b1a763a7a9982db587d5c0076b8fc8f4a9b6bf",
+          "candidate_sha256": "504705e5169d3d935835660afdc43969ab307a9b449975ce17ddaeecc6edb78b",
+          "candidate_byte_length": 4723,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": [
+            "S1-R-0703: missing historical economy source has no exact current successor; historical-only disposition, not a current contract.",
+            "Current reader/binding/owner and actual accounting behavior require separate evidence."
+          ]
+        },
+        {
+          "key": "s1.core.boundaries",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-87.json",
+          "ledger_git_blob_sha": "b858950a82819eb86d6d85a10db2ae07043acbb2",
+          "original_sha256": "937208953bb286da7bcefad8fd145d935a0ed00ee7d8f87d87c840973033d070",
+          "candidate_sha256": "e870ded360109b94c331e7c324a4c602827e6eee4f911bb5fdfb0ea82cf326c1",
+          "candidate_byte_length": 26246,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": []
+        },
+        {
+          "key": "s1.subslice01.runtime-models-economy-completion",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-94.json",
+          "ledger_git_blob_sha": "af8af887f7a060391912dbdb38c94b8c688c3968",
+          "original_sha256": "b508a88285219a8afac0066e5ef80eda06d8397c266dfb6e9294311d74fc659a",
+          "candidate_sha256": "6cfc3a6320ff162120a25786138c07d7a10096902ff8c5e1da906a1fd64a15ed",
+          "candidate_byte_length": 42868,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": [
+            "Verificar composição real, aquisição, identidade e ciclo de vida das camadas; RequestAdmission não é o ledger econômico histórico.",
+            "Confirmar composição delegada, resolução de opções, compatibilidade, lifecycle OAuth e roteamento real; runner possui comparação herdada parcial.",
+            "Cinco referências sem sucessor exato; nenhuma equivalência de persistência, reserva, settlement, billing ou cobertura de teste atual estabelecida.",
+            "Qualificar backends, lifecycle, captura e entrega, isolamento e interrupção mediante testes controlados; sem garantia operacional ou de plataforma.",
+            "Validar APIs de símbolos, sincronização/cancelamento e integração em clientes reais; sem execução de LSP/formatter.",
+            "Verificar manifests, resolução, pinagens, artefatos distribuídos e métricas observadas; sem instalação, upgrade ou medição real.",
+            "Validar comportamento dos locks e helpers; iife histórico sem sucessor demonstrado não implica falha atual."
+          ]
+        }
+      ],
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/reviews/wave-upper-1b-final/source-review-upper-runtime-ownership/J1-response.json",
+          "sha256": "d284bdb595f3fab2cc9cb448774267a7fb35d76ff79c26007c4479c589e621c5"
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/reviews/wave-upper-1b-final/source-review-upper-runtime-ownership/J2-response.json",
+          "sha256": "8f9ca448fe4adfac52df9ec2471179e5cad9df22d93566fb8abef2ba82839a20"
+        }
+      ],
+      "retained_historical_gaps": [
+        "Local documentary knowledge; executed product behavior depends on actual operation receipts. Unavailable and representative predecessor evidence keeps its limits."
+      ],
+      "additional_current_evidence_holds": [
+        "Backend, retenção, captura, transporte e custody não qualificados.",
+        "S1-R-0703 ausente; equivalência atual do ledger econômico permanece HOLD.",
+        "Autoridade Atlas/Relay, move e RAG exigem integração e execução próprias.",
+        "Caminhos históricos ausentes, runner targeted S1-R-0988 e dependências delegadas permanecem.",
+        "Current slow-client memory behavior and native custody/OS adapters remain unqualified; historical gap is not certified as a current transport assessment.",
+        "S1-R-0703: missing historical economy source has no exact current successor; historical-only disposition, not a current contract.",
+        "Current reader/binding/owner and actual accounting behavior require separate evidence.",
+        "Verificar composição real, aquisição, identidade e ciclo de vida das camadas; RequestAdmission não é o ledger econômico histórico.",
+        "Confirmar composição delegada, resolução de opções, compatibilidade, lifecycle OAuth e roteamento real; runner possui comparação herdada parcial.",
+        "Cinco referências sem sucessor exato; nenhuma equivalência de persistência, reserva, settlement, billing ou cobertura de teste atual estabelecida.",
+        "Qualificar backends, lifecycle, captura e entrega, isolamento e interrupção mediante testes controlados; sem garantia operacional ou de plataforma.",
+        "Validar APIs de símbolos, sincronização/cancelamento e integração em clientes reais; sem execução de LSP/formatter.",
+        "Verificar manifests, resolução, pinagens, artefatos distribuídos e métricas observadas; sem instalação, upgrade ou medição real.",
+        "Validar comportamento dos locks e helpers; iife histórico sem sucessor demonstrado não implica falha atual."
+      ],
+      "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED"
+    },
+    {
+      "key": "s1.subslice01.session-lifecycle.l2",
+      "layer": 2,
+      "need": "flow",
+      "original": {
+        "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/bodies/s1.subslice01.session-lifecycle.l2.md",
+        "git_blob_sha": "ec3340e8d5da7caab9059a7f7074531b62aa2b7a",
+        "sha256": "4fe8542015f2639ae9089b9e6c7a35bb5091acc47d968b39f4e67764674264e9",
+        "byte_length": 3917
+      },
+      "candidate": {
+        "encoding": "utf-8",
+        "sha256": "eb518aee9e634159c3dd50f2a61c66bcc2fff782abc96b447335b4da173c9142",
+        "byte_length": 6390,
+        "body": "# Ciclo de vida local da Session\n\n**Limite temporal e de autoridade:** as afirmações e referências originais abaixo preservam o pin histórico e seu escopo. Deltas atuais rotulados derivam dos candidatos L1 no baseline `96f273df8a5896e6aef0343b60d5a424ba5e2f66`, não de nova leitura direta ou execução. Todos os predecessores atuais permanecem não admitidos; gate `BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION`. Os holds/gaps e a identidade histórica dos corpos permanecem; sem transferência de aceite, binding, publicação ou ativação.\n\n## Da solicitação à mensagem visível\n\n**Delta atual derivado (não admitido):** L1 admission e API acrescentam opções before/after commit, input de recuperação, read/reconciliation e conflitos; wake SQL é local e distinto do prompt replayable. A fachada Session S1-R-0950 é targeted, portanto a semântica histórica de criação, retry, delivery e promoção abaixo não é requalificada. A documentação corrente distingue follow-up wake coalescido e interrupt de remoção. Nenhum caso de admissão/recovery executado.\n\nCore recebe a Session como identidade durável no fluxo V2. Se a identidade já existe, a criação a adota. A admissão de prompt grava a entrada durável antes de agendar o wake consultivo; com resume:false a admissão pode terminar sem wake. O retry usa a mesma Session, ID de mensagem, prompt canônico e delivery. Alterar delivery na mesma identidade produz conflito. Resume é escolha de agendamento e pode mudar entre chamadas equivalentes. O dono da API deve conferir a tradução do conflito no handler e conservar o input anterior. [session-admission, session-contract]\n\nSteer é o padrão. O runner promove entradas steer no limite seguro entre provider turns enquanto há continuação. Queue permanece pendente até o drain ficar ocioso; promove uma e reavalia a continuação. A promoção reseta a allowance de provider turns; um lote de steers reseta uma vez. O input persistido pode estar ausente do histórico até a promoção. Uma mensagem visível e um resultado remoto são observações em momentos diferentes. [session-admission, session-execution]\n\n## Execução, mudança de contexto e histórico\n\n**Delta atual derivado (não admitido):** SessionExecution acrescenta erro de resume tipado, opções interrupt/exclusive e reexport host; coordinator distingue descarte opt-in de wake (default retém follow-up) e join do owner. Runner S1-R-0988 e compaction S1-R-0954 são targeted; não transportar a sequência histórica de provider turns. Contexto separa hosted turns, registry/instruction cache e epoch repair/rebase; histórico usa janela incremental com estimativa de retenção, não medição de heap. Config usa identidade de conteúdo global/cache de diretório distintos e invalidation. Não prova execução, exclusão distribuída, prompt, archive ou reload.\n\nSessionExecution coordena por Session ID com ownership local ao processo. A localização e os serviços de runner são resolvidos na entrada do drain. Resumes concorrentes para a mesma Session se juntam ao ownership existente; o cancelamento de um waiter não encerra o dono. Interrupt explícito atinge a cadeia ativa local e é no-op para Session ausente ou ociosa. No outro processo, o mesmo registro durável por si só não qualifica exclusão, retomada ou efeitos exactly-once. Work pendente após crash exige desenho explícito de recuperação. No fluxo ordinário há um stream do provider por turno e a continuação lê de novo o histórico projetado. ExecutionHost é um proprietário distinto da execução interna do turno. [session-execution]\n\nO registry de fontes de contexto, a seleção do histórico e a persistência de Context Epoch têm responsabilidades distintas. Em reconciliação, uma fonte previamente admitida e indisponível retém a observação anterior; a ausência temporária não autoriza remover o snapshot. Uma atualização de contexto observada precisa conservar ordem na história passada ao provider. Compaction concluída altera a seleção do histórico; registre o limite usado antes de declarar que uma mensagem foi apagada. Mudança de configuração passa pelo decoder e pela fonte de configuração capturada, com a ordem de composição de Location; uma atualização de UI não certifica a política efetiva do runner. [context, configuration]\n\n## Persistência e diagnóstico\n\n**Delta atual derivado (não admitido):** Database usa identidade do main SQLite aberto; migração unifica classificação/validação/lote immediate, delega backup/recovery e finalização pós-commit. EventV2 altera helpers read/decode, ordering/notificação/replay/paging. Projector exige sequência durável e inclui boundary na deleção de revert, superando preservação histórica. Teste alterado declara archive interrompendo e aguardando execução (não receipt); antigo teste HTTP S1-R-1358 ausente e facade parcial. Migrations históricas S1-R-0695/0696 ausentes mantêm compatibilidade HOLD. Store lê metadados de scope e de tools ocultas, não recupera automaticamente outputs. Verificar contrato de recovery, migration, projector, e caller antes de alegar comportamento.\n\nIdentifique o último fato comprovado: input admitido, promoção, turno iniciado, projeção publicada ou settlement. Para histórico incompleto, compare ID e sequência do evento, projeção, Context Epoch e janela de leitura antes de reenviar. Em restore ou fork, confirme os limites transacionais da operação específica. Uma sequência de eventos e uma transação SQLite sustentam a leitura local; readback, efeito externo e recuperação após crash precisam de recibos próprios. Para uma migração, determine a versão reconhecida do journal, a custódia do backup e o ramo de recusa para estado desconhecido antes de iniciar o produto. Preserve falhas de commit e cleanup como fatos separados. [persistence, session-state-completion]\n\nQuem altera campo público deve rastrear autoridade Schema/Protocol, adapter Server/Core, geração Client e composição SDK. A verificação decisiva seleciona o conflito, a fronteira de promoção ou replay que realmente mudou e captura a saída remota do gate do repositório quando autorizado. Um teste listado em documentação é uma rota de validação. A evidência de autoria aqui consiste em fonte e corpos documentais pinados.\n"
+      },
+      "exact_patches": [
+        {
+          "historical_utf8_byte_offset": 0,
+          "before": "# Ciclo de vida local da Session",
+          "after": "# Ciclo de vida local da Session\n\n**Limite temporal e de autoridade:** as afirmações e referências originais abaixo preservam o pin histórico e seu escopo. Deltas atuais rotulados derivam dos candidatos L1 no baseline `96f273df8a5896e6aef0343b60d5a424ba5e2f66`, não de nova leitura direta ou execução. Todos os predecessores atuais permanecem não admitidos; gate `BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION`. Os holds/gaps e a identidade histórica dos corpos permanecem; sem transferência de aceite, binding, publicação ou ativação."
+        },
+        {
+          "historical_utf8_byte_offset": 34,
+          "before": "## Da solicitação à mensagem visível",
+          "after": "## Da solicitação à mensagem visível\n\n**Delta atual derivado (não admitido):** L1 admission e API acrescentam opções before/after commit, input de recuperação, read/reconciliation e conflitos; wake SQL é local e distinto do prompt replayable. A fachada Session S1-R-0950 é targeted, portanto a semântica histórica de criação, retry, delivery e promoção abaixo não é requalificada. A documentação corrente distingue follow-up wake coalescido e interrupt de remoção. Nenhum caso de admissão/recovery executado."
+        },
+        {
+          "historical_utf8_byte_offset": 1150,
+          "before": "## Execução, mudança de contexto e histórico",
+          "after": "## Execução, mudança de contexto e histórico\n\n**Delta atual derivado (não admitido):** SessionExecution acrescenta erro de resume tipado, opções interrupt/exclusive e reexport host; coordinator distingue descarte opt-in de wake (default retém follow-up) e join do owner. Runner S1-R-0988 e compaction S1-R-0954 são targeted; não transportar a sequência histórica de provider turns. Contexto separa hosted turns, registry/instruction cache e epoch repair/rebase; histórico usa janela incremental com estimativa de retenção, não medição de heap. Config usa identidade de conteúdo global/cache de diretório distintos e invalidation. Não prova execução, exclusão distribuída, prompt, archive ou reload."
+        },
+        {
+          "historical_utf8_byte_offset": 2697,
+          "before": "## Persistência e diagnóstico",
+          "after": "## Persistência e diagnóstico\n\n**Delta atual derivado (não admitido):** Database usa identidade do main SQLite aberto; migração unifica classificação/validação/lote immediate, delega backup/recovery e finalização pós-commit. EventV2 altera helpers read/decode, ordering/notificação/replay/paging. Projector exige sequência durável e inclui boundary na deleção de revert, superando preservação histórica. Teste alterado declara archive interrompendo e aguardando execução (não receipt); antigo teste HTTP S1-R-1358 ausente e facade parcial. Migrations históricas S1-R-0695/0696 ausentes mantêm compatibilidade HOLD. Store lê metadados de scope e de tools ocultas, não recupera automaticamente outputs. Verificar contrato de recovery, migration, projector, e caller antes de alegar comportamento."
+        }
+      ],
+      "claim_families": [
+        {
+          "claim": "Admissão e execução",
+          "indexes": [
+            0,
+            1,
+            5
+          ],
+          "hold": "S1-R-0950 e S1-R-0988 targeted; retry, recovery, wake e host não qualificados.",
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA"
+        },
+        {
+          "claim": "Contexto e configuração",
+          "indexes": [
+            2,
+            4
+          ],
+          "hold": "S1-R-0954 compaction targeted; schema/loader, epoch, host context e consumo não certificados.",
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA"
+        },
+        {
+          "claim": "Persistência e estado",
+          "indexes": [
+            3
+          ],
+          "hold": "Predecessor adicional session-state-completion mantém migrations/arquivo de teste ausentes, projector e lifecycle holds.",
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA"
+        }
+      ],
+      "occurrence_dispositions": [
+        {
+          "index": 0,
+          "id": "S1-R-0105",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/01-sessions/bodies/session-admission.md",
+          "historical_commit": "9fd024a34e76d2e9328e1f793ef1f69fbf606e51",
+          "historical_git_blob": "4b793ae3087ef6003f081c56b8db1de3dc1acc80",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Admissão e execução",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY",
+          "predecessor_key": "s1.core.session-admission",
+          "historical_body_sha256": "2535bba77505ed74e7dc2759dce815c8e9684e68e2f0a10fa75f9813192e7ae1"
+        },
+        {
+          "index": 1,
+          "id": "S1-R-0106",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/01-sessions/bodies/session-execution.md",
+          "historical_commit": "9fd024a34e76d2e9328e1f793ef1f69fbf606e51",
+          "historical_git_blob": "c29cc10dae24821077c769d286c6e3ec6ce0fa9a",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Admissão e execução",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY",
+          "predecessor_key": "s1.core.session-execution",
+          "historical_body_sha256": "470ddb1eacfe7294071893968d7de999c90ea98cb0fd48c48e0730ded51d1663"
+        },
+        {
+          "index": 2,
+          "id": "S1-R-0100",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/01-sessions/bodies/context.md",
+          "historical_commit": "9fd024a34e76d2e9328e1f793ef1f69fbf606e51",
+          "historical_git_blob": "100e273a6018ed26556f17ec2a1bf0aa3360ac25",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Contexto e configuração",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY",
+          "predecessor_key": "s1.core.context",
+          "historical_body_sha256": "94e04589d726a017c3cbeb8f758d5d23aae773733597a15ea5236e8e1288aea7"
+        },
+        {
+          "index": 3,
+          "id": "S1-R-0103",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/01-sessions/bodies/persistence.md",
+          "historical_commit": "9fd024a34e76d2e9328e1f793ef1f69fbf606e51",
+          "historical_git_blob": "d3aefcacef6bc0a93fcb92daf26cb82bb0e6650a",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Persistência e estado",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY",
+          "predecessor_key": "s1.core.persistence",
+          "historical_body_sha256": "0b43f9bd316aca25361f934e63723f2aa6220a3deb97a4447266fbbc5d350762"
+        },
+        {
+          "index": 4,
+          "id": "S1-R-0099",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/01-sessions/bodies/configuration.md",
+          "historical_commit": "9fd024a34e76d2e9328e1f793ef1f69fbf606e51",
+          "historical_git_blob": "c9a325719013b75f825f8e8c184b242e565d07e8",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Contexto e configuração",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY",
+          "predecessor_key": "s1.core.configuration",
+          "historical_body_sha256": "eed22f8ddd9f3fdad18b39cfb8e52ca5f412bad8b21de10fef58ce113ba60ab1"
+        },
+        {
+          "index": 5,
+          "id": "S1-R-0308",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/revisions/b-l1-v3/bodies/session-contract.md",
+          "historical_commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+          "historical_git_blob": "6b5bb4b3358f67d773e29be7c6f5e74ddb920f1d",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Admissão e execução",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY",
+          "predecessor_key": "s1.api.session-contract",
+          "historical_body_sha256": "22b526a2423572f2bbc17f3bfccd2eb0ea8f7fb16f2215bb0904f1cc5c2125bc"
+        }
+      ],
+      "build_dependencies": [
+        {
+          "key": "s1.core.session-admission",
+          "same_package": true
+        },
+        {
+          "key": "s1.core.session-execution",
+          "same_package": true
+        },
+        {
+          "key": "s1.core.context",
+          "same_package": true
+        },
+        {
+          "key": "s1.core.persistence",
+          "same_package": true
+        },
+        {
+          "key": "s1.core.configuration",
+          "same_package": true
+        },
+        {
+          "key": "s1.api.session-contract",
+          "same_package": true
+        },
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "same_package": true
+        }
+      ],
+      "predecessor_gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+      "predecessor_candidate_evidence": [
+        {
+          "key": "s1.core.session-admission",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-90.json",
+          "ledger_git_blob_sha": "5d6dff1546e50191a0c47cd145d65431e8ad079d",
+          "original_sha256": "2535bba77505ed74e7dc2759dce815c8e9684e68e2f0a10fa75f9813192e7ae1",
+          "candidate_sha256": "6105aa67108e80f7091ee71839ef6cb2f5dff024097f6deb8a2c0f04cb69cc6d",
+          "candidate_byte_length": 6010,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": [
+            "Facade comparison remains targeted; verify current exact identity, retry, hook and recovery semantics.",
+            "Check migration, transaction ordering, wake delivery and controlled retry/alias evidence.",
+            "Verify current projection, revert/epoch and accounting fixtures.",
+            "Verify route and coordinator behavior rather than infer from prose."
+          ]
+        },
+        {
+          "key": "s1.core.session-execution",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-90.json",
+          "ledger_git_blob_sha": "5d6dff1546e50191a0c47cd145d65431e8ad079d",
+          "original_sha256": "470ddb1eacfe7294071893968d7de999c90ea98cb0fd48c48e0730ded51d1663",
+          "candidate_sha256": "7aa097d4de37d20d1361b9566ebddd0b3e1b124b5c539653c944e7b7dbf478c2",
+          "candidate_byte_length": 5963,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": [
+            "Inspect delegated host and validate exact wake, exclusive-owner and interruption fixtures.",
+            "Inherited targeted comparison is incomplete; no current provider/host or side-effect behavior certified.",
+            "Verify exact route, runner and coordinator behavior with controlled receipts."
+          ]
+        },
+        {
+          "key": "s1.core.context",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-88.json",
+          "ledger_git_blob_sha": "6c16d7ab8cdbc2c6a2382f22dc52df547611ccdb",
+          "original_sha256": "94e04589d726a017c3cbeb8f758d5d23aae773733597a15ea5236e8e1288aea7",
+          "candidate_sha256": "8b59aafcd66ffa3a14514916f2de63303bc5f2a2f44ccdf0f93164c2688c008a",
+          "candidate_byte_length": 8656,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": [
+            "S1-R-0954 and S1-R-0988 remain targeted comparisons; no full current compaction/runner claim.",
+            "Projector and other delegated sources require their own exact applicable evidence."
+          ]
+        },
+        {
+          "key": "s1.core.persistence",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-89.json",
+          "ledger_git_blob_sha": "31941cba32df448c0deff2b710d88f30114dff51",
+          "original_sha256": "0b43f9bd316aca25361f934e63723f2aa6220a3deb97a4447266fbbc5d350762",
+          "candidate_sha256": "d16d4ac4136a9b64a1d42a340954cdf772c97c39a533800ee73527a7b9ae9e8d",
+          "candidate_byte_length": 7530,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": [
+            "Current projector registration and durable compatibility need exact current proof; retain historical gap without assuming unchanged implementation.",
+            "Historical replay branch ordering and backup/pruning behavior are not certified current."
+          ]
+        },
+        {
+          "key": "s1.core.configuration",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-87.json",
+          "ledger_git_blob_sha": "b858950a82819eb86d6d85a10db2ae07043acbb2",
+          "original_sha256": "eed22f8ddd9f3fdad18b39cfb8e52ca5f412bad8b21de10fef58ce113ba60ab1",
+          "candidate_sha256": "0828bda1e065aac1128a157ef0a9769aad9dea524f0450be12f0da4bc8be1efc",
+          "candidate_byte_length": 5278,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": []
+        },
+        {
+          "key": "s1.api.session-contract",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-85.json",
+          "ledger_git_blob_sha": "59210a609ea9077362690f8783c669e45de15593",
+          "original_sha256": "22b526a2423572f2bbc17f3bfccd2eb0ea8f7fb16f2215bb0904f1cc5c2125bc",
+          "candidate_sha256": "9a43c85410f0746aae9eb5a582fff8d306b3abb79140349ea417e3133ae2be44",
+          "candidate_byte_length": 6502,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": [
+            "S1-R-0950 is targeted; no full current Session lifecycle qualification.",
+            "Some historical Schema mentions are outside the direct reference list."
+          ]
+        },
+        {
+          "key": "s1.subslice01.session-state-completion",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-95.json",
+          "ledger_git_blob_sha": "f37c55017e762f351c210c2309441caddc8140b1",
+          "original_sha256": "63e94f9f51888a6da00033ebc5c02c76ba24da2a1671b50bc3b57174691920a6",
+          "candidate_sha256": "8b4e7c7b59864dda7c6b151f24be2a03b2b46a36ac62836e2e039a44c93d630a",
+          "candidate_byte_length": 30746,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": [
+            "Documentation is intent, not current behavior; original inventory and coverage remain historical.",
+            "The two absent economy migrations remain compatibility holds; verify actual migration, backup and durable transaction behavior.",
+            "Verify delegated event ordering/read and durable notification/replay behavior; historical integrity limits remain bounded.",
+            "S1-R-0954 remains targeted; verify context recovery, compaction, reader and host integration.",
+            "S1-R-0950 is targeted; old archive HTTP suite absent; verify current lifecycle, revert, admission, archive and endpoint behavior.",
+            "S1-R-0988 remains targeted; delegated runner fixture and hosted runtime behavior need independent evidence.",
+            "Exact source identity preserves only original source-local scope; no restart, delivery or runtime behavior inferred."
+          ]
+        }
+      ],
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/reviews/wave-upper-1a/source-review-upper-session-lifecycle/J1-response.json",
+          "sha256": "fe3ddf08b8878c8efeaccfe0ab4eefadfc1202ef128bffff39878b9d635ab2a3"
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/reviews/wave-upper-1a/source-review-upper-session-lifecycle/J2-response.json",
+          "sha256": "f4f66c3aa7e597f4e52d9469f76d9b685667700fda0217596334d86cf190d319"
+        }
+      ],
+      "retained_historical_gaps": [
+        "Local documentary knowledge; executed product behavior depends on actual operation receipts. Unavailable and representative predecessor evidence keeps its limits."
+      ],
+      "additional_current_evidence_holds": [
+        "S1-R-0950 e S1-R-0988 targeted; retry, recovery, wake e host não qualificados.",
+        "S1-R-0954 compaction targeted; schema/loader, epoch, host context e consumo não certificados.",
+        "Predecessor adicional session-state-completion mantém migrations/arquivo de teste ausentes, projector e lifecycle holds.",
+        "Facade comparison remains targeted; verify current exact identity, retry, hook and recovery semantics.",
+        "Check migration, transaction ordering, wake delivery and controlled retry/alias evidence.",
+        "Verify current projection, revert/epoch and accounting fixtures.",
+        "Verify route and coordinator behavior rather than infer from prose.",
+        "Inspect delegated host and validate exact wake, exclusive-owner and interruption fixtures.",
+        "Inherited targeted comparison is incomplete; no current provider/host or side-effect behavior certified.",
+        "Verify exact route, runner and coordinator behavior with controlled receipts.",
+        "S1-R-0954 and S1-R-0988 remain targeted comparisons; no full current compaction/runner claim.",
+        "Projector and other delegated sources require their own exact applicable evidence.",
+        "Current projector registration and durable compatibility need exact current proof; retain historical gap without assuming unchanged implementation.",
+        "Historical replay branch ordering and backup/pruning behavior are not certified current.",
+        "S1-R-0950 is targeted; no full current Session lifecycle qualification.",
+        "Some historical Schema mentions are outside the direct reference list.",
+        "Documentation is intent, not current behavior; original inventory and coverage remain historical.",
+        "The two absent economy migrations remain compatibility holds; verify actual migration, backup and durable transaction behavior.",
+        "Verify delegated event ordering/read and durable notification/replay behavior; historical integrity limits remain bounded.",
+        "S1-R-0954 remains targeted; verify context recovery, compaction, reader and host integration.",
+        "S1-R-0950 is targeted; old archive HTTP suite absent; verify current lifecycle, revert, admission, archive and endpoint behavior.",
+        "S1-R-0988 remains targeted; delegated runner fixture and hosted runtime behavior need independent evidence.",
+        "Exact source identity preserves only original source-local scope; no restart, delivery or runtime behavior inferred."
+      ],
+      "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED"
+    },
+    {
+      "key": "s1.subslice02.authority.l2",
+      "layer": 2,
+      "need": "component",
+      "original": {
+        "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/bodies/s1.subslice02.authority.l2.md",
+        "git_blob_sha": "00fd30523d764b953f6e33266fbc5e12bcb985fe",
+        "sha256": "27d7cc16e08f55ac91dea6eebffcb24335a4cba7e41b778497656c8774797aa9",
+        "byte_length": 2967
+      },
+      "candidate": {
+        "encoding": "utf-8",
+        "sha256": "76404de7b190ece8197da57371dff5cc093e53124d613edf443a2ca4a2734993",
+        "byte_length": 5205,
+        "body": "# Autoridade na chamada de ferramenta, plugin e capacidade\n\n**Limite temporal e de autoridade:** as afirmações e referências originais abaixo preservam o pin histórico e seu escopo. Deltas atuais rotulados derivam dos candidatos L1 no baseline `96f273df8a5896e6aef0343b60d5a424ba5e2f66`, não de nova leitura direta ou execução. Todos os predecessores atuais permanecem não admitidos; gate `BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION`. Os holds/gaps e a identidade histórica dos corpos permanecem; sem transferência de aceite, binding, publicação ou ativação.\n\n## Três momentos do mesmo pedido\n\n**Delta atual derivado (não admitido):** Tool acrescenta rejeição opt-in de propriedades desconhecidas, registry muda identidade/provenance, autorização hosted e evidência vinculada a settlement; Permission compõe agent/Session e revalida política antes de settlement positivo. ToolSafety delega inspection/contratos, shell e ambiente/captura mudam; runner S1-R-0988 targeted. FileMutation guarda opcional de stale content e coordenação física local; read/evidence/retention e capture do produtor são distintos. Não inferir autorização universal, isolamento, rollback, recuperação integral de saída ou custódia.\n\nA definição de uma ferramenta é sua descrição e identidade de registro. A materialização aplica disponibilidade e regras ao catálogo; o registry confere a identidade capturada quando liquida a chamada. Em Tool.make, a ferramenta tipada decodifica entrada e valida a saída. Uma definição dinâmica declara a interface de um dono externo e pode repassar os dados sem decodificação local. Para saber se uma chamada teve resultado, procure a liquidação e a evidência da folha. Uma descrição declarada e uma seleção de catálogo têm alcance de descoberta. [core.tools, tools-security-completion]\n\nO PermissionV2.configured resolve a Session e o agente. Em evaluateInput, um deny nas regras configuradas vence antes de avaliar regras salvas. O runner usa também as regras de Session na construção de contexto de capability e do catálogo, uma superfície separada. A folha pede permissão para sua operação. ToolSafety inspeciona o fluxo do registry; o Bash passa pelo wrapper antes de iniciar o processo. O modo efetivo depende da política e das condições do sistema. Uma recusa deve ser diagnosticada pela superfície que a emitiu. [core.security, tools-security-completion]\n\n## Extensão e efeito\n\n**Delta atual derivado (não admitido):** MCP comum S1-R-0789 continua targeted; registro authority-aware, identidade efetiva e lifecycle não qualificam OAuth/permission/cancelamento atuais. SDK host muda import/metadata; OAuth declara associação, atualização, cancelamento e binding; Skills separa catalog/get, snapshots e aquisição scoped. Capability policy revalida binding no caminho de recusa; artifact recebe placement/autoridade do host e management read confere revisão; fábrica propaga opções. Invocation/Children e referências de native MCP mantêm identidade, sem demonstrar efeito remoto, política, atomicidade, cancelamento, carga, retenção ou custódia. Não misturar autoridade da rota MCP comum com capability nativa. Nenhuma operação foi executada.\n\nTrust da configuração, disponibilidade do plugin e identidade de chamada são verificações separadas. Ao trocar ou remover uma conexão MCP, confirme a geração do registro, o escopo de descarte e quem mantém a conexão. Na instalação autônoma, reloads são aplicados antes de Added. No boot em lote, a publicação de uma ativação pode preceder o flush comum; confira também o resultado desse flush. O dono da integração verifica o resultado remoto quando o término local deixa efeito ambíguo. [core.extensions, extensions-completion]\n\nUma invocation de capability tem escopo e autoridade efetiva. Um frame filho restringe autoridade. Um frame emitido ainda precisa da invocação persistida e revalidada. No commitMany da capacidade nativa, o gate revalida frame e política no limite da própria transação; plugins arbitrários não herdam essa autorização. No MCP nativo, perda após despacho sem resposta definitiva pode produzir outcome_unknown. Interrupção mantém a causa Effect e também exige reconciliação. Abort ou limpeza de sessão não prova a ausência de efeito remoto; reconcilie antes de retentar uma mutação ambígua. [core.capability, capability-completion]\n\n## Uso direto\n\n**Delta atual derivado (não admitido):** A orientação histórica deve ser aplicada somente depois de conferir caller atual, política efetiva, identidade de registro, source/revision e recibo. As observações atuais são derivadas dos L1 candidatos; nenhum teste, loader ou efeito real foi comprovado.\n\nPara um erro depois de troca de plugin, comece pela identidade do catálogo e do registro. Se são a mesma, localize a política efetiva da folha, seu eventual subprocesso e a evidência do resultado. Se só há anúncio ou conexão estabelecida, abstenha-se de afirmar execução. Se precisar alterar a projeção de contexto, examine limite textual, captura e resultado estruturado separadamente. [tools-security-completion]\n"
+      },
+      "exact_patches": [
+        {
+          "historical_utf8_byte_offset": 0,
+          "before": "# Autoridade na chamada de ferramenta, plugin e capacidade",
+          "after": "# Autoridade na chamada de ferramenta, plugin e capacidade\n\n**Limite temporal e de autoridade:** as afirmações e referências originais abaixo preservam o pin histórico e seu escopo. Deltas atuais rotulados derivam dos candidatos L1 no baseline `96f273df8a5896e6aef0343b60d5a424ba5e2f66`, não de nova leitura direta ou execução. Todos os predecessores atuais permanecem não admitidos; gate `BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION`. Os holds/gaps e a identidade histórica dos corpos permanecem; sem transferência de aceite, binding, publicação ou ativação."
+        },
+        {
+          "historical_utf8_byte_offset": 60,
+          "before": "## Três momentos do mesmo pedido",
+          "after": "## Três momentos do mesmo pedido\n\n**Delta atual derivado (não admitido):** Tool acrescenta rejeição opt-in de propriedades desconhecidas, registry muda identidade/provenance, autorização hosted e evidência vinculada a settlement; Permission compõe agent/Session e revalida política antes de settlement positivo. ToolSafety delega inspection/contratos, shell e ambiente/captura mudam; runner S1-R-0988 targeted. FileMutation guarda opcional de stale content e coordenação física local; read/evidence/retention e capture do produtor são distintos. Não inferir autorização universal, isolamento, rollback, recuperação integral de saída ou custódia."
+        },
+        {
+          "historical_utf8_byte_offset": 1296,
+          "before": "## Extensão e efeito",
+          "after": "## Extensão e efeito\n\n**Delta atual derivado (não admitido):** MCP comum S1-R-0789 continua targeted; registro authority-aware, identidade efetiva e lifecycle não qualificam OAuth/permission/cancelamento atuais. SDK host muda import/metadata; OAuth declara associação, atualização, cancelamento e binding; Skills separa catalog/get, snapshots e aquisição scoped. Capability policy revalida binding no caminho de recusa; artifact recebe placement/autoridade do host e management read confere revisão; fábrica propaga opções. Invocation/Children e referências de native MCP mantêm identidade, sem demonstrar efeito remoto, política, atomicidade, cancelamento, carga, retenção ou custódia. Não misturar autoridade da rota MCP comum com capability nativa. Nenhuma operação foi executada."
+        },
+        {
+          "historical_utf8_byte_offset": 2525,
+          "before": "## Uso direto",
+          "after": "## Uso direto\n\n**Delta atual derivado (não admitido):** A orientação histórica deve ser aplicada somente depois de conferir caller atual, política efetiva, identidade de registro, source/revision e recibo. As observações atuais são derivadas dos L1 candidatos; nenhum teste, loader ou efeito real foi comprovado."
+        }
+      ],
+      "claim_families": [
+        {
+          "claim": "Autoridade da ferramenta, extensão e capability",
+          "indexes": [
+            0
+          ],
+          "hold": "Única referência direta é Security histórico; seis outros predecessores são dependências de build. S1-R-0988 e S1-R-0789 targeted e todos os gates permanecem.",
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA"
+        }
+      ],
+      "occurrence_dispositions": [
+        {
+          "index": 0,
+          "id": "S1-R-0083",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/a/bodies/security.md",
+          "historical_commit": "a8df22ae3a140c58c63f62ce2a634c84f415c943",
+          "historical_git_blob": "a27d20dde414bf5f3cc1595d801fe9aa4096c24d",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Autoridade da ferramenta, extensão e capability",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY",
+          "predecessor_key": "s1.core.security",
+          "historical_body_sha256": "dd6e7372b2c26c8c05435db8a55dfa05cd42813a9f105f48dc8b5d702bacbbcf"
+        }
+      ],
+      "build_dependencies": [
+        {
+          "key": "s1.core.tools",
+          "same_package": true
+        },
+        {
+          "key": "s1.core.security",
+          "same_package": true
+        },
+        {
+          "key": "s1.core.capability",
+          "same_package": true
+        },
+        {
+          "key": "s1.core.extensions",
+          "same_package": true
+        },
+        {
+          "key": "s1.subslice02.tools-security-completion",
+          "same_package": true
+        },
+        {
+          "key": "s1.subslice02.extensions-completion",
+          "same_package": true
+        },
+        {
+          "key": "s1.subslice02.capability-completion",
+          "same_package": true
+        }
+      ],
+      "predecessor_gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+      "predecessor_candidate_evidence": [
+        {
+          "key": "s1.core.tools",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-90.json",
+          "ledger_git_blob_sha": "5d6dff1546e50191a0c47cd145d65431e8ad079d",
+          "original_sha256": "338e9c518fe457475f26988d440659531651c0886a3f56bf117bc955b27a1787",
+          "candidate_sha256": "a07224cd77ffb52dd1b75f8026fd5dda0dc1962966f908c2c5fb2ca5932f2ab8",
+          "candidate_byte_length": 7073,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": [
+            "Verify caller opt-in, schema decoding, name policy and collision tests.",
+            "Verify delegated settlement, authority, output retention, cleanup and reference lifecycle.",
+            "Verify current source/revision, permission, read-record and mutation regressions.",
+            "Reconcile current normative text with exact current leaf and registry behavior."
+          ]
+        },
+        {
+          "key": "s1.core.security",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-90.json",
+          "ledger_git_blob_sha": "5d6dff1546e50191a0c47cd145d65431e8ad079d",
+          "original_sha256": "dd6e7372b2c26c8c05435db8a55dfa05cd42813a9f105f48dc8b5d702bacbbcf",
+          "candidate_sha256": "5c6e2e4b20d1abe30918aa3cf29565296ef1318f30374905e41ec832b3ec70d0",
+          "candidate_byte_length": 8791,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": [
+            "Targeted runner comparison remains open; controlled policy-composition, authorization and cancellation evidence required.",
+            "Delegated policy, environment and execution integration and platform regression evidence required.",
+            "Controlled keychain and migration/failure evidence required.",
+            "Reconcile authored guidance with exact runtime and request-lifecycle tests."
+          ]
+        },
+        {
+          "key": "s1.core.capability",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-87.json",
+          "ledger_git_blob_sha": "b858950a82819eb86d6d85a10db2ae07043acbb2",
+          "original_sha256": "5ee66e805a1a8f51007f2c4462adb1f013115e5becdf1c654bda80b89172f4fd",
+          "candidate_sha256": "322df3a358a46a07c159f14d0cb274211b74d65c5aa3f3d12818aa851fd69731",
+          "candidate_byte_length": 5586,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": []
+        },
+        {
+          "key": "s1.core.extensions",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-88.json",
+          "ledger_git_blob_sha": "6c16d7ab8cdbc2c6a2382f22dc52df547611ccdb",
+          "original_sha256": "72b8de263f7d980dbbcfc6e586110a19b1a35d6d0d9bc43a73050056ad2c25eb",
+          "candidate_sha256": "044f6c5792951d9990d64d6171a526ee5d332103758a8c1c40dc7ba2241ce538",
+          "candidate_byte_length": 6444,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": [
+            "S1-R-0789 current MCP comparison remains targeted; no complete current lifecycle/enforcement statement."
+          ]
+        },
+        {
+          "key": "s1.subslice02.tools-security-completion",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-97.json",
+          "ledger_git_blob_sha": "6f7d3ede62925cb211fde261c84933379474e19e",
+          "original_sha256": "ea7b09e4a88d3e0d1670b6fa2a2ec91bc14e5dd7da30a26735a2da9e4bc48089",
+          "candidate_sha256": "4f6079fb5d79d386c5debc1a2c3e5cdf1b9217819b91cc3f3dc1a06f6c8a35b1",
+          "candidate_byte_length": 18645,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": [
+            "S1-R-0988 mantém comparação parcial; comprovar adoção, autorização e liquidação em execução antes de inferir cobertura geral.",
+            "Verificar mutação concorrente, integração de tracking, semântica de plataforma e limites originais; sem promessa de rollback universal.",
+            "Verificar serviços delegados, seleção, referência, orçamento, escopo e autorização por testes próprios.",
+            "Captura no produtor, retenção no registry e disponibilidade posterior são fronteiras separadas; não há evidência de execução.",
+            "Identidade das fontes não qualifica engine externo, qualidade de resumo, recall permanente, tokens cobrados ou compatibilidade de formato."
+          ]
+        },
+        {
+          "key": "s1.subslice02.extensions-completion",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-98.json",
+          "ledger_git_blob_sha": "b7f185f7def18805bf14fe9c402f8977fbabe940",
+          "original_sha256": "801e4fb6ab4847fe1161ccc6037b4cce81ac090800312378fc678ce12ee6c796",
+          "candidate_sha256": "f3a3322241af633e6f90e744ec2a86123c4d800feba5e384488b7b854e271369",
+          "candidate_byte_length": 15903,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": [
+            "S1-R-0789 permanece parcial; sem conclusão integral de registro, autorização, transporte ou lifecycle.",
+            "Deltas completos file-local não comprovam custódia operacional, concorrência, compatibilidade SDK ou recuperação durável.",
+            "Declarações, relocação e identidade de fonte não qualificam carregamento, instalação, isolamento ou reversão de efeitos.",
+            "Verificar integração dos consumidores, aquisição, atualização, escopo e comportamento autorizado; sem garantia de rede ou publicação."
+          ]
+        },
+        {
+          "key": "s1.subslice02.capability-completion",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-99.json",
+          "ledger_git_blob_sha": "ebcf8e2c15d148f57561ebae2d6000d765112f3b",
+          "original_sha256": "c97fa6532f7a380090725c57bd1791978258612a80b621889ffe86abdef4df18",
+          "candidate_sha256": "8b719c0a68d0e49c055e36ced40c4b443a52ea88479393b541dcda1386691380",
+          "candidate_byte_length": 20522,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": [
+            "Validar lifecycle, integração da política, concorrência e propagação de resultados; não inferir autorização efetiva pela inspeção.",
+            "Preservar escopo das folhas referenciadas; catálogo, validação e settlement dependem de integração e consumidores.",
+            "Sem comprovação de execução, cancelamento remoto, cobrança, nonexecution ou atomicidade entre provedor e persistência.",
+            "Verificar composição do provider de placement, custódia, transações, readback, limpeza e integração nativa em testes próprios.",
+            "Opções declaradas não comprovam configuração de produção, engines de documento/planilha, fidelidade, OCR ou cálculo.",
+            "Verificar integração dos serviços delegados, políticas defensivas de ambiente, lifecycle, instalação, pins e suporte de plataforma; sem nova qualificação de engines."
+          ]
+        }
+      ],
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/reviews/wave-upper-1c-fix/source-review-upper-authority/J1-response.json",
+          "sha256": "42c0729b816b439a76d41c2c31ae45f10ed0857d17a5213c7bde90256a9e273d"
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/reviews/wave-upper-1c-fix/source-review-upper-authority/J2-response.json",
+          "sha256": "aae6e5414063489e5539d27177918af4b757a41e2fae00dac58634e813f599a5"
+        }
+      ],
+      "retained_historical_gaps": [
+        "Local documentary knowledge; executed product behavior depends on actual operation receipts. Unavailable and representative predecessor evidence keeps its limits."
+      ],
+      "additional_current_evidence_holds": [
+        "Única referência direta é Security histórico; seis outros predecessores são dependências de build. S1-R-0988 e S1-R-0789 targeted e todos os gates permanecem.",
+        "Verify caller opt-in, schema decoding, name policy and collision tests.",
+        "Verify delegated settlement, authority, output retention, cleanup and reference lifecycle.",
+        "Verify current source/revision, permission, read-record and mutation regressions.",
+        "Reconcile current normative text with exact current leaf and registry behavior.",
+        "Targeted runner comparison remains open; controlled policy-composition, authorization and cancellation evidence required.",
+        "Delegated policy, environment and execution integration and platform regression evidence required.",
+        "Controlled keychain and migration/failure evidence required.",
+        "Reconcile authored guidance with exact runtime and request-lifecycle tests.",
+        "S1-R-0789 current MCP comparison remains targeted; no complete current lifecycle/enforcement statement.",
+        "S1-R-0988 mantém comparação parcial; comprovar adoção, autorização e liquidação em execução antes de inferir cobertura geral.",
+        "Verificar mutação concorrente, integração de tracking, semântica de plataforma e limites originais; sem promessa de rollback universal.",
+        "Verificar serviços delegados, seleção, referência, orçamento, escopo e autorização por testes próprios.",
+        "Captura no produtor, retenção no registry e disponibilidade posterior são fronteiras separadas; não há evidência de execução.",
+        "Identidade das fontes não qualifica engine externo, qualidade de resumo, recall permanente, tokens cobrados ou compatibilidade de formato.",
+        "S1-R-0789 permanece parcial; sem conclusão integral de registro, autorização, transporte ou lifecycle.",
+        "Deltas completos file-local não comprovam custódia operacional, concorrência, compatibilidade SDK ou recuperação durável.",
+        "Declarações, relocação e identidade de fonte não qualificam carregamento, instalação, isolamento ou reversão de efeitos.",
+        "Verificar integração dos consumidores, aquisição, atualização, escopo e comportamento autorizado; sem garantia de rede ou publicação.",
+        "Validar lifecycle, integração da política, concorrência e propagação de resultados; não inferir autorização efetiva pela inspeção.",
+        "Preservar escopo das folhas referenciadas; catálogo, validação e settlement dependem de integração e consumidores.",
+        "Sem comprovação de execução, cancelamento remoto, cobrança, nonexecution ou atomicidade entre provedor e persistência.",
+        "Verificar composição do provider de placement, custódia, transações, readback, limpeza e integração nativa em testes próprios.",
+        "Opções declaradas não comprovam configuração de produção, engines de documento/planilha, fidelidade, OCR ou cálculo.",
+        "Verificar integração dos serviços delegados, políticas defensivas de ambiente, lifecycle, instalação, pins e suporte de plataforma; sem nova qualificação de engines."
+      ],
+      "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED"
+    }
+  ],
+  "limits": [
+    "Three S1 L2 candidates. Eleven original direct historical reference occurrences reconciled and eighteen build dependency identities retained; direct references and build dependencies are distinct.",
+    "Economy historical-only, source discard removed, vector storage added; preserve targeted facade/compaction/runner/MCP and missing-path/migration/archive holds. All predecessor gates blocked. No new CI, product or original corpus edit, judgment, binding, publication or activation."
+  ],
+  "state": "SCOPED_BODY_CANDIDATES_NOT_ADMITTED"
+}
