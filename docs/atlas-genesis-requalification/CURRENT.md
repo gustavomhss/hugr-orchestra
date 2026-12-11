@@ -1,3 +1,15 @@
+# Current review result — S1-119 (2026-12-11)
+
+**Six of the 69 prepared S1 candidates now have actual dual independent documentary PASS.** The same persistent J1/J2 pair accepted the exact Server edge, SDK composition and stream-contract bodies in S1-119, independently of the earlier S1-118 votes. Each reviewed all 21 applicable documentary criteria. No mandatory defect or additional evidence request remains for these three body-level decisions.
+
+- Exact reviews and decisions: `review-119-r1/j1-review.md`, `j2-review.md` and `result.json`. The three candidate bodies remain unchanged; J2's suggestion about the literal historical `session.events` argument is optional and did not condition acceptance.
+- Actual transmission: `review-119-r1/dispatch.json` and `transmission.json` preserve the seven-block dispatch to each judge, acknowledgements, FIM, and the J2 E119-007 transcription error plus its immediate correction. Sender reconstructions are not host-exported or host-hashed transcripts. Reserved inputs remain separate under their recorded custody; the public archive contains no expected answers.
+- All 43 original ordered references remain intact. The 18 additional current input occurrences are mandatory for future native binding and remain NOT_BOUND. Historical compatibility of D04/D05/D08 is documentary only; no new blind consumer experiment or reader-budget result is claimed.
+- Progress: 6 cumulative current paired documentary passes, 63 prepared S1 candidates without a new paired decision, zero new native admissions. All applicable holds and operational obligations remain. Guard remains **NOT_RUN** after the earlier Bun-unavailable exit 127; no product test, build, generator, CI, publication, activation or merge was performed here.
+- Next: S1-121 covers schema contracts, session contracts and assigned-population evidence depth. Pinned sources and the contracts component are prepared; historical surface coverage is being assembled. The session draft has two transparent pre-dispatch authorship corrections, with its earlier ledger and eight transitive dependents preserved. This next batch has no new judge result.
+
+## Preserved preparation and review history
+
 # Current review queue — S1-119 (2026-12-11)
 
 The next three complete L1 bodies are frozen for the same independent pair: `s1.api.server-edge`, `s1.api.sdk-composition` and `s1.api.stream-contract`. Their original 25/10/8 ordered source occurrences and candidate hashes are unchanged. No new judgment has been requested at this preparation checkpoint.

@@ -1,0 +1,68 @@
+{
+  "schema": "genesis-s1-reserved-input-custody-receipt/v1",
+  "batch_id": "S1-119",
+  "state": "PREPARED_NOT_SENT",
+  "created_at_utc": "2026-12-11T16:57:41.577278+00:00",
+  "custodian": "/root/review118_custodian",
+  "original_index": {
+    "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+    "git_blob_sha": "ffbbc9a1bbcf9fefb335caecaa8f3949ce05d58b",
+    "sha256": "99a85fae87218a021642a66a26335c9ef1bedc86f5baeea28951e820de701618",
+    "byte_length": 2490
+  },
+  "original_oracle": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/oracles/reserved.json",
+    "git_blob_sha": "caf67600b43a82881f9b7eb7c6db6d78a0a115b4",
+    "sha256": "d6966c3eb500b6c2061cef8ced0cb57de3ab253bc1744ee83cf1489f3ad63023",
+    "byte_length": 17333
+  },
+  "selected_exact_case_objects": [
+    {
+      "id": "S1-04-D04",
+      "target": "s1.api.server-edge",
+      "original_array_index": 12,
+      "byte_start": 11815,
+      "byte_end_exclusive": 12351,
+      "byte_length": 536,
+      "sha256": "ecff9cc4b3fe69b0fb91b492d2f84ebbee29ed9301a30f1f38ee9db6f26bee06",
+      "private_path": "_work/review118-private/119-oracle-S1-04-D04.txt"
+    },
+    {
+      "id": "S1-04-D05",
+      "target": "s1.api.stream-contract",
+      "original_array_index": 13,
+      "byte_start": 12357,
+      "byte_end_exclusive": 12891,
+      "byte_length": 534,
+      "sha256": "2582a253d81c99b9fd4d084c4ca4605381b9c6bbcc8859ac87e5176ed4579550",
+      "private_path": "_work/review118-private/119-oracle-S1-04-D05.txt"
+    },
+    {
+      "id": "S1-04-D08",
+      "target": "s1.api.sdk-composition",
+      "original_array_index": 16,
+      "byte_start": 13997,
+      "byte_end_exclusive": 14548,
+      "byte_length": 551,
+      "sha256": "41a020015a64832447fd1d05df8f604978a60f25641f888804fa195555079f50",
+      "private_path": "_work/review118-private/119-oracle-S1-04-D08.txt"
+    }
+  ],
+  "covers_all_three_targets": true,
+  "new_cases_or_expectations_created": false,
+  "historical_current_compatibility": "TO_BE_ASSESSED_BY_THE_SAME_INDEPENDENT_JUDGES",
+  "prepared_private_message_identity": {
+    "byte_length": 4963,
+    "sha256": "03862af5935db4c82dee5e07954ae98f920fd36f4a9fdb7cea4c8895f342a70e",
+    "private_path": "_work/review118-private/119-oracle-message.txt"
+  },
+  "reserved_answers_in_this_public_receipt": false,
+  "custody_boundary": "Reserved content only in custodian/judge contexts and designated private files. Filesystem is shared; separation is by instruction and context, not technical isolation.",
+  "root_access": "Metadata only; ROOT must not read the private oracle message or case files.",
+  "judges": [
+    "/root/review118_custodian/review118_j1",
+    "/root/review118_custodian/review118_j2"
+  ],
+  "delivered_to_judges": false
+}

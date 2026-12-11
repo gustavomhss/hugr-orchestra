@@ -1,0 +1,24 @@
+{
+  "schema": "genesis.review.restricted-transmission-locator.v1",
+  "batch_id": "S1-119",
+  "state": "OPAQUE_LOCATOR_ONLY",
+  "restricted_object": {
+    "path": "_work/review118-private/119/restricted-transmission.json",
+    "byte_length": 12183,
+    "sha256": "d27004fe7c76130ea8a87be6351b55abbf6b72ef09a6185c88b4cde395441eb8"
+  },
+  "frozen_public_commit": "19f7e349f291c7e40627dd33566f2725027c737f",
+  "reserved_case_ids": [
+    "S1-04-D04",
+    "S1-04-D05",
+    "S1-04-D08"
+  ],
+  "actual_recipient_handles": [
+    "/root/review118_custodian/review118_j1",
+    "/root/review118_custodian/review118_j2"
+  ],
+  "reserved_answers_embedded": false,
+  "custody_limit": "Restricted payload is stored exclusively under _work/review118-private. This file contains identity/provenance only; filesystem is shared and separation is by instruction/context, not technical isolation.",
+  "archive_basis": "Sender reconstructions of visible tool invocations using exact frozen source payloads and visible control envelopes. The host supplies no exported transcript or payload echo/hash. Actual ACKs and replies are preserved separately. No claim of byte-exact concatenated channel delivery. Known J2 transcription error and immediate correction preserved; no J1 error observed.",
+  "original_reserved_source_reference": "Original historical D04/D05/D08 only, exact case object substrings and original declared chronology; no new oracle. Private message contents excluded from public receipt."
+}

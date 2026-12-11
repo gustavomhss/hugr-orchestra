@@ -1,0 +1,746 @@
+{
+  "schema": "genesis-s1-real-documentary-dispatch-receipt/v1",
+  "batch_id": "S1-119",
+  "round": 1,
+  "state": "BOTH_ACTUAL_PERSISTENT_JUDGES_RETURNED_PASS_DOCUMENTAL",
+  "frozen_public_commit": "19f7e349f291c7e40627dd33566f2725027c737f",
+  "branch": "genesis-requalification",
+  "original_public_request_commit": "e1e5d234ff0765ec506025168ea0d234645aafaa",
+  "packet": {
+    "path": "_work/review119-dispatch-public.md",
+    "byte_length": 204141,
+    "sha256": "d59f2ba8a07f8faa370979b7211219cee53192f0fb2f29c4a9f80d4a812913e2"
+  },
+  "plan": {
+    "path": "_work/review119-dispatch-public.json",
+    "byte_length": 156609,
+    "sha256": "454f59924f134e5d90530474c6875a4b9659c036124bcf272389e76d6b2476c0"
+  },
+  "remote_paths": [
+    "docs/atlas-genesis-requalification/review-119/dispatch-packet.md",
+    "docs/atlas-genesis-requalification/review-119/dispatch-plan.json",
+    "docs/atlas-genesis-requalification/review-119/verification.json"
+  ],
+  "candidate_identities": [
+    {
+      "key": "s1.api.server-edge",
+      "sha256": "d9b503632d23fb20ffb41a087f90349fffa8eedf6fe6c620d0cb0345c93aa1c9",
+      "byte_length": 7476
+    },
+    {
+      "key": "s1.api.sdk-composition",
+      "sha256": "ce4fcf4e264d4ad1b0ebd5b77c2db51121d6838bdd60f5e70eb0891217a5b38a",
+      "byte_length": 4958
+    },
+    {
+      "key": "s1.api.stream-contract",
+      "sha256": "c5c7b44625ce128439ea855a086df57c821f7e9374d91268cb26fbd0b314d03c",
+      "byte_length": 4980
+    }
+  ],
+  "criteria": [
+    "GO-A1",
+    "GO-A2",
+    "GO-A3",
+    "GO-A4",
+    "GO-A5",
+    "GO-A6",
+    "GO-A7",
+    "QS-1",
+    "QS-2",
+    "QS-3",
+    "QS-4",
+    "QS-5",
+    "QS-6",
+    "CC-1",
+    "CC-2",
+    "CC-3",
+    "CC-7",
+    "GO-I1",
+    "GO-I2",
+    "GO-I7",
+    "GO-I8"
+  ],
+  "coverage": {
+    "complete_candidate_bodies": 3,
+    "criterion_ids_per_judge": 21,
+    "public_selected_blocks_per_judge": 7,
+    "complete_source_identities": 65,
+    "literal_intervals_in_packet": 56,
+    "derived_complete_file_diffs": 9,
+    "historical_reading_members": 42,
+    "mandatory_additional_current_inputs": 18,
+    "original_occurrences_preserved": {
+      "s1.api.server-edge": 25,
+      "s1.api.sdk-composition": 10,
+      "s1.api.stream-contract": 8
+    },
+    "limit": "Sources outside selected inline content or exact previously delivered ranges are not represented as read. Original superset is not fully sent. Original bodies and criteria remain complete.",
+    "reuse": [
+      {
+        "source_id": "S119-31",
+        "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+        "path": "packages/sdk-next/src/orchestra.ts",
+        "git_blob_sha": "f8fa48388bd094b8e139e27b0bf19bdbfde57d3f",
+        "sha256": "90df48fce5236899aff1a53fc541e58735024e4a1113d5823764dcd75956a278",
+        "byte_length": 6018,
+        "previously_delivered_ranges": "S1-120 R001, complete file 1–134",
+        "artifact_keys": [
+          "s1.api.sdk-composition",
+          "s1.api.server-edge"
+        ],
+        "note": ""
+      },
+      {
+        "source_id": "S119-30",
+        "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+        "path": "packages/sdk-next/src/operator-transport.ts",
+        "git_blob_sha": "ef67f666b8ef7a94c270058903d1f8ecf34abbf0",
+        "sha256": "66c8859b258c61ee0aa245c3758707eccc73ef3478b1b222f4865e6bfa30e768",
+        "byte_length": 1926,
+        "previously_delivered_ranges": "S1-120 R002, complete file 1–28",
+        "artifact_keys": [
+          "s1.api.sdk-composition"
+        ],
+        "note": ""
+      },
+      {
+        "source_id": "S119-25",
+        "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+        "path": "packages/server/src/routes.ts",
+        "git_blob_sha": "70ad073d310d48ddf01435807714645bf1650cf5",
+        "sha256": "55a27e6fa89fa6972d9aac5d2b0eb9861c657968f53720e4499d8f3173a33ee3",
+        "byte_length": 8332,
+        "previously_delivered_ranges": "S1-120 R003, complete file 1–175",
+        "artifact_keys": [
+          "s1.api.sdk-composition",
+          "s1.api.server-edge"
+        ],
+        "note": ""
+      },
+      {
+        "source_id": "S119-13",
+        "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+        "path": "packages/server/src/auth.ts",
+        "git_blob_sha": "c8b4c0006f2fa2b60862f03572a322a476645976",
+        "sha256": "9be7a9057d6527dff6b591242913762636e95bdbb7563bed95e8ec9d031df634",
+        "byte_length": 2339,
+        "previously_delivered_ranges": "S1-120 R004, complete file 1–69",
+        "artifact_keys": [
+          "s1.api.sdk-composition",
+          "s1.api.server-edge"
+        ],
+        "note": ""
+      },
+      {
+        "source_id": "S119-20",
+        "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+        "path": "packages/server/src/middleware/authorization.ts",
+        "git_blob_sha": "d1624034dd309e5740a3d642357155f405f5839b",
+        "sha256": "07734b4c881ba2bb586f7a6561dfd6b77be70bf56d6d5f152dfdf1c4dba1e93f",
+        "byte_length": 3206,
+        "previously_delivered_ranges": "S1-120 R005, complete file 1–65",
+        "artifact_keys": [
+          "s1.api.sdk-composition",
+          "s1.api.server-edge"
+        ],
+        "note": ""
+      },
+      {
+        "source_id": "S119-21",
+        "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+        "path": "packages/server/src/middleware/capability-authorization.ts",
+        "git_blob_sha": "ca7a6eaeef94c55cb8c4df36a7b7a89a6256b58d",
+        "sha256": "437afc6342984a2cabf7cd72c01ea77c4422fb61761d1a24b2a8bf867f798c88",
+        "byte_length": 4035,
+        "previously_delivered_ranges": "S1-120 R006, complete file 1–85",
+        "artifact_keys": [
+          "s1.api.sdk-composition",
+          "s1.api.server-edge"
+        ],
+        "note": ""
+      },
+      {
+        "source_id": "S120-007",
+        "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+        "path": "packages/server/src/api.ts",
+        "git_blob_sha": "aaca192905ac5a35bce566873cc33fe2afbe58bd",
+        "sha256": "b3a8f5e4d929bd2a27b370c29205c514d52ef6e75fd9342460c7d076dc71fe6a",
+        "byte_length": 428,
+        "previously_delivered_ranges": "S1-118 B, complete file 1–10",
+        "artifact_keys": [
+          "s1.api.server-edge",
+          "s1.api.sdk-composition"
+        ],
+        "note": ""
+      },
+      {
+        "source_id": "S119-01",
+        "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+        "path": "packages/protocol/src/api.ts",
+        "git_blob_sha": "6cc658a87209de58667cd4ddf897134305646751",
+        "sha256": "707ce39fb210ff5f9a9bfae826685a82cbe0412c2d22e1ef4859a691ca80fe02",
+        "byte_length": 8652,
+        "previously_delivered_ranges": "S1-120 R007 imports 1–60; S1-118 B 61–80, 126–142, 171–181",
+        "artifact_keys": [
+          "s1.api.server-edge",
+          "s1.api.stream-contract"
+        ],
+        "note": ""
+      },
+      {
+        "source_id": "S119-12",
+        "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+        "path": "packages/server/package.json",
+        "git_blob_sha": "24d03614559dd2592d2aeca8f948df3becd38410",
+        "sha256": "d53ee1e4d2fd49d83e6d24a7810b58db8573426d5d3a8bc954c09fc149d79495",
+        "byte_length": 2550,
+        "previously_delivered_ranges": "S1-118 B 38–58; S1-120 R012 full exports old/current diff",
+        "artifact_keys": [
+          "s1.api.server-edge"
+        ],
+        "note": ""
+      },
+      {
+        "source_id": "S119-28",
+        "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+        "path": "packages/sdk-next/package.json",
+        "git_blob_sha": "7b96125b9aa768181cc99c19028659e6d9e72da3",
+        "sha256": "abcd041f5e0e271cde8f11debbd7bbe214a627474423e0c65fe2d3bce5196931",
+        "byte_length": 677,
+        "previously_delivered_ranges": "S1-118 B 14–27; additional export prefix supplied below",
+        "artifact_keys": [
+          "s1.api.sdk-composition"
+        ],
+        "note": ""
+      },
+      {
+        "source_id": "S119-26",
+        "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+        "path": "packages/core/src/host.ts",
+        "git_blob_sha": "a0fc5bc9a36e50315b0ddddf4de3566555711250",
+        "sha256": "9c20433f123ac8ea41773434faaceaecfe87787143689f6862ef28e05a87cb0f",
+        "byte_length": 3802,
+        "previously_delivered_ranges": "S1-118 B 39–59; additional import/contract and function ending supplied below",
+        "artifact_keys": [
+          "s1.api.sdk-composition"
+        ],
+        "note": ""
+      },
+      {
+        "source_id": "S119-34",
+        "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+        "path": "packages/client/src/generated/client.ts",
+        "git_blob_sha": "e39b4833b48288e04fc6cb33cc1b590157cbc643",
+        "sha256": "866c6a4c73ee9f4c8c56507a72f527c76ed623f1725e9152391b9a668ff8b94b",
+        "byte_length": 160218,
+        "previously_delivered_ranges": "S1-120 R038 complete parser 650–708, R039 historical/current full-function diff, R040 generator template diff; S1-118 C transport excerpts",
+        "artifact_keys": [
+          "s1.api.stream-contract"
+        ],
+        "note": ""
+      },
+      {
+        "source_id": "S120-024",
+        "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+        "path": "packages/client/src/generated-effect/client.ts",
+        "git_blob_sha": "841eb5ea3207fb66438e79be496b8a38ef98783f",
+        "sha256": "c2b206c2500c701d46eb4ea3356fc1b47415397479faca6b7315dbdfdcf4fce3",
+        "byte_length": 191588,
+        "previously_delivered_ranges": "S1-118 C 3765–3812, imported API client construction; S1-120 R021–R024 production Session get adapter",
+        "artifact_keys": [
+          "s1.api.stream-contract"
+        ],
+        "note": ""
+      },
+      {
+        "source_id": "S119-X01",
+        "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+        "path": "packages/client/src/generated-effect/client-error.ts",
+        "git_blob_sha": "b8731eec8a26bd7bb8a76d16c67666e6db5af3d1",
+        "sha256": "0c1c3247f7e0661251a5b2ea1bbf3492cf78fa4a0728b486eba2781e6ce85969",
+        "byte_length": 453,
+        "previously_delivered_ranges": "S1-118 C 9–12, complete mapClientError decision; imports 1–7 supplied below",
+        "artifact_keys": [
+          "s1.api.stream-contract"
+        ],
+        "note": ""
+      },
+      {
+        "source_id": "S120-025",
+        "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+        "path": "packages/client/src/effect.ts",
+        "git_blob_sha": "7a7ad421735c04dc5a07b51f3591862abda39119",
+        "sha256": "f6ed241fc9935c76389d65738bba5cbd348000cf8e58cdc4b5c08936b62da318",
+        "byte_length": 1527,
+        "previously_delivered_ranges": "S1-120 R025 complete entrypoint",
+        "artifact_keys": [
+          "s1.api.stream-contract"
+        ],
+        "note": ""
+      },
+      {
+        "source_id": "S120-009",
+        "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+        "path": "packages/client/src/contract.ts",
+        "git_blob_sha": "d7bbcd221a31238cdd8fcbba354d608fb68a81a2",
+        "sha256": "e2958c1aa94eedc1ca06cdcb572d2854f8d8bd6cbf0ae8fa13c474948ebfcb18",
+        "byte_length": 4957,
+        "previously_delivered_ranges": "S1-118 B 5–24 ClientApi composition; S1-120 R008–R009 imports and naming",
+        "artifact_keys": [
+          "s1.api.stream-contract"
+        ],
+        "note": ""
+      },
+      {
+        "source_id": "S120-020",
+        "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+        "path": "packages/schema/src/schema.ts",
+        "git_blob_sha": "d19a39b9708cfcaeedc1d7c62503afbadfee5dd7",
+        "sha256": "a7cdac1ae9d21d9d71a3783a730ca29bc8fbe769d01479a19101a81eec2bb447",
+        "byte_length": 1234,
+        "previously_delivered_ranges": "S1-120 R016 complete DateTimeUtcFromMillis codec and imports",
+        "artifact_keys": [
+          "s1.api.stream-contract"
+        ],
+        "note": ""
+      },
+      {
+        "source_id": "S120-031",
+        "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+        "path": "tooling/httpapi-codegen/src/imported-effect.ts",
+        "git_blob_sha": "31a83c34a3503ef25efc08a117d6dfb1e8e12e42",
+        "sha256": "6d964ffc3b8cab09862ab6380cb096847b80f79bc01e7ace5a1bebdafcf3f0ed",
+        "byte_length": 7674,
+        "previously_delivered_ranges": "S1-120 R035 1–47, complete imported adapter mapping",
+        "artifact_keys": [
+          "s1.api.stream-contract"
+        ],
+        "note": ""
+      },
+      {
+        "source_id": "S120-051",
+        "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+        "path": "packages/client/test/promise.test.ts",
+        "git_blob_sha": "1d54feb179564885693d6df8ee87d814f82b95a1",
+        "sha256": "a411397d3f0cf5fbd3464057313674b414359cf183dfa963ef624af7a5d925e2",
+        "byte_length": 19706,
+        "previously_delivered_ranges": "S1-120 R052 imports and R053 complete tests 255–365; declarations NOT_RUN",
+        "artifact_keys": [
+          "s1.api.stream-contract"
+        ],
+        "note": ""
+      },
+      {
+        "source_id": "S120-047",
+        "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+        "path": "packages/sdk-next/test/import-boundaries.test.ts",
+        "git_blob_sha": "67768189e194eafe084bd2296ca9075e69ac8a4b",
+        "sha256": "63a01bae854c4bf01c5a88e5230179268c59e3adad4d66bda0b56c51eb6804a4",
+        "byte_length": 1906,
+        "previously_delivered_ranges": "S1-120 R048 complete file 1–53; H/C same blob; declaration NOT_RUN",
+        "artifact_keys": [
+          "s1.api.sdk-composition"
+        ],
+        "note": ""
+      }
+    ]
+  },
+  "judges": [
+    {
+      "role": "J1",
+      "handle": "/root/review118_custodian/review118_j1",
+      "persistent_original_fork": "none",
+      "public_blocks_delivered": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "public_blocks_acknowledged": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "reserved_case_ids_delivered": [
+        "S1-04-D04",
+        "S1-04-D05",
+        "S1-04-D08"
+      ],
+      "reserved_case_ACK_received": true,
+      "FIM_sent": true,
+      "invocations": [
+        {
+          "ordinal": 1,
+          "path": "_work/review118-private/119/J1-envelope.txt",
+          "byte_length": 1523,
+          "sha256": "d26dbf09ef1e5d1f7ec09c113c1e8536b9dc061898ff8774014fb37e5afe451d",
+          "custody_restricted_content": false
+        },
+        {
+          "ordinal": 2,
+          "path": "_work/review118-private/119/J1-block-01-message.txt",
+          "byte_length": 31520,
+          "sha256": "690f0710f6fa9ba1e22b619d53ed59c2984965f2da7d42fe5a4e7c46627b0c33",
+          "custody_restricted_content": false
+        },
+        {
+          "ordinal": 3,
+          "path": "_work/review118-private/119/J1-block-02-message.txt",
+          "byte_length": 31342,
+          "sha256": "62f4f7c504b2ceee39f03975bd109603c56a0e5685de73128e92f076f620b860",
+          "custody_restricted_content": false
+        },
+        {
+          "ordinal": 4,
+          "path": "_work/review118-private/119/J1-block-03-message.txt",
+          "byte_length": 29249,
+          "sha256": "ec3986cda0f1320cde8ac69057c1758f358ec762bb8c0d8e316aff1b46d464ca",
+          "custody_restricted_content": false
+        },
+        {
+          "ordinal": 5,
+          "path": "_work/review118-private/119/J1-block-04-message.txt",
+          "byte_length": 29279,
+          "sha256": "0600d2b22acbc78bdffb613c1c2ed6b07c49a5cd54505ffac990c4284cf08747",
+          "custody_restricted_content": false
+        },
+        {
+          "ordinal": 6,
+          "path": "_work/review118-private/119/J1-block-05-message.txt",
+          "byte_length": 30169,
+          "sha256": "b308339e8087cb38ffb04adc1ae77fce58754e58e92396ac9ba2b78587d69375",
+          "custody_restricted_content": false
+        },
+        {
+          "ordinal": 7,
+          "path": "_work/review118-private/119/J1-block-06-message.txt",
+          "byte_length": 28296,
+          "sha256": "f00fda199514ce65bb39a37b89f703c75cc04bb8f5909bc7d390f9c851c36b59",
+          "custody_restricted_content": false
+        },
+        {
+          "ordinal": 8,
+          "path": "_work/review118-private/119/J1-block-07-message.txt",
+          "byte_length": 25569,
+          "sha256": "25afa6077373e6b7780a2ae14924218894c408eeb7a654d83e03641c8ee76fa8",
+          "custody_restricted_content": false
+        },
+        {
+          "ordinal": 9,
+          "path": "_work/review118-private/119/J1-reserved-message.txt",
+          "byte_length": 4963,
+          "sha256": "03862af5935db4c82dee5e07954ae98f920fd36f4a9fdb7cea4c8895f342a70e",
+          "custody_restricted_content": true
+        },
+        {
+          "ordinal": 10,
+          "path": "_work/review118-private/119/J1-FIM-S1-119.txt",
+          "byte_length": 1487,
+          "sha256": "618f6b60655b5afc49252a2b1093cb6b8e42d59e2c895049bb380fdf3f612219",
+          "custody_restricted_content": false
+        }
+      ],
+      "verdict": "PASS_DOCUMENTAL",
+      "artifact_verdicts": {
+        "s1.api.server-edge": "PASS_DOCUMENTAL",
+        "s1.api.sdk-composition": "PASS_DOCUMENTAL",
+        "s1.api.stream-contract": "PASS_DOCUMENTAL"
+      },
+      "public_criteria_evaluated": 21,
+      "mandatory_findings_or_evidence_requests": 0,
+      "original_reply": {
+        "path": "_work/review118-private/119/j1-original-review.md",
+        "byte_length": 21666,
+        "sha256": "43091f8187c98c107e3a0297a8bea7ed0b57933512cfa6d40c39d279f56530f3"
+      },
+      "public_reply": {
+        "path": "_work/review119-j1-public.md",
+        "byte_length": 21666,
+        "sha256": "43091f8187c98c107e3a0297a8bea7ed0b57933512cfa6d40c39d279f56530f3"
+      },
+      "public_sanitization": {
+        "needed": false,
+        "reserved_answer_disclosure_detected": false,
+        "redactions": 0,
+        "public_bytes_equal_archived_original": true,
+        "merit_rewritten": false
+      },
+      "reply_archive_basis": "Full visible FINAL_ANSWER text preserved in UTF-8 with final LF; no host transcript export or automatic channel digest is available.",
+      "historical_case_compatibility": {
+        "S1-04-D04": "COMPATIBLE_DOCUMENTAL",
+        "S1-04-D05": "COMPATIBLE_DOCUMENTAL",
+        "S1-04-D08": "COMPATIBLE_DOCUMENTAL"
+      },
+      "optional_suggestions": []
+    },
+    {
+      "role": "J2",
+      "handle": "/root/review118_custodian/review118_j2",
+      "persistent_original_fork": "none",
+      "public_blocks_delivered": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "public_blocks_acknowledged": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "reserved_case_ids_delivered": [
+        "S1-04-D04",
+        "S1-04-D05",
+        "S1-04-D08"
+      ],
+      "reserved_case_ACK_received": true,
+      "FIM_sent": true,
+      "invocations": [
+        {
+          "ordinal": 1,
+          "path": "_work/review118-private/119/root-J2-block-01-message.txt",
+          "byte_length": 31890,
+          "sha256": "7668fc8f2b2a07d430d190dfcfe13eda7100283e8b73b58c97aff6cbb03b9358",
+          "custody_restricted_content": false
+        },
+        {
+          "ordinal": 2,
+          "path": "_work/review118-private/119/root-J2-block-02-message.txt",
+          "byte_length": 31348,
+          "sha256": "807f87e75c4614a111fb1e986e9737f7715b3de94c2088018abfa8b0e5809d73",
+          "custody_restricted_content": false
+        },
+        {
+          "ordinal": 3,
+          "path": "_work/review118-private/119/root-J2-block-02-correction.txt",
+          "byte_length": 554,
+          "sha256": "983ee47baa723bf050403cf3939fa129407e1d8fd63b2d31338d367340f3a5a0",
+          "custody_restricted_content": false
+        },
+        {
+          "ordinal": 4,
+          "path": "_work/review118-private/119/root-J2-block-03-message.txt",
+          "byte_length": 29263,
+          "sha256": "a6bc1a83dab6c44e479d3c8e8096bc83587273ff4cb7b089c1b96e980e0bb8aa",
+          "custody_restricted_content": false
+        },
+        {
+          "ordinal": 5,
+          "path": "_work/review118-private/119/root-J2-block-04-message.txt",
+          "byte_length": 29293,
+          "sha256": "b425fad20f1640234af1679b61a5fd2e4712e97586c7d06013c58d20481a301c",
+          "custody_restricted_content": false
+        },
+        {
+          "ordinal": 6,
+          "path": "_work/review118-private/119/root-J2-block-05-message.txt",
+          "byte_length": 30183,
+          "sha256": "fe26d52fb5f8b34792c53d1b263abdb31a6f0b3d66def9b8c97ab55e46ce74f0",
+          "custody_restricted_content": false
+        },
+        {
+          "ordinal": 7,
+          "path": "_work/review118-private/119/root-J2-block-06-message.txt",
+          "byte_length": 28310,
+          "sha256": "96bdb1a2c3c9772f5917fbda8688dc64721011e949b24ad977915aadb495e976",
+          "custody_restricted_content": false
+        },
+        {
+          "ordinal": 8,
+          "path": "_work/review118-private/119/root-J2-block-07-message.txt",
+          "byte_length": 25546,
+          "sha256": "e2a6356acb58b52fbd5330520c7f39dbb1d4ede59dd19d5265465ae91cdff15d",
+          "custody_restricted_content": false
+        },
+        {
+          "ordinal": 9,
+          "path": "_work/review118-private/119/J2-reserved-message.txt",
+          "byte_length": 4963,
+          "sha256": "03862af5935db4c82dee5e07954ae98f920fd36f4a9fdb7cea4c8895f342a70e",
+          "custody_restricted_content": true
+        },
+        {
+          "ordinal": 10,
+          "path": "_work/review118-private/119/J2-FIM-S1-119.txt",
+          "byte_length": 1487,
+          "sha256": "99342f945692d1574a1438de308f896339457cef429af5de23b1c4407f67ecf7",
+          "custody_restricted_content": false
+        }
+      ],
+      "verdict": "PASS_DOCUMENTAL",
+      "artifact_verdicts": {
+        "s1.api.server-edge": "PASS_DOCUMENTAL",
+        "s1.api.sdk-composition": "PASS_DOCUMENTAL",
+        "s1.api.stream-contract": "PASS_DOCUMENTAL"
+      },
+      "public_criteria_evaluated": 21,
+      "mandatory_findings_or_evidence_requests": 0,
+      "original_reply": {
+        "path": "_work/review118-private/119/j2-original-review.md",
+        "byte_length": 15971,
+        "sha256": "507426b6b6af53001a898c1456de512927c3c8a4642fa7d28a4ad5c26245c0e3"
+      },
+      "public_reply": {
+        "path": "_work/review119-j2-public.md",
+        "byte_length": 15971,
+        "sha256": "507426b6b6af53001a898c1456de512927c3c8a4642fa7d28a4ad5c26245c0e3"
+      },
+      "public_sanitization": {
+        "needed": false,
+        "reserved_answer_disclosure_detected": false,
+        "redactions": 0,
+        "public_bytes_equal_archived_original": true,
+        "merit_rewritten": false
+      },
+      "reply_archive_basis": "Full visible FINAL_ANSWER text preserved in UTF-8 with final LF; no host transcript export or automatic channel digest is available.",
+      "historical_case_compatibility": {
+        "S1-04-D04": "COMPATIBLE_DOCUMENTAL",
+        "S1-04-D05": "COMPATIBLE_DOCUMENTAL",
+        "S1-04-D08": "COMPATIBLE_DOCUMENTAL"
+      },
+      "optional_suggestions": [
+        {
+          "location": "s1.api.stream-contract, historical delegation expression",
+          "judge_disposition": "OPTIONAL_NOT_CONDITIONING_PASS",
+          "text_reference": "Public original J2 section 5; literal expression session.events({ sessionID, after }). No candidate edit performed."
+        }
+      ]
+    }
+  ],
+  "custody_public_metadata": {
+    "path": "_work/review119-custody-public.json",
+    "byte_length": 2843,
+    "sha256": "343d95b19c81284019cde98eafd113a6faeb40265067130abbdaf852174761f5"
+  },
+  "reserved_input_provenance": "Original historical D04/D05/D08 only, exact case object substrings and original declared chronology; no new oracle. Private message contents excluded from public receipt.",
+  "custody_boundary": "Instruction and context separation only; filesystem is shared. Reserved contents are kept in _work/review118-private/ and sent only to the two judges, not ROOT or producers.",
+  "root_J2_transport": {
+    "path": "_work/review119-root-j2-transport.json",
+    "byte_length": 5395,
+    "sha256": "b5a72b071813276021063ce9d31c6b97e2cd697cd18ee7a571a7c853a4e41fd3"
+  },
+  "acknowledgements": [
+    {
+      "path": "_work/review118-private/119/ack-J1-01.txt",
+      "byte_length": 269,
+      "sha256": "4052d76abb4619c6b46b251a1b772d1ea7d30c60d731347ad26f1ca86715ca8b"
+    },
+    {
+      "path": "_work/review118-private/119/ack-J1-02.txt",
+      "byte_length": 343,
+      "sha256": "8d620110c698adea747c12da552b9d578a698a02ab78a562fa0524279c2b0a72"
+    },
+    {
+      "path": "_work/review118-private/119/ack-J1-03.txt",
+      "byte_length": 368,
+      "sha256": "43b85f98a4647b728ef5f66dc69d2331e86be18cb7e3b04334e8a36ac98abc37"
+    },
+    {
+      "path": "_work/review118-private/119/ack-J1-04.txt",
+      "byte_length": 279,
+      "sha256": "91ac170264bfe01a25f5788c6ac67a87b818b33b161c77d531a7551e96d3492d"
+    },
+    {
+      "path": "_work/review118-private/119/ack-J1-05.txt",
+      "byte_length": 327,
+      "sha256": "328d2e02e55771d94ad6fe29d7bb80e3db7832e835666b94ae808fcd10bfd5ef"
+    },
+    {
+      "path": "_work/review118-private/119/ack-J1-06.txt",
+      "byte_length": 294,
+      "sha256": "e19ab351d6dba2340051ea9aa9a6d5b556a248776c613aca99a29d9d51c09542"
+    },
+    {
+      "path": "_work/review118-private/119/ack-J1-07.txt",
+      "byte_length": 259,
+      "sha256": "95a13991837f7f86ce1a6ce97ca405003eb5bdcab22d90291e0e0aae35df8201"
+    },
+    {
+      "path": "_work/review118-private/119/ack-J1-envelope.txt",
+      "byte_length": 199,
+      "sha256": "33637eeb5865b988cb66eb8303e7cb55e5d9ae5308043a6ba128f5ce8136a96d"
+    },
+    {
+      "path": "_work/review118-private/119/ack-J1-reserved.txt",
+      "byte_length": 109,
+      "sha256": "a05fb5b688801e40f2846bfff924fa91c2d359bb4d3e65f42bf86a4501520160"
+    },
+    {
+      "path": "_work/review118-private/119/ack-J2-01.txt",
+      "byte_length": 242,
+      "sha256": "04c6edd78d022dc2e288237aa498d5a05b2c6a5a29a46b66984cb8a4e7c9be0e"
+    },
+    {
+      "path": "_work/review118-private/119/ack-J2-02.txt",
+      "byte_length": 213,
+      "sha256": "6fb0a20ce80a7c3bcf1fbecd5e49d5e1efb86551ad5c8022b49e605468f51683"
+    },
+    {
+      "path": "_work/review118-private/119/ack-J2-03.txt",
+      "byte_length": 255,
+      "sha256": "b6c5e21d49337dd3a5566e3b67eb8c80d1df6ad3019f50a8116782bd8a736bbb"
+    },
+    {
+      "path": "_work/review118-private/119/ack-J2-04.txt",
+      "byte_length": 170,
+      "sha256": "4ddbd3e6753840375bc9eeaf075c8ea570cc5cc18bcca6b8cc52a2056ccd6f19"
+    },
+    {
+      "path": "_work/review118-private/119/ack-J2-05.txt",
+      "byte_length": 217,
+      "sha256": "46dcf21dae212090226f30da722820f1d3e91f19a0ef3be603a40a40bd3bed38"
+    },
+    {
+      "path": "_work/review118-private/119/ack-J2-06.txt",
+      "byte_length": 164,
+      "sha256": "92ec9582a8c945133a3e8f6b97d4a0ad252a7b963e9f7bee7155b7696fe3606c"
+    },
+    {
+      "path": "_work/review118-private/119/ack-J2-07.txt",
+      "byte_length": 282,
+      "sha256": "2d86c3883c15e3d3b1c13a37edc48aee3fed9588c9799a0f324be8040e21a60a"
+    },
+    {
+      "path": "_work/review118-private/119/ack-J2-reserved.txt",
+      "byte_length": 120,
+      "sha256": "1a5a82a9e18dfd7602fa92934c2b9135f82f3fa253fe98e836cba38b67d240fb"
+    }
+  ],
+  "transcription_corrections": [
+    {
+      "target": "J2",
+      "location": "Block 02 E119-007 capability.artifact.get success type",
+      "sent": "CapabilityManagement.Artifact",
+      "correct": "CapabilityArtifactManagement.Artifact",
+      "correction_before_block_03": true,
+      "acknowledged_in": "ack-J2-03.txt",
+      "sender_copies_preserve_both": true
+    }
+  ],
+  "archive_basis": "Sender reconstructions of visible tool invocations using exact frozen source payloads and visible control envelopes. The host supplies no exported transcript or payload echo/hash. Actual ACKs and replies are preserved separately. No claim of byte-exact concatenated channel delivery. Known J2 transcription error and immediate correction preserved; no J1 error observed.",
+  "tools_for_judges": "PROHIBITED_BY_INSTRUCTION: tools, browsing, files, delegation, edits, tests. No claim of technical isolation.",
+  "operational_limits": [
+    "No product or candidate edits by custodian",
+    "No runtime/test/build/generator/binding/reader execution",
+    "No native admission, publication, CI or activation conferred",
+    "Historical verdicts are not substituted for current independent judgments",
+    "Physical model/attempt/token/cost details unavailable from host remain UNKNOWN"
+  ],
+  "updated_at_utc": "2026-12-11T17:16:32.092598+00:00",
+  "outcome_scope": "Documentary review only. Root disposition, native binding, runtime, reader/consumer, CI, publication and activation are not performed or inferred by this receipt."
+}
