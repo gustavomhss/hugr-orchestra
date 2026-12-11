@@ -1,0 +1,58 @@
+{
+  "schema": "genesis.review.prospective-custody.v1",
+  "round_id": "S1-121-R3",
+  "state": "PREPARED_NOT_DISPATCHED",
+  "custodian": "/root/gene10_custodian",
+  "recorded_at_utc": "2026-12-11T21:37:34.146367+00:00",
+  "same_pair": [
+    "/root/gene10_custodian/review121_j1",
+    "/root/gene10_custodian/review121_j2"
+  ],
+  "original_index": {
+    "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+    "git_blob_sha": "ffbbc9a1bbcf9fefb335caecaa8f3949ce05d58b",
+    "sha256": "99a85fae87218a021642a66a26335c9ef1bedc86f5baeea28951e820de701618",
+    "byte_length": 2490
+  },
+  "original_oracle": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/oracles/reserved.json",
+    "git_blob_sha": "caf67600b43a82881f9b7eb7c6db6d78a0a115b4",
+    "sha256": "d6966c3eb500b6c2061cef8ced0cb57de3ab253bc1744ee83cf1489f3ad63023",
+    "byte_length": 17333
+  },
+  "selected_exact_case_objects": [
+    {
+      "id": "S1-04-D02",
+      "target": "s1.api.schema-contracts",
+      "original_json_field": "/cases/10",
+      "byte_length": 565,
+      "sha256": "e5ffa9841e31da1774853b31f2d66379bdd628477e7c9e4ded2f0f274ac5d31e"
+    },
+    {
+      "id": "S1-04-D03",
+      "target": "s1.api.session-contract",
+      "original_json_field": "/cases/11",
+      "byte_length": 581,
+      "sha256": "6e475df0ef5fff383d6f690e19ff1ab15213b087d1d1c24c7b804fe0647a86d5"
+    },
+    {
+      "id": "S1-04-D09",
+      "target": "s1.api.surface-disposition",
+      "original_json_field": "/cases/17",
+      "byte_length": 541,
+      "sha256": "26a648a29aa06384a9972e8115cf724d3f2a0a98aed0bed5ab09b54c2afd15ff"
+    }
+  ],
+  "private_packet_identity": {
+    "byte_length": 3848,
+    "sha256": "2ad856cb7c1f5f8f7ba6ab5dddfa836e0686e597b90bd12888f96ed47020b9f6"
+  },
+  "original_objects_unchanged": true,
+  "new_expectations_created": false,
+  "R2_holds_retroactively_changed": false,
+  "private_content_in_public_receipt": false,
+  "new_judge_context_claimed": false,
+  "new_blind_consumer_claimed": false,
+  "delivery_mode_planned": "Literal message text to the same judge handles after the root supplies a pre-dispatch freeze commit; no judge tools."
+}

@@ -1,0 +1,426 @@
+## R3-E11-01 — Message pagination Protocol and handler
+
+Frozen R2 source: docs/atlas-genesis-requalification/review-121-r2/input/blocks/block-15.txt at 011c5d8dfd62d67c5e8aede1c08231ab8105af78; lines 119–263; source bytes [5939,11921); literal bytes 5982; SHA256 fc7e103acfe677188261cb2688e6fa5c23f0748e07541f36c3b88e6e545c331e. This is a literal selected range; surrounding untransmitted ranges remain declared prior content, not newly read here.
+
+````
+### C121-E031 — Complete literal file
+
+C121-S049 `packages/protocol/src/groups/message.ts` at `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; lines 1–51; UTF-8 bytes [0,2213); excerpt SHA-256 `c62fa47f9fc136ecf8692c81af59704a29e3f9635ab679d1a441afc092cbb660`.
+
+```typescript
+import { Session } from "@orchestra/schema/session"
+import { SessionMessage } from "@orchestra/schema/session-message"
+import { Schema } from "effect"
+import { HttpApiEndpoint, HttpApiGroup, OpenApi } from "effect/unstable/httpapi"
+import { InvalidCursorError, SessionNotFoundError, UnknownError } from "../errors"
+
+export const SessionMessagesQuery = Schema.Struct({
+  limit: Schema.optional(
+    Schema.NumberFromString.check(Schema.isInt(), Schema.isGreaterThanOrEqualTo(1), Schema.isLessThanOrEqualTo(200)),
+  ).annotate({
+    description: "Maximum number of messages to return. When omitted, the endpoint returns its default page size.",
+  }),
+  order: Schema.optional(Schema.Union([Schema.Literal("asc"), Schema.Literal("desc")])).annotate({
+    description: "Message order for the first page. Use desc for newest first or asc for oldest first.",
+  }),
+  cursor: Schema.optional(
+    Schema.String.annotate({
+      description:
+        "Opaque pagination cursor returned as cursor.previous or cursor.next in the previous response. Do not combine with order.",
+    }),
+  ),
+}).annotate({ identifier: "SessionMessagesQuery" })
+
+export const MessageGroup = HttpApiGroup.make("server.message")
+  .add(
+    HttpApiEndpoint.get("session.messages", "/api/session/:sessionID/message", {
+      params: { sessionID: Session.ID },
+      query: SessionMessagesQuery,
+      success: Schema.Struct({
+        data: Schema.Array(SessionMessage.Message),
+        cursor: Schema.Struct({
+          previous: Schema.String.pipe(Schema.optional),
+          next: Schema.String.pipe(Schema.optional),
+        }),
+      }).annotate({ identifier: "SessionMessagesResponse" }),
+      error: [InvalidCursorError, SessionNotFoundError, UnknownError],
+    }).annotateMerge(
+      OpenApi.annotations({
+        identifier: "v2.session.messages",
+        summary: "Get session messages",
+        description:
+          "Retrieve projected messages for a session. Items keep the requested order across pages; use cursor.next or cursor.previous to move through the ordered timeline.",
+      }),
+    ),
+  )
+  .annotateMerge(
+    OpenApi.annotations({
+      title: "messages",
+      description: "Experimental message routes.",
+    }),
+  )
+```
+
+### C121-E032 — Complete literal file
+
+C121-S051 `packages/server/src/handlers/message.ts` at `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; lines 1–81; UTF-8 bytes [0,3210); excerpt SHA-256 `d94cf0944d4fe32aa66cda511d0d49da8ca2aa0135a19791433e334e0415e5cc`.
+
+```typescript
+import { SessionMessage } from "@orchestra/core/session/message"
+import { SessionV2 } from "@orchestra/core/session"
+import { Effect, Schema } from "effect"
+import { HttpApiBuilder } from "effect/unstable/httpapi"
+import { Api } from "../api"
+import { InvalidCursorError, SessionNotFoundError, UnknownError } from "@orchestra/protocol/errors"
+
+const DefaultMessagesLimit = 50
+
+const Cursor = Schema.Struct({
+  id: SessionMessage.ID,
+  order: Schema.Union([Schema.Literal("asc"), Schema.Literal("desc")]),
+  direction: Schema.Union([Schema.Literal("previous"), Schema.Literal("next")]),
+})
+
+const decodeCursor = Schema.decodeUnknownSync(Cursor)
+
+const cursor = {
+  encode(message: SessionMessage.Message, order: "asc" | "desc", direction: "previous" | "next") {
+    return Buffer.from(JSON.stringify({ id: message.id, order, direction })).toString("base64url")
+  },
+  decode(input: string) {
+    return decodeCursor(JSON.parse(Buffer.from(input, "base64url").toString("utf8")))
+  },
+}
+
+export const MessageHandler = HttpApiBuilder.group(Api, "server.message", (handlers) =>
+  Effect.gen(function* () {
+    const session = yield* SessionV2.Service
+
+    return handlers.handle(
+      "session.messages",
+      Effect.fn(function* (ctx) {
+        if (ctx.query.cursor && ctx.query.order !== undefined)
+          return yield* new InvalidCursorError({ message: "Cursor cannot be combined with order" })
+        const decoded = yield* Effect.try({
+          try: () => (ctx.query.cursor ? cursor.decode(ctx.query.cursor) : undefined),
+          catch: () => new InvalidCursorError({ message: "Invalid cursor" }),
+        })
+        const order = decoded?.order ?? ctx.query.order ?? "desc"
+        const messages = yield* session
+          .messages({
+            sessionID: ctx.params.sessionID,
+            limit: ctx.query.limit ?? DefaultMessagesLimit,
+            order,
+            cursor: decoded ? { id: decoded.id, direction: decoded.direction } : undefined,
+          })
+          .pipe(
+            Effect.catchTag("Session.NotFoundError", (error) =>
+              Effect.fail(
+                new SessionNotFoundError({
+                  sessionID: error.sessionID,
+                  message: `Session not found: ${error.sessionID}`,
+                }),
+              ),
+            ),
+            Effect.catchTag("Session.MessageDecodeError", (error) => {
+              const ref = `err_${crypto.randomUUID().slice(0, 8)}`
+              return Effect.logError("failed to decode session message").pipe(
+                Effect.annotateLogs({ ref, sessionID: error.sessionID, messageID: error.messageID }),
+                Effect.andThen(
+                  Effect.fail(
+                    new UnknownError({ message: "Unexpected server error. Check server logs for details.", ref }),
+                  ),
+                ),
+              )
+            }),
+          )
+        const first = messages[0]
+        const last = messages.at(-1)
+        return {
+          data: messages,
+          cursor: {
+            previous: first ? cursor.encode(first, order, "previous") : undefined,
+            next: last ? cursor.encode(last, order, "next") : undefined,
+          },
+        }
+      }),
+    )
+  }),
+)
+```
+````
+
+## R3-E12-01 — Stored session location
+
+Frozen R2 source: docs/atlas-genesis-requalification/review-121-r2/input/reuse-blocks/reuse-10.txt at 011c5d8dfd62d67c5e8aede1c08231ab8105af78; lines 572–633; source bytes [24176,26603); literal bytes 2427; SHA256 107d98617bdfee6dc3aaad704d3e3066c1485a47fe8037a5965047f88e64d004. This is a literal selected range; surrounding untransmitted ranges remain declared prior content, not newly read here.
+
+````
+import { Database } from "@orchestra/core/database/database"
+import { LocationServiceMap } from "@orchestra/core/location-services"
+import { Location } from "@orchestra/core/location"
+import { AbsolutePath } from "@orchestra/core/schema"
+import { SessionV2 } from "@orchestra/core/session"
+import { SessionTable } from "@orchestra/core/session/sql"
+import { WorkspaceV2 } from "@orchestra/core/workspace"
+import { eq } from "drizzle-orm"
+import { Effect, Layer, Schema } from "effect"
+import { HttpRouter } from "effect/unstable/http"
+import { HttpApiMiddleware } from "effect/unstable/httpapi"
+import { InvalidRequestError, SessionNotFoundError } from "@orchestra/protocol/errors"
+import { bootLocation, type LocationServices } from "../location"
+
+export class SessionLocationMiddleware extends HttpApiMiddleware.Service<
+  SessionLocationMiddleware,
+  { provides: LocationServices }
+>()("@orchestra/HttpApiSessionLocation", {
+  error: [InvalidRequestError, SessionNotFoundError],
+}) {}
+
+const decodeSessionID = Schema.decodeUnknownEffect(SessionV2.ID)
+
+export const sessionLocationLayer = Layer.effect(
+  SessionLocationMiddleware,
+  Effect.gen(function* () {
+    const { db } = yield* Database.Service
+    const locations = yield* LocationServiceMap.Service
+
+    return SessionLocationMiddleware.of((effect) =>
+      Effect.gen(function* () {
+        const route = yield* HttpRouter.RouteContext
+        const sessionID = yield* decodeSessionID(route.params.sessionID).pipe(
+          Effect.mapError(
+            () =>
+              new InvalidRequestError({
+                message: "Invalid session ID",
+                field: "sessionID",
+              }),
+          ),
+        )
+        const row = yield* db
+          .select({ directory: SessionTable.directory, workspaceID: SessionTable.workspace_id })
+          .from(SessionTable)
+          .where(eq(SessionTable.id, sessionID))
+          .get()
+          .pipe(Effect.orDie)
+        if (!row)
+          return yield* new SessionNotFoundError({
+            sessionID,
+            message: `Session not found: ${sessionID}`,
+          })
+
+        const location = Location.Ref.make({
+          directory: AbsolutePath.make(row.directory),
+          workspaceID: row.workspaceID ? WorkspaceV2.ID.make(row.workspaceID) : undefined,
+        })
+        return yield* effect.pipe(Effect.provide(bootLocation(locations.get(location), location)))
+      }),
+    )
+  }),
+)
+````
+
+## R3-E13-01 — Historical and current focused Core Session seams
+
+Frozen R2 source: docs/atlas-genesis-requalification/review-121-r2/input/blocks/block-16.txt at 011c5d8dfd62d67c5e8aede1c08231ab8105af78; lines 191–388; source bytes [9222,19261); literal bytes 10039; SHA256 4fcef8a879292311af5878a002b344f978646e166f252c970ba2a8bebe3b25fc. This is a literal selected range; surrounding untransmitted ranges remain declared prior content, not newly read here.
+
+````
+### C121-E034 — Historical direct get/archive/message/context/events/history implementations
+
+C121-S055 `packages/core/src/session.ts` at `1cde2ff7a71bcf7aecb5d030917b577165135d38`; lines 416–490; UTF-8 bytes [18405,21959); excerpt SHA-256 `07fd1898c8de45a260d1857c16c0a63615535ad18c4fcb2a333a373e1456a8fc`.
+
+```typescript
+      get: Effect.fn("V2Session.get")(function* (sessionID) {
+        const session = yield* store.get(sessionID)
+        if (!session) return yield* new NotFoundError({ sessionID })
+        return session
+      }),
+      archive: Effect.fn("V2Session.archive")(function* (input) {
+        if (!(yield* SessionArchive.set(db, events, input)))
+          return yield* new NotFoundError({ sessionID: input.sessionID })
+      }),
+      rename: Effect.fn("V2Session.rename")(function* (input) {
+        if (!(yield* SessionLifecycle.rename(db, events, input)))
+          return yield* new NotFoundError({ sessionID: input.sessionID })
+      }),
+      remove: Effect.fn("V2Session.remove")(function* (sessionID) {
+        yield* result.get(sessionID)
+        yield* Effect.uninterruptible(execution.interrupt(sessionID))
+        if (!(yield* SessionLifecycle.remove(db, events, sessionID))) return yield* new NotFoundError({ sessionID })
+      }),
+      list: (input) => SessionArchive.list(db, input),
+      messages: Effect.fn("V2Session.messages")(function* (input) {
+        yield* result.get(input.sessionID)
+        const direction = input.cursor?.direction ?? "next"
+        const requestedOrder = input.order ?? "desc"
+        const order = direction === "previous" ? (requestedOrder === "asc" ? "desc" : "asc") : requestedOrder
+        const anchor = input.cursor
+          ? yield* db
+              .select({ seq: SessionMessageTable.seq })
+              .from(SessionMessageTable)
+              .where(
+                and(eq(SessionMessageTable.session_id, input.sessionID), eq(SessionMessageTable.id, input.cursor.id)),
+              )
+              .get()
+              .pipe(Effect.orDie)
+          : undefined
+        if (input.cursor && !anchor) return []
+        const boundary = anchor
+          ? order === "asc"
+            ? gt(SessionMessageTable.seq, anchor.seq)
+            : lt(SessionMessageTable.seq, anchor.seq)
+          : undefined
+        const where = boundary
+          ? and(eq(SessionMessageTable.session_id, input.sessionID), boundary)
+          : eq(SessionMessageTable.session_id, input.sessionID)
+        const query = db
+          .select()
+          .from(SessionMessageTable)
+          .where(where)
+          .orderBy(order === "asc" ? asc(SessionMessageTable.seq) : desc(SessionMessageTable.seq))
+        const rows = yield* (input.limit === undefined ? query.all() : query.limit(input.limit).all()).pipe(
+          Effect.orDie,
+        )
+        return yield* Effect.forEach(direction === "previous" ? rows.toReversed() : rows, decode)
+      }),
+      message: Effect.fn("V2Session.message")(function* (input) {
+        const stored = yield* store.message(input.messageID)
+        return stored?.sessionID === input.sessionID ? stored.message : undefined
+      }),
+      context: Effect.fn("V2Session.context")(function* (sessionID) {
+        yield* result.get(sessionID)
+        return yield* store.context(sessionID)
+      }),
+      events: (input) =>
+        Stream.unwrap(
+          result
+            .get(input.sessionID)
+            .pipe(Effect.as(events.durable({ aggregateID: input.sessionID, after: input.after }))),
+        ).pipe(Stream.filter((event): event is SessionEvent.DurableEvent => isDurableSessionEvent(event))),
+      history: Effect.fn("V2Session.history")(function* (input) {
+        yield* result.get(input.sessionID)
+        return yield* EventV2.readAggregate(db, {
+          ...input,
+          aggregateID: input.sessionID,
+          manifest: SessionDurable,
+        })
+      }),
+```
+
+### C121-E035 — Current Interface still declares context; declaration is not implementation removal
+
+C121-S056 `packages/core/src/session.ts` at `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; lines 136–168; UTF-8 bytes [5274,6964); excerpt SHA-256 `e2847ec53e4f94f8744b55372f8be2826122f49ec5e489979afbce4c248c1b14`.
+
+```typescript
+export interface Interface {
+  readonly list: (input?: ListInput) => Effect.Effect<SessionSchema.Info[]>
+  readonly create: (input: CreateInput, options?: CreateOptions) => Effect.Effect<SessionSchema.Info, NotFoundError>
+  readonly get: (sessionID: SessionSchema.ID) => Effect.Effect<SessionSchema.Info, NotFoundError>
+  readonly archive: (input: { sessionID: SessionSchema.ID; archived: boolean }) => Effect.Effect<void, NotFoundError>
+  readonly rename: (input: { sessionID: SessionSchema.ID; title: string }) => Effect.Effect<void, NotFoundError>
+  /** Stops the runs of the Session and its children, then deletes them with their history. */
+  readonly remove: (sessionID: SessionSchema.ID) => Effect.Effect<void, NotFoundError>
+  readonly messages: (input: {
+    sessionID: SessionSchema.ID
+    limit?: number
+    order?: "asc" | "desc"
+    cursor?: {
+      id: SessionMessage.ID
+      direction: "previous" | "next"
+    }
+  }) => Effect.Effect<SessionMessage.Message[], NotFoundError | MessageDecodeError>
+  readonly message: (input: {
+    sessionID: SessionSchema.ID
+    messageID: SessionMessage.ID
+  }) => Effect.Effect<SessionMessage.Message | undefined>
+  readonly context: (
+    sessionID: SessionSchema.ID,
+  ) => Effect.Effect<SessionMessage.Message[], NotFoundError | MessageDecodeError>
+  readonly events: (input: {
+    sessionID: SessionSchema.ID
+    after?: number
+  }) => Stream.Stream<SessionEvent.DurableEvent, NotFoundError | EventV2.InvalidDurableEventError>
+  readonly history: (input: {
+    sessionID: SessionSchema.ID
+    after?: number
+    limit: number
+  }) => Effect.Effect<{ events: ReadonlyArray<SessionEvent.DurableEvent>; hasMore: boolean }, NotFoundError>
+```
+
+### C121-E036 — Current stopped wrapper delegates to SessionLifecycle; behavior remains attributed
+
+C121-S056 `packages/core/src/session.ts` at `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; lines 347–351; UTF-8 bytes [15482,15711); excerpt SHA-256 `07ec73a6750d54292583d16a32abf6b692831fd8e422220c62c70db948a547b5`.
+
+```typescript
+    const stopped = <A, E>(
+      ids: ReadonlyArray<SessionSchema.ID>,
+      effect: Effect.Effect<A, E>,
+      options?: { readonly discardPending?: boolean },
+    ) => SessionLifecycle.stopped(execution, ids, effect, options)
+```
+
+### C121-E037 — Current archive/active-run coordination and reads.api delegation; targeted excerpt only
+
+C121-S056 `packages/core/src/session.ts` at `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; lines 483–540; UTF-8 bytes [22963,26180); excerpt SHA-256 `e7e1edbf630b63a8f0972525a4a2436762a69120e46e63965702d297272d8644`.
+
+```typescript
+      get: Effect.fn("V2Session.get")(function* (sessionID) {
+        const session = yield* store.get(sessionID)
+        if (!session) return yield* new NotFoundError({ sessionID })
+        return session
+      }),
+      archive: Effect.fn("V2Session.archive")(function* (input) {
+        // An archived Session is hidden from every client, so nobody could answer a permission prompt of its run.
+        if (!input.archived) {
+          if (!(yield* SessionArchive.set(db, events, input)))
+            return yield* new NotFoundError({ sessionID: input.sessionID })
+          return
+        }
+        yield* result.get(input.sessionID)
+        if (!(yield* stopped([input.sessionID], SessionArchive.set(db, events, input), { discardPending: true })))
+          return yield* new NotFoundError({ sessionID: input.sessionID })
+      }),
+      rename: Effect.fn("V2Session.rename")(function* (input) {
+        if (!(yield* SessionLifecycle.rename(db, events, input)))
+          return yield* new NotFoundError({ sessionID: input.sessionID })
+      }),
+      remove: Effect.fn("V2Session.remove")(function* (sessionID) {
+        const token = {}
+        const marked = new Set<SessionSchema.ID>()
+        const initial = [sessionID]
+        yield* events.transact(Effect.gen(function* () {
+          if (!(yield* SessionLifecycle.remove(db, events, sessionID)))
+            return yield* new NotFoundError({ sessionID })
+        }).pipe(Effect.asVoid), (transaction) => Effect.uninterruptible(Effect.acquireUseRelease(
+          Effect.void,
+          () => {
+            const run = (ids: ReadonlyArray<SessionSchema.ID>): Effect.Effect<void, NotFoundError> => Effect.suspend(() =>
+              topology.withPermit(Effect.gen(function* () {
+                yield* result.get(sessionID)
+                const covered = [...new Set([...ids, ...(yield* SessionLifecycle.descendants(db, sessionID))])]
+                if (covered.some((id) => closing.has(id) && closing.get(id) !== token))
+                  return yield* new NotFoundError({ sessionID })
+                covered.forEach((id) => { closing.set(id, token); marked.add(id) })
+                return covered
+              })).pipe(
+                Effect.flatMap((covered) => stopped(covered, SessionLifecycle.withTree(db, sessionID, (current) =>
+                  current.some((id) => !covered.includes(id))
+                    ? Effect.succeed<{ retry: ReadonlyArray<SessionSchema.ID> | undefined }>({ retry: current })
+                    : topology.withPermit(transaction).pipe(Effect.as({ retry: undefined })),
+                ), { discardPending: true }).pipe(
+                  // Every execution/tree hold has settled before expanding ownership. Keep the closing token.
+                  Effect.flatMap((outcome) => outcome.retry ? run([...new Set([...covered, ...outcome.retry])]) : Effect.void),
+                )),
+              ),
+            )
+            return run(initial)
+          },
+          () => topology.withPermit(Effect.sync(() => {
+            marked.forEach((id) => { if (closing.get(id) === token) closing.delete(id) })
+          })),
+        )))
+      }),
+      list: (input) => SessionArchive.list(db, input),
+      ...reads.api,
+```
+````
+

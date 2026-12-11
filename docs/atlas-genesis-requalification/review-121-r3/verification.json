@@ -1,0 +1,57 @@
+{
+  "schema": "genesis.review.prospective-preparation-verification.v1",
+  "round_id": "S1-121-R3",
+  "state": "PREPARED_NOT_DISPATCHED",
+  "public_packet_identity": {
+    "byte_length": 176612,
+    "sha256": "918ef2440031536f3c8c3c71d5a25bd80a2ed5b85f815e3b6f04683985682275",
+    "git_blob_sha": "a72d440c258bc13267f51e087723789a4744b86f"
+  },
+  "public_block_count": 9,
+  "partition_reconstructs_packet_exactly": true,
+  "code_fences_and_individual_core_bodies_not_split": true,
+  "core_identity": {
+    "byte_length": 51802,
+    "sha256": "4b6c3661eafb2449855259ddfcbf61f411900ae6561959cc73253a216539c0a0",
+    "git_blob_sha": "41063f47877eebb44316d3f33051445a5032bb42"
+  },
+  "core_matches_independent_mechanical_extraction": true,
+  "body_identity_checks": [
+    {
+      "key": "s1.api.schema-contracts",
+      "byte_length": 10075,
+      "sha256": "1206109b07417146217dedcdf90904f2df18efbad8b6a5dd48e5663d04fe9858",
+      "matches": true,
+      "terminal_lf_preserved": true
+    },
+    {
+      "key": "s1.api.session-contract",
+      "byte_length": 7039,
+      "sha256": "ed01b806b845da757893e112a57cd0e8604c3daba81e58f86922ecf4c313d745",
+      "matches": true,
+      "terminal_lf_preserved": true
+    },
+    {
+      "key": "s1.api.surface-disposition",
+      "byte_length": 11282,
+      "sha256": "76f690e740435f97754fabc330113fe0b435d971cb77e7db473d57b3ea628c07",
+      "matches": true,
+      "terminal_lf_preserved": true
+    }
+  ],
+  "normative_criterion_count": 21,
+  "criteria_unchanged": true,
+  "public_cases_unchanged": true,
+  "literal_source_spans": 32,
+  "literal_source_spans_match_frozen_bytes": true,
+  "prior_public_bytes": 1058244,
+  "prior_public_bytes_selected_uniquely": 150075,
+  "prior_public_bytes_not_resent": 908169,
+  "original_reserved_objects_unchanged": true,
+  "new_oracle_expectations": false,
+  "judges_contacted_for_R3": false,
+  "R3_votes_created": false,
+  "product_or_runtime_executed": false,
+  "source_mutation": false,
+  "preparation_scope": "Mechanical integrity and delivery planning only; adequacy of selected support and prospective method remains for the same judges."
+}

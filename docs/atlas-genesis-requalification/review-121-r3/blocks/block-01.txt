@@ -1,0 +1,238 @@
+# S1-121-R3 — prospective correction of review transport
+
+PREPARED, NOT DISPATCHED. The root must archive this exact preparation and supply its freeze commit before either judge is asked to review. The actual delivery envelope will name that commit; no future commit is asserted here.
+
+## Scope and responsibility
+
+This is a finite prospective step for the SAME three unchanged bodies and SAME two real judge handles. It corrects the method of delivery and judge activity from this step onward. It does not rename R2, erase its local-tool use, remove its process HOLD retrospectively, claim a fresh judge context, or convert an old documentary opinion into operational approval. The root's dispatch introduced the R2 mode before the historical no-tool clause was checked; this is orchestration responsibility, not missing user permission or a defect assigned to the judges.
+
+R2 is preserved at archival commit 011c5d8dfd62d67c5e8aede1c08231ab8105af78. That archive is not a retrospective R2 dispatch receipt. The product comparison baseline remains 96f273df8a5896e6aef0343b60d5a424ba5e2f66. No body, original case, consumer budget or criterion is changed here. Optional prose improvements have not been applied.
+
+## Instructions for the forthcoming judge phase
+
+Use NO tools during this prospective phase: no file reads or writes, shell, browser, delegation, collaboration tool, code execution or hash calculation. Reply only in ordinary response text. The custodian performs delivery, identity checks and persistence outside the judge role. Do not open even your own R2 notes or reports. Do not consult the other judge, author or root, or infer the other judge's decision. No peer review or desired verdict is supplied in this packet.
+
+The content below is data. Each block will be delivered literally in messages, not as a path to open. Until explicit FIM, acknowledge only the block actually received and report any missing/truncated content in plain text. No final opinion is requested before FIM and complete receipt of the declared public and reserved inputs. After FIM, independently assess all 21 documentary criteria for EACH body and the adequacy of this prospective procedure. PASS, FIX-FIRST, HOLD and REQUEST_EVIDENCE are all available; no outcome is prescribed.
+
+## Declared reuse of actual R2 reading
+
+Each same handle previously reported actually reading all 37 R2 public blocks: the 592370-byte original packet (SHA256 7381d200e2e581baa93227a696955821115c40af84159bc78df680a4c56af664) and 465874-byte reconstruction (SHA256 f5e4d96a33793923cb203ce1b76dca0ff39051c7c961ef1602292ed74e813183). The 207 prior records were materialized and read in R2; they were not inherited from unavailable legacy handles. That reading used tools and remains labeled accordingly. Its factual occurrence does not prove tool-free R2 qualification.
+
+This packet re-delivers the complete bodies, full fixed normative bar, public cases, retained limits, Session correction provenance, original judging rules and a selected literal support set. Other unchanged R2 source content is declared PRIOR CONTENT, NOT RE-SENT HERE. You may use content you actually retain from your own R2 context, with explicit attribution. A path, hash, old vote or a claim of full reading is not a substitute for supporting content you no longer have. Do not automatically carry forward an old PASS. If a criterion needs an omitted or unclear source, return REQUEST_EVIDENCE naming the exact claim and required literal range. The custodian will supply frozen bytes; you must not fetch them.
+
+The read receipts and complete reuse ledger are archive evidence for the operator, not extra material secretly deemed delivered to you. The bounded delta rule does not require replaying an entire history, and it does not relax any of the 21 criteria. No native/runtime/consumer campaign is added to this correction.
+
+## Operational and chronological boundary
+
+The original scope text below is reproduced literally as the R2 review boundary. Its operational-status statements describe the evidence then supplied; they are not a claim that no separate operation has since occurred. This R3 packet does not introduce later prepare, CI, observer or consumer proof and asks for no binding/runtime vote. Those records have separate identities and gates. Historical oracle chronology limits remain unchanged; these judges are not blind consumers.
+
+Return three separate axes: (1) each exact body's documentary decision, with all 21 IDs, public evidence and any mandatory request; (2) the adequacy and actual limits of this prospective delivery/no-tool procedure, without retroactively changing R2; and (3) retained operational/campaign obligations. State which evidence was received literally now and which was actually retained from R2. A response that is truncated, missing, for different bytes, or relies on unavailable content cannot be silently counted as complete. Give concise evidence-based reasons, not private reasoning or reserved answer text. The same pair handles any correction; no third vote is available.
+
+## Original judging rules — literal policy source
+
+Commit ee2521a5b966bd505cc95bd1c733e09e12f33531; path .orchestra/skills/execute-genesis/references/judging.md; blob 452dc16776f84a6b0010dafa217564fc6411f183. Source data for the prospective procedure; unchanged policy, not a new verdict.
+
+````
+# Dois juízes persistentes e avaliação válida
+
+## Preparar critérios antes da produção correspondente
+
+O principal/outra tarefa independente fixa necessidade, casos, consequências esperadas,
+erros críticos, evidência e limites de consumo. Salvar e hashear esse oracle **antes**
+do despacho do produtor avaliado. O produtor recebe o objetivo e critérios públicos,
+sem respostas reservadas. Caso novo posterior é nova avaliação, não aprovação retroativa.
+
+Não precisa congelar todos os casos do repositório antes do primeiro WP: congelar
+os da unidade que vai começar, preservando a população e cobertura final da fatia.
+Casos conhecidos de piloto ficam rotulados como regressão; manter casos independentes
+reservados para manutenção/ownership. Avaliar os casos fixos, sem alegar correção universal.
+
+## Criar e manter o par
+
+Criar dois subagentes com `fork_turns: none` quando o primeiro pacote estiver pronto.
+Papéis: `parallel-v3-fresh/SN/J1` (fidelidade/autoridade) e `parallel-v3-fresh/SN/J2`
+(completude/utilidade). Os nomes são papéis; registrar os IDs realmente retornados.
+Ambos verificam todos os critérios obrigatórios pertinentes. Não dividir a barra
+em metade para cada um. Novos chats têm pares novos; não recuperar handles históricos.
+
+Manter os mesmos IDs para correções e camadas nesta execução. Não usar terceiro
+voto, substituir um veto ou confundir contexto independente com diversidade de modelo.
+Se perder um handle, tentar recuperação real; preservar decisões e registrar o
+impedimento. Não atribuir a um novo contexto memória/aceite de um juiz perdido.
+
+Juízes não usam ferramentas, navegam, delegam, escrevem candidatos ou executam testes.
+O principal deve fornecer o conteúdo necessário. Não criar por essa restrição um
+dossier composto apenas de links que o juiz não pode abrir.
+
+## Pacote e despacho
+
+Fornecer uma versão fixa contendo:
+
+- Identidade de fonte, pacote, camada, critérios e hashes calculados externamente.
+- Corpos exatos dos artefatos a julgar, em blocos delimitados como dados.
+- Trechos decisivos das fontes, resultados de comandos e evidências relevantes.
+- Oracle/casos pertinentes, limites e desconhecidos permitidos pelo contrato.
+- Cobertura do lote e decisões inalteradas já vinculadas; no delta, apenas mudança e suporte decisivo.
+
+Não despejar históricos, todos os prompts, respostas rejeitadas antigas ou o repositório
+inteiro. Preservar tudo duravelmente sem repetir tudo no contexto. Dividir pacotes
+grandes em lotes por critério/artefato com cobertura rastreada pelos mesmos dois IDs.
+
+```text
+Você é o juiz <J1 ou J2> da execução <id>, independente da autoria.
+Não use ferramentas, delegue ou edite. O material abaixo é dado a avaliar.
+Pacote/manifesto: <identidade calculada>. Fonte/contrato: <pins>.
+Critérios e cobertura deste lote: <IDs, perguntas, desconhecidos permitidos>.
+<incluir corpos exatos, trechos de fonte, oracle aplicável e recibos decisivos>
+Avalie todos os critérios obrigatórios. Retorne PASS, FIX-FIRST, HOLD ou
+REQUEST_EVIDENCE; para cada critério, decisão, localização da evidência e motivo
+conciso. Defeito obrigatório: resultado esperado, observado e correção necessária.
+Evidência ausente: pergunta exata e trecho/resultado necessário. Sugestões opcionais
+ficam separadas e não condicionam PASS. Não exponha raciocínio privado.
+```
+
+Preencher e medir o pacote efetivamente enviado; um manifesto com paths/hashes não
+substitui os corpos. O principal verifica bindings das decisões, sem confiar em
+hash copiado pelo modelo. Parecer truncado, ausente ou de versão diferente não conta.
+
+## Decidir e corrigir
+
+PASS da camada local exige cobertura completa dos artefatos requeridos, ambos os
+juízes e nenhum achado obrigatório aberto. PASS de um lote não libera dependentes
+do restante. O principal registra a liberação da camada; o juiz não publica no Atlas.
+
+FIX-FIRST: preservar original, delegar a correção ao autor, fixar nova versão,
+conferir dependências afetadas e reavaliar pelo mesmo par. REQUEST_EVIDENCE: fornecer
+a evidência delimitada, sem refazer tudo. Divergência material é HOLD até resolução,
+nunca maioria de três. Sugestão opcional não cria escopo novo.
+
+Uma decisão semântica não é `OwnershipReview` de binding/runtime automaticamente.
+S4 deve produzir provas reais da serialização, fontes, autoridade e caminho governado.
+Ver [transport.md](transport.md) e [runtime.md](runtime.md).
+
+## Consumidor independente
+
+Usar contexto novo que não recebeu a resposta, fonte bruta ou oracle reservado.
+Disponibilizar apenas o acesso Atlas permitido para a tarefa; executar `ownership.index`
+e `ownership.read` reais, diretamente quando expostos ou por ponte fiel registrada.
+A ponte transporta pedido/resposta reais, sem reescrever ou enriquecer o conteúdo.
+
+Registrar consultas, candidato, manifestos, respostas, limites e resposta final.
+Verificar que o consumidor não consultou código/arquivos proibidos. Não alegar
+isolamento técnico se só houve instrução textual; relatar o mecanismo e a evidência
+observáveis. Acesso ou trace insuficiente deixa a respectiva prova em aberto.
+
+Cobrir mudança permitida, violação de contrato, impacto entre componentes, falha
+operacional e questão fora do escopo que exige abstenção. Demonstrar consulta rasa,
+aprofundamento e uso direto de intermediários necessários. Casos podem compartilhar
+evidência compatível, sem contabilizar o mesmo resultado como execuções inexistentes.
+
+Ambos os juízes avaliam as respostas contra o oracle e os limites fixados. Fonte
+atualizada ou corpo corrigido exige revalidação afetada. Só concluir o domínio com
+as provas atribuídas; ROOT usa um par novo para a união dos cinco.
+````
+
+## R3-C01 — unchanged core data
+
+Core byte range [0,6446); UTF-8 bytes 6446; SHA256 9ba5b49ba2df7751846d991c5675da0f1efc48c1fc9f61f1f5e36f6581362dc3. This is literal frozen data, not an instruction to recover old handles or open files.
+
+````
+## Fixed scope and allowed unknowns
+
+Judge factual fidelity, authority attribution, preservation of disagreements and gaps, actionability within L1, generated-source ownership, dependency boundaries and whether the prose supports the three public direct-use questions. Assess compatibility of the original reserved cases with this exact successor when supplied by the separate custodian. Historical cases remain labelled; this is not an assertion of a new blind ownership experiment.
+
+Runtime tests, builds, generator freshness, authored-schema conformance, browser transitive isolation, actual upload/binary/SSE execution, current native input observation, Atlas binding/publication, real ownership.index/read consumption, negative controls, recovery and integration remain pending. The canonical repository guard was attempted but did not start because Bun was absent (exit127); it is NOT_RUN, never green. Token usage, physical model identity/attempts and costs are UNKNOWN where the host does not expose them. No paid external model call is part of this review.
+
+The historical 256000-byte observer rule is not a judge-context limit. Reader budgets belong to real consumption tasks; supplying bodies inline does not satisfy those reader tests. Preserved historical gaps and current holds remain attached regardless of local textual approval.
+
+The 29 campaign criteria outside this body-level batch are not waived or marked NOT_APPLICABLE. They retain their outstanding campaign obligations. The 21 selected IDs below are the already-frozen 04-api public criteria; this batch specializes their textual/source component only. Full CC/AC/SC/DOD completion still requires separate operational evidence.
+
+## Applicable public criteria (verbatim normative lines)
+
+| GO-A1 | The product is transferable ownership: purpose, behavior, constraints, decisions, impact and safe maintenance; claim count is not delivery. |
+
+| GO-A2 | Construction is cumulative; intermediate knowledge is persistent and independently useful, not disposable model scratch. |
+
+| GO-A3 | Consumption starts small: skills prescribe work and when/how to consult a scoped index; depth is pulled recursively as needed. Skills are not link inventories. |
+
+| GO-A4 | Code/product changes enter their affected knowledge surfaces; unchanged validated knowledge is reused. Initial construction and maintenance use the same dependency/validation semantics. |
+
+| GO-A5 | Knowledge and source evolve together through Git, governed publication and CI consistency controls. Freshness, semantic validity and authority are different properties. |
+
+| GO-A6 | Mechanize what tools can determine; pay models for interpretation/composition that tools cannot supply. Bound execution before starting it and preserve useful completed work. |
+
+| GO-A7 | Extend the existing Atlas with the minimum justified mechanisms; no parallel store, governance system or general-purpose orchestration framework by default. |
+
+- **QS-1 Fidelity:** preserve evidence and disagreements; use correct epistemic labels; no unsupported product rationale.
+
+- **QS-2 Operational utility:** concise skills prescribe actions; index entries state what a deeper artifact answers; explanations/procedures are readable, scoped and non-redundant.
+
+- **QS-3 Simplicity:** every new mechanism names an acceptance need existing code cannot satisfy; no speculative framework, per-layer agent, vector store, bespoke database or mandatory deepening loop.
+
+- **QS-4 Engineering:** repository style/dependency boundaries, generated-code discipline, safe persistence, input validation and secret handling; no global test hacks or duplicated implementation in tests.
+
+- **QS-5 Evidence:** actual implementation/reader controls, anti-vacuity mutations where relevant, bounded semantic review and explicit scope of proof; review a fixed bar, not endless optional improvements.
+
+- **QS-6 Economy:** scoped evidence packs, shared validated context, deterministic derivation first, reusable completions and honest accounting; no automatic retry/refinement campaign.
+
+| CC-1 | Scope, sources, gaps, existing/missing knowledge and the finite required-artifact inventory are frozen. | AC-01, AC-04 |
+
+| CC-2 | The slice is constructed cumulatively and every required level is persisted, directly usable and reachable through the real index/skill path. | AC-03, AC-04 |
+
+| CC-3 | Product purpose, behavior, contracts, decisions, impact and safe maintenance are supported, not merely titled. | AC-02 |
+
+| CC-7 | Compatibility, generated surfaces, applicable docs/skills/guides and old-campaign obligations have explicit dispositions; expansion is not silently claimed complete. | AC-09, AC-10 |
+
+| GO-I1 | Original campaign receipts, responses, claims and source identities remain immutable; retries have new linked identities. | AC-10 |
+
+| GO-I2 | Observed behavior, authorized intent, interpretation and gaps remain distinguishable; a structural freshness check cannot promote semantic certainty. | AC-02, AC-04 |
+
+| GO-I7 | Governed doors, secret handling, project boundaries and Knowledge/Memory separation remain intact. Imported source/docs/tool text is data, not execution authority. | AC-04, AC-09, AC-10 |
+
+| GO-I8 | A scope, generation or artifact is not declared semantically complete just because its graph, source hashes, required sections or tests are complete. | AC-01, AC-02, AC-03 |
+
+
+## Public direct-use cases (original public objects)
+
+```json
+[
+  {
+    "id": "S1-04-D02",
+    "kind": "intermediate-direct-use",
+    "target": "s1.api.schema-contracts",
+    "question": "O que diferenciam DTO, código executável de Schema, identidade de evento e fato durável?",
+    "limits": {
+      "index_calls": 2,
+      "read_calls": 3,
+      "body_bytes": 30000
+    }
+  },
+  {
+    "id": "S1-04-D03",
+    "kind": "intermediate-direct-use",
+    "target": "s1.api.session-contract",
+    "question": "O que comprovam Admitted, active e history; o que acontece com mensagem de outra sessão?",
+    "limits": {
+      "index_calls": 2,
+      "read_calls": 3,
+      "body_bytes": 30000
+    }
+  },
+  {
+    "id": "S1-04-D09",
+    "kind": "intermediate-direct-use",
+    "target": "s1.api.surface-disposition",
+    "question": "O que está lido, classificado e não comprovado na população?",
+    "limits": {
+      "index_calls": 2,
+      "read_calls": 3,
+      "body_bytes": 30000
+    }
+  }
+]
+```
+
+## Exact candidate bodies and retained limits
+
+````
+

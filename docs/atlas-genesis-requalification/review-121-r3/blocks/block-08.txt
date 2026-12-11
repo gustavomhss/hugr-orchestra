@@ -1,0 +1,414 @@
+## R3-E15-01 — Preserved gap dispositions and static counts
+
+Frozen R2 source: docs/atlas-genesis-requalification/review-121-r2/input/blocks/block-04.txt at 011c5d8dfd62d67c5e8aede1c08231ab8105af78; lines 99–301; source bytes [3238,12850); literal bytes 9612; SHA256 07fb4c857091b39d3d28b72be519dcecc6e3005cf3785f45761f91acf316a202. This is a literal selected range; surrounding untransmitted ranges remain declared prior content, not newly read here.
+
+`````
+### S121-E029 — Preserved historical obligation F02
+
+S121-S004; lines 24–35; bytes [943,1639); SHA-256 `0399f6241f0c13cbc1b48c85891ac407832edfa4cd4b2aae8a6475d00f49853d`; JSON pointer `/historical_obligations_verbatim/1`.
+
+````text
+{
+      "id": "F02",
+      "keys": [
+        "s1.api.surface-disposition",
+        "s1.api.sdk-composition",
+        "s1.api.schema-contracts"
+      ],
+      "condition": "Antes de afirmar entendimento semântico completo dos módulos de domínio",
+      "obligation": "Tratar as 190 fontes apenas indexadas (94 Schema, 44 Protocol, 51 Server e SDK tool.ts) com a profundidade justificada para a necessidade real. O inventário não prova regras internas.",
+      "blocked_dependents": "Explicações ou procedimentos sobre regras/efeitos/falhas dos domínios ainda não lidos semanticamente.",
+      "basis": "coverage: L1_literal_surface; surface-disposition.gaps; schema-contracts.gaps."
+    }
+````
+
+### S121-E030 — Preserved historical obligation F03
+
+S121-S004; lines 36–47; bytes [1645,2384); SHA-256 `b3d7c9bab11f8a328ab0676b3a583e49b3da4013b8736712fee65b2e2f1cb8eb`; JSON pointer `/historical_obligations_verbatim/2`.
+
+````text
+{
+      "id": "F03",
+      "keys": [
+        "s1.api.surface-disposition",
+        "s1.api.client-projection",
+        "s1.api.codegen"
+      ],
+      "condition": "Antes de elevar inventário de gerados/testes/fixtures/configs a prova de comportamento",
+      "obligation": "Manter as 183 entradas inventory-only e os 2 gerados capturados sem leitura distintos de fonte lida. Agrupamento por autoridade de geração continua válido para disposição; não exige ler todos os gerados por rotina.",
+      "blocked_dependents": "Alegações de comportamento ou sucesso derivadas apenas desses arquivos não lidos.",
+      "basis": "coverage: inventory_only/captured_only e justificativas exatas; client-projection.gaps; codegen.gaps."
+    }
+````
+
+### S121-E031 — Preserved historical obligation F04
+
+S121-S004; lines 48–59; bytes [2390,3109); SHA-256 `955beb0f1e3ad91a185367d24590ce487adbcb7ac5f236c8631571ef9f0577c7`; JSON pointer `/historical_obligations_verbatim/3`.
+
+````text
+{
+      "id": "F04",
+      "keys": [
+        "s1.api.boundaries",
+        "s1.api.session-contract",
+        "s1.api.sdk-composition"
+      ],
+      "condition": "Antes de afirmar ciclo de sessão, persistência, agendamento ou recuperação ponta a ponta",
+      "obligation": "Vincular evidência aceita dos donos Core às delegações observadas. Os adaptadores por si só não provam transação, execução exatamente uma vez, recuperação distribuída ou isolamento sob toda concorrência.",
+      "blocked_dependents": "Fluxos integrados de sessão, impacto de mudanças de runtime e diagnósticos de recuperação.",
+      "basis": "boundaries/session-contract/sdk-composition gaps e limites dos corpos."
+    }
+````
+
+### S121-E032 — Preserved historical obligation F05
+
+S121-S004; lines 60–71; bytes [3115,3794); SHA-256 `6d55f291d7cff1c39e548d77b660fadf953cf9e833f81a94e9462dca86298fd3`; JSON pointer `/historical_obligations_verbatim/4`.
+
+````text
+{
+      "id": "F05",
+      "keys": [
+        "s1.api.codegen",
+        "s1.api.client-projection",
+        "s1.api.boundaries"
+      ],
+      "condition": "Após mudança pública de HttpApi ou antes de alegar frescor/import boundary executado",
+      "obligation": "Seguir a autoridade de regeneração e obter as verificações reais pertinentes. Este trabalho executou zero geração/build/testes; não transforma testes lidos em PASS.",
+      "blocked_dependents": "Procedimento de mudança segura com frescor de gerados, prova de bundle/browser e interoperabilidade executada.",
+      "basis": "AGENTS.md 1–2; Client package scripts; gaps codegen/client/boundaries."
+    }
+````
+
+### S121-E033 — Preserved historical obligation F06
+
+S121-S004; lines 72–83; bytes [3800,4465); SHA-256 `0718f4c7d4f5d651fa979482071d01f5ae63fff8fc193ebfc419ffa89c944f14`; JSON pointer `/historical_obligations_verbatim/5`.
+
+````text
+{
+      "id": "F06",
+      "keys": [
+        "s1.api.server-edge",
+        "s1.api.stream-contract",
+        "s1.api.sdk-composition"
+      ],
+      "condition": "Antes de afirmar comportamento operacional observado",
+      "obligation": "Produzir a prova de runtime correspondente quando autorizada. Manter distintos origem/autoridade, live versus durable, limite de fila e ausência de reconnect automático; os testes existentes aqui são apenas fonte.",
+      "blocked_dependents": "Garantias operacionais de autorização, boot, socket, overflow/replay, transporte e concorrência SDK.",
+      "basis": "server-edge/stream-contract/sdk-composition gaps."
+    }
+````
+
+### S121-E034 — Preserved historical obligation F07
+
+S121-S004; lines 84–95; bytes [4471,5124); SHA-256 `32bd2a792cb09c44ef76e9cfb6b979c4e58856e45e5145b325ac6fa6e0547e3e`; JSON pointer `/historical_obligations_verbatim/6`.
+
+````text
+{
+      "id": "F07",
+      "keys": [
+        "s1.api.client-projection",
+        "s1.api.schema-contracts",
+        "s1.api.codegen"
+      ],
+      "condition": "Ao manter as superfícies onde fonte e intenção divergem",
+      "obligation": "Preservar e resolver com o dono a divergência README/fs.read, o upload sem declaração no grupo/handler inspecionado e os identificadores V2. Não alegar que esta revisão os corrigiu.",
+      "blocked_dependents": "Manutenção que pressupõe alinhamento total de documentação, nomes e transporte de upload.",
+      "basis": "Gaps congelados client-projection/schema-contracts; corpos respectivos."
+    }
+````
+
+### S121-E035 — Preserved historical obligation F08
+
+S121-S004; lines 96–107; bytes [5130,5790); SHA-256 `436635e91f73a432aae208e87627a9483ac1787dfb550b38d67f53244bff2f20`; JSON pointer `/historical_obligations_verbatim/7`.
+
+````text
+{
+      "id": "F08",
+      "keys": [
+        "s1.api.client-projection",
+        "s1.api.codegen",
+        "s1.api.surface-disposition"
+      ],
+      "condition": "Antes de binding do input generated/types.ts no runtime atual",
+      "obligation": "Resolver explicitamente o limite de 256.000 bytes para o arquivo capturado de 462.732 bytes, ou manter o binding bloqueado. Não omitir, subdividir disfarçadamente ou fabricar versão observada.",
+      "blocked_dependents": "Import/binding/publicação que dependem da observação fiel desse input.",
+      "basis": "source-manifest exact bytes; transport current observer boundary; gaps respectivos."
+    }
+````
+
+### S121-E036 — Historical conditional-needs field: F02_update
+
+S121-S004; lines 127–127; bytes [6682,7014); SHA-256 `580fb4a6b7d29a4e6de0af79dffad82320c6a3c6ced80203622b3a0e72bd8599`; JSON pointer `/F02_update`.
+
+````text
+"The historical 190 surface-indexed record remains verbatim. This revision performs the mandatory local L1 domain reading now and supplies the exact need disposition. Broader implementation/operational claims still require the explicitly named conditional evidence; F02 is not erased or treated as blanket full semantic acceptance."
+````
+
+### S121-E037 — Historical conditional-needs field: F04_update
+
+S121-S004; lines 128–128; bytes [7032,7176); SHA-256 `2a35bc0868eab63e281080b798449b6fbe3c300cc92d8429334bb0d89a28c231`; JSON pointer `/F04_update`.
+
+````text
+"B2 adds literal Core message-ID/session-ID comparison only; no general lifecycle, transaction, recovery or scheduler obligation is discharged."
+````
+
+### S121-E038 — Historical conditional-needs field: acceptance_gap
+
+S121-S004; lines 1285–1285; bytes [81688,81777); SHA-256 `0e20acaf2c04ddb69b2b85fb3bb2a0bfd39ba1c8e3fbd9522a8a53bd08cfa406`; JSON pointer `/acceptance_gap`.
+
+````text
+"Both exact-version independent judgments remain required; this file does not mark PASS."
+````
+
+### S121-E039 — Historical oversized generated/types.ts: exact capture identity, size and method
+
+S121-S006; lines 206–215; bytes [12642,13251); SHA-256 `ae446034d5679013808e4681575f3fc7115585c2192a0fe683401092f7702e9a`; JSON pointer `/sources/20`.
+
+````text
+{
+      "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "path": "packages/client/src/generated/types.ts",
+      "git_blob_sha": "fca4633666a639d550065312a13e48c6ce221d12",
+      "sha256": "2763d389d2694a6737719865cbabbbdfee937d81a86497b783c246cdaf76ef0f",
+      "byte_length": 462732,
+      "capture_path": "sources/packages/client/src/generated/types.ts",
+      "capture_method": "GitHub connector fetch_file base64, decoded unchanged",
+      "display_url": "https://github.com/gustavomhss/hugr-orchestra/blob/1cde2ff7a71bcf7aecb5d030917b577165135d38/packages/client/src/generated/types.ts"
+    }
+````
+
+### S121-E040 — Previously frozen mechanical count result: exact stored object; no counting or generation rerun
+
+S121-S009; lines 290–312; bytes [14943,15596); SHA-256 `f6e3d16ca95fe9621e40337710b2bbfbd4ab3f570c77e8027c434a9dd2eab9ba`; JSON pointer `/computed`.
+
+````text
+{
+    "types": {
+      "historical_named_declarations": 519,
+      "current_named_declarations": 650,
+      "identical": 497,
+      "changed": 22,
+      "added": 131,
+      "removed": 0
+    },
+    "operations": {
+      "historical_promise_methods": 264,
+      "current_promise_methods": 333,
+      "historical_effect_endpoints": 264,
+      "current_effect_endpoints": 333,
+      "promise_added": 69,
+      "effect_added": 69,
+      "promise_removed": 0,
+      "effect_removed": 0,
+      "new_public_operation_key_sets_equal": true,
+      "historical_public_operation_key_sets_equal": true,
+      "current_public_operation_key_sets_equal": true
+    }
+  }
+````
+`````
+
+## R3-E16-01 — Supplemental input obligations part one
+
+Frozen R2 source: docs/atlas-genesis-requalification/review-121-r2/input/blocks/block-06.txt at 011c5d8dfd62d67c5e8aede1c08231ab8105af78; lines 335–353; source bytes [30975,32830); literal bytes 1855; SHA256 74f485755b720254d4eafdc48515e1fd1b53cd751c041aceef0ad8bb56b18602. This is a literal selected range; surrounding untransmitted ranges remain declared prior content, not newly read here.
+
+````
+## Mandatory additional inputs by artifact
+
+These are additions to the documentary evidence dependency, **not replacements or reordered original occurrences**. All are current C sources with exact captured identities; future binding remains mandatory and NOT_BOUND. Split comparison inputs preserve the already frozen counter population, without recopying their bodies or rerunning the counter. Location is supplied newly in this packet but is already an original Schema/Surface reference; it is not silently added to Session scope.
+
+| Artifact | Source path | Git blob | SHA-256 | Bytes | Evidence |
+|---|---|---|---|---:|---|
+
+| `s1.api.schema-contracts` | `packages/core/vendor/README.md` | `ee3e8515694a7a5588f7aed14ce39096a186b410` | `b5f49e40a5b64676a3f8196e1350a5514418ce914e8065d99a7bda872c91715c` | 2916 | C121-E038 |
+
+| `s1.api.surface-disposition` | `packages/core/vendor/README.md` | `ee3e8515694a7a5588f7aed14ce39096a186b410` | `b5f49e40a5b64676a3f8196e1350a5514418ce914e8065d99a7bda872c91715c` | 2916 | C121-E038 |
+
+| `s1.api.schema-contracts` | `tooling/httpapi-codegen/src/index.ts` | `bc1fb010eb8b6856a1dee1720caf3b142395db4f` | `e83fb89c668d2fdcf51c7cb6568585811713d5042d2340bc8c9e2f038e34abe9` | 60208 | REUSE-118-D-13 |
+
+| `s1.api.session-contract` | `packages/schema/src/session.ts` | `8319d3369ebf6ac5952dd390b3ff8844e995b280` | `79fb348dc00ce9e06fc01fb595df8c05730bb3cbdd604b55c7b57e6d8321cdfa` | 1672 | REUSE-120-R017 |
+
+| `s1.api.session-contract` | `packages/schema/src/prompt-input.ts` | `f2a0d460dfdd10275fc7b7c3e13c49ec80151e64` | `f8c6363251babacd5dfc0c5e5e7413e0efd44bd6f56612a380286f61df23ba46` | 900 | C121-E003 |
+
+| `s1.api.session-contract` | `packages/schema/src/session-message.ts` | `7d5c2866f2a2ad6de9e058bfb447cd9d3fdc852c` | `afd006fa249a3f3cfa9d5ebfcf2c6474a8ec1a2bb0ee40b661cfa9592e1e893a` | 8666 | C121-E006 |
+
+````
+
+## R3-E17-01 — Supplemental input obligations part two
+
+Frozen R2 source: docs/atlas-genesis-requalification/review-121-r2/input/blocks/block-07.txt at 011c5d8dfd62d67c5e8aede1c08231ab8105af78; lines 1–68; source bytes [0,6071); literal bytes 6071; SHA256 61f961bb008ddad5e21115c8d369c36b87fa5f73e995aef62bdde99b28fbbeef. This is a literal selected range; surrounding untransmitted ranges remain declared prior content, not newly read here.
+
+````
+| `s1.api.surface-disposition` | `packages/client/src/generated/models.ts` | `898d477cdba99d8a5cdd1db933abdc52440ec30b` | `92d3ef36f61d63e0606fa8b9147019448b9a7db70315fa05c92c5e4eb60c69bf` | 1725 | S1-120 O-69, S1-120 I-ADDITIONAL, S121-E040 |
+
+| `s1.api.surface-disposition` | `packages/client/src/generated/atlas.ts` | `6b15bdaab8879c58fcbf584322f860c61f984e20` | `47ed3094bd9236c8ef2bc5151da54f7d34c58b7d772bb2267fc46be37decad18` | 18145 | S1-120 O-69, S1-120 I-ADDITIONAL, S121-E040 |
+
+| `s1.api.surface-disposition` | `packages/client/src/generated/activity.ts` | `ecc019cc6a1c2ab9d296d4b059951bccc5650d6b` | `f7502c2bff10f3f9c915da1a4787b40a05d367a952f47a8f8631cdf422f803a0` | 4775 | S1-120 O-69, S1-120 I-ADDITIONAL, S121-E040 |
+
+| `s1.api.surface-disposition` | `packages/client/src/generated/models-types.ts` | `cdcf9bfae773f97852d8af6bc58e7af374dfea38` | `b133ea1cb91a183c021acf595bcd41cefab341f1b886884870d2e2f3ad0d7181` | 13933 | S1-120 O-69, S1-120 I-ADDITIONAL, S121-E040 |
+
+| `s1.api.surface-disposition` | `packages/client/src/generated/atlas-types.ts` | `eded07d611e627918205cf7fbdd909ec45314240` | `de3fa9315261b425e94d4dc7243b949cf34ed1424f8dc29b90157a8c18ec9b9c` | 1890 | S1-120 O-69, S1-120 I-ADDITIONAL, S121-E040 |
+
+| `s1.api.surface-disposition` | `packages/client/src/generated/atlas-types-part-1.ts` | `373f731b003a168adf726d03cfc6a2436d1b6008` | `b5b5700568db56aad2fdd6c2bef72b5bec08e4b2fd9e712643dcf7ca83a56d90` | 13740 | S1-120 O-69, S1-120 I-ADDITIONAL, S121-E040 |
+
+| `s1.api.surface-disposition` | `packages/client/src/generated/atlas-types-part-2.ts` | `24dc2f7e2fb813910c439ca8025f677fdf622fbd` | `09f16344c12cd9288514703e9f7af2285996357610e62a6d41460f5ccfd6e835` | 9729 | S1-120 O-69, S1-120 I-ADDITIONAL, S121-E040 |
+
+| `s1.api.surface-disposition` | `packages/client/src/generated/atlas-types-part-3.ts` | `ae6f356b9fe5f9fc286d22dff2d9b01c249f3239` | `6f4119b27ea023512c9a0c9606491b9264c750e44c1fdc4151ccdd6859230422` | 10728 | S1-120 O-69, S1-120 I-ADDITIONAL, S121-E040 |
+
+| `s1.api.surface-disposition` | `packages/client/src/generated/atlas-types-part-4.ts` | `a529cd150778b45c58846e42e17ddd2e5038fe85` | `912387b2b9d90166ec9a93446506da6ac9b54bdb993525cdd56ef7c22d28d518` | 10477 | S1-120 O-69, S1-120 I-ADDITIONAL, S121-E040 |
+
+| `s1.api.surface-disposition` | `packages/client/src/generated/atlas-types-part-5.ts` | `1f27eb529ecd0df2ea3edc515710742f501512b0` | `8f67d13d10faa6c352232caa04e465027c93441179b765105834fc20790e9a9b` | 11209 | S1-120 O-69, S1-120 I-ADDITIONAL, S121-E040 |
+
+| `s1.api.surface-disposition` | `packages/client/src/generated/atlas-types-part-6.ts` | `412c1d8c04ffa255d2ba19045723fc4cf7ba26e1` | `c635f0058e9435435c05e631090f1f1aeef3a1f8faa17b508cd9778dddefa302` | 12790 | S1-120 O-69, S1-120 I-ADDITIONAL, S121-E040 |
+
+| `s1.api.surface-disposition` | `packages/client/src/generated/atlas-types-part-7.ts` | `78185ee1f15df9858117e5cebe04951ff6aefc3d` | `7d3600b901fdc06053cb1b797850415e5096388a156bd5a671b9bec7cb3fc29f` | 6961 | S1-120 O-69, S1-120 I-ADDITIONAL, S121-E040 |
+
+| `s1.api.surface-disposition` | `packages/client/src/generated/activity-types.ts` | `b574ffce31983a271a26675ebd1b79c7080a37cf` | `6dd6d1ecc161e2dbb00d39d390db041321fb63c5b85d30ffcaeab587794167d9` | 570 | S1-120 O-69, S1-120 I-ADDITIONAL, S121-E040 |
+
+| `s1.api.surface-disposition` | `packages/client/src/generated/activity-types-part-1.ts` | `8ea197cda76424ae91473eb5e08f184a1490edc9` | `87fbd0442ab33be426874f582adb7de3fcc50ca120e2560951107ac5769d60b1` | 10761 | S1-120 O-69, S1-120 I-ADDITIONAL, S121-E040 |
+
+| `s1.api.surface-disposition` | `packages/client/src/generated/activity-types-part-2.ts` | `ed71d06648f3f5cf811a59a7ab25355cb34050be` | `443c91ae78dda2c4f14e7ebef187cb074b6f02ccd469e192dec0bbe09682fed8` | 3629 | S1-120 O-69, S1-120 I-ADDITIONAL, S121-E040 |
+
+| `s1.api.surface-disposition` | `packages/client/src/generated-effect/models.ts` | `428fa889898ece088f863122e9bf06326cba0576` | `37355b8ff512eab2eac856b82189d976a5fb1edbd59990b82e86e6f878e837ce` | 2110 | S1-120 O-69, S1-120 I-ADDITIONAL, S121-E040 |
+
+| `s1.api.surface-disposition` | `packages/client/src/generated-effect/atlas.ts` | `f5680aaca44edae996994d240d755e3be691e1b7` | `d00d792e4498fe7bef43b77a06a82e180c33d503ecf3d207c64c54fd2011cfd3` | 24789 | S1-120 O-69, S1-120 I-ADDITIONAL, S121-E040 |
+
+| `s1.api.surface-disposition` | `packages/client/src/generated-effect/activity.ts` | `12254a627c3fcf1e716ec01a3f90a8881c68461d` | `0194301270ba238f79332d4e4dbed709b4b205f34005f2aba5c12bef74ab65e7` | 3647 | S1-120 O-69, S1-120 I-ADDITIONAL, S121-E040 |
+
+Separate documentary provenance obligations (not current product files):
+
+```json
+[
+  {
+    "artifacts": [
+      "s1.api.schema-contracts",
+      "s1.api.surface-disposition"
+    ],
+    "record": "docs/atlas-genesis-requalification/s1-locator-and-reuse-overlay-62.json",
+    "commit": "19f7e349f291c7e40627dd33566f2725027c737f",
+    "sha256": "572d9b41209be2b8cb3121795bd725bf45c5e96143fb0bfc0000128fab011d9c",
+    "native_binding": "MANDATORY_DOCUMENTARY_PROVENANCE_NOT_BOUND"
+  },
+  {
+    "artifacts": [
+      "s1.api.surface-disposition"
+    ],
+    "record": "docs/atlas-genesis-requalification/s1-review-counter-evidence-118.json",
+    "commit": "efee531e82109807998de5cc4ba5d130bdfbc251",
+    "git_blob_sha": "35bf11da5cba3c11b739ee96d701dab72a876608",
+    "sha256": "dfe5e2552fbf2131c3e1870044a410c30e6b2fca0bd7f32207ccaef62d821190",
+    "byte_length": 443464,
+    "native_binding": "MANDATORY_DOCUMENTARY_PROVENANCE_NOT_BOUND",
+    "reason": "Existing counts and supporting source population; no recount in 121."
+  }
+]
+```
+
+## Dispatch and decision boundary
+
+No 121 text in this component has yet been sent to either judge. The final assembled packet and partition plan must state actual delivered units. No oracle is present here. No test, build, generation, product call, runtime observer, native binding, reader/consumer experiment, publication or activation occurred. Historical obligations and current targeted holds remain visible for independent judgment of the exact frozen bodies.
+````
+
+## R3-E18-01 — Declared binary and generated fs.read
+
+Frozen R2 source: docs/atlas-genesis-requalification/review-121-r2/input/reuse-blocks/reuse-02.txt at 011c5d8dfd62d67c5e8aede1c08231ab8105af78; lines 110–205; source bytes [3983,6964); literal bytes 2981; SHA256 40865c11335445760616d046eb476905b94cb5c031e8c5f25d0273717816ca33. This is a literal selected range; surrounding untransmitted ranges remain declared prior content, not newly read here.
+
+`````
+    files: {
+      read: (input: FilesReadInput, requestOptions?: RequestOptions) =>
+        request<FilesReadOutput>(
+          {
+            method: "GET",
+            path: `/api/fs/read`,
+            query: { location: input["location"], path: input["path"] },
+            successStatus: 200,
+            declaredStatuses: [400, 401],
+            empty: false,
+            binary: true,
+          },
+          requestOptions,
+        ),
+````
+
+## REUSE-118-C-08
+
+{
+  "id": "REUSE-118-C-08",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/src/generated/client.ts",
+    "git_blob_sha": "e39b4833b48288e04fc6cb33cc1b590157cbc643",
+    "sha256": "866c6a4c73ee9f4c8c56507a72f527c76ed623f1725e9152391b9a668ff8b94b",
+    "byte_length": 160218,
+    "local_source_path": "_inputs/review118-current/packages/client/src/generated/client.ts"
+  },
+  "byte_start": 159362,
+  "byte_end_exclusive": 160053,
+  "byte_length": 691,
+  "sha256": "8033cf872e64b71761a0e3f0c218ab8f99eb773b498c9a2fe1910c3b2e85cfcb",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-118-r1/requests/message-C.txt:fence:115"
+}
+
+````
+async function json(response: Response): Promise<unknown> {
+  if (!isContentType(response, "application/json") && !response.headers.get("content-type")?.includes("+json")) {
+    try {
+      await response.body?.cancel()
+    } catch {
+      /* Cancellation may race a closed response; keep the request outcome. */
+    }
+    throw new ClientError("UnsupportedContentType")
+  }
+  let text: string
+  try {
+    text = await response.text()
+  } catch (cause) {
+    throw new ClientError("Transport", { cause })
+  }
+  if (text === "") throw new ClientError("MalformedResponse")
+  try {
+    return JSON.parse(text)
+  } catch (cause) {
+    throw new ClientError("MalformedResponse", { cause })
+  }
+}
+````
+
+## REUSE-118-C-09
+
+{
+  "id": "REUSE-118-C-09",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/protocol/src/groups/fs.ts",
+    "git_blob_sha": "eccec0c8ed488b71958a7e93f9ab13450c1cfacd",
+    "sha256": "ed0e8f1055b56d07e227c6218b6a46a9c5cbe559ea12f11b2229e0d78f558dbd",
+    "byte_length": 2803,
+    "local_source_path": "_inputs/review118-current/packages/protocol/src/groups/fs.ts"
+  },
+  "byte_start": 1109,
+  "byte_end_exclusive": 1372,
+  "byte_length": 263,
+  "sha256": "19e3589b683958f5eb78b2483511e962aba678175cb35935fcf05f3723cc3dc0",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-118-r1/requests/message-C.txt:fence:141"
+}
+
+````
+    HttpApiEndpoint.get("fs.read", "/api/fs/read", {
+      query: Schema.Struct({
+        ...LocationQuery.fields,
+        path: RelativePath,
+      }),
+      success: Schema.Uint8Array.pipe(HttpApiSchema.asUint8Array()),
+      error: InvalidRequestError,
+    })
+`````
+

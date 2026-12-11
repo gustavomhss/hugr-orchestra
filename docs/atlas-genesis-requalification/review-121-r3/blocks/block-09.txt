@@ -1,0 +1,109 @@
+## R3-E19-01 — Complete Actions handler scope
+
+Frozen R2 source: docs/atlas-genesis-requalification/review-121-r2/input/reuse-blocks/reuse-06.txt at 011c5d8dfd62d67c5e8aede1c08231ab8105af78; lines 428–456; source bytes [15637,17206); literal bytes 1569; SHA256 70967706399cdd72146b42663469427bc5789dc85208ef18bfd17c0983a10771. This is a literal selected range; surrounding untransmitted ranges remain declared prior content, not newly read here.
+
+````
+import { Actions } from "@orchestra/core/actions"
+import { Effect } from "effect"
+import { HttpServerResponse } from "effect/unstable/http"
+import { HttpApiBuilder } from "effect/unstable/httpapi"
+import { Api } from "../api"
+import { apiError, bindingRef, result } from "./actions-common"
+
+export const ActionsTransferHandler = HttpApiBuilder.group(Api, "server.actionsTransfer", (handlers) => Effect.succeed(
+  handlers
+    .handle("actions.transfer.info", (ctx) => result(Effect.gen(function* () {
+      const actions = yield* Actions.Service
+      return yield* actions.transferInfo(bindingRef(ctx), {
+        kind: ctx.query.kind, id: ctx.query.id, runID: ctx.query.runID, attempt: ctx.query.attempt, path: ctx.query.path,
+      })
+    })))
+    .handleRaw("actions.transfer.read", (ctx) => Effect.gen(function* () {
+      const actions = yield* Actions.Service
+      const binding = bindingRef(ctx)
+      const target = { kind: ctx.query.kind, id: ctx.query.id, runID: ctx.query.runID, attempt: ctx.query.attempt, path: ctx.query.path }
+      const info = yield* actions.transferInfo(binding, target).pipe(Effect.mapError(apiError))
+      return HttpServerResponse.stream(actions.transfer(binding, target), {
+        contentType: info.contentType,
+        headers: { "content-disposition": `attachment; filename*=UTF-8''${encodeURIComponent(info.filename)}`,
+          "x-content-type-options": "nosniff",
+          "content-security-policy": "sandbox",
+          ...(info.size === undefined ? {} : { "content-length": String(info.size) }) },
+      })
+    })),
+))
+````
+
+## R3-E20-01 — Output split as source, not observer qualification
+
+Frozen R2 source: docs/atlas-genesis-requalification/review-121-r2/input/reuse-blocks/reuse-03.txt at 011c5d8dfd62d67c5e8aede1c08231ab8105af78; lines 471–533; source bytes [16848,19252); literal bytes 2404; SHA256 26b9d77f041bd698fe5d84db81f7d501cb15650047189d53d8e9ed6c0b638147. This is a literal selected range; surrounding untransmitted ranges remain declared prior content, not newly read here.
+
+`````
+export async function formatFile(file: Output["files"][number]) {
+  const formatted = await format(file.content, {
+    filepath: file.path,
+    parser: "typescript",
+    semi: false,
+    printWidth: 120,
+  })
+  if (!file.boundedTypes || physicalLines(formatted) <= 400) return [{ path: file.path, content: formatted }]
+  const ast: unknown = Reflect.apply(parsers.typescript.parse, undefined, [formatted, {}])
+  if (!isNode(ast) || !Array.isArray(ast.body)) {
+    throw new GenerationError({ reason: `Invalid bounded type layout: ${file.path}` })
+  }
+  const statements = ast.body.filter(isNode)
+  const imports = statements.filter((node) => node.type === "ImportDeclaration")
+  const declarations = statements.filter((node) => node.type !== "ImportDeclaration")
+  if (
+    !declarations.length ||
+    declarations.some((node) => !isNode(node.declaration) || node.declaration.type !== "TSTypeAliasDeclaration")
+  ) {
+    throw new GenerationError({ reason: `Bounded type layout requires exported aliases: ${file.path}` })
+  }
+````
+
+## REUSE-118-D-17
+
+{
+  "id": "REUSE-118-D-17",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "tooling/httpapi-codegen/src/layout.ts",
+    "git_blob_sha": "b14d3a3f669e096c4e72d1fd2ad65ed8c483826f",
+    "sha256": "5776ea12d48453e3858c455e01a927e2a55f60bf44637ee6309137ac48ba24dd",
+    "byte_length": 11580,
+    "local_source_path": "_inputs/review118-current/tooling/httpapi-codegen/src/layout.ts"
+  },
+  "byte_start": 6537,
+  "byte_end_exclusive": 7134,
+  "byte_length": 597,
+  "sha256": "b26d17a78e69b1387ecbabb8a87afc6ded6f4e6bb57e7e14c3edc498f47692c7",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:2428"
+}
+
+````
+  for (const node of declarations) {
+    const current = parts[parts.length - 1]
+    const candidate = await print(render([...current, node], provisional))
+    if (physicalLines(candidate) <= 350) {
+      current.push(node)
+      continue
+    }
+    const single = await print(render([node], provisional))
+    if (physicalLines(single) > 400) {
+      throw new GenerationError({
+        reason: `Promise declaration exceeds 400 lines: ${file.path}:${declarationName(node)}`,
+      })
+    }
+    if (!current.length) current.push(node)
+    if (current.includes(node)) continue
+    parts.push([node])
+`````
+
+## End of prepared public packet — not FIM of actual delivery
+
+This file is prepared evidence. It does not mean the messages have been sent, read, accepted or bound. The custodian will provide the original reserved objects separately to each same judge, then explicitly signal actual FIM only after the complete declared delivery. The judge's original plain-text response and any requests will be preserved without replacing a veto. Further literal support, if requested, must have a frozen source identity and an actual delivery record. No additional scope or operational vote is implicit.

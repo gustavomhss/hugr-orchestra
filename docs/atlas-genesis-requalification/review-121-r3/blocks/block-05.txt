@@ -1,0 +1,517 @@
+## R3-E08-01 — Schema naming, wire and maintenance guide
+
+Frozen R2 source: docs/atlas-genesis-requalification/review-121-r2/input/reuse-blocks/reuse-01.txt at 011c5d8dfd62d67c5e8aede1c08231ab8105af78; lines 596–671; source bytes [20045,24279); literal bytes 4234; SHA256 ab8ea9291a3acc6a02cdc63cee0ee5f723d2051e0b6d04069d20604184a0bc55. This is a literal selected range; surrounding untransmitted ranges remain declared prior content, not newly read here.
+
+`````
+- Preserve the dependency direction: `@orchestra/schema <- @orchestra/protocol <- @orchestra/server`.
+- Schema values should be serializable contract definitions, not service implementations or runtime registries.
+- A domain may keep a minimal public wire contract here when SDK generation needs it, but do not move the broader runtime model into Schema just because an event is public. `plugin.added` is the current example: Schema may own the minimum browser-safe event payload, while plugin runtime behavior stays outside Schema.
+- The root barrel exports canonical current domain contracts. Specialized event modules, manifests, and infrastructure modules use direct entrypoints instead of becoming first-class root exports.
+
+## Naming
+
+- Contracts are unversioned: use names like `Session`, `Permission`, `Question`, and identifiers like `Permission.Request`.
+- Do not preserve `V2` as the permanent name for the replacement architecture, and do not add it to new contracts. Some shipped identifiers still carry it, for example the `AgentV2.ID` brand and `AgentV2.Info` identifier in `agent.ts`, the `ModelV2.*` ones in `model.ts`, `SessionV2.Info` in `session.ts` and `QuestionV2.*` in `question.ts`. Those strings are visible in the wire format and the generated clients, so rename one only as a deliberate contract change that runs `bun run generate` in `packages/client` and updates its stored data; never as a drive-by cleanup.
+- There is no legacy contract subtree. Old stored rows that need reading are decoded privately by the package that imports them (Core's legacy transcript decoder), never through Schema.
+- `@orchestra/protocol` and `@orchestra/sdk-next` are current `/api/...` surfaces.
+````
+
+## REUSE-118-B-16
+
+{
+  "id": "REUSE-118-B-16",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/schema/AGENTS.md",
+    "git_blob_sha": "2dc577ff394a02b4c6812d78e23ef43da869f850",
+    "sha256": "515ca4cf2fbacb438bbb24c457e33103d212ab2398a9992617c99bae89398c18",
+    "byte_length": 6040,
+    "local_source_path": "_inputs/review118-current/packages/schema/AGENTS.md"
+  },
+  "byte_start": 2013,
+  "byte_end_exclusive": 2685,
+  "byte_length": 672,
+  "sha256": "6560d37401712ddff1691fd171e12e5bb63d256778865ada24d6ce48db9bd6b6",
+  "applies_to": [
+    "s1.api.surface-disposition",
+    "s1.api.schema-contracts"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:733"
+}
+
+````
+- Add an event to a public manifest only when a current client needs it.
+- Preserve a single canonical event definition. Do not duplicate definitions for generation convenience.
+
+## Module Shape
+
+- Use one canonical exported value for each contract. Avoid bridge aliases such as `PluginID`, `PluginEvent`, `PtyInfo`, `PtyEvent`, and `SessionTodoInfo`.
+- Prefer importing the schema module namespace and reading canonical members, for example `Plugin.ID` or `SessionTodo.Info`.
+- Core may compose Schema contracts with runtime behavior into a deliberate domain facade, but the facade must re-export the exact canonical Schema value. Do not create a second schema identity.
+````
+
+## REUSE-118-B-17
+
+{
+  "id": "REUSE-118-B-17",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/schema/AGENTS.md",
+    "git_blob_sha": "2dc577ff394a02b4c6812d78e23ef43da869f850",
+    "sha256": "515ca4cf2fbacb438bbb24c457e33103d212ab2398a9992617c99bae89398c18",
+    "byte_length": 6040,
+    "local_source_path": "_inputs/review118-current/packages/schema/AGENTS.md"
+  },
+  "byte_start": 4349,
+  "byte_end_exclusive": 4632,
+  "byte_length": 283,
+  "sha256": "97c0ecfa8bf41cd63f0c5c061f0817d5538fdac003ed0aad66632f08100225f4",
+  "applies_to": [
+    "s1.api.surface-disposition",
+    "s1.api.schema-contracts"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:746"
+}
+
+````
+- Public Schema contracts are readonly by default.
+- Do not use `Schema.mutable(...)` in public contracts for runtime convenience.
+- Runtime code that needs mutation should opt in at the boundary with `Types.DeepMutable`, a purpose-built draft type, or another explicit mutable API.
+`````
+
+## R3-E09-01 — Selected complete Protocol Session declarations
+
+Frozen R2 source: docs/atlas-genesis-requalification/review-121-r2/input/blocks/block-12.txt at 011c5d8dfd62d67c5e8aede1c08231ab8105af78; lines 138–187; source bytes [5495,7431); literal bytes 1936; SHA256 f820c4a66312d1af9536f1a98dec1df57430686ad2d1da11d9915d7c9b5e7eb3. This is a literal selected range; surrounding untransmitted ranges remain declared prior content, not newly read here.
+
+````
+    .add(
+      HttpApiEndpoint.get("session.list", "/api/session", {
+        query: SessionsQuery,
+        success: Schema.Struct({
+          data: Schema.Array(Session.Info),
+          cursor: Schema.Struct({
+            previous: SessionsCursor.pipe(Schema.optional),
+            next: SessionsCursor.pipe(Schema.optional),
+          }),
+        }).annotate({ identifier: "SessionsResponse" }),
+        error: [InvalidCursorError, InvalidRequestError],
+      }).annotateMerge(
+        OpenApi.annotations({
+          identifier: "v2.session.list",
+          summary: "List sessions",
+          description:
+            "Retrieve sessions in the requested order. Items keep that order across pages; use cursor.next or cursor.previous to move through the ordered list.",
+        }),
+      ),
+    )
+    .add(
+      HttpApiEndpoint.post("session.create", "/api/session", {
+        payload: Schema.Struct({
+          id: Session.ID.pipe(Schema.optional),
+          agent: Agent.ID.pipe(Schema.optional),
+          model: Model.Ref.pipe(Schema.optional),
+          location: Location.Ref.pipe(Schema.optional),
+        }),
+        success: Schema.Struct({ data: Session.Info }),
+        error: SessionNotFoundError,
+      }).annotateMerge(
+        OpenApi.annotations({
+          identifier: "v2.session.create",
+          summary: "Create session",
+          description: "Create a session at the requested location.",
+        }),
+      ),
+    )
+    .add(
+      HttpApiEndpoint.get("session.active", "/api/session/active", {
+        success: Schema.Struct({ data: Schema.Record(Session.ID, SessionActive) }),
+      }).annotateMerge(
+        OpenApi.annotations({
+          identifier: "v2.session.active",
+          summary: "List active sessions",
+          description:
+            "Retrieve foreground Session drains currently owned by this Orchestra process. Sessions absent from the result are inactive.",
+        }),
+      ),
+    )
+````
+
+## R3-E09-02 — Selected complete Protocol Session declarations
+
+Frozen R2 source: docs/atlas-genesis-requalification/review-121-r2/input/blocks/block-12.txt at 011c5d8dfd62d67c5e8aede1c08231ab8105af78; lines 220–235; source bytes [9141,9766); literal bytes 625; SHA256 e9e588eb6386de25e1146fcad9ea008b2e24fab21f150ee71b4b853e118751b9. This is a literal selected range; surrounding untransmitted ranges remain declared prior content, not newly read here.
+
+````
+    .add(
+      HttpApiEndpoint.post("session.archive", "/api/session/:sessionID/archive", {
+        params: { sessionID: Session.ID },
+        payload: Schema.Struct({ archived: Schema.Boolean }),
+        success: HttpApiSchema.NoContent,
+        error: SessionNotFoundError,
+      })
+        .middleware(sessionLocationMiddleware)
+        .annotateMerge(
+          OpenApi.annotations({
+            identifier: "v2.session.archive",
+            summary: "Archive or restore session",
+            description: "Change session visibility without stopping execution or removing session history.",
+          }),
+      ),
+    )
+````
+
+## R3-E09-03 — Selected complete Protocol Session declarations
+
+Frozen R2 source: docs/atlas-genesis-requalification/review-121-r2/input/blocks/block-12.txt at 011c5d8dfd62d67c5e8aede1c08231ab8105af78; lines 351–371; source bytes [14432,15287); literal bytes 855; SHA256 be7def92d17288d3f5806fae51d266323ce40be6858074d99622dfd891d0bfdd. This is a literal selected range; surrounding untransmitted ranges remain declared prior content, not newly read here.
+
+````
+    .add(
+      HttpApiEndpoint.post("session.prompt", "/api/session/:sessionID/prompt", {
+        params: { sessionID: Session.ID },
+        payload: Schema.Struct({
+          id: SessionMessage.ID.pipe(Schema.optional),
+          prompt: PromptInput.Prompt,
+          delivery: SessionInput.Delivery.pipe(Schema.optional),
+          resume: Schema.Boolean.pipe(Schema.optional),
+        }),
+        success: Schema.Struct({ data: SessionInput.Admitted }),
+        error: [ConflictError, SessionNotFoundError],
+      })
+        .middleware(sessionLocationMiddleware)
+        .annotateMerge(
+          OpenApi.annotations({
+            identifier: "v2.session.prompt",
+            summary: "Send message",
+            description: "Durably admit one session input and schedule agent-loop execution unless resume is false.",
+          }),
+        ),
+    )
+````
+
+## R3-E09-04 — Selected complete Protocol Session declarations
+
+Frozen R2 source: docs/atlas-genesis-requalification/review-121-r2/input/blocks/block-12.txt at 011c5d8dfd62d67c5e8aede1c08231ab8105af78; lines 604–618; source bytes [25230,25852); literal bytes 622; SHA256 8e21f0248b607ebfc7aff3ef8269d331a7afe42064de23f1530e1f2ea43ca6a9. This is a literal selected range; surrounding untransmitted ranges remain declared prior content, not newly read here.
+
+````
+    .add(
+      HttpApiEndpoint.get("session.context", "/api/session/:sessionID/context", {
+        params: { sessionID: Session.ID },
+        success: Schema.Struct({ data: Schema.Array(SessionMessage.Message) }),
+        error: [SessionNotFoundError, UnknownError],
+      })
+        .middleware(sessionLocationMiddleware)
+        .annotateMerge(
+          OpenApi.annotations({
+            identifier: "v2.session.context",
+            summary: "Get session context",
+            description: "Retrieve the active context messages for a session (all messages after the last compaction).",
+          }),
+        ),
+    )
+````
+
+## R3-E09-05 — Selected complete Protocol Session declarations
+
+Frozen R2 source: docs/atlas-genesis-requalification/review-121-r2/input/blocks/block-12.txt at 011c5d8dfd62d67c5e8aede1c08231ab8105af78; lines 635–702; source bytes [26497,29221); literal bytes 2724; SHA256 38bfd9677feadaed98a2a99c474e0bdec8017853c67894859ffa11361597628e. This is a literal selected range; surrounding untransmitted ranges remain declared prior content, not newly read here.
+
+````
+    .add(
+      HttpApiEndpoint.get("session.history", "/api/session/:sessionID/history", {
+        params: { sessionID: Session.ID },
+        query: SessionHistoryQuery,
+        success: Schema.Struct({
+          data: Schema.Array(SessionEvent.Durable),
+          hasMore: Schema.Boolean,
+        }).annotate({ identifier: "SessionHistory" }),
+        error: SessionNotFoundError,
+      })
+        .middleware(sessionLocationMiddleware)
+        .annotateMerge(
+          OpenApi.annotations({
+            identifier: "v2.session.history",
+            summary: "Get session history",
+            description:
+              "Read one finite page of public durable Session events after an exclusive aggregate sequence. Newly committed events may appear on later pages.",
+          }),
+        ),
+    )
+    .add(
+      HttpApiEndpoint.get("session.events", "/api/session/:sessionID/event", {
+        params: { sessionID: Session.ID },
+        query: {
+          after: Schema.NumberFromString.pipe(Schema.decodeTo(NonNegativeInt), Schema.optional),
+        },
+        success: HttpApiSchema.StreamSse({ data: SessionEvent.Durable }),
+        error: SessionNotFoundError,
+      })
+        .middleware(sessionLocationMiddleware)
+        .annotateMerge(
+          OpenApi.annotations({
+            identifier: "v2.session.events",
+            summary: "Subscribe to session events",
+            description: "Replay durable events after an aggregate sequence, then continue with new durable events.",
+          }),
+        ),
+    )
+    .add(
+      HttpApiEndpoint.post("session.interrupt", "/api/session/:sessionID/interrupt", {
+        params: { sessionID: Session.ID },
+        success: HttpApiSchema.NoContent,
+        error: SessionNotFoundError,
+      })
+        .middleware(sessionLocationMiddleware)
+        .annotateMerge(
+          OpenApi.annotations({
+            identifier: "v2.session.interrupt",
+            summary: "Interrupt session execution",
+            description: "Interrupt active execution owned by this Orchestra process. Idle interruption is a no-op.",
+          }),
+        ),
+    )
+    .add(
+      HttpApiEndpoint.get("session.message", "/api/session/:sessionID/message/:messageID", {
+        params: { sessionID: Session.ID, messageID: SessionMessage.ID },
+        success: Schema.Struct({ data: SessionMessage.Message }),
+        error: [SessionNotFoundError, MessageNotFoundError],
+      })
+        .middleware(sessionLocationMiddleware)
+        .annotateMerge(
+          OpenApi.annotations({
+            identifier: "v2.session.message",
+            summary: "Get session message",
+            description: "Retrieve one projected message owned by the Session.",
+          }),
+        ),
+    )
+````
+
+## R3-E10-01 — Selected Server Session helper and handlers
+
+Frozen R2 source: docs/atlas-genesis-requalification/review-121-r2/input/blocks/block-14.txt at 011c5d8dfd62d67c5e8aede1c08231ab8105af78; lines 59–82; source bytes [2698,3754); literal bytes 1056; SHA256 b692d82da88706d30e75330ecc9ebc0e67df660f28e2df273f4495ed2a1ddd30. This is a literal selected range; surrounding untransmitted ranges remain declared prior content, not newly read here.
+
+````
+    const admit = (input: Parameters<SessionV2.Interface["prompt"]>[0]) =>
+      session.prompt(input).pipe(
+        Effect.catchTag("Session.BusyError", operationErrors["Session.BusyError"]),
+        Effect.catchTag("Session.NotFoundError", (error) =>
+          Effect.fail(
+            new SessionNotFoundError({
+              sessionID: error.sessionID,
+              message: `Session not found: ${error.sessionID}`,
+            }),
+          ),
+        ),
+        Effect.catchTag("Session.PromptConflictError", (error) =>
+          Effect.fail(
+            new ConflictError({
+              message: `Prompt message ID conflicts with an existing durable record: ${error.messageID}`,
+              resource: error.messageID,
+            }),
+          ),
+        ),
+        // A hook refused the prompt before admission; nothing was recorded, and the hook's words say why.
+        Effect.catchTag("Session.PromptBlockedError", (error) =>
+          Effect.fail(new ConflictError({ message: error.detail, resource: error.sessionID })),
+        ),
+      )
+````
+
+## R3-E10-02 — Selected Server Session helper and handlers
+
+Frozen R2 source: docs/atlas-genesis-requalification/review-121-r2/input/blocks/block-14.txt at 011c5d8dfd62d67c5e8aede1c08231ab8105af78; lines 163–187; source bytes [7897,8639); literal bytes 742; SHA256 a15f8485f028719d44aad8d47d207a0e66c83ee5ac9cb2aa823f04fae3617691. This is a literal selected range; surrounding untransmitted ranges remain declared prior content, not newly read here.
+
+````
+      .handle(
+        "session.create",
+        Effect.fn(function* (ctx) {
+          return {
+            data: yield* session
+              .create({
+                id: ctx.payload.id,
+                agent: ctx.payload.agent,
+                model: ctx.payload.model,
+                location: ctx.payload.location ?? { directory: AbsolutePath.make(process.cwd()) },
+              })
+              .pipe(typedNotFound),
+          }
+        }),
+      )
+      .handle(
+        "session.active",
+        Effect.fn(function* () {
+          return {
+            data: Object.fromEntries(
+              Array.from(yield* session.active, (sessionID) => [sessionID, { type: "running" as const }]),
+            ),
+          }
+        }),
+      )
+````
+
+## R3-E10-03 — Selected Server Session helper and handlers
+
+Frozen R2 source: docs/atlas-genesis-requalification/review-121-r2/input/blocks/block-14.txt at 011c5d8dfd62d67c5e8aede1c08231ab8105af78; lines 205–213; source bytes [9145,9439); literal bytes 294; SHA256 40cc0bb7151d24c241656e5cf802903c8948922b49a1f147d9429d37fee157cb. This is a literal selected range; surrounding untransmitted ranges remain declared prior content, not newly read here.
+
+````
+      .handle(
+        "session.archive",
+        Effect.fn(function* (ctx) {
+          yield* session
+            .archive({ sessionID: ctx.params.sessionID, archived: ctx.payload.archived })
+            .pipe(typedNotFound)
+          return HttpApiSchema.NoContent.make()
+        }),
+      )
+````
+
+## R3-E10-04 — Selected Server Session helper and handlers
+
+Frozen R2 source: docs/atlas-genesis-requalification/review-121-r2/input/blocks/block-14.txt at 011c5d8dfd62d67c5e8aede1c08231ab8105af78; lines 260–273; source bytes [11054,11442); literal bytes 388; SHA256 173fc72aba0577c30d2ed9d83a3ff01020c08ca21c2d9b702752afd0ca749944. This is a literal selected range; surrounding untransmitted ranges remain declared prior content, not newly read here.
+
+````
+      .handle(
+        "session.prompt",
+        Effect.fn(function* (ctx) {
+          return {
+            data: yield* admit({
+              sessionID: ctx.params.sessionID,
+              id: ctx.payload.id,
+              prompt: ctx.payload.prompt,
+              delivery: ctx.payload.delivery,
+              resume: ctx.payload.resume,
+            }),
+          }
+        }),
+      )
+````
+
+## R3-E10-05 — Selected Server Session helper and handlers
+
+Frozen R2 source: docs/atlas-genesis-requalification/review-121-r2/input/blocks/block-14.txt at 011c5d8dfd62d67c5e8aede1c08231ab8105af78; lines 607–634; source bytes [24812,25932); literal bytes 1120; SHA256 b9acf26b714c8c3f293f9c989aba08a4c01033d58d9ff67b7ee3928330a2fceb. This is a literal selected range; surrounding untransmitted ranges remain declared prior content, not newly read here.
+
+````
+      .handle(
+        "session.context",
+        Effect.fn(function* (ctx) {
+          return {
+            data: yield* session.context(ctx.params.sessionID).pipe(
+              Effect.catchTag("Session.NotFoundError", (error) =>
+                Effect.fail(
+                  new SessionNotFoundError({
+                    sessionID: error.sessionID,
+                    message: `Session not found: ${error.sessionID}`,
+                  }),
+                ),
+              ),
+              Effect.catchTag("Session.MessageDecodeError", (error) => {
+                const ref = `err_${crypto.randomUUID().slice(0, 8)}`
+                return Effect.logError("failed to decode session message").pipe(
+                  Effect.annotateLogs({ ref, sessionID: error.sessionID, messageID: error.messageID }),
+                  Effect.andThen(
+                    Effect.fail(
+                      new UnknownError({ message: "Unexpected server error. Check server logs for details.", ref }),
+                    ),
+                  ),
+                )
+              }),
+            ),
+          }
+        }),
+      )
+````
+
+## R3-E10-06 — Selected Server Session helper and handlers
+
+Frozen R2 source: docs/atlas-genesis-requalification/review-121-r2/input/blocks/block-14.txt at 011c5d8dfd62d67c5e8aede1c08231ab8105af78; lines 635–721; source bytes [25932,29151); literal bytes 3219; SHA256 1fac0a5c1974bf07c2bdc6d353885860e942c55c548878a1a28b4d0183fcfef4. This is a literal selected range; surrounding untransmitted ranges remain declared prior content, not newly read here.
+
+````
+      .handle(
+        "session.history",
+        Effect.fn(function* (ctx) {
+          return yield* session
+            .history({
+              sessionID: ctx.params.sessionID,
+              after: ctx.query.after,
+              limit: ctx.query.limit ?? DefaultSessionHistoryLimit,
+            })
+            .pipe(
+              Effect.map((page) => ({
+                data: page.events,
+                hasMore: page.hasMore,
+              })),
+              Effect.catchTag(
+                "Session.NotFoundError",
+                (error) =>
+                  new SessionNotFoundError({
+                    sessionID: error.sessionID,
+                    message: `Session not found: ${error.sessionID}`,
+                  }),
+              ),
+            )
+        }),
+      )
+      .handle(
+        "session.events",
+        Effect.fn(function* (ctx) {
+          // The stream's missing-session error is raised when the stream is pulled, after this handler has already
+          // succeeded. Check first so the declared 404 is the response, not a defect inside an open event stream.
+          yield* session.get(ctx.params.sessionID).pipe(typedNotFound)
+          return session.events({ sessionID: ctx.params.sessionID, after: ctx.query.after }).pipe(Stream.orDie)
+        }),
+      )
+      .handle(
+        "session.interrupt",
+        Effect.fn(function* (ctx) {
+          yield* session.interrupt(ctx.params.sessionID)
+          return HttpApiSchema.NoContent.make()
+        }),
+      )
+      .handle(
+        "session.processes",
+        Effect.fn(function* (ctx) {
+          yield* session.get(ctx.params.sessionID).pipe(typedNotFound)
+          const items = yield* sessionProcess.list(ctx.params.sessionID, ctx.query.tail)
+          return {
+            data: items.map((item) => ({
+              id: item.id,
+              pid: item.pid,
+              title: item.title,
+              started: item.started,
+              processes: item.processes.map((node) => ({
+                pid: node.pid,
+                ...(node.parentPid === null ? {} : { parentPid: node.parentPid }),
+                ...(node.name === null ? {} : { name: node.name }),
+              })),
+              output: item.output,
+              written: item.written,
+            })),
+          }
+        }),
+      )
+      .handle(
+        "session.processStop",
+        Effect.fn(function* (ctx) {
+          yield* session.get(ctx.params.sessionID).pipe(typedNotFound)
+          const stopped = yield* sessionProcess.cancel(ctx.params.sessionID, ctx.params.processID)
+          if (!stopped) return yield* Effect.fail(new SessionNotFoundError({ sessionID: ctx.params.sessionID, message: `Process not found: ${ctx.params.processID}` }))
+          return { data: true }
+        }),
+      )
+      .handle(
+        "session.message",
+        Effect.fn(function* (ctx) {
+          const message = yield* session.message(ctx.params)
+          if (message) return { data: message }
+          return yield* new MessageNotFoundError({
+            sessionID: ctx.params.sessionID,
+            messageID: ctx.params.messageID,
+            message: `Message not found: ${ctx.params.messageID}`,
+          })
+        }),
+      )
+  }),
+)
+```
+````
+

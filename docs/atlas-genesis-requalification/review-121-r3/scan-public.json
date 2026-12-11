@@ -1,0 +1,152 @@
+{
+  "schema": "genesis.review.prospective-public-scan.v1",
+  "round_id": "S1-121-R3",
+  "custodian": "/root/gene10_custodian",
+  "recorded_at_utc": "2026-12-11T21:41:26.126327+00:00",
+  "state": "PUBLIC_PREPARATION_VERIFIED_NOT_DISPATCHED",
+  "scope": "Explicit list of 16 public preparation files plus this content-safe receipt. work/ helper files and all reserved files are excluded from publication. This is integrity/disclosure verification, not a semantic or process-adequacy vote.",
+  "files": [
+    {
+      "path": "dispatch-packet.md",
+      "byte_length": 176612,
+      "sha256": "918ef2440031536f3c8c3c71d5a25bd80a2ed5b85f815e3b6f04683985682275",
+      "git_blob_sha": "a72d440c258bc13267f51e087723789a4744b86f",
+      "public_disclosure_check": "PASS"
+    },
+    {
+      "path": "dispatch-plan.json",
+      "byte_length": 8688,
+      "sha256": "3192538bcaf66e18b159c77a23b4696e534d67b36f408ee2bd43c2f00095e6b9",
+      "git_blob_sha": "9191d1ab62557cd2329d07b50cfd680f4e395427",
+      "public_disclosure_check": "PASS"
+    },
+    {
+      "path": "reuse-ledger.json",
+      "byte_length": 42696,
+      "sha256": "9071fc6ddcf4c3ad55b60c9470f6809bae9f5d4390b8f7fbf20b832bf176d9c2",
+      "git_blob_sha": "6295dcb1571e4e987577485e7cbd29269ec1bc96",
+      "public_disclosure_check": "PASS"
+    },
+    {
+      "path": "verification.json",
+      "byte_length": 2120,
+      "sha256": "619b98bc0455c057a2da21ced0e7ecbce6222e87f15332fff5f0d8cbce587381",
+      "git_blob_sha": "7437d9455722e458adf0c753fc6b8ada28b5383d",
+      "public_disclosure_check": "PASS"
+    },
+    {
+      "path": "custody-public.json",
+      "byte_length": 2231,
+      "sha256": "9aa49e71c14821224d861e45ab3e639d910e17dc5aa726a37b07f24f40385d2e",
+      "git_blob_sha": "0bb27eaf34a63698b8876e7cb03557490004a6d0",
+      "public_disclosure_check": "PASS"
+    },
+    {
+      "path": "policy-judging.md",
+      "byte_length": 5787,
+      "sha256": "c820270ed2d777777be8794980658f3fcfe6e59cfa05ccac197280c56035f0bb",
+      "git_blob_sha": "452dc16776f84a6b0010dafa217564fc6411f183",
+      "public_disclosure_check": "PASS"
+    },
+    {
+      "path": "prepare-transport.py",
+      "byte_length": 21211,
+      "sha256": "1c5f62803028a31c5e8ee392c2514bfb2b9bfb32fb844a26587333b7a9ff287b",
+      "git_blob_sha": "50a51d3d432b55976b16c32495cfa9eb57d05aa8",
+      "public_disclosure_check": "PASS"
+    },
+    {
+      "path": "blocks/block-01.txt",
+      "byte_length": 17865,
+      "sha256": "f2d8d999874d11178731c43509cb40a370f87592e458659192b5d2cdab91f0d5",
+      "git_blob_sha": "0b846e184d5518d06cfb2fce3d45683c1de55a93",
+      "public_disclosure_check": "PASS"
+    },
+    {
+      "path": "blocks/block-02.txt",
+      "byte_length": 22822,
+      "sha256": "2cee5c52c953170f10e211b88ac55b8b0442d1a34967dd76ce26ff1267997f63",
+      "git_blob_sha": "fbf2d76f021ec98d7f9cf189c79660ddf41ee275",
+      "public_disclosure_check": "PASS"
+    },
+    {
+      "path": "blocks/block-03.txt",
+      "byte_length": 23555,
+      "sha256": "9f8e8ae72180f16fa1db54658e2dc997f1add2044f6b2fafc3aee3ed95ac2563",
+      "git_blob_sha": "ce4c0416cf0acb1dc9ef2f3eb56f54eef5450391",
+      "public_disclosure_check": "PASS"
+    },
+    {
+      "path": "blocks/block-04.txt",
+      "byte_length": 22647,
+      "sha256": "d49c15a1a7448c8b34bb92d30915cc3861b5b4e6da9642be3aaefcf0a11970b0",
+      "git_blob_sha": "0bf7b51fc664264e7748e82b130fde6583d61c8b",
+      "public_disclosure_check": "PASS"
+    },
+    {
+      "path": "blocks/block-05.txt",
+      "byte_length": 23451,
+      "sha256": "82398403c71c345b69b967438ea251f1689f990eb2c6a8922f857ee653d540de",
+      "git_blob_sha": "f3dec7c0794e6ecdfe54d941567641870c17f90b",
+      "public_disclosure_check": "PASS"
+    },
+    {
+      "path": "blocks/block-06.txt",
+      "byte_length": 19842,
+      "sha256": "a6ed11104bd8d5d57edc047ef9a7e2bfa05cd2eabc43ebffabfaba985dfce0a8",
+      "git_blob_sha": "27406d603f93c18511ae6a4d1dde188361377934",
+      "public_disclosure_check": "PASS"
+    },
+    {
+      "path": "blocks/block-07.txt",
+      "byte_length": 18538,
+      "sha256": "ce22c2ef2e8b6c6226681c2c5903644a9b726cb3eaf915b1f48710b043580e73",
+      "git_blob_sha": "32c2fda9daab7bed85b65331c3985d14e6fe728b",
+      "public_disclosure_check": "PASS"
+    },
+    {
+      "path": "blocks/block-08.txt",
+      "byte_length": 22380,
+      "sha256": "777f522a71ea0066ee1a81981e2c0c60737f44e189c999ebac3e1e87e1042c8d",
+      "git_blob_sha": "e72823b9301699a87796bf205ef8cc58d547611b",
+      "public_disclosure_check": "PASS"
+    },
+    {
+      "path": "blocks/block-09.txt",
+      "byte_length": 5512,
+      "sha256": "2f6172d6030d2950436da31ace1e7543e344b5d30fb1ac8b8eabeacad3cdc6d3",
+      "git_blob_sha": "640a566c588fcb27abe43d2b931c9d55b5ac9ac1",
+      "public_disclosure_check": "PASS"
+    }
+  ],
+  "file_count": 16,
+  "public_packet": {
+    "path": "dispatch-packet.md",
+    "byte_length": 176612,
+    "sha256": "918ef2440031536f3c8c3c71d5a25bd80a2ed5b85f815e3b6f04683985682275",
+    "git_blob_sha": "a72d440c258bc13267f51e087723789a4744b86f"
+  },
+  "public_block_count": 9,
+  "body_hashes_and_lengths_match_original_freeze": true,
+  "all_three_complete_bodies_kept_within_individual_blocks": true,
+  "public_block_concatenation_exact": true,
+  "reserved_original_objects_unchanged": true,
+  "reserved_private_packet_identity": {
+    "byte_length": 3848,
+    "sha256": "2ad856cb7c1f5f8f7ba6ab5dddfa836e0686e597b90bd12888f96ed47020b9f6"
+  },
+  "reserved_answers_in_public_files": false,
+  "judge_tools_executed_in_R3": false,
+  "judges_contacted_for_R3": false,
+  "decisions_created": false,
+  "new_oracle_expectations_created": false,
+  "R2_history_or_holds_rewritten": false,
+  "root_freeze_commit_required_before_dispatch": true,
+  "limits": [
+    "All 21 criteria still apply to each body; the same judges must assess support and prospective method after actual delivery.",
+    "Only 150075 unique bytes from the prior R2 corpus are selected for literal redelivery; the other 908169 bytes are transparently prior context, not silently claimed as resent.",
+    "An old reading receipt or hash does not supply content missing from a judge context; exact literal REQUEST_EVIDENCE remains available.",
+    "Prior local-tool exposure remains recorded; this preparation does not establish tool-free R2 or a fresh blind judge/consumer.",
+    "No later native, guard or observer result is included as documentary evidence in this transport correction."
+  ]
+}

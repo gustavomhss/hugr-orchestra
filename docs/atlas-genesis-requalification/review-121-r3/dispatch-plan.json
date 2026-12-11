@@ -1,0 +1,293 @@
+{
+  "schema": "genesis.review.prospective-dispatch-plan.v1",
+  "round_id": "S1-121-R3",
+  "state": "PREPARED_NOT_DISPATCHED_WAITING_ROOT_FREEZE_COMMIT",
+  "custodian": "/root/gene10_custodian",
+  "same_two_judges": [
+    "/root/gene10_custodian/review121_j1",
+    "/root/gene10_custodian/review121_j2"
+  ],
+  "new_judges_created": false,
+  "source_archive_commit": "011c5d8dfd62d67c5e8aede1c08231ab8105af78",
+  "comparison_baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "policy_pin": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+  "freeze_commit_supplied": false,
+  "body_changes": 0,
+  "subjects": [
+    {
+      "key": "s1.api.schema-contracts",
+      "byte_length": 10075,
+      "sha256": "1206109b07417146217dedcdf90904f2df18efbad8b6a5dd48e5663d04fe9858"
+    },
+    {
+      "key": "s1.api.session-contract",
+      "byte_length": 7039,
+      "sha256": "ed01b806b845da757893e112a57cd0e8604c3daba81e58f86922ecf4c313d745"
+    },
+    {
+      "key": "s1.api.surface-disposition",
+      "byte_length": 11282,
+      "sha256": "76f690e740435f97754fabc330113fe0b435d971cb77e7db473d57b3ea628c07"
+    }
+  ],
+  "criteria": [
+    "GO-A1",
+    "GO-A2",
+    "GO-A3",
+    "GO-A4",
+    "GO-A5",
+    "GO-A6",
+    "GO-A7",
+    "QS-1",
+    "QS-2",
+    "QS-3",
+    "QS-4",
+    "QS-5",
+    "QS-6",
+    "CC-1",
+    "CC-2",
+    "CC-3",
+    "CC-7",
+    "GO-I1",
+    "GO-I2",
+    "GO-I7",
+    "GO-I8"
+  ],
+  "criterion_cells_required_per_judge": 63,
+  "scope": "Prospective transport correction for the same immutable bodies. New independent decisions only after actual delivery; no R2 relabeling or operational/campaign scope expansion.",
+  "public_packet": {
+    "path": "dispatch-packet.md",
+    "byte_length": 176612,
+    "sha256": "918ef2440031536f3c8c3c71d5a25bd80a2ed5b85f815e3b6f04683985682275",
+    "git_blob_sha": "a72d440c258bc13267f51e087723789a4744b86f"
+  },
+  "public_blocks": [
+    {
+      "block": 1,
+      "path": "blocks/block-01.txt",
+      "sections": [
+        "opening",
+        "policy",
+        "core-1"
+      ],
+      "byte_start": 0,
+      "byte_end_exclusive": 17865,
+      "byte_length": 17865,
+      "sha256": "f2d8d999874d11178731c43509cb40a370f87592e458659192b5d2cdab91f0d5",
+      "git_blob_sha": "0b846e184d5518d06cfb2fce3d45683c1de55a93"
+    },
+    {
+      "block": 2,
+      "path": "blocks/block-02.txt",
+      "sections": [
+        "core-2",
+        "core-3"
+      ],
+      "byte_start": 17865,
+      "byte_end_exclusive": 40687,
+      "byte_length": 22822,
+      "sha256": "2cee5c52c953170f10e211b88ac55b8b0442d1a34967dd76ce26ff1267997f63",
+      "git_blob_sha": "fbf2d76f021ec98d7f9cf189c79660ddf41ee275"
+    },
+    {
+      "block": 3,
+      "path": "blocks/block-03.txt",
+      "sections": [
+        "core-4",
+        "core-5"
+      ],
+      "byte_start": 40687,
+      "byte_end_exclusive": 64242,
+      "byte_length": 23555,
+      "sha256": "9f8e8ae72180f16fa1db54658e2dc997f1add2044f6b2fafc3aee3ed95ac2563",
+      "git_blob_sha": "ce4c0416cf0acb1dc9ef2f3eb56f54eef5450391"
+    },
+    {
+      "block": 4,
+      "path": "blocks/block-04.txt",
+      "sections": [
+        "R3-E01-01",
+        "R3-E02-01",
+        "R3-E03-01",
+        "R3-E04-01",
+        "R3-E05-01",
+        "R3-E06-01",
+        "R3-E07-01"
+      ],
+      "byte_start": 64242,
+      "byte_end_exclusive": 86889,
+      "byte_length": 22647,
+      "sha256": "d49c15a1a7448c8b34bb92d30915cc3861b5b4e6da9642be3aaefcf0a11970b0",
+      "git_blob_sha": "0bf7b51fc664264e7748e82b130fde6583d61c8b"
+    },
+    {
+      "block": 5,
+      "path": "blocks/block-05.txt",
+      "sections": [
+        "R3-E08-01",
+        "R3-E09-01",
+        "R3-E09-02",
+        "R3-E09-03",
+        "R3-E09-04",
+        "R3-E09-05",
+        "R3-E10-01",
+        "R3-E10-02",
+        "R3-E10-03",
+        "R3-E10-04",
+        "R3-E10-05",
+        "R3-E10-06"
+      ],
+      "byte_start": 86889,
+      "byte_end_exclusive": 110340,
+      "byte_length": 23451,
+      "sha256": "82398403c71c345b69b967438ea251f1689f990eb2c6a8922f857ee653d540de",
+      "git_blob_sha": "f3dec7c0794e6ecdfe54d941567641870c17f90b"
+    },
+    {
+      "block": 6,
+      "path": "blocks/block-06.txt",
+      "sections": [
+        "R3-E11-01",
+        "R3-E12-01",
+        "R3-E13-01"
+      ],
+      "byte_start": 110340,
+      "byte_end_exclusive": 130182,
+      "byte_length": 19842,
+      "sha256": "a6ed11104bd8d5d57edc047ef9a7e2bfa05cd2eabc43ebffabfaba985dfce0a8",
+      "git_blob_sha": "27406d603f93c18511ae6a4d1dde188361377934"
+    },
+    {
+      "block": 7,
+      "path": "blocks/block-07.txt",
+      "sections": [
+        "R3-E14-01"
+      ],
+      "byte_start": 130182,
+      "byte_end_exclusive": 148720,
+      "byte_length": 18538,
+      "sha256": "ce22c2ef2e8b6c6226681c2c5903644a9b726cb3eaf915b1f48710b043580e73",
+      "git_blob_sha": "32c2fda9daab7bed85b65331c3985d14e6fe728b"
+    },
+    {
+      "block": 8,
+      "path": "blocks/block-08.txt",
+      "sections": [
+        "R3-E15-01",
+        "R3-E16-01",
+        "R3-E17-01",
+        "R3-E18-01"
+      ],
+      "byte_start": 148720,
+      "byte_end_exclusive": 171100,
+      "byte_length": 22380,
+      "sha256": "777f522a71ea0066ee1a81981e2c0c60737f44e189c999ebac3e1e87e1042c8d",
+      "git_blob_sha": "e72823b9301699a87796bf205ef8cc58d547611b"
+    },
+    {
+      "block": 9,
+      "path": "blocks/block-09.txt",
+      "sections": [
+        "R3-E19-01",
+        "R3-E20-01",
+        "prepared-ending"
+      ],
+      "byte_start": 171100,
+      "byte_end_exclusive": 176612,
+      "byte_length": 5512,
+      "sha256": "2f6172d6030d2950436da31ace1e7543e344b5d30fb1ac8b8eabeacad3cdc6d3",
+      "git_blob_sha": "640a566c588fcb27abe43d2b931c9d55b5ac9ac1"
+    }
+  ],
+  "actual_public_delivery": "NOT_SENT",
+  "planned_private_packet_identity": {
+    "byte_length": 3848,
+    "sha256": "2ad856cb7c1f5f8f7ba6ab5dddfa836e0686e597b90bd12888f96ed47020b9f6"
+  },
+  "private_content_public": false,
+  "support_selection": {
+    "evidence_families": [
+      "R3-E01",
+      "R3-E02",
+      "R3-E03",
+      "R3-E04",
+      "R3-E05",
+      "R3-E06",
+      "R3-E07",
+      "R3-E08",
+      "R3-E09",
+      "R3-E10",
+      "R3-E11",
+      "R3-E12",
+      "R3-E13",
+      "R3-E14",
+      "R3-E15",
+      "R3-E16",
+      "R3-E17",
+      "R3-E18",
+      "R3-E19",
+      "R3-E20"
+    ],
+    "literal_support_range_count": 29,
+    "literal_R2_source_bytes_selected": 150075,
+    "prior_R2_source_bytes_not_resent": 908169
+  },
+  "body_identity_checks": [
+    {
+      "key": "s1.api.schema-contracts",
+      "byte_length": 10075,
+      "sha256": "1206109b07417146217dedcdf90904f2df18efbad8b6a5dd48e5663d04fe9858",
+      "matches": true,
+      "terminal_lf_preserved": true
+    },
+    {
+      "key": "s1.api.session-contract",
+      "byte_length": 7039,
+      "sha256": "ed01b806b845da757893e112a57cd0e8604c3daba81e58f86922ecf4c313d745",
+      "matches": true,
+      "terminal_lf_preserved": true
+    },
+    {
+      "key": "s1.api.surface-disposition",
+      "byte_length": 11282,
+      "sha256": "76f690e740435f97754fabc330113fe0b435d971cb77e7db473d57b3ea628c07",
+      "matches": true,
+      "terminal_lf_preserved": true
+    }
+  ],
+  "no_tools_for_judges": [
+    "no file read or write",
+    "no shell or code execution",
+    "no browser or external search",
+    "no delegation",
+    "no collaboration tools",
+    "plain response text only"
+  ],
+  "dispatch_sequence": [
+    "Root archives exact files and supplies pre-dispatch freeze commit",
+    "Custodian verifies archived file identities",
+    "Same public blocks delivered literally to each same handle, in order",
+    "Same original reserved objects delivered literally under custody",
+    "Plain-text receipts and any missing-range notices preserved",
+    "Custodian sends explicit FIM of actual complete delivery",
+    "Each judge returns its own current 63-cell/body/process/operational result in plain text",
+    "Custodian saves original response bytes, validates identity/coverage/disclosure, preserves holds and requests",
+    "Missing literal evidence is supplied from frozen source with a new exact delivery record; no judge tools or third vote"
+  ],
+  "history_not_changed": [
+    "R2 bodies, inputs and outputs",
+    "R2 process and operational HOLD",
+    "original reserved cases and budgets",
+    "original 50-criterion campaign contract"
+  ],
+  "not_dispatched_as_judge_input": [
+    "reuse-ledger.json in full",
+    "this operator plan",
+    "either judge's R2 review or decision matrix",
+    "later CI, prepare, observer or consumer proof"
+  ],
+  "decisions": [],
+  "native_admissions": 0,
+  "operational_qualification": "SEPARATE_NOT_DECIDED_BY_PREPARATION",
+  "process_qualification": "NOT_YET_EVALUATED_FOR_THIS_PROSPECTIVE_STEP"
+}

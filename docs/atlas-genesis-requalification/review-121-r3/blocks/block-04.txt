@@ -1,0 +1,624 @@
+## R3-E01-01 — Schema helpers and Session.Info
+
+Frozen R2 source: docs/atlas-genesis-requalification/review-121-r2/input/reuse-blocks/reuse-05.txt at 011c5d8dfd62d67c5e8aede1c08231ab8105af78; lines 539–649; source bytes [19095,22827); literal bytes 3732; SHA256 fa6c6b91cc519c7a421a7c08e2bf8290ea7ad42ca6e02577702e64ef41fb5e90. This is a literal selected range; surrounding untransmitted ranges remain declared prior content, not newly read here.
+
+`````
+import { DateTime, Option, Schema, SchemaGetter } from "effect"
+
+export const PositiveInt = Schema.Int.check(Schema.isGreaterThan(0))
+export const NonNegativeInt = Schema.Int.check(Schema.isGreaterThanOrEqualTo(0))
+
+export const RelativePath = Schema.String.pipe(Schema.brand("RelativePath"))
+export type RelativePath = typeof RelativePath.Type
+
+export const AbsolutePath = Schema.String.pipe(Schema.brand("AbsolutePath"))
+export type AbsolutePath = typeof AbsolutePath.Type
+
+export const optional = <S extends Schema.Top>(schema: S) =>
+  Schema.optionalKey(schema).pipe(
+    Schema.decodeTo(Schema.optional(Schema.toType(schema)), {
+      decode: SchemaGetter.passthrough({ strict: false }),
+      encode: SchemaGetter.transformOptional(Option.filter((value) => value !== undefined)),
+    }),
+  )
+
+export const statics =
+  <S extends object, M extends Record<string, unknown>>(methods: (schema: S) => M) =>
+  (schema: S): S & M =>
+    Object.assign(schema, methods(schema))
+
+export const DateTimeUtcFromMillis = Schema.Finite.pipe(
+  Schema.decodeTo(Schema.DateTimeUtc, {
+    decode: SchemaGetter.transform((value) => DateTime.makeUnsafe(value)),
+    encode: SchemaGetter.transform((value) => DateTime.toEpochMillis(value)),
+  }),
+)
+````
+
+## REUSE-120-R017
+
+{
+  "id": "REUSE-120-R017",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/schema/src/session.ts",
+    "git_blob_sha": "8319d3369ebf6ac5952dd390b3ff8844e995b280",
+    "sha256": "79fb348dc00ce9e06fc01fb595df8c05730bb3cbdd604b55c7b57e6d8321cdfa",
+    "byte_length": 1672,
+    "local_source_path": "_work/review120-capture/current-schema-session.source"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 1672,
+  "byte_length": 1672,
+  "sha256": "79fb348dc00ce9e06fc01fb595df8c05730bb3cbdd604b55c7b57e6d8321cdfa",
+  "applies_to": [
+    "s1.api.surface-disposition",
+    "s1.api.schema-contracts",
+    "s1.api.session-contract"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:1419"
+}
+
+````
+export * as Session from "./session"
+
+import { Schema } from "effect"
+import { Agent } from "./agent"
+import { Location } from "./location"
+import { Model } from "./model"
+import { Project } from "./project"
+import { DateTimeUtcFromMillis, optional, RelativePath } from "./schema"
+import { SessionEvent } from "./session-event"
+import { SessionID } from "./session-id"
+import { Revert } from "./revert"
+import { SessionSubagentModels } from "./session-subagent-models"
+
+export const ID = SessionID
+export type ID = SessionID
+
+export const Event = SessionEvent
+
+export interface Info extends Schema.Schema.Type<typeof Info> {}
+export const Info = Schema.Struct({
+  id: ID,
+  parentID: ID.pipe(optional),
+  projectID: Project.ID,
+  agent: Agent.ID.pipe(optional),
+  model: Model.Ref.pipe(optional),
+  subagentModels: SessionSubagentModels.Policy.pipe(optional),
+  cost: Schema.Finite,
+  tokens: Schema.Struct({
+    input: Schema.Finite,
+    output: Schema.Finite,
+    reasoning: Schema.Finite,
+    cache: Schema.Struct({
+      read: Schema.Finite,
+      write: Schema.Finite,
+    }),
+  }),
+  time: Schema.Struct({
+    created: DateTimeUtcFromMillis,
+    updated: DateTimeUtcFromMillis,
+    archived: DateTimeUtcFromMillis.pipe(optional),
+  }),
+  title: Schema.String,
+  location: Location.Ref,
+  subpath: RelativePath.pipe(optional),
+  revert: Revert.State.pipe(optional),
+}).annotate({ identifier: "SessionV2.Info" })
+
+export const ListAnchor = Schema.Struct({
+  id: ID,
+  time: Schema.Finite,
+  direction: Schema.Literals(["previous", "next"]),
+}).annotate({ identifier: "Session.ListAnchor" })
+export interface ListAnchor extends Schema.Schema.Type<typeof ListAnchor> {}
+`````
+
+## R3-E02-01 — SessionID
+
+Frozen R2 source: docs/atlas-genesis-requalification/review-121-r2/input/blocks/block-07.txt at 011c5d8dfd62d67c5e8aede1c08231ab8105af78; lines 139–159; source bytes [17102,17847); literal bytes 745; SHA256 2e342a458741001926c83c54d2d778d285a939f7c31191f00ff4614bbab8f357. This is a literal selected range; surrounding untransmitted ranges remain declared prior content, not newly read here.
+
+````
+### C121-E001 — Complete literal file
+
+C121-S001 `packages/schema/src/session-id.ts` at `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; lines 1–15; UTF-8 bytes [0,473); excerpt SHA-256 `e9bf2bb2382af14577371b17b22b36f07ef6cf97923e655935fde0460ec3bdc6`.
+
+```typescript
+import { Schema } from "effect"
+import { descending } from "./identifier"
+import { statics } from "./schema"
+
+export const SessionID = Schema.String.check(Schema.isStartsWith("ses")).pipe(
+  Schema.brand("SessionID"),
+  statics((schema) => {
+    const create = () => schema.make("ses_" + descending())
+    return {
+      create,
+      descending: (id?: string) => (id === undefined ? create() : schema.make(id)),
+    }
+  }),
+)
+export type SessionID = typeof SessionID.Type
+```
+````
+
+## R3-E03-01 — Location response
+
+Frozen R2 source: docs/atlas-genesis-requalification/review-121-r2/input/blocks/block-04.txt at 011c5d8dfd62d67c5e8aede1c08231ab8105af78; lines 303–333; source bytes [12851,13830); literal bytes 979; SHA256 166e2cc2beb17bd64f7c498ec69648e709c8830822acd822e9d39045c6414e82. This is a literal selected range; surrounding untransmitted ranges remain declared prior content, not newly read here.
+
+`````
+### S121-E041 — Location schema: complete current module; new excerpt, not previously delivered
+
+S121-S015; lines 1–25; bytes [0,743); SHA-256 `69198bd4bcbec4dc406d5e8d35977ccb3174828fee859814462e3278caf2a603`.
+
+````typescript
+export * as Location from "./location"
+
+import { Schema } from "effect"
+import { AbsolutePath, optional } from "./schema"
+import { ProjectID } from "./project-id"
+import { WorkspaceID } from "./workspace-id"
+
+export interface Ref extends Schema.Schema.Type<typeof Ref> {}
+export const Ref = Schema.Struct({
+  directory: AbsolutePath,
+  workspaceID: optional(WorkspaceID),
+}).annotate({ identifier: "Location.Ref" })
+
+export class Info extends Schema.Class<Info>("Location.Info")({
+  directory: AbsolutePath,
+  workspaceID: optional(WorkspaceID),
+  project: Schema.Struct({
+    id: ProjectID,
+    directory: AbsolutePath,
+  }),
+}) {}
+
+export function response<S extends Schema.Top>(data: S) {
+  return Schema.Struct({ location: Info, data })
+}
+````
+`````
+
+## R3-E04-01 — Exact one-field data envelope
+
+Frozen R2 source: docs/atlas-genesis-requalification/review-121-r2/input/reuse-blocks/reuse-03.txt at 011c5d8dfd62d67c5e8aede1c08231ab8105af78; lines 362–371; source bytes [12979,13328); literal bytes 349; SHA256 f62a22f753f6645945733c920212700f48665ebbb505c2f5298b879d5f85f063. This is a literal selected range; surrounding untransmitted ranges remain declared prior content, not newly read here.
+
+````
+function isDataEnvelope(schema: Schema.Top) {
+  if (isStreamSchema(schema) || HttpApiSchema.isNoContent(schema.ast)) return false
+  const ast = Schema.toType(schema).ast
+  return (
+    SchemaAST.isObjects(ast) &&
+    ast.indexSignatures.length === 0 &&
+    ast.propertySignatures.length === 1 &&
+    ast.propertySignatures[0]?.name === "data"
+  )
+}
+````
+
+## R3-E05-01 — Prompt, PromptInput and admission data
+
+Frozen R2 source: docs/atlas-genesis-requalification/review-121-r2/input/blocks/block-07.txt at 011c5d8dfd62d67c5e8aede1c08231ab8105af78; lines 161–301; source bytes [17848,22834); literal bytes 4986; SHA256 4b48712c0d37c285a10c110159e30087bbd3f4ca1c0eea1786cf53038ba91c7d. This is a literal selected range; surrounding untransmitted ranges remain declared prior content, not newly read here.
+
+````
+### C121-E002 — Complete literal file
+
+C121-S002 `packages/schema/src/prompt.ts` at `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; lines 1–57; UTF-8 bytes [0,1865); excerpt SHA-256 `d1fc8764053e3c6b07791cd7f1f319e9c8b9a5942af04432c53a622af0f486a6`.
+
+```typescript
+import { Schema } from "effect"
+import { optional } from "./schema"
+import { statics } from "./schema"
+
+export interface Source extends Schema.Schema.Type<typeof Source> {}
+export const Source = Schema.Struct({
+  start: Schema.Finite,
+  end: Schema.Finite,
+  text: Schema.String,
+}).annotate({ identifier: "Prompt.Source" })
+
+export interface FileAttachment extends Schema.Schema.Type<typeof FileAttachment> {}
+export const FileAttachment = Schema.Struct({
+  uri: Schema.String,
+  mime: Schema.String,
+  name: Schema.String.pipe(optional),
+  description: Schema.String.pipe(optional),
+  source: Source.pipe(optional),
+})
+  .annotate({ identifier: "Prompt.FileAttachment" })
+  .pipe(
+    statics((schema) => ({
+      create: (input: FileAttachment) =>
+        schema.make({
+          uri: input.uri,
+          mime: input.mime,
+          name: input.name,
+          description: input.description,
+          source: input.source,
+        }),
+    })),
+  )
+
+export interface AgentAttachment extends Schema.Schema.Type<typeof AgentAttachment> {}
+export const AgentAttachment = Schema.Struct({
+  name: Schema.String,
+  source: Source.pipe(optional),
+}).annotate({ identifier: "Prompt.AgentAttachment" })
+
+export interface Prompt extends Schema.Schema.Type<typeof Prompt> {}
+export const Prompt = Schema.Struct({
+  text: Schema.String,
+  files: Schema.Array(FileAttachment).pipe(optional),
+  agents: Schema.Array(AgentAttachment).pipe(optional),
+})
+  .annotate({ identifier: "Prompt" })
+  .pipe(
+    statics((schema) => ({
+      equivalence: Schema.toEquivalence(schema),
+      fromUserMessage: (input: Pick<Prompt, "text" | "files" | "agents">) =>
+        schema.make({
+          text: input.text,
+          ...(input.files === undefined ? {} : { files: input.files }),
+          ...(input.agents === undefined ? {} : { agents: input.agents }),
+        }),
+    })),
+  )
+```
+
+### C121-E003 — Complete literal file
+
+C121-S003 `packages/schema/src/prompt-input.ts` at `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; lines 1–26; UTF-8 bytes [0,900); excerpt SHA-256 `f8c6363251babacd5dfc0c5e5e7413e0efd44bd6f56612a380286f61df23ba46`.
+
+```typescript
+export * as PromptInput from "./prompt-input"
+
+import { Schema } from "effect"
+import { AgentAttachment, Source } from "./prompt"
+import { optional, statics } from "./schema"
+
+export interface FileAttachment extends Schema.Schema.Type<typeof FileAttachment> {}
+export const FileAttachment = Schema.Struct({
+  uri: Schema.String,
+  name: Schema.String.pipe(optional),
+  description: Schema.String.pipe(optional),
+  source: Source.pipe(optional),
+})
+  .annotate({ identifier: "PromptInput.FileAttachment" })
+  .pipe(
+    statics((schema) => ({
+      create: (input: FileAttachment) => schema.make(input),
+    })),
+  )
+
+export interface Prompt extends Schema.Schema.Type<typeof Prompt> {}
+export const Prompt = Schema.Struct({
+  text: Schema.String,
+  files: Schema.Array(FileAttachment).pipe(optional),
+  agents: Schema.Array(AgentAttachment).pipe(optional),
+}).annotate({ identifier: "PromptInput" })
+```
+
+### C121-E004 — Complete literal file
+
+C121-S004 `packages/schema/src/session-input.ts` at `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; lines 1–25; UTF-8 bytes [0,931); excerpt SHA-256 `aeae0e88eb8aaa03992876b58df863621527f77e2460ca0bf0f95139de936d6c`.
+
+```typescript
+export * as SessionInput from "./session-input"
+
+import { Schema } from "effect"
+import { optional } from "./schema"
+import { Prompt } from "./prompt"
+import { PromptContext } from "./prompt-context"
+import { DateTimeUtcFromMillis, NonNegativeInt } from "./schema"
+import { SessionDelivery } from "./session-delivery"
+import { SessionID } from "./session-id"
+import { SessionMessage } from "./session-message"
+
+export const Delivery = SessionDelivery.Delivery
+export type Delivery = SessionDelivery.Delivery
+
+export interface Admitted extends Schema.Schema.Type<typeof Admitted> {}
+export const Admitted = Schema.Struct({
+  admittedSeq: NonNegativeInt,
+  id: SessionMessage.ID,
+  sessionID: SessionID,
+  prompt: Prompt,
+  promptContext: PromptContext.Info.pipe(optional),
+  delivery: Delivery,
+  timeCreated: DateTimeUtcFromMillis,
+  promotedSeq: NonNegativeInt.pipe(optional),
+}).annotate({ identifier: "SessionInput.Admitted" })
+```
+
+### C121-E005 — Complete literal file
+
+C121-S005 `packages/schema/src/session-delivery.ts` at `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; lines 1–6; UTF-8 bytes [0,192); excerpt SHA-256 `6c711801312cf2512c46695e44dfcba86f0e9cf9b8485aed4b435adcdba23528`.
+
+```typescript
+export * as SessionDelivery from "./session-delivery"
+
+import { Schema } from "effect"
+
+export const Delivery = Schema.Literals(["steer", "queue"])
+export type Delivery = typeof Delivery.Type
+```
+````
+
+## R3-E06-01 — Event helpers and public manifest
+
+Frozen R2 source: docs/atlas-genesis-requalification/review-121-r2/input/reuse-blocks/reuse-12.txt at 011c5d8dfd62d67c5e8aede1c08231ab8105af78; lines 520–758; source bytes [23659,31586); literal bytes 7927; SHA256 00e37931ae7a4c76a43f449f4199497cf4eced5eda54e749ac4fe34665b06b5a. This is a literal selected range; surrounding untransmitted ranges remain declared prior content, not newly read here.
+
+`````
+export * as Event from "./event"
+
+import { Schema } from "effect"
+import { optional } from "./schema"
+import { ascending } from "./identifier"
+import { Location } from "./location"
+import { statics } from "./schema"
+
+export const ID = Schema.String.check(Schema.isStartsWith("evt_")).pipe(
+  Schema.brand("Event.ID"),
+  statics((schema) => ({ create: () => schema.make("evt_" + ascending()) })),
+)
+export type ID = typeof ID.Type
+
+export type Definition<
+  Type extends string = string,
+  DataSchema extends Schema.Codec<unknown, unknown> = Schema.Codec<unknown, unknown>,
+> = Schema.Top & {
+  readonly type: Type
+  readonly durable?: {
+    readonly version: number
+    readonly aggregate: string
+  }
+  readonly data: DataSchema
+}
+
+export type Data<D extends Definition> = Schema.Schema.Type<D["data"]>
+
+export type Payload<D extends Definition = Definition> = {
+  readonly id: ID
+  readonly type: D["type"]
+  readonly data: Data<D>
+  readonly durable?: {
+    readonly aggregateID: string
+    readonly seq: number
+    readonly version: number
+  }
+  readonly location?: Location.Ref
+  readonly metadata?: Record<string, unknown>
+}
+
+export function define<
+  const Type extends string,
+  const Fields extends Readonly<Record<PropertyKey, Schema.Codec<unknown, unknown>>>,
+>(input: {
+  readonly type: Type
+  readonly durable?: {
+    readonly version: number
+    readonly aggregate: string
+  }
+  readonly schema: Fields
+  /** Optional shared OpenAPI component name for data repeated in event envelopes. */
+  readonly dataIdentifier?: string
+}) {
+  const data = Schema.Struct(input.schema).pipe((schema) =>
+    input.dataIdentifier ? schema.annotate({ identifier: input.dataIdentifier }) : schema,
+  )
+  return Schema.Struct({
+    id: ID,
+    metadata: optional(Schema.Record(Schema.String, Schema.Unknown)),
+    type: Schema.Literal(input.type),
+    durable: optional(Schema.Struct({ aggregateID: Schema.String, seq: Schema.Int, version: Schema.Int })),
+    location: optional(Location.Ref),
+    data,
+  })
+    .annotate({ identifier: input.type })
+    .pipe(
+      statics(() => ({
+        type: input.type,
+        ...(input.durable === undefined ? {} : { durable: input.durable }),
+        data,
+      })),
+    ) satisfies Definition<Type, typeof data>
+}
+
+export function inventory<const Definitions extends ReadonlyArray<Definition>>(...definitions: Definitions) {
+  return Object.freeze(definitions)
+}
+
+export function latest(definitions: ReadonlyArray<Definition>) {
+  return readonlyMap(
+    definitions.reduce((result, definition) => {
+      const existing = result.get(definition.type)
+      if (!existing) {
+        result.set(definition.type, definition)
+        return result
+      }
+      if (definition.durable && existing.durable && definition.durable.version !== existing.durable.version) {
+        if (definition.durable.version > existing.durable.version) result.set(definition.type, definition)
+        return result
+      }
+      if (definition !== existing) throw new Error(`Duplicate latest event definition for ${definition.type}`)
+      return result
+    }, new Map<string, Definition>()),
+  )
+}
+
+export function versionedType(type: string, version: number) {
+  return `${type}.${version}`
+}
+
+export function durable<const Definitions extends ReadonlyArray<Definition>>(definitions: Definitions) {
+  return readonlyMap(
+    definitions.reduce((result, definition) => {
+      if (!definition.durable) return result
+      const key = versionedType(definition.type, definition.durable.version)
+      if (result.has(key)) throw new Error(`Duplicate durable event definition for ${key}`)
+      result.set(key, definition)
+      return result
+    }, new Map<string, Definitions[number]>()),
+  )
+}
+
+function readonlyMap<Key, Value>(map: Map<Key, Value>): ReadonlyMap<Key, Value> {
+  const result: ReadonlyMap<Key, Value> = Object.freeze({
+    get size() {
+      return map.size
+    },
+    entries: () => map.entries(),
+    forEach: (callback: (value: Value, key: Key, map: ReadonlyMap<Key, Value>) => void, thisArg?: unknown) =>
+      map.forEach((value, key) => callback.call(thisArg, value, key, result)),
+    get: (key: Key) => map.get(key),
+    has: (key: Key) => map.has(key),
+    keys: () => map.keys(),
+    values: () => map.values(),
+    [Symbol.iterator]: () => map[Symbol.iterator](),
+  })
+  return result
+}
+````
+
+## REUSE-119-E119-038
+
+{
+  "id": "REUSE-119-E119-038",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/schema/src/event-manifest.ts",
+    "git_blob_sha": "12c988bd667a781e53928fc86cf2e1af99c185cc",
+    "sha256": "ab974f317880b2e6fdec70607a58da6c492dfd205fe9b275bfbe6ddd44d6430c",
+    "byte_length": 2774,
+    "local_source_path": "_inputs/review119-current/packages/schema/src/event-manifest.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 2774,
+  "byte_length": 2774,
+  "sha256": "ab974f317880b2e6fdec70607a58da6c492dfd205fe9b275bfbe6ddd44d6430c",
+  "applies_to": [
+    "s1.api.surface-disposition",
+    "s1.api.schema-contracts"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:2951"
+}
+
+````
+export * as EventManifest from "./event-manifest"
+
+import { Board } from "./board"
+import { Catalog } from "./catalog"
+import { Durable } from "./durable-event-manifest"
+import { Event } from "./event"
+import { FileSystem } from "./filesystem"
+import { FileSystemWatcher } from "./filesystem-watcher"
+import { InstallationEvent } from "./installation-event"
+import { Integration } from "./integration"
+import { LspEvent } from "./lsp-event"
+import { McpEvent } from "./mcp-event"
+import { MaestroEvent } from "./maestro-event"
+import { ModelsDev } from "./models-dev"
+import { Permission } from "./permission"
+import { Plugin } from "./plugin"
+import { Project } from "./project"
+import { ProjectDirectories } from "./project-directories"
+import { Pty } from "./pty"
+import { Question } from "./question"
+import { Reference } from "./reference"
+import { RelayHook } from "./relay-hook"
+import { ServerEvent } from "./server-event"
+import { SessionCompactionEvent } from "./session-compaction-event"
+import { SessionEvent } from "./session-event"
+import { SessionStatusEvent } from "./session-status-event"
+import { SessionTodo } from "./session-todo"
+import { TuiEvent } from "./tui-event"
+import { VcsEvent } from "./vcs-event"
+import { WorkspaceEvent } from "./workspace-event"
+import { WorktreeEvent } from "./worktree-event"
+
+const coreDefinitions = Event.inventory(
+  ...SessionEvent.Definitions,
+  ...MaestroEvent.Definitions,
+)
+
+const foundationDefinitions = Event.inventory(
+  ...ModelsDev.Event.Definitions,
+  ...Integration.Event.Definitions,
+  ...Catalog.Event.Definitions,
+  ...coreDefinitions,
+)
+
+const featureDefinitions = Event.inventory(
+  ...Board.Event.Definitions,
+  ...FileSystem.Event.Definitions,
+  ...Reference.Event.Definitions,
+  ...Permission.Event.Definitions,
+  ...Plugin.Event.Definitions,
+  ...ProjectDirectories.Event.Definitions,
+  ...FileSystemWatcher.Event.Definitions,
+  ...Pty.Event.Definitions,
+  ...Question.Event.Definitions,
+  ...RelayHook.Definitions,
+)
+
+export const ServerDefinitions = Event.inventory(
+  ...foundationDefinitions,
+  ...featureDefinitions,
+  ...SessionTodo.Event.Definitions,
+  // The server's HEAD watcher announces a branch switch.
+  ...VcsEvent.Definitions,
+)
+
+export const Definitions = Event.inventory(
+  ...foundationDefinitions,
+  ...InstallationEvent.Definitions,
+  ...featureDefinitions,
+  ...SessionTodo.Event.Definitions,
+  ...LspEvent.Definitions,
+  ...TuiEvent.Definitions,
+  ...McpEvent.Definitions,
+  ...Project.Event.Definitions,
+  ...SessionStatusEvent.Definitions,
+  ...SessionCompactionEvent.Definitions,
+  ...VcsEvent.Definitions,
+  ...WorkspaceEvent.Definitions,
+  ...WorktreeEvent.Definitions,
+  ...ServerEvent.Definitions,
+)
+export const Latest = Event.latest(Definitions)
+export { Durable }
+`````
+
+## R3-E07-01 — Complete durable-event manifest
+
+Frozen R2 source: docs/atlas-genesis-requalification/review-121-r2/input/reuse-blocks/reuse-13.txt at 011c5d8dfd62d67c5e8aede1c08231ab8105af78; lines 27–48; source bytes [830,1568); literal bytes 738; SHA256 2e7387c7039c94f398e504fd2e53449d40e7ef614e73eb2c774b8619848410a6. This is a literal selected range; surrounding untransmitted ranges remain declared prior content, not newly read here.
+
+````
+export * as DurableEventManifest from "./durable-event-manifest"
+
+import { Event } from "./event"
+import { MaestroEvent } from "./maestro-event"
+import { RelayHook } from "./relay-hook"
+import { ResearchEvent } from "./research-event"
+import { SessionEvent } from "./session-event"
+import { ReviewPrecisionEvent } from "./review-precision-event"
+
+export const SessionDurable = {
+  definitions: Event.durable(SessionEvent.DurableDefinitions),
+  schema: SessionEvent.Durable,
+} as const
+
+export const Durable = Event.durable([
+  ...SessionEvent.DurableDefinitions,
+  ...MaestroEvent.Definitions,
+  ...MaestroEvent.DurableOnlyDefinitions,
+  ...RelayHook.Definitions,
+  ...ResearchEvent.Definitions,
+  ...ReviewPrecisionEvent.Definitions,
+])
+````
+

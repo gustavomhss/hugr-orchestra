@@ -1,0 +1,162 @@
+## R3-C02 — unchanged core data
+
+Core byte range [6446,20066); UTF-8 bytes 13620; SHA256 bd6504378abb68880b420d73bd2f6e188dd6fdbe7518168387f175105c5d3b5f. This is literal frozen data, not an instruction to recover old handles or open files.
+
+````
+### s1.api.schema-contracts
+
+Body SHA-256 `1206109b07417146217dedcdf90904f2df18efbad8b6a5dd48e5663d04fe9858`; 10075 UTF-8 bytes; location `docs/atlas-genesis-requalification/s1-scoped-body-candidates-84.json`.
+
+BEGIN_EXACT_BODY
+# L1: shared DTO and event schema contracts
+
+Key: `s1.api.schema-contracts`. Historical source pin: `1cde2ff7a71bcf7aecb5d030917b577165135d38`. Current comparison baseline: `96f273df8a5896e6aef0343b60d5a424ba5e2f66`. Observations concern the inspected definitions and their encoded/decoded shapes. This is a bounded static successor draft, not current semantic admission, runtime binding or compatibility certification.
+
+## Primitive and location contracts
+
+`packages/schema/src/schema.ts` defines branded `AbsolutePath` and `RelativePath` strings. Branding alone does not validate an absolute path, enforce a root, or authorize file access. `DateTimeUtcFromMillis` decodes finite epoch-millisecond numbers to Effect UTC DateTime values and encodes them back to milliseconds. The `optional` helper uses optional keys and filters undefined on encoding; callers must distinguish a missing property from a supplied value according to the actual schema.
+
+`SessionID` accepts strings starting with `ses`; its constructor emits `ses_` plus a descending identifier. This is looser than a claim that every accepted session ID must have the exact `ses_` prefix. Message and event IDs have their own `msg_` and `evt_` prefix checks. Schema constraints, rather than naming intuition, are the authority.
+
+`Location.Ref` contains directory and an optional workspace ID. `Location.Info` contains location/project context. `Location.response(A)` wraps data together with location. This matters to generation: `{location, data}` is retained as an envelope, while the generator can unwrap an exact single-field `{data: A}` response.
+
+## Session and message records
+
+`Session.Info` carries session identity and parentage, project/location, agent/model and subagent policy, cost/token information, created/updated/archived times, title, subpath, and revert state. Its annotation is `SessionV2.Info` at both compared pins. The current Schema maintenance guidance treats shipped V2 identifiers as wire-visible: deliberate contract migration, generated-client updates and stored-data migration are required for changes. This is maintenance intent, not proof that a migration ran. `Prompt` and `PromptInput.Prompt` are separate contracts: the canonical prompt includes richer file metadata, while the prompt admission input has its own attachment shape. They must not be collapsed by name alone.
+
+`SessionInput.Admitted` contains the admitted sequence, message and session IDs, canonical prompt, optional prompt context, delivery, creation time, and optional promoted sequence. The delivery union is `steer | queue`. The DTO represents admission; it is not a guarantee that a model turn completed.
+
+`SessionMessage.Message` is a tagged union covering agent/model switches, user, synthetic, system, shell, assistant, and compaction messages. Assistant content includes text, reasoning, and tool parts. Tool states include pending, running, completed, and error, with optional provider-execution facts. These declarations describe representable records; they do not prove that a provider or tool was invoked in this session. The current message schema adds optional `costSource` and `usageKnown`; cost source distinguishes provider, catalog and unavailable, not invoiced-charge attestation. Absent historical fields must not be interpreted as measured zero.
+
+## Event identity and persistence distinctions
+
+`Event.define` constructs an envelope with `id`, `type`, `data`, optional metadata, optional location, and optional durable aggregate ID, sequence, and version. `Event.inventory` freezes its definition inventory. The separate `Event.latest` selects the latest durable version for each type and rejects ambiguous duplicate latest definitions; `Event.durable` rejects duplicate durable `type.version` keys.
+
+The Session event module separates durable facts from live deltas. Text, reasoning, tool-input, and compaction deltas belong to the complete session event definitions but not to `DurableDefinitions`. Their corresponding completed records carry final values. Step ended/failed definitions use durable version 2; many other session facts remain version 1. `Step.Ended.usageKnown` is optional to preserve historical absence as unknown, rather than interpreting absence as zero usage. The current session event schema adds optional usage `costSource` and a typed `Compaction.Failed` event carrying message identity, reason and error, listed in the relevant complete and durable definition collections. Event registration does not establish actual emission, projection, recovery or replay.
+
+`event-manifest.ts` has distinct server-public, complete public, and durable inventories. The durable manifest also includes domains beyond Session, including Maestro, Relay Hook, and Research. Current durable registration additionally includes `ReviewPrecisionEvent` definitions. The Maestro module delegates the formerly inline Review namespace to `maestro-review` and imports/re-exports it; `Review.Received` and `Review.ReceivedV2` remain listed, but the extracted definitions and their compatibility are not established merely by that retained listing. “Public event” therefore does not mean “persisted event,” and the global live event contract must not be substituted for a session replay contract. No event counts are asserted from test expectations as measured runtime facts.
+
+## Current bounded domain deltas
+
+- Agent and model: Agent adds an optional native identity flag, with factory default false and documented runtime-owned identity/mode intent. LLM adds canonical `GenerationOptions` with optional token, sampling, penalty, seed and stop fields and a normalizer; `ProviderOptions` is a provider-keyed record of unknown values. Model variants add optional generation and provider options, with excess-property rejection declared for generation parsing. These shapes do not establish identity enforcement, effective option merging, provider capabilities or model execution.
+- Atlas: review input adds an optional, bounded nonempty `expectedHash`; the screen schema declares Genesis knowledge/not-configured results, digest- and scope-bound document identity, authority, inputs, evidence, gaps, body and review/receipt fields. Optional `readManifest`, `readOperation` and `catalog` accommodate older wire/capture shapes. Exact receipt verification, reader-generation binding, UI behavior and publication/activation remain unproved.
+- Board: queue contracts add scoped/workflow check receipts with plan/scope/workflow identities, required work, job/attempt and optional artifact identity. Historical missing/null receipts are not coverage evidence. Board re-exports board-execution and adds seat actor, move-request event, owner-pinned review tier, accepted-unavailable metadata and optional attempt/session note associations. Receipt shape or accepted-unavailable status is not successful execution or review; producer, verifier, persistence and projection remain separate.
+- Lean and Skills: Lean's schema stamp moves to 0.6.0, preserving 0.4.0, 0.4.1 and 0.5.0 among accepted historical identifiers. The short digest agrees with the separately verified vendor successor; this does not prove current engine behavior or equivalence. `SkillV2.Metadata` separates catalog metadata (name, description, slash, internal, location, mtime) from the full body; service/wire and exact-name lookup remain unqualified.
+- RAG Studio and shared exports: the reused S4 static delta identifies numeric type, metric, sense, expanded pipeline fields, boolean embedding, saved-question text and `no_key` in redo-numbers output. The current Schema barrel adds ActivityMonitor, ModelExecution and SessionRecovery exports; the named exported modules and their consumers require separate definition/behavior evidence. The permission schema adds a declared owner-reply decision helper; no assertion is made that every caller enforces it.
+
+These are deltas within the original reference population, not a new exhaustive current-module inventory or domain-service qualification.
+
+## Evidence and limits
+
+Historical full reads: `schema.ts`, `session-id.ts`, `session.ts`, `prompt.ts`, `prompt-input.ts`, `session-input.ts`, `session-delivery.ts`, `session-message.ts`, `event.ts`, `session-event.ts`, `session-status-event.ts`, `event-manifest.ts`, `durable-event-manifest.ts`, `location.ts`, and `model.ts`. Exact representative excerpts appear in `review-evidence.md`. The frozen `coverage.json` recorded the remaining 94 Schema production modules as captured and literally indexed. B-v3 preserves that historical record and adds full literal reads with bounded domain purpose, contract and ownership triage in `revisions/b-l1-v3/review-domain-disposition.md`. That supplement distinguishes DTO declarations, executable helpers and attributed service intent; it does not establish unobserved service execution or a semantic PASS.
+
+The compatibility, contract-hygiene, and event-manifest tests were read as source only. The first two retain exact source identity; the current event-manifest test changes expected server/public/durable counts and adds assertions for compaction failure and durable-only review precision registration. These are fixture assertions, not executed test outcomes. Within the 114 original ordered references, 96 have exact current Git blob identity, 16 have complete file-local delta notes and two reuse complete prior-lane notes. Exact identity preserves only the applicable source observation; it does not automatically renew semantic acceptance or establish present domain behavior. This successor does not assert that every current schema meets every guide rule, that all historical rows decode, that extracted/new definitions are fully covered by the historical inventory, or that schema generation/tests passed. Current compatibility, projection, encoding, migration and consumer proof require exact applicable evidence and independent semantic admission. Legacy persistence migration and domain-service behavior require the relevant Core sources and later accepted work.
+END_EXACT_BODY
+
+Retained limits:
+
+```json
+{
+  "current_holds": [
+    "Engine behavior, integration, catalog and read service parity remain unproved.",
+    "Extracted definitions, event compatibility, emission, durable projection and replay remain unproved.",
+    "Receipt producer, verifier, storage, projection and independent coverage proof pending.",
+    "Exact receipt and fact verification, reader binding, consumer rendering and activation not established.",
+    "Branding and wire names are not runtime authorization, migration or consumer compatibility evidence.",
+    "No passing test, historical-row migration or replay receipt inferred.",
+    "Do not infer unobserved service behavior or expand the historical domain inventory into a complete current schema audit.",
+    "No event emission, message projection, persistence migration, recovery or actual measured usage receipt inferred.",
+    "No exported module behavior, configured RAG execution or owner-reply enforcement inferred.",
+    "Runtime-owned identity, effective generation options and provider behavior require delegated evidence."
+  ],
+  "historical_gaps": [
+    "Historical B-v3 gap record (current review status is in authority.basis): No semantic judge acceptance or runtime receipt yet; downstream L2-L4 work remains gated.",
+    "Historical B-v3 gap record (current review status is in authority.basis): No local product tests, generation, builds, or runtime operations were executed.",
+    "Historical B-v3 gap record (current review status is in authority.basis): Historical 94-domain surface-only state preserved; B-v3 full reads supply bounded purpose/contract/ownership triage for review. Broader service/runtime claims remain conditional.",
+    "Historical B-v3 gap record (current review status is in authority.basis): V2 annotations/brands remain despite unversioned naming intent.",
+    "No current Atlas publication or consumer acceptance is conferred by source-content acceptance."
+  ]
+}
+```
+
+Original ordered source occurrence IDs (114); duplicates and order preserved:
+
+S1-R-1669, S1-R-1670, S1-R-1672, S1-R-1673, S1-R-1674, S1-R-1675, S1-R-1676, S1-R-1677, S1-R-1678, S1-R-1679, S1-R-1680, S1-R-1681, S1-R-1682, S1-R-1683, S1-R-1684, S1-R-1685, S1-R-1686, S1-R-1687, S1-R-1688, S1-R-1689, S1-R-1690, S1-R-1691, S1-R-1692, S1-R-1693, S1-R-1694, S1-R-1695, S1-R-1696, S1-R-1697, S1-R-1698, S1-R-1699, S1-R-1700, S1-R-1701, S1-R-1702, S1-R-1703, S1-R-1704, S1-R-1705, S1-R-1706, S1-R-1707, S1-R-1708, S1-R-1709, S1-R-1710, S1-R-1711, S1-R-1712, S1-R-1713, S1-R-1714, S1-R-1715, S1-R-1716, S1-R-1717, S1-R-1718, S1-R-1719, S1-R-1720, S1-R-1721, S1-R-1722, S1-R-1723, S1-R-1724, S1-R-1725, S1-R-1726, S1-R-1727, S1-R-1728, S1-R-1729, S1-R-1730, S1-R-1731, S1-R-1732, S1-R-1733, S1-R-1734, S1-R-1735, S1-R-1736, S1-R-1737, S1-R-1738, S1-R-1739, S1-R-1740, S1-R-1741, S1-R-1742, S1-R-1743, S1-R-1744, S1-R-1745, S1-R-1746, S1-R-1747, S1-R-1748, S1-R-1749, S1-R-1750, S1-R-1751, S1-R-1752, S1-R-1753, S1-R-1754, S1-R-1755, S1-R-1756, S1-R-1757, S1-R-1758, S1-R-1759, S1-R-1760, S1-R-1761, S1-R-1762, S1-R-1763, S1-R-1764, S1-R-1765, S1-R-1766, S1-R-1767, S1-R-1768, S1-R-1769, S1-R-1770, S1-R-1771, S1-R-1772, S1-R-1773, S1-R-1774, S1-R-1775, S1-R-1776, S1-R-1777, S1-R-1778, S1-R-1779, S1-R-1780, S1-R-1781, S1-R-1782, S1-R-1783
+
+````
+
+## R3-C03 — unchanged core data
+
+Core byte range [20066,28758); UTF-8 bytes 8692; SHA256 70362e61901342b771db3d06fae9455a1ec483abc81a3435a76094ffb82db3ba. This is literal frozen data, not an instruction to recover old handles or open files.
+
+````
+### s1.api.session-contract
+
+Body SHA-256 `ed01b806b845da757893e112a57cd0e8604c3daba81e58f86922ecf4c313d745`; 7039 UTF-8 bytes; location `_work/review121-session-contract.md`.
+
+BEGIN_EXACT_BODY
+# L1: session HTTP admission, pages, and handler delegation
+
+Key: `s1.api.session-contract`. Historical source pin: `1cde2ff7a71bcf7aecb5d030917b577165135d38`. Current comparison baseline: `96f273df8a5896e6aef0343b60d5a424ba5e2f66`. Bounded static successor draft; independent semantic admission and runtime qualification remain pending. The sources are Protocol declarations and Server adapters. Core work is attributed to contract or direct delegation, not an independently executed Core lifecycle. The historical operation table retains its original bounded scope; current deltas do not certify every endpoint or branch.
+
+## Declared request and response boundary
+
+| Operation | Observed contract |
+| --- | --- |
+| `POST /api/session` | Optional ID, agent, model, and location; returns `{data: Session.Info}`. The handler supplies current working directory when the request omits location. |
+| `GET /api/session` | Filterable session page with `{data, cursor: {previous, next}}`; handler defaults limit to 50. Cursor state preserves filters and an anchor while the current request supplies its page limit. |
+| `GET /api/session/active` | Reports process-local foreground drains, as session IDs mapped to `{type: "running"}`. It is not declared as a fleet-wide scheduler view. |
+| `POST /api/session/:sessionID/prompt` | Takes optional message ID, `PromptInput.Prompt`, optional delivery, and optional resume; returns `{data: SessionInput.Admitted}`. |
+| `GET /api/session/:sessionID/history` | Exclusive nonnegative `after` sequence and limit 1–100, default 50; returns durable events with `hasMore`. |
+| `GET /api/session/:sessionID/event` | Durable session SSE after an optional exclusive sequence. Its replayable content differs from global live events. |
+| `POST /api/session/:sessionID/interrupt` | No-content response; delegates interruption. The HTTP session-location check can return 404 before Core's idle-session behavior is reached. |
+| `GET /api/session/:sessionID/message` | Separate message pagination with limit 1–200, default 50, default descending order, opaque cursors, and previous/next links. Cursor plus explicit order is rejected. |
+| `GET /api/session/:sessionID/message/:messageID` | `{data: Message}`; missing or cross-session message returns `MessageNotFoundError`. |
+
+The prompt handler forwards the request fields to `session.prompt`. It maps `PromptConflictError` and `PromptBlocked` to the declared 409 conflict shape. The protocol describes admission separately from execution, including optional resume. This source supports the historical API admission result and adapter mapping, not transactional persistence, crash recovery, scheduling or exactly-once Core execution. Current Session protocol adds interrupted-execution recovery read/reconciliation and conflict outcomes; Server wires recovery status/reconciliation and maps recovery/busy conflicts. This is not a successful recovery receipt.
+
+Command admission resolves and renders a slash command, applies any resolved agent/model choices, combines attachments, and calls the prompt path. Missing command resolution maps to an invalid request; MCP-backed command failures map to `UnknownError`. The inspected mapping branch contains no logging call. Explicit agent/model switching, rename, archive, and remove use their declared no-content responses. The Protocol annotation still describes archive as a visibility toggle without stopping execution. That annotation is not a current Core behavior guarantee: the inspected current Core archive branch wraps archival in `stopped(..., {discardPending: true})`, delegated to `SessionLifecycle.stopped`, while restoration takes a separate branch. This is a source-level coordination seam; complete lifecycle and caller behavior remain unqualified. Recursive history removal and interruption on delete are declared responsibilities delegated to Core.
+
+## Error and location behavior
+
+`SessionLocationMiddleware` decodes the session ID, loads the stored directory/workspace from the session table, fails with `SessionNotFoundError` when absent, and provides the location service map from that stored identity. It does not use a caller's arbitrary location selection to redirect an existing session. The general location middleware remains appropriate for non-session-scoped operations.
+
+The context adapter maps message-decode failures to a logged generic `UnknownError` with a reference. Compact maps a busy session to conflict and a run failure to an unknown error. Subagent-policy handling maps storage/invalid-chain/model-denial categories to service-unavailable responses. These are specific mappings in the inspected handler, not a blanket statement that every Core error becomes the same HTTP status.
+
+Session history is a finite page with an exclusive sequence cursor. The source does not establish a stable snapshot across later page requests. Historically the live session route passes its stream through `Stream.orDie`; a failure after establishment is not thereby converted to a normal JSON HTTP error. The complete reused current handler note records a session-existence check before opening the event stream; post-establishment recovery and continuity remain unproved. The streaming body documents this separately.
+
+## Broader session surface and gaps
+
+The source also declares fork/move, shell, skill/synthetic input, tool-less generation, todo, wait, diff/revert, background work, and process operations. The full session group and handler were read, and the literal route index preserves their names. This L1 body intentionally does not turn every delegated service into an end-to-end behavioral guarantee. Message assembly, database transactions, model admission policy, move ownership, background execution and recovery need their domain owners' evidence. Current move-with-changes documentation retains source files and index, and Server passes workspace identity during moves. Current Store adds scoped-session metadata reads, one-time narrowing, serialized charge/deviation recording and identity/provider metadata for unsettled tools hidden by compaction. Malformed scope decoding fails rather than silently treating it as unscoped. File-local declarations do not establish caller enforcement, cross-process atomicity or provider outcomes. The reused Session host comparison is targeted: archive/active-run coordination changed and the old inline context implementation was replaced by `...reads.api` delegation. The current public Interface still declares `context`, and its HTTP route remains present; this is not removal of that contract. Full current lifecycle and caller applicability remain open.
+
+Historical primary evidence: `packages/protocol/src/groups/session.ts`, `groups/message.ts`, Server `handlers/session.ts`, `handlers/message.ts`, `middleware/session-location.ts`, and Schema session/input/message definitions. `review-evidence.md` contains the decisive exact excerpts. No server was started and no session, provider, database, or HTTP exercise was executed.
+END_EXACT_BODY
+
+Retained limits:
+
+```json
+{
+  "current_holds": [
+    "No current pagination, migration or transactional proof.",
+    "Exact endpoint behavior and recovery/move integration remain open.",
+    "Full current lifecycle and context interface comparison not established.",
+    "Caller enforcement, recovery and cross-process atomicity remain open.",
+    "PRIOR_TARGETED_COMPARISON_NOT_COMPLETE",
+    "Some historical Schema mentions are outside the direct reference list.",
+    "S1-R-0950 is targeted; no full current Session lifecycle qualification."
+  ],
+  "historical_gaps": [
+    "Historical B-v3 gap record (current review status is in authority.basis): No semantic judge acceptance or runtime receipt yet; downstream L2-L4 work remains gated.",
+    "Historical B-v3 gap record (current review status is in authority.basis): No local product tests, generation, builds, or runtime operations were executed.",
+    "Historical B-v3 gap record (current review status is in authority.basis): Literal Core evidence supports the specific stored sessionID/messageID check; broader Core persistence, scheduling, execution and recovery remain delegated, unproven boundaries.",
+    "No current Atlas publication or consumer acceptance is conferred by source-content acceptance."
+  ]
+}
+```
+
+Original ordered source occurrence IDs (8); duplicates and order preserved:
+
+S1-R-0950, S1-R-0999, S1-R-1646, S1-R-1662, S1-R-1766, S1-R-1833, S1-R-1850, S1-R-1858
+
+````
+

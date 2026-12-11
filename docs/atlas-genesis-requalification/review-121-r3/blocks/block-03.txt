@@ -1,0 +1,253 @@
+## R3-C04 — unchanged core data
+
+Core byte range [28758,46370); UTF-8 bytes 17612; SHA256 107826e305e92d3b2f42e613984583e53d31d2948ee8a0a0f1ffefbe5e743336. This is literal frozen data, not an instruction to recover old handles or open files.
+
+````
+### s1.api.surface-disposition
+
+Body SHA-256 `76f690e740435f97754fabc330113fe0b435d971cb77e7db473d57b3ea628c07`; 11282 UTF-8 bytes; location `docs/atlas-genesis-requalification/s1-scoped-body-candidates-86.json`.
+
+BEGIN_EXACT_BODY
+# L1: assigned API population and evidence depth
+
+Key: `s1.api.surface-disposition`. Historical source pin: `1cde2ff7a71bcf7aecb5d030917b577165135d38`. Current comparison baseline: `96f273df8a5896e6aef0343b60d5a424ba5e2f66`. This successor retains the historical assignment and provenance and reconciles its exact reference population; it does not establish semantic acceptance of every current implementation.
+
+## Population ownership
+
+At the historical pin, `population.json` supplies 472 assigned Git blobs: four architecture briefs; 76 Client entries; 65 Protocol entries; 124 Schema entries; 13 SDK Next entries; 157 Server entries; and 33 HTTP API codegen entries. `coverage.json` gives every assigned path exactly one primary family, kind, depth, justification, source-read status, need, and artifact key. Secondary artifact references retain useful overlaps without duplicating ownership.
+
+The frozen original capture contains 291 exact sources: 289 assigned paths and two explicit boundary authorities, root `AGENTS.md` and `packages/core/src/host.ts`. All 252 handwritten production TypeScript modules under assigned `src/` trees are captured. The frozen original reading register distinguishes 97 full source reads, two generated-client representative reads, 190 literal surface-indexed sources, and two captured generated sources without semantic reading. These totals include the two boundary authorities. Capturing bytes or extracting imports does not imply full implementation review.
+
+`surface-index.json` preserves literal import/export/endpoint/handler lines and source identity for 253 production modules: the 252 assigned modules plus Core's host boundary. It is a navigation and inspection aid. The associated family mapping identifies domain surfaces such as Actions, Atlas, Board, capability management, Relay, RAG Studio, scheduling, MCP, integration, meeting, permissions/questions, project, skills, and VCS. That original index claimed only declared names/import seams outside the decisive session/transport/composition reads. B-v3 adds the required domain-level triage now: all exact G30/G39/G52/G57 members (94 Schema, 44 Protocol, 51 Server and SDK tool.ts) received full literal source reads. `revisions/b-l1-v3/review-domain-disposition.md` groups them into 24 coherent domains, maps every member to its local L1 purpose and decisive evidence, and identifies external claims that remain blocked. `semantic-disposition.json` preserves the historical records and appends reader, pin, blob, SHA-256 and complete read spans. This describes the historical B-v3 source-production state; the original acceptance basis and exact historical review references remain intact. Neither the index nor its read count independently grants broader semantic acceptance at the current baseline.
+
+## Current reference reconciliation
+
+The frozen body has 293 ordered direct source references (the earlier capture plus the two added Core references). At the current comparison baseline, 213 retain exact Git blob identity, 65 have complete file-local static delta notes and 15 use identity-bound prior-lane notes. Of those 15, 13 have complete notes and two remain targeted (Core Session lifecycle and Server PTY). The latter are explicit unresolved evidence holds. 198 of the 293 reference occurrences share a routed source identity with one or more of the eight already prepared S1 API candidates; the ledger points to those occurrence positions rather than repeating semantic review. The counts describe the original body reference population, not a census of current product files or new independent votes. The historical 183 inventory-only assigned paths and 190 historical domain-triaged paths remain scoped to their original inventory and reads.
+
+Current changed-source dispositions are grouped into bounded claim families:
+
+- Client and generator: the third location role and Activity/Inbox groups, split Atlas/Models/Activity products, expanded ownership manifests, 69 additional generated operation identities, 131 added named type declarations in the compared root/new-split population, optional/empty-field generation changes, and changed Promise stream ceiling/cleanup are static inventory and source observations. Deterministic regeneration and authored-schema/type conformance are separate.
+- Composition and domain declarations: Protocol, Schema and Server export/group/handler wiring expands. Atlas adds workspace/Genesis read and exact-fact review contracts; Board adds proposal/execution-report and receipt shapes; Agent/Model adds native identity and prospective assessment/generation options; Skills separates metadata catalog from content reads; RAG embedding is explicitly opt-in by named model, with expanded schema and host persistence call sites. These observations do not establish service availability, receipt verification, live provider operation or consumer behavior.
+- Session, event and SDK boundaries: recovery/move and scope metadata declarations, usage provenance, compaction failure and durable review-precision registration, extracted Maestro review definitions, live event skipping and SDK explicit store/host selection are bounded static claims. Historical Session host and PTY observations must not be treated as full current comparisons; storage custody, emission/projection/replay, stream lifecycle and scoped recovery require delegated implementation and execution evidence.
+- Remaining changes: wire-visible V2 maintenance guidance, Lean version stamp, owner-reply helper, configuration reload outcome propagation, defensive handler changes and public import relocations retain only the specific declared or compared scope. Exact source identity for other original members preserves applicable original observations, not complete domain behavior. Changed tests remain declarations only. New or extracted source modules outside the original direct reference population are not implicitly read or accepted.
+
+The exact reference ledger carries each original commit/blob identity, current blob, note locator, family and remaining qualification scope. It does not replace the original source manifest, historical body or approval store.
+
+## Rational grouping
+
+| Family | Treatment |
+| --- | --- |
+| Decisive Schema, Protocol, Server, Client, SDK and generator sources | Full reads feed the bounded factual bodies, with exact evidence excerpts. |
+| Historical 190 surface-indexed handwritten modules | Original disposition preserved; B-v3 full literal reads support bounded purpose/contract/ownership triage by domain. External enforcement and runtime claims remain explicitly conditional; no semantic acceptance by count. |
+| Generated Client output | Build script, generic generator, and both output ownership manifests identify regeneration authority; selected output is representative, remaining entries are inventory-only. |
+| Tests and exercise harnesses | Ten test files read as intended assertions; the remainder grouped by package and test/fixture/harness role. None executed. |
+| Generator test fixture output | Test material, not the public Client generation product; grouped with generator verification support. |
+| Package manifests, README, guides, architecture briefs | Manifests and guides inspected; historical briefs remain intent evidence. Unread config/support files are explicitly inventory-only. |
+
+## Provenance and verification boundary
+
+The historical producer's remote source reads used the GitHub connector at the immutable source revision. The current reconciliation reuses the frozen routing ledger and verified effective-note identities; it does not claim to have recreated the historical capture or re-read every current source byte. Base64 contents were decoded unchanged into `sources/<repo path>`. Every manifest entry records commit, observed Git blob SHA, SHA-256, byte length, and capture path. B-v3 reuses those unchanged captures and copies two explicitly authorized Core source files unchanged from the pinned producer A captures to establish the actual Session/message ownership check. It reads literal bytes and independently verifies their identities; it accepts no A synthesis or unjudged Core artifact as a predecessor. The Git blob identity was recomputed from the preserved bytes, then source/body/coverage transport checks were performed locally. These checks validate artifact mechanics, not the product.
+
+No local product test, package install, code generation, network server, provider call, remote mutation, or runtime importer was run. No reserved answer/oracle was read. No L2 predecessor is invented. Original review references are preserved without extending their scope; this successor is not admitted until independent semantic review and subsequent exact binding. No new judge or runtime receipt is asserted.
+
+## Gaps that remain visible
+
+1. The 183 assigned paths without captured source content are classified from their complete pinned inventory metadata, not semantic reading. Grouped test/generated/support claims are deliberately limited.
+2. The historical 190 surface-only entries now have a separate full-read, bounded L1 domain disposition. The historical local purpose/contract/ownership reading need was addressed for that review scope; F02 remains for broader domain claims and the specific conditional implementation/runtime needs in `revisions/b-l1-v3/conditional-needs.json`. The historical packet did not defer its mandatory local reading to L2; the current targeted holds, new/extracted sources and delegated current claims remain explicitly open.
+3. Historical generated `types.ts` was 462,732 bytes against a stated 256,000-byte historical observer limit. Current root `types.ts` is 485,537 UTF-8 bytes at blob `bb4c294bd85258ba116ee03a58cc7a704fd3f878`, as recorded in the prior identity-bound Client projection and codegen candidates. Current observer applicability and exact full-input binding remain unproved. Preserve the required input; do not imply that split output solves this limit.
+4. Generated freshness, runtime import boundaries, HTTP interoperability, lifecycle behavior, and observed test outcomes remain unverified in execution.
+5. The historical Client README and binary `fs.read` mismatch remains in the current bounded Client comparison. The handwritten Actions upload declaration mismatch is retained as unresolved rather than proof that no alternative route exists. Public V2 names remain wire-visible and current maintenance guidance requires deliberate migration. These are scoped source findings and obligations, not silently repaired conclusions.
+
+The compact review projection states only the bounded domain claims necessary for B3; the extensive native helper notes remain preserved as support and are not all promoted to batch claims. The existing F03–F08 obligations, generated/test/fixture boundaries and source discrepancies remain visible.
+
+The original body retains its historical bounded population/provenance and domain-disposition scope. This successor is prepared for independent review; 293/293 occurrence dispositions are accounted for, including the two targeted holds. No new semantic PASS, CI run, current full inventory, complete end-to-end architecture, runtime binding, publication or activation is claimed.
+END_EXACT_BODY
+
+Retained limits:
+
+```json
+{
+  "current_holds": [
+    "New modules, registered handlers, package resolution, deployment and end-to-end contracts require their own evidence.",
+    "Two targeted prior notes remain open; never inherit complete current Session lifecycle or PTY output semantics.",
+    "Delegated physical-store custody, exact identity, teardown and reopen test receipts remain open.",
+    "Caller enforcement, session ownership, execution coordination, persistence and recovery are not qualified.",
+    "Prior S1 body candidates checked by exact recorded digest and route identity; reused occurrences are not independent semantic votes.",
+    "Actual receipt validation, authority, delegated services, provider behavior, UI consumption and activation remain unproved.",
+    "Original population, read spans and approval scopes are historical. No complete current inventory or migrated data inferred.",
+    "No exact-head passing tests, compilation, regeneration or integration evidence.",
+    "Emission, projection, replay, queue lifecycle, resource use and live delivery remain unproved.",
+    "Deterministic generation, authored-schema parity, wire conformance, observer applicability and actual transport behavior remain unproved.",
+    "PRIOR_TARGETED_COMPARISON_NOT_COMPLETE",
+    "The inherited comparisons are explicitly targeted. Historical implementation observations remain historical; full current comparison and delegated behavior are not established.",
+    "Do not infer delegated implementation behavior, full import equivalence, authorization enforcement, current domain completeness or security guarantees.",
+    "Historical 472-path assigned population is not a complete current-baseline inventory; no unreferenced or newly extracted module is silently accepted."
+  ],
+  "historical_gaps": [
+    "Historical B-v3 gap record (current review status is in authority.basis): No semantic judge acceptance or runtime receipt yet; downstream L2-L4 work remains gated.",
+    "Historical B-v3 gap record (current review status is in authority.basis): No local product tests, generation, builds, or runtime operations were executed.",
+    "Historical B-v3 gap record (current review status is in authority.basis): 183 assigned entries remain inventory-only. The historical 190 surface-indexed modules have separate B-v3 full-read domain triage, which remains unjudged and does not establish all implementation/runtime behavior.",
+    "Historical B-v3 gap record (current review status is in authority.basis): Required oversized generated input retained; no unavailable runtime observation is relabeled absent or supplied with a fabricated version.",
+    "No current Atlas publication or consumer acceptance is conferred by source-content acceptance."
+  ]
+}
+```
+
+Original ordered source occurrence IDs (293); duplicates and order preserved:
+
+S1-R-0015, S1-R-0019, S1-R-0020, S1-R-0021, S1-R-0029, S1-R-0316, S1-R-0317, S1-R-0318, S1-R-0319, S1-R-0320, S1-R-0321, S1-R-0322, S1-R-0323, S1-R-0324, S1-R-0325, S1-R-0326, S1-R-0327, S1-R-0328, S1-R-0329, S1-R-0330, S1-R-0331, S1-R-0332, S1-R-0333, S1-R-0334, S1-R-0335, S1-R-0336, S1-R-0761, S1-R-0950, S1-R-0999, S1-R-1609, S1-R-1610, S1-R-1611, S1-R-1612, S1-R-1613, S1-R-1614, S1-R-1615, S1-R-1616, S1-R-1617, S1-R-1618, S1-R-1619, S1-R-1620, S1-R-1621, S1-R-1622, S1-R-1623, S1-R-1624, S1-R-1625, S1-R-1626, S1-R-1627, S1-R-1628, S1-R-1629, S1-R-1630, S1-R-1631, S1-R-1632, S1-R-1633, S1-R-1634, S1-R-1635, S1-R-1636, S1-R-1637, S1-R-1638, S1-R-1639, S1-R-1640, S1-R-1641, S1-R-1642, S1-R-1643, S1-R-1644, S1-R-1645, S1-R-1646, S1-R-1647, S1-R-1648, S1-R-1649, S1-R-1650, S1-R-1651, S1-R-1652, S1-R-1653, S1-R-1654, S1-R-1655, S1-R-1656, S1-R-1657, S1-R-1658, S1-R-1659, S1-R-1660, S1-R-1661, S1-R-1662, S1-R-1663, S1-R-1664, S1-R-1665, S1-R-1666, S1-R-1667, S1-R-1668, S1-R-1669, S1-R-1670, S1-R-1671, S1-R-1672, S1-R-1673, S1-R-1674, S1-R-1675, S1-R-1676, S1-R-1677, S1-R-1678, S1-R-1679, S1-R-1680, S1-R-1681, S1-R-1682, S1-R-1683, S1-R-1684, S1-R-1685, S1-R-1686, S1-R-1687, S1-R-1688, S1-R-1689, S1-R-1690, S1-R-1691, S1-R-1692, S1-R-1693, S1-R-1694, S1-R-1695, S1-R-1696, S1-R-1697, S1-R-1698, S1-R-1699, S1-R-1700, S1-R-1701, S1-R-1702, S1-R-1703, S1-R-1704, S1-R-1705, S1-R-1706, S1-R-1707, S1-R-1708, S1-R-1709, S1-R-1710, S1-R-1711, S1-R-1712, S1-R-1713, S1-R-1714, S1-R-1715, S1-R-1716, S1-R-1717, S1-R-1718, S1-R-1719, S1-R-1720, S1-R-1721, S1-R-1722, S1-R-1723, S1-R-1724, S1-R-1725, S1-R-1726, S1-R-1727, S1-R-1728, S1-R-1729, S1-R-1730, S1-R-1731, S1-R-1732, S1-R-1733, S1-R-1734, S1-R-1735, S1-R-1736, S1-R-1737, S1-R-1738, S1-R-1739, S1-R-1740, S1-R-1741, S1-R-1742, S1-R-1743, S1-R-1744, S1-R-1745, S1-R-1746, S1-R-1747, S1-R-1748, S1-R-1749, S1-R-1750, S1-R-1751, S1-R-1752, S1-R-1753, S1-R-1754, S1-R-1755, S1-R-1756, S1-R-1757, S1-R-1758, S1-R-1759, S1-R-1760, S1-R-1761, S1-R-1762, S1-R-1763, S1-R-1764, S1-R-1765, S1-R-1766, S1-R-1767, S1-R-1768, S1-R-1769, S1-R-1770, S1-R-1771, S1-R-1772, S1-R-1773, S1-R-1774, S1-R-1775, S1-R-1776, S1-R-1777, S1-R-1778, S1-R-1779, S1-R-1780, S1-R-1781, S1-R-1782, S1-R-1783, S1-R-1784, S1-R-1785, S1-R-1786, S1-R-1787, S1-R-1788, S1-R-1789, S1-R-1790, S1-R-1791, S1-R-1792, S1-R-1793, S1-R-1794, S1-R-1795, S1-R-1796, S1-R-1797, S1-R-1798, S1-R-1799, S1-R-1800, S1-R-1801, S1-R-1802, S1-R-1803, S1-R-1804, S1-R-1805, S1-R-1806, S1-R-1807, S1-R-1808, S1-R-1809, S1-R-1810, S1-R-1811, S1-R-1812, S1-R-1813, S1-R-1814, S1-R-1815, S1-R-1816, S1-R-1817, S1-R-1818, S1-R-1819, S1-R-1820, S1-R-1821, S1-R-1822, S1-R-1823, S1-R-1824, S1-R-1825, S1-R-1826, S1-R-1827, S1-R-1828, S1-R-1829, S1-R-1830, S1-R-1831, S1-R-1832, S1-R-1833, S1-R-1834, S1-R-1835, S1-R-1836, S1-R-1837, S1-R-1838, S1-R-1839, S1-R-1840, S1-R-1841, S1-R-1842, S1-R-1843, S1-R-1844, S1-R-1845, S1-R-1846, S1-R-1847, S1-R-1848, S1-R-1849, S1-R-1850, S1-R-1851, S1-R-1852, S1-R-1853, S1-R-1854, S1-R-1855, S1-R-1856, S1-R-1857, S1-R-1858, S1-R-1859, S1-R-1860, S1-R-1861, S1-R-1862, S1-R-1863, S1-R-1864, S1-R-1865, S1-R-1890, S1-R-1891, S1-R-1892, S1-R-1893, S1-R-1894, S1-R-1895, S1-R-1896
+
+````
+
+## R3-C05 — unchanged core data
+
+Core byte range [46370,51802); UTF-8 bytes 5432; SHA256 69dabc7d9d8c779e2aa62df3f4e2e365b0564277bd70153a20e0e0e8561ae56a. This is literal frozen data, not an instruction to recover old handles or open files.
+
+````
+## Pre-dispatch authorship correction record
+
+```json
+{
+  "schema": "genesis-s1-pre-dispatch-author-correction/v1",
+  "batch_id": "S1-121",
+  "key": "s1.api.session-contract",
+  "state": "REVISED_BEFORE_FIRST_DISPATCH_NOT_ADMITTED",
+  "reason": "Disambiguate Protocol annotation versus current Core coordination, and inline implementation versus retained context contract.",
+  "author_source": "Direct inspection of H/C sources; no judge result and no reserved oracle access.",
+  "previous_prepared_body": {
+    "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-85.json",
+    "ledger_git_blob_sha": "59210a609ea9077362690f8783c669e45de15593",
+    "selector": {
+      "key": "s1.api.session-contract",
+      "field": "candidate.body"
+    },
+    "sha256": "9a43c85410f0746aae9eb5a582fff8d306b3abb79140349ea417e3133ae2be44",
+    "byte_length": 6502
+  },
+  "candidate": {
+    "path": "_work/review121-session-contract.md",
+    "sha256": "ed01b806b845da757893e112a57cd0e8604c3daba81e58f86922ecf4c313d745",
+    "byte_length": 7039,
+    "git_blob_sha": "f7f2251a25fd9693ac4a770bbad6a3c7b91e4908"
+  },
+  "patches": [
+    {
+      "prepared_body_utf8_byte_offset": 3346,
+      "before": "Archive is described as a visibility toggle without stopping execution.",
+      "after": "The Protocol annotation still describes archive as a visibility toggle without stopping execution. That annotation is not a current Core behavior guarantee: the inspected current Core archive branch wraps archival in `stopped(..., {discardPending: true})`, delegated to `SessionLifecycle.stopped`, while restoration takes a separate branch. This is a source-level coordination seam; complete lifecycle and caller behavior remain unqualified."
+    },
+    {
+      "prepared_body_utf8_byte_offset": 5931,
+      "before": "The reused Session host comparison is targeted: archive/active-run coordination changed and the old direct context member was removed.",
+      "after": "The reused Session host comparison is targeted: archive/active-run coordination changed and the old inline context implementation was replaced by `...reads.api` delegation. The current public Interface still declares `context`, and its HTTP route remains present; this is not removal of that contract."
+    }
+  ],
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "evidence": [
+    {
+      "path": "packages/protocol/src/groups/session.ts",
+      "scope": "Current complete file, archive annotation and context route"
+    },
+    {
+      "path": "packages/core/src/session.ts",
+      "scope": "H 416–490; C 136–168, 347–351, 483–540; deliberately targeted"
+    }
+  ],
+  "original_ordered_reference_count": 8,
+  "original_ledgers_references_holds_preserved": true,
+  "downstream_impact": {
+    "dependent_keys": [
+      "s1.l3.ownership-impact-map",
+      "s1.l3.session-provider-flow",
+      "s1.l4.ownership-entry",
+      "s1.l4.safe-change",
+      "s1.subslice01.session-lifecycle.l2",
+      "s1.subslice04.integrated-impact",
+      "s1.subslice04.local-contracts",
+      "s1.subslice04.maintenance"
+    ],
+    "edges": [
+      {
+        "predecessor": "s1.api.session-contract",
+        "dependent": "s1.subslice01.session-lifecycle.l2"
+      },
+      {
+        "predecessor": "s1.api.session-contract",
+        "dependent": "s1.subslice04.local-contracts"
+      },
+      {
+        "predecessor": "s1.subslice01.session-lifecycle.l2",
+        "dependent": "s1.l3.session-provider-flow"
+      },
+      {
+        "predecessor": "s1.subslice04.local-contracts",
+        "dependent": "s1.subslice04.integrated-impact"
+      },
+      {
+        "predecessor": "s1.api.session-contract",
+        "dependent": "s1.subslice04.integrated-impact"
+      },
+      {
+        "predecessor": "s1.subslice04.integrated-impact",
+        "dependent": "s1.subslice04.maintenance"
+      },
+      {
+        "predecessor": "s1.subslice04.local-contracts",
+        "dependent": "s1.subslice04.maintenance"
+      },
+      {
+        "predecessor": "s1.subslice01.session-lifecycle.l2",
+        "dependent": "s1.l3.ownership-impact-map"
+      },
+      {
+        "predecessor": "s1.subslice04.local-contracts",
+        "dependent": "s1.l3.ownership-impact-map"
+      },
+      {
+        "predecessor": "s1.subslice04.integrated-impact",
+        "dependent": "s1.l3.ownership-impact-map"
+      },
+      {
+        "predecessor": "s1.l3.session-provider-flow",
+        "dependent": "s1.l4.safe-change"
+      },
+      {
+        "predecessor": "s1.subslice04.integrated-impact",
+        "dependent": "s1.l4.safe-change"
+      },
+      {
+        "predecessor": "s1.subslice01.session-lifecycle.l2",
+        "dependent": "s1.l4.safe-change"
+      },
+      {
+        "predecessor": "s1.l3.ownership-impact-map",
+        "dependent": "s1.l4.safe-change"
+      },
+      {
+        "predecessor": "s1.l3.session-provider-flow",
+        "dependent": "s1.l4.ownership-entry"
+      },
+      {
+        "predecessor": "s1.subslice04.integrated-impact",
+        "dependent": "s1.l4.ownership-entry"
+      },
+      {
+        "predecessor": "s1.subslice01.session-lifecycle.l2",
+        "dependent": "s1.l4.ownership-entry"
+      },
+      {
+        "predecessor": "s1.l3.ownership-impact-map",
+        "dependent": "s1.l4.ownership-entry"
+      }
+    ],
+    "state": "NO_AUTOMATIC_REBUILD_OR_APPROVAL"
+  },
+  "native_binding": "PENDING",
+  "product_tests_builds_generation": "NOT_RUN"
+}
+```
+
+
+
+````
+
