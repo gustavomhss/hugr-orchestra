@@ -82,12 +82,15 @@ export async function productHost() {
       return {
         tools: (yield* registry.materialize()).definitions.map((tool) => tool.name),
         seats: seats.ids,
-        executionHosts: hosts.all?.().map((host) => ({
-          id: host.id,
-          stateKey: host.stateKey,
-          provider: ExecutionHost.providerFor(host.id, hosts),
-          qualified: ExecutionHost.qualified(host),
-        })),
+        executionHosts: hosts.all?.().map((host) => {
+          const provider = ExecutionHost.providerFor(host.id, hosts)
+          return {
+            id: host.id,
+            stateKey: host.stateKey,
+            provider: provider === undefined ? undefined : String(provider),
+            qualified: ExecutionHost.qualified(host),
+          }
+        }),
       }
     }).pipe(Effect.provide(location))
   })
