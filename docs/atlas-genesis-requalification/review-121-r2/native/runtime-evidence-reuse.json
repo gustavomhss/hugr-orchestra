@@ -1,0 +1,200 @@
+{
+  "schema": "genesis.runtime.evidence-reuse.v1",
+  "operator": "/root",
+  "source_runtime_commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "qualified_runtime_commit": "9b0188b2be5ea69638dff8a44e3e931b4d6d8b10",
+  "release_id": "20261128-s4-runtime-noble-binding-v2",
+  "evidence_is_reused_not_new_execution": true,
+  "source_comparison": {
+    "base": "9b0188b2be5ea69638dff8a44e3e931b4d6d8b10",
+    "head": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+    "ahead_by": 5,
+    "behind_by": 0,
+    "changed_files": [
+      {
+        "path": ".github/workflows/genesis-runtime-qualification.yml",
+        "status": "modified"
+      },
+      {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/resume-20261128/runtime-qualification/ac08/mechanical-receipt.json",
+        "status": "added"
+      },
+      {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/resume-20261128/runtime-qualification/evidence/attempt-1/guards/guards.log",
+        "status": "removed"
+      },
+      {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/resume-20261128/runtime-qualification/evidence/common-ci.log",
+        "status": "removed"
+      },
+      {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/resume-20261128/runtime-qualification/evidence/historical-logs.json",
+        "status": "added"
+      },
+      {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/resume-20261128/runtime-qualification/evidence/run-46114652347/guards/guards.log",
+        "status": "removed"
+      },
+      {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/resume-20261128/runtime-qualification/evidence/run-46157365177/baseline-control.json",
+        "status": "added"
+      },
+      {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/resume-20261128/runtime-qualification/evidence/run-46157365177/corrected-control.json",
+        "status": "added"
+      },
+      {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/resume-20261128/runtime-qualification/evidence/run-46157365177/guards-receipt.json",
+        "status": "added"
+      },
+      {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/resume-20261128/runtime-qualification/evidence/run-46157365177/noble-control.json",
+        "status": "added"
+      },
+      {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/resume-20261128/runtime-qualification/evidence/run-46157365177/prepare-summary.json",
+        "status": "added"
+      },
+      {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/resume-20261128/runtime-qualification/evidence/run-46157365177/release-reviews.json",
+        "status": "added"
+      },
+      {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/resume-20261128/runtime-qualification/handoff-noble.json",
+        "status": "added"
+      },
+      {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/resume-20261128/runtime-qualification/input-lock.json",
+        "status": "modified"
+      },
+      {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/resume-20261128/runtime-qualification/qualification.py",
+        "status": "modified"
+      },
+      {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/runtime-release.json",
+        "status": "modified"
+      },
+      {
+        "path": "packages/core/test/economy/executor.test.ts",
+        "status": "modified"
+      }
+    ],
+    "product_source_dependency_or_lock_changes": false,
+    "basis": "All 17 changed paths were inspected: one qualification workflow, campaign documents/evidence/harness, and one Core executor test. No product implementation or dependency/lock path changed."
+  },
+  "references": [
+    {
+      "name": "release",
+      "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/runtime-release.json",
+      "git_blob_sha": "a3adbc8929cef34ecbfb5f7cbde6525e546019a0",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/runtime-release.json"
+    },
+    {
+      "name": "handoff",
+      "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/resume-20261128/runtime-qualification/handoff-noble.json",
+      "git_blob_sha": "083b4f0b889052d39768c2f4ee47bd8dc33cad6f",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/resume-20261128/runtime-qualification/handoff-noble.json"
+    },
+    {
+      "name": "prepare_summary",
+      "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/resume-20261128/runtime-qualification/evidence/run-46157365177/prepare-summary.json",
+      "git_blob_sha": "1024ffb5be98275d0c13ddb9639c0f63e6fa7c37",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/resume-20261128/runtime-qualification/evidence/run-46157365177/prepare-summary.json"
+    },
+    {
+      "name": "noble_control",
+      "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/resume-20261128/runtime-qualification/evidence/run-46157365177/noble-control.json",
+      "git_blob_sha": "fd8d1e17cf901ca649cb5727c3fc44210c18bbbc",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/resume-20261128/runtime-qualification/evidence/run-46157365177/noble-control.json"
+    },
+    {
+      "name": "policy_precedent",
+      "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/runtime/operations-v1/policy-provisioning-v1.json",
+      "git_blob_sha": "47d21cd72c2eebdb41887694980f0d956fd215f5",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/runtime/operations-v1/policy-provisioning-v1.json"
+    }
+  ],
+  "reusable_prepare_evidence": {
+    "verdict": "PASS_PREPARE_QUALIFICATION",
+    "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46157365177",
+    "scopes": [
+      {
+        "id": "S1-03",
+        "verdict": "PASS",
+        "artifacts": 12,
+        "observations": 694
+      },
+      {
+        "id": "S2",
+        "verdict": "PASS",
+        "artifacts": 13,
+        "observations": 626
+      }
+    ],
+    "real_permission_refusal": {
+      "verdict": "PASS",
+      "uid": 1001,
+      "path": "/home/runner/work/_temp/genesis-runtime-46157365177-1/data/s2-permission-refusal/.orchestra/skills/app-log-hygiene/SKILL.md",
+      "read_probe": "PermissionError",
+      "exit_code": 1,
+      "error": {
+        "kind": "error",
+        "error": "EACCES: permission denied, open '/home/runner/work/_temp/genesis-runtime-46157365177-1/data/s2-permission-refusal/.orchestra/skills/app-log-hygiene/SKILL.md'"
+      },
+      "candidate_created": false,
+      "restored_mode": "0o644",
+      "positive_roots_unchanged": true,
+      "operation_receipt": {
+        "path": "/home/runner/work/_temp/genesis-runtime-46157365177-1/evidence/s2-permission-refusal/receipt.json",
+        "byte_length": 1732,
+        "sha256": "32e1cf63d4d996ca680b57272abd21352078d957a758529edfd3f6d47a3228a2"
+      }
+    },
+    "limits": {
+      "ownership_input_max_bytes": 2097152,
+      "native_transport_reference_body_max_bytes": 8388608,
+      "cas_read_max_bytes": 67108864,
+      "stream_chunk_bytes": 8192,
+      "source_file_kind": "regular files only; symlinks in any component refused",
+      "unavailable_vs_absent": "oversize, access/read failures and unobservable roots produce unavailable at observer; absent needs corroborated negative lookup",
+      "universal_race_freedom": false,
+      "cross_package_build_dependencies_supported": false,
+      "implementation_hash_coverage": "candidate.implementation hashes only direct adapter, format, io, binding files; full runtime SHA/tree and transitive package/dependency pins must be recorded outside candidate."
+    }
+  },
+  "noble_control": {
+    "synthetic_fixture_only": true,
+    "refusal": "evaluation-candidate-drift",
+    "mathematical_hash_preserved": true,
+    "source_observations_and_entry_bindings_preserved": true,
+    "projection_preserved": true,
+    "restoration_and_original_candidate_reuse_asserted": true,
+    "scope": "Installed dependency identity and stale candidate refusal in the historical isolated fixture, not a new domain publication or production claim."
+  },
+  "actual_current_generated_input": {
+    "candidate_id": "876afe6972ca95f5c203e84e28868ec7514bbcc2f5510f0164ae9a80dc10dc81",
+    "key": "file:packages/client/src/generated/types.ts",
+    "byte_length": 485537,
+    "sha256": "55f55e327b82941fb4444d5d7cbbf7690a5448da0c11425e99610df7cfa94ad0",
+    "native_kernel_version": "d4c6136f508308e42b142b6bf3ccb11238737294f0bb02c12350cf8482693ff5",
+    "full_file_observed": true,
+    "split_or_hash_substitution": false,
+    "evidence": "prepared.json observations plus prepare-receipt.json and verification.json; current full source bytes were also checked against the recorded SHA256.",
+    "scope": "Closes the file-size observation obstacle for this exact file and runtime. It does not certify reader budget, consumer answers, binding, service behavior, or the full campaign."
+  },
+  "remaining": {
+    "exact_domain_binding": "NONE",
+    "domain_publication": "NOT_RUN",
+    "domain_index_read_consumer": "NOT_RUN",
+    "original_three_results": "BLOCKED",
+    "process_repair": "PENDING_PROSPECTIVE_SAME_PAIR",
+    "native_admissions": 0,
+    "historical_common_controls": "Not reclassified as current domain passes. Reuse only where implementation identity, inputs and claimed property are compatible."
+  }
+}

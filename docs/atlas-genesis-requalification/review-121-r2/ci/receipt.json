@@ -1,0 +1,70 @@
+{
+  "schema": "genesis.canonical-guard-receipt.v1",
+  "tested_commit": "011c5d8dfd62d67c5e8aede1c08231ab8105af78",
+  "workflow_commit": "6558b533b9545055cc0f64b79f65f898cd107225",
+  "workflow_branch": "genesis-guard-gene10",
+  "run_id": 48879730044,
+  "job_id": 150317825321,
+  "attempt": 1,
+  "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/48879730044",
+  "runner": "ubuntu-24.04",
+  "bun": "1.3.14",
+  "full_checkout": true,
+  "checkout_identity_verified_by_job": true,
+  "clean_tree_verified_before_guard": true,
+  "origin_dev_observed": "3357754bfc943daa6f2ece42b2d0eb37a437e73e",
+  "merge_base": "NOT_PRINTED_BY_THIS_JOB",
+  "command": "bun run check:guards --base origin/dev",
+  "conclusion": "success",
+  "rules": 78,
+  "changed_paths": 350,
+  "gate_findings": 0,
+  "warn_findings": 2,
+  "errors": 0,
+  "warnings": [
+    {
+      "rule": "large-file",
+      "path": "docs/atlas-genesis-requalification/native-api-preparation/input-materialization.json",
+      "disposition": "RETAIN_EXACT_PREEXISTING_CAMPAIGN_EVIDENCE",
+      "rationale": "The complete intake and materialization records preserve source identity, input mapping and reconstruction for the archived native candidate. They predate this R2 change and are reference evidence, not incidental build output or product runtime payload. The warning is advisory; no ignore or approval was applied."
+    },
+    {
+      "rule": "large-file",
+      "path": "docs/atlas-genesis-requalification/native-api-preparation/intake.json",
+      "disposition": "RETAIN_EXACT_PREEXISTING_CAMPAIGN_EVIDENCE",
+      "rationale": "The complete intake and materialization records preserve source identity, input mapping and reconstruction for the archived native candidate. They predate this R2 change and are reference evidence, not incidental build output or product runtime payload. The warning is advisory; no ignore or approval was applied."
+    }
+  ],
+  "guardrail_usage_skill": {
+    "commit": "011c5d8dfd62d67c5e8aede1c08231ab8105af78",
+    "path": ".orchestra/skills/guardrail-usage/SKILL.md",
+    "git_blob_sha": "c2333f8b46d780f6b52bba2ae9f6696e840d18a0"
+  },
+  "artifacts": [
+    {
+      "path": "job.log",
+      "bytes": 196944,
+      "sha256": "5ecafb565d5021c4b30204641bffea59878be9b127a35eaf0c076d2388495211",
+      "git_blob_sha": "f4110ad819853ea8a4d987058913b7bf7b9db438"
+    },
+    {
+      "path": "run.json",
+      "bytes": 14178,
+      "sha256": "cabad92e2c5d20d61c46feadce188339662ea818bcdc674aafaa38bbf509cb5f",
+      "git_blob_sha": "f5fcd3bd83e284ff5b03b33c75c263a62b3c4714"
+    },
+    {
+      "path": "jobs.json",
+      "bytes": 1387,
+      "sha256": "a65c1624ebb879b65db8c409c32522d467360c575123c590554929633fbcef89",
+      "git_blob_sha": "8eb678b624ef837a99aaf1049a517dbd81a865b0"
+    },
+    {
+      "path": "workflow.yml",
+      "bytes": 1057,
+      "sha256": "359ed1298d3074e2cb845988d813f828fd1adfd70d79e4bbc64d2dd7d2d96d32",
+      "git_blob_sha": "2bc341c5a068a024caf02f65e5b4269fb25dbce0"
+    }
+  ],
+  "scope": "Canonical repository guard on the exact tested commit only. The workflow lives on a separate control branch. Later evidence-only archive commits, semantic/process reviews, native binding, readers, consumers, publication and the full product suite are not thereby qualified."
+}

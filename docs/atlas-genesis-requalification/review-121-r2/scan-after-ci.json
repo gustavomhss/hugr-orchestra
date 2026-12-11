@@ -1,0 +1,70 @@
+{
+  "schema": "genesis.review.disclosure-scan-after-ci.v1",
+  "round_id": "S1-121-R2",
+  "custodian": "/root/gene10_custodian",
+  "recorded_at_utc": "2026-12-11T21:42:57.269872+00:00",
+  "state": "PUBLIC_DISCLOSURE_AND_IDENTITY_CHECK_PASSED",
+  "scope": "Exactly six explicitly designated CI/runtime-reuse records. This is disclosure/identity screening, not a third semantic vote or new runtime/CI qualification. These files are outside the R3 documentary transport.",
+  "files": [
+    {
+      "path": "ci/job.log",
+      "byte_length": 196944,
+      "sha256": "5ecafb565d5021c4b30204641bffea59878be9b127a35eaf0c076d2388495211",
+      "git_blob_sha": "f4110ad819853ea8a4d987058913b7bf7b9db438",
+      "disclosure_check": "PASS"
+    },
+    {
+      "path": "ci/run.json",
+      "byte_length": 14178,
+      "sha256": "cabad92e2c5d20d61c46feadce188339662ea818bcdc674aafaa38bbf509cb5f",
+      "git_blob_sha": "f5fcd3bd83e284ff5b03b33c75c263a62b3c4714",
+      "disclosure_check": "PASS"
+    },
+    {
+      "path": "ci/jobs.json",
+      "byte_length": 1387,
+      "sha256": "a65c1624ebb879b65db8c409c32522d467360c575123c590554929633fbcef89",
+      "git_blob_sha": "8eb678b624ef837a99aaf1049a517dbd81a865b0",
+      "disclosure_check": "PASS"
+    },
+    {
+      "path": "ci/workflow.yml",
+      "byte_length": 1057,
+      "sha256": "359ed1298d3074e2cb845988d813f828fd1adfd70d79e4bbc64d2dd7d2d96d32",
+      "git_blob_sha": "2bc341c5a068a024caf02f65e5b4269fb25dbce0",
+      "disclosure_check": "PASS"
+    },
+    {
+      "path": "ci/receipt.json",
+      "byte_length": 3289,
+      "sha256": "63335d170ab03e0f8ee6b1e07eaa572083c2a6cbc2bbd90948b033c8d34430f6",
+      "git_blob_sha": "2c57dca81c7842dcef9544fa3fcaec110195101e",
+      "disclosure_check": "PASS"
+    },
+    {
+      "path": "native/runtime-evidence-reuse.json",
+      "byte_length": 10597,
+      "sha256": "48de442eaaab24a6eb6edd3d624b1b9c2998fbe781a6d5931c7a6df16abcd685",
+      "git_blob_sha": "7a24ef972729c54a06aedb5088b68c6fd0298d29",
+      "disclosure_check": "PASS"
+    }
+  ],
+  "file_count": 6,
+  "reserved_content_or_answers_found": false,
+  "unmasked_github_token_or_private_key_shape_found": false,
+  "prior_scans_changed": false,
+  "R3_packet_changed": false,
+  "runtime_or_guard_executed_by_scanner": false,
+  "semantic_vote_created": false,
+  "checks": [
+    "Full byte and decoded JSON-string screening against original reserved expectation/error formulations and reserved object structures.",
+    "Exact SHA256 and Git blob identities calculated for each public artifact.",
+    "Workflow, receipt and runtime-reuse prose read; large log scanned in full without claiming a new semantic adjudication of its test/guard output.",
+    "No source, review, native result, policy or gate was changed."
+  ],
+  "limits": [
+    "No formal information-flow guarantee is claimed.",
+    "The guard and runtime reuse properties are the operator original claims/evidence, not new decisions by this scanner.",
+    "Subsequent file changes require a separate immutable receipt."
+  ]
+}
