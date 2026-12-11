@@ -1,0 +1,84 @@
+{
+  "schema": "genesis-obligation-set/v1",
+  "original_candidate": "c313ecbe9f1d09ac3a5ebb58ba9478243344bfe7481c0ee35b3056130a29df04",
+  "original_contract": "3503d5acc84be88be7ec60ed768745bb7d75c9121c62597d9c51788df0af6bc3",
+  "criteria": [
+    "GO-A1",
+    "GO-A2",
+    "GO-A3",
+    "GO-A4",
+    "GO-A5",
+    "GO-A6",
+    "GO-A7",
+    "GO-I1",
+    "GO-I2",
+    "GO-I3",
+    "GO-I4",
+    "GO-I5",
+    "GO-I6",
+    "GO-I7",
+    "GO-I8",
+    "AC-01",
+    "AC-02",
+    "AC-03",
+    "AC-04",
+    "AC-05",
+    "AC-06",
+    "AC-07",
+    "AC-08",
+    "AC-09",
+    "AC-10",
+    "CC-1",
+    "CC-2",
+    "CC-3",
+    "CC-4",
+    "CC-5",
+    "CC-6",
+    "CC-7",
+    "SC-1",
+    "SC-2",
+    "SC-3",
+    "SC-4",
+    "SC-5",
+    "QS-1",
+    "QS-2",
+    "QS-3",
+    "QS-4",
+    "QS-5",
+    "QS-6",
+    "DOD-1",
+    "DOD-2",
+    "DOD-3",
+    "DOD-4",
+    "DOD-5",
+    "DOD-6",
+    "DOD-7",
+    "runtime-import-binding"
+  ],
+  "normative_refs": [
+    {
+      "commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+      "path": ".orchestra/skills/execute-genesis/references/transport.md",
+      "sha256": "02dbf78b9eb76c894d07c9e498704d2260157b7b10d5e1d159a0fd1037e73e3c"
+    },
+    {
+      "payload_path": "evaluation-plan-payload/normative/evaluation-admission.md",
+      "sha256": "1ec5b3e0deb36a0b793621b75263f36fed4e4e94889ae56951de36c66e2c29e3"
+    },
+    {
+      "payload_path": "evaluation-plan-payload/normative/evaluation-admission-criteria-v1.json",
+      "sha256": "fe3d5a382e705da7fb2464bf9c62f52be410313bdbbaae3263d3f158470ac392"
+    },
+    {
+      "payload_path": "evaluation-plan-payload/public/consumer-public-cases.json",
+      "sha256": "bcfeb4097dfaf6a02e8babc61b8f2dfb47055d7af2ac2620afc4e9517b471c16"
+    }
+  ],
+  "oracle_refs": [
+    {
+      "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/oracle-index.json",
+      "sha256": "99a85fae87218a021642a66a26335c9ef1bedc86f5baeea28951e820de701618"
+    }
+  ],
+  "status": "PENDING_FINAL_EVIDENCE"
+}

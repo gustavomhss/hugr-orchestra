@@ -1,0 +1,24 @@
+{
+  "schema": "genesis-evaluation-operation/v1",
+  "operation": "prepare",
+  "argv": [
+    "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed/bin/bun",
+    "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed/modules/atlas/scripts/genesis-evaluation.ts",
+    "prepare",
+    "/workspace/scratch/c9b200e3f6e3/runtime-review121-evaluation",
+    "evaluation-plan-payload/plan.json",
+    "/workspace/scratch/c9b200e3f6e3/review121-evaluation/prepared.json"
+  ],
+  "cwd": "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed/modules/atlas",
+  "started_at_utc": "2026-12-11T22:53:35.947643+00:00",
+  "completed_at_utc": "2026-12-11T22:53:47.174346+00:00",
+  "duration_seconds": 11.226,
+  "exit_code": 0,
+  "stdout_bytes": 585404,
+  "stdout_sha256": "de5d1983db5e7ffcb52a0cfeec2ffa7fddc95fbe6094ea3062a0c992835c228c",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "product_tests": "NOT_RUN",
+  "admissions": 0,
+  "consumers": 0
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "genesis.public-custody-scan.v1",
+  "state": "PUBLIC_ALLOWLIST_VERIFIED",
+  "custodian": "/root/gene10_custodian",
+  "scope": "One explicit public clarification plus this scan; no carrier or runtime access.",
+  "files": [
+    {
+      "path": "review121-r3/evaluation-carrier-materialization-clarification.json",
+      "byte_length": 2032,
+      "sha256": "b70a638b9a56e57ecdd881794299b898b535d6e2bcc1ec6b41445e099c223182",
+      "git_blob_sha": "8f2a4727d10e75ce46f8b48333cea0f820cb6371",
+      "reserved_formulations_found": 0
+    }
+  ],
+  "original_receipt_sha256_unchanged": "e250ab54891a653e96cbf50230d8acad25d65e62a58132b5b7d4ffe10d94e207",
+  "original_combined_scan": {
+    "path": "review121-r3/scan-native-evaluation-materialization.json",
+    "byte_length": 24131,
+    "sha256": "bd80884d9538b4f5888206931d79821ab8055cbcf8be08ed23f4c9fc4437e82b",
+    "git_blob_sha": "6fb7ea2502e32ea84c504e5d3e01d7e330ae8414"
+  },
+  "disclosure_review": "The clarification corrects the file-I/O wording and contains only public operational/custody metadata, no reserved answers or object bodies.",
+  "new_semantic_or_admission_vote": false,
+  "carrier_mutated": false,
+  "scan_self_screened": true
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "genesis.review.public-disclosure-scan.v1",
+  "round_id": "S1-121-R3",
+  "custodian": "/root/gene10_custodian",
+  "recorded_at_utc": "2026-12-11T22:04:53.910728+00:00",
+  "scope": "Exactly the two named post-dispatch operator receipts. No third semantic vote or runtime qualification.",
+  "state": "PUBLIC_DISCLOSURE_AND_IDENTITY_CHECK_PASSED",
+  "files": [
+    {
+      "path": "delivery-receipt.json",
+      "byte_length": 30935,
+      "sha256": "bf1430fcafdf45a06e67609679a3a5a93b7fe8aa31a1ee5991d8aefee22b79bc",
+      "git_blob_sha": "ee47c13b72adf0a6953ee08cf167ed6560bde57b",
+      "disclosure_check": "PASS"
+    },
+    {
+      "path": "opaque-runtime-copy.json",
+      "byte_length": 1744,
+      "sha256": "d2028e2ff2090b7e1579257b186fd868c928d75d091b42d54ab1077368c02f5a",
+      "git_blob_sha": "c8b63152d6a40b4ed3ccc119c9b9998dc2579812",
+      "disclosure_check": "PASS"
+    }
+  ],
+  "file_count": 2,
+  "reserved_expected_or_critical_error_formulations_found": false,
+  "reserved_object_carriers_found": false,
+  "raw_and_decoded_JSON_strings_screened": true,
+  "semantic_decision_created": false,
+  "native_operation_executed": false,
+  "prior_scans_changed": false,
+  "frozen_preparation_changed": false,
+  "limits": [
+    "No formal information-flow guarantee.",
+    "Source identities and receiver acknowledgments are not host-exported message-payload hashes.",
+    "Subsequent changes require a separate immutable scan."
+  ]
+}

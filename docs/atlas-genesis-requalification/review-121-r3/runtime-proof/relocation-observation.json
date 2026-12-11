@@ -1,0 +1,11 @@
+{
+  "schema": "genesis-evaluation-runtime-relocation-observation/v1",
+  "actual_runtime_identity_function_executed": true,
+  "entries": 1172,
+  "exact_bytes_equal_ci": true,
+  "sha256": "30719c33f328d0a12ef752a72dae2ade3aedf5904e974ad02891a9fabb9fa398",
+  "ci_run": 48890248054,
+  "source_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "product_tests_run_locally": false,
+  "scope": "Installed declared runtime identity preserved after relocation; not a semantic/admission/consumer result."
+}

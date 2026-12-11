@@ -1,0 +1,71 @@
+{
+  "schema": "genesis-native-operation/v1",
+  "operation": "prepare",
+  "phase": "FINAL_R3_BOUNDED_DOCUMENTARY_METADATA_OPERATIONS_AND_CAMPAIGN_PENDING",
+  "started_at_utc": "2026-12-11T22:47:28.236485+00:00",
+  "completed_at_utc": "2026-12-11T22:47:36.311308+00:00",
+  "duration_seconds": 8.073,
+  "argv": [
+    "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed/bin/bun",
+    "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed/modules/atlas/scripts/genesis-native.ts",
+    "prepare",
+    "/workspace/scratch/c9b200e3f6e3/runtime-review121-r3",
+    "genesis-api/native-package-review121-r3-documentary.json",
+    "/workspace/scratch/c9b200e3f6e3/review121-r3/native/prepared.json"
+  ],
+  "cwd": "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed",
+  "exit_code": 0,
+  "invocation_failure": null,
+  "runtime_source_revision_asserted_by_caller": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "runtime_files_rechecked": [
+    {
+      "relative_path": "bin/bun",
+      "byte_length": 91802480,
+      "sha256": "a8f9ebd1770ddc8e55dab7a68d4ec1ec1eebf374bb97cc65cf2c3cb373fc6791"
+    },
+    {
+      "relative_path": "modules/atlas/scripts/genesis-native.ts",
+      "byte_length": 3004,
+      "sha256": "18dc473b79c9bf986f07677bdba728d38490e0df36e6a39763f3765f422af3ce"
+    },
+    {
+      "relative_path": "modules/atlas/packages/adapter-io/src/genesis-native.ts",
+      "byte_length": 12432,
+      "sha256": "07c8103ef3809ff6d91e8678fa4193e397706a93f7705fc990aaa29d32d44a84"
+    },
+    {
+      "relative_path": "modules/atlas/packages/adapter-io/src/genesis-native-format.ts",
+      "byte_length": 13356,
+      "sha256": "fe68c090812df6c15fc2dab9d36ec79315e8198908bc7e8570859454da600e21"
+    },
+    {
+      "relative_path": "modules/atlas/packages/adapter-io/src/genesis-native-io.ts",
+      "byte_length": 4162,
+      "sha256": "04d04c1ad64d5f8f916d5416df650d23e13aba997ad19baf78e6ec32e9397983"
+    },
+    {
+      "relative_path": "modules/atlas/packages/adapter-io/src/genesis-native-binding.ts",
+      "byte_length": 5198,
+      "sha256": "ef424a0b5bdb9590f48b8b21b418de1aa033189578790c0bb93a92e1c1d38021"
+    }
+  ],
+  "assembly_sha256": "140a78ec77989f46a0ed6c89a59f7e80fc3d02c5a769dcbec3bd8aaf86b4d4ce",
+  "package_sha256": "ae7d30da7c43107dfa9e058665396917aa55a4b6326a2e622878cfcf55f1edbd",
+  "prior_candidate_id": "876afe6972ca95f5c203e84e28868ec7514bbcc2f5510f0164ae9a80dc10dc81",
+  "prior_prepared_sha256": "84a108964baa8425f99a9467d0d333807ca94ba6b5327365aeed14da063f91e5",
+  "stdout_bytes": 455076,
+  "stdout_sha256": "3d8a9db58446cc09fa1e6294e53a3699c20f03e5cac07901dd2da8b858d7e92c",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "candidate_written": true,
+  "native_admissions_created": 0,
+  "product_tests": "NOT_RUN",
+  "runtime_binding": "NONE",
+  "evaluation": "NOT_RUN",
+  "publication": "NOT_RUN",
+  "activation": "NOT_RUN",
+  "consumer": "NOT_RUN",
+  "prepared_bytes": 568019,
+  "prepared_sha256": "8fabb219474d4b7398f9a04cd0f3bc2b98ec827afb504acad3ca448c701db9f6",
+  "candidate_id": "c313ecbe9f1d09ac3a5ebb58ba9478243344bfe7481c0ee35b3056130a29df04"
+}

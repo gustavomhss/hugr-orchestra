@@ -1,0 +1,468 @@
+{
+  "schema": "genesis.public-custody-scan.v1",
+  "state": "PUBLIC_ALLOWLIST_VERIFIED_AWAITING_REMOTE_FREEZE",
+  "recorded_at_utc": "2026-12-11T23:09:10.100520+00:00",
+  "custodian": "/root/gene10_custodian",
+  "scope": "Disclosure, byte identities and mechanical transport consistency only. No admission sufficiency judgment or new vote.",
+  "file_count": 34,
+  "total_public_bytes": 1128291,
+  "allowlist_construction": {
+    "checksum_file": {
+      "path": "review121-evaluation/admission-request/artifact-checksums.json",
+      "byte_length": 5016,
+      "sha256": "eb4fa65b78aa11cdb508f40178b1f0b13d3da05568200c915ed9630dc01df5a2",
+      "git_blob_sha": "96838fda07ef323e180116581f18cad4d4436690"
+    },
+    "manifest": {
+      "path": "review121-evaluation/admission-request/manifest.json",
+      "byte_length": 7575,
+      "sha256": "ed8332724e6562b0d3505da3338b84e73df2b41a7fdc64d3d93a1c19e9ac05b2",
+      "git_blob_sha": "da3128ceb009e34c741db40ca896ef32f2fc2c64"
+    },
+    "listed_artifacts": 31,
+    "checksum_file_itself": 1,
+    "explicit_additional_public_files": [
+      "staging/CURRENT-r3.md",
+      "native-consumers/query-atlas.py"
+    ],
+    "directory_wide_discovery_used": false
+  },
+  "files": [
+    {
+      "path": "review121-evaluation/admission-request/request.md",
+      "byte_length": 6120,
+      "sha256": "c8158bc94ecb9a2060be522c2d7c8d550c8ce64b26ad8d8d431b0966621edb3a",
+      "git_blob_sha": "7cc331fb1e9853191db1fc273b651dabf92b7882",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/admission-request/binding-rows.json",
+      "byte_length": 15016,
+      "sha256": "4819f61340ed0d8497ddb55a47373f60b52c79150d2801e335d70f9a890a328c",
+      "git_blob_sha": "18e4ced2d5d76fa89b43e488a7c3f4a7bcdd0496",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/admission-request/consumer-cases-projection.json",
+      "byte_length": 6872,
+      "sha256": "ae7e119c07af552f6c0c8c0aee9dbfd9e908aea38e52d8759dab2b40e289c72d",
+      "git_blob_sha": "339ae0e0579b7358ff14807d2a3bbd95f950f06e",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/admission-request/response-schema.json",
+      "byte_length": 13918,
+      "sha256": "d62f4ef3d9f9bc9a37375eaf78ec032d71ebd7bf14cdd54344052541ae0f8d6d",
+      "git_blob_sha": "b6e45d4eb281d0e54b4d0731dfe049ce8a348693",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/admission-request/disclosure.json",
+      "byte_length": 24889,
+      "sha256": "4fcdc688e010515e905721762c058e6bfb2b28d05e7850672a17b3628558736e",
+      "git_blob_sha": "7882b73d49255101eaf76045f7395b53c9d0ae52",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/admission-request/blocks/block-01.md",
+      "byte_length": 18347,
+      "sha256": "ad4b5a7091cb11b348b0a0a39355e4f69cf0fd3a666e568a71d98b686afd285f",
+      "git_blob_sha": "2a816a97b36fb0f2877624417e2b4b44849010f5",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/admission-request/blocks/block-02.md",
+      "byte_length": 12556,
+      "sha256": "1ca718819593ac101d525fd4157fd821453606ab8eaf3aa6e0573c21d0a8585d",
+      "git_blob_sha": "11ac9f90a4764b3750e26b98ff1c035c615a3653",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/admission-request/blocks/block-03.md",
+      "byte_length": 20422,
+      "sha256": "d28027aab4c86292106489b0f905652974551855ab6c8b76e55146aaf86222a3",
+      "git_blob_sha": "3a9fcb372e54dd99eb9d9579ff0286c381f8b1f2",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/admission-request/blocks/block-04.md",
+      "byte_length": 17503,
+      "sha256": "e90fa2feab47b10567cec7230709b60cec8f4117e673fa38b4a3ad033f73d0d5",
+      "git_blob_sha": "ecbfac505fc744b5684d014feec5f001d2c0c536",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/admission-request/blocks/block-05.md",
+      "byte_length": 20858,
+      "sha256": "2acf40c534a2ddd1c9094e507c706d8da13059df6d02d3e75105953e8acc7e41",
+      "git_blob_sha": "c4c6b206f21a83098dd430345d048d12d6a85753",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/admission-request/blocks/block-06.md",
+      "byte_length": 19362,
+      "sha256": "9687d1c4b238489c15927a05755ed1d94e8722ae2558af5bd24a6d2cc7954d29",
+      "git_blob_sha": "8f56a6c5b13c57adb2f01df168abad6bf8c8781e",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/admission-request/blocks/block-07.md",
+      "byte_length": 17472,
+      "sha256": "c11daada989129734eca0df97c22dc8686179f68ad460bc947f800627a597f9d",
+      "git_blob_sha": "a2482a69e8e29033ff1957ae04a7afcc5b6c2c9b",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/admission-request/blocks/block-08.md",
+      "byte_length": 21017,
+      "sha256": "671a694d3832cc031175753e4048e655a43eb99767075d91064f5a203e41938f",
+      "git_blob_sha": "380534567ec0ea71d5ccbb453dbbeeccc4ccaba0",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/admission-request/blocks/block-09.md",
+      "byte_length": 14983,
+      "sha256": "47f3ac13cba3d3c059240491d4a1ab61eee8b8dc482b80f17763307c1f8446f7",
+      "git_blob_sha": "887d8e2586c2bd056ff1ce326bdaa1c463a4c799",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/admission-request/blocks/block-10.md",
+      "byte_length": 23539,
+      "sha256": "af0c4c63b59601d9a6f6edcde0fb74ca6f8b4c3f36e2f181baecd214fe60619d",
+      "git_blob_sha": "0d01631839738001cc6b17ef09a7f8e09b339b80",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/admission-request/blocks/block-11.md",
+      "byte_length": 24347,
+      "sha256": "9ccb4d24e44298eaf1a6052a5229cbd59041df75f893dfe18e39a01b38e945af",
+      "git_blob_sha": "7b303a29b8636d59bcdf143e9eb1f15e0b73c9c7",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/admission-request/blocks/block-12.md",
+      "byte_length": 22401,
+      "sha256": "d1c06ca028c87a5098d35abbae4b6da3c64b791dca4a9fd95841a7e7c87977a6",
+      "git_blob_sha": "5371d5c5bae682dd462e8578d655a1ab0e97660f",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/admission-request/blocks/block-13.md",
+      "byte_length": 23989,
+      "sha256": "8b2250ac4b8090af19ef857b9a379e7e5246b513f6e707f1c89e0db37c41e30f",
+      "git_blob_sha": "f4cd0b32d4c965409f9a2c949278bbed3e6e3eae",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/admission-request/blocks/block-14.md",
+      "byte_length": 24008,
+      "sha256": "7a4e943ea7f03b1ac06009f8d23c5fa461225d56d45f8492b45d0a8041ccb0f7",
+      "git_blob_sha": "47a7e0fb59da5f76ba1c26175557ca7aad136991",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/admission-request/blocks/block-15.md",
+      "byte_length": 23112,
+      "sha256": "db428d776a5c296d8520fdacc95476a135145a192201cbe89451e452b94a2d63",
+      "git_blob_sha": "8d6b88a413c2b1ea99a0099092074a5e2d06775f",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/admission-request/blocks/block-16.md",
+      "byte_length": 13264,
+      "sha256": "c475e97864d1816db1a1ad2a7f41a0d9feeb6e51ecf94a5e847982280eeb29aa",
+      "git_blob_sha": "e62c2df146f7be29d570a36efd4af2b43f96a771",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/admission-request/blocks/block-17.md",
+      "byte_length": 22946,
+      "sha256": "fa30dbf65f69ebec1d3a83b249ea3c9aa8307ead1767d8ff40baed1acefd7852",
+      "git_blob_sha": "93b8583da800531d6c710f70914a4b3d663b8ecf",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/admission-request/blocks/block-18.md",
+      "byte_length": 18237,
+      "sha256": "4a3071b780a17018521d3dd4057961c8176c40ac00c735d6c4fdfaae5f8627fd",
+      "git_blob_sha": "f0a4813fcbb1a554fc00e0d4008736dbf45b74db",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/admission-request/blocks/block-19.md",
+      "byte_length": 13803,
+      "sha256": "2f43a703af07688fa7de5e5ce17cef91118417357c6cd7192d09ace7d1cd1518",
+      "git_blob_sha": "735dba8c367fc598d7d2e6f20ce965e03b489f18",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/admission-request/blocks/block-20.md",
+      "byte_length": 20633,
+      "sha256": "89c028f1418dcc8db3dd2d3071a4dd754ff710dc23087c027867752fa7402510",
+      "git_blob_sha": "aff28d1ed37b8b8eba18783cefc46c837d9f2085",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/admission-request/packet.md",
+      "byte_length": 392818,
+      "sha256": "e47e04b560b39af769165021c2af96b8fcbfc59e6f7de9f9784a0f64cdbef168",
+      "git_blob_sha": "5dc25b6f1175611dd20b5c62263bf2715bf33176",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/admission-request/sources-manifest.json",
+      "byte_length": 25138,
+      "sha256": "25e1e54a286d33d4f603a2430e5ea5c2a7aa794ba9f3ffc01b741436bf8dffe8",
+      "git_blob_sha": "faac835ec9747403bc20e0ba9b3131b71fecbcac",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/admission-request/section-map.json",
+      "byte_length": 25671,
+      "sha256": "212e34e240a15c126da36f1f478a5eecf441dbb484650d0f3097206a8eece51f",
+      "git_blob_sha": "21cdfddeae1925ecd1afe46fe76d4d9785205ab6",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/admission-request/manifest.json",
+      "byte_length": 7575,
+      "sha256": "ed8332724e6562b0d3505da3338b84e73df2b41a7fdc64d3d93a1c19e9ac05b2",
+      "git_blob_sha": "da3128ceb009e34c741db40ca896ef32f2fc2c64",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/admission-request/README.md",
+      "byte_length": 1552,
+      "sha256": "12676aea95d420efb661d9530f7f558769aa99c0fa204a05b7c7bf548484f475",
+      "git_blob_sha": "cb88c8cc526e6a06618c6d5d19d483b1aff4ad8a",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/admission-request/assemble-request.py",
+      "byte_length": 35700,
+      "sha256": "6bc4f08e1453e3abb82401face5b1cd5ea549cf42be8ce48048295d84881543c",
+      "git_blob_sha": "c2f3cdfd6586ffa1e78b305f11e4b16a309109cd",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/admission-request/artifact-checksums.json",
+      "byte_length": 5016,
+      "sha256": "eb4fa65b78aa11cdb508f40178b1f0b13d3da05568200c915ed9630dc01df5a2",
+      "git_blob_sha": "96838fda07ef323e180116581f18cad4d4436690",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "staging/CURRENT-r3.md",
+      "byte_length": 168203,
+      "sha256": "0bf42c4e6c24dcef0610330567d27f670865be7cc4af46c3386d0258b1bc5bda",
+      "git_blob_sha": "11fe7005ba82e5d25c7663b3ab1ccd2c284b0586",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "native-consumers/query-atlas.py",
+      "byte_length": 7004,
+      "sha256": "f60ef84a8d6a7c864a130df516b3749bdd3f8de19db28aff0260dddd2d82e533",
+      "git_blob_sha": "4806d0e35ebb002a485477fdbfc5d8751b4ed52e",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    }
+  ],
+  "oracle_identity": {
+    "byte_length": 17333,
+    "sha256": "d6966c3eb500b6c2061cef8ced0cb57de3ab253bc1744ee83cf1489f3ad63023"
+  },
+  "methods": [
+    "Mechanically screen complete raw UTF-8 byte streams and decoded JSON string values in the explicit 34-file allowlist against original protected formulations and complete reserved carriers.",
+    "Screen recognized credential/private-key patterns and inspect public request/disclosure/scope metadata and the two added public artifacts for disclosure context.",
+    "Verify every checksum row, all 20 manifest block identities and caller-supplied manifest/packet/CURRENT/query-bridge identities.",
+    "Verify that packet.md is exactly the ordered 20 block byte streams joined by one LF between adjacent blocks.",
+    "Recheck all allowlist sources unchanged before writing this separate immutable receipt. No packet file is changed."
+  ],
+  "transport_identity_checks": {
+    "packet_sha256": "e47e04b560b39af769165021c2af96b8fcbfc59e6f7de9f9784a0f64cdbef168",
+    "packet_byte_length": 392818,
+    "manifest_sha256": "ed8332724e6562b0d3505da3338b84e73df2b41a7fdc64d3d93a1c19e9ac05b2",
+    "block_count": 20,
+    "block_payload_bytes": 392799,
+    "inter_block_lf_bytes": 19,
+    "maximum_block_bytes": 24347,
+    "ordered_blocks_plus_separators_equal_packet": true,
+    "all_checksum_file_rows_match": 31,
+    "manifest_public_state": "PREPARED_FOR_ROOT_REVIEW_NOT_FROZEN_NOT_SCANNED_NOT_DISPATCHED",
+    "state_interpretation": "The assembly-time NOT_SCANNED/NOT_FROZEN/NOT_DISPATCHED label is preserved as original history. This separate receipt records the later custody scan; no remote freeze or delivery is claimed here."
+  },
+  "requested_scope_as_declared": {
+    "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+    "prepared_sha256": "0f142e3c2bafdce7fd061b95565010c8944bbe9372466fa1401cd260c23dba85",
+    "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+    "judges": [
+      "/root/gene10_custodian/review121_j1",
+      "/root/gene10_custodian/review121_j2"
+    ],
+    "criteria": [
+      "ADMIT-EXACT-TRANSFORM",
+      "ADMIT-SOURCE-BINDINGS",
+      "ADMIT-SEMANTIC-SCOPE",
+      "ADMIT-ISOLATED-PLAN"
+    ],
+    "entries": 9,
+    "cells_per_judge": 36,
+    "final_obligations": 51,
+    "final_obligation_status": "PENDING_FINAL_EVIDENCE",
+    "created_decisions": 0,
+    "admissions": 0,
+    "consumer_operations": 0
+  },
+  "mechanical_crosscheck": {
+    "agent": "/root/gene10_custodian/r3_public_extract",
+    "role": "Public identity and literal coverage only; not a judge and not a third vote.",
+    "scope": "Only checksum/manifest allowlisted public files. No outside source preimages, carrier, reserved content, runtime or mutation.",
+    "discrepancies_reported": 0,
+    "section_identifiers_once_in_manifest_order": 61,
+    "whole_body_count": 9,
+    "whole_body_bytes": 66131,
+    "body_payload_hashes_match_internal_source_and_binding_records": true,
+    "plan_parts": 6,
+    "plan_contiguous_coverage": [
+      0,
+      107581
+    ],
+    "reconstructed_plan_sha256": "fcc98d4800e4bc513f4cc31bef26eebb9dc1a8aab4ed00928d9656707250a143",
+    "four_criteria_full_object_bytes": 1560,
+    "protocol_and_51_obligation_object_integrity_checked": true,
+    "declared_source_partition": {
+      "total": 73,
+      "full_literal": 30,
+      "partial_or_omitted": 43,
+      "not_transmitted_subset": 33
+    },
+    "full_literal_source_reconstructions_matched_to_declared_identities": 30,
+    "inherited_excerpt_count": 15,
+    "inherited_excerpt_bytes": 49344,
+    "standalone_json_equivalences": [
+      "AR-BINDINGS",
+      "AR-CONSUMERS",
+      "AR-RESPONSE",
+      "AR-DISCLOSURE"
+    ],
+    "literal_framing": "Each of the 50 literal segments has one additional LF immediately before END_LITERAL. That LF belongs to framing; declared payload length/hash excludes it. The block and packet hashes cover framing as actually stored.",
+    "limit": "Internal byte/identity correlation is not independent retrieval or authentication of omitted preimages, and is not an ADMIT sufficiency assessment."
+  },
+  "all_public_files_no_reserved_content_detected": true,
+  "source_artifacts_modified": false,
+  "carrier_read_or_modified": false,
+  "runtime_or_assembly_or_query_scripts_executed": false,
+  "judge_contact": false,
+  "actual_dispatch": false,
+  "new_votes": false,
+  "original_reserved_objects_unchanged": true,
+  "scan_receipt_self_screened": true,
+  "limitations": [
+    "Known formulation/carrier/credential screening is bounded to the actual bytes and patterns; it is not a universal guarantee against all possible disclosures.",
+    "Packet projections and omissions are declared by its assembly records. Source identity and transport consistency do not establish sufficiency of any ADMIT criterion; the two existing judges retain all decision options.",
+    "The query bridge is a public script inspected as text only. No consumer operation, product result, execution result or budget observation is created by this scan.",
+    "The requested remote commit and blob verification must precede actual literal delivery. No such freeze or delivery is inferred from this local scan."
+  ]
+}

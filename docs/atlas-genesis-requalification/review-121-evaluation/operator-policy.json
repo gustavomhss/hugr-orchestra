@@ -1,0 +1,14 @@
+{
+  "schema": "ownership-evaluation-policy/v1",
+  "root": "/workspace/scratch/c9b200e3f6e3/runtime-review121-evaluation",
+  "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+  "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e",
+  "evaluationCandidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+  "scope": "orchestra.s1",
+  "actor": "/root",
+  "operations": [
+    "admit"
+  ],
+  "consumer": null
+}

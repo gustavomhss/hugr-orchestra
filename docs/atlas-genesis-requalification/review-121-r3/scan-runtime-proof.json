@@ -1,0 +1,215 @@
+{
+  "schema": "genesis.public-custody-scan.v1",
+  "state": "PUBLIC_ALLOWLIST_VERIFIED",
+  "recorded_at_utc": "2026-12-11T22:46:13.956857+00:00",
+  "custodian": "/root/gene10_custodian",
+  "scope": "Disclosure, exact public file identity and internal metadata consistency only. No new semantic, admission, operational or campaign vote.",
+  "authorized_directory": "review121-r3/runtime-proof/",
+  "file_count": 13,
+  "total_public_bytes": 311789,
+  "files": [
+    {
+      "path": "review121-r3/runtime-proof/README.md",
+      "byte_length": 2582,
+      "sha256": "c49b61cf8e4a9f3bce44d8a514cb25c9de1f431eb7897079a1a000df226e2a06",
+      "git_blob_sha": "d6e4cd39e5b7a420b7c74b6ee4dc57d25399a236",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-r3/runtime-proof/artifact-intake.json",
+      "byte_length": 1373,
+      "sha256": "bc8bfed764744a44e17cbd6b1b1539be1241afaddf9c6256bf926919ae765256",
+      "git_blob_sha": "dc0a90d7ac47a472722dc03b0918e794cac3127e",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-r3/runtime-proof/checksums.sha256",
+      "byte_length": 276,
+      "sha256": "1a41f064a54792921f524c8761446ca108135ee8713441c9edf709beb73c86ba",
+      "git_blob_sha": "a2675cb48c078ad4675d0a1adfc6c02ca61c8512",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-r3/runtime-proof/evaluation-pilot.log",
+      "byte_length": 125694,
+      "sha256": "efc3d912bc0ed3cd3d089c290e091bcf28c6d870737e675fd00d4088f0587778",
+      "git_blob_sha": "2b6a95e03dc6cb37586aea76483658aa8508d696",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-r3/runtime-proof/prior-evidence-reuse.json",
+      "byte_length": 16429,
+      "sha256": "2d9ff47154baeaf2c29199d671f2851ebaa66444177efd7746081cfc140b6e2a",
+      "git_blob_sha": "0c69fcdd17e430f0ca09f1d6a2e631fa9c7654be",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-r3/runtime-proof/relocation-observation.json",
+      "byte_length": 503,
+      "sha256": "605d251646b7152bb20a14067df6a13374fa46311f4d710597551406451fed22",
+      "git_blob_sha": "7b9db44480730190c09e2ea32fb7407d2d12dd52",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-r3/runtime-proof/result.json",
+      "byte_length": 3648,
+      "sha256": "eac8c1e25be9ed3d46cc9d8a0c2c32d31455d37f776e49de2cb45bda26848d81",
+      "git_blob_sha": "88e9484b7e468d73dead53a0318923bc17a710de",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-r3/runtime-proof/runtime-build-artifacts.json",
+      "byte_length": 719,
+      "sha256": "f8f4193ca230fc911714c2bfc41533fbb003f61e7065c7edf0925219ac5b7a1b",
+      "git_blob_sha": "ed64aba0889760e02f4b9ca086a45ab3fc104dc3",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-r3/runtime-proof/runtime-build-jobs.json",
+      "byte_length": 1387,
+      "sha256": "73453d4fe79b80eec90ad9e1b49cce9deca728b4657666f71f914d95843c9d14",
+      "git_blob_sha": "374accce171272e4c5c5c2861c446847f1cfcffb",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-r3/runtime-proof/runtime-build.log",
+      "byte_length": 25065,
+      "sha256": "29ef79d17353007ad4c4ed97debf815f9422420a33919e15df99e7d934bb3360",
+      "git_blob_sha": "9e671284d61001a3d89f45b610bbd67880e1dd00",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-r3/runtime-proof/runtime-identity.json",
+      "byte_length": 128329,
+      "sha256": "30719c33f328d0a12ef752a72dae2ade3aedf5904e974ad02891a9fabb9fa398",
+      "git_blob_sha": "c13fd3c77254bb4231e5251ffb5bb160ffb55a67",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-r3/runtime-proof/runtime-metadata.json",
+      "byte_length": 868,
+      "sha256": "8974114b37db6cf7bd118585d87d7321d44ad55d18c2eb1d600633304f3e4b57",
+      "git_blob_sha": "83d5011bf1fd60b000419d2bac194545c61c5a85",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-r3/runtime-proof/workflow.yml",
+      "byte_length": 4916,
+      "sha256": "629e9bdf462c188dc5bf4c3493f4203526b452f7cf124bf7332a9406835616a9",
+      "git_blob_sha": "d7dcd6d8a29ec5ef25d21adb166e9a1ac6f7bd42",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    }
+  ],
+  "supplied_result_identity_matched": {
+    "path": "review121-r3/runtime-proof/result.json",
+    "sha256": "eac8c1e25be9ed3d46cc9d8a0c2c32d31455d37f776e49de2cb45bda26848d81",
+    "matched": true
+  },
+  "protected_original_oracle_identity": {
+    "byte_length": 17333,
+    "sha256": "d6966c3eb500b6c2061cef8ced0cb57de3ab253bc1744ee83cf1489f3ad63023"
+  },
+  "methods": [
+    "Read and screen the complete byte streams of exactly the thirteen named public artifacts, including raw and decoded JSON strings.",
+    "Check for complete original reserved expected/critical-error formulations and full reserved carriers without exporting their contents.",
+    "Review public metadata, workflow, reuse record and bounded log sections for disclosure; inspect the identity map structurally as paths to hashes. No complete semantic reading of runtime source is inferred from hashes.",
+    "Screen recognized credential/private-key patterns and verify existing authorization lines in the two CI logs are masked.",
+    "Recheck every source file unchanged after the scan."
+  ],
+  "internal_identity_checks": {
+    "result_file_manifest_entries_matched": 11,
+    "local_checksum_entries_matched": [
+      "runtime-identity.json",
+      "runtime-metadata.json"
+    ],
+    "executable_checksum_not_opened": [
+      {
+        "file": "genesis-evaluation-runtime.tar.gz",
+        "recorded_sha256": "0539510fa0402211bdca9a43f93dc9dc2e255c142ec64754b368f082884a88b9",
+        "verified_by_this_scan": false,
+        "reason": "Executable artifact is outside the authorized public allowlist; not opened or executed."
+      }
+    ],
+    "workflow_git_blob_matches_result": true,
+    "runtime_identity_record_count": 1172,
+    "runtime_identity_values_are_sha256_strings": true,
+    "runtime_identity_sha256": "30719c33f328d0a12ef752a72dae2ade3aedf5904e974ad02891a9fabb9fa398",
+    "metadata_and_relocation_identity_fields_agree": true,
+    "zip_digest_metadata_fields_agree": true,
+    "zip_bytes_independently_verified_by_this_scan": false,
+    "runtime_build_revision_declared": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+    "runtime_build_run_declared": 48890248054,
+    "runtime_build_job_declared": 150354589778,
+    "runtime_build_conclusion_declared": "success",
+    "verification_boundary": "Checks correlate the provided public records. The custodian did not rerun CI, product, runtime identity, prepare or admission and did not open the executable artifact."
+  },
+  "log_redaction_checks": {
+    "runtime-build.log": {
+      "authorization_lines": 1,
+      "all_logged_authorization_values_masked": true
+    },
+    "evaluation-pilot.log": {
+      "authorization_lines": 1,
+      "all_logged_authorization_values_masked": true
+    }
+  },
+  "historical_state_preservation": {
+    "prior_evidence_reuse_note_state": "IN_PROGRESS_AT_NOTE",
+    "later_result_state": "success",
+    "earlier_note_rewritten": false,
+    "r3_judgment_inputs_or_verdicts_changed": false
+  },
+  "all_files_utf8_text_without_nul": true,
+  "reserved_contents_detected": false,
+  "new_judge_contact": false,
+  "new_votes": false,
+  "runtime_executed": false,
+  "binary_or_executable_tree_read": false,
+  "cas_only_copy_performed": false,
+  "source_files_modified": false,
+  "scan_receipt_self_screened": true,
+  "limitations": [
+    "Pattern/carrier screening and disclosure review are bounded checks, not proof of every possible secret representation.",
+    "This receipt authorizes only the exact public files for archival custody; it is not a new judgment of runtime applicability, candidate admission, consumer success or full final obligations.",
+    "The existing pair and reserved original objects remain unchanged; later admission requires its own exact package and decisions."
+  ]
+}

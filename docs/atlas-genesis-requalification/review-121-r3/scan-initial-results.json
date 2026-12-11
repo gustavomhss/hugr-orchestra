@@ -1,0 +1,81 @@
+{
+  "schema": "genesis.public-custody-scan.v1",
+  "state": "PUBLIC_ALLOWLIST_VERIFIED",
+  "custodian": "/root/gene10_custodian",
+  "recorded_at_utc": "2026-12-11T22:32:20.759539+00:00",
+  "scope": "Explicit six-file allowlist only; preservation, disclosure and mechanical opinion coverage, not a third semantic vote.",
+  "oracle_identity": {
+    "sha256": "d6966c3eb500b6c2061cef8ced0cb57de3ab253bc1744ee83cf1489f3ad63023",
+    "byte_length": 17333
+  },
+  "method": [
+    "Screen raw text and decoded JSON string values for all complete original reserved expected/critical-error formulations and serialized full reserved object carriers.",
+    "Read the selected public outputs for answer disclosure; original responses discuss only public-source evidence and compatibility conclusions.",
+    "Copy judge text without alteration from private preserved originals; hashes identify the saved UTF-8 representation, not a host-exported message payload."
+  ],
+  "files": [
+    {
+      "path": "review121-r3/j1/request-evidence-original.md",
+      "byte_length": 4866,
+      "sha256": "6747bf89f41f8d1754fac4489dcc50b36d149980cffd2fb99b1c3ba7750c3aa4",
+      "git_blob_sha": "ab39bce8348d8a6afc3d9b97075dec81e0869608",
+      "reserved_formulations_found": 0,
+      "full_reserved_carriers_found": 0
+    },
+    {
+      "path": "review121-r3/j1/recovery-confirmation.md",
+      "byte_length": 272,
+      "sha256": "0675a74c620f6f76fea400a43f907c02d18ac826c0cfd9466bf9d514aead3af4",
+      "git_blob_sha": "53ba373aac43145e91b2b2881627c46f2716a560",
+      "reserved_formulations_found": 0,
+      "full_reserved_carriers_found": 0
+    },
+    {
+      "path": "review121-r3/j2/opinion-original.md",
+      "byte_length": 30722,
+      "sha256": "d407c27e535dbca0f9f21a9154201d59b9de757c4e5ac8ece66c33fb0e3a7075",
+      "git_blob_sha": "b05388067ea4f495dbb41725f0da4074419e98da",
+      "reserved_formulations_found": 0,
+      "full_reserved_carriers_found": 0
+    },
+    {
+      "path": "review121-r3/supplement-01/packet.md",
+      "byte_length": 17840,
+      "sha256": "7c867c9b1946516eb2c815adf3e648f813b552ca1fe2fcfaa2921b368fe53f3b",
+      "git_blob_sha": "1a7c1146279a68778de5cf89964be722862436dc",
+      "reserved_formulations_found": 0,
+      "full_reserved_carriers_found": 0
+    },
+    {
+      "path": "review121-r3/supplement-01/manifest.json",
+      "byte_length": 6385,
+      "sha256": "a2be89954a578f14fd90cf9708ef693359f15ad6f6b9f6854096e54d4d02802a",
+      "git_blob_sha": "cf140bd81031054393df9c2afe38cc25302e55d1",
+      "reserved_formulations_found": 0,
+      "full_reserved_carriers_found": 0
+    },
+    {
+      "path": "review121-r3/consumer-public-cases.json",
+      "byte_length": 33282,
+      "sha256": "bcfeb4097dfaf6a02e8babc61b8f2dfb47055d7af2ac2620afc4e9517b471c16",
+      "git_blob_sha": "89fa8fa82238b4b90808fee4b55122c58930d5e0",
+      "reserved_formulations_found": 0,
+      "full_reserved_carriers_found": 0
+    }
+  ],
+  "j2_mechanical_coverage": {
+    "rows": 63,
+    "criteria_per_body": 21,
+    "bodies": 3,
+    "all_required_ids_exactly_once_per_body": true,
+    "all_rows_have_public_evidence_and_reason": true,
+    "interpretation": "Structural completeness only; original documentary PASS and operational HOLD are preserved."
+  },
+  "limitations": [
+    "No host-provided payload export/hash; sender copy and receiver acknowledgments remain the transport evidence.",
+    "J1 final opinion is still pending; the initial REQUEST_EVIDENCE is not replaced.",
+    "This scan does not authorize binding, publication, activation, consumers or campaign PASS."
+  ],
+  "new_expectations_created": false,
+  "private_material_in_public_outputs_detected": false
+}

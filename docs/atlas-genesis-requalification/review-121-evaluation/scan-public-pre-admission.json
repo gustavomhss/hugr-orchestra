@@ -1,0 +1,388 @@
+{
+  "schema": "genesis.public-custody-scan.v1",
+  "state": "PUBLIC_ALLOWLIST_VERIFIED",
+  "recorded_at_utc": "2026-12-11T23:00:32.802815+00:00",
+  "custodian": "/root/gene10_custodian",
+  "scope": "Disclosure, exact public identities and internal receipt consistency only. No new documentary, admission or operational judgment.",
+  "file_count": 31,
+  "total_public_bytes": 1563004,
+  "allowlist_groups": {
+    "evaluation_public_records_and_scripts": 19,
+    "public_exact_bodies": 9,
+    "historical_semantic_reuse": 3
+  },
+  "files": [
+    {
+      "path": "review121-evaluation/body-index.json",
+      "byte_length": 5920,
+      "sha256": "98418664ceac85cb19c5b4d6b63f337c1fbe284a8d06bb7add82e74afa8f1d99",
+      "git_blob_sha": "5375be56a179dcd7d672ab029cd8bfcbccb6ef7d",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/evaluation-store.json",
+      "byte_length": 601,
+      "sha256": "93e7409c52ac2b20c8461d3d5d546591df6f6147fc66ee3a38828d45d28eac1c",
+      "git_blob_sha": "3feb3311cff43db916dc8ff339cefdb10dc1634c",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/init-store-receipt.json",
+      "byte_length": 720,
+      "sha256": "e606531538e26fe7706c0eee5421eaaa52b16adca28b9c9786b4cefc674e6035",
+      "git_blob_sha": "e8e9cd426fc9e6a530f6bc5d843dafef81a42200",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/init-store.stderr",
+      "byte_length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/init-store.stdout.json",
+      "byte_length": 85,
+      "sha256": "8e47c003b08da93676d1371d5ad514b0f47634f4b7650d77346b7a5ce24f3cf7",
+      "git_blob_sha": "8f6f60c3fec0620499a1fdc3cf151a4ec0954118",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/initialize-store.py",
+      "byte_length": 4347,
+      "sha256": "3778150c8dc9f1496d1620f4c509f26282d2ecf7066971cada130a9fa1e40f7a",
+      "git_blob_sha": "1927aebd5a67eb789356838c52158cea6684a93b",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/operator-policy.json",
+      "byte_length": 577,
+      "sha256": "e05c999c75297cae7bc484c62bdf131a1a6b3463fe7c7efcea3074a01ff6b3f0",
+      "git_blob_sha": "d6ea4b5edcc39098ce5467177fbe9bce833e7866",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/operator-setup-plan.json",
+      "byte_length": 1819,
+      "sha256": "07f660892962cbdd7da617b212aad666ff9d9f1325d9cb6b49b3fd63a5230db1",
+      "git_blob_sha": "8339774fed306a8925c5c9708e83b79fda41809b",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/operator-setup-result.json",
+      "byte_length": 659,
+      "sha256": "668eb917f17be0eb0ce8efec7d449abc11705020d36fd7a351a44a0a9472bb9c",
+      "git_blob_sha": "813f445f89e7a269d649600ce42d1411ebb7c66a",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/prepare-evaluation.py",
+      "byte_length": 6575,
+      "sha256": "69678f99205c82fa4fa9a3a27c7dbff9f1f101f77d6c7db1d1b50948918c1c84",
+      "git_blob_sha": "fcb51e740f56fbefee304dfce2a5f7a94806c277",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/prepare-receipt.json",
+      "byte_length": 1015,
+      "sha256": "d9f110397617d009ad9f89928df0f8fcc3189fc5399c484496791ada3d8a9b4b",
+      "git_blob_sha": "ebf09d8cb089aaff4a9bc8f4a6ba9d3cec501da2",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/prepare-started.json",
+      "byte_length": 801,
+      "sha256": "981d68443583a6ff312945ab73dc39c436697d1d549a73dc43365a8c62fce938",
+      "git_blob_sha": "d6ffe9bfb2ca7cd66af1e7c733bd498e3b8f82ad",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/prepare.stderr",
+      "byte_length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/prepare.stdout.json",
+      "byte_length": 585404,
+      "sha256": "de5d1983db5e7ffcb52a0cfeec2ffa7fddc95fbe6094ea3062a0c992835c228c",
+      "git_blob_sha": "38cddd9ab2f428ccaa3ee9ff654f59cf93fb9e21",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/prepared.json",
+      "byte_length": 708751,
+      "sha256": "0f142e3c2bafdce7fd061b95565010c8944bbe9372466fa1401cd260c23dba85",
+      "git_blob_sha": "dc0d3f63897afa076e4611cb877ef15d5d4a4978",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/scope-policy.json",
+      "byte_length": 134,
+      "sha256": "77401c5fd0da4f469985f0b65f8cab702ed0e774287bdd143409b0d72764db96",
+      "git_blob_sha": "9d83a20e4596c5d546b3b9f365f501f60fd98c5c",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/verification-attempt-1.json",
+      "byte_length": 921,
+      "sha256": "629a703f009ec03a2921986d29d06bb52729885cdb3d47d82c915d69e6b3471b",
+      "git_blob_sha": "d4f2db997ebd7a9a4fcaf9d6ededf8e9ec90a3b8",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/verification.json",
+      "byte_length": 9952,
+      "sha256": "5719cc3da282bc5f09c3ade527b2f0e94505ebe1b93af716361e08610738291c",
+      "git_blob_sha": "262ac563b9a1498bb559db6ba154a9af037c6a35",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/verify-evaluation.py",
+      "byte_length": 5592,
+      "sha256": "71e59b94836b04a598591f5be19b6dc5f1a7c93ea880c2864f04db0dbeb2e369",
+      "git_blob_sha": "3dcdc3357358d11729bd3e91fd7d5961c0e2f31e",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/bodies/s1.api.boundaries.md",
+      "byte_length": 6057,
+      "sha256": "7e0b9b2089dde4324baf0e1420975aeb993059d117842558fd731b497b2a74cc",
+      "git_blob_sha": "099a0c82687c09a6275af82d48cbbfa8a812214d",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/bodies/s1.api.client-projection.md",
+      "byte_length": 6787,
+      "sha256": "96a2d0ab123e80d938522aef2287dcd2b95b7a0fedc415c57eb99b3d489b8ed5",
+      "git_blob_sha": "a707e67fd737a13c8c79f264128ee0236a46ca88",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/bodies/s1.api.codegen.md",
+      "byte_length": 7477,
+      "sha256": "d843e26a4a0c62ee8dcfb774108bf4e0572602351c1e9c8e05b19b16d445cb7f",
+      "git_blob_sha": "11d92bb06de2e5cfe335090510722d59228f684b",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/bodies/s1.api.schema-contracts.md",
+      "byte_length": 10075,
+      "sha256": "1206109b07417146217dedcdf90904f2df18efbad8b6a5dd48e5663d04fe9858",
+      "git_blob_sha": "ac4ab326a568ad502ab904131bd64e82def5044d",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/bodies/s1.api.sdk-composition.md",
+      "byte_length": 4958,
+      "sha256": "ce4fcf4e264d4ad1b0ebd5b77c2db51121d6838bdd60f5e70eb0891217a5b38a",
+      "git_blob_sha": "6a0151c4d8d9b7e430f7f04cf21053c1c663d040",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/bodies/s1.api.server-edge.md",
+      "byte_length": 7476,
+      "sha256": "d9b503632d23fb20ffb41a087f90349fffa8eedf6fe6c620d0cb0345c93aa1c9",
+      "git_blob_sha": "64a43a797b2f130f84ecf8ec48db102b54198520",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/bodies/s1.api.session-contract.md",
+      "byte_length": 7039,
+      "sha256": "ed01b806b845da757893e112a57cd0e8604c3daba81e58f86922ecf4c313d745",
+      "git_blob_sha": "f7f2251a25fd9693ac4a770bbad6a3c7b91e4908",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/bodies/s1.api.stream-contract.md",
+      "byte_length": 4980,
+      "sha256": "c5c7b44625ce128439ea855a086df57c821f7e9374d91268cb26fbd0b314d03c",
+      "git_blob_sha": "8e1114d704b314ea96dc5c9cb1d021890731ba48",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/bodies/s1.api.surface-disposition.md",
+      "byte_length": 11282,
+      "sha256": "76f690e740435f97754fabc330113fe0b435d971cb77e7db473d57b3ea628c07",
+      "git_blob_sha": "4ec62d23c038318e74a01a9a894bf9f0eda69055",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "evaluation-plan-work/semantic-reuse/evidence-notes.json",
+      "byte_length": 43606,
+      "sha256": "c23153a1825e2b39e3ce4a1990cbd82412a5dfc8c5c92c609a30efbe6d8f7057",
+      "git_blob_sha": "5ac673e2accc185997753cbc821d98d53b3c69a6",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "evaluation-plan-work/semantic-reuse/evidence-notes.md",
+      "byte_length": 58773,
+      "sha256": "3b52af51e2715eeba22270054bfcbcef5c26d7de66342c9e0c01eec751f8bfbf",
+      "git_blob_sha": "e6a23aff73b6865c9e55b8beed90d289dc19613f",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "evaluation-plan-work/semantic-reuse/literal-excerpts.json",
+      "byte_length": 60621,
+      "sha256": "426b1cdf069941df9aca30e27b365fbe665b2fea64953587d86e6e0821163bb9",
+      "git_blob_sha": "fd75e6ca97b2c39e8452c4466dc7bfd8226b0c0d",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    }
+  ],
+  "oracle_identity": {
+    "byte_length": 17333,
+    "sha256": "d6966c3eb500b6c2061cef8ced0cb57de3ab253bc1744ee83cf1489f3ad63023"
+  },
+  "methods": [
+    "Mechanically inspect complete raw UTF-8 streams and decoded JSON string values of this explicit 31-file allowlist against original reserved formulations and complete reserved carriers.",
+    "Screen recognized credential and private-key patterns. Review bounded public metadata, script behavior, candidate structure and reuse provenance for disclosure; hashes do not imply a new semantic review.",
+    "Correlate saved prepared/stdout objects, all stream hashes and available stream lengths, body-index identities, and operator setup identifiers without running those scripts or reading the carrier.",
+    "Preserve the failed verifier attempt and the later separate verifier as separate original records. No runtime rerun or source mutation is claimed.",
+    "Recheck all 31 public source files unchanged before issuing this receipt."
+  ],
+  "identity_checks": {
+    "candidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+    "prepared_sha256": "0f142e3c2bafdce7fd061b95565010c8944bbe9372466fa1401cd260c23dba85",
+    "saved_stdout_equals_prepared_structure": true,
+    "recorded_stream_hashes_and_available_lengths_match": true,
+    "public_bodies_match_body_index": 9,
+    "operator_plan_policy_store_result_identifiers_agree": true,
+    "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+    "declared_local_operator": "/root",
+    "declared_policy_operations": [
+      "admit"
+    ],
+    "declared_consumer": null,
+    "reported_admissions": 0,
+    "reported_final_obligations": 51,
+    "reported_final_obligation_status": "PENDING_FINAL_EVIDENCE",
+    "initial_verifier_script_hash_matches_preserved_attempt": true,
+    "semantic_reuse_internal_excerpt_hashes_and_markdown_copies_match": 15,
+    "semantic_reuse_literal_rows_match_current_body_index_and_enclosing_excerpts": 12,
+    "semantic_reuse_sources": 4,
+    "semantic_reuse_limit": "Internal excerpt and identity consistency was checked. Full original opinions were not reopened in this scan; source authenticity and recorded decisions remain attributed to their original public records.",
+    "prepare_verifier_order": "verification.json describes the state after prepare and before init-store; operator-setup-result.json separately records later local setup. Earlier NOT_RUN/NOT_CREATED statements are preserved in their chronological scope."
+  },
+  "reported_verification_scope": {
+    "source": "review121-evaluation/verification.json",
+    "nine_original_entry_payloads_exact": true,
+    "prior_observation_keys_and_versions_preserved": 706,
+    "observations": 731,
+    "representation_only_changes_count": 10,
+    "runtime_identity_entries": 1172,
+    "runtime_identity_matches_ci": true,
+    "attribution": "These are findings of the saved producer verifier. This custody scan verifies public-file identities and internal references, not runtime execution or a new ADMIT decision."
+  },
+  "all_public_files_no_reserved_content_detected": true,
+  "source_artifacts_modified": false,
+  "carrier_read_or_modified": false,
+  "runtime_or_product_scripts_executed": false,
+  "judge_contact": false,
+  "new_votes": false,
+  "r3_or_r2_decisions_changed": false,
+  "scan_receipt_self_screened": true,
+  "explicit_exclusions": [
+    "review121-evaluation/admission-request/ is in preparation and was not inventoried, opened, scanned or released.",
+    "The evaluation carrier and installed runtime, private inventories, reserved originals and any later admission/consumer outputs are not public allowlist items."
+  ],
+  "limitations": [
+    "Known protected-string, carrier and credential screening is bounded to these exact bytes; it is not a universal secret-detection guarantee.",
+    "The three semantic-reuse files preserve historical evidence and identity mappings; this scan does not create or adopt an inherited admission vote.",
+    "The operator is a declared local actor. This receipt does not prove authenticated identity, OS isolation or the sufficiency of the four admission criteria.",
+    "The initial verifier failure, later verifier explanation, prior documentary limits and all operational/campaign obligations remain preserved."
+  ]
+}

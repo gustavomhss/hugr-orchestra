@@ -1,0 +1,407 @@
+{
+  "schema": "genesis.evaluation-carrier-materialization-custody.v1",
+  "state": "CAS_ONLY_CARRIER_AND_PUBLIC_PLAN_MATERIALIZED_NOT_EXECUTED",
+  "custodian": "/root/gene10_custodian",
+  "source": "/workspace/scratch/c9b200e3f6e3/runtime-review121-r3",
+  "destination": "/workspace/scratch/c9b200e3f6e3/runtime-review121-evaluation",
+  "started_at_utc": "2026-12-11T22:52:37.912007+00:00",
+  "opaque_copy_completed_at_utc": "2026-12-11T22:52:38.583007+00:00",
+  "completed_at_utc": "2026-12-11T22:52:38.848575+00:00",
+  "duration_seconds": 0.995,
+  "original_candidate_id": "c313ecbe9f1d09ac3a5ebb58ba9478243344bfe7481c0ee35b3056130a29df04",
+  "original_package": {
+    "source": "/workspace/scratch/c9b200e3f6e3/review121-r3/native/native-package-review121-r3-documentary.json",
+    "path": "genesis-api/native-package-review121-r3-documentary.json",
+    "byte_length": 819773,
+    "sha256": "ae7d30da7c43107dfa9e058665396917aa55a4b6326a2e622878cfcf55f1edbd"
+  },
+  "original_prepared_identity": {
+    "path": "review121-r3/native/prepared.json",
+    "byte_length": 568019,
+    "sha256": "8fabb219474d4b7398f9a04cd0f3bc2b98ec827afb504acad3ca448c701db9f6",
+    "git_blob_sha": "714c23287c1e06d92fd90182a4df3e6334f67894"
+  },
+  "opaque_copy": {
+    "source_files": 1760,
+    "selected_files_copied": 1759,
+    "selected_bytes": 27603856,
+    "outside_atlas_files": 1709,
+    "cas_files": 50,
+    "cas_bytes": 11776923,
+    "excluded_atlas_paths": [
+      ".atlas/genesis-runtime"
+    ],
+    "destination_atlas_children": [
+      "cas"
+    ],
+    "source_before_and_after_identical": true,
+    "selected_destination_before_payload_identical": true,
+    "file_modes_preserved": true,
+    "symlinks": 0,
+    "destination_hardlink_aliases": 0,
+    "destination_inodes_distinct_from_source": true,
+    "source_manifest_sha256": "8d628d05f3a5eecda34d51478a1c92eb362c6e599712d5665f65e2a6924df23c",
+    "selected_copy_manifest_sha256": "0139127c1bf53e0bad11843285315e44c975dab0da1f0d586b92b12326429834",
+    "cas_manifest_sha256": "e19467d74b1b71ef08f9037d5e401149f6ddd51a8d04b9506f96e9e379ed88e4"
+  },
+  "reserved_identity_preservation": [
+    {
+      "identity": "original_index",
+      "sha256": "99a85fae87218a021642a66a26335c9ef1bedc86f5baeea28951e820de701618",
+      "byte_length": 2490,
+      "source_carrier_matches": 1,
+      "destination_carrier_matches": 1,
+      "same_matching_carrier_records": true,
+      "content_opened_or_parsed_during_copy": false
+    },
+    {
+      "identity": "original_oracle",
+      "sha256": "d6966c3eb500b6c2061cef8ced0cb57de3ab253bc1744ee83cf1489f3ad63023",
+      "byte_length": 17333,
+      "source_carrier_matches": 0,
+      "destination_carrier_matches": 0,
+      "same_matching_carrier_records": true,
+      "content_opened_or_parsed_during_copy": false
+    }
+  ],
+  "original_oracle_still_in_private_custody_unchanged": true,
+  "private_data_exported": false,
+  "private_manifest_identity": {
+    "byte_length": 2034396,
+    "sha256": "a2243f0746f4de1e44bdf153fe50bdb9919578a5ca0e957fdbb94929d61189a1"
+  },
+  "public_plan_materialization": {
+    "manifest": {
+      "path": "evaluation-plan-work/r3-evaluation/materialization.json",
+      "byte_length": 230419,
+      "sha256": "c8750cee34a5adb0bd1bf9b4e8ba9dab46b85c8c7cf762b90263711eab062cbb",
+      "git_blob_sha": "2758531b2f769695f4368f8f7c784c542c67103f"
+    },
+    "plan_path": "evaluation-plan-payload/plan.json",
+    "plan_sha256": "fcc98d4800e4bc513f4cc31bef26eebb9dc1a8aab4ed00928d9656707250a143",
+    "files": [
+      {
+        "path": "evaluation-plan-payload/original-prepared.json",
+        "byte_length": 568019,
+        "sha256": "8fabb219474d4b7398f9a04cd0f3bc2b98ec827afb504acad3ca448c701db9f6",
+        "regular_independent_copy": true
+      },
+      {
+        "path": "evaluation-plan-payload/public/consumer-public-cases.json",
+        "byte_length": 33282,
+        "sha256": "bcfeb4097dfaf6a02e8babc61b8f2dfb47055d7af2ac2620afc4e9517b471c16",
+        "regular_independent_copy": true
+      },
+      {
+        "path": "evaluation-plan-payload/public/result.json",
+        "byte_length": 58589,
+        "sha256": "ad29c968721c80930addfb80231d7d1fe15335211739bd54924f968f64141a6f",
+        "regular_independent_copy": true
+      },
+      {
+        "path": "evaluation-plan-payload/public/result.md",
+        "byte_length": 8733,
+        "sha256": "12b48bdd2261a71f87b2bd85c411764e07c74eef47398fb0dcf080df03ec192d",
+        "regular_independent_copy": true
+      },
+      {
+        "path": "evaluation-plan-payload/normative/evaluation-admission.md",
+        "byte_length": 7386,
+        "sha256": "1ec5b3e0deb36a0b793621b75263f36fed4e4e94889ae56951de36c66e2c29e3",
+        "regular_independent_copy": true
+      },
+      {
+        "path": "evaluation-plan-payload/normative/evaluation-admission-criteria-v1.json",
+        "byte_length": 1560,
+        "sha256": "fe3d5a382e705da7fb2464bf9c62f52be410313bdbbaae3263d3f158470ac392",
+        "regular_independent_copy": true
+      },
+      {
+        "path": "evaluation-plan-payload/obligations.json",
+        "byte_length": 2004,
+        "sha256": "82aa6d7d1bf946efefc04c9fcf447b28e42dc7f60c1aa09316bc229f4a3a9614",
+        "regular_independent_copy": true
+      },
+      {
+        "path": "evaluation-plan-payload/implementation/modules/atlas/scripts/genesis-evaluation.ts",
+        "byte_length": 3558,
+        "sha256": "3f7477b37400c1ffeea550ca0d48b328b16dedcea4deb015ad190128ff63b94c",
+        "regular_independent_copy": true
+      },
+      {
+        "path": "evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/genesis-evaluation.ts",
+        "byte_length": 18114,
+        "sha256": "f7b9eb3f3163788d11b4f9eace24a361e7e3e7e37f2f6daab816c81d558ed1b0",
+        "regular_independent_copy": true
+      },
+      {
+        "path": "evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/genesis-evaluation-binding.ts",
+        "byte_length": 3849,
+        "sha256": "44cd65c861254fb0b349767c69df9a7b9a013b10d0184f1149aa132953b1c9ac",
+        "regular_independent_copy": true
+      },
+      {
+        "path": "evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/ownership-evaluation-policy.ts",
+        "byte_length": 12532,
+        "sha256": "cb59a6c0befa1563d1aa90f858028d2d1bb7f2c7506951c3b4263ec2ca36ffdb",
+        "regular_independent_copy": true
+      },
+      {
+        "path": "evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/evaluation-read-budget.ts",
+        "byte_length": 2548,
+        "sha256": "83183525ba94a45128e777dbe6542151beb70a9db27c03b871dd787eeafb2d83",
+        "regular_independent_copy": true
+      },
+      {
+        "path": "evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/evaluation-runtime-identity.ts",
+        "byte_length": 5598,
+        "sha256": "ecdc39431c4e94735099295958af871636edab0bb204f3947a0f20d624ccd013",
+        "regular_independent_copy": true
+      },
+      {
+        "path": "evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/evaluation-manifest-binding.ts",
+        "byte_length": 3164,
+        "sha256": "ed6c4a178c4f720b4db662cb1566252ac2ea885e48faa6548ff1b9b75ea0cee0",
+        "regular_independent_copy": true
+      },
+      {
+        "path": "evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/evaluation-state-io.ts",
+        "byte_length": 1467,
+        "sha256": "0765038123585bc707c5369add97727cac8a603362ffa8ffe1cf970d6d549388",
+        "regular_independent_copy": true
+      },
+      {
+        "path": "evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/store-evaluation-identity.ts",
+        "byte_length": 4096,
+        "sha256": "f8ba09da56a1e117ddd0447a9334bceea20d41458a7da640f49cfa47d16f5552",
+        "regular_independent_copy": true
+      },
+      {
+        "path": "evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/genesis-native.ts",
+        "byte_length": 12432,
+        "sha256": "07c8103ef3809ff6d91e8678fa4193e397706a93f7705fc990aaa29d32d44a84",
+        "regular_independent_copy": true
+      },
+      {
+        "path": "evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/genesis-native-format.ts",
+        "byte_length": 13356,
+        "sha256": "fe68c090812df6c15fc2dab9d36ec79315e8198908bc7e8570859454da600e21",
+        "regular_independent_copy": true
+      },
+      {
+        "path": "evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/genesis-native-io.ts",
+        "byte_length": 4162,
+        "sha256": "04d04c1ad64d5f8f916d5416df650d23e13aba997ad19baf78e6ec32e9397983",
+        "regular_independent_copy": true
+      },
+      {
+        "path": "evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/genesis-native-binding.ts",
+        "byte_length": 5198,
+        "sha256": "ef424a0b5bdb9590f48b8b21b418de1aa033189578790c0bb93a92e1c1d38021",
+        "regular_independent_copy": true
+      },
+      {
+        "path": "evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/ownership-input.ts",
+        "byte_length": 10304,
+        "sha256": "9cb3d220d5f2de83e34c0303e5e6744c83e08a22e5ffdf5f5151355d88056f36",
+        "regular_independent_copy": true
+      },
+      {
+        "path": "evaluation-plan-payload/implementation/modules/atlas/packages/knowledge/src/ownership/evaluation.ts",
+        "byte_length": 1742,
+        "sha256": "de9c2580da14f7c8f289a987b751f6513ae6c2fe60ab77a314eab3e0048ac567",
+        "regular_independent_copy": true
+      },
+      {
+        "path": "evaluation-plan-payload/implementation/modules/atlas/packages/knowledge/src/ownership/read.ts",
+        "byte_length": 12979,
+        "sha256": "3489e4b680a53b32bc03456d7bdaea2334a72141ba772189aed561abd5fd3404",
+        "regular_independent_copy": true
+      },
+      {
+        "path": "evaluation-plan-payload/implementation/modules/atlas/packages/knowledge/src/ownership/shape.ts",
+        "byte_length": 7089,
+        "sha256": "1301342b6072c619a378bfefdc04bea0db66c9bab1464dea18571aa75cd50214",
+        "regular_independent_copy": true
+      },
+      {
+        "path": "evaluation-plan-payload/implementation/modules/atlas/packages/knowledge/src/ownership/types.ts",
+        "byte_length": 5964,
+        "sha256": "3a4bc25ab34d55a771582cb7d5ecbdc274c0763eabefcc9390d46e15bc8c19c7",
+        "regular_independent_copy": true
+      },
+      {
+        "path": "evaluation-plan-payload/plan.json",
+        "byte_length": 107581,
+        "sha256": "fcc98d4800e4bc513f4cc31bef26eebb9dc1a8aab4ed00928d9656707250a143",
+        "regular_independent_copy": true
+      }
+    ],
+    "file_count": 26,
+    "bytes": 915306,
+    "only_new_paths_written": true,
+    "payload_outside_original_membership_roots": true,
+    "original_membership_roots_verified": [
+      {
+        "root": "docs/architecture/phase-plans/70-90-briefs",
+        "files": 38,
+        "directories": 1,
+        "paths_bytes_and_modes_identical": true
+      },
+      {
+        "root": "packages/client",
+        "files": 99,
+        "directories": 6,
+        "paths_bytes_and_modes_identical": true
+      },
+      {
+        "root": "packages/protocol",
+        "files": 67,
+        "directories": 5,
+        "paths_bytes_and_modes_identical": true
+      },
+      {
+        "root": "packages/schema",
+        "files": 154,
+        "directories": 4,
+        "paths_bytes_and_modes_identical": true
+      },
+      {
+        "root": "packages/sdk-next",
+        "files": 19,
+        "directories": 4,
+        "paths_bytes_and_modes_identical": true
+      },
+      {
+        "root": "packages/server",
+        "files": 219,
+        "directories": 8,
+        "paths_bytes_and_modes_identical": true
+      },
+      {
+        "root": "tooling/httpapi-codegen",
+        "files": 35,
+        "directories": 6,
+        "paths_bytes_and_modes_identical": true
+      },
+      {
+        "root": "packages/client/src",
+        "files": 81,
+        "directories": 3,
+        "paths_bytes_and_modes_identical": true
+      },
+      {
+        "root": "packages/client/src/generated",
+        "files": 56,
+        "directories": 1,
+        "paths_bytes_and_modes_identical": true
+      },
+      {
+        "root": "packages/client/src/generated-effect",
+        "files": 18,
+        "directories": 1,
+        "paths_bytes_and_modes_identical": true
+      },
+      {
+        "root": "packages/client/test",
+        "files": 13,
+        "directories": 1,
+        "paths_bytes_and_modes_identical": true
+      },
+      {
+        "root": "packages/client/script",
+        "files": 1,
+        "directories": 1,
+        "paths_bytes_and_modes_identical": true
+      },
+      {
+        "root": "tooling/httpapi-codegen/src",
+        "files": 5,
+        "directories": 1,
+        "paths_bytes_and_modes_identical": true
+      },
+      {
+        "root": "tooling/httpapi-codegen/test",
+        "files": 26,
+        "directories": 4,
+        "paths_bytes_and_modes_identical": true
+      },
+      {
+        "root": "packages/schema/src",
+        "files": 134,
+        "directories": 2,
+        "paths_bytes_and_modes_identical": true
+      },
+      {
+        "root": "packages/schema/test",
+        "files": 15,
+        "directories": 1,
+        "paths_bytes_and_modes_identical": true
+      },
+      {
+        "root": "packages/sdk-next/src",
+        "files": 5,
+        "directories": 1,
+        "paths_bytes_and_modes_identical": true
+      },
+      {
+        "root": "packages/sdk-next/test",
+        "files": 10,
+        "directories": 2,
+        "paths_bytes_and_modes_identical": true
+      },
+      {
+        "root": "packages/protocol/src/middleware",
+        "files": 3,
+        "directories": 1,
+        "paths_bytes_and_modes_identical": true
+      },
+      {
+        "root": "packages/server/src/handlers",
+        "files": 57,
+        "directories": 1,
+        "paths_bytes_and_modes_identical": true
+      },
+      {
+        "root": "packages/server/src/middleware",
+        "files": 5,
+        "directories": 1,
+        "paths_bytes_and_modes_identical": true
+      },
+      {
+        "root": "packages/protocol/src/groups",
+        "files": 55,
+        "directories": 1,
+        "paths_bytes_and_modes_identical": true
+      }
+    ],
+    "original_carrier_files_after_payload_identical": true,
+    "original_package_after_payload_identical": true,
+    "cas_after_payload_identical": true,
+    "plan_metadata_only": {
+      "entries": 9,
+      "consumers": 14,
+      "final_criteria": 51,
+      "obligations_status": "PENDING_FINAL_EVIDENCE"
+    }
+  },
+  "final_destination_files": 1785,
+  "final_destination_bytes": 28519162,
+  "final_destination_manifest_sha256": "bb4b55ede0c93a272e2222f08de0a2da65a59afd84b8544c97c9ff4f388f7b7a",
+  "mutations": {
+    "source_modified": false,
+    "oracle_modified": false,
+    "old_marker_copied": false,
+    "policy_projection_or_store_copied": false,
+    "runtime_executed": false,
+    "prepare_evaluation_executed": false,
+    "admission_votes_created": false,
+    "judge_contact": false,
+    "publication": false,
+    "activation": false,
+    "git_write_by_custodian": false
+  },
+  "scope": "Opaque byte copy plus exact materialization of the explicitly authorized public payload. Not runtime evidence, candidate admission, consumer execution or a new semantic judgment.",
+  "isolation_limit": "New sibling path and distinct regular file inodes; no symlink/hardlink aliases. Shared filesystem and instruction custody are not claimed as an ACL or sandbox isolation boundary.",
+  "oracle_carrier_limit": "Any original reserved object absent from the source carrier is not newly injected. Existing carrier bytes and the separately held original oracle remain preserved."
+}

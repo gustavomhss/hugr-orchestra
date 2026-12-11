@@ -1,0 +1,375 @@
+{
+  "schema": "s1-evaluation-admission-binding-projection/v1",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+  "evaluation": {
+    "phase": "evaluation",
+    "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+    "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e"
+  },
+  "candidate_fields": {
+    "kind": "genesis-evaluation-candidate",
+    "version": 2,
+    "repo_root": "/workspace/scratch/c9b200e3f6e3/runtime-review121-evaluation",
+    "observed_head": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "source_revision": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "scope": "orchestra.s1",
+    "session": "S1",
+    "reference_commit_verification": "external-capture-evidence-required",
+    "transport": {
+      "path": "genesis-api/native-package-review121-r3-documentary.json",
+      "sha256": "ae7d30da7c43107dfa9e058665396917aa55a4b6326a2e622878cfcf55f1edbd",
+      "body": "daa489e6d6b616a1b4dd49e0925c0fc021882bee0981fdbe07cbeb5d2dda3d2f"
+    },
+    "implementation": {
+      "adapter": "07c8103ef3809ff6d91e8678fa4193e397706a93f7705fc990aaa29d32d44a84",
+      "format": "fe68c090812df6c15fc2dab9d36ec79315e8198908bc7e8570859454da600e21",
+      "io": "04d04c1ad64d5f8f916d5416df650d23e13aba997ad19baf78e6ec32e9397983",
+      "binding": "ef424a0b5bdb9590f48b8b21b418de1aa033189578790c0bb93a92e1c1d38021",
+      "evaluation": "f7b9eb3f3163788d11b4f9eace24a361e7e3e7e37f2f6daab816c81d558ed1b0",
+      "evaluationBinding": "44cd65c861254fb0b349767c69df9a7b9a013b10d0184f1149aa132953b1c9ac",
+      "evaluationPolicy": "cb59a6c0befa1563d1aa90f858028d2d1bb7f2c7506951c3b4263ec2ca36ffdb"
+    },
+    "roots": {
+      "ownership": "s1.api.boundaries",
+      "component": "s1.api.client-projection",
+      "flow": "s1.api.session-contract",
+      "operational": "s1.api.server-edge",
+      "entry": "s1.api.surface-disposition"
+    },
+    "required_artifact_keys": [
+      "s1.api.boundaries",
+      "s1.api.client-projection",
+      "s1.api.codegen",
+      "s1.api.schema-contracts",
+      "s1.api.sdk-composition",
+      "s1.api.server-edge",
+      "s1.api.session-contract",
+      "s1.api.stream-contract",
+      "s1.api.surface-disposition"
+    ],
+    "phase": "evaluation",
+    "plan_path": "evaluation-plan-payload/plan.json",
+    "evaluation": {
+      "phase": "evaluation",
+      "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+      "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e"
+    },
+    "original_candidate": "c313ecbe9f1d09ac3a5ebb58ba9478243344bfe7481c0ee35b3056130a29df04",
+    "original_contract": "3503d5acc84be88be7ec60ed768745bb7d75c9121c62597d9c51788df0af6bc3"
+  },
+  "entries": [
+    {
+      "key": "s1.api.boundaries",
+      "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+      "result": "d4dccaaa5054fe6fd867a98a938fa305e131d4f96ef771800adc2b08e4e07a78",
+      "inputs_id": "35656cc46ac604db622d35ae57970b256dc84a00dda5f0da4e9ccb937e831535",
+      "input_count": 88,
+      "body_sha256": "7e0b9b2089dde4324baf0e1420975aeb993059d117842558fd731b497b2a74cc",
+      "body_byte_length": 6057,
+      "artifact": {
+        "kind": "ownership-artifact",
+        "version": 1,
+        "key": "s1.api.boundaries",
+        "scope": "orchestra.s1",
+        "title": "Package authority and runtime boundaries",
+        "layer": 1,
+        "need": "ownership",
+        "navigation": [
+          "s1.api.schema-contracts",
+          "s1.api.session-contract",
+          "s1.api.server-edge",
+          "s1.api.stream-contract",
+          "s1.api.client-projection",
+          "s1.api.codegen",
+          "s1.api.sdk-composition",
+          "s1.api.surface-disposition"
+        ]
+      },
+      "dependencies": [],
+      "semanticEvidence": [
+        "f5a59885827674d09e8edf3204b9633d681b3b65fd7799d9f1a4391be76a2b36",
+        "f66df1754ef77851e7a650159bf6d72441143d759f14976246afa5426995232d"
+      ]
+    },
+    {
+      "key": "s1.api.client-projection",
+      "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+      "result": "22698c411e2f200afe3a20efe6ad8b06eda8d0389beae031437d77bc67572866",
+      "inputs_id": "f7626c9528744b4d1dd077f515c0efe6bdff783a9143b2e210f30952904f2675",
+      "input_count": 103,
+      "body_sha256": "96a2d0ab123e80d938522aef2287dcd2b95b7a0fedc415c57eb99b3d489b8ed5",
+      "body_byte_length": 6787,
+      "artifact": {
+        "kind": "ownership-artifact",
+        "version": 1,
+        "key": "s1.api.client-projection",
+        "scope": "orchestra.s1",
+        "title": "Client projections and raw transfer boundary",
+        "layer": 1,
+        "need": "component",
+        "navigation": [
+          "s1.api.boundaries",
+          "s1.api.schema-contracts",
+          "s1.api.session-contract",
+          "s1.api.server-edge",
+          "s1.api.stream-contract",
+          "s1.api.codegen",
+          "s1.api.sdk-composition",
+          "s1.api.surface-disposition"
+        ]
+      },
+      "dependencies": [],
+      "semanticEvidence": [
+        "f5a59885827674d09e8edf3204b9633d681b3b65fd7799d9f1a4391be76a2b36",
+        "f66df1754ef77851e7a650159bf6d72441143d759f14976246afa5426995232d"
+      ]
+    },
+    {
+      "key": "s1.api.codegen",
+      "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+      "result": "dd4be8f9d67921f641dad261c56235946511cabe119bb3df340b893088cb71ca",
+      "inputs_id": "c4886957bca6164b057cd113402b4526a34b7376b96ea89fbc7fe4e6c452bdf6",
+      "input_count": 80,
+      "body_sha256": "d843e26a4a0c62ee8dcfb774108bf4e0572602351c1e9c8e05b19b16d445cb7f",
+      "body_byte_length": 7477,
+      "artifact": {
+        "kind": "ownership-artifact",
+        "version": 1,
+        "key": "s1.api.codegen",
+        "scope": "orchestra.s1",
+        "title": "HTTP client generation authority",
+        "layer": 1,
+        "need": "maintenance",
+        "navigation": [
+          "s1.api.boundaries",
+          "s1.api.schema-contracts",
+          "s1.api.session-contract",
+          "s1.api.server-edge",
+          "s1.api.stream-contract",
+          "s1.api.client-projection",
+          "s1.api.sdk-composition",
+          "s1.api.surface-disposition"
+        ]
+      },
+      "dependencies": [],
+      "semanticEvidence": [
+        "f5a59885827674d09e8edf3204b9633d681b3b65fd7799d9f1a4391be76a2b36",
+        "f66df1754ef77851e7a650159bf6d72441143d759f14976246afa5426995232d"
+      ]
+    },
+    {
+      "key": "s1.api.schema-contracts",
+      "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+      "result": "364844d4dd48d4e6bbb0f7a4fd4184001c5c02884823b2a8c19fbac69e08de98",
+      "inputs_id": "758754392685cd0fff6501e2d0292cc79e7831a7844566946e6a8c2c97e39d25",
+      "input_count": 298,
+      "body_sha256": "1206109b07417146217dedcdf90904f2df18efbad8b6a5dd48e5663d04fe9858",
+      "body_byte_length": 10075,
+      "artifact": {
+        "kind": "ownership-artifact",
+        "version": 1,
+        "key": "s1.api.schema-contracts",
+        "scope": "orchestra.s1",
+        "title": "Shared DTO and event schema contracts",
+        "layer": 1,
+        "need": "component",
+        "navigation": [
+          "s1.api.boundaries",
+          "s1.api.session-contract",
+          "s1.api.server-edge",
+          "s1.api.stream-contract",
+          "s1.api.client-projection",
+          "s1.api.codegen",
+          "s1.api.sdk-composition",
+          "s1.api.surface-disposition"
+        ]
+      },
+      "dependencies": [],
+      "semanticEvidence": [
+        "5218ec5e9ca93158e5796b12944e6c5f22791286e0ddeae2897c1c5903ebea37",
+        "8abf539beb33016f0f61ddd693089f86e8016edf207083ef77fb113613051a9c",
+        "6194659c53e4cbfcb7291b8d29216738c5285f5f1777ff5479b75e3fecf45fb3",
+        "eb68ec3d3ae89e90fd15c084f1be7666872c3a0abaaa1e74c1940eb134b8aaef",
+        "2db7be15bd1f942dea790c5ddeacd7666b3b62062b89c48348fec748cad1813d"
+      ]
+    },
+    {
+      "key": "s1.api.sdk-composition",
+      "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+      "result": "d60b57ef6a6dc2905083f2b68d15c7bf7df21391313e5ef03e40ef42c33305f9",
+      "inputs_id": "84d057478f3e8c74ac536d9474013c17b19c48d4759774f780902417924fdc64",
+      "input_count": 62,
+      "body_sha256": "ce4fcf4e264d4ad1b0ebd5b77c2db51121d6838bdd60f5e70eb0891217a5b38a",
+      "body_byte_length": 4958,
+      "artifact": {
+        "kind": "ownership-artifact",
+        "version": 1,
+        "key": "s1.api.sdk-composition",
+        "scope": "orchestra.s1",
+        "title": "Embedded SDK and operator transport",
+        "layer": 1,
+        "need": "component",
+        "navigation": [
+          "s1.api.boundaries",
+          "s1.api.schema-contracts",
+          "s1.api.session-contract",
+          "s1.api.server-edge",
+          "s1.api.stream-contract",
+          "s1.api.client-projection",
+          "s1.api.codegen",
+          "s1.api.surface-disposition"
+        ]
+      },
+      "dependencies": [],
+      "semanticEvidence": [
+        "e6c59f132c31063a286dda0900c19d3416ec44c849714c6d5b25f42fd838fcea",
+        "b5b88bbf802fe9347b9e5fe0a45901c2ef4bed73e23ab56976b9b8c9a53fef92"
+      ]
+    },
+    {
+      "key": "s1.api.server-edge",
+      "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+      "result": "c5838c48330c76ddc5bf046332f11ae78e1f600589b3a2d135e9fea81a3275c8",
+      "inputs_id": "46cc55e8a179d931692d8e15d87fac8f3fb37f44748d2d059522ee0f5876728e",
+      "input_count": 89,
+      "body_sha256": "d9b503632d23fb20ffb41a087f90349fffa8eedf6fe6c620d0cb0345c93aa1c9",
+      "body_byte_length": 7476,
+      "artifact": {
+        "kind": "ownership-artifact",
+        "version": 1,
+        "key": "s1.api.server-edge",
+        "scope": "orchestra.s1",
+        "title": "Server errors, authorization and location",
+        "layer": 1,
+        "need": "operational",
+        "navigation": [
+          "s1.api.boundaries",
+          "s1.api.schema-contracts",
+          "s1.api.session-contract",
+          "s1.api.stream-contract",
+          "s1.api.client-projection",
+          "s1.api.codegen",
+          "s1.api.sdk-composition",
+          "s1.api.surface-disposition"
+        ]
+      },
+      "dependencies": [],
+      "semanticEvidence": [
+        "e6c59f132c31063a286dda0900c19d3416ec44c849714c6d5b25f42fd838fcea",
+        "b5b88bbf802fe9347b9e5fe0a45901c2ef4bed73e23ab56976b9b8c9a53fef92"
+      ]
+    },
+    {
+      "key": "s1.api.session-contract",
+      "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+      "result": "d92c0bea9269754a61d79b24a18e0e007d736106b8ac5f30d04cf2bedeca6a21",
+      "inputs_id": "b032417c042f415197d1bfc86c68ebe4a7d61f05dff979abb67501bb94ab0507",
+      "input_count": 85,
+      "body_sha256": "ed01b806b845da757893e112a57cd0e8604c3daba81e58f86922ecf4c313d745",
+      "body_byte_length": 7039,
+      "artifact": {
+        "kind": "ownership-artifact",
+        "version": 1,
+        "key": "s1.api.session-contract",
+        "scope": "orchestra.s1",
+        "title": "Session HTTP admission and pages",
+        "layer": 1,
+        "need": "flow",
+        "navigation": [
+          "s1.api.boundaries",
+          "s1.api.schema-contracts",
+          "s1.api.server-edge",
+          "s1.api.stream-contract",
+          "s1.api.client-projection",
+          "s1.api.codegen",
+          "s1.api.sdk-composition",
+          "s1.api.surface-disposition"
+        ]
+      },
+      "dependencies": [],
+      "semanticEvidence": [
+        "5218ec5e9ca93158e5796b12944e6c5f22791286e0ddeae2897c1c5903ebea37",
+        "8abf539beb33016f0f61ddd693089f86e8016edf207083ef77fb113613051a9c",
+        "6194659c53e4cbfcb7291b8d29216738c5285f5f1777ff5479b75e3fecf45fb3",
+        "eb68ec3d3ae89e90fd15c084f1be7666872c3a0abaaa1e74c1940eb134b8aaef",
+        "2db7be15bd1f942dea790c5ddeacd7666b3b62062b89c48348fec748cad1813d"
+      ]
+    },
+    {
+      "key": "s1.api.stream-contract",
+      "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+      "result": "8ed1ded434810323493c13a74ce990cceacd44028b356c79340af701f7927951",
+      "inputs_id": "7e92cbbba858d7aae6899a732396e5ec655fa1641caf74220448aadebbb06fbc",
+      "input_count": 66,
+      "body_sha256": "c5c7b44625ce128439ea855a086df57c821f7e9374d91268cb26fbd0b314d03c",
+      "body_byte_length": 4980,
+      "artifact": {
+        "kind": "ownership-artifact",
+        "version": 1,
+        "key": "s1.api.stream-contract",
+        "scope": "orchestra.s1",
+        "title": "Live SSE and durable session streams",
+        "layer": 1,
+        "need": "flow",
+        "navigation": [
+          "s1.api.boundaries",
+          "s1.api.schema-contracts",
+          "s1.api.session-contract",
+          "s1.api.server-edge",
+          "s1.api.client-projection",
+          "s1.api.codegen",
+          "s1.api.sdk-composition",
+          "s1.api.surface-disposition"
+        ]
+      },
+      "dependencies": [],
+      "semanticEvidence": [
+        "e6c59f132c31063a286dda0900c19d3416ec44c849714c6d5b25f42fd838fcea",
+        "b5b88bbf802fe9347b9e5fe0a45901c2ef4bed73e23ab56976b9b8c9a53fef92"
+      ]
+    },
+    {
+      "key": "s1.api.surface-disposition",
+      "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+      "result": "83c091d16504aa7812696f64d417d707402fe9f93f1d26e13bdb001b923caf3b",
+      "inputs_id": "ade52b151711a4b207992177dd58ac6dd00d7c30c11cdda91cf9da38f90e7add",
+      "input_count": 679,
+      "body_sha256": "76f690e740435f97754fabc330113fe0b435d971cb77e7db473d57b3ea628c07",
+      "body_byte_length": 11282,
+      "artifact": {
+        "kind": "ownership-artifact",
+        "version": 1,
+        "key": "s1.api.surface-disposition",
+        "scope": "orchestra.s1",
+        "title": "Assigned API population and evidence depth",
+        "layer": 1,
+        "need": "entry",
+        "navigation": [
+          "s1.api.boundaries",
+          "s1.api.schema-contracts",
+          "s1.api.session-contract",
+          "s1.api.server-edge",
+          "s1.api.stream-contract",
+          "s1.api.client-projection",
+          "s1.api.codegen",
+          "s1.api.sdk-composition"
+        ]
+      },
+      "dependencies": [],
+      "semanticEvidence": [
+        "5218ec5e9ca93158e5796b12944e6c5f22791286e0ddeae2897c1c5903ebea37",
+        "8abf539beb33016f0f61ddd693089f86e8016edf207083ef77fb113613051a9c",
+        "6194659c53e4cbfcb7291b8d29216738c5285f5f1777ff5479b75e3fecf45fb3",
+        "eb68ec3d3ae89e90fd15c084f1be7666872c3a0abaaa1e74c1940eb134b8aaef",
+        "2db7be15bd1f942dea790c5ddeacd7666b3b62062b89c48348fec748cad1813d"
+      ]
+    }
+  ],
+  "omitted_from_full_candidate": {
+    "entries[*].inputs": "full arrays not transmitted; exact returned inputs_id and counts above",
+    "references": 16,
+    "observations": 731,
+    "runtime_identity": 1172
+  }
+}

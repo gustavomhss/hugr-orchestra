@@ -1,0 +1,96 @@
+{
+  "schema": "s1-r3-opinion-coverage-verification/v1",
+  "recorded_at_utc": "2026-12-11T22:39:19.344908+00:00",
+  "purpose": "Mechanical identity and coverage verification only; no independent semantic vote.",
+  "main_freeze_commit": "6a18b9c6efbc077898f4f7ede565c2a397a9ba85",
+  "body_identity_checks": [
+    {
+      "key": "s1.api.schema-contracts",
+      "byte_length": 10075,
+      "sha256": "1206109b07417146217dedcdf90904f2df18efbad8b6a5dd48e5663d04fe9858",
+      "exact_delimited_body_rehashed": true,
+      "matched_in_both_original_opinions": true
+    },
+    {
+      "key": "s1.api.session-contract",
+      "byte_length": 7039,
+      "sha256": "ed01b806b845da757893e112a57cd0e8604c3daba81e58f86922ecf4c313d745",
+      "exact_delimited_body_rehashed": true,
+      "matched_in_both_original_opinions": true
+    },
+    {
+      "key": "s1.api.surface-disposition",
+      "byte_length": 11282,
+      "sha256": "76f690e740435f97754fabc330113fe0b435d971cb77e7db473d57b3ea628c07",
+      "exact_delimited_body_rehashed": true,
+      "matched_in_both_original_opinions": true
+    }
+  ],
+  "required_criterion_ids": [
+    "GO-A1",
+    "GO-A2",
+    "GO-A3",
+    "GO-A4",
+    "GO-A5",
+    "GO-A6",
+    "GO-A7",
+    "QS-1",
+    "QS-2",
+    "QS-3",
+    "QS-4",
+    "QS-5",
+    "QS-6",
+    "CC-1",
+    "CC-2",
+    "CC-3",
+    "CC-7",
+    "GO-I1",
+    "GO-I2",
+    "GO-I7",
+    "GO-I8"
+  ],
+  "judges": [
+    {
+      "judge_id": "/root/gene10_custodian/review121_j1",
+      "original_opinion": {
+        "path": "review121-r3/j1/opinion-original.md",
+        "byte_length": 36640,
+        "sha256": "90508373a92347ddbd07f6d9f0745e4de062adebd32bad53af9eca1cbc687bd7",
+        "git_blob_sha": "46fa9d1b482779d38ac6cbc8155e3130c3613851"
+      },
+      "body_count": 3,
+      "cells": 63,
+      "criteria_exactly_once_per_body": true,
+      "all_rows_have_nonempty_public_evidence_and_reason": true,
+      "decision_counts": {
+        "PASS": 63,
+        "FIX-FIRST": 0,
+        "HOLD": 0,
+        "REQUEST_EVIDENCE": 0
+      },
+      "scope_of_counts": "Documentary matrix only; operational HOLD and historical process HOLD are outside these matrix tallies."
+    },
+    {
+      "judge_id": "/root/gene10_custodian/review121_j2",
+      "original_opinion": {
+        "path": "review121-r3/j2/opinion-original.md",
+        "byte_length": 30722,
+        "sha256": "d407c27e535dbca0f9f21a9154201d59b9de757c4e5ac8ece66c33fb0e3a7075",
+        "git_blob_sha": "b05388067ea4f495dbb41725f0da4074419e98da"
+      },
+      "body_count": 3,
+      "cells": 63,
+      "criteria_exactly_once_per_body": true,
+      "all_rows_have_nonempty_public_evidence_and_reason": true,
+      "decision_counts": {
+        "PASS": 63,
+        "FIX-FIRST": 0,
+        "HOLD": 0,
+        "REQUEST_EVIDENCE": 0
+      },
+      "scope_of_counts": "Documentary matrix only; operational HOLD and historical process HOLD are outside these matrix tallies."
+    }
+  ],
+  "total_documentary_cells": 126,
+  "no_opinion_or_body_rewritten": true
+}

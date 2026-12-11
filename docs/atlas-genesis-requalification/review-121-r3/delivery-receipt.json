@@ -1,0 +1,671 @@
+{
+  "schema": "genesis.review.actual-literal-dispatch-receipt.v1",
+  "round_id": "S1-121-R3",
+  "state": "DECLARED_INPUTS_DELIVERED_ACKNOWLEDGED_FIM_SENT_AWAITING_DECISIONS",
+  "recorded_at_utc": "2026-12-11T22:03:19.394340+00:00",
+  "custodian": "/root/gene10_custodian",
+  "freeze": {
+    "commit": "6a18b9c6efbc077898f4f7ede565c2a397a9ba85",
+    "tree": "8008216a8f40bdd155c6a53393631e017b711783",
+    "parent": "011c5d8dfd62d67c5e8aede1c08231ab8105af78",
+    "remote_prefix": "docs/atlas-genesis-requalification/review-121-r3/",
+    "precedes_actual_dispatch": true,
+    "remote_readback_by_custodian": {
+      "tool": "GitHub fetch_file",
+      "path": "docs/atlas-genesis-requalification/review-121-r3/dispatch-packet.md",
+      "git_blob_sha": "a72d440c258bc13267f51e087723789a4744b86f",
+      "local_git_blob_recomputed_equal": true,
+      "direct_blob_content_equal_to_fetch_file": true
+    }
+  },
+  "public_packet": {
+    "path": "dispatch-packet.md",
+    "byte_length": 176612,
+    "sha256": "918ef2440031536f3c8c3c71d5a25bd80a2ed5b85f815e3b6f04683985682275",
+    "git_blob_sha": "a72d440c258bc13267f51e087723789a4744b86f"
+  },
+  "public_blocks": [
+    {
+      "block": 1,
+      "path": "blocks/block-01.txt",
+      "sections": [
+        "opening",
+        "policy",
+        "core-1"
+      ],
+      "byte_start": 0,
+      "byte_end_exclusive": 17865,
+      "byte_length": 17865,
+      "sha256": "f2d8d999874d11178731c43509cb40a370f87592e458659192b5d2cdab91f0d5",
+      "git_blob_sha": "0b846e184d5518d06cfb2fce3d45683c1de55a93"
+    },
+    {
+      "block": 2,
+      "path": "blocks/block-02.txt",
+      "sections": [
+        "core-2",
+        "core-3"
+      ],
+      "byte_start": 17865,
+      "byte_end_exclusive": 40687,
+      "byte_length": 22822,
+      "sha256": "2cee5c52c953170f10e211b88ac55b8b0442d1a34967dd76ce26ff1267997f63",
+      "git_blob_sha": "fbf2d76f021ec98d7f9cf189c79660ddf41ee275"
+    },
+    {
+      "block": 3,
+      "path": "blocks/block-03.txt",
+      "sections": [
+        "core-4",
+        "core-5"
+      ],
+      "byte_start": 40687,
+      "byte_end_exclusive": 64242,
+      "byte_length": 23555,
+      "sha256": "9f8e8ae72180f16fa1db54658e2dc997f1add2044f6b2fafc3aee3ed95ac2563",
+      "git_blob_sha": "ce4c0416cf0acb1dc9ef2f3eb56f54eef5450391"
+    },
+    {
+      "block": 4,
+      "path": "blocks/block-04.txt",
+      "sections": [
+        "R3-E01-01",
+        "R3-E02-01",
+        "R3-E03-01",
+        "R3-E04-01",
+        "R3-E05-01",
+        "R3-E06-01",
+        "R3-E07-01"
+      ],
+      "byte_start": 64242,
+      "byte_end_exclusive": 86889,
+      "byte_length": 22647,
+      "sha256": "d49c15a1a7448c8b34bb92d30915cc3861b5b4e6da9642be3aaefcf0a11970b0",
+      "git_blob_sha": "0bf7b51fc664264e7748e82b130fde6583d61c8b"
+    },
+    {
+      "block": 5,
+      "path": "blocks/block-05.txt",
+      "sections": [
+        "R3-E08-01",
+        "R3-E09-01",
+        "R3-E09-02",
+        "R3-E09-03",
+        "R3-E09-04",
+        "R3-E09-05",
+        "R3-E10-01",
+        "R3-E10-02",
+        "R3-E10-03",
+        "R3-E10-04",
+        "R3-E10-05",
+        "R3-E10-06"
+      ],
+      "byte_start": 86889,
+      "byte_end_exclusive": 110340,
+      "byte_length": 23451,
+      "sha256": "82398403c71c345b69b967438ea251f1689f990eb2c6a8922f857ee653d540de",
+      "git_blob_sha": "f3dec7c0794e6ecdfe54d941567641870c17f90b"
+    },
+    {
+      "block": 6,
+      "path": "blocks/block-06.txt",
+      "sections": [
+        "R3-E11-01",
+        "R3-E12-01",
+        "R3-E13-01"
+      ],
+      "byte_start": 110340,
+      "byte_end_exclusive": 130182,
+      "byte_length": 19842,
+      "sha256": "a6ed11104bd8d5d57edc047ef9a7e2bfa05cd2eabc43ebffabfaba985dfce0a8",
+      "git_blob_sha": "27406d603f93c18511ae6a4d1dde188361377934"
+    },
+    {
+      "block": 7,
+      "path": "blocks/block-07.txt",
+      "sections": [
+        "R3-E14-01"
+      ],
+      "byte_start": 130182,
+      "byte_end_exclusive": 148720,
+      "byte_length": 18538,
+      "sha256": "ce22c2ef2e8b6c6226681c2c5903644a9b726cb3eaf915b1f48710b043580e73",
+      "git_blob_sha": "32c2fda9daab7bed85b65331c3985d14e6fe728b"
+    },
+    {
+      "block": 8,
+      "path": "blocks/block-08.txt",
+      "sections": [
+        "R3-E15-01",
+        "R3-E16-01",
+        "R3-E17-01",
+        "R3-E18-01"
+      ],
+      "byte_start": 148720,
+      "byte_end_exclusive": 171100,
+      "byte_length": 22380,
+      "sha256": "777f522a71ea0066ee1a81981e2c0c60737f44e189c999ebac3e1e87e1042c8d",
+      "git_blob_sha": "e72823b9301699a87796bf205ef8cc58d547611b"
+    },
+    {
+      "block": 9,
+      "path": "blocks/block-09.txt",
+      "sections": [
+        "R3-E19-01",
+        "R3-E20-01",
+        "prepared-ending"
+      ],
+      "byte_start": 171100,
+      "byte_end_exclusive": 176612,
+      "byte_length": 5512,
+      "sha256": "2f6172d6030d2950436da31ace1e7543e344b5d30fb1ac8b8eabeacad3cdc6d3",
+      "git_blob_sha": "640a566c588fcb27abe43d2b931c9d55b5ac9ac1"
+    }
+  ],
+  "private_packet_identity": {
+    "byte_length": 3848,
+    "sha256": "2ad856cb7c1f5f8f7ba6ab5dddfa836e0686e597b90bd12888f96ed47020b9f6"
+  },
+  "reserved_case_ids": [
+    "S1-04-D02",
+    "S1-04-D03",
+    "S1-04-D09"
+  ],
+  "reserved_content_published": false,
+  "subjects": [
+    {
+      "key": "s1.api.schema-contracts",
+      "byte_length": 10075,
+      "sha256": "1206109b07417146217dedcdf90904f2df18efbad8b6a5dd48e5663d04fe9858"
+    },
+    {
+      "key": "s1.api.session-contract",
+      "byte_length": 7039,
+      "sha256": "ed01b806b845da757893e112a57cd0e8604c3daba81e58f86922ecf4c313d745"
+    },
+    {
+      "key": "s1.api.surface-disposition",
+      "byte_length": 11282,
+      "sha256": "76f690e740435f97754fabc330113fe0b435d971cb77e7db473d57b3ea628c07"
+    }
+  ],
+  "fixed_criteria": [
+    "GO-A1",
+    "GO-A2",
+    "GO-A3",
+    "GO-A4",
+    "GO-A5",
+    "GO-A6",
+    "GO-A7",
+    "QS-1",
+    "QS-2",
+    "QS-3",
+    "QS-4",
+    "QS-5",
+    "QS-6",
+    "CC-1",
+    "CC-2",
+    "CC-3",
+    "CC-7",
+    "GO-I1",
+    "GO-I2",
+    "GO-I7",
+    "GO-I8"
+  ],
+  "required_cells_per_judge": 63,
+  "source_payload_bytes_per_judge": {
+    "public": 176612,
+    "reserved": 3848,
+    "sum": 180460,
+    "excludes": "delivery envelopes and delimiters; not a host-measured full-message byte count"
+  },
+  "reuse": {
+    "evidence_families": [
+      "R3-E01",
+      "R3-E02",
+      "R3-E03",
+      "R3-E04",
+      "R3-E05",
+      "R3-E06",
+      "R3-E07",
+      "R3-E08",
+      "R3-E09",
+      "R3-E10",
+      "R3-E11",
+      "R3-E12",
+      "R3-E13",
+      "R3-E14",
+      "R3-E15",
+      "R3-E16",
+      "R3-E17",
+      "R3-E18",
+      "R3-E19",
+      "R3-E20"
+    ],
+    "literal_support_range_count": 29,
+    "literal_R2_source_bytes_selected": 150075,
+    "prior_R2_source_bytes_not_resent": 908169
+  },
+  "judges": {
+    "J1": {
+      "handle": "/root/gene10_custodian/review121_j1",
+      "sent_public_blocks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "ack_public_blocks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "private_sent": true,
+      "fim_sent": true,
+      "private_ack": true
+    },
+    "J2": {
+      "handle": "/root/gene10_custodian/review121_j2",
+      "sent_public_blocks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "ack_public_blocks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "private_sent": true,
+      "fim_sent": true,
+      "private_ack": true
+    }
+  },
+  "delivery_events": [
+    {
+      "at_utc": "2026-12-11T21:47:24.846354+00:00",
+      "judge": "J1",
+      "kind": "public_block_sent",
+      "block": 1,
+      "source_bytes": 17865,
+      "source_sha256": "f2d8d999874d11178731c43509cb40a370f87592e458659192b5d2cdab91f0d5",
+      "transport": "literal collaboration.followup_task, sender-attested source copy; no host export hash"
+    },
+    {
+      "at_utc": "2026-12-11T21:47:24.846365+00:00",
+      "judge": "J2",
+      "kind": "public_block_sent",
+      "block": 1,
+      "source_bytes": 17865,
+      "source_sha256": "f2d8d999874d11178731c43509cb40a370f87592e458659192b5d2cdab91f0d5",
+      "transport": "literal collaboration.followup_task, sender-attested source copy; no host export hash"
+    },
+    {
+      "at_utc": "2026-12-11T21:47:24.846367+00:00",
+      "judge": "J1",
+      "kind": "plain_ack_received",
+      "block": 1,
+      "response": "Recebido o **bloco público 01/09**, do delimitador inicial ao final, **sem corte visível**. Recebi nele as regras literais de julgamento, o escopo e os limites, os 21 critérios completos e os três casos públicos.\n\nRegistro o commit de freeze `6a18b9c6efbc077898f4f7ede565c2a397a9ba85` e as demais identidades como **informações fornecidas pelo custodiante**, sem cálculo ou verificação própria nesta fase.\n\nNão usei ferramentas após este envelope. Aguardo os blocos públicos restantes, o pacote reservado e o **FIM explícito**, sem emitir julgamento antecipado."
+    },
+    {
+      "at_utc": "2026-12-11T21:49:02.157827+00:00",
+      "judge": "J1",
+      "kind": "public_block_sent",
+      "block": 2,
+      "source_bytes": 22822,
+      "source_sha256": "2cee5c52c953170f10e211b88ac55b8b0442d1a34967dd76ce26ff1267997f63",
+      "transport": "literal collaboration.followup_task, sender-attested source copy; no host export hash"
+    },
+    {
+      "at_utc": "2026-12-11T21:49:02.157841+00:00",
+      "judge": "J2",
+      "kind": "public_block_sent",
+      "block": 2,
+      "source_bytes": 22822,
+      "source_sha256": "2cee5c52c953170f10e211b88ac55b8b0442d1a34967dd76ce26ff1267997f63",
+      "transport": "literal collaboration.followup_task, sender-attested source copy; no host export hash"
+    },
+    {
+      "at_utc": "2026-12-11T21:49:02.157845+00:00",
+      "judge": "J2",
+      "kind": "plain_ack_received",
+      "block": 1,
+      "response": "Recebido literalmente o **bloco público 01/09 de S1-121-R3**, do marcador de início ao marcador de fim, **sem corte aparente**.\n\nO conteúdo recebido inclui o envelope de despacho, as regras prospectivas sem ferramentas, a declaração delimitada de conteúdo anterior, as regras originais de julgamento, os 21 critérios integrais e os três casos públicos. Os corpos anunciados ainda não vieram neste bloco.\n\nRegistro o commit `6a18b9c6efbc077898f4f7ede565c2a397a9ba85` e as demais identidades como **informações fornecidas pelo custodiante**, sem recálculo próprio. Nenhuma ferramenta foi usada nesta fase prospectiva.\n\nAguardo os blocos restantes, o pacote reservado e o **FIM explícito**, sem emitir julgamento neste momento."
+    },
+    {
+      "at_utc": "2026-12-11T21:49:02.157847+00:00",
+      "judge": "J1",
+      "kind": "plain_ack_received",
+      "block": 2,
+      "response": "Recebido o **bloco público 02/09**, completo entre os delimitadores, **sem corte visível**.\n\nForam recebidos literalmente **R3-C02** e **R3-C03**, incluindo os corpos de Schema e Session, seus limites retidos e as listas ordenadas de referências. Tamanhos e hashes ficam registrados como identidades informadas pelo custodiante, sem verificação própria nesta fase.\n\nRecepção acumulada: **blocos públicos 01 e 02 de 09**. Continuo sem ferramentas e sem emitir julgamento antes do FIM."
+    },
+    {
+      "at_utc": "2026-12-11T21:50:38.465429+00:00",
+      "judge": "J1",
+      "kind": "public_block_sent",
+      "block": 3,
+      "source_bytes": 23555,
+      "source_sha256": "9f8e8ae72180f16fa1db54658e2dc997f1add2044f6b2fafc3aee3ed95ac2563",
+      "transport": "literal collaboration.followup_task, sender-attested source copy; no host export hash"
+    },
+    {
+      "at_utc": "2026-12-11T21:50:38.465445+00:00",
+      "judge": "J2",
+      "kind": "public_block_sent",
+      "block": 3,
+      "source_bytes": 23555,
+      "source_sha256": "9f8e8ae72180f16fa1db54658e2dc997f1add2044f6b2fafc3aee3ed95ac2563",
+      "transport": "literal collaboration.followup_task, sender-attested source copy; no host export hash"
+    },
+    {
+      "at_utc": "2026-12-11T21:50:38.465448+00:00",
+      "judge": "J2",
+      "kind": "plain_ack_received",
+      "block": 2,
+      "response": "Recebido literalmente o **bloco público 02/09**, com **R3-C02 e R3-C03 completos**, do início ao marcador final, **sem corte aparente**.\n\nRecebi os corpos delimitados de **Schema** e **Session**, suas identidades informadas, limites mantidos e listas ordenadas de referências. Não recalculei bytes ou hashes e não usei ferramentas.\n\nRecepção acumulada: **02/09 blocos públicos**. Aguardo os demais blocos, o pacote reservado e o FIM explícito, sem emitir julgamento."
+    },
+    {
+      "at_utc": "2026-12-11T21:50:38.465451+00:00",
+      "judge": "J1",
+      "kind": "plain_ack_received",
+      "block": 3,
+      "response": "Recebido o **bloco público 03/09**, completo entre os delimitadores, **sem corte visível**.\n\nRecebi literalmente **R3-C04**, com o corpo Surface, limites e referências ordenadas, e **R3-C05**, com o registro das duas correções pré-dispatch de Session, suas identidades e dependências.\n\nRecepção acumulada: **blocos públicos 01 a 03 de 09**. Não usei ferramentas; aguardo a continuação e o FIM explícito, sem julgamento antecipado."
+    },
+    {
+      "at_utc": "2026-12-11T21:52:27.916310+00:00",
+      "judge": "J1",
+      "kind": "public_block_sent",
+      "block": 4,
+      "source_bytes": 22647,
+      "source_sha256": "d49c15a1a7448c8b34bb92d30915cc3861b5b4e6da9642be3aaefcf0a11970b0",
+      "transport": "literal collaboration.followup_task, sender-attested source copy; no host export hash"
+    },
+    {
+      "at_utc": "2026-12-11T21:52:27.916321+00:00",
+      "judge": "J2",
+      "kind": "public_block_sent",
+      "block": 4,
+      "source_bytes": 22647,
+      "source_sha256": "d49c15a1a7448c8b34bb92d30915cc3861b5b4e6da9642be3aaefcf0a11970b0",
+      "transport": "literal collaboration.followup_task, sender-attested source copy; no host export hash"
+    },
+    {
+      "at_utc": "2026-12-11T21:52:27.916324+00:00",
+      "judge": "J2",
+      "kind": "plain_ack_received",
+      "block": 3,
+      "response": "Recebido literalmente o **bloco público 03/09**, com **R3-C04 e R3-C05 completos**, **sem corte aparente** entre os marcadores.\n\nRecebi o corpo delimitado de **Surface**, seus limites e referências ordenadas, além do registro das duas correções pré-dispatch de Session e dos dependentes sem aprovação automática. As identidades permanecem registradas como fornecidas pelo custodiante, sem recálculo próprio.\n\nRecepção acumulada: **03/09 blocos públicos**; os três corpos já foram recebidos literalmente nesta R3. Continuo sem ferramentas e aguardo os demais blocos, o pacote reservado e o FIM, sem julgamento antecipado."
+    },
+    {
+      "at_utc": "2026-12-11T21:52:27.916326+00:00",
+      "judge": "J1",
+      "kind": "plain_ack_received",
+      "block": 4,
+      "response": "Recebido o **bloco público 04/09**, completo entre os delimitadores, **sem corte visível**.\n\nRecebi literalmente **R3-E01-01 a R3-E07-01**: helpers de Schema e Session.Info, SessionID, Location, detector do envelope `{data}`, Prompt/PromptInput/Admitted/Delivery, helpers de eventos e manifestos público e durável.\n\nRecepção acumulada: **blocos públicos 01 a 04 de 09**. Os intervalos não retransmitidos continuam distinguidos como conteúdo anterior, sem serem contabilizados como nova leitura. Não usei ferramentas; aguardo os demais blocos e o FIM."
+    },
+    {
+      "at_utc": "2026-12-11T21:54:11.526820+00:00",
+      "judge": "J1",
+      "kind": "public_block_sent",
+      "block": 5,
+      "source_bytes": 23451,
+      "source_sha256": "82398403c71c345b69b967438ea251f1689f990eb2c6a8922f857ee653d540de",
+      "transport": "literal collaboration.followup_task, sender-attested source copy; no host export hash"
+    },
+    {
+      "at_utc": "2026-12-11T21:54:11.526830+00:00",
+      "judge": "J2",
+      "kind": "public_block_sent",
+      "block": 5,
+      "source_bytes": 23451,
+      "source_sha256": "82398403c71c345b69b967438ea251f1689f990eb2c6a8922f857ee653d540de",
+      "transport": "literal collaboration.followup_task, sender-attested source copy; no host export hash"
+    },
+    {
+      "at_utc": "2026-12-11T21:54:11.526833+00:00",
+      "judge": "J2",
+      "kind": "plain_ack_received",
+      "block": 4,
+      "response": "Recebido literalmente o **bloco público 04/09**, com os trechos **R3-E01-01 a R3-E07-01**, **sem corte aparente**.\n\nO bloco contém helpers Schema e Session.Info, SessionID, Location, a regra do envelope `data`, contratos de prompt/admissão, helpers Event, manifesto público e manifesto durável. Registro como recebidos apenas esses intervalos literais; os arredores não retransmitidos continuam sendo conteúdo anterior declarado.\n\nRecepção acumulada: **04/09 blocos públicos**. Nenhuma ferramenta usada nesta fase; aguardo a continuação e o FIM, sem julgamento."
+    },
+    {
+      "at_utc": "2026-12-11T21:54:11.526835+00:00",
+      "judge": "J1",
+      "kind": "plain_ack_received",
+      "block": 5,
+      "response": "Recebido o **bloco público 05/09**, completo entre os delimitadores, **sem corte visível**.\n\nRecebi literalmente **R3-E08-01**, **R3-E09-01 a R3-E09-05** e **R3-E10-01 a R3-E10-06**: orientação de Schema e trechos selecionados de declarações Protocol e helpers/handlers Server de Session.\n\nRecepção acumulada: **blocos públicos 01 a 05 de 09**. Não usei ferramentas e não emiti julgamento; aguardo os blocos restantes, o reservado e o FIM explícito."
+    },
+    {
+      "at_utc": "2026-12-11T21:55:45.759150+00:00",
+      "judge": "J1",
+      "kind": "public_block_sent",
+      "block": 6,
+      "source_bytes": 19842,
+      "source_sha256": "a6ed11104bd8d5d57edc047ef9a7e2bfa05cd2eabc43ebffabfaba985dfce0a8",
+      "transport": "literal collaboration.followup_task, sender-attested source copy; no host export hash"
+    },
+    {
+      "at_utc": "2026-12-11T21:55:45.759160+00:00",
+      "judge": "J2",
+      "kind": "public_block_sent",
+      "block": 6,
+      "source_bytes": 19842,
+      "source_sha256": "a6ed11104bd8d5d57edc047ef9a7e2bfa05cd2eabc43ebffabfaba985dfce0a8",
+      "transport": "literal collaboration.followup_task, sender-attested source copy; no host export hash"
+    },
+    {
+      "at_utc": "2026-12-11T21:55:45.759164+00:00",
+      "judge": "J2",
+      "kind": "plain_ack_received",
+      "block": 5,
+      "response": "Recebido literalmente o **bloco público 05/09**, **sem corte aparente**, incluindo **R3-E08-01**, **R3-E09-01 a R3-E09-05** e **R3-E10-01 a R3-E10-06**.\n\nRecebi o guia Schema e os intervalos selecionados de declarações Protocol e helpers/handlers Server de Session. Não considero os arquivos completos retransmitidos apenas por receber esses trechos.\n\nRecepção acumulada: **05/09 blocos públicos**. Continuo sem ferramentas, sem recálculo de identidades e sem julgamento antes do FIM."
+    },
+    {
+      "at_utc": "2026-12-11T21:55:45.759166+00:00",
+      "judge": "J1",
+      "kind": "plain_ack_received",
+      "block": 6,
+      "response": "Recebido o **bloco público 06/09**, completo entre os delimitadores, **sem corte visível**.\n\nRecebi literalmente **R3-E11-01**, **R3-E12-01** e **R3-E13-01**: paginação de mensagens em Protocol/Server, middleware de localização armazenada da sessão e os trechos históricos/atuais focalizados de Core Session.\n\nRecepção acumulada: **blocos públicos 01 a 06 de 09**. Não usei ferramentas; continuo aguardando os demais blocos, o pacote reservado e o FIM, sem julgamento antecipado."
+    },
+    {
+      "at_utc": "2026-12-11T21:57:30.074629+00:00",
+      "judge": "J1",
+      "kind": "public_block_sent",
+      "block": 7,
+      "source_bytes": 18538,
+      "source_sha256": "ce22c2ef2e8b6c6226681c2c5903644a9b726cb3eaf915b1f48710b043580e73",
+      "transport": "literal collaboration.followup_task, sender-attested source copy; no host export hash"
+    },
+    {
+      "at_utc": "2026-12-11T21:57:30.074638+00:00",
+      "judge": "J2",
+      "kind": "public_block_sent",
+      "block": 7,
+      "source_bytes": 18538,
+      "source_sha256": "ce22c2ef2e8b6c6226681c2c5903644a9b726cb3eaf915b1f48710b043580e73",
+      "transport": "literal collaboration.followup_task, sender-attested source copy; no host export hash"
+    },
+    {
+      "at_utc": "2026-12-11T21:57:30.074642+00:00",
+      "judge": "J2",
+      "kind": "plain_ack_received",
+      "block": 6,
+      "response": "Recebido literalmente o **bloco público 06/09**, com **R3-E11-01, R3-E12-01 e R3-E13-01 completos conforme delimitados**, **sem corte aparente**.\n\nRecebi Protocol/handler de paginação de mensagens, o middleware de localização armazenada e os trechos Core históricos e atuais sobre mensagem, context, archive e delegação. Registro os trechos Core como **direcionados**, sem tratá-los como arquivo atual completo.\n\nRecepção acumulada: **06/09 blocos públicos**. Nenhuma ferramenta usada; continuo aguardando a entrega restante e o FIM, sem julgamento."
+    },
+    {
+      "at_utc": "2026-12-11T21:57:30.074644+00:00",
+      "judge": "J1",
+      "kind": "plain_ack_received",
+      "block": 7,
+      "response": "Recebido o **bloco público 07/09**, completo entre os delimitadores, **sem corte visível**.\n\nRecebi literalmente **R3-E14-01**, contendo **S121-E001 a S121-E024**: campos da cobertura histórica, tabela dos 24 domínios, classificações preservadas, amostras dos estados de leitura acrescidos e limites declarados.\n\nRecepção acumulada: **blocos públicos 01 a 07 de 09**. Não usei ferramentas; aguardo os blocos 08 e 09, o reservado e o FIM explícito."
+    },
+    {
+      "at_utc": "2026-12-11T21:57:30.074646+00:00",
+      "judge": "J2",
+      "kind": "plain_ack_received",
+      "block": 7,
+      "response": "Recebido literalmente o **bloco público 07/09**, com **R3-E14-01** e os registros **S121-E001 a S121-E024**, **sem corte aparente**.\n\nRecebi as projeções da população/classificação, a tabela dos 24 domínios, os exemplos de estados de leitura acrescentados e os limites históricos B-v3. Isso registra a recepção desses conteúdos literais; não equivale à retransmissão dos arquivos de produto a que eles se referem.\n\nRecepção acumulada: **07/09 blocos públicos**. Continuo sem ferramentas e sem julgamento, aguardando os blocos restantes, o pacote reservado e o FIM."
+    },
+    {
+      "at_utc": "2026-12-11T21:59:35.841577+00:00",
+      "judge": "J1",
+      "kind": "public_block_sent",
+      "block": 8,
+      "source_bytes": 22380,
+      "source_sha256": "777f522a71ea0066ee1a81981e2c0c60737f44e189c999ebac3e1e87e1042c8d",
+      "transport": "literal collaboration.followup_task, sender-attested source copy; no host export hash"
+    },
+    {
+      "at_utc": "2026-12-11T21:59:35.841586+00:00",
+      "judge": "J2",
+      "kind": "public_block_sent",
+      "block": 8,
+      "source_bytes": 22380,
+      "source_sha256": "777f522a71ea0066ee1a81981e2c0c60737f44e189c999ebac3e1e87e1042c8d",
+      "transport": "literal collaboration.followup_task, sender-attested source copy; no host export hash"
+    },
+    {
+      "at_utc": "2026-12-11T21:59:35.841589+00:00",
+      "judge": "J1",
+      "kind": "plain_ack_received",
+      "block": 8,
+      "response": "Recebido o **bloco público 08/09**, completo entre os delimitadores, **sem corte visível**.\n\nRecebi literalmente **R3-E15-01 a R3-E18-01**: disposições F02–F08, registros de tamanho e contagens, obrigações suplementares de inputs e trechos de `fs.read` declarado/gerado. As declarações de estado dentro desses excertos ficam atribuídas ao momento histórico das respectivas fontes.\n\nRecepção acumulada: **blocos públicos 01 a 08 de 09**. Não usei ferramentas; aguardo o bloco 09, o reservado e o FIM explícito."
+    },
+    {
+      "at_utc": "2026-12-11T21:59:35.841591+00:00",
+      "judge": "J2",
+      "kind": "plain_ack_received",
+      "block": 8,
+      "response": "Recebido literalmente o **bloco público 08/09**, com **R3-E15-01 a R3-E18-01**, **sem corte aparente**.\n\nRecebi as obrigações F02–F08, atualizações e contagens estáticas preservadas, as duas partes das obrigações suplementares e os trechos de `fs.read` declarado/gerado. As declarações internas de preparação e ausência de despacho ficam atribuídas ao instante histórico desses excertos.\n\nRecepção acumulada: **08/09 blocos públicos**. Nenhuma ferramenta usada. Aguardo o último bloco público, o pacote reservado e o FIM explícito, sem julgamento antecipado."
+    },
+    {
+      "at_utc": "2026-12-11T22:00:24.865671+00:00",
+      "judge": "J1",
+      "kind": "public_block_sent",
+      "block": 9,
+      "source_bytes": 5512,
+      "source_sha256": "2f6172d6030d2950436da31ace1e7543e344b5d30fb1ac8b8eabeacad3cdc6d3",
+      "transport": "literal collaboration.followup_task, sender-attested source copy; no host export hash"
+    },
+    {
+      "at_utc": "2026-12-11T22:00:24.865701+00:00",
+      "judge": "J2",
+      "kind": "public_block_sent",
+      "block": 9,
+      "source_bytes": 5512,
+      "source_sha256": "2f6172d6030d2950436da31ace1e7543e344b5d30fb1ac8b8eabeacad3cdc6d3",
+      "transport": "literal collaboration.followup_task, sender-attested source copy; no host export hash"
+    },
+    {
+      "at_utc": "2026-12-11T22:00:24.865703+00:00",
+      "judge": "J2",
+      "kind": "plain_ack_received",
+      "block": 9,
+      "response": "Recebido literalmente o **bloco público 09/09**, com **R3-E19-01**, **R3-E20-01** e o encerramento do pacote preparado, **sem corte aparente**.\n\nEstão recebidos os **09/09 blocos públicos declarados**. Os trechos deste último bloco abrangem o handler Actions e o particionamento de outputs por linhas; não os trato como evidência de execução.\n\nContinuo sem ferramentas. **Ainda aguardo a entrega reservada e o FIM explícito** antes de emitir qualquer parecer."
+    },
+    {
+      "at_utc": "2026-12-11T22:01:01.303807+00:00",
+      "judge": "J1",
+      "kind": "private_packet_sent",
+      "source_bytes": 3848,
+      "source_sha256": "2ad856cb7c1f5f8f7ba6ab5dddfa836e0686e597b90bd12888f96ed47020b9f6",
+      "transport": "literal collaboration.followup_task, sender-attested source copy; no host export hash",
+      "reserved_content_in_event": false
+    },
+    {
+      "at_utc": "2026-12-11T22:01:01.303821+00:00",
+      "judge": "J2",
+      "kind": "private_packet_sent",
+      "source_bytes": 3848,
+      "source_sha256": "2ad856cb7c1f5f8f7ba6ab5dddfa836e0686e597b90bd12888f96ed47020b9f6",
+      "transport": "literal collaboration.followup_task, sender-attested source copy; no host export hash",
+      "reserved_content_in_event": false
+    },
+    {
+      "at_utc": "2026-12-11T22:01:01.303827+00:00",
+      "judge": "J2",
+      "kind": "plain_private_ack_received",
+      "response": "Recebido literalmente o **pacote reservado R3 completo**, com os três objetos originais delimitados, **sem corte aparente**.\n\nRegistro a identidade informada pelo custodiante, sem recálculo próprio. Não reproduzo conteúdo reservado e não usei ferramentas.\n\nRecepção declarada completa: **09/09 blocos públicos e o pacote reservado**. Aguardo o **FIM explícito de despacho** antes de emitir o parecer."
+    },
+    {
+      "at_utc": "2026-12-11T22:01:37.136408+00:00",
+      "judge": "J2",
+      "kind": "explicit_fim_sent",
+      "all_declared_receipts_observed": true,
+      "requires": "63 independent cells, documentary/process/operational separate; no tools; no prescribed outcome",
+      "host_payload_export_hash_available": false,
+      "historical_R2_changed": false
+    },
+    {
+      "at_utc": "2026-12-11T22:03:19.392662+00:00",
+      "judge": "J1",
+      "kind": "plain_public_and_private_ack_received",
+      "block": 9,
+      "response": "Recebido o bloco público **09/09**, completo entre os delimitadores, sem corte visível. Recebi literalmente R3-E19-01, R3-E20-01 e o encerramento do pacote preparado.\n\nRecebido também o **pacote reservado R3**, completo entre os delimitadores, sem corte visível. Seu conteúdo permanece reservado.\n\nRecepção acumulada: **9/9 blocos públicos e o pacote reservado**. As identidades e medidas são as fornecidas pelo custodiante; não usei ferramentas nem recalculei hashes. **Aguardo o FIM explícito de despacho antes de emitir julgamento.**"
+    },
+    {
+      "at_utc": "2026-12-11T22:03:19.392675+00:00",
+      "judge": "J1",
+      "kind": "explicit_fim_sent",
+      "all_declared_receipts_observed": true,
+      "requires": "63 independent cells, documentary/process/operational separate; no tools; no prescribed outcome",
+      "host_payload_export_hash_available": false,
+      "historical_R2_changed": false
+    }
+  ],
+  "events_timestamp_semantics": "Custodian recording time after observing the call/receipt, not host-exported execution timestamps.",
+  "transport": {
+    "public": "Nine literal collaboration.followup_task messages to each same handle, each copied from its frozen block; paths were attribution only.",
+    "reserved": "Same literal private packet sent separately to each same handle under custody.",
+    "fim": "Explicit plain-text review request only after complete plain receipt, with freeze identity and no prescribed verdict.",
+    "source_hashes_verified": true,
+    "host_export_of_actual_message_payloads_available": false,
+    "host_hash_of_message_payloads_claimed": false,
+    "sender_source_copy_attestation": true,
+    "receiver_receipt": "Original plain-text acknowledgments preserved in delivery_events, including no visible cuts and no judge tool use.",
+    "judge_tools_allowed": false,
+    "judge_tools_used_as_reported_in_receipts": false,
+    "judges_wrote_files": false
+  },
+  "independence": {
+    "same_two_handles": true,
+    "third_vote": false,
+    "peer_decisions_sent": false,
+    "authors_contacted_by_judges_as_reported": false,
+    "fresh_context_claimed": false
+  },
+  "limits": [
+    "Frozen preparation state remains unchanged; this receipt records later actual acts.",
+    "R2 local-tool reading and its process/operational HOLDs remain intact.",
+    "Prior source content not repeated is not counted as freshly received; any missing needed literal evidence requires a concrete request.",
+    "Hashes and byte counts of origin files are not a host-exported proof of exact message payloads.",
+    "No new runtime, CI, observer, binding or consumer evidence was supplied in this R3 packet.",
+    "The same original cases do not create blind-consumer or reader-budget evidence.",
+    "Cost, token and physical model accounting are unknown when not exposed by host."
+  ],
+  "semantic_decisions": [],
+  "native_admissions": 0
+}

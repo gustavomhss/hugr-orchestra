@@ -1,0 +1,13 @@
+{
+  "schema": "genesis-evaluation-verification-attempt/v1",
+  "attempt": 1,
+  "verifier": "prepare-evaluation.py",
+  "verifier_sha256": "69678f99205c82fa4fa9a3a27c7dbff9f1f101f77d6c7db1d1b50948918c1c84",
+  "native_prepare_exit_code": 0,
+  "verifier_state": "ASSERTION_FAILED_ON_COMPLETE_OBSERVATION_RECORD_EQUALITY",
+  "failure": "assert [v for v in c[\"observations\"] if v[\"key\"] in previous] == old[\"observations\"]",
+  "diagnosis": "Native evaluation capture retains exact key/version but its Map merge omits optional sha256 on ten duplicated reference observations. No key missing or version changed. The original records remain immutable.",
+  "correction": "Separate read-only verifier checks all706 keys, versions, order, exact entry payloads and permits only this observed auxiliary-field omission on captured references. Runtime and candidate are unchanged.",
+  "runtime_retries": 0,
+  "product_changes": 0
+}

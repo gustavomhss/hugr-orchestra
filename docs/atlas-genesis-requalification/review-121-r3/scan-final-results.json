@@ -1,0 +1,82 @@
+{
+  "schema": "genesis.public-custody-scan.v1",
+  "state": "PUBLIC_ALLOWLIST_VERIFIED",
+  "recorded_at_utc": "2026-12-11T22:39:19.344908+00:00",
+  "custodian": "/root/gene10_custodian",
+  "scope": "Six explicitly listed new public files plus this receipt. No scan outside the allowlist. Prior approved six-file initial allowlist hashes rechecked unchanged.",
+  "oracle_identity": {
+    "sha256": "d6966c3eb500b6c2061cef8ced0cb57de3ab253bc1744ee83cf1489f3ad63023",
+    "byte_length": 17333
+  },
+  "methods": [
+    "Screen raw and JSON-decoded strings for complete original reserved expected/critical-error formulations and full reserved object carriers.",
+    "Review the original responses and consolidation for private-answer disclosure; public compatibility statements use public-source anchors only.",
+    "Mechanically verify the exact three delimited bodies and both complete 63-cell matrices; do not judge semantics or manufacture another vote."
+  ],
+  "files": [
+    {
+      "path": "review121-r3/j1/opinion-original.md",
+      "byte_length": 36640,
+      "sha256": "90508373a92347ddbd07f6d9f0745e4de062adebd32bad53af9eca1cbc687bd7",
+      "git_blob_sha": "46fa9d1b482779d38ac6cbc8155e3130c3613851",
+      "reserved_formulations_found": 0,
+      "full_reserved_carriers_found": 0
+    },
+    {
+      "path": "review121-r3/j2/supplement-addendum-original.md",
+      "byte_length": 3311,
+      "sha256": "b149f81ed0d58cb88ed2887a6c08ad99c42bd76d56418faced9919df3089c09d",
+      "git_blob_sha": "434405610f66e6dbb59a0036585a85ee30577b15",
+      "reserved_formulations_found": 0,
+      "full_reserved_carriers_found": 0
+    },
+    {
+      "path": "review121-r3/supplement-01/delivery-receipt.json",
+      "byte_length": 4538,
+      "sha256": "295b5393430b5f35b6f8daeaf5bbce671d66396f08626a020d6041609bcbde1b",
+      "git_blob_sha": "c09371659a2a55818fd22bcd805402fd6399aa7a",
+      "reserved_formulations_found": 0,
+      "full_reserved_carriers_found": 0
+    },
+    {
+      "path": "review121-r3/coverage-verification.json",
+      "byte_length": 2993,
+      "sha256": "80f98ed28db5c7459fce3f60400deba5802db2e1a031fd12687e7e3b9303fc2a",
+      "git_blob_sha": "a6f6adaab4924381db1cee2e468fbef82ab746f8",
+      "reserved_formulations_found": 0,
+      "full_reserved_carriers_found": 0
+    },
+    {
+      "path": "review121-r3/result.json",
+      "byte_length": 58589,
+      "sha256": "ad29c968721c80930addfb80231d7d1fe15335211739bd54924f968f64141a6f",
+      "git_blob_sha": "781fda50c829ea7a26199ece12e71e18863381cb",
+      "reserved_formulations_found": 0,
+      "full_reserved_carriers_found": 0
+    },
+    {
+      "path": "review121-r3/result.md",
+      "byte_length": 8733,
+      "sha256": "12b48bdd2261a71f87b2bd85c411764e07c74eef47398fb0dcf080df03ec192d",
+      "git_blob_sha": "be239f467a93612e98b3c5fad1adb4c41fc02980",
+      "reserved_formulations_found": 0,
+      "full_reserved_carriers_found": 0
+    }
+  ],
+  "previous_initial_scan": {
+    "path": "review121-r3/scan-initial-results.json",
+    "byte_length": 3674,
+    "sha256": "87c86ba5d1de53a33ad8557c9ebbc919b10f55d4f0c3ac4aa029a1f4267b58a6",
+    "git_blob_sha": "af13ed3004d84fe37dd390be85050216cf881eb5"
+  },
+  "previous_initial_files_unchanged": true,
+  "all_new_files_no_reserved_contents_detected": true,
+  "original_judge_text_preserved": true,
+  "history_and_holds_preserved": true,
+  "new_semantic_vote_by_custodian": false,
+  "reserved_material_published": false,
+  "limitations": [
+    "The host did not export message payload bytes/hashes. Saved UTF-8 text identities and sender/receiver acknowledgments are the observable preservation evidence.",
+    "String/carrier screening is paired with disclosure review; it does not create an operational, binding or campaign verdict."
+  ]
+}

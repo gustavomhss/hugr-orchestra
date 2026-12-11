@@ -1,0 +1,264 @@
+{
+  "schema": "genesis.native.r3-documentary-successor-verification.v1",
+  "candidate_id": "c313ecbe9f1d09ac3a5ebb58ba9478243344bfe7481c0ee35b3056130a29df04",
+  "prior_candidate_id": "876afe6972ca95f5c203e84e28868ec7514bbcc2f5510f0164ae9a80dc10dc81",
+  "package_sha256": "ae7d30da7c43107dfa9e058665396917aa55a4b6326a2e622878cfcf55f1edbd",
+  "prepared_sha256": "8fabb219474d4b7398f9a04cd0f3bc2b98ec827afb504acad3ca448c701db9f6",
+  "entries": [
+    {
+      "key": "s1.api.boundaries",
+      "result_id": "d4dccaaa5054fe6fd867a98a938fa305e131d4f96ef771800adc2b08e4e07a78",
+      "prior_result_id": "d4dccaaa5054fe6fd867a98a938fa305e131d4f96ef771800adc2b08e4e07a78",
+      "validity": "supported",
+      "body": "dfc721a5b0c82e06a4ff918b74dbba649d07021693abf11db2596684cb5a3c01",
+      "body_bytes": 6057,
+      "body_sha256": "7e0b9b2089dde4324baf0e1420975aeb993059d117842558fd731b497b2a74cc",
+      "body_matches_frozen_bytes": true,
+      "input_count": 88,
+      "inputs_id": "35656cc46ac604db622d35ae57970b256dc84a00dda5f0da4e9ccb937e831535",
+      "original_inputs_preserved": 88,
+      "new_input_count": 0,
+      "entry_unchanged": true
+    },
+    {
+      "key": "s1.api.client-projection",
+      "result_id": "22698c411e2f200afe3a20efe6ad8b06eda8d0389beae031437d77bc67572866",
+      "prior_result_id": "22698c411e2f200afe3a20efe6ad8b06eda8d0389beae031437d77bc67572866",
+      "validity": "supported",
+      "body": "61128c238d3d37592d91ecd20167ebd99d6a4304358b9aa73ae910119f8fd6dc",
+      "body_bytes": 6787,
+      "body_sha256": "96a2d0ab123e80d938522aef2287dcd2b95b7a0fedc415c57eb99b3d489b8ed5",
+      "body_matches_frozen_bytes": true,
+      "input_count": 103,
+      "inputs_id": "f7626c9528744b4d1dd077f515c0efe6bdff783a9143b2e210f30952904f2675",
+      "original_inputs_preserved": 103,
+      "new_input_count": 0,
+      "entry_unchanged": true
+    },
+    {
+      "key": "s1.api.codegen",
+      "result_id": "dd4be8f9d67921f641dad261c56235946511cabe119bb3df340b893088cb71ca",
+      "prior_result_id": "dd4be8f9d67921f641dad261c56235946511cabe119bb3df340b893088cb71ca",
+      "validity": "supported",
+      "body": "c52964752e693f4d736b97dd91751e31a58145f0aa11db45c6be44c66a76041e",
+      "body_bytes": 7477,
+      "body_sha256": "d843e26a4a0c62ee8dcfb774108bf4e0572602351c1e9c8e05b19b16d445cb7f",
+      "body_matches_frozen_bytes": true,
+      "input_count": 80,
+      "inputs_id": "c4886957bca6164b057cd113402b4526a34b7376b96ea89fbc7fe4e6c452bdf6",
+      "original_inputs_preserved": 80,
+      "new_input_count": 0,
+      "entry_unchanged": true
+    },
+    {
+      "key": "s1.api.schema-contracts",
+      "result_id": "364844d4dd48d4e6bbb0f7a4fd4184001c5c02884823b2a8c19fbac69e08de98",
+      "prior_result_id": "c39ef8ec417f813ddee4b4760409dc25e1c6783f66609ed98045afc4a42252c9",
+      "validity": "supported",
+      "body": "5efb803b51026357c511d01c8263788932231c89308b13a3b44cb3dfafaab4ed",
+      "body_bytes": 10075,
+      "body_sha256": "1206109b07417146217dedcdf90904f2df18efbad8b6a5dd48e5663d04fe9858",
+      "body_matches_frozen_bytes": true,
+      "input_count": 298,
+      "inputs_id": "758754392685cd0fff6501e2d0292cc79e7831a7844566946e6a8c2c97e39d25",
+      "original_inputs_preserved": 280,
+      "new_input_count": 18,
+      "entry_unchanged": false
+    },
+    {
+      "key": "s1.api.sdk-composition",
+      "result_id": "d60b57ef6a6dc2905083f2b68d15c7bf7df21391313e5ef03e40ef42c33305f9",
+      "prior_result_id": "d60b57ef6a6dc2905083f2b68d15c7bf7df21391313e5ef03e40ef42c33305f9",
+      "validity": "supported",
+      "body": "aadd55073f8582921c4eccd55874c15a84fc70bc589d661d7244a2df7f3b1ed2",
+      "body_bytes": 4958,
+      "body_sha256": "ce4fcf4e264d4ad1b0ebd5b77c2db51121d6838bdd60f5e70eb0891217a5b38a",
+      "body_matches_frozen_bytes": true,
+      "input_count": 62,
+      "inputs_id": "84d057478f3e8c74ac536d9474013c17b19c48d4759774f780902417924fdc64",
+      "original_inputs_preserved": 62,
+      "new_input_count": 0,
+      "entry_unchanged": true
+    },
+    {
+      "key": "s1.api.server-edge",
+      "result_id": "c5838c48330c76ddc5bf046332f11ae78e1f600589b3a2d135e9fea81a3275c8",
+      "prior_result_id": "c5838c48330c76ddc5bf046332f11ae78e1f600589b3a2d135e9fea81a3275c8",
+      "validity": "supported",
+      "body": "9abd87c581de620e71065af67e4f0d3713fc04a08c29995d09c18632ad1eae67",
+      "body_bytes": 7476,
+      "body_sha256": "d9b503632d23fb20ffb41a087f90349fffa8eedf6fe6c620d0cb0345c93aa1c9",
+      "body_matches_frozen_bytes": true,
+      "input_count": 89,
+      "inputs_id": "46cc55e8a179d931692d8e15d87fac8f3fb37f44748d2d059522ee0f5876728e",
+      "original_inputs_preserved": 89,
+      "new_input_count": 0,
+      "entry_unchanged": true
+    },
+    {
+      "key": "s1.api.session-contract",
+      "result_id": "d92c0bea9269754a61d79b24a18e0e007d736106b8ac5f30d04cf2bedeca6a21",
+      "prior_result_id": "d04a6714dcd1a376bfa7a756e965ad1a7fafd9b53a6e69a4a8dc2ae88ab96df1",
+      "validity": "supported",
+      "body": "e47baa6b22ef815aaed53e644f496da7ef7268e24e884f5b53892be86fa262b4",
+      "body_bytes": 7039,
+      "body_sha256": "ed01b806b845da757893e112a57cd0e8604c3daba81e58f86922ecf4c313d745",
+      "body_matches_frozen_bytes": true,
+      "input_count": 85,
+      "inputs_id": "b032417c042f415197d1bfc86c68ebe4a7d61f05dff979abb67501bb94ab0507",
+      "original_inputs_preserved": 67,
+      "new_input_count": 18,
+      "entry_unchanged": false
+    },
+    {
+      "key": "s1.api.stream-contract",
+      "result_id": "8ed1ded434810323493c13a74ce990cceacd44028b356c79340af701f7927951",
+      "prior_result_id": "8ed1ded434810323493c13a74ce990cceacd44028b356c79340af701f7927951",
+      "validity": "supported",
+      "body": "9a0c3f34a668f504e1abcea77d36269e14467504d074f171aad1c528cc20841c",
+      "body_bytes": 4980,
+      "body_sha256": "c5c7b44625ce128439ea855a086df57c821f7e9374d91268cb26fbd0b314d03c",
+      "body_matches_frozen_bytes": true,
+      "input_count": 66,
+      "inputs_id": "7e92cbbba858d7aae6899a732396e5ec655fa1641caf74220448aadebbb06fbc",
+      "original_inputs_preserved": 66,
+      "new_input_count": 0,
+      "entry_unchanged": true
+    },
+    {
+      "key": "s1.api.surface-disposition",
+      "result_id": "83c091d16504aa7812696f64d417d707402fe9f93f1d26e13bdb001b923caf3b",
+      "prior_result_id": "2bc5083de9f43e85513ac871c67b1b1e58f5653fd4d4f501b58b7dd9a2b5f223",
+      "validity": "supported",
+      "body": "b381f696a4ae593eb1d115a9bf27db2b271e4f3086fc6d3cf70c749129aade94",
+      "body_bytes": 11282,
+      "body_sha256": "76f690e740435f97754fabc330113fe0b435d971cb77e7db473d57b3ea628c07",
+      "body_matches_frozen_bytes": true,
+      "input_count": 679,
+      "inputs_id": "ade52b151711a4b207992177dd58ac6dd00d7c30c11cdda91cf9da38f90e7add",
+      "original_inputs_preserved": 661,
+      "new_input_count": 18,
+      "entry_unchanged": false
+    }
+  ],
+  "frozen_bodies_matching": 9,
+  "unchanged_full_entries": 6,
+  "changed_bounded_documentary_entries": 3,
+  "prior_observations_preserved_exactly": 688,
+  "new_observations": [
+    {
+      "key": "file:docs/atlas-genesis-requalification/review-121-r3/result.json",
+      "version": "1345a5e49d961fc5cc5c69b964f38cbd1816cbf5cd36e3e42c9083aced163735",
+      "sha256": "ad29c968721c80930addfb80231d7d1fe15335211739bd54924f968f64141a6f"
+    },
+    {
+      "key": "file:docs/atlas-genesis-requalification/review-121-r3/result.md",
+      "version": "323e2be9f894b519f1267f72a25da6a88b51da76f2ce204e9bb21cdccc183c2f",
+      "sha256": "12b48bdd2261a71f87b2bd85c411764e07c74eef47398fb0dcf080df03ec192d"
+    },
+    {
+      "key": "file:docs/atlas-genesis-requalification/review-121-r3/coverage-verification.json",
+      "version": "40b50d734426ce4b60e8dbe02bde25006e171d244c66e9faf72d2546bf23946c",
+      "sha256": "80f98ed28db5c7459fce3f60400deba5802db2e1a031fd12687e7e3b9303fc2a"
+    },
+    {
+      "key": "file:docs/atlas-genesis-requalification/review-121-r3/scan-final-results.json",
+      "version": "ca94b8466a32757730bf3f5bad11d282b6662713b0fe632e14cb8c94230814e3",
+      "sha256": "8a779a5419ad868b04dece30195ecf6c51fbf336ea2d5638c6ae06063822169c"
+    },
+    {
+      "key": "file:docs/atlas-genesis-requalification/review-121-r3/j1/opinion-original.md",
+      "version": "799169f4d5d21ccc1e98083cbcb1a07de362f1b5c568db3f680287f95261e8ac",
+      "sha256": "90508373a92347ddbd07f6d9f0745e4de062adebd32bad53af9eca1cbc687bd7"
+    },
+    {
+      "key": "file:docs/atlas-genesis-requalification/review-121-r3/j2/opinion-original.md",
+      "version": "e7d6352e5e357566df357ff18820217e3ea015301df1040d76dfeb9fa1a9ca62",
+      "sha256": "d407c27e535dbca0f9f21a9154201d59b9de757c4e5ac8ece66c33fb0e3a7075"
+    },
+    {
+      "key": "file:docs/atlas-genesis-requalification/review-121-r3/j2/supplement-addendum-original.md",
+      "version": "b4906814b59a70352a3aef73f6a612673a9eb2a1ac2a63520c2f98d1d0db442c",
+      "sha256": "b149f81ed0d58cb88ed2887a6c08ad99c42bd76d56418faced9919df3089c09d"
+    },
+    {
+      "key": "file:docs/atlas-genesis-requalification/review-121-r3/supplement-01/delivery-receipt.json",
+      "version": "5c3018fc4d2e1fd736eab7df524c912c1a5d9816500b3e01134ead7dff64d70c",
+      "sha256": "295b5393430b5f35b6f8daeaf5bbce671d66396f08626a020d6041609bcbde1b"
+    },
+    {
+      "key": "file:docs/atlas-genesis-requalification/review-121-r3/scan-initial-results.json",
+      "version": "04fd31505f53dc8885c2585b259404732aea20febe04c188fb1f5aa113ee9d49",
+      "sha256": "87c86ba5d1de53a33ad8557c9ebbc919b10f55d4f0c3ac4aa029a1f4267b58a6"
+    },
+    {
+      "key": "file:docs/atlas-genesis-requalification/review-121-r3/consumer-public-cases.json",
+      "version": "10a040200fd6e73bfd81c677abe414ffc0aa3c128c7369f6b139f81a1bfda4c5",
+      "sha256": "bcfeb4097dfaf6a02e8babc61b8f2dfb47055d7af2ac2620afc4e9517b471c16"
+    },
+    {
+      "key": "file:docs/atlas-genesis-requalification/review-121-r3/delivery-receipt.json",
+      "version": "02282d64821066cdbba8e5332463a881b6036284149dd9ede1d00f5472ca8fc3",
+      "sha256": "bf1430fcafdf45a06e67609679a3a5a93b7fe8aa31a1ee5991d8aefee22b79bc"
+    },
+    {
+      "key": "file:docs/atlas-genesis-requalification/review-121-r3/dispatch-packet.md",
+      "version": "62cfdea31457446df916d6b5d2d3d6fe5ee93062f7fc01c83dc42d6fe8fe9102",
+      "sha256": "918ef2440031536f3c8c3c71d5a25bd80a2ed5b85f815e3b6f04683985682275"
+    },
+    {
+      "key": "file:docs/atlas-genesis-requalification/review-121-r3/supplement-01/packet.md",
+      "version": "64460b4efd6c3fff2e019001a56ef089d037dedb23a8287bb9b017d6f4860fa7",
+      "sha256": "7c867c9b1946516eb2c815adf3e648f813b552ca1fe2fcfaa2921b368fe53f3b"
+    },
+    {
+      "key": "file:docs/atlas-genesis-requalification/review-121-r3/supplement-01/manifest.json",
+      "version": "1dcd1b3a7de485b3736f31bc5b3c611a73a6daa888b1c73b80facb353ed6be3e",
+      "sha256": "a2be89954a578f14fd90cf9708ef693359f15ad6f6b9f6854096e54d4d02802a"
+    },
+    {
+      "key": "file:docs/atlas-genesis-requalification/review-121-r3/native/build-native-successor.py",
+      "version": "a564cd70053fe9c7a92b3a01a8e2de9627b7469e497f5a309ef4f54c3e9c722b",
+      "sha256": "baf201aa9f2aa69eba623cbba9a835a8b5c86915121bfad5a5e2031e3e3bc7db"
+    },
+    {
+      "key": "file:docs/atlas-genesis-requalification/review-121-r3/native/native_successor_common.py",
+      "version": "320f51c8c6ce6a7d1d0e02422f81343ba8ff87cb3dac49756f456ca9550094c8",
+      "sha256": "1a7f0c35cec3858089e3a71df3c2e34d87b7ef1d358a5f10a29b91e272d34586"
+    },
+    {
+      "key": "file:docs/atlas-genesis-requalification/review-121-r3/native/prepare-and-verify-native.py",
+      "version": "941e8108919bec31a7d9a3504b07e11f2d2c9d9d2cdc5e51886c7d9ed3b671e9",
+      "sha256": "cc3f9b0a81fc7606e85798603bbf7285422acf14dafe4f9fe4459738c306050d"
+    },
+    {
+      "key": "file:genesis-api/native-package-review121-r2-blocked.json",
+      "version": "02a8ba52505b4a491955e1d1b53cc81ee141d2a2b4e1d87664f812462b7f7584",
+      "sha256": "7986b06501944998d25cf7b8f226baf5f2934313e36507ad03a11c12516c2c29"
+    }
+  ],
+  "file_observations": 684,
+  "membership_observations": 22,
+  "source_refs_roots_dependencies_unchanged": true,
+  "original_contract_criteria": 50,
+  "prepared_obligation_criteria": 51,
+  "original_contract_and_opaque_oracle_reference_unchanged": true,
+  "r2_original_package_candidate_receipts_and_holds_unchanged": true,
+  "implementation_unchanged_and_runtime_source_hashes_rechecked": true,
+  "versions_returned_by_native_runtime_not_synthesized": true,
+  "cas_reads_limited_to_candidate_public_result_ids_and_known_public_body_ids": true,
+  "cas_result_records_read": 9,
+  "cas_body_records_read": 9,
+  "private_oracle_content_read_by_verifier": false,
+  "effective_validity_scope": "BOUNDED_SOURCE_DOCUMENTARY_ONLY",
+  "operational_status": "PENDING",
+  "campaign_status": "PENDING",
+  "native_admissions": 0,
+  "runtime_binding": "NONE",
+  "evaluation": "NOT_RUN",
+  "publication": "NOT_RUN",
+  "activation": "NOT_RUN",
+  "product_tests": "NOT_RUN",
+  "consumer": "NOT_RUN",
+  "scope": "Mechanical public native result/body/input preservation only. No semantic vote, 51-ID qualification, reader/consumer success, campaign result or admission is supplied."
+}

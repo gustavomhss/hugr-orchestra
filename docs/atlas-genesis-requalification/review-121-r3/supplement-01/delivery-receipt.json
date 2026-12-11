@@ -1,0 +1,105 @@
+{
+  "schema": "s1-r3-supplement-delivery-receipt/v1",
+  "recorded_at_utc": "2026-12-11T22:39:19.344908+00:00",
+  "timestamp_scope": "Custodian recording time; actual tool sequence is recorded below without invented event timestamps.",
+  "custodian": "/root/gene10_custodian",
+  "same_pair": [
+    "/root/gene10_custodian/review121_j1",
+    "/root/gene10_custodian/review121_j2"
+  ],
+  "main_freeze_commit": "6a18b9c6efbc077898f4f7ede565c2a397a9ba85",
+  "supplement_source_freeze_commit": "011c5d8dfd62d67c5e8aede1c08231ab8105af78",
+  "supplement_source_file": {
+    "path": "review121-r3/supplement-01/packet.md",
+    "byte_length": 17840,
+    "sha256": "7c867c9b1946516eb2c815adf3e648f813b552ca1fe2fcfaa2921b368fe53f3b",
+    "git_blob_sha": "1a7c1146279a68778de5cf89964be722862436dc"
+  },
+  "sequence": [
+    {
+      "order": 1,
+      "event": "J1 original REQUEST_EVIDENCE",
+      "record": {
+        "path": "review121-r3/j1/request-evidence-original.md",
+        "byte_length": 4866,
+        "sha256": "6747bf89f41f8d1754fac4489dcc50b36d149980cffd2fb99b1c3ba7750c3aa4",
+        "git_blob_sha": "ab39bce8348d8a6afc3d9b97075dec81e0869608"
+      },
+      "state_preserved": "REQUEST_EVIDENCE for EV01/EV02/EV03; not erased by later resolution."
+    },
+    {
+      "order": 2,
+      "event": "Same J1 handle recovered after turn interruption",
+      "record": {
+        "path": "review121-r3/j1/recovery-confirmation.md",
+        "byte_length": 272,
+        "sha256": "0675a74c620f6f76fea400a43f907c02d18ac826c0cfd9466bf9d514aead3af4",
+        "git_blob_sha": "53ba373aac43145e91b2b2881627c46f2716a560"
+      }
+    },
+    {
+      "order": 3,
+      "event": "Same J2 resumed after turn interruption; no new evidence in resumption message",
+      "record": {
+        "path": "review121-r3/j2/opinion-original.md",
+        "byte_length": 30722,
+        "sha256": "d407c27e535dbca0f9f21a9154201d59b9de757c4e5ac8ece66c33fb0e3a7075",
+        "git_blob_sha": "b05388067ea4f495dbb41725f0da4074419e98da"
+      },
+      "note": "J2 explicitly stated the original opinion had not been sent before the interruption."
+    },
+    {
+      "order": 4,
+      "event": "Literal complete supplement delivered to J1 via successful followup_task; explicit FIM",
+      "result": "Final acknowledgment and evaluation in J1 original opinion."
+    },
+    {
+      "order": 5,
+      "event": "First attempted supplement followup to J2 failed",
+      "tool_result": "agent thread limit reached",
+      "counted_as_delivery": false
+    },
+    {
+      "order": 6,
+      "event": "Literal complete supplement delivered to J2 via successful retry; explicit FIM",
+      "result": "J2 original retained; short addendum requested with no prescribed conclusion."
+    },
+    {
+      "order": 7,
+      "event": "J2 acknowledged S01-S11 and returned addendum",
+      "record": {
+        "path": "review121-r3/j2/supplement-addendum-original.md",
+        "byte_length": 3311,
+        "sha256": "b149f81ed0d58cb88ed2887a6c08ad99c42bd76d56418faced9919df3089c09d",
+        "git_blob_sha": "434405610f66e6dbb59a0036585a85ee30577b15"
+      },
+      "original_decisions_changed": false
+    },
+    {
+      "order": 8,
+      "event": "J1 acknowledged all delivered units and closed EV01-EV03",
+      "record": {
+        "path": "review121-r3/j1/opinion-original.md",
+        "byte_length": 36640,
+        "sha256": "90508373a92347ddbd07f6d9f0745e4de062adebd32bad53af9eca1cbc687bd7",
+        "git_blob_sha": "46fa9d1b482779d38ac6cbc8155e3130c3613851"
+      }
+    }
+  ],
+  "common_input_at_close": {
+    "initial_public_blocks": 9,
+    "initial_public_source_bytes": 176612,
+    "reserved_packet_source_bytes": 3848,
+    "supplement_public_source_bytes": 17840,
+    "declared_source_payload_bytes_per_judge": 198300,
+    "exclusions": "Envelopes, message delimiters, FIM text, replies and failed tool attempt are not included in source-payload byte totals. No token or cost measurement is inferred.",
+    "new_reserved_cases": false,
+    "reserved_packet_unchanged": true
+  },
+  "actual_exposure_limit": "Each judge declares receipt/read of the displayed complete messages. I81/R61/L86 were new literal deliveries of frozen source excerpts; B03/U02 were repeated intervals from effective R2 blocks. No full raw-source read is inferred.",
+  "host_message_payload_export_available": false,
+  "source_file_hashes_not_host_payload_hashes": true,
+  "original_j2_before_supplement_preserved": true,
+  "no_peer_opinion_shared_with_judges": true,
+  "no_runtime_or_product_evidence_added": true
+}

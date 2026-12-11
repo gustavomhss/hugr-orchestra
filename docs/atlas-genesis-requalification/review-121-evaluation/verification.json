@@ -1,0 +1,187 @@
+{
+  "schema": "genesis-evaluation-preparation-verification/v1",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "prepared_bytes": 708751,
+  "prepared_sha256": "0f142e3c2bafdce7fd061b95565010c8944bbe9372466fa1401cd260c23dba85",
+  "original_candidate": "c313ecbe9f1d09ac3a5ebb58ba9478243344bfe7481c0ee35b3056130a29df04",
+  "evaluation": {
+    "phase": "evaluation",
+    "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+    "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e"
+  },
+  "entries": 9,
+  "nine_original_entry_payloads_exact": true,
+  "prior_observation_keys_and_versions_preserved": 706,
+  "observations": 731,
+  "additional_observations": [
+    {
+      "key": "file:evaluation-plan-payload/plan.json",
+      "version": "2e1c222d63ac9975c0661dd6653271e643094d4f45a637bfce829b23b7deafd1"
+    },
+    {
+      "key": "file:evaluation-plan-payload/original-prepared.json",
+      "version": "ac2cd2e780824220a4a8cef9e83141479f62e82b8b824c034e104549e9864101"
+    },
+    {
+      "key": "file:evaluation-plan-payload/obligations.json",
+      "version": "6f3f4d127c18ba825b0f60fa734a88dd33730ce7c74a2ec3805cc8519445fbfc"
+    },
+    {
+      "key": "file:evaluation-plan-payload/normative/evaluation-admission.md",
+      "version": "930611ff66089e4fa19ed360e2967c239f482d5dec3a30d398a9a8e345713c45"
+    },
+    {
+      "key": "file:evaluation-plan-payload/normative/evaluation-admission-criteria-v1.json",
+      "version": "27a066e66b3921b960adbabfc6f1198804f62d3655009e5cb3e592a0faa30472"
+    },
+    {
+      "key": "file:evaluation-plan-payload/public/consumer-public-cases.json",
+      "version": "10a040200fd6e73bfd81c677abe414ffc0aa3c128c7369f6b139f81a1bfda4c5"
+    },
+    {
+      "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/oracle-index.json",
+      "version": "929f9ea8ac5ee5faa0e5133a506a8fbfcd318b73b7a73ac4a26af9a64923bd3e"
+    },
+    {
+      "key": "file:evaluation-plan-payload/implementation/modules/atlas/scripts/genesis-evaluation.ts",
+      "version": "24862eaa5bfd9f6136e7b9ceb5080d02d252f1587e25dab598613f46e3fee68f"
+    },
+    {
+      "key": "file:evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/genesis-evaluation.ts",
+      "version": "6ef30850b07e7f1c59f464414f94037df7e5fe487f27299d467fbc88a0a83da4"
+    },
+    {
+      "key": "file:evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/genesis-evaluation-binding.ts",
+      "version": "f7033d1973d9c535a42a81d38696917ea53aa4e5bc05b4d58848062cb75542a0"
+    },
+    {
+      "key": "file:evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/ownership-evaluation-policy.ts",
+      "version": "968af6fd9cad2a8e3302798e407d5c1530d080953e8c3cc89143612dcc0b55f3"
+    },
+    {
+      "key": "file:evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/evaluation-read-budget.ts",
+      "version": "863c982a50bd40ab39a097cc3e275ceae28cf1806b8ab2008758fbcafd490781"
+    },
+    {
+      "key": "file:evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/evaluation-runtime-identity.ts",
+      "version": "cddb6ef45530af34c9ba8fc6fe3fd0d3bcc6b33f82d29ebcce3791256a395357"
+    },
+    {
+      "key": "file:evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/evaluation-manifest-binding.ts",
+      "version": "026e114c51e4ffe007f2b9e6e61a953605717bcb113e181f1b69812547c7dc0c"
+    },
+    {
+      "key": "file:evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/evaluation-state-io.ts",
+      "version": "a2c7be536a3f843d8cb3ac366aaf786e7b1c17190ab688fb6df45277057cbe22"
+    },
+    {
+      "key": "file:evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/store-evaluation-identity.ts",
+      "version": "f2c887355dc66182a71bb2582bb72d80af39ad467553ec4720961720132a02c3"
+    },
+    {
+      "key": "file:evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/genesis-native.ts",
+      "version": "0a7c76f0f166dd8674d76b9121f7232bf8961ae56ce811742aa2d02128c2bbaf"
+    },
+    {
+      "key": "file:evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/genesis-native-format.ts",
+      "version": "952167985639eca9a38e66f8a9fa3dd07830570dfe1ed0a39e96a1aa6fb43e28"
+    },
+    {
+      "key": "file:evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/genesis-native-io.ts",
+      "version": "9d349110efb93c810147dcdeaf5e2149e98d323821d687de3a5f0f8e998bd0c1"
+    },
+    {
+      "key": "file:evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/genesis-native-binding.ts",
+      "version": "b077df18fbd2d9f3a6e5a0a7432943bea06645d68ea16c1e50f0795899a16273"
+    },
+    {
+      "key": "file:evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/ownership-input.ts",
+      "version": "cb2bacb165cde00760d0a6507867c24633e556000736a2202f9bda721d2018ec"
+    },
+    {
+      "key": "file:evaluation-plan-payload/implementation/modules/atlas/packages/knowledge/src/ownership/evaluation.ts",
+      "version": "87a78e317b71b25932320aab104b6589d6ac1542d9c577a816ec345a1123d0c8"
+    },
+    {
+      "key": "file:evaluation-plan-payload/implementation/modules/atlas/packages/knowledge/src/ownership/read.ts",
+      "version": "618daa8a2529f15c147a359bf6235d9d480a8178eb20b5ced341f2e5c5168de5"
+    },
+    {
+      "key": "file:evaluation-plan-payload/implementation/modules/atlas/packages/knowledge/src/ownership/shape.ts",
+      "version": "dad8dee540b84bb0232156e3b1ccf9fa4f497521b9f1a11ede4df9bbd837a564"
+    },
+    {
+      "key": "file:evaluation-plan-payload/implementation/modules/atlas/packages/knowledge/src/ownership/types.ts",
+      "version": "0f6a1b6d913d1e256c56f6b6f67ba949da4560a01cc073ffd023134d8eb90c72"
+    }
+  ],
+  "representation_only_changes": [
+    {
+      "key": "file:docs/atlas-genesis-requalification/review-118-r2/j1-review.md",
+      "unchanged_version": "07961a69b8ec6b240335f74f6b1c81ca78555178c33ff19775c381b6dec5ffe5",
+      "auxiliary_sha256_preserved_in_original": "cdbc9db80893a1f97a6a3a74ca0c7119d252547567092e72e6326168d1318d6d"
+    },
+    {
+      "key": "file:docs/atlas-genesis-requalification/review-118-r2/j2-review.md",
+      "unchanged_version": "c0241b36ebb7633057c953245f9f79a9c4f04464c507f3c6cd125c779229ff15",
+      "auxiliary_sha256_preserved_in_original": "84a8f5f58d6bf776ba8128d58be1f13e59ed5f7781c38ed6fe68a4d267282ccf"
+    },
+    {
+      "key": "file:.orchestra/skills/execute-genesis/references/transport.md",
+      "unchanged_version": "92abbdae0d28c3b36afa049006e959a23347687de3f94c08896d74ea9af376f0",
+      "auxiliary_sha256_preserved_in_original": "02dbf78b9eb76c894d07c9e498704d2260157b7b10d5e1d159a0fd1037e73e3c"
+    },
+    {
+      "key": "file:docs/atlas-genesis-requalification/review-121-r2/results/j1/review.md",
+      "unchanged_version": "634ba3ff12e4c6bde61f237b20ff0f1ae707d05532bab3289fef2f909e207b8f",
+      "auxiliary_sha256_preserved_in_original": "cc7d9b6edc2665dbbb8f8472c7561cf4798ddaa745b3ad13a4f0c9c406df4350"
+    },
+    {
+      "key": "file:docs/atlas-genesis-requalification/review-121-r2/results/j2/review.md",
+      "unchanged_version": "7088f9e4033bc789681c1061b704756da34fe937f2492da664a33e36972534e1",
+      "auxiliary_sha256_preserved_in_original": "09b6eb539c3699810a111d21f73dc919699cc7614607092371bcc2494d6adca3"
+    },
+    {
+      "key": "file:docs/atlas-genesis-requalification/review-121-r3/j1/opinion-original.md",
+      "unchanged_version": "799169f4d5d21ccc1e98083cbcb1a07de362f1b5c568db3f680287f95261e8ac",
+      "auxiliary_sha256_preserved_in_original": "90508373a92347ddbd07f6d9f0745e4de062adebd32bad53af9eca1cbc687bd7"
+    },
+    {
+      "key": "file:docs/atlas-genesis-requalification/review-121-r3/j2/opinion-original.md",
+      "unchanged_version": "e7d6352e5e357566df357ff18820217e3ea015301df1040d76dfeb9fa1a9ca62",
+      "auxiliary_sha256_preserved_in_original": "d407c27e535dbca0f9f21a9154201d59b9de757c4e5ac8ece66c33fb0e3a7075"
+    },
+    {
+      "key": "file:docs/atlas-genesis-requalification/review-121-r3/j2/supplement-addendum-original.md",
+      "unchanged_version": "b4906814b59a70352a3aef73f6a612673a9eb2a1ac2a63520c2f98d1d0db442c",
+      "auxiliary_sha256_preserved_in_original": "b149f81ed0d58cb88ed2887a6c08ad99c42bd76d56418faced9919df3089c09d"
+    },
+    {
+      "key": "file:docs/atlas-genesis-requalification/review-119-r1/j1-review.md",
+      "unchanged_version": "1e9f91c81e738e32cc9c717c566103067b85d9fa183dc3caf50c0ccaa8a69d90",
+      "auxiliary_sha256_preserved_in_original": "43091f8187c98c107e3a0297a8bea7ed0b57933512cfa6d40c39d279f56530f3"
+    },
+    {
+      "key": "file:docs/atlas-genesis-requalification/review-119-r1/j2-review.md",
+      "unchanged_version": "bf1882b7dd399656bcfb1a3a2ae9d710d1dcd4d4e97cfbacf31741528a883495",
+      "auxiliary_sha256_preserved_in_original": "507426b6b6af53001a898c1456de512927c3c8a4642fa7d28a4ad5c26245c0e3"
+    }
+  ],
+  "representation_explanation": "R's capture creates {key,version}; its Map merge replaces ten duplicate records, omitting optional SHA256 metadata. All keys, source versions and immutable original records remain exact.",
+  "runtime_identity_matches_ci": true,
+  "runtime_identity_entries": 1172,
+  "original_package_references_roots_preserved": true,
+  "final_obligations": 51,
+  "final_obligation_status": "PENDING_FINAL_EVIDENCE",
+  "consumer_cases": 14,
+  "cas_only_after_prepare": true,
+  "store_initialization": "NOT_RUN",
+  "policy": "NOT_CREATED",
+  "admission_decisions": 0,
+  "admissions": 0,
+  "consumer_operations": 0,
+  "private_oracle_read_by_verifier": false,
+  "runtime_invocations_by_this_verifier": 0,
+  "source_tests_run_locally": false,
+  "scope": "Public identity verification of the single successful prepare; no semantic or operational verdict."
+}

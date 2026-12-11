@@ -1,0 +1,35 @@
+{
+  "schema": "genesis.review.opaque-runtime-copy.v1",
+  "round_id": "S1-121-R3",
+  "custodian": "/root/gene10_custodian",
+  "recorded_at_utc": "2026-12-11T22:04:36.691473+00:00",
+  "source": "/workspace/scratch/c9b200e3f6e3/runtime-review121-r2",
+  "destination": "/workspace/scratch/c9b200e3f6e3/runtime-review121-r3",
+  "state": "COPIED_AND_OPAQUELY_VERIFIED_NO_RUNTIME_OPERATION",
+  "source_modified": false,
+  "opaque_complete_copy_verified": true,
+  "symlinks_present": false,
+  "file_count": 1733,
+  "file_bytes": 22558391,
+  "opaque_tree_identity": {
+    "algorithm": "SHA256 of sorted private metadata manifest of relative names, type, mode, byte length and content hash; manifest contents not public",
+    "sha256": "8c15b3d70e78f115078cc536833e129b86fb0dd919f2e2dbab74ea8e91fbe1d7",
+    "source_before_source_after_destination_equal": true
+  },
+  "original_oracle_index_preserved": {
+    "byte_length": 2490,
+    "sha256": "99a85fae87218a021642a66a26335c9ef1bedc86f5baeea28951e820de701618",
+    "git_blob_sha": "ffbbc9a1bbcf9fefb335caecaa8f3949ce05d58b"
+  },
+  "reserved_content_opened_or_interpreted": false,
+  "verification_method": "Read bytes only for opaque hashing and complete copy equality; no reserved JSON decoding or interpretation.",
+  "runtime_commands_executed": [],
+  "new_runtime_evidence": false,
+  "policy_or_projection_created": false,
+  "gate_changes": false,
+  "new_candidate_created": false,
+  "semantic_vote_created": false,
+  "R2_preserved": true,
+  "custody": "Reserved copy remains under the same custodian; root must not open reserved CAS/index content.",
+  "scope": "Directory preparation after the R3 review dispatch; not part of the frozen documentary R3 judge input and no qualification or release."
+}

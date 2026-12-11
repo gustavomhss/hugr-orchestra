@@ -1,0 +1,6 @@
+{
+  "schema": "genesis.native.r3-assembly-started.v1",
+  "prior_candidate_id": "876afe6972ca95f5c203e84e28868ec7514bbcc2f5510f0164ae9a80dc10dc81",
+  "package_sha256": "ae7d30da7c43107dfa9e058665396917aa55a4b6326a2e622878cfcf55f1edbd",
+  "explicit_write_requested": true
+}

@@ -1,0 +1,926 @@
+{
+  "schema": "s1-r3-public-result/v1",
+  "round_id": "S1-121-R3",
+  "recorded_at_utc": "2026-12-11T22:39:19.344908+00:00",
+  "state": "BOTH_DOCUMENTARY_REVIEWS_COMPLETE_OPERATIONAL_HOLD_PRESERVED",
+  "custodian": "/root/gene10_custodian",
+  "custodian_role": "Preservation, source custody, transport and mechanical consolidation. This is not a third semantic vote.",
+  "repository": "gustavomhss/hugr-orchestra",
+  "branch": "genesis-requalification",
+  "main_freeze": {
+    "commit": "6a18b9c6efbc077898f4f7ede565c2a397a9ba85",
+    "tree": "8008216a8f40bdd155c6a53393631e017b711783",
+    "parent": "011c5d8dfd62d67c5e8aede1c08231ab8105af78",
+    "packet": {
+      "path": "review121-r3/dispatch-packet.md",
+      "byte_length": 176612,
+      "sha256": "918ef2440031536f3c8c3c71d5a25bd80a2ed5b85f815e3b6f04683985682275",
+      "git_blob_sha": "a72d440c258bc13267f51e087723789a4744b86f"
+    }
+  },
+  "comparison_baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "historical_source_pin": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+  "supplement": {
+    "path": "review121-r3/supplement-01/packet.md",
+    "byte_length": 17840,
+    "sha256": "7c867c9b1946516eb2c815adf3e648f813b552ca1fe2fcfaa2921b368fe53f3b",
+    "git_blob_sha": "1a7c1146279a68778de5cf89964be722862436dc"
+  },
+  "criteria": [
+    "GO-A1",
+    "GO-A2",
+    "GO-A3",
+    "GO-A4",
+    "GO-A5",
+    "GO-A6",
+    "GO-A7",
+    "QS-1",
+    "QS-2",
+    "QS-3",
+    "QS-4",
+    "QS-5",
+    "QS-6",
+    "CC-1",
+    "CC-2",
+    "CC-3",
+    "CC-7",
+    "GO-I1",
+    "GO-I2",
+    "GO-I7",
+    "GO-I8"
+  ],
+  "criterion_count_per_body": 21,
+  "subjects": [
+    {
+      "key": "s1.api.schema-contracts",
+      "byte_length": 10075,
+      "sha256": "1206109b07417146217dedcdf90904f2df18efbad8b6a5dd48e5663d04fe9858",
+      "exact_delimited_body_rehashed": true,
+      "matched_in_both_original_opinions": true
+    },
+    {
+      "key": "s1.api.session-contract",
+      "byte_length": 7039,
+      "sha256": "ed01b806b845da757893e112a57cd0e8604c3daba81e58f86922ecf4c313d745",
+      "exact_delimited_body_rehashed": true,
+      "matched_in_both_original_opinions": true
+    },
+    {
+      "key": "s1.api.surface-disposition",
+      "byte_length": 11282,
+      "sha256": "76f690e740435f97754fabc330113fe0b435d971cb77e7db473d57b3ea628c07",
+      "exact_delimited_body_rehashed": true,
+      "matched_in_both_original_opinions": true
+    }
+  ],
+  "judges": [
+    {
+      "judge_id": "/root/gene10_custodian/review121_j1",
+      "original_opinion": {
+        "path": "review121-r3/j1/opinion-original.md",
+        "byte_length": 36640,
+        "sha256": "90508373a92347ddbd07f6d9f0745e4de062adebd32bad53af9eca1cbc687bd7",
+        "git_blob_sha": "46fa9d1b482779d38ac6cbc8155e3130c3613851"
+      },
+      "documentary_cells": 63,
+      "documentary_body_decisions": [
+        {
+          "key": "s1.api.schema-contracts",
+          "body_sha256": "1206109b07417146217dedcdf90904f2df18efbad8b6a5dd48e5663d04fe9858",
+          "documentary_decision": "PASS",
+          "criteria": [
+            {
+              "criterion_id": "GO-A1",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-C02, “Primitive and location contracts”, “Session and message records” e “Event identity and persistence distinctions”; R3-E01–E07. Explica uso, restrições e consequências de manutenção dos contratos, incluindo o que sua presença não prova sobre serviços."
+            },
+            {
+              "criterion_id": "GO-A2",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-C02, “Evidence and limits”; R3-E14, S121-E011–E024. Preserva a base histórica e a leitura B-v3 como acréscimo atribuído. O intermediário contém distinções utilizáveis diretamente, sem depender de uma síntese futura para ter valor."
+            },
+            {
+              "criterion_id": "GO-A3",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-C01, caso público D02; R3-C02, organização por contratos e limites. O leitor encontra primeiro as distinções locais e os pontos que exigem aprofundamento em Core, geração ou consumidores. A prova de consulta real pelo índice permanece aberta."
+            },
+            {
+              "criterion_id": "GO-A4",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-C02, “Current bounded domain deltas”; SUP-S02/S04; R2-Schema. Os deltas entram no corpo com limites específicos, enquanto a identidade exata preserva apenas observações aplicáveis. As 114 ocorrências não são convertidas em inventário completo do produto atual."
+            },
+            {
+              "criterion_id": "GO-A5",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-E08 e R3-C02, parágrafo de `SessionV2.Info`. Vincula manutenção a mudanças deliberadas de contrato, clientes gerados e dados armazenados. Distingue essa intenção de migração executada, validade semântica e publicação."
+            },
+            {
+              "criterion_id": "GO-A6",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "SUP-S02/S04; R3-C02, “Evidence and limits”. Emprega classificação determinística já preservada para delimitar a interpretação. O corpo não inventa geração, testes ou medições para preencher lacunas. Execução e accounting continuam delimitados por R3-C01."
+            },
+            {
+              "criterion_id": "GO-A7",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-C02, seções Atlas e evidência; R3-E08, forma canônica dos módulos. A síntese usa contratos, inventários e superfícies existentes. Não introduz store, registry de runtime ou governança paralela como requisito documental."
+            },
+            {
+              "criterion_id": "QS-1",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-E01/E02/E08; R2-Schema, C121-E006 e deltas de eventos. Preserva prefixo `ses`, brands sem autorização, nomes V2 e ausência histórica de campos de uso como desconhecida. Não transforma forma representável em execução comprovada."
+            },
+            {
+              "criterion_id": "QS-2",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-C02, quatro seções factuais e limites; R3-E05–E07. O texto permite responder D02 e localizar o aprofundamento necessário. Os exemplos de admissão, helpers e inventários tornam as distinções operáveis sem exigir leitura inicial de toda a população."
+            },
+            {
+              "criterion_id": "QS-3",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-C02; R3-E08, contrato canônico e ausência de registries de runtime em Schema. A explicação não acrescenta mecanismo especulativo. A enumeração de deltas atende ao sucessor delimitado, sem impor auditoria geral ou ciclo obrigatório de aprofundamento."
+            },
+            {
+              "criterion_id": "QS-4",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-E01/E05/E08; R3-C02, “Evidence and limits”. Respeita direção de dependências, disciplina de gerados, distinções de input e autoridade de contratos. Não afirma que todas as fontes atuais já satisfazem todas as regras do guia."
+            },
+            {
+              "criterion_id": "QS-5",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-E01–E07; R2-Schema, C121-E026–E028; R3-C01. Há fonte concreta para os contratos e helpers, com testes identificados como declarações lidas. Compatibilidade executada, projeção, replay e controles de leitor não são contabilizados como realizados."
+            },
+            {
+              "criterion_id": "QS-6",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "SUP-S02/S04; R3-C02, população 114 e deltas delimitados. Reutiliza identidade e suporte existente sem criar votos independentes fictícios. O pedido suplementar foi limitado ao agregado ausente, sem exigir recaptura ou nova campanha."
+            },
+            {
+              "criterion_id": "CC-1",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-C02, referências originais e holds; SUP-S01/S02/S04; R3-E16/E17. Escopo, fontes, categorias e inputs adicionais estão identificados. Suplementos documentais não substituem nem reordenam silenciosamente a população original."
+            },
+            {
+              "criterion_id": "CC-2",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-C02 e R3-E14, registros aditivos de leitura. O L1 fixado é persistente e diretamente útil, com chave e relações de aprofundamento. A acessibilidade pelo caminho real de índice/skill e o binding permanecem obrigações operacionais, sem PASS implícito."
+            },
+            {
+              "criterion_id": "CC-3",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-E01–E07 e R3-C02. Finalidade, formas, transformações e impacto são sustentados por definições concretas. A distinção entre registro de evento, inventário durável e serviço executado é explicada no conteúdo, não apenas em títulos."
+            },
+            {
+              "criterion_id": "CC-7",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-E08; R3-E15, F02/F05/F07; R3-C02, limites dos deltas. Mantém V2, extrações de módulos, compatibilidade, migração e obrigações de domínio com disposição explícita. Não admite definições novas apenas por export ou registro."
+            },
+            {
+              "criterion_id": "GO-I1",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-C02, pins e histórico; SUP-S04; envelope R3. A reconciliação é aditiva e preserva identidades anteriores. A presente decisão tem rodada e corpos próprios; não sobrescreve recibos ou decisões históricas."
+            },
+            {
+              "criterion_id": "GO-I2",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-E06/E07; R3-C02, campos de uso, recibos e manifestos; R2-Schema. Observação de fonte, intenção de manutenção e desconhecidos permanecem separados. `costSource`, `expectedHash` ou inscrição durável não se tornam recibos de cobrança, verificação ou persistência."
+            },
+            {
+              "criterion_id": "GO-I7",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-E01/E08; R3-C02, Atlas e limites de autoridade. Branding e nomes wire não são apresentados como autorização. Fonte e guias permanecem dados de avaliação; o corpo não cria caminho alternativo de publicação ou enfraquece limites de projeto."
+            },
+            {
+              "criterion_id": "GO-I8",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-C02, encerramento e holds; SUP-S04. Igualdade de blob, 114 disposições e testes presentes não são suficientes para declarar migração, compatibilidade ou domínio completo. O corpo mantém essa separação explicitamente."
+            }
+          ]
+        },
+        {
+          "key": "s1.api.session-contract",
+          "body_sha256": "ed01b806b845da757893e112a57cd0e8604c3daba81e58f86922ecf4c313d745",
+          "documentary_decision": "PASS",
+          "criteria": [
+            {
+              "criterion_id": "GO-A1",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-C03, tabela e seções de erros/delegação; R3-E09–E13. Explica admissão, páginas, localização e responsabilidades de Core com consequências concretas. Permite manutenção do contrato HTTP sem prometer domínio completo do lifecycle."
+            },
+            {
+              "criterion_id": "GO-A2",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-C03, evidência histórica; R3-C05; R3-E05. Reutiliza contratos Schema e evidência Core delimitada em um L1 autônomo. A correção acrescenta precisão preservando o histórico e a dependência de provas dos donos."
+            },
+            {
+              "criterion_id": "GO-A3",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-C01, D03; R3-C03, tabela; R3-E09-05/E11. A entrada responde às perguntas centrais e distingue as paginações antes de aprofundar em Core. O caminho real de consumo e seus limites de chamadas continuam pendentes."
+            },
+            {
+              "criterion_id": "GO-A4",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-C05, dois patches e relações de dependência; R3-E13. O delta corrige exatamente archive e context, com suporte H/C e impactos nomeados. Não declara reconstrução ou aprovação automática dos oito dependentes."
+            },
+            {
+              "criterion_id": "GO-A5",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-C03, pins e limites; R3-C05, identidades antiga/nova e estado de binding. Mantém evolução versionada e separa correção documental de migração, execução, publicação e CI."
+            },
+            {
+              "criterion_id": "GO-A6",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-C05, offsets e evidência direcionada; R3-C03, oito referências originais. O trabalho é finito e concentra interpretação nas delegações e diferenças relevantes. Não exige executar produto para afirmar apenas os contratos e branches exibidos."
+            },
+            {
+              "criterion_id": "GO-A7",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-C03; R3-E09–E13. Usa Protocol, adapters e serviços existentes como fronteiras de responsabilidade. Não propõe novo scheduler, mecanismo de persistência ou camada paralela de controle para tornar o documento utilizável."
+            },
+            {
+              "criterion_id": "QS-1",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-E09-02/E09-04; R3-E13, C121-E035–E037; R3-C05. Preserva a divergência entre anotação e coordenação atual, e distingue remoção de implementação inline de remoção do contrato. O hold de comparação direcionada continua explícito."
+            },
+            {
+              "criterion_id": "QS-2",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-C03, tabela e “Error and location behavior”; R3-E10–E12. Limites, defaults, conflitos, cursor e localização aparecem junto às operações pertinentes. O leitor consegue responder D03 sem confundir HTTP, Core e resultado de execução."
+            },
+            {
+              "criterion_id": "QS-3",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-C03, “Broader session surface and gaps”. As demais rotas são identificadas como delegações, sem expandir o L1 para uma arquitetura universal de sessão. A explicação não inventa mecanismos para cobrir lacunas."
+            },
+            {
+              "criterion_id": "QS-4",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-E11/E12; R3-E10-05; R2-Session, Store. Preserva validação de cursor, localização armazenada e erros genéricos com referência. A decodificação de escopo não é descrita como fallback silencioso, nem as fronteiras locais como segurança integral."
+            },
+            {
+              "criterion_id": "QS-5",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-E09–E13; SUP-S08; R3-C01. As afirmações centrais têm código ou contrato literal. O corpo distingue verificação histórica de mensagem, adapter atual e comparação Core incompleta; nenhuma operação HTTP, banco, provider ou recuperação é contada como executada."
+            },
+            {
+              "criterion_id": "QS-6",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-C05, patches delimitados; R3-E13, intervalos H/C. Reutiliza suporte pertinente e aplica a correção a duas afirmações precisas. Não expande a revisão para todo Core nem transforma callbacks ou testes disponíveis em campanhas concluídas."
+            },
+            {
+              "criterion_id": "CC-1",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-C03, oito ocorrências e holds; R3-E16, inputs adicionais; R3-C05. População original, suplementos Schema e versão corrigida são distinguíveis. A tabela de operações permanece expressamente histórica e delimitada."
+            },
+            {
+              "criterion_id": "CC-2",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-C03 e R3-C05, dependentes e edges. O intermediário fixado é diretamente utilizável e tem relações de composição explícitas. Binding e acesso real via índice/skill não são demonstrados nem dispensados pelo documento."
+            },
+            {
+              "criterion_id": "CC-3",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-E05/E09-01/E09-03/E09-05/E10-06/E13. Admissão, active, history e tratamento de mensagem têm suporte concreto. O texto explica as consequências da delegação e os limites da prova disponível."
+            },
+            {
+              "criterion_id": "CC-7",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-C03, deltas de recovery/move/Store; R3-C05; R3-E15, F04. Mantém disposições para compatibilidade, lifecycle e dependentes. Não trata declaração de recuperação ou coordenação de archive como resultado operacional bem-sucedido."
+            },
+            {
+              "criterion_id": "GO-I1",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-C05, corpo preparado anterior e sucessor de 7.039 bytes. A correção tem proveniência e identidades separadas; o original fica preservado. O parecer avalia o sucessor indicado, sem atribuir a alteração a voto ou oracle reservado."
+            },
+            {
+              "criterion_id": "GO-I2",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-E09-02 e R3-E13; R3-C03, stream e Store. Intenção de Protocol, branch observado, delegação e desconhecidos permanecem distinguíveis. `Stream.orDie` e um pré-check de existência não são descritos como recuperação ou continuidade comprovada."
+            },
+            {
+              "criterion_id": "GO-I7",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-E12; R3-E10-05; R2-Session, escopo do Store. A localização de sessão vem da identidade armazenada; o texto não autoriza redirecionamento por seleção arbitrária do chamador. Mantém limites de projeto e não generaliza as verificações locais."
+            },
+            {
+              "criterion_id": "GO-I8",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-C03, introdução/encerramento e holds; SUP-S08. A existência de rotas, Interface e tabela não equivale a comparação completa do lifecycle atual. Recuperação, transações, scheduling e enforcement permanecem abertos."
+            }
+          ]
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "body_sha256": "76f690e740435f97754fabc330113fe0b435d971cb77e7db473d57b3ea628c07",
+          "documentary_decision": "PASS",
+          "criteria": [
+            {
+              "criterion_id": "GO-A1",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-C04, “Population ownership”, agrupamento e gaps; R3-E14. O corpo explica quem responde por cada tipo de superfície, qual profundidade existe e quais usos exigem prova adicional. Entrega orientação de manutenção, além de contagens."
+            },
+            {
+              "criterion_id": "GO-A2",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-E14, S121-E011–E024; R3-C04. O estado B-v3 é acrescentado sem sobrescrever classificação, contagem ou aceitação históricas. A disposição permanece reutilizável e conserva a diferença entre suporte extenso e afirmações promovidas ao corpo."
+            },
+            {
+              "criterion_id": "GO-A3",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-C04, “Rational grouping”; R3-E14, tabela de 24 domínios; R3-E15, F02. A navegação parte de famílias e necessidades delimitadas e indica quando aprofundar. O corpus não é apresentado como substituto de um consumo real pelo índice."
+            },
+            {
+              "criterion_id": "GO-A4",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "SUP-S03–S10; R3-C04, reconciliação e famílias de delta. Atualiza as superfícies afetadas e reutiliza identidades sem criar votos. Core Session e PTY continuam direcionados; fontes novas ou extraídas não entram por inferência na cobertura."
+            },
+            {
+              "criterion_id": "GO-A5",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-C04, proveniência; SUP-S01/S04/S05; R3-E15, F05. Os registros são vinculados a Git e mantêm distintos transporte, checks mecânicos, semântica e execução de produto. Não há promoção de um registro histórico de assembler a CI atual do produto."
+            },
+            {
+              "criterion_id": "GO-A6",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-E15, S121-E040; SUP-S10; R3-C04. Reutiliza resultados congelados de contagem e identidade, deixando aos julgamentos a interpretação delimitada. O suplemento não executou novo contador, geração ou suíte mecânica."
+            },
+            {
+              "criterion_id": "GO-A7",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "SUP-S04, detalhe no routing/package imutável; R3-C04, ledger e aprovação original. O ledger é descrito como vinculação de evidência, sem substituir manifests ou approval store. Não surge um sistema de governança paralelo."
+            },
+            {
+              "criterion_id": "QS-1",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-E14; SUP-S03/S08/S09/S10; R3-C04. Preserva diferenças entre captura, leitura, triagem, hold e aceitação. Mantém os dois reuses direcionados e a população histórica, evitando transformar 293 disposições em censo completo atual."
+            },
+            {
+              "criterion_id": "QS-2",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-C04, agrupamento e gaps; R3-E15, F02–F08. As classes permitem responder D09 e localizar a necessidade seguinte: geração, domínio, runtime ou observer. Os limites estão associados às famílias afetadas."
+            },
+            {
+              "criterion_id": "QS-3",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-C04, “Rational grouping”; R3-E14, 24 domínios; R3-E15, F03. Agrupa por autoridade e necessidade sem criar uma exigência de ler rotineiramente todos os gerados. Não introduz infraestrutura especulativa ou nova camada de agentes."
+            },
+            {
+              "criterion_id": "QS-4",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-C04, gerados/testes/fixtures; R3-E18–E20; R2-Geração. Distingue produto gerado, fixture e harness, preservando autoridade de regeneração e discrepâncias de transporte. O particionamento por linhas não é usado para contornar a obrigação de observar o input."
+            },
+            {
+              "criterion_id": "QS-5",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-E14, estados e amostras de leitura; R3-E15, obrigações; SUP-S10. Há registros concretos de leitura e reconciliação, com alcance atribuído. Declarações de testes, captura ou completude de ledger não são contabilizadas como execução ou controle real de consumidor."
+            },
+            {
+              "criterion_id": "QS-6",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "SUP-S06/S07/S10; R3-E15, contagens congeladas. O reuso de 198 ocorrências evita duplicação de suporte sem multiplicar aceitações. O complemento respondeu a lacunas precisas, sem repetição integral da história ou campanha automática."
+            },
+            {
+              "criterion_id": "CC-1",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-E14, população/categorias; SUP-S03/S10; R3-E16/E17. Inventário histórico, referência atual delimitada e inputs suplementares têm identidades e fronteiras explícitas. A população de 472 não é declarada completa no baseline atual."
+            },
+            {
+              "criterion_id": "CC-2",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-C04, índices e disposição por domínio; R3-E14, estados aditivos. O L1 persistido permite uso direto da classificação e continuidade de construção. Alcance real pelo Atlas, publicação e disponibilidade das demais camadas permanecem pendentes."
+            },
+            {
+              "criterion_id": "CC-3",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-C04, famílias/agrupamento/gaps; R3-E14/E15. Explica a finalidade da classificação e o impacto dos diferentes níveis de prova. Atribuição de ownership e manutenção não dependem apenas dos títulos das famílias."
+            },
+            {
+              "criterion_id": "CC-7",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-E15, F02–F08; R3-E18/E19/E20; SUP-S11. Compatibilidade, gerados, documentação divergente, nomes V2, input excessivo e obrigações antigas têm disposições explícitas. Não há expansão silenciosa para novos módulos ou execução qualificada."
+            },
+            {
+              "criterion_id": "GO-I1",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-E14, revision method; SUP-S04; envelope do suplemento. Registros antigos e novos estados são preservados separadamente. O suplemento posterior tem identidade e entrega próprias, sem retroagir ao despacho inicial ou alterar os corpos."
+            },
+            {
+              "criterion_id": "GO-I2",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-E14, acceptance limit; R3-E15, resultado de contagem; SUP-S10. Contagem e identidade são evidência mecânica; triagem é leitura atribuída; comportamento permanece dependente de prova própria. Nenhuma dessas categorias é tratada como equivalente às demais."
+            },
+            {
+              "criterion_id": "GO-I7",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-C04, “Provenance and verification boundary”; R3-E16/E17. Fontes Core autorizadas são usadas como fonte, sem aceitar síntese de outro produtor como predecessor. Inputs e proveniência suplementares permanecem sujeitos a binding governado."
+            },
+            {
+              "criterion_id": "GO-I8",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "R3-C04, encerramento; SUP-S04/S10; R3-E14, S121-E024. A disposição 293/293 não declara aceitação de toda implementação, inventário atual completo ou liberação de camada. As lacunas materiais permanecem explícitas."
+            }
+          ]
+        }
+      ],
+      "prospective_process_decision": "PASS_LIMITED_TO_OBSERVED_R3_DOCUMENTARY_REVIEW",
+      "operational_and_campaign_decision": "HOLD",
+      "r2_historical_process_hold_preserved": true,
+      "no_tools_in_r3": "Declared by the judge in the original opinion; no claim of technical disabling.",
+      "original_response_preserved_without_editorial_changes": true
+    },
+    {
+      "judge_id": "/root/gene10_custodian/review121_j2",
+      "original_opinion": {
+        "path": "review121-r3/j2/opinion-original.md",
+        "byte_length": 30722,
+        "sha256": "d407c27e535dbca0f9f21a9154201d59b9de757c4e5ac8ece66c33fb0e3a7075",
+        "git_blob_sha": "b05388067ea4f495dbb41725f0da4074419e98da"
+      },
+      "documentary_cells": 63,
+      "documentary_body_decisions": [
+        {
+          "key": "s1.api.schema-contracts",
+          "body_sha256": "1206109b07417146217dedcdf90904f2df18efbad8b6a5dd48e5663d04fe9858",
+          "documentary_decision": "PASS",
+          "criteria": [
+            {
+              "criterion_id": "GO-A1",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C02, seções Primitive/Session/Event; E01–E07.** Explica finalidade, forma, helpers, identidade e fronteira de persistência, com consequências concretas para manutenção e consumo."
+            },
+            {
+              "criterion_id": "GO-A2",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C02, Evidence and limits; E14, S121-E016/E017/E022.** O L1 é útil por si e conserva o estado histórico, acrescentando triagem sem apagar classificações anteriores."
+            },
+            {
+              "criterion_id": "GO-A3",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C01, D02; C02, organização por primitivas, registros e eventos.** A pergunta pública pode começar neste corpo e aprofundar nas fontes nomeadas. O caminho real de skill/index/read continua sem qualificação."
+            },
+            {
+              "criterion_id": "GO-A4",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C02, Current bounded domain deltas; P-D/P-R; E16/E17.** Mudanças entram nas superfícies afetadas; identidade preservada, delta e reuse são distintos. Novos módulos e entradas suplementares não recebem aceitação tácita."
+            },
+            {
+              "criterion_id": "GO-A5",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C02, pins e limites; E08; E16.** Wire, manutenção e fonte permanecem vinculados. Identidade, validade semântica, geração, migração e publicação não são confundidas."
+            },
+            {
+              "criterion_id": "GO-A6",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C02, reconciliação delimitada; P-R; C01.** Contagens e identidades delimitam a interpretação, sem converter verificações mecânicas em comportamento ou medições de execução."
+            },
+            {
+              "criterion_id": "GO-A7",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C02, parágrafo Atlas; P-D.** Descreve contratos do Atlas existente. Não introduz store, governo ou framework paralelo para suprir uma garantia ausente."
+            },
+            {
+              "criterion_id": "QS-1",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**E01–E07; C02; P-M/P-D.** Conferem `ses` versus `ses_`, envelope Location, admissão e inventários distintos. A precisão opcional de `latest` não altera a distinção público/durável do conjunto."
+            },
+            {
+              "criterion_id": "QS-2",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C02, seções e exemplos; C01, D02.** As seções respondem dúvidas concretas sobre representação, execução de helpers, persistência e alteração de wire, com limites legíveis."
+            },
+            {
+              "criterion_id": "QS-3",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C02; E08.** Utiliza contratos e autoridades existentes, sem mecanismo especulativo, aprofundamento obrigatório ou infraestrutura nova."
+            },
+            {
+              "criterion_id": "QS-4",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**E01, E04, E08.** Respeita a direção de dependências, identidade canônica e manutenção de gerados. Branding não é apresentado como validação de path ou autorização."
+            },
+            {
+              "criterion_id": "QS-5",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**E01–E07; P-M/P-T; C02, Evidence and limits.** Há fonte decisiva para as afirmações centrais; testes e controles declarados não são resultados executados. Reader e runtime continuam pendentes."
+            },
+            {
+              "criterion_id": "QS-6",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C02, população de referências; P-R; C01.** O corpo reúne distinções úteis e deltas limitados, com reuse explícito e sem contabilidade fictícia de tokens, tentativas ou execução."
+            },
+            {
+              "criterion_id": "CC-1",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C02, identidade e 114 referências; E16/E17.** Corpo, fontes, população original e dependências suplementares são delimitados. Não há inventário atual completo inferido de exports."
+            },
+            {
+              "criterion_id": "CC-2",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C02; C01, escopo e D02.** O L1 congelado é diretamente utilizável e cumulativo. A prova de todos os níveis e do caminho real de consumo permanece no eixo operacional."
+            },
+            {
+              "criterion_id": "CC-3",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**E01–E08; C02.** Transformação de tempo, opcionalidade, envelopes, admissão, seleção de inventários e orientação de migração têm conteúdo de fonte, não apenas títulos."
+            },
+            {
+              "criterion_id": "CC-7",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**E08; C02, eventos/deltas/limites; P-M/P-D/P-V.** V2, ausência histórica de campos, extrações e compatibilidade de eventos têm disposição explícita. Nenhuma migração ou equivalência de serviço é presumida."
+            },
+            {
+              "criterion_id": "GO-I1",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**E14, método aditivo; C02, histórico; introdução R3.** Pins e registros anteriores são preservados. O sucessor e esta etapa não reescrevem recibos ou votos históricos."
+            },
+            {
+              "criterion_id": "GO-I2",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C02, Session/message e deltas; P-M/P-D.** Uso ausente não vira zero; native, receipts e accepted-unavailable tipados não provam enforcement, faturamento ou revisão realizada."
+            },
+            {
+              "criterion_id": "GO-I7",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**E01, E08; C02, limites de Atlas e serviços.** Fonte e documentação permanecem dados. Marcas e contratos não se tornam autoridade de acesso, execução ou publicação."
+            },
+            {
+              "criterion_id": "GO-I8",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C02, Evidence and limits; E14; P-M.** Hashes, inventories e assertions não são usados como prova de completude semântica ou de comportamento atual de todos os módulos."
+            }
+          ]
+        },
+        {
+          "key": "s1.api.session-contract",
+          "body_sha256": "ed01b806b845da757893e112a57cd0e8604c3daba81e58f86922ecf4c313d745",
+          "documentary_decision": "PASS",
+          "criteria": [
+            {
+              "criterion_id": "GO-A1",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C03, tabela e seções; E09–E13.** Localiza ownership de contrato, adapter e serviço delegado, explicando admissão, falhas, localização e manutenção sem prometer lifecycle completo."
+            },
+            {
+              "criterion_id": "GO-A2",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C03; C05.** O L1 mantém utilidade independente e histórico de correção identificável. O corpo anterior não é apagado nem recebe o voto destinado ao sucessor."
+            },
+            {
+              "criterion_id": "GO-A3",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C01, D03; C03, tabela inicial.** A pergunta pública é respondível a partir do intermediário. Não se afirma execução do índice, reader ou budget pelo recebimento inline."
+            },
+            {
+              "criterion_id": "GO-A4",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C03, deltas; C05; E13; P-S.** Archive, context, recovery e Store aparecem onde afetam o conhecimento. Os oito dependentes ficam sem rebuild ou aprovação automática."
+            },
+            {
+              "criterion_id": "GO-A5",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C03, pins; C05, identidades e patches.** A mudança textual acompanha a comparação de fonte, preservando a diferença entre correção documental, CI, publicação e execução."
+            },
+            {
+              "criterion_id": "GO-A6",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C03, escopo da tabela; E09–E13; P-S.** O trabalho é delimitado por operações e seams verificáveis. Não amplia uma delegação para revisão ilimitada ou resultado operacional não observado."
+            },
+            {
+              "criterion_id": "GO-A7",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C03; E09/E10/E13.** Explica serviços e adapters existentes, sem criar scheduler, store ou governo paralelo para tornar verdadeiras as garantias do HTTP."
+            },
+            {
+              "criterion_id": "QS-1",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**E09-02/E09-04, E10-05, E13; C03.** Archive preserva annotation e coordenação atual como fatos distintos; context permanece Interface/HTTP. A checagem histórica de mensagem não vira prova corrente integral."
+            },
+            {
+              "criterion_id": "QS-2",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C03; E11/E12.** A tabela e as seções esclarecem diferenças úteis: páginas, cursor/order, localização armazenada, erros específicos e stream após estabelecimento."
+            },
+            {
+              "criterion_id": "QS-3",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C03, Broader session surface and gaps.** Não exige reimplementação de Core nem transforma cada operação mencionada em garantia de ponta a ponta. As delegações têm limites explícitos."
+            },
+            {
+              "criterion_id": "QS-4",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**E11/E12; P-S.** Há fonte para cursor inválido, identidade de sessão armazenada e falha de decode de escopo. Isso não é generalizado para segurança integral ou atomicidade entre processos."
+            },
+            {
+              "criterion_id": "QS-5",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**E09–E13; P-S; C03, limites.** Contratos, adapters e trechos Core sustentam o escopo. Não há recibo inventado de recuperação, sessão executada, isolamento concorrente ou lifecycle atual completo."
+            },
+            {
+              "criterion_id": "QS-6",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C03, seleção de operações; C05; C01.** O corpo concentra o necessário ao caso público, registra a superfície maior e não cria campanha de retries ou resultados de teste inexistentes."
+            },
+            {
+              "criterion_id": "CC-1",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C03, identidade de 7039 bytes; C05.** O alvo e as duas correções são explícitos. A tabela não é apresentada como certificação de todos os endpoints ou de todo Core atual."
+            },
+            {
+              "criterion_id": "CC-2",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C03; C05; C01.** O intermediário congelado é utilizável e mantém dependências. O percurso real de consumo e a liberação dos níveis seguintes continuam não concedidos."
+            },
+            {
+              "criterion_id": "CC-3",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**E09–E13; P-S.** Defaults, mapeamentos, localização, ownership histórico da mensagem e coordenação de archive fornecem substância para propósito, comportamento e manutenção."
+            },
+            {
+              "criterion_id": "CC-7",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C03; C05; E13; P-S.** Compatibilidade histórica, context retido, divergência archive e novas declarações têm disposição. Persistência, callers e recuperação continuam obrigações abertas."
+            },
+            {
+              "criterion_id": "GO-I1",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C05; introdução R3.** Identidade anterior, offsets e texto das correções são preservados. Esta etapa não reaproveita automaticamente um voto anterior nem inventa recibo R2 de dispatch."
+            },
+            {
+              "criterion_id": "GO-I2",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**E09-02; E13; C03.** Intenção Protocol, código corrente observado e comportamento delegado não comprovado são separados. `Admitted` e recovery declarado não equivalem a conclusão operacional."
+            },
+            {
+              "criterion_id": "GO-I7",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**E12; E13 histórico; C03, limites.** Localização e ownership têm fronteiras de fonte identificáveis. Não se executam exemplos nem se presume autorização/isolamento completo a partir do adapter."
+            },
+            {
+              "criterion_id": "GO-I8",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C03, conclusão e gaps; E13.** Presença de Interface, rotas e campos não fecha lifecycle. A extração para `reads.api` não é tratada como contrato removido ou implementação integralmente qualificada."
+            }
+          ]
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "body_sha256": "76f690e740435f97754fabc330113fe0b435d971cb77e7db473d57b3ea628c07",
+          "documentary_decision": "PASS",
+          "criteria": [
+            {
+              "criterion_id": "GO-A1",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C04, Population ownership/Rational grouping; E14/E15; P-G.** Informa o que cada família representa, quem governa os gerados e onde manutenção exige evidência adicional."
+            },
+            {
+              "criterion_id": "GO-A2",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**E14, S121-E012 e E014–E024; C04.** A atualização é aditiva, preserva classificações anteriores e conserva o intermediário como disposição útil, sem confundir produção de conhecimento com aceite."
+            },
+            {
+              "criterion_id": "GO-A3",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C01, D09; C04, população, famílias e gaps.** Permite consulta inicial pequena sobre profundidade de evidência. O índice literal é navegação, sem prova de percurso real de skill/index/read."
+            },
+            {
+              "criterion_id": "GO-A4",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C04, Current reference reconciliation; P-R/P-W; E16/E17.** Referências preservadas, deltas e reuses direcionados têm tratamentos distintos. Novas fontes não entram silenciosamente na população aceita."
+            },
+            {
+              "criterion_id": "GO-A5",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C04, provenance/reference ledger; P-R/P-G.** Pins e registros governam a comparação, enquanto identidade, freshness, autoridade e validade permanecem propriedades distintas. Não há CI ou publicação inferidos."
+            },
+            {
+              "criterion_id": "GO-A6",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**E14/E15; C04, agrupamentos; P-R.** Contagens estáticas e identidades delimitam a interpretação. O agrupamento preserva trabalho útil sem simular prova operacional."
+            },
+            {
+              "criterion_id": "GO-A7",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C04, ledger e autoridade de geração; P-G.** Utiliza registros e mecanismos existentes. Não cria novo sistema de aprovação, store ou orquestração para resolver lacunas de evidência."
+            },
+            {
+              "criterion_id": "QS-1",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**E14, S121-E001–E013; C04; P-R.** Os denominadores são distintos: população, captura, índice e referências posteriores. Os 190 e 183 permanecem históricos, sem se tornarem census corrente completo."
+            },
+            {
+              "criterion_id": "QS-2",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C04, seções e tabela; E15.** Explica o que foi atribuído, lido, reconciliado e não comprovado. O tratamento de testes, fixtures e suporte tem função prática clara."
+            },
+            {
+              "criterion_id": "QS-3",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C04, Rational grouping; E15, F02/F03.** Justifica agrupamentos sem leitura indiscriminada de todo gerado/suporte, preservando a necessidade local de triagem dos módulos de produção."
+            },
+            {
+              "criterion_id": "QS-4",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C04; E08; P-G/P-T.** Build, gerador e manifests são autoridades de outputs; fixtures não viram produto. Persistência e dependências têm suporte de fonte, sem alegar testes executados."
+            },
+            {
+              "criterion_id": "QS-5",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**E14/E15; C04; P-T.** Mecânica, leitura, triagem e teste como fonte são separados. Registros de leitura não substituem arquivos não transmitidos nem controles reais de reader/observer."
+            },
+            {
+              "criterion_id": "QS-6",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C04, 198 sobreposições e reconciliação; P-R.** Reuse distribui evidência sem criar votos ou execuções. Esta R3 declara o que retransmitiu e o que depende de conteúdo efetivamente retido."
+            },
+            {
+              "criterion_id": "CC-1",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C04; E14; E16/E17.** População histórica e entradas adicionais são finitas e explícitas. Os 183 sem leitura e os novos módulos não são ocultados."
+            },
+            {
+              "criterion_id": "CC-2",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C04; C01; regras originais de julgamento.** O artefato é diretamente utilizável e cumulativo; não libera o percurso real de consumo, a camada inteira ou dependentes do restante."
+            },
+            {
+              "criterion_id": "CC-3",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C04, Rational grouping/Provenance/Gaps; E14/E15; P-G.** Justificativas de profundidade e manutenção têm evidência concreta. Os 24 domínios não são usados como prova de serviço executado."
+            },
+            {
+              "criterion_id": "CC-7",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**E15, F03–F08; E18–E20; P-X.** README/binário, upload, V2, input excedente e fronteiras de teste/fixture recebem disposição explícita. Split por linhas não resolve por presunção o observer."
+            },
+            {
+              "criterion_id": "GO-I1",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**E14, revision_method e registros aditivos; C04.** Estados originais e revisões permanecem identificáveis. Reutilização de ocorrências não herda aprovação nem cria novo recibo de runtime."
+            },
+            {
+              "criterion_id": "GO-I2",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**E14/E15; C04, limites de provenance e execução.** Inventário, captura, leitura, intenção e comportamento são distinguíveis. Fonte atualizada ou registro de teste não prova consumer ou serviço disponível."
+            },
+            {
+              "criterion_id": "GO-I7",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C04, capturas Core; P-R; regras originais.** Fontes autorizadas são tratadas como dados, sem importar síntese alheia como predecessor ou transformar provenance em autorização de execução."
+            },
+            {
+              "criterion_id": "GO-I8",
+              "decision": "PASS",
+              "public_evidence_and_reason_verbatim": "**C04, conclusão; E15.** `293/293`, hashes e contagens não fecham a semântica. Permanecem os dois reuses direcionados, módulos novos e obrigações de observação/binding."
+            }
+          ]
+        }
+      ],
+      "prospective_process_decision": "PASS_LIMITED_TO_OBSERVED_R3_DOCUMENTARY_REVIEW",
+      "operational_and_campaign_decision": "HOLD",
+      "r2_historical_process_hold_preserved": true,
+      "no_tools_in_r3": "Declared by the judge in the original opinion; no claim of technical disabling.",
+      "original_response_preserved_without_editorial_changes": true,
+      "supplement_addendum": {
+        "path": "review121-r3/j2/supplement-addendum-original.md",
+        "byte_length": 3311,
+        "sha256": "b149f81ed0d58cb88ed2887a6c08ad99c42bd76d56418faced9919df3089c09d",
+        "git_blob_sha": "434405610f66e6dbb59a0036585a85ee30577b15"
+      }
+    }
+  ],
+  "consolidated_axes": {
+    "documentary_sufficiency": {
+      "decision": "BOTH_PASS",
+      "body_decisions": {
+        "s1.api.schema-contracts": {
+          "J1": "PASS",
+          "J2": "PASS"
+        },
+        "s1.api.session-contract": {
+          "J1": "PASS",
+          "J2": "PASS"
+        },
+        "s1.api.surface-disposition": {
+          "J1": "PASS",
+          "J2": "PASS"
+        }
+      },
+      "open_mandatory_body_findings": 0,
+      "open_documentary_evidence_requests": 0,
+      "j1_original_requests": {
+        "J1-R3-EV01": "SATISFIED_BY_SUPPLEMENT_01_AS_DECIDED_BY_J1",
+        "J1-R3-EV02": "SATISFIED_BY_SUPPLEMENT_01_AS_DECIDED_BY_J1",
+        "J1-R3-EV03": "SATISFIED_BY_SUPPLEMENT_01_AS_DECIDED_BY_J1"
+      }
+    },
+    "prospective_process": {
+      "decision": "BOTH_PASS_WITH_EXPLICIT_SCOPE_LIMITS",
+      "scope": "Observed literal delivery, fixed sources, same pair, FIM and no-tool judge activity for this R3 documentary review.",
+      "r2_retroactively_requalified": false,
+      "historical_r2_holds_preserved": true,
+      "host_payload_byte_attestation": false,
+      "new_judge_context": false,
+      "technical_context_isolation_claimed": false,
+      "preproduction_oracle_chronology_reestablished": false
+    },
+    "operational_and_campaign": {
+      "decision": "HOLD_IN_THE_R3_EVIDENCE_SCOPE",
+      "operational_evidence_newly_judged_in_r3": false,
+      "later_external_operations_denied_by_this_result": false,
+      "native_binding_decision": "NOT_PRODUCED_BY_R3",
+      "native_publication": "NOT_AUTHORIZED_BY_R3",
+      "activation": "NOT_AUTHORIZED_BY_R3",
+      "consumer_experiment": "NOT_PERFORMED_BY_R3",
+      "dependents": "NO_AUTOMATIC_REBUILD_OR_APPROVAL"
+    }
+  },
+  "maintained_obligations": [
+    "Real reader, index/read consumption, applicable budgets and negative/access controls.",
+    "Observer and whole exact inputs; historical and current input identities remain distinct.",
+    "Applicable product generation, builds, tests, compatibility, migration, transport and boundary evidence.",
+    "Core lifecycle, caller enforcement, persistence, concurrency, recovery, scheduling and service behavior beyond observed source scope.",
+    "Targeted Core Session and Server PTY note holds remain; not promoted to complete current comparisons.",
+    "Binding of additional documentary inputs, source/provenance/authority/reader-generation and governed path.",
+    "Dependent artifacts, remaining layers and campaign criteria retain their own obligations."
+  ],
+  "operational_scope_note": "Historical NOT_RUN/limits in the original opinions reflect the R3 evidence supplied. This result neither imports later root operational evidence into R3 nor denies its existence; later evidence requires its own applicability and judgment.",
+  "optional_suggestions": [
+    {
+      "judge": "J2",
+      "topic": "Event.latest precision",
+      "mandatory": false,
+      "condition_of_pass": false,
+      "body_edited": false,
+      "source": "j2/opinion-original.md section 7"
+    }
+  ],
+  "case_compatibility": {
+    "cases": [
+      "S1-04-D02",
+      "S1-04-D03",
+      "S1-04-D09"
+    ],
+    "both_judges": "HISTORICAL_DOCUMENTARY_COMPATIBILITY_CONFIRMED",
+    "reserved_contents_disclosed": false,
+    "new_blind_consumer": false,
+    "budgets_executed": false
+  },
+  "downstream_guardrails": [
+    "These documentary PASS records must not be converted automatically into a full OwnershipReview, operational PASS, consumer PASS or campaign PASS.",
+    "Any later admission/binding package needs exact entries, an explicit semantic scope and independent decisions for its actual criteria.",
+    "Preserve any native 51-ID obligation set as its own exact input. The documentary scope here is exactly the 21 listed IDs; no native obligations are inferred or discharged by normalizing these reports.",
+    "The same J1/J2 handles remain the pair for later corrections and applicable decisions; no third vote or replacement."
+  ],
+  "consumer_case_projection": {
+    "file": {
+      "path": "review121-r3/consumer-public-cases.json",
+      "byte_length": 33282,
+      "sha256": "bcfeb4097dfaf6a02e8babc61b8f2dfb47055d7af2ac2620afc4e9517b471c16",
+      "git_blob_sha": "89fa8fa82238b4b90808fee4b55122c58930d5e0"
+    },
+    "case_count": 14,
+    "included_in_r3_judgment": false,
+    "state": "PUBLIC_ORIGINAL_TASKS_AND_BUDGETS_ONLY"
+  },
+  "custody_records": {
+    "initial_delivery": {
+      "path": "review121-r3/delivery-receipt.json",
+      "byte_length": 30935,
+      "sha256": "bf1430fcafdf45a06e67609679a3a5a93b7fe8aa31a1ee5991d8aefee22b79bc",
+      "git_blob_sha": "ee47c13b72adf0a6953ee08cf167ed6560bde57b"
+    },
+    "supplement_delivery": {
+      "path": "review121-r3/supplement-01/delivery-receipt.json",
+      "byte_length": 4538,
+      "sha256": "295b5393430b5f35b6f8daeaf5bbce671d66396f08626a020d6041609bcbde1b",
+      "git_blob_sha": "c09371659a2a55818fd22bcd805402fd6399aa7a"
+    },
+    "coverage": {
+      "path": "review121-r3/coverage-verification.json",
+      "byte_length": 2993,
+      "sha256": "80f98ed28db5c7459fce3f60400deba5802db2e1a031fd12687e7e3b9303fc2a",
+      "git_blob_sha": "a6f6adaab4924381db1cee2e468fbef82ab746f8"
+    },
+    "initial_public_scan": {
+      "path": "review121-r3/scan-initial-results.json",
+      "byte_length": 3674,
+      "sha256": "87c86ba5d1de53a33ad8557c9ebbc919b10f55d4f0c3ac4aa029a1f4267b58a6",
+      "git_blob_sha": "af13ed3004d84fe37dd390be85050216cf881eb5"
+    }
+  },
+  "history_preserved": {
+    "R2_original_reports": true,
+    "R2_process_holds": true,
+    "J1_initial_request": true,
+    "J2_pre_supplement_opinion": true,
+    "prepared_manifests_not_rewritten_as_delivery_receipts": true
+  },
+  "mutations": {
+    "source_or_body_changes": false,
+    "new_oracle": false,
+    "runtime_run_by_this_closure": false,
+    "commits_by_custodian": false,
+    "merge": false,
+    "publication": false,
+    "activation": false
+  }
+}

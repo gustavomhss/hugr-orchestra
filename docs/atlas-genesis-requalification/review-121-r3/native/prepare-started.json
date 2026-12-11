@@ -1,0 +1,18 @@
+{
+  "schema": "genesis.native.r3-prepare-started.v1",
+  "operation": "prepare",
+  "started_at_utc": "2026-12-11T22:47:28.236485+00:00",
+  "argv": [
+    "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed/bin/bun",
+    "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed/modules/atlas/scripts/genesis-native.ts",
+    "prepare",
+    "/workspace/scratch/c9b200e3f6e3/runtime-review121-r3",
+    "genesis-api/native-package-review121-r3-documentary.json",
+    "/workspace/scratch/c9b200e3f6e3/review121-r3/native/prepared.json"
+  ],
+  "cwd": "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed",
+  "assembly_sha256": "140a78ec77989f46a0ed6c89a59f7e80fc3d02c5a769dcbec3bd8aaf86b4d4ce",
+  "package_sha256": "ae7d30da7c43107dfa9e058665396917aa55a4b6326a2e622878cfcf55f1edbd",
+  "prior_candidate_id": "876afe6972ca95f5c203e84e28868ec7514bbcc2f5510f0164ae9a80dc10dc81",
+  "one_shot_no_automatic_retry": true
+}

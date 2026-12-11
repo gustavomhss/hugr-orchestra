@@ -1,0 +1,32 @@
+{
+  "schema": "genesis.custody-receipt-clarification.v1",
+  "state": "WORDING_CORRECTION_ONLY_ORIGINAL_RECEIPT_PRESERVED",
+  "recorded_at_utc": "2026-12-11T22:56:25.562314+00:00",
+  "custodian": "/root/gene10_custodian",
+  "original_receipt": {
+    "path": "review121-r3/evaluation-carrier-materialization.json",
+    "byte_length": 15804,
+    "sha256": "e250ab54891a653e96cbf50230d8acad25d65e62a58132b5b7d4ffe10d94e207"
+  },
+  "field_to_correct": "reserved_identity_preservation[*].content_opened_or_parsed_during_copy",
+  "original_value": false,
+  "problem": "The field incorrectly combines file opening with semantic parsing. Opaque copying and hashing did open and read file bytes. The original wording must not be read as a claim of zero byte-level access.",
+  "corrected_copy_scope": {
+    "files_opened_and_bytes_read_opaquely_for_copy_and_hash": true,
+    "reserved_json_decoded_or_parsed_during_the_copy": false,
+    "reserved_content_displayed_or_sent_to_root": false,
+    "reserved_content_included_in_public_receipts": false,
+    "full_oracle_added_to_carrier": false
+  },
+  "separate_scan_scope": "Disclosure screening is a separate authorized custodian operation that reads the privately held original oracle to compare protected formulations against public outputs. It does not disclose that oracle to root or change the carrier.",
+  "unchanged_facts": [
+    "The exact original index identity was present once in the source carrier and copied once with identical bytes.",
+    "The complete original oracle was absent from both carriers and remains separately preserved in private custody.",
+    "The copied file hashes, independent inodes, omitted marker, CAS-only state at copy completion, original memberships and the 26 public payload files are unchanged.",
+    "No runtime, prepare, admission, consumer or new vote was performed by the custodian."
+  ],
+  "original_receipt_modified": false,
+  "original_scan_modified": false,
+  "carrier_accessed_or_modified_for_this_clarification": false,
+  "new_vote": false
+}

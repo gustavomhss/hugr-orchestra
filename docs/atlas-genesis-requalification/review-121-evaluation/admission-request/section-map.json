@@ -1,0 +1,723 @@
+[
+  {
+    "id": "AR-REQUEST",
+    "title": "Solicitação independente",
+    "source": null,
+    "block": "blocks/block-01.md"
+  },
+  {
+    "id": "AR-CRITERIA",
+    "title": "Quatro critérios ADMIT — fonte integral",
+    "source": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/normative/evaluation-admission-criteria-v1.json",
+    "source_span": [
+      0,
+      1560
+    ],
+    "literal_sha256": "fe3d5a382e705da7fb2464bf9c62f52be410313bdbbaae3263d3f158470ac392",
+    "block": "blocks/block-01.md"
+  },
+  {
+    "id": "AR-PROTOCOL",
+    "title": "Protocolo de admissão — fonte integral",
+    "source": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/normative/evaluation-admission.md",
+    "source_span": [
+      0,
+      7386
+    ],
+    "literal_sha256": "1ec5b3e0deb36a0b793621b75263f36fed4e4e94889ae56951de36c66e2c29e3",
+    "block": "blocks/block-01.md"
+  },
+  {
+    "id": "AR-OBLIGATIONS",
+    "title": "51 obrigações preservadas — fonte integral",
+    "source": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/obligations.json",
+    "source_span": [
+      0,
+      2004
+    ],
+    "literal_sha256": "82aa6d7d1bf946efefc04c9fcf447b28e42dc7f60c1aa09316bc229f4a3a9614",
+    "block": "blocks/block-01.md"
+  },
+  {
+    "id": "AR-BINDINGS",
+    "title": "Candidato e nove bindings exatos — projeção",
+    "source": "review121-evaluation/prepared.json",
+    "block": "blocks/block-02.md"
+  },
+  {
+    "id": "AR-PLAN.1",
+    "title": "Plano completo; applicability/limits por entrada",
+    "source": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/plan.json",
+    "source_span": [
+      0,
+      19975
+    ],
+    "literal_sha256": "b8e38397b1460b5198e96a39859d8827d53cb5ca7ebaf5ef96c27662bfc08f1f",
+    "block": "blocks/block-03.md"
+  },
+  {
+    "id": "AR-PLAN.2",
+    "title": "Plano completo; applicability/limits por entrada",
+    "source": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/plan.json",
+    "source_span": [
+      19975,
+      37027
+    ],
+    "literal_sha256": "35ec076ae51a2e7fcc8068d05532ca2580ad80679ef9c8f1e99e5ee86546ec45",
+    "block": "blocks/block-04.md"
+  },
+  {
+    "id": "AR-PLAN.3",
+    "title": "Plano completo; applicability/limits por entrada",
+    "source": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/plan.json",
+    "source_span": [
+      37027,
+      57434
+    ],
+    "literal_sha256": "ed33053a04371d7f01b597b206e590b9d8713ccac67d2218d66cb750e3feec07",
+    "block": "blocks/block-05.md"
+  },
+  {
+    "id": "AR-PLAN.4",
+    "title": "Plano completo; applicability/limits por entrada",
+    "source": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/plan.json",
+    "source_span": [
+      57434,
+      76345
+    ],
+    "literal_sha256": "a26a6c4cfa4f94cd49cd73928a61c23ca023bad021f0b456358ea009cdda2632",
+    "block": "blocks/block-06.md"
+  },
+  {
+    "id": "AR-PLAN.5",
+    "title": "Plano completo; applicability/limits por entrada",
+    "source": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/plan.json",
+    "source_span": [
+      76345,
+      93366
+    ],
+    "literal_sha256": "fdfc5be2264a38c7e224080e2af3cef03c8245dbc855676f725150faa6f8e9e4",
+    "block": "blocks/block-07.md"
+  },
+  {
+    "id": "AR-PLAN.6",
+    "title": "Plano completo; applicability/limits por entrada",
+    "source": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/plan.json",
+    "source_span": [
+      93366,
+      107581
+    ],
+    "literal_sha256": "1a3492568984ab591bae6c7b382c49deeec009667970313e9b0d363516d55405",
+    "block": "blocks/block-08.md"
+  },
+  {
+    "id": "AR-BODY-01",
+    "title": "s1.api.boundaries — corpo integral sem cortes",
+    "source": "review121-evaluation/bodies/s1.api.boundaries.md",
+    "source_span": [
+      0,
+      6057
+    ],
+    "literal_sha256": "7e0b9b2089dde4324baf0e1420975aeb993059d117842558fd731b497b2a74cc",
+    "block": "blocks/block-08.md"
+  },
+  {
+    "id": "AR-BODY-02",
+    "title": "s1.api.client-projection — corpo integral sem cortes",
+    "source": "review121-evaluation/bodies/s1.api.client-projection.md",
+    "source_span": [
+      0,
+      6787
+    ],
+    "literal_sha256": "96a2d0ab123e80d938522aef2287dcd2b95b7a0fedc415c57eb99b3d489b8ed5",
+    "block": "blocks/block-09.md"
+  },
+  {
+    "id": "AR-BODY-03",
+    "title": "s1.api.codegen — corpo integral sem cortes",
+    "source": "review121-evaluation/bodies/s1.api.codegen.md",
+    "source_span": [
+      0,
+      7477
+    ],
+    "literal_sha256": "d843e26a4a0c62ee8dcfb774108bf4e0572602351c1e9c8e05b19b16d445cb7f",
+    "block": "blocks/block-09.md"
+  },
+  {
+    "id": "AR-BODY-04",
+    "title": "s1.api.schema-contracts — corpo integral sem cortes",
+    "source": "review121-evaluation/bodies/s1.api.schema-contracts.md",
+    "source_span": [
+      0,
+      10075
+    ],
+    "literal_sha256": "1206109b07417146217dedcdf90904f2df18efbad8b6a5dd48e5663d04fe9858",
+    "block": "blocks/block-10.md"
+  },
+  {
+    "id": "AR-BODY-05",
+    "title": "s1.api.sdk-composition — corpo integral sem cortes",
+    "source": "review121-evaluation/bodies/s1.api.sdk-composition.md",
+    "source_span": [
+      0,
+      4958
+    ],
+    "literal_sha256": "ce4fcf4e264d4ad1b0ebd5b77c2db51121d6838bdd60f5e70eb0891217a5b38a",
+    "block": "blocks/block-10.md"
+  },
+  {
+    "id": "AR-BODY-06",
+    "title": "s1.api.server-edge — corpo integral sem cortes",
+    "source": "review121-evaluation/bodies/s1.api.server-edge.md",
+    "source_span": [
+      0,
+      7476
+    ],
+    "literal_sha256": "d9b503632d23fb20ffb41a087f90349fffa8eedf6fe6c620d0cb0345c93aa1c9",
+    "block": "blocks/block-10.md"
+  },
+  {
+    "id": "AR-BODY-07",
+    "title": "s1.api.session-contract — corpo integral sem cortes",
+    "source": "review121-evaluation/bodies/s1.api.session-contract.md",
+    "source_span": [
+      0,
+      7039
+    ],
+    "literal_sha256": "ed01b806b845da757893e112a57cd0e8604c3daba81e58f86922ecf4c313d745",
+    "block": "blocks/block-11.md"
+  },
+  {
+    "id": "AR-BODY-08",
+    "title": "s1.api.stream-contract — corpo integral sem cortes",
+    "source": "review121-evaluation/bodies/s1.api.stream-contract.md",
+    "source_span": [
+      0,
+      4980
+    ],
+    "literal_sha256": "c5c7b44625ce128439ea855a086df57c821f7e9374d91268cb26fbd0b314d03c",
+    "block": "blocks/block-11.md"
+  },
+  {
+    "id": "AR-BODY-09",
+    "title": "s1.api.surface-disposition — corpo integral sem cortes",
+    "source": "review121-evaluation/bodies/s1.api.surface-disposition.md",
+    "source_span": [
+      0,
+      11282
+    ],
+    "literal_sha256": "76f690e740435f97754fabc330113fe0b435d971cb77e7db473d57b3ea628c07",
+    "block": "blocks/block-11.md"
+  },
+  {
+    "id": "AR-SEMANTIC-MAP",
+    "title": "Seis entradas herdadas: mapa e limites da comparação",
+    "source": "evaluation-plan-work/semantic-reuse/evidence-notes.json",
+    "block": "blocks/block-12.md"
+  },
+  {
+    "id": "S118-R2-J1-E1",
+    "title": "conclusion_identity_transmission_limits",
+    "source": "evaluation-plan-work/semantic-reuse/literal-excerpts.json",
+    "source_excerpt": {
+      "id": "S118-R2-J1-E1",
+      "source_id": "S118-R2-J1",
+      "label": "conclusion_identity_transmission_limits",
+      "source_sha256": "cdbc9db80893a1f97a6a3a74ca0c7119d252547567092e72e6326168d1318d6d",
+      "line_start_1based": 1,
+      "line_end_1based_inclusive": 29,
+      "byte_start_0based": 0,
+      "byte_end_0based_exclusive": 2873,
+      "byte_length": 2873,
+      "sha256": "f8b944ab79be5f7a3af2aa9d4a03e9c9c2ec29edaa46d12f17931f61d3f5bba1"
+    },
+    "block": "blocks/block-12.md"
+  },
+  {
+    "id": "S118-R2-J1-E2",
+    "title": "exact_body_table_and_correction_dispositions",
+    "source": "evaluation-plan-work/semantic-reuse/literal-excerpts.json",
+    "source_excerpt": {
+      "id": "S118-R2-J1-E2",
+      "source_id": "S118-R2-J1",
+      "label": "exact_body_table_and_correction_dispositions",
+      "source_sha256": "cdbc9db80893a1f97a6a3a74ca0c7119d252547567092e72e6326168d1318d6d",
+      "line_start_1based": 31,
+      "line_end_1based_inclusive": 79,
+      "byte_start_0based": 2874,
+      "byte_end_0based_exclusive": 10819,
+      "byte_length": 7945,
+      "sha256": "d8dd7820fead553f234530f25f427b37b72a1396c2e84192c92732cbb1b56c82"
+    },
+    "block": "blocks/block-12.md"
+  },
+  {
+    "id": "S118-R2-J1-E3",
+    "title": "documentary_criteria_scope",
+    "source": "evaluation-plan-work/semantic-reuse/literal-excerpts.json",
+    "source_excerpt": {
+      "id": "S118-R2-J1-E3",
+      "source_id": "S118-R2-J1",
+      "label": "documentary_criteria_scope",
+      "source_sha256": "cdbc9db80893a1f97a6a3a74ca0c7119d252547567092e72e6326168d1318d6d",
+      "line_start_1based": 94,
+      "line_end_1based_inclusive": 100,
+      "byte_start_0based": 12714,
+      "byte_end_0based_exclusive": 13168,
+      "byte_length": 454,
+      "sha256": "b163c1d0e1eac58ded99c72896a5dc2ba1904547b9b1907b7bab847cd5b04344"
+    },
+    "block": "blocks/block-12.md"
+  },
+  {
+    "id": "S118-R2-J1-E4",
+    "title": "case_compatibility_and_preserved_obligations",
+    "source": "evaluation-plan-work/semantic-reuse/literal-excerpts.json",
+    "source_excerpt": {
+      "id": "S118-R2-J1-E4",
+      "source_id": "S118-R2-J1",
+      "label": "case_compatibility_and_preserved_obligations",
+      "source_sha256": "cdbc9db80893a1f97a6a3a74ca0c7119d252547567092e72e6326168d1318d6d",
+      "line_start_1based": 124,
+      "line_end_1based_inclusive": 152,
+      "byte_start_0based": 19467,
+      "byte_end_0based_exclusive": 22354,
+      "byte_length": 2887,
+      "sha256": "01784889957766f540593cf87ba0b0dd9b60365aff3767e179ebe814adfa449d"
+    },
+    "block": "blocks/block-12.md"
+  },
+  {
+    "id": "S118-R2-J2-E1",
+    "title": "conclusion_identity_and_exact_body_table",
+    "source": "evaluation-plan-work/semantic-reuse/literal-excerpts.json",
+    "source_excerpt": {
+      "id": "S118-R2-J2-E1",
+      "source_id": "S118-R2-J2",
+      "label": "conclusion_identity_and_exact_body_table",
+      "source_sha256": "84a8f5f58d6bf776ba8128d58be1f13e59ed5f7781c38ed6fe68a4d267282ccf",
+      "line_start_1based": 1,
+      "line_end_1based_inclusive": 30,
+      "byte_start_0based": 0,
+      "byte_end_0based_exclusive": 2436,
+      "byte_length": 2436,
+      "sha256": "768b773be9ff052f566e7f4eaeca1c654bfc8cf747ee5fd81760fdff9cd97158"
+    },
+    "block": "blocks/block-13.md"
+  },
+  {
+    "id": "S118-R2-J2-E2",
+    "title": "codegen_and_boundaries_correction_dispositions",
+    "source": "evaluation-plan-work/semantic-reuse/literal-excerpts.json",
+    "source_excerpt": {
+      "id": "S118-R2-J2-E2",
+      "source_id": "S118-R2-J2",
+      "label": "codegen_and_boundaries_correction_dispositions",
+      "source_sha256": "84a8f5f58d6bf776ba8128d58be1f13e59ed5f7781c38ed6fe68a4d267282ccf",
+      "line_start_1based": 86,
+      "line_end_1based_inclusive": 130,
+      "byte_start_0based": 7108,
+      "byte_end_0based_exclusive": 10923,
+      "byte_length": 3815,
+      "sha256": "79387d74554aa312578acd6229e9c365cbc91c1bc62a90c9d5578e2fb658a17a"
+    },
+    "block": "blocks/block-13.md"
+  },
+  {
+    "id": "S118-R2-J2-E3",
+    "title": "documentary_criteria_scope",
+    "source": "evaluation-plan-work/semantic-reuse/literal-excerpts.json",
+    "source_excerpt": {
+      "id": "S118-R2-J2-E3",
+      "source_id": "S118-R2-J2",
+      "label": "documentary_criteria_scope",
+      "source_sha256": "84a8f5f58d6bf776ba8128d58be1f13e59ed5f7781c38ed6fe68a4d267282ccf",
+      "line_start_1based": 132,
+      "line_end_1based_inclusive": 138,
+      "byte_start_0based": 10924,
+      "byte_end_0based_exclusive": 11331,
+      "byte_length": 407,
+      "sha256": "49e24ee5dd146062959d457626beda072641f8010bd75e70e3cfab0899ddfa92"
+    },
+    "block": "blocks/block-13.md"
+  },
+  {
+    "id": "S118-R2-J2-E4",
+    "title": "case_compatibility_and_preserved_obligations",
+    "source": "evaluation-plan-work/semantic-reuse/literal-excerpts.json",
+    "source_excerpt": {
+      "id": "S118-R2-J2-E4",
+      "source_id": "S118-R2-J2",
+      "label": "case_compatibility_and_preserved_obligations",
+      "source_sha256": "84a8f5f58d6bf776ba8128d58be1f13e59ed5f7781c38ed6fe68a4d267282ccf",
+      "line_start_1based": 162,
+      "line_end_1based_inclusive": 186,
+      "byte_start_0based": 16284,
+      "byte_end_0based_exclusive": 18671,
+      "byte_length": 2387,
+      "sha256": "e9c5d761365aee40f9e8e67f0b389834bc444b5b290bf51592ace69a7cf387d5"
+    },
+    "block": "blocks/block-13.md"
+  },
+  {
+    "id": "S119-R1-J1-E1",
+    "title": "conclusion_identity_and_exact_body_table",
+    "source": "evaluation-plan-work/semantic-reuse/literal-excerpts.json",
+    "source_excerpt": {
+      "id": "S119-R1-J1-E1",
+      "source_id": "S119-R1-J1",
+      "label": "conclusion_identity_and_exact_body_table",
+      "source_sha256": "43091f8187c98c107e3a0297a8bea7ed0b57933512cfa6d40c39d279f56530f3",
+      "line_start_1based": 1,
+      "line_end_1based_inclusive": 33,
+      "byte_start_0based": 0,
+      "byte_end_0based_exclusive": 2880,
+      "byte_length": 2880,
+      "sha256": "5652533dc80d31926c4aa94aaafd0aca2c341c5b4169d044c75d96fbd8d10327"
+    },
+    "block": "blocks/block-13.md"
+  },
+  {
+    "id": "S119-R1-J1-E2",
+    "title": "artifact_specific_scope_and_conditions",
+    "source": "evaluation-plan-work/semantic-reuse/literal-excerpts.json",
+    "source_excerpt": {
+      "id": "S119-R1-J1-E2",
+      "source_id": "S119-R1-J1",
+      "label": "artifact_specific_scope_and_conditions",
+      "source_sha256": "43091f8187c98c107e3a0297a8bea7ed0b57933512cfa6d40c39d279f56530f3",
+      "line_start_1based": 35,
+      "line_end_1based_inclusive": 86,
+      "byte_start_0based": 2881,
+      "byte_end_0based_exclusive": 11305,
+      "byte_length": 8424,
+      "sha256": "5e9088826dc98f913fd9070bd000b5662857f4261e1fe07e9148e4b781e3da58"
+    },
+    "block": "blocks/block-13.md"
+  },
+  {
+    "id": "S119-R1-J1-E3",
+    "title": "documentary_criteria_scope",
+    "source": "evaluation-plan-work/semantic-reuse/literal-excerpts.json",
+    "source_excerpt": {
+      "id": "S119-R1-J1-E3",
+      "source_id": "S119-R1-J1",
+      "label": "documentary_criteria_scope",
+      "source_sha256": "43091f8187c98c107e3a0297a8bea7ed0b57933512cfa6d40c39d279f56530f3",
+      "line_start_1based": 88,
+      "line_end_1based_inclusive": 94,
+      "byte_start_0based": 11306,
+      "byte_end_0based_exclusive": 11744,
+      "byte_length": 438,
+      "sha256": "a53903112430eb7c17bf99fbeb531ebbf9c2ac415ce5e53dd5f3fb8b2c913b49"
+    },
+    "block": "blocks/block-13.md"
+  },
+  {
+    "id": "S119-R1-J1-E4",
+    "title": "case_compatibility_and_preserved_obligations",
+    "source": "evaluation-plan-work/semantic-reuse/literal-excerpts.json",
+    "source_excerpt": {
+      "id": "S119-R1-J1-E4",
+      "source_id": "S119-R1-J1",
+      "label": "case_compatibility_and_preserved_obligations",
+      "source_sha256": "43091f8187c98c107e3a0297a8bea7ed0b57933512cfa6d40c39d279f56530f3",
+      "line_start_1based": 118,
+      "line_end_1based_inclusive": 153,
+      "byte_start_0based": 17848,
+      "byte_end_0based_exclusive": 21666,
+      "byte_length": 3818,
+      "sha256": "6b0e362c0425ed366f743f36d8bd0f9f17c257b7010c270b0a03b2f60eb3788f"
+    },
+    "block": "blocks/block-14.md"
+  },
+  {
+    "id": "S119-R1-J2-E1",
+    "title": "conclusion_identity_and_exact_body_table",
+    "source": "evaluation-plan-work/semantic-reuse/literal-excerpts.json",
+    "source_excerpt": {
+      "id": "S119-R1-J2-E1",
+      "source_id": "S119-R1-J2",
+      "label": "conclusion_identity_and_exact_body_table",
+      "source_sha256": "507426b6b6af53001a898c1456de512927c3c8a4642fa7d28a4ad5c26245c0e3",
+      "line_start_1based": 1,
+      "line_end_1based_inclusive": 28,
+      "byte_start_0based": 0,
+      "byte_end_0based_exclusive": 2453,
+      "byte_length": 2453,
+      "sha256": "7fadec2f7ed97c89b9419e8e55faffcd0a6bc27cefc12d093c1b7625cf974f5e"
+    },
+    "block": "blocks/block-14.md"
+  },
+  {
+    "id": "S119-R1-J2-E2",
+    "title": "artifact_specific_scope_and_documentary_limits",
+    "source": "evaluation-plan-work/semantic-reuse/literal-excerpts.json",
+    "source_excerpt": {
+      "id": "S119-R1-J2-E2",
+      "source_id": "S119-R1-J2",
+      "label": "artifact_specific_scope_and_documentary_limits",
+      "source_sha256": "507426b6b6af53001a898c1456de512927c3c8a4642fa7d28a4ad5c26245c0e3",
+      "line_start_1based": 30,
+      "line_end_1based_inclusive": 70,
+      "byte_start_0based": 2454,
+      "byte_end_0based_exclusive": 7671,
+      "byte_length": 5217,
+      "sha256": "062a4e45b0eedac866d212d44b5546d664640c0bd1d567f81cbe4a9d396c84c9"
+    },
+    "block": "blocks/block-14.md"
+  },
+  {
+    "id": "S119-R1-J2-E3",
+    "title": "cases_optional_suggestion_and_preserved_obligations",
+    "source": "evaluation-plan-work/semantic-reuse/literal-excerpts.json",
+    "source_excerpt": {
+      "id": "S119-R1-J2-E3",
+      "source_id": "S119-R1-J2",
+      "label": "cases_optional_suggestion_and_preserved_obligations",
+      "source_sha256": "507426b6b6af53001a898c1456de512927c3c8a4642fa7d28a4ad5c26245c0e3",
+      "line_start_1based": 98,
+      "line_end_1based_inclusive": 127,
+      "byte_start_0based": 13061,
+      "byte_end_0based_exclusive": 15971,
+      "byte_length": 2910,
+      "sha256": "14bca2cb586092ca3f010dcc72f9bff9b3fe1658919a7c9f75210ccd640d0d59"
+    },
+    "block": "blocks/block-14.md"
+  },
+  {
+    "id": "AR-R3-RESULT",
+    "title": "R3: decisões documentais registradas e limites — projeção",
+    "source": "review121-r3/result.json",
+    "block": "blocks/block-14.md"
+  },
+  {
+    "id": "AR-E-PREPARE",
+    "title": "Uma preparação E real — recibo integral",
+    "source": "review121-evaluation/prepare-receipt.json",
+    "source_span": [
+      0,
+      1015
+    ],
+    "literal_sha256": "d9f110397617d009ad9f89928df0f8fcc3189fc5399c484496791ada3d8a9b4b",
+    "block": "blocks/block-15.md"
+  },
+  {
+    "id": "AR-E-FIRST-VERIFIER",
+    "title": "Primeira asserção falhou; registro preservado integral",
+    "source": "review121-evaluation/verification-attempt-1.json",
+    "source_span": [
+      0,
+      921
+    ],
+    "literal_sha256": "629a703f009ec03a2921986d29d06bb52729885cdb3d47d82c915d69e6b3471b",
+    "block": "blocks/block-15.md"
+  },
+  {
+    "id": "AR-E-VERIFICATION",
+    "title": "Verificação posterior sem nova invocação — projeção",
+    "source": "review121-evaluation/verification.json",
+    "block": "blocks/block-15.md"
+  },
+  {
+    "id": "AR-NATIVE-VERIFICATION",
+    "title": "Preparação native R3 precedente — projeção",
+    "source": "review121-r3/native/verification.json",
+    "block": "blocks/block-15.md"
+  },
+  {
+    "id": "AR-NATIVE-PREPARE",
+    "title": "Preparação native R3 — recibo integral",
+    "source": "review121-r3/native/prepare-receipt.json",
+    "source_span": [
+      0,
+      3166
+    ],
+    "literal_sha256": "8de6c0772ae5007837fd8b2afc1bb151cf9d07054529c5a63de8a34e9ed690ad",
+    "block": "blocks/block-15.md"
+  },
+  {
+    "id": "AR-STORE",
+    "title": "evaluation-store.json — estado/recibo público integral",
+    "source": "review121-evaluation/evaluation-store.json",
+    "source_span": [
+      0,
+      601
+    ],
+    "literal_sha256": "93e7409c52ac2b20c8461d3d5d546591df6f6147fc66ee3a38828d45d28eac1c",
+    "block": "blocks/block-15.md"
+  },
+  {
+    "id": "AR-POLICY",
+    "title": "operator-policy.json — estado/recibo público integral",
+    "source": "review121-evaluation/operator-policy.json",
+    "source_span": [
+      0,
+      577
+    ],
+    "literal_sha256": "e05c999c75297cae7bc484c62bdf131a1a6b3463fe7c7efcea3074a01ff6b3f0",
+    "block": "blocks/block-15.md"
+  },
+  {
+    "id": "AR-SCOPE-POLICY",
+    "title": "scope-policy.json — estado/recibo público integral",
+    "source": "review121-evaluation/scope-policy.json",
+    "source_span": [
+      0,
+      134
+    ],
+    "literal_sha256": "77401c5fd0da4f469985f0b65f8cab702ed0e774287bdd143409b0d72764db96",
+    "block": "blocks/block-15.md"
+  },
+  {
+    "id": "AR-SETUP",
+    "title": "operator-setup-result.json — estado/recibo público integral",
+    "source": "review121-evaluation/operator-setup-result.json",
+    "source_span": [
+      0,
+      659
+    ],
+    "literal_sha256": "668eb917f17be0eb0ce8efec7d449abc11705020d36fd7a351a44a0a9472bb9c",
+    "block": "blocks/block-15.md"
+  },
+  {
+    "id": "AR-INIT",
+    "title": "init-store-receipt.json — estado/recibo público integral",
+    "source": "review121-evaluation/init-store-receipt.json",
+    "source_span": [
+      0,
+      720
+    ],
+    "literal_sha256": "e606531538e26fe7706c0eee5421eaaa52b16adca28b9c9786b4cefc674e6035",
+    "block": "blocks/block-15.md"
+  },
+  {
+    "id": "AR-RUNTIME-RESULT",
+    "title": "Runtime R — result.json integral",
+    "source": "review121-r3/runtime-proof/result.json",
+    "source_span": [
+      0,
+      3648
+    ],
+    "literal_sha256": "eac8c1e25be9ed3d46cc9d8a0c2c32d31455d37f776e49de2cb45bda26848d81",
+    "block": "blocks/block-15.md"
+  },
+  {
+    "id": "AR-RUNTIME-METADATA",
+    "title": "Runtime R — runtime-metadata.json integral",
+    "source": "review121-r3/runtime-proof/runtime-metadata.json",
+    "source_span": [
+      0,
+      868
+    ],
+    "literal_sha256": "8974114b37db6cf7bd118585d87d7321d44ad55d18c2eb1d600633304f3e4b57",
+    "block": "blocks/block-15.md"
+  },
+  {
+    "id": "AR-RUNTIME-RELOCATION",
+    "title": "Runtime R — relocation-observation.json integral",
+    "source": "review121-r3/runtime-proof/relocation-observation.json",
+    "source_span": [
+      0,
+      503
+    ],
+    "literal_sha256": "605d251646b7152bb20a14067df6a13374fa46311f4d710597551406451fed22",
+    "block": "blocks/block-15.md"
+  },
+  {
+    "id": "AR-RUNTIME-REUSE",
+    "title": "Mecanismos históricos e delta — projeção do checkpoint",
+    "source": "review121-r3/runtime-proof/prior-evidence-reuse.json",
+    "block": "blocks/block-16.md"
+  },
+  {
+    "id": "AR-CONSUMERS",
+    "title": "14 casos públicos finitos, perguntas e budgets — projeção",
+    "source": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/public/consumer-public-cases.json",
+    "block": "blocks/block-16.md"
+  },
+  {
+    "id": "AR-IMPL-01",
+    "title": "Implementação R — modules/atlas/scripts/genesis-evaluation.ts",
+    "source": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/scripts/genesis-evaluation.ts",
+    "source_span": [
+      0,
+      3558
+    ],
+    "literal_sha256": "3f7477b37400c1ffeea550ca0d48b328b16dedcea4deb015ad190128ff63b94c",
+    "block": "blocks/block-16.md"
+  },
+  {
+    "id": "AR-IMPL-02",
+    "title": "Implementação R — modules/atlas/packages/adapter-io/src/genesis-evaluation.ts",
+    "source": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/genesis-evaluation.ts",
+    "source_span": [
+      0,
+      18114
+    ],
+    "literal_sha256": "f7b9eb3f3163788d11b4f9eace24a361e7e3e7e37f2f6daab816c81d558ed1b0",
+    "block": "blocks/block-17.md"
+  },
+  {
+    "id": "AR-IMPL-03",
+    "title": "Implementação R — modules/atlas/packages/adapter-io/src/genesis-evaluation-binding.ts",
+    "source": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/genesis-evaluation-binding.ts",
+    "source_span": [
+      0,
+      3849
+    ],
+    "literal_sha256": "44cd65c861254fb0b349767c69df9a7b9a013b10d0184f1149aa132953b1c9ac",
+    "block": "blocks/block-17.md"
+  },
+  {
+    "id": "AR-IMPL-04",
+    "title": "Implementação R — modules/atlas/packages/adapter-io/src/ownership-evaluation-policy.ts",
+    "source": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/ownership-evaluation-policy.ts",
+    "source_span": [
+      0,
+      12532
+    ],
+    "literal_sha256": "cb59a6c0befa1563d1aa90f858028d2d1bb7f2c7506951c3b4263ec2ca36ffdb",
+    "block": "blocks/block-18.md"
+  },
+  {
+    "id": "AR-IMPL-05",
+    "title": "Implementação R — modules/atlas/packages/adapter-io/src/evaluation-read-budget.ts",
+    "source": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/evaluation-read-budget.ts",
+    "source_span": [
+      0,
+      2548
+    ],
+    "literal_sha256": "83183525ba94a45128e777dbe6542151beb70a9db27c03b871dd787eeafb2d83",
+    "block": "blocks/block-18.md"
+  },
+  {
+    "id": "AR-IMPL-06",
+    "title": "Implementação R — modules/atlas/packages/knowledge/src/ownership/evaluation.ts",
+    "source": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/knowledge/src/ownership/evaluation.ts",
+    "source_span": [
+      0,
+      1742
+    ],
+    "literal_sha256": "de9c2580da14f7c8f289a987b751f6513ae6c2fe60ab77a314eab3e0048ac567",
+    "block": "blocks/block-18.md"
+  },
+  {
+    "id": "AR-IMPL-READER",
+    "title": "Reader: fase, resultado, reviews e inputs — trecho literal",
+    "source": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/knowledge/src/ownership/read.ts",
+    "block": "blocks/block-19.md"
+  },
+  {
+    "id": "AR-RESPONSE",
+    "title": "Schema da resposta independente; nenhuma célula preenchida",
+    "source": null,
+    "block": "blocks/block-19.md"
+  },
+  {
+    "id": "AR-DISCLOSURE",
+    "title": "Registro exato da entrega planejada, projeções e omissões",
+    "source": null,
+    "block": "blocks/block-20.md"
+  }
+]

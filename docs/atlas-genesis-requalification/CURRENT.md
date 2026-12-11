@@ -1,3 +1,27 @@
+# Atualização gene10 — 11 de dezembro de 2026
+
+A dupla concluiu a rodada documental R3 de Schema, Session e Surface: ambos deram PASS aos componentes documentais dos 21 critérios por corpo e PASS limitado ao procedimento prospectivo observado. As 126 células estão preservadas nos pareceres originais, com J1 REQUEST_EVIDENCE inicial, suplemento e adendo de J2. O HOLD de processo histórico de R2 permanece. Os nove textos API L1 não mudaram; 9/69 é a quantidade de corpos únicos com pareceres documentais favoráveis nesta continuação, não admissão de nove nem conclusão da camada.
+
+## Evidência realizada
+
+- [Resultado documental e limites](review-121-r3/result.md): nenhum achado textual obrigatório ou pedido documental aberto; operação/campanha não qualificadas por esses pareceres.
+- [Novo prepare nativo R3](review-121-r3/native/verification.json): candidato `c313ecbe9f1d09ac3a5ebb58ba9478243344bfe7481c0ee35b3056130a29df04`; nove corpos byte-exatos, seis entries integralmente iguais, 688 observações anteriores preservadas e 18 novas, total 706. As três mudanças são metadados de suporte documental delimitado. Os 51 critérios nativos e o oracle original permanecem.
+- [Runtime real de avaliação](review-121-r3/runtime-proof/result.json): o [CI Linux](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48890248054) preparou a implementação existente em R `34da8aa2aa2685324894aa3f8c52cfcf6d525b12` com Bun real e dependências instaladas. A identidade após relocação conserva os mesmos 1.172 registros. Provas históricas aplicáveis do mecanismo e da dependência são reutilizadas com limites explícitos; testes de produto não foram executados localmente.
+- [Prepare de avaliação real](review-121-evaluation/verification.json): candidato `5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04`; nove payloads de entrada exatos, 706 chaves/versões anteriores e 731 observações totais. Dez observações de referência repetidas conservam a versão, mas o Map do runtime deixa de repetir seu SHA256 auxiliar. A primeira checagem excessiva e sua correção somente de verificação estão preservadas; houve uma única execução de prepare de avaliação.
+- [Inicialização isolada](review-121-evaluation/operator-setup-result.json): geração `0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f`, raiz nova e política local restrita a `admit` para o operador declarado `/root`. Nenhuma admissão ou leitura de consumidor ocorreu. A política e o ator são declarações locais, não autenticação do sistema operacional.
+
+## Próxima etapa e obrigações
+
+Submeter o candidato de avaliação exato ao mesmo par para quatro critérios ADMIT por cada uma das nove entradas. Os pareceres documentais anteriores são evidência; não são essas novas decisões. A admissão isolada mantém todas as 51 obrigações finais com `PENDING_FINAL_EVIDENCE`. A rota antiga de publicação nativa não é usada para preencher obrigações operacionais com PASS documental.
+
+Depois de duas decisões exatas suficientes, executar a admissão pela rota existente e os 14 casos públicos originais com consumidores independentes e o leitor Atlas real: nove casos diretos (2 index / 3 read / 30.000 bytes por caso) e cinco cenários (2 / 6 / 80.000), preservando consultas, respostas, orçamento e avaliação sob custódia do oracle original. Não há consumidores nem resultados novos contabilizados neste checkpoint.
+
+Domains e LocalContracts já têm preparação pública de evidência e impactos; não foram despachados, aprovados nem admitidos. Os outros corpos, critérios, manutenção, casos excluídos do recorte e dependentes continuam no escopo original de S1. Guard canônico já realizado aplica-se ao commit R2 especificado em sua evidência; este novo conjunto ainda requer seu próprio guard no checkout completo. Sem PR, merge ou ativação de produção nesta campanha.
+
+---
+
+## Histórico preservado integralmente
+
 # Current execution — S1-121-R2 recorded; native successor blocked (2026-12-11)
 
 **State: INCOMPLETE_BLOCKED. All 69 S1 bodies are prepared; nine have recorded favorable documentary pairs, including three new R2 pairs that retain process and operational HOLD. Sixty still lack a favorable pair in this campaign. Native admissions remain zero.**

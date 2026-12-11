@@ -1,0 +1,92 @@
+{
+  "schema": "genesis-evaluation-runtime-materialization-final/v1",
+  "revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "control_branch": "genesis-evaluation-runtime-gene10",
+  "control_commit": "304239dd9bc6c8e35e45980ed7baf5fb81b18bed",
+  "workflow_blob": "d7dcd6d8a29ec5ef25d21adb166e9a1ac6f7bd42",
+  "run_id": 48890248054,
+  "job_id": 150354589778,
+  "conclusion": "success",
+  "source_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/48890248054",
+  "runtime_identity_entries": 1172,
+  "relocated_identity_equal_to_ci": true,
+  "earlier_attempt": {
+    "run_id": 48890040631,
+    "control_commit": "94e9e230eeb0a6d7bd94c119b8bef9766514b022",
+    "status": "failure_before_any_job",
+    "subsequent_workflow_change": "runner.temp moved from job env to step env"
+  },
+  "proof_scope": "Installed runtime and source/typecheck build; historical mechanism tests reused with explicit delta. No current native admission or consumers.",
+  "local_product_tests_run": false,
+  "semantic_reviews_created": 0,
+  "campaign_admission_votes_created": 0,
+  "full_product_qualification_claimed": false,
+  "files": [
+    {
+      "path": "prior-evidence-reuse.json",
+      "source_local": "evaluation-runtime/evidence-reuse.json",
+      "bytes": 16429,
+      "sha256": "2d9ff47154baeaf2c29199d671f2851ebaa66444177efd7746081cfc140b6e2a"
+    },
+    {
+      "path": "artifact-intake.json",
+      "source_local": "evaluation-runtime/artifact-intake.json",
+      "bytes": 1373,
+      "sha256": "bc8bfed764744a44e17cbd6b1b1539be1241afaddf9c6256bf926919ae765256"
+    },
+    {
+      "path": "relocation-observation.json",
+      "source_local": "evaluation-runtime/relocation-observation.json",
+      "bytes": 503,
+      "sha256": "605d251646b7152bb20a14067df6a13374fa46311f4d710597551406451fed22"
+    },
+    {
+      "path": "runtime-metadata.json",
+      "source_local": "evaluation-runtime/download/runtime-metadata.json",
+      "bytes": 868,
+      "sha256": "8974114b37db6cf7bd118585d87d7321d44ad55d18c2eb1d600633304f3e4b57"
+    },
+    {
+      "path": "runtime-identity.json",
+      "source_local": "evaluation-runtime/download/runtime-identity.json",
+      "bytes": 128329,
+      "sha256": "30719c33f328d0a12ef752a72dae2ade3aedf5904e974ad02891a9fabb9fa398"
+    },
+    {
+      "path": "checksums.sha256",
+      "source_local": "evaluation-runtime/download/checksums.sha256",
+      "bytes": 276,
+      "sha256": "1a41f064a54792921f524c8761446ca108135ee8713441c9edf709beb73c86ba"
+    },
+    {
+      "path": "runtime-build.log",
+      "source_local": "evaluation-runtime/ci-reuse/runtime-build.log",
+      "bytes": 25065,
+      "sha256": "29ef79d17353007ad4c4ed97debf815f9422420a33919e15df99e7d934bb3360"
+    },
+    {
+      "path": "runtime-build-jobs.json",
+      "source_local": "evaluation-runtime/ci-reuse/runtime-build-jobs.json",
+      "bytes": 1387,
+      "sha256": "73453d4fe79b80eec90ad9e1b49cce9deca728b4657666f71f914d95843c9d14"
+    },
+    {
+      "path": "runtime-build-artifacts.json",
+      "source_local": "evaluation-runtime/ci-reuse/runtime-build-artifacts.json",
+      "bytes": 719,
+      "sha256": "f8f4193ca230fc911714c2bfc41533fbb003f61e7065c7edf0925219ac5b7a1b"
+    },
+    {
+      "path": "evaluation-pilot.log",
+      "source_local": "evaluation-runtime/ci-reuse/evaluation-pilot.log",
+      "bytes": 125694,
+      "sha256": "efc3d912bc0ed3cd3d089c290e091bcf28c6d870737e675fd00d4088f0587778"
+    },
+    {
+      "path": "workflow.yml",
+      "source_local": "staging/genesis-evaluation-runtime-gene10.yml",
+      "bytes": 4916,
+      "sha256": "629e9bdf462c188dc5bf4c3493f4203526b452f7cf124bf7332a9406835616a9"
+    }
+  ]
+}

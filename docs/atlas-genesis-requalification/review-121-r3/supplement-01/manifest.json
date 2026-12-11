@@ -1,0 +1,174 @@
+{
+  "schema": "s1-r3-frozen-literal-supplement/v1",
+  "supplement": "S1-121-R3-S01",
+  "main_freeze": "6a18b9c6efbc077898f4f7ede565c2a397a9ba85",
+  "source_freeze": "011c5d8dfd62d67c5e8aede1c08231ab8105af78",
+  "state": "PREPARED_NOT_YET_DELIVERED",
+  "source_retrieval": "GitHub fetch_file at the frozen R2 commit; each fetched source Git blob equals the local exact bytes used.",
+  "new_product_evidence": false,
+  "new_counts": false,
+  "original_bodies_modified": false,
+  "initial_r2_exposure_limit": "B03 and U02 were in the effective 37-block R2 corpus. I81, R61 and L86 are frozen supporting source records; this supplement does not assert their raw contents were delivered as original R2 inputs.",
+  "packet": {
+    "path": "packet.md",
+    "byte_length": 17840,
+    "sha256": "7c867c9b1946516eb2c815adf3e648f813b552ca1fe2fcfaa2921b368fe53f3b",
+    "git_blob_sha": "1a7c1146279a68778de5cf89964be722862436dc"
+  },
+  "sources": {
+    "I81": {
+      "repository": "gustavomhss/hugr-orchestra",
+      "commit": "011c5d8dfd62d67c5e8aede1c08231ab8105af78",
+      "path": "docs/atlas-genesis-requalification/s1-body-review-intake-81.json",
+      "git_blob_sha": "462f4538af5574f8896764bfa9db28b5ae40c0ca",
+      "byte_length": 66199,
+      "sha256": "3ef60d74574a4381b01f1a4089f0ac24f603b1a87b052dd3fdc57d9e783bd592"
+    },
+    "R61": {
+      "repository": "gustavomhss/hugr-orchestra",
+      "commit": "011c5d8dfd62d67c5e8aede1c08231ab8105af78",
+      "path": "docs/atlas-genesis-requalification/s1-shared-source-routing-61.json",
+      "git_blob_sha": "0f070907138762ce8dd160bdcc98edd0ff1d0b29",
+      "byte_length": 715351,
+      "sha256": "a4fa33fdba22af72875305de0e34f54150245ca7fb4e87e14c2b6e295d0abe4f"
+    },
+    "L86": {
+      "repository": "gustavomhss/hugr-orchestra",
+      "commit": "011c5d8dfd62d67c5e8aede1c08231ab8105af78",
+      "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-86.json",
+      "git_blob_sha": "e8a88579edfe32333481092ab3ade3003ddda09c",
+      "byte_length": 297666,
+      "sha256": "bab25155a201138502d29f597ca21dfb2290f8ad712aa0218c54f7473224d5d1"
+    },
+    "B03": {
+      "repository": "gustavomhss/hugr-orchestra",
+      "commit": "011c5d8dfd62d67c5e8aede1c08231ab8105af78",
+      "path": "docs/atlas-genesis-requalification/review-121-r2/input/blocks/block-03.txt",
+      "git_blob_sha": "23b20cb87bd6e9466cb4ee3dd75b803b8e2c1810",
+      "byte_length": 31228,
+      "sha256": "bdcda0fddb4a3e284805800e87c2615d6668c73f14f3b63fd4125e34c2627ed7"
+    },
+    "U02": {
+      "repository": "gustavomhss/hugr-orchestra",
+      "commit": "011c5d8dfd62d67c5e8aede1c08231ab8105af78",
+      "path": "docs/atlas-genesis-requalification/review-121-r2/input/reuse-blocks/reuse-02.txt",
+      "git_blob_sha": "eb9f9d3901d08f5a6a45a669d054e2b6f5164fdf",
+      "byte_length": 31706,
+      "sha256": "dd434b4288e786ef387e0b75857642e6f5b44cf4bc607b7888234134fd827bd9"
+    }
+  },
+  "spans": [
+    {
+      "id": "S01",
+      "source_id": "I81",
+      "line_start": 1,
+      "line_end": 21,
+      "byte_start": 0,
+      "byte_end_exclusive": 954,
+      "byte_length": 954,
+      "sha256": "460b8e6d6a2a45e986b9d94009b2ea1586e55d27bb3ec1476c9dffe7f3dcdd41"
+    },
+    {
+      "id": "S02",
+      "source_id": "I81",
+      "line_start": 112,
+      "line_end": 134,
+      "byte_start": 4045,
+      "byte_end_exclusive": 4862,
+      "byte_length": 817,
+      "sha256": "753bbce69e79f02a8801ebe7d3589306434654c0a1640059bb9655a44d14e3fc"
+    },
+    {
+      "id": "S03",
+      "source_id": "I81",
+      "line_start": 241,
+      "line_end": 275,
+      "byte_start": 8383,
+      "byte_end_exclusive": 9478,
+      "byte_length": 1095,
+      "sha256": "71d36b54d913b2bc5a55830b8e95005a983ae3c65a9b4d8ec2244bd88e829475"
+    },
+    {
+      "id": "S04",
+      "source_id": "I81",
+      "line_start": 1928,
+      "line_end": 1934,
+      "byte_start": 65376,
+      "byte_end_exclusive": 66199,
+      "byte_length": 823,
+      "sha256": "c8aa60fe36cc41648b9b8093a996d1d92560931be8783372411eda0164179450"
+    },
+    {
+      "id": "S05",
+      "source_id": "R61",
+      "line_start": 25441,
+      "line_end": 25447,
+      "byte_start": 714382,
+      "byte_end_exclusive": 715351,
+      "byte_length": 969,
+      "sha256": "90b75c81d594f1ca4a824204c28a54d7ca9584f02eedc1e6f1997b55519b0012"
+    },
+    {
+      "id": "S06",
+      "source_id": "L86",
+      "line_start": 22,
+      "line_end": 51,
+      "byte_start": 944,
+      "byte_end_exclusive": 1998,
+      "byte_length": 1054,
+      "sha256": "9fe3cd08ef808e8df4ae3a3f104eeee0377d63eaa9da64d8c62c55ad1b0c4ec8"
+    },
+    {
+      "id": "S07",
+      "source_id": "L86",
+      "line_start": 493,
+      "line_end": 554,
+      "byte_start": 31439,
+      "byte_end_exclusive": 34112,
+      "byte_length": 2673,
+      "sha256": "0ea1a2e5a04b82dd5e255795aa4a596ca29edc0b29757420bd288cecc889c4ee"
+    },
+    {
+      "id": "S08",
+      "source_id": "L86",
+      "line_start": 1172,
+      "line_end": 1199,
+      "byte_start": 60797,
+      "byte_end_exclusive": 61998,
+      "byte_length": 1201,
+      "sha256": "7ef2282e8b04186e281365a56d9c77d3fa943dfb3b7895ef6ef99e1fea6d8c24"
+    },
+    {
+      "id": "S09",
+      "source_id": "L86",
+      "line_start": 5485,
+      "line_end": 5512,
+      "byte_start": 262701,
+      "byte_end_exclusive": 263913,
+      "byte_length": 1212,
+      "sha256": "9b04cc429817d914725f175547463d530881682d215b733d965d9007d5fb2827"
+    },
+    {
+      "id": "S10",
+      "source_id": "B03",
+      "line_start": 152,
+      "line_end": 177,
+      "byte_start": 4733,
+      "byte_end_exclusive": 5553,
+      "byte_length": 820,
+      "sha256": "e55a46fa5bd1ad8417d51538b881eb8cb23f3adde0a3ecc07a90b1cd3c6cb1d5"
+    },
+    {
+      "id": "S11",
+      "source_id": "U02",
+      "line_start": 208,
+      "line_end": 233,
+      "byte_start": 6970,
+      "byte_end_exclusive": 7868,
+      "byte_length": 898,
+      "sha256": "a103cd1863d4b0dd1c31748f1371e76049554250a8cea7eb843e3d5c41fdf4e7"
+    }
+  ],
+  "byte_identity_scope": "Files and selected byte substrings verified by custodian. No host export/hash of message payload is available. Delivery and reading require acknowledgments.",
+  "interpretation_not_new_result": "The introductory field mapping describes the frozen records. All numerical claims are copied from those records; no independent route recount or product inspection was performed."
+}

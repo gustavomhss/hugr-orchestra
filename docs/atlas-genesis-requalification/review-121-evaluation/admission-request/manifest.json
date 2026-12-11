@@ -1,0 +1,272 @@
+{
+  "schema": "s1-admission-request-manifest/v1",
+  "state": "PREPARED_FOR_ROOT_REVIEW_NOT_FROZEN_NOT_SCANNED_NOT_DISPATCHED",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "prepared_sha256": "0f142e3c2bafdce7fd061b95565010c8944bbe9372466fa1401cd260c23dba85",
+  "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+  "judges": [
+    "/root/gene10_custodian/review121_j1",
+    "/root/gene10_custodian/review121_j2"
+  ],
+  "criteria": [
+    "ADMIT-EXACT-TRANSFORM",
+    "ADMIT-SOURCE-BINDINGS",
+    "ADMIT-SEMANTIC-SCOPE",
+    "ADMIT-ISOLATED-PLAN"
+  ],
+  "required_entries": 9,
+  "required_cells_per_judge": 36,
+  "final_obligations": 51,
+  "final_obligation_status": "PENDING_FINAL_EVIDENCE",
+  "consumer_cases": 14,
+  "consumer_operations": 0,
+  "admissions": 0,
+  "decisions_created": 0,
+  "blocks": [
+    {
+      "order": 1,
+      "path": "blocks/block-01.md",
+      "byte_length": 18347,
+      "sha256": "ad4b5a7091cb11b348b0a0a39355e4f69cf0fd3a666e568a71d98b686afd285f",
+      "sections": [
+        "AR-REQUEST",
+        "AR-CRITERIA",
+        "AR-PROTOCOL",
+        "AR-OBLIGATIONS"
+      ]
+    },
+    {
+      "order": 2,
+      "path": "blocks/block-02.md",
+      "byte_length": 12556,
+      "sha256": "1ca718819593ac101d525fd4157fd821453606ab8eaf3aa6e0573c21d0a8585d",
+      "sections": [
+        "AR-BINDINGS"
+      ]
+    },
+    {
+      "order": 3,
+      "path": "blocks/block-03.md",
+      "byte_length": 20422,
+      "sha256": "d28027aab4c86292106489b0f905652974551855ab6c8b76e55146aaf86222a3",
+      "sections": [
+        "AR-PLAN.1"
+      ]
+    },
+    {
+      "order": 4,
+      "path": "blocks/block-04.md",
+      "byte_length": 17503,
+      "sha256": "e90fa2feab47b10567cec7230709b60cec8f4117e673fa38b4a3ad033f73d0d5",
+      "sections": [
+        "AR-PLAN.2"
+      ]
+    },
+    {
+      "order": 5,
+      "path": "blocks/block-05.md",
+      "byte_length": 20858,
+      "sha256": "2acf40c534a2ddd1c9094e507c706d8da13059df6d02d3e75105953e8acc7e41",
+      "sections": [
+        "AR-PLAN.3"
+      ]
+    },
+    {
+      "order": 6,
+      "path": "blocks/block-06.md",
+      "byte_length": 19362,
+      "sha256": "9687d1c4b238489c15927a05755ed1d94e8722ae2558af5bd24a6d2cc7954d29",
+      "sections": [
+        "AR-PLAN.4"
+      ]
+    },
+    {
+      "order": 7,
+      "path": "blocks/block-07.md",
+      "byte_length": 17472,
+      "sha256": "c11daada989129734eca0df97c22dc8686179f68ad460bc947f800627a597f9d",
+      "sections": [
+        "AR-PLAN.5"
+      ]
+    },
+    {
+      "order": 8,
+      "path": "blocks/block-08.md",
+      "byte_length": 21017,
+      "sha256": "671a694d3832cc031175753e4048e655a43eb99767075d91064f5a203e41938f",
+      "sections": [
+        "AR-PLAN.6",
+        "AR-BODY-01"
+      ]
+    },
+    {
+      "order": 9,
+      "path": "blocks/block-09.md",
+      "byte_length": 14983,
+      "sha256": "47f3ac13cba3d3c059240491d4a1ab61eee8b8dc482b80f17763307c1f8446f7",
+      "sections": [
+        "AR-BODY-02",
+        "AR-BODY-03"
+      ]
+    },
+    {
+      "order": 10,
+      "path": "blocks/block-10.md",
+      "byte_length": 23539,
+      "sha256": "af0c4c63b59601d9a6f6edcde0fb74ca6f8b4c3f36e2f181baecd214fe60619d",
+      "sections": [
+        "AR-BODY-04",
+        "AR-BODY-05",
+        "AR-BODY-06"
+      ]
+    },
+    {
+      "order": 11,
+      "path": "blocks/block-11.md",
+      "byte_length": 24347,
+      "sha256": "9ccb4d24e44298eaf1a6052a5229cbd59041df75f893dfe18e39a01b38e945af",
+      "sections": [
+        "AR-BODY-07",
+        "AR-BODY-08",
+        "AR-BODY-09"
+      ]
+    },
+    {
+      "order": 12,
+      "path": "blocks/block-12.md",
+      "byte_length": 22401,
+      "sha256": "d1c06ca028c87a5098d35abbae4b6da3c64b791dca4a9fd95841a7e7c87977a6",
+      "sections": [
+        "AR-SEMANTIC-MAP",
+        "S118-R2-J1-E1",
+        "S118-R2-J1-E2",
+        "S118-R2-J1-E3",
+        "S118-R2-J1-E4"
+      ]
+    },
+    {
+      "order": 13,
+      "path": "blocks/block-13.md",
+      "byte_length": 23989,
+      "sha256": "8b2250ac4b8090af19ef857b9a379e7e5246b513f6e707f1c89e0db37c41e30f",
+      "sections": [
+        "S118-R2-J2-E1",
+        "S118-R2-J2-E2",
+        "S118-R2-J2-E3",
+        "S118-R2-J2-E4",
+        "S119-R1-J1-E1",
+        "S119-R1-J1-E2",
+        "S119-R1-J1-E3"
+      ]
+    },
+    {
+      "order": 14,
+      "path": "blocks/block-14.md",
+      "byte_length": 24008,
+      "sha256": "7a4e943ea7f03b1ac06009f8d23c5fa461225d56d45f8492b45d0a8041ccb0f7",
+      "sections": [
+        "S119-R1-J1-E4",
+        "S119-R1-J2-E1",
+        "S119-R1-J2-E2",
+        "S119-R1-J2-E3",
+        "AR-R3-RESULT"
+      ]
+    },
+    {
+      "order": 15,
+      "path": "blocks/block-15.md",
+      "byte_length": 23112,
+      "sha256": "db428d776a5c296d8520fdacc95476a135145a192201cbe89451e452b94a2d63",
+      "sections": [
+        "AR-E-PREPARE",
+        "AR-E-FIRST-VERIFIER",
+        "AR-E-VERIFICATION",
+        "AR-NATIVE-VERIFICATION",
+        "AR-NATIVE-PREPARE",
+        "AR-STORE",
+        "AR-POLICY",
+        "AR-SCOPE-POLICY",
+        "AR-SETUP",
+        "AR-INIT",
+        "AR-RUNTIME-RESULT",
+        "AR-RUNTIME-METADATA",
+        "AR-RUNTIME-RELOCATION"
+      ]
+    },
+    {
+      "order": 16,
+      "path": "blocks/block-16.md",
+      "byte_length": 13264,
+      "sha256": "c475e97864d1816db1a1ad2a7f41a0d9feeb6e51ecf94a5e847982280eeb29aa",
+      "sections": [
+        "AR-RUNTIME-REUSE",
+        "AR-CONSUMERS",
+        "AR-IMPL-01"
+      ]
+    },
+    {
+      "order": 17,
+      "path": "blocks/block-17.md",
+      "byte_length": 22946,
+      "sha256": "fa30dbf65f69ebec1d3a83b249ea3c9aa8307ead1767d8ff40baed1acefd7852",
+      "sections": [
+        "AR-IMPL-02",
+        "AR-IMPL-03"
+      ]
+    },
+    {
+      "order": 18,
+      "path": "blocks/block-18.md",
+      "byte_length": 18237,
+      "sha256": "4a3071b780a17018521d3dd4057961c8176c40ac00c735d6c4fdfaae5f8627fd",
+      "sections": [
+        "AR-IMPL-04",
+        "AR-IMPL-05",
+        "AR-IMPL-06"
+      ]
+    },
+    {
+      "order": 19,
+      "path": "blocks/block-19.md",
+      "byte_length": 13803,
+      "sha256": "2f43a703af07688fa7de5e5ce17cef91118417357c6cd7192d09ace7d1cd1518",
+      "sections": [
+        "AR-IMPL-READER",
+        "AR-RESPONSE"
+      ]
+    },
+    {
+      "order": 20,
+      "path": "blocks/block-20.md",
+      "byte_length": 20633,
+      "sha256": "89c028f1418dcc8db3dd2d3071a4dd754ff710dc23087c027867752fa7402510",
+      "sections": [
+        "AR-DISCLOSURE"
+      ]
+    }
+  ],
+  "packet": {
+    "path": "packet.md",
+    "byte_length": 392818,
+    "sha256": "e47e04b560b39af769165021c2af96b8fcbfc59e6f7de9f9784a0f64cdbef168"
+  },
+  "maximum_block_bytes": 24347,
+  "literal_full_plan_bytes": 107581,
+  "literal_body_count": 9,
+  "literal_body_bytes": 66131,
+  "inherited_literal_excerpt_count": 15,
+  "inherited_literal_excerpt_bytes": 49344,
+  "mechanical_checks": {
+    "candidate_and_generation_match_public_state": true,
+    "all_four_criteria_literal": true,
+    "plan_complete_contiguous_literal": true,
+    "bodies_rehashed_and_not_split": true,
+    "all_twelve_inherited_identity_rows_present_once": true,
+    "all_14_case_questions_and_budget_values_preserved": true,
+    "implementation_source_hashes_match_plan": true,
+    "runtime_identity_raw_equals_candidate_1172_records": true,
+    "first_verifier_failure_preserved": true,
+    "all_blocks_at_most_25000_utf8_bytes": true
+  },
+  "scope": "Mechanical request assembly only. Root must review/freeze; custodian must perform disclosure scan and actual same-pair delivery. No vote or acceptance is supplied."
+}

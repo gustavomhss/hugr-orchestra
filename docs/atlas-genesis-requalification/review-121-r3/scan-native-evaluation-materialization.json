@@ -1,0 +1,508 @@
+{
+  "schema": "genesis.public-custody-scan.v1",
+  "state": "PUBLIC_ALLOWLIST_VERIFIED",
+  "recorded_at_utc": "2026-12-11T22:55:02.283956+00:00",
+  "custodian": "/root/gene10_custodian",
+  "scope": "Only disclosure, exact public identities and internal receipt/materialization consistency. No third vote or new semantic/admission/runtime qualification.",
+  "file_count": 44,
+  "total_public_bytes": 3578413,
+  "allowlist_groups": {
+    "native_public_files": 10,
+    "native_scripts_and_readme": 4,
+    "evaluation_builder_readme_and_manifest": 3,
+    "evaluation_public_payload_files": 26,
+    "opaque_copy_materialization_receipt": 1
+  },
+  "files": [
+    {
+      "path": "review121-r3/native/public-cas-results.json",
+      "byte_length": 462493,
+      "sha256": "211a64f81f7cf5a144823b6c6c491b8a4c34d3a396feb136761bfbee6e65c61e",
+      "git_blob_sha": "c91af827d5f3d505a61493844a15c075bc0a70b8",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-r3/native/prepared.json",
+      "byte_length": 568019,
+      "sha256": "8fabb219474d4b7398f9a04cd0f3bc2b98ec827afb504acad3ca448c701db9f6",
+      "git_blob_sha": "714c23287c1e06d92fd90182a4df3e6334f67894",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-r3/native/prepare.stderr",
+      "byte_length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-r3/native/prepare.stdout.json",
+      "byte_length": 455076,
+      "sha256": "3d8a9db58446cc09fa1e6294e53a3699c20f03e5cac07901dd2da8b858d7e92c",
+      "git_blob_sha": "ea64a1c53f62a22a407657b4243ba040e20b2564",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-r3/native/prepare-started.json",
+      "byte_length": 930,
+      "sha256": "832085951000814470a248f4934d43b36848f0215ea2ff0326e734309681c85b",
+      "git_blob_sha": "b06f03bfa06b2c49064e0e0ae5de04bef572ab38",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-r3/native/prepare-receipt.json",
+      "byte_length": 3166,
+      "sha256": "8de6c0772ae5007837fd8b2afc1bb151cf9d07054529c5a63de8a34e9ed690ad",
+      "git_blob_sha": "10e114dd57c8fa0fa799544490c63a41e1973540",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-r3/native/verification.json",
+      "byte_length": 13150,
+      "sha256": "71556b37c0b85a0191ef79cab4a3afb1153c6d57c6334ca6881bf0bf52936703",
+      "git_blob_sha": "117ee352b67d76a2facc738a5ce7cac471a6a516",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-r3/native/assembly-started.json",
+      "byte_length": 272,
+      "sha256": "02e3bc2c51b7724b7088d81ac1555dc230de33f7aba08181f86d4881f310fca5",
+      "git_blob_sha": "559bcbec5290dc48c8d8189282689a4af7514399",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-r3/native/assembly.json",
+      "byte_length": 7577,
+      "sha256": "140a78ec77989f46a0ed6c89a59f7e80fc3d02c5a769dcbec3bd8aaf86b4d4ce",
+      "git_blob_sha": "8468b668f40808ee87abd015da1eb1242c972e4e",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-r3/native/native-package-review121-r3-documentary.json",
+      "byte_length": 819773,
+      "sha256": "ae7d30da7c43107dfa9e058665396917aa55a4b6326a2e622878cfcf55f1edbd",
+      "git_blob_sha": "6415fa47d5a6db55efc65e693f4a7c0335915b39",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-r3-nativework/prepare-and-verify-native.py",
+      "byte_length": 18833,
+      "sha256": "cc3f9b0a81fc7606e85798603bbf7285422acf14dafe4f9fe4459738c306050d",
+      "git_blob_sha": "90389fcf17c81f333cbeb6d68a7bac065e11ea1e",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-r3-nativework/README.md",
+      "byte_length": 6132,
+      "sha256": "ab270a5ee25a4e190ddffdcbe2ae50d8db08179361530d8cccebe0c3a60d6324",
+      "git_blob_sha": "c3cbbef3cfa5dcd875b5863358086a4428340254",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-r3-nativework/build-native-successor.py",
+      "byte_length": 13911,
+      "sha256": "baf201aa9f2aa69eba623cbba9a835a8b5c86915121bfad5a5e2031e3e3bc7db",
+      "git_blob_sha": "f1996866c889ced1cf62923266fa1a7629e45374",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-r3-nativework/native_successor_common.py",
+      "byte_length": 20515,
+      "sha256": "1a7f0c35cec3858089e3a71df3c2e34d87b7ef1d358a5f10a29b91e272d34586",
+      "git_blob_sha": "810d4eb52dff1f7a7b5a0bf02c8a13d04915219e",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "evaluation-plan-work/build_plan.py",
+      "byte_length": 21214,
+      "sha256": "c688206ddf90f2a7da6c4caabe7eac33fabdfd0f01dab850b2992b2df4fe8344",
+      "git_blob_sha": "bfe2686b685bf74491da6a88b7076534e9184b7f",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "evaluation-plan-work/README.md",
+      "byte_length": 5823,
+      "sha256": "eff1b44ea94c4a14ae38f168664ebc957dbfa2fe181921709c91ef1d5769f2d5",
+      "git_blob_sha": "92af45db47bd6c45051f9b5cbaebad77091f5a73",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "evaluation-plan-work/r3-evaluation/materialization.json",
+      "byte_length": 230419,
+      "sha256": "c8750cee34a5adb0bd1bf9b4e8ba9dab46b85c8c7cf762b90263711eab062cbb",
+      "git_blob_sha": "2758531b2f769695f4368f8f7c784c542c67103f",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/original-prepared.json",
+      "byte_length": 568019,
+      "sha256": "8fabb219474d4b7398f9a04cd0f3bc2b98ec827afb504acad3ca448c701db9f6",
+      "git_blob_sha": "714c23287c1e06d92fd90182a4df3e6334f67894",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/public/consumer-public-cases.json",
+      "byte_length": 33282,
+      "sha256": "bcfeb4097dfaf6a02e8babc61b8f2dfb47055d7af2ac2620afc4e9517b471c16",
+      "git_blob_sha": "89fa8fa82238b4b90808fee4b55122c58930d5e0",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/public/result.json",
+      "byte_length": 58589,
+      "sha256": "ad29c968721c80930addfb80231d7d1fe15335211739bd54924f968f64141a6f",
+      "git_blob_sha": "781fda50c829ea7a26199ece12e71e18863381cb",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/public/result.md",
+      "byte_length": 8733,
+      "sha256": "12b48bdd2261a71f87b2bd85c411764e07c74eef47398fb0dcf080df03ec192d",
+      "git_blob_sha": "be239f467a93612e98b3c5fad1adb4c41fc02980",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/normative/evaluation-admission.md",
+      "byte_length": 7386,
+      "sha256": "1ec5b3e0deb36a0b793621b75263f36fed4e4e94889ae56951de36c66e2c29e3",
+      "git_blob_sha": "974736437d308736eb508423bc22564d358bd3f3",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/normative/evaluation-admission-criteria-v1.json",
+      "byte_length": 1560,
+      "sha256": "fe3d5a382e705da7fb2464bf9c62f52be410313bdbbaae3263d3f158470ac392",
+      "git_blob_sha": "6cf5254c0270da92398776a1ea4473dfbff0f545",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/obligations.json",
+      "byte_length": 2004,
+      "sha256": "82aa6d7d1bf946efefc04c9fcf447b28e42dc7f60c1aa09316bc229f4a3a9614",
+      "git_blob_sha": "f52141fef356e5e6115d8bb9b3cdb205d2f8a24f",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/scripts/genesis-evaluation.ts",
+      "byte_length": 3558,
+      "sha256": "3f7477b37400c1ffeea550ca0d48b328b16dedcea4deb015ad190128ff63b94c",
+      "git_blob_sha": "960d6d651242ea1ce7dde77d095e0604337c718b",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/genesis-evaluation.ts",
+      "byte_length": 18114,
+      "sha256": "f7b9eb3f3163788d11b4f9eace24a361e7e3e7e37f2f6daab816c81d558ed1b0",
+      "git_blob_sha": "8e7157b0b0624d1f7f7bb603a30df1fe5b0a25b9",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/genesis-evaluation-binding.ts",
+      "byte_length": 3849,
+      "sha256": "44cd65c861254fb0b349767c69df9a7b9a013b10d0184f1149aa132953b1c9ac",
+      "git_blob_sha": "ad50d66c644598af7769aa625471afdae236a981",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/ownership-evaluation-policy.ts",
+      "byte_length": 12532,
+      "sha256": "cb59a6c0befa1563d1aa90f858028d2d1bb7f2c7506951c3b4263ec2ca36ffdb",
+      "git_blob_sha": "7b89172973c13013704240be70ce66dbc691094e",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/evaluation-read-budget.ts",
+      "byte_length": 2548,
+      "sha256": "83183525ba94a45128e777dbe6542151beb70a9db27c03b871dd787eeafb2d83",
+      "git_blob_sha": "5add31b2c957ed0ff28820ee01cf2e465d914f5c",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/evaluation-runtime-identity.ts",
+      "byte_length": 5598,
+      "sha256": "ecdc39431c4e94735099295958af871636edab0bb204f3947a0f20d624ccd013",
+      "git_blob_sha": "6c4c04598588519cd7512263e8d5c28ce51c6750",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/evaluation-manifest-binding.ts",
+      "byte_length": 3164,
+      "sha256": "ed6c4a178c4f720b4db662cb1566252ac2ea885e48faa6548ff1b9b75ea0cee0",
+      "git_blob_sha": "245aaaa6819395ace1b73b7c1a81fcd442bfc2e0",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/evaluation-state-io.ts",
+      "byte_length": 1467,
+      "sha256": "0765038123585bc707c5369add97727cac8a603362ffa8ffe1cf970d6d549388",
+      "git_blob_sha": "0d3f0a4c2ff0dee1f2b69ef11428b4342c856c78",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/store-evaluation-identity.ts",
+      "byte_length": 4096,
+      "sha256": "f8ba09da56a1e117ddd0447a9334bceea20d41458a7da640f49cfa47d16f5552",
+      "git_blob_sha": "cf7458a5007070bed2dc38be50f8d92df12f8cd2",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/genesis-native.ts",
+      "byte_length": 12432,
+      "sha256": "07c8103ef3809ff6d91e8678fa4193e397706a93f7705fc990aaa29d32d44a84",
+      "git_blob_sha": "187610f59758e185a8889412b9058b75eb6e62ca",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/genesis-native-format.ts",
+      "byte_length": 13356,
+      "sha256": "fe68c090812df6c15fc2dab9d36ec79315e8198908bc7e8570859454da600e21",
+      "git_blob_sha": "b12538b8da1aaf75f5f25784704a07b700513c3b",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/genesis-native-io.ts",
+      "byte_length": 4162,
+      "sha256": "04d04c1ad64d5f8f916d5416df650d23e13aba997ad19baf78e6ec32e9397983",
+      "git_blob_sha": "01a218ede3f71ef585fd280bc183e545f2a94321",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/genesis-native-binding.ts",
+      "byte_length": 5198,
+      "sha256": "ef424a0b5bdb9590f48b8b21b418de1aa033189578790c0bb93a92e1c1d38021",
+      "git_blob_sha": "64d29d3e67dea3bb826be5960a5b9bbf6719edc0",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/ownership-input.ts",
+      "byte_length": 10304,
+      "sha256": "9cb3d220d5f2de83e34c0303e5e6744c83e08a22e5ffdf5f5151355d88056f36",
+      "git_blob_sha": "ef317aab980f42601ce78269fcfba10649f06735",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/knowledge/src/ownership/evaluation.ts",
+      "byte_length": 1742,
+      "sha256": "de9c2580da14f7c8f289a987b751f6513ae6c2fe60ab77a314eab3e0048ac567",
+      "git_blob_sha": "dfdec7000984dc2676e4bb7204665c6b7d8f6f76",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/knowledge/src/ownership/read.ts",
+      "byte_length": 12979,
+      "sha256": "3489e4b680a53b32bc03456d7bdaea2334a72141ba772189aed561abd5fd3404",
+      "git_blob_sha": "1d5fcd0fa67fe4532c9531b3184750144914b523",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/knowledge/src/ownership/shape.ts",
+      "byte_length": 7089,
+      "sha256": "1301342b6072c619a378bfefdc04bea0db66c9bab1464dea18571aa75cd50214",
+      "git_blob_sha": "33c5f414ac4264a42b013cc51dca6f07c56e57bb",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/knowledge/src/ownership/types.ts",
+      "byte_length": 5964,
+      "sha256": "3a4bc25ab34d55a771582cb7d5ecbdc274c0763eabefcc9390d46e15bc8c19c7",
+      "git_blob_sha": "75e76c32c51e88cced872308e6e183fd05792bc5",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/plan.json",
+      "byte_length": 107581,
+      "sha256": "fcc98d4800e4bc513f4cc31bef26eebb9dc1a8aab4ed00928d9656707250a143",
+      "git_blob_sha": "0ec7d1c1439e2abf14ab7e33f8034a370830c662",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-r3/evaluation-carrier-materialization.json",
+      "byte_length": 15804,
+      "sha256": "e250ab54891a653e96cbf50230d8acad25d65e62a58132b5b7d4ffe10d94e207",
+      "git_blob_sha": "da814c6a31cd7e92111e043707cb2ac89b5748aa",
+      "utf8_text": true,
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    }
+  ],
+  "oracle_identity": {
+    "byte_length": 17333,
+    "sha256": "d6966c3eb500b6c2061cef8ced0cb57de3ab253bc1744ee83cf1489f3ad63023"
+  },
+  "methods": [
+    "Mechanically scan complete raw byte streams and decoded JSON strings of the explicit 44-file allowlist for complete original reserved formulations and complete reserved carriers.",
+    "Screen recognized credential/private-key patterns. Read the public README, metadata, source context and structural records relevant to disclosure; do not infer a full semantic source review from hashes.",
+    "Verify caller-supplied hashes of original native prepared/package/verification and the authorized materialization/plan.",
+    "Correlate the saved stdout/prepared structures and recorded stream sizes/hashes without executing the native scripts.",
+    "Validate all 26 generated public payload hashes and the recorded materialization mapping, then recheck the 44 source artifacts unchanged."
+  ],
+  "internal_identity_checks": {
+    "original_candidate": "c313ecbe9f1d09ac3a5ebb58ba9478243344bfe7481c0ee35b3056130a29df04",
+    "supplied_prepared_package_verification_hashes_match": true,
+    "stdout_structure_equals_saved_prepared": true,
+    "recorded_stdout_stderr_sizes_and_hashes_match": true,
+    "assembly_hash_matches_native_receipt": true,
+    "native_stderr_bytes": 0,
+    "public_payload_files_matched": 26,
+    "materialization_sha256": "c8750cee34a5adb0bd1bf9b4e8ba9dab46b85c8c7cf762b90263711eab062cbb",
+    "plan_sha256": "fcc98d4800e4bc513f4cc31bef26eebb9dc1a8aab4ed00928d9656707250a143",
+    "copy_receipt_sha256": "e250ab54891a653e96cbf50230d8acad25d65e62a58132b5b7d4ffe10d94e207",
+    "copy_receipt_package_prepared_and_payload_refs_match": true,
+    "verification_scope": "Identity and correlation of supplied files only; not reexecution or a new product/result judgment."
+  },
+  "carrier_boundary": {
+    "copy_and_materialization_already_completed_at_utc": "2026-12-11T22:52:38.848575+00:00",
+    "destination": "/workspace/scratch/c9b200e3f6e3/runtime-review121-evaluation",
+    "state_attested_by_that_receipt": "At completion .atlas contained only cas, with 1,759 source regular files plus 26 new public payload files; source unchanged.",
+    "carrier_read_or_modified_during_this_public_scan": false,
+    "later_root_operations_not_reinterpreted": "The root was notified that copying was complete before this scan. This receipt does not describe or deny later evaluation prepare state."
+  },
+  "all_public_files_no_reserved_content_detected": true,
+  "original_reserved_objects_unchanged": true,
+  "script_files_executed_by_this_scan": false,
+  "runtime_executed_by_this_scan": false,
+  "judge_contact": false,
+  "new_votes": false,
+  "r3_judgment_scope_expanded": false,
+  "source_artifacts_modified": false,
+  "scan_receipt_self_screened": true,
+  "deferred_not_in_allowlist": [
+    "evaluation-plan-work/semantic-reuse/ files newly identified by root; reserved for a later explicit dispatch scan.",
+    "Any subsequent evaluation prepare/admission/policy/consumer outputs; not covered by this scan."
+  ],
+  "limitations": [
+    "Screening is bounded to the actual byte streams and known protected formulations/carriers; it is not a universal secret-detection guarantee.",
+    "Native prepare receipts, source maps and plan statements remain attributed to their producers. This disclosure/identity scan does not grant any of the four ADMIT decisions, discharge the 51 obligations or authorize campaign completion.",
+    "The copied private carrier inventory remains under custodian control and is not in the public allowlist."
+  ]
+}
