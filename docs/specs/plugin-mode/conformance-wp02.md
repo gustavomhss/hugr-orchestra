@@ -314,3 +314,56 @@ The hosted stream boundary at `7c1e89d9` passed [Core runner 48663828178](https:
 ### WP08 — complete adapter regression and first typecheck cut
 
 Frozen candidate `b079a743`: [C12/core 48664958781](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48664958781) 67/67, [Claude 48665264789](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48665264789) 225/225, [Common 48665270437](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48665270437) 14/14, [Gemini 48665277002](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48665277002) 27/27, [GLM 48665284945](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48665284945) 72/72, Guards, Atlas Guard and Nix success. The scoped package-native typecheck campaign (temporary Linux snapshots, no workflow changes) found actual compile failures: server list union inference, stream typing, optional user attachment fields, branded/literal fixture expectations, and fixture event/effect type inference. The three new adapter tsconfigs also applied a different indexed-access policy to directly imported transitive source, generating hundreds of diagnostics outside the changed files; align only those new configs with the existing Core/Claude package convention, retain strict null checking and explicit boundary guards. No suppression directive, assertion removal or existing compiler-policy change. The app lane also reported three Atlas fixture signature errors in unchanged files; their baseline status must be verified independently, not assumed. Typecheck reruns and targeted runtime regression pending. Do not count the initial red typecheck as qualified.
+
+### WP08 — corrected typechecks and scoped regression acceptance
+
+At product candidate `7b0096276d2e3b7811aba223f890367f0aafa066`, the initial reruns of package-native commands each returned exit 0 but their temporary wrapper incorrectly expected an optional combined-output truncation flag to be literal false. The corrected proof asserts mandatory stdout/stderr flags separately, normalizes only the optional flag, retains complete-output requirements and records a post-assertion completion marker. All 12 commands and the Omni Strict positive controls passed: [adapters (4)](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48674019873), [Core/schema/protocol (3)](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48674025705), [client/plugin/server/CLI (4)](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48674029425), [App (1)](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48674033260). The independent App baseline command also returned exit 0, but its original wrapper was red; do not retroactively mark that job green or attribute the earlier diagnostics to unrelated work without evidence.
+
+The [Core conformance (67)](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48671716072), [Common (14)](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48671721373), [GLM scoped (58)](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48671726333) and [Server HTTP (28)](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48671733263) checks passed. The subsequent nine regression snapshots passed: [Claude 225](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48675137535), [Gemini 27](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48675142933), [GLM 72](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48675205312), [Protocol 34](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48675209586), [Client 108](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48675214481), [Schema 157](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48675219548), [Plugin 3](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48675257541), [UI 16](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48675261130) and [production-bundle Playwright 9](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48675264896). Those nine runs report 651 passes. Scoped counts overlap; do not sum campaigns as unique coverage. A scripted harness is not a live vendor qualification.
+
+### WP08 — complete tracked Core regression and cold Task contract repair
+
+The pinned inventory contained 835 tracked Core `.test.ts` files. Reconstructed the existing Linux balance from the actual tree, measured weights, estimates, reserves, floors, overhead and margin. Used 17 bins and the two existing Linux isolated-file exceptions. Re-read the 19 immutable snapshot requests and verified exact coverage with 835 distinct files and no omissions or duplicates. The ordinary epic workflow unconditionally includes Windows jobs, so this is a Linux-only snapshot qualification, not a claim that the official full epic workflow ran.
+
+Original campaign: 6,925 pass, 63 skip, 3 fail. All three failures were in [original shard 09](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48679330624), one unchanged cold Task test file. [Independent dev baseline `77b50433`](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48681034864) passed 9/9. The old fixture counted a created child but provided neither a registered host nor a compatible hosted model nor a successful hosted reply. The new fixture proves actual cold delegated execution, exact matching model, persisted reply and parent settlement; separate negative controls refuse absent hosts and foreign providers for native, legacy and Markdown configs without native fallback. Existing native and missing-global controls remain. [Focused regression 16/16](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48681615704) and [Core native typecheck](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48681707651) passed. Only that exact test blob `b1787f4ca4996c23ae6d21623941de8faef022cf` was incorporated at `d497f5a2151e36be438fc74fac04315bd26371b4`. No production source, contract, guard or workflow changed.
+
+| Linux bin | Files | Pass | Skip | Accepted run |
+| --- | ---: | ---: | ---: | --- |
+| 1 | 1 | 3 | 0 | [48676950059](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48676950059) |
+| 2 | 1 | 2 | 0 | [48676953354](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48676953354) |
+| 3 | 45 | 416 | 1 | [48676956880](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48676956880) |
+| 4 | 54 | 402 | 2 | [48676963116](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48676963116) |
+| 5 | 55 | 519 | 9 | [48677024302](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48677024302) |
+| 6 | 56 | 393 | 5 | [48677027808](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48677027808) |
+| 7 | 56 | 386 | 15 | [48677032767](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48677032767) |
+| 8 | 56 | 493 | 1 | [48677037204](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48677037204) |
+| 9 | 56 | 510 | 0 | [48681937409](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48681937409) |
+| 10 | 56 | 430 | 1 | [48679336713](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48679336713) |
+| 11 | 56 | 456 | 2 | [48679349390](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48679349390) |
+| 12 | 57 | 459 | 3 | [48679344538](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48679344538) |
+| 13 | 56 | 402 | 2 | [48679406127](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48679406127) |
+| 14 | 57 | 471 | 16 | [48679410086](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48679410086) |
+| 15 | 57 | 527 | 1 | [48679415184](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48679415184) |
+| 16 | 57 | 542 | 4 | [48679419790](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48679419790) |
+| 17 | 57 | 509 | 1 | [48679476848](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48679476848) |
+| codemode-deadline | 1 | 12 | 0 | [48679480091](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48679480091) |
+| omni-default-mode | 1 | 2 | 0 | [48679483993](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48679483993) |
+| **Total** | **835** | **6,934** | **63** | **19/19 successful accepted runs; 0 fail** |
+
+The repaired bin uses the exact original 56-file request and exact integrated fixture bytes. Other 18 accepted bins ran against the predecessor; their selected files and product code are unchanged. These receipts are an explicit lineage composition, not 19 fresh runs on `d497f5a`. The new HEAD passed [Guards](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48682071179), [Atlas Guard](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48682071173) and [Nix including completion](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48682071175). No additional non-Linux tests were requested; the existing automatic Nix matrix ran its configured platforms. Skips remain skips, not passes.
+
+### WP08 — expanded consumer regression wave
+
+Seven Linux-only disposable snapshots of `d497f5a` were dispatched. The requests preserve package test budgets and CLI's documented native-lane exclusions. They use the existing snapshot workflow, not a changed or weakened official epic workflow. App browser and CLI snapshot invocation are not represented as identical to every package-native orchestration step.
+
+| Scope | Run | Status at dispatch |
+| --- | --- | --- |
+| Full Server Bun | [48691402242](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48691402242) | Pending |
+| CLI Linux Bun, existing native-lane exclusions | [48691405552](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48691405552) | Pending |
+| App unit | [48691410016](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48691410016) | Pending |
+| SDK-next | [48691412644](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48691412644) | Pending |
+| App browser | [48691459263](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48691459263) | Pending |
+| App benchmark transport tests | [48691462594](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48691462594) | Pending |
+| Session UI unit/browser | [48691466195](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48691466195) | Pending |
+
+No live vendor or release acceptance is asserted. See the current checkpoint and live qualification gates in [execution plan](execution-plan.md).

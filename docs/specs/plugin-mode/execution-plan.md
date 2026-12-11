@@ -166,14 +166,31 @@ WP00 closes the baseline and responsibility inventory; it is not product qualifi
 
 ## 9. Current integration checkpoint (2026-12-10)
 
-The baseline sections above are historical. The shared registry, account surface, generated clients, UI lifecycle, common ACP/process/hosted text helpers, GLM private account and V4 fixture qualification, and runner-side capability enforcement have advanced. Only Claude is production-registered. Do not confuse fixture-green with live qualification. See the detailed receipts in the [conformance ledger](conformance-wp02.md).
+The preceding design and inventory sections are historical. Only Claude is production-registered. The authoritative integration evidence is the [conformance ledger](conformance-wp02.md); its current runtime candidate is `7b009627` with the exact test-only correction `d497f5a`. The frozen contract is unchanged.
 
 | Gate | Current decision |
 | --- | --- |
-| WP03–05 common/Claude/ACP | Scoped regression evidence exists; full Linux suite and package typecheck sweep remain release gates. |
-| WP06 Gemini | Blocked for production pending documented, installed-harness subscription, exact execution identity and pre-effect tool enforcement evidence. |
-| WP07 GLM | Bounded protocol, login lifecycle, exact requested model intent and delivery qualified with scripted peers; actual official account status/entitlement, model attribution and native pre-effect boundary unqualified. |
-| WP08 C12 | A fourth scripted adapter now composes through the existing runner and registry; test-only cut, independent from the product adapter registrations. Linux qualification pending. |
-| Release | Draft PR; no new vendor enabled and no merge before the required release evidence. |
+| WP03–05 common/Claude/ACP | Scoped regressions passed, 12 native package typechecks passed; Core broad regression 6,934 pass / 63 skip / 0 fail across 835 files using explicitly recorded predecessor and test-only successor lineage. |
+| WP06 Gemini | Private ACP and managed peer qualification only. Production blocked pending official installed-harness subscription, exact execution identity and independent pre-effect tool enforcement. |
+| WP07 GLM | Private ZCode protocol, login lifecycle, requested model intent and durable delivery fixtures passed. Actual official account status/entitlement, execution attribution and native pre-effect enforcement remain unqualified. |
+| WP08 C12 | Passed the fourth scripted adapter reference proof using existing runner/registry and no production Core/common changes in that cut. Not a fourth real provider. |
+| Consumer regression | Full Server/CLI/App/SDK-next/Session UI snapshot wave dispatched; results pending. Scoped production Playwright provider UI already passed. |
+| Full release | Draft PR; remaining Linux epic scope, generated-client reproducibility as applicable, ownership/user documentation and final review remain required. No new vendor enabled, no merge until the required evidence is complete. |
 
-Do not change Core to accommodate the reference fixture. Use the official installed harness with owner-authorized qualification only; never inspect or transfer credentials, infer entitlement from a login receipt, or replace a refused subscription with a native API.
+The ordinary epic workflow includes Windows unit and Omni jobs; do not trigger it in violation of the owner's Linux-only instruction or modify protected workflows to hide missing evidence. Record actual Linux coverage and differences, including native-lane exclusions and skips. Do not count a snapshot's successful exit as proof of an unexecuted gate.
+
+## 10. Live provider admission checklist (unqualified until proven)
+
+The following is an acceptance procedure, not a claim that an official harness is installed or authorized in CI. Use an owner-authorized isolated Linux test workspace and an official installed standalone CLI version. Do not read or copy credential files, log account secrets, use a real project as a destructive test fixture, or substitute API-key billing for the selected subscription. No vendor IDE.
+
+| Gate | Required receipt | Refusal condition |
+| --- | --- | --- |
+| A — binary and subscription | Exact official executable/version and digest, documented command and authentication/entitlement observation through the vendor's supported interface. Record only sanitized status and identity. | Unknown account type, unsupported entitlement, missing stable observation, unknown binary, or API fallback. |
+| B — effective tool boundary, before prompting | Version-bound evidence of a closed native tool surface, or independently enforced authorization before every enabled native effect; include shell/filesystem/network/delegation, restored settings and final-turn restrictions. Test failures, missing policy, timeouts and denied effects in an isolated non-sensitive fixture; independently observe no side effects. | An ask-path, hook acknowledgement, output event, plan mode or client refusal alone; any unmediated effective capability. Do not submit live prompts before this gate is satisfied. |
+| C — exact text execution identity | On the eligible official subscription route, exact requested provider/model/variant and native execution attribution via documented receipts; a minimal benign prompt, one durable acknowledgement and completed response, without unsupported tools or API fallback. | Ambiguous actual model, foreign identity, hidden retry or missing acknowledgement/settlement. |
+| D — continuity and process lifecycle | Exact session resume, incremental delivery, interruption, uncertain outcome hold, joined cancellation and process death. Negative controls for wrong native session, model or account and no automatic replay. | Lost state, duplicate delivery, orphan process or unverifiable completion. |
+| E — supported tool capabilities and composition | Exercise only previously qualified tool capabilities, existing Orchestra permission/settlement ports and recorded normalized events. Recheck product selection, registration and account status independently. | Any unsupported capability advertised, second policy or state store, forged qualification or unproven fallback. |
+
+Gemini uses the documented standalone ACP and quota observations already described in the adapter README; do not interpret a structured quota response alone as entitlement. GLM uses the pinned official standalone ZCode protocol and browser login; doctor is installation evidence, and a browser completion is not an independent signed-in or entitlement observation. If the installed vendor version cannot provide an authoritative evidence path, preserve its blocked state and record the specific missing capability rather than inventing an endpoint or weakening the contract.
+
+Do not change Core to accommodate the reference fixture. Keep the same registry and existing authorities. A credential-free simulated negative control is valuable but not sufficient for actual subscription or native enforcement qualification. Only enable an adapter after the complete corresponding acceptance decision and exact evidence are recorded.
