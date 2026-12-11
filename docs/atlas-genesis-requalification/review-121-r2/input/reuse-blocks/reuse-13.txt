@@ -1,0 +1,949 @@
+
+## REUSE-119-E119-039
+
+{
+  "id": "REUSE-119-E119-039",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/schema/src/durable-event-manifest.ts",
+    "git_blob_sha": "5cae2642fa7997a9f845464c4073533bfe79390b",
+    "sha256": "2e7387c7039c94f398e504fd2e53449d40e7ef614e73eb2c774b8619848410a6",
+    "byte_length": 738,
+    "local_source_path": "_inputs/review119-current/packages/schema/src/durable-event-manifest.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 738,
+  "byte_length": 738,
+  "sha256": "2e7387c7039c94f398e504fd2e53449d40e7ef614e73eb2c774b8619848410a6",
+  "applies_to": [
+    "s1.api.surface-disposition",
+    "s1.api.schema-contracts"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:3041"
+}
+
+````
+export * as DurableEventManifest from "./durable-event-manifest"
+
+import { Event } from "./event"
+import { MaestroEvent } from "./maestro-event"
+import { RelayHook } from "./relay-hook"
+import { ResearchEvent } from "./research-event"
+import { SessionEvent } from "./session-event"
+import { ReviewPrecisionEvent } from "./review-precision-event"
+
+export const SessionDurable = {
+  definitions: Event.durable(SessionEvent.DurableDefinitions),
+  schema: SessionEvent.Durable,
+} as const
+
+export const Durable = Event.durable([
+  ...SessionEvent.DurableDefinitions,
+  ...MaestroEvent.Definitions,
+  ...MaestroEvent.DurableOnlyDefinitions,
+  ...RelayHook.Definitions,
+  ...ResearchEvent.Definitions,
+  ...ReviewPrecisionEvent.Definitions,
+])
+````
+
+## REUSE-119-E119-040
+
+{
+  "id": "REUSE-119-E119-040",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/schema/src/session-event.ts",
+    "git_blob_sha": "3a4a13afdcadfca857415de1cbaa7efe1e4411e5",
+    "sha256": "95e491153b00b10877eae4bbf980ba10a8501c6dccd3c9bb94e538e39240fd3e",
+    "byte_length": 15647,
+    "local_source_path": "_inputs/review119-current/packages/schema/src/session-event.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 1585,
+  "byte_length": 1585,
+  "sha256": "8af4622530c7e376e3ea4c20e46a45dbb18aafae65a72b8dcd278e4d6daf989e",
+  "applies_to": [
+    "s1.api.surface-disposition",
+    "s1.api.schema-contracts"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:3070"
+}
+
+````
+export * as SessionEvent from "./session-event"
+
+import { Schema } from "effect"
+import { optional } from "./schema"
+import { Event } from "./event"
+import { ProviderMetadata, ToolContent } from "./llm"
+import { Delivery } from "./session-delivery"
+import { Model } from "./model"
+import { DateTimeUtcFromMillis, NonNegativeInt, RelativePath } from "./schema"
+import { FileAttachment, Prompt } from "./prompt"
+import { SessionID } from "./session-id"
+import { Location } from "./location"
+import { SessionMessage } from "./session-message"
+import { Revert } from "./revert"
+import { PromptContext } from "./prompt-context"
+import { SessionSubagentModels } from "./session-subagent-models"
+import { Permission } from "./permission"
+import { ProjectID } from "./project-id"
+
+export { FileAttachment }
+
+export const Source = Schema.Struct({
+  start: NonNegativeInt,
+  end: NonNegativeInt,
+  text: Schema.String,
+}).annotate({
+  identifier: "session.next.event.source",
+})
+export interface Source extends Schema.Schema.Type<typeof Source> {}
+
+const Base = {
+  timestamp: DateTimeUtcFromMillis,
+  sessionID: SessionID,
+}
+const PromptFields = {
+  ...Base,
+  messageID: SessionMessage.ID,
+  prompt: Prompt,
+  promptContext: PromptContext.Info.pipe(optional),
+  delivery: Delivery,
+}
+
+const options = {
+  durable: {
+    aggregate: "sessionID",
+    version: 1,
+  },
+} as const
+const stepSettlementOptions = {
+  durable: {
+    aggregate: "sessionID",
+    version: 2,
+  },
+} as const
+
+export const UnknownError = SessionMessage.UnknownError
+export type UnknownError = SessionMessage.UnknownError
+````
+
+## REUSE-119-E119-041
+
+{
+  "id": "REUSE-119-E119-041",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/schema/src/session-event.ts",
+    "git_blob_sha": "3a4a13afdcadfca857415de1cbaa7efe1e4411e5",
+    "sha256": "95e491153b00b10877eae4bbf980ba10a8501c6dccd3c9bb94e538e39240fd3e",
+    "byte_length": 15647,
+    "local_source_path": "_inputs/review119-current/packages/schema/src/session-event.ts"
+  },
+  "byte_start": 5573,
+  "byte_end_exclusive": 6439,
+  "byte_length": 866,
+  "sha256": "e6523da55d450643e165c126c459206d27720c213d07a02daf87c8edeb72623b",
+  "applies_to": [
+    "s1.api.surface-disposition",
+    "s1.api.schema-contracts"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:3134"
+}
+
+````
+  export const Ended = Event.define({
+    type: "session.next.step.ended",
+    ...stepSettlementOptions,
+    schema: {
+      ...Base,
+      assistantMessageID: SessionMessage.ID,
+      finish: Schema.String,
+      cost: Schema.Finite,
+      costSource: SessionMessage.CostSource.pipe(optional),
+      /** Absent in historical events: billing availability was not captured. */
+      usageKnown: Schema.Boolean.pipe(optional),
+      tokens: Schema.Struct({
+        input: Schema.Finite,
+        output: Schema.Finite,
+        reasoning: Schema.Finite,
+        cache: Schema.Struct({
+          read: Schema.Finite,
+          write: Schema.Finite,
+        }),
+      }).annotate({ identifier: "SessionStepTokens" }),
+      snapshot: Schema.String.pipe(optional),
+      files: Schema.Array(RelativePath).pipe(optional),
+    },
+  })
+  export type Ended = typeof Ended.Type
+````
+
+## REUSE-119-E119-042
+
+{
+  "id": "REUSE-119-E119-042",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/schema/src/session-event.ts",
+    "git_blob_sha": "3a4a13afdcadfca857415de1cbaa7efe1e4411e5",
+    "sha256": "95e491153b00b10877eae4bbf980ba10a8501c6dccd3c9bb94e538e39240fd3e",
+    "byte_length": 15647,
+    "local_source_path": "_inputs/review119-current/packages/schema/src/session-event.ts"
+  },
+  "byte_start": 12290,
+  "byte_end_exclusive": 13451,
+  "byte_length": 1161,
+  "sha256": "74ac6c299230f55cce08d805814102e651f86185a1c7c469798c107ccb825709",
+  "applies_to": [
+    "s1.api.surface-disposition",
+    "s1.api.schema-contracts"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:3166"
+}
+
+````
+export namespace Compaction {
+  export const Started = Event.define({
+    type: "session.next.compaction.started",
+    ...options,
+    schema: {
+      ...Base,
+      messageID: SessionMessage.ID,
+      reason: Schema.Union([Schema.Literal("auto"), Schema.Literal("manual")]),
+    },
+  })
+  export type Started = typeof Started.Type
+
+  export const Delta = Event.define({
+    type: "session.next.compaction.delta",
+    schema: {
+      ...Base,
+      messageID: SessionMessage.ID,
+      text: Schema.String,
+    },
+  })
+  export type Delta = typeof Delta.Type
+
+  export const Ended = Event.define({
+    type: "session.next.compaction.ended",
+    ...options,
+    schema: {
+      ...Base,
+      messageID: SessionMessage.ID,
+      reason: Started.data.fields.reason,
+      text: Schema.String,
+      recent: Schema.String,
+    },
+  })
+  export type Ended = typeof Ended.Type
+
+  export const Failed = Event.define({
+    type: "session.next.compaction.failed",
+    ...options,
+    schema: {
+      ...Base,
+      messageID: SessionMessage.ID,
+      reason: Started.data.fields.reason,
+      error: UnknownError,
+    },
+  })
+  export type Failed = typeof Failed.Type
+}
+````
+
+## REUSE-119-E119-043
+
+{
+  "id": "REUSE-119-E119-043",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/schema/src/session-event.ts",
+    "git_blob_sha": "3a4a13afdcadfca857415de1cbaa7efe1e4411e5",
+    "sha256": "95e491153b00b10877eae4bbf980ba10a8501c6dccd3c9bb94e538e39240fd3e",
+    "byte_length": 15647,
+    "local_source_path": "_inputs/review119-current/packages/schema/src/session-event.ts"
+  },
+  "byte_start": 13899,
+  "byte_end_exclusive": 15647,
+  "byte_length": 1748,
+  "sha256": "fb934e3d9b76e0c4ec6066ac5f477da9170ca68d91a4d09e736dbcfe2f2aea1d",
+  "applies_to": [
+    "s1.api.surface-disposition",
+    "s1.api.schema-contracts"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:3220"
+}
+
+````
+export const DurableDefinitions = Event.inventory(
+  Created,
+  Renamed,
+  Deleted,
+  AgentSwitched,
+  ModelSwitched,
+  SubagentModelsChanged,
+  PermissionChanged,
+  ArchiveChanged,
+  Moved,
+  Prompted,
+  PromptAdmitted,
+  ContextUpdated,
+  Synthetic,
+  Shell.Started,
+  Shell.Ended,
+  Step.Started,
+  Step.Ended,
+  Step.Failed,
+  Text.Started,
+  Text.Ended,
+  Tool.Input.Started,
+  Tool.Input.Ended,
+  Tool.Called,
+  Tool.Progress,
+  Tool.Success,
+  Tool.Failed,
+  Reasoning.Started,
+  Reasoning.Ended,
+  Retried,
+  Compaction.Started,
+  Compaction.Ended,
+  Compaction.Failed,
+  RevertEvent.Staged,
+  RevertEvent.Cleared,
+  RevertEvent.Committed,
+)
+
+export const Definitions = Event.inventory(
+  Created,
+  Renamed,
+  Deleted,
+  AgentSwitched,
+  ModelSwitched,
+  SubagentModelsChanged,
+  PermissionChanged,
+  ArchiveChanged,
+  Moved,
+  Prompted,
+  PromptAdmitted,
+  ContextUpdated,
+  Synthetic,
+  Shell.Started,
+  Shell.Ended,
+  Step.Started,
+  Step.Ended,
+  Step.Failed,
+  Text.Started,
+  Text.Delta,
+  Text.Ended,
+  Reasoning.Started,
+  Reasoning.Delta,
+  Reasoning.Ended,
+  Tool.Input.Started,
+  Tool.Input.Delta,
+  Tool.Input.Ended,
+  Tool.Called,
+  Tool.Progress,
+  Tool.Success,
+  Tool.Failed,
+  Retried,
+  Compaction.Started,
+  Compaction.Delta,
+  Compaction.Ended,
+  Compaction.Failed,
+  RevertEvent.Staged,
+  RevertEvent.Cleared,
+  RevertEvent.Committed,
+)
+
+export const Durable = Schema.Union(DurableDefinitions, { mode: "oneOf" })
+  .pipe(Schema.toTaggedUnion("type"))
+  .annotate({ identifier: "SessionDurableEvent" })
+export type DurableEvent = typeof Durable.Type
+
+export const All = Schema.Union(Definitions, { mode: "oneOf" }).pipe(Schema.toTaggedUnion("type"))
+export type Event = typeof All.Type
+export type Type = Event["type"]
+````
+
+## REUSE-119-E119-044
+
+{
+  "id": "REUSE-119-E119-044",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/server/src/handlers/event.ts",
+    "git_blob_sha": "6992b3105f23e77ff7997d7c61d6025eab4ddbdb",
+    "sha256": "c7afc21f7b2b1697cc91856891fd875cc90fe18cab8b4c5bab17b046231f5adb",
+    "byte_length": 3939,
+    "local_source_path": "_inputs/review119-current/packages/server/src/handlers/event.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 3939,
+  "byte_length": 3939,
+  "sha256": "c7afc21f7b2b1697cc91856891fd875cc90fe18cab8b4c5bab17b046231f5adb",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:3390"
+}
+
+````
+import { EventV2 } from "@orchestra/core/event"
+import { OrchestraEvent } from "@orchestra/protocol/groups/event"
+import { Effect, Schema, Stream } from "effect"
+import { HttpServerResponse } from "effect/unstable/http"
+import { HttpApiBuilder } from "effect/unstable/httpapi"
+import * as Sse from "effect/unstable/encoding/Sse"
+import { Api } from "../api"
+
+export const encodeEvent = (data: unknown) => JSON.stringify(Schema.encodeUnknownSync(OrchestraEvent)(data))
+
+// The bus hands every subscriber the same payload object, so the encoded JSON is memoized on it: N open streams pay
+// one schema encode and one stringify per event instead of N. The entry dies with the payload.
+export const eventFrames = (encode: (data: unknown) => string = encodeEvent) => {
+  const frames = new WeakMap<object, string>()
+  return (data: object): Sse.Event => {
+    const cached = frames.get(data)
+    const json = cached ?? encode(data)
+    if (cached === undefined) frames.set(data, json)
+    return { _tag: "Event", event: "message", id: undefined, data: json }
+  }
+}
+
+// The renderer reads this stream on its main thread. On a loaded machine it can fall seconds behind while a model
+// streams token deltas, and a subscriber that overflows is cut and must resync everything. The capacity is large
+// intended to ride out short stalls. This bounds queued items, not bytes: payload sizes vary, and large events can
+// still retain substantial memory per slow subscriber.
+export const subscriberCapacity = 4096
+
+function eventType(data: object) {
+  const type = "type" in data ? data.type : undefined
+  return typeof type === "string" ? type : "unknown"
+}
+
+export const eventStream = (events: EventV2.Interface, frame = eventFrames()) => {
+  const connected = {
+    id: EventV2.ID.create(),
+    type: "server.connected",
+    data: {},
+  }
+  // Research, LSP and project events are published on this bus and are not in the public schema. Encoding
+  // them used to throw and end every open subscription. Skip the event and say so once per type.
+  const skipped = new Set<string>()
+  const output = Stream.unwrap(
+    Effect.gen(function* () {
+      // Acquiring the bounded stream installs its listener before readiness is observable.
+      const live = yield* EventV2.allBounded(events, subscriberCapacity)
+      return Stream.make(connected).pipe(Stream.concat(live))
+    }),
+  ).pipe(
+    Stream.mapEffect((data) =>
+      Effect.try({
+        try: () => frame(data),
+        catch: () => eventType(data),
+      }).pipe(
+        Effect.catch((type) =>
+          skipped.has(type)
+            ? Effect.succeed(undefined)
+            : Effect.logWarning("event stream skipped an event the public schema cannot name", { type }).pipe(
+                Effect.andThen(Effect.sync(() => skipped.add(type))),
+                Effect.as(undefined),
+              ),
+        ),
+      ),
+    ),
+    Stream.filter((event): event is Sse.Event => event !== undefined),
+    Stream.pipeThroughChannel(Sse.encode()),
+  )
+  // A comment frame keeps idle connections open and tells the client the server is alive.
+  const heartbeat = Stream.tick("15 seconds").pipe(Stream.map(() => ": heartbeat\n\n"))
+  return output.pipe(Stream.merge(heartbeat, { haltStrategy: "left" }), Stream.encodeText)
+}
+
+export const EventHandler = HttpApiBuilder.group(Api, "server.event", (handlers) =>
+  Effect.gen(function* () {
+    const events = yield* EventV2.Service
+    // One memo for the whole server, so every subscriber reuses the first one's encode.
+    const frame = eventFrames()
+    return handlers.handleRaw("event.subscribe", () =>
+      Effect.succeed(
+        HttpServerResponse.stream(eventStream(events, frame), {
+          contentType: "text/event-stream",
+          headers: {
+            "Cache-Control": "no-cache, no-transform",
+            "X-Accel-Buffering": "no",
+            "X-Content-Type-Options": "nosniff",
+          },
+        }),
+      ),
+    )
+  }),
+)
+````
+
+## REUSE-119-E119-045
+
+{
+  "id": "REUSE-119-E119-045",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+    "path": "packages/server/test/event-stream.test.ts",
+    "git_blob_sha": "fbff2eb0f6d4e4affd069c662da7c61c4ead7a2a",
+    "sha256": "fb7b290eab795201302829f1e2b78a7a836b0eec42af50a03c96e3dd68681be6",
+    "byte_length": 3896,
+    "local_source_path": "_inputs/review121-historical/packages/server/test/event-stream.test.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 3896,
+  "byte_length": 3896,
+  "sha256": "fb7b290eab795201302829f1e2b78a7a836b0eec42af50a03c96e3dd68681be6",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:3488"
+}
+
+````
+import { describe, expect, test } from "bun:test"
+import { EventV2 } from "@orchestra/core/event"
+import { Effect, Stream } from "effect"
+import { encodeEvent, eventFrames, eventStream } from "../src/handlers/event"
+
+type Subscriber = Parameters<EventV2.Interface["listen"]>[0]
+
+// Only the event bus is a stand-in: it hands the stream's listener back so the test can publish while nothing reads.
+function bus() {
+  const listeners: Subscriber[] = []
+  const service = {
+    listen: (listener: Subscriber) =>
+      Effect.sync(() => {
+        listeners.push(listener)
+        return Effect.void
+      }),
+  } as unknown as EventV2.Interface
+  const publish = (count: number) =>
+    Effect.forEach(
+      Array.from({ length: count }),
+      () =>
+        Effect.forEach(
+          listeners,
+          (listener) => listener({ id: EventV2.ID.create(), type: "server.connected", data: {} } as never),
+          { discard: true },
+        ),
+      { discard: true },
+    )
+  // The real bus hands every listener the same payload object.
+  const broadcast = (id: string) => {
+    const event = { id, type: "server.connected", data: {} } as never
+    return Effect.forEach(listeners, (listener) => listener(event), { discard: true })
+  }
+  return { service, publish, broadcast }
+}
+
+describe("event stream", () => {
+  test("keeps a reader that falls behind by a burst of events", () =>
+    Effect.runPromise(
+      Effect.scoped(
+        Effect.gen(function* () {
+          const events = bus()
+          const pull = yield* Stream.toPull(eventStream(events.service))
+          const decoder = new TextDecoder()
+          const frames = (chunk: ReadonlyArray<Uint8Array>) =>
+            chunk
+              .map((bytes) => decoder.decode(bytes))
+              .join("")
+              .split("data:").length - 1
+
+          // The first pull installs the subscriber and delivers the connected event.
+          let received = frames(yield* pull)
+          // A slow renderer reads nothing while a model streams: the queue has to hold the whole burst.
+          yield* events.publish(1000)
+          while (received < 1001) received += frames(yield* pull)
+
+          expect(received).toBe(1001)
+        }),
+      ),
+    ))
+
+  test("encodes an event once for every subscriber and gives them the same frame", () =>
+    Effect.runPromise(
+      Effect.scoped(
+        Effect.gen(function* () {
+          const events = bus()
+          // The real encoder behind a counter: how often each event id was encoded.
+          const encoded = new Map<string, number>()
+          const frame = eventFrames((data) => {
+            const id = (data as { id: string }).id
+            encoded.set(id, (encoded.get(id) ?? 0) + 1)
+            return encodeEvent(data)
+          })
+          const pulls = yield* Effect.forEach([1, 2, 3], () => Stream.toPull(eventStream(events.service, frame)))
+          const decoder = new TextDecoder()
+          // Each subscriber first sees its own connected event and heartbeat; the frame under test is the one with `id`.
+          const frameOf = Effect.fnUntraced(function* (pull: (typeof pulls)[number], id: string) {
+            let text = ""
+            while (!text.includes(id)) text += (yield* pull).map((bytes) => decoder.decode(bytes)).join("")
+            return text.split("\n\n").find((part) => part.includes(id))
+          })
+          // Install every subscriber's listener before the event is published.
+          yield* Effect.forEach(pulls, (pull) => frameOf(pull, "server.connected"))
+
+          const id = EventV2.ID.create()
+          yield* events.broadcast(id)
+          const received = yield* Effect.forEach(pulls, (pull) => frameOf(pull, id))
+
+          expect(received[0]).toContain(id)
+          expect(received[1]).toBe(received[0])
+          expect(received[2]).toBe(received[0])
+          expect(encoded.get(id)).toBe(1)
+        }),
+      ),
+    ))
+})
+````
+
+## REUSE-119-E119-046
+
+{
+  "id": "REUSE-119-E119-046",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/protocol/src/groups/session.ts",
+    "git_blob_sha": "e1eb2c953daf8022322746dfa92c17d4691f4e3d",
+    "sha256": "c3eda539c02b7bd3f363852298da9357b1b279b140e4a0d22608899ebb70e0eb",
+    "byte_length": 30629,
+    "local_source_path": "_work/review120-capture/current-protocol-session.source"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 1553,
+  "byte_length": 1553,
+  "sha256": "f6ec40bb860f29de93525df7b8aad1e9c37b6e59336edfd637eaa06ad1073daf",
+  "applies_to": [
+    "s1.api.surface-disposition",
+    "s1.api.session-contract"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:3700"
+}
+
+````
+import { SessionMessage } from "@orchestra/schema/session-message"
+import { SessionInput } from "@orchestra/schema/session-input"
+import { SessionRecovery } from "@orchestra/schema/session-recovery"
+import { SessionSubagentModels } from "@orchestra/schema/session-subagent-models"
+import { Permission } from "@orchestra/schema/permission"
+import { PromptInput } from "@orchestra/schema/prompt-input"
+import { Session } from "@orchestra/schema/session"
+import { Project } from "@orchestra/schema/project"
+import { AbsolutePath, NonNegativeInt, PositiveInt, RelativePath, statics } from "@orchestra/schema/schema"
+import { Workspace } from "@orchestra/schema/workspace"
+import { Context, Effect, Encoding, Result, Schema, SchemaGetter, Struct } from "effect"
+import { HttpApiEndpoint, HttpApiGroup, HttpApiMiddleware, HttpApiSchema, OpenApi } from "effect/unstable/httpapi"
+import {
+  ConflictError,
+  InvalidCursorError,
+  InvalidRequestError,
+  MessageNotFoundError,
+  ServiceUnavailableError,
+  SessionNotFoundError,
+  UnknownError,
+} from "../errors"
+import { Agent } from "@orchestra/schema/agent"
+import { Model } from "@orchestra/schema/model"
+import { Location } from "@orchestra/schema/location"
+import { Revert } from "@orchestra/schema/revert"
+import { SessionEvent } from "@orchestra/schema/session-event"
+import { SessionTodo } from "@orchestra/schema/session-todo"
+
+const SessionsQueryFields = {
+  workspace: Workspace.ID.pipe(Schema.optional),
+  limit: Schema.NumberFromString.pipe(Schema.decodeTo(PositiveInt), Schema.optional).annotate({
+````
+
+## REUSE-119-E119-047
+
+{
+  "id": "REUSE-119-E119-047",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/protocol/src/groups/session.ts",
+    "git_blob_sha": "e1eb2c953daf8022322746dfa92c17d4691f4e3d",
+    "sha256": "c3eda539c02b7bd3f363852298da9357b1b279b140e4a0d22608899ebb70e0eb",
+    "byte_length": 30629,
+    "local_source_path": "_work/review120-capture/current-protocol-session.source"
+  },
+  "byte_start": 26483,
+  "byte_end_exclusive": 28010,
+  "byte_length": 1527,
+  "sha256": "97008797ee755bb18dfba7f9b869e4dec2b34369c5a258cdfe4f1298c0b901e6",
+  "applies_to": [
+    "s1.api.surface-disposition",
+    "s1.api.session-contract"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:3738"
+}
+
+````
+    .add(
+      HttpApiEndpoint.get("session.history", "/api/session/:sessionID/history", {
+        params: { sessionID: Session.ID },
+        query: SessionHistoryQuery,
+        success: Schema.Struct({
+          data: Schema.Array(SessionEvent.Durable),
+          hasMore: Schema.Boolean,
+        }).annotate({ identifier: "SessionHistory" }),
+        error: SessionNotFoundError,
+      })
+        .middleware(sessionLocationMiddleware)
+        .annotateMerge(
+          OpenApi.annotations({
+            identifier: "v2.session.history",
+            summary: "Get session history",
+            description:
+              "Read one finite page of public durable Session events after an exclusive aggregate sequence. Newly committed events may appear on later pages.",
+          }),
+        ),
+    )
+    .add(
+      HttpApiEndpoint.get("session.events", "/api/session/:sessionID/event", {
+        params: { sessionID: Session.ID },
+        query: {
+          after: Schema.NumberFromString.pipe(Schema.decodeTo(NonNegativeInt), Schema.optional),
+        },
+        success: HttpApiSchema.StreamSse({ data: SessionEvent.Durable }),
+        error: SessionNotFoundError,
+      })
+        .middleware(sessionLocationMiddleware)
+        .annotateMerge(
+          OpenApi.annotations({
+            identifier: "v2.session.events",
+            summary: "Subscribe to session events",
+            description: "Replay durable events after an aggregate sequence, then continue with new durable events.",
+          }),
+        ),
+    )
+````
+
+## REUSE-119-E119-048
+
+{
+  "id": "REUSE-119-E119-048",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+    "path": "packages/server/src/handlers/session.ts",
+    "git_blob_sha": "1ce1cd359f5c9bbfc12122fad3d4439655a1e5bb",
+    "sha256": "8acca2bd207b45968d1540300fe7395a755249bd08ad1168d80a63863ded5b9e",
+    "byte_length": 27133,
+    "local_source_path": "_inputs/review121-historical/packages/server/src/handlers/session.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 987,
+  "byte_length": 987,
+  "sha256": "8f0c0c1b5c67094148035a74527e146e288085faaf0ab3c12d314d839a1d7141",
+  "applies_to": [
+    "s1.api.surface-disposition",
+    "s1.api.session-contract"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:3783"
+}
+
+````
+import { SessionTodo, SessionV2 } from "@orchestra/core/session"
+import { SessionProcess } from "@orchestra/core/session-process"
+import { MoveSession } from "@orchestra/core/control-plane/move-session"
+import { TaskBackground } from "@orchestra/core/tool/task-background"
+import { SlashCommand } from "@orchestra/core/slash-command"
+import { SessionSubagentModels } from "@orchestra/core/session/subagent-models"
+import { DateTime, Effect, Stream } from "effect"
+import { HttpApiBuilder, HttpApiSchema } from "effect/unstable/httpapi"
+import { Api } from "../api"
+import { SessionsCursor } from "@orchestra/protocol/groups/session"
+import {
+  ConflictError,
+  InvalidCursorError,
+  InvalidRequestError,
+  MessageNotFoundError,
+  ServiceUnavailableError,
+  SessionNotFoundError,
+  UnknownError,
+} from "@orchestra/protocol/errors"
+import { AbsolutePath } from "@orchestra/core/schema"
+import { AppProcess } from "@orchestra/core/process"
+import { FSUtil } from "@orchestra/core/fs-util"
+````
+
+## REUSE-119-E119-049
+
+{
+  "id": "REUSE-119-E119-049",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+    "path": "packages/server/src/handlers/session.ts",
+    "git_blob_sha": "1ce1cd359f5c9bbfc12122fad3d4439655a1e5bb",
+    "sha256": "8acca2bd207b45968d1540300fe7395a755249bd08ad1168d80a63863ded5b9e",
+    "byte_length": 27133,
+    "local_source_path": "_inputs/review121-historical/packages/server/src/handlers/session.ts"
+  },
+  "byte_start": 2181,
+  "byte_end_exclusive": 2657,
+  "byte_length": 476,
+  "sha256": "3e05ced86a5b5e8b37ecc94ec222eaa050c564c68bc82207d2b2d785b20dd763",
+  "applies_to": [
+    "s1.api.surface-disposition",
+    "s1.api.session-contract"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:3812"
+}
+
+````
+export const SessionHandler = HttpApiBuilder.group(Api, "server.session", (handlers) =>
+  Effect.gen(function* () {
+    const session = yield* SessionV2.Service
+    const subagentModels = yield* SessionSubagentModels.Service
+    const appProcess = yield* AppProcess.Service
+    const sessionProcess = yield* SessionProcess.Service
+    const fs = yield* FSUtil.Service
+    const moveSession = yield* MoveSession.Service
+    const taskBackground = yield* TaskBackground.Service
+````
+
+## REUSE-119-E119-050
+
+{
+  "id": "REUSE-119-E119-050",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+    "path": "packages/server/src/handlers/session.ts",
+    "git_blob_sha": "1ce1cd359f5c9bbfc12122fad3d4439655a1e5bb",
+    "sha256": "8acca2bd207b45968d1540300fe7395a755249bd08ad1168d80a63863ded5b9e",
+    "byte_length": 27133,
+    "local_source_path": "_inputs/review121-historical/packages/server/src/handlers/session.ts"
+  },
+  "byte_start": 24195,
+  "byte_end_exclusive": 25215,
+  "byte_length": 1020,
+  "sha256": "d9ff7619ff355fd6e17230a6779c470119795e7d8ae3a839d4177070fe05d1fc",
+  "applies_to": [
+    "s1.api.surface-disposition",
+    "s1.api.session-contract"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:3828"
+}
+
+````
+      .handle(
+        "session.history",
+        Effect.fn(function* (ctx) {
+          return yield* session
+            .history({
+              sessionID: ctx.params.sessionID,
+              after: ctx.query.after,
+              limit: ctx.query.limit ?? DefaultSessionHistoryLimit,
+            })
+            .pipe(
+              Effect.map((page) => ({
+                data: page.events,
+                hasMore: page.hasMore,
+              })),
+              Effect.catchTag(
+                "Session.NotFoundError",
+                (error) =>
+                  new SessionNotFoundError({
+                    sessionID: error.sessionID,
+                    message: `Session not found: ${error.sessionID}`,
+                  }),
+              ),
+            )
+        }),
+      )
+      .handle(
+        "session.events",
+        Effect.fn((ctx) =>
+          Effect.succeed(
+            session.events({ sessionID: ctx.params.sessionID, after: ctx.query.after }).pipe(Stream.orDie),
+          ),
+        ),
+      )
+````
+
+## REUSE-119-E119-051
+
+{
+  "id": "REUSE-119-E119-051",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/src/generated-effect/client.ts",
+    "git_blob_sha": "841eb5ea3207fb66438e79be496b8a38ef98783f",
+    "sha256": "c2b206c2500c701d46eb4ea3356fc1b47415397479faca6b7315dbdfdcf4fce3",
+    "byte_length": 191588,
+    "local_source_path": "_inputs/review118-current/packages/client/src/generated-effect/client.ts"
+  },
+  "byte_start": 62649,
+  "byte_end_exclusive": 62985,
+  "byte_length": 336,
+  "sha256": "0bdaa63a2213403272bbc5c7055748baaf1e001adf8caa1669bb063f5713b616",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:3868"
+}
+
+````
+const Endpoint19_0 = (raw: RawClient["server.event"]) => () =>
+  Stream.unwrap(
+    raw["event.subscribe"]({}).pipe(
+      Effect.mapError(mapClientError),
+      Effect.map((stream) => stream.pipe(Stream.mapError(mapClientError))),
+    ),
+  )
+
+const adaptGroup19 = (raw: RawClient["server.event"]) => ({ subscribe: Endpoint19_0(raw) })
+````
+
+## REUSE-119-E119-052
+
+{
+  "id": "REUSE-119-E119-052",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/src/generated-effect/client-error.ts",
+    "git_blob_sha": "b8731eec8a26bd7bb8a76d16c67666e6db5af3d1",
+    "sha256": "0c1c3247f7e0661251a5b2ea1bbf3492cf78fa4a0728b486eba2781e6ce85969",
+    "byte_length": 453,
+    "local_source_path": "_inputs/review118-current/packages/client/src/generated-effect/client-error.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 256,
+  "byte_length": 256,
+  "sha256": "e4de39bf354af007ecd504af05a620a2991a0c24b92d96821787eecf6084c0a2",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:3884"
+}
+
+````
+import { Schema } from "effect"
+import { Sse } from "effect/unstable/encoding"
+import { HttpClientError } from "effect/unstable/http"
+
+export class ClientError extends Schema.TaggedErrorClass<ClientError>()("ClientError", {
+  cause: Schema.Defect(),
+}) {}
+````

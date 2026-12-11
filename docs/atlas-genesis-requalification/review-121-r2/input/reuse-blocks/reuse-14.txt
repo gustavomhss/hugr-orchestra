@@ -1,0 +1,731 @@
+
+## REUSE-119-E119-053
+
+{
+  "id": "REUSE-119-E119-053",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/revisions/b-l1-v3/review-domain-disposition.md",
+    "git_blob_sha": "b25b8d836a3ccc00e7a2f0dbbc8067395fdf7753",
+    "sha256": "95b17106dc5c26bb6d39c8d2d80b48fca8f75d35fe4f5f8ec3f232c7d71411c3",
+    "byte_length": 65726,
+    "local_source_path": "_inputs/review121-history/review-domain-disposition.md"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 1355,
+  "byte_length": 1355,
+  "sha256": "77bf60e3eccbe77b20a020e6b4d6bdf82b62d90b203ee6693e59b10078ee0693",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:3902"
+}
+
+````
+# B-v3 — domain need disposition for review
+
+Source pin `1cde2ff7a71bcf7aecb5d030917b577165135d38`; protocol pin `ee2521a5b966bd505cc95bd1c733e09e12f33531`; scope `orchestra.s1`; L1 only.
+
+This is the B3 review projection over the exact 190 historical G30/G39/G52/G57 members: 94 Schema, 44 Protocol, 51 Server and SDK tool.ts. The four historical groups and every member record remain verbatim in semantic-disposition.json; new read state is appended separately. Twenty-four domains connect the relevant layers. All 190 captured modules were read in full. This is source evidence awaiting judgment, not a semantic PASS.
+
+The present mandatory need is purpose, observable contract and local ownership/delegation. The named conditional gaps block broader claims only; they are not a postponed current L1 reading. F02–F08 remain preserved in conditional-needs.json. The other 282 assigned entries retain their historical fixture/generated/test/documentation/support disposition.
+
+Protocol was read by `/root/producer_b/protocol_triage`, Server by `/root/producer_c`, and Schema/SDK by `/root/producer_b`. The original native requests/responses, literal-read receipts and extensive observations remain in delegates/ and support/. Those additional notes are not all promoted to claims in this packet.
+
+| Domain | Members | Current L1 source disposition |
+````
+
+## REUSE-119-E119-054
+
+{
+  "id": "REUSE-119-E119-054",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/coverage.json",
+    "git_blob_sha": "0d0b5ee24aa23ff8c509ebcfb8ec90837ce3b9f3",
+    "sha256": "1bc6b1d714b3dadf7cff70325b6c5bc5705cc9edec58a5242b00af78007e50c3",
+    "byte_length": 454738,
+    "local_source_path": "_work/review120-capture/hist-coverage.source"
+  },
+  "byte_start": 290629,
+  "byte_end_exclusive": 291333,
+  "byte_length": 704,
+  "sha256": "a3c5bbb99314c9cc8c51b5600c2b60ecfd6e6bd9b83db9b15b745ba54f478ffe",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:3969"
+}
+
+````
+    {
+      "path": "packages/sdk-next/test/operator-transport.test.ts",
+      "git_blob_sha": "415c5665517b7994b2adc47be2a3b8c1386f6161",
+      "inventory_byte_length": 2415,
+      "family": "sdk-next.verification",
+      "kind": "test",
+      "depth": "inventory_only",
+      "target_layer": 1,
+      "justification": "Pinned verification/fixture membership recorded; no assertion or fixture behavior inferred from an unread file and no test executed.",
+      "source_read_status": "inventory_only_not_read",
+      "need": "entry",
+      "artifact_key": "s1.api.surface-disposition",
+      "related_artifact_keys": [],
+      "semantic_acceptance": "unjudged",
+      "execution_evidence": "none"
+    },
+````
+
+## REUSE-119-E119-055
+
+{
+  "id": "REUSE-119-E119-055",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/coverage.json",
+    "git_blob_sha": "0d0b5ee24aa23ff8c509ebcfb8ec90837ce3b9f3",
+    "sha256": "1bc6b1d714b3dadf7cff70325b6c5bc5705cc9edec58a5242b00af78007e50c3",
+    "byte_length": 454738,
+    "local_source_path": "_work/review120-capture/hist-coverage.source"
+  },
+  "byte_start": 312041,
+  "byte_end_exclusive": 312770,
+  "byte_length": 729,
+  "sha256": "56de28f3713df933194170e4b1e92b636d6314e28627136f54489f2fe3b7e0d7",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:3992"
+}
+
+````
+      "path": "packages/server/src/handlers/agent.ts",
+      "git_blob_sha": "640c9a2368bbe9d60c5921545fc52e9a9c649ed9",
+      "inventory_byte_length": 5780,
+      "family": "server.domain-surfaces",
+      "kind": "production",
+      "depth": "L1_literal_surface",
+      "target_layer": 1,
+      "justification": "Handwritten production source captured; literal imports/exports/route or handler declarations indexed. Domain implementation internals not semantically reviewed.",
+      "source_read_status": "captured_literal_surface_indexed",
+      "need": "entry",
+      "artifact_key": "s1.api.surface-disposition",
+      "related_artifact_keys": [],
+      "semantic_acceptance": "unjudged",
+      "execution_evidence": "none",
+````
+
+## REUSE-119-E119-056
+
+{
+  "id": "REUSE-119-E119-056",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/coverage.json",
+    "git_blob_sha": "0d0b5ee24aa23ff8c509ebcfb8ec90837ce3b9f3",
+    "sha256": "1bc6b1d714b3dadf7cff70325b6c5bc5705cc9edec58a5242b00af78007e50c3",
+    "byte_length": 454738,
+    "local_source_path": "_work/review120-capture/hist-coverage.source"
+  },
+  "byte_start": 334032,
+  "byte_end_exclusive": 334759,
+  "byte_length": 727,
+  "sha256": "9f54c9f98f4679f1cc90102c8314fded90fd04b825ff39d5f0a7e523deca6a0d",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:4013"
+}
+
+````
+      "path": "packages/server/src/handlers/mcp.ts",
+      "git_blob_sha": "70a6b0ba7d3b8a8ee71fb9ba42b55710d1b43a18",
+      "inventory_byte_length": 3425,
+      "family": "server.domain-surfaces",
+      "kind": "production",
+      "depth": "L1_literal_surface",
+      "target_layer": 1,
+      "justification": "Handwritten production source captured; literal imports/exports/route or handler declarations indexed. Domain implementation internals not semantically reviewed.",
+      "source_read_status": "captured_literal_surface_indexed",
+      "need": "entry",
+      "artifact_key": "s1.api.surface-disposition",
+      "related_artifact_keys": [],
+      "semantic_acceptance": "unjudged",
+      "execution_evidence": "none",
+````
+
+## REUSE-119-D119-01
+
+{
+  "id": "REUSE-119-D119-01",
+  "kind": "PREVIOUSLY_DELIVERED_COMPLETE_FILE_DERIVED_DIFF",
+  "historical_source": {
+    "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+    "path": "packages/protocol/src/api.ts",
+    "git_blob_sha": "40b5b5bd266b8a9bd3893f74d5429bf535dc01d7",
+    "sha256": "9c15c2fa2c9fed1a636eca8f1a23ed00330a409b80514f548bef742fb38aa752",
+    "byte_length": 7889,
+    "local_source_path": "_inputs/review121-historical/packages/protocol/src/api.ts"
+  },
+  "current_source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/protocol/src/api.ts",
+    "git_blob_sha": "6cc658a87209de58667cd4ddf897134305646751",
+    "sha256": "707ce39fb210ff5f9a9bfae826685a82cbe0412c2d22e1ef4859a691ca80fe02",
+    "byte_length": 8652,
+    "local_source_path": "_inputs/review118-current/packages/protocol/src/api.ts"
+  },
+  "byte_length": 3444,
+  "sha256": "0539fdd55374dafb5f62dcd67a7ee20cc6d3a8e504bfc8fe67b3766efd5739b3",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:1755"
+}
+
+````
+--- H119-01:packages/protocol/src/api.ts
++++ S119-01:packages/protocol/src/api.ts
+@@ -18,6 +18,7 @@
+ import type { Definition } from "@orchestra/schema/event"
+ import { AgentGroup } from "./groups/agent"
+ import { HealthGroup } from "./groups/health"
++import { ActivityGroup } from "./groups/activity"
+ import { InstallationGroup } from "./groups/installation"
+ import { PtyGroup } from "./groups/pty"
+ import { makeQuestionGroup } from "./groups/question"
+@@ -38,6 +39,7 @@
+ import { RelayHookGroup } from "./groups/relay-hook"
+ import { RelayRunGroup } from "./groups/relay-run"
+ import { GuardrailGroup } from "./groups/guardrail"
++import { InboxGroup } from "./groups/inbox"
+ import { MeetingGroup } from "./groups/meeting"
+ import { PullRequestGroup } from "./groups/pull-request"
+ import { ScheduleGroup } from "./groups/schedule"
+@@ -61,11 +63,14 @@
+   const Group extends HttpApiGroup.Any,
+   LocationId extends HttpApiMiddleware.AnyId,
+   LocationService,
++  InboxLocationId extends HttpApiMiddleware.AnyId,
++  InboxLocationService,
+   SessionLocationId extends HttpApiMiddleware.AnyId,
+   SessionLocationService,
+ >(
+   eventGroup: Group,
+   locationMiddleware: Context.Key<LocationId, LocationService>,
++  inboxLocationMiddleware: Context.Key<InboxLocationId, InboxLocationService>,
+   sessionLocationMiddleware: Context.Key<SessionLocationId, SessionLocationService>,
+ ) =>
+   HttpApi.make("server")
+@@ -124,6 +129,8 @@
+     .add(makeCapabilityArtifactsGroup(locationMiddleware))
+     .add(makeCapabilitySchedulesGroup(locationMiddleware))
+     .add(CapabilityContentGroup)
++    .add(InboxGroup.middleware(inboxLocationMiddleware))
++    .add(ActivityGroup)
+     .annotateMerge(
+       OpenApi.annotations({
+         title: "orchestra HttpApi",
+@@ -137,21 +144,38 @@
+ export const makeApi = <
+   LocationId extends HttpApiMiddleware.AnyId,
+   LocationService,
++  InboxLocationId extends HttpApiMiddleware.AnyId,
++  InboxLocationService,
+   SessionLocationId extends HttpApiMiddleware.AnyId,
+   SessionLocationService,
+ >(options: {
+   readonly definitions: ReadonlyArray<Definition>
+   readonly locationMiddleware: Context.Key<LocationId, LocationService>
++  readonly inboxLocationMiddleware: Context.Key<InboxLocationId, InboxLocationService>
+   readonly sessionLocationMiddleware: Context.Key<SessionLocationId, SessionLocationService>
+ }) =>
+-  makeApiFromGroup(makeEventGroup(options.definitions), options.locationMiddleware, options.sessionLocationMiddleware)
++  makeApiFromGroup(
++    makeEventGroup(options.definitions),
++    options.locationMiddleware,
++    options.inboxLocationMiddleware,
++    options.sessionLocationMiddleware,
++  )
+ 
+ export const makeDefaultApi = <
+   LocationId extends HttpApiMiddleware.AnyId,
+   LocationService,
++  InboxLocationId extends HttpApiMiddleware.AnyId,
++  InboxLocationService,
+   SessionLocationId extends HttpApiMiddleware.AnyId,
+   SessionLocationService,
+ >(options: {
+   readonly locationMiddleware: Context.Key<LocationId, LocationService>
++  readonly inboxLocationMiddleware: Context.Key<InboxLocationId, InboxLocationService>
+   readonly sessionLocationMiddleware: Context.Key<SessionLocationId, SessionLocationService>
+-}) => makeApiFromGroup(EventGroup, options.locationMiddleware, options.sessionLocationMiddleware)
++}) =>
++  makeApiFromGroup(
++    EventGroup,
++    options.locationMiddleware,
++    options.inboxLocationMiddleware,
++    options.sessionLocationMiddleware,
++  )
+````
+
+## REUSE-119-D119-02
+
+{
+  "id": "REUSE-119-D119-02",
+  "kind": "PREVIOUSLY_DELIVERED_COMPLETE_FILE_DERIVED_DIFF",
+  "historical_source": {
+    "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+    "path": "packages/protocol/src/errors.ts",
+    "git_blob_sha": "040460309fbd868f937b7511ddd378942c0c2ac9",
+    "sha256": "a720613efbc90a62f91101e65199fab2570686ee5711cec235ec4fec2b1879d3",
+    "byte_length": 3003,
+    "local_source_path": "_inputs/review121-historical/packages/protocol/src/errors.ts"
+  },
+  "current_source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/protocol/src/errors.ts",
+    "git_blob_sha": "8598ac751b61ef957dbd34b00204a9b080a68c46",
+    "sha256": "5f5fb43827eaaec694ee710051ea23db70e4014d81be340a966534f3565760f4",
+    "byte_length": 3337,
+    "local_source_path": "_inputs/review119-current/packages/protocol/src/errors.ts"
+  },
+  "byte_length": 577,
+  "sha256": "5a205e196e7bd2692471c145667f0a12516e864c67f1c1625565b0123a56b7e9",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:1845"
+}
+
+````
+--- H119-02:packages/protocol/src/errors.ts
++++ S119-02:packages/protocol/src/errors.ts
+@@ -47,6 +47,15 @@
+   "ProviderNotFoundError",
+   {
+     providerID: Schema.String,
++    message: Schema.String,
++  },
++  { httpApiStatus: 404 },
++) {}
++
++export class ModelExecutionContextNotFoundError extends Schema.TaggedErrorClass<ModelExecutionContextNotFoundError>()(
++  "ModelExecutionContextNotFoundError",
++  {
++    reason: Schema.Literals(["session-missing", "parent-missing", "location-mismatch", "agent-missing"]),
+     message: Schema.String,
+   },
+   { httpApiStatus: 404 },
+````
+
+## REUSE-119-D119-03
+
+{
+  "id": "REUSE-119-D119-03",
+  "kind": "PREVIOUSLY_DELIVERED_COMPLETE_FILE_DERIVED_DIFF",
+  "historical_source": {
+    "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+    "path": "packages/protocol/src/groups/fs.ts",
+    "git_blob_sha": "5702e0dc78bba10bedd25bb171cbf3edec70928a",
+    "sha256": "bc14f8a8815ed668842142cca2424bce72f4e7774352eb20ba4b7427e605ddba",
+    "byte_length": 2769,
+    "local_source_path": "_inputs/review121-historical/packages/protocol/src/groups/fs.ts"
+  },
+  "current_source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/protocol/src/groups/fs.ts",
+    "git_blob_sha": "eccec0c8ed488b71958a7e93f9ab13450c1cfacd",
+    "sha256": "ed0e8f1055b56d07e227c6218b6a46a9c5cbe559ea12f11b2229e0d78f558dbd",
+    "byte_length": 2803,
+    "local_source_path": "_inputs/review118-current/packages/protocol/src/groups/fs.ts"
+  },
+  "byte_length": 368,
+  "sha256": "a83a5c553ac5ecf42e1f730eed60d2b2943abe652c5ffd8140b34b7de927bbe0",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:1870"
+}
+
+````
+--- H119-03:packages/protocol/src/groups/fs.ts
++++ S119-04:packages/protocol/src/groups/fs.ts
+@@ -45,6 +45,7 @@
+     HttpApiEndpoint.get("fs.list", "/api/fs/list", {
+       query: ListQuery,
+       success: Location.response(Schema.Array(FileSystem.Entry)),
++      error: InvalidRequestError,
+     })
+       .annotateMerge(locationQueryOpenApi)
+       .annotateMerge(
+````
+
+## REUSE-119-D119-04
+
+{
+  "id": "REUSE-119-D119-04",
+  "kind": "PREVIOUSLY_DELIVERED_COMPLETE_FILE_DERIVED_DIFF",
+  "historical_source": {
+    "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+    "path": "packages/server/src/location.ts",
+    "git_blob_sha": "1881a570a893ec8c55aa436598db44ad19edde04",
+    "sha256": "57032232ea6a37a046399f147479eef2ccdd21376a59c62de3fcfbfaae78953e",
+    "byte_length": 3966,
+    "local_source_path": "_inputs/review121-historical/packages/server/src/location.ts"
+  },
+  "current_source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/server/src/location.ts",
+    "git_blob_sha": "7803000eaf97ee24252755dae0eef91e9101fec5",
+    "sha256": "e8132467eb9291380f2c10064e89305d2451563fe3a0e2cb50d2099cb3f33a0f",
+    "byte_length": 4523,
+    "local_source_path": "_inputs/review119-current/packages/server/src/location.ts"
+  },
+  "byte_length": 2188,
+  "sha256": "5abe4c267f103c2a49d2b068335098d9646ab0d0730cebe3c88b0d3a44a9e309",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:1887"
+}
+
+````
+--- H119-04:packages/server/src/location.ts
++++ S119-19:packages/server/src/location.ts
+@@ -4,7 +4,7 @@
+ import { AbsolutePath } from "@orchestra/core/schema"
+ import { WorkspaceV2 } from "@orchestra/core/workspace"
+ import { InvalidRequestError } from "@orchestra/protocol/errors"
+-import { Cause, Context, Effect, Layer } from "effect"
++import { Cause, Context, Effect, Layer, RcMap } from "effect"
+ import { HttpServerRequest } from "effect/unstable/http"
+ import { HttpApiMiddleware } from "effect/unstable/httpapi"
+ 
+@@ -59,12 +59,7 @@
+       directory: location.directory,
+       cause: Cause.pretty(cause),
+     })
+-    const missing = yield* Effect.promise(() =>
+-      stat(location.directory).then(
+-        (info) => !info.isDirectory(),
+-        (error: NodeJS.ErrnoException) => error.code === "ENOENT" || error.code === "ENOTDIR",
+-      ),
+-    )
++    const missing = yield* missingDirectory(location.directory)
+     if (missing)
+       return yield* new InvalidRequestError({
+         message: `Directory not found: ${location.directory}`,
+@@ -81,6 +76,15 @@
+   })
+ }
+ 
++function missingDirectory(directory: string) {
++  return Effect.promise(() =>
++    stat(directory).then(
++      (info) => !info.isDirectory(),
++      (error: NodeJS.ErrnoException) => error.code === "ENOENT" || error.code === "ENOTDIR",
++    ),
++  )
++}
++
+ export const layer = Layer.effect(
+   LocationMiddleware,
+   Effect.gen(function* () {
+@@ -89,6 +93,14 @@
+       Effect.gen(function* () {
+         const request = yield* HttpServerRequest.HttpServerRequest
+         const location = ref(request)
++        // Preserve cached removals. This observation is not an atomic lease: entries may expire or paths change before get.
++        const cached = yield* RcMap.has(locations.rcMap, location)
++        if (!cached && (yield* missingDirectory(location.directory)))
++          return yield* new InvalidRequestError({
++            message: `Directory not found: ${location.directory}`,
++            kind: "location_not_found",
++            field: "location.directory",
++          })
+         return yield* effect.pipe(Effect.provide(bootLocation(locations.get(location), location)))
+       }),
+     )
+````
+
+## REUSE-119-D119-05
+
+{
+  "id": "REUSE-119-D119-05",
+  "kind": "PREVIOUSLY_DELIVERED_COMPLETE_FILE_DERIVED_DIFF",
+  "historical_source": {
+    "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+    "path": "packages/server/src/routes.ts",
+    "git_blob_sha": "75b0f9753e4c879767ef186f5003519e2b681025",
+    "sha256": "60dee30b7277f501a2713f223db365e290119dcfd03b9d0ec634c9c599686155",
+    "byte_length": 6568,
+    "local_source_path": "_inputs/review121-historical/packages/server/src/routes.ts"
+  },
+  "current_source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/server/src/routes.ts",
+    "git_blob_sha": "70ad073d310d48ddf01435807714645bf1650cf5",
+    "sha256": "55a27e6fa89fa6972d9aac5d2b0eb9861c657968f53720e4499d8f3173a33ee3",
+    "byte_length": 8332,
+    "local_source_path": "_inputs/review119-current/packages/server/src/routes.ts"
+  },
+  "byte_length": 7395,
+  "sha256": "063456aed6298109b8e44544eb1d6a31fa06c3e5f6e392b5c7827aa5f12a2e55",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:1950"
+}
+
+````
+--- H119-05:packages/server/src/routes.ts
++++ S119-25:packages/server/src/routes.ts
+@@ -1,4 +1,9 @@
++export type { HttpExtension } from "./http-extensions"
++export { isHttpExtensionMount } from "./http-extensions"
++import type { HttpExtension } from "./http-extensions"
++import { httpExtensionsLayer } from "./http-extensions"
+ import { Database } from "@orchestra/core/database/database"
++import { ActivityWorktreeRegistry } from "./activity-worktree"
+ import { LayerNode } from "@orchestra/core/effect/layer-node"
+ import { httpClient, llmClient } from "@orchestra/core/effect/app-node-platform"
+ import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
+@@ -9,34 +14,40 @@
+ import { FSUtil } from "@orchestra/core/fs-util"
+ import { AppProcess } from "@orchestra/core/process"
+ import { Npm } from "@orchestra/core/npm"
++import { Observability } from "@orchestra/core/observability"
+ import { GitCli } from "@orchestra/core/git-cli"
+ import { Global } from "@orchestra/core/global"
+ import { Installation } from "@orchestra/core/installation/service"
+ import { ProjectV2 } from "@orchestra/core/project"
+ import { Host } from "@orchestra/core/host"
+-import { PermissionSaved } from "@orchestra/core/permission/saved"
+-import { PtyTicket } from "@orchestra/core/pty/ticket"
++import { PermissionSaved } from "@orchestra/core/permission"
++import { PtyTicket } from "@orchestra/core/pty"
+ import { ScheduledTask } from "@orchestra/core/scheduled-task"
+-import { SessionV2 } from "@orchestra/core/session"
++import { SessionRecoveryControl, SessionSubagentModels, SessionV2 } from "@orchestra/core/session"
+ import { SessionProcess } from "@orchestra/core/session-process"
+ import { MoveSession } from "@orchestra/core/control-plane/move-session"
+ import { TaskBackground } from "@orchestra/core/tool/task-background"
+-import { SessionSubagentModels } from "@orchestra/core/session/subagent-models"
+ import { SessionExecution } from "@orchestra/core/session/execution"
+ import { LocationServiceMap } from "@orchestra/core/location-service-map"
+-import { SessionExecutionLocal } from "@orchestra/core/session/execution/local"
++import { SessionExecutionLocal } from "@orchestra/core/host/session-execution"
+ import { ToolOutputStore } from "@orchestra/core/tool-output-store"
+ import { ResearchArtifacts } from "@orchestra/core/research/artifacts"
+-import { HttpRouter, HttpServer } from "effect/unstable/http"
+-import { HttpApiBuilder } from "effect/unstable/httpapi"
+-import { Layer, Option } from "effect"
++import { HttpRouter, HttpServer, HttpServerResponse } from "effect/unstable/http"
++import { HttpApiBuilder, OpenApi } from "effect/unstable/httpapi"
++import { Effect, Layer, Option } from "effect"
+ import { Api } from "./api"
+ import { ServerAuth } from "./auth"
++import { BodyLimit } from "./body-limit"
+ import { corsLayer } from "./cors"
++import { hostPolicyLayer } from "./host-policy"
+ import { handlers } from "./handlers"
++import { ArtifactWorktreeProvider } from "./handlers/capability-artifacts"
++import type { CapabilityArtifacts } from "@orchestra/core/capability/artifact/index"
+ import { authorizationLayer } from "./middleware/authorization"
+ import { schemaErrorLayer } from "./middleware/schema-error"
++import { layer } from "./middleware/node-request-cancellation"
+ import { PtyEnvironment } from "@orchestra/core/host/pty-environment"
++import { layer as inboxLocationLayer } from "./inbox-location"
+ import { layer as locationLayer } from "./location"
+ import { WebUi } from "./web-ui"
+ import { sessionLocationLayer } from "./middleware/session-location"
+@@ -50,12 +61,14 @@
+ const applicationServices = LayerNode.group([
+   Database.node,
+   EventV2.node,
++  Observability.metricsNode,
+   httpClient,
+   ToolOutputStore.cleanupNode,
+   ResearchArtifacts.node,
+   SessionV2.node,
+   SessionExecution.node,
+   SessionSubagentModels.node,
++  SessionRecoveryControl.node,
+   SessionProcess.node,
+   MoveSession.node,
+   TaskBackground.node,
+@@ -79,6 +92,8 @@
+ ])
+ 
+ export interface Options {
++  readonly artifact?: CapabilityArtifacts.WorktreeProvider
++  readonly httpExtensions?: readonly HttpExtension[]
+   readonly password?: string
+   /** Product contributions the application composes (apps/cli `CliHost.contributions`); sdk-next passes none. */
+   readonly host?: ReadonlyArray<Host.Contribution>
+@@ -86,6 +101,8 @@
+   readonly webRoot?: string
+   /** Extra origins the server answers cross-origin, besides the local and desktop ones. */
+   readonly cors?: ReadonlyArray<string>
++  /** Allowed HTTP hostnames; omitted leaves host admission to the embedding application. */
++  readonly allowedHosts?: ReadonlyArray<string>
+   /** Replaces the capability operator; tests and sdk-next embed their own. */
+   readonly operator?: CapabilityOperatorContract.Interface
+   /** Replaces the capability setup verifier; tests avoid vendor calls with it. */
+@@ -101,7 +118,7 @@
+   )
+ }
+ 
+-export function createEmbeddedRoutes(options: Pick<Options, "host" | "operator" | "verifier"> = {}) {
++export function createEmbeddedRoutes(options: Pick<Options, "host" | "operator" | "verifier" | "allowedHosts" | "httpExtensions"> = {}) {
+   return makeRoutes(ServerAuth.Config.configLayer({ username: "orchestra", password: Option.none() }), options)
+ }
+ 
+@@ -120,10 +137,12 @@
+     merged.locationNodes,
+   )
+ 
+-  const api = HttpApiBuilder.layer(Api, { openapiPath: "/openapi.json" }).pipe(
++  const api = HttpApiBuilder.layer(Api).pipe(
+     Layer.provide(handlers),
++    Layer.provide(Layer.succeed(ArtifactWorktreeProvider, options.artifact)),
+     Layer.provide(merged.references),
+     Layer.provide(sessionLocationLayer),
++    Layer.provide(inboxLocationLayer),
+     Layer.provide(locationLayer),
+     Layer.provide(authorizationLayer),
+     Layer.provide(capabilityAuthorizationLayer),
+@@ -132,14 +151,25 @@
+     Layer.provide(options.operator ? Layer.succeed(ServerOperator.Service, options.operator) : ServerOperator.layer),
+     Layer.provide(ServerContentTicket.layer),
+     Layer.provide(options.verifier ? Layer.succeed(ServerCapabilityVerification.Service, options.verifier) : ServerCapabilityVerification.layer),
++    Layer.provide(ActivityWorktreeRegistry.layer()),
+     Layer.provide(serviceLayer),
+     // The desktop renderer (`oc://renderer`) calls a desktop-owned server cross-origin, as the earlier runtime did.
+     Layer.provide(corsLayer({ cors: options.cors })),
++    Layer.provide(BodyLimit.layer),
++    Layer.provide(layer),
+   )
+-  return Layer.merge(api, options.webRoot ? WebUi.layer(options.webRoot) : Layer.empty)
++  // The spec serializes every endpoint. Keep it available without building it before the listener starts.
++  let documentation: HttpServerResponse.HttpServerResponse | undefined
++  const openApi = HttpRouter.add("GET", "/openapi.json", Effect.sync(() =>
++    documentation ??= HttpServerResponse.jsonUnsafe(OpenApi.fromApi(Api)),
++  ))
++  return Layer.mergeAll(api, openApi, options.webRoot ? WebUi.layer(options.webRoot) : Layer.empty).pipe(
++    Layer.provide(httpExtensionsLayer(options.httpExtensions ?? [])),
++    Layer.provide(hostPolicyLayer(options.allowedHosts)),
++  )
+ }
+ 
+-export const routes = createRoutes()
++export const routes = Layer.suspend(() => createRoutes())
+ 
+ export const webHandler = () =>
+   HttpRouter.toWebHandler(routes.pipe(Layer.provide(HttpServer.layerServices)), { disableLogger: true })
+````
+
+## REUSE-119-D119-06
+
+{
+  "id": "REUSE-119-D119-06",
+  "kind": "PREVIOUSLY_DELIVERED_COMPLETE_FILE_DERIVED_DIFF",
+  "historical_source": {
+    "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+    "path": "packages/sdk-next/test/embedded.test.ts",
+    "git_blob_sha": "6fe30ce4ee65de629cbb63dbba7de447a0a2464c",
+    "sha256": "a32e565a4bdaa2154208128e035c805577684b7d233f9f58b2ffe3c2f93932da",
+    "byte_length": 10581,
+    "local_source_path": "_inputs/review121-historical/packages/sdk-next/test/embedded.test.ts"
+  },
+  "current_source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/sdk-next/test/embedded.test.ts",
+    "git_blob_sha": "4c0d07f583290610ebabd92ad20989c39a7f52f9",
+    "sha256": "000589d2df364e997d8d654b4cac8669aac907f8c569397c18bac29fcf5d2ffa",
+    "byte_length": 10624,
+    "local_source_path": "_inputs/review119-current/packages/sdk-next/test/embedded.test.ts"
+  },
+  "byte_length": 3635,
+  "sha256": "0a8afae306d97e644fdae356b0610557cb76412049cf99e4d9ec8112236e85d3",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:2673"
+}
+
+````
+--- H119-08:packages/sdk-next/test/embedded.test.ts
++++ S119-33:packages/sdk-next/test/embedded.test.ts
+@@ -1,23 +1,12 @@
+-import { afterAll, expect, test } from "bun:test"
++import { expect, test } from "bun:test"
+ import { mkdtemp, rm } from "node:fs/promises"
+ import { tmpdir } from "node:os"
+ import { join } from "node:path"
+-import { Flag } from "@orchestra/core/flag/flag"
+ import { Capability } from "@orchestra/schema/capability"
+ import { ForbiddenError } from "@orchestra/protocol/errors"
+ import { Deferred, Effect, Latch, Option, Schema, Stream } from "effect"
+ import type { OrchestraEvent } from "../src"
+ 
+-// Core resolves the database path once, when the first test imports ../src, so every host in this file shares one
+-// database. A per-test path would be ignored after the first import, and removing it would break the later tests.
+-const database = await mkdtemp(join(tmpdir(), "orchestra-embedded-db-"))
+-const previousDatabase = Flag.ORCHESTRA_DB
+-Flag.ORCHESTRA_DB = join(database, "orchestra.sqlite")
+-afterAll(async () => {
+-  Flag.ORCHESTRA_DB = previousDatabase
+-  await rm(database, { recursive: true, force: true })
+-})
+-
+ // The first host boots the whole Core graph, and the test itself waits up to 10 seconds for the prompted event.
+ test("embedded client uses the real router and handlers", async () => {
+   const directory = await mkdtemp(join(tmpdir(), "orchestra-embedded-"))
+@@ -27,7 +16,8 @@
+ 
+   try {
+     const program = Effect.gen(function* () {
+-      const orchestra = yield* Orchestra.create()
++      const orchestra = yield* Orchestra.create({ database: join(directory, "orchestra.sqlite") })
++      expect(yield* Effect.promise(() => Bun.file(join(directory, "orchestra.sqlite")).exists())).toBe(true)
+       const operator = yield* orchestra.operator.inspect({ location: { directory } })
+       const nextOperator = yield* orchestra.operator.inspect({ location: { directory } })
+       expect(operator.origin).toBe("sdk")
+@@ -134,7 +124,8 @@
+ 
+   try {
+     const program = Effect.gen(function* () {
+-      const orchestra = yield* Orchestra.create()
++      const orchestra = yield* Orchestra.create({ database: join(directory, "orchestra.sqlite") })
++      expect(yield* Effect.promise(() => Bun.file(join(directory, "orchestra.sqlite")).exists())).toBe(true)
+       const connected = yield* Latch.make(false)
+       const prompted = yield* Deferred.make<OrchestraEvent>()
+       yield* orchestra.events.subscribe().pipe(
+@@ -163,15 +154,17 @@
+   }
+ }, 10_000)
+ 
+-test("independent embedded hosts do not share live notifications", async () => {
++test("independent embedded file stores do not share live notifications", async () => {
+   const directory = await mkdtemp(join(tmpdir(), "orchestra-embedded-hosts-"))
+   const { AbsolutePath, Agent, Location, Orchestra, Session } = await import("../src")
+   const sessionID = Session.ID.make(`ses_embedded_${crypto.randomUUID()}`)
+ 
+   try {
+     const program = Effect.gen(function* () {
+-      const first = yield* Orchestra.create()
+-      const second = yield* Orchestra.create()
++      const first = yield* Orchestra.create({ database: join(directory, "first.sqlite") })
++      const second = yield* Orchestra.create({ database: join(directory, "second.sqlite") })
++      expect(yield* Effect.promise(() => Bun.file(join(directory, "first.sqlite")).exists())).toBe(true)
++      expect(yield* Effect.promise(() => Bun.file(join(directory, "second.sqlite")).exists())).toBe(true)
+       const firstReady = yield* Latch.make(false)
+       const secondReady = yield* Latch.make(false)
+       const firstEvent = yield* Latch.make(false)
+````

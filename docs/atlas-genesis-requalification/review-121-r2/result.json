@@ -1,0 +1,884 @@
+{
+  "schema": "genesis.review.mechanical-paired-result.v1",
+  "round_id": "S1-121-R2",
+  "recorded_at_utc": "2026-12-11T21:21:53.100041+00:00",
+  "status": "THREE_PAIRED_DOCUMENTARY_PASSES_PROCESS_AND_OPERATIONAL_HOLDS_RETAINED",
+  "consolidation": {
+    "actor": "/root/recover_gene_chain",
+    "scope": "Mechanical consolidation of the two actual public reviews, receipts, frozen public inputs and custodian verification; no third semantic judgment.",
+    "semantic_vote_created": false,
+    "existing_reviews_modified": false,
+    "reserved_input_opened": false,
+    "body_or_input_changes": false,
+    "product_command_or_test_executed": false
+  },
+  "pins": {
+    "repository": "gustavomhss/hugr-orchestra",
+    "branch": "genesis-requalification",
+    "comparison_baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "historical_product": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+    "protocol": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+    "resume_snapshot_only": "bdde4d70f96972b28283684604f73546004b3306",
+    "new_r2_git_dispatch_commit_receipt_supplied_to_judges": false
+  },
+  "round_identity": {
+    "new_round": true,
+    "legacy_handle_continuity_claimed": false,
+    "prior_votes_transferred_to_new_judges": false,
+    "custodian": "/root/gene10_custodian",
+    "J1": "/root/gene10_custodian/review121_j1",
+    "J2": "/root/gene10_custodian/review121_j2",
+    "model_override_requested": false,
+    "actual_physical_model_identity": "UNKNOWN",
+    "model_diversity": "UNKNOWN"
+  },
+  "public_artifact_identities": [
+    {
+      "path": "results/j1/review.md",
+      "byte_length": 43651,
+      "sha256": "cc7d9b6edc2665dbbb8f8472c7561cf4798ddaa745b3ad13a4f0c9c406df4350"
+    },
+    {
+      "path": "results/j1/decisions.json",
+      "byte_length": 61213,
+      "sha256": "91d72535a8f528f34c6352b1bf17ef55570db99d21c1e4fdaf3a83e48f56352c"
+    },
+    {
+      "path": "results/j1/read-receipt.json",
+      "byte_length": 28197,
+      "sha256": "7ab4da209b2a632def2ca96491bf21a7737da2cbbb96ea59d3cd4cf54963fa01"
+    },
+    {
+      "path": "results/j2/review.md",
+      "byte_length": 55041,
+      "sha256": "09b6eb539c3699810a111d21f73dc919699cc7614607092371bcc2494d6adca3"
+    },
+    {
+      "path": "results/j2/decisions.json",
+      "byte_length": 55658,
+      "sha256": "77f6346f8690ec4b6e2df624aa19832a868715d8028b99b05377f831a16f5c96"
+    },
+    {
+      "path": "results/j2/read-receipt.json",
+      "byte_length": 22953,
+      "sha256": "1b340518b7c20eae8daa4f1ecaae5ce3cbcc5473febb9394f67a420993e1a601"
+    }
+  ],
+  "custodian_verification": {
+    "path": "custodian-verification.json",
+    "byte_length": 8456,
+    "sha256": "1852cdc758ef07b41eec7cb6bbb86f4f3837e32e6a9b8373967c708263015a4d"
+  },
+  "dispatch_receipt": {
+    "path": "dispatch-receipt.json",
+    "byte_length": 7919,
+    "sha256": "7a186bae4afe40dfa82ed7bae892ce9fe224ef61b4d75d28dd22c7f2ee58a152"
+  },
+  "input_identities": {
+    "original_public_packet": {
+      "path": "/workspace/scratch/c9b200e3f6e3/inspection/review-121/dispatch-packet.md",
+      "byte_length": 592370,
+      "sha256": "7381d200e2e581baa93227a696955821115c40af84159bc78df680a4c56af664",
+      "repository_path": "docs/atlas-genesis-requalification/review-121/dispatch-packet.md",
+      "source_snapshot": "bdde4d70f96972b28283684604f73546004b3306",
+      "role": "Original fixed public packet; not a new R2 Git dispatch receipt."
+    },
+    "reconstructed_reuse": {
+      "path": "input/reconstructed-reuse.md",
+      "byte_length": 465874,
+      "sha256": "f5e4d96a33793923cb203ce1b76dca0ff39051c7c961ef1602292ed74e813183"
+    },
+    "reconstruction_manifest": {
+      "path": "input/reconstruction.json",
+      "byte_length": 186545,
+      "sha256": "ae97651ad908b11f5c477bd55586c8c10429e80809db97db3f0be27281f9c169"
+    },
+    "reconstruction_script": {
+      "path": "reconstruct-public.py",
+      "byte_length": 7110,
+      "sha256": "21c76284b57b0a069c6c7fb8855e65c4ff41da78e4a44d15f45bde0f74b030fb"
+    },
+    "original_public_blocks": 21,
+    "reconstructed_reuse_blocks": 16,
+    "reuse_records": 207,
+    "reuse_literal_evidence_bytes": 292645,
+    "ordered_public_concatenations_verified_locally": true
+  },
+  "transport_and_reading": {
+    "public_blocks_per_judge": 37,
+    "private_inputs_per_judge": 4,
+    "public_bytes_per_judge": 1058244,
+    "private_bytes_per_judge_reported": 5064,
+    "total_input_bytes_per_judge_reported": 1063308,
+    "private_counts_source": "Public custodian verification and each judge public read receipt; private content was not opened by this consolidator.",
+    "both_judges_report_full_read_after_FIM": true,
+    "custodian_reports_complete_range_coverage_and_identity_match": true,
+    "unresolved_truncations_reported": 0,
+    "record_type": "Sender-maintained dispatch receipt plus judge-maintained read reports, mechanically checked by custodian; not a host-exported or host-hashed transcript.",
+    "hashes_prove_reading": false,
+    "technical_filesystem_isolation_claimed": false,
+    "dispatch_receipt_status_is_historical": "ACTUAL_NEW_JUDGES_RUNNING_FULL_CORPUS_REVIEW is the original dispatch checkpoint; completion is recorded separately by custodian-verification.json and the six final outputs.",
+    "later_commit_is_retroactive_dispatch_receipt": false
+  },
+  "criteria": [
+    "GO-A1",
+    "GO-A2",
+    "GO-A3",
+    "GO-A4",
+    "GO-A5",
+    "GO-A6",
+    "GO-A7",
+    "QS-1",
+    "QS-2",
+    "QS-3",
+    "QS-4",
+    "QS-5",
+    "QS-6",
+    "CC-1",
+    "CC-2",
+    "CC-3",
+    "CC-7",
+    "GO-I1",
+    "GO-I2",
+    "GO-I7",
+    "GO-I8"
+  ],
+  "criterion_coverage": {
+    "criteria_per_body_per_judge": 21,
+    "bodies": 3,
+    "judges": 2,
+    "cells_per_judge": 63,
+    "combined_cells": 126,
+    "documentary_PASS_cells": 126,
+    "full_campaign_criteria_closed_by_this_count": 0,
+    "original_campaign_criteria": 50,
+    "other_campaign_criteria_not_waived": 29
+  },
+  "documents": [
+    {
+      "key": "s1.api.schema-contracts",
+      "body_byte_length": 10075,
+      "body_sha256": "1206109b07417146217dedcdf90904f2df18efbad8b6a5dd48e5663d04fe9858",
+      "documentary_pair": "PASS",
+      "operational_qualification": "HOLD",
+      "literal_original_process_qualification": "HOLD",
+      "judges": {
+        "J1": {
+          "handle": "/root/gene10_custodian/review121_j1",
+          "decision": "PASS",
+          "scope": "Suficiência do corpo L1 exato e de suas afirmações/limites no componente textual e de fonte dos 21 critérios; não é admissão operacional.",
+          "criteria_count": 21,
+          "source_path": "results/j1/decisions.json",
+          "source_document_key": "s1.api.schema-contracts"
+        },
+        "J2": {
+          "handle": "/root/gene10_custodian/review121_j2",
+          "decision": "PASS",
+          "scope": "Suficiência do componente textual/fonte do corpo L1 congelado nos 21 critérios; não é aceitação operacional da campanha.",
+          "criteria_count": 21,
+          "source_path": "results/j2/decisions.json",
+          "source_document_key": "s1.api.schema-contracts"
+        }
+      },
+      "criterion_cells": [
+        {
+          "criterion_id": "GO-A1",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-A2",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-A3",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-A4",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-A5",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-A6",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-A7",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "QS-1",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "QS-2",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "QS-3",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "QS-4",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "QS-5",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "QS-6",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "CC-1",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "CC-2",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "CC-3",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "CC-7",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-I1",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-I2",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-I7",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-I8",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        }
+      ],
+      "mandatory_body_findings": [],
+      "optional_finding_ids": [
+        "O-SCH-01"
+      ],
+      "body_modified_by_consolidation": false,
+      "native_admission_granted": false,
+      "dependents_released": false
+    },
+    {
+      "key": "s1.api.session-contract",
+      "body_byte_length": 7039,
+      "body_sha256": "ed01b806b845da757893e112a57cd0e8604c3daba81e58f86922ecf4c313d745",
+      "documentary_pair": "PASS",
+      "operational_qualification": "HOLD",
+      "literal_original_process_qualification": "HOLD",
+      "judges": {
+        "J1": {
+          "handle": "/root/gene10_custodian/review121_j1",
+          "decision": "PASS",
+          "scope": "Suficiência do corpo L1 exato e de suas afirmações/limites no componente textual e de fonte dos 21 critérios; não é admissão operacional.",
+          "criteria_count": 21,
+          "source_path": "results/j1/decisions.json",
+          "source_document_key": "s1.api.session-contract"
+        },
+        "J2": {
+          "handle": "/root/gene10_custodian/review121_j2",
+          "decision": "PASS",
+          "scope": "Suficiência do componente textual/fonte do corpo L1 congelado nos 21 critérios; não é aceitação operacional da campanha.",
+          "criteria_count": 21,
+          "source_path": "results/j2/decisions.json",
+          "source_document_key": "s1.api.session-contract"
+        }
+      },
+      "criterion_cells": [
+        {
+          "criterion_id": "GO-A1",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-A2",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-A3",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-A4",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-A5",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-A6",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-A7",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "QS-1",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "QS-2",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "QS-3",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "QS-4",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "QS-5",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "QS-6",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "CC-1",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "CC-2",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "CC-3",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "CC-7",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-I1",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-I2",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-I7",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-I8",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        }
+      ],
+      "mandatory_body_findings": [],
+      "optional_finding_ids": [],
+      "body_modified_by_consolidation": false,
+      "native_admission_granted": false,
+      "dependents_released": false
+    },
+    {
+      "key": "s1.api.surface-disposition",
+      "body_byte_length": 11282,
+      "body_sha256": "76f690e740435f97754fabc330113fe0b435d971cb77e7db473d57b3ea628c07",
+      "documentary_pair": "PASS",
+      "operational_qualification": "HOLD",
+      "literal_original_process_qualification": "HOLD",
+      "judges": {
+        "J1": {
+          "handle": "/root/gene10_custodian/review121_j1",
+          "decision": "PASS",
+          "scope": "Suficiência do corpo L1 exato e de suas afirmações/limites no componente textual e de fonte dos 21 critérios; não é admissão operacional.",
+          "criteria_count": 21,
+          "source_path": "results/j1/decisions.json",
+          "source_document_key": "s1.api.surface-disposition"
+        },
+        "J2": {
+          "handle": "/root/gene10_custodian/review121_j2",
+          "decision": "PASS",
+          "scope": "Suficiência do componente textual/fonte do corpo L1 congelado nos 21 critérios; não é aceitação operacional da campanha.",
+          "criteria_count": 21,
+          "source_path": "results/j2/decisions.json",
+          "source_document_key": "s1.api.surface-disposition"
+        }
+      },
+      "criterion_cells": [
+        {
+          "criterion_id": "GO-A1",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-A2",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-A3",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-A4",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-A5",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-A6",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-A7",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "QS-1",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "QS-2",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "QS-3",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "QS-4",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "QS-5",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "QS-6",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "CC-1",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "CC-2",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "CC-3",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "CC-7",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-I1",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-I2",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-I7",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-I8",
+          "J1": "PASS",
+          "J2": "PASS",
+          "full_campaign_criterion_passed": false
+        }
+      ],
+      "mandatory_body_findings": [],
+      "optional_finding_ids": [],
+      "body_modified_by_consolidation": false,
+      "native_admission_granted": false,
+      "dependents_released": false
+    }
+  ],
+  "mandatory_body_corrections": [],
+  "body_decision_evidence_requests": [],
+  "optional_body_findings": [
+    {
+      "id": "O-SCH-01",
+      "document": "s1.api.schema-contracts",
+      "severity": "optional_precision",
+      "affects_verdict": false,
+      "body_location": {
+        "path": "review121-r2/input/blocks/block-01.txt",
+        "lines": [
+          151,
+          155
+        ]
+      },
+      "source_location": {
+        "path": "review121-r2/input/reuse-blocks/reuse-12.txt",
+        "lines": [
+          599,
+          630
+        ]
+      },
+      "finding": "Explicitar que Event.latest também retém definições não duráveis; sua escolha de maior versão aplica-se quando as definições comparadas são duráveis. Event.durable é o filtro separado.",
+      "rationale": "A frase atual sobre a maior versão durável é resumida, mas o restante da seção distingue público de persistido e a coleção durável. Não afirma que latest seja filtro de persistência; não identifiquei contradição material no conjunto."
+    }
+  ],
+  "optional_disposition": {
+    "O-SCH-01": "Retained as optional_precision; no body change applied, no condition added to either PASS."
+  },
+  "process_qualification": {
+    "status": "HOLD",
+    "J1": {
+      "decision": "HOLD",
+      "scope": "alegação de aderência literal integral ao papel original de juiz sem ferramentas e de qualificação operacional da rodada",
+      "body_decisions_are_separate": true,
+      "basis": "Adendo do custodiante: execute-genesis no pin ee2521a5b966bd505cc95bd1c733e09e12f33531 estabelece juízes sem ferramentas. R2 autorizou apenas exibição/verificação local de bytes congelados e escrita própria. Não examinei a skill fora dos arquivos designados.",
+      "actual_mode": "revisão documental independente com ferramentas locais; nenhuma fonte extra, teste ou produto executado",
+      "effect": "Leitura completa/identidades sustentam votos de corpo, mas não provam equivalência ao modo original, dispatch publicado, reader/observer, consumo cego ou binding nativo.",
+      "required_for_any_later_release": "Disposição governada explícita sobre a diferença de modo, recibo exato de entrega/publicação quando exigido e evidência própria das obrigações operacionais. Não retroagir commits, votos ou leitura."
+    },
+    "J2": [
+      {
+        "id": "P-01",
+        "status": "HOLD",
+        "basis": "Adendo explícito do custodiante: papel original do execute-genesis no pin fornecido não usa ferramentas; R2 usou ferramentas locais para exibir bytes, conferir identidades e escrever pareceres.",
+        "effect": "O juízo documental é identificável e limitado; não qualifica aderência literal ao modo original nem remove gates.",
+        "closure": "Qualquer reconhecimento de outro modo de revisão exige decisão explícita da autoridade competente e identidade própria. Aderência literal ao modo sem ferramentas exige nova realização compatível, não renomeação retroativa desta rodada."
+      },
+      {
+        "id": "P-02",
+        "status": "HOLD",
+        "basis": "Esclarecimento do custodiante: nenhum recibo de commit novo de dispatch R2 foi fornecido.",
+        "effect": "As identidades efetivas são os hashes dos 37 blocos e corpos. O snapshot informado e commits posteriores não são dispatch retroativo.",
+        "closure": "Qualificação futura de dispatch/publicação exige recibo ancorado da entrega efetiva; não necessário para ler e julgar estes bytes no escopo textual."
+      }
+    ],
+    "explicit_future_disposition_required": true,
+    "P_02_not_closed_by_this_result": true,
+    "no_retroactive_relabeling": true
+  },
+  "operational_qualification": {
+    "status": "HOLD",
+    "J1_preserved_limits": [
+      {
+        "id": "L-01",
+        "status": "HOLD",
+        "scope": "operações",
+        "text": "Testes, builds, regeneração, authored-schema/type conformance, isolamento transitivo de browser, upload/binary/SSE real, recovery e integração não demonstrados pela leitura.",
+        "evidence": [
+          "P0",
+          "BS",
+          "BT",
+          "BP",
+          "S4",
+          "G2"
+        ]
+      },
+      {
+        "id": "L-02",
+        "status": "HOLD",
+        "scope": "guard",
+        "text": "Tentativa de guard relatada não iniciou por ausência de Bun (exit 127): NOT_RUN. Não foi executada por este juiz e não é verde.",
+        "evidence": [
+          "P0"
+        ]
+      },
+      {
+        "id": "L-03",
+        "status": "HOLD",
+        "scope": "reader/observer",
+        "text": "Observação nativa atual, input gerado completo obrigatório e limite histórico de 256000 bytes permanecem. Histórico 462732 bytes e atual 485537 bytes não são sanados por partir saídas.",
+        "evidence": [
+          "P0",
+          "BP",
+          "P2",
+          "P3"
+        ]
+      },
+      {
+        "id": "L-04",
+        "status": "HOLD",
+        "scope": "Atlas/consumer",
+        "text": "Binding exato, publicação/ativação, ownership.index/read real, budgets e controles negativos não exercidos. Compatibilidade histórica não é experimento cego.",
+        "evidence": [
+          "P0",
+          "BS",
+          "BT",
+          "BP"
+        ]
+      },
+      {
+        "id": "L-05",
+        "status": "HOLD",
+        "scope": "domínios/dependentes",
+        "text": "F02–F08, serviços delegados, módulos novos/extraídos, Core Session e PTY focalizados, oito dependentes da correção Session e camada de 69 documentos continuam sem liberação.",
+        "evidence": [
+          "P0",
+          "A1",
+          "BT",
+          "BP",
+          "P2",
+          "T3"
+        ]
+      },
+      {
+        "id": "L-06",
+        "status": "HOLD",
+        "scope": "campanha",
+        "text": "Os 29 critérios fora do lote, o contrato amplo de 50 critérios e obrigações posteriores de runtime/binding não foram dispensados. Nenhum PASS da matriz conclui um critério integral da campanha.",
+        "evidence": [
+          "P0"
+        ]
+      },
+      {
+        "id": "L-07",
+        "status": "UNKNOWN",
+        "scope": "contabilidade",
+        "text": "Tokens, custos, identidade física/modelo e tentativas não expostos pelo host não foram inferidos. Uso o handle real do juiz, sem execution_id inventado.",
+        "evidence": [
+          "P0"
+        ]
+      },
+      {
+        "id": "L-08",
+        "status": "HOLD",
+        "scope": "história",
+        "text": "Compatibilidade D02/D03/D09 é documental. Limitação cronológica histórica permanece: recuperar objetos não restabelece pré-produção nem retrodata sua origem.",
+        "evidence": [
+          "P0"
+        ],
+        "public_statement_kind": "limitação de qualificação sem reprodução de conteúdo reservado"
+      }
+    ],
+    "J2_preserved_holds": [
+      "reader e percurso real de skill/index/read, budgets e controles negativos",
+      "observer, limite histórico de 256000 bytes, input gerado e binding completo",
+      "runtime, builds, instalação, geração e authored-schema/type conformance",
+      "guard canônico NOT_RUN por ausência de Bun, exit 127",
+      "browser/transitive isolation, upload/binário/SSE e HTTP efetivamente executados",
+      "emissão, projeção, replay, storage, recovery, provider e lifecycle corrente",
+      "dois reuses direcionados: Core Session lifecycle e Server PTY",
+      "consumer, receipts verificados, Atlas binding, publicação e ativação",
+      "novos/extratos módulos e entradas suplementares NOT_BOUND",
+      "oito dependentes de Session, níveis posteriores e conjunto de 69 documentos",
+      "29 critérios da campanha fora deste lote, sem waiver"
+    ],
+    "new_runtime_claims_created": false,
+    "new_CI_success_claimed": false,
+    "native_admissions_created": 0,
+    "publication_performed": false,
+    "activation_performed": false,
+    "merge_performed": false,
+    "dependents_released": false,
+    "campaign_completion_claimed": false
+  },
+  "historical_case_compatibility": {
+    "cases": [
+      "S1-04-D02",
+      "S1-04-D03",
+      "S1-04-D09"
+    ],
+    "paired_result": "Both judges found D02/D03/D09 documentary historical compatibility; no new blind experiment, reader budget success or native admission.",
+    "new_blind_experiment": false,
+    "real_reader_budget_success": false,
+    "reserved_contents_disclosed": false
+  },
+  "campaign_progress": {
+    "prepared_S1_bodies": 69,
+    "previously_recorded_paired_documentary_favorable_bodies": 6,
+    "new_paired_documentary_favorable_bodies": 3,
+    "total_paired_documentary_favorable_bodies": 9,
+    "prepared_without_paired_favorable_documentary_vote": 60,
+    "native_admissions": 0,
+    "meaning": "Counts of recorded favorable documentary votes only; the three new votes retain process and operational HOLD, and neither nine favorable pairs nor 69 prepared bodies means full qualification or admission.",
+    "previous_six_source": {
+      "path": "/workspace/scratch/c9b200e3f6e3/inspection/CURRENT.md",
+      "byte_length": 160968,
+      "sha256": "3ee8dc534b107341d38b39829c797ed0d20dad82374bedd274830dc922cf9d5f",
+      "repository": "gustavomhss/hugr-orchestra",
+      "repository_path": "docs/atlas-genesis-requalification/CURRENT.md",
+      "commit": "bdde4d70f96972b28283684604f73546004b3306",
+      "git_blob_sha": "9c32ad9a69c40e452a0e1232a02aa6f999a70ee6"
+    },
+    "previous_six_records": [
+      {
+        "round": "S1-118-R2",
+        "keys": [
+          "s1.api.boundaries",
+          "s1.api.client-projection",
+          "s1.api.codegen"
+        ],
+        "result_repository_path": "docs/atlas-genesis-requalification/review-118-r2/result.json"
+      },
+      {
+        "round": "S1-119-R1",
+        "keys": [
+          "s1.api.server-edge",
+          "s1.api.sdk-composition",
+          "s1.api.stream-contract"
+        ],
+        "result_repository_path": "docs/atlas-genesis-requalification/review-119-r1/result.json"
+      }
+    ],
+    "previous_six_revalidated_in_this_consolidation": false,
+    "previous_votes_inherited_as_new_R2_decisions": false
+  },
+  "accounting": {
+    "token_usage": "UNKNOWN",
+    "monetary_cost": "UNKNOWN",
+    "physical_model_identity": "UNKNOWN",
+    "model_diversity": "UNKNOWN",
+    "physical_attempt_count": "UNKNOWN",
+    "basis": "Actual agent handles are recorded; unexposed host/model/accounting details are not inferred from them."
+  },
+  "mechanical_checks": {
+    "six_output_byte_lengths_and_SHA256_match_custodian_record": true,
+    "three_body_bytes_match_original_public_packet_and_both_decisions": true,
+    "criterion_ids_complete_unique_and_identical_per_body_per_judge": true,
+    "all_126_recorded_documentary_cells_PASS": true,
+    "process_and_operational_HOLD_preserved_for_both_judges": true,
+    "P_02_explicitly_retained": true,
+    "optional_O_SCH_01_not_applied": true,
+    "original_packet_and_reuse_block_concatenations_match_exactly": true,
+    "prior_six_count_source_matches_known_CURRENT_git_blob": true,
+    "no_semantic_rejudgment": true
+  }
+}

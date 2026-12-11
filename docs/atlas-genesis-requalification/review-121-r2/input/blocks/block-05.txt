@@ -1,0 +1,269 @@
+| Previous delivery / reuse ID | Exact source identity and range | Slice or diff SHA-256 |
+|---|---|---|
+
+| S1-118 R1 block B, literal fence 1 / REUSE-118-B-01 | C `AGENTS.md` blob `643ec9f8f960895b2e3294f7f2cc25db6f8488e4`, lines 1–2, bytes [0,405) | `d106c475e9cb2805443695dc5d251d955b070bbdc991d59c29477328a71d5fc2` |
+
+| S1-118 R1 block B, literal fence 2 / REUSE-118-B-02 | C `packages/client/package.json` blob `4cd0244e98ff18b5e65d3c2808196705095b6691`, lines 12–37, bytes [270,1004) | `222ce5fd1e8a0a963ff18f63b22bafa189925bbfc9db6331a92b41748dd9d142` |
+
+| S1-118 R1 block B, literal fence 3 / REUSE-118-B-03 | C `packages/protocol/package.json` blob `3cc21997dfb0b33d011af7c7da765363ccd2bd44`, lines 73–82, bytes [3724,3951) | `1b49bb22aed87c1ade885231561c835a897d44424e981871a1bcba9d7a90be96` |
+
+| S1-118 R1 block B, literal fence 4 / REUSE-118-B-04 | C `packages/schema/package.json` blob `d33f9ca6cebf6ebc635cdbcd1995f55c02fba73d`, lines 148–156, bytes [6673,6860) | `822dc63c1eb61dff54025f54551b71d6106fda74c6313976d1a321928d710fc5` |
+
+| S1-118 R1 block B, literal fence 5 / REUSE-118-B-05 | C `packages/server/package.json` blob `24d03614559dd2592d2aeca8f948df3becd38410`, lines 38–58, bytes [1882,2550) | `7bc385433198fa05104631473801d7676762e8d57e564f5abc430f767d5cf996` |
+
+| S1-118 R1 block B, literal fence 6 / REUSE-118-B-06 | C `packages/sdk-next/package.json` blob `7b96125b9aa768181cc99c19028659e6d9e72da3`, lines 14–27, bytes [290,677) | `bd9c50a73f559afa1877797cbd75093310369882fa4a8304206f8f44985b6a5d` |
+
+| S1-118 R1 block B, literal fence 7 / REUSE-118-B-07 | C `tooling/httpapi-codegen/package.json` blob `df532cc32b5b3f4dd263829de12b90c527423d36`, lines 13–23, bytes [293,545) | `950e37bd87c872156bddd676d86b245efea93af3d34c82fd86da6ee5e6978ce5` |
+
+| S1-118 R1 block B, literal fence 8 / REUSE-118-B-08 | C `packages/core/src/host.ts` blob `a0fc5bc9a36e50315b0ddddf4de3566555711250`, lines 39–59, bytes [1866,3679) | `2f3076690d5fe051d51b7c4d6834434369c1c32e7e9f32ffa0ea9fea03fb2a89` |
+
+| S1-118 R1 block B, literal fence 9 / REUSE-118-B-09 | C `packages/protocol/src/api.ts` blob `6cc658a87209de58667cd4ddf897134305646751`, lines 61–80, bytes [3268,4137) | `ad1a9f7ec7fc25c9a9721d4e6f21312018155128556b6ef9878070c1c5dc16e5` |
+
+| S1-118 R1 block B, literal fence 10 / REUSE-118-B-10 | C `packages/protocol/src/api.ts` blob `6cc658a87209de58667cd4ddf897134305646751`, lines 126–142, bytes [6510,7242) | `09715b2a27988e8dfa7d4f02787d5e0818433f99b472957448722dfa4acddeb4` |
+
+| S1-118 R1 block B, literal fence 11 / REUSE-118-B-11 | C `packages/protocol/src/api.ts` blob `6cc658a87209de58667cd4ddf897134305646751`, lines 171–181, bytes [8233,8652) | `baf92f9f6f6569bd6c03dc513ea73cea6d0af6563aeee5a61db769d4b8331400` |
+
+| S1-118 R1 block B, literal fence 12 / REUSE-118-B-12 | C `packages/client/src/contract.ts` blob `d7bbcd221a31238cdd8fcbba354d608fb68a81a2`, lines 5–24, bytes [205,952) | `7f010884d4c7f27b5e2b5af56eedaae028275dad7c0b4ff3f54ad86abec44934` |
+
+| S1-118 R1 block B, literal fence 13 / REUSE-118-B-13 | C `packages/client/src/contract.ts` blob `d7bbcd221a31238cdd8fcbba354d608fb68a81a2`, lines 126–134, bytes [4662,4957) | `084114d5eb12240c6750e66d2f6774712a21eee2c89986ce958744c94bd64c01` |
+
+| S1-118 R1 block B, literal fence 14 / REUSE-118-B-14 | C `packages/server/src/api.ts` blob `aaca192905ac5a35bce566873cc33fe2afbe58bd`, lines 1–10, bytes [0,428) | `b3a8f5e4d929bd2a27b370c29205c514d52ef6e75fd9342460c7d076dc71fe6a` |
+
+| S1-118 R1 block B, literal fence 15 / REUSE-118-B-15 | C `packages/schema/AGENTS.md` blob `2dc577ff394a02b4c6812d78e23ef43da869f850`, lines 7–17, bytes [294,2001) | `f8c33030772fcb40a62d3beaa611e41f694815a95d25f5aa1f28c74953b31298` |
+
+| S1-118 R1 block B, literal fence 16 / REUSE-118-B-16 | C `packages/schema/AGENTS.md` blob `2dc577ff394a02b4c6812d78e23ef43da869f850`, lines 21–28, bytes [2013,2685) | `6560d37401712ddff1691fd171e12e5bb63d256778865ada24d6ce48db9bd6b6` |
+
+| S1-118 R1 block B, literal fence 17 / REUSE-118-B-17 | C `packages/schema/AGENTS.md` blob `2dc577ff394a02b4c6812d78e23ef43da869f850`, lines 60–62, bytes [4349,4632) | `97c0ecfa8bf41cd63f0c5c061f0817d5538fdac003ed0aad66632f08100225f4` |
+
+| S1-118 R1 block C, literal fence 1 / REUSE-118-C-01 | C `packages/client/README.md` blob `fb3e4ba5c2ee79adb82a9fd088f80b5e769f1db7`, lines 13–15, bytes [547,954) | `eef98477b0922cf6c949a16958b33121e4efefd4ee64d0e3ed558992b3ff8934` |
+
+| S1-118 R1 block C, literal fence 2 / REUSE-118-C-02 | C `packages/client/README.md` blob `fb3e4ba5c2ee79adb82a9fd088f80b5e769f1db7`, lines 29–29, bytes [1348,1759) | `914bdb8d7325be266d1b41cbf974b6713463e3f2b67a7129be70151956df85bb` |
+
+| S1-118 R1 block C, literal fence 3 / REUSE-118-C-03 | C `packages/client/README.md` blob `fb3e4ba5c2ee79adb82a9fd088f80b5e769f1db7`, lines 33–33, bytes [1775,2087) | `71e336e48595d0c1a6f7e4b92373819a10adb6998d63a1b9ee7f4a4a92f3a2f2` |
+
+| S1-118 R1 block C, literal fence 4 / REUSE-118-C-04 | C `packages/client/src/index.ts` blob `b411540241e98e995b9a43cf9dbdf82f31d0ee62`, lines 1–4, bytes [0,280) | `8c26a3c448b739797ee01fa55d2766815e1591a89149360b501b7022a7f6c69a` |
+
+| S1-118 R1 block C, literal fence 5 / REUSE-118-C-05 | C `packages/client/src/wire.ts` blob `7891cecf4191e3935712a7f2dfcd3b8d6594c4f1`, lines 1–9, bytes [0,539) | `bff79eb1591e7b7f24b2c995b6ddf473fa2992f81df51cb70f5f8a91c370aa52` |
+
+| S1-118 R1 block C, literal fence 6 / REUSE-118-C-06 | C `packages/client/src/generated/client.ts` blob `e39b4833b48288e04fc6cb33cc1b590157cbc643`, lines 591–648, bytes [16027,18428) | `c5a586940a467506217f399eb74103f9353a827405c8d7cbbbbfbc4833d324ff` |
+
+| S1-118 R1 block C, literal fence 7 / REUSE-118-C-07 | C `packages/client/src/generated/client.ts` blob `e39b4833b48288e04fc6cb33cc1b590157cbc643`, lines 1606–1619, bytes [55137,55578) | `eb2bdd3aafc354783f72f981353838cd2cce076b04736000be69403aa35b761f` |
+
+| S1-118 R1 block C, literal fence 8 / REUSE-118-C-08 | C `packages/client/src/generated/client.ts` blob `e39b4833b48288e04fc6cb33cc1b590157cbc643`, lines 4425–4446, bytes [159362,160053) | `8033cf872e64b71761a0e3f0c218ab8f99eb773b498c9a2fe1910c3b2e85cfcb` |
+
+| S1-118 R1 block C, literal fence 9 / REUSE-118-C-09 | C `packages/protocol/src/groups/fs.ts` blob `eccec0c8ed488b71958a7e93f9ab13450c1cfacd`, lines 26–33, bytes [1109,1372) | `19e3589b683958f5eb78b2483511e962aba678175cb35935fcf05f3723cc3dc0` |
+
+| S1-118 R1 block C, literal fence 10 / REUSE-118-C-10 | C `packages/client/src/generated/types.ts` blob `bb4c294bd85258ba116ee03a58cc7a704fd3f878`, lines 412–412, bytes [14078,14180) | `5451e52823c3aa81e71725ff954c8b2424e6cb87ae1d3e58d264696137c30c01` |
+
+| S1-118 R1 block C, literal fence 11 / REUSE-118-C-11 | C `packages/client/src/generated/types.ts` blob `bb4c294bd85258ba116ee03a58cc7a704fd3f878`, lines 1952–1952, bytes [74186,74241) | `f7034fd0dc3e1a510580f2bb75cf34a90e6b6d5fce2c9e9f24894f67e67991ac` |
+
+| S1-118 R1 block C, literal fence 12 / REUSE-118-C-12 | C `packages/client/src/generated/types.ts` blob `bb4c294bd85258ba116ee03a58cc7a704fd3f878`, lines 2953–2953, bytes [112560,112612) | `2c56ab4a87558cb62424892d15c4ce50337d25bcf11fbc591a02fa479dd444bb` |
+
+| S1-118 R1 block C, literal fence 13 / REUSE-118-C-13 | C `packages/client/src/generated-effect/client.ts` blob `841eb5ea3207fb66438e79be496b8a38ef98783f`, lines 3765–3812, bytes [189569,191588) | `3fc14fb4804044de4bcac313b5fa404ecb106087c0e6a96d26678cb5a6020e6b` |
+
+| S1-118 R1 block C, literal fence 14 / REUSE-118-C-14 | C `packages/client/src/generated-effect/client-error.ts` blob `b8731eec8a26bd7bb8a76d16c67666e6db5af3d1`, lines 9–12, bytes [257,453) | `24e7bb9ba4cb225ec80ce409f38c93a2d8080a93553e07be20bb5f2cae44cfac` |
+
+| S1-118 R1 block C, literal fence 15 / REUSE-118-C-15 | C `packages/client/test/effect.test.ts` blob `63b5aab18dacd0867f0003b883c63bf1ee9245d6`, lines 7–17, bytes [333,920) | `2d471da6e7791e74e4e7128d8bb3d9132bdf53aa8d689198b5c604a7218feb50` |
+
+| S1-118 R1 block C, literal fence 16 / REUSE-118-C-16 | C `packages/client/src/actions-transfer.ts` blob `0d8607699a560ae9fb671f8bc37bc9d1b473424e`, lines 10–26, bytes [411,1265) | `844f5a4edd3177401d82b0e2b37fb69a57e171b0a5caf3653047aa5e1df8ce9c` |
+
+| S1-118 R1 block C, literal fence 17 / REUSE-118-C-17 | C `packages/client/src/actions-transfer.ts` blob `0d8607699a560ae9fb671f8bc37bc9d1b473424e`, lines 150–153, bytes [6132,6281) | `a4a823f5fcd35ff675f6dc57ca6a88ca784d4360b8782400694c6308d1755cab` |
+
+| S1-118 R1 block C, literal fence 18 / REUSE-118-C-18 | C `packages/client/src/actions-transfer.ts` blob `0d8607699a560ae9fb671f8bc37bc9d1b473424e`, lines 172–174, bytes [7369,7549) | `11a5e06ca35cd286946ffe24791833dc989bbc2ae8f66068fb43bce553ce813a` |
+
+| S1-118 R1 block C, literal fence 19 / REUSE-118-C-19 | C `packages/client/src/actions-transfer.ts` blob `0d8607699a560ae9fb671f8bc37bc9d1b473424e`, lines 63–68, bytes [2439,2843) | `164294fa34a47bcce2137a682ca2981d243b8abaa8f208dfd31fa9bffcbb1dce` |
+
+| S1-118 R1 block C, literal fence 20 / REUSE-118-C-20 | C `packages/client/src/actions-transfer-error.ts` blob `314b2dc47f3e63182dec1324c1c31f3839dc12d9`, lines 51–74, bytes [2110,3116) | `b9c22a2d7937919081b91af2a5971c469f206e00ba97766b8a939a0a19a361ba` |
+
+| S1-118 R1 block C, literal fence 21 / REUSE-118-C-21 | C `packages/client/src/actions-transfer-error.ts` blob `314b2dc47f3e63182dec1324c1c31f3839dc12d9`, lines 28–34, bytes [901,1194) | `6f7351b9b0ed0400eb67e0c4473f69a4e7c55453eb9a677a0775234c0261d586` |
+
+| S1-118 R1 block C, literal fence 22 / REUSE-118-C-22 | C `packages/protocol/src/groups/actions-transfer.ts` blob `e39a1a8900b6808f0a80be14af702b14c3dc3c44`, lines 8–17, bytes [373,1116) | `93cf6c581da4cb4e3cc8ffea0cce5a8dbb63ee5810fd07d9f153898338533ec6` |
+
+| S1-118 R1 block D, literal fence 1 / REUSE-118-D-01 | C `packages/client/script/build.ts` blob `4daee9edf2f7833481d3215924016725d215c75f`, lines 7–55, bytes [303,1758) | `c94cb3e7aa5dab085166409bd1e1515098b8bea6f294e463ad94600fcd729782` |
+
+| S1-118 R1 block D, literal fence 2 / REUSE-118-D-02 | C `tooling/httpapi-codegen/README.md` blob `4672df986e776957af40a5368352221d99641f3c`, lines 12–16, bytes [672,1542) | `cb5924b32543bbf582247dd218932b9847882b870ad69c083132141a4f197863` |
+
+| S1-118 R1 block D, literal fence 3 / REUSE-118-D-03 | C `tooling/httpapi-codegen/README.md` blob `4672df986e776957af40a5368352221d99641f3c`, lines 35–35, bytes [2796,3014) | `741ae30280b4c10efe55ab236fc3bfd48eb4abddd8ab6339861fc33984e7110d` |
+
+| S1-118 R1 block D, literal fence 4 / REUSE-118-D-04 | C `tooling/httpapi-codegen/src/index.ts` blob `bc1fb010eb8b6856a1dee1720caf3b142395db4f`, lines 88–123, bytes [3079,5192) | `64b274e7aa99bb91d8341993cfc80c6d17655346a935e311f3ae80cbdb63e19a` |
+
+| S1-118 R1 block D, literal fence 5 / REUSE-118-D-05 | C `tooling/httpapi-codegen/src/index.ts` blob `bc1fb010eb8b6856a1dee1720caf3b142395db4f`, lines 160–160, bytes [6916,7035) | `7f8d9604225a9ce387a22e04cf8b41ecbadba514be3d87c032137c4ac6e523f0` |
+
+| S1-118 R1 block D, literal fence 6 / REUSE-118-D-06 | C `tooling/httpapi-codegen/src/index.ts` blob `bc1fb010eb8b6856a1dee1720caf3b142395db4f`, lines 194–209, bytes [8307,9027) | `bdc34c3934a85946aa11b7357cd9004d948d193f200e2046a9324a7a7ac953af` |
+
+| S1-118 R1 block D, literal fence 7 / REUSE-118-D-07 | C `tooling/httpapi-codegen/src/index.ts` blob `bc1fb010eb8b6856a1dee1720caf3b142395db4f`, lines 216–224, bytes [9061,9513) | `bea33f12948ac280d4c95abae5181aa7b4b6e9c671af8b83301b736e7405b9f4` |
+
+| S1-118 R1 block D, literal fence 8 / REUSE-118-D-08 | C `tooling/httpapi-codegen/src/index.ts` blob `bc1fb010eb8b6856a1dee1720caf3b142395db4f`, lines 318–354, bytes [13476,15061) | `866d221998e03b07541de867c06c11d5f947f4d2d9c15963e5eebfa4874ced12` |
+
+| S1-118 R1 block D, literal fence 9 / REUSE-118-D-09 | C `tooling/httpapi-codegen/src/index.ts` blob `bc1fb010eb8b6856a1dee1720caf3b142395db4f`, lines 484–484, bytes [21002,21091) | `b4b322bc1c895bc036dad25b2265f637c51c6e7fbb60db01f2e703f571431ec3` |
+
+| S1-118 R1 block D, literal fence 10 / REUSE-118-D-10 | C `tooling/httpapi-codegen/src/index.ts` blob `bc1fb010eb8b6856a1dee1720caf3b142395db4f`, lines 692–719, bytes [37463,38885) | `6bc981ecc899a1ab9fc940f19f1ffaf6d815be00c35474083d3cb45f06cd2197` |
+
+| S1-118 R1 block D, literal fence 11 / REUSE-118-D-11 | C `tooling/httpapi-codegen/src/index.ts` blob `bc1fb010eb8b6856a1dee1720caf3b142395db4f`, lines 725–744, bytes [38988,39841) | `ea29fe24e1b976dd27133397a15c111b98109326faa89a4c6fc779d8481bc797` |
+
+| S1-118 R1 block D, literal fence 12 / REUSE-118-D-12 | C `tooling/httpapi-codegen/src/index.ts` blob `bc1fb010eb8b6856a1dee1720caf3b142395db4f`, lines 757–771, bytes [40349,41014) | `cef26238f77e09b78cc9d97b62099931987e7dd7c7cae244757e375d39d4993a` |
+
+| S1-118 R1 block D, literal fence 13 / REUSE-118-D-13 | C `tooling/httpapi-codegen/src/index.ts` blob `bc1fb010eb8b6856a1dee1720caf3b142395db4f`, lines 946–955, bytes [48116,48465) | `f62a22f753f6645945733c920212700f48665ebbb505c2f5298b879d5f85f063` |
+
+| S1-118 R1 block D, literal fence 14 / REUSE-118-D-14 | C `tooling/httpapi-codegen/src/imported-effect.ts` blob `31a83c34a3503ef25efc08a117d6dfb1e8e12e42`, lines 20–31, bytes [960,1615) | `34b61603250320a97a45cb2fef6833d94ec8088d2b37ae50d35d5c009e1c9c59` |
+
+| S1-118 R1 block D, literal fence 15 / REUSE-118-D-15 | C `tooling/httpapi-codegen/src/effect-headers.ts` blob `cd6db4e5b5128fe0464830b4e971b79d0cdaca5d`, lines 37–45, bytes [1991,2473) | `5507b533a66c8ca3c1ddff42df6c2dc3583bbb6808d6bff0d02e2d41d2e83fc4` |
+
+| S1-118 R1 block D, literal fence 16 / REUSE-118-D-16 | C `tooling/httpapi-codegen/src/layout.ts` blob `b14d3a3f669e096c4e72d1fd2ad65ed8c483826f`, lines 93–113, bytes [3821,4847) | `be14c3b80ef56444ee2ad3f57327b23baa6c894add619deb2e9111def4e2d1f8` |
+
+| S1-118 R1 block D, literal fence 17 / REUSE-118-D-17 | C `tooling/httpapi-codegen/src/layout.ts` blob `b14d3a3f669e096c4e72d1fd2ad65ed8c483826f`, lines 149–164, bytes [6537,7134) | `b26d17a78e69b1387ecbabb8a87afc6ded6f4e6bb57e7e14c3edc498f47692c7` |
+
+| S1-120 R001 / REUSE-120-R001 | C `packages/sdk-next/src/orchestra.ts` blob `f8fa48388bd094b8e139e27b0bf19bdbfde57d3f`, lines 1–134, bytes [0,6018) | `90df48fce5236899aff1a53fc541e58735024e4a1113d5823764dcd75956a278` |
+
+| S1-120 R002 / REUSE-120-R002 | C `packages/sdk-next/src/operator-transport.ts` blob `ef67f666b8ef7a94c270058903d1f8ecf34abbf0`, lines 1–28, bytes [0,1926) | `66c8859b258c61ee0aa245c3758707eccc73ef3478b1b222f4865e6bfa30e768` |
+
+| S1-120 R003 / REUSE-120-R003 | C `packages/server/src/routes.ts` blob `70ad073d310d48ddf01435807714645bf1650cf5`, lines 1–175, bytes [0,8332) | `55a27e6fa89fa6972d9aac5d2b0eb9861c657968f53720e4499d8f3173a33ee3` |
+
+| S1-120 R004 / REUSE-120-R004 | C `packages/server/src/auth.ts` blob `c8b4c0006f2fa2b60862f03572a322a476645976`, lines 1–69, bytes [0,2339) | `9be7a9057d6527dff6b591242913762636e95bdbb7563bed95e8ec9d031df634` |
+
+| S1-120 R005 / REUSE-120-R005 | C `packages/server/src/middleware/authorization.ts` blob `d1624034dd309e5740a3d642357155f405f5839b`, lines 1–65, bytes [0,3206) | `07734b4c881ba2bb586f7a6561dfd6b77be70bf56d6d5f152dfdf1c4dba1e93f` |
+
+| S1-120 R006 / REUSE-120-R006 | C `packages/server/src/middleware/capability-authorization.ts` blob `ca7a6eaeef94c55cb8c4df36a7b7a89a6256b58d`, lines 1–85, bytes [0,4035) | `437afc6342984a2cabf7cd72c01ea77c4422fb61761d1a24b2a8bf867f798c88` |
+
+| S1-120 R007 / REUSE-120-R007 | C `packages/protocol/src/api.ts` blob `6cc658a87209de58667cd4ddf897134305646751`, lines 1–59, bytes [0,3267) | `d41210eef5c0af8001f9a842c95dad09e5122cb08f1e6c55f67eaaa858b6dc31` |
+
+| S1-120 R008 / REUSE-120-R008 | C `packages/client/src/contract.ts` blob `d7bbcd221a31238cdd8fcbba354d608fb68a81a2`, lines 1–3, bytes [0,204) | `eaeb46d954064de76f831febb8e34e496a5a7ff5e18d9a77619728647ffeaab1` |
+
+| S1-120 R009 / REUSE-120-R009 | C `packages/client/src/contract.ts` blob `d7bbcd221a31238cdd8fcbba354d608fb68a81a2`, lines 26–125, bytes [953,4662) | `5afd52d0be88169f485ca89ed347d02e23985d27eb610db2be8043542da38f46` |
+
+| S1-120 R010 / REUSE-120-R010 | C `packages/client/script/build.ts` blob `4daee9edf2f7833481d3215924016725d215c75f`, lines 1–6, bytes [0,303) | `16b6ae4d28b4928506c7d30a7f12864ced44a983bdbf22498b21c78c0f2f6390` |
+
+| S1-120 R011 / REUSE-120-R011 | C `packages/server/src/handlers.ts` blob `67bbf04d74adb856a24eb98910ad7920e9443b0b`, lines 1–114, bytes [0,4354) | `0557a3b734153d853e8da2c1a95a6d3cd416bdaad73871746db3ca3cd73a4317` |
+
+| S1-120 R012 / REUSE-120-R012 | `packages/server/package.json` H blob `1e2d83907eaac06d0da1571ac7ceab9f528102b7` → C blob `24d03614559dd2592d2aeca8f948df3becd38410`; H [187,1380) → C [187,1496) | `60b6b0a02ad65801b5e77abeb84c5d0053bede7ae25e464e8d93569882af2882` |
+
+| S1-120 R013 / REUSE-120-R013 | `packages/schema/package.json` H blob `ecf66e31d4fe2d72b2e503a978cedaf09db0080f` → C blob `d33f9ca6cebf6ebc635cdbcd1995f55c02fba73d`; H [163,5160) → C [163,6518) | `9d66ade7e4f9ece929c724706105f62444e29e406d10243ad8a40621aa980a35` |
+
+| S1-120 R014 / REUSE-120-R014 | `packages/protocol/package.json` H blob `517e462e6c645c726c26b9027d03ee55d6bc2dfc` → C blob `3cc21997dfb0b33d011af7c7da765363ccd2bd44`; H [165,3357) → C [165,3569) | `537a9773fc3b4bd1ac1399303ee02cb7112a37bc24337cb76f07037e6f68e956` |
+
+| S1-120 R015 / REUSE-120-R015 | H `packages/schema/src/model.ts` blob `10fa175e247bfcbaa968e41fd7d61bd57945896a`, lines 1–106, bytes [0,3005) | `cd7717a4699cb24ce617f66352e77981281d0ff1af2b0f52dac8bbfd6d150e84` |
+
+| S1-120 R016 / REUSE-120-R016 | C `packages/schema/src/schema.ts` blob `d19a39b9708cfcaeedc1d7c62503afbadfee5dd7`, lines 1–30, bytes [0,1234) | `a7cdac1ae9d21d9d71a3783a730ca29bc8fbe769d01479a19101a81eec2bb447` |
+
+| S1-120 R017 / REUSE-120-R017 | C `packages/schema/src/session.ts` blob `8319d3369ebf6ac5952dd390b3ff8844e995b280`, lines 1–53, bytes [0,1672) | `79fb348dc00ce9e06fc01fb595df8c05730bb3cbdd604b55c7b57e6d8321cdfa` |
+
+| S1-120 R018 / REUSE-120-R018 | C `packages/protocol/src/groups/session.ts` blob `e1eb2c953daf8022322746dfa92c17d4691f4e3d`, lines 1–27, bytes [0,1377) | `30252599a5a19d134ee385955abc413cfa60d6bc11107442ccffd17253a8ec6b` |
+
+| S1-120 R019 / REUSE-120-R019 | C `packages/protocol/src/groups/session.ts` blob `e1eb2c953daf8022322746dfa92c17d4691f4e3d`, lines 135–136, bytes [5323,5481) | `0bdf9ce8d2ad76b6d642bcd58230b2e90355e747b617bb90d8c21bd0274b2649` |
+
+| S1-120 R020 / REUSE-120-R020 | C `packages/protocol/src/groups/session.ts` blob `e1eb2c953daf8022322746dfa92c17d4691f4e3d`, lines 187–201, bytes [7417,7908) | `3af14d138a4a3241302a03c0db73e5341a6031746feb68d425cbc4f6d3c8ef1c` |
+
+| S1-120 R021 / REUSE-120-R021 | C `packages/client/src/generated-effect/client.ts` blob `841eb5ea3207fb66438e79be496b8a38ef98783f`, lines 1–22, bytes [0,1008) | `b4ffee823abac22db724b8cab3cc30118c54f29a4e97cdc28d920a7d600385ca` |
+
+| S1-120 R022 / REUSE-120-R022 | C `packages/client/src/generated-effect/client.ts` blob `841eb5ea3207fb66438e79be496b8a38ef98783f`, lines 161–168, bytes [8041,8457) | `f542130cd0f74ebc5a6d8664022a73a9a2a2abc9c8e0ee33139fd4599a881b89` |
+
+| S1-120 R023 / REUSE-120-R023 | C `packages/client/src/generated-effect/client.ts` blob `841eb5ea3207fb66438e79be496b8a38ef98783f`, lines 566–606, bytes [27789,29012) | `4187b8fb844b6d77eb452b6d3011bc62db385e24ca37c5e8e891dd81b1bed01b` |
+
+| S1-120 R024 / REUSE-120-R024 | C `packages/client/src/generated-effect/client.ts` blob `841eb5ea3207fb66438e79be496b8a38ef98783f`, lines 3707–3711, bytes [186597,186826) | `775fdece065dee2a1bd026790e178a09b0df1910c436b95c683160022a44724c` |
+
+| S1-120 R025 / REUSE-120-R025 | C `packages/client/src/effect.ts` blob `7a7ad421735c04dc5a07b51f3591862abda39119`, lines 1–25, bytes [0,1527) | `f6ed241fc9935c76389d65738bba5cbd348000cf8e58cdc4b5c08936b62da318` |
+
+| S1-120 R026 / REUSE-120-R026 | C `packages/client/src/actions-transfer.ts` blob `0d8607699a560ae9fb671f8bc37bc9d1b473424e`, lines 1–8, bytes [0,410) | `dae6baa0982c68407239ec3af29e5a52df9c8375c69fc2f388e8956638f3ed25` |
+
+| S1-120 R027 / REUSE-120-R027 | C `packages/client/src/actions-transfer.ts` blob `0d8607699a560ae9fb671f8bc37bc9d1b473424e`, lines 69–135, bytes [2843,5755) | `ee5c14032d1974786d4bb4ad5a1303945204dbe64735137dd6655f174649d58c` |
+
+| S1-120 R028 / REUSE-120-R028 | C `packages/client/src/actions-transfer-error.ts` blob `314b2dc47f3e63182dec1324c1c31f3839dc12d9`, lines 38–50, bytes [1282,2110) | `ecfe88a6be6f2c8cf28df3c0295fb46dd4c77b34606d06a06ebf29692e8debdb` |
+
+| S1-120 R029 / REUSE-120-R029 | C `packages/client/src/actions-transfer-error.ts` blob `314b2dc47f3e63182dec1324c1c31f3839dc12d9`, lines 76–136, bytes [3117,5266) | `829d3dab127af950b3c13275d376e063fe20d627f5f5d66801c702ff20f94141` |
+
+| S1-120 R030 / REUSE-120-R030 | C `packages/server/src/handlers/actions-transfer.ts` blob `4ebc1caf9fff2f31137697f479d873640108bdf4`, lines 1–29, bytes [0,1569) | `70967706399cdd72146b42663469427bc5789dc85208ef18bfd17c0983a10771` |
+
+| S1-120 R031 / REUSE-120-R031 | C `tooling/httpapi-codegen/src/index.ts` blob `bc1fb010eb8b6856a1dee1720caf3b142395db4f`, lines 75–214, bytes [2626,9060) | `955eb3bccf8820faac91e6e0964c0b7187bd2b1330d28224e746168f424be4f9` |
+
+| S1-120 R032 / REUSE-120-R032 | C `tooling/httpapi-codegen/src/index.ts` blob `bc1fb010eb8b6856a1dee1720caf3b142395db4f`, lines 376–451, bytes [15837,19350) | `b00fb6eed7222830122f2a4be097d210716f0a0dcacbc4349b389239d13d4ea9` |
+
+| S1-120 R033 / REUSE-120-R033 | C `tooling/httpapi-codegen/src/index.ts` blob `bc1fb010eb8b6856a1dee1720caf3b142395db4f`, lines 452–499, bytes [19350,22450) | `e12adaef798234ae6e54a7344c142300058a821a7085ae61f4a74abe135c0a18` |
+
+| S1-120 R034 / REUSE-120-R034 | C `tooling/httpapi-codegen/src/index.ts` blob `bc1fb010eb8b6856a1dee1720caf3b142395db4f`, lines 531–560, bytes [30219,31541) | `641cb478e6ad32f01a3c9aa618fd9e99a624b1ce8f9163ba492ecbc68d28b0f5` |
+
+| S1-120 R035 / REUSE-120-R035 | C `tooling/httpapi-codegen/src/imported-effect.ts` blob `31a83c34a3503ef25efc08a117d6dfb1e8e12e42`, lines 1–47, bytes [0,2955) | `819bc187fdee7a66384937ecd0ee13df80e0fc4c6c5fb4bdea96e38399ea72b8` |
+
+| S1-120 R036 / REUSE-120-R036 | C `tooling/httpapi-codegen/src/index.ts` blob `bc1fb010eb8b6856a1dee1720caf3b142395db4f`, lines 991–1003, bytes [50023,50428) | `afc50e5ae8b11b6954ecdfe41313f25487b6c189bda2a9120220174fca7f689b` |
+
+| S1-120 R037 / REUSE-120-R037 | C `tooling/httpapi-codegen/src/index.ts` blob `bc1fb010eb8b6856a1dee1720caf3b142395db4f`, lines 1047–1057, bytes [52733,54105) | `9b5defc3b36af882822932538f127138a3ab93d6205de03a3d83358ec61cb738` |
+
+| S1-120 R038 / REUSE-120-R038 | C `packages/client/src/generated/client.ts` blob `e39b4833b48288e04fc6cb33cc1b590157cbc643`, lines 650–708, bytes [18429,20730) | `8854d8aae202797ebe1fc2a868ef50e5c807f1b951d50cbf7dd69a890706ab56` |
+
+| S1-120 R039 / REUSE-120-R039 | `packages/client/src/generated/client.ts` H blob `93cab27e0b902d6e8fbd21d6aaec320a2b9fe09c` → C blob `e39b4833b48288e04fc6cb33cc1b590157cbc643`; H [16322,18523) → C [18429,20730) | `d7e810c2c20d1f08a7c6b486a03eab2e748d2c5e42748aba600152ff40aa9824` |
+
+| S1-120 R040 / REUSE-120-R040 | `tooling/httpapi-codegen/src/index.ts` H blob `0467e68001715795e0851cf5d8a8b3dad1d75126` → C blob `bc1fb010eb8b6856a1dee1720caf3b142395db4f`; H [26152,28411) → C [26308,28630) | `0756e3094f8359f366488ea0a4694868a74d8e7f25527e07cff3eb61c85efdb3` |
+
+| S1-120 R041 / REUSE-120-R041 | C `tooling/httpapi-codegen/src/index.ts` blob `bc1fb010eb8b6856a1dee1720caf3b142395db4f`, lines 72–73, bytes [2512,2625) | `160eff20eaa70d450c22b04e8587ba697e7d153b385646e1c4dd41a866c1cf05` |
+
+| S1-120 R042 / REUSE-120-R042 | H `packages/client/src/generated/.httpapi-codegen.json` blob `190f92c2c10e6b0126e10ef23b217ef33688dd68`, lines 1–42, bytes [0,1086) | `8c3b0fc3a95aed8ba5a2efe2033addb2e753444a15bc4b308f5deb618096b243` |
+
+| S1-120 R043 / REUSE-120-R043 | C `packages/client/src/generated/.httpapi-codegen.json` blob `9fcb59790658a841edc7ba21ed8b2576f398c04b`, lines 1–57, bytes [0,1445) | `f76d26c34fbc7f0341c4f40f9d7ce983e320721740d384877c81d0e3a1366a07` |
+
+| S1-120 R044 / REUSE-120-R044 | H `packages/client/src/generated-effect/.httpapi-codegen.json` blob `4caf4225fe4d24c569bcdc5b4c4310580cea4bbb`, lines 1–16, bytes [0,300) | `4e839ccacb669ba2392da1a5173c08c6636c0b64f86f8faa79b0051969bd7285` |
+
+| S1-120 R045 / REUSE-120-R045 | C `packages/client/src/generated-effect/.httpapi-codegen.json` blob `649f772e74fe8eec764fe221700d11853962d9c6`, lines 1–19, bytes [0,346) | `295e1aafa18f26d118427a95df3d4c3898c8c6f167ee4ac929c3e80f83297182` |
+
+| S1-120 R046 / REUSE-120-R046 | `packages/client/src/generated/.httpapi-codegen.json` H blob `190f92c2c10e6b0126e10ef23b217ef33688dd68` → C blob `9fcb59790658a841edc7ba21ed8b2576f398c04b`; H [0,1086) → C [0,1445) | `a86bf31db23dd02465eab669a28da211d333e79594d5b104cd6d5bcf2dedb7d3` |
+
+| S1-120 R047 / REUSE-120-R047 | `packages/client/src/generated-effect/.httpapi-codegen.json` H blob `4caf4225fe4d24c569bcdc5b4c4310580cea4bbb` → C blob `649f772e74fe8eec764fe221700d11853962d9c6`; H [0,300) → C [0,346) | `ec86b592882d38791b74af55df2faad9a347dddfa0a6aea413b327e8d83391dd` |
+
+| S1-120 R048 / REUSE-120-R048 | C `packages/sdk-next/test/import-boundaries.test.ts` blob `67768189e194eafe084bd2296ca9075e69ac8a4b`, lines 1–53, bytes [0,1906) | `63a01bae854c4bf01c5a88e5230179268c59e3adad4d66bda0b56c51eb6804a4` |
+
+| S1-120 R049 / REUSE-120-R049 | C `packages/server/test/client-contract-identity.test.ts` blob `6438c7f63dc24ec9406f56be0f451c0e9c49bf9c`, lines 1–58, bytes [0,3077) | `122799d92aee38fdf9a64316bcf31861df53fcf9d484cdda1566f0c559a151b9` |
+
+| S1-120 R050 / REUSE-120-R050 | C `packages/client/test/type-conformance.test.ts` blob `64f98d31bfc798b556e7d88f34d35116e89d9353`, lines 1–83, bytes [0,5579) | `86191cde20c21a05d00e6f429ba4e702a7972b91b38b5ba8b58f6db94e1a49f1` |
+
+| S1-120 R051 / REUSE-120-R051 | C `packages/client/test/effect.test.ts` blob `63b5aab18dacd0867f0003b883c63bf1ee9245d6`, lines 252–274, bytes [9985,11037) | `d570358edbe9386d94cfe3d09addc77ed5bae90efde2a056128b537efeb116aa` |
+
+| S1-120 R052 / REUSE-120-R052 | C `packages/client/test/promise.test.ts` blob `1d54feb179564885693d6df8ee87d814f82b95a1`, lines 1–12, bytes [0,337) | `73a2b5f345b355a164d982a7c6c55aabcc706d8875c2f069e159f4ec9c042488` |
+
+| S1-120 R053 / REUSE-120-R053 | C `packages/client/test/promise.test.ts` blob `1d54feb179564885693d6df8ee87d814f82b95a1`, lines 255–365, bytes [8867,13105) | `c2ca7a21affa2ae5a725ec50c53b555a2c08903c9840a73573b1e2c9089e0e6e` |
+
+| S1-120 R054 / REUSE-120-R054 | C `packages/client/test/effect.test.ts` blob `63b5aab18dacd0867f0003b883c63bf1ee9245d6`, lines 1–5, bytes [0,332) | `f3d35497d381583d3d586582eba5916c17bf531d1bfb28550ebb498794257f0c` |
+
+| S1-120 R055 / REUSE-120-R055 | P `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json` blob `4d8825b9905a31e42ea6eeca82c40955350ab883`, lines 4–4, bytes [126,269) | `7ee25840fe96cb93011c2775cf21b277715504b12e7942146ce0b44122136575` |
+
+| S1-120 R056 / REUSE-120-R056 | P `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/source-manifest.json` blob `7734388564a69712caea6ae92aff6affc9e1dcce`, lines 16–25, bytes [696,1367) | `4831384720d5e2daccb5d16e60a430068916f718850ce5bbff445e1d0e1f642a` |
+
+| S1-120 R057 / REUSE-120-R057 | P `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/source-manifest.json` blob `7734388564a69712caea6ae92aff6affc9e1dcce`, lines 26–35, bytes [1369,2034) | `8a79a4803012f54ac6838a6b530f025dc6ffecf0c10f02dd773a4f9995f5643f` |
+
+| S1-120 R058 / REUSE-120-R058 | P `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/source-manifest.json` blob `7734388564a69712caea6ae92aff6affc9e1dcce`, lines 36–45, bytes [2036,2701) | `25d09a3af557675ca1261bd732fa8604b155a860fa98844b36936e12d60b337f` |
+
+| S1-120 R059 / REUSE-120-R059 | P `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/source-manifest.json` blob `7734388564a69712caea6ae92aff6affc9e1dcce`, lines 46–55, bytes [2703,3356) | `e9bd72f5a0a75f7867e811e6c491283eee3604df0725c41884cc7a5590539e8d` |
+
+| S1-120 R060 / REUSE-120-R060 | P `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/surface-index.json` blob `0075a2d899e3e4e5ac2f9d9a6e2869b668c0823d`, lines 69–82, bytes [2243,2647) | `944047e9c4e66f2e063aa9d116bf1d08cfb7de8c63c8f081cd9b775fc7917b82` |
+
+| S1-120 R061 / REUSE-120-R061 | P `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/surface-index.json` blob `0075a2d899e3e4e5ac2f9d9a6e2869b668c0823d`, lines 436–665, bytes [13032,19909) | `2e423974e5206e411a4871424f5339568878598cab3f6cd1e042023975141634` |
+
+| S1-119 E119-001 / REUSE-119-E119-001 | C `packages/protocol/src/errors.ts` blob `8598ac751b61ef957dbd34b00204a9b080a68c46`, lines 1–129, bytes [0,3337) | `5f5fb43827eaaec694ee710051ea23db70e4014d81be340a966534f3565760f4` |
+
+| S1-119 E119-002 / REUSE-119-E119-002 | C `packages/protocol/src/api.ts` blob `6cc658a87209de58667cd4ddf897134305646751`, lines 81–125, bytes [4137,6510) | `60934a1adda595c503307b91f577b1925c61025a36d9cb5c2af14ad5e58a4a01` |
+
+| S1-119 E119-003 / REUSE-119-E119-003 | C `packages/protocol/src/api.ts` blob `6cc658a87209de58667cd4ddf897134305646751`, lines 143–170, bytes [7242,8233) | `19f2d0e5567ac9155f132af951920a585e1dd363d3d956e8ed6faadb8372bb2e` |
+
+| S1-119 E119-004 / REUSE-119-E119-004 | C `packages/protocol/src/middleware/authorization.ts` blob `a76157e16d15e4f5e2b5ccedc81459c9ef4285f0`, lines 1–6, bytes [0,256) | `3bd7fc6e0253b83707bb7b4c3e63dc8b37d5a9c9d08a9e19ef8d90236106ec02` |
+
+| S1-119 E119-005 / REUSE-119-E119-005 | C `packages/protocol/src/middleware/capability-authorization.ts` blob `922db47a8dcf9a32bbfe2ef4efb5d4752e6452be`, lines 1–7, bytes [0,317) | `2940ed4879608dde52dedcecca9ddf77f61ccab48d0e573e091c5cdfc67174bc` |
+
+| S1-119 E119-006 / REUSE-119-E119-006 | C `packages/protocol/src/middleware/schema-error.ts` blob `af8b4523f018c8318def8d12f60df364087ec9fe`, lines 1–7, bytes [0,278) | `01b62906b40f3312f712b3342afd22bf0122482bee171149a0f4f7f84d08e117` |
+
+| S1-119 E119-007 / REUSE-119-E119-007 | C `packages/protocol/src/groups/capability-artifacts.ts` blob `115fc1dbf6dc52c3699acfcb7d3f45ac509d850e`, lines 1–97, bytes [0,5857) | `3a448301a18e8632afcec2310c5a1d48e84e98733b5505d2328bc36f0a72c942` |
+
+| S1-119 E119-008 / REUSE-119-E119-008 | C `packages/protocol/src/groups/pty.ts` blob `e0ae521a1fd08e4bcbfeb80e40fae7faeb2ed587`, lines 1–19, bytes [0,937) | `4bf7d9015bf17b6b874d359710b68ded18cc2b2509639c8ca732eaf8cf7dd098` |
+
+| S1-119 E119-009 / REUSE-119-E119-009 | C `packages/protocol/src/groups/pty.ts` blob `e0ae521a1fd08e4bcbfeb80e40fae7faeb2ed587`, lines 100–143, bytes [3379,5087) | `7f4fd97f52b5a79267643b8302e428b290ccc0ccda97ccd9819bad3d5561e5f2` |
+
+| S1-119 E119-010 / REUSE-119-E119-010 | C `packages/server/src/handlers/capability-artifacts.ts` blob `2cc453644288633554afb624bee38619b4f242d3`, lines 1–84, bytes [0,5353) | `9aa1dbe1f42608a6d4b09c5c8d3d25c2b72f12f03947e387d274b87d12da8c77` |
+
+| S1-119 E119-011 / REUSE-119-E119-011 | C `packages/server/src/handlers/capability-artifacts.ts` blob `2cc453644288633554afb624bee38619b4f242d3`, lines 121–139, bytes [7094,8319) | `c1a04e199a427d9f0b56dc8ad3fa4fd1d55c189147abf4999fab761af5402e7f` |
+
+| S1-119 E119-012 / REUSE-119-E119-012 | C `packages/server/src/handlers/pty.ts` blob `73f541cb4043dabd70606e3913885e910589f9e0`, lines 1–29, bytes [0,1206) | `829f9fb7fc3bc0cfdfe1cc8b33250477ae645d6628a448f7a0ce68a4df666142` |
+
+| S1-119 E119-013 / REUSE-119-E119-013 | C `packages/server/src/handlers/pty.ts` blob `73f541cb4043dabd70606e3913885e910589f9e0`, lines 114–172, bytes [3745,6553) | `c6b07344170ce3f9e2eddbe9b60a166a2cd3eb642b9a8e0534ff05d2fc3ca94d` |
+
+| S1-119 E119-014 / REUSE-119-E119-014 | C `packages/server/src/middleware/schema-error.ts` blob `d39702b74b11b1ee8e0072903bf1f9f19310da33`, lines 1–20, bytes [0,918) | `cec3dac0a0706af6daa39233b37c453e99b57a234a40ddcd27ef01cb0777ec08` |
+
+| S1-119 E119-015 / REUSE-119-E119-015 | C `packages/server/src/location.ts` blob `7803000eaf97ee24252755dae0eef91e9101fec5`, lines 1–108, bytes [0,4523) | `e8132467eb9291380f2c10064e89305d2451563fe3a0e2cb50d2099cb3f33a0f` |
+
+| S1-119 E119-016 / REUSE-119-E119-016 | C `packages/server/src/middleware/session-location.ts` blob `86d49275ece013a3a1af6a75ed6a5e31d195781b`, lines 1–62, bytes [0,2427) | `107d98617bdfee6dc3aaad704d3e3066c1485a47fe8037a5965047f88e64d004` |
+

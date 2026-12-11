@@ -1,0 +1,146 @@
+{
+  "schema": "genesis.review.disclosure-scan-after-native.v1",
+  "round_id": "S1-121-R2",
+  "custodian": "/root/gene10_custodian",
+  "recorded_at_utc": "2026-12-11T21:27:54.495935+00:00",
+  "state": "PUBLIC_DISCLOSURE_AND_IDENTITY_CHECK_PASSED",
+  "scope": "Only the 14 explicitly designated new paths, including staging/CURRENT.md. This is disclosure/identity review, not a third semantic vote, native admission, process qualification or replay of prepare.",
+  "previous_scan": {
+    "path": "review121-r2/public-material-scan.json",
+    "sha256": "7af38c49108689344f9eac60ad73b5da48dd65d10c8db6415a9cb9245c9c5b35",
+    "unchanged": true
+  },
+  "file_count": 14,
+  "files": [
+    {
+      "path": "review121-r2/build-native-successor.py",
+      "byte_length": 11491,
+      "sha256": "b958d4fb413afcb77ced5dddd880cb48ad3e45c0e31060562457ed083eef05cd",
+      "git_blob_sha": "869b30d7a4b50d986b34f2d59ea0309fd767fec0",
+      "restricted_content_matches": 0,
+      "disclosure_check": "PASS"
+    },
+    {
+      "path": "review121-r2/native-assembly-request.md",
+      "byte_length": 2260,
+      "sha256": "49963cdc8e5515f2a160e2f5b594c84467b83ef25fb2b646cbed6569005f5c9d",
+      "git_blob_sha": "2155838a854251d4eb11a6f5358c1b039c606988",
+      "restricted_content_matches": 0,
+      "disclosure_check": "PASS"
+    },
+    {
+      "path": "review121-r2/result.json",
+      "byte_length": 30932,
+      "sha256": "9305fedbd21510063d484a4206e78be62129a42249d50fab06806d473c15c83d",
+      "git_blob_sha": "e9b8e8890def0113a83d0e1514ef0de282e0fb8c",
+      "restricted_content_matches": 0,
+      "disclosure_check": "PASS"
+    },
+    {
+      "path": "review121-r2/result.md",
+      "byte_length": 7465,
+      "sha256": "3988d5ca4632ce60e637c153d4d2c83ce9138a545fd05b8cd974a6e0d6807c7e",
+      "git_blob_sha": "55c081e88c447b13a286294e5b2cdf6ff938db9b",
+      "restricted_content_matches": 0,
+      "disclosure_check": "PASS"
+    },
+    {
+      "path": "review121-r2/prepare-and-verify-native.py",
+      "byte_length": 8870,
+      "sha256": "e58fb579f623990dd425cb10087f5ccd937135c746a03bb7c6b5906cce943379",
+      "git_blob_sha": "9f8ac3b49802b8a1f6391225aa3699275371bb85",
+      "restricted_content_matches": 0,
+      "disclosure_check": "PASS"
+    },
+    {
+      "path": "review121-r2/native/assembly.json",
+      "byte_length": 4431,
+      "sha256": "1886fec9ea8cde5b9037ffa17505601f10b1b633dce030b28d2da9aa7fdcf9d2",
+      "git_blob_sha": "5a6a4ecb8ce9996d90696440f2c2035645d758c0",
+      "restricted_content_matches": 0,
+      "disclosure_check": "PASS"
+    },
+    {
+      "path": "review121-r2/native/native-package-review121-r2-blocked.json",
+      "byte_length": 812810,
+      "sha256": "7986b06501944998d25cf7b8f226baf5f2934313e36507ad03a11c12516c2c29",
+      "git_blob_sha": "63efa1efa24dd9389a141bb4e9bd57763ed5e4b7",
+      "restricted_content_matches": 0,
+      "disclosure_check": "PASS"
+    },
+    {
+      "path": "review121-r2/native/prepared.json",
+      "byte_length": 550246,
+      "sha256": "84a108964baa8425f99a9467d0d333807ca94ba6b5327365aeed14da063f91e5",
+      "git_blob_sha": "f4614dbcbb8a10aeeae7efc3a28cea393901cb96",
+      "restricted_content_matches": 0,
+      "disclosure_check": "PASS"
+    },
+    {
+      "path": "review121-r2/native/prepare.stdout.json",
+      "byte_length": 440996,
+      "sha256": "5834a680f2d0524fd5d996280a0d5502735958e62090cc341317d6669842ea26",
+      "git_blob_sha": "c7eb37c54ede627a1359f06e8f6e97a43edcdf9d",
+      "restricted_content_matches": 0,
+      "disclosure_check": "PASS"
+    },
+    {
+      "path": "review121-r2/native/prepare.stderr",
+      "byte_length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "restricted_content_matches": 0,
+      "disclosure_check": "PASS"
+    },
+    {
+      "path": "review121-r2/native/prepare-receipt.json",
+      "byte_length": 2138,
+      "sha256": "6f9edbcfbffb20989e0cae5e133d0d060bf35fbb5dba8976bba977f26ecef8dd",
+      "git_blob_sha": "b02dd8289666554b99edb39bd22a37bc4cf66142",
+      "restricted_content_matches": 0,
+      "disclosure_check": "PASS"
+    },
+    {
+      "path": "review121-r2/native/public-cas-results.json",
+      "byte_length": 462537,
+      "sha256": "8501850b302a23df286578497d05c329ee95c1e7f6b6d3563c44a53db6f53d32",
+      "git_blob_sha": "57757c5e3055ebd921866cd2c87443a1735ecb4f",
+      "restricted_content_matches": 0,
+      "disclosure_check": "PASS"
+    },
+    {
+      "path": "review121-r2/native/verification.json",
+      "byte_length": 11497,
+      "sha256": "02a2902ff0f0a0d772c63b56b20077a5ea014dafef407c73beab31a55d398b3a",
+      "git_blob_sha": "8d875c394b2743eee436c594d81e0261273f3a5f",
+      "restricted_content_matches": 0,
+      "disclosure_check": "PASS"
+    },
+    {
+      "path": "staging/CURRENT.md",
+      "byte_length": 164195,
+      "sha256": "c9fa417d37ba139a6259decc500fc28a30142abcfa42a4451561b84b3519575c",
+      "git_blob_sha": "df869394b54d77a4ac1d142b7964f6f26de32ef7",
+      "restricted_content_matches": 0,
+      "disclosure_check": "PASS"
+    }
+  ],
+  "checks": [
+    "All exact file bytes hashed; known result.json/result.md identities matched the operator supplied values.",
+    "Original reserved expected/critical-error formulations searched in raw text, decoded JSON strings, and recognized byte/base64 carriers.",
+    "Original reserved index/oracle/case object structures checked without reproducing their content.",
+    "New result prose, both preparation scripts, assembly request and new CURRENT header read for disclosure; additional JSON scope/provenance text and structures inspected.",
+    "No file outside the explicit public list was newly classified as public; reserved source files were used internally as protected comparison material."
+  ],
+  "newly_approved_for_publication_only_at_listed_identities": true,
+  "reserved_content_or_answers_reproduced_in_receipt": false,
+  "semantic_vote_created": false,
+  "runtime_commands_executed_by_scanner": false,
+  "native_candidate_identity_reported_by_operator": "876afe6972ca95f5c203e84e28868ec7514bbcc2f5510f0164ae9a80dc10dc81",
+  "limitations": [
+    "Disclosure screening is not a formal information-flow proof.",
+    "Large native JSON artifacts were scanned in full and their structures/provenance inspected; this receipt does not claim a new semantic adjudication of their source or runtime results.",
+    "The native verification and prepare results remain their own original operator/runtime records.",
+    "Subsequent changes require a new separate identity/disclosure record; this receipt is immutable."
+  ]
+}

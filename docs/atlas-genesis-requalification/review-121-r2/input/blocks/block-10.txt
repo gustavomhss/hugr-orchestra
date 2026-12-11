@@ -1,0 +1,758 @@
+```typescript
+export const Definitions = Event.inventory(
+  Approval.Presented,
+  Approval.Decided,
+  Approval.Consumed,
+  Approval.Reserved,
+  Approval.ReservedV2,
+  Approval.ConsumedV2,
+  Admission.Decided,
+  PlanRevision.Recorded,
+  PlanRevision.RecordedV2,
+  PlanRevision.RecordedV3,
+  Context.Recorded,
+  Context.RecordedV2,
+  Clarification.Decided,
+  Scope.Decided,
+  Held.Entered,
+  Validation.Recorded,
+  Validation.RecordedV2,
+  Validation.RecordedV3,
+  Review.Received,
+  Review.ReceivedV2,
+  Authorization.Granted,
+  Dispatch.Reserved,
+  Dispatch.ReservedV2,
+  Task.Bound,
+  Task.WorkflowBound,
+  WorkResult.Decided,
+)
+
+/** Maestro events stored and replayed by the host but never part of the public event surface. */
+export const DurableOnlyDefinitions = Event.inventory(Task.WorkflowReviewHeld, Task.WorkflowRebound,
+  Task.WorkflowReviewFindings, Task.ResumeAdmitted)
+```
+
+### C121-D001 — Full-file H/C diff: `packages/schema/AGENTS.md`
+
+Compared complete literal bytes from C121-S022 and C121-S023; derived diff SHA-256 `be315cef8e90a36086b697067d82d0b74e00120311e5b2f9f9d5ecc57d148cc5`. A full file-local comparison does not qualify imported implementations.
+
+```diff
+--- H/packages/schema/AGENTS.md
++++ C/packages/schema/AGENTS.md
+@@ -12,7 +12,7 @@
+ ## Naming
+ 
+ - Contracts are unversioned: use names like `Session`, `Permission`, `Question`, and identifiers like `Permission.Request`.
+-- Do not preserve `V2` as the permanent name for the replacement architecture. Remove `V2` from current namespaces, brands, and identifiers as the contracts are normalized.
++- Do not preserve `V2` as the permanent name for the replacement architecture, and do not add it to new contracts. Some shipped identifiers still carry it, for example the `AgentV2.ID` brand and `AgentV2.Info` identifier in `agent.ts`, the `ModelV2.*` ones in `model.ts`, `SessionV2.Info` in `session.ts` and `QuestionV2.*` in `question.ts`. Those strings are visible in the wire format and the generated clients, so rename one only as a deliberate contract change that runs `bun run generate` in `packages/client` and updates its stored data; never as a drive-by cleanup.
+ - There is no legacy contract subtree. Old stored rows that need reading are decoded privately by the package that imports them (Core's legacy transcript decoder), never through Schema.
+ - `@orchestra/protocol` and `@orchestra/sdk-next` are current `/api/...` surfaces.
+ 
+```
+
+### C121-D002 — Full-file H/C diff: `packages/schema/src/agent.ts`
+
+Compared complete literal bytes from C121-S024 and C121-S008; derived diff SHA-256 `5a9d0e5b086c18ac29f892fde0f68fce135d8d4f36b56e8dd7f0e8f1461fc5b1`. A full file-local comparison does not qualify imported implementations.
+
+```diff
+--- H/packages/schema/src/agent.ts
++++ C/packages/schema/src/agent.ts
+@@ -29,6 +29,8 @@
+   id: ID,
+   /** Display label; the id stays the address. */
+   name: Schema.String.pipe(optional),
++  /** Runtime-managed agents keep their mode and identity; configuration can customize their other settings. */
++  native: Schema.Boolean.pipe(optional),
+   engine: Schema.Literals(["orchestra", "claude-code"]).pipe(optional),
+   model: Model.Ref.pipe(optional),
+   request: Provider.Request,
+@@ -60,6 +62,6 @@
+   .pipe(
+     statics((schema) => ({
+       empty: (id: ID) =>
+-        schema.make({ id, request: { headers: {}, body: {} }, mode: "all", hidden: false, permissions: [] }),
++        schema.make({ id, native: false, request: { headers: {}, body: {} }, mode: "all", hidden: false, permissions: [] }),
+     })),
+   )
+```
+
+### C121-D003 — Full-file H/C diff: `packages/schema/src/atlas-review.ts`
+
+Compared complete literal bytes from C121-S025 and C121-S011; derived diff SHA-256 `7c3f3de462917599844e7c87fc65cc4e1b1349430a09d58e6ca7f273b84f1e28`. A full file-local comparison does not qualify imported implementations.
+
+```diff
+--- H/packages/schema/src/atlas-review.ts
++++ C/packages/schema/src/atlas-review.ts
+@@ -1,4 +1,5 @@
+ import { Schema } from "effect"
++import { optional } from "./schema"
+ 
+ // The wire shapes of the Atlas review routes (DECISIONS.md D31, D35), transcribing
+ // modules/atlas/packages/adapter-io/src/surface/types-review.ts. An absent value is `null` on the wire, never omitted.
+@@ -62,6 +63,8 @@
+   verdict: Schema.Literals(["ratified", "rejected"]),
+   reason: Schema.String,
+   token: Schema.optional(Schema.String),
++  // Existing CLI/API clients may omit this; the workspace supplies the frozen reviewed fact hash.
++  expectedHash: optional(Schema.String.check(Schema.isMinLength(1), Schema.isMaxLength(4096))),
+ })
+ export const AtlasAnswerInput = Schema.Struct({
+   questionId: Schema.String,
+```
+
+### C121-D004 — Full-file H/C diff: `packages/schema/src/atlas-screen.ts`
+
+Compared complete literal bytes from C121-S026 and C121-S012; derived diff SHA-256 `a358b801625da77b54d5934559418f7dbb91dc6f322ab4f1514b6eaf2370bb58`. A full file-local comparison does not qualify imported implementations.
+
+```diff
+--- H/packages/schema/src/atlas-screen.ts
++++ C/packages/schema/src/atlas-screen.ts
+@@ -1,6 +1,8 @@
+ import { Schema } from "effect"
+ import { AtlasDelegateOk, AtlasReview } from "./atlas-review"
+ import { AtlasIndexOk, AtlasMineOk } from "./atlas-setup"
++import { AtlasCatalog, AtlasReadManifest, AtlasReadOperationIdentity } from "./atlas-read"
++import { optional } from "./schema"
+ 
+ // The Atlas screen's wire shapes, shared by the legacy instance routes and the V2 server. They transcribe
+ // modules/atlas/packages/adapter-io/src/surface/types.ts and types-memory.ts field for field; a repository with no
+@@ -85,8 +87,53 @@
+   globs: Strings,
+ }).annotate({ identifier: "AtlasTerritory" })
+ 
++export const AtlasGenesisDigest = Schema.String.check(Schema.isPattern(/^[0-9a-f]{64}$/))
++
++export const AtlasGenesisScope = Schema.Literals([
++  "orchestra.s1",
++  "orchestra.interfaces",
++  "orchestra.s3.agents",
++  "atlas-continuity-rag-genesis",
++  "s5-isolated-20261129",
++])
++
++export const AtlasGenesisKnowledge = Schema.Struct({
++  kind: Schema.Literal("knowledge"),
++  generation: AtlasGenesisDigest,
++  documents: Schema.Array(Schema.Struct({
++    scope: AtlasGenesisScope,
++    key: Schema.String,
++    title: Schema.String,
++    layer: Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 4 })),
++    manifest: AtlasGenesisDigest,
++    artifact: AtlasGenesisDigest,
++    result: AtlasGenesisDigest,
++    body: AtlasGenesisDigest,
++    authority: Schema.String,
++    receipt: AtlasGenesisDigest,
++    reviews: Schema.Array(Schema.Struct({
++      hash: AtlasGenesisDigest,
++      reviewer: Schema.String,
++      provenance: Schema.String,
++    })),
++    inputs: Schema.Array(Schema.Struct({ key: Schema.String, version: AtlasGenesisDigest })),
++    evidence: Strings,
++    gaps: Strings,
++    text: Schema.String,
++  })),
++}).annotate({ identifier: "AtlasGenesisKnowledge" })
++
++export const AtlasGenesisKnowledgeResult = Schema.Union([
++  Schema.Struct({ kind: Schema.Literal("not-configured") }),
++  AtlasGenesisKnowledge,
++]).annotate({ identifier: "AtlasGenesisKnowledgeResult" })
++
+ export const AtlasSnapshot = Schema.Struct({
+   state: Schema.Literal("ok"),
++  // New readers always supply these. Optional on the wire keeps older servers and historical captures readable.
++  readManifest: optional(AtlasReadManifest),
++  readOperation: optional(AtlasReadOperationIdentity),
++  catalog: optional(AtlasCatalog),
+   project: Schema.String,
+   head: Schema.String,
+   builtAt: Schema.String,
+```
+
+### C121-D005 — Full-file H/C diff: `packages/schema/src/board-queue.ts`
+
+Compared complete literal bytes from C121-S027 and C121-S013; derived diff SHA-256 `49492206f02f9dca0e2387316b6cb6403cfb1fd6995e2d3998f1fc8bed08a374`. A full file-local comparison does not qualify imported implementations.
+
+```diff
+--- H/packages/schema/src/board-queue.ts
++++ C/packages/schema/src/board-queue.ts
+@@ -75,6 +75,32 @@
+ export const AttemptOutcome = Schema.Literals(["merged", "ejected", "failed", "superseded", "cut"])
+ export type AttemptOutcome = typeof AttemptOutcome.Type
+ 
++/** Host-produced identity of the scope actually checked. Legacy rows have no receipt and cannot prove coverage. */
++export const CheckReceipt = Schema.Union([
++  Schema.Struct({
++    kind: Schema.Literal("scoped"),
++    baseSha: Schema.String,
++    planSha: Schema.String,
++    required: Schema.Array(Schema.String),
++    package: Schema.NullOr(Schema.String),
++    files: Schema.Array(Schema.String),
++  }),
++  Schema.Struct({
++    kind: Schema.Literal("workflow"),
++    requestId: Schema.String,
++    requestInput: Schema.String,
++    scopeSha: Schema.String,
++    workflowSha: Schema.String,
++    inputs: Schema.Record(Schema.String, Schema.String),
++    expectedJobs: Schema.Array(Schema.String),
++    runId: Schema.NullOr(PositiveInt),
++    runAttempt: Schema.NullOr(PositiveInt),
++    jobs: Schema.Array(Schema.Struct({ id: PositiveInt, name: Schema.String, conclusion: Schema.NullOr(Schema.String) })),
++    artifact: Schema.NullOr(Schema.Struct({ id: PositiveInt, digest: Schema.String })),
++  }),
++]).annotate({ identifier: "Board.CheckReceipt" })
++export type CheckReceipt = typeof CheckReceipt.Type
++
+ /** One pass or fail fact, keyed by the tree it ran on. `board_ci_run` keeps the billing next to it. */
+ export const Check = Schema.Struct({
+   id: CheckID,
+@@ -88,6 +114,7 @@
+   failing: Schema.Array(Schema.String),
+   startedAt: Schema.Finite,
+   endedAt: Schema.NullOr(Schema.Finite),
++  receipt: Schema.NullOr(CheckReceipt).pipe(optional),
+ }).annotate({ identifier: "Board.Check" })
+ export type Check = typeof Check.Type
+ 
+```
+
+### C121-D006 — Full-file H/C diff: `packages/schema/src/board.ts`
+
+Compared complete literal bytes from C121-S028 and C121-S019; derived diff SHA-256 `3b84dde904a0191b82228bf9bf4048bd0362bd8cb47f0ea5bac2b9b470d62464`. A full file-local comparison does not qualify imported implementations.
+
+```diff
+--- H/packages/schema/src/board.ts
++++ C/packages/schema/src/board.ts
+@@ -7,6 +7,7 @@
+ import { NonNegativeInt, optional, PositiveInt, statics } from "./schema"
+ import { Ledger, PrRecord, PushState, QueueState } from "./board-queue"
+ export * from "./board-queue"
++export * from "./board-execution"
+ 
+ // The Projects board: Maestro plans projects, epics, issues and steps; the owner answers, comments, attaches,
+ // undoes, pauses and holds. "Project" elsewhere is the git repo, so board types are always Board.*.
+@@ -111,7 +112,7 @@
+ })
+ export type AttachmentKind = typeof AttachmentKind.Type
+ 
+-export const Actor = Schema.Literals(["maestro", "owner", "github"]).annotate({ identifier: "Board.Actor" })
++export const Actor = Schema.Literals(["maestro", "owner", "github", "seat"]).annotate({ identifier: "Board.Actor" })
+ export type Actor = typeof Actor.Type
+ 
+ export const Action = Schema.Literals([
+@@ -120,6 +121,7 @@
+   "issue.create",
+   "issue.update",
+   "issue.move",
++  "issue.move.request",
+   "steps.set",
+   "question.ask",
+   "question.withdraw",
+@@ -168,6 +170,10 @@
+   githubState: GithubState,
+   githubError: Schema.NullOr(Schema.String),
+   githubSyncedAt: Schema.NullOr(Schema.Finite),
++  /** The review tier the owner pinned (`review.tier`); null pins none. */
++  reviewTier: Schema.NullOr(Schema.String),
++  /** Review lanes or checks the owner accepts as unavailable (`review.acceptedUnavailable`). */
++  reviewAcceptedUnavailable: Schema.Array(Schema.String),
+ }).annotate({ identifier: "Board.Project" })
+ 
+ export interface Epic extends Schema.Schema.Type<typeof Epic> {}
+@@ -257,6 +263,9 @@
+   author: Schema.String,
+   /** Null on a plain note; set on a host-written thread note, which is read-only. */
+   kind: Schema.NullOr(NoteKind),
++  /** Host-recorded association; omitted on old wire payloads and null on unassociated historical notes. */
++  attempt: Schema.NullOr(PositiveInt).pipe(optional),
++  sessionID: Schema.NullOr(Schema.String).pipe(optional),
+   body: Schema.String,
+   timeCreated: Schema.Finite,
+ }).annotate({ identifier: "Board.Note" })
+@@ -706,10 +715,12 @@
+ }).annotate({ identifier: "Board.AttachmentInput" })
+ export type AttachmentInput = typeof AttachmentInput.Type
+ 
+-/** Target date and budget of a project; omitted fields stay, null clears one. Owner route. */
++/** Target date, budget and review settings of a project; omitted fields stay, null clears one. Owner route. */
+ export const SettingsInput = Schema.Struct({
+   target_date: Schema.NullOr(Schema.Finite).pipe(optional),
+   budget_usd: Schema.NullOr(Schema.Finite.check(Schema.isGreaterThanOrEqualTo(0))).pipe(optional),
++  review_tier: Schema.NullOr(Schema.String).pipe(optional),
++  review_accepted_unavailable: Schema.NullOr(Schema.Array(Schema.String)).pipe(optional),
+   reason: Schema.String.pipe(optional),
+ }).annotate({ identifier: "Board.SettingsInput" })
+ export type SettingsInput = typeof SettingsInput.Type
+@@ -719,6 +730,8 @@
+   project: Key,
+   target_date: Schema.NullOr(Schema.Finite).pipe(optional),
+   budget_usd: Schema.NullOr(Schema.Finite.check(Schema.isGreaterThanOrEqualTo(0))).pipe(optional),
++  review_tier: Schema.NullOr(Schema.String).pipe(optional),
++  review_accepted_unavailable: Schema.NullOr(Schema.Array(Schema.String)).pipe(optional),
+   reason: Reason,
+ }).annotate({ identifier: "Board.SettingsToolInput" })
+ export type SettingsToolInput = typeof SettingsToolInput.Type
+```
+
+### C121-D007 — Full-file H/C diff: `packages/schema/src/durable-event-manifest.ts`
+
+Compared complete literal bytes from C121-S029 and C121-S030; derived diff SHA-256 `c58f7ddb6ad6f2f262d31ef10eb8249ac2a2c57ac0f33f84af579ae8cc00a668`. A full file-local comparison does not qualify imported implementations.
+
+```diff
+--- H/packages/schema/src/durable-event-manifest.ts
++++ C/packages/schema/src/durable-event-manifest.ts
+@@ -5,6 +5,7 @@
+ import { RelayHook } from "./relay-hook"
+ import { ResearchEvent } from "./research-event"
+ import { SessionEvent } from "./session-event"
++import { ReviewPrecisionEvent } from "./review-precision-event"
+ 
+ export const SessionDurable = {
+   definitions: Event.durable(SessionEvent.DurableDefinitions),
+@@ -17,4 +18,5 @@
+   ...MaestroEvent.DurableOnlyDefinitions,
+   ...RelayHook.Definitions,
+   ...ResearchEvent.Definitions,
++  ...ReviewPrecisionEvent.Definitions,
+ ])
+```
+
+### C121-D008 — Full-file H/C diff: `packages/schema/src/index.ts`
+
+Compared complete literal bytes from C121-S031 and C121-S018; derived diff SHA-256 `83126de87e9bcb10f0f667502a393ea87c0f920396ced869e36940f925b18056`. A full file-local comparison does not qualify imported implementations.
+
+```diff
+--- H/packages/schema/src/index.ts
++++ C/packages/schema/src/index.ts
+@@ -1,3 +1,4 @@
++export { ActivityMonitor } from "./activity-monitor"
+ export { Agent } from "./agent"
+ export { Actions } from "./actions"
+ export { AgentFile } from "./agent-file"
+@@ -16,6 +17,7 @@
+ export { Lsp } from "./lsp"
+ export { MaestroEvent } from "./maestro-event"
+ export { Model } from "./model"
++export { ModelExecution } from "./model-execution"
+ export { Permission } from "./permission"
+ export { PermissionSaved } from "./permission-saved"
+ export { Project } from "./project"
+@@ -29,6 +31,7 @@
+ export { Session } from "./session"
+ export { SessionInput } from "./session-input"
+ export { SessionMessage } from "./session-message"
++export { SessionRecovery } from "./session-recovery"
+ export { Skill } from "./skill"
+ export { Pty } from "./pty"
+ export { PtyTicket } from "./pty-ticket"
+```
+
+### C121-D009 — Full-file H/C diff: `packages/schema/src/lean-engine.ts`
+
+Compared complete literal bytes from C121-S032 and C121-S014; derived diff SHA-256 `b8cc9a44a39e8817ab8cbfb738747c59fb100197eac7a07f5757b3f5a151071a`. A full file-local comparison does not qualify imported implementations.
+
+```diff
+--- H/packages/schema/src/lean-engine.ts
++++ C/packages/schema/src/lean-engine.ts
+@@ -3,7 +3,11 @@
+ export const legacy = "hugr-lean@0.2.0:4e46ae0534937bdf" as const
+ /** Lossless 0.2.0 engine; its saved decisions stay decodable after the 0.4.0 upgrade. */
+ export const lossless = "hugr-lean@0.2.0:369206cd0a468904" as const
++/** Historical engine stamps for saved decisions. */
++const v040 = "hugr-lean@0.4.0:5ff983c58aa056d8" as const
++const v041 = "hugr-lean@0.4.1:c950d03e77a86190" as const
++const v050 = "hugr-lean@0.5.0:0fef86eb7c39edcd" as const
+ /** Parent updates this only after verifying the immutable package artifact (sha256 prefix). */
+-export const current = "hugr-lean@0.4.0:5ff983c58aa056d8" as const
+-export type ID = typeof legacy | typeof lossless | typeof current
+-export const accepted: readonly string[] = Object.freeze([legacy, lossless, current])
++export const current = "hugr-lean@0.6.0:72b237195ec3fc2" as const
++export type ID = typeof legacy | typeof lossless | typeof v040 | typeof v041 | typeof v050 | typeof current
++export const accepted: readonly string[] = Object.freeze([legacy, lossless, v040, v041, v050, current])
+```
+
+### C121-D010 — Full-file H/C diff: `packages/schema/src/llm.ts`
+
+Compared complete literal bytes from C121-S033 and C121-S009; derived diff SHA-256 `fbc704043ab912134413d6f681d4a7c02a810d1a54af4370e40a03d952204722`. A full file-local comparison does not qualify imported implementations.
+
+```diff
+--- H/packages/schema/src/llm.ts
++++ C/packages/schema/src/llm.ts
+@@ -2,6 +2,27 @@
+ 
+ import { Schema } from "effect"
+ import { optional } from "./schema"
++
++export class GenerationOptions extends Schema.Class<GenerationOptions>("LLM.GenerationOptions")({
++  maxTokens: Schema.optional(Schema.Number),
++  temperature: Schema.optional(Schema.Number),
++  topP: Schema.optional(Schema.Number),
++  topK: Schema.optional(Schema.Number),
++  frequencyPenalty: Schema.optional(Schema.Number),
++  presencePenalty: Schema.optional(Schema.Number),
++  seed: Schema.optional(Schema.Number),
++  stop: Schema.optional(Schema.Array(Schema.String)),
++}) {}
++
++export namespace GenerationOptions {
++  export type Input = GenerationOptions | ConstructorParameters<typeof GenerationOptions>[0]
++
++  /** Normalize generation option input into the canonical `GenerationOptions` class. */
++  export const make = (input: Input = {}) => (input instanceof GenerationOptions ? input : new GenerationOptions(input))
++}
++
++export const ProviderOptions = Schema.Record(Schema.String, Schema.Record(Schema.String, Schema.Unknown))
++export type ProviderOptions = Schema.Schema.Type<typeof ProviderOptions>
+ 
+ export const ProviderMetadata = Schema.Record(Schema.String, Schema.Record(Schema.String, Schema.Unknown)).annotate({
+   identifier: "LLM.ProviderMetadata",
+```
+
+### C121-D011 — Full-file H/C diff: `packages/schema/src/maestro-event.ts`
+
+Compared complete literal bytes from C121-S034 and C121-S021; derived diff SHA-256 `556929f0674eeb2a1af6bc5a66fcdd67fe09474cbff29e8119b4eeabfd36e555`. A full file-local comparison does not qualify imported implementations.
+
+```diff
+--- H/packages/schema/src/maestro-event.ts
++++ C/packages/schema/src/maestro-event.ts
+@@ -2,10 +2,13 @@
+ 
+ import { Event } from "./event"
+ import { Schema } from "effect"
+-import { NonNegativeInt, PositiveInt, optional, statics } from "./schema"
++import { NonNegativeInt, optional, statics } from "./schema"
+ import { MaestroContext } from "./maestro-context"
++import { Review } from "./maestro-review"
+ import { RelayArm } from "./relay-arm"
+ import { UpstreamAttribution } from "./upstream-attribution"
++
++export { Review }
+ 
+ export namespace Approval {
+   export const Presented = Event.define({
+@@ -471,67 +474,6 @@
+   export type RecordedV3 = typeof RecordedV3.Type
+ }
+ 
+-export namespace Review {
+-  export const Received = Event.define({
+-    type: "maestro.review.received",
+-    durable: { version: 1, aggregate: "sessionID" },
+-    schema: {
+-      sessionID: Schema.NonEmptyString,
+-      projectID: Schema.NonEmptyString,
+-      validationRecordID: Schema.NonEmptyString,
+-      workCardHash: Schema.NonEmptyString,
+-      routedMemberID: Schema.NonEmptyString,
+-      rosterHash: Schema.NonEmptyString,
+-      grantHash: Schema.NonEmptyString,
+-      reviewPolicyHash: Schema.NonEmptyString,
+-      actor: Schema.Struct({
+-        version: Schema.Literal("rfc8785-v1"),
+-        bytes: Schema.NonEmptyString,
+-        sha256: Schema.String.check(Schema.isPattern(/^[0-9a-f]{64}$/)),
+-      }),
+-      reviewerID: Schema.Literal("lucy"),
+-      reviewMethodVersion: Schema.NonEmptyString,
+-      artifact: Schema.Struct({
+-        workCardHash: Schema.String.check(Schema.isPattern(/^[0-9a-f]{64}$/)),
+-        sha256: Schema.String.check(Schema.isPattern(/^[0-9a-f]{64}$/)),
+-        baseSHA: Schema.NonEmptyString,
+-        headSHA: Schema.NonEmptyString,
+-        worktree: Schema.NonEmptyString,
+-        changedPaths: Schema.Array(Schema.NonEmptyString),
+-        bytes: Schema.NonEmptyString,
+-      }),
+-      verdict: Schema.Literals(["APPROVE", "FIX_FIRST", "REJECT"]),
+-      findings: Schema.Array(
+-        Schema.Struct({ path: Schema.NonEmptyString, line: PositiveInt, message: Schema.NonEmptyString }),
+-      ),
+-    },
+-  })
+-  export type Received = typeof Received.Type
+-
+-  // Binds the receipt to the reviewed diff by digest; the server recomputes the diff, so the bytes
+-  // never have to travel through the model or into the event log.
+-  export const ReceivedV2 = Event.define({
+-    type: Received.type,
+-    durable: { version: 2, aggregate: "sessionID" },
+-    schema: {
+-      ...Received.data.fields,
+-      artifact: Schema.Struct({
+-        workCardHash: Schema.String.check(Schema.isPattern(/^[0-9a-f]{64}$/)),
+-        sha256: Schema.String.check(Schema.isPattern(/^[0-9a-f]{64}$/)),
+-        baseSHA: Schema.NonEmptyString,
+-        headSHA: Schema.NonEmptyString,
+-        worktree: Schema.NonEmptyString,
+-        changedPaths: Schema.Array(Schema.NonEmptyString),
+-      }),
+-      // `plan` judges the plan and its committed diff before approval. `code` judges the workers' uncommitted result:
+-      // its artifact `baseSHA` is the plan review's head and `headSHA` the result written as a Git tree. Receipts
+-      // recorded before stages existed carry none and read as `plan`.
+-      stage: optional(Schema.Literals(["plan", "code"])),
+-    },
+-  })
+-  export type ReceivedV2 = typeof ReceivedV2.Type
+-}
+-
+ export namespace Authorization {
+   export const Granted = Event.define({
+     type: "maestro.authorization.granted",
+```
+
+### C121-D012 — Full-file H/C diff: `packages/schema/src/model.ts`
+
+Compared complete literal bytes from C121-S035 and C121-S010; derived diff SHA-256 `6aea4d8f881bd89f886cb533e9cddb2469915295c2b0e3a292d1cce98435e68e`. A full file-local comparison does not qualify imported implementations.
+
+```diff
+--- H/packages/schema/src/model.ts
++++ C/packages/schema/src/model.ts
+@@ -3,6 +3,7 @@
+ import { Schema } from "effect"
+ import { optional } from "./schema"
+ import { Provider } from "./provider"
++import { GenerationOptions, ProviderOptions } from "./llm"
+ import { statics } from "./schema"
+ 
+ export const ID = Schema.String.pipe(Schema.brand("ModelV2.ID"))
+@@ -71,6 +72,8 @@
+   variants: Schema.Struct({
+     id: VariantID,
+     ...Provider.Request.fields,
++    generation: GenerationOptions.annotate({ parseOptions: { onExcessProperty: "error" } }).pipe(optional),
++    providerOptions: ProviderOptions.pipe(optional),
+   }).pipe(Schema.Array),
+   time: Schema.Struct({
+     released: Schema.Finite,
+```
+
+### C121-D013 — Full-file H/C diff: `packages/schema/src/permission.ts`
+
+Compared complete literal bytes from C121-S036 and C121-S016; derived diff SHA-256 `f6f4c84a38885ed725820f84aa71eeb391343055b9de13aeeba3ee723c1a53f0`. A full file-local comparison does not qualify imported implementations.
+
+```diff
+--- H/packages/schema/src/permission.ts
++++ C/packages/schema/src/permission.ts
+@@ -36,6 +36,11 @@
+   ...RequestFields,
+ }).annotate({ identifier: "PermissionV2.Request" })
+ export interface Request extends Schema.Schema.Type<typeof Request> {}
++
++/** ToolSafety approvals require a reply from the owner in this invocation. */
++export function requiresOwnerReply(request: Pick<Request, "metadata">) {
++  return request.metadata?.nativeSafety === true || request.metadata?.action === "relay_hook"
++}
+ 
+ export const Reply = Schema.Literals(["once", "always", "reject"]).annotate({ identifier: "PermissionV2.Reply" })
+ export type Reply = typeof Reply.Type
+```
+
+### C121-D014 — Full-file H/C diff: `packages/schema/src/rag-studio.ts`
+
+Compared complete literal bytes from C121-S037 and C121-S017; derived diff SHA-256 `9bf1de3af754fe94c1d5bff4fb1534ff6988db1f40053b3f54edefe54e1070bb`. A full file-local comparison does not qualify imported implementations.
+
+```diff
+--- H/packages/schema/src/rag-studio.ts
++++ C/packages/schema/src/rag-studio.ts
+@@ -20,7 +20,32 @@
+ export const Fill = Schema.Literals(["complete", "failed"]).annotate({ identifier: "RagStudioFill" })
+ export type Fill = typeof Fill.Type
+ 
+-export const PipelineField = Schema.Literals(["parser", "boundary", "tokenizer", "k"]).annotate({
++export const NumericType = Schema.Literals(["float32", "int8", "binary"]).annotate({
++  identifier: "RagStudioNumericType",
++})
++export type NumericType = typeof NumericType.Type
++
++export const Metric = Schema.Literals(["cosine", "dot", "distance"]).annotate({
++  identifier: "RagStudioMetric",
++})
++export type Metric = typeof Metric.Type
++
++export const Sense = Schema.Literals(["off", "missing", "fused"]).annotate({
++  identifier: "RagStudioSense",
++})
++export type Sense = typeof Sense.Type
++
++export const PipelineField = Schema.Literals([
++  "parser",
++  "boundary",
++  "tokenizer",
++  "k",
++  "embedding_model",
++  "query_model",
++  "dimension",
++  "numeric_type",
++  "metric",
++]).annotate({
+   identifier: "RagStudioPipelineField",
+ })
+ export type PipelineField = typeof PipelineField.Type
+@@ -50,7 +75,12 @@
+   boundary: Schema.String,
+   tokenizer: Schema.String,
+   lexical: Schema.Literal(true),
+-  embedding: Schema.Literal(false),
++  embedding: Schema.Boolean,
++  embeddingModel: Schema.String,
++  queryModel: Schema.String,
++  dimension: Schema.Int,
++  numericType: NumericType,
++  metric: Metric,
+   k: Schema.Int,
+ }).annotate({ identifier: "RagStudioPipeline" })
+ 
+@@ -89,9 +119,13 @@
+   promptText: Schema.String,
+   promptChunkIds: Schema.Array(Schema.String),
+   retrievalOptional: Schema.Boolean,
++  sense: Sense,
+ }).annotate({ identifier: "RagStudioQuestionResult" })
+ 
+-export const AdmitResult = Schema.Union([Source, Schema.Struct({ refused: Schema.Literals(["atlas", "permission"]) })]).annotate({
++export const AdmitResult = Schema.Union([
++  Source,
++  Schema.Struct({ refused: Schema.Literals(["atlas", "permission"]) }),
++]).annotate({
+   identifier: "RagStudioAdmitResult",
+ })
+ export type AdmitResult = typeof AdmitResult.Type
+@@ -144,6 +178,7 @@
+     questions: Schema.Array(
+       Schema.Struct({
+         id: Schema.String,
++        text: Schema.String,
+         startChanged: Schema.Boolean,
+         endChanged: Schema.Boolean,
+         textChanged: Schema.Boolean,
+@@ -159,7 +194,10 @@
+ export type PassInput = typeof PassInput.Type
+ 
+ export const PassResult = Schema.Union([
+-  Schema.Struct({ pass: Schema.Literal("redo_numbers"), result: Schema.Literal("not_applicable") }),
++  Schema.Struct({
++    pass: Schema.Literal("redo_numbers"),
++    result: Schema.Literals(["not_applicable", "no_key"]),
++  }),
+   Schema.Struct({ pass: PassName, fill: Fill }),
+ ]).annotate({ identifier: "RagStudioPassResult" })
+ export type PassResult = typeof PassResult.Type
+```
+
+### C121-D015 — Full-file H/C diff: `packages/schema/src/session-event.ts`
+
+Compared complete literal bytes from C121-S038 and C121-S020; derived diff SHA-256 `de2e930dac829be9dca5b0638f93c88be2ca41def870cb9156a6ea0f4234998c`. A full file-local comparison does not qualify imported implementations.
+
+```diff
+--- H/packages/schema/src/session-event.ts
++++ C/packages/schema/src/session-event.ts
+@@ -225,6 +225,7 @@
+       assistantMessageID: SessionMessage.ID,
+       finish: Schema.String,
+       cost: Schema.Finite,
++      costSource: SessionMessage.CostSource.pipe(optional),
+       /** Absent in historical events: billing availability was not captured. */
+       usageKnown: Schema.Boolean.pipe(optional),
+       tokens: Schema.Struct({
+@@ -492,6 +493,18 @@
+     },
+   })
+   export type Ended = typeof Ended.Type
++
++  export const Failed = Event.define({
++    type: "session.next.compaction.failed",
++    ...options,
++    schema: {
++      ...Base,
++      messageID: SessionMessage.ID,
++      reason: Started.data.fields.reason,
++      error: UnknownError,
++    },
++  })
++  export type Failed = typeof Failed.Type
+ }
+ 
+ export namespace RevertEvent {
+@@ -540,6 +553,7 @@
+   Retried,
+   Compaction.Started,
+   Compaction.Ended,
++  Compaction.Failed,
+   RevertEvent.Staged,
+   RevertEvent.Cleared,
+   RevertEvent.Committed,
+@@ -581,6 +595,7 @@
+   Compaction.Started,
+   Compaction.Delta,
+   Compaction.Ended,
++  Compaction.Failed,
+   RevertEvent.Staged,
+   RevertEvent.Cleared,
+   RevertEvent.Committed,
+```
+
+### C121-D016 — Full-file H/C diff: `packages/schema/src/session-message.ts`
+
+Compared complete literal bytes from C121-S039 and C121-S006; derived diff SHA-256 `f0b92a230cd5a8e3d5c4866773a6072d64bb49a09f71bbbc628931bf213dc413`. A full file-local comparison does not qualify imported implementations.
+
+```diff
+--- H/packages/schema/src/session-message.ts
++++ C/packages/schema/src/session-message.ts
+@@ -168,6 +168,8 @@
+ export type AssistantContent = AssistantText | AssistantReasoning | AssistantTool
+ 
+ export interface Assistant extends Schema.Schema.Type<typeof Assistant> {}
++/** Where the stored USD value came from, not an attestation of an invoiced charge. */
++export const CostSource = Schema.Literals(["provider", "catalog", "unavailable"]).annotate({ identifier: "Session.Message.CostSource" })
+ export const Assistant = Schema.Struct({
+   ...Base,
+   type: Schema.Literal("assistant"),
+@@ -181,6 +183,8 @@
+   }).pipe(optional),
+   finish: Schema.String.pipe(optional),
+   cost: Schema.Finite.pipe(optional),
++  costSource: CostSource.pipe(optional),
++  usageKnown: Schema.Boolean.pipe(optional),
+   tokens: Schema.Struct({
+     input: Schema.Finite,
+     output: Schema.Finite,
+```
+
+### C121-D017 — Full-file H/C diff: `packages/schema/src/skill.ts`
+
+Compared complete literal bytes from C121-S040 and C121-S015; derived diff SHA-256 `373fd3894b0644ef13cf848766a48cc19754e763a93241a2610709969b7845a6`. A full file-local comparison does not qualify imported implementations.
+
+```diff
+--- H/packages/schema/src/skill.ts
++++ C/packages/schema/src/skill.ts
+@@ -28,6 +28,17 @@
+   /** Last modification time (ms) of the skill file, for optimistic concurrency on save. */
+   mtime: Schema.Finite.pipe(optional),
+ }).annotate({ identifier: "SkillV2.Info" })
++
++export interface Metadata extends Schema.Schema.Type<typeof Metadata> {}
++/** Catalog fields only; load the body by exact registered name when it is needed. */
++export const Metadata = Schema.Struct({
++  name: Info.fields.name,
++  description: Info.fields.description,
++  slash: Info.fields.slash,
++  internal: Info.fields.internal,
++  location: Info.fields.location,
++  mtime: Info.fields.mtime,
++}).annotate({ identifier: "SkillV2.Metadata" })
+ 
+ export interface SaveInput extends Schema.Schema.Type<typeof SaveInput> {}
+ export const SaveInput = Schema.Struct({
+```
+
+### C121-D018 — Full-file H/C diff: `packages/schema/test/event-manifest.test.ts`
+
+Compared complete literal bytes from C121-S041 and C121-S042; derived diff SHA-256 `c965c5149e25feae1558ddec5760462f268f501d176afe6421871e173d0bc13c`. A full file-local comparison does not qualify imported implementations.
+

@@ -1,0 +1,777 @@
+
+## REUSE-120-R046
+
+{
+  "id": "REUSE-120-R046",
+  "kind": "PREVIOUSLY_DELIVERED_DERIVED_DIFF_OF_LITERAL_RANGES",
+  "historical_source": {
+    "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+    "path": "packages/client/src/generated/.httpapi-codegen.json",
+    "git_blob_sha": "190f92c2c10e6b0126e10ef23b217ef33688dd68",
+    "sha256": "8c3b0fc3a95aed8ba5a2efe2033addb2e753444a15bc4b308f5deb618096b243",
+    "byte_length": 1086,
+    "local_source_path": "_work/review120-capture/old-promise-manifest.source"
+  },
+  "current_source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/src/generated/.httpapi-codegen.json",
+    "git_blob_sha": "9fcb59790658a841edc7ba21ed8b2576f398c04b",
+    "sha256": "f76d26c34fbc7f0341c4f40f9d7ce983e320721740d384877c81d0e3a1366a07",
+    "byte_length": 1445,
+    "local_source_path": "_inputs/review118-current/packages/client/src/generated/.httpapi-codegen.json"
+  },
+  "old_byte_start": 0,
+  "old_byte_end_exclusive": 1086,
+  "new_byte_start": 0,
+  "new_byte_end_exclusive": 1445,
+  "byte_length": 655,
+  "sha256": "a86bf31db23dd02465eab669a28da211d333e79594d5b104cd6d5bcf2dedb7d3",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:2640"
+}
+
+````
+--- S120-036:X050
++++ S120-037:X051
+@@ -29,10 +29,25 @@
+   "actionsWorkflows-types-part-2.ts",
+   "actionsWorkflows-types.ts",
+   "actionsWorkflows.ts",
++  "activity-types-part-1.ts",
++  "activity-types-part-2.ts",
++  "activity-types.ts",
++  "activity.ts",
++  "atlas-types-part-1.ts",
++  "atlas-types-part-2.ts",
++  "atlas-types-part-3.ts",
++  "atlas-types-part-4.ts",
++  "atlas-types-part-5.ts",
++  "atlas-types-part-6.ts",
++  "atlas-types-part-7.ts",
++  "atlas-types.ts",
++  "atlas.ts",
+   "client-error.ts",
+   "client.ts",
+   "errors.ts",
+   "index.ts",
++  "models-types.ts",
++  "models.ts",
+   "request.ts",
+   "research-types.ts",
+   "research.ts",
+````
+
+## REUSE-120-R047
+
+{
+  "id": "REUSE-120-R047",
+  "kind": "PREVIOUSLY_DELIVERED_DERIVED_DIFF_OF_LITERAL_RANGES",
+  "historical_source": {
+    "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+    "path": "packages/client/src/generated-effect/.httpapi-codegen.json",
+    "git_blob_sha": "4caf4225fe4d24c569bcdc5b4c4310580cea4bbb",
+    "sha256": "4e839ccacb669ba2392da1a5173c08c6636c0b64f86f8faa79b0051969bd7285",
+    "byte_length": 300,
+    "local_source_path": "_work/review120-capture/old-effect-manifest.source"
+  },
+  "current_source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/src/generated-effect/.httpapi-codegen.json",
+    "git_blob_sha": "649f772e74fe8eec764fe221700d11853962d9c6",
+    "sha256": "295e1aafa18f26d118427a95df3d4c3898c8c6f167ee4ac929c3e80f83297182",
+    "byte_length": 346,
+    "local_source_path": "_inputs/review118-current/packages/client/src/generated-effect/.httpapi-codegen.json"
+  },
+  "old_byte_start": 0,
+  "old_byte_end_exclusive": 300,
+  "new_byte_start": 0,
+  "new_byte_end_exclusive": 346,
+  "byte_length": 269,
+  "sha256": "ec86b592882d38791b74af55df2faad9a347dddfa0a6aea413b327e8d83391dd",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:2676"
+}
+
+````
+--- S120-038:X052
++++ S120-039:X053
+@@ -8,9 +8,12 @@
+   "actionsSource.ts",
+   "actionsTransfers.ts",
+   "actionsWorkflows.ts",
++  "activity.ts",
++  "atlas.ts",
+   "client-error.ts",
+   "client.ts",
+   "index.ts",
++  "models.ts",
+   "research.ts",
+   "schedules.ts"
+ ]
+````
+
+## REUSE-120-R048
+
+{
+  "id": "REUSE-120-R048",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/sdk-next/test/import-boundaries.test.ts",
+    "git_blob_sha": "67768189e194eafe084bd2296ca9075e69ac8a4b",
+    "sha256": "63a01bae854c4bf01c5a88e5230179268c59e3adad4d66bda0b56c51eb6804a4",
+    "byte_length": 1906,
+    "local_source_path": "_inputs/review118-current/packages/sdk-next/test/import-boundaries.test.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 1906,
+  "byte_length": 1906,
+  "sha256": "63a01bae854c4bf01c5a88e5230179268c59e3adad4d66bda0b56c51eb6804a4",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:2701"
+}
+
+````
+import { expect, test } from "bun:test"
+import { mkdtemp, rm } from "node:fs/promises"
+import { join, resolve, sep } from "node:path"
+
+const directory = resolve(import.meta.dir, "..")
+const client = resolve(import.meta.dir, "../../client")
+const core = resolve(import.meta.dir, "../../core")
+const server = resolve(import.meta.dir, "../../server")
+
+test("bundles the client and in-memory host", async () => {
+  const inputs = await bundleInputs()
+
+  expect(within(inputs, client).length).toBeGreaterThan(0)
+  expect(within(inputs, core).length).toBeGreaterThan(0)
+  expect(within(inputs, server).length).toBeGreaterThan(0)
+})
+
+async function bundleInputs() {
+  const temporary = await mkdtemp(join(import.meta.dir, ".import-boundary-"))
+  const entrypoint = join(temporary, "index.ts")
+  const metafile = join(temporary, "meta.json")
+  try {
+    await Bun.write(entrypoint, 'export * from "@orchestra/sdk-next"')
+    const child = Bun.spawn(
+      [
+        process.execPath,
+        "build",
+        entrypoint,
+        "--target=bun",
+        "--format=esm",
+        "--packages=bundle",
+        `--metafile=${metafile}`,
+        `--outdir=${join(temporary, "out")}`,
+      ],
+      { cwd: directory, stdout: "pipe", stderr: "pipe" },
+    )
+    const [exitCode, stdout, stderr] = await Promise.all([
+      child.exited,
+      new Response(child.stdout).text(),
+      new Response(child.stderr).text(),
+    ])
+    if (exitCode !== 0) throw new Error(stdout + stderr)
+    const metadata = await Bun.file(metafile).json()
+    return Object.keys(metadata.inputs).map((input) => resolve(directory, input))
+  } finally {
+    await rm(temporary, { recursive: true, force: true })
+  }
+}
+
+function within(inputs: ReadonlyArray<string>, directory: string) {
+  const prefix = directory.endsWith(sep) ? directory : directory + sep
+  return inputs.filter((input) => input === directory || input.startsWith(prefix))
+}
+````
+
+## REUSE-120-R049
+
+{
+  "id": "REUSE-120-R049",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/server/test/client-contract-identity.test.ts",
+    "git_blob_sha": "6438c7f63dc24ec9406f56be0f451c0e9c49bf9c",
+    "sha256": "122799d92aee38fdf9a64316bcf31861df53fcf9d484cdda1566f0c559a151b9",
+    "byte_length": 3077,
+    "local_source_path": "_inputs/review118-current/packages/server/test/client-contract-identity.test.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 3077,
+  "byte_length": 3077,
+  "sha256": "122799d92aee38fdf9a64316bcf31861df53fcf9d484cdda1566f0c559a151b9",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:2764"
+}
+
+````
+import { expect, test } from "bun:test"
+import { Schema } from "effect"
+import { AgentV2 } from "@orchestra/core/agent"
+import { Location as CoreLocation } from "@orchestra/core/location"
+import { ModelV2 } from "@orchestra/core/model"
+import { SessionV2 } from "@orchestra/core/session"
+import { SessionInput as CoreSessionInput } from "@orchestra/core/session/input"
+import { SessionMessage as CoreSessionMessage } from "@orchestra/core/session/message"
+import { Prompt as CorePrompt } from "@orchestra/core/session/prompt"
+import { Agent } from "@orchestra/schema/agent"
+import { Location } from "@orchestra/schema/location"
+import { Model } from "@orchestra/schema/model"
+import { Project } from "@orchestra/schema/project"
+import { Provider } from "@orchestra/schema/provider"
+import { Prompt } from "@orchestra/schema/prompt"
+import { Session } from "@orchestra/schema/session"
+import { SessionInput } from "@orchestra/schema/session-input"
+import { SessionMessage } from "@orchestra/schema/session-message"
+import { Workspace } from "@orchestra/schema/workspace"
+import { Api } from "@orchestra/server/api"
+import { compile, emitPromise } from "@orchestra/httpapi-codegen"
+import { ClientApi, endpointNames, groupNames, omitEndpoints } from "@orchestra/client/contract"
+
+test("Core and Server reuse the authoritative Schema and Protocol values", () => {
+  expect(AgentV2.ID).toBe(Agent.ID)
+  expect(CoreLocation.Ref).toBe(Location.Ref)
+  expect(ModelV2.Ref).toBe(Model.Ref)
+  expect(SessionV2.Info).toBe(Session.Info)
+  expect(CoreSessionInput.Admitted).toBe(SessionInput.Admitted)
+  expect(CoreSessionMessage.Message).toBe(SessionMessage.Message)
+  expect(CorePrompt).toBe(Prompt)
+  expect(Api.groups["server.session"].identifier).toBe("server.session")
+  expect(Object.keys(ClientApi.groups)).toEqual(Object.keys(Api.groups))
+  expect(Session.ID.create()).toStartWith("ses_")
+  expect<string>(Project.ID.global).toBe("global")
+  expect<string>(Provider.ID.anthropic).toBe("anthropic")
+  expect(Workspace.ID.create()).toStartWith("wrk_")
+})
+
+test("client and Server contracts generate identically", () => {
+  const server = compile(Api, { groupNames, endpointNames, omitEndpoints })
+  const client = compile(ClientApi, { groupNames, endpointNames, omitEndpoints })
+
+  expect(emitPromise(client)).toEqual(emitPromise(server))
+})
+
+test("shared DTO schemas construct and decode plain objects", () => {
+  const made = Prompt.make({ text: "hello" })
+  const decoded = Schema.decodeUnknownSync(Prompt)({ text: "hello" })
+  const content = Schema.decodeUnknownSync(SessionMessage.AssistantText)({ type: "text", id: "part_1", text: "hi" })
+
+  expect(Object.getPrototypeOf(made)).toBe(Object.prototype)
+  expect(Object.getPrototypeOf(decoded)).toBe(Object.prototype)
+  expect(Object.getPrototypeOf(content)).toBe(Object.prototype)
+  expect(Prompt.ast.annotations?.identifier).toBe("Prompt")
+  expect(SessionMessage.AssistantText.ast.annotations?.identifier).toBe("Session.Message.Assistant.Text")
+  expect(CoreSessionMessage.AssistantText).toBe(SessionMessage.AssistantText)
+})
+````
+
+## REUSE-120-R050
+
+{
+  "id": "REUSE-120-R050",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/test/type-conformance.test.ts",
+    "git_blob_sha": "64f98d31bfc798b556e7d88f34d35116e89d9353",
+    "sha256": "86191cde20c21a05d00e6f429ba4e702a7972b91b38b5ba8b58f6db94e1a49f1",
+    "byte_length": 5579,
+    "local_source_path": "_inputs/review118-current/packages/client/test/type-conformance.test.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 5579,
+  "byte_length": 5579,
+  "sha256": "86191cde20c21a05d00e6f429ba4e702a7972b91b38b5ba8b58f6db94e1a49f1",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:2832"
+}
+
+````
+import { expect, test } from "bun:test"
+import { mkdtemp, rm } from "node:fs/promises"
+import { join } from "node:path"
+import { fileURLToPath } from "node:url"
+import { compile, emitPromise } from "@orchestra/httpapi-codegen"
+import { ClientApi, endpointNames, groupNames, omitEndpoints } from "../src/contract"
+
+test("named Session and Atlas outputs preserve the endpoint's encoded types", async () => {
+  const root = fileURLToPath(new URL("../", import.meta.url))
+  const dir = await mkdtemp(join(root, "test/.type-conformance-"))
+  const contract = compile(ClientApi, { groupNames, endpointNames, omitEndpoints })
+  const structural = emitPromise({
+    groups: contract.groups
+      .filter((group) => ["sessions", "atlas"].includes(group.identifier))
+      .map((group) => ({
+        ...group,
+        endpoints: group.endpoints.filter((endpoint) =>
+          ["events", "history", "workspaceImpact"].includes(endpoint.operation.name),
+        ),
+      })),
+  }).files.find((file) => file.path === "types.ts")
+  expect(structural).toBeDefined()
+  if (!structural) throw new Error("Missing structural endpoint types")
+
+  try {
+    await Bun.write(join(dir, "structural.ts"), structural.content)
+    await Bun.write(join(dir, "tsconfig.json"), JSON.stringify({ extends: "../../tsconfig.json", include: ["*.ts"] }))
+    await Bun.write(
+      join(dir, "proof.ts"),
+      `import type { SessionsEventsOutput, SessionsHistoryOutput, AtlasWorkspaceImpactOutput } from "../../src/generated/types"
+import type { SessionEventEncoded } from "../../src/wire"
+type Assert<T extends true> = T
+type StructuralEvents = import("./structural").SessionsEventsOutput
+type StructuralHistory = import("./structural").SessionsHistoryOutput
+type StructuralImpact = import("./structural").AtlasWorkspaceImpactOutput
+export type ImpactForward = Assert<[AtlasWorkspaceImpactOutput] extends [StructuralImpact] ? true : false>
+export type ImpactBackward = Assert<[StructuralImpact] extends [AtlasWorkspaceImpactOutput] ? true : false>
+type ImpactReport = Extract<AtlasWorkspaceImpactOutput["data"], { readonly state: "ok" }>
+export type ImpactReportPresent = Assert<[ImpactReport] extends [never] ? false : true>
+type OrientationKind = NonNullable<ImpactReport["orientations"]>[number]["kind"]
+type DeliveryOperation = NonNullable<ImpactReport["deliveries"]>[number]["operationId"]
+export type ImpactOrientation = Assert<OrientationKind extends "own-pack" | "memory-record" ? true : false>
+export type ImpactOrientationKinds = Assert<"own-pack" | "memory-record" extends OrientationKind ? true : false>
+export type ImpactReceipt = Assert<DeliveryOperation extends string ? true : false>
+export type ImpactReceiptId = Assert<string extends DeliveryOperation ? true : false>
+export type EventsForward = Assert<[SessionsEventsOutput] extends [StructuralEvents] ? true : false>
+export type EventsBackward = Assert<[StructuralEvents] extends [SessionsEventsOutput] ? true : false>
+export type EventsCanonical = Assert<[SessionsEventsOutput] extends [SessionEventEncoded] ? true : false>
+export type HistoryForward = Assert<[SessionsHistoryOutput] extends [StructuralHistory] ? true : false>
+export type HistoryBackward = Assert<[StructuralHistory] extends [SessionsHistoryOutput] ? true : false>
+type EventStep = Extract<SessionsEventsOutput, { readonly type: "session.next.step.ended" }>["data"]
+type HistoryStep = Extract<SessionsHistoryOutput["data"][number], { readonly type: "session.next.step.ended" }>["data"]
+type Tool = Extract<SessionsHistoryOutput["data"][number], { readonly type: "session.next.tool.success" }>["data"]
+export type EventTimestamp = Assert<EventStep["timestamp"] extends number ? true : false>
+export type HistoryTimestamp = Assert<HistoryStep["timestamp"] extends number ? true : false>
+export type EventUsageOptional = Assert<{} extends Pick<EventStep, "usageKnown"> ? true : false>
+export type HistoryUsageOptional = Assert<{} extends Pick<HistoryStep, "usageKnown"> ? true : false>
+export type EventUsageBoolean = Assert<Exclude<EventStep["usageKnown"], undefined> extends boolean ? true : false>
+export type HistoryUsageBoolean = Assert<Exclude<HistoryStep["usageKnown"], undefined> extends boolean ? true : false>
+export type EventTokens = Assert<EventStep["tokens"]["cache"]["read"] extends number ? true : false>
+export type HistoryTokens = Assert<HistoryStep["tokens"]["cache"]["write"] extends number ? true : false>
+export type HistoryNull = Assert<null extends Tool["structured"][string] ? true : false>
+// @ts-expect-error Wire timestamps are numeric, not decoded DateTime or strings.
+export type RejectTimestamp = Assert<string extends EventStep["timestamp"] ? true : false>
+// @ts-expect-error Historical wire timestamps are numeric.
+export type RejectHistoryTimestamp = Assert<string extends HistoryStep["timestamp"] ? true : false>
+// @ts-expect-error usageKnown is boolean when present.
+export type RejectUsage = Assert<string extends EventStep["usageKnown"] ? true : false>
+// @ts-expect-error JSON history excludes non-JSON functions.
+export type RejectFunction = Assert<(() => void) extends Tool["structured"][string] ? true : false>
+`,
+    )
+    const result = Bun.spawn(["bun", "typecheck", "--project", join(dir, "tsconfig.json")], {
+      cwd: root,
+      stdout: "pipe",
+      stderr: "pipe",
+    })
+    const output = await Promise.all([new Response(result.stdout).text(), new Response(result.stderr).text()])
+    expect(await result.exited, output.join("\n")).toBe(0)
+  } finally {
+    await rm(dir, { recursive: true, force: true })
+  }
+}, 30_000)
+````
+
+## REUSE-120-R051
+
+{
+  "id": "REUSE-120-R051",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/test/effect.test.ts",
+    "git_blob_sha": "63b5aab18dacd0867f0003b883c63bf1ee9245d6",
+    "sha256": "a9aa0bb0af0f0fea62003efe897f90efeeab84c3338c1457c2067aea84185d73",
+    "byte_length": 11037,
+    "local_source_path": "_inputs/review118-current/packages/client/test/effect.test.ts"
+  },
+  "byte_start": 9985,
+  "byte_end_exclusive": 11037,
+  "byte_length": 1052,
+  "sha256": "d570358edbe9386d94cfe3d09addc77ed5bae90efde2a056128b537efeb116aa",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:2923"
+}
+
+````
+test.each(["stage", "clear", "commit"] as const)(
+  "sessions.%s decodes the declared Effect busy conflict",
+  async (operation) => {
+    const declared = { _tag: "ConflictError", message: "Session is busy", resource: "session" }
+    const httpClient = HttpClient.make((request) =>
+      Effect.succeed(HttpClientResponse.fromWeb(request, Response.json(declared, { status: 409 }))),
+    )
+    const error = await Effect.gen(function* () {
+      const client = yield* Orchestra.make({ baseUrl: "http://localhost:3000" })
+      const sessionID = Session.ID.make("ses_test")
+      if (operation === "stage")
+        return yield* client.sessions
+          .stage({
+            sessionID,
+            messageID: SessionMessage.ID.make("msg_test"),
+          })
+          .pipe(Effect.flip)
+      return yield* client.sessions[operation]({ sessionID }).pipe(Effect.flip)
+    }).pipe(Effect.provideService(HttpClient.HttpClient, httpClient), Effect.runPromise)
+    expect(error).toBeInstanceOf(ConflictError)
+    expect(error).toMatchObject(declared)
+  },
+)
+````
+
+## REUSE-120-R052
+
+{
+  "id": "REUSE-120-R052",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/test/promise.test.ts",
+    "git_blob_sha": "1d54feb179564885693d6df8ee87d814f82b95a1",
+    "sha256": "a411397d3f0cf5fbd3464057313674b414359cf183dfa963ef624af7a5d925e2",
+    "byte_length": 19706,
+    "local_source_path": "_inputs/review118-current/packages/client/test/promise.test.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 337,
+  "byte_length": 337,
+  "sha256": "73a2b5f345b355a164d982a7c6c55aabcc706d8875c2f069e159f4ec9c042488",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:2954"
+}
+
+````
+import { expect, test } from "bun:test"
+import { ClientApi, groupNames, omitEndpoints } from "../src/contract"
+import {
+  isConflictError,
+  isInvalidRequestError,
+  isResearchArtifactNotFoundError,
+  isServiceUnavailableError,
+  isSessionNotFoundError,
+  isUnauthorizedError,
+  Orchestra,
+  type ResearchArtifactOutput,
+} from "../src"
+````
+
+## REUSE-120-R053
+
+{
+  "id": "REUSE-120-R053",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/test/promise.test.ts",
+    "git_blob_sha": "1d54feb179564885693d6df8ee87d814f82b95a1",
+    "sha256": "a411397d3f0cf5fbd3464057313674b414359cf183dfa963ef624af7a5d925e2",
+    "byte_length": 19706,
+    "local_source_path": "_inputs/review118-current/packages/client/test/promise.test.ts"
+  },
+  "byte_start": 8867,
+  "byte_end_exclusive": 13105,
+  "byte_length": 4238,
+  "sha256": "c2ca7a21affa2ae5a725ec50c53b555a2c08903c9840a73573b1e2c9089e0e6e",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:2974"
+}
+
+````
+test("events.subscribe delivers large valid frames across chunks and at EOF", async () => {
+  const first = { id: "evt_ok", type: "server.connected", data: {} }
+  const large = ["evt_large", "evt_eof"].map((id) => ({
+    id,
+    type: "session.next.synthetic",
+    data: {
+      timestamp: 1_717_171_717_000,
+      sessionID: "ses_test",
+      messageID: `msg_${id}`,
+      text: "é🌍".repeat(400_000),
+    },
+  }))
+  const final = new TextEncoder().encode(`data: ${JSON.stringify(large[1])}`)
+  const chunks = [
+    new TextEncoder().encode(`data: ${JSON.stringify(first)}\r\n\r\ndata: ${JSON.stringify(large[0])}\r\n\r\n`),
+    final.subarray(0, final.length - 7),
+    final.subarray(final.length - 7),
+  ]
+  const stream = new ReadableStream({
+    pull(controller) {
+      const chunk = chunks.shift()
+      if (chunk) return controller.enqueue(chunk)
+      controller.close()
+    },
+  })
+  const client = Orchestra.make({
+    baseUrl: "http://localhost:3000",
+    fetch: async () => new Response(stream, { headers: { "content-type": "text/event-stream" } }),
+  })
+  const iterator = client.events.subscribe()[Symbol.asyncIterator]()
+  expect(await iterator.next()).toEqual({ done: false, value: first })
+  expect(await iterator.next()).toEqual({ done: false, value: large[0] })
+  expect(await iterator.next()).toEqual({ done: false, value: large[1] })
+  expect(await iterator.next()).toEqual({ done: true, value: undefined })
+  expect(stream.locked).toBe(false)
+})
+
+test("events.subscribe ignores a non-data remainder at real EOF", async () => {
+  const first = { id: "evt_ok", type: "server.connected", data: {} }
+  const stream = new ReadableStream({
+    start(controller) {
+      controller.enqueue(new TextEncoder().encode(`data: ${JSON.stringify(first)}\n\n` + "x".repeat(1_048_577)))
+      controller.close()
+    },
+  })
+  const client = Orchestra.make({
+    baseUrl: "http://localhost:3000",
+    fetch: async () => new Response(stream, { headers: { "content-type": "text/event-stream" } }),
+  })
+  const events = []
+  for await (const event of client.events.subscribe()) events.push(event)
+  expect(events).toEqual([first])
+  expect(stream.locked).toBe(false)
+})
+
+for (const malformed of [false, true]) {
+  test(`events.subscribe cancels its reader and releases its lock on ${malformed ? "malformed JSON" : "consumer return"}`, async () => {
+    const cancellations: unknown[] = []
+    const first = { id: "evt_ok", type: "server.connected", data: {} }
+    // Leave the source open so cancellation must reach the actual underlying stream.
+    const stream = new ReadableStream({
+      start(controller) {
+        controller.enqueue(new TextEncoder().encode(`data: ${malformed ? "{not-json}" : JSON.stringify(first)}\n\n`))
+      },
+      cancel(reason) {
+        cancellations.push(reason)
+      },
+    })
+    const client = Orchestra.make({
+      baseUrl: "http://localhost:3000",
+      fetch: async () => new Response(stream, { headers: { "content-type": "text/event-stream" } }),
+    })
+    const iterator = client.events.subscribe()[Symbol.asyncIterator]()
+    if (malformed) {
+      expect(await iterator.next().catch((error: unknown) => error)).toMatchObject({
+        name: "ClientError", reason: "MalformedResponse",
+      })
+    }
+    if (!malformed) {
+      expect(await iterator.next()).toEqual({ done: false, value: first })
+      expect(iterator.return).toBeDefined()
+      await iterator.return?.()
+    }
+    expect(cancellations).toHaveLength(1)
+    expect(stream.locked).toBe(false)
+    const reader = stream.getReader()
+    expect(await reader.read()).toEqual({ done: true, value: undefined })
+    reader.releaseLock()
+  })
+}
+
+test("events.subscribe terminates on malformed Promise SSE data", async () => {
+  const client = Orchestra.make({
+    baseUrl: "http://localhost:3000",
+    fetch: async () => new Response("data: {not-json}\n\n", { headers: { "content-type": "text/event-stream" } }),
+  })
+
+  const next = client.events.subscribe()[Symbol.asyncIterator]().next()
+  expect(
+    await next.then(
+      () => {
+        throw new Error("Expected promise to reject")
+      },
+      (error: unknown) => error,
+    ),
+  ).toMatchObject({
+    name: "ClientError",
+    reason: "MalformedResponse",
+  })
+})
+
+````
+
+## REUSE-120-R054
+
+{
+  "id": "REUSE-120-R054",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/test/effect.test.ts",
+    "git_blob_sha": "63b5aab18dacd0867f0003b883c63bf1ee9245d6",
+    "sha256": "a9aa0bb0af0f0fea62003efe897f90efeeab84c3338c1457c2067aea84185d73",
+    "byte_length": 11037,
+    "local_source_path": "_inputs/review118-current/packages/client/test/effect.test.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 332,
+  "byte_length": 332,
+  "sha256": "f3d35497d381583d3d586582eba5916c17bf531d1bfb28550ebb498794257f0c",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:3093"
+}
+
+````
+import { expect, test } from "bun:test"
+import { DateTime, Effect, Stream } from "effect"
+import { HttpClient, HttpClientResponse } from "effect/unstable/http"
+import { ConflictError } from "@orchestra/protocol/errors"
+import { AbsolutePath, Agent, Location, Model, Orchestra, Prompt, Session, SessionMessage } from "../src/effect"
+````
+
+## REUSE-120-R055
+
+{
+  "id": "REUSE-120-R055",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json",
+    "git_blob_sha": "4d8825b9905a31e42ea6eeca82c40955350ab883",
+    "sha256": "b803b166faa49ddbcf033f383e44fa55d12356cddabbf2f3de59c980b5ebd032",
+    "byte_length": 23506,
+    "local_source_path": "_work/review120-capture/hist-reading-classification.source"
+  },
+  "byte_start": 126,
+  "byte_end_exclusive": 269,
+  "byte_length": 143,
+  "sha256": "7ee25840fe96cb93011c2775cf21b277715504b12e7942146ce0b44122136575",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:3108:no-final-lf"
+}
+
+````
+"Read status is source inspection, never execution or semantic acceptance. Literal indexing does not claim every implementation body was read."
+````
+
+## REUSE-120-R056
+
+{
+  "id": "REUSE-120-R056",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/source-manifest.json",
+    "git_blob_sha": "7734388564a69712caea6ae92aff6affc9e1dcce",
+    "sha256": "0128bbaf6f49cd47701c61f2dbf7bd30905565714ef7b9c9a4a44d8612bdc56c",
+    "byte_length": 178587,
+    "local_source_path": "_work/review120-capture/hist-source-manifest.source"
+  },
+  "byte_start": 696,
+  "byte_end_exclusive": 1367,
+  "byte_length": 671,
+  "sha256": "4831384720d5e2daccb5d16e60a430068916f718850ce5bbff445e1d0e1f642a",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:3119:no-final-lf"
+}
+
+````
+    {
+      "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "path": "docs/architecture/phase-plans/70-90-briefs/EXP-PROTOCOL.md",
+      "git_blob_sha": "ec98f67b2646c04b3c71e0bef28f5fc121a0fe43",
+      "sha256": "a8b24da0ea4c35e85a72da05899d2f73b788ee0557a570f2754de8704db0d52e",
+      "byte_length": 4259,
+      "capture_path": "sources/docs/architecture/phase-plans/70-90-briefs/EXP-PROTOCOL.md",
+      "capture_method": "GitHub connector fetch_file base64, decoded unchanged",
+      "display_url": "https://github.com/gustavomhss/hugr-orchestra/blob/1cde2ff7a71bcf7aecb5d030917b577165135d38/docs/architecture/phase-plans/70-90-briefs/EXP-PROTOCOL.md"
+    }
+````
+
+## REUSE-120-R057
+
+{
+  "id": "REUSE-120-R057",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/source-manifest.json",
+    "git_blob_sha": "7734388564a69712caea6ae92aff6affc9e1dcce",
+    "sha256": "0128bbaf6f49cd47701c61f2dbf7bd30905565714ef7b9c9a4a44d8612bdc56c",
+    "byte_length": 178587,
+    "local_source_path": "_work/review120-capture/hist-source-manifest.source"
+  },
+  "byte_start": 1369,
+  "byte_end_exclusive": 2034,
+  "byte_length": 665,
+  "sha256": "8a79a4803012f54ac6838a6b530f025dc6ffecf0c10f02dd773a4f9995f5643f",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:3139:no-final-lf"
+}
+
+````
+    {
+      "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "path": "docs/architecture/phase-plans/70-90-briefs/EXP-SCHEMA.md",
+      "git_blob_sha": "0723a992ae4efdeec7c236c34c98d3348943fabe",
+      "sha256": "be6cc13b66cf15b792850aef0a3c073f452d29a92b5404a37b196c556575a30f",
+      "byte_length": 4217,
+      "capture_path": "sources/docs/architecture/phase-plans/70-90-briefs/EXP-SCHEMA.md",
+      "capture_method": "GitHub connector fetch_file base64, decoded unchanged",
+      "display_url": "https://github.com/gustavomhss/hugr-orchestra/blob/1cde2ff7a71bcf7aecb5d030917b577165135d38/docs/architecture/phase-plans/70-90-briefs/EXP-SCHEMA.md"
+    }
+````
+
+## REUSE-120-R058
+
+{
+  "id": "REUSE-120-R058",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/source-manifest.json",
+    "git_blob_sha": "7734388564a69712caea6ae92aff6affc9e1dcce",
+    "sha256": "0128bbaf6f49cd47701c61f2dbf7bd30905565714ef7b9c9a4a44d8612bdc56c",
+    "byte_length": 178587,
+    "local_source_path": "_work/review120-capture/hist-source-manifest.source"
+  },
+  "byte_start": 2036,
+  "byte_end_exclusive": 2701,
+  "byte_length": 665,
+  "sha256": "25d09a3af557675ca1261bd732fa8604b155a860fa98844b36936e12d60b337f",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:3159:no-final-lf"
+}
+
+````
+    {
+      "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "path": "docs/architecture/phase-plans/70-90-briefs/EXP-SERVER.md",
+      "git_blob_sha": "85b089a295aaaff6c0df459d7c0eb50b63b04465",
+      "sha256": "c71baa9e20d0e0c137206f7c7f76fd9dca0e1b0c0b92a782c0bd29d7b50b7195",
+      "byte_length": 4217,
+      "capture_path": "sources/docs/architecture/phase-plans/70-90-briefs/EXP-SERVER.md",
+      "capture_method": "GitHub connector fetch_file base64, decoded unchanged",
+      "display_url": "https://github.com/gustavomhss/hugr-orchestra/blob/1cde2ff7a71bcf7aecb5d030917b577165135d38/docs/architecture/phase-plans/70-90-briefs/EXP-SERVER.md"
+    }
+````

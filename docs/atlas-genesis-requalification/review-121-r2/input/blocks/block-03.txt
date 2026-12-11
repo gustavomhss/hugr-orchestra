@@ -1,0 +1,689 @@
+```json
+{
+  "kind": "CURRENT_STATIC_DOCUMENT_RECORD_RELATION_CHECKS_ONLY",
+  "performed_for_this_component": true,
+  "population": {
+    "assigned_count": 472,
+    "by_root": {
+      "architecture_briefs": 4,
+      "client": 76,
+      "protocol": 65,
+      "schema": 124,
+      "sdk-next": 13,
+      "server": 157,
+      "httpapi_codegen": 33
+    },
+    "paths_unique": true,
+    "coverage_paths_equal": true,
+    "all_blobs_and_sizes_match_coverage": true
+  },
+  "original_capture": {
+    "sources": 291,
+    "assigned_sources": 289,
+    "boundary_paths": [
+      "AGENTS.md",
+      "packages/core/src/host.ts"
+    ],
+    "all_manifest_source_identities_match_verified_H_cache": true,
+    "all_capture_method_records_are_github_base64_decoded_unchanged": true
+  },
+  "original_classification": {
+    "family_count": 52,
+    "family_counts": {
+      "architecture.historical-intent": 4,
+      "client.documentation": 1,
+      "client.configuration": 2,
+      "client.package-authority": 1,
+      "client.build-support": 1,
+      "client.handwritten": 6,
+      "client.generated-effect": 15,
+      "client.generated-promise": 41,
+      "client.verification": 8,
+      "client.fixtures": 1,
+      "protocol.documentation": 1,
+      "protocol.configuration": 2,
+      "protocol.package-authority": 1,
+      "protocol.composition": 1,
+      "protocol.edge-adapters": 9,
+      "protocol.domain-surfaces": 44,
+      "protocol.raw-transfer-boundary": 1,
+      "protocol.stream-adapter": 1,
+      "protocol.session-adapter": 2,
+      "protocol.verification": 3,
+      "schema.instructions": 1,
+      "schema.documentation": 1,
+      "schema.configuration": 2,
+      "schema.package-authority": 1,
+      "schema.domain-surfaces": 94,
+      "schema.session-event-foundation": 15,
+      "schema.verification": 10,
+      "sdk-next.documentation": 1,
+      "sdk-next.configuration": 2,
+      "sdk-next.package-authority": 1,
+      "sdk.embedded-composition": 4,
+      "sdk-next.verification": 5,
+      "server.documentation": 1,
+      "server.configuration": 2,
+      "server.package-authority": 1,
+      "server.build-support": 1,
+      "server.composition": 2,
+      "server.edge-adapters": 12,
+      "server.domain-surfaces": 51,
+      "server.raw-transfer-boundary": 1,
+      "server.stream-adapter": 1,
+      "server.session-adapter": 3,
+      "server.verification": 28,
+      "server.fixtures": 6,
+      "server.exercise-harness": 48,
+      "httpapi-codegen.documentation": 1,
+      "httpapi-codegen.configuration": 2,
+      "httpapi-codegen.package-authority": 1,
+      "codegen.production": 5,
+      "httpapi-codegen.verification": 9,
+      "httpapi-codegen.generated-test-fixtures": 13,
+      "httpapi-codegen.fixtures": 2
+    },
+    "kind_counts": {
+      "documentation": 10,
+      "support": 12,
+      "manifest": 6,
+      "build-script": 1,
+      "production": 252,
+      "generated-manifest": 2,
+      "generated": 54,
+      "test": 61,
+      "fixture": 12,
+      "instruction": 1,
+      "test-support": 48,
+      "generated-fixture": 13
+    },
+    "depth_counts": {
+      "L1_full_source": 95,
+      "inventory_only": 183,
+      "L1_representative_source": 2,
+      "captured_only": 2,
+      "L1_literal_surface": 190
+    },
+    "reading_status_counts": {
+      "captured_full_source_read": 97,
+      "captured_representative_sections_read": 2,
+      "captured_not_semantically_read": 2,
+      "captured_literal_surface_indexed": 190
+    },
+    "inventory_only_not_captured": 183,
+    "production_modules_captured": 252,
+    "read_tests_declared_not_run": 10,
+    "every_assigned_record_semantic_acceptance_unjudged_and_execution_none": true
+  },
+  "surface_index": {
+    "sources": 253,
+    "source_set_exactly_252_assigned_production_plus_core_host": true,
+    "literal_record_counts": {
+      "imports": 1662,
+      "exports": 2088,
+      "routes": 317,
+      "handlers": 313
+    },
+    "all_4380_record_texts_match_pinned_source_at_recorded_line": true,
+    "multiline_handler_records_compared_as_full_record_text": true
+  },
+  "bv3": {
+    "members": 190,
+    "group_counts": {
+      "G30": 44,
+      "G39": 94,
+      "G52": 1,
+      "G57": 51
+    },
+    "domain_count": 24,
+    "domain_membership_exact_partition": true,
+    "all_historical_record_fields_equal_original_coverage": true,
+    "all_190_source_refs_match_pinned_H_captures": true,
+    "all_190_recorded_spans_cover_exact_file_line_range": true,
+    "recorded_reader_counts": {
+      "/root/producer_b/protocol_triage": 44,
+      "/root/producer_b": 95,
+      "/root/producer_c": 51
+    },
+    "original_other_members_unchanged": 282,
+    "source_manifest_records_checked": 206,
+    "read_state_observed_as_historical_declaration_not_rerun_human_read": true
+  },
+  "current_reference_ledger": {
+    "original_occurrences": 293,
+    "same_git_blob": 213,
+    "file_local_delta_notes": 65,
+    "prior_notes": 15,
+    "prior_notes_recorded_complete": 13,
+    "targeted_holds": [
+      "packages/core/src/session.ts",
+      "packages/server/src/handlers/pty.ts"
+    ],
+    "occurrences_reusing_prior_s1_routes": 198,
+    "same_original_paths_as_291_manifest_plus_two_core": true,
+    "changed_files_with_some_actual_or_prepared_evidence": 80,
+    "coverage_count_is_not_complete_branch_or_semantic_acceptance": true
+  },
+  "not_performed": [
+    "Product tests",
+    "Build/install",
+    "Code generation",
+    "Operation/type recount",
+    "Runtime/reader/Atlas execution",
+    "Semantic acceptance",
+    "Native binding",
+    "Prior producer entire mechanical check suite rerun"
+  ]
+}
+```
+
+## Immutable source identities for new literal excerpts
+
+| ID | Commit | Repository path | Git blob | SHA-256 | Bytes |
+|---|---|---|---|---|---:|
+
+| S121-S001 | `d81a973d98ebe9b1f6db779bfc78af5152f14041` | `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/population.json` | `c57701a01e4837864daeb56861a55569d41862a9` | `fc74d101141910b92ff3eb5289f9d295ece2d7ab359577e5dd461f8513953d67` | 142869 |
+
+| S121-S002 | `d81a973d98ebe9b1f6db779bfc78af5152f14041` | `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/revisions/b-l1-v3/semantic-disposition.json` | `d3bb74cafbecd58326dd83add5b421972e4b6b85` | `34e3b103d37a7259cb73cedb2b17f7e93f03bc18aa1f9a1118e65b1a157eefa7` | 680931 |
+
+| S121-S003 | `d81a973d98ebe9b1f6db779bfc78af5152f14041` | `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/revisions/b-l1-v3/review-domain-disposition.md` | `b25b8d836a3ccc00e7a2f0dbbc8067395fdf7753` | `95b17106dc5c26bb6d39c8d2d80b48fca8f75d35fe4f5f8ec3f232c7d71411c3` | 65726 |
+
+| S121-S004 | `d81a973d98ebe9b1f6db779bfc78af5152f14041` | `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/revisions/b-l1-v3/conditional-needs.json` | `80907a2f69a174cbf4ee780e9a338b3d5d3c66c6` | `2cf85ff08aa787dd6567345901416e40e70633380de9c0c5dde633e0824bab90` | 81780 |
+
+| S121-S005 | `d81a973d98ebe9b1f6db779bfc78af5152f14041` | `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/coverage.json` | `0d0b5ee24aa23ff8c509ebcfb8ec90837ce3b9f3` | `1bc6b1d714b3dadf7cff70325b6c5bc5705cc9edec58a5242b00af78007e50c3` | 454738 |
+
+| S121-S006 | `d81a973d98ebe9b1f6db779bfc78af5152f14041` | `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/source-manifest.json` | `7734388564a69712caea6ae92aff6affc9e1dcce` | `0128bbaf6f49cd47701c61f2dbf7bd30905565714ef7b9c9a4a44d8612bdc56c` | 178587 |
+
+| S121-S007 | `d81a973d98ebe9b1f6db779bfc78af5152f14041` | `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/surface-index.json` | `0075a2d899e3e4e5ac2f9d9a6e2869b668c0823d` | `93accdde3698097860bd203fec193327b0b8f2a7c433efd6f1ae97f5420b1ee1` | 637247 |
+
+| S121-S008 | `d81a973d98ebe9b1f6db779bfc78af5152f14041` | `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json` | `4d8825b9905a31e42ea6eeca82c40955350ab883` | `b803b166faa49ddbcf033f383e44fa55d12356cddabbf2f3de59c980b5ebd032` | 23506 |
+
+| S121-S009 | `efee531e82109807998de5cc4ba5d130bdfbc251` | `docs/atlas-genesis-requalification/s1-review-counter-evidence-118.json` | `35bf11da5cba3c11b739ee96d701dab72a876608` | `dfe5e2552fbf2131c3e1870044a410c30e6b2fca0bd7f32207ccaef62d821190` | 443464 |
+
+| S121-S010 | `d81a973d98ebe9b1f6db779bfc78af5152f14041` | `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/revisions/b-l1-v3/request-steering.txt` | `93b5fb2e86d7bb4750b73b17625b341d6a450495` | `b5d9bad92cfd66bb004abc6d857faee40f0c0daa19dfe0a9a401c1efa542837f` | 1912 |
+
+| S121-S011 | `d81a973d98ebe9b1f6db779bfc78af5152f14041` | `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/revisions/b-l1-v3/checks.json` | `d67184f23e28102f453c747aa5a8edc67cd90a5d` | `73bb7fbff4ddc7f01bcb334ceec63f62eea4fdf38f96329d93630e76c5fcdc89` | 3223 |
+
+| S121-S012 | `d81a973d98ebe9b1f6db779bfc78af5152f14041` | `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/revisions/b-l1-v3/manifest.json` | `40c0423d3caeaccaf7c7ada2e2566b1748e7f9f5` | `d4e13aa1bd80d9742966f3481de27f116e0d3574db943a2e8ca434c1c27a55fc` | 15401 |
+
+| S121-S013 | `d81a973d98ebe9b1f6db779bfc78af5152f14041` | `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/revisions/b-l1-v3/coverage-revision.json` | `32b58871936088054091f9cca530310688ec98b9` | `4af11034eaa82bf2b90f4b5142aeec3ac4c91c4235bdff8bf0def7520a2a704f` | 18677 |
+
+| S121-S014 | `d81a973d98ebe9b1f6db779bfc78af5152f14041` | `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/revisions/b-l1-v3/source-manifest.json` | `4a743ea843254feaaa5bfc0c49e9392a90665098` | `82427ed13ff62a8869acfc7b2ab58927c2e177ca931a85732c2bb2c17e5fa8e4` | 129513 |
+
+| S121-S015 | `96f273df8a5896e6aef0343b60d5a424ba5e2f66` | `packages/schema/src/location.ts` | `c01ce36372a698a289b1591466d4b01b323543d9` | `69198bd4bcbec4dc406d5e8d35977ccb3174828fee859814462e3278caf2a603` | 743 |
+
+## Literal historical records and one newly supplied Location module
+
+Each excerpt below is an exact contiguous UTF-8 byte slice. Offsets are zero-based [start,end); source lines are 1-based. A JSON property value is labelled by pointer: it is not represented as an entire source object. Extra line breaks before fences are presentation only. Historical check receipts are attributed to their original producer and were not rerun as a suite.
+
+### S121-E001 — Original coverage field: assigned_count
+
+S121-S005; lines 7–7; bytes [239,242); SHA-256 `b6cb293891dd62748d85aa2e00eb97e267870905edefdfe53a2ea0f3da49e88d`; JSON pointer `/assigned_count`.
+
+````text
+472
+````
+
+### S121-E002 — Original coverage field: captured_assigned_count
+
+S121-S005; lines 8–8; bytes [273,276); SHA-256 `af180e4359fc6179dc953abdcbdcaf7c146b53e1bee2b335e50dead11ccefa07`; JSON pointer `/captured_assigned_count`.
+
+````text
+289
+````
+
+### S121-E003 — Original coverage field: boundary_sources_outside_assignment
+
+S121-S005; lines 9–22; bytes [319,837); SHA-256 `44352e6fc806d225f465a919bed1c0c8126ed28a9e2daa01830684c4f0905600`; JSON pointer `/boundary_sources_outside_assignment`.
+
+````text
+[
+    {
+      "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "path": "AGENTS.md",
+      "git_blob_sha": "ef3b523b0c00aed722582b870c1919188edc4c4f",
+      "sha256": "07acaefb95db4b07b4e76c4255f7d6e0ecc4c7466b46fbf6ec5e5cdf6cc01b4f"
+    },
+    {
+      "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "path": "packages/core/src/host.ts",
+      "git_blob_sha": "a0fc5bc9a36e50315b0ddddf4de3566555711250",
+      "sha256": "9c20433f123ac8ea41773434faaceaecfe87787143689f6862ef28e05a87cb0f"
+    }
+  ]
+````
+
+### S121-E004 — Original coverage field: family_counts
+
+S121-S005; lines 23–76; bytes [858,2634); SHA-256 `05bfb9fa04fc34bc0fa57a0d6ff1956c5b01f3e56857157fd68319c6135fb983`; JSON pointer `/family_counts`.
+
+````text
+{
+    "architecture.historical-intent": 4,
+    "client.build-support": 1,
+    "client.configuration": 2,
+    "client.documentation": 1,
+    "client.fixtures": 1,
+    "client.generated-effect": 15,
+    "client.generated-promise": 41,
+    "client.handwritten": 6,
+    "client.package-authority": 1,
+    "client.verification": 8,
+    "codegen.production": 5,
+    "httpapi-codegen.configuration": 2,
+    "httpapi-codegen.documentation": 1,
+    "httpapi-codegen.fixtures": 2,
+    "httpapi-codegen.generated-test-fixtures": 13,
+    "httpapi-codegen.package-authority": 1,
+    "httpapi-codegen.verification": 9,
+    "protocol.composition": 1,
+    "protocol.configuration": 2,
+    "protocol.documentation": 1,
+    "protocol.domain-surfaces": 44,
+    "protocol.edge-adapters": 9,
+    "protocol.package-authority": 1,
+    "protocol.raw-transfer-boundary": 1,
+    "protocol.session-adapter": 2,
+    "protocol.stream-adapter": 1,
+    "protocol.verification": 3,
+    "schema.configuration": 2,
+    "schema.documentation": 1,
+    "schema.domain-surfaces": 94,
+    "schema.instructions": 1,
+    "schema.package-authority": 1,
+    "schema.session-event-foundation": 15,
+    "schema.verification": 10,
+    "sdk-next.configuration": 2,
+    "sdk-next.documentation": 1,
+    "sdk-next.package-authority": 1,
+    "sdk-next.verification": 5,
+    "sdk.embedded-composition": 4,
+    "server.build-support": 1,
+    "server.composition": 2,
+    "server.configuration": 2,
+    "server.documentation": 1,
+    "server.domain-surfaces": 51,
+    "server.edge-adapters": 12,
+    "server.exercise-harness": 48,
+    "server.fixtures": 6,
+    "server.package-authority": 1,
+    "server.raw-transfer-boundary": 1,
+    "server.session-adapter": 3,
+    "server.stream-adapter": 1,
+    "server.verification": 28
+  }
+````
+
+### S121-E005 — Original coverage field: kind_counts
+
+S121-S005; lines 77–90; bytes [2653,2926); SHA-256 `6ecc50b7b0d533f43f5aaf2a54ca435c53db17a31d0e54d80da09efeef23708a`; JSON pointer `/kind_counts`.
+
+````text
+{
+    "build-script": 1,
+    "documentation": 10,
+    "fixture": 12,
+    "generated": 54,
+    "generated-fixture": 13,
+    "generated-manifest": 2,
+    "instruction": 1,
+    "manifest": 6,
+    "production": 252,
+    "support": 12,
+    "test": 61,
+    "test-support": 48
+  }
+````
+
+### S121-E006 — Original coverage field: depth_counts
+
+S121-S005; lines 91–97; bytes [2946,3093); SHA-256 `0412ba9d7b60f028207cddd23536736f4fcd8b421f7dd0e0678b6958d5d3cfb2`; JSON pointer `/depth_counts`.
+
+````text
+{
+    "L1_full_source": 95,
+    "L1_literal_surface": 190,
+    "L1_representative_source": 2,
+    "captured_only": 2,
+    "inventory_only": 183
+  }
+````
+
+### S121-E007 — Original coverage field: acceptance_limit
+
+S121-S005; lines 98–98; bytes [3117,3232); SHA-256 `5b73c464af1d8652d17bfdc4a6c7cd44f67d5243e6efb9b3287fa88efe313d01`; JSON pointer `/acceptance_limit`.
+
+````text
+"Complete disposition is not semantic acceptance. All artifacts remain unjudged; tests are not execution evidence."
+````
+
+### S121-E008 — Original surface-index field: kind
+
+S121-S007; lines 4–4; bytes [86,125); SHA-256 `4c3ebe066aa81d9d724130babf21c21b8f25e9cae77e8bf4a359a8b717550ef5`; JSON pointer `/kind`.
+
+````text
+"literal-lines-only-not-semantic-proof"
+````
+
+### S121-E009 — Original surface-index field: scope
+
+S121-S007; lines 3–3; bytes [60,74); SHA-256 `3b3417bc644044e0a55b7b60e855a03efcbb3ef4b914b9085b248178bd8d4eb1`; JSON pointer `/scope`.
+
+````text
+"orchestra.s1"
+````
+
+### S121-E010 — Complete historical 24-domain summary table rows; introduction already delivered as S1-119 E119-053
+
+S121-S003; lines 13–36; bytes [1376,4308); SHA-256 `901ab6377de5694302422031aa53bebdbade7751ff16a185bf5fa30236a80970`.
+
+````text
+| D01 — Actions provider automation | 25 | Full literal reads; bounded contract/owner claims supplied; unjudged |
+| D02 — Agent, behavior, skill and prompt instructions | 16 | Full literal reads; bounded contract/owner claims supplied; unjudged |
+| D03 — Permission and question requests | 7 | Full literal reads; bounded contract/owner claims supplied; unjudged |
+| D04 — Session projections and invalidations | 4 | Full literal reads; bounded contract/owner claims supplied; unjudged |
+| D05 — Project, workspace and copy context | 15 | Full literal reads; bounded contract/owner claims supplied; unjudged |
+| D06 — Files, references, Git and pull requests | 13 | Full literal reads; bounded contract/owner claims supplied; unjudged |
+| D07 — PTY records and tickets | 2 | Full literal reads; bounded contract/owner claims supplied; unjudged |
+| D08 — Providers, credentials and integration attempts | 11 | Full literal reads; bounded contract/owner claims supplied; unjudged |
+| D09 — MCP, LSP and formatting | 12 | Full literal reads; bounded contract/owner claims supplied; unjudged |
+| D10 — Global configuration and project trust | 4 | Full literal reads; bounded contract/owner claims supplied; unjudged |
+| D11 — Capability authority and management | 14 | Full literal reads; bounded contract/owner claims supplied; unjudged |
+| D12 — Atlas product surface | 6 | Full literal reads; bounded contract/owner claims supplied; unjudged |
+| D13 — Board owner and planning surface | 4 | Full literal reads; bounded contract/owner claims supplied; unjudged |
+| D14 — Relay workflow, hooks and external ledgers | 16 | Full literal reads; bounded contract/owner claims supplied; unjudged |
+| D15 — Maestro product attribution and events | 4 | Full literal reads; bounded contract/owner claims supplied; unjudged |
+| D16 — Meeting records and owner review | 3 | Full literal reads; bounded contract/owner claims supplied; unjudged |
+| D17 — Scheduled prompt admission | 3 | Full literal reads; bounded contract/owner claims supplied; unjudged |
+| D18 — Lean output and numeric provenance | 6 | Full literal reads; bounded contract/owner claims supplied; unjudged |
+| D19 — RAG retrieval and task-bound research | 8 | Full literal reads; bounded contract/owner claims supplied; unjudged |
+| D20 — Guardrail contract and engine adapter | 3 | Full literal reads; bounded contract/owner claims supplied; unjudged |
+| D21 — Catalog exports, notifications, health and upgrade | 10 | Full literal reads; bounded contract/owner claims supplied; unjudged |
+| D22 — HTTP origin and static UI boundary | 2 | Full literal reads; bounded contract/owner claims supplied; unjudged |
+| D23 — ELF byte admission helper | 1 | Full literal reads; bounded contract/owner claims supplied; unjudged |
+| D24 — SDK Core tool facade | 1 | Full literal reads; bounded contract/owner claims supplied; unjudged |
+````
+
+### S121-E011 — Historical B-v3 coverage revision: new_read_group_counts
+
+S121-S013; lines 87–92; bytes [2667,2730); SHA-256 `84524451a9306877ee5b32517e7cba1f529d8effc1d0ebcb296a4ef81cce009b`; JSON pointer `/new_read_group_counts`.
+
+````text
+{
+    "G30": 44,
+    "G39": 94,
+    "G52": 1,
+    "G57": 51
+  }
+````
+
+### S121-E012 — Historical B-v3 coverage revision: revision_method
+
+S121-S013; lines 384–384; bytes [18253,18434); SHA-256 `bb85a7043156ab96004089556b0692e244ab66aa27b73e6b6e82e3d3263c1a04`; JSON pointer `/revision_method`.
+
+````text
+"Immutable historical records plus separately attributed new read state. No original depth/count/status is overwritten. No fixture/generated/test/documentation member was promoted."
+````
+
+### S121-E013 — Historical B-v3 coverage revision: semantic_acceptance
+
+S121-S013; lines 390–390; bytes [18664,18674); SHA-256 `35f5836fecc7426dd9160539644a763d75616b9001c108e8c0210c5d07d4aef1`; JSON pointer `/semantic_acceptance`.
+
+````text
+"unjudged"
+````
+
+### S121-E014 — Historical G30 shared original classification
+
+S121-S002; lines 11–19; bytes [329,787); SHA-256 `741ff2546c4fded83902fdd7ddb6dd109a9dfb0a6569b72355c3ea74db85314a`; JSON pointer `/historical_groups_verbatim/0/common`.
+
+````text
+{
+        "family": "protocol.domain-surfaces",
+        "kind": "production",
+        "depth": "L1_literal_surface",
+        "source_read_status": "captured_literal_surface_indexed",
+        "need": "entry",
+        "artifact_key": "s1.api.surface-disposition",
+        "justification": "Handwritten production source captured; literal imports/exports/route or handler declarations indexed. Domain implementation internals not semantically reviewed."
+      }
+````
+
+### S121-E015 — Complete separately appended read-state sample for G30; other 189 identities/spans checked, projected below
+
+S121-S002; lines 3943–3963; bytes [188104,188955); SHA-256 `19abb571be81cbe0f83652b3c35081f90dd201d50a37c7302fe9ea3486c68d69`; JSON pointer `/members/0/current_read_state`.
+
+````text
+{
+        "status": "full_source_read_for_L1_contract_semantics",
+        "reader": "/root/producer_b/protocol_triage",
+        "revision": "S1-L1-B-v3",
+        "source_ref": {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "packages/protocol/src/groups/actions-binding.ts",
+          "git_blob_sha": "5d3c0a1f4956c97c285775ccb68b97a83b476048",
+          "sha256": "0d24cd6645aae01e92a368d82bf69bf2b1d4dcf833b6e5da526dfb3138554f20",
+          "byte_length": 2530
+        },
+        "read_spans": [
+          {
+            "start_line": 1,
+            "end_line": 34
+          }
+        ],
+        "method": "Six batched local reads of exact previously captured files; full texts were displayed without truncation. Source hashes rechecked.",
+        "execution": "none",
+        "semantic_review": "unjudged"
+      }
+````
+
+### S121-E016 — Historical G39 shared original classification
+
+S121-S002; lines 687–695; bytes [30839,31295); SHA-256 `75a18621df42b4406e019f74ca59c912c077bb6632c468dd2bf9556629b16ae3`; JSON pointer `/historical_groups_verbatim/1/common`.
+
+````text
+{
+        "family": "schema.domain-surfaces",
+        "kind": "production",
+        "depth": "L1_literal_surface",
+        "source_read_status": "captured_literal_surface_indexed",
+        "need": "entry",
+        "artifact_key": "s1.api.surface-disposition",
+        "justification": "Handwritten production source captured; literal imports/exports/route or handler declarations indexed. Domain implementation internals not semantically reviewed."
+      }
+````
+
+### S121-E017 — Complete separately appended read-state sample for G39; other 189 identities/spans checked, projected below
+
+S121-S002; lines 6363–6383; bytes [302497,303387); SHA-256 `26d6aed965f09e17bf611bcbebc5c5128b3802d23e8259f17c4855dcabbb22e1`; JSON pointer `/members/44/current_read_state`.
+
+````text
+{
+        "status": "full_source_read_for_L1_contract_semantics",
+        "reader": "/root/producer_b",
+        "revision": "S1-L1-B-v3",
+        "source_ref": {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "packages/schema/src/actions.ts",
+          "git_blob_sha": "3b9c5cc47c6e043e9e5d6f013a8201c4258abe0b",
+          "sha256": "ff0507ebbb63a8a1ab74bc11187cb70bd19d51ed2ec8cb741eaf0155d03f6b07",
+          "byte_length": 1071
+        },
+        "read_spans": [
+          {
+            "start_line": 1,
+            "end_line": 18
+          }
+        ],
+        "method": "Literal previously captured source displayed in full and read; file hashes rechecked. An initially truncated multi-file display was not counted and those sources were reread in smaller complete batches.",
+        "execution": "none",
+        "semantic_review": "unjudged"
+      }
+````
+
+### S121-E018 — Historical G52 shared original classification
+
+S121-S002; lines 2113–2121; bytes [93892,94350); SHA-256 `54eaa19744807617a80c7b90b97f6abc38b17bcafd0b50c7ec932358d81886f1`; JSON pointer `/historical_groups_verbatim/2/common`.
+
+````text
+{
+        "family": "sdk.embedded-composition",
+        "kind": "production",
+        "depth": "L1_literal_surface",
+        "source_read_status": "captured_literal_surface_indexed",
+        "need": "component",
+        "artifact_key": "s1.api.sdk-composition",
+        "justification": "Handwritten production source captured; literal imports/exports/route or handler declarations indexed. Domain implementation internals not semantically reviewed."
+      }
+````
+
+### S121-E019 — Complete separately appended read-state sample for G52; other 189 identities/spans checked, projected below
+
+S121-S002; lines 11629–11649; bytes [549609,550496); SHA-256 `89f060599bbc149cb341993eb3447c28d87b3f0c42ed20eb7a0c65b637e6b593`; JSON pointer `/members/138/current_read_state`.
+
+````text
+{
+        "status": "full_source_read_for_L1_contract_semantics",
+        "reader": "/root/producer_b",
+        "revision": "S1-L1-B-v3",
+        "source_ref": {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "packages/sdk-next/src/tool.ts",
+          "git_blob_sha": "3250ee802f6aeb08799db7b124140ca1aa274292",
+          "sha256": "230c88017a69b9dee4e9cdbdcde6f2d5cfc9b62bebc4a5a3d347762a74688b1c",
+          "byte_length": 164
+        },
+        "read_spans": [
+          {
+            "start_line": 1,
+            "end_line": 2
+          }
+        ],
+        "method": "Literal previously captured source displayed in full and read; file hashes rechecked. An initially truncated multi-file display was not counted and those sources were reread in smaller complete batches.",
+        "execution": "none",
+        "semantic_review": "unjudged"
+      }
+````
+
+### S121-E020 — Historical G57 shared original classification
+
+S121-S002; lines 2146–2154; bytes [95176,95632); SHA-256 `1a6d3d50f54d259d2686cad89f42aa6a84a9e2a790f51350f1db82fcda7d18f5`; JSON pointer `/historical_groups_verbatim/3/common`.
+
+````text
+{
+        "family": "server.domain-surfaces",
+        "kind": "production",
+        "depth": "L1_literal_surface",
+        "source_read_status": "captured_literal_surface_indexed",
+        "need": "entry",
+        "artifact_key": "s1.api.surface-disposition",
+        "justification": "Handwritten production source captured; literal imports/exports/route or handler declarations indexed. Domain implementation internals not semantically reviewed."
+      }
+````
+
+### S121-E021 — Complete separately appended read-state sample for G57; other 189 identities/spans checked, projected below
+
+S121-S002; lines 11685–11705; bytes [552258,553062); SHA-256 `7e91068147df499546de0fc236cdc32bf1bcc1177b43e0b1fcb72dae733d1503`; JSON pointer `/members/139/current_read_state`.
+
+````text
+{
+        "status": "full_source_read_for_L1_contract_semantics",
+        "reader": "/root/producer_c",
+        "revision": "S1-L1-B-v3",
+        "source_ref": {
+          "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "path": "packages/server/src/capability-content-ticket.ts",
+          "git_blob_sha": "ac3409c69b8d5b283a316198498048cf7d817279",
+          "sha256": "e054ec3a19e8dedf9bbf380636f9f0592c17e6a770e7b0eb53be0404ef661444",
+          "byte_length": 2187
+        },
+        "read_spans": [
+          {
+            "start_line": 1,
+            "end_line": 51
+          }
+        ],
+        "method": "Native producer server delegate literal reads; original read-log and truncation recovery retained.",
+        "execution": "none",
+        "semantic_review": "unjudged"
+      }
+````
+
+### S121-E022 — Historical B-v3 explicit limit: fixture_generated_documentation_boundary
+
+S121-S002; lines 14508–14508; bytes [679877,680096); SHA-256 `2778b6b56f2db81616328d46d59ca505d88459470a0ac3cd4cbcc1f94dc2181c`; JSON pointer `/fixture_generated_documentation_boundary`.
+
+````text
+"Only exact G30/G39/G52/G57 production members receive new reading state. All other 282 coverage records retain their original classification. No generated fixture/test/doc is promoted to semantic reading or execution."
+````
+
+### S121-E023 — Historical B-v3 explicit limit: support_scope_limit
+
+S121-S002; lines 14514–14514; bytes [680338,680564); SHA-256 `7764213b9e8d2c5b6c18f5ab9043de919d32687a570b19c73217b7c9a41e7677`; JSON pointer `/support_scope_limit`.
+
+````text
+"Extensive delegate and full projection details remain source-inspection support. Only the bounded domain claims in this review projection are asserted for B3; no independent leaf audit or later-layer conclusion is requested."
+````
+
+### S121-E024 — Historical B-v3 explicit limit: review_gap
+
+S121-S002; lines 14516–14516; bytes [680630,680730); SHA-256 `94145034f431d3d636a4245112bd0d4415a42add08e8ffa4e9046049ac083198`; JSON pointer `/review_gap`.
+
+````text
+"Exact-version independent dual judgment remains required. No semantic PASS or whole-layer release."
+````
+
+### S121-E025 — Complete B-v3 unchanged authorized Core capture record: packages/core/src/session.ts
+
+S121-S014; lines 16–29; bytes [803,1565); SHA-256 `3617a74fbbf9763b5d84d3df09f5d8468358459124fa6399cd4efb1b37e4898a`; JSON pointer `/sources/1`.
+
+````text
+{
+      "path": "packages/core/src/session.ts",
+      "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "git_blob_sha": "402a192a69bcad6a4b08c695657e24ff5e335f93",
+      "sha256": "d8c38d46bc6b78ec23d7dae7525fa2ad4c4f07f3f6b5963248e0a0e96d1fbe58",
+      "byte_length": 34126,
+      "capture_path": "revisions/b-l1-v3/sources/packages/core/src/session.ts",
+      "capture_method": "Unchanged copy of explicitly authorized pinned GitHub-connector source capture from producers/a/sources; Git blob and SHA256 independently recomputed.",
+      "upstream_capture_manifest": {
+        "path": "producers/a/capture-manifest.json",
+        "sha256": "2004c9856c8f13281261a77a3cb4269fb9c8d6ff7b58656773d6f9438e50d188",
+        "byte_length": 75257
+      }
+    }
+````
+
+### S121-E026 — Complete B-v3 unchanged authorized Core capture record: packages/core/src/session/store.ts
+
+S121-S014; lines 30–43; bytes [1571,2344); SHA-256 `4e0ee02c783cdb3f2acf0f110c219b934768864dd8d7854ef7b2ca47bdc003be`; JSON pointer `/sources/2`.
+
+````text
+{
+      "path": "packages/core/src/session/store.ts",
+      "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "git_blob_sha": "1e44d051f1a51b816bfeb96ce46dbc0747d07aff",
+      "sha256": "2532e550ec0d74f7b07c33560651db176479d6b9d827fdc19d1d1198ba0628de",
+      "byte_length": 4422,
+      "capture_path": "revisions/b-l1-v3/sources/packages/core/src/session/store.ts",
+      "capture_method": "Unchanged copy of explicitly authorized pinned GitHub-connector source capture from producers/a/sources; Git blob and SHA256 independently recomputed.",
+      "upstream_capture_manifest": {
+        "path": "producers/a/capture-manifest.json",
+        "sha256": "2004c9856c8f13281261a77a3cb4269fb9c8d6ff7b58656773d6f9438e50d188",
+        "byte_length": 75257
+      }
+    }
+````
+
+### S121-E027 — Historical source-copy policy
+
+S121-S014; lines 2075–2075; bytes [129307,129510); SHA-256 `1c1e6ce4fea96ed16325b843e9688eb1fbf14bada3144e54384fc1e09dc54448`; JSON pointer `/policy`.
+
+````text
+"Existing B captures retained at their exact original path; two Core source files copied unchanged from the explicitly authorized A captures. No remote fetch/write or product execution in this revision."
+````
+
+### S121-E028 — Complete historical producer mechanical-check receipt; not a rerun or current acceptance
+
+S121-S011; lines 1–95; bytes [0,3223); SHA-256 `73bb7fbff4ddc7f01bcb334ceec63f62eea4fdf38f96329d93630e76c5fcdc89`.
+

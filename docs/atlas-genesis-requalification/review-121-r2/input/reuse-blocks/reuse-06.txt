@@ -1,0 +1,725 @@
+
+## REUSE-120-R023
+
+{
+  "id": "REUSE-120-R023",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/src/generated-effect/client.ts",
+    "git_blob_sha": "841eb5ea3207fb66438e79be496b8a38ef98783f",
+    "sha256": "c2b206c2500c701d46eb4ea3356fc1b47415397479faca6b7315dbdfdcf4fce3",
+    "byte_length": 191588,
+    "local_source_path": "_inputs/review118-current/packages/client/src/generated-effect/client.ts"
+  },
+  "byte_start": 27789,
+  "byte_end_exclusive": 29012,
+  "byte_length": 1223,
+  "sha256": "4187b8fb844b6d77eb452b6d3011bc62db385e24ca37c5e8e891dd81b1bed01b",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:1594"
+}
+
+````
+const adaptGroup3 = (raw: RawClient["server.session"]) => ({
+  list: Endpoint3_0(raw),
+  create: Endpoint3_1(raw),
+  active: Endpoint3_2(raw),
+  get: Endpoint3_3(raw),
+  recovery: Endpoint3_4(raw),
+  reconcileRecovery: Endpoint3_5(raw),
+  archive: Endpoint3_6(raw),
+  rename: Endpoint3_7(raw),
+  remove: Endpoint3_8(raw),
+  getSubagentModels: Endpoint3_9(raw),
+  setSubagentModels: Endpoint3_10(raw),
+  getPermission: Endpoint3_11(raw),
+  setPermission: Endpoint3_12(raw),
+  switchAgent: Endpoint3_13(raw),
+  switchModel: Endpoint3_14(raw),
+  prompt: Endpoint3_15(raw),
+  command: Endpoint3_16(raw),
+  compact: Endpoint3_17(raw),
+  fork: Endpoint3_18(raw),
+  move: Endpoint3_19(raw),
+  shell: Endpoint3_20(raw),
+  skill: Endpoint3_21(raw),
+  synthetic: Endpoint3_22(raw),
+  generate: Endpoint3_23(raw),
+  todo: Endpoint3_24(raw),
+  wait: Endpoint3_25(raw),
+  diff: Endpoint3_26(raw),
+  stage: Endpoint3_27(raw),
+  clear: Endpoint3_28(raw),
+  commit: Endpoint3_29(raw),
+  context: Endpoint3_30(raw),
+  background: Endpoint3_31(raw),
+  history: Endpoint3_32(raw),
+  events: Endpoint3_33(raw),
+  interrupt: Endpoint3_34(raw),
+  message: Endpoint3_35(raw),
+  processes: Endpoint3_36(raw),
+  processStop: Endpoint3_37(raw),
+})
+
+````
+
+## REUSE-120-R024
+
+{
+  "id": "REUSE-120-R024",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/src/generated-effect/client.ts",
+    "git_blob_sha": "841eb5ea3207fb66438e79be496b8a38ef98783f",
+    "sha256": "c2b206c2500c701d46eb4ea3356fc1b47415397479faca6b7315dbdfdcf4fce3",
+    "byte_length": 191588,
+    "local_source_path": "_inputs/review118-current/packages/client/src/generated-effect/client.ts"
+  },
+  "byte_start": 186597,
+  "byte_end_exclusive": 186826,
+  "byte_length": 229,
+  "sha256": "775fdece065dee2a1bd026790e178a09b0df1910c436b95c683160022a44724c",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:1645"
+}
+
+````
+const adaptClient = (raw: RawClient) => ({
+  health: adaptGroup0(raw["server.health"]),
+  location: adaptGroup1(raw["server.location"]),
+  agents: adaptGroup2(raw["server.agent"]),
+  sessions: adaptGroup3(raw["server.session"]),
+````
+
+## REUSE-120-R025
+
+{
+  "id": "REUSE-120-R025",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/src/effect.ts",
+    "git_blob_sha": "7a7ad421735c04dc5a07b51f3591862abda39119",
+    "sha256": "f6ed241fc9935c76389d65738bba5cbd348000cf8e58cdc4b5c08936b62da318",
+    "byte_length": 1527,
+    "local_source_path": "_inputs/review118-current/packages/client/src/effect.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 1527,
+  "byte_length": 1527,
+  "sha256": "f6ed241fc9935c76389d65738bba5cbd348000cf8e58cdc4b5c08936b62da318",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:1658"
+}
+
+````
+// TODO: Keep additional network capabilities inside Schema and Protocol as the client grows; /effect must never import
+// Core or Server. Preserve these datatype exports so internal model reorganizations do not require caller migrations.
+export * from "./generated-effect/index"
+export { Agent } from "@orchestra/schema/agent"
+export { Command } from "@orchestra/schema/command"
+export { Credential } from "@orchestra/schema/credential"
+export { FileSystem } from "@orchestra/schema/filesystem"
+export { Integration } from "@orchestra/schema/integration"
+export { Location } from "@orchestra/schema/location"
+export { Model } from "@orchestra/schema/model"
+export { Permission } from "@orchestra/schema/permission"
+export { PermissionSaved } from "@orchestra/schema/permission-saved"
+export { Project } from "@orchestra/schema/project"
+export { ProjectCopy } from "@orchestra/schema/project-copy"
+export { Provider } from "@orchestra/schema/provider"
+export { Pty } from "@orchestra/schema/pty"
+export { Question } from "@orchestra/schema/question"
+export { Reference } from "@orchestra/schema/reference"
+export { AbsolutePath, RelativePath } from "@orchestra/schema/schema"
+export { Session } from "@orchestra/schema/session"
+export { SessionInput } from "@orchestra/schema/session-input"
+export { SessionMessage } from "@orchestra/schema/session-message"
+export { Skill } from "@orchestra/schema/skill"
+export { Prompt } from "@orchestra/schema/prompt"
+export type { OrchestraEvent } from "@orchestra/protocol/groups/event"
+````
+
+## REUSE-120-R026
+
+{
+  "id": "REUSE-120-R026",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/src/actions-transfer.ts",
+    "git_blob_sha": "0d8607699a560ae9fb671f8bc37bc9d1b473424e",
+    "sha256": "3403fb575546d15a203a063ae9e8135dac6593276bf056e63a918129fb9bd47d",
+    "byte_length": 9473,
+    "local_source_path": "_inputs/review118-current/packages/client/src/actions-transfer.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 410,
+  "byte_length": 410,
+  "sha256": "dae6baa0982c68407239ec3af29e5a52df9c8375c69fc2f388e8956638f3ed25",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:1691"
+}
+
+````
+import type { Actions } from "@orchestra/schema/actions"
+import type { ClientOptions, RequestOptions } from "./generated/client"
+import { ActionsTransferError, actionsTransferResponseError } from "./actions-transfer-error"
+
+export { ActionsTransferError } from "./actions-transfer-error"
+
+type Location = { directory?: string; workspace?: string }
+type StreamingRequestInit = RequestInit & { duplex?: "half" }
+````
+
+## REUSE-120-R027
+
+{
+  "id": "REUSE-120-R027",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/src/actions-transfer.ts",
+    "git_blob_sha": "0d8607699a560ae9fb671f8bc37bc9d1b473424e",
+    "sha256": "3403fb575546d15a203a063ae9e8135dac6593276bf056e63a918129fb9bd47d",
+    "byte_length": 9473,
+    "local_source_path": "_inputs/review118-current/packages/client/src/actions-transfer.ts"
+  },
+  "byte_start": 2843,
+  "byte_end_exclusive": 5755,
+  "byte_length": 2912,
+  "sha256": "ee5c14032d1974786d4bb4ad5a1303945204dbe64735137dd6655f174649d58c",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:1709:no-final-lf"
+}
+
+````
+    upload: async (
+      input: {
+        binding: Actions.BindingRef
+        operationID: Actions.OperationID
+        filename: string
+        body: ReadableStream<Uint8Array> | Blob
+        location?: Location
+      },
+      requestOptions?: RequestOptions,
+    ): Promise<Response> => {
+      try {
+        requireRecord(input, ["binding", "operationID", "filename", "body", "location"], "upload")
+        // The admitted payload and request configuration are owned before the capability await.
+        const captured = {
+          ...input,
+          binding: input.binding && { ...input.binding },
+          location: input.location && { ...input.location },
+        }
+        requireText(captured.operationID, "operationID")
+        if (!captured.operationID.startsWith("aop_")) invalid("Invalid operationID")
+        requireText(captured.filename, "filename")
+        if (
+          /[/\\:\u0000-\u001f\u007f-\u009f]/.test(captured.filename) ||
+          captured.filename === "." ||
+          captured.filename === ".."
+        )
+          invalid("filename must be a basename without control characters")
+        if (!(captured.body instanceof Blob) && !(captured.body instanceof ReadableStream))
+          invalid("body must be a Blob or ReadableStream")
+        const prepared = prepareTransfer(
+          options,
+          captured.binding,
+          captured.location,
+          { operationID: captured.operationID, filename: captured.filename },
+          captured.body,
+          requestOptions,
+        )
+        if (captured.body instanceof ReadableStream) {
+          if (captured.body.locked) invalid("Upload stream is locked")
+          let duplexRead = false
+          const probe: StreamingRequestInit = {
+            method: "POST",
+            body: captured.body,
+            get duplex(): "half" {
+              duplexRead = true
+              return "half"
+            },
+          }
+          const supported = await Promise.resolve()
+            .then(() => new Request(prepared.url, probe))
+            .catch((cause: unknown) => {
+              throw new ActionsTransferError("Transport", { code: "UnsupportedStreaming", cause })
+            })
+          // Browsers must read duplex and must not coerce a stream to text. Bun's constructor
+          // need not read duplex here; Bun's streaming fetch is covered by the real HTTP fixture.
+          if (supported.headers.has("content-type") || (!duplexRead && typeof Reflect.get(globalThis, "Bun") === "undefined"))
+            throw new ActionsTransferError("Transport", {
+              code: "UnsupportedStreaming",
+              cause: new Error("fetch request streaming is unavailable; supply a Blob"),
+            })
+        }
+        return request(prepared)
+      } catch (cause) {
+        if (cause instanceof ActionsTransferError) throw cause
+        throw new ActionsTransferError("Transport", { cause })
+      }
+    },
+````
+
+## REUSE-120-R028
+
+{
+  "id": "REUSE-120-R028",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/src/actions-transfer-error.ts",
+    "git_blob_sha": "314b2dc47f3e63182dec1324c1c31f3839dc12d9",
+    "sha256": "bef765b9b85ec33b12317a84d6266d5713793768d3f4a63deba06d47c2a66477",
+    "byte_length": 5266,
+    "local_source_path": "_inputs/review118-current/packages/client/src/actions-transfer-error.ts"
+  },
+  "byte_start": 1282,
+  "byte_end_exclusive": 2110,
+  "byte_length": 828,
+  "sha256": "ecfe88a6be6f2c8cf28df3c0295fb46dd4c77b34606d06a06ebf29692e8debdb",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:1784"
+}
+
+````
+export async function actionsTransferResponseError(response: Response): Promise<never> {
+  const details = { status: response.status, retryAfter: retryAfter(response.headers.get("retry-after")) }
+  const captured = await capture(response).catch((cause: unknown) => {
+    throw new ActionsTransferError("Transport", { ...details, cause })
+  })
+  if (captured.truncated) throw new ActionsTransferError("MalformedResponse", { ...details, truncated: true })
+  if (!/^application\/(?:json|[\w.+-]+\+json)(?:\s*;|$)/i.test(response.headers.get("content-type") ?? ""))
+    throw new ActionsTransferError("UnexpectedStatus", details)
+  const data = parse(captured.bytes)
+  if (!isErrorData(data)) throw new ActionsTransferError("MalformedResponse", details)
+  throw new ActionsTransferError("UnexpectedStatus", { ...details, data })
+}
+
+````
+
+## REUSE-120-R029
+
+{
+  "id": "REUSE-120-R029",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/src/actions-transfer-error.ts",
+    "git_blob_sha": "314b2dc47f3e63182dec1324c1c31f3839dc12d9",
+    "sha256": "bef765b9b85ec33b12317a84d6266d5713793768d3f4a63deba06d47c2a66477",
+    "byte_length": 5266,
+    "local_source_path": "_inputs/review118-current/packages/client/src/actions-transfer-error.ts"
+  },
+  "byte_start": 3117,
+  "byte_end_exclusive": 5266,
+  "byte_length": 2149,
+  "sha256": "829d3dab127af950b3c13275d376e063fe20d627f5f5d66801c702ff20f94141",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:1807"
+}
+
+````
+function parse(bytes: Uint8Array): unknown {
+  try {
+    return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes))
+  } catch {
+    return undefined
+  }
+}
+
+function isErrorData(value: unknown): value is Actions.ErrorData & { outcome?: unknown } {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return false
+  if (
+    !("kind" in value) ||
+    typeof value.kind !== "string" ||
+    !("message" in value) ||
+    typeof value.message !== "string"
+  )
+    return false
+  const kinds: ReadonlyArray<Actions.ErrorKind> = [
+    "binding_missing",
+    "binding_stale",
+    "host_mismatch",
+    "cli_missing",
+    "not_authenticated",
+    "permission_denied",
+    "capability_unavailable",
+    "not_found",
+    "invalid_input",
+    "source_conflict",
+    "source_unresolved",
+    "rate_limited",
+    "metadata_truncated",
+    "transport_failed",
+    "transfer_failed",
+    "outcome_unknown",
+    "operation_missing",
+    "operation_expired",
+    "operation_reused",
+    "intent_conflict",
+    "maintenance_required",
+  ]
+  return (
+    kinds.some((kind) => kind === value.kind) &&
+    (!("bindingID" in value) || (typeof value.bindingID === "string" && value.bindingID.startsWith("ab_"))) &&
+    (!("operationID" in value) || (typeof value.operationID === "string" && value.operationID.startsWith("aop_"))) &&
+    (!("resourceID" in value) || typeof value.resourceID === "string") &&
+    (!("provider" in value) || value.provider === "github" || value.provider === "gitlab") &&
+    (!("disposition" in value) ||
+      value.disposition === "definitely_unsent" ||
+      value.disposition === "definitely_rejected" ||
+      value.disposition === "unknown") &&
+    (!("retryAfter" in value) ||
+      (typeof value.retryAfter === "number" && Number.isFinite(value.retryAfter) && value.retryAfter >= 0))
+  )
+}
+
+function retryAfter(value: string | null) {
+  if (value === null) return undefined
+  if (/^\d+(?:\.\d+)?$/.test(value)) return Number.isFinite(Number(value)) ? Number(value) : undefined
+  const date = Date.parse(value)
+  return Number.isFinite(date) ? Math.max(0, (date - Date.now()) / 1_000) : undefined
+}
+````
+
+## REUSE-120-R030
+
+{
+  "id": "REUSE-120-R030",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/server/src/handlers/actions-transfer.ts",
+    "git_blob_sha": "4ebc1caf9fff2f31137697f479d873640108bdf4",
+    "sha256": "70967706399cdd72146b42663469427bc5789dc85208ef18bfd17c0983a10771",
+    "byte_length": 1569,
+    "local_source_path": "_inputs/review118-current/packages/server/src/handlers/actions-transfer.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 1569,
+  "byte_length": 1569,
+  "sha256": "70967706399cdd72146b42663469427bc5789dc85208ef18bfd17c0983a10771",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:1876"
+}
+
+````
+import { Actions } from "@orchestra/core/actions"
+import { Effect } from "effect"
+import { HttpServerResponse } from "effect/unstable/http"
+import { HttpApiBuilder } from "effect/unstable/httpapi"
+import { Api } from "../api"
+import { apiError, bindingRef, result } from "./actions-common"
+
+export const ActionsTransferHandler = HttpApiBuilder.group(Api, "server.actionsTransfer", (handlers) => Effect.succeed(
+  handlers
+    .handle("actions.transfer.info", (ctx) => result(Effect.gen(function* () {
+      const actions = yield* Actions.Service
+      return yield* actions.transferInfo(bindingRef(ctx), {
+        kind: ctx.query.kind, id: ctx.query.id, runID: ctx.query.runID, attempt: ctx.query.attempt, path: ctx.query.path,
+      })
+    })))
+    .handleRaw("actions.transfer.read", (ctx) => Effect.gen(function* () {
+      const actions = yield* Actions.Service
+      const binding = bindingRef(ctx)
+      const target = { kind: ctx.query.kind, id: ctx.query.id, runID: ctx.query.runID, attempt: ctx.query.attempt, path: ctx.query.path }
+      const info = yield* actions.transferInfo(binding, target).pipe(Effect.mapError(apiError))
+      return HttpServerResponse.stream(actions.transfer(binding, target), {
+        contentType: info.contentType,
+        headers: { "content-disposition": `attachment; filename*=UTF-8''${encodeURIComponent(info.filename)}`,
+          "x-content-type-options": "nosniff",
+          "content-security-policy": "sandbox",
+          ...(info.size === undefined ? {} : { "content-length": String(info.size) }) },
+      })
+    })),
+))
+````
+
+## REUSE-120-R031
+
+{
+  "id": "REUSE-120-R031",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "tooling/httpapi-codegen/src/index.ts",
+    "git_blob_sha": "bc1fb010eb8b6856a1dee1720caf3b142395db4f",
+    "sha256": "e83fb89c668d2fdcf51c7cb6568585811713d5042d2340bc8c9e2f038e34abe9",
+    "byte_length": 60208,
+    "local_source_path": "_inputs/review118-current/tooling/httpapi-codegen/src/index.ts"
+  },
+  "byte_start": 2626,
+  "byte_end_exclusive": 9060,
+  "byte_length": 6434,
+  "sha256": "955eb3bccf8820faac91e6e0964c0b7187bd2b1330d28224e746168f424be4f9",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:1913"
+}
+
+````
+export function compile<Id extends string, Groups extends HttpApiGroup.Any>(
+  api: HttpApi.HttpApi<Id, Groups>,
+  options?: {
+    readonly groupNames?: Readonly<Record<string, string>>
+    readonly endpointNames?: Readonly<Record<string, string>>
+    readonly omitEndpoints?: ReadonlySet<string>
+  },
+): Contract {
+  const endpoints: Array<Endpoint> = []
+  const portable = new Map<SchemaAST.AST, boolean>()
+
+  HttpApi.reflect(api, {
+    onGroup() {},
+    onEndpoint({ endpoint, errors, group, middleware }) {
+      if (options?.omitEndpoints?.has(endpoint.name)) return
+      const groupName = options?.groupNames?.[group.identifier] ?? group.identifier
+      const name = `${groupName}.${endpoint.name}`
+      const required = Array.from(middleware).find((item) => item.requiredForClient)
+      if (required !== undefined) {
+        throw new GenerationError({ reason: `Client middleware requires adapter: ${required.key}` })
+      }
+
+      const successSchemas = Array.from(endpoint.success)
+      if (successSchemas.length === 0) successSchemas.push(HttpApiSchema.NoContent)
+      if (successSchemas.length > 1) throw new GenerationError({ reason: `Multiple success schemas: ${name}` })
+
+      const params = normalizeTransport(endpoint.params, "params", endpoint, name)
+      const query = normalizeTransport(endpoint.query, "query", endpoint, name)
+      const headers = normalizeTransport(endpoint.headers, "headers", endpoint, name)
+      const sourcePayloads = Array.from(endpoint.payload.values()).flatMap(({ schemas }) => schemas)
+      if (sourcePayloads.length > 1) {
+        throw new GenerationError({ reason: `Multiple payload schemas: ${name}` })
+      }
+      const payloads = sourcePayloads.map((schema) => normalizeTransport(schema, "payload", endpoint, name)!)
+      const success = normalizeTransport(successSchemas[0], "success", endpoint, name)!
+      const errorSchemas = Array.from(errors).flatMap(([status, schemas]) =>
+        schemas.map((schema) => ({ status, ...normalizeTransport(schema, "error", endpoint, name)! })),
+      )
+      const inputs = [
+        ...inputFields(params?.schema, "params", name),
+        ...inputFields(query?.schema, "query", name),
+        ...inputFields(headers?.schema, "headers", name),
+        ...payloads.flatMap((item) => inputFields(item.schema, "payload", name)),
+      ]
+      const names = new Set<string>()
+      for (const field of inputs) {
+        if (names.has(field.name)) throw new GenerationError({ reason: `Input field collision: ${field.name}` })
+        names.add(field.name)
+      }
+
+      const schemaPaths: Array<readonly [string, Schema.Top]> = [
+        ...(params === undefined ? [] : [[`${name}.params`, params.schema] as const]),
+        ...(query === undefined ? [] : [[`${name}.query`, query.schema] as const]),
+        ...(headers === undefined ? [] : [[`${name}.headers`, headers.schema] as const]),
+        ...payloads.map((item) => [`${name}.payload`, item.schema] as const),
+        ...responseSchemas(success.schema, `${name}.success`),
+        ...errorSchemas.map((item) => [`${name}.error.${item.status}`, item.schema] as const),
+      ]
+      const effectPortable =
+        [params, query, headers, ...payloads, success, ...errorSchemas].every(
+          (item) => item?.effectPortable !== false,
+        ) && streamEffectPortable(success.schema)
+      if (effectPortable) {
+        for (const [path, schema] of schemaPaths) assertPortable(schema, path, portable)
+      }
+
+      endpoints.push({
+        group: groupName,
+        sourceGroup: group.identifier,
+        topLevel: group.topLevel,
+        endpoint,
+        params: params?.schema,
+        query: query?.schema,
+        headers: headers?.schema,
+        payloads: payloads.map((item) => item.schema),
+        input: inputs,
+        unwrapData: isDataEnvelope(success.schema),
+        binary: resolveHttpApiEncoding(success.schema.ast)?._tag === "Uint8Array",
+        successes: [success.schema],
+        errors: errorSchemas.map((item) => ({ status: item.status, schema: item.schema })),
+        effectPortable,
+        operation: {
+          group: groupName,
+          name: options?.endpointNames?.[endpoint.name] ?? clientEndpointName(endpoint.name),
+          input: inputs.map(({ name, source }) => ({ name, source })),
+          inputMode: inputs.length === 0 ? "none" : inputs.every((field) => field.optional) ? "optional" : "required",
+          success: isStreamSchema(success.schema)
+            ? "stream"
+            : HttpApiSchema.isNoContent(success.schema.ast)
+              ? "void"
+              : "value",
+          errors: [
+            ...new Set([
+              ...errorSchemas.flatMap((item) => {
+                const identifier = SchemaAST.resolveIdentifier(item.schema.ast)
+                return identifier === undefined ? [] : [identifier]
+              }),
+              "ClientError",
+            ]),
+          ],
+        },
+      })
+    },
+  })
+
+  const modules = new Set(["client", "client-error", "index", "request", "errors", "types"])
+  const groups = Array.from(
+    Map.groupBy(endpoints, (endpoint) => endpoint.group),
+    ([identifier, endpoints], index) => {
+      if (new Set(endpoints.map((endpoint) => endpoint.sourceGroup)).size > 1) {
+        throw new GenerationError({ reason: `Client group name collision: ${identifier}` })
+      }
+      const base = /^[A-Za-z0-9_-]+$/.test(identifier) ? identifier : `group-${index}`
+      const module = uniqueModule(base, index, modules)
+      modules.add(module.toLowerCase())
+      modules.add(`${module}-types`.toLowerCase())
+      return { identifier, sourceIdentifier: endpoints[0].sourceGroup, module, endpoints }
+    },
+  )
+  const publicNames = new Set<string>()
+  for (const group of groups) {
+    const endpointNames = new Set<string>()
+    for (const endpoint of group.endpoints) {
+      if (endpointNames.has(endpoint.operation.name)) {
+        throw new GenerationError({
+          reason: `Client endpoint name collision: ${group.identifier}.${endpoint.operation.name}`,
+        })
+      }
+      endpointNames.add(endpoint.operation.name)
+    }
+    const names = group.endpoints[0]?.topLevel ? group.endpoints.map((item) => item.operation.name) : [group.identifier]
+    for (const name of names) {
+      if (publicNames.has(name)) throw new GenerationError({ reason: `Client name collision: ${name}` })
+      publicNames.add(name)
+    }
+  }
+  return {
+    groups,
+  }
+}
+````
+
+## REUSE-120-R032
+
+{
+  "id": "REUSE-120-R032",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "tooling/httpapi-codegen/src/index.ts",
+    "git_blob_sha": "bc1fb010eb8b6856a1dee1720caf3b142395db4f",
+    "sha256": "e83fb89c668d2fdcf51c7cb6568585811713d5042d2340bc8c9e2f038e34abe9",
+    "byte_length": 60208,
+    "local_source_path": "_inputs/review118-current/tooling/httpapi-codegen/src/index.ts"
+  },
+  "byte_start": 15837,
+  "byte_end_exclusive": 19350,
+  "byte_length": 3513,
+  "sha256": "b00fb6eed7222830122f2a4be097d210716f0a0dcacbc4349b389239d13d4ea9",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:2061"
+}
+
+````
+function renderPromiseTypes(
+  groups: ReadonlyArray<Group>,
+  outputTypes?: Readonly<Record<string, { readonly name: string; readonly import: string }>>,
+) {
+  const types = new Map<SchemaAST.AST, string>()
+  const typeOf = (schema: Schema.Top, decoded = false) => {
+    const projected = decoded ? Schema.toType(schema) : Schema.toEncoded(schema)
+    const cached = types.get(projected.ast)
+    if (cached !== undefined) return cached
+    const type = structuralType(projected)
+    types.set(projected.ast, type)
+    return type
+  }
+  const errors = errorSymbols(
+    groups.flatMap((group) =>
+      group.endpoints.flatMap((endpoint) =>
+        endpoint.errors.flatMap((error) => {
+          const tagged = declaredErrorFields(error.schema)
+          return tagged === undefined ? [] : [tagged]
+        }),
+      ),
+    ),
+  )
+  const errorTypes = Array.from(errors, ([identifier, error]) => {
+    const fields = error.fields
+      .map(([name, schema, optional]) => `readonly ${JSON.stringify(name)}${optional ? "?" : ""}: ${typeOf(schema)}`)
+      .join("; ")
+    return `export type ${identifier} = { readonly ${JSON.stringify(error.key)}: ${JSON.stringify(error.tag)}; ${fields} }\nexport const is${identifier} = (value: unknown): value is ${identifier} => typeof value === "object" && value !== null && ${JSON.stringify(error.key)} in value && value[${JSON.stringify(error.key)}] === ${JSON.stringify(error.tag)}`
+  })
+  const operations = groups
+    .flatMap((group) =>
+      group.endpoints.flatMap((endpoint) => {
+        const prefix = promiseTypePrefix(group.identifier, endpoint.operation.name)
+        const schemas = {
+          params: endpoint.params,
+          query: endpoint.query,
+          headers: endpoint.headers,
+          payload: endpoint.payloads[0],
+        }
+        const input = endpoint.input
+          .map((field) => {
+            const schema = schemas[field.source]
+            if (schema === undefined)
+              throw new GenerationError({ reason: `Missing input schema: ${prefix}.${field.name}` })
+            return `readonly ${JSON.stringify(field.name)}${field.optional ? "?" : ""}: (${typeOf(schema, field.source === "query")})[${JSON.stringify(field.name)}]`
+          })
+          .join("; ")
+        const successSchema = endpoint.successes[0]
+        const success =
+          outputTypes?.[`${group.identifier}.${endpoint.operation.name}`]?.name ??
+          typeOf(
+            isStreamSchema(successSchema) && successSchema._tag === "StreamSse"
+              ? successSchema.sseMode === "data"
+                ? streamEncodedDataSchema(successSchema)
+                : successSchema.events
+              : successSchema,
+          )
+        return [
+          ...(endpoint.operation.inputMode === "none" ? [] : [`export type ${prefix}Input = { ${input} }`]),
+          `export type ${prefix}Output = ${endpoint.unwrapData ? `(${success})["data"]` : success}`,
+        ]
+      }),
+    )
+    .join("\n\n")
+  const json = Array.from(types.values()).some((type) => type.includes("JsonValue"))
+    ? "export type JsonValue = null | boolean | number | string | ReadonlyArray<JsonValue> | { readonly [key: string]: JsonValue }"
+    : ""
+  const imports = [...new Set(Object.values(outputTypes ?? {}).map((override) => override.import))]
+  assertErrorSymbols(
+    errors.keys(),
+    [...imports, json, operations].filter(Boolean).join("\n\n"),
+    errorTypes.join("\n\n"),
+  )
+  return [...imports, json, ...errorTypes, operations].filter(Boolean).join("\n\n")
+}
+
+````

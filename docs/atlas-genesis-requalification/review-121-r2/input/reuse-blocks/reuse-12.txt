@@ -1,0 +1,759 @@
+
+## REUSE-119-E119-032
+
+{
+  "id": "REUSE-119-E119-032",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/sdk-next/README.md",
+    "git_blob_sha": "00a9aedf6f858019cf4d5e5a093a9b5685063ff2",
+    "sha256": "076ff76af2dd5dcd98595614613a1d566ee8609acf379d55056905548736e550",
+    "byte_length": 5114,
+    "local_source_path": "_inputs/review119-current/packages/sdk-next/README.md"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 1025,
+  "byte_length": 1025,
+  "sha256": "d1b1118008b14c8e02153d5bcab9e55d432535e1661475cbf2ca1545b8c47a54",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:2336"
+}
+
+````
+# @orchestra/sdk-next
+
+Effect-native, in-process Orchestra host for embedded applications. It composes Client, Core and Server and runs Server's assembled HTTP router in memory: no listener, no network I/O, and the same routing, middleware, handlers, codecs and errors as the network client. Provider calls, tools and durable storage can still perform I/O.
+
+This package is the only place that composes Client with Core and Server; Client itself never depends on them.
+
+## Who uses it
+
+Nothing else in the workspace imports it yet; it is the embedding entry point for outside consumers.
+
+## Entry points
+
+`@orchestra/sdk-next` is the single public entry. It exports `Orchestra` (`create()` and `layer`), the `Tool` namespace (`make`, `Failure`, `RegistrationError`), and Client types and schemas such as `Session`, `Prompt`, `Location`, `Model` and `OrchestraEvent`. The host exposes the Client session and event APIs, including `sessions.events({ sessionID, after })`, `sessions.interrupt(...)` and `sessions.message(...)`.
+````
+
+## REUSE-119-E119-033
+
+{
+  "id": "REUSE-119-E119-033",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/sdk-next/README.md",
+    "git_blob_sha": "00a9aedf6f858019cf4d5e5a093a9b5685063ff2",
+    "sha256": "076ff76af2dd5dcd98595614613a1d566ee8609acf379d55056905548736e550",
+    "byte_length": 5114,
+    "local_source_path": "_inputs/review119-current/packages/sdk-next/README.md"
+  },
+  "byte_start": 1601,
+  "byte_end_exclusive": 3991,
+  "byte_length": 2390,
+  "sha256": "1b6108454f9e43eb61b72a4cf995f7fc0fb0602bab6da9de2a5436257a7a9feb",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:2358"
+}
+
+````
+`Orchestra.create()` needs an Effect Scope; closing it disposes the router, Location services, fibers and scoped tool registrations. Tools registered with `orchestra.tools.register` are shared across the host's Locations.
+
+You can select a store and supply existing Core host contributions:
+
+    yield* Orchestra.create({
+      database: "/absolute/path/orchestra.sqlite",
+      host: [contribution],
+    })
+
+Omitting `database` keeps the default filename captured when Core loaded. An explicit filename must be absolute; literal `:memory:` creates a separate private database for each host. Empty or relative filenames, `file:` URIs and named/shared memory are refused. Host contributions are trusted application code using the existing Core `Host.Contribution` contract. They can supply model resolvers and scoped resources; they cannot replace Database or the reserved Session execution services.
+
+Only one live embedded host can own a physical file store within the same process and SDK module instance. Existing symlink, hardlink and filesystem case aliases identify that same store. A second create fails with `Orchestra.StoreInUseError`, leaving the first host running. Use separate files or separate private memory stores when hosts must coexist. Closing a host's Scope releases custody after its router, execution, database and retained file handle finish closing; await that teardown before reopening the store.
+
+Store acquisition can create missing parents and an empty file before SQLite opens. Constructor failure closes its resources and releases custody even if the caller catches the failure in a still-live Scope. It retains the selected file for retry, including any valid SQLite data already initialized. An interruption waits for a filesystem operation already in progress to hand off its handle safely before returning. Invalid or unverifiable stores fail with `Orchestra.UnsupportedStoreError`. Both error classes are available from the `Orchestra` namespace and as named package exports.
+
+The assembled router still initializes on its first request. A later request or router initialization failure does not release a successfully created host's custody; close its owning Scope when finished. Custody does not coordinate other processes, Workers or duplicated SDK bundles, and does not protect against an external actor replacing or renaming an active database file.
+````
+
+## REUSE-119-E119-034
+
+{
+  "id": "REUSE-119-E119-034",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+    "path": "packages/sdk-next/src/orchestra.ts",
+    "git_blob_sha": "0a8009ba9ac8d51b0a0c27363786176479dc8532",
+    "sha256": "9d85372836e38cf77d1b0ff9093a0bfa5ebfaed1dc0059c5a385ff917606e320",
+    "byte_length": 2642,
+    "local_source_path": "_inputs/review121-historical/packages/sdk-next/src/orchestra.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 2642,
+  "byte_length": 2642,
+  "sha256": "9d85372836e38cf77d1b0ff9093a0bfa5ebfaed1dc0059c5a385ff917606e320",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:2381"
+}
+
+````
+import { Orchestra } from "@orchestra/client/effect"
+import { ClaudeCodeAccount } from "@orchestra/core/claude-code-account"
+import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
+import { LayerNode } from "@orchestra/core/effect/layer-node"
+import { PermissionSaved } from "@orchestra/core/permission/saved"
+import { ApplicationTools } from "@orchestra/core/tool/application-tools"
+import { createEmbeddedRoutes } from "@orchestra/server/routes"
+import { Principal } from "@orchestra/server/principal"
+import { CapabilityOperator } from "@orchestra/core/capability/operator/index"
+import { Context, Effect, Layer, Scope } from "effect"
+import { FetchHttpClient, HttpRouter, HttpServer } from "effect/unstable/http"
+import { makeOperatorTransport } from "./operator-transport"
+
+export const create = Effect.fn("Orchestra.create")(function* () {
+  const scope = yield* Scope.Scope
+  const memoMap = yield* Layer.makeMemoMap
+  const context = yield* Layer.buildWithMemoMap(
+    AppNodeBuilder.build(LayerNode.group([ApplicationTools.node, PermissionSaved.node, ClaudeCodeAccount.node])),
+    memoMap,
+    scope,
+  )
+  const tools = Context.get(context, ApplicationTools.Service)
+  const permissions = Context.get(context, PermissionSaved.Service)
+  const account = Context.get(context, ClaudeCodeAccount.Service)
+  const operator = yield* CapabilityOperator.make({ principal: Principal.account(),
+    scope: { placements: "instance", actions: ["*"] } }).pipe(Effect.orDie)
+  const web = yield* Effect.acquireRelease(
+    Effect.sync(() =>
+      HttpRouter.toWebHandler(
+        createEmbeddedRoutes({ operator }).pipe(
+          HttpRouter.provideRequest(
+            Layer.mergeAll(
+              Layer.succeed(PermissionSaved.Service, permissions),
+              Layer.succeed(ClaudeCodeAccount.Service, account),
+            ),
+          ),
+          Layer.provide(HttpServer.layerServices),
+        ),
+        { disableLogger: true, memoMap },
+      ),
+    ),
+    (web) => Effect.promise(web.dispose),
+  )
+  const transport = yield* makeOperatorTransport(web.handler, operator).pipe(Effect.orDie)
+  const client = yield* Orchestra.make({ baseUrl: "http://orchestra.local", headers: transport.headers }).pipe(
+    Effect.provide(FetchHttpClient.layer),
+    Effect.provideService(FetchHttpClient.Fetch, transport.fetch),
+  )
+  return {
+    ...client,
+    tools: { register: tools.register },
+  }
+})
+
+export type Interface = Effect.Success<ReturnType<typeof create>>
+
+export class Service extends Context.Service<Service, Interface>()("@orchestra/sdk-next/Orchestra") {}
+
+export const layer = Layer.effect(Service, create())
+````
+
+## REUSE-119-E119-035
+
+{
+  "id": "REUSE-119-E119-035",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/sdk-next/test/embedded.test.ts",
+    "git_blob_sha": "4c0d07f583290610ebabd92ad20989c39a7f52f9",
+    "sha256": "000589d2df364e997d8d654b4cac8669aac907f8c569397c18bac29fcf5d2ffa",
+    "byte_length": 10624,
+    "local_source_path": "_inputs/review119-current/packages/sdk-next/test/embedded.test.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 10624,
+  "byte_length": 10624,
+  "sha256": "000589d2df364e997d8d654b4cac8669aac907f8c569397c18bac29fcf5d2ffa",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:2447"
+}
+
+````
+import { expect, test } from "bun:test"
+import { mkdtemp, rm } from "node:fs/promises"
+import { tmpdir } from "node:os"
+import { join } from "node:path"
+import { Capability } from "@orchestra/schema/capability"
+import { ForbiddenError } from "@orchestra/protocol/errors"
+import { Deferred, Effect, Latch, Option, Schema, Stream } from "effect"
+import type { OrchestraEvent } from "../src"
+
+// The first host boots the whole Core graph, and the test itself waits up to 10 seconds for the prompted event.
+test("embedded client uses the real router and handlers", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "orchestra-embedded-"))
+  const { AbsolutePath, Agent, Location, Model, Orchestra, Prompt, Provider, Session, Tool } = await import("../src")
+  const sessionID = Session.ID.make(`ses_embedded_${crypto.randomUUID()}`)
+  const model = Model.Ref.make({ id: Model.ID.make("embedded"), providerID: Provider.ID.make("test") })
+
+  try {
+    const program = Effect.gen(function* () {
+      const orchestra = yield* Orchestra.create({ database: join(directory, "orchestra.sqlite") })
+      expect(yield* Effect.promise(() => Bun.file(join(directory, "orchestra.sqlite")).exists())).toBe(true)
+      const operator = yield* orchestra.operator.inspect({ location: { directory } })
+      const nextOperator = yield* orchestra.operator.inspect({ location: { directory } })
+      expect(operator.origin).toBe("sdk")
+      expect(operator.requestID).not.toBe(nextOperator.requestID)
+      expect(operator.scopeHash).toBe(nextOperator.scopeHash)
+      expect(yield* orchestra.connections.list({ location: { directory } })).toEqual({ items: [], coverage: "live" })
+      expect(Schema.encodeUnknownSync(ForbiddenError)(yield* orchestra.connections.get({ location: { directory },
+        connectionID: Capability.ConnectionID.create() }).pipe(Effect.flip))).toEqual({
+        _tag: "ForbiddenError", message: "Request denied",
+      })
+      yield* orchestra.tools.register({
+        embedded_tool: Tool.make({
+          description: "Embedded test tool",
+          input: Schema.Struct({}),
+          output: Schema.Struct({ ok: Schema.Boolean }),
+          execute: () => Effect.succeed({ ok: true }),
+        }),
+      })
+
+      const created = yield* orchestra.sessions.create({
+        id: sessionID,
+        agent: Agent.ID.make("maestro"),
+        location: Location.Ref.make({ directory: AbsolutePath.make(directory) }),
+      })
+      yield* orchestra.sessions.switchModel({ sessionID, model })
+      const selected = yield* orchestra.sessions.get({ sessionID })
+      const page = yield* orchestra.sessions.list({ directory: AbsolutePath.make(directory) })
+      const active = yield* orchestra.sessions.active()
+      const admitted = yield* orchestra.sessions.prompt({
+        sessionID,
+        prompt: Prompt.make({ text: "Do not run" }),
+        resume: false,
+      })
+      const context = yield* orchestra.sessions.context({ sessionID })
+      const wake = yield* orchestra.sessions.prompt({
+        sessionID,
+        prompt: Prompt.make({ text: "Promote this input" }),
+      })
+      const prompted = yield* orchestra.sessions.events({ sessionID }).pipe(
+        Stream.filter((event) => event.type === "session.next.prompted" && event.data.messageID === wake.id),
+        Stream.runHead,
+        Effect.timeout("10 seconds"),
+        Effect.map(Option.getOrThrow),
+      )
+      const wakeContext = yield* orchestra.sessions.context({ sessionID })
+      const events = yield* orchestra.sessions
+        .events({ sessionID })
+        .pipe(Stream.take(2), Stream.runCollect)
+      const modelMessage = Option.fromNullishOr(context.find((message) => message.type === "model-switched")).pipe(
+        Option.getOrThrow,
+      )
+      const message = yield* orchestra.sessions.message({ sessionID, messageID: modelMessage.id })
+      yield* orchestra.sessions.interrupt({ sessionID })
+      const other = yield* orchestra.sessions.create({
+        location: Location.Ref.make({ directory: AbsolutePath.make(directory) }),
+      })
+      const missingSessionID = Session.ID.make(`ses_missing_${crypto.randomUUID()}`)
+      const missing = yield* Effect.all(
+        [
+          orchestra.sessions.events({ sessionID: missingSessionID }).pipe(Stream.runHead, Effect.flip),
+          orchestra.sessions.interrupt({ sessionID: missingSessionID }).pipe(Effect.flip),
+          orchestra.sessions.message({ sessionID: missingSessionID, messageID: modelMessage.id }).pipe(Effect.flip),
+        ],
+        { concurrency: "unbounded" },
+      )
+      const missingMessage = yield* Effect.flip(
+        orchestra.sessions.message({
+          sessionID: other.id,
+          messageID: modelMessage.id,
+        }),
+      )
+
+      expect(created.id).toBe(sessionID)
+      expect(selected.model?.id).toBe(model.id)
+      expect(selected.model?.providerID).toBe(model.providerID)
+      expect(page.data.some((session) => session.id === sessionID)).toBe(true)
+      expect(active).toEqual({})
+      expect(admitted.sessionID).toBe(sessionID)
+      expect(prompted.type).toBe("session.next.prompted")
+      expect(wakeContext).toContainEqual(expect.objectContaining({ id: wake.id, type: "user" }))
+      expect(context.some((message) => message.type === "model-switched")).toBe(true)
+      expect(Array.from(events)).toMatchObject([
+        { type: "session.next.created", durable: { seq: 0 } },
+        { type: "session.next.model.switched", durable: { seq: 1 } },
+      ])
+      expect(message).toEqual(modelMessage)
+      expect(missing.map((error) => error._tag)).toEqual([
+        "SessionNotFoundError",
+        "SessionNotFoundError",
+        "SessionNotFoundError",
+      ])
+      expect(missingMessage._tag).toBe("MessageNotFoundError")
+    })
+    await Effect.runPromise(Effect.scoped(program))
+  } finally {
+    await rm(directory, { recursive: true, force: true })
+  }
+}, 10_000)
+
+test("Location-owned runner events reach the ready global client", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "orchestra-embedded-events-"))
+  const { AbsolutePath, Location, Orchestra, Prompt, Session } = await import("../src")
+  const sessionID = Session.ID.make(`ses_embedded_${crypto.randomUUID()}`)
+
+  try {
+    const program = Effect.gen(function* () {
+      const orchestra = yield* Orchestra.create({ database: join(directory, "orchestra.sqlite") })
+      expect(yield* Effect.promise(() => Bun.file(join(directory, "orchestra.sqlite")).exists())).toBe(true)
+      const connected = yield* Latch.make(false)
+      const prompted = yield* Deferred.make<OrchestraEvent>()
+      yield* orchestra.events.subscribe().pipe(
+        Stream.runForEach((event) =>
+          event.type === "server.connected"
+            ? connected.open
+            : event.type === "session.next.prompted" && event.data.sessionID === sessionID
+              ? Deferred.succeed(prompted, event).pipe(Effect.asVoid)
+              : Effect.void,
+        ),
+        Effect.forkScoped,
+      )
+      yield* connected.await
+      yield* orchestra.sessions.create({
+        id: sessionID,
+        location: Location.Ref.make({ directory: AbsolutePath.make(directory) }),
+      })
+      yield* orchestra.sessions.prompt({ sessionID, prompt: Prompt.make({ text: "Observe this input" }) })
+
+      const event = yield* Deferred.await(prompted).pipe(Effect.timeout("4 seconds"))
+      expect(event.durable).toEqual(expect.objectContaining({ aggregateID: sessionID, seq: expect.any(Number) }))
+    })
+    await Effect.runPromise(Effect.scoped(program))
+  } finally {
+    await rm(directory, { recursive: true, force: true })
+  }
+}, 10_000)
+
+test("independent embedded file stores do not share live notifications", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "orchestra-embedded-hosts-"))
+  const { AbsolutePath, Agent, Location, Orchestra, Session } = await import("../src")
+  const sessionID = Session.ID.make(`ses_embedded_${crypto.randomUUID()}`)
+
+  try {
+    const program = Effect.gen(function* () {
+      const first = yield* Orchestra.create({ database: join(directory, "first.sqlite") })
+      const second = yield* Orchestra.create({ database: join(directory, "second.sqlite") })
+      expect(yield* Effect.promise(() => Bun.file(join(directory, "first.sqlite")).exists())).toBe(true)
+      expect(yield* Effect.promise(() => Bun.file(join(directory, "second.sqlite")).exists())).toBe(true)
+      const firstReady = yield* Latch.make(false)
+      const secondReady = yield* Latch.make(false)
+      const firstEvent = yield* Latch.make(false)
+      const secondEvent = yield* Latch.make(false)
+      const observe = (ready: Latch.Latch, event: Latch.Latch) =>
+        Stream.runForEach((notification: OrchestraEvent) =>
+          notification.type === "server.connected"
+            ? ready.open
+            : notification.type === "session.next.agent.switched" && notification.data.sessionID === sessionID
+              ? event.open
+              : Effect.void,
+        )
+
+      yield* first.events.subscribe().pipe(observe(firstReady, firstEvent), Effect.forkScoped)
+      yield* second.events.subscribe().pipe(observe(secondReady, secondEvent), Effect.forkScoped)
+      yield* Effect.all([firstReady.await, secondReady.await], { discard: true })
+      yield* first.sessions.create({
+        id: sessionID,
+        location: Location.Ref.make({ directory: AbsolutePath.make(directory) }),
+      })
+      yield* first.sessions.switchAgent({ sessionID, agent: Agent.ID.make("reviewer") })
+
+      yield* firstEvent.await.pipe(Effect.timeout("2 seconds"))
+      expect(Option.isNone(yield* secondEvent.await.pipe(Effect.timeoutOption("100 millis")))).toBe(true)
+    })
+    await Effect.runPromise(Effect.scoped(program))
+  } finally {
+    await rm(directory, { recursive: true, force: true })
+  }
+}, 10_000)
+
+test("embedded client is available as a Layer service", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "orchestra-embedded-layer-"))
+  const { AbsolutePath, Location, Orchestra, Session } = await import("../src")
+  const sessionID = Session.ID.make(`ses_embedded_${crypto.randomUUID()}`)
+
+  try {
+    const created = await Effect.runPromise(
+      Effect.gen(function* () {
+        const orchestra = yield* Orchestra.Service
+        return yield* orchestra.sessions.create({
+          id: sessionID,
+          location: Location.Ref.make({ directory: AbsolutePath.make(directory) }),
+        })
+      }).pipe(Effect.provide(Orchestra.layer), Effect.scoped),
+    )
+
+    expect(created.id).toBe(sessionID)
+  } finally {
+    await rm(directory, { recursive: true, force: true })
+  }
+})
+````
+
+## REUSE-119-E119-036
+
+{
+  "id": "REUSE-119-E119-036",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/protocol/src/groups/event.ts",
+    "git_blob_sha": "fd237077e949ffd4d7453e1c1e09b6d3a833b380",
+    "sha256": "2c9dced0b41d0ea55d97361273dd1f4bb6fc4d295c3927a2905c6a7deefe7e22",
+    "byte_length": 2257,
+    "local_source_path": "_inputs/review119-current/packages/protocol/src/groups/event.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 2257,
+  "byte_length": 2257,
+  "sha256": "2c9dced0b41d0ea55d97361273dd1f4bb6fc4d295c3927a2905c6a7deefe7e22",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:2752"
+}
+
+````
+import { Event } from "@orchestra/schema/event"
+import { EventManifest } from "@orchestra/schema/event-manifest"
+import { Location } from "@orchestra/schema/location"
+import type { Definition } from "@orchestra/schema/event"
+import { Schema } from "effect"
+import { HttpApiEndpoint, HttpApiGroup, HttpApiSchema, OpenApi } from "effect/unstable/httpapi"
+
+const fields = {
+  id: Event.ID,
+  metadata: Schema.optional(Schema.Record(Schema.String, Schema.Unknown)),
+  durable: Schema.optional(Schema.Struct({ aggregateID: Schema.String, seq: Schema.Int, version: Schema.Int })),
+  location: Schema.optional(Location.Ref),
+}
+
+const schema = <const Definitions extends ReadonlyArray<Definition>>(definitions: Definitions) =>
+  Schema.Union([
+    ...definitions,
+    ...(definitions.some((definition) => definition.type === "server.connected")
+      ? []
+      : [
+          Schema.Struct({
+            ...fields,
+            type: Schema.Literal("server.connected"),
+            data: Schema.Struct({}),
+          }).annotate({ identifier: "V2Event.server.connected" }),
+        ]),
+  ]).annotate({ identifier: "V2Event" })
+
+const make = <const Definitions extends ReadonlyArray<Definition>>(definitions: Definitions) => {
+  const EventSchema = schema(definitions)
+  return {
+    schema: EventSchema,
+    group: HttpApiGroup.make("server.event")
+      .add(
+        HttpApiEndpoint.get("event.subscribe", "/api/event", {
+          success: HttpApiSchema.StreamSse({ data: EventSchema }),
+        }).annotateMerge(
+          OpenApi.annotations({
+            identifier: "v2.event.subscribe",
+            summary: "Subscribe to events",
+            description: "Subscribe to native event payloads for the server.",
+          }),
+        ),
+      )
+      .annotateMerge(OpenApi.annotations({ title: "events", description: "Experimental event stream route." })),
+  }
+}
+
+export const makeEventGroup = <const Definitions extends ReadonlyArray<Definition>>(definitions: Definitions) =>
+  make(definitions).group
+
+const event = make(EventManifest.ServerDefinitions)
+export const EventGroup = event.group
+export const OrchestraEvent = event.schema
+export type OrchestraEvent = typeof OrchestraEvent.Type
+export type OrchestraEventEncoded = typeof OrchestraEvent.Encoded
+````
+
+## REUSE-119-E119-037
+
+{
+  "id": "REUSE-119-E119-037",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/schema/src/event.ts",
+    "git_blob_sha": "21d0aceeaeb06247f4b2f2ceaeee53f81e1b9cf6",
+    "sha256": "0542c9dedbd6f769cd95bb8624ff9449067b56b66c52d818bb7f11b78bcb75de",
+    "byte_length": 4331,
+    "local_source_path": "_inputs/review119-current/packages/schema/src/event.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 4331,
+  "byte_length": 4331,
+  "sha256": "0542c9dedbd6f769cd95bb8624ff9449067b56b66c52d818bb7f11b78bcb75de",
+  "applies_to": [
+    "s1.api.surface-disposition",
+    "s1.api.schema-contracts"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:2815"
+}
+
+````
+export * as Event from "./event"
+
+import { Schema } from "effect"
+import { optional } from "./schema"
+import { ascending } from "./identifier"
+import { Location } from "./location"
+import { statics } from "./schema"
+
+export const ID = Schema.String.check(Schema.isStartsWith("evt_")).pipe(
+  Schema.brand("Event.ID"),
+  statics((schema) => ({ create: () => schema.make("evt_" + ascending()) })),
+)
+export type ID = typeof ID.Type
+
+export type Definition<
+  Type extends string = string,
+  DataSchema extends Schema.Codec<unknown, unknown> = Schema.Codec<unknown, unknown>,
+> = Schema.Top & {
+  readonly type: Type
+  readonly durable?: {
+    readonly version: number
+    readonly aggregate: string
+  }
+  readonly data: DataSchema
+}
+
+export type Data<D extends Definition> = Schema.Schema.Type<D["data"]>
+
+export type Payload<D extends Definition = Definition> = {
+  readonly id: ID
+  readonly type: D["type"]
+  readonly data: Data<D>
+  readonly durable?: {
+    readonly aggregateID: string
+    readonly seq: number
+    readonly version: number
+  }
+  readonly location?: Location.Ref
+  readonly metadata?: Record<string, unknown>
+}
+
+export function define<
+  const Type extends string,
+  const Fields extends Readonly<Record<PropertyKey, Schema.Codec<unknown, unknown>>>,
+>(input: {
+  readonly type: Type
+  readonly durable?: {
+    readonly version: number
+    readonly aggregate: string
+  }
+  readonly schema: Fields
+  /** Optional shared OpenAPI component name for data repeated in event envelopes. */
+  readonly dataIdentifier?: string
+}) {
+  const data = Schema.Struct(input.schema).pipe((schema) =>
+    input.dataIdentifier ? schema.annotate({ identifier: input.dataIdentifier }) : schema,
+  )
+  return Schema.Struct({
+    id: ID,
+    metadata: optional(Schema.Record(Schema.String, Schema.Unknown)),
+    type: Schema.Literal(input.type),
+    durable: optional(Schema.Struct({ aggregateID: Schema.String, seq: Schema.Int, version: Schema.Int })),
+    location: optional(Location.Ref),
+    data,
+  })
+    .annotate({ identifier: input.type })
+    .pipe(
+      statics(() => ({
+        type: input.type,
+        ...(input.durable === undefined ? {} : { durable: input.durable }),
+        data,
+      })),
+    ) satisfies Definition<Type, typeof data>
+}
+
+export function inventory<const Definitions extends ReadonlyArray<Definition>>(...definitions: Definitions) {
+  return Object.freeze(definitions)
+}
+
+export function latest(definitions: ReadonlyArray<Definition>) {
+  return readonlyMap(
+    definitions.reduce((result, definition) => {
+      const existing = result.get(definition.type)
+      if (!existing) {
+        result.set(definition.type, definition)
+        return result
+      }
+      if (definition.durable && existing.durable && definition.durable.version !== existing.durable.version) {
+        if (definition.durable.version > existing.durable.version) result.set(definition.type, definition)
+        return result
+      }
+      if (definition !== existing) throw new Error(`Duplicate latest event definition for ${definition.type}`)
+      return result
+    }, new Map<string, Definition>()),
+  )
+}
+
+export function versionedType(type: string, version: number) {
+  return `${type}.${version}`
+}
+
+export function durable<const Definitions extends ReadonlyArray<Definition>>(definitions: Definitions) {
+  return readonlyMap(
+    definitions.reduce((result, definition) => {
+      if (!definition.durable) return result
+      const key = versionedType(definition.type, definition.durable.version)
+      if (result.has(key)) throw new Error(`Duplicate durable event definition for ${key}`)
+      result.set(key, definition)
+      return result
+    }, new Map<string, Definitions[number]>()),
+  )
+}
+
+function readonlyMap<Key, Value>(map: Map<Key, Value>): ReadonlyMap<Key, Value> {
+  const result: ReadonlyMap<Key, Value> = Object.freeze({
+    get size() {
+      return map.size
+    },
+    entries: () => map.entries(),
+    forEach: (callback: (value: Value, key: Key, map: ReadonlyMap<Key, Value>) => void, thisArg?: unknown) =>
+      map.forEach((value, key) => callback.call(thisArg, value, key, result)),
+    get: (key: Key) => map.get(key),
+    has: (key: Key) => map.has(key),
+    keys: () => map.keys(),
+    values: () => map.values(),
+    [Symbol.iterator]: () => map[Symbol.iterator](),
+  })
+  return result
+}
+````
+
+## REUSE-119-E119-038
+
+{
+  "id": "REUSE-119-E119-038",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/schema/src/event-manifest.ts",
+    "git_blob_sha": "12c988bd667a781e53928fc86cf2e1af99c185cc",
+    "sha256": "ab974f317880b2e6fdec70607a58da6c492dfd205fe9b275bfbe6ddd44d6430c",
+    "byte_length": 2774,
+    "local_source_path": "_inputs/review119-current/packages/schema/src/event-manifest.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 2774,
+  "byte_length": 2774,
+  "sha256": "ab974f317880b2e6fdec70607a58da6c492dfd205fe9b275bfbe6ddd44d6430c",
+  "applies_to": [
+    "s1.api.surface-disposition",
+    "s1.api.schema-contracts"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:2951"
+}
+
+````
+export * as EventManifest from "./event-manifest"
+
+import { Board } from "./board"
+import { Catalog } from "./catalog"
+import { Durable } from "./durable-event-manifest"
+import { Event } from "./event"
+import { FileSystem } from "./filesystem"
+import { FileSystemWatcher } from "./filesystem-watcher"
+import { InstallationEvent } from "./installation-event"
+import { Integration } from "./integration"
+import { LspEvent } from "./lsp-event"
+import { McpEvent } from "./mcp-event"
+import { MaestroEvent } from "./maestro-event"
+import { ModelsDev } from "./models-dev"
+import { Permission } from "./permission"
+import { Plugin } from "./plugin"
+import { Project } from "./project"
+import { ProjectDirectories } from "./project-directories"
+import { Pty } from "./pty"
+import { Question } from "./question"
+import { Reference } from "./reference"
+import { RelayHook } from "./relay-hook"
+import { ServerEvent } from "./server-event"
+import { SessionCompactionEvent } from "./session-compaction-event"
+import { SessionEvent } from "./session-event"
+import { SessionStatusEvent } from "./session-status-event"
+import { SessionTodo } from "./session-todo"
+import { TuiEvent } from "./tui-event"
+import { VcsEvent } from "./vcs-event"
+import { WorkspaceEvent } from "./workspace-event"
+import { WorktreeEvent } from "./worktree-event"
+
+const coreDefinitions = Event.inventory(
+  ...SessionEvent.Definitions,
+  ...MaestroEvent.Definitions,
+)
+
+const foundationDefinitions = Event.inventory(
+  ...ModelsDev.Event.Definitions,
+  ...Integration.Event.Definitions,
+  ...Catalog.Event.Definitions,
+  ...coreDefinitions,
+)
+
+const featureDefinitions = Event.inventory(
+  ...Board.Event.Definitions,
+  ...FileSystem.Event.Definitions,
+  ...Reference.Event.Definitions,
+  ...Permission.Event.Definitions,
+  ...Plugin.Event.Definitions,
+  ...ProjectDirectories.Event.Definitions,
+  ...FileSystemWatcher.Event.Definitions,
+  ...Pty.Event.Definitions,
+  ...Question.Event.Definitions,
+  ...RelayHook.Definitions,
+)
+
+export const ServerDefinitions = Event.inventory(
+  ...foundationDefinitions,
+  ...featureDefinitions,
+  ...SessionTodo.Event.Definitions,
+  // The server's HEAD watcher announces a branch switch.
+  ...VcsEvent.Definitions,
+)
+
+export const Definitions = Event.inventory(
+  ...foundationDefinitions,
+  ...InstallationEvent.Definitions,
+  ...featureDefinitions,
+  ...SessionTodo.Event.Definitions,
+  ...LspEvent.Definitions,
+  ...TuiEvent.Definitions,
+  ...McpEvent.Definitions,
+  ...Project.Event.Definitions,
+  ...SessionStatusEvent.Definitions,
+  ...SessionCompactionEvent.Definitions,
+  ...VcsEvent.Definitions,
+  ...WorkspaceEvent.Definitions,
+  ...WorktreeEvent.Definitions,
+  ...ServerEvent.Definitions,
+)
+export const Latest = Event.latest(Definitions)
+export { Durable }
+````

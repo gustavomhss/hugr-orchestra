@@ -1,0 +1,882 @@
+
+## REUSE-119-D119-07
+
+{
+  "id": "REUSE-119-D119-07",
+  "kind": "PREVIOUSLY_DELIVERED_COMPLETE_FILE_DERIVED_DIFF",
+  "historical_source": {
+    "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+    "path": "packages/schema/src/session-event.ts",
+    "git_blob_sha": "e314b7942bd0d7d56328a27d2cc11a0fa53da481",
+    "sha256": "790f1b779fda44be41138208c7b855fcf2e5ab3ff84070307155d7025b6b855d",
+    "byte_length": 15257,
+    "local_source_path": "_inputs/review121-historical/packages/schema/src/session-event.ts"
+  },
+  "current_source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/schema/src/session-event.ts",
+    "git_blob_sha": "3a4a13afdcadfca857415de1cbaa7efe1e4411e5",
+    "sha256": "95e491153b00b10877eae4bbf980ba10a8501c6dccd3c9bb94e538e39240fd3e",
+    "byte_length": 15647,
+    "local_source_path": "_inputs/review119-current/packages/schema/src/session-event.ts"
+  },
+  "byte_length": 1210,
+  "sha256": "aa1ae02cf6d66bf5256b5efe23e455b16ec8575131e069c1b6879e897a258ef8",
+  "applies_to": [
+    "s1.api.surface-disposition",
+    "s1.api.schema-contracts"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:3315"
+}
+
+````
+--- H119-09:packages/schema/src/session-event.ts
++++ S119-39:packages/schema/src/session-event.ts
+@@ -225,6 +225,7 @@
+       assistantMessageID: SessionMessage.ID,
+       finish: Schema.String,
+       cost: Schema.Finite,
++      costSource: SessionMessage.CostSource.pipe(optional),
+       /** Absent in historical events: billing availability was not captured. */
+       usageKnown: Schema.Boolean.pipe(optional),
+       tokens: Schema.Struct({
+@@ -492,6 +493,18 @@
+     },
+   })
+   export type Ended = typeof Ended.Type
++
++  export const Failed = Event.define({
++    type: "session.next.compaction.failed",
++    ...options,
++    schema: {
++      ...Base,
++      messageID: SessionMessage.ID,
++      reason: Started.data.fields.reason,
++      error: UnknownError,
++    },
++  })
++  export type Failed = typeof Failed.Type
+ }
+ 
+ export namespace RevertEvent {
+@@ -540,6 +553,7 @@
+   Retried,
+   Compaction.Started,
+   Compaction.Ended,
++  Compaction.Failed,
+   RevertEvent.Staged,
+   RevertEvent.Cleared,
+   RevertEvent.Committed,
+@@ -581,6 +595,7 @@
+   Compaction.Started,
+   Compaction.Delta,
+   Compaction.Ended,
++  Compaction.Failed,
+   RevertEvent.Staged,
+   RevertEvent.Cleared,
+   RevertEvent.Committed,
+````
+
+## REUSE-119-D119-08
+
+{
+  "id": "REUSE-119-D119-08",
+  "kind": "PREVIOUSLY_DELIVERED_COMPLETE_FILE_DERIVED_DIFF",
+  "historical_source": {
+    "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+    "path": "packages/schema/src/durable-event-manifest.ts",
+    "git_blob_sha": "e9c9f78dd4defc0bf2299ac2f9214d45fd67ead9",
+    "sha256": "2a0b5b89a473f63224587645033ec95124e684d31669ffe54d7de719bfa0cf1f",
+    "byte_length": 635,
+    "local_source_path": "_inputs/review121-historical/packages/schema/src/durable-event-manifest.ts"
+  },
+  "current_source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/schema/src/durable-event-manifest.ts",
+    "git_blob_sha": "5cae2642fa7997a9f845464c4073533bfe79390b",
+    "sha256": "2e7387c7039c94f398e504fd2e53449d40e7ef614e73eb2c774b8619848410a6",
+    "byte_length": 738,
+    "local_source_path": "_inputs/review119-current/packages/schema/src/durable-event-manifest.ts"
+  },
+  "byte_length": 603,
+  "sha256": "8106a1afe0279095b60362032ad9d4463f624021109208bbcf5067babb8e234e",
+  "applies_to": [
+    "s1.api.surface-disposition",
+    "s1.api.schema-contracts"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:3367"
+}
+
+````
+--- H119-10:packages/schema/src/durable-event-manifest.ts
++++ S119-36:packages/schema/src/durable-event-manifest.ts
+@@ -5,6 +5,7 @@
+ import { RelayHook } from "./relay-hook"
+ import { ResearchEvent } from "./research-event"
+ import { SessionEvent } from "./session-event"
++import { ReviewPrecisionEvent } from "./review-precision-event"
+ 
+ export const SessionDurable = {
+   definitions: Event.durable(SessionEvent.DurableDefinitions),
+@@ -17,4 +18,5 @@
+   ...MaestroEvent.DurableOnlyDefinitions,
+   ...RelayHook.Definitions,
+   ...ResearchEvent.Definitions,
++  ...ReviewPrecisionEvent.Definitions,
+ ])
+````
+
+## REUSE-119-D119-09
+
+{
+  "id": "REUSE-119-D119-09",
+  "kind": "PREVIOUSLY_DELIVERED_COMPLETE_FILE_DERIVED_DIFF",
+  "historical_source": {
+    "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+    "path": "packages/server/test/event-stream.test.ts",
+    "git_blob_sha": "fbff2eb0f6d4e4affd069c662da7c61c4ead7a2a",
+    "sha256": "fb7b290eab795201302829f1e2b78a7a836b0eec42af50a03c96e3dd68681be6",
+    "byte_length": 3896,
+    "local_source_path": "_inputs/review121-historical/packages/server/test/event-stream.test.ts"
+  },
+  "current_source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/server/test/event-stream.test.ts",
+    "git_blob_sha": "ea60b7b3fac020ce17078dea6b8884fa9b54a63e",
+    "sha256": "7e59d84ec4b433a67b55dff46d0c447cd18290a0ddfbacc8c681df85bad66a66",
+    "byte_length": 7056,
+    "local_source_path": "_inputs/review119-current/packages/server/test/event-stream.test.ts"
+  },
+  "byte_length": 4165,
+  "sha256": "986d79f10f889c352ea41b40482bef0218b1df8ea61d8a09796410d6ce4266e8",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:3591"
+}
+
+````
+--- H119-11:packages/server/test/event-stream.test.ts
++++ S119-41:packages/server/test/event-stream.test.ts
+@@ -1,7 +1,11 @@
+ import { describe, expect, test } from "bun:test"
+ import { EventV2 } from "@orchestra/core/event"
+-import { Effect, Stream } from "effect"
++import { testEffect } from "@orchestra/core/test/lib/effect"
++import { Deferred, Effect, Layer, Queue, Ref, Stream } from "effect"
++import { TestClock } from "effect/testing"
+ import { encodeEvent, eventFrames, eventStream } from "../src/handlers/event"
++
++const it = testEffect(Layer.empty)
+ 
+ type Subscriber = Parameters<EventV2.Interface["listen"]>[0]
+ 
+@@ -31,10 +35,35 @@
+     const event = { id, type: "server.connected", data: {} } as never
+     return Effect.forEach(listeners, (listener) => listener(event), { discard: true })
+   }
+-  return { service, publish, broadcast }
++  const publishUnknown = () => {
++    const event = { id: EventV2.ID.create(), type: "research.record.committed", data: { sessionID: "ses_x" } } as never
++    return Effect.forEach(listeners, (listener) => listener(event), { discard: true })
++  }
++  return { service, publish, broadcast, publishUnknown }
+ }
+ 
+ describe("event stream", () => {
++  test("skips an event the public schema cannot name and keeps the subscription", () =>
++    Effect.runPromise(
++      Effect.scoped(
++        Effect.gen(function* () {
++          const events = bus()
++          const pull = yield* Stream.toPull(eventStream(events.service))
++          const decoder = new TextDecoder()
++          const text = (chunk: ReadonlyArray<Uint8Array>) => chunk.map((bytes) => decoder.decode(bytes)).join("")
++          // The first pull installs the subscriber and delivers the connected event.
++          expect(text(yield* pull)).toContain("server.connected")
++          yield* events.publishUnknown()
++          const id = EventV2.ID.create()
++          yield* events.broadcast(id)
++          let received = ""
++          while (!received.includes(id)) received += text(yield* pull)
++          expect(received).toContain(id)
++          expect(received).not.toContain("research.record.committed")
++        }),
++      ),
++    ))
++
+   test("keeps a reader that falls behind by a burst of events", () =>
+     Effect.runPromise(
+       Effect.scoped(
+@@ -93,4 +122,49 @@
+         }),
+       ),
+     ))
++
++  it.effect("emits default heartbeat comments at the production 15-second cadence", () =>
++    Effect.gen(function* () {
++      const events = bus()
++      const decoder = new TextDecoder()
++      const connected = yield* Deferred.make<string>()
++      const heartbeats = yield* Queue.unbounded<void>()
++      const heartbeatCount = yield* Ref.make(0)
++      let buffer = ""
++
++      yield* Effect.forkScoped(
++        Stream.runForEach(eventStream(events.service), (bytes) =>
++          Effect.gen(function* () {
++            buffer += decoder.decode(bytes, { stream: true })
++            const frames = buffer.split("\n\n")
++            buffer = frames.pop()!
++            yield* Effect.forEach(frames, (frame) => {
++              if (frame.includes("server.connected")) return Deferred.succeed(connected, frame)
++              if (frame !== ": heartbeat") return Effect.void
++              return Ref.update(heartbeatCount, (count) => count + 1).pipe(
++                Effect.andThen(Queue.offer(heartbeats, undefined)),
++              )
++            }, { discard: true })
++          }),
++        ),
++      )
++
++      expect(yield* Deferred.await(connected)).toContain("server.connected")
++      yield* TestClock.adjust(0)
++      const baseline = yield* Ref.get(heartbeatCount)
++      expect(baseline === 0 || baseline === 1).toBe(true)
++
++      yield* TestClock.adjust(14_999)
++      expect(yield* Ref.get(heartbeatCount)).toBe(baseline)
++      yield* TestClock.adjust(1)
++      yield* Queue.take(heartbeats)
++      expect(yield* Ref.get(heartbeatCount)).toBe(baseline + 1)
++
++      yield* TestClock.adjust(14_999)
++      expect(yield* Ref.get(heartbeatCount)).toBe(baseline + 1)
++      yield* TestClock.adjust(1)
++      yield* Queue.take(heartbeats)
++      expect(yield* Ref.get(heartbeatCount)).toBe(baseline + 2)
++    }),
++  )
+ })
+````
+
+## REUSE-120-HREADS-01
+
+{
+  "id": "REUSE-120-HREADS-01",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json",
+    "git_blob_sha": "4d8825b9905a31e42ea6eeca82c40955350ab883",
+    "sha256": "b803b166faa49ddbcf033f383e44fa55d12356cddabbf2f3de59c980b5ebd032",
+    "byte_length": 23506,
+    "local_source_path": "_work/review120-capture/hist-reading-classification.source"
+  },
+  "byte_start": 336,
+  "byte_end_exclusive": 426,
+  "byte_length": 90,
+  "sha256": "c4b0bd64679de90b88b3e37c28f69a4586bd7c2c184880a53488f1f74e436359",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.json:X115:subrange"
+}
+
+````
+"docs/architecture/phase-plans/70-90-briefs/EXP-PROTOCOL.md": "captured_full_source_read",
+````
+
+## REUSE-120-HREADS-02
+
+{
+  "id": "REUSE-120-HREADS-02",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json",
+    "git_blob_sha": "4d8825b9905a31e42ea6eeca82c40955350ab883",
+    "sha256": "b803b166faa49ddbcf033f383e44fa55d12356cddabbf2f3de59c980b5ebd032",
+    "byte_length": 23506,
+    "local_source_path": "_work/review120-capture/hist-reading-classification.source"
+  },
+  "byte_start": 431,
+  "byte_end_exclusive": 519,
+  "byte_length": 88,
+  "sha256": "c052252515499e4bacf3c7f39303860dd4404c8d741f1dab07ce018fd42ae5ed",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.json:X116:subrange"
+}
+
+````
+"docs/architecture/phase-plans/70-90-briefs/EXP-SCHEMA.md": "captured_full_source_read",
+````
+
+## REUSE-120-HREADS-03
+
+{
+  "id": "REUSE-120-HREADS-03",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json",
+    "git_blob_sha": "4d8825b9905a31e42ea6eeca82c40955350ab883",
+    "sha256": "b803b166faa49ddbcf033f383e44fa55d12356cddabbf2f3de59c980b5ebd032",
+    "byte_length": 23506,
+    "local_source_path": "_work/review120-capture/hist-reading-classification.source"
+  },
+  "byte_start": 524,
+  "byte_end_exclusive": 612,
+  "byte_length": 88,
+  "sha256": "65f3019741940882095bae76cf9a2d40f2d442c6916afcfe9d982b5fb5162fc2",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.json:X117:subrange"
+}
+
+````
+"docs/architecture/phase-plans/70-90-briefs/EXP-SERVER.md": "captured_full_source_read",
+````
+
+## REUSE-120-HREADS-04
+
+{
+  "id": "REUSE-120-HREADS-04",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json",
+    "git_blob_sha": "4d8825b9905a31e42ea6eeca82c40955350ab883",
+    "sha256": "b803b166faa49ddbcf033f383e44fa55d12356cddabbf2f3de59c980b5ebd032",
+    "byte_length": 23506,
+    "local_source_path": "_work/review120-capture/hist-reading-classification.source"
+  },
+  "byte_start": 617,
+  "byte_end_exclusive": 701,
+  "byte_length": 84,
+  "sha256": "a427a42ff3c60fe13900c38001aa892f9e5db4d14273a4075e7f0a9b543ecc80",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.json:X118:subrange"
+}
+
+````
+"docs/architecture/phase-plans/70-90-briefs/RN-SDK.md": "captured_full_source_read",
+````
+
+## REUSE-120-HREADS-05
+
+{
+  "id": "REUSE-120-HREADS-05",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json",
+    "git_blob_sha": "4d8825b9905a31e42ea6eeca82c40955350ab883",
+    "sha256": "b803b166faa49ddbcf033f383e44fa55d12356cddabbf2f3de59c980b5ebd032",
+    "byte_length": 23506,
+    "local_source_path": "_work/review120-capture/hist-reading-classification.source"
+  },
+  "byte_start": 768,
+  "byte_end_exclusive": 828,
+  "byte_length": 60,
+  "sha256": "93b09608152d04ce0f15efa6b542b55c99a45f5bf0e0efcba19c900538148c41",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.json:X119:subrange"
+}
+
+````
+"packages/client/package.json": "captured_full_source_read",
+````
+
+## REUSE-120-HREADS-06
+
+{
+  "id": "REUSE-120-HREADS-06",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json",
+    "git_blob_sha": "4d8825b9905a31e42ea6eeca82c40955350ab883",
+    "sha256": "b803b166faa49ddbcf033f383e44fa55d12356cddabbf2f3de59c980b5ebd032",
+    "byte_length": 23506,
+    "local_source_path": "_work/review120-capture/hist-reading-classification.source"
+  },
+  "byte_start": 833,
+  "byte_end_exclusive": 896,
+  "byte_length": 63,
+  "sha256": "29054c19ffda2446b69dbffabf21479dfa2d6b8ef4521acda24c9de91e51edae",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.json:X120:subrange"
+}
+
+````
+"packages/client/script/build.ts": "captured_full_source_read",
+````
+
+## REUSE-120-HREADS-07
+
+{
+  "id": "REUSE-120-HREADS-07",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json",
+    "git_blob_sha": "4d8825b9905a31e42ea6eeca82c40955350ab883",
+    "sha256": "b803b166faa49ddbcf033f383e44fa55d12356cddabbf2f3de59c980b5ebd032",
+    "byte_length": 23506,
+    "local_source_path": "_work/review120-capture/hist-reading-classification.source"
+  },
+  "byte_start": 983,
+  "byte_end_exclusive": 1054,
+  "byte_length": 71,
+  "sha256": "383a2a84485ae422ecb8ac11b65adfe7d540fb26a2575e243c6934236244b08d",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.json:X121:subrange"
+}
+
+````
+"packages/client/src/actions-transfer.ts": "captured_full_source_read",
+````
+
+## REUSE-120-HREADS-08
+
+{
+  "id": "REUSE-120-HREADS-08",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json",
+    "git_blob_sha": "4d8825b9905a31e42ea6eeca82c40955350ab883",
+    "sha256": "b803b166faa49ddbcf033f383e44fa55d12356cddabbf2f3de59c980b5ebd032",
+    "byte_length": 23506,
+    "local_source_path": "_work/review120-capture/hist-reading-classification.source"
+  },
+  "byte_start": 1059,
+  "byte_end_exclusive": 1122,
+  "byte_length": 63,
+  "sha256": "49469e856bd294a1de46bc565c76becac64c8a82ff0f19ba1b03bb10a3e994f8",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.json:X122:subrange"
+}
+
+````
+"packages/client/src/contract.ts": "captured_full_source_read",
+````
+
+## REUSE-120-HREADS-09
+
+{
+  "id": "REUSE-120-HREADS-09",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json",
+    "git_blob_sha": "4d8825b9905a31e42ea6eeca82c40955350ab883",
+    "sha256": "b803b166faa49ddbcf033f383e44fa55d12356cddabbf2f3de59c980b5ebd032",
+    "byte_length": 23506,
+    "local_source_path": "_work/review120-capture/hist-reading-classification.source"
+  },
+  "byte_start": 1193,
+  "byte_end_exclusive": 1283,
+  "byte_length": 90,
+  "sha256": "0a84498bcad6d9d487824deeb12798046a34f59e8b36642d9ebfbc6f3341ba89",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.json:X123:subrange"
+}
+
+````
+"packages/client/src/generated-effect/.httpapi-codegen.json": "captured_full_source_read",
+````
+
+## REUSE-120-HREADS-10
+
+{
+  "id": "REUSE-120-HREADS-10",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json",
+    "git_blob_sha": "4d8825b9905a31e42ea6eeca82c40955350ab883",
+    "sha256": "b803b166faa49ddbcf033f383e44fa55d12356cddabbf2f3de59c980b5ebd032",
+    "byte_length": 23506,
+    "local_source_path": "_work/review120-capture/hist-reading-classification.source"
+  },
+  "byte_start": 1288,
+  "byte_end_exclusive": 1372,
+  "byte_length": 84,
+  "sha256": "82bb4879fb37bd17c9b78a5fd2c6431ecea31d761c1af25b076b11404063489d",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.json:X124:subrange"
+}
+
+````
+"packages/client/src/generated-effect/client-error.ts": "captured_full_source_read",
+````
+
+## REUSE-120-HREADS-11
+
+{
+  "id": "REUSE-120-HREADS-11",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json",
+    "git_blob_sha": "4d8825b9905a31e42ea6eeca82c40955350ab883",
+    "sha256": "b803b166faa49ddbcf033f383e44fa55d12356cddabbf2f3de59c980b5ebd032",
+    "byte_length": 23506,
+    "local_source_path": "_work/review120-capture/hist-reading-classification.source"
+  },
+  "byte_start": 1377,
+  "byte_end_exclusive": 1467,
+  "byte_length": 90,
+  "sha256": "47ffd764713fec148f0b5a766ae80dfe7f9a42ab8bb09500995418c3b1890edf",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.json:X125:subrange"
+}
+
+````
+"packages/client/src/generated-effect/client.ts": "captured_representative_sections_read",
+````
+
+## REUSE-120-HREADS-12
+
+{
+  "id": "REUSE-120-HREADS-12",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json",
+    "git_blob_sha": "4d8825b9905a31e42ea6eeca82c40955350ab883",
+    "sha256": "b803b166faa49ddbcf033f383e44fa55d12356cddabbf2f3de59c980b5ebd032",
+    "byte_length": 23506,
+    "local_source_path": "_work/review120-capture/hist-reading-classification.source"
+  },
+  "byte_start": 1472,
+  "byte_end_exclusive": 1555,
+  "byte_length": 83,
+  "sha256": "bb7fdffe9d558f76045b869294be24e25cf518c09888ea39b058ee3307ef4e4a",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.json:X126:subrange"
+}
+
+````
+"packages/client/src/generated/.httpapi-codegen.json": "captured_full_source_read",
+````
+
+## REUSE-120-HREADS-13
+
+{
+  "id": "REUSE-120-HREADS-13",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json",
+    "git_blob_sha": "4d8825b9905a31e42ea6eeca82c40955350ab883",
+    "sha256": "b803b166faa49ddbcf033f383e44fa55d12356cddabbf2f3de59c980b5ebd032",
+    "byte_length": 23506,
+    "local_source_path": "_work/review120-capture/hist-reading-classification.source"
+  },
+  "byte_start": 1560,
+  "byte_end_exclusive": 1637,
+  "byte_length": 77,
+  "sha256": "0373910c9e0cd2331cba81174a6220bd5b95570760861b1f5f426630312d26dd",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.json:X127:subrange"
+}
+
+````
+"packages/client/src/generated/client-error.ts": "captured_full_source_read",
+````
+
+## REUSE-120-HREADS-14
+
+{
+  "id": "REUSE-120-HREADS-14",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json",
+    "git_blob_sha": "4d8825b9905a31e42ea6eeca82c40955350ab883",
+    "sha256": "b803b166faa49ddbcf033f383e44fa55d12356cddabbf2f3de59c980b5ebd032",
+    "byte_length": 23506,
+    "local_source_path": "_work/review120-capture/hist-reading-classification.source"
+  },
+  "byte_start": 1642,
+  "byte_end_exclusive": 1725,
+  "byte_length": 83,
+  "sha256": "3ded1bbfbf0ffb81d5891a93324ffcd4f1e02908c294ccfee037f4d4fd1fdc4b",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.json:X128:subrange"
+}
+
+````
+"packages/client/src/generated/client.ts": "captured_representative_sections_read",
+````
+
+## REUSE-120-HREADS-15
+
+{
+  "id": "REUSE-120-HREADS-15",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json",
+    "git_blob_sha": "4d8825b9905a31e42ea6eeca82c40955350ab883",
+    "sha256": "b803b166faa49ddbcf033f383e44fa55d12356cddabbf2f3de59c980b5ebd032",
+    "byte_length": 23506,
+    "local_source_path": "_work/review120-capture/hist-reading-classification.source"
+  },
+  "byte_start": 1730,
+  "byte_end_exclusive": 1806,
+  "byte_length": 76,
+  "sha256": "52495b0379d20449a9a65166ef1bb24116f1bd0990a22ccdc5043b1af4a0a7ea",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.json:X129:subrange"
+}
+
+````
+"packages/client/src/generated/errors.ts": "captured_not_semantically_read",
+````
+
+## REUSE-120-HREADS-16
+
+{
+  "id": "REUSE-120-HREADS-16",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json",
+    "git_blob_sha": "4d8825b9905a31e42ea6eeca82c40955350ab883",
+    "sha256": "b803b166faa49ddbcf033f383e44fa55d12356cddabbf2f3de59c980b5ebd032",
+    "byte_length": 23506,
+    "local_source_path": "_work/review120-capture/hist-reading-classification.source"
+  },
+  "byte_start": 1811,
+  "byte_end_exclusive": 1883,
+  "byte_length": 72,
+  "sha256": "9c3eb2e4078023857f83cc0f35de0f86b3fda82a6e82ec0c618852527d1d3126",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.json:X130:subrange"
+}
+
+````
+"packages/client/src/generated/request.ts": "captured_full_source_read",
+````
+
+## REUSE-120-HREADS-17
+
+{
+  "id": "REUSE-120-HREADS-17",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json",
+    "git_blob_sha": "4d8825b9905a31e42ea6eeca82c40955350ab883",
+    "sha256": "b803b166faa49ddbcf033f383e44fa55d12356cddabbf2f3de59c980b5ebd032",
+    "byte_length": 23506,
+    "local_source_path": "_work/review120-capture/hist-reading-classification.source"
+  },
+  "byte_start": 1888,
+  "byte_end_exclusive": 1963,
+  "byte_length": 75,
+  "sha256": "1ffec1dc3cbd993770a7be4819bec8df8f813561a751af9f44d250986f1f4394",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.json:X131:subrange"
+}
+
+````
+"packages/client/src/generated/types.ts": "captured_not_semantically_read",
+````
+
+## REUSE-120-HREADS-18
+
+{
+  "id": "REUSE-120-HREADS-18",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json",
+    "git_blob_sha": "4d8825b9905a31e42ea6eeca82c40955350ab883",
+    "sha256": "b803b166faa49ddbcf033f383e44fa55d12356cddabbf2f3de59c980b5ebd032",
+    "byte_length": 23506,
+    "local_source_path": "_work/review120-capture/hist-reading-classification.source"
+  },
+  "byte_start": 2517,
+  "byte_end_exclusive": 2577,
+  "byte_length": 60,
+  "sha256": "f81638210a5961b8157b6ce68a8ffeee7c37dc140a31098e09cac4b167fd02fb",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.json:X132:subrange"
+}
+
+````
+"packages/protocol/src/api.ts": "captured_full_source_read",
+````
+
+## REUSE-120-HREADS-19
+
+{
+  "id": "REUSE-120-HREADS-19",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json",
+    "git_blob_sha": "4d8825b9905a31e42ea6eeca82c40955350ab883",
+    "sha256": "b803b166faa49ddbcf033f383e44fa55d12356cddabbf2f3de59c980b5ebd032",
+    "byte_length": 23506,
+    "local_source_path": "_work/review120-capture/hist-reading-classification.source"
+  },
+  "byte_start": 22970,
+  "byte_end_exclusive": 23035,
+  "byte_length": 65,
+  "sha256": "dc38a06aed724a454ba96822f15d375d68ffc3ae54ca9e01d4cfd4363c7c52f6",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.json:X133:subrange"
+}
+
+````
+"tooling/httpapi-codegen/README.md": "captured_full_source_read",
+````
+
+## REUSE-120-HREADS-20
+
+{
+  "id": "REUSE-120-HREADS-20",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json",
+    "git_blob_sha": "4d8825b9905a31e42ea6eeca82c40955350ab883",
+    "sha256": "b803b166faa49ddbcf033f383e44fa55d12356cddabbf2f3de59c980b5ebd032",
+    "byte_length": 23506,
+    "local_source_path": "_work/review120-capture/hist-reading-classification.source"
+  },
+  "byte_start": 23040,
+  "byte_end_exclusive": 23108,
+  "byte_length": 68,
+  "sha256": "f8bdf26990558718618017f3c546f713f174a6c538cae3f4ff7223107fc4a4f4",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.json:X134:subrange"
+}
+
+````
+"tooling/httpapi-codegen/package.json": "captured_full_source_read",
+````
+
+## REUSE-120-HREADS-21
+
+{
+  "id": "REUSE-120-HREADS-21",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json",
+    "git_blob_sha": "4d8825b9905a31e42ea6eeca82c40955350ab883",
+    "sha256": "b803b166faa49ddbcf033f383e44fa55d12356cddabbf2f3de59c980b5ebd032",
+    "byte_length": 23506,
+    "local_source_path": "_work/review120-capture/hist-reading-classification.source"
+  },
+  "byte_start": 23113,
+  "byte_end_exclusive": 23190,
+  "byte_length": 77,
+  "sha256": "34af2f182e7a1f3406ad649814a0f65648b729711301f8357caa6d540361026a",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.json:X135:subrange"
+}
+
+````
+"tooling/httpapi-codegen/src/effect-headers.ts": "captured_full_source_read",
+````
+
+## REUSE-120-HREADS-22
+
+{
+  "id": "REUSE-120-HREADS-22",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json",
+    "git_blob_sha": "4d8825b9905a31e42ea6eeca82c40955350ab883",
+    "sha256": "b803b166faa49ddbcf033f383e44fa55d12356cddabbf2f3de59c980b5ebd032",
+    "byte_length": 23506,
+    "local_source_path": "_work/review120-capture/hist-reading-classification.source"
+  },
+  "byte_start": 23195,
+  "byte_end_exclusive": 23270,
+  "byte_length": 75,
+  "sha256": "596d08b3337614e97c3c4500143cccbc876fdce7cb4894f0b37c1c9ce7fe797a",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.json:X136:subrange"
+}
+
+````
+"tooling/httpapi-codegen/src/error-symbol.ts": "captured_full_source_read",
+````
+
+## REUSE-120-HREADS-23
+
+{
+  "id": "REUSE-120-HREADS-23",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json",
+    "git_blob_sha": "4d8825b9905a31e42ea6eeca82c40955350ab883",
+    "sha256": "b803b166faa49ddbcf033f383e44fa55d12356cddabbf2f3de59c980b5ebd032",
+    "byte_length": 23506,
+    "local_source_path": "_work/review120-capture/hist-reading-classification.source"
+  },
+  "byte_start": 23275,
+  "byte_end_exclusive": 23353,
+  "byte_length": 78,
+  "sha256": "87710366bc1358c7cd547a365d7fea50c68ff0fae2fd1a169cb477c37b15a92e",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.json:X137:subrange"
+}
+
+````
+"tooling/httpapi-codegen/src/imported-effect.ts": "captured_full_source_read",
+````

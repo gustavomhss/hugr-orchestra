@@ -1,0 +1,601 @@
+```typescript
+import { RagStudio } from "@orchestra/schema/rag-studio"
+import { Location } from "@orchestra/schema/location"
+import { Schema } from "effect"
+import { HttpApiEndpoint, HttpApiGroup, HttpApiSchema, OpenApi } from "effect/unstable/httpapi"
+import { InvalidRequestError, ServiceUnavailableError } from "../errors"
+import { LocationQuery, locationQueryOpenApi } from "./location"
+
+const sourceParams = Schema.Struct({ sourceId: Schema.String })
+const revisionParams = Schema.Struct({ revisionId: Schema.String })
+const questionParams = Schema.Struct({ questionId: Schema.String })
+// Rag Studio over the requested Location. Embedding stays off until a model is named. Project source is refused as Atlas.
+export const RagStudioGroup = HttpApiGroup.make("server.ragStudio")
+  .add(
+    HttpApiEndpoint.get("ragStudio.sources", "/api/rag-studio/sources", {
+      query: LocationQuery,
+      success: Location.response(Schema.Array(RagStudio.Source)),
+      error: ServiceUnavailableError,
+    }).annotateMerge(locationQueryOpenApi),
+  )
+  .add(
+    HttpApiEndpoint.get("ragStudio.source", "/api/rag-studio/sources/:sourceId", {
+      params: sourceParams,
+      query: LocationQuery,
+      success: Location.response(RagStudio.SourceDetail),
+      error: InvalidRequestError,
+    }).annotateMerge(locationQueryOpenApi),
+  )
+  .add(
+    HttpApiEndpoint.post("ragStudio.admit", "/api/rag-studio/sources", {
+      query: LocationQuery,
+      payload: RagStudio.PathInput,
+      success: Location.response(RagStudio.AdmitResult),
+      error: ServiceUnavailableError,
+    }).annotateMerge(locationQueryOpenApi),
+  )
+  .add(
+    HttpApiEndpoint.delete("ragStudio.remove", "/api/rag-studio/sources/:sourceId", {
+      params: sourceParams,
+      query: LocationQuery,
+      success: HttpApiSchema.NoContent,
+      error: InvalidRequestError,
+    }).annotateMerge(locationQueryOpenApi),
+  )
+  .add(
+    HttpApiEndpoint.post("ragStudio.parse", "/api/rag-studio/sources/:sourceId/parse", {
+      params: sourceParams,
+      query: LocationQuery,
+      success: Location.response(RagStudio.Source),
+      error: InvalidRequestError,
+    }).annotateMerge(locationQueryOpenApi),
+  )
+  .add(
+    HttpApiEndpoint.get("ragStudio.pipeline", "/api/rag-studio/pipeline", {
+      query: LocationQuery,
+      success: Location.response(RagStudio.Pipeline),
+      error: ServiceUnavailableError,
+    }).annotateMerge(locationQueryOpenApi),
+  )
+  .add(
+    HttpApiEndpoint.patch("ragStudio.pipelineUpdate", "/api/rag-studio/pipeline", {
+      query: LocationQuery,
+      payload: RagStudio.PipelineUpdate,
+      success: Location.response(RagStudio.Pipeline),
+      error: InvalidRequestError,
+    }).annotateMerge(locationQueryOpenApi),
+  )
+  .add(
+    HttpApiEndpoint.post("ragStudio.revision", "/api/rag-studio/revisions", {
+      query: LocationQuery,
+      success: Location.response(RagStudio.Revision),
+      error: ServiceUnavailableError,
+    }).annotateMerge(locationQueryOpenApi),
+  )
+  .add(
+    HttpApiEndpoint.get("ragStudio.revisionRead", "/api/rag-studio/revisions/:revisionId", {
+      params: revisionParams,
+      query: LocationQuery,
+      success: Location.response(RagStudio.Revision),
+      error: InvalidRequestError,
+    }).annotateMerge(locationQueryOpenApi),
+  )
+  .add(
+    HttpApiEndpoint.post("ragStudio.search", "/api/rag-studio/search", {
+      query: LocationQuery,
+      payload: RagStudio.SearchInput,
+      success: Location.response(Schema.Array(RagStudio.Chunk)),
+      error: InvalidRequestError,
+    }).annotateMerge(locationQueryOpenApi),
+  )
+  .add(
+    HttpApiEndpoint.post("ragStudio.ask", "/api/rag-studio/ask", {
+      query: LocationQuery,
+      payload: RagStudio.AskInput,
+      success: Location.response(RagStudio.QuestionResult),
+      error: InvalidRequestError,
+    }).annotateMerge(locationQueryOpenApi),
+  )
+  .add(
+    HttpApiEndpoint.post("ragStudio.question", "/api/rag-studio/questions", {
+      query: LocationQuery,
+      payload: RagStudio.QuestionInput,
+      success: Location.response(RagStudio.IdResult),
+      error: InvalidRequestError,
+    }).annotateMerge(locationQueryOpenApi),
+  )
+  .add(
+    HttpApiEndpoint.post("ragStudio.retrieval", "/api/rag-studio/questions/:questionId/retrieval", {
+      params: questionParams,
+      query: LocationQuery,
+      payload: RagStudio.ProofInput,
+      success: Location.response(RagStudio.BoolResult),
+      error: InvalidRequestError,
+    }).annotateMerge(locationQueryOpenApi),
+  )
+  .add(
+    HttpApiEndpoint.post("ragStudio.citation", "/api/rag-studio/questions/:questionId/citation", {
+      params: questionParams,
+      query: LocationQuery,
+      payload: RagStudio.CitationInput,
+      success: Location.response(RagStudio.BoolResult),
+      error: InvalidRequestError,
+    }).annotateMerge(locationQueryOpenApi),
+  )
+  .add(
+    HttpApiEndpoint.post("ragStudio.compare", "/api/rag-studio/compare", {
+      query: LocationQuery,
+      payload: RagStudio.CompareInput,
+      success: Location.response(RagStudio.CompareResult),
+      error: InvalidRequestError,
+    }).annotateMerge(locationQueryOpenApi),
+  )
+  .add(
+    HttpApiEndpoint.post("ragStudio.embedding", "/api/rag-studio/embedding", {
+      query: LocationQuery,
+      success: Location.response(Schema.Struct({ refused: Schema.Literal("embedding_off") })),
+      error: ServiceUnavailableError,
+    }).annotateMerge(locationQueryOpenApi),
+  )
+  .add(
+    HttpApiEndpoint.post("ragStudio.pass", "/api/rag-studio/passes", {
+      query: LocationQuery,
+      payload: RagStudio.PassInput,
+      success: Location.response(RagStudio.PassResult),
+      error: InvalidRequestError,
+    }).annotateMerge(locationQueryOpenApi),
+  )
+  .add(
+    HttpApiEndpoint.post("ragStudio.passes", "/api/rag-studio/passes/batch", {
+      query: LocationQuery,
+      payload: RagStudio.PassesInput,
+      success: Location.response(Schema.Struct({ refused: Schema.Literal("one_pass") })),
+      error: InvalidRequestError,
+    }).annotateMerge(locationQueryOpenApi),
+  )
+  .annotateMerge(OpenApi.annotations({ title: "rag-studio", description: "Rag Studio routes." }))
+```
+
+### X121-D006 — Complete H/C diff for `packages/protocol/src/groups/skill.ts`
+
+Original occurrence 83 / S1-R-1663; compared X121-S011 and X121-S012; derived diff SHA-256 `ef6512e0d9416736a91ce76321f1421ff93a6eeae290d6cd4e2d61b79619cdb6`.
+
+```diff
+--- H/packages/protocol/src/groups/skill.ts
++++ C/packages/protocol/src/groups/skill.ts
+@@ -11,6 +11,30 @@
+ }).annotate({ identifier: "SkillRemoveQuery" })
+ 
+ export const SkillGroup = HttpApiGroup.make("server.skill")
++  .add(
++    HttpApiEndpoint.get("skill.catalog", "/api/skill/catalog", {
++      query: LocationQuery,
++      success: Location.response(Schema.Array(Skill.Metadata)),
++    })
++      .annotateMerge(locationQueryOpenApi)
++      .annotateMerge(OpenApi.annotations({
++        identifier: "v2.skill.catalog",
++        summary: "List skill metadata",
++        description: "Retrieve registered skill metadata without instruction bodies. The full list route remains available.",
++      })),
++  )
++  .add(
++    HttpApiEndpoint.get("skill.get", "/api/skill/by-name", {
++      query: Schema.Struct({ ...LocationQuery.fields, name: Schema.String }),
++      success: Location.response(Schema.NullOr(Skill.Info)),
++    })
++      .annotateMerge(locationQueryOpenApi)
++      .annotateMerge(OpenApi.annotations({
++        identifier: "v2.skill.get",
++        summary: "Read a registered skill",
++        description: "Retrieve one full skill by exact registered name, or null if absent. Does not read arbitrary paths.",
++      })),
++  )
+   .add(
+     HttpApiEndpoint.get("skill.list", "/api/skill", {
+       query: LocationQuery,
+```
+
+### X121-E010 — FULL_CURRENT_FILE
+
+X121-S012 `packages/protocol/src/groups/skill.ts`, C lines 1–89, bytes [0,3258); SHA-256 `e116a972ed3b0bf73ef0e4274f50f583f710baade64bd46e6a10da988b0d8f90`.
+
+```typescript
+import { Skill } from "@orchestra/schema/skill"
+import { Location } from "@orchestra/schema/location"
+import { Schema } from "effect"
+import { HttpApiEndpoint, HttpApiGroup, OpenApi } from "effect/unstable/httpapi"
+import { ConflictError, InvalidRequestError } from "../errors"
+import { LocationQuery, locationQueryOpenApi } from "./location"
+
+export const SkillRemoveQuery = Schema.Struct({
+  ...LocationQuery.fields,
+  path: Schema.String,
+}).annotate({ identifier: "SkillRemoveQuery" })
+
+export const SkillGroup = HttpApiGroup.make("server.skill")
+  .add(
+    HttpApiEndpoint.get("skill.catalog", "/api/skill/catalog", {
+      query: LocationQuery,
+      success: Location.response(Schema.Array(Skill.Metadata)),
+    })
+      .annotateMerge(locationQueryOpenApi)
+      .annotateMerge(OpenApi.annotations({
+        identifier: "v2.skill.catalog",
+        summary: "List skill metadata",
+        description: "Retrieve registered skill metadata without instruction bodies. The full list route remains available.",
+      })),
+  )
+  .add(
+    HttpApiEndpoint.get("skill.get", "/api/skill/by-name", {
+      query: Schema.Struct({ ...LocationQuery.fields, name: Schema.String }),
+      success: Location.response(Schema.NullOr(Skill.Info)),
+    })
+      .annotateMerge(locationQueryOpenApi)
+      .annotateMerge(OpenApi.annotations({
+        identifier: "v2.skill.get",
+        summary: "Read a registered skill",
+        description: "Retrieve one full skill by exact registered name, or null if absent. Does not read arbitrary paths.",
+      })),
+  )
+  .add(
+    HttpApiEndpoint.get("skill.list", "/api/skill", {
+      query: LocationQuery,
+      success: Location.response(Schema.Array(Skill.Info)),
+    })
+      .annotateMerge(locationQueryOpenApi)
+      .annotateMerge(
+        OpenApi.annotations({
+          identifier: "v2.skill.list",
+          summary: "List skills",
+          description: "Retrieve currently registered skills.",
+        }),
+      ),
+  )
+  .add(
+    HttpApiEndpoint.put("skill.save", "/api/skill", {
+      query: LocationQuery,
+      payload: Skill.SaveInput,
+      success: Location.response(Skill.Info),
+      error: [InvalidRequestError, ConflictError],
+    })
+      .annotateMerge(locationQueryOpenApi)
+      .annotateMerge(
+        OpenApi.annotations({
+          identifier: "v2.skill.save",
+          summary: "Save skill",
+          description:
+            "Create a project skill under .orchestra/skills, or rewrite a registered project skill file given its path. Global, built-in and Atlas-governed skills are read-only. Front matter is re-serialized as YAML.",
+        }),
+      ),
+  )
+  .add(
+    HttpApiEndpoint.delete("skill.remove", "/api/skill", {
+      query: SkillRemoveQuery,
+      success: Location.response(Schema.Boolean),
+      error: InvalidRequestError,
+    })
+      .annotateMerge(locationQueryOpenApi)
+      .annotateMerge(
+        OpenApi.annotations({
+          identifier: "v2.skill.remove",
+          summary: "Remove skill",
+          description: "Delete a registered project skill file given its path, and its folder when that is left empty.",
+        }),
+      ),
+  )
+  .annotateMerge(
+    OpenApi.annotations({
+      title: "skills",
+      description: "Experimental skill routes.",
+    }),
+  )
+```
+
+### X121-D007 — Complete H/C diff for `packages/server/src/handlers/agent.ts`
+
+Original occurrence 230 / S1-R-1810; compared X121-S013 and X121-S014; derived diff SHA-256 `58d2322954f992947f029730fef4b8f58562f80d1cd463efd230e05a141e9cd8`.
+
+```diff
+--- H/packages/server/src/handlers/agent.ts
++++ C/packages/server/src/handlers/agent.ts
+@@ -1,5 +1,5 @@
+ import { AgentV2 } from "@orchestra/core/agent"
+-import { ConfigAgentFile } from "@orchestra/core/config/agent-file"
++import { ConfigAgentFile } from "@orchestra/core/config"
+ import { FSUtil } from "@orchestra/core/fs-util"
+ import { Location } from "@orchestra/core/location"
+ import { ConflictError, InvalidRequestError, UnknownError } from "@orchestra/protocol/errors"
+@@ -75,6 +75,16 @@
+           const name = yield* requireName(ctx.params.agentID)
+           const location = yield* Location.Service
+           const agents = yield* AgentV2.Service
++          const current = yield* agents.get(AgentV2.ID.make(name))
++          if (
++            current?.native &&
++            (ctx.payload.disable || (ctx.payload.mode !== undefined && ctx.payload.mode !== current.mode))
++          )
++            return yield* new InvalidRequestError({
++              message: "This agent's mode and removal are managed by Orchestra.",
++              kind: "agent_file_protected",
++              field: "agentID",
++            })
+           const file = yield* ConfigAgentFile.write(location.directory, name, ctx.payload).pipe(
+             Effect.provideService(FSUtil.Service, fs),
+             Effect.mapError((error) =>
+```
+
+### X121-E011 — FULL_CURRENT_FILE
+
+X121-S014 `packages/server/src/handlers/agent.ts`, C lines 1–154, bytes [0,6226); SHA-256 `f51bb99b70eec348677cd7dc69789afddae96065445b5b199a53a687847a55dc`.
+
+```typescript
+import { AgentV2 } from "@orchestra/core/agent"
+import { ConfigAgentFile } from "@orchestra/core/config"
+import { FSUtil } from "@orchestra/core/fs-util"
+import { Location } from "@orchestra/core/location"
+import { ConflictError, InvalidRequestError, UnknownError } from "@orchestra/protocol/errors"
+import { Effect } from "effect"
+import { HttpApiBuilder } from "effect/unstable/httpapi"
+import { Api } from "../api"
+import { AgentExecution } from "@orchestra/core/host/agent-execution"
+import { response } from "../location"
+import { SkillV2 } from "@orchestra/core/skill"
+import { ToolRegistry } from "@orchestra/core/tool/registry"
+import { BackendToolkit } from "@orchestra/core/backend-toolkit"
+import { BackendToolkitManifest } from "@orchestra/core/backend-toolkit/manifest"
+import { ResearchToolkit } from "@orchestra/core/research-toolkit/index"
+import { ResearchToolkitManifest } from "@orchestra/core/research-toolkit/manifest"
+
+export const AgentHandler = HttpApiBuilder.group(Api, "server.agent", (handlers) =>
+  Effect.gen(function* () {
+    // Agent files are read and written with the process-global FSUtil, captured here so it does not
+    // leak into per-request requirements that every host would otherwise have to provide.
+    const fs = yield* FSUtil.Service
+    const annotate = yield* AgentExecution.Annotate
+
+    return handlers
+      .handle("agent.list", () =>
+        Effect.gen(function* () {
+          const agents = yield* AgentV2.Service
+          return yield* response(agents.all().pipe(Effect.flatMap(annotate)))
+        }),
+      )
+      .handle(
+        "agent.detail",
+        Effect.fn(function* (ctx) {
+          const agents = yield* AgentV2.Service
+          const registry = yield* ToolRegistry.Service
+          const skills = yield* SkillV2.Service
+          const agent = yield* agents.get(AgentV2.ID.make(ctx.params.agentID))
+          if (!agent)
+            return yield* new InvalidRequestError({
+              message: `Unknown agent: ${ctx.params.agentID}`,
+              kind: "agent_unknown",
+              field: "agentID",
+            })
+          const tools = yield* registry.materialize(agent.permissions)
+          return yield* response(
+            Effect.succeed({
+              tools: tools.definitions.map((tool) => ({ name: tool.name, description: tool.description })),
+              skills: SkillV2.available(yield* skills.list(), agent).map((skill) => ({
+                name: skill.name,
+                description: skill.description,
+                location: skill.location,
+              })),
+              engines: yield* engines(agent.toolkit),
+            }),
+          )
+        }),
+      )
+      .handle(
+        "agent.file.get",
+        Effect.fn(function* (ctx) {
+          const name = yield* requireName(ctx.params.agentID)
+          const location = yield* Location.Service
+          return yield* response(
+            ConfigAgentFile.read(location.directory, name).pipe(
+              Effect.provideService(FSUtil.Service, fs),
+              Effect.mapError(failure),
+            ),
+          )
+        }),
+      )
+      .handle(
+        "agent.file.update",
+        Effect.fn(function* (ctx) {
+          const name = yield* requireName(ctx.params.agentID)
+          const location = yield* Location.Service
+          const agents = yield* AgentV2.Service
+          const current = yield* agents.get(AgentV2.ID.make(name))
+          if (
+            current?.native &&
+            (ctx.payload.disable || (ctx.payload.mode !== undefined && ctx.payload.mode !== current.mode))
+          )
+            return yield* new InvalidRequestError({
+              message: "This agent's mode and removal are managed by Orchestra.",
+              kind: "agent_file_protected",
+              field: "agentID",
+            })
+          const file = yield* ConfigAgentFile.write(location.directory, name, ctx.payload).pipe(
+            Effect.provideService(FSUtil.Service, fs),
+            Effect.mapError((error) =>
+              error instanceof ConfigAgentFile.ConflictError
+                ? new ConflictError({ message: error.message, resource: error.path })
+                : failure(error),
+            ),
+          )
+          // The config agent plugin rescans `.orchestra` on reload, including a folder this write created.
+          yield* agents.reload()
+          return yield* response(Effect.succeed(file))
+        }),
+      )
+  }),
+)
+
+/** The agent's toolkit engines; reading their state only looks at the install cache and never fetches. */
+const engines = Effect.fn(function* (toolkit: AgentV2.Info["toolkit"]) {
+  if (toolkit === "backend") {
+    const states = yield* BackendToolkit.status()
+    return Object.values(BackendToolkitManifest.ENGINES).map((pack) => ({
+      id: pack.id,
+      version: pack.version,
+      license: pack.license,
+      upstream: pack.upstream,
+      role: pack.fit.role,
+      input: pack.fit.input,
+      status: states.find((state) => state.engine === pack.id)?.status ?? "absent",
+    }))
+  }
+  if (toolkit === "research") {
+    const states = yield* ResearchToolkit.status()
+    return Object.values(ResearchToolkitManifest.ENGINES).flatMap((pack) =>
+      pack
+        ? [
+            {
+              id: pack.id,
+              version: pack.version,
+              license: pack.license,
+              upstream: pack.upstream,
+              role: pack.fit.role,
+              input: pack.fit.languages.join(", "),
+              status: states.find((state) => state.engine === pack.id)?.status ?? "absent",
+            },
+          ]
+        : [],
+    )
+  }
+  return []
+})
+
+function requireName(name: string) {
+  if (ConfigAgentFile.validName(name)) return Effect.succeed(name)
+  return Effect.fail(
+    new InvalidRequestError({
+      message: "Agent names are 1-64 letters, numbers, hyphens or underscores and not a reserved device name.",
+      kind: "agent_name",
+      field: "agentID",
+    }),
+  )
+}
+
+function failure(error: ConfigAgentFile.RejectedError | Error) {
+  if (error instanceof ConfigAgentFile.RejectedError)
+    return new InvalidRequestError({ message: error.message, kind: `agent_file_${error.reason}`, field: "agentID" })
+  return new UnknownError({ message: error.message })
+}
+```
+
+### X121-D008 — Complete H/C diff for `packages/server/src/handlers/atlas.ts`
+
+Original occurrence 231 / S1-R-1811; compared X121-S015 and X121-S016; derived diff SHA-256 `c8ff92339af7155f6d998066cdb29a148d0625fb5bd52fb5fc133b7b12d7a307`.
+
+```diff
+--- H/packages/server/src/handlers/atlas.ts
++++ C/packages/server/src/handlers/atlas.ts
+@@ -1,4 +1,8 @@
+-import { Atlas } from "@orchestra/core/atlas"
++import { AgentV2 } from "@orchestra/core/agent"
++import { SessionV2 } from "@orchestra/core/session"
++import { Atlas, AtlasWorkspace, AtlasQuery, AtlasHost, AtlasImpact } from "@orchestra/core/atlas"
++import { Global } from "@orchestra/core/global"
++import { readAtlasGenesisKnowledge } from "@orchestra/core/atlas-genesis"
+ import { SessionRunnerModel } from "@orchestra/core/session/runner"
+ import { Catalog } from "@orchestra/core/catalog"
+ import { Integration } from "@orchestra/core/integration"
+@@ -11,6 +15,7 @@
+ import { Effect, Stream } from "effect"
+ import { HttpApiBuilder } from "effect/unstable/httpapi"
+ import { Api } from "../api"
++import { makeAtlasSnapshotResponse } from "../atlas-snapshot-response"
+ import { response } from "../location"
+ 
+ // The Atlas screen over the requested Location's store, through the same surface the legacy instance routes open
+@@ -20,6 +25,9 @@
+   Effect.gen(function* () {
+     const dependencies = { npm: yield* Npm.Service, processes: yield* AppProcess.Service }
+     const client = yield* LLMClient.Service
++    const global = yield* Global.Service
++    // Capture the global service here so embedded HTTP transports need no per-request Session context.
++    const sessions = yield* SessionV2.Service
+     const unavailable = (error: Atlas.Unavailable) =>
+       new ServiceUnavailableError({ service: "atlas", message: error.message })
+     const at = <A, R>(call: (atlas: Atlas.Interface) => Effect.Effect<A, Atlas.Unavailable, R>) =>
+@@ -35,6 +43,31 @@
+           )
+         }).pipe(Effect.mapError(unavailable)),
+       )
++    const snapshot = makeAtlasSnapshotResponse(() => at((atlas) => atlas.snapshot()), (location) => ({
++      root: Atlas.storeRoot(location.project.directory, location.directory),
++      accessContextId: `project:${location.project.id}:local-project-read`,
++    }))
++    const workspaceAt = <A>(call: (workspace: ReturnType<typeof AtlasWorkspace.open>) => Effect.Effect<A, AtlasWorkspace.Unavailable>) =>
++      response(Effect.gen(function* () {
++        const location = yield* Location.Service
++        return yield* call(AtlasWorkspace.open({
++          data: global.data,
++          projectId: location.project.id,
++          accessContextId: `project:${location.project.id}:local-project-read`,
++        }))
++      }).pipe(Effect.mapError((error) => new ServiceUnavailableError({ service: "atlas-workspace", message: error.message }))))
++    const hostAt = <A>(call: (host: ReturnType<typeof AtlasHost.open>) => Effect.Effect<A, AtlasWorkspace.Unavailable>) =>
++      response(Effect.gen(function* () {
++        const location = yield* Location.Service
++        const root = Atlas.storeRoot(location.project.directory, location.directory)
++        return yield* call(AtlasHost.open({
++          atlas: Atlas.open(dependencies, root, location.project.id),
++          agents: yield* AgentV2.Service, sessions,
++        }, { data: global.data, root, projectId: location.project.id,
++          accessContextId: `project:${location.project.id}:local-project-read`,
++          location: { directory: location.directory, ...(location.workspaceID ? { workspaceID: location.workspaceID } : {}) },
++        }))
++      }).pipe(Effect.mapError((error) => new ServiceUnavailableError({ service: "atlas-host", message: error.message }))))
+     // One plain call to the chosen model; `system` keeps the model off its general coding prompt. The Location's catalog
+     // and integrations are read per request, so the returned Effect needs nothing more.
+     const model = Effect.fn(function* (providerID: string, modelID: string, system: string) {
+@@ -70,7 +103,38 @@
+       })
+     })
+     return handlers
+-      .handle("atlas.snapshot", () => at((atlas) => atlas.snapshot()))
++      .handle("atlas.workspaceImpact", (ctx) => response(Effect.gen(function* () {
++        const location = yield* Location.Service
++        return yield* AtlasImpact.run(dependencies, Atlas.storeRoot(location.project.directory, location.directory), {
++          data: global.data, projectId: location.project.id,
++          accessContextId: `project:${location.project.id}:local-project-read`,
++        }, ctx.payload)
++      }).pipe(Effect.mapError(unavailable))))
++      .handle("atlas.workspacePrepare", (ctx) => hostAt((host) => host.prepare(ctx.payload.request)))
++      .handle("atlas.workspaceExecute", (ctx) => hostAt((host) => host.execute(ctx.payload)))
++      .handle("atlas.workspaceOperation", (ctx) => hostAt((host) => host.operation(ctx.params.id)))
++      .handle("atlas.workspaceActivity", () => hostAt((host) => host.activity()))
++      .handle("atlas.workspaceQuery", (ctx) => at((atlas) => AtlasQuery.run(atlas, ctx.payload)))
++      .handle("atlas.workspaceQueryPlan", (ctx) => Effect.gen(function* () {
++        const ask = yield* model(ctx.payload.providerID, ctx.payload.modelID, AtlasQuery.SYSTEM)
++        return yield* at((atlas) => AtlasQuery.plan({ atlas, model: ask }, ctx.payload))
++      }))
++      .handle("atlas.workspaceList", () => workspaceAt((workspace) => workspace.list()))
++      .handle("atlas.workspaceRead", (ctx) => workspaceAt((workspace) => workspace.read(ctx.params.id)))
++      .handle("atlas.workspaceSave", (ctx) => workspaceAt((workspace) => workspace.save(ctx.payload)))
++      .handle("atlas.workspaceLabel", (ctx) => workspaceAt((workspace) => workspace.label(ctx.params.id, ctx.payload)))
++      .handle("atlas.snapshot", snapshot)
++      .handle("atlas.genesisKnowledge", () =>
++        response(
++          Effect.gen(function* () {
++            const location = yield* Location.Service
++            return yield* readAtlasGenesisKnowledge(
++              Atlas.storeRoot(location.project.directory, location.directory),
++              dependencies.processes,
++            )
++          }).pipe(Effect.mapError(unavailable)),
++        ),
++      )
+       .handle("atlas.reasoning", (ctx) => at((atlas) => atlas.reasoning(ctx.params.id)))
+       .handle("atlas.own", (ctx) => at((atlas) => atlas.own(ctx.query.scope)))
+       .handle("atlas.health", () => at((atlas) => atlas.health()))
+```
+
+### X121-E012 — FULL_CURRENT_FILE
+
+X121-S016 `packages/server/src/handlers/atlas.ts`, C lines 1–181, bytes [0,10123); SHA-256 `81d0a257cf0fdfcdbfd346f9b3979241d48a3f4d257e2d32a6486339412ad44b`.
+

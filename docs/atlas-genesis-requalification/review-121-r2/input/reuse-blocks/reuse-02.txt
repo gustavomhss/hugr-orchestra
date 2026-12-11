@@ -1,0 +1,876 @@
+
+## REUSE-118-C-06
+
+{
+  "id": "REUSE-118-C-06",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/src/generated/client.ts",
+    "git_blob_sha": "e39b4833b48288e04fc6cb33cc1b590157cbc643",
+    "sha256": "866c6a4c73ee9f4c8c56507a72f527c76ed623f1725e9152391b9a668ff8b94b",
+    "byte_length": 160218,
+    "local_source_path": "_inputs/review118-current/packages/client/src/generated/client.ts"
+  },
+  "byte_start": 16027,
+  "byte_end_exclusive": 18428,
+  "byte_length": 2401,
+  "sha256": "c5a586940a467506217f399eb74103f9353a827405c8d7cbbbbfbc4833d324ff",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-118-r1/requests/message-C.txt:fence:37"
+}
+
+````
+export function make(options: ClientOptions) {
+  const fetch = options.fetch ?? globalThis.fetch
+
+  const prepare = (descriptor: RequestDescriptor, requestOptions?: RequestOptions) => {
+    const url = new URL(descriptor.path, options.baseUrl)
+    for (const [key, value] of Object.entries(descriptor.query ?? {})) appendQuery(url.searchParams, key, value)
+    const headers = new Headers(options.headers)
+    for (const [key, value] of Object.entries(descriptor.headers ?? {})) {
+      if (value !== undefined && value !== null) headers.set(key, String(value))
+    }
+    for (const [key, value] of new Headers(requestOptions?.headers)) headers.set(key, value)
+    if (descriptor.body !== undefined && !headers.has("content-type")) headers.set("content-type", "application/json")
+    return {
+      url,
+      init: {
+        method: descriptor.method,
+        signal: requestOptions?.signal,
+        headers,
+        body: descriptor.body === undefined ? undefined : JSON.stringify(descriptor.body),
+      } satisfies RequestInit,
+    }
+  }
+
+  const execute = async (descriptor: RequestDescriptor, requestOptions?: RequestOptions) => {
+    try {
+      const prepared = prepare(descriptor, requestOptions)
+      return await fetch(prepared.url, prepared.init)
+    } catch (cause) {
+      throw new ClientError("Transport", { cause })
+    }
+  }
+
+  const responseError = async (response: Response, descriptor: RequestDescriptor): Promise<never> => {
+    if (descriptor.declaredStatuses.includes(response.status)) throw await json(response)
+    try {
+      await response.body?.cancel()
+    } catch {
+      /* Cancellation may race a closed response; keep the request outcome. */
+    }
+    throw new ClientError("UnexpectedStatus", { cause: { status: response.status } })
+  }
+
+  const request = async <A>(descriptor: RequestDescriptor, requestOptions?: RequestOptions): Promise<A> => {
+    const response = await execute(descriptor, requestOptions)
+    if (response.status !== descriptor.successStatus) return responseError(response, descriptor)
+    if (descriptor.empty) {
+      try {
+        await response.body?.cancel()
+      } catch {
+        /* Cancellation may race a closed response; keep the request outcome. */
+      }
+      return undefined as A
+    }
+    if (descriptor.binary) {
+      return new Uint8Array(await response.arrayBuffer()) as A
+    }
+    return (await json(response)) as A
+  }
+````
+
+## REUSE-118-C-07
+
+{
+  "id": "REUSE-118-C-07",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/src/generated/client.ts",
+    "git_blob_sha": "e39b4833b48288e04fc6cb33cc1b590157cbc643",
+    "sha256": "866c6a4c73ee9f4c8c56507a72f527c76ed623f1725e9152391b9a668ff8b94b",
+    "byte_length": 160218,
+    "local_source_path": "_inputs/review118-current/packages/client/src/generated/client.ts"
+  },
+  "byte_start": 55137,
+  "byte_end_exclusive": 55578,
+  "byte_length": 441,
+  "sha256": "eb2bdd3aafc354783f72f981353838cd2cce076b04736000be69403aa35b761f",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:1128"
+}
+
+````
+    files: {
+      read: (input: FilesReadInput, requestOptions?: RequestOptions) =>
+        request<FilesReadOutput>(
+          {
+            method: "GET",
+            path: `/api/fs/read`,
+            query: { location: input["location"], path: input["path"] },
+            successStatus: 200,
+            declaredStatuses: [400, 401],
+            empty: false,
+            binary: true,
+          },
+          requestOptions,
+        ),
+````
+
+## REUSE-118-C-08
+
+{
+  "id": "REUSE-118-C-08",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/src/generated/client.ts",
+    "git_blob_sha": "e39b4833b48288e04fc6cb33cc1b590157cbc643",
+    "sha256": "866c6a4c73ee9f4c8c56507a72f527c76ed623f1725e9152391b9a668ff8b94b",
+    "byte_length": 160218,
+    "local_source_path": "_inputs/review118-current/packages/client/src/generated/client.ts"
+  },
+  "byte_start": 159362,
+  "byte_end_exclusive": 160053,
+  "byte_length": 691,
+  "sha256": "8033cf872e64b71761a0e3f0c218ab8f99eb773b498c9a2fe1910c3b2e85cfcb",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-118-r1/requests/message-C.txt:fence:115"
+}
+
+````
+async function json(response: Response): Promise<unknown> {
+  if (!isContentType(response, "application/json") && !response.headers.get("content-type")?.includes("+json")) {
+    try {
+      await response.body?.cancel()
+    } catch {
+      /* Cancellation may race a closed response; keep the request outcome. */
+    }
+    throw new ClientError("UnsupportedContentType")
+  }
+  let text: string
+  try {
+    text = await response.text()
+  } catch (cause) {
+    throw new ClientError("Transport", { cause })
+  }
+  if (text === "") throw new ClientError("MalformedResponse")
+  try {
+    return JSON.parse(text)
+  } catch (cause) {
+    throw new ClientError("MalformedResponse", { cause })
+  }
+}
+````
+
+## REUSE-118-C-09
+
+{
+  "id": "REUSE-118-C-09",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/protocol/src/groups/fs.ts",
+    "git_blob_sha": "eccec0c8ed488b71958a7e93f9ab13450c1cfacd",
+    "sha256": "ed0e8f1055b56d07e227c6218b6a46a9c5cbe559ea12f11b2229e0d78f558dbd",
+    "byte_length": 2803,
+    "local_source_path": "_inputs/review118-current/packages/protocol/src/groups/fs.ts"
+  },
+  "byte_start": 1109,
+  "byte_end_exclusive": 1372,
+  "byte_length": 263,
+  "sha256": "19e3589b683958f5eb78b2483511e962aba678175cb35935fcf05f3723cc3dc0",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-118-r1/requests/message-C.txt:fence:141"
+}
+
+````
+    HttpApiEndpoint.get("fs.read", "/api/fs/read", {
+      query: Schema.Struct({
+        ...LocationQuery.fields,
+        path: RelativePath,
+      }),
+      success: Schema.Uint8Array.pipe(HttpApiSchema.asUint8Array()),
+      error: InvalidRequestError,
+    })
+````
+
+## REUSE-118-C-10
+
+{
+  "id": "REUSE-118-C-10",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/src/generated/types.ts",
+    "git_blob_sha": "bb4c294bd85258ba116ee03a58cc7a704fd3f878",
+    "sha256": "55f55e327b82941fb4444d5d7cbbf7690a5448da0c11425e99610df7cfa94ad0",
+    "byte_length": 485537,
+    "local_source_path": "_inputs/review118-current/packages/client/src/generated/types.ts"
+  },
+  "byte_start": 14078,
+  "byte_end_exclusive": 14180,
+  "byte_length": 102,
+  "sha256": "5451e52823c3aa81e71725ff954c8b2424e6cb87ae1d3e58d264696137c30c01",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-118-r1/requests/message-C.txt:fence:152"
+}
+
+````
+    readonly time: { readonly created: number; readonly updated: number; readonly archived?: number }
+````
+
+## REUSE-118-C-11
+
+{
+  "id": "REUSE-118-C-11",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/src/generated/types.ts",
+    "git_blob_sha": "bb4c294bd85258ba116ee03a58cc7a704fd3f878",
+    "sha256": "55f55e327b82941fb4444d5d7cbbf7690a5448da0c11425e99610df7cfa94ad0",
+    "byte_length": 485537,
+    "local_source_path": "_inputs/review118-current/packages/client/src/generated/types.ts"
+  },
+  "byte_start": 74186,
+  "byte_end_exclusive": 74241,
+  "byte_length": 55,
+  "sha256": "f7034fd0dc3e1a510580f2bb75cf34a90e6b6d5fce2c9e9f24894f67e67991ac",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-118-r1/requests/message-C.txt:fence:155"
+}
+
+````
+export type SessionsEventsOutput = SessionEventEncoded
+````
+
+## REUSE-118-C-12
+
+{
+  "id": "REUSE-118-C-12",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/src/generated/types.ts",
+    "git_blob_sha": "bb4c294bd85258ba116ee03a58cc7a704fd3f878",
+    "sha256": "55f55e327b82941fb4444d5d7cbbf7690a5448da0c11425e99610df7cfa94ad0",
+    "byte_length": 485537,
+    "local_source_path": "_inputs/review118-current/packages/client/src/generated/types.ts"
+  },
+  "byte_start": 112560,
+  "byte_end_exclusive": 112612,
+  "byte_length": 52,
+  "sha256": "2c56ab4a87558cb62424892d15c4ce50337d25bcf11fbc591a02fa479dd444bb",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-118-r1/requests/message-C.txt:fence:158"
+}
+
+````
+export type FilesReadOutput = globalThis.Uint8Array
+````
+
+## REUSE-118-C-13
+
+{
+  "id": "REUSE-118-C-13",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/src/generated-effect/client.ts",
+    "git_blob_sha": "841eb5ea3207fb66438e79be496b8a38ef98783f",
+    "sha256": "c2b206c2500c701d46eb4ea3356fc1b47415397479faca6b7315dbdfdcf4fce3",
+    "byte_length": 191588,
+    "local_source_path": "_inputs/review118-current/packages/client/src/generated-effect/client.ts"
+  },
+  "byte_start": 189569,
+  "byte_end_exclusive": 191588,
+  "byte_length": 2019,
+  "sha256": "3fc14fb4804044de4bcac313b5fa404ecb106087c0e6a96d26678cb5a6020e6b",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:1208"
+}
+
+````
+export const make = (options?: {
+  readonly baseUrl?: URL | string
+  readonly headers?: Readonly<Record<string, string>>
+}) => {
+  if (options?.headers === undefined) return HttpApiClient.make(ClientApi, options).pipe(Effect.map(adaptClient))
+  // Snapshot and validate host configuration now, before this Effect can be executed or reused.
+  const headers = snapshotHeaders(options.headers)
+  if (Object.keys(headers).length === 0) return HttpApiClient.make(ClientApi, options).pipe(Effect.map(adaptClient))
+  // Fetch must supply the multipart boundary; only explicit request headers may override it.
+  const formHeaders = Object.fromEntries(Object.entries(headers).filter(([name]) => name !== "content-type"))
+  return HttpApiClient.make(ClientApi, {
+    baseUrl: options.baseUrl,
+    transformClient: (client) =>
+      HttpClient.mapRequest(client, (request) =>
+        HttpClientRequest.setHeaders(request, {
+          ...(request.body._tag === "FormData" ? formHeaders : headers),
+          ...request.headers,
+        }),
+      ),
+  }).pipe(Effect.map(adaptClient))
+}
+
+function snapshotHeaders(input: Readonly<Record<string, string>>) {
+  if (
+    typeof input !== "object" ||
+    input === null ||
+    (Object.getPrototypeOf(input) !== Object.prototype && Object.getPrototypeOf(input) !== null)
+  ) {
+    throw new TypeError("Invalid client headers")
+  }
+  const entries = Object.entries(Object.getOwnPropertyDescriptors(input)).flatMap(([name, descriptor]) => {
+    if (
+      !/^[!#$%&'*+.^_|~0-9A-Za-z\x60-]+$/.test(name) ||
+      !("value" in descriptor) ||
+      typeof descriptor.value !== "string" ||
+      /[\r\n]/.test(descriptor.value)
+    ) {
+      throw new TypeError("Invalid client headers")
+    }
+    return descriptor.enumerable ? [[name, descriptor.value] as const] : []
+  })
+  try {
+    return Object.freeze(Object.fromEntries(new Headers(Object.fromEntries(entries))))
+  } catch (error) {
+    if (error instanceof TypeError) throw new TypeError("Invalid client headers")
+    throw error
+  }
+}
+````
+
+## REUSE-118-C-14
+
+{
+  "id": "REUSE-118-C-14",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/src/generated-effect/client-error.ts",
+    "git_blob_sha": "b8731eec8a26bd7bb8a76d16c67666e6db5af3d1",
+    "sha256": "0c1c3247f7e0661251a5b2ea1bbf3492cf78fa4a0728b486eba2781e6ce85969",
+    "byte_length": 453,
+    "local_source_path": "_inputs/review118-current/packages/client/src/generated-effect/client-error.ts"
+  },
+  "byte_start": 257,
+  "byte_end_exclusive": 453,
+  "byte_length": 196,
+  "sha256": "24e7bb9ba4cb225ec80ce409f38c93a2d8080a93553e07be20bb5f2cae44cfac",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-118-r1/requests/message-C.txt:fence:214"
+}
+
+````
+export const mapClientError = <E>(error: E) =>
+  HttpClientError.isHttpClientError(error) || Schema.isSchemaError(error) || Sse.Retry.is(error)
+    ? new ClientError({ cause: error })
+    : error
+````
+
+## REUSE-118-C-15
+
+{
+  "id": "REUSE-118-C-15",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/test/effect.test.ts",
+    "git_blob_sha": "63b5aab18dacd0867f0003b883c63bf1ee9245d6",
+    "sha256": "a9aa0bb0af0f0fea62003efe897f90efeeab84c3338c1457c2067aea84185d73",
+    "byte_length": 11037,
+    "local_source_path": "_inputs/review118-current/packages/client/test/effect.test.ts"
+  },
+  "byte_start": 333,
+  "byte_end_exclusive": 920,
+  "byte_length": 587,
+  "sha256": "2d471da6e7791e74e4e7128d8bb3d9132bdf53aa8d689198b5c604a7218feb50",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:1640"
+}
+
+````
+test("sessions.get returns the decoded Effect projection", async () => {
+  const httpClient = HttpClient.make((request) =>
+    Effect.succeed(HttpClientResponse.fromWeb(request, Response.json(session))),
+  )
+  const result = await Effect.gen(function* () {
+    const client = yield* Orchestra.make({ baseUrl: "http://localhost:3000" })
+    return yield* client.sessions.get({ sessionID: Session.ID.make("ses_test") })
+  }).pipe(Effect.provideService(HttpClient.HttpClient, httpClient), Effect.runPromise)
+
+  expect(DateTime.toEpochMillis(result.time.created)).toBe(1_717_171_717_000)
+})
+````
+
+## REUSE-118-C-16
+
+{
+  "id": "REUSE-118-C-16",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/src/actions-transfer.ts",
+    "git_blob_sha": "0d8607699a560ae9fb671f8bc37bc9d1b473424e",
+    "sha256": "3403fb575546d15a203a063ae9e8135dac6593276bf056e63a918129fb9bd47d",
+    "byte_length": 9473,
+    "local_source_path": "_inputs/review118-current/packages/client/src/actions-transfer.ts"
+  },
+  "byte_start": 411,
+  "byte_end_exclusive": 1265,
+  "byte_length": 854,
+  "sha256": "844f5a4edd3177401d82b0e2b37fb69a57e171b0a5caf3653047aa5e1df8ce9c",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:1401"
+}
+
+````
+/**
+ * Raw transfers share generated client configuration and never collect successful bodies.
+ * The caller owns the successful Response lifetime. Use AbortSignal to guarantee disconnect;
+ * reader.cancel() alone follows the configured fetch implementation's cancellation behavior.
+ */
+export function makeActionsTransfer(options: ClientOptions) {
+  const request = async (prepared: ReturnType<typeof prepareTransfer>): Promise<Response> => {
+    const fetch = prepared.fetch
+    const response = await Promise.resolve()
+      .then(() => fetch(prepared.url, prepared.init))
+      .catch((cause: unknown) => {
+        prepared.controller.abort()
+        throw new ActionsTransferError("Transport", { cause })
+      })
+    if (!response.ok) return actionsTransferResponseError(response).finally(() => prepared.controller.abort())
+    return response
+  }
+````
+
+## REUSE-118-C-17
+
+{
+  "id": "REUSE-118-C-17",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/src/actions-transfer.ts",
+    "git_blob_sha": "0d8607699a560ae9fb671f8bc37bc9d1b473424e",
+    "sha256": "3403fb575546d15a203a063ae9e8135dac6593276bf056e63a918129fb9bd47d",
+    "byte_length": 9473,
+    "local_source_path": "_inputs/review118-current/packages/client/src/actions-transfer.ts"
+  },
+  "byte_start": 6132,
+  "byte_end_exclusive": 6281,
+  "byte_length": 149,
+  "sha256": "a4a823f5fcd35ff675f6dc57ca6a88ca784d4360b8782400694c6308d1755cab",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-118-r1/requests/message-C.txt:fence:256"
+}
+
+````
+  const url = new URL(
+    `/api/actions/transfer/${encodeURIComponent(binding.id)}${body === undefined ? "" : "/upload"}`,
+    options.baseUrl,
+  )
+````
+
+## REUSE-118-C-18
+
+{
+  "id": "REUSE-118-C-18",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/src/actions-transfer.ts",
+    "git_blob_sha": "0d8607699a560ae9fb671f8bc37bc9d1b473424e",
+    "sha256": "3403fb575546d15a203a063ae9e8135dac6593276bf056e63a918129fb9bd47d",
+    "byte_length": 9473,
+    "local_source_path": "_inputs/review118-current/packages/client/src/actions-transfer.ts"
+  },
+  "byte_start": 7369,
+  "byte_end_exclusive": 7549,
+  "byte_length": 180,
+  "sha256": "11a5e06ca35cd286946ffe24791833dc989bbc2ae8f66068fb43bce553ce813a",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-118-r1/requests/message-C.txt:fence:262"
+}
+
+````
+    // A provider/signed redirect must not receive the configured Orchestra credentials.
+    redirect: "manual",
+    ...(body instanceof ReadableStream ? { duplex: "half" } : {}),
+````
+
+## REUSE-118-C-19
+
+{
+  "id": "REUSE-118-C-19",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/src/actions-transfer.ts",
+    "git_blob_sha": "0d8607699a560ae9fb671f8bc37bc9d1b473424e",
+    "sha256": "3403fb575546d15a203a063ae9e8135dac6593276bf056e63a918129fb9bd47d",
+    "byte_length": 9473,
+    "local_source_path": "_inputs/review118-current/packages/client/src/actions-transfer.ts"
+  },
+  "byte_start": 2439,
+  "byte_end_exclusive": 2843,
+  "byte_length": 404,
+  "sha256": "164294fa34a47bcce2137a682ca2981d243b8abaa8f208dfd31fa9bffcbb1dce",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:1423"
+}
+
+````
+    /**
+     * Stream uploads require a fetch implementation supporting request streams (duplex: "half").
+     * Browsers may require HTTPS/HTTP2 and may not expose a reply until upload completes.
+     * A failed capability probe has code "UnsupportedStreaming". A caller-owned Blob skips the
+     * probe; no stream-to-Blob fallback occurs. Constructor detection is not a browser runtime proof.
+     */
+````
+
+## REUSE-118-C-20
+
+{
+  "id": "REUSE-118-C-20",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/src/actions-transfer-error.ts",
+    "git_blob_sha": "314b2dc47f3e63182dec1324c1c31f3839dc12d9",
+    "sha256": "bef765b9b85ec33b12317a84d6266d5713793768d3f4a63deba06d47c2a66477",
+    "byte_length": 5266,
+    "local_source_path": "_inputs/review118-current/packages/client/src/actions-transfer-error.ts"
+  },
+  "byte_start": 2110,
+  "byte_end_exclusive": 3116,
+  "byte_length": 1006,
+  "sha256": "b9c22a2d7937919081b91af2a5971c469f206e00ba97766b8a939a0a19a361ba",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-118-r1/requests/message-C.txt:fence:278"
+}
+
+````
+async function capture(response: Response) {
+  const bytes = new Uint8Array(16_384)
+  if (!response.body) return { bytes: bytes.subarray(0, 0), truncated: false }
+  const reader = response.body.getReader()
+  let length = 0
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const deadline = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error("Actions error response read timed out")), 5_000)
+  })
+  try {
+    while (true) {
+      const next = await Promise.race([reader.read(), deadline])
+      if (next.done) return { bytes: bytes.subarray(0, length), truncated: false }
+      if (next.value.byteLength > bytes.length - length) return { bytes: bytes.subarray(0, length), truncated: true }
+      bytes.set(next.value, length)
+      length += next.value.byteLength
+    }
+  } finally {
+    clearTimeout(timer)
+    // Do not let a broken peer extend the capture deadline through cancellation.
+    void reader.cancel().catch(() => undefined)
+    reader.releaseLock()
+  }
+}
+````
+
+## REUSE-118-C-21
+
+{
+  "id": "REUSE-118-C-21",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/src/actions-transfer-error.ts",
+    "git_blob_sha": "314b2dc47f3e63182dec1324c1c31f3839dc12d9",
+    "sha256": "bef765b9b85ec33b12317a84d6266d5713793768d3f4a63deba06d47c2a66477",
+    "byte_length": 5266,
+    "local_source_path": "_inputs/review118-current/packages/client/src/actions-transfer-error.ts"
+  },
+  "byte_start": 901,
+  "byte_end_exclusive": 1194,
+  "byte_length": 293,
+  "sha256": "6f7351b9b0ed0400eb67e0c4473f69a4e7c55453eb9a677a0775234c0261d586",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:1514"
+}
+
+````
+    this.data = details.data
+    this.kind = details.data?.kind
+    this.outcome = details.data?.outcome
+    this.retryAfter = details.data?.retryAfter ?? details.retryAfter
+    this.truncated = details.truncated ?? false
+    this.message = details.data?.message ?? details.code ?? reason
+  }
+````
+
+## REUSE-118-C-22
+
+{
+  "id": "REUSE-118-C-22",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/protocol/src/groups/actions-transfer.ts",
+    "git_blob_sha": "e39a1a8900b6808f0a80be14af702b14c3dc3c44",
+    "sha256": "d9873761a107279948f3527b82d807bb1e3ba6580aa4cef1505c43df5bcb1a9f",
+    "byte_length": 1116,
+    "local_source_path": "_inputs/review118-current/packages/protocol/src/groups/actions-transfer.ts"
+  },
+  "byte_start": 373,
+  "byte_end_exclusive": 1116,
+  "byte_length": 743,
+  "sha256": "93cf6c581da4cb4e3cc8ffea0cce5a8dbb63ee5810fd07d9f153898338533ec6",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:1586"
+}
+
+````
+export const TransferQuery = Schema.Struct({ ...BindingQuery.fields, ...Actions.TransferInput.fields, attempt: OptionalAttempt })
+
+export const ActionsTransferGroup = HttpApiGroup.make("server.actionsTransfer")
+  .add(HttpApiEndpoint.get("actions.transfer.info", "/api/actions/transfer/:bindingID/info", {
+    params: BindingParams, query: TransferQuery, success: Location.response(Actions.TransferInfo), error: ActionsApiError,
+  }).annotateMerge(locationQueryOpenApi))
+  .add(HttpApiEndpoint.get("actions.transfer.read", "/api/actions/transfer/:bindingID", {
+    params: BindingParams, query: TransferQuery,
+    success: Schema.Uint8Array.pipe(HttpApiSchema.asUint8Array()), error: ActionsApiError,
+  }).annotateMerge(locationQueryOpenApi))
+````
+
+## REUSE-118-D-01
+
+{
+  "id": "REUSE-118-D-01",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/script/build.ts",
+    "git_blob_sha": "4daee9edf2f7833481d3215924016725d215c75f",
+    "sha256": "77949cc8782c8fdde80bc80f491b3c56cd69905579e8086ccfed7acd7d66d1fd",
+    "byte_length": 1758,
+    "local_source_path": "_inputs/review118-current/packages/client/script/build.ts"
+  },
+  "byte_start": 303,
+  "byte_end_exclusive": 1758,
+  "byte_length": 1455,
+  "sha256": "c94cb3e7aa5dab085166409bd1e1515098b8bea6f294e463ad94600fcd729782",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:1774"
+}
+
+````
+const contract = compile(ClientApi, { groupNames, endpointNames, omitEndpoints })
+const splitGroups = new Set([
+  "atlas",
+  "models",
+  "research",
+  "schedules",
+  "actionsBindings",
+  "actionsOperations",
+  "actionsWorkflows",
+  "actionsRuns",
+  "actionsJobs",
+  "actionsPipelines",
+  "actionsResources",
+  "actionsTransfers",
+  "actionsSource",
+  "activity",
+])
+
+await Effect.runPromise(
+  Effect.all(
+    [
+      write(
+        emitPromise(contract, {
+          splitGroups,
+          outputTypes: {
+            "atlas.workspaceImpact": {
+              name: "AtlasWorkspaceImpactEncoded",
+              import: 'import type { AtlasWorkspaceImpactEncoded } from "../wire"',
+            },
+            "sessions.events": {
+              name: "SessionEventEncoded",
+              import: 'import type { SessionEventEncoded } from "../wire"',
+            },
+            "events.subscribe": {
+              name: "OrchestraEventEncoded",
+              import: 'import type { OrchestraEventEncoded } from "@orchestra/protocol/groups/event"',
+            },
+          },
+        }),
+        fileURLToPath(new URL("../src/generated", import.meta.url)),
+      ),
+      write(
+        emitEffectImported(contract, { module: "../contract", api: "ClientApi" }, { splitGroups }),
+        fileURLToPath(new URL("../src/generated-effect", import.meta.url)),
+      ),
+    ],
+    { concurrency: 2, discard: true },
+  ).pipe(Effect.provide(NodeFileSystem.layer)),
+)
+````
+
+## REUSE-118-D-02
+
+{
+  "id": "REUSE-118-D-02",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "tooling/httpapi-codegen/README.md",
+    "git_blob_sha": "4672df986e776957af40a5368352221d99641f3c",
+    "sha256": "1c6cc62f7f134fbba4c9005313060374588007ae41bc21f0e2bcfbd48f8b7a97",
+    "byte_length": 4912,
+    "local_source_path": "_inputs/review118-current/tooling/httpapi-codegen/README.md"
+  },
+  "byte_start": 672,
+  "byte_end_exclusive": 1542,
+  "byte_length": 870,
+  "sha256": "cb5924b32543bbf582247dd218932b9847882b870ad69c083132141a4f197863",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:1940"
+}
+
+````
+- Generate a rich Effect client with decoded Effect-native values, runtime schemas, preserved transformations, and `HttpApiClient`.
+- Generate a zero-Effect Promise client with structural wire-oriented values, direct `fetch`, and syntax parsing without runtime structural validation.
+- Keep the Promise surface domain-oriented rather than Hey API compatible: methods return unwrapped values and reject with tagged declared errors or `ClientError`.
+- Return Promise streams as lazy `AsyncIterable` values and Effect streams as `Stream` values. Neither runtime reconnects automatically.
+- Promise SSE parsing has no fixed frame-size ceiling, matching the absence of a ceiling in the current Effect decoder and Promise JSON transport. Incremental parsing does not guarantee bounded memory. Request cancellation or ending iteration cancels the reader and releases its lock.
+````
+
+## REUSE-118-D-03
+
+{
+  "id": "REUSE-118-D-03",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "tooling/httpapi-codegen/README.md",
+    "git_blob_sha": "4672df986e776957af40a5368352221d99641f3c",
+    "sha256": "1c6cc62f7f134fbba4c9005313060374588007ae41bc21f0e2bcfbd48f8b7a97",
+    "byte_length": 4912,
+    "local_source_path": "_inputs/review118-current/tooling/httpapi-codegen/README.md"
+  },
+  "byte_start": 2796,
+  "byte_end_exclusive": 3014,
+  "byte_length": 218,
+  "sha256": "741ae30280b4c10efe55ab236fc3bfd48eb4abddd8ab6339861fc33984e7110d",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:1950"
+}
+
+````
+Codegen generates every endpoint in the `HttpApi` it receives. Orchestra owns the product decision by composing the exact remote API before invoking the generator; the generic package has no endpoint filtering policy.
+````
+
+## REUSE-118-D-04
+
+{
+  "id": "REUSE-118-D-04",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "tooling/httpapi-codegen/src/index.ts",
+    "git_blob_sha": "bc1fb010eb8b6856a1dee1720caf3b142395db4f",
+    "sha256": "e83fb89c668d2fdcf51c7cb6568585811713d5042d2340bc8c9e2f038e34abe9",
+    "byte_length": 60208,
+    "local_source_path": "_inputs/review118-current/tooling/httpapi-codegen/src/index.ts"
+  },
+  "byte_start": 3079,
+  "byte_end_exclusive": 5192,
+  "byte_length": 2113,
+  "sha256": "64b274e7aa99bb91d8341993cfc80c6d17655346a935e311f3ae80cbdb63e19a",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:1968"
+}
+
+````
+    onEndpoint({ endpoint, errors, group, middleware }) {
+      if (options?.omitEndpoints?.has(endpoint.name)) return
+      const groupName = options?.groupNames?.[group.identifier] ?? group.identifier
+      const name = `${groupName}.${endpoint.name}`
+      const required = Array.from(middleware).find((item) => item.requiredForClient)
+      if (required !== undefined) {
+        throw new GenerationError({ reason: `Client middleware requires adapter: ${required.key}` })
+      }
+
+      const successSchemas = Array.from(endpoint.success)
+      if (successSchemas.length === 0) successSchemas.push(HttpApiSchema.NoContent)
+      if (successSchemas.length > 1) throw new GenerationError({ reason: `Multiple success schemas: ${name}` })
+
+      const params = normalizeTransport(endpoint.params, "params", endpoint, name)
+      const query = normalizeTransport(endpoint.query, "query", endpoint, name)
+      const headers = normalizeTransport(endpoint.headers, "headers", endpoint, name)
+      const sourcePayloads = Array.from(endpoint.payload.values()).flatMap(({ schemas }) => schemas)
+      if (sourcePayloads.length > 1) {
+        throw new GenerationError({ reason: `Multiple payload schemas: ${name}` })
+      }
+      const payloads = sourcePayloads.map((schema) => normalizeTransport(schema, "payload", endpoint, name)!)
+      const success = normalizeTransport(successSchemas[0], "success", endpoint, name)!
+      const errorSchemas = Array.from(errors).flatMap(([status, schemas]) =>
+        schemas.map((schema) => ({ status, ...normalizeTransport(schema, "error", endpoint, name)! })),
+      )
+      const inputs = [
+        ...inputFields(params?.schema, "params", name),
+        ...inputFields(query?.schema, "query", name),
+        ...inputFields(headers?.schema, "headers", name),
+        ...payloads.flatMap((item) => inputFields(item.schema, "payload", name)),
+      ]
+      const names = new Set<string>()
+      for (const field of inputs) {
+        if (names.has(field.name)) throw new GenerationError({ reason: `Input field collision: ${field.name}` })
+        names.add(field.name)
+      }
+````

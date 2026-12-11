@@ -1,0 +1,542 @@
+```diff
+--- H/packages/core/src/session/store.ts
++++ C/packages/core/src/session/store.ts
+@@ -1,7 +1,10 @@
+ export * as SessionStore from "./store"
+-
+-import { asc, eq } from "drizzle-orm"
+-import { Context, Effect, Layer, Schema } from "effect"
++// The scope the store keeps, importable beside it from `@orchestra/core/session/store`.
++export { SessionScope } from "./scope"
++
++import { asc, eq, sql } from "drizzle-orm"
++import { Context, Effect, Layer, Schema, Semaphore } from "effect"
++import { ProviderMetadata } from "@orchestra/schema/llm"
+ import type { Permission } from "@orchestra/schema/permission"
+ import { Database } from "../database/database"
+ import { makeGlobalNode } from "../effect/app-node"
+@@ -9,6 +12,7 @@
+ import { MessageDecodeError } from "./error"
+ import { SessionMessage } from "./message"
+ import { SessionSchema } from "./schema"
++import { SessionScope } from "./scope"
+ import { SessionMessageTable, SessionTable } from "./sql"
+ import { fromRow } from "./info"
+ 
+@@ -23,20 +27,80 @@
+   readonly entries: (
+     sessionID: SessionSchema.ID,
+   ) => Effect.Effect<ReadonlyArray<{ readonly seq: number; readonly message: SessionMessage.Message }>, MessageDecodeError>
++  /**
++   * Pending or running tools on assistant rows hidden by the latest compaction.
++   * Selects the message id, call id, and provider fields only. Not tool output or other message types.
++   */
++  readonly unsettledHiddenTools: (sessionID: SessionSchema.ID) => Effect.Effect<ReadonlyArray<UnsettledHiddenTool>>
+   readonly message: (
+     messageID: SessionMessage.ID,
+   ) => Effect.Effect<{ readonly sessionID: SessionSchema.ID; readonly message: SessionMessage.Message } | undefined>
+   /** The Session's own permission rules as V2 rules; empty for none or an unknown Session. */
+   readonly permissions: (sessionID: SessionSchema.ID) => Effect.Effect<Permission.Ruleset>
++  /** The Session's scope and its use so far; undefined for an unscoped or unknown Session. */
++  readonly scope: (sessionID: SessionSchema.ID) => Effect.Effect<SessionScope.State | undefined>
++  /** Writes the scope of a Session that has none, once, before its first prompt. */
++  readonly narrow: (sessionID: SessionSchema.ID, scope: SessionScope.Scope) => Effect.Effect<void, SessionScope.WriteError>
++  /**
++   * Decides a skill load or tool call against the Session's scope and records the outcome: the use when admitted, the
++   * deviation when refused. Admits everything for an unscoped Session.
++   */
++  readonly charge: (sessionID: SessionSchema.ID, request: SessionScope.Request) => Effect.Effect<SessionScope.Decision>
+ }
+ 
+ export class Service extends Context.Service<Service, Interface>()("@orchestra/v2/SessionStore") {}
++
++export interface UnsettledHiddenTool {
++  readonly assistantMessageID: SessionMessage.ID
++  readonly callID: string
++  readonly provider: {
++    readonly executed: boolean
++    readonly metadata?: ProviderMetadata
++  }
++}
++
++// json_extract yields SQLite's 0/1 for a JSON boolean, and text for an object.
++const hiddenProvider = (row: { readonly executed: unknown; readonly metadata: unknown }) =>
++  Effect.gen(function* () {
++    if (row.metadata === null || row.metadata === undefined)
++      return { executed: row.executed === true || row.executed === 1 }
++    const json = typeof row.metadata === "string"
++      ? yield* Schema.decodeUnknownEffect(Schema.UnknownFromJsonString)(row.metadata)
++      : row.metadata
++    const metadata = yield* Schema.decodeUnknownEffect(ProviderMetadata)(json)
++    return { executed: row.executed === true || row.executed === 1, metadata }
++  }).pipe(Effect.orDie)
+ 
+ const layer = Layer.effect(
+   Service,
+   Effect.gen(function* () {
+     const { db } = yield* Database.Service
+     const decodeMessage = Schema.decodeUnknownEffect(SessionMessage.Message)
++    const decodeScope = Schema.decodeUnknownEffect(SessionScope.Scope)
++    const decodeState = Schema.decodeUnknownEffect(SessionScope.State)
++    // Scope uses are read-modify-writes of one metadata key; concurrent tool calls of a turn must not lose a count.
++    const scopeWrites = Semaphore.makeUnsafe(1)
++    // A stored scope that does not decode is a defect: reading it as no scope would widen the Session's grant.
++    const readScope = Effect.fnUntraced(function* (sessionID: SessionSchema.ID) {
++      const row = yield* db
++        .select({ metadata: SessionTable.metadata })
++        .from(SessionTable)
++        .where(eq(SessionTable.id, sessionID))
++        .get()
++        .pipe(Effect.orDie)
++      const stored = row?.metadata?.[SessionScope.KEY]
++      return { found: row !== undefined, state: stored === undefined ? undefined : yield* decodeState(stored).pipe(Effect.orDie) }
++    })
++    // Writes only this key in SQL, so an execution host's own read-modify-write of its key cannot lose a count.
++    const writeScope = (sessionID: SessionSchema.ID, state: SessionScope.State) =>
++      db
++        .update(SessionTable)
++        .set({
++          metadata: sql`json_set(coalesce(${SessionTable.metadata}, '{}'), ${`$.${SessionScope.KEY}`}, json(${JSON.stringify(state)}))`,
++        })
++        .where(eq(SessionTable.id, sessionID))
++        .run()
++        .pipe(Effect.orDie, Effect.asVoid)
+ 
+     return Service.of({
+       get: Effect.fn("SessionStore.get")(function* (sessionID) {
+@@ -70,6 +134,42 @@
+           ),
+         )
+       }),
++      unsettledHiddenTools: Effect.fn("SessionStore.unsettledHiddenTools")(function* (sessionID) {
++        // session_message_session_type_seq_idx is (session_id, type, seq). Hidden means seq before the latest compaction.
++        const rows = yield* db
++          .all<{
++            assistantMessageID: string
++            callID: unknown
++            executed: unknown
++            metadata: unknown
++          }>(sql`SELECT ${SessionMessageTable.id} AS assistantMessageID,
++              json_extract(part.value, '$.id') AS callID,
++              json_extract(part.value, '$.provider.executed') AS executed,
++              json_extract(part.value, '$.provider.metadata') AS metadata
++            FROM ${SessionMessageTable} INDEXED BY session_message_session_type_seq_idx
++            INNER JOIN json_each(${SessionMessageTable.data}, '$.content') AS part
++            WHERE ${SessionMessageTable.session_id} = ${sessionID}
++              AND ${SessionMessageTable.type} = 'assistant'
++              AND ${SessionMessageTable.seq} < (
++                SELECT compaction.seq FROM ${SessionMessageTable} AS compaction INDEXED BY session_message_session_type_seq_idx
++                WHERE compaction.session_id = ${sessionID} AND compaction.type = 'compaction'
++                ORDER BY compaction.seq DESC
++                LIMIT 1
++              )
++              AND json_extract(part.value, '$.type') = 'tool'
++              AND json_extract(part.value, '$.state.status') IN ('pending', 'running')`)
++          .pipe(Effect.orDie)
++        return yield* Effect.forEach(rows, (row) =>
++          Effect.gen(function* () {
++            if (typeof row.callID !== "string") return yield* Effect.die("hidden tool call id is not text")
++            return {
++              assistantMessageID: SessionMessage.ID.make(row.assistantMessageID),
++              callID: row.callID,
++              provider: yield* hiddenProvider(row),
++            }
++          }),
++        )
++      }),
+       message: Effect.fn("SessionStore.message")(function* (messageID) {
+         const row = yield* db
+           .select()
+@@ -98,6 +198,38 @@
+           effect: rule.action,
+         }))
+       }),
++      scope: Effect.fn("SessionStore.scope")(function* (sessionID) {
++        return (yield* readScope(sessionID)).state
++      }),
++      narrow: Effect.fn("SessionStore.narrow")(function* (sessionID, scope) {
++        const decoded = yield* decodeScope(scope).pipe(
++          Effect.mapError(() => new SessionScope.WriteError({ sessionID, reason: "invalid-scope" })),
++        )
++        yield* scopeWrites.withPermit(
++          Effect.gen(function* () {
++            const current = yield* readScope(sessionID)
++            if (!current.found) return yield* new SessionScope.WriteError({ sessionID, reason: "missing-session" })
++            if (current.state) return yield* new SessionScope.WriteError({ sessionID, reason: "already-scoped" })
++            yield* writeScope(sessionID, SessionScope.initial(decoded))
++          }),
++        )
++      }),
++      charge: Effect.fn("SessionStore.charge")(function* (sessionID, request) {
++        return yield* scopeWrites.withPermit(
++          Effect.gen(function* () {
++            const current = yield* readScope(sessionID)
++            if (!current.state) return { admitted: true } as const
++            const deviation = SessionScope.decide(current.state, request)
++            yield* writeScope(
++              sessionID,
++              deviation
++                ? { ...current.state, deviations: [...current.state.deviations, deviation] }
++                : SessionScope.admit(current.state, request),
++            )
++            return deviation ? ({ admitted: false, deviation } as const) : ({ admitted: true } as const)
++          }),
++        )
++      }),
+     })
+   }),
+ )
+```
+
+### C121-E034 — Historical direct get/archive/message/context/events/history implementations
+
+C121-S055 `packages/core/src/session.ts` at `1cde2ff7a71bcf7aecb5d030917b577165135d38`; lines 416–490; UTF-8 bytes [18405,21959); excerpt SHA-256 `07fd1898c8de45a260d1857c16c0a63615535ad18c4fcb2a333a373e1456a8fc`.
+
+```typescript
+      get: Effect.fn("V2Session.get")(function* (sessionID) {
+        const session = yield* store.get(sessionID)
+        if (!session) return yield* new NotFoundError({ sessionID })
+        return session
+      }),
+      archive: Effect.fn("V2Session.archive")(function* (input) {
+        if (!(yield* SessionArchive.set(db, events, input)))
+          return yield* new NotFoundError({ sessionID: input.sessionID })
+      }),
+      rename: Effect.fn("V2Session.rename")(function* (input) {
+        if (!(yield* SessionLifecycle.rename(db, events, input)))
+          return yield* new NotFoundError({ sessionID: input.sessionID })
+      }),
+      remove: Effect.fn("V2Session.remove")(function* (sessionID) {
+        yield* result.get(sessionID)
+        yield* Effect.uninterruptible(execution.interrupt(sessionID))
+        if (!(yield* SessionLifecycle.remove(db, events, sessionID))) return yield* new NotFoundError({ sessionID })
+      }),
+      list: (input) => SessionArchive.list(db, input),
+      messages: Effect.fn("V2Session.messages")(function* (input) {
+        yield* result.get(input.sessionID)
+        const direction = input.cursor?.direction ?? "next"
+        const requestedOrder = input.order ?? "desc"
+        const order = direction === "previous" ? (requestedOrder === "asc" ? "desc" : "asc") : requestedOrder
+        const anchor = input.cursor
+          ? yield* db
+              .select({ seq: SessionMessageTable.seq })
+              .from(SessionMessageTable)
+              .where(
+                and(eq(SessionMessageTable.session_id, input.sessionID), eq(SessionMessageTable.id, input.cursor.id)),
+              )
+              .get()
+              .pipe(Effect.orDie)
+          : undefined
+        if (input.cursor && !anchor) return []
+        const boundary = anchor
+          ? order === "asc"
+            ? gt(SessionMessageTable.seq, anchor.seq)
+            : lt(SessionMessageTable.seq, anchor.seq)
+          : undefined
+        const where = boundary
+          ? and(eq(SessionMessageTable.session_id, input.sessionID), boundary)
+          : eq(SessionMessageTable.session_id, input.sessionID)
+        const query = db
+          .select()
+          .from(SessionMessageTable)
+          .where(where)
+          .orderBy(order === "asc" ? asc(SessionMessageTable.seq) : desc(SessionMessageTable.seq))
+        const rows = yield* (input.limit === undefined ? query.all() : query.limit(input.limit).all()).pipe(
+          Effect.orDie,
+        )
+        return yield* Effect.forEach(direction === "previous" ? rows.toReversed() : rows, decode)
+      }),
+      message: Effect.fn("V2Session.message")(function* (input) {
+        const stored = yield* store.message(input.messageID)
+        return stored?.sessionID === input.sessionID ? stored.message : undefined
+      }),
+      context: Effect.fn("V2Session.context")(function* (sessionID) {
+        yield* result.get(sessionID)
+        return yield* store.context(sessionID)
+      }),
+      events: (input) =>
+        Stream.unwrap(
+          result
+            .get(input.sessionID)
+            .pipe(Effect.as(events.durable({ aggregateID: input.sessionID, after: input.after }))),
+        ).pipe(Stream.filter((event): event is SessionEvent.DurableEvent => isDurableSessionEvent(event))),
+      history: Effect.fn("V2Session.history")(function* (input) {
+        yield* result.get(input.sessionID)
+        return yield* EventV2.readAggregate(db, {
+          ...input,
+          aggregateID: input.sessionID,
+          manifest: SessionDurable,
+        })
+      }),
+```
+
+### C121-E035 — Current Interface still declares context; declaration is not implementation removal
+
+C121-S056 `packages/core/src/session.ts` at `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; lines 136–168; UTF-8 bytes [5274,6964); excerpt SHA-256 `e2847ec53e4f94f8744b55372f8be2826122f49ec5e489979afbce4c248c1b14`.
+
+```typescript
+export interface Interface {
+  readonly list: (input?: ListInput) => Effect.Effect<SessionSchema.Info[]>
+  readonly create: (input: CreateInput, options?: CreateOptions) => Effect.Effect<SessionSchema.Info, NotFoundError>
+  readonly get: (sessionID: SessionSchema.ID) => Effect.Effect<SessionSchema.Info, NotFoundError>
+  readonly archive: (input: { sessionID: SessionSchema.ID; archived: boolean }) => Effect.Effect<void, NotFoundError>
+  readonly rename: (input: { sessionID: SessionSchema.ID; title: string }) => Effect.Effect<void, NotFoundError>
+  /** Stops the runs of the Session and its children, then deletes them with their history. */
+  readonly remove: (sessionID: SessionSchema.ID) => Effect.Effect<void, NotFoundError>
+  readonly messages: (input: {
+    sessionID: SessionSchema.ID
+    limit?: number
+    order?: "asc" | "desc"
+    cursor?: {
+      id: SessionMessage.ID
+      direction: "previous" | "next"
+    }
+  }) => Effect.Effect<SessionMessage.Message[], NotFoundError | MessageDecodeError>
+  readonly message: (input: {
+    sessionID: SessionSchema.ID
+    messageID: SessionMessage.ID
+  }) => Effect.Effect<SessionMessage.Message | undefined>
+  readonly context: (
+    sessionID: SessionSchema.ID,
+  ) => Effect.Effect<SessionMessage.Message[], NotFoundError | MessageDecodeError>
+  readonly events: (input: {
+    sessionID: SessionSchema.ID
+    after?: number
+  }) => Stream.Stream<SessionEvent.DurableEvent, NotFoundError | EventV2.InvalidDurableEventError>
+  readonly history: (input: {
+    sessionID: SessionSchema.ID
+    after?: number
+    limit: number
+  }) => Effect.Effect<{ events: ReadonlyArray<SessionEvent.DurableEvent>; hasMore: boolean }, NotFoundError>
+```
+
+### C121-E036 — Current stopped wrapper delegates to SessionLifecycle; behavior remains attributed
+
+C121-S056 `packages/core/src/session.ts` at `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; lines 347–351; UTF-8 bytes [15482,15711); excerpt SHA-256 `07ec73a6750d54292583d16a32abf6b692831fd8e422220c62c70db948a547b5`.
+
+```typescript
+    const stopped = <A, E>(
+      ids: ReadonlyArray<SessionSchema.ID>,
+      effect: Effect.Effect<A, E>,
+      options?: { readonly discardPending?: boolean },
+    ) => SessionLifecycle.stopped(execution, ids, effect, options)
+```
+
+### C121-E037 — Current archive/active-run coordination and reads.api delegation; targeted excerpt only
+
+C121-S056 `packages/core/src/session.ts` at `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; lines 483–540; UTF-8 bytes [22963,26180); excerpt SHA-256 `e7e1edbf630b63a8f0972525a4a2436762a69120e46e63965702d297272d8644`.
+
+```typescript
+      get: Effect.fn("V2Session.get")(function* (sessionID) {
+        const session = yield* store.get(sessionID)
+        if (!session) return yield* new NotFoundError({ sessionID })
+        return session
+      }),
+      archive: Effect.fn("V2Session.archive")(function* (input) {
+        // An archived Session is hidden from every client, so nobody could answer a permission prompt of its run.
+        if (!input.archived) {
+          if (!(yield* SessionArchive.set(db, events, input)))
+            return yield* new NotFoundError({ sessionID: input.sessionID })
+          return
+        }
+        yield* result.get(input.sessionID)
+        if (!(yield* stopped([input.sessionID], SessionArchive.set(db, events, input), { discardPending: true })))
+          return yield* new NotFoundError({ sessionID: input.sessionID })
+      }),
+      rename: Effect.fn("V2Session.rename")(function* (input) {
+        if (!(yield* SessionLifecycle.rename(db, events, input)))
+          return yield* new NotFoundError({ sessionID: input.sessionID })
+      }),
+      remove: Effect.fn("V2Session.remove")(function* (sessionID) {
+        const token = {}
+        const marked = new Set<SessionSchema.ID>()
+        const initial = [sessionID]
+        yield* events.transact(Effect.gen(function* () {
+          if (!(yield* SessionLifecycle.remove(db, events, sessionID)))
+            return yield* new NotFoundError({ sessionID })
+        }).pipe(Effect.asVoid), (transaction) => Effect.uninterruptible(Effect.acquireUseRelease(
+          Effect.void,
+          () => {
+            const run = (ids: ReadonlyArray<SessionSchema.ID>): Effect.Effect<void, NotFoundError> => Effect.suspend(() =>
+              topology.withPermit(Effect.gen(function* () {
+                yield* result.get(sessionID)
+                const covered = [...new Set([...ids, ...(yield* SessionLifecycle.descendants(db, sessionID))])]
+                if (covered.some((id) => closing.has(id) && closing.get(id) !== token))
+                  return yield* new NotFoundError({ sessionID })
+                covered.forEach((id) => { closing.set(id, token); marked.add(id) })
+                return covered
+              })).pipe(
+                Effect.flatMap((covered) => stopped(covered, SessionLifecycle.withTree(db, sessionID, (current) =>
+                  current.some((id) => !covered.includes(id))
+                    ? Effect.succeed<{ retry: ReadonlyArray<SessionSchema.ID> | undefined }>({ retry: current })
+                    : topology.withPermit(transaction).pipe(Effect.as({ retry: undefined })),
+                ), { discardPending: true }).pipe(
+                  // Every execution/tree hold has settled before expanding ownership. Keep the closing token.
+                  Effect.flatMap((outcome) => outcome.retry ? run([...new Set([...covered, ...outcome.retry])]) : Effect.void),
+                )),
+              ),
+            )
+            return run(initial)
+          },
+          () => topology.withPermit(Effect.sync(() => {
+            marked.forEach((id) => { if (closing.get(id) === token) closing.delete(id) })
+          })),
+        )))
+      }),
+      list: (input) => SessionArchive.list(db, input),
+      ...reads.api,
+```
+
+### C121-E038 — Pinned vendor declaration for the short digest; no package execution
+
+C121-S057 `packages/core/vendor/README.md` at `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; lines 1–43; UTF-8 bytes [0,2916); excerpt SHA-256 `b5f49e40a5b64676a3f8196e1350a5514418ce914e8065d99a7bda872c91715c`.
+
+````markdown
+# Pinned Lean backend dependency
+
+Native integration consumes the published HuGR-Lean 0.6.0 package (Lean 2.0
+summarize mode plus the lossless profile engine and the local raw store). This is an
+ordinary bundled dependency, not a parser fork or release.
+
+- Package: `hugr-lean@0.6.0`; backend imports only `hugr-lean/core` and `hugr-lean/raw`.
+- Donor repository: https://github.com/gustavomhss/HuGR-Lean.
+- Source commit: `aa1535d9d9252cf19b90f9cbe98af98431987ef9` (tag `v0.6.0`, release PR #173).
+- Source tree: `14f3a1fed9cdfdfce9a9c370b3d0b242a9317ad6`.
+- Artifact: `hugr-lean-0.6.0-aa1535d9d925.tgz`, 223399 bytes, the exact npm registry tarball
+  `https://registry.npmjs.org/hugr-lean/-/hugr-lean-0.6.0.tgz`.
+- SHA-256: `72b237195ec3fc2f57a391dfcadceb448bb6b3e97ee8904600f9d92f3f43f477`
+  (equals the GitHub release asset `hugr-lean-0.6.0.tgz.sha256` of release `v0.6.0`;
+  the release `.tgz` asset is byte-identical to the npm tarball).
+- SHA-512 (npm `dist.integrity`): `sha512-z9RepgeFAhSJOXKKopDNVHeMGlViweEA0+hLVX9FXNH6nIXxMPJkmqSD4iNTazv7XjJvU2pkjoR/XQt8wEK9Mw==`;
+  npm `dist.shasum` `f5c1c286a3073554e400cd460928aa9c37514fb6`.
+- Provenance: npm SLSA v1 attestation (`https://registry.npmjs.org/-/npm/v1/attestations/hugr-lean@0.6.0`)
+  binds the same SHA-512 subject to `refs/tags/v0.6.0` at commit `aa1535d9…` built by
+  `.github/workflows/release.yml`, run https://github.com/gustavomhss/HuGR-Lean/actions/runs/47038222336.
+- License: MIT, copyright 2026 gmhelmold. The package includes its complete
+  LICENSE, NOTICE and donor license materials (52 notice files: LICENSE, NOTICE,
+  `licenses/TRS-MIT.txt` and every shipped `SOURCES.md`).
+- Modification record: archive bytes unchanged; filename gains the immutable source suffix.
+  No implementation/profile material copied into Orchestra source. Packaging copies
+  complete LICENSE, NOTICE, licenses/** and all shipped SOURCES.md byte-for-byte.
+
+Verification performed when vendoring (reproducible):
+
+```sh
+npm view hugr-lean@0.6.0 dist --json          # integrity, shasum, attestations URL
+curl -sSfLO https://registry.npmjs.org/hugr-lean/-/hugr-lean-0.6.0.tgz
+openssl dgst -sha512 -binary hugr-lean-0.6.0.tgz | base64   # == dist.integrity
+gh release download v0.6.0 -R gustavomhss/HuGR-Lean -p '*'   # .tgz identical, .sha256 matches
+```
+
+`getProfiles()`, `tokenizeCommand()`, `filter()`, `summarize()`, `recoveryLine()` and
+`RawStore`/`recallLines()` come from this actual archive. Classifier prefix evidence
+lives at `fixtures/profiles/*/cases.json` in the pinned MIT source; identification is
+attribution, not proof that every command grammar reduces. Playwright's witnessed Node
+CLI path contains `@`, rejected by the frozen tokenizer: those invocations remain
+unattributed. Previous engine stamps (`hugr-lean@0.2.0:*` and the pinned 0.4.0, 0.4.1 and 0.5.0 builds) stay decodable
+so saved profile history keeps counting after the upgrade.
+````
+
+### C121-P01 — Attributed earlier vendor integrity record
+
+This is a JSON projection of the identified prior record. The complete record file remains available at its exact identity. No old producer script or vendor code was run.
+
+```json
+{
+  "path": "docs/atlas-genesis-requalification/s1-locator-and-reuse-overlay-62.json",
+  "commit": "19f7e349f291c7e40627dd33566f2725027c737f",
+  "git_blob_sha": "73377788a4e42e9e6b56c2724c5e2797068b0911",
+  "sha256": "572d9b41209be2b8cb3121795bd725bf45c5e96143fb0bfc0000128fab011d9c",
+  "byte_length": 73544,
+  "selector": "missing_path_dispositions[id=S1-R-1415]",
+  "content": {
+    "id": "S1-R-1415",
+    "path": "packages/core/vendor/hugr-lean-0.4.0-0660c2b5dc92.tgz",
+    "historical_git_blob": "62cbd7c7df2ae07cdd3b623d4d3d6ee3fe3134ab",
+    "historical_sha256": "5ff983c58aa056d82059d5edd5b428478dda50a7683a201b7d844949aa1712a3",
+    "consumers": [
+      {
+        "key": "s1.subslice03.support",
+        "index": 139,
+        "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+      }
+    ],
+    "original_path_absent_at_baseline": true,
+    "exact_current_blob_locator_from_routing": null,
+    "state": "DECLARED_VERSION_SUCCESSOR_BYTES_VERIFIED",
+    "historical_claim_scope": "s1.subslice03.support line 60 documents the historical Lean 0.4.0 tarball and 205,370-byte digest.",
+    "current_evidence": [
+      {
+        "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+        "path": "packages/core/vendor/README.md",
+        "git_blob_sha": "ee3e8515694a7a5588f7aed14ce39096a186b410",
+        "scope": "Declares the vendored 0.6.0 version, source commit, byte length, digest and compatibility scope."
+      },
+      {
+        "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+        "path": "packages/core/package.json",
+        "git_blob_sha": "51bad8ed2c5c3d5e159752132600a1ab4e5ab4d9",
+        "scope": "Current package manifest: Lean 0.6.0 local tarball declaration and current export list."
+      },
+      {
+        "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+        "path": "packages/core/vendor/hugr-lean-0.6.0-aa1535d9d925.tgz",
+        "git_blob_sha": "034bf2b76923a86dbb55dbeb67fc59c00598c9e5",
+        "scope": "Fetched base64 from pinned Git blob, decoded bytes and recomputed SHA-256; not executed or extracted.",
+        "byte_length": 223399,
+        "sha256": "72b237195ec3fc2f57a391dfcadceb448bb6b3e97ee8904600f9d92f3f43f477"
+      }
+    ],
+    "note": "P declares a different vendored release, 0.6.0, with verified archive byte length and SHA-256 matching the pinned README. Preserve H 0.4.0 provenance. No installation, execution, compatibility test or profile-level behavior was established.",
+    "admission": "PENDING"
+  },
+  "content_form": "Parsed JSON record rendered without changing values, not a literal byte slice",
+  "claim_scope": "Attributed prior archive-integrity verification, not a new execution or review result"
+}
+```
+
+
+
+# S1-121 — remaining original current surface deltas
+
+Prepared, not dispatched. These sixteen original surface references lacked a previously delivered literal interval or diff in the transport-aware selection. This component supplies complete file-local H/C differences and selected current declarations or full small adapters. A complete diff is not an execution receipt, a semantic acceptance, or a full review of imported/new/extracted implementations. Existing holds remain. Current C is `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; historical H is `1cde2ff7a71bcf7aecb5d030917b577165135d38`.
+
+| ID | Pin | Path | Git blob | SHA-256 | Bytes |
+| --- | --- | --- | --- | --- | ---: |
+| X121-S001 | H | `packages/client/src/generated/errors.ts` | `eb47aac1f1581a769b7ce32a20bf5745a7d51a6b` | `171aca5d39af814b9bb62d1acef03a97d7816a7fe755ccb06abd2ded89ddc8a6` | 10448 |
+| X121-S002 | C | `packages/client/src/generated/errors.ts` | `7f89a81ab3bff327569e858bf8bd33263b392ca8` | `6559b802b422f536f59e9bbecb8879bddfab9fd9719eccf2fc8910a780f3f510` | 11216 |
+| X121-S003 | H | `packages/protocol/README.md` | `b1c04dd44e1dda7bc74dda202cbe9007746f5572` | `acb378650a6f11a953b97074b492ff009e985bd00996aba114e36426b57389d8` | 2430 |
+| X121-S004 | C | `packages/protocol/README.md` | `5fb1c3e9af475baad9684d0162b1316466d79bf7` | `c47b44f9ea4256717c042ee961678fe42858400e0477783ce4d1ea7fd9c36a0e` | 3667 |
+| X121-S005 | H | `packages/protocol/src/groups/atlas.ts` | `1ad5dee72e17105d118eef8974cc283b68ea64ce` | `561bc5cfa8116287a20513d4f31c3294aaf92a12deb78ac1248e9835d26b072d` | 13026 |
+| X121-S006 | C | `packages/protocol/src/groups/atlas.ts` | `5fb529eeeb7212e2261fb6d8fcee48ce77810185` | `ce786b678e79b6ce000063b788a31779d7119f8ed8ed643dc318687ef593c42a` | 19316 |
+| X121-S007 | H | `packages/protocol/src/groups/board.ts` | `23b0f0389ec8ff9fa55c88ddeb85c7d3e740b57d` | `f8d139d54bacba1df58ea757058c5cf6ed2773cbec0f75bf6db2e7a2d8ef8bb6` | 10513 |
+| X121-S008 | C | `packages/protocol/src/groups/board.ts` | `b9cf2bffb1bb1861a4c2ac01d8b8437b36e32eab` | `7010e3d0f7d335824464825d0da06e6ed22b36643f8cfb62fd336e0ac37f1f2f` | 11283 |
+| X121-S009 | H | `packages/protocol/src/groups/rag-studio.ts` | `d0abf2ac581e1e560e6cc3769bdf6b5afd51ea36` | `765710e476d9aad6c06abcd7b9b610e34e57a57b0e1ede116a33b64b7151da10` | 6080 |
+| X121-S010 | C | `packages/protocol/src/groups/rag-studio.ts` | `c71a76fdce93e769a53e51477d4f08991ef4622a` | `3c5aca47c708827142435492a520cced0d83a3cd0a86761929754ceb7509a2b8` | 6103 |
+| X121-S011 | H | `packages/protocol/src/groups/skill.ts` | `28b28134f9b9c751f9564737ea46034a9b36761e` | `290c280836fb40fbd5d963492088a4ff60c7b1d1d6315125e1317d6f58ce756f` | 2259 |
+| X121-S012 | C | `packages/protocol/src/groups/skill.ts` | `1308b16214d5ec7a0dfbed17bd4b9c196edc8ef2` | `e116a972ed3b0bf73ef0e4274f50f583f710baade64bd46e6a10da988b0d8f90` | 3258 |
+| X121-S013 | H | `packages/server/src/handlers/agent.ts` | `640c9a2368bbe9d60c5921545fc52e9a9c649ed9` | `5ea8a0c52977d04e833edd5e6f8198062b494c1f5f0df50d06fbddc5b7650950` | 5780 |
+| X121-S014 | C | `packages/server/src/handlers/agent.ts` | `0ccb6504962bfc8d929d3c2889722ac4a01f9b98` | `f51bb99b70eec348677cd7dc69789afddae96065445b5b199a53a687847a55dc` | 6226 |
+| X121-S015 | H | `packages/server/src/handlers/atlas.ts` | `692afb828dc5c896339adfebbb5e33ef39876347` | `5eacbbeeea4ae154b77523f0f3bb14bd6921816ad4ebbb7ee5145050ab874267` | 5875 |
+| X121-S016 | C | `packages/server/src/handlers/atlas.ts` | `c6b8ad0ac890460cd348736264dcc1f4b384940d` | `81d0a257cf0fdfcdbfd346f9b3979241d48a3f4d257e2d32a6486339412ad44b` | 10123 |
+| X121-S017 | H | `packages/server/src/handlers/board.ts` | `9b11b400cbcc5da7dfcd6dbd9a04a09425868bde` | `dfeb5365d7c500527e66e3c455a70e1e5fa1bf09c1b55f9ceceb739d65aa0ee5` | 3794 |
+| X121-S018 | C | `packages/server/src/handlers/board.ts` | `23f5e3fbfd0e4c6b9d4ea49009b2c8504e9a3069` | `f002c6faf58b215a5b0c6d0bdc86095e553f24e8aaed8cba7707b2ada4aaf86f` | 4169 |
+| X121-S019 | H | `packages/server/src/handlers/config.ts` | `7c646dd72c47b4d58656a6111fbf0778f90b379d` | `8f0a504c3e526069e47d3a750a3b284da708a7383f25cc6a854e540b032808f9` | 2094 |
+| X121-S020 | C | `packages/server/src/handlers/config.ts` | `1558346cb7149fa7aeaea8295756a54bcf688802` | `37e52b736a18852ca086ced047a0817168f58bbf4dd90ecdb5af5db816db99d6` | 2074 |
+| X121-S021 | H | `packages/server/src/handlers/permission.ts` | `e14f733c5cb7fdb9095fd041916b87a1e83a20d3` | `eccfedcd75825cfc8f02ec07e9f30af8c573a23f60ae9b41e58d777e21cf5438` | 3702 |
+| X121-S022 | C | `packages/server/src/handlers/permission.ts` | `783ff6cda4dee36335b6fabccb41c7b637d76ff9` | `ff8f99263f66ba7ed173f37d6a1abcc2fbba1b9331fede37ec29f6ca29860869` | 3696 |
+| X121-S023 | H | `packages/server/src/handlers/project-copy.ts` | `fa6258457253f29e7edb555079aac1565c2a9409` | `4dda2be957852dec674c9b87ab10d95d13f86eba9bd053c915739defb755ad90` | 4761 |
+| X121-S024 | C | `packages/server/src/handlers/project-copy.ts` | `2354273a934981693e87ac7b10950b485f3c0782` | `c7a064f24830c3da51372a7d841f71a71aec1ea517dc3cbd77289afb82d0ecdf` | 4761 |
+| X121-S025 | H | `packages/server/src/handlers/rag-studio-session.ts` | `42a0cb7a6250df1edc566fa0409dde0463f29639` | `bd3250e5604650f6f80133d3f4e5c86653eaf1f42eddb40799f40afe22aab94b` | 9807 |
+| X121-S026 | C | `packages/server/src/handlers/rag-studio-session.ts` | `5384f40a6ba2bf94f4241dc8d46619a0e9a39c16` | `3337491d6217fef61a72fabfd972191c7e8f272628b261cab486ff0e475ca4c0` | 15893 |
+| X121-S027 | H | `packages/server/src/handlers/rag-studio.ts` | `b91a9e061bb8f818a34756ea7e26e9f27dace4a7` | `3a3143d5b3243ac78bc87bd5f9dbb56ae9ab080730dd9ac7060700809de4ef0e` | 4883 |
+| X121-S028 | C | `packages/server/src/handlers/rag-studio.ts` | `1121af2b5fde7a9f85efd81eaf2c6e87f74aed5a` | `b46231464b1edcb951c2cff89d63044a0387fb979f12f0585871e7651506c81d` | 6486 |
+| X121-S029 | H | `packages/server/src/handlers/skill.ts` | `c06aa460901ac45fcfa0abee5b1d3833a9da8c88` | `e03ed59e0234bb6fd002db5a6e1ace5627ba1b0a70b1949ca934b2efd9d14a9c` | 1871 |
+| X121-S030 | C | `packages/server/src/handlers/skill.ts` | `be9cc483769452f5cb209d5712b674dd463fb613` | `b3dcd830203b3f4bc08d76b733a908b68fa5cba5c5a6d0c9248e34a93372bb4e` | 2052 |
+| X121-S031 | H | `packages/server/src/web-ui.ts` | `6bdd0f2213ecb53ca74ac935c0a16da1198fae77` | `2b473ed1ba3f6de98f602a6f47af37715dc827f989b7b7233df1355568bd83dc` | 2660 |
+| X121-S032 | C | `packages/server/src/web-ui.ts` | `bca23278a17f72c9107ca9cb3cdf9d55e5f88cd7` | `54e2e5393f7ddbb61e699731c956f500e8c3f0c05d81c2faa6ed8e62359069cb` | 3024 |
+
+### X121-D001 — Complete H/C diff for `packages/client/src/generated/errors.ts`
+
+Original occurrence 18 / S1-R-0329; compared X121-S001 and X121-S002; derived diff SHA-256 `ec66bb0e132afe67d167a57ba4fd38c619e7f153a43fe50a7a05a60d65f4ec0c`.
+

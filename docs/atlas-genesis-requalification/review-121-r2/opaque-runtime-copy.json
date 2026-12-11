@@ -1,0 +1,22 @@
+{
+  "schema": "genesis.review.opaque-runtime-copy.v1",
+  "round_id": "S1-121-R2",
+  "custodian": "/root/gene10_custodian",
+  "recorded_at_utc": "2026-12-11T20:56:26.147060+00:00",
+  "source": "/workspace/scratch/62607db8922a/gene9/_runtime/s1-api-prepare",
+  "destination": "/workspace/scratch/c9b200e3f6e3/runtime-review121-r2",
+  "state": "COPIED_AND_OPAQUELY_VERIFIED_NO_RUNTIME_OPERATION",
+  "source_modified": false,
+  "opaque_complete_copy_verified": true,
+  "symlinks_present": false,
+  "original_oracle_index_preserved": {
+    "byte_length": 2490,
+    "sha256": "99a85fae87218a021642a66a26335c9ef1bedc86f5baeea28951e820de701618",
+    "git_blob_sha": "ffbbc9a1bbcf9fefb335caecaa8f3949ce05d58b"
+  },
+  "reserved_content_opened_or_interpreted": false,
+  "runtime_commands_executed": [],
+  "new_runtime_evidence": false,
+  "gate_changes": false,
+  "custody": "Reserved copy remains under the same custodian; root must not open reserved CAS/index content."
+}

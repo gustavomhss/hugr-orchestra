@@ -1,0 +1,543 @@
+```diff
+--- H/packages/server/src/handlers/rag-studio.ts
++++ C/packages/server/src/handlers/rag-studio.ts
+@@ -1,42 +1,32 @@
+-import {
+-  admit,
+-  ask,
+-  citationProof,
+-  compareRevisions,
+-  enableEmbedding,
+-  listSources,
+-  openRevision,
+-  parseSource,
+-  readPipeline,
+-  readRevision,
+-  removeSource,
+-  retrievalProof,
+-  runPass,
+-  runPasses,
+-  saveQuestion,
+-  searchWords,
+-  setPipeline,
+-} from "@orchestra/rag-studio"
++import { Integration } from "@orchestra/core/integration"
+ import { Database } from "@orchestra/core/database/database"
+-import { extract } from "@orchestra/rag-studio/extract"
+-import type { Store } from "@orchestra/rag-studio"
++import type { Encoder, Store } from "@orchestra/rag-studio"
+ import { InvalidRequestError } from "@orchestra/protocol/errors"
+ import { Effect } from "effect"
+ import { HttpApiBuilder, HttpApiSchema } from "effect/unstable/httpapi"
+ import { Api } from "../api"
+ import { response } from "../location"
+-import { session } from "./rag-studio-session"
+ 
+ const rejected = new InvalidRequestError({ message: "rejected" })
+ 
+-function call<A>(db: Database.Interface["db"], run: (store: Store, locationId: string) => Promise<A>) {
+-  return session(db, async (store, locationId) => {
+-    try {
+-      return await run(store, locationId)
+-    } catch (error) {
+-      if (error instanceof Error && error.message === "rejected") return { refused: "rejected" as const }
+-      throw error
+-    }
++type RagRuntime = typeof import("@orchestra/rag-studio")
++
++function call<A>(db: Database.Interface["db"], run: (rag: RagRuntime, store: Store, locationId: string) => Promise<A>, encoder?: Encoder) {
++  return Effect.gen(function* () {
++    // Keep the RAG engines and file extractors off the server's startup path.
++    const [rag, { session }] = yield* Effect.promise(() => Promise.all([
++      import("@orchestra/rag-studio"),
++      import("./rag-studio-session"),
++    ]))
++    return yield* session(db, async (store, locationId) => {
++      const work = () => run(rag, store, locationId)
++      try {
++        return await (encoder ? rag.withEncoder(encoder, work) : work())
++      } catch (error) {
++        if (error instanceof Error && error.message === "rejected") return { refused: "rejected" as const }
++        throw error
++      }
++    })
+   }).pipe(
+     Effect.flatMap((result) =>
+       result && typeof result === "object" && "refused" in result && result.refused === "rejected"
+@@ -49,30 +39,32 @@
+ export const RagStudioHandler = HttpApiBuilder.group(Api, "server.ragStudio", (handlers) =>
+   Effect.gen(function* () {
+     const db = (yield* Database.Service).db
++    const bound = <A>(run: (rag: RagRuntime, store: Store, locationId: string) => Promise<A>) =>
++      Effect.gen(function* () {
++        const integrations = yield* Integration.Service
++        const key = yield* openRouterKey(integrations)
++        return yield* call(db, run, key ? openRouterEncoder(key) : undefined)
++      })
+     return handlers
+-    .handle("ragStudio.sources", () => response(call(db, (_store, id) => listSources(id))))
+-    .handle("ragStudio.pipeline", () => response(call(db, (_store, id) => readPipeline(id))))
++    .handle("ragStudio.sources", () => response(bound((rag, _store, id) => rag.listSources(id))))
++    .handle("ragStudio.pipeline", () => response(bound((rag, _store, id) => rag.readPipeline(id))))
+     .handle("ragStudio.admit", (ctx) =>
+-      response(
+-        call(db, async (store, id) => {
+-          const read = await extract(ctx.payload.path)
+-          if ("text" in read) store.writeFile(ctx.payload.path, read.text)
+-          if ("failed" in read && read.failed === "no_text_layer") store.writeFile(ctx.payload.path, read)
+-          return admit({ locationId: id, path: ctx.payload.path })
+-        }),
+-      ),
++      response(bound(async (_rag, store, id) => {
++        const { admitFile } = await import("./rag-studio-session")
++        return admitFile(store, id, ctx.payload.path)
++      })),
+     )
+-    .handle("ragStudio.parse", (ctx) => response(call(db, () => parseSource(ctx.params.sourceId))))
++    .handle("ragStudio.parse", (ctx) => response(bound((rag) => rag.parseSource(ctx.params.sourceId))))
+     .handle("ragStudio.remove", (ctx) =>
+-      call(db, () => removeSource(ctx.params.sourceId)).pipe(Effect.as(HttpApiSchema.NoContent.make())),
++      bound((rag) => rag.removeSource(ctx.params.sourceId)).pipe(Effect.as(HttpApiSchema.NoContent.make())),
+     )
+     .handle("ragStudio.pipelineUpdate", (ctx) =>
+-      response(call(db, (_store, id) => setPipeline(id, ctx.payload.field, ctx.payload.value))),
++      response(bound((rag, _store, id) => rag.setPipeline(id, ctx.payload.field, ctx.payload.value))),
+     )
+     .handle("ragStudio.revision", () =>
+       response(
+-        call(db, async (_store, id) => {
+-          const revision = await openRevision(id)
++        bound(async (rag, _store, id) => {
++          const revision = await rag.openRevision(id)
+           return {
+             id: revision.id,
+             snapshot: revision.snapshot,
+@@ -82,27 +74,27 @@
+         }),
+       ),
+     )
+-    .handle("ragStudio.revisionRead", (ctx) => response(call(db, () => readRevision(ctx.params.revisionId))))
+-    .handle("ragStudio.search", (ctx) => response(call(db, () => searchWords(ctx.payload.revisionId, ctx.payload.word))))
+-    .handle("ragStudio.ask", (ctx) => response(call(db, () => ask(ctx.payload.revisionId, ctx.payload.text))))
++    .handle("ragStudio.revisionRead", (ctx) => response(bound((rag) => rag.readRevision(ctx.params.revisionId))))
++    .handle("ragStudio.search", (ctx) => response(bound((rag) => rag.searchWords(ctx.payload.revisionId, ctx.payload.word))))
++    .handle("ragStudio.ask", (ctx) => response(bound((rag) => rag.ask(ctx.payload.revisionId, ctx.payload.text))))
+     .handle("ragStudio.question", (ctx) =>
+-      response(call(db, () => saveQuestion(ctx.payload.revisionId, ctx.payload.text, ctx.payload.span))),
++      response(bound((rag) => rag.saveQuestion(ctx.payload.revisionId, ctx.payload.text, ctx.payload.span))),
+     )
+     .handle("ragStudio.retrieval", (ctx) =>
+-      response(call(db, async () => ({ ok: await retrievalProof(ctx.params.questionId, ctx.payload.revisionId) }))),
++      response(bound(async (rag) => ({ ok: await rag.retrievalProof(ctx.params.questionId, ctx.payload.revisionId) }))),
+     )
+     .handle("ragStudio.citation", (ctx) =>
+-      response(call(db, async () => ({ ok: await citationProof(ctx.params.questionId, ctx.payload.sentence) }))),
++      response(bound(async (rag) => ({ ok: await rag.citationProof(ctx.params.questionId, ctx.payload.sentence) }))),
+     )
+     .handle("ragStudio.compare", (ctx) =>
+-      response(call(db, () => compareRevisions(ctx.payload.leftId, ctx.payload.rightId, ctx.payload.proofSetId))),
++      response(bound((rag) => rag.compareRevisions(ctx.payload.leftId, ctx.payload.rightId, ctx.payload.proofSetId))),
+     )
+-    .handle("ragStudio.embedding", () => response(call(db, () => enableEmbedding())))
+-    .handle("ragStudio.pass", (ctx) => response(call(db, () => runPass(ctx.payload.pass, ctx.payload.sourceId))))
+-    .handle("ragStudio.passes", (ctx) => response(call(db, () => runPasses([...ctx.payload.passes]))))
++    .handle("ragStudio.embedding", () => response(bound((rag) => rag.enableEmbedding())))
++    .handle("ragStudio.pass", (ctx) => response(bound((rag) => rag.runPass(ctx.payload.pass, ctx.payload.sourceId))))
++    .handle("ragStudio.passes", (ctx) => response(bound((rag) => rag.runPasses([...ctx.payload.passes]))))
+     .handle("ragStudio.source", (ctx) =>
+       response(
+-        call(db, async (store) => {
++        bound(async (_rag, store) => {
+           const found = store.sources().find((row) => row.id === ctx.params.sourceId)
+           if (!found) throw new Error("rejected")
+           return {
+@@ -121,3 +113,36 @@
+     )
+   }),
+ )
++
++function openRouterKey(integrations: Integration.Interface) {
++  return Effect.gen(function* () {
++    const connection = yield* integrations.connection
++      .active(Integration.ID.make("openrouter"))
++      .pipe(Effect.orElseSucceed(() => undefined))
++    if (!connection) return undefined
++    const resolved = yield* integrations.connection.resolve(connection).pipe(Effect.orElseSucceed(() => undefined))
++    if (!resolved || resolved.type !== "key") return undefined
++    return resolved.key
++  })
++}
++
++function openRouterEncoder(key: string): Encoder {
++  return async ({ model, texts }) => {
++    const response = await fetch("https://openrouter.ai/api/v1/embeddings", {
++      method: "POST",
++      headers: {
++        authorization: `Bearer ${key}`,
++        "content-type": "application/json",
++      },
++      body: JSON.stringify({ model, input: texts }),
++    })
++    if (!response.ok) throw new Error("rejected")
++    const body = (await response.json()) as { data?: Array<{ embedding?: number[]; index?: number }> }
++    const rows = body.data ?? []
++    return texts.map((_, index) => {
++      const row = rows.find((item) => item.index === index) ?? rows[index]
++      if (!row?.embedding) throw new Error("rejected")
++      return row.embedding
++    })
++  }
++}
+```
+
+### X121-E018 — FULL_CURRENT_FILE
+
+X121-S028 `packages/server/src/handlers/rag-studio.ts`, C lines 1–148, bytes [0,6486); SHA-256 `b46231464b1edcb951c2cff89d63044a0387fb979f12f0585871e7651506c81d`.
+
+```typescript
+import { Integration } from "@orchestra/core/integration"
+import { Database } from "@orchestra/core/database/database"
+import type { Encoder, Store } from "@orchestra/rag-studio"
+import { InvalidRequestError } from "@orchestra/protocol/errors"
+import { Effect } from "effect"
+import { HttpApiBuilder, HttpApiSchema } from "effect/unstable/httpapi"
+import { Api } from "../api"
+import { response } from "../location"
+
+const rejected = new InvalidRequestError({ message: "rejected" })
+
+type RagRuntime = typeof import("@orchestra/rag-studio")
+
+function call<A>(db: Database.Interface["db"], run: (rag: RagRuntime, store: Store, locationId: string) => Promise<A>, encoder?: Encoder) {
+  return Effect.gen(function* () {
+    // Keep the RAG engines and file extractors off the server's startup path.
+    const [rag, { session }] = yield* Effect.promise(() => Promise.all([
+      import("@orchestra/rag-studio"),
+      import("./rag-studio-session"),
+    ]))
+    return yield* session(db, async (store, locationId) => {
+      const work = () => run(rag, store, locationId)
+      try {
+        return await (encoder ? rag.withEncoder(encoder, work) : work())
+      } catch (error) {
+        if (error instanceof Error && error.message === "rejected") return { refused: "rejected" as const }
+        throw error
+      }
+    })
+  }).pipe(
+    Effect.flatMap((result) =>
+      result && typeof result === "object" && "refused" in result && result.refused === "rejected"
+        ? Effect.fail(rejected)
+        : Effect.succeed(result as A),
+    ),
+  )
+}
+
+export const RagStudioHandler = HttpApiBuilder.group(Api, "server.ragStudio", (handlers) =>
+  Effect.gen(function* () {
+    const db = (yield* Database.Service).db
+    const bound = <A>(run: (rag: RagRuntime, store: Store, locationId: string) => Promise<A>) =>
+      Effect.gen(function* () {
+        const integrations = yield* Integration.Service
+        const key = yield* openRouterKey(integrations)
+        return yield* call(db, run, key ? openRouterEncoder(key) : undefined)
+      })
+    return handlers
+    .handle("ragStudio.sources", () => response(bound((rag, _store, id) => rag.listSources(id))))
+    .handle("ragStudio.pipeline", () => response(bound((rag, _store, id) => rag.readPipeline(id))))
+    .handle("ragStudio.admit", (ctx) =>
+      response(bound(async (_rag, store, id) => {
+        const { admitFile } = await import("./rag-studio-session")
+        return admitFile(store, id, ctx.payload.path)
+      })),
+    )
+    .handle("ragStudio.parse", (ctx) => response(bound((rag) => rag.parseSource(ctx.params.sourceId))))
+    .handle("ragStudio.remove", (ctx) =>
+      bound((rag) => rag.removeSource(ctx.params.sourceId)).pipe(Effect.as(HttpApiSchema.NoContent.make())),
+    )
+    .handle("ragStudio.pipelineUpdate", (ctx) =>
+      response(bound((rag, _store, id) => rag.setPipeline(id, ctx.payload.field, ctx.payload.value))),
+    )
+    .handle("ragStudio.revision", () =>
+      response(
+        bound(async (rag, _store, id) => {
+          const revision = await rag.openRevision(id)
+          return {
+            id: revision.id,
+            snapshot: revision.snapshot,
+            pipelineHash: revision.pipelineHash,
+            fill: revision.fill,
+          }
+        }),
+      ),
+    )
+    .handle("ragStudio.revisionRead", (ctx) => response(bound((rag) => rag.readRevision(ctx.params.revisionId))))
+    .handle("ragStudio.search", (ctx) => response(bound((rag) => rag.searchWords(ctx.payload.revisionId, ctx.payload.word))))
+    .handle("ragStudio.ask", (ctx) => response(bound((rag) => rag.ask(ctx.payload.revisionId, ctx.payload.text))))
+    .handle("ragStudio.question", (ctx) =>
+      response(bound((rag) => rag.saveQuestion(ctx.payload.revisionId, ctx.payload.text, ctx.payload.span))),
+    )
+    .handle("ragStudio.retrieval", (ctx) =>
+      response(bound(async (rag) => ({ ok: await rag.retrievalProof(ctx.params.questionId, ctx.payload.revisionId) }))),
+    )
+    .handle("ragStudio.citation", (ctx) =>
+      response(bound(async (rag) => ({ ok: await rag.citationProof(ctx.params.questionId, ctx.payload.sentence) }))),
+    )
+    .handle("ragStudio.compare", (ctx) =>
+      response(bound((rag) => rag.compareRevisions(ctx.payload.leftId, ctx.payload.rightId, ctx.payload.proofSetId))),
+    )
+    .handle("ragStudio.embedding", () => response(bound((rag) => rag.enableEmbedding())))
+    .handle("ragStudio.pass", (ctx) => response(bound((rag) => rag.runPass(ctx.payload.pass, ctx.payload.sourceId))))
+    .handle("ragStudio.passes", (ctx) => response(bound((rag) => rag.runPasses([...ctx.payload.passes]))))
+    .handle("ragStudio.source", (ctx) =>
+      response(
+        bound(async (_rag, store) => {
+          const found = store.sources().find((row) => row.id === ctx.params.sourceId)
+          if (!found) throw new Error("rejected")
+          return {
+            source: {
+              id: found.id,
+              locationId: found.locationId,
+              path: found.path,
+              contentHash: found.contentHash,
+              status: found.status,
+            },
+            text: found.text,
+            chunks: store.chunks().filter((chunk) => chunk.sourceId === found.id),
+          }
+        }),
+      ),
+    )
+  }),
+)
+
+function openRouterKey(integrations: Integration.Interface) {
+  return Effect.gen(function* () {
+    const connection = yield* integrations.connection
+      .active(Integration.ID.make("openrouter"))
+      .pipe(Effect.orElseSucceed(() => undefined))
+    if (!connection) return undefined
+    const resolved = yield* integrations.connection.resolve(connection).pipe(Effect.orElseSucceed(() => undefined))
+    if (!resolved || resolved.type !== "key") return undefined
+    return resolved.key
+  })
+}
+
+function openRouterEncoder(key: string): Encoder {
+  return async ({ model, texts }) => {
+    const response = await fetch("https://openrouter.ai/api/v1/embeddings", {
+      method: "POST",
+      headers: {
+        authorization: `Bearer ${key}`,
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({ model, input: texts }),
+    })
+    if (!response.ok) throw new Error("rejected")
+    const body = (await response.json()) as { data?: Array<{ embedding?: number[]; index?: number }> }
+    const rows = body.data ?? []
+    return texts.map((_, index) => {
+      const row = rows.find((item) => item.index === index) ?? rows[index]
+      if (!row?.embedding) throw new Error("rejected")
+      return row.embedding
+    })
+  }
+}
+```
+
+### X121-D015 — Complete H/C diff for `packages/server/src/handlers/skill.ts`
+
+Original occurrence 271 / S1-R-1851; compared X121-S029 and X121-S030; derived diff SHA-256 `ed4dfb6345ec9fe4914ef7e33b17b35fdfe4244bd5c91dfb97b3d6bffe6275e8`.
+
+```diff
+--- H/packages/server/src/handlers/skill.ts
++++ C/packages/server/src/handlers/skill.ts
+@@ -1,6 +1,5 @@
+ import { SkillV2 } from "@orchestra/core/skill"
+ import { Location } from "@orchestra/core/location"
+-import { SkillFile } from "@orchestra/core/skill/file"
+ import { ConflictError, InvalidRequestError } from "@orchestra/protocol/errors"
+ import { Effect } from "effect"
+ import { HttpApiBuilder } from "effect/unstable/httpapi"
+@@ -9,6 +8,8 @@
+ 
+ export const SkillHandler = HttpApiBuilder.group(Api, "server.skill", (handlers) =>
+   handlers
++    .handle("skill.catalog", () => response(SkillV2.Service.use((skill) => skill.catalog())))
++    .handle("skill.get", (ctx) => response(SkillV2.Service.use((skill) => skill.get(ctx.query.name).pipe(Effect.map((item) => item ?? null)))))
+     .handle("skill.list", () => response(SkillV2.Service.use((skill) => skill.list())))
+     .handle(
+       "skill.save",
+@@ -41,7 +42,7 @@
+     ),
+ )
+ 
+-function writeError(error: SkillFile.WriteError) {
++function writeError(error: SkillV2.WriteError) {
+   if (error.reason === "conflict") return new ConflictError({ message: error.message, resource: "skill" })
+   return new InvalidRequestError({ message: error.message, kind: error.reason })
+ }
+```
+
+### X121-E019 — FULL_CURRENT_FILE
+
+X121-S030 `packages/server/src/handlers/skill.ts`, C lines 1–48, bytes [0,2052); SHA-256 `b3dcd830203b3f4bc08d76b733a908b68fa5cba5c5a6d0c9248e34a93372bb4e`.
+
+```typescript
+import { SkillV2 } from "@orchestra/core/skill"
+import { Location } from "@orchestra/core/location"
+import { ConflictError, InvalidRequestError } from "@orchestra/protocol/errors"
+import { Effect } from "effect"
+import { HttpApiBuilder } from "effect/unstable/httpapi"
+import { Api } from "../api"
+import { response } from "../location"
+
+export const SkillHandler = HttpApiBuilder.group(Api, "server.skill", (handlers) =>
+  handlers
+    .handle("skill.catalog", () => response(SkillV2.Service.use((skill) => skill.catalog())))
+    .handle("skill.get", (ctx) => response(SkillV2.Service.use((skill) => skill.get(ctx.query.name).pipe(Effect.map((item) => item ?? null)))))
+    .handle("skill.list", () => response(SkillV2.Service.use((skill) => skill.list())))
+    .handle(
+      "skill.save",
+      Effect.fn(function* (ctx) {
+        const skill = yield* SkillV2.Service
+        const location = yield* Location.Service
+        const input = ctx.payload
+        return yield* response(
+          skill.save(location.directory, {
+            name: input.name,
+            description: input.description,
+            content: input.content,
+            location: input.path,
+            mtime: input.mtime,
+          }),
+        ).pipe(Effect.catchTag("SkillWriteError", (error) => Effect.fail(writeError(error))))
+      }),
+    )
+    .handle(
+      "skill.remove",
+      Effect.fn(function* (ctx) {
+        const skill = yield* SkillV2.Service
+        const location = yield* Location.Service
+        return yield* response(skill.remove(location.directory, ctx.query.path).pipe(Effect.as(true))).pipe(
+          Effect.catchTag("SkillWriteError", (error) =>
+            Effect.fail(new InvalidRequestError({ message: error.message, kind: error.reason, field: "path" })),
+          ),
+        )
+      }),
+    ),
+)
+
+function writeError(error: SkillV2.WriteError) {
+  if (error.reason === "conflict") return new ConflictError({ message: error.message, resource: "skill" })
+  return new InvalidRequestError({ message: error.message, kind: error.reason })
+}
+```
+
+### X121-D016 — Complete H/C diff for `packages/server/src/web-ui.ts`
+
+Original occurrence 283 / S1-R-1863; compared X121-S031 and X121-S032; derived diff SHA-256 `13e55d02a6cea0701cee32aa68208475ac7a2034eed2a00ac9629e4877a5bfb7`.
+
+```diff
+--- H/packages/server/src/web-ui.ts
++++ C/packages/server/src/web-ui.ts
+@@ -2,7 +2,7 @@
+ 
+ import { createHash } from "node:crypto"
+ import path from "node:path"
+-import { Effect } from "effect"
++import { Effect, Option } from "effect"
+ import { HttpRouter, HttpServerRequest, HttpServerResponse } from "effect/unstable/http"
+ 
+ /** The page may load only its own scripts, plus the one inline theme-preload script the shell ships. */
+@@ -34,7 +34,13 @@
+     "/*",
+     Effect.gen(function* () {
+       const request = yield* HttpServerRequest.HttpServerRequest
+-      const pathname = decodeURIComponent(new URL(request.url, "http://localhost").pathname)
++      // decodeURIComponent throws on a malformed escape such as a lone `%`; that is the client's mistake, a 400, not a 500.
++      const decoded = yield* Effect.try({
++        try: () => decodeURIComponent(new URL(request.url, "http://localhost").pathname),
++        catch: () => "malformed" as const,
++      }).pipe(Effect.option)
++      if (Option.isNone(decoded)) return HttpServerResponse.empty({ status: 400 })
++      const pathname = decoded.value
+       const requested = path.resolve(base, "." + pathname)
+       // A path that climbs out of the root is answered like a missing file, never read.
+       const inside = requested === base || requested.startsWith(base + path.sep)
+```
+
+### X121-E020 — FULL_CURRENT_FILE
+
+X121-S032 `packages/server/src/web-ui.ts`, C lines 1–61, bytes [0,3024); SHA-256 `54e2e5393f7ddbb61e699731c956f500e8c3f0c05d81c2faa6ed8e62359069cb`.
+
+```typescript
+export * as WebUi from "./web-ui"
+
+import { createHash } from "node:crypto"
+import path from "node:path"
+import { Effect, Option } from "effect"
+import { HttpRouter, HttpServerRequest, HttpServerResponse } from "effect/unstable/http"
+
+/** The page may load only its own scripts, plus the one inline theme-preload script the shell ships. */
+export function csp(hash = "") {
+  return `default-src 'self'; script-src 'self' 'wasm-unsafe-eval'${hash ? ` 'sha256-${hash}'` : ""}; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: blob:; font-src 'self' data:; media-src 'self' data:; connect-src * data: blob:`
+}
+
+export function cspForHtml(body: string) {
+  const match = body.match(/<script\b(?![^>]*\bsrc\s*=)[^>]*\bid=(['"])oc-theme-preload-script\1[^>]*>([\s\S]*?)<\/script>/i)
+  return csp(match ? createHash("sha256").update(match[2]).digest("base64") : "")
+}
+
+/** Where the built web app lives: an explicit directory, else a `web` folder next to the executable. */
+export async function resolveRoot(candidates: ReadonlyArray<string | undefined>) {
+  for (const candidate of candidates) {
+    if (candidate && (await Bun.file(path.join(candidate, "index.html")).exists())) return candidate
+  }
+  return undefined
+}
+
+/**
+ * Serves the built app-shell web UI from `root` for every GET the API does not claim. A path with no file falls back to
+ * `index.html` so client-side routes load, as the earlier runtime's embedded UI did. The files are public: the API keeps its own auth.
+ */
+export function layer(root: string) {
+  const base = path.resolve(root)
+  return HttpRouter.add(
+    "GET",
+    "/*",
+    Effect.gen(function* () {
+      const request = yield* HttpServerRequest.HttpServerRequest
+      // decodeURIComponent throws on a malformed escape such as a lone `%`; that is the client's mistake, a 400, not a 500.
+      const decoded = yield* Effect.try({
+        try: () => decodeURIComponent(new URL(request.url, "http://localhost").pathname),
+        catch: () => "malformed" as const,
+      }).pipe(Effect.option)
+      if (Option.isNone(decoded)) return HttpServerResponse.empty({ status: 400 })
+      const pathname = decoded.value
+      const requested = path.resolve(base, "." + pathname)
+      // A path that climbs out of the root is answered like a missing file, never read.
+      const inside = requested === base || requested.startsWith(base + path.sep)
+      return yield* Effect.promise(async () => {
+        const file = inside && (await exists(requested)) ? requested : path.join(base, "index.html")
+        const body = new Uint8Array(await Bun.file(file).arrayBuffer())
+        const headers = new Headers({ "content-type": Bun.file(file).type })
+        if (file.endsWith(".html")) headers.set("content-security-policy", cspForHtml(new TextDecoder().decode(body)))
+        return HttpServerResponse.raw(body, { headers })
+      })
+    }),
+  )
+}
+
+async function exists(file: string) {
+  const stat = await Bun.file(file).stat().catch(() => undefined)
+  return stat?.isFile() ?? false
+}
+```
+
+
+## Required independent reply for S1-121
+
+Evaluate all three exact body hashes and every one of the 21 supplied IDs. Return your actual role/handle, fixed input commit, per-artifact verdict, overall verdict and all criterion rows with specific evidence locations and concise reasons. Allowed verdicts: PASS, FIX-FIRST, HOLD, REQUEST_EVIDENCE. Identify mandatory defects with expected/observed/correction, or request precise decisive missing content. Optional suggestions stay separate from the fixed bar.
+
+Preserve all historical and current limitations. The 24 additional current input occurrences and separate documentary provenance obligations remain mandatory for future binding. Historical compatibility of D02/D03/D09 does not establish a new blind test, native admission, real reader use or runtime behavior. Do not reveal reserved expected answers. No tools, browsing, delegation, editing, test execution or new oracle. ACK only until all numbered public blocks and the custodian's case delivery and FIM are received.

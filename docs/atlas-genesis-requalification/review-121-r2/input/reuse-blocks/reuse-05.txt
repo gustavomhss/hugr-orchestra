@@ -1,0 +1,857 @@
+
+## REUSE-120-R011
+
+{
+  "id": "REUSE-120-R011",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/server/src/handlers.ts",
+    "git_blob_sha": "67bbf04d74adb856a24eb98910ad7920e9443b0b",
+    "sha256": "0557a3b734153d853e8da2c1a95a6d3cd416bdaad73871746db3ca3cd73a4317",
+    "byte_length": 4354,
+    "local_source_path": "_inputs/review118-current/packages/server/src/handlers.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 4354,
+  "byte_length": 4354,
+  "sha256": "0557a3b734153d853e8da2c1a95a6d3cd416bdaad73871746db3ca3cd73a4317",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:981"
+}
+
+````
+import { Layer } from "effect"
+import { MessageHandler } from "./handlers/message"
+import { ModelHandler } from "./handlers/model"
+import { ProviderHandler } from "./handlers/provider"
+import { SessionHandler } from "./handlers/session"
+import { PermissionHandler } from "./handlers/permission"
+import { FileSystemHandler } from "./handlers/fs"
+import { VcsHandler } from "./handlers/vcs"
+import { CommandHandler } from "./handlers/command"
+import { McpHandler } from "./handlers/mcp"
+import { LspHandler } from "./handlers/lsp"
+import { FormatterHandler } from "./handlers/formatter"
+import { SkillHandler } from "./handlers/skill"
+import { BehaviorHandler } from "./handlers/behavior"
+import { EventHandler } from "./handlers/event"
+import { AgentHandler } from "./handlers/agent"
+import { HealthHandler } from "./handlers/health"
+import { ActivityHandler } from "./handlers/activity"
+import { InstallationHandler } from "./handlers/installation"
+import { PtyHandler } from "./handlers/pty"
+import { QuestionHandler } from "./handlers/question"
+import { ReferenceHandler } from "./handlers/reference"
+import { LocationHandler } from "./handlers/location"
+import { IntegrationHandler } from "./handlers/integration"
+import { CredentialHandler } from "./handlers/credential"
+import { ProjectCopyHandler } from "./handlers/project-copy"
+import { ProjectHandler } from "./handlers/project"
+import { LeanHandler } from "./handlers/lean"
+import { RagStudioHandler } from "./handlers/rag-studio"
+import { AtlasHandler } from "./handlers/atlas"
+import { ConfigHandler } from "./handlers/config"
+import { TrustHandler } from "./handlers/trust"
+import { BoardHandler } from "./handlers/board"
+import { RelayDocumentHandler, RelayPublishHandler } from "./handlers/relay-document"
+import { RelayHookHandler } from "./handlers/relay-hook"
+import { RelayRunHandler } from "./handlers/relay-run"
+import { GuardrailHandler } from "./handlers/guardrail"
+import { InboxHandler } from "./handlers/inbox"
+import { MeetingHandler } from "./handlers/meeting"
+import { PullRequestHandler } from "./handlers/pull-request"
+import { ScheduleHandler } from "./handlers/schedule"
+import { ResearchArtifactHandler } from "./handlers/research-artifact"
+import { ActionsBindingHandler } from "./handlers/actions-binding"
+import { ActionsOperationHandler } from "./handlers/actions-operation"
+import { ActionsWorkflowHandler } from "./handlers/actions-workflow"
+import { ActionsRunHandler } from "./handlers/actions-run"
+import { ActionsJobHandler } from "./handlers/actions-job"
+import { ActionsPipelineHandler } from "./handlers/actions-pipeline"
+import { ActionsResourceHandler } from "./handlers/actions-resource"
+import { ActionsSourceHandler } from "./handlers/actions-source"
+import { ActionsTransferHandler } from "./handlers/actions-transfer"
+import { CapabilityOperatorHandler } from "./handlers/capability-operator"
+import { CapabilityConnectionsHandler } from "./handlers/capability-connections"
+import { CapabilityArtifactsHandler, CapabilityContentHandler } from "./handlers/capability-artifacts"
+import { CapabilitySchedulesHandler } from "./handlers/capability-schedules"
+
+export const handlers = Layer.mergeAll(
+  HealthHandler,
+  ActivityHandler,
+  InstallationHandler,
+  LocationHandler,
+  AgentHandler,
+  SessionHandler,
+  MessageHandler,
+  ModelHandler,
+  ProviderHandler,
+  IntegrationHandler,
+  CredentialHandler,
+  PermissionHandler,
+  FileSystemHandler,
+  VcsHandler,
+  CommandHandler,
+  McpHandler,
+  LspHandler,
+  FormatterHandler,
+  SkillHandler,
+  BehaviorHandler,
+  EventHandler,
+  PtyHandler,
+  QuestionHandler,
+  ReferenceHandler,
+  ProjectCopyHandler,
+  ProjectHandler,
+  LeanHandler,
+  RagStudioHandler,
+  AtlasHandler,
+  ConfigHandler,
+  TrustHandler,
+  BoardHandler,
+  RelayDocumentHandler,
+  RelayPublishHandler,
+  RelayHookHandler,
+  RelayRunHandler,
+  PullRequestHandler,
+  GuardrailHandler,
+  MeetingHandler,
+  InboxHandler,
+  ScheduleHandler,
+  ResearchArtifactHandler,
+  ActionsBindingHandler,
+  ActionsOperationHandler,
+  ActionsWorkflowHandler,
+  ActionsRunHandler,
+  ActionsJobHandler,
+  ActionsPipelineHandler,
+  ActionsResourceHandler,
+  ActionsSourceHandler,
+  ActionsTransferHandler,
+  CapabilityOperatorHandler,
+  CapabilityConnectionsHandler,
+  CapabilityArtifactsHandler,
+  CapabilitySchedulesHandler,
+  CapabilityContentHandler,
+)
+````
+
+## REUSE-120-R012
+
+{
+  "id": "REUSE-120-R012",
+  "kind": "PREVIOUSLY_DELIVERED_DERIVED_DIFF_OF_LITERAL_RANGES",
+  "historical_source": {
+    "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+    "path": "packages/server/package.json",
+    "git_blob_sha": "1e2d83907eaac06d0da1571ac7ceab9f528102b7",
+    "sha256": "4661bb16ff40856fa0320ed8cd54ba9b8b75ea84fdd93741360e94e279f6f860",
+    "byte_length": 2394,
+    "local_source_path": "_work/review120-capture/old-server-package.source"
+  },
+  "current_source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/server/package.json",
+    "git_blob_sha": "24d03614559dd2592d2aeca8f948df3becd38410",
+    "sha256": "d53ee1e4d2fd49d83e6d24a7810b58db8573426d5d3a8bc954c09fc149d79495",
+    "byte_length": 2550,
+    "local_source_path": "_inputs/review118-current/packages/server/package.json"
+  },
+  "old_byte_start": 187,
+  "old_byte_end_exclusive": 1380,
+  "new_byte_start": 187,
+  "new_byte_end_exclusive": 1496,
+  "byte_length": 687,
+  "sha256": "60b6b0a02ad65801b5e77abeb84c5d0053bede7ae25e464e8d93569882af2882",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:1105"
+}
+
+````
+--- S120-012:X012
++++ S120-013:X013
+@@ -1,4 +1,5 @@
+ {
++    "./activity-private-channel": "./src/activity-private-channel.ts",
+     "./api": "./src/api.ts",
+     "./auth": "./src/auth.ts",
+     "./capability-content-ticket": "./src/capability-content-ticket.ts",
+@@ -13,6 +14,7 @@
+     "./middleware/capability-authorization": "./src/middleware/capability-authorization.ts",
+     "./middleware/schema-error": "./src/middleware/schema-error.ts",
+     "./middleware/session-location": "./src/middleware/session-location.ts",
++    "./node-server": "./src/node-server.ts",
+     "./operator": "./src/operator.ts",
+     "./principal": "./src/principal.ts",
+     "./routes": "./src/routes.ts",
+````
+
+## REUSE-120-R013
+
+{
+  "id": "REUSE-120-R013",
+  "kind": "PREVIOUSLY_DELIVERED_DERIVED_DIFF_OF_LITERAL_RANGES",
+  "historical_source": {
+    "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+    "path": "packages/schema/package.json",
+    "git_blob_sha": "ecf66e31d4fe2d72b2e503a978cedaf09db0080f",
+    "sha256": "63f02646858a7b22f4f7928d0fd3552db7b6b100f63ed5337bb18096a9ecd74d",
+    "byte_length": 5502,
+    "local_source_path": "_work/review120-capture/old-schema-package.source"
+  },
+  "current_source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/schema/package.json",
+    "git_blob_sha": "d33f9ca6cebf6ebc635cdbcd1995f55c02fba73d",
+    "sha256": "08ec98cc44da4c884d4a20a806dcc4b396fec6e97f1fd28c37557fc4b2af8c80",
+    "byte_length": 6860,
+    "local_source_path": "_inputs/review118-current/packages/schema/package.json"
+  },
+  "old_byte_start": 163,
+  "old_byte_end_exclusive": 5160,
+  "new_byte_start": 163,
+  "new_byte_end_exclusive": 6518,
+  "byte_length": 3841,
+  "sha256": "9d66ade7e4f9ece929c724706105f62444e29e406d10243ad8a40621aa980a35",
+  "applies_to": [
+    "s1.api.surface-disposition",
+    "s1.api.schema-contracts"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:1131"
+}
+
+````
+--- S120-014:X014
++++ S120-015:X015
+@@ -1,4 +1,15 @@
+ {
++    "./activity-monitor": "./src/activity-monitor.ts",
++    "./activity-freeze": "./src/activity-freeze.ts",
++    "./activity-empty": "./src/activity-empty.ts",
++    "./activity-arm": "./src/activity-arm.ts",
++    "./activity-apply": "./src/activity-apply.ts",
++    "./activity-restore": "./src/activity-restore.ts",
++    "./activity-move": "./src/activity-move.ts",
++    "./activity-stop": "./src/activity-stop.ts",
++    "./activity-attestation": "./src/activity-attestation.ts",
++    "./activity-private-channel": "./src/activity-private-channel.ts",
++    "./activity-stop-query": "./src/activity-stop-query.ts",
+     ".": "./src/index.ts",
+     "./actions": "./src/actions.ts",
+     "./actions/command": "./src/actions/command.ts",
+@@ -10,11 +21,14 @@
+     "./agent": "./src/agent.ts",
+     "./agent-file": "./src/agent-file.ts",
+     "./atlas-knowledge": "./src/atlas-knowledge.ts",
++    "./atlas-query": "./src/atlas-query.ts",
++    "./atlas-read": "./src/atlas-read.ts",
+     "./atlas-review": "./src/atlas-review.ts",
+     "./atlas-screen": "./src/atlas-screen.ts",
+     "./atlas-setup": "./src/atlas-setup.ts",
+     "./behavior": "./src/behavior.ts",
+     "./board": "./src/board.ts",
++    "./board-execution": "./src/board-execution.ts",
+     "./board-queue": "./src/board-queue.ts",
+     "./capability": "./src/capability.ts",
+     "./catalog": "./src/catalog.ts",
+@@ -30,6 +44,7 @@
+     "./file-diff": "./src/file-diff.ts",
+     "./filesystem": "./src/filesystem.ts",
+     "./filesystem-watcher": "./src/filesystem-watcher.ts",
++    "./formatter": "./src/formatter.ts",
+     "./hook-glob": "./src/hook-glob.ts",
+     "./hook-match": "./src/hook-match.ts",
+     "./ide-event": "./src/ide-event.ts",
+@@ -47,9 +62,12 @@
+     "./lsp-event": "./src/lsp-event.ts",
+     "./maestro-context": "./src/maestro-context.ts",
+     "./maestro-event": "./src/maestro-event.ts",
++    "./maestro-review": "./src/maestro-review.ts",
++    "./maestro-tool-result": "./src/maestro-tool-result.ts",
+     "./mcp": "./src/mcp.ts",
+     "./mcp-event": "./src/mcp-event.ts",
+     "./model": "./src/model.ts",
++    "./model-execution": "./src/model-execution.ts",
+     "./models-dev": "./src/models-dev.ts",
+     "./permission": "./src/permission.ts",
+     "./permission-saved": "./src/permission-saved.ts",
+@@ -64,6 +82,7 @@
+     "./provider": "./src/provider.ts",
+     "./pty": "./src/pty.ts",
+     "./pty-ticket": "./src/pty-ticket.ts",
++    "./inbox": "./src/inbox.ts",
+     "./guardrail": "./src/guardrail.ts",
+     "./meeting": "./src/meeting.ts",
+     "./pull-request": "./src/pull-request.ts",
+@@ -80,10 +99,12 @@
+     "./research": "./src/research.ts",
+     "./research-event": "./src/research-event.ts",
+     "./revert": "./src/revert.ts",
++    "./review-precision-event": "./src/review-precision-event.ts",
+     "./scheduled-task": "./src/scheduled-task.ts",
+     "./schema": "./src/schema.ts",
+     "./server-event": "./src/server-event.ts",
+     "./session": "./src/session.ts",
++    "./session-recovery": "./src/session-recovery.ts",
+     "./session-compaction-event": "./src/session-compaction-event.ts",
+     "./session-delivery": "./src/session-delivery.ts",
+     "./session-event": "./src/session-event.ts",
+@@ -107,5 +128,10 @@
+     "./capability-management": "./src/capability-management.ts",
+     "./capability-schedule-management": "./src/capability-schedule-management.ts",
+     "./capability-setup": "./src/capability-setup.ts",
+-    "./lsp": "./src/lsp.ts"
++    "./lsp": "./src/lsp.ts",
++    "./atlas-workspace": "./src/atlas-workspace.ts",
++    "./atlas-host": "./src/atlas-host.ts",
++    "./atlas-impact": "./src/atlas-impact.ts",
++    "./atlas-narrative": "./src/atlas-narrative.ts",
++    "./atlas-screen-map": "./src/atlas-screen-map.ts"
+   }
+\ No newline at end of file
+````
+
+## REUSE-120-R014
+
+{
+  "id": "REUSE-120-R014",
+  "kind": "PREVIOUSLY_DELIVERED_DERIVED_DIFF_OF_LITERAL_RANGES",
+  "historical_source": {
+    "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+    "path": "packages/protocol/package.json",
+    "git_blob_sha": "517e462e6c645c726c26b9027d03ee55d6bc2dfc",
+    "sha256": "5a4ebf20d2a3b35324cb757d4cf5e7c4dc007d468c27a983bb76d992b2bafb7d",
+    "byte_length": 3739,
+    "local_source_path": "_work/review120-capture/old-protocol-package.source"
+  },
+  "current_source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/protocol/package.json",
+    "git_blob_sha": "3cc21997dfb0b33d011af7c7da765363ccd2bd44",
+    "sha256": "d90987e0a8bb7c3c4f25edbaf9aee05f1d115cd2bdb0d70851d4432095886d81",
+    "byte_length": 3951,
+    "local_source_path": "_inputs/review118-current/packages/protocol/package.json"
+  },
+  "old_byte_start": 165,
+  "old_byte_end_exclusive": 3357,
+  "new_byte_start": 165,
+  "new_byte_end_exclusive": 3569,
+  "byte_length": 1137,
+  "sha256": "537a9773fc3b4bd1ac1399303ee02cb7112a37bc24337cb76f07037e6f68e956",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:1229"
+}
+
+````
+--- S120-016:X016
++++ S120-017:X017
+@@ -1,4 +1,5 @@
+ {
++    "./groups/activity": "./src/groups/activity.ts",
+     "./api": "./src/api.ts",
+     "./errors": "./src/errors.ts",
+     "./groups/actions-binding": "./src/groups/actions-binding.ts",
+@@ -18,6 +19,7 @@
+     "./groups/command": "./src/groups/command.ts",
+     "./groups/credential": "./src/groups/credential.ts",
+     "./groups/event": "./src/groups/event.ts",
++    "./groups/formatter": "./src/groups/formatter.ts",
+     "./groups/fs": "./src/groups/fs.ts",
+     "./groups/health": "./src/groups/health.ts",
+     "./groups/installation": "./src/groups/installation.ts",
+@@ -35,7 +37,9 @@
+     "./groups/project-copy": "./src/groups/project-copy.ts",
+     "./groups/provider": "./src/groups/provider.ts",
+     "./groups/pty": "./src/groups/pty.ts",
++    "./groups/rag-studio": "./src/groups/rag-studio.ts",
+     "./groups/guardrail": "./src/groups/guardrail.ts",
++    "./groups/inbox": "./src/groups/inbox.ts",
+     "./groups/meeting": "./src/groups/meeting.ts",
+     "./groups/pull-request": "./src/groups/pull-request.ts",
+     "./groups/question": "./src/groups/question.ts",
+````
+
+## REUSE-120-R015
+
+{
+  "id": "REUSE-120-R015",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+    "path": "packages/schema/src/model.ts",
+    "git_blob_sha": "10fa175e247bfcbaa968e41fd7d61bd57945896a",
+    "sha256": "cd7717a4699cb24ce617f66352e77981281d0ff1af2b0f52dac8bbfd6d150e84",
+    "byte_length": 3005,
+    "local_source_path": "_work/review120-capture/old-schema-model.source"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 3005,
+  "byte_length": 3005,
+  "sha256": "cd7717a4699cb24ce617f66352e77981281d0ff1af2b0f52dac8bbfd6d150e84",
+  "applies_to": [
+    "s1.api.surface-disposition",
+    "s1.api.schema-contracts"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:1265"
+}
+
+````
+export * as Model from "./model"
+
+import { Schema } from "effect"
+import { optional } from "./schema"
+import { Provider } from "./provider"
+import { statics } from "./schema"
+
+export const ID = Schema.String.pipe(Schema.brand("ModelV2.ID"))
+export type ID = typeof ID.Type
+
+export const VariantID = Schema.String.pipe(Schema.brand("VariantID"))
+export type VariantID = typeof VariantID.Type
+
+export const Ref = Schema.Struct({
+  id: ID,
+  providerID: Provider.ID,
+  variant: VariantID.pipe(optional),
+}).annotate({ identifier: "Model.Ref" })
+export interface Ref extends Schema.Schema.Type<typeof Ref> {}
+
+export const Family = Schema.String.pipe(Schema.brand("Family"))
+export type Family = typeof Family.Type
+
+export interface Capabilities extends Schema.Schema.Type<typeof Capabilities> {}
+export const Capabilities = Schema.Struct({
+  tools: Schema.Boolean,
+  input: Schema.Array(Schema.String),
+  output: Schema.Array(Schema.String),
+}).annotate({ identifier: "Model.Capabilities" })
+
+export interface Cost extends Schema.Schema.Type<typeof Cost> {}
+export const Cost = Schema.Struct({
+  tier: Schema.Struct({
+    type: Schema.Literal("context"),
+    size: Schema.Int,
+  }).pipe(optional),
+  input: Schema.Finite,
+  output: Schema.Finite,
+  cache: Schema.Struct({
+    read: Schema.Finite,
+    write: Schema.Finite,
+  }),
+}).annotate({ identifier: "Model.Cost" })
+
+export const Api = Schema.Union([
+  Schema.Struct({
+    id: ID,
+    ...Provider.AISDK.fields,
+  }),
+  Schema.Struct({
+    id: ID,
+    ...Provider.Native.fields,
+  }),
+])
+  .pipe(Schema.toTaggedUnion("type"))
+  .annotate({ identifier: "Model.Api" })
+export type Api = typeof Api.Type
+
+export interface Info extends Schema.Schema.Type<typeof Info> {}
+export const Info = Schema.Struct({
+  id: ID,
+  providerID: Provider.ID,
+  family: Family.pipe(optional),
+  name: Schema.String,
+  api: Api,
+  capabilities: Capabilities,
+  request: Schema.Struct({
+    ...Provider.Request.fields,
+    variant: Schema.String.pipe(optional),
+  }),
+  variants: Schema.Struct({
+    id: VariantID,
+    ...Provider.Request.fields,
+  }).pipe(Schema.Array),
+  time: Schema.Struct({
+    released: Schema.Finite,
+  }),
+  cost: Schema.Array(Cost),
+  status: Schema.Literals(["alpha", "beta", "deprecated", "active"]),
+  enabled: Schema.Boolean,
+  limit: Schema.Struct({
+    context: Schema.Int,
+    input: Schema.Int.pipe(optional),
+    output: Schema.Int,
+  }),
+})
+  .annotate({ identifier: "ModelV2.Info" })
+  .pipe(
+    statics((schema) => ({
+      empty: (providerID: Provider.ID, modelID: ID) =>
+        schema.make({
+          id: modelID,
+          providerID,
+          name: modelID,
+          api: { id: modelID, type: "native", settings: {} },
+          capabilities: { tools: false, input: [], output: [] },
+          request: { headers: {}, body: {} },
+          variants: [],
+          time: { released: 0 },
+          cost: [],
+          status: "active",
+          enabled: true,
+          limit: { context: 0, output: 0 },
+        }),
+    })),
+  )
+````
+
+## REUSE-120-R016
+
+{
+  "id": "REUSE-120-R016",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/schema/src/schema.ts",
+    "git_blob_sha": "d19a39b9708cfcaeedc1d7c62503afbadfee5dd7",
+    "sha256": "a7cdac1ae9d21d9d71a3783a730ca29bc8fbe769d01479a19101a81eec2bb447",
+    "byte_length": 1234,
+    "local_source_path": "_work/review120-capture/current-schema-schema.source"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 1234,
+  "byte_length": 1234,
+  "sha256": "a7cdac1ae9d21d9d71a3783a730ca29bc8fbe769d01479a19101a81eec2bb447",
+  "applies_to": [
+    "s1.api.surface-disposition",
+    "s1.api.schema-contracts"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:1379"
+}
+
+````
+import { DateTime, Option, Schema, SchemaGetter } from "effect"
+
+export const PositiveInt = Schema.Int.check(Schema.isGreaterThan(0))
+export const NonNegativeInt = Schema.Int.check(Schema.isGreaterThanOrEqualTo(0))
+
+export const RelativePath = Schema.String.pipe(Schema.brand("RelativePath"))
+export type RelativePath = typeof RelativePath.Type
+
+export const AbsolutePath = Schema.String.pipe(Schema.brand("AbsolutePath"))
+export type AbsolutePath = typeof AbsolutePath.Type
+
+export const optional = <S extends Schema.Top>(schema: S) =>
+  Schema.optionalKey(schema).pipe(
+    Schema.decodeTo(Schema.optional(Schema.toType(schema)), {
+      decode: SchemaGetter.passthrough({ strict: false }),
+      encode: SchemaGetter.transformOptional(Option.filter((value) => value !== undefined)),
+    }),
+  )
+
+export const statics =
+  <S extends object, M extends Record<string, unknown>>(methods: (schema: S) => M) =>
+  (schema: S): S & M =>
+    Object.assign(schema, methods(schema))
+
+export const DateTimeUtcFromMillis = Schema.Finite.pipe(
+  Schema.decodeTo(Schema.DateTimeUtc, {
+    decode: SchemaGetter.transform((value) => DateTime.makeUnsafe(value)),
+    encode: SchemaGetter.transform((value) => DateTime.toEpochMillis(value)),
+  }),
+)
+````
+
+## REUSE-120-R017
+
+{
+  "id": "REUSE-120-R017",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/schema/src/session.ts",
+    "git_blob_sha": "8319d3369ebf6ac5952dd390b3ff8844e995b280",
+    "sha256": "79fb348dc00ce9e06fc01fb595df8c05730bb3cbdd604b55c7b57e6d8321cdfa",
+    "byte_length": 1672,
+    "local_source_path": "_work/review120-capture/current-schema-session.source"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 1672,
+  "byte_length": 1672,
+  "sha256": "79fb348dc00ce9e06fc01fb595df8c05730bb3cbdd604b55c7b57e6d8321cdfa",
+  "applies_to": [
+    "s1.api.surface-disposition",
+    "s1.api.schema-contracts",
+    "s1.api.session-contract"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:1419"
+}
+
+````
+export * as Session from "./session"
+
+import { Schema } from "effect"
+import { Agent } from "./agent"
+import { Location } from "./location"
+import { Model } from "./model"
+import { Project } from "./project"
+import { DateTimeUtcFromMillis, optional, RelativePath } from "./schema"
+import { SessionEvent } from "./session-event"
+import { SessionID } from "./session-id"
+import { Revert } from "./revert"
+import { SessionSubagentModels } from "./session-subagent-models"
+
+export const ID = SessionID
+export type ID = SessionID
+
+export const Event = SessionEvent
+
+export interface Info extends Schema.Schema.Type<typeof Info> {}
+export const Info = Schema.Struct({
+  id: ID,
+  parentID: ID.pipe(optional),
+  projectID: Project.ID,
+  agent: Agent.ID.pipe(optional),
+  model: Model.Ref.pipe(optional),
+  subagentModels: SessionSubagentModels.Policy.pipe(optional),
+  cost: Schema.Finite,
+  tokens: Schema.Struct({
+    input: Schema.Finite,
+    output: Schema.Finite,
+    reasoning: Schema.Finite,
+    cache: Schema.Struct({
+      read: Schema.Finite,
+      write: Schema.Finite,
+    }),
+  }),
+  time: Schema.Struct({
+    created: DateTimeUtcFromMillis,
+    updated: DateTimeUtcFromMillis,
+    archived: DateTimeUtcFromMillis.pipe(optional),
+  }),
+  title: Schema.String,
+  location: Location.Ref,
+  subpath: RelativePath.pipe(optional),
+  revert: Revert.State.pipe(optional),
+}).annotate({ identifier: "SessionV2.Info" })
+
+export const ListAnchor = Schema.Struct({
+  id: ID,
+  time: Schema.Finite,
+  direction: Schema.Literals(["previous", "next"]),
+}).annotate({ identifier: "Session.ListAnchor" })
+export interface ListAnchor extends Schema.Schema.Type<typeof ListAnchor> {}
+````
+
+## REUSE-120-R018
+
+{
+  "id": "REUSE-120-R018",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/protocol/src/groups/session.ts",
+    "git_blob_sha": "e1eb2c953daf8022322746dfa92c17d4691f4e3d",
+    "sha256": "c3eda539c02b7bd3f363852298da9357b1b279b140e4a0d22608899ebb70e0eb",
+    "byte_length": 30629,
+    "local_source_path": "_work/review120-capture/current-protocol-session.source"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 1377,
+  "byte_length": 1377,
+  "sha256": "30252599a5a19d134ee385955abc413cfa60d6bc11107442ccffd17253a8ec6b",
+  "applies_to": [
+    "s1.api.surface-disposition",
+    "s1.api.session-contract"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:1480"
+}
+
+````
+import { SessionMessage } from "@orchestra/schema/session-message"
+import { SessionInput } from "@orchestra/schema/session-input"
+import { SessionRecovery } from "@orchestra/schema/session-recovery"
+import { SessionSubagentModels } from "@orchestra/schema/session-subagent-models"
+import { Permission } from "@orchestra/schema/permission"
+import { PromptInput } from "@orchestra/schema/prompt-input"
+import { Session } from "@orchestra/schema/session"
+import { Project } from "@orchestra/schema/project"
+import { AbsolutePath, NonNegativeInt, PositiveInt, RelativePath, statics } from "@orchestra/schema/schema"
+import { Workspace } from "@orchestra/schema/workspace"
+import { Context, Effect, Encoding, Result, Schema, SchemaGetter, Struct } from "effect"
+import { HttpApiEndpoint, HttpApiGroup, HttpApiMiddleware, HttpApiSchema, OpenApi } from "effect/unstable/httpapi"
+import {
+  ConflictError,
+  InvalidCursorError,
+  InvalidRequestError,
+  MessageNotFoundError,
+  ServiceUnavailableError,
+  SessionNotFoundError,
+  UnknownError,
+} from "../errors"
+import { Agent } from "@orchestra/schema/agent"
+import { Model } from "@orchestra/schema/model"
+import { Location } from "@orchestra/schema/location"
+import { Revert } from "@orchestra/schema/revert"
+import { SessionEvent } from "@orchestra/schema/session-event"
+import { SessionTodo } from "@orchestra/schema/session-todo"
+````
+
+## REUSE-120-R019
+
+{
+  "id": "REUSE-120-R019",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/protocol/src/groups/session.ts",
+    "git_blob_sha": "e1eb2c953daf8022322746dfa92c17d4691f4e3d",
+    "sha256": "c3eda539c02b7bd3f363852298da9357b1b279b140e4a0d22608899ebb70e0eb",
+    "byte_length": 30629,
+    "local_source_path": "_work/review120-capture/current-protocol-session.source"
+  },
+  "byte_start": 5323,
+  "byte_end_exclusive": 5481,
+  "byte_length": 158,
+  "sha256": "0bdf9ce8d2ad76b6d642bcd58230b2e90355e747b617bb90d8c21bd0274b2649",
+  "applies_to": [
+    "s1.api.surface-disposition",
+    "s1.api.session-contract"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:1515"
+}
+
+````
+export const makeSessionGroup = <I extends HttpApiMiddleware.AnyId, S>(sessionLocationMiddleware: Context.Key<I, S>) =>
+  HttpApiGroup.make("server.session")
+````
+
+## REUSE-120-R020
+
+{
+  "id": "REUSE-120-R020",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/protocol/src/groups/session.ts",
+    "git_blob_sha": "e1eb2c953daf8022322746dfa92c17d4691f4e3d",
+    "sha256": "c3eda539c02b7bd3f363852298da9357b1b279b140e4a0d22608899ebb70e0eb",
+    "byte_length": 30629,
+    "local_source_path": "_work/review120-capture/current-protocol-session.source"
+  },
+  "byte_start": 7417,
+  "byte_end_exclusive": 7908,
+  "byte_length": 491,
+  "sha256": "3af14d138a4a3241302a03c0db73e5341a6031746feb68d425cbc4f6d3c8ef1c",
+  "applies_to": [
+    "s1.api.surface-disposition",
+    "s1.api.session-contract"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:1525"
+}
+
+````
+    .add(
+      HttpApiEndpoint.get("session.get", "/api/session/:sessionID", {
+        params: { sessionID: Session.ID },
+        success: Schema.Struct({ data: Session.Info }),
+        error: SessionNotFoundError,
+      })
+        .middleware(sessionLocationMiddleware)
+        .annotateMerge(
+          OpenApi.annotations({
+            identifier: "v2.session.get",
+            summary: "Get session",
+            description: "Retrieve a session by ID.",
+          }),
+        ),
+    )
+````
+
+## REUSE-120-R021
+
+{
+  "id": "REUSE-120-R021",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/src/generated-effect/client.ts",
+    "git_blob_sha": "841eb5ea3207fb66438e79be496b8a38ef98783f",
+    "sha256": "c2b206c2500c701d46eb4ea3356fc1b47415397479faca6b7315dbdfdcf4fce3",
+    "byte_length": 191588,
+    "local_source_path": "_inputs/review118-current/packages/client/src/generated-effect/client.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 1008,
+  "byte_length": 1008,
+  "sha256": "b4ffee823abac22db724b8cab3cc30118c54f29a4e97cdc28d920a7d600385ca",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:1548"
+}
+
+````
+// Generated by @orchestra/httpapi-codegen. Do not edit.
+import { Effect, Stream } from "effect"
+import { HttpClient, HttpClientRequest } from "effect/unstable/http"
+import { HttpApiClient } from "effect/unstable/httpapi"
+import { ClientApi } from "../contract"
+import { mapClientError } from "./client-error"
+import { adaptGroup4 } from "./research"
+import { adaptGroup6 } from "./models"
+import { adaptGroup27 } from "./atlas"
+import { adaptGroup35 } from "./schedules"
+import { adaptGroup36 } from "./actionsBindings"
+import { adaptGroup37 } from "./actionsOperations"
+import { adaptGroup38 } from "./actionsWorkflows"
+import { adaptGroup39 } from "./actionsRuns"
+import { adaptGroup40 } from "./actionsJobs"
+import { adaptGroup41 } from "./actionsPipelines"
+import { adaptGroup42 } from "./actionsResources"
+import { adaptGroup43 } from "./actionsSource"
+import { adaptGroup44 } from "./actionsTransfers"
+import { adaptGroup54 } from "./activity"
+
+type RawClient = HttpApiClient.ForApi<typeof ClientApi>
+````
+
+## REUSE-120-R022
+
+{
+  "id": "REUSE-120-R022",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/src/generated-effect/client.ts",
+    "git_blob_sha": "841eb5ea3207fb66438e79be496b8a38ef98783f",
+    "sha256": "c2b206c2500c701d46eb4ea3356fc1b47415397479faca6b7315dbdfdcf4fce3",
+    "byte_length": 191588,
+    "local_source_path": "_inputs/review118-current/packages/client/src/generated-effect/client.ts"
+  },
+  "byte_start": 8041,
+  "byte_end_exclusive": 8457,
+  "byte_length": 416,
+  "sha256": "f542130cd0f74ebc5a6d8664022a73a9a2a2abc9c8e0ee33139fd4599a881b89",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:1578"
+}
+
+````
+type Endpoint3_3Request = Parameters<RawClient["server.session"]["session.get"]>[0]
+type Endpoint3_3Input = { readonly sessionID: Endpoint3_3Request["params"]["sessionID"] }
+const Endpoint3_3 = (raw: RawClient["server.session"]) => (input: Endpoint3_3Input) =>
+  raw["session.get"]({ params: { sessionID: input["sessionID"] } }).pipe(
+    Effect.mapError(mapClientError),
+    Effect.map((value) => value.data),
+  )
+
+````

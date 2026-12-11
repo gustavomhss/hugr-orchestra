@@ -1,0 +1,383 @@
+{
+  "schema": "genesis.review.public-material-scan.v1",
+  "round_id": "S1-121-R2",
+  "custodian": "/root/gene10_custodian",
+  "recorded_at_utc": "2026-12-11T21:14:36.004012+00:00",
+  "scope": "Explicit final allowlist of 51 public artifacts; no blanket approval for other filesystem contents.",
+  "status": "NO_RESTRICTED_LITERAL_MATCHES_PUBLIC_TEXT_DISCLOSURE_CHECK_COMPLETED",
+  "checks": [
+    "Exact selected reserved objects normalized only for whitespace",
+    "Exact original expected and critical-error string values",
+    "Full custodian reading of both final public reviews and both reserved reviews for public/private scope consistency",
+    "All 126 JSON criterion reasons verified present in the fully read public reviews",
+    "Explicit public metadata, scope, optional findings and process holds inspected; no reserved answers exposed"
+  ],
+  "limitations": [
+    "Literal scan is not a formal information-flow proof.",
+    "New public review prose was assessed for disclosure against its public source framing; compatible public statements do not authorize release of reserved answer formulations.",
+    "No reserved string or answer is reproduced in this receipt.",
+    "The file list and hashes define the approved scope; files changed after this check require a new identity check."
+  ],
+  "files": [
+    {
+      "path": "custody-public-r2.json",
+      "byte_length": 6086,
+      "sha256": "7eb96efb04f3521b989c6b878f1850e0d2aaf90c0accdc400e3836ad660123b0",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "dispatch-receipt.json",
+      "byte_length": 7919,
+      "sha256": "7a186bae4afe40dfa82ed7bae892ce9fe224ef61b4d75d28dd22c7f2ee58a152",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "input/reconstruction.json",
+      "byte_length": 186545,
+      "sha256": "ae97651ad908b11f5c477bd55586c8c10429e80809db97db3f0be27281f9c169",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "input/reconstructed-reuse.md",
+      "byte_length": 465874,
+      "sha256": "f5e4d96a33793923cb203ce1b76dca0ff39051c7c961ef1602292ed74e813183",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "input/blocks/block-01.txt",
+      "byte_length": 32893,
+      "sha256": "08d20b4466b5e285576c509817590e8d3b7d593e9e8f8a9ed08fc3544a393b79",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "input/blocks/block-02.txt",
+      "byte_length": 27794,
+      "sha256": "9c55d4f7d57a2ca69631f973bfd55754e099c192d3e41c9e7b21f6209dcc9b98",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "input/blocks/block-03.txt",
+      "byte_length": 31228,
+      "sha256": "bdcda0fddb4a3e284805800e87c2615d6668c73f14f3b63fd4125e34c2627ed7",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "input/blocks/block-04.txt",
+      "byte_length": 32994,
+      "sha256": "5754274968147bcdef8ee9c5d8ade4ff8064897494816c3d9a17822c38dc4af5",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "input/blocks/block-05.txt",
+      "byte_length": 32812,
+      "sha256": "58d06fe24f8007ecee63743182c08627a07bb786f2f30470ec6c6c1621871978",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "input/blocks/block-06.txt",
+      "byte_length": 32830,
+      "sha256": "86e211331cd55b2f5d0a140118f0ec30c2b977fdd6af340d12879f96e214525f",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "input/blocks/block-07.txt",
+      "byte_length": 32046,
+      "sha256": "f25c703ab4b715d3be3b8cb46e5bc7aa108cd591f6ebc698f78b0b9f48449454",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "input/blocks/block-08.txt",
+      "byte_length": 28900,
+      "sha256": "a32d7ae9bc4a842f36d260777f598821e049e2f83fa3be383c18060584ccc37e",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "input/blocks/block-09.txt",
+      "byte_length": 32754,
+      "sha256": "5e4b7b906dd9d9d91f703218d2e51e5f9c9d21dc1647d92529074e36126a5cf3",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "input/blocks/block-10.txt",
+      "byte_length": 31655,
+      "sha256": "be617bd7469d40b1174a36d85c9252f5d7a4f1d84d66f4535287553f1ac9af4a",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "input/blocks/block-11.txt",
+      "byte_length": 23013,
+      "sha256": "41a1fd91289caa92b719acf2fbf0eb40a94d7fadc947518a971a15bd6003c18c",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "input/blocks/block-12.txt",
+      "byte_length": 30953,
+      "sha256": "a8817af98da5c2e6545547475b1a1517255272e91c0d69f7f83743ba7d715089",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "input/blocks/block-13.txt",
+      "byte_length": 4212,
+      "sha256": "6701b590e6e90b8daf2c56b122c293a025205b22dac2785fa9031f9d485c7223",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "input/blocks/block-14.txt",
+      "byte_length": 29457,
+      "sha256": "efe26b350d0c96f77a2ef74aa31769207d6aacfa6f395b208d2b78bab209364c",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "input/blocks/block-15.txt",
+      "byte_length": 24017,
+      "sha256": "195d730cb5ac513502cb34ecd71f329bbaeb28414aa1acdc558a395dbffbb534",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "input/blocks/block-16.txt",
+      "byte_length": 32204,
+      "sha256": "a1cea20b63805ae173d351ec1038053517a7d84f6db5a30ea5de7beb75521380",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "input/blocks/block-17.txt",
+      "byte_length": 30803,
+      "sha256": "345202d217b76bea2bea1a0f8985bb54f0a0393ed579d9b2b0ddb5bae563da41",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "input/blocks/block-18.txt",
+      "byte_length": 25910,
+      "sha256": "ff2eb4b8ef3a269fb86fe19d394896b4e68265e481773dba892e6d8d602ca9cd",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "input/blocks/block-19.txt",
+      "byte_length": 22191,
+      "sha256": "84291d5c2b94e07b7aa900d287b5a9a8a7033884d65182c7c744811b38b7b8c8",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "input/blocks/block-20.txt",
+      "byte_length": 28172,
+      "sha256": "5f7ed376042a299c88ffcd7b0278941a794cd28fee26b06bec819935299663aa",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "input/blocks/block-21.txt",
+      "byte_length": 25532,
+      "sha256": "1ad455117d5ddce289d015e77c3b9d3baba0b54f9dccbeb057979dffe2222a5d",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "input/reuse-blocks/reuse-01.txt",
+      "byte_length": 30027,
+      "sha256": "7b9f140f87c0c7d84780dd3e09ee8089d3a2fd2ff1df7656541b1e141c41f72d",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "input/reuse-blocks/reuse-02.txt",
+      "byte_length": 31706,
+      "sha256": "dd434b4288e786ef387e0b75857642e6f5b44cf4bc607b7888234134fd827bd9",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "input/reuse-blocks/reuse-03.txt",
+      "byte_length": 28767,
+      "sha256": "3d80ea3478e38569bf6fffa4bfeb0ac2ce59ff3acfa26276bf3d2ac51cc11384",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "input/reuse-blocks/reuse-04.txt",
+      "byte_length": 31605,
+      "sha256": "45fd4bc15ffeb5001a4cc95bc1191d6882b9665f2c793fb887beeb7971fdc441",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "input/reuse-blocks/reuse-05.txt",
+      "byte_length": 30311,
+      "sha256": "a109379c80e78fff5999d1ccbbe62f3fc0b5d349da8a52b6f3b0ba1b254cd7fa",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "input/reuse-blocks/reuse-06.txt",
+      "byte_length": 28726,
+      "sha256": "5dd592937eaea4bae5c48d823681fde2266c23703360986cfd4fcac438313289",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "input/reuse-blocks/reuse-07.txt",
+      "byte_length": 31892,
+      "sha256": "f5219dbf3d84c014319faffc76bd9a701f6daa138c40c87f86fa4a86ad165e22",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "input/reuse-blocks/reuse-08.txt",
+      "byte_length": 31148,
+      "sha256": "29cb3a0333df5243da8ce3f7a824e34b734fae60e6697cd30b56ee1028a586e3",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "input/reuse-blocks/reuse-09.txt",
+      "byte_length": 31215,
+      "sha256": "452fc7bf16b4b80cb72ceeb9137aaaaf313cefeae14f683ca755a67af66b8af0",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "input/reuse-blocks/reuse-10.txt",
+      "byte_length": 31307,
+      "sha256": "a9a0116c8a856423204ad5d9be7c6ac7f31945e62d4aabd6279aa465f2bec12c",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "input/reuse-blocks/reuse-11.txt",
+      "byte_length": 31523,
+      "sha256": "cdcb73f33aee4bbd163eca6fd21850ec2214a41af2349cc8181abf6c5dab87bf",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "input/reuse-blocks/reuse-12.txt",
+      "byte_length": 31591,
+      "sha256": "404c64393f695f1cd496d81333063c4ddbdb11d5f1a7ba0203588d63c69f6341",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "input/reuse-blocks/reuse-13.txt",
+      "byte_length": 31579,
+      "sha256": "407f7c6f42692583df4e704ee8bbe75c65e5f892a96d8c8cdf974d5c55d735a2",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "input/reuse-blocks/reuse-14.txt",
+      "byte_length": 31342,
+      "sha256": "c9cf8a28ddf689309b648084447e276bb8eb08c6607c75014f7e8343a70095bd",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "input/reuse-blocks/reuse-15.txt",
+      "byte_length": 31261,
+      "sha256": "8c34342b8bda4e8398dfdc638c7029ff958d5e465add0febccee1d27c284c5a6",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "input/reuse-blocks/reuse-16.txt",
+      "byte_length": 1874,
+      "sha256": "e180ee82f418c0b1d8214d938054e6b94dedc9711937a74d3990de159a0b040c",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "opaque-runtime-copy.json",
+      "byte_length": 962,
+      "sha256": "c433091abfe3a988ba57149c40365e54fe3f5fefbfa1f85f35bf8727a62798de",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "README.md",
+      "byte_length": 4234,
+      "sha256": "345ed1d82d07fd5bb4a4ab7d802aa06844876b0730727c6da18baab9e16c73f9",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "reconstruct-public.py",
+      "byte_length": 7110,
+      "sha256": "21c76284b57b0a069c6c7fb8855e65c4ff41da78e4a44d15f45bde0f74b030fb",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "results/j1/review.md",
+      "byte_length": 43651,
+      "sha256": "cc7d9b6edc2665dbbb8f8472c7561cf4798ddaa745b3ad13a4f0c9c406df4350",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "results/j1/decisions.json",
+      "byte_length": 61213,
+      "sha256": "91d72535a8f528f34c6352b1bf17ef55570db99d21c1e4fdaf3a83e48f56352c",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "results/j1/read-receipt.json",
+      "byte_length": 28197,
+      "sha256": "7ab4da209b2a632def2ca96491bf21a7737da2cbbb96ea59d3cd4cf54963fa01",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "results/j2/review.md",
+      "byte_length": 55041,
+      "sha256": "09b6eb539c3699810a111d21f73dc919699cc7614607092371bcc2494d6adca3",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "results/j2/decisions.json",
+      "byte_length": 55658,
+      "sha256": "77f6346f8690ec4b6e2df624aa19832a868715d8028b99b05377f831a16f5c96",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "results/j2/read-receipt.json",
+      "byte_length": 22953,
+      "sha256": "1b340518b7c20eae8daa4f1ecaae5ce3cbcc5473febb9394f67a420993e1a601",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    },
+    {
+      "path": "custodian-verification.json",
+      "byte_length": 8456,
+      "sha256": "1852cdc758ef07b41eec7cb6bbb86f4f3837e32e6a9b8373967c708263015a4d",
+      "restricted_literal_matches": 0,
+      "check": "PASS"
+    }
+  ],
+  "file_count": 51,
+  "final_judge_outputs_reviewed": true,
+  "reserved_answers_reproduced_in_public_receipt": false
+}

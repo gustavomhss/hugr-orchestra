@@ -1,0 +1,947 @@
+{
+  "round": "S1-121-R2",
+  "handle": "/root/gene10_custodian/review121_j2",
+  "fim_received": true,
+  "reads": [
+    {
+      "path": "private-review121/private-message-r2.md",
+      "lines": [
+        1,
+        15
+      ],
+      "bytes": 3377,
+      "sha256": "9a0de0d7c91dec5b67a3aab920332a845f14938141137fa564046ed66c6efe43",
+      "read_complete": true,
+      "truncated": false,
+      "ranges_read": [
+        [
+          1,
+          15
+        ]
+      ],
+      "truncated_field_scope": "initial_complete_read"
+    },
+    {
+      "path": "private-review121/S1-04-D02.json",
+      "lines": [
+        1,
+        17
+      ],
+      "bytes": 565,
+      "sha256": "e5ffa9841e31da1774853b31f2d66379bdd628477e7c9e4ded2f0f274ac5d31e",
+      "read_complete": true,
+      "truncated": false,
+      "ranges_read": [
+        [
+          1,
+          17
+        ]
+      ],
+      "truncated_field_scope": "initial_complete_read"
+    },
+    {
+      "path": "private-review121/S1-04-D03.json",
+      "lines": [
+        1,
+        17
+      ],
+      "bytes": 581,
+      "sha256": "6e475df0ef5fff383d6f690e19ff1ab15213b087d1d1c24c7b804fe0647a86d5",
+      "read_complete": true,
+      "truncated": false,
+      "ranges_read": [
+        [
+          1,
+          17
+        ]
+      ],
+      "truncated_field_scope": "initial_complete_read"
+    },
+    {
+      "path": "private-review121/S1-04-D09.json",
+      "lines": [
+        1,
+        17
+      ],
+      "bytes": 541,
+      "sha256": "26a648a29aa06384a9972e8115cf724d3f2a0a98aed0bed5ab09b54c2afd15ff",
+      "read_complete": true,
+      "truncated": false,
+      "ranges_read": [
+        [
+          1,
+          17
+        ]
+      ],
+      "truncated_field_scope": "initial_complete_read"
+    },
+    {
+      "path": "review121-r2/input/blocks/block-01.txt",
+      "lines": [
+        1,
+        273
+      ],
+      "bytes": 32893,
+      "sha256": "08d20b4466b5e285576c509817590e8d3b7d593e9e8f8a9ed08fc3544a393b79",
+      "read_complete": true,
+      "truncated": false,
+      "ranges_read": [
+        [
+          1,
+          273
+        ]
+      ],
+      "truncated_field_scope": "initial_complete_read"
+    },
+    {
+      "path": "review121-r2/input/blocks/block-02.txt",
+      "lines": [
+        1,
+        273
+      ],
+      "bytes": 27794,
+      "sha256": "9c55d4f7d57a2ca69631f973bfd55754e099c192d3e41c9e7b21f6209dcc9b98",
+      "read_complete": true,
+      "truncated": false,
+      "ranges_read": [
+        [
+          1,
+          273
+        ]
+      ],
+      "truncated_field_scope": "initial_complete_read"
+    },
+    {
+      "path": "review121-r2/input/blocks/block-03.txt",
+      "lines": [
+        1,
+        689
+      ],
+      "bytes": 31228,
+      "sha256": "bdcda0fddb4a3e284805800e87c2615d6668c73f14f3b63fd4125e34c2627ed7",
+      "read_complete": true,
+      "truncated": false,
+      "ranges_read": [
+        [
+          1,
+          689
+        ]
+      ],
+      "truncated_field_scope": "initial_complete_read"
+    },
+    {
+      "path": "review121-r2/input/blocks/block-04.txt",
+      "lines": [
+        1,
+        782
+      ],
+      "bytes": 32994,
+      "sha256": "5754274968147bcdef8ee9c5d8ade4ff8064897494816c3d9a17822c38dc4af5",
+      "read_complete": true,
+      "truncated": false,
+      "ranges_read": [
+        [
+          1,
+          782
+        ]
+      ],
+      "truncated_field_scope": "initial_complete_read"
+    },
+    {
+      "path": "review121-r2/input/blocks/block-05.txt",
+      "lines": [
+        1,
+        269
+      ],
+      "bytes": 32812,
+      "sha256": "58d06fe24f8007ecee63743182c08627a07bb786f2f30470ec6c6c1621871978",
+      "read_complete": true,
+      "truncated": false,
+      "ranges_read": [
+        [
+          1,
+          269
+        ]
+      ],
+      "truncated_field_scope": "initial_complete_read"
+    },
+    {
+      "path": "review121-r2/input/blocks/block-06.txt",
+      "lines": [
+        1,
+        353
+      ],
+      "bytes": 32830,
+      "sha256": "86e211331cd55b2f5d0a140118f0ec30c2b977fdd6af340d12879f96e214525f",
+      "read_complete": true,
+      "truncated": false,
+      "ranges_read": [
+        [
+          1,
+          353
+        ]
+      ],
+      "truncated_field_scope": "initial_complete_read"
+    },
+    {
+      "path": "review121-r2/input/blocks/block-07.txt",
+      "lines": [
+        1,
+        536
+      ],
+      "bytes": 32046,
+      "sha256": "f25c703ab4b715d3be3b8cb46e5bc7aa108cd591f6ebc698f78b0b9f48449454",
+      "read_complete": true,
+      "truncated": false,
+      "ranges_read": [
+        [
+          1,
+          536
+        ]
+      ],
+      "truncated_field_scope": "initial_complete_read"
+    },
+    {
+      "path": "review121-r2/input/blocks/block-08.txt",
+      "lines": [
+        1,
+        829
+      ],
+      "bytes": 28900,
+      "sha256": "a32d7ae9bc4a842f36d260777f598821e049e2f83fa3be383c18060584ccc37e",
+      "read_complete": true,
+      "truncated": false,
+      "ranges_read": [
+        [
+          1,
+          829
+        ]
+      ],
+      "truncated_field_scope": "initial_complete_read"
+    },
+    {
+      "path": "review121-r2/input/blocks/block-09.txt",
+      "lines": [
+        1,
+        845
+      ],
+      "bytes": 32754,
+      "sha256": "5e4b7b906dd9d9d91f703218d2e51e5f9c9d21dc1647d92529074e36126a5cf3",
+      "read_complete": true,
+      "truncated": false,
+      "ranges_read": [
+        [
+          1,
+          845
+        ]
+      ],
+      "truncated_field_scope": "initial_complete_read"
+    },
+    {
+      "path": "review121-r2/input/blocks/block-10.txt",
+      "lines": [
+        1,
+        758
+      ],
+      "bytes": 31655,
+      "sha256": "be617bd7469d40b1174a36d85c9252f5d7a4f1d84d66f4535287553f1ac9af4a",
+      "read_complete": true,
+      "truncated": false,
+      "ranges_read": [
+        [
+          1,
+          758
+        ]
+      ],
+      "truncated_field_scope": "initial_complete_read"
+    },
+    {
+      "path": "review121-r2/input/blocks/block-11.txt",
+      "lines": [
+        1,
+        458
+      ],
+      "bytes": 23013,
+      "sha256": "41a1fd91289caa92b719acf2fbf0eb40a94d7fadc947518a971a15bd6003c18c",
+      "read_complete": true,
+      "truncated": false,
+      "ranges_read": [
+        [
+          1,
+          458
+        ]
+      ],
+      "truncated_field_scope": "initial_complete_read"
+    },
+    {
+      "path": "review121-r2/input/blocks/block-12.txt",
+      "lines": [
+        1,
+        747
+      ],
+      "bytes": 30953,
+      "sha256": "a8817af98da5c2e6545547475b1a1517255272e91c0d69f7f83743ba7d715089",
+      "read_complete": true,
+      "truncated": false,
+      "ranges_read": [
+        [
+          1,
+          747
+        ]
+      ],
+      "truncated_field_scope": "initial_complete_read"
+    },
+    {
+      "path": "review121-r2/input/blocks/block-13.txt",
+      "lines": [
+        1,
+        76
+      ],
+      "bytes": 4212,
+      "sha256": "6701b590e6e90b8daf2c56b122c293a025205b22dac2785fa9031f9d485c7223",
+      "read_complete": true,
+      "truncated": false,
+      "ranges_read": [
+        [
+          1,
+          76
+        ]
+      ],
+      "truncated_field_scope": "initial_complete_read"
+    },
+    {
+      "path": "review121-r2/input/blocks/block-14.txt",
+      "lines": [
+        1,
+        726
+      ],
+      "bytes": 29457,
+      "sha256": "efe26b350d0c96f77a2ef74aa31769207d6aacfa6f395b208d2b78bab209364c",
+      "read_complete": true,
+      "truncated": false,
+      "ranges_read": [
+        [
+          1,
+          726
+        ]
+      ],
+      "truncated_field_scope": "initial_complete_read"
+    },
+    {
+      "path": "review121-r2/input/blocks/block-15.txt",
+      "lines": [
+        1,
+        512
+      ],
+      "bytes": 24017,
+      "sha256": "195d730cb5ac513502cb34ecd71f329bbaeb28414aa1acdc558a395dbffbb534",
+      "read_complete": true,
+      "truncated": false,
+      "ranges_read": [
+        [
+          1,
+          512
+        ]
+      ],
+      "truncated_field_scope": "initial_complete_read"
+    },
+    {
+      "path": "review121-r2/input/blocks/block-16.txt",
+      "lines": [
+        1,
+        542
+      ],
+      "bytes": 32204,
+      "sha256": "a1cea20b63805ae173d351ec1038053517a7d84f6db5a30ea5de7beb75521380",
+      "read_complete": true,
+      "truncated": false,
+      "ranges_read": [
+        [
+          1,
+          542
+        ]
+      ],
+      "truncated_field_scope": "initial_complete_read"
+    },
+    {
+      "path": "review121-r2/input/blocks/block-17.txt",
+      "lines": [
+        1,
+        639
+      ],
+      "bytes": 30803,
+      "sha256": "345202d217b76bea2bea1a0f8985bb54f0a0393ed579d9b2b0ddb5bae563da41",
+      "read_complete": true,
+      "truncated": false,
+      "ranges_read": [
+        [
+          1,
+          639
+        ]
+      ],
+      "truncated_field_scope": "initial_complete_read"
+    },
+    {
+      "path": "review121-r2/input/blocks/block-18.txt",
+      "lines": [
+        1,
+        601
+      ],
+      "bytes": 25910,
+      "sha256": "ff2eb4b8ef3a269fb86fe19d394896b4e68265e481773dba892e6d8d602ca9cd",
+      "read_complete": true,
+      "truncated": false,
+      "ranges_read": [
+        [
+          1,
+          601
+        ]
+      ],
+      "truncated_field_scope": "initial_complete_read"
+    },
+    {
+      "path": "review121-r2/input/blocks/block-19.txt",
+      "lines": [
+        1,
+        427
+      ],
+      "bytes": 22191,
+      "sha256": "84291d5c2b94e07b7aa900d287b5a9a8a7033884d65182c7c744811b38b7b8c8",
+      "read_complete": true,
+      "truncated": false,
+      "ranges_read": [
+        [
+          1,
+          427
+        ]
+      ],
+      "truncated_field_scope": "initial_complete_read"
+    },
+    {
+      "path": "review121-r2/input/blocks/block-20.txt",
+      "lines": [
+        1,
+        809
+      ],
+      "bytes": 28172,
+      "sha256": "5f7ed376042a299c88ffcd7b0278941a794cd28fee26b06bec819935299663aa",
+      "read_complete": true,
+      "truncated": false,
+      "ranges_read": [
+        [
+          1,
+          809
+        ]
+      ],
+      "truncated_field_scope": "initial_complete_read"
+    },
+    {
+      "path": "review121-r2/input/blocks/block-21.txt",
+      "lines": [
+        1,
+        543
+      ],
+      "bytes": 25532,
+      "sha256": "1ad455117d5ddce289d015e77c3b9d3baba0b54f9dccbeb057979dffe2222a5d",
+      "read_complete": true,
+      "truncated": false,
+      "ranges_read": [
+        [
+          1,
+          543
+        ]
+      ],
+      "truncated_field_scope": "initial_complete_read"
+    },
+    {
+      "path": "review121-r2/input/reuse-blocks/reuse-01.txt",
+      "lines": [
+        1,
+        820
+      ],
+      "bytes": 30027,
+      "sha256": "7b9f140f87c0c7d84780dd3e09ee8089d3a2fd2ff1df7656541b1e141c41f72d",
+      "read_complete": true,
+      "truncated": false,
+      "ranges_read": [
+        [
+          1,
+          820
+        ]
+      ],
+      "truncated_field_scope": "initial_complete_read"
+    },
+    {
+      "path": "review121-r2/input/reuse-blocks/reuse-02.txt",
+      "lines": [
+        1,
+        876
+      ],
+      "bytes": 31706,
+      "sha256": "dd434b4288e786ef387e0b75857642e6f5b44cf4bc607b7888234134fd827bd9",
+      "read_complete": true,
+      "truncated": false,
+      "ranges_read": [
+        [
+          1,
+          876
+        ]
+      ],
+      "truncated_field_scope": "initial_complete_read"
+    },
+    {
+      "path": "review121-r2/input/reuse-blocks/reuse-03.txt",
+      "lines": [
+        1,
+        748
+      ],
+      "bytes": 28767,
+      "sha256": "3d80ea3478e38569bf6fffa4bfeb0ac2ce59ff3acfa26276bf3d2ac51cc11384",
+      "read_complete": true,
+      "truncated": false,
+      "ranges_read": [
+        [
+          1,
+          748
+        ]
+      ],
+      "truncated_field_scope": "initial_complete_read"
+    },
+    {
+      "path": "review121-r2/input/reuse-blocks/reuse-04.txt",
+      "lines": [
+        1,
+        770
+      ],
+      "bytes": 31605,
+      "sha256": "45fd4bc15ffeb5001a4cc95bc1191d6882b9665f2c793fb887beeb7971fdc441",
+      "read_complete": true,
+      "truncated": false,
+      "ranges_read": [
+        [
+          1,
+          770
+        ]
+      ],
+      "truncated_field_scope": "initial_complete_read"
+    },
+    {
+      "path": "review121-r2/input/reuse-blocks/reuse-05.txt",
+      "lines": [
+        1,
+        857
+      ],
+      "bytes": 30311,
+      "sha256": "a109379c80e78fff5999d1ccbbe62f3fc0b5d349da8a52b6f3b0ba1b254cd7fa",
+      "read_complete": true,
+      "truncated": false,
+      "ranges_read": [
+        [
+          1,
+          857
+        ]
+      ],
+      "truncated_field_scope": "initial_complete_read"
+    },
+    {
+      "path": "review121-r2/input/reuse-blocks/reuse-06.txt",
+      "lines": [
+        1,
+        725
+      ],
+      "bytes": 28726,
+      "sha256": "5dd592937eaea4bae5c48d823681fde2266c23703360986cfd4fcac438313289",
+      "read_complete": true,
+      "truncated": false,
+      "ranges_read": [
+        [
+          1,
+          725
+        ]
+      ],
+      "truncated_field_scope": "initial_complete_read"
+    },
+    {
+      "path": "review121-r2/input/reuse-blocks/reuse-07.txt",
+      "lines": [
+        1,
+        741
+      ],
+      "bytes": 31892,
+      "sha256": "f5219dbf3d84c014319faffc76bd9a701f6daa138c40c87f86fa4a86ad165e22",
+      "read_complete": true,
+      "truncated": false,
+      "ranges_read": [
+        [
+          1,
+          741
+        ]
+      ],
+      "truncated_field_scope": "initial_complete_read"
+    },
+    {
+      "path": "review121-r2/input/reuse-blocks/reuse-08.txt",
+      "lines": [
+        1,
+        777
+      ],
+      "bytes": 31148,
+      "sha256": "29cb3a0333df5243da8ce3f7a824e34b734fae60e6697cd30b56ee1028a586e3",
+      "read_complete": true,
+      "truncated": false,
+      "ranges_read": [
+        [
+          1,
+          777
+        ]
+      ],
+      "truncated_field_scope": "initial_complete_read"
+    },
+    {
+      "path": "review121-r2/input/reuse-blocks/reuse-09.txt",
+      "lines": [
+        1,
+        878
+      ],
+      "bytes": 31215,
+      "sha256": "452fc7bf16b4b80cb72ceeb9137aaaaf313cefeae14f683ca755a67af66b8af0",
+      "read_complete": true,
+      "truncated": false,
+      "ranges_read": [
+        [
+          1,
+          878
+        ]
+      ],
+      "truncated_field_scope": "initial_complete_read"
+    },
+    {
+      "path": "review121-r2/input/reuse-blocks/reuse-10.txt",
+      "lines": [
+        1,
+        768
+      ],
+      "bytes": 31307,
+      "sha256": "a9a0116c8a856423204ad5d9be7c6ac7f31945e62d4aabd6279aa465f2bec12c",
+      "read_complete": true,
+      "truncated": false,
+      "ranges_read": [
+        [
+          1,
+          768
+        ]
+      ],
+      "truncated_field_scope": "initial_complete_read"
+    },
+    {
+      "path": "review121-r2/input/reuse-blocks/reuse-11.txt",
+      "lines": [
+        1,
+        858
+      ],
+      "bytes": 31523,
+      "sha256": "cdcb73f33aee4bbd163eca6fd21850ec2214a41af2349cc8181abf6c5dab87bf",
+      "read_complete": true,
+      "truncated": false,
+      "ranges_read": [
+        [
+          1,
+          858
+        ]
+      ],
+      "truncated_field_scope": "initial_complete_read"
+    },
+    {
+      "path": "review121-r2/input/reuse-blocks/reuse-12.txt",
+      "lines": [
+        1,
+        759
+      ],
+      "bytes": 31591,
+      "sha256": "404c64393f695f1cd496d81333063c4ddbdb11d5f1a7ba0203588d63c69f6341",
+      "read_complete": true,
+      "truncated": false,
+      "ranges_read": [
+        [
+          1,
+          759
+        ]
+      ],
+      "truncated_field_scope": "initial_complete_read"
+    },
+    {
+      "path": "review121-r2/input/reuse-blocks/reuse-13.txt",
+      "lines": [
+        1,
+        949
+      ],
+      "bytes": 31579,
+      "sha256": "407f7c6f42692583df4e704ee8bbe75c65e5f892a96d8c8cdf974d5c55d735a2",
+      "read_complete": true,
+      "truncated": false,
+      "ranges_read": [
+        [
+          1,
+          949
+        ]
+      ],
+      "truncated_field_scope": "initial_complete_read"
+    },
+    {
+      "path": "review121-r2/input/reuse-blocks/reuse-14.txt",
+      "lines": [
+        1,
+        731
+      ],
+      "bytes": 31342,
+      "sha256": "c9cf8a28ddf689309b648084447e276bb8eb08c6607c75014f7e8343a70095bd",
+      "read_complete": true,
+      "truncated": false,
+      "ranges_read": [
+        [
+          1,
+          731
+        ]
+      ],
+      "truncated_field_scope": "initial_complete_read"
+    },
+    {
+      "path": "review121-r2/input/reuse-blocks/reuse-15.txt",
+      "lines": [
+        1,
+        882
+      ],
+      "bytes": 31261,
+      "sha256": "8c34342b8bda4e8398dfdc638c7029ff958d5e465add0febccee1d27c284c5a6",
+      "read_complete": true,
+      "truncated": false,
+      "ranges_read": [
+        [
+          1,
+          882
+        ]
+      ],
+      "truncated_field_scope": "initial_complete_read"
+    },
+    {
+      "path": "review121-r2/input/reuse-blocks/reuse-16.txt",
+      "lines": [
+        1,
+        54
+      ],
+      "bytes": 1874,
+      "sha256": "e180ee82f418c0b1d8214d938054e6b94dedc9711937a74d3990de159a0b040c",
+      "read_complete": true,
+      "truncated": false,
+      "ranges_read": [
+        [
+          1,
+          54
+        ]
+      ],
+      "truncated_field_scope": "initial_complete_read"
+    }
+  ],
+  "truncation_events": [
+    {
+      "id": "T1",
+      "kind": "voluntary_input_reread",
+      "tool_chunk": "1411d6",
+      "description": "Combined reread output was truncated after the initial complete reads had already been recorded. Reuse-16 and block-02:1-92 were visible; a middle portion of block-01 was elided. This created no new evidence.",
+      "path": "review121-r2/input/blocks/block-01.txt",
+      "requested_lines": [
+        1,
+        273
+      ],
+      "conservative_recovery_lines": [
+        129,
+        245
+      ],
+      "recovery_chunk": "d75284",
+      "recovered_in_full": true,
+      "unresolved_gap": false
+    },
+    {
+      "id": "T2",
+      "kind": "own_notes_reread",
+      "tool_chunk": "b8d54a",
+      "description": "A reread of private cumulative notes elided part of lines 50-61. The notes are not input evidence. The interval was reread completely.",
+      "path": "private-review121/j2/notes.md",
+      "requested_lines": [
+        1,
+        120
+      ],
+      "conservative_recovery_lines": [
+        50,
+        62
+      ],
+      "recovery_chunk": "40e1ef",
+      "recovered_in_full": true,
+      "unresolved_gap": false
+    }
+  ],
+  "rereads": [
+    {
+      "path": "review121-r2/input/blocks/block-01.txt",
+      "lines": [
+        129,
+        245
+      ],
+      "tool_chunk": "d75284",
+      "truncated": false,
+      "purpose": "T1 recovery"
+    },
+    {
+      "path": "review121-r2/input/blocks/block-01.txt",
+      "lines": [
+        1,
+        128
+      ],
+      "tool_chunk": "06e01f",
+      "truncated": false,
+      "purpose": "final normative and scope audit"
+    },
+    {
+      "path": "review121-r2/input/reuse-blocks/reuse-16.txt",
+      "lines": [
+        1,
+        54
+      ],
+      "tool_chunk": "06e01f",
+      "truncated": false,
+      "purpose": "complete final reuse confirmation"
+    },
+    {
+      "path": "review121-r2/input/blocks/block-02.txt",
+      "lines": [
+        1,
+        92
+      ],
+      "tool_chunk": "ff65e6",
+      "truncated": false,
+      "purpose": "final Surface body audit"
+    },
+    {
+      "path": "private-review121/j2/notes.md",
+      "lines": [
+        50,
+        62
+      ],
+      "tool_chunk": "40e1ef",
+      "truncated": false,
+      "purpose": "T2 recovery"
+    },
+    {
+      "path": "private-review121/private-message-r2.md",
+      "lines": [
+        1,
+        15
+      ],
+      "tool_chunk": "619111",
+      "truncated": false,
+      "purpose": "final reserved compatibility audit; content remains private"
+    },
+    {
+      "path": "private-review121/S1-04-D02.json",
+      "lines": [
+        1,
+        17
+      ],
+      "tool_chunk": "619111",
+      "truncated": false,
+      "purpose": "final reserved compatibility audit; content remains private"
+    },
+    {
+      "path": "private-review121/S1-04-D03.json",
+      "lines": [
+        1,
+        17
+      ],
+      "tool_chunk": "619111",
+      "truncated": false,
+      "purpose": "final reserved compatibility audit; content remains private"
+    },
+    {
+      "path": "private-review121/S1-04-D09.json",
+      "lines": [
+        1,
+        17
+      ],
+      "tool_chunk": "619111",
+      "truncated": false,
+      "purpose": "final reserved compatibility audit; content remains private"
+    }
+  ],
+  "body_identity_checks": [
+    {
+      "key": "s1.api.schema-contracts",
+      "bytes": 10075,
+      "sha256": "1206109b07417146217dedcdf90904f2df18efbad8b6a5dd48e5663d04fe9858",
+      "matches_expected": true
+    },
+    {
+      "key": "s1.api.session-contract",
+      "bytes": 7039,
+      "sha256": "ed01b806b845da757893e112a57cd0e8604c3daba81e58f86922ecf4c313d745",
+      "matches_expected": true
+    },
+    {
+      "key": "s1.api.surface-disposition",
+      "bytes": 11282,
+      "sha256": "76f690e740435f97754fabc330113fe0b435d971cb77e7db473d57b3ea628c07",
+      "matches_expected": true
+    }
+  ],
+  "concatenation_identity_checks": [
+    {
+      "group": "original_blocks",
+      "files": 21,
+      "bytes": 592370,
+      "sha256": "7381d200e2e581baa93227a696955821115c40af84159bc78df680a4c56af664",
+      "matches_expected": true,
+      "purpose": "identity only; not a reading substitute"
+    },
+    {
+      "group": "literal_reuses",
+      "files": 16,
+      "bytes": 465874,
+      "sha256": "f5e4d96a33793923cb203ce1b76dca0ff39051c7c961ef1602292ed74e813183",
+      "matches_expected": true,
+      "purpose": "identity only; not a reading substitute"
+    }
+  ],
+  "totals": {
+    "public_files": 37,
+    "private_input_files": 4,
+    "input_files": 41,
+    "public_bytes": 1058244,
+    "private_input_bytes": 5064,
+    "all_input_bytes": 1063308,
+    "all_input_lines": 23946,
+    "initial_reads_complete": true,
+    "truncated_initial_input_reads": 0,
+    "voluntary_input_reread_truncations": 1,
+    "own_notes_reread_truncations": 1,
+    "unresolved_truncations": 0
+  },
+  "coverage_attestation": "All 37 designated public blocks and all four designated private inputs were displayed and comprehended in full. Cumulative notes retained anchors across compaction. Hash checks confirm identity only; source identities and producer read-status records are not treated as my reading of untransmitted source files.",
+  "not_read": [
+    "review121-r2/input/reconstruction.json",
+    "CURRENT.md",
+    "J1 outputs",
+    "prior judge opinions",
+    "untransmitted component JSON supersets"
+  ],
+  "process": {
+    "round_is_new": true,
+    "inherited_votes": false,
+    "inherited_reading": false,
+    "product_execution": false,
+    "new_source_collection": false,
+    "source_or_input_changes": false,
+    "tool_use": "local frozen-byte display, identity checks, and own notes/reports only",
+    "original_tool_free_role_literal_compliance": false,
+    "resume_snapshot_only": "bdde4d70f96972b28283684604f73546004b3306",
+    "dispatch_commit_receipt_supplied": false
+  }
+}

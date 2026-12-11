@@ -1,0 +1,536 @@
+| `s1.api.surface-disposition` | `packages/client/src/generated/models.ts` | `898d477cdba99d8a5cdd1db933abdc52440ec30b` | `92d3ef36f61d63e0606fa8b9147019448b9a7db70315fa05c92c5e4eb60c69bf` | 1725 | S1-120 O-69, S1-120 I-ADDITIONAL, S121-E040 |
+
+| `s1.api.surface-disposition` | `packages/client/src/generated/atlas.ts` | `6b15bdaab8879c58fcbf584322f860c61f984e20` | `47ed3094bd9236c8ef2bc5151da54f7d34c58b7d772bb2267fc46be37decad18` | 18145 | S1-120 O-69, S1-120 I-ADDITIONAL, S121-E040 |
+
+| `s1.api.surface-disposition` | `packages/client/src/generated/activity.ts` | `ecc019cc6a1c2ab9d296d4b059951bccc5650d6b` | `f7502c2bff10f3f9c915da1a4787b40a05d367a952f47a8f8631cdf422f803a0` | 4775 | S1-120 O-69, S1-120 I-ADDITIONAL, S121-E040 |
+
+| `s1.api.surface-disposition` | `packages/client/src/generated/models-types.ts` | `cdcf9bfae773f97852d8af6bc58e7af374dfea38` | `b133ea1cb91a183c021acf595bcd41cefab341f1b886884870d2e2f3ad0d7181` | 13933 | S1-120 O-69, S1-120 I-ADDITIONAL, S121-E040 |
+
+| `s1.api.surface-disposition` | `packages/client/src/generated/atlas-types.ts` | `eded07d611e627918205cf7fbdd909ec45314240` | `de3fa9315261b425e94d4dc7243b949cf34ed1424f8dc29b90157a8c18ec9b9c` | 1890 | S1-120 O-69, S1-120 I-ADDITIONAL, S121-E040 |
+
+| `s1.api.surface-disposition` | `packages/client/src/generated/atlas-types-part-1.ts` | `373f731b003a168adf726d03cfc6a2436d1b6008` | `b5b5700568db56aad2fdd6c2bef72b5bec08e4b2fd9e712643dcf7ca83a56d90` | 13740 | S1-120 O-69, S1-120 I-ADDITIONAL, S121-E040 |
+
+| `s1.api.surface-disposition` | `packages/client/src/generated/atlas-types-part-2.ts` | `24dc2f7e2fb813910c439ca8025f677fdf622fbd` | `09f16344c12cd9288514703e9f7af2285996357610e62a6d41460f5ccfd6e835` | 9729 | S1-120 O-69, S1-120 I-ADDITIONAL, S121-E040 |
+
+| `s1.api.surface-disposition` | `packages/client/src/generated/atlas-types-part-3.ts` | `ae6f356b9fe5f9fc286d22dff2d9b01c249f3239` | `6f4119b27ea023512c9a0c9606491b9264c750e44c1fdc4151ccdd6859230422` | 10728 | S1-120 O-69, S1-120 I-ADDITIONAL, S121-E040 |
+
+| `s1.api.surface-disposition` | `packages/client/src/generated/atlas-types-part-4.ts` | `a529cd150778b45c58846e42e17ddd2e5038fe85` | `912387b2b9d90166ec9a93446506da6ac9b54bdb993525cdd56ef7c22d28d518` | 10477 | S1-120 O-69, S1-120 I-ADDITIONAL, S121-E040 |
+
+| `s1.api.surface-disposition` | `packages/client/src/generated/atlas-types-part-5.ts` | `1f27eb529ecd0df2ea3edc515710742f501512b0` | `8f67d13d10faa6c352232caa04e465027c93441179b765105834fc20790e9a9b` | 11209 | S1-120 O-69, S1-120 I-ADDITIONAL, S121-E040 |
+
+| `s1.api.surface-disposition` | `packages/client/src/generated/atlas-types-part-6.ts` | `412c1d8c04ffa255d2ba19045723fc4cf7ba26e1` | `c635f0058e9435435c05e631090f1f1aeef3a1f8faa17b508cd9778dddefa302` | 12790 | S1-120 O-69, S1-120 I-ADDITIONAL, S121-E040 |
+
+| `s1.api.surface-disposition` | `packages/client/src/generated/atlas-types-part-7.ts` | `78185ee1f15df9858117e5cebe04951ff6aefc3d` | `7d3600b901fdc06053cb1b797850415e5096388a156bd5a671b9bec7cb3fc29f` | 6961 | S1-120 O-69, S1-120 I-ADDITIONAL, S121-E040 |
+
+| `s1.api.surface-disposition` | `packages/client/src/generated/activity-types.ts` | `b574ffce31983a271a26675ebd1b79c7080a37cf` | `6dd6d1ecc161e2dbb00d39d390db041321fb63c5b85d30ffcaeab587794167d9` | 570 | S1-120 O-69, S1-120 I-ADDITIONAL, S121-E040 |
+
+| `s1.api.surface-disposition` | `packages/client/src/generated/activity-types-part-1.ts` | `8ea197cda76424ae91473eb5e08f184a1490edc9` | `87fbd0442ab33be426874f582adb7de3fcc50ca120e2560951107ac5769d60b1` | 10761 | S1-120 O-69, S1-120 I-ADDITIONAL, S121-E040 |
+
+| `s1.api.surface-disposition` | `packages/client/src/generated/activity-types-part-2.ts` | `ed71d06648f3f5cf811a59a7ab25355cb34050be` | `443c91ae78dda2c4f14e7ebef187cb074b6f02ccd469e192dec0bbe09682fed8` | 3629 | S1-120 O-69, S1-120 I-ADDITIONAL, S121-E040 |
+
+| `s1.api.surface-disposition` | `packages/client/src/generated-effect/models.ts` | `428fa889898ece088f863122e9bf06326cba0576` | `37355b8ff512eab2eac856b82189d976a5fb1edbd59990b82e86e6f878e837ce` | 2110 | S1-120 O-69, S1-120 I-ADDITIONAL, S121-E040 |
+
+| `s1.api.surface-disposition` | `packages/client/src/generated-effect/atlas.ts` | `f5680aaca44edae996994d240d755e3be691e1b7` | `d00d792e4498fe7bef43b77a06a82e180c33d503ecf3d207c64c54fd2011cfd3` | 24789 | S1-120 O-69, S1-120 I-ADDITIONAL, S121-E040 |
+
+| `s1.api.surface-disposition` | `packages/client/src/generated-effect/activity.ts` | `12254a627c3fcf1e716ec01a3f90a8881c68461d` | `0194301270ba238f79332d4e4dbed709b4b205f34005f2aba5c12bef74ab65e7` | 3647 | S1-120 O-69, S1-120 I-ADDITIONAL, S121-E040 |
+
+Separate documentary provenance obligations (not current product files):
+
+```json
+[
+  {
+    "artifacts": [
+      "s1.api.schema-contracts",
+      "s1.api.surface-disposition"
+    ],
+    "record": "docs/atlas-genesis-requalification/s1-locator-and-reuse-overlay-62.json",
+    "commit": "19f7e349f291c7e40627dd33566f2725027c737f",
+    "sha256": "572d9b41209be2b8cb3121795bd725bf45c5e96143fb0bfc0000128fab011d9c",
+    "native_binding": "MANDATORY_DOCUMENTARY_PROVENANCE_NOT_BOUND"
+  },
+  {
+    "artifacts": [
+      "s1.api.surface-disposition"
+    ],
+    "record": "docs/atlas-genesis-requalification/s1-review-counter-evidence-118.json",
+    "commit": "efee531e82109807998de5cc4ba5d130bdfbc251",
+    "git_blob_sha": "35bf11da5cba3c11b739ee96d701dab72a876608",
+    "sha256": "dfe5e2552fbf2131c3e1870044a410c30e6b2fca0bd7f32207ccaef62d821190",
+    "byte_length": 443464,
+    "native_binding": "MANDATORY_DOCUMENTARY_PROVENANCE_NOT_BOUND",
+    "reason": "Existing counts and supporting source population; no recount in 121."
+  }
+]
+```
+
+## Dispatch and decision boundary
+
+No 121 text in this component has yet been sent to either judge. The final assembled packet and partition plan must state actual delivered units. No oracle is present here. No test, build, generation, product call, runtime observer, native binding, reader/consumer experiment, publication or activation occurred. Historical obligations and current targeted holds remain visible for independent judgment of the exact frozen bodies.
+
+
+# S1-121 contracts evidence component — prepared, not dispatched
+
+Current C `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; historical H `1cde2ff7a71bcf7aecb5d030917b577165135d38`. These are literal source excerpts and reproducible complete file-local diffs. They are not product execution, independent judgments, native admission or current lifecycle certification. The two Core Session excerpts remain targeted. Source and contract facts, annotations, delegated implementations and historical reading receipts must remain distinguishable.
+
+Existing exact evidence already delivered to the same pair may be reused only through the separately assembled transport-aware reuse map. Nothing in this component claims the judges have received its bytes.
+
+## Source identities
+
+| ID | Pin | Path | Git blob | SHA-256 | Bytes |
+| --- | --- | --- | --- | --- | ---: |
+| C121-S001 | C | `packages/schema/src/session-id.ts` | `3603ebe703b7b350018626a74e794f94e33079a3` | `e9bf2bb2382af14577371b17b22b36f07ef6cf97923e655935fde0460ec3bdc6` | 473 |
+| C121-S002 | C | `packages/schema/src/prompt.ts` | `376700cc7a6ccc0613da1ff470b00aeba803a74e` | `d1fc8764053e3c6b07791cd7f1f319e9c8b9a5942af04432c53a622af0f486a6` | 1865 |
+| C121-S003 | C | `packages/schema/src/prompt-input.ts` | `f2a0d460dfdd10275fc7b7c3e13c49ec80151e64` | `f8c6363251babacd5dfc0c5e5e7413e0efd44bd6f56612a380286f61df23ba46` | 900 |
+| C121-S004 | C | `packages/schema/src/session-input.ts` | `b024750506e151e7f14f559f979e5c52d46e3833` | `aeae0e88eb8aaa03992876b58df863621527f77e2460ca0bf0f95139de936d6c` | 931 |
+| C121-S005 | C | `packages/schema/src/session-delivery.ts` | `9b678dabf9f910b173f2b2cfddebacbd11922264` | `6c711801312cf2512c46695e44dfcba86f0e9cf9b8485aed4b435adcdba23528` | 192 |
+| C121-S006 | C | `packages/schema/src/session-message.ts` | `7d5c2866f2a2ad6de9e058bfb447cd9d3fdc852c` | `afd006fa249a3f3cfa9d5ebfcf2c6474a8ec1a2bb0ee40b661cfa9592e1e893a` | 8666 |
+| C121-S007 | C | `packages/schema/src/session-status-event.ts` | `f6a3022bcb1d87dfe5c5d07be65588e225f6fe5b` | `cd830c1b76da63431dd59eee7965fa5b9f14cb5d3cea6823f542c4717b3a16ff` | 1197 |
+| C121-S008 | C | `packages/schema/src/agent.ts` | `1b64cbbe1f26ac6fe217c5e6e2cff5c8e565ac74` | `1428e30e5abf77a0c2c5de85a1e866d211c61daa630bb701438969d7c8f1d8bd` | 2822 |
+| C121-S009 | C | `packages/schema/src/llm.ts` | `2e0e476785d966e25f474ad18f0746925cdfd4ac` | `2e4674f0231cffde58ad8a84620a96e7af159e397022a41f3948a60023e78efa` | 2089 |
+| C121-S010 | C | `packages/schema/src/model.ts` | `d14f8da9628499f8e9f6f8b5877c9e88903371d9` | `ec20224d23df14ed691f438718c5c69afeae29adff3724ca791edfbf09a3a718` | 3225 |
+| C121-S011 | C | `packages/schema/src/atlas-review.ts` | `11d083ab7df9d6d4aa5800f78b4f8010e9cc84b4` | `cfc6a6a376ad087322219e94488d9c0e5854c89d09701b7ae4ff0238506b875a` | 3726 |
+| C121-S012 | C | `packages/schema/src/atlas-screen.ts` | `894f650e17831e8ab650f33a7595576551c7fba8` | `c03d20990083ed0b23978105c723f2a2fea07e14c96385d9a459aaf5f2b058db` | 14205 |
+| C121-S013 | C | `packages/schema/src/board-queue.ts` | `1f2c463fbd299001ca738f7ce004e0c586a3b6f3` | `cf9d3b50aa410039bef59eb26ee3403efcb053b464ad5f3a09c225914972fa13` | 6534 |
+| C121-S014 | C | `packages/schema/src/lean-engine.ts` | `96a38c7cf2b44642ab4495cca7fc6850055fc3ab` | `ebd795232db31ba802839cc55c7232d8cbfda183052e4c61d337e9634a6f616f` | 867 |
+| C121-S015 | C | `packages/schema/src/skill.ts` | `32b8818b030402c63b9e5f49c11a92eff4aeebca` | `656a7d847b2b1b4f4acd19c2a5fa02d26488fb5fbdc1ef3dd31eb76bc6801518` | 3260 |
+| C121-S016 | C | `packages/schema/src/permission.ts` | `7ad72fc045a44a01ca522842278c0a32a6e0b4de` | `554453daf0366b883193ea7398dd1e471be2b425161b6c89fb4831f1e64a3a18` | 3155 |
+| C121-S017 | C | `packages/schema/src/rag-studio.ts` | `b961fae706a53c44d1607ad8e4ee18564f18f642` | `e7783b3c2162dc3fca7ebf1566eaa0355b97235c4ea84e7bf9fd7a85549af60e` | 7377 |
+| C121-S018 | C | `packages/schema/src/index.ts` | `08b876d67435a10d5099af6d9675e95d619c42fa` | `cd037907b4534d9e39bc86b9ac1a264825b79013963b029554672f94b5ee4fd1` | 1711 |
+| C121-S019 | C | `packages/schema/src/board.ts` | `8b985c9e987d469ee2c6a267e142d7ae14ae390a` | `df82fdb0a929df78052beb6e36aca5fdd10276191cce5e40fb4b2521910ca728` | 32454 |
+| C121-S020 | C | `packages/schema/src/session-event.ts` | `3a4a13afdcadfca857415de1cbaa7efe1e4411e5` | `95e491153b00b10877eae4bbf980ba10a8501c6dccd3c9bb94e538e39240fd3e` | 15647 |
+| C121-S021 | C | `packages/schema/src/maestro-event.ts` | `e6b614beca3af95b53e294055af2e3a885794f27` | `d0074f12acb611f548590735c59ee23562c6ab9bcbd7b029d9fc3f775b1da015` | 25699 |
+| C121-S022 | H | `packages/schema/AGENTS.md` | `88ff8b244e3fca3c8b23950514b7eff3cf37e85b` | `ca79ab26b6eb07d1ed35a76851852d69475ec554dad7624714d3e47c15dce057` | 5640 |
+| C121-S023 | C | `packages/schema/AGENTS.md` | `2dc577ff394a02b4c6812d78e23ef43da869f850` | `515ca4cf2fbacb438bbb24c457e33103d212ab2398a9992617c99bae89398c18` | 6040 |
+| C121-S024 | H | `packages/schema/src/agent.ts` | `6d20c9672dd5d72fcca1ef86593199673b742acb` | `af5eb18c92b031ccac8b44c48d260e2f5edb4913c0e789763ecbda21922266eb` | 2654 |
+| C121-S025 | H | `packages/schema/src/atlas-review.ts` | `55c49f96b1b4d4ad187cef5d056e96a555c90a33` | `7f0c69058477f6860f34dc88ef183bc273e337f92ae8dc43aa31e8caaeef0ca8` | 3495 |
+| C121-S026 | H | `packages/schema/src/atlas-screen.ts` | `e1709c1d7f25b68a8c7e2e0a86388994703112c6` | `98bcb28c924bf204251cbbb0d4f47d0210d10e07f138fd2186dcc9350daa3fea` | 12468 |
+| C121-S027 | H | `packages/schema/src/board-queue.ts` | `69f607bb08fda8f0bd4530ce31655009d477abc1` | `393a085abeddbbcdba2cbdfff023a114f525d402cc531a3b75e94036893693d6` | 5391 |
+| C121-S028 | H | `packages/schema/src/board.ts` | `a6c4f61ba821da08f9b972df0236dc5cbfc7eb5a` | `2bc0209c7133f1210ee4dc380742b297c280a1a1b18244eb2c0f5f2de0b0df43` | 31577 |
+| C121-S029 | H | `packages/schema/src/durable-event-manifest.ts` | `e9c9f78dd4defc0bf2299ac2f9214d45fd67ead9` | `2a0b5b89a473f63224587645033ec95124e684d31669ffe54d7de719bfa0cf1f` | 635 |
+| C121-S030 | C | `packages/schema/src/durable-event-manifest.ts` | `5cae2642fa7997a9f845464c4073533bfe79390b` | `2e7387c7039c94f398e504fd2e53449d40e7ef614e73eb2c774b8619848410a6` | 738 |
+| C121-S031 | H | `packages/schema/src/index.ts` | `cfd60052ec047b947dd7c9cb9bc534cc02b9d1c5` | `75954b80578c1daf1edd4736ae6447b08d928dc8a076ac85ac09997202b068dc` | 1554 |
+| C121-S032 | H | `packages/schema/src/lean-engine.ts` | `e18ba44de9dcc2dbeb674f7fb90c2897f731bb43` | `9aa2cb9bcb69da5d6e6ea6a3e16a4c3d19d776e5c89a14f177baa202a044c5da` | 584 |
+| C121-S033 | H | `packages/schema/src/llm.ts` | `44101dd87671745c56151d74417a9e6ba6ade97d` | `2fe451dc9d1c854d6aeaa64a61a25df3d1c4886de36ac3217a04f99a8d14a527` | 1091 |
+| C121-S034 | H | `packages/schema/src/maestro-event.ts` | `e4792cc8bbbdf6d11b8caf503fbd09b0b2688fb2` | `d1d4ff601b422f55e6579f06b79805af24bdccda295fdcaa70b038afef0cdb8c` | 28276 |
+| C121-S035 | H | `packages/schema/src/model.ts` | `10fa175e247bfcbaa968e41fd7d61bd57945896a` | `cd7717a4699cb24ce617f66352e77981281d0ff1af2b0f52dac8bbfd6d150e84` | 3005 |
+| C121-S036 | H | `packages/schema/src/permission.ts` | `17e4e4060b246d488c16cad4404a4bed956d8457` | `21d4bd4fae0f63d6c254b85160a5dbe2e9f5d136a7460ed715f57adc9fcffb43` | 2906 |
+| C121-S037 | H | `packages/schema/src/rag-studio.ts` | `b553ee9dc72cbb7d87ff01eba7cb7608a5ab89df` | `948d52ca2c846da8059bb297a8e564aa82e5cec5dc1edf97906eb010f71b9918` | 6596 |
+| C121-S038 | H | `packages/schema/src/session-event.ts` | `e314b7942bd0d7d56328a27d2cc11a0fa53da481` | `790f1b779fda44be41138208c7b855fcf2e5ab3ff84070307155d7025b6b855d` | 15257 |
+| C121-S039 | H | `packages/schema/src/session-message.ts` | `62aeee3e61a1a2c3dcb0b6de15711357093f7e79` | `abcc5bf88ad6763156d9bea5499a9d552567cfc84a6d7005722c0d7d692aaec8` | 8356 |
+| C121-S040 | H | `packages/schema/src/skill.ts` | `6289f4503125ae14390871cc26bed114012f6b33` | `0e808d17b84e5435dcdf6e89ef41a6f9830f158772212d2dcf154b5e63de46b5` | 2822 |
+| C121-S041 | H | `packages/schema/test/event-manifest.test.ts` | `56a580d0bd23325efe83eb73c61e200b1fb11153` | `3a4b12f9e7b14a06e401c352a55b4821aa252effc9676c9a91d49358f9f8b829` | 13973 |
+| C121-S042 | C | `packages/schema/test/event-manifest.test.ts` | `ba3ab8ba25240a99915f7c301b375c0f49d629e2` | `d018ac764abc5cd42ebf9a1f5407568cf2c2e3379e54a01cc8f6a21935e323fd` | 14513 |
+| C121-S043 | C | `packages/schema/test/compatibility.test.ts` | `fa2cf265c429fca3a47075bc394b80602c3fcf54` | `bef3f4aa093b08bdf184d2e1f1ecf840af44cb5f6649313b021078dc313788ec` | 358 |
+| C121-S044 | C | `packages/schema/test/contract-hygiene.test.ts` | `c10c1ff7b7ea321d141959ad05f1c3c21a84cd08` | `02e5e3302c00d66488abbea4595f6c036030c70c602c8e8ab9898b8558141611` | 2964 |
+| C121-S045 | C | `packages/protocol/src/groups/session.ts` | `e1eb2c953daf8022322746dfa92c17d4691f4e3d` | `c3eda539c02b7bd3f363852298da9357b1b279b140e4a0d22608899ebb70e0eb` | 30629 |
+| C121-S046 | H | `packages/protocol/src/groups/session.ts` | `5830f50001c8dc01227a920f04276054c0e29570` | `2dad331fa3b169d4eff2f870b70a4524f24497cb4a08dda3ee4a09cf3783af1f` | 29273 |
+| C121-S047 | C | `packages/server/src/handlers/session.ts` | `12e8fc632a567d30c275ae5a83673a3dd4d73a78` | `945eb380300bf45fb4a895028b4d3faeb0e23c118c9a4c6069bec01f11d1f5f4` | 29133 |
+| C121-S048 | H | `packages/server/src/handlers/session.ts` | `1ce1cd359f5c9bbfc12122fad3d4439655a1e5bb` | `8acca2bd207b45968d1540300fe7395a755249bd08ad1168d80a63863ded5b9e` | 27133 |
+| C121-S049 | C | `packages/protocol/src/groups/message.ts` | `60705d39526291ae4e58471447eedbe1af994e32` | `c62fa47f9fc136ecf8692c81af59704a29e3f9635ab679d1a441afc092cbb660` | 2213 |
+| C121-S050 | H | `packages/protocol/src/groups/message.ts` | `60705d39526291ae4e58471447eedbe1af994e32` | `c62fa47f9fc136ecf8692c81af59704a29e3f9635ab679d1a441afc092cbb660` | 2213 |
+| C121-S051 | C | `packages/server/src/handlers/message.ts` | `76f2a2583525f1a8e45be6f0121c4870d0ea9f7a` | `d94cf0944d4fe32aa66cda511d0d49da8ca2aa0135a19791433e334e0415e5cc` | 3210 |
+| C121-S052 | H | `packages/server/src/handlers/message.ts` | `76f2a2583525f1a8e45be6f0121c4870d0ea9f7a` | `d94cf0944d4fe32aa66cda511d0d49da8ca2aa0135a19791433e334e0415e5cc` | 3210 |
+| C121-S053 | C | `packages/core/src/session/store.ts` | `69793447f694d7ba2fdd3993e238670571985002` | `3aae03c5aeb1dbf2cc5dd41e110ce11071d5613b981254030fb7365f7cc7d8ff` | 11518 |
+| C121-S054 | H | `packages/core/src/session/store.ts` | `1e44d051f1a51b816bfeb96ce46dbc0747d07aff` | `2532e550ec0d74f7b07c33560651db176479d6b9d827fdc19d1d1198ba0628de` | 4422 |
+| C121-S055 | H | `packages/core/src/session.ts` | `402a192a69bcad6a4b08c695657e24ff5e335f93` | `d8c38d46bc6b78ec23d7dae7525fa2ad4c4f07f3f6b5963248e0a0e96d1fbe58` | 34126 |
+| C121-S056 | C | `packages/core/src/session.ts` | `db49906e278d66d48c4384994898f8bb36b1769f` | `70e33d35faa4ccff8946affc78df2e14b06896bf02331a31e3c5fee9b38302a3` | 39866 |
+| C121-S057 | C | `packages/core/vendor/README.md` | `ee3e8515694a7a5588f7aed14ce39096a186b410` | `b5f49e40a5b64676a3f8196e1350a5514418ce914e8065d99a7bda872c91715c` | 2916 |
+
+### C121-E001 — Complete literal file
+
+C121-S001 `packages/schema/src/session-id.ts` at `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; lines 1–15; UTF-8 bytes [0,473); excerpt SHA-256 `e9bf2bb2382af14577371b17b22b36f07ef6cf97923e655935fde0460ec3bdc6`.
+
+```typescript
+import { Schema } from "effect"
+import { descending } from "./identifier"
+import { statics } from "./schema"
+
+export const SessionID = Schema.String.check(Schema.isStartsWith("ses")).pipe(
+  Schema.brand("SessionID"),
+  statics((schema) => {
+    const create = () => schema.make("ses_" + descending())
+    return {
+      create,
+      descending: (id?: string) => (id === undefined ? create() : schema.make(id)),
+    }
+  }),
+)
+export type SessionID = typeof SessionID.Type
+```
+
+### C121-E002 — Complete literal file
+
+C121-S002 `packages/schema/src/prompt.ts` at `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; lines 1–57; UTF-8 bytes [0,1865); excerpt SHA-256 `d1fc8764053e3c6b07791cd7f1f319e9c8b9a5942af04432c53a622af0f486a6`.
+
+```typescript
+import { Schema } from "effect"
+import { optional } from "./schema"
+import { statics } from "./schema"
+
+export interface Source extends Schema.Schema.Type<typeof Source> {}
+export const Source = Schema.Struct({
+  start: Schema.Finite,
+  end: Schema.Finite,
+  text: Schema.String,
+}).annotate({ identifier: "Prompt.Source" })
+
+export interface FileAttachment extends Schema.Schema.Type<typeof FileAttachment> {}
+export const FileAttachment = Schema.Struct({
+  uri: Schema.String,
+  mime: Schema.String,
+  name: Schema.String.pipe(optional),
+  description: Schema.String.pipe(optional),
+  source: Source.pipe(optional),
+})
+  .annotate({ identifier: "Prompt.FileAttachment" })
+  .pipe(
+    statics((schema) => ({
+      create: (input: FileAttachment) =>
+        schema.make({
+          uri: input.uri,
+          mime: input.mime,
+          name: input.name,
+          description: input.description,
+          source: input.source,
+        }),
+    })),
+  )
+
+export interface AgentAttachment extends Schema.Schema.Type<typeof AgentAttachment> {}
+export const AgentAttachment = Schema.Struct({
+  name: Schema.String,
+  source: Source.pipe(optional),
+}).annotate({ identifier: "Prompt.AgentAttachment" })
+
+export interface Prompt extends Schema.Schema.Type<typeof Prompt> {}
+export const Prompt = Schema.Struct({
+  text: Schema.String,
+  files: Schema.Array(FileAttachment).pipe(optional),
+  agents: Schema.Array(AgentAttachment).pipe(optional),
+})
+  .annotate({ identifier: "Prompt" })
+  .pipe(
+    statics((schema) => ({
+      equivalence: Schema.toEquivalence(schema),
+      fromUserMessage: (input: Pick<Prompt, "text" | "files" | "agents">) =>
+        schema.make({
+          text: input.text,
+          ...(input.files === undefined ? {} : { files: input.files }),
+          ...(input.agents === undefined ? {} : { agents: input.agents }),
+        }),
+    })),
+  )
+```
+
+### C121-E003 — Complete literal file
+
+C121-S003 `packages/schema/src/prompt-input.ts` at `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; lines 1–26; UTF-8 bytes [0,900); excerpt SHA-256 `f8c6363251babacd5dfc0c5e5e7413e0efd44bd6f56612a380286f61df23ba46`.
+
+```typescript
+export * as PromptInput from "./prompt-input"
+
+import { Schema } from "effect"
+import { AgentAttachment, Source } from "./prompt"
+import { optional, statics } from "./schema"
+
+export interface FileAttachment extends Schema.Schema.Type<typeof FileAttachment> {}
+export const FileAttachment = Schema.Struct({
+  uri: Schema.String,
+  name: Schema.String.pipe(optional),
+  description: Schema.String.pipe(optional),
+  source: Source.pipe(optional),
+})
+  .annotate({ identifier: "PromptInput.FileAttachment" })
+  .pipe(
+    statics((schema) => ({
+      create: (input: FileAttachment) => schema.make(input),
+    })),
+  )
+
+export interface Prompt extends Schema.Schema.Type<typeof Prompt> {}
+export const Prompt = Schema.Struct({
+  text: Schema.String,
+  files: Schema.Array(FileAttachment).pipe(optional),
+  agents: Schema.Array(AgentAttachment).pipe(optional),
+}).annotate({ identifier: "PromptInput" })
+```
+
+### C121-E004 — Complete literal file
+
+C121-S004 `packages/schema/src/session-input.ts` at `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; lines 1–25; UTF-8 bytes [0,931); excerpt SHA-256 `aeae0e88eb8aaa03992876b58df863621527f77e2460ca0bf0f95139de936d6c`.
+
+```typescript
+export * as SessionInput from "./session-input"
+
+import { Schema } from "effect"
+import { optional } from "./schema"
+import { Prompt } from "./prompt"
+import { PromptContext } from "./prompt-context"
+import { DateTimeUtcFromMillis, NonNegativeInt } from "./schema"
+import { SessionDelivery } from "./session-delivery"
+import { SessionID } from "./session-id"
+import { SessionMessage } from "./session-message"
+
+export const Delivery = SessionDelivery.Delivery
+export type Delivery = SessionDelivery.Delivery
+
+export interface Admitted extends Schema.Schema.Type<typeof Admitted> {}
+export const Admitted = Schema.Struct({
+  admittedSeq: NonNegativeInt,
+  id: SessionMessage.ID,
+  sessionID: SessionID,
+  prompt: Prompt,
+  promptContext: PromptContext.Info.pipe(optional),
+  delivery: Delivery,
+  timeCreated: DateTimeUtcFromMillis,
+  promotedSeq: NonNegativeInt.pipe(optional),
+}).annotate({ identifier: "SessionInput.Admitted" })
+```
+
+### C121-E005 — Complete literal file
+
+C121-S005 `packages/schema/src/session-delivery.ts` at `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; lines 1–6; UTF-8 bytes [0,192); excerpt SHA-256 `6c711801312cf2512c46695e44dfcba86f0e9cf9b8485aed4b435adcdba23528`.
+
+```typescript
+export * as SessionDelivery from "./session-delivery"
+
+import { Schema } from "effect"
+
+export const Delivery = Schema.Literals(["steer", "queue"])
+export type Delivery = typeof Delivery.Type
+```
+
+### C121-E006 — Complete literal file
+
+C121-S006 `packages/schema/src/session-message.ts` at `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; lines 1–223; UTF-8 bytes [0,8666); excerpt SHA-256 `afd006fa249a3f3cfa9d5ebfcf2c6474a8ec1a2bb0ee40b661cfa9592e1e893a`.
+
+```typescript
+export * as SessionMessage from "./session-message"
+
+import { Schema } from "effect"
+import { optional } from "./schema"
+import { ProviderMetadata, ToolContent } from "./llm"
+import { Model } from "./model"
+import { FileAttachment, Prompt } from "./prompt"
+import { DateTimeUtcFromMillis, RelativePath, statics } from "./schema"
+import { SessionID } from "./session-id"
+import { ascending } from "./identifier"
+import { PromptContext } from "./prompt-context"
+
+export const ID = Schema.String.check(Schema.isStartsWith("msg_")).pipe(
+  Schema.brand("Session.Message.ID"),
+  statics((schema) => ({ create: () => schema.make("msg_" + ascending()) })),
+)
+export type ID = typeof ID.Type
+
+export interface UnknownError extends Schema.Schema.Type<typeof UnknownError> {}
+export const UnknownError = Schema.Struct({
+  type: Schema.Literal("unknown"),
+  message: Schema.String,
+}).annotate({ identifier: "Session.Error.Unknown" })
+
+const Base = {
+  id: ID,
+  metadata: Schema.Record(Schema.String, Schema.Unknown).pipe(optional),
+  time: Schema.Struct({ created: DateTimeUtcFromMillis }),
+}
+
+export interface AgentSwitched extends Schema.Schema.Type<typeof AgentSwitched> {}
+export const AgentSwitched = Schema.Struct({
+  ...Base,
+  type: Schema.Literal("agent-switched"),
+  agent: Schema.String,
+}).annotate({ identifier: "Session.Message.AgentSwitched" })
+
+export interface ModelSwitched extends Schema.Schema.Type<typeof ModelSwitched> {}
+export const ModelSwitched = Schema.Struct({
+  ...Base,
+  type: Schema.Literal("model-switched"),
+  model: Model.Ref,
+}).annotate({ identifier: "Session.Message.ModelSwitched" })
+
+export interface User extends Schema.Schema.Type<typeof User> {}
+export const User = Schema.Struct({
+  ...Base,
+  text: Prompt.fields.text,
+  files: Prompt.fields.files,
+  agents: Prompt.fields.agents,
+  promptContext: PromptContext.Info.pipe(optional),
+  type: Schema.Literal("user"),
+}).annotate({ identifier: "Session.Message.User" })
+
+export interface Synthetic extends Schema.Schema.Type<typeof Synthetic> {}
+export const Synthetic = Schema.Struct({
+  ...Base,
+  sessionID: SessionID,
+  text: Schema.String,
+  files: Schema.Array(FileAttachment).pipe(optional),
+  type: Schema.Literal("synthetic"),
+}).annotate({ identifier: "Session.Message.Synthetic" })
+
+export interface System extends Schema.Schema.Type<typeof System> {}
+export const System = Schema.Struct({
+  ...Base,
+  type: Schema.Literal("system"),
+  text: Schema.String,
+}).annotate({ identifier: "Session.Message.System" })
+
+export interface Shell extends Schema.Schema.Type<typeof Shell> {}
+export const Shell = Schema.Struct({
+  ...Base,
+  type: Schema.Literal("shell"),
+  callID: Schema.String,
+  command: Schema.String,
+  output: Schema.String,
+  time: Schema.Struct({
+    created: DateTimeUtcFromMillis,
+    completed: DateTimeUtcFromMillis.pipe(optional),
+  }),
+}).annotate({ identifier: "Session.Message.Shell" })
+
+export interface ToolStatePending extends Schema.Schema.Type<typeof ToolStatePending> {}
+export const ToolStatePending = Schema.Struct({
+  status: Schema.Literal("pending"),
+  input: Schema.String,
+}).annotate({ identifier: "Session.Message.ToolState.Pending" })
+
+export interface ToolStateRunning extends Schema.Schema.Type<typeof ToolStateRunning> {}
+export const ToolStateRunning = Schema.Struct({
+  status: Schema.Literal("running"),
+  input: Schema.Record(Schema.String, Schema.Unknown),
+  structured: Schema.Record(Schema.String, Schema.Unknown),
+  content: ToolContent.pipe(Schema.Array),
+}).annotate({ identifier: "Session.Message.ToolState.Running" })
+
+export interface ToolStateCompleted extends Schema.Schema.Type<typeof ToolStateCompleted> {}
+export const ToolStateCompleted = Schema.Struct({
+  status: Schema.Literal("completed"),
+  input: Schema.Record(Schema.String, Schema.Unknown),
+  attachments: FileAttachment.pipe(Schema.Array, optional),
+  content: ToolContent.pipe(Schema.Array),
+  outputPaths: Schema.Array(Schema.String).pipe(optional),
+  structured: Schema.Record(Schema.String, Schema.Unknown),
+  result: Schema.Unknown.pipe(optional),
+  /** Host settlement facts that never reach the model, such as `lean` measurements. */
+  metadata: Schema.Record(Schema.String, Schema.Unknown).pipe(optional),
+}).annotate({ identifier: "Session.Message.ToolState.Completed" })
+
+export interface ToolStateError extends Schema.Schema.Type<typeof ToolStateError> {}
+export const ToolStateError = Schema.Struct({
+  status: Schema.Literal("error"),
+  input: Schema.Record(Schema.String, Schema.Unknown),
+  content: ToolContent.pipe(Schema.Array),
+  structured: Schema.Record(Schema.String, Schema.Unknown),
+  error: UnknownError,
+  result: Schema.Unknown.pipe(optional),
+  metadata: Schema.Record(Schema.String, Schema.Unknown).pipe(optional),
+}).annotate({ identifier: "Session.Message.ToolState.Error" })
+
+export const ToolState = Schema.Union([ToolStatePending, ToolStateRunning, ToolStateCompleted, ToolStateError]).pipe(
+  Schema.toTaggedUnion("status"),
+)
+export type ToolState = ToolStatePending | ToolStateRunning | ToolStateCompleted | ToolStateError
+
+export interface AssistantTool extends Schema.Schema.Type<typeof AssistantTool> {}
+export const AssistantTool = Schema.Struct({
+  type: Schema.Literal("tool"),
+  id: Schema.String,
+  name: Schema.String,
+  provider: Schema.Struct({
+    executed: Schema.Boolean,
+    metadata: ProviderMetadata.pipe(optional),
+    resultMetadata: ProviderMetadata.pipe(optional),
+  }).pipe(optional),
+  state: ToolState,
+  time: Schema.Struct({
+    created: DateTimeUtcFromMillis,
+    ran: DateTimeUtcFromMillis.pipe(optional),
+    completed: DateTimeUtcFromMillis.pipe(optional),
+    pruned: DateTimeUtcFromMillis.pipe(optional),
+  }),
+}).annotate({ identifier: "Session.Message.Assistant.Tool" })
+
+export interface AssistantText extends Schema.Schema.Type<typeof AssistantText> {}
+export const AssistantText = Schema.Struct({
+  type: Schema.Literal("text"),
+  id: Schema.String,
+  text: Schema.String,
+}).annotate({ identifier: "Session.Message.Assistant.Text" })
+
+export interface AssistantReasoning extends Schema.Schema.Type<typeof AssistantReasoning> {}
+export const AssistantReasoning = Schema.Struct({
+  type: Schema.Literal("reasoning"),
+  id: Schema.String,
+  text: Schema.String,
+  providerMetadata: ProviderMetadata.pipe(optional),
+  time: Schema.Struct({
+    created: DateTimeUtcFromMillis,
+    completed: DateTimeUtcFromMillis.pipe(optional),
+  }).pipe(optional),
+}).annotate({ identifier: "Session.Message.Assistant.Reasoning" })
+
+export const AssistantContent = Schema.Union([AssistantText, AssistantReasoning, AssistantTool]).pipe(
+  Schema.toTaggedUnion("type"),
+)
+export type AssistantContent = AssistantText | AssistantReasoning | AssistantTool
+
+export interface Assistant extends Schema.Schema.Type<typeof Assistant> {}
+/** Where the stored USD value came from, not an attestation of an invoiced charge. */
+export const CostSource = Schema.Literals(["provider", "catalog", "unavailable"]).annotate({ identifier: "Session.Message.CostSource" })
+export const Assistant = Schema.Struct({
+  ...Base,
+  type: Schema.Literal("assistant"),
+  agent: Schema.String,
+  model: Model.Ref,
+  content: AssistantContent.pipe(Schema.Array),
+  snapshot: Schema.Struct({
+    start: Schema.String.pipe(optional),
+    end: Schema.String.pipe(optional),
+    files: Schema.Array(RelativePath).pipe(optional),
+  }).pipe(optional),
+  finish: Schema.String.pipe(optional),
+  cost: Schema.Finite.pipe(optional),
+  costSource: CostSource.pipe(optional),
+  usageKnown: Schema.Boolean.pipe(optional),
+  tokens: Schema.Struct({
+    input: Schema.Finite,
+    output: Schema.Finite,
+    reasoning: Schema.Finite,
+    cache: Schema.Struct({ read: Schema.Finite, write: Schema.Finite }),
+  }).pipe(optional),
+  error: UnknownError.pipe(optional),
+  time: Schema.Struct({
+    created: DateTimeUtcFromMillis,
+    completed: DateTimeUtcFromMillis.pipe(optional),
+  }),
+}).annotate({ identifier: "Session.Message.Assistant" })
+
+export interface Compaction extends Schema.Schema.Type<typeof Compaction> {}
+export const Compaction = Schema.Struct({
+  type: Schema.Literal("compaction"),
+  reason: Schema.Literals(["auto", "manual"]),
+  summary: Schema.String,
+  recent: Schema.String,
+  ...Base,
+}).annotate({ identifier: "Session.Message.Compaction" })
+
+export const Message = Schema.Union([
+  AgentSwitched,
+  ModelSwitched,
+  User,
+  Synthetic,
+  System,
+  Shell,
+  Assistant,
+  Compaction,
+])
+  .pipe(Schema.toTaggedUnion("type"))
+  .annotate({ identifier: "Session.Message" })
+export type Message = AgentSwitched | ModelSwitched | User | Synthetic | System | Shell | Assistant | Compaction
+export type Type = Message["type"]
+```
+
+### C121-E007 — Complete literal file
+
+C121-S007 `packages/schema/src/session-status-event.ts` at `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; lines 1–51; UTF-8 bytes [0,1197); excerpt SHA-256 `cd830c1b76da63431dd59eee7965fa5b9f14cb5d3cea6823f542c4717b3a16ff`.
+

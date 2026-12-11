@@ -1,0 +1,768 @@
+
+## REUSE-119-E119-009
+
+{
+  "id": "REUSE-119-E119-009",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/protocol/src/groups/pty.ts",
+    "git_blob_sha": "e0ae521a1fd08e4bcbfeb80e40fae7faeb2ed587",
+    "sha256": "d56fbd02c7f9ffd4508fc42dd29042e2f2abc59b5ae9845c2cd3bf174fbfc157",
+    "byte_length": 5087,
+    "local_source_path": "_inputs/review119-current/packages/protocol/src/groups/pty.ts"
+  },
+  "byte_start": 3379,
+  "byte_end_exclusive": 5087,
+  "byte_length": 1708,
+  "sha256": "7f4fd97f52b5a79267643b8302e428b290ccc0ccda97ccd9819bad3d5561e5f2",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:789"
+}
+
+````
+  .add(
+    HttpApiEndpoint.post("pty.connectToken", "/api/pty/:ptyID/connect-token", {
+      params: { ptyID: Pty.ID },
+      query: LocationQuery,
+      success: Location.response(PtyTicket.ConnectToken),
+      error: [ForbiddenError, PtyNotFoundError],
+    })
+      .annotateMerge(locationQueryOpenApi)
+      .annotateMerge(
+        OpenApi.annotations({
+          identifier: "v2.pty.connectToken",
+          summary: "Create PTY WebSocket token",
+          description: "Create a short-lived single-use ticket for opening a PTY WebSocket connection.",
+        }),
+      ),
+  )
+  .add(
+    // Query fields are decoded in the raw handler after the existence check so a missing
+    // session responds with an empty 404 before any upgrade work.
+    HttpApiEndpoint.get("pty.connect", "/api/pty/:ptyID/connect", {
+      params: { ptyID: Pty.ID },
+      success: Schema.Boolean,
+      error: [ForbiddenError, PtyNotFoundError],
+    }).annotateMerge(
+      OpenApi.annotations({
+        identifier: "v2.pty.connect",
+        summary: "Connect to PTY session",
+        description: "Establish a WebSocket connection streaming PTY output and accepting terminal input.",
+        transform: (operation) => ({
+          ...operation,
+          "x-websocket": true,
+          parameters: [
+            ...(operation.parameters ?? []),
+            ...["location[directory]", "location[workspace]", "cursor", PTY_CONNECT_TICKET_QUERY].map((name) => ({
+              in: "query",
+              name,
+              schema: { type: "string" },
+            })),
+          ],
+        }),
+      }),
+    ),
+  )
+  .annotateMerge(OpenApi.annotations({ title: "pty", description: "Experimental location-scoped PTY routes." }))
+````
+
+## REUSE-119-E119-010
+
+{
+  "id": "REUSE-119-E119-010",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/server/src/handlers/capability-artifacts.ts",
+    "git_blob_sha": "2cc453644288633554afb624bee38619b4f242d3",
+    "sha256": "5813c82365535ef7b4cc126dd66e616811b70ab5f69abcf46ca8d1f212e044f8",
+    "byte_length": 8319,
+    "local_source_path": "_inputs/review119-current/packages/server/src/handlers/capability-artifacts.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 5353,
+  "byte_length": 5353,
+  "sha256": "9aa1dbe1f42608a6d4b09c5c8d3d25c2b72f12f03947e387d274b87d12da8c77",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:842"
+}
+
+````
+import { randomUUID } from "node:crypto"
+import { CapabilityArtifactManagement } from "@orchestra/core/capability/artifact/management"
+import { CapabilityArtifacts } from "@orchestra/core/capability/artifact/index"
+import { Database } from "@orchestra/core/database/database"
+import { ConflictError, ForbiddenError, InvalidRequestError, UnauthorizedError, UnknownError } from "@orchestra/protocol/errors"
+import { Capability } from "@orchestra/schema/capability"
+import { Cause, Context, Effect } from "effect"
+import { HttpServerResponse } from "effect/unstable/http"
+import { HttpApiBuilder } from "effect/unstable/httpapi"
+import { Api } from "../api"
+import { ServerContentTicket } from "../capability-content-ticket"
+import { RequestAuthority, capabilityError } from "../middleware/capability-authorization"
+import { ServerOperator } from "../operator"
+
+export const ArtifactWorktreeProvider = Context.Reference<CapabilityArtifacts.WorktreeProvider | undefined>(
+  "@orchestra/ServerArtifactWorktreeProvider", { defaultValue: () => undefined },
+)
+
+export const CapabilityArtifactsHandler = HttpApiBuilder.group(Api, "server.capability.artifacts", (handlers) =>
+  Effect.gen(function* () {
+    const operators = yield* ServerOperator.Service
+    const database = yield* Database.Service
+    const tickets = yield* ServerContentTicket.Service
+    const worktree = yield* ArtifactWorktreeProvider
+    // Built once per handler layer, never per request.
+    const management = yield* CapabilityArtifactManagement.make({ operators, artifacts: { worktree } }).pipe(
+      Effect.provideService(Database.Service, database),
+    )
+    return handlers
+      .handle("capability.artifact.list", ({ params, query }) => management.list(params.sessionID, {
+        ...(query.after === undefined ? {} : { after: query.after }),
+        ...(query.limit === undefined ? {} : { limit: query.limit }) }).pipe(artifactResponse))
+      .handle("capability.artifact.get", ({ params }) =>
+        management.get(params.sessionID, { id: params.artifactID, revision: params.revision }).pipe(artifactResponse))
+      .handleRaw("capability.artifact.content", ({ params, headers }) =>
+        management.content(params.sessionID, { id: params.artifactID, revision: params.revision }).pipe(
+          Effect.map((content) => contentResponse(content.artifact, content.data, headers.range)), artifactResponse))
+      .handle("capability.artifact.contentTicket", ({ params }) => Effect.gen(function* () {
+        const ref = { id: params.artifactID, revision: params.revision }
+        // The same Session, placement and artifact.read checks as `content`, without reading the blob.
+        yield* management.get(params.sessionID, ref).pipe(artifactResponse)
+        const authority = yield* RequestAuthority
+        if (authority === undefined) return yield* new UnauthorizedError({ message: "Authentication required" })
+        return tickets.mint({ authority, sessionID: params.sessionID, ref })
+      }))
+      .handle("capability.artifact.share", ({ params, payload }) =>
+        management.share(params.sessionID, { id: params.artifactID, revision: params.revision }, payload)
+          .pipe(artifactResponse))
+      .handle("capability.artifact.pin", ({ params, payload }) =>
+        management.pin(params.sessionID, { id: params.artifactID, revision: params.revision }, payload)
+          .pipe(artifactResponse))
+      .handle("capability.artifact.removeReference", ({ params }) =>
+        management.removeReference(params.sessionID, { id: params.artifactID, revision: params.revision })
+          .pipe(artifactResponse))
+  }),
+)
+
+export const CapabilityContentHandler = HttpApiBuilder.group(Api, "server.capability.content", (handlers) =>
+  Effect.gen(function* () {
+    const operators = yield* ServerOperator.Service
+    const database = yield* Database.Service
+    const tickets = yield* ServerContentTicket.Service
+    const worktree = yield* ArtifactWorktreeProvider
+    const management = yield* CapabilityArtifactManagement.make({ operators, artifacts: { worktree } }).pipe(
+      Effect.provideService(Database.Service, database),
+    )
+    return handlers.handleRaw("capability.content.read", ({ params, headers }) => {
+      const claim = tickets.verify(params.ticket)
+      // Expired and unknown tickets are indistinguishable: an empty 401.
+      if (claim === undefined) return Effect.succeed(HttpServerResponse.empty({ status: 401 }))
+      // Re-run the content read under the minting authority; Core rejects it once revoked or expired.
+      return operators.withRequest(claim.authority, { requestID: randomUUID() },
+        management.content(claim.sessionID, claim.ref)).pipe(
+        Effect.map((content) => contentResponse(content.artifact, content.data, headers.range)),
+        Effect.catchIf((error): error is Capability.Failure => error instanceof Capability.Failure,
+          () => Effect.succeed(HttpServerResponse.empty({ status: 401 }))),
+        // The minting authority could read it, so unavailable now means the artifact or its reference is gone.
+        Effect.catchIf((error): error is CapabilityArtifacts.Failure =>
+          error instanceof CapabilityArtifacts.Failure && error.code === "artifact_unavailable",
+          () => Effect.succeed(HttpServerResponse.empty({ status: 404 }))),
+        artifactResponse)
+    })
+  }),
+)
+````
+
+## REUSE-119-E119-011
+
+{
+  "id": "REUSE-119-E119-011",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/server/src/handlers/capability-artifacts.ts",
+    "git_blob_sha": "2cc453644288633554afb624bee38619b4f242d3",
+    "sha256": "5813c82365535ef7b4cc126dd66e616811b70ab5f69abcf46ca8d1f212e044f8",
+    "byte_length": 8319,
+    "local_source_path": "_inputs/review119-current/packages/server/src/handlers/capability-artifacts.ts"
+  },
+  "byte_start": 7094,
+  "byte_end_exclusive": 8319,
+  "byte_length": 1225,
+  "sha256": "c1a04e199a427d9f0b56dc8ad3fa4fd1d55c189147abf4999fab761af5402e7f",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:933"
+}
+
+````
+/** Unavailable, foreign and denied collapse to one constant 403; no failure detail reaches the response. */
+export function artifactResponse<A, R>(effect: Effect.Effect<A, CapabilityArtifacts.Error, R>) {
+  return effect.pipe(Effect.catchCause((cause) => Effect.failCause(Cause.fromReasons(cause.reasons.flatMap((reason) => {
+    if (reason._tag !== "Fail") return [reason]
+    return Cause.fail(mapError(reason.error)).reasons.map((next) =>
+      next.annotate(Context.makeUnsafe(new Map(reason.annotations))))
+  })))))
+}
+
+function mapError(error: CapabilityArtifacts.Error) {
+  if (error instanceof Capability.Failure) return capabilityError(error)
+  if (!(error instanceof CapabilityArtifacts.Failure)) return new UnknownError({ message: "Artifact request failed" })
+  if (error.code === "invalid_input") return new InvalidRequestError({ message: "Invalid artifact request" })
+  if (error.code === "reference_pinned") return new ConflictError({ message: "Artifact reference is pinned" })
+  if (["artifact_corrupt", "artifact_io_failed", "artifact_storage_failed"].includes(error.code)) {
+    return new UnknownError({ message: "Artifact request failed" })
+  }
+  return new ForbiddenError({ message: "Request denied" })
+}
+````
+
+## REUSE-119-E119-012
+
+{
+  "id": "REUSE-119-E119-012",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/server/src/handlers/pty.ts",
+    "git_blob_sha": "73f541cb4043dabd70606e3913885e910589f9e0",
+    "sha256": "75163f5f7bc7beb400a3dbc82dc403d6084657e24f16c4f16c41ccb6243fdfab",
+    "byte_length": 6553,
+    "local_source_path": "_inputs/review119-current/packages/server/src/handlers/pty.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 1206,
+  "byte_length": 1206,
+  "sha256": "829f9fb7fc3bc0cfdfe1cc8b33250477ae645d6628a448f7a0ce68a4df666142",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:959"
+}
+
+````
+import { Pty } from "@orchestra/core/pty"
+import { PtyTicket } from "@orchestra/core/pty"
+import { Location } from "@orchestra/core/location"
+import { Effect } from "effect"
+import { HttpServerRequest, HttpServerResponse } from "effect/unstable/http"
+import { HttpApiBuilder, HttpApiSchema } from "effect/unstable/httpapi"
+import { connectPty } from "./pty-outbox"
+import { Api } from "../api"
+import { CorsConfig, isAllowedRequestOrigin } from "../cors"
+import { ForbiddenError, PtyNotFoundError } from "@orchestra/protocol/errors"
+import {
+  PTY_CONNECT_TICKET_QUERY,
+  PTY_CONNECT_TOKEN_HEADER,
+  PTY_CONNECT_TOKEN_HEADER_VALUE,
+} from "@orchestra/protocol/groups/pty"
+import { response } from "../location"
+import { PtyEnvironment } from "@orchestra/core/host/pty-environment"
+
+const ticketScope = Effect.gen(function* () {
+  const location = yield* Location.Service
+  return { directory: location.directory as string, workspaceID: location.workspaceID }
+})
+
+export const PtyHandler = HttpApiBuilder.group(Api, "server.pty", (handlers) =>
+  Effect.gen(function* () {
+    const tickets = yield* PtyTicket.Service
+    const cors = yield* CorsConfig
+    const environment = yield* PtyEnvironment.Service
+
+````
+
+## REUSE-119-E119-013
+
+{
+  "id": "REUSE-119-E119-013",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/server/src/handlers/pty.ts",
+    "git_blob_sha": "73f541cb4043dabd70606e3913885e910589f9e0",
+    "sha256": "75163f5f7bc7beb400a3dbc82dc403d6084657e24f16c4f16c41ccb6243fdfab",
+    "byte_length": 6553,
+    "local_source_path": "_inputs/review119-current/packages/server/src/handlers/pty.ts"
+  },
+  "byte_start": 3745,
+  "byte_end_exclusive": 6553,
+  "byte_length": 2808,
+  "sha256": "c6b07344170ce3f9e2eddbe9b60a166a2cd3eb642b9a8e0534ff05d2fc3ca94d",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:997"
+}
+
+````
+      .handle(
+        "pty.connectToken",
+        Effect.fn(function* (ctx) {
+          const request = yield* HttpServerRequest.HttpServerRequest
+          // The custom header forces a CORS preflight, so cross-origin browser pages cannot
+          // mint tickets without passing the server's origin policy.
+          if (
+            request.headers[PTY_CONNECT_TOKEN_HEADER] !== PTY_CONNECT_TOKEN_HEADER_VALUE ||
+            !isAllowedRequestOrigin(request.headers.origin, request.headers.host, cors)
+          )
+            return yield* new ForbiddenError({ message: "Invalid PTY connect token request" })
+          const pty = yield* Pty.Service
+          yield* pty.get(ctx.params.ptyID).pipe(
+            Effect.catchTag(
+              "Pty.NotFoundError",
+              () =>
+                new PtyNotFoundError({
+                  ptyID: ctx.params.ptyID,
+                  message: `PTY session not found: ${ctx.params.ptyID}`,
+                }),
+            ),
+          )
+          return yield* response(tickets.issue({ ptyID: ctx.params.ptyID, ...(yield* ticketScope) }))
+        }),
+      )
+      .handleRaw(
+        "pty.connect",
+        Effect.fn("PtyHandler.connect")(function* (ctx) {
+          // A browser sends Origin on every upgrade and cannot set Authorization, so a page on another origin must be
+          // refused here whether or not it holds a ticket. Clients with no Origin (the CLI, scripts) pass.
+          if (!isAllowedRequestOrigin(ctx.request.headers.origin, ctx.request.headers.host, cors))
+            return HttpServerResponse.empty({ status: 403 })
+          const pty = yield* Pty.Service
+          const exists = yield* pty.get(ctx.params.ptyID).pipe(
+            Effect.as(true),
+            Effect.catchTag("Pty.NotFoundError", () => Effect.succeed(false)),
+          )
+          if (!exists) return HttpServerResponse.empty({ status: 404 })
+
+          const url = new URL(ctx.request.url, "http://localhost")
+          const ticket = url.searchParams.get(PTY_CONNECT_TICKET_QUERY)
+          if (ticket) {
+            const valid = yield* tickets.consume({ ticket, ptyID: ctx.params.ptyID, ...(yield* ticketScope) })
+            if (!valid) return HttpServerResponse.empty({ status: 403 })
+          }
+          const parsedCursor = url.searchParams.get("cursor")
+          const cursorNumber = parsedCursor === null ? undefined : Number(parsedCursor)
+          const cursor =
+            cursorNumber !== undefined && Number.isSafeInteger(cursorNumber) && cursorNumber >= -1
+              ? cursorNumber
+              : undefined
+
+          const socket = yield* Effect.orDie(ctx.request.upgrade)
+          yield* connectPty(pty, ctx.params.ptyID, cursor, socket).pipe(Effect.orDie)
+          return HttpServerResponse.empty()
+        }),
+      )
+  }),
+)
+````
+
+## REUSE-119-E119-014
+
+{
+  "id": "REUSE-119-E119-014",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/server/src/middleware/schema-error.ts",
+    "git_blob_sha": "d39702b74b11b1ee8e0072903bf1f9f19310da33",
+    "sha256": "cec3dac0a0706af6daa39233b37c453e99b57a234a40ddcd27ef01cb0777ec08",
+    "byte_length": 918,
+    "local_source_path": "_inputs/review119-current/packages/server/src/middleware/schema-error.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 918,
+  "byte_length": 918,
+  "sha256": "cec3dac0a0706af6daa39233b37c453e99b57a234a40ddcd27ef01cb0777ec08",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:1063"
+}
+
+````
+import { Effect } from "effect"
+import { HttpApiMiddleware } from "effect/unstable/httpapi"
+import { InvalidRequestError } from "@orchestra/protocol/errors"
+import { SchemaErrorMiddleware } from "@orchestra/protocol/middleware/schema-error"
+export { SchemaErrorMiddleware } from "@orchestra/protocol/middleware/schema-error"
+
+const REASON_LIMIT = 1024
+
+function truncateReason(reason: string) {
+  if (reason.length <= REASON_LIMIT) return reason
+  return reason.slice(0, REASON_LIMIT) + `... (${reason.length - REASON_LIMIT} more chars)`
+}
+
+export const schemaErrorLayer = HttpApiMiddleware.layerSchemaErrorTransform(SchemaErrorMiddleware, (error) => {
+  const reason = truncateReason(error.cause.message)
+  return Effect.logWarning("schema rejection").pipe(
+    Effect.annotateLogs({ kind: error.kind, reason }),
+    Effect.andThen(Effect.fail(new InvalidRequestError({ message: reason, kind: error.kind }))),
+  )
+})
+````
+
+## REUSE-119-E119-015
+
+{
+  "id": "REUSE-119-E119-015",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/server/src/location.ts",
+    "git_blob_sha": "7803000eaf97ee24252755dae0eef91e9101fec5",
+    "sha256": "e8132467eb9291380f2c10064e89305d2451563fe3a0e2cb50d2099cb3f33a0f",
+    "byte_length": 4523,
+    "local_source_path": "_inputs/review119-current/packages/server/src/location.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 4523,
+  "byte_length": 4523,
+  "sha256": "e8132467eb9291380f2c10064e89305d2451563fe3a0e2cb50d2099cb3f33a0f",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:1090"
+}
+
+````
+import { stat } from "node:fs/promises"
+import { Location } from "@orchestra/core/location"
+import { LocationServiceMap } from "@orchestra/core/location-services"
+import { AbsolutePath } from "@orchestra/core/schema"
+import { WorkspaceV2 } from "@orchestra/core/workspace"
+import { InvalidRequestError } from "@orchestra/protocol/errors"
+import { Cause, Context, Effect, Layer, RcMap } from "effect"
+import { HttpServerRequest } from "effect/unstable/http"
+import { HttpApiMiddleware } from "effect/unstable/httpapi"
+
+export type LocationServices = Layer.Success<ReturnType<(typeof LocationServiceMap.Service)["get"]>>
+
+export class LocationMiddleware extends HttpApiMiddleware.Service<LocationMiddleware, { provides: LocationServices }>()(
+  "@orchestra/HttpApiLocation",
+  { error: InvalidRequestError },
+) {}
+
+export function response<A, E, R>(data: Effect.Effect<A, E, R>) {
+  return Effect.gen(function* () {
+    const location = yield* Location.Service
+    return {
+      location: new Location.Info({
+        directory: location.directory,
+        workspaceID: location.workspaceID,
+        project: location.project,
+      }),
+      data: yield* data,
+    }
+  })
+}
+
+/** The Location a request names: the `location[...]` query, else the server cwd. */
+export function ref(request: HttpServerRequest.HttpServerRequest) {
+  const query = new URL(request.url, "http://localhost").searchParams
+  const workspaceID = query.get("location[workspace]") || request.headers["x-orchestra-workspace"]
+  const directory = query.get("location[directory]") || process.cwd()
+  return Location.Ref.make({
+    directory: AbsolutePath.make(directory),
+    workspaceID: workspaceID ? WorkspaceV2.ID.make(workspaceID) : undefined,
+  })
+}
+
+/**
+ * The Location's services, failing with a declared 400 when they cannot boot. A failed boot (most often a project whose
+ * directory was removed) otherwise surfaces as an error no route declares, which the HttpApi answers as an empty 500 on
+ * every route of that Location. Only booting is mapped: a Location already booted keeps serving from the map's cache,
+ * so database-backed routes such as removing a session stay usable after its directory goes away.
+ */
+export function bootLocation<E, R>(services: Layer.Layer<LocationServices, E, R>, location: Location.Ref) {
+  return services.pipe(Layer.catchCause((cause) => Layer.effectContext(bootFailure(cause, location))))
+}
+
+function bootFailure<E>(
+  cause: Cause.Cause<E>,
+  location: Location.Ref,
+): Effect.Effect<Context.Context<LocationServices>, E | InvalidRequestError> {
+  return Effect.gen(function* () {
+    yield* Effect.logError("location services failed to boot", {
+      directory: location.directory,
+      cause: Cause.pretty(cause),
+    })
+    const missing = yield* missingDirectory(location.directory)
+    if (missing)
+      return yield* new InvalidRequestError({
+        message: `Directory not found: ${location.directory}`,
+        kind: "location_not_found",
+        field: "location.directory",
+      })
+    // A defect is a bug, not a bad request: it stays a 500, now logged above.
+    if (!Cause.hasFails(cause)) return yield* Effect.failCause(cause)
+    return yield* new InvalidRequestError({
+      message: `Location could not start: ${location.directory}`,
+      kind: "location_unavailable",
+      field: "location.directory",
+    })
+  })
+}
+
+function missingDirectory(directory: string) {
+  return Effect.promise(() =>
+    stat(directory).then(
+      (info) => !info.isDirectory(),
+      (error: NodeJS.ErrnoException) => error.code === "ENOENT" || error.code === "ENOTDIR",
+    ),
+  )
+}
+
+export const layer = Layer.effect(
+  LocationMiddleware,
+  Effect.gen(function* () {
+    const locations = yield* LocationServiceMap.Service
+    return LocationMiddleware.of((effect) =>
+      Effect.gen(function* () {
+        const request = yield* HttpServerRequest.HttpServerRequest
+        const location = ref(request)
+        // Preserve cached removals. This observation is not an atomic lease: entries may expire or paths change before get.
+        const cached = yield* RcMap.has(locations.rcMap, location)
+        if (!cached && (yield* missingDirectory(location.directory)))
+          return yield* new InvalidRequestError({
+            message: `Directory not found: ${location.directory}`,
+            kind: "location_not_found",
+            field: "location.directory",
+          })
+        return yield* effect.pipe(Effect.provide(bootLocation(locations.get(location), location)))
+      }),
+    )
+  }),
+)
+````
+
+## REUSE-119-E119-016
+
+{
+  "id": "REUSE-119-E119-016",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/server/src/middleware/session-location.ts",
+    "git_blob_sha": "86d49275ece013a3a1af6a75ed6a5e31d195781b",
+    "sha256": "107d98617bdfee6dc3aaad704d3e3066c1485a47fe8037a5965047f88e64d004",
+    "byte_length": 2427,
+    "local_source_path": "_inputs/review119-current/packages/server/src/middleware/session-location.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 2427,
+  "byte_length": 2427,
+  "sha256": "107d98617bdfee6dc3aaad704d3e3066c1485a47fe8037a5965047f88e64d004",
+  "applies_to": [
+    "s1.api.surface-disposition",
+    "s1.api.session-contract"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:1205"
+}
+
+````
+import { Database } from "@orchestra/core/database/database"
+import { LocationServiceMap } from "@orchestra/core/location-services"
+import { Location } from "@orchestra/core/location"
+import { AbsolutePath } from "@orchestra/core/schema"
+import { SessionV2 } from "@orchestra/core/session"
+import { SessionTable } from "@orchestra/core/session/sql"
+import { WorkspaceV2 } from "@orchestra/core/workspace"
+import { eq } from "drizzle-orm"
+import { Effect, Layer, Schema } from "effect"
+import { HttpRouter } from "effect/unstable/http"
+import { HttpApiMiddleware } from "effect/unstable/httpapi"
+import { InvalidRequestError, SessionNotFoundError } from "@orchestra/protocol/errors"
+import { bootLocation, type LocationServices } from "../location"
+
+export class SessionLocationMiddleware extends HttpApiMiddleware.Service<
+  SessionLocationMiddleware,
+  { provides: LocationServices }
+>()("@orchestra/HttpApiSessionLocation", {
+  error: [InvalidRequestError, SessionNotFoundError],
+}) {}
+
+const decodeSessionID = Schema.decodeUnknownEffect(SessionV2.ID)
+
+export const sessionLocationLayer = Layer.effect(
+  SessionLocationMiddleware,
+  Effect.gen(function* () {
+    const { db } = yield* Database.Service
+    const locations = yield* LocationServiceMap.Service
+
+    return SessionLocationMiddleware.of((effect) =>
+      Effect.gen(function* () {
+        const route = yield* HttpRouter.RouteContext
+        const sessionID = yield* decodeSessionID(route.params.sessionID).pipe(
+          Effect.mapError(
+            () =>
+              new InvalidRequestError({
+                message: "Invalid session ID",
+                field: "sessionID",
+              }),
+          ),
+        )
+        const row = yield* db
+          .select({ directory: SessionTable.directory, workspaceID: SessionTable.workspace_id })
+          .from(SessionTable)
+          .where(eq(SessionTable.id, sessionID))
+          .get()
+          .pipe(Effect.orDie)
+        if (!row)
+          return yield* new SessionNotFoundError({
+            sessionID,
+            message: `Session not found: ${sessionID}`,
+          })
+
+        const location = Location.Ref.make({
+          directory: AbsolutePath.make(row.directory),
+          workspaceID: row.workspaceID ? WorkspaceV2.ID.make(row.workspaceID) : undefined,
+        })
+        return yield* effect.pipe(Effect.provide(bootLocation(locations.get(location), location)))
+      }),
+    )
+  }),
+)
+````
+
+## REUSE-119-E119-017
+
+{
+  "id": "REUSE-119-E119-017",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/server/src/principal.ts",
+    "git_blob_sha": "f854d83e8c4b760f9c56282a59af87e73a7fbf51",
+    "sha256": "e0932d6e27e750a1664b3a9c20818610126c810d8b41ad8e3900a1c43dd3f260",
+    "byte_length": 829,
+    "local_source_path": "_inputs/review119-current/packages/server/src/principal.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 829,
+  "byte_length": 829,
+  "sha256": "e0932d6e27e750a1664b3a9c20818610126c810d8b41ad8e3900a1c43dd3f260",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:1274"
+}
+
+````
+export * as Principal from "./principal"
+
+import os from "os"
+import { Result } from "effect"
+import type { HttpServerRequest } from "effect/unstable/http"
+
+/**
+ * Who a request acts for, recorded on owner actions (publish, hook install and lifecycle; run release later). The
+ * server has no per-person accounts: its Basic credential is one shared service identity (the desktop sidecar always
+ * signs in with the same fixed username), so that name says nothing about who acted. The person is the OS account
+ * running the server, which is the signed-in user of the machine.
+ */
+export function of(_request: HttpServerRequest.HttpServerRequest) {
+  return account()
+}
+
+export function account() {
+  const user = Result.try(() => os.userInfo().username)
+  return Result.isSuccess(user) && user.success ? user.success : "local"
+}
+````
+
+## REUSE-119-E119-018
+
+{
+  "id": "REUSE-119-E119-018",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/protocol/src/groups/model.ts",
+    "git_blob_sha": "56829a7ecdf6dcc61d34fc1fcca117c216c35a07",
+    "sha256": "1eacc86d3041803884b451ac5cf0e4a0ea2c389d5bd80b954069b46434ce6c85",
+    "byte_length": 2301,
+    "local_source_path": "_inputs/review119-current/packages/protocol/src/groups/model.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 2301,
+  "byte_length": 2301,
+  "sha256": "1eacc86d3041803884b451ac5cf0e4a0ea2c389d5bd80b954069b46434ce6c85",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:1301"
+}
+
+````
+import { Model } from "@orchestra/schema/model"
+import { ModelExecution } from "@orchestra/schema/model-execution"
+import { Location } from "@orchestra/schema/location"
+import { Schema } from "effect"
+import { HttpApiEndpoint, HttpApiGroup, OpenApi } from "effect/unstable/httpapi"
+import { InvalidRequestError, ModelExecutionContextNotFoundError, ServiceUnavailableError } from "../errors"
+import { LocationQuery, locationQueryOpenApi } from "./location"
+
+export const ModelGroup = HttpApiGroup.make("server.model")
+  .add(
+    HttpApiEndpoint.get("model.list", "/api/model", {
+      query: LocationQuery,
+      success: Location.response(Schema.Array(Model.Info)),
+      error: ServiceUnavailableError,
+    })
+      .annotateMerge(locationQueryOpenApi)
+      .annotateMerge(
+        OpenApi.annotations({
+          identifier: "v2.model.list",
+          summary: "List models",
+          description: "Retrieve available models ordered by release date.",
+        }),
+      ),
+  )
+  .add(
+    HttpApiEndpoint.get("model.default", "/api/model/default", {
+      query: LocationQuery,
+      success: Location.response(Schema.NullOr(Model.Info)),
+      error: ServiceUnavailableError,
+    })
+      .annotateMerge(locationQueryOpenApi)
+      .annotateMerge(
+        OpenApi.annotations({
+          identifier: "v2.model.default",
+          summary: "Get default model",
+          description: "Retrieve the default model available in this location, or null when none is available.",
+        }),
+      ),
+  )
+  .add(
+    HttpApiEndpoint.post("model.execution", "/api/model/execution", {
+      query: LocationQuery,
+      payload: ModelExecution.Input,
+      success: Location.response(ModelExecution.Response),
+      error: [ModelExecutionContextNotFoundError, InvalidRequestError, ServiceUnavailableError],
+    })
+      .annotateMerge(locationQueryOpenApi)
+      .annotateMerge(
+        OpenApi.annotations({
+          identifier: "v2.model.execution",
+          summary: "Describe model execution eligibility",
+          description:
+            "Assess prospective model selection for this Location and Session or draft without starting execution.",
+        }),
+      ),
+  )
+  .annotateMerge(
+    OpenApi.annotations({
+      title: "models",
+      description: "Experimental model routes.",
+    }),
+  )
+````

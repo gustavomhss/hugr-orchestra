@@ -1,0 +1,878 @@
+
+## REUSE-120-R059
+
+{
+  "id": "REUSE-120-R059",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/source-manifest.json",
+    "git_blob_sha": "7734388564a69712caea6ae92aff6affc9e1dcce",
+    "sha256": "0128bbaf6f49cd47701c61f2dbf7bd30905565714ef7b9c9a4a44d8612bdc56c",
+    "byte_length": 178587,
+    "local_source_path": "_work/review120-capture/hist-source-manifest.source"
+  },
+  "byte_start": 2703,
+  "byte_end_exclusive": 3356,
+  "byte_length": 653,
+  "sha256": "e9bd72f5a0a75f7867e811e6c491283eee3604df0725c41884cc7a5590539e8d",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:3179:no-final-lf"
+}
+
+````
+    {
+      "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "path": "docs/architecture/phase-plans/70-90-briefs/RN-SDK.md",
+      "git_blob_sha": "debd73947ef46953ef83a743f7568d3b7e36d5e0",
+      "sha256": "87c154f22a75842a8ef39db898485e329ca0256b042810479e82bfdcf0700278",
+      "byte_length": 4933,
+      "capture_path": "sources/docs/architecture/phase-plans/70-90-briefs/RN-SDK.md",
+      "capture_method": "GitHub connector fetch_file base64, decoded unchanged",
+      "display_url": "https://github.com/gustavomhss/hugr-orchestra/blob/1cde2ff7a71bcf7aecb5d030917b577165135d38/docs/architecture/phase-plans/70-90-briefs/RN-SDK.md"
+    }
+````
+
+## REUSE-120-R060
+
+{
+  "id": "REUSE-120-R060",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/surface-index.json",
+    "git_blob_sha": "0075a2d899e3e4e5ac2f9d9a6e2869b668c0823d",
+    "sha256": "93accdde3698097860bd203fec193327b0b8f2a7c433efd6f1ae97f5420b1ee1",
+    "byte_length": 637247,
+    "local_source_path": "_work/review120-capture/hist-surface-index.source"
+  },
+  "byte_start": 2243,
+  "byte_end_exclusive": 2647,
+  "byte_length": 404,
+  "sha256": "944047e9c4e66f2e063aa9d116bf1d08cfb7de8c63c8f081cd9b775fc7917b82",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:3201:no-final-lf"
+}
+
+````
+[
+        {
+          "line": 1,
+          "text": "import { makeDefaultApi } from \"@orchestra/protocol/api\""
+        },
+        {
+          "line": 2,
+          "text": "import { InvalidRequestError, SessionNotFoundError } from \"@orchestra/protocol/errors\""
+        },
+        {
+          "line": 3,
+          "text": "import { HttpApiMiddleware } from \"effect/unstable/httpapi\""
+        }
+      ]
+````
+
+## REUSE-120-R061
+
+{
+  "id": "REUSE-120-R061",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/surface-index.json",
+    "git_blob_sha": "0075a2d899e3e4e5ac2f9d9a6e2869b668c0823d",
+    "sha256": "93accdde3698097860bd203fec193327b0b8f2a7c433efd6f1ae97f5420b1ee1",
+    "byte_length": 637247,
+    "local_source_path": "_work/review120-capture/hist-surface-index.source"
+  },
+  "byte_start": 13032,
+  "byte_end_exclusive": 19909,
+  "byte_length": 6877,
+  "sha256": "2e423974e5206e411a4871424f5339568878598cab3f6cd1e042023975141634",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:3227:no-final-lf"
+}
+
+````
+[
+        {
+          "line": 1,
+          "text": "import { Context } from \"effect\""
+        },
+        {
+          "line": 2,
+          "text": "import { HttpApi, HttpApiGroup, HttpApiMiddleware, OpenApi } from \"effect/unstable/httpapi\""
+        },
+        {
+          "line": 3,
+          "text": "import { SchemaErrorMiddleware } from \"./middleware/schema-error\""
+        },
+        {
+          "line": 4,
+          "text": "import { MessageGroup } from \"./groups/message\""
+        },
+        {
+          "line": 5,
+          "text": "import { ModelGroup } from \"./groups/model\""
+        },
+        {
+          "line": 6,
+          "text": "import { ProviderGroup } from \"./groups/provider\""
+        },
+        {
+          "line": 7,
+          "text": "import { makeSessionGroup } from \"./groups/session\""
+        },
+        {
+          "line": 8,
+          "text": "import { makePermissionGroup } from \"./groups/permission\""
+        },
+        {
+          "line": 9,
+          "text": "import { makeFileSystemGroup } from \"./groups/fs\""
+        },
+        {
+          "line": 10,
+          "text": "import { VcsGroup } from \"./groups/vcs\""
+        },
+        {
+          "line": 11,
+          "text": "import { CommandGroup } from \"./groups/command\""
+        },
+        {
+          "line": 12,
+          "text": "import { McpGroup } from \"./groups/mcp\""
+        },
+        {
+          "line": 13,
+          "text": "import { LspGroup } from \"./groups/lsp\""
+        },
+        {
+          "line": 14,
+          "text": "import { FormatterGroup } from \"./groups/formatter\""
+        },
+        {
+          "line": 15,
+          "text": "import { SkillGroup } from \"./groups/skill\""
+        },
+        {
+          "line": 16,
+          "text": "import { BehaviorGroup } from \"./groups/behavior\""
+        },
+        {
+          "line": 17,
+          "text": "import { EventGroup, makeEventGroup } from \"./groups/event\""
+        },
+        {
+          "line": 18,
+          "text": "import type { Definition } from \"@orchestra/schema/event\""
+        },
+        {
+          "line": 19,
+          "text": "import { AgentGroup } from \"./groups/agent\""
+        },
+        {
+          "line": 20,
+          "text": "import { HealthGroup } from \"./groups/health\""
+        },
+        {
+          "line": 21,
+          "text": "import { InstallationGroup } from \"./groups/installation\""
+        },
+        {
+          "line": 22,
+          "text": "import { PtyGroup } from \"./groups/pty\""
+        },
+        {
+          "line": 23,
+          "text": "import { makeQuestionGroup } from \"./groups/question\""
+        },
+        {
+          "line": 24,
+          "text": "import { ReferenceGroup } from \"./groups/reference\""
+        },
+        {
+          "line": 25,
+          "text": "import { Authorization } from \"./middleware/authorization\""
+        },
+        {
+          "line": 26,
+          "text": "import { LocationGroup } from \"./groups/location\""
+        },
+        {
+          "line": 27,
+          "text": "import { IntegrationGroup } from \"./groups/integration\""
+        },
+        {
+          "line": 28,
+          "text": "import { CredentialGroup } from \"./groups/credential\""
+        },
+        {
+          "line": 29,
+          "text": "import { ProjectCopyGroup } from \"./groups/project-copy\""
+        },
+        {
+          "line": 30,
+          "text": "import { ProjectGroup } from \"./groups/project\""
+        },
+        {
+          "line": 31,
+          "text": "import { LeanGroup } from \"./groups/lean\""
+        },
+        {
+          "line": 32,
+          "text": "import { RagStudioGroup } from \"./groups/rag-studio\""
+        },
+        {
+          "line": 33,
+          "text": "import { AtlasGroup } from \"./groups/atlas\""
+        },
+        {
+          "line": 34,
+          "text": "import { ConfigGroup } from \"./groups/config\""
+        },
+        {
+          "line": 35,
+          "text": "import { TrustGroup } from \"./groups/trust\""
+        },
+        {
+          "line": 36,
+          "text": "import { BoardGroup } from \"./groups/board\""
+        },
+        {
+          "line": 37,
+          "text": "import { RelayDocumentGroup, RelayPublishGroup } from \"./groups/relay-document\""
+        },
+        {
+          "line": 38,
+          "text": "import { RelayHookGroup } from \"./groups/relay-hook\""
+        },
+        {
+          "line": 39,
+          "text": "import { RelayRunGroup } from \"./groups/relay-run\""
+        },
+        {
+          "line": 40,
+          "text": "import { GuardrailGroup } from \"./groups/guardrail\""
+        },
+        {
+          "line": 41,
+          "text": "import { MeetingGroup } from \"./groups/meeting\""
+        },
+        {
+          "line": 42,
+          "text": "import { PullRequestGroup } from \"./groups/pull-request\""
+        },
+        {
+          "line": 43,
+          "text": "import { ScheduleGroup } from \"./groups/schedule\""
+        },
+        {
+          "line": 44,
+          "text": "import { makeResearchArtifactGroup } from \"./groups/research-artifact\""
+        },
+        {
+          "line": 45,
+          "text": "import { ActionsBindingGroup } from \"./groups/actions-binding\""
+        },
+        {
+          "line": 46,
+          "text": "import { ActionsOperationGroup } from \"./groups/actions-operation\""
+        },
+        {
+          "line": 47,
+          "text": "import { ActionsWorkflowGroup } from \"./groups/actions-workflow\""
+        },
+        {
+          "line": 48,
+          "text": "import { ActionsRunGroup } from \"./groups/actions-run\""
+        },
+        {
+          "line": 49,
+          "text": "import { ActionsJobGroup } from \"./groups/actions-job\""
+        },
+        {
+          "line": 50,
+          "text": "import { ActionsPipelineGroup } from \"./groups/actions-pipeline\""
+        },
+        {
+          "line": 51,
+          "text": "import { ActionsResourceGroup } from \"./groups/actions-resource\""
+        },
+        {
+          "line": 52,
+          "text": "import { ActionsSourceGroup } from \"./groups/actions-source\""
+        },
+        {
+          "line": 53,
+          "text": "import { ActionsTransferGroup } from \"./groups/actions-transfer\""
+        },
+        {
+          "line": 54,
+          "text": "import { makeCapabilityOperatorGroup } from \"./groups/capability-operator\""
+        },
+        {
+          "line": 55,
+          "text": "import { makeCapabilityConnectionsGroup } from \"./groups/capability-connections\""
+        },
+        {
+          "line": 56,
+          "text": "import { CapabilityContentGroup, makeCapabilityArtifactsGroup } from \"./groups/capability-artifacts\""
+        },
+        {
+          "line": 57,
+          "text": "import { makeCapabilitySchedulesGroup } from \"./groups/capability-schedules\""
+        }
+      ]
+````
+
+## REUSE-119-E119-001
+
+{
+  "id": "REUSE-119-E119-001",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/protocol/src/errors.ts",
+    "git_blob_sha": "8598ac751b61ef957dbd34b00204a9b080a68c46",
+    "sha256": "5f5fb43827eaaec694ee710051ea23db70e4014d81be340a966534f3565760f4",
+    "byte_length": 3337,
+    "local_source_path": "_inputs/review119-current/packages/protocol/src/errors.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 3337,
+  "byte_length": 3337,
+  "sha256": "5f5fb43827eaaec694ee710051ea23db70e4014d81be340a966534f3565760f4",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:393"
+}
+
+````
+import { Schema } from "effect"
+
+export class InvalidRequestError extends Schema.TaggedErrorClass<InvalidRequestError>()(
+  "InvalidRequestError",
+  {
+    message: Schema.String,
+    kind: Schema.optional(Schema.String),
+    field: Schema.optional(Schema.String),
+  },
+  { httpApiStatus: 400 },
+) {}
+
+export class UnauthorizedError extends Schema.TaggedErrorClass<UnauthorizedError>()(
+  "UnauthorizedError",
+  { message: Schema.String },
+  { httpApiStatus: 401 },
+) {}
+
+export class ConflictError extends Schema.TaggedErrorClass<ConflictError>()(
+  "ConflictError",
+  {
+    message: Schema.String,
+    resource: Schema.optional(Schema.String),
+  },
+  { httpApiStatus: 409 },
+) {}
+
+export class ServiceUnavailableError extends Schema.TaggedErrorClass<ServiceUnavailableError>()(
+  "ServiceUnavailableError",
+  {
+    message: Schema.String,
+    service: Schema.optional(Schema.String),
+  },
+  { httpApiStatus: 503 },
+) {}
+
+export class UnknownError extends Schema.TaggedErrorClass<UnknownError>()(
+  "UnknownError",
+  {
+    message: Schema.String,
+    ref: Schema.optional(Schema.String),
+  },
+  { httpApiStatus: 500 },
+) {}
+
+export class ProviderNotFoundError extends Schema.TaggedErrorClass<ProviderNotFoundError>()(
+  "ProviderNotFoundError",
+  {
+    providerID: Schema.String,
+    message: Schema.String,
+  },
+  { httpApiStatus: 404 },
+) {}
+
+export class ModelExecutionContextNotFoundError extends Schema.TaggedErrorClass<ModelExecutionContextNotFoundError>()(
+  "ModelExecutionContextNotFoundError",
+  {
+    reason: Schema.Literals(["session-missing", "parent-missing", "location-mismatch", "agent-missing"]),
+    message: Schema.String,
+  },
+  { httpApiStatus: 404 },
+) {}
+
+export class SessionNotFoundError extends Schema.TaggedErrorClass<SessionNotFoundError>()(
+  "SessionNotFoundError",
+  {
+    sessionID: Schema.String,
+    message: Schema.String,
+  },
+  { httpApiStatus: 404 },
+) {}
+
+export class MessageNotFoundError extends Schema.TaggedErrorClass<MessageNotFoundError>()(
+  "MessageNotFoundError",
+  {
+    sessionID: Schema.String,
+    messageID: Schema.String,
+    message: Schema.String,
+  },
+  { httpApiStatus: 404 },
+) {}
+
+export class InvalidCursorError extends Schema.TaggedErrorClass<InvalidCursorError>()(
+  "InvalidCursorError",
+  { message: Schema.String },
+  { httpApiStatus: 400 },
+) {}
+
+export class PermissionNotFoundError extends Schema.TaggedErrorClass<PermissionNotFoundError>()(
+  "PermissionNotFoundError",
+  {
+    requestID: Schema.String,
+    message: Schema.String,
+  },
+  { httpApiStatus: 404 },
+) {}
+
+export class QuestionNotFoundError extends Schema.TaggedErrorClass<QuestionNotFoundError>()(
+  "QuestionNotFoundError",
+  {
+    requestID: Schema.String,
+    message: Schema.String,
+  },
+  { httpApiStatus: 404 },
+) {}
+
+export class ForbiddenError extends Schema.TaggedErrorClass<ForbiddenError>()(
+  "ForbiddenError",
+  { message: Schema.String },
+  { httpApiStatus: 403 },
+) {}
+
+export class PtyNotFoundError extends Schema.TaggedErrorClass<PtyNotFoundError>()(
+  "PtyNotFoundError",
+  {
+    ptyID: Schema.String,
+    message: Schema.String,
+  },
+  { httpApiStatus: 404 },
+) {}
+
+export class McpServerNotFoundError extends Schema.TaggedErrorClass<McpServerNotFoundError>()(
+  "McpServerNotFoundError",
+  {
+    server: Schema.String,
+    message: Schema.String,
+  },
+  { httpApiStatus: 404 },
+) {}
+````
+
+## REUSE-119-E119-002
+
+{
+  "id": "REUSE-119-E119-002",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/protocol/src/api.ts",
+    "git_blob_sha": "6cc658a87209de58667cd4ddf897134305646751",
+    "sha256": "707ce39fb210ff5f9a9bfae826685a82cbe0412c2d22e1ef4859a691ca80fe02",
+    "byte_length": 8652,
+    "local_source_path": "_inputs/review118-current/packages/protocol/src/api.ts"
+  },
+  "byte_start": 4137,
+  "byte_end_exclusive": 6510,
+  "byte_length": 2373,
+  "sha256": "60934a1adda595c503307b91f577b1925c61025a36d9cb5c2af14ad5e58a4a01",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:531"
+}
+
+````
+    .add(makeResearchArtifactGroup(sessionLocationMiddleware))
+    .add(MessageGroup.middleware(sessionLocationMiddleware))
+    .add(ModelGroup.middleware(locationMiddleware))
+    .add(ProviderGroup.middleware(locationMiddleware))
+    .add(IntegrationGroup.middleware(locationMiddleware))
+    .add(CredentialGroup.middleware(locationMiddleware))
+    .add(makePermissionGroup(locationMiddleware, sessionLocationMiddleware))
+    .add(makeFileSystemGroup(locationMiddleware))
+    .add(VcsGroup.middleware(locationMiddleware))
+    .add(CommandGroup.middleware(locationMiddleware))
+    .add(McpGroup.middleware(locationMiddleware))
+    .add(LspGroup.middleware(locationMiddleware))
+    .add(FormatterGroup.middleware(locationMiddleware))
+    .add(SkillGroup.middleware(locationMiddleware))
+    .add(BehaviorGroup.middleware(locationMiddleware))
+    .add(eventGroup)
+    .add(PtyGroup.middleware(locationMiddleware))
+    .add(makeQuestionGroup(locationMiddleware, sessionLocationMiddleware))
+    .add(ReferenceGroup.middleware(locationMiddleware))
+    .add(ProjectCopyGroup.middleware(locationMiddleware))
+    .add(ProjectGroup)
+    .add(LeanGroup.middleware(locationMiddleware))
+    .add(RagStudioGroup.middleware(locationMiddleware))
+    .add(AtlasGroup.middleware(locationMiddleware))
+    .add(ConfigGroup)
+    .add(TrustGroup)
+    .add(BoardGroup)
+    .add(RelayDocumentGroup.middleware(locationMiddleware))
+    .add(RelayPublishGroup.middleware(locationMiddleware))
+    .add(RelayHookGroup.middleware(locationMiddleware))
+    .add(PullRequestGroup.middleware(locationMiddleware))
+    .add(ScheduleGroup.middleware(locationMiddleware))
+    .add(ActionsBindingGroup.middleware(locationMiddleware))
+    .add(ActionsOperationGroup.middleware(locationMiddleware))
+    .add(ActionsWorkflowGroup.middleware(locationMiddleware))
+    .add(ActionsRunGroup.middleware(locationMiddleware))
+    .add(ActionsJobGroup.middleware(locationMiddleware))
+    .add(ActionsPipelineGroup.middleware(locationMiddleware))
+    .add(ActionsResourceGroup.middleware(locationMiddleware))
+    .add(ActionsSourceGroup.middleware(locationMiddleware))
+    .add(ActionsTransferGroup.middleware(locationMiddleware))
+    .add(RelayRunGroup.middleware(locationMiddleware))
+    .add(InstallationGroup)
+    .add(GuardrailGroup.middleware(locationMiddleware))
+    .add(MeetingGroup.middleware(locationMiddleware))
+````
+
+## REUSE-119-E119-003
+
+{
+  "id": "REUSE-119-E119-003",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/protocol/src/api.ts",
+    "git_blob_sha": "6cc658a87209de58667cd4ddf897134305646751",
+    "sha256": "707ce39fb210ff5f9a9bfae826685a82cbe0412c2d22e1ef4859a691ca80fe02",
+    "byte_length": 8652,
+    "local_source_path": "_inputs/review118-current/packages/protocol/src/api.ts"
+  },
+  "byte_start": 7242,
+  "byte_end_exclusive": 8233,
+  "byte_length": 991,
+  "sha256": "19f2d0e5567ac9155f132af951920a585e1dd363d3d956e8ed6faadb8372bb2e",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:583"
+}
+
+````
+
+export const makeApi = <
+  LocationId extends HttpApiMiddleware.AnyId,
+  LocationService,
+  InboxLocationId extends HttpApiMiddleware.AnyId,
+  InboxLocationService,
+  SessionLocationId extends HttpApiMiddleware.AnyId,
+  SessionLocationService,
+>(options: {
+  readonly definitions: ReadonlyArray<Definition>
+  readonly locationMiddleware: Context.Key<LocationId, LocationService>
+  readonly inboxLocationMiddleware: Context.Key<InboxLocationId, InboxLocationService>
+  readonly sessionLocationMiddleware: Context.Key<SessionLocationId, SessionLocationService>
+}) =>
+  makeApiFromGroup(
+    makeEventGroup(options.definitions),
+    options.locationMiddleware,
+    options.inboxLocationMiddleware,
+    options.sessionLocationMiddleware,
+  )
+
+export const makeDefaultApi = <
+  LocationId extends HttpApiMiddleware.AnyId,
+  LocationService,
+  InboxLocationId extends HttpApiMiddleware.AnyId,
+  InboxLocationService,
+  SessionLocationId extends HttpApiMiddleware.AnyId,
+  SessionLocationService,
+````
+
+## REUSE-119-E119-004
+
+{
+  "id": "REUSE-119-E119-004",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/protocol/src/middleware/authorization.ts",
+    "git_blob_sha": "a76157e16d15e4f5e2b5ccedc81459c9ef4285f0",
+    "sha256": "3bd7fc6e0253b83707bb7b4c3e63dc8b37d5a9c9d08a9e19ef8d90236106ec02",
+    "byte_length": 256,
+    "local_source_path": "_inputs/review119-current/packages/protocol/src/middleware/authorization.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 256,
+  "byte_length": 256,
+  "sha256": "3bd7fc6e0253b83707bb7b4c3e63dc8b37d5a9c9d08a9e19ef8d90236106ec02",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:618"
+}
+
+````
+import { HttpApiMiddleware } from "effect/unstable/httpapi"
+import { UnauthorizedError } from "../errors"
+
+export class Authorization extends HttpApiMiddleware.Service<Authorization>()("@orchestra/HttpApiAuthorization", {
+  error: UnauthorizedError,
+}) {}
+````
+
+## REUSE-119-E119-005
+
+{
+  "id": "REUSE-119-E119-005",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/protocol/src/middleware/capability-authorization.ts",
+    "git_blob_sha": "922db47a8dcf9a32bbfe2ef4efb5d4752e6452be",
+    "sha256": "2940ed4879608dde52dedcecca9ddf77f61ccab48d0e573e091c5cdfc67174bc",
+    "byte_length": 317,
+    "local_source_path": "_inputs/review119-current/packages/protocol/src/middleware/capability-authorization.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 317,
+  "byte_length": 317,
+  "sha256": "2940ed4879608dde52dedcecca9ddf77f61ccab48d0e573e091c5cdfc67174bc",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:631"
+}
+
+````
+import { HttpApiMiddleware } from "effect/unstable/httpapi"
+import { ForbiddenError, UnauthorizedError } from "../errors"
+
+export class CapabilityAuthorization extends HttpApiMiddleware.Service<CapabilityAuthorization>()(
+  "@orchestra/CapabilityAuthorization",
+  { error: [UnauthorizedError, ForbiddenError] },
+) {}
+````
+
+## REUSE-119-E119-006
+
+{
+  "id": "REUSE-119-E119-006",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/protocol/src/middleware/schema-error.ts",
+    "git_blob_sha": "af8b4523f018c8318def8d12f60df364087ec9fe",
+    "sha256": "01b62906b40f3312f712b3342afd22bf0122482bee171149a0f4f7f84d08e117",
+    "byte_length": 278,
+    "local_source_path": "_inputs/review119-current/packages/protocol/src/middleware/schema-error.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 278,
+  "byte_length": 278,
+  "sha256": "01b62906b40f3312f712b3342afd22bf0122482bee171149a0f4f7f84d08e117",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:645"
+}
+
+````
+import { HttpApiMiddleware } from "effect/unstable/httpapi"
+import { InvalidRequestError } from "../errors"
+
+export class SchemaErrorMiddleware extends HttpApiMiddleware.Service<SchemaErrorMiddleware>()(
+  "@orchestra/HttpApiSchemaError",
+  { error: InvalidRequestError },
+) {}
+````
+
+## REUSE-119-E119-007
+
+{
+  "id": "REUSE-119-E119-007",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/protocol/src/groups/capability-artifacts.ts",
+    "git_blob_sha": "115fc1dbf6dc52c3699acfcb7d3f45ac509d850e",
+    "sha256": "3a448301a18e8632afcec2310c5a1d48e84e98733b5505d2328bc36f0a72c942",
+    "byte_length": 5857,
+    "local_source_path": "_inputs/review119-current/packages/protocol/src/groups/capability-artifacts.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 5857,
+  "byte_length": 5857,
+  "sha256": "3a448301a18e8632afcec2310c5a1d48e84e98733b5505d2328bc36f0a72c942",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:659"
+}
+
+````
+import { Capability } from "@orchestra/schema/capability"
+import { CapabilityArtifactManagement } from "@orchestra/schema/capability-artifact-management"
+import { CapabilityManagement } from "@orchestra/schema/capability-management"
+import { NonNegativeInt } from "@orchestra/schema/schema"
+import { SessionID } from "@orchestra/schema/session-id"
+import { Context, Schema } from "effect"
+import { HttpApiEndpoint, HttpApiGroup, HttpApiMiddleware, HttpApiSchema, OpenApi } from "effect/unstable/httpapi"
+import { ConflictError, ForbiddenError, InvalidRequestError, UnknownError } from "../errors"
+import { CapabilityAuthorization } from "../middleware/capability-authorization"
+import { LocationQuery, locationQueryOpenApi } from "./location"
+
+const SessionParams = { sessionID: SessionID }
+const ArtifactParams = {
+  sessionID: SessionID,
+  artifactID: Capability.ArtifactID,
+  // Canonical decimal only, matching ArtifactCursor: no sign, exponent, hex, padding or leading zeros.
+  revision: Schema.String.check(Schema.isPattern(/^(0|[1-9][0-9]{0,15})(?![\s\S])/)).pipe(
+    Schema.decodeTo(Schema.NumberFromString), Schema.decodeTo(NonNegativeInt)),
+}
+const ArtifactQuery = Schema.Struct({
+  ...LocationQuery.fields,
+  after: CapabilityArtifactManagement.ArtifactQuery.fields.after,
+  limit: Schema.NumberFromString.pipe(
+    Schema.decodeTo(Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 32 }))),
+    Schema.optionalKey,
+  ).annotate({ description: "Maximum page size, 1..32. Defaults to 16." }),
+})
+const MutationHeaders = Schema.Struct({ "idempotency-key": Schema.NonEmptyString })
+// Parsed by the Server: one `bytes=` range yields 206, anything else malformed yields the full body.
+const ContentHeaders = Schema.Struct({ range: Schema.optionalKey(Schema.String) })
+const path = "/api/capability/sessions/:sessionID/artifacts"
+const item = `${path}/:artifactID/:revision`
+// One mapper serves every endpoint; reads never produce 409 but share the declared set.
+const errors = [InvalidRequestError, ConflictError, UnknownError]
+const Bytes = Schema.Uint8Array.pipe(HttpApiSchema.asUint8Array())
+const ContentSuccess = [Bytes, Bytes.pipe(HttpApiSchema.status(206))]
+const CONTENT_TICKET_PATH = /^\/api\/capability\/content\/[A-Za-z0-9_.-]+$/
+export const ContentTicket = Schema.Struct({
+  url: Schema.String.annotate({ description: "Relative path that serves the bytes without an Authorization header." }),
+  expiresAt: NonNegativeInt.annotate({ description: "Expiry as Unix epoch milliseconds." }),
+}).annotate({ identifier: "CapabilityArtifactContentTicket" })
+
+// Authorization middleware skips credential checks here: `<video src>` cannot send headers, the handler verifies the ticket.
+export function hasCapabilityContentTicketURL(url: URL) {
+  return CONTENT_TICKET_PATH.test(url.pathname)
+}
+
+export const CapabilityArtifactsGroup = HttpApiGroup.make("server.capability.artifacts")
+  .add(
+    HttpApiEndpoint.get("capability.artifact.list", path, {
+      params: SessionParams, query: ArtifactQuery, success: CapabilityArtifactManagement.ArtifactPage, error: errors,
+    }),
+    HttpApiEndpoint.get("capability.artifact.get", item, {
+      params: ArtifactParams, query: LocationQuery, success: CapabilityArtifactManagement.Artifact, error: errors,
+    }),
+    HttpApiEndpoint.get("capability.artifact.content", `${item}/content`, {
+      params: ArtifactParams, query: LocationQuery, headers: ContentHeaders,
+      success: ContentSuccess, error: [...errors, HttpApiSchema.Empty(416)],
+    }).annotateMerge(OpenApi.annotations({
+      summary: "Read artifact bytes",
+      description: "Verified artifact bytes with attachment, sandbox and no-store headers. Supports one `bytes=` Range.",
+    })),
+    HttpApiEndpoint.post("capability.artifact.contentTicket", `${item}/content-ticket`, {
+      params: ArtifactParams, query: LocationQuery, success: ContentTicket, error: errors,
+    }).annotateMerge(OpenApi.annotations({
+      summary: "Mint an artifact content ticket",
+      description: "Short-lived URL for the same bytes as `content`, bound to this caller, revision and Location.",
+    })),
+    HttpApiEndpoint.post("capability.artifact.share", `${item}/share`, {
+      params: ArtifactParams, query: LocationQuery, headers: MutationHeaders,
+      payload: CapabilityArtifactManagement.ShareInput, success: CapabilityManagement.Receipt, error: errors,
+    }),
+    HttpApiEndpoint.put("capability.artifact.pin", `${item}/pin`, {
+      params: ArtifactParams, query: LocationQuery, headers: MutationHeaders,
+      payload: CapabilityArtifactManagement.PinInput, success: CapabilityManagement.Receipt, error: errors,
+    }),
+    HttpApiEndpoint.delete("capability.artifact.removeReference", item, {
+      params: ArtifactParams, query: LocationQuery, headers: MutationHeaders,
+      success: CapabilityManagement.Receipt, error: errors,
+    }),
+  )
+  .annotateEndpointsMerge(locationQueryOpenApi)
+
+// No Location or capability middleware: the ticket carries both and the handler re-checks them.
+export const CapabilityContentGroup = HttpApiGroup.make("server.capability.content").add(
+  HttpApiEndpoint.get("capability.content.read", "/api/capability/content/:ticket", {
+    params: { ticket: Schema.String }, headers: ContentHeaders, success: ContentSuccess,
+    error: [HttpApiSchema.Empty(401), HttpApiSchema.Empty(404), HttpApiSchema.Empty(416), ForbiddenError, ...errors],
+  }).annotateMerge(OpenApi.annotations({
+    summary: "Read artifact bytes by ticket",
+    description: "Header-free read for media elements. Same bytes and headers as `content`; invalid tickets yield 401.",
+  })),
+)
+
+export const makeCapabilityArtifactsGroup = <Id extends HttpApiMiddleware.AnyId, Service>(
+  locationMiddleware: Context.Key<Id, Service>,
+) => CapabilityArtifactsGroup.middleware(locationMiddleware).middleware(CapabilityAuthorization)
+````
+
+## REUSE-119-E119-008
+
+{
+  "id": "REUSE-119-E119-008",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/protocol/src/groups/pty.ts",
+    "git_blob_sha": "e0ae521a1fd08e4bcbfeb80e40fae7faeb2ed587",
+    "sha256": "d56fbd02c7f9ffd4508fc42dd29042e2f2abc59b5ae9845c2cd3bf174fbfc157",
+    "byte_length": 5087,
+    "local_source_path": "_inputs/review119-current/packages/protocol/src/groups/pty.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 937,
+  "byte_length": 937,
+  "sha256": "4bf7d9015bf17b6b874d359710b68ded18cc2b2509639c8ca732eaf8cf7dd098",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:763"
+}
+
+````
+import { Pty } from "@orchestra/schema/pty"
+import { PtyTicket } from "@orchestra/schema/pty-ticket"
+import { Location } from "@orchestra/schema/location"
+import { Schema } from "effect"
+import { HttpApiEndpoint, HttpApiGroup, HttpApiSchema, OpenApi } from "effect/unstable/httpapi"
+import { ForbiddenError, PtyNotFoundError } from "../errors"
+import { LocationQuery, locationQueryOpenApi } from "./location"
+
+export const PTY_CONNECT_TICKET_QUERY = "ticket"
+export const PTY_CONNECT_TOKEN_HEADER = "x-orchestra-ticket"
+export const PTY_CONNECT_TOKEN_HEADER_VALUE = "1"
+
+const PTY_CONNECT_PATH = /^\/api\/pty\/[^/]+\/connect$/
+
+// Authorization middleware skips credential checks when this matches; the PTY connect handler
+// is then responsible for consuming and validating the ticket.
+export function hasPtyConnectTicketURL(url: URL) {
+  return PTY_CONNECT_PATH.test(url.pathname) && !!url.searchParams.get(PTY_CONNECT_TICKET_QUERY)
+}
+````

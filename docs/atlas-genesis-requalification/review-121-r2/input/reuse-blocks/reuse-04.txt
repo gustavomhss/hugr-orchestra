@@ -1,0 +1,770 @@
+
+## REUSE-120-R003
+
+{
+  "id": "REUSE-120-R003",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/server/src/routes.ts",
+    "git_blob_sha": "70ad073d310d48ddf01435807714645bf1650cf5",
+    "sha256": "55a27e6fa89fa6972d9aac5d2b0eb9861c657968f53720e4499d8f3173a33ee3",
+    "byte_length": 8332,
+    "local_source_path": "_inputs/review119-current/packages/server/src/routes.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 8332,
+  "byte_length": 8332,
+  "sha256": "55a27e6fa89fa6972d9aac5d2b0eb9861c657968f53720e4499d8f3173a33ee3",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:355"
+}
+
+````
+export type { HttpExtension } from "./http-extensions"
+export { isHttpExtensionMount } from "./http-extensions"
+import type { HttpExtension } from "./http-extensions"
+import { httpExtensionsLayer } from "./http-extensions"
+import { Database } from "@orchestra/core/database/database"
+import { ActivityWorktreeRegistry } from "./activity-worktree"
+import { LayerNode } from "@orchestra/core/effect/layer-node"
+import { httpClient, llmClient } from "@orchestra/core/effect/app-node-platform"
+import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
+import { EventV2 } from "@orchestra/core/event"
+import { ClaudeCodeAccount } from "@orchestra/core/claude-code-account"
+import { Credential } from "@orchestra/core/credential"
+import { Board } from "@orchestra/core/board/board"
+import { FSUtil } from "@orchestra/core/fs-util"
+import { AppProcess } from "@orchestra/core/process"
+import { Npm } from "@orchestra/core/npm"
+import { Observability } from "@orchestra/core/observability"
+import { GitCli } from "@orchestra/core/git-cli"
+import { Global } from "@orchestra/core/global"
+import { Installation } from "@orchestra/core/installation/service"
+import { ProjectV2 } from "@orchestra/core/project"
+import { Host } from "@orchestra/core/host"
+import { PermissionSaved } from "@orchestra/core/permission"
+import { PtyTicket } from "@orchestra/core/pty"
+import { ScheduledTask } from "@orchestra/core/scheduled-task"
+import { SessionRecoveryControl, SessionSubagentModels, SessionV2 } from "@orchestra/core/session"
+import { SessionProcess } from "@orchestra/core/session-process"
+import { MoveSession } from "@orchestra/core/control-plane/move-session"
+import { TaskBackground } from "@orchestra/core/tool/task-background"
+import { SessionExecution } from "@orchestra/core/session/execution"
+import { LocationServiceMap } from "@orchestra/core/location-service-map"
+import { SessionExecutionLocal } from "@orchestra/core/host/session-execution"
+import { ToolOutputStore } from "@orchestra/core/tool-output-store"
+import { ResearchArtifacts } from "@orchestra/core/research/artifacts"
+import { HttpRouter, HttpServer, HttpServerResponse } from "effect/unstable/http"
+import { HttpApiBuilder, OpenApi } from "effect/unstable/httpapi"
+import { Effect, Layer, Option } from "effect"
+import { Api } from "./api"
+import { ServerAuth } from "./auth"
+import { BodyLimit } from "./body-limit"
+import { corsLayer } from "./cors"
+import { hostPolicyLayer } from "./host-policy"
+import { handlers } from "./handlers"
+import { ArtifactWorktreeProvider } from "./handlers/capability-artifacts"
+import type { CapabilityArtifacts } from "@orchestra/core/capability/artifact/index"
+import { authorizationLayer } from "./middleware/authorization"
+import { schemaErrorLayer } from "./middleware/schema-error"
+import { layer } from "./middleware/node-request-cancellation"
+import { PtyEnvironment } from "@orchestra/core/host/pty-environment"
+import { layer as inboxLocationLayer } from "./inbox-location"
+import { layer as locationLayer } from "./location"
+import { WebUi } from "./web-ui"
+import { sessionLocationLayer } from "./middleware/session-location"
+import { capabilityAuthorizationLayer } from "./middleware/capability-authorization"
+import { ServerOperator } from "./operator"
+import { ServerContentTicket } from "./capability-content-ticket"
+import { ServerCapabilityVerification } from "./capability-verification"
+import type { CapabilityOperatorContract } from "@orchestra/core/capability/operator/contract"
+import type { CapabilityConnectionSetupContract } from "@orchestra/core/capability/connection/setup-contract"
+
+const applicationServices = LayerNode.group([
+  Database.node,
+  EventV2.node,
+  Observability.metricsNode,
+  httpClient,
+  ToolOutputStore.cleanupNode,
+  ResearchArtifacts.node,
+  SessionV2.node,
+  SessionExecution.node,
+  SessionSubagentModels.node,
+  SessionRecoveryControl.node,
+  SessionProcess.node,
+  MoveSession.node,
+  TaskBackground.node,
+  ScheduledTask.node,
+  ScheduledTask.daemonNode,
+  PermissionSaved.node,
+  PtyTicket.node,
+  Credential.node,
+  ClaudeCodeAccount.node,
+  PtyEnvironment.node,
+  LocationServiceMap.node,
+  FSUtil.node,
+  AppProcess.node,
+  Npm.node,
+  llmClient,
+  GitCli.node,
+  Global.node,
+  ProjectV2.node,
+  Installation.node,
+  Board.node,
+])
+
+export interface Options {
+  readonly artifact?: CapabilityArtifacts.WorktreeProvider
+  readonly httpExtensions?: readonly HttpExtension[]
+  readonly password?: string
+  /** Product contributions the application composes (apps/cli `CliHost.contributions`); sdk-next passes none. */
+  readonly host?: ReadonlyArray<Host.Contribution>
+  /** Directory of the built web UI; when set, the server also serves it at `/`. */
+  readonly webRoot?: string
+  /** Extra origins the server answers cross-origin, besides the local and desktop ones. */
+  readonly cors?: ReadonlyArray<string>
+  /** Allowed HTTP hostnames; omitted leaves host admission to the embedding application. */
+  readonly allowedHosts?: ReadonlyArray<string>
+  /** Replaces the capability operator; tests and sdk-next embed their own. */
+  readonly operator?: CapabilityOperatorContract.Interface
+  /** Replaces the capability setup verifier; tests avoid vendor calls with it. */
+  readonly verifier?: CapabilityConnectionSetupContract.Verifier
+}
+
+export function createRoutes(options: Options = {}) {
+  return makeRoutes(
+    options.password
+      ? ServerAuth.Config.configLayer({ username: "orchestra", password: Option.some(options.password) })
+      : ServerAuth.Config.layer,
+    options,
+  )
+}
+
+export function createEmbeddedRoutes(options: Pick<Options, "host" | "operator" | "verifier" | "allowedHosts" | "httpExtensions"> = {}) {
+  return makeRoutes(ServerAuth.Config.configLayer({ username: "orchestra", password: Option.none() }), options)
+}
+
+function makeRoutes<AuthError, AuthServices>(
+  auth: Layer.Layer<ServerAuth.Config, AuthError, AuthServices>,
+  options: Omit<Options, "password">,
+) {
+  const merged = Host.merge(options.host ?? [])
+  // Contributed global nodes add services and may not fail, so the root keeps the application services' types.
+  const serviceLayer: Layer.Layer<
+    LayerNode.Output<typeof applicationServices>,
+    LayerNode.Error<typeof applicationServices>
+  > = AppNodeBuilder.build(
+    LayerNode.group([applicationServices, ...merged.nodes]),
+    [[SessionExecution.node, SessionExecutionLocal.node], ...merged.replacements],
+    merged.locationNodes,
+  )
+
+  const api = HttpApiBuilder.layer(Api).pipe(
+    Layer.provide(handlers),
+    Layer.provide(Layer.succeed(ArtifactWorktreeProvider, options.artifact)),
+    Layer.provide(merged.references),
+    Layer.provide(sessionLocationLayer),
+    Layer.provide(inboxLocationLayer),
+    Layer.provide(locationLayer),
+    Layer.provide(authorizationLayer),
+    Layer.provide(capabilityAuthorizationLayer),
+    Layer.provide(schemaErrorLayer),
+    Layer.provide(auth),
+    Layer.provide(options.operator ? Layer.succeed(ServerOperator.Service, options.operator) : ServerOperator.layer),
+    Layer.provide(ServerContentTicket.layer),
+    Layer.provide(options.verifier ? Layer.succeed(ServerCapabilityVerification.Service, options.verifier) : ServerCapabilityVerification.layer),
+    Layer.provide(ActivityWorktreeRegistry.layer()),
+    Layer.provide(serviceLayer),
+    // The desktop renderer (`oc://renderer`) calls a desktop-owned server cross-origin, as the earlier runtime did.
+    Layer.provide(corsLayer({ cors: options.cors })),
+    Layer.provide(BodyLimit.layer),
+    Layer.provide(layer),
+  )
+  // The spec serializes every endpoint. Keep it available without building it before the listener starts.
+  let documentation: HttpServerResponse.HttpServerResponse | undefined
+  const openApi = HttpRouter.add("GET", "/openapi.json", Effect.sync(() =>
+    documentation ??= HttpServerResponse.jsonUnsafe(OpenApi.fromApi(Api)),
+  ))
+  return Layer.mergeAll(api, openApi, options.webRoot ? WebUi.layer(options.webRoot) : Layer.empty).pipe(
+    Layer.provide(httpExtensionsLayer(options.httpExtensions ?? [])),
+    Layer.provide(hostPolicyLayer(options.allowedHosts)),
+  )
+}
+
+export const routes = Layer.suspend(() => createRoutes())
+
+export const webHandler = () =>
+  HttpRouter.toWebHandler(routes.pipe(Layer.provide(HttpServer.layerServices)), { disableLogger: true })
+````
+
+## REUSE-120-R004
+
+{
+  "id": "REUSE-120-R004",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/server/src/auth.ts",
+    "git_blob_sha": "c8b4c0006f2fa2b60862f03572a322a476645976",
+    "sha256": "9be7a9057d6527dff6b591242913762636e95bdbb7563bed95e8ec9d031df634",
+    "byte_length": 2339,
+    "local_source_path": "_inputs/review119-current/packages/server/src/auth.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 2339,
+  "byte_length": 2339,
+  "sha256": "9be7a9057d6527dff6b591242913762636e95bdbb7563bed95e8ec9d031df634",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:538"
+}
+
+````
+export * as ServerAuth from "./auth"
+
+import { createHash, timingSafeEqual } from "node:crypto"
+import { Config as EffectConfig, Context, Effect, Layer, Option, Redacted } from "effect"
+
+export type Credentials = {
+  password?: string
+  username?: string
+}
+
+export type DecodedCredentials = {
+  readonly username: string
+  readonly password: Redacted.Redacted
+}
+
+export type Info = {
+  readonly password: Option.Option<string>
+  readonly username: string
+}
+
+export class Config extends Context.Service<Config, Info>()("@orchestra/ServerAuthConfig") {
+  static configLayer(input: Info) {
+    return Layer.succeed(this, this.of(input))
+  }
+
+  static get layer() {
+    return Layer.effect(
+      this,
+      Effect.gen(function* () {
+        return Config.of(
+          yield* EffectConfig.all({
+            password: EffectConfig.string("ORCHESTRA_SERVER_PASSWORD").pipe(EffectConfig.option),
+            username: EffectConfig.string("ORCHESTRA_SERVER_USERNAME").pipe(EffectConfig.withDefault("orchestra")),
+          }),
+        )
+      }),
+    )
+  }
+}
+
+export function required(config: Info) {
+  return Option.isSome(config.password) && config.password.value !== ""
+}
+
+export function authorized(credentials: DecodedCredentials, config: Info) {
+  if (Option.isNone(config.password)) return false
+  // Both sides are compared even when the username is wrong, so timing does not say which half failed.
+  const username = same(credentials.username, config.username)
+  const password = same(Redacted.value(credentials.password), config.password.value)
+  return username && password
+}
+
+// Hashing first gives timingSafeEqual equal-length inputs, so the length of the secret does not leak either.
+function same(a: string, b: string) {
+  return timingSafeEqual(createHash("sha256").update(a).digest(), createHash("sha256").update(b).digest())
+}
+
+export function header(credentials?: Credentials) {
+  const password = credentials?.password ?? process.env.ORCHESTRA_SERVER_PASSWORD
+  if (!password) return undefined
+
+  return `Basic ${Buffer.from(`${credentials?.username ?? process.env.ORCHESTRA_SERVER_USERNAME ?? "orchestra"}:${password}`).toString("base64")}`
+}
+
+export function headers(credentials?: Credentials) {
+  const authorization = header(credentials)
+  if (!authorization) return undefined
+  return { Authorization: authorization }
+}
+````
+
+## REUSE-120-R005
+
+{
+  "id": "REUSE-120-R005",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/server/src/middleware/authorization.ts",
+    "git_blob_sha": "d1624034dd309e5740a3d642357155f405f5839b",
+    "sha256": "07734b4c881ba2bb586f7a6561dfd6b77be70bf56d6d5f152dfdf1c4dba1e93f",
+    "byte_length": 3206,
+    "local_source_path": "_inputs/review119-current/packages/server/src/middleware/authorization.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 3206,
+  "byte_length": 3206,
+  "sha256": "07734b4c881ba2bb586f7a6561dfd6b77be70bf56d6d5f152dfdf1c4dba1e93f",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:615"
+}
+
+````
+import { ServerAuth } from "../auth"
+import { UnauthorizedError } from "@orchestra/protocol/errors"
+import { Authorization } from "@orchestra/protocol/middleware/authorization"
+export { Authorization } from "@orchestra/protocol/middleware/authorization"
+import { hasPtyConnectTicketURL } from "@orchestra/protocol/groups/pty"
+import { hasCapabilityContentTicketURL } from "@orchestra/protocol/groups/capability-artifacts"
+import { Effect, Encoding, Layer, Redacted } from "effect"
+import { HttpEffect, HttpServerRequest, HttpServerResponse } from "effect/unstable/http"
+
+const AUTH_TOKEN_QUERY = "auth_token"
+// EventSource and WebSocket cannot set an Authorization header, so only their routes read credentials
+// from the query string. Everywhere else a URL credential would leak into logs and history for nothing.
+const AUTH_TOKEN_QUERY_PATH = /^\/api\/(?:event|session\/[^/]+\/event|pty\/[^/]+\/connect)$/
+const WWW_AUTHENTICATE = 'Basic realm="Secure Area"'
+
+function emptyCredential() {
+  return { username: "", password: Redacted.make("") }
+}
+
+function decodeCredential(input: string) {
+  return Effect.fromResult(Encoding.decodeBase64String(input)).pipe(
+    Effect.match({
+      onFailure: emptyCredential,
+      onSuccess: (header) => {
+        const separator = header.indexOf(":")
+        if (separator === -1) return emptyCredential()
+        return { username: header.slice(0, separator), password: Redacted.make(header.slice(separator + 1)) }
+      },
+    }),
+  )
+}
+
+function credentialFromRequest(request: HttpServerRequest.HttpServerRequest) {
+  const url = new URL(request.url, "http://localhost")
+  const token = AUTH_TOKEN_QUERY_PATH.test(url.pathname) ? url.searchParams.get(AUTH_TOKEN_QUERY) : null
+  if (token) return decodeCredential(token)
+  const match = /^Basic\s+(.+)$/i.exec(request.headers.authorization ?? "")
+  if (match) return decodeCredential(match[1])
+  return Effect.succeed(emptyCredential())
+}
+
+export const authorizationLayer = Layer.effect(
+  Authorization,
+  Effect.gen(function* () {
+    const config = yield* ServerAuth.Config
+    if (!ServerAuth.required(config)) return Authorization.of((effect) => effect)
+    return Authorization.of((effect) =>
+      Effect.gen(function* () {
+        const request = yield* HttpServerRequest.HttpServerRequest
+        // Browsers cannot set headers on WebSocket upgrades, so a ticketed PTY connect skips
+        // credential checks here; the connect handler consumes and validates the ticket.
+        const url = new URL(request.url, "http://localhost")
+        if (hasPtyConnectTicketURL(url)) return yield* effect
+        // Media elements cannot send headers either; the content handler verifies the HMAC ticket.
+        if (hasCapabilityContentTicketURL(url)) return yield* effect
+        const credential = yield* credentialFromRequest(request)
+        if (ServerAuth.authorized(credential, config)) return yield* effect
+        yield* HttpEffect.appendPreResponseHandler((_request, response) =>
+          Effect.succeed(HttpServerResponse.setHeader(response, "www-authenticate", WWW_AUTHENTICATE)),
+        )
+        return yield* new UnauthorizedError({ message: "Authentication required" })
+      }),
+    )
+  }),
+)
+````
+
+## REUSE-120-R006
+
+{
+  "id": "REUSE-120-R006",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/server/src/middleware/capability-authorization.ts",
+    "git_blob_sha": "ca7a6eaeef94c55cb8c4df36a7b7a89a6256b58d",
+    "sha256": "437afc6342984a2cabf7cd72c01ea77c4422fb61761d1a24b2a8bf867f798c88",
+    "byte_length": 4035,
+    "local_source_path": "_inputs/review119-current/packages/server/src/middleware/capability-authorization.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 4035,
+  "byte_length": 4035,
+  "sha256": "437afc6342984a2cabf7cd72c01ea77c4422fb61761d1a24b2a8bf867f798c88",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:688"
+}
+
+````
+import { randomUUID } from "node:crypto"
+import { ForbiddenError, UnauthorizedError } from "@orchestra/protocol/errors"
+import { CapabilityAuthorization } from "@orchestra/protocol/middleware/capability-authorization"
+export { CapabilityAuthorization } from "@orchestra/protocol/middleware/capability-authorization"
+import type { CapabilityOperatorContract } from "@orchestra/core/capability/operator/contract"
+import { Capability } from "@orchestra/schema/capability"
+import { Cause, Context, Effect, Encoding, Layer, Redacted, Result } from "effect"
+import { HttpServerRequest } from "effect/unstable/http"
+import { ServerAuth } from "../auth"
+import { ServerOperator } from "../operator"
+
+/** The authority this request authenticated as; content tickets bind to it so a ticket never widens access. */
+export const RequestAuthority = Context.Reference<CapabilityOperatorContract.Authority | undefined>(
+  "@orchestra/server/CapabilityRequestAuthority", { defaultValue: () => undefined },
+)
+
+export const capabilityAuthorizationLayer = Layer.effect(
+  CapabilityAuthorization,
+  Effect.gen(function* () {
+    const config = yield* ServerAuth.Config
+    const operator = yield* ServerOperator.Service
+
+    return CapabilityAuthorization.of((effect) =>
+      Effect.gen(function* () {
+        const request = yield* HttpServerRequest.HttpServerRequest
+        const authority = yield* Effect.gen(function* () {
+          if (ServerAuth.required(config)) {
+            const credential = decodeBasic(request.headers.authorization ?? "")
+            if (!credential || !ServerAuth.authorized(credential, config)) {
+              return yield* new UnauthorizedError({ message: "Authentication required" })
+            }
+            return operator.configured
+          }
+
+          const bearer = /^Bearer ([A-Za-z0-9_-]{43})(?![\s\S])/.exec(request.headers.authorization ?? "")
+          if (!bearer) return yield* new UnauthorizedError({ message: "Authentication required" })
+          return yield* operator.authenticate(bearer[1])
+        })
+
+        const idempotencyKey = request.headers["idempotency-key"]
+        if (idempotencyKey !== undefined && !/^[A-Za-z0-9_-]{1,128}(?![\s\S])/.test(idempotencyKey)) {
+          return yield* new ForbiddenError({ message: "Request denied" })
+        }
+
+        // Only Core's private request frame carries authority. Caller-supplied IDs are not grants.
+        return yield* operator.withRequest(authority, { requestID: randomUUID(), idempotencyKey },
+          Effect.provideService(effect, RequestAuthority, authority))
+      }).pipe(
+        // Keep every defect, interrupt and failure annotation, including mixed lifecycle causes.
+        Effect.catchCause((cause) =>
+          Effect.failCause(
+            Cause.fromReasons(
+              cause.reasons.flatMap((reason) => {
+                if (reason._tag !== "Fail") return [reason]
+                return Cause.fail(
+                  reason.error instanceof Capability.Failure ? capabilityError(reason.error) : reason.error,
+                ).reasons.map((next) => next.annotate(Context.makeUnsafe(new Map(reason.annotations))))
+              }),
+            ),
+          ),
+        ),
+      ),
+    )
+  }),
+)
+
+function decodeBasic(header: string) {
+  const match = /^Basic ([A-Za-z0-9+/]+={0,2})(?![\s\S])/i.exec(header)
+  if (!match) return undefined
+  const decoded = Encoding.decodeBase64String(match[1])
+  if (Result.isFailure(decoded) || Encoding.encodeBase64(decoded.success) !== match[1]) return undefined
+  const separator = decoded.success.indexOf(":")
+  if (separator === -1) return undefined
+  return {
+    username: decoded.success.slice(0, separator),
+    password: Redacted.make(decoded.success.slice(separator + 1)),
+  }
+}
+
+export function capabilityError(error: Capability.Failure) {
+  if (error.code === "authentication_required" || error.code === "authentication_revoked") {
+    return new UnauthorizedError({ message: "Authentication required" })
+  }
+  return new ForbiddenError({ message: "Request denied" })
+}
+````
+
+## REUSE-120-R007
+
+{
+  "id": "REUSE-120-R007",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/protocol/src/api.ts",
+    "git_blob_sha": "6cc658a87209de58667cd4ddf897134305646751",
+    "sha256": "707ce39fb210ff5f9a9bfae826685a82cbe0412c2d22e1ef4859a691ca80fe02",
+    "byte_length": 8652,
+    "local_source_path": "_inputs/review118-current/packages/protocol/src/api.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 3267,
+  "byte_length": 3267,
+  "sha256": "d41210eef5c0af8001f9a842c95dad09e5122cb08f1e6c55f67eaaa858b6dc31",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:781"
+}
+
+````
+import { Context } from "effect"
+import { HttpApi, HttpApiGroup, HttpApiMiddleware, OpenApi } from "effect/unstable/httpapi"
+import { SchemaErrorMiddleware } from "./middleware/schema-error"
+import { MessageGroup } from "./groups/message"
+import { ModelGroup } from "./groups/model"
+import { ProviderGroup } from "./groups/provider"
+import { makeSessionGroup } from "./groups/session"
+import { makePermissionGroup } from "./groups/permission"
+import { makeFileSystemGroup } from "./groups/fs"
+import { VcsGroup } from "./groups/vcs"
+import { CommandGroup } from "./groups/command"
+import { McpGroup } from "./groups/mcp"
+import { LspGroup } from "./groups/lsp"
+import { FormatterGroup } from "./groups/formatter"
+import { SkillGroup } from "./groups/skill"
+import { BehaviorGroup } from "./groups/behavior"
+import { EventGroup, makeEventGroup } from "./groups/event"
+import type { Definition } from "@orchestra/schema/event"
+import { AgentGroup } from "./groups/agent"
+import { HealthGroup } from "./groups/health"
+import { ActivityGroup } from "./groups/activity"
+import { InstallationGroup } from "./groups/installation"
+import { PtyGroup } from "./groups/pty"
+import { makeQuestionGroup } from "./groups/question"
+import { ReferenceGroup } from "./groups/reference"
+import { Authorization } from "./middleware/authorization"
+import { LocationGroup } from "./groups/location"
+import { IntegrationGroup } from "./groups/integration"
+import { CredentialGroup } from "./groups/credential"
+import { ProjectCopyGroup } from "./groups/project-copy"
+import { ProjectGroup } from "./groups/project"
+import { LeanGroup } from "./groups/lean"
+import { RagStudioGroup } from "./groups/rag-studio"
+import { AtlasGroup } from "./groups/atlas"
+import { ConfigGroup } from "./groups/config"
+import { TrustGroup } from "./groups/trust"
+import { BoardGroup } from "./groups/board"
+import { RelayDocumentGroup, RelayPublishGroup } from "./groups/relay-document"
+import { RelayHookGroup } from "./groups/relay-hook"
+import { RelayRunGroup } from "./groups/relay-run"
+import { GuardrailGroup } from "./groups/guardrail"
+import { InboxGroup } from "./groups/inbox"
+import { MeetingGroup } from "./groups/meeting"
+import { PullRequestGroup } from "./groups/pull-request"
+import { ScheduleGroup } from "./groups/schedule"
+import { makeResearchArtifactGroup } from "./groups/research-artifact"
+import { ActionsBindingGroup } from "./groups/actions-binding"
+import { ActionsOperationGroup } from "./groups/actions-operation"
+import { ActionsWorkflowGroup } from "./groups/actions-workflow"
+import { ActionsRunGroup } from "./groups/actions-run"
+import { ActionsJobGroup } from "./groups/actions-job"
+import { ActionsPipelineGroup } from "./groups/actions-pipeline"
+import { ActionsResourceGroup } from "./groups/actions-resource"
+import { ActionsSourceGroup } from "./groups/actions-source"
+import { ActionsTransferGroup } from "./groups/actions-transfer"
+import { makeCapabilityOperatorGroup } from "./groups/capability-operator"
+import { makeCapabilityConnectionsGroup } from "./groups/capability-connections"
+import { CapabilityContentGroup, makeCapabilityArtifactsGroup } from "./groups/capability-artifacts"
+import { makeCapabilitySchedulesGroup } from "./groups/capability-schedules"
+````
+
+## REUSE-120-R008
+
+{
+  "id": "REUSE-120-R008",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/src/contract.ts",
+    "git_blob_sha": "d7bbcd221a31238cdd8fcbba354d608fb68a81a2",
+    "sha256": "e2958c1aa94eedc1ca06cdcb572d2854f8d8bd6cbf0ae8fa13c474948ebfcb18",
+    "byte_length": 4957,
+    "local_source_path": "_inputs/review118-current/packages/client/src/contract.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 204,
+  "byte_length": 204,
+  "sha256": "eaeb46d954064de76f831febb8e34e496a5a7ff5e18d9a77619728647ffeaab1",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:848"
+}
+
+````
+import { makeDefaultApi } from "@orchestra/protocol/api"
+import { InvalidRequestError, SessionNotFoundError } from "@orchestra/protocol/errors"
+import { HttpApiMiddleware } from "effect/unstable/httpapi"
+````
+
+## REUSE-120-R009
+
+{
+  "id": "REUSE-120-R009",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/src/contract.ts",
+    "git_blob_sha": "d7bbcd221a31238cdd8fcbba354d608fb68a81a2",
+    "sha256": "e2958c1aa94eedc1ca06cdcb572d2854f8d8bd6cbf0ae8fa13c474948ebfcb18",
+    "byte_length": 4957,
+    "local_source_path": "_inputs/review118-current/packages/client/src/contract.ts"
+  },
+  "byte_start": 953,
+  "byte_end_exclusive": 4662,
+  "byte_length": 3709,
+  "sha256": "5afd52d0be88169f485ca89ed347d02e23985d27eb610db2be8043542da38f46",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:859"
+}
+
+````
+export const groupNames = {
+  "server.health": "health",
+  "server.activity": "activity",
+  "server.installation": "installation",
+  "server.location": "location",
+  "server.agent": "agents",
+  "server.session": "sessions",
+  "server.research": "research",
+  "server.message": "messages",
+  "server.model": "models",
+  "server.provider": "providers",
+  "server.integration": "integrations",
+  "server.credential": "credentials",
+  "server.permission": "permissions",
+  "server.fs": "files",
+  "server.vcs": "vcs",
+  "server.command": "commands",
+  "server.mcp": "mcp",
+  "server.skill": "skills",
+  "server.behavior": "behaviors",
+  "server.event": "events",
+  "server.pty": "ptys",
+  "server.question": "questions",
+  "server.reference": "references",
+  "server.projectCopy": "projectCopies",
+  "server.project": "projects",
+  "server.lean": "lean",
+  "server.ragStudio": "ragStudio",
+  "server.atlas": "atlas",
+  "server.config": "config",
+  "server.trust": "server.trust",
+  "server.relay.document": "relayDocuments",
+  "server.relay.publish": "relayPublish",
+  "server.relay.hook": "relayHooks",
+  "server.relay.run": "relayRuns",
+  "server.pullRequest": "pullRequests",
+  "server.guardrail": "guardrail",
+  "server.meeting": "meeting",
+  "server.schedule": "schedules",
+  "server.actionsBinding": "actionsBindings",
+  "server.actionsOperation": "actionsOperations",
+  "server.actionsWorkflow": "actionsWorkflows",
+  "server.actionsRun": "actionsRuns",
+  "server.actionsJob": "actionsJobs",
+  "server.actionsPipeline": "actionsPipelines",
+  "server.actionsResource": "actionsResources",
+  "server.actionsTransfer": "actionsTransfers",
+  "server.actionsSource": "actionsSource",
+  "server.lsp": "server.lsp",
+  "server.formatter": "server.formatter",
+  "server.board": "server.board",
+  "server.capability.operator": "operator",
+  "server.capability.connections": "connections",
+  "server.capability.artifacts": "artifacts",
+  "server.capability.schedules": "capabilitySchedules",
+  "server.inbox": "server.inbox",
+} as const
+
+export const endpointNames = {
+  "capability.connection.connect": "connect",
+  "capability.target.get": "getTarget",
+  "capability.binding.list": "bindings",
+  "capability.connection.targets": "targets",
+  "capability.target.create": "createTarget",
+  "capability.target.retarget": "retargetTarget",
+  "capability.target.remove": "removeTarget",
+  "capability.binding.put": "bind",
+  "capability.binding.remove": "unbind",
+  "agent.file.get": "getFile",
+  "agent.file.update": "updateFile",
+  "session.messages": "list",
+  "integration.connect.key": "connectKey",
+  "integration.connect.oauth": "connectOauth",
+  "integration.oauth.status": "oauthStatus",
+  "integration.oauth.complete": "oauthComplete",
+  "integration.oauth.cancel": "oauthCancel",
+  "integration.attempt.status": "attemptStatus",
+  "integration.attempt.complete": "attemptComplete",
+  "integration.attempt.cancel": "attemptCancel",
+  "integration.disconnect": "disconnect",
+  "provider.claudeCode.account": "claudeCodeAccount",
+  "provider.claudeCode.login": "claudeCodeLogin",
+  "provider.claudeCode.loginCode": "claudeCodeLoginCode",
+  "mcp.config": "config",
+  "mcp.tools": "tools",
+  "mcp.resource.catalog": "resources",
+  "mcp.auth.start": "authStart",
+  "mcp.auth.callback": "authCallback",
+  "mcp.auth.remove": "authRemove",
+  "permission.request.list": "listRequests",
+  "permission.saved.list": "listSaved",
+  "permission.saved.remove": "removeSaved",
+  "question.request.list": "listRequests",
+  "relay.document.export": "definition",
+  "relay.scope.list": "listScopes",
+  "relay.scope.create": "createScope",
+  "relay.scope.update": "updateScope",
+  "relay.scope.remove": "removeScope",
+} as const
+
+````
+
+## REUSE-120-R010
+
+{
+  "id": "REUSE-120-R010",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/script/build.ts",
+    "git_blob_sha": "4daee9edf2f7833481d3215924016725d215c75f",
+    "sha256": "77949cc8782c8fdde80bc80f491b3c56cd69905579e8086ccfed7acd7d66d1fd",
+    "byte_length": 1758,
+    "local_source_path": "_inputs/review118-current/packages/client/script/build.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 303,
+  "byte_length": 303,
+  "sha256": "16b6ae4d28b4928506c7d30a7f12864ced44a983bdbf22498b21c78c0f2f6390",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:967"
+}
+
+````
+import { NodeFileSystem } from "@effect/platform-node"
+import { compile, emitEffectImported, emitPromise, write } from "@orchestra/httpapi-codegen"
+import { ClientApi, endpointNames, groupNames, omitEndpoints } from "../src/contract"
+import { Effect } from "effect"
+import { fileURLToPath } from "url"
+
+````

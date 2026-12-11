@@ -1,0 +1,858 @@
+
+## REUSE-119-E119-019
+
+{
+  "id": "REUSE-119-E119-019",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/server/src/handlers/model.ts",
+    "git_blob_sha": "e283c195f973ccdb3afeac6dd83c9e88167e4b2d",
+    "sha256": "0caedd2307f41e26e84998ffcca8b2735ef0450894abb14ac884962c83906e83",
+    "byte_length": 2962,
+    "local_source_path": "_inputs/review119-current/packages/server/src/handlers/model.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 2962,
+  "byte_length": 2962,
+  "sha256": "0caedd2307f41e26e84998ffcca8b2735ef0450894abb14ac884962c83906e83",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:1370"
+}
+
+````
+import { Catalog } from "@orchestra/core/catalog"
+import { ModelExecution } from "@orchestra/core/model-execution"
+import {
+  InvalidRequestError,
+  ModelExecutionContextNotFoundError,
+  ServiceUnavailableError,
+} from "@orchestra/protocol/errors"
+import { Effect } from "effect"
+import { HttpApiBuilder } from "effect/unstable/httpapi"
+import { Api } from "../api"
+import { response } from "../location"
+import { CatalogAvailability } from "@orchestra/core/host/catalog-availability"
+
+export const ModelHandler = HttpApiBuilder.group(Api, "server.model", (handlers) =>
+  Effect.gen(function* () {
+    return handlers
+      .handle(
+        "model.list",
+        Effect.fn(function* () {
+          const catalog = yield* Catalog.Service
+          const additional = yield* CatalogAvailability.AdditionalProviders
+          return yield* response(
+            Effect.gen(function* () {
+              const available = yield* catalog.model.available()
+              const extra = new Set((yield* additional(catalog)).map((provider) => provider.id))
+              if (extra.size === 0) return available
+              return [
+                ...available,
+                ...(yield* catalog.model.all()).filter(
+                  (model) =>
+                    extra.has(model.providerID) &&
+                    model.enabled &&
+                    !available.some((item) => item.providerID === model.providerID && item.id === model.id),
+                ),
+              ]
+            }),
+          )
+        }),
+      )
+      .handle(
+        "model.default",
+        Effect.fn(function* () {
+          const catalog = yield* Catalog.Service
+          const preferred = yield* CatalogAvailability.DefaultModel
+          return yield* response(
+            Effect.gen(function* () {
+              return (yield* preferred(catalog)) ?? (yield* catalog.model.default()) ?? null
+            }),
+          )
+        }),
+      )
+      .handle(
+        "model.execution",
+        Effect.fn(function* ({ payload }) {
+          const execution = yield* ModelExecution.Service
+          return yield* response(
+            execution.describe(payload).pipe(
+              Effect.mapError((error) => {
+                const message = "Model execution context is unavailable"
+                if (error.reason === "storage-unavailable" || error.reason === "command-unavailable")
+                  return new ServiceUnavailableError({ message, service: "model-execution" })
+                if (error.reason === "invalid-session-chain")
+                  return new InvalidRequestError({ message, kind: "invalid-model-execution-context" })
+                if (error.reason === "command-missing")
+                  return new InvalidRequestError({ message: "Command is no longer available", field: "command" })
+                return new ModelExecutionContextNotFoundError({ reason: error.reason, message })
+              }),
+            ),
+          )
+        }),
+      )
+  }),
+)
+````
+
+## REUSE-119-E119-020
+
+{
+  "id": "REUSE-119-E119-020",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/protocol/src/groups/provider.ts",
+    "git_blob_sha": "a363af9f1e44f96ec4f938388732e1e026f76e14",
+    "sha256": "0c33aa94c1f97e66f30a3dfcf67e63e62ce63b27a3c2f8c67124187e2c706d9c",
+    "byte_length": 3551,
+    "local_source_path": "_inputs/review119-current/packages/protocol/src/groups/provider.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 3551,
+  "byte_length": 3551,
+  "sha256": "0c33aa94c1f97e66f30a3dfcf67e63e62ce63b27a3c2f8c67124187e2c706d9c",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:1450"
+}
+
+````
+import { Provider } from "@orchestra/schema/provider"
+import { Location } from "@orchestra/schema/location"
+import { Schema } from "effect"
+import { HttpApiEndpoint, HttpApiGroup, OpenApi } from "effect/unstable/httpapi"
+import { ProviderNotFoundError, ServiceUnavailableError } from "../errors"
+import { LocationQuery, locationQueryOpenApi } from "./location"
+
+const ClaudeCodeAccount = Schema.Struct({
+  signedIn: Schema.Boolean,
+  email: Schema.String.pipe(Schema.optional),
+  subscription: Schema.String.pipe(Schema.optional),
+}).annotate({ identifier: "ClaudeCodeAccount" })
+
+export const ProviderGroup = HttpApiGroup.make("server.provider")
+  .add(
+    HttpApiEndpoint.get("provider.list", "/api/provider", {
+      query: LocationQuery,
+      success: Location.response(Schema.Array(Provider.Info)),
+      error: ServiceUnavailableError,
+    })
+      .annotateMerge(locationQueryOpenApi)
+      .annotateMerge(
+        OpenApi.annotations({
+          identifier: "v2.provider.list",
+          summary: "List providers",
+          description: "Retrieve active AI providers so clients can show provider availability and configuration.",
+        }),
+      ),
+  )
+  .add(
+    HttpApiEndpoint.get("provider.get", "/api/provider/:providerID", {
+      params: { providerID: Provider.ID },
+      query: LocationQuery,
+      success: Location.response(Provider.Info),
+      error: [ProviderNotFoundError, ServiceUnavailableError],
+    })
+      .annotateMerge(locationQueryOpenApi)
+      .annotateMerge(
+        OpenApi.annotations({
+          identifier: "v2.provider.get",
+          summary: "Get provider",
+          description: "Retrieve a single AI provider so clients can inspect its availability and endpoint settings.",
+        }),
+      ),
+  )
+  .add(
+    HttpApiEndpoint.get("provider.claudeCode.account", "/api/provider/claude-code/account", {
+      success: ClaudeCodeAccount,
+    }).annotateMerge(
+      OpenApi.annotations({
+        identifier: "v2.provider.claudeCode.account",
+        summary: "Get Claude Code account",
+        description:
+          "Whether the Claude Code binary Claude mode runs is signed in, with the account email and subscription. No credential is returned.",
+      }),
+    ),
+  )
+  .add(
+    HttpApiEndpoint.post("provider.claudeCode.login", "/api/provider/claude-code/login", {
+      success: Schema.Struct({ url: Schema.String }).annotate({ identifier: "ClaudeCodeLogin" }),
+      error: ServiceUnavailableError,
+    }).annotateMerge(
+      OpenApi.annotations({
+        identifier: "v2.provider.claudeCode.login",
+        summary: "Start Claude Code sign-in",
+        description:
+          "Run `claude auth login --claudeai` with the binary Claude mode runs. Claude Code opens the browser itself; the returned URL is its manual fallback, whose page shows a code to send to the login code route. Sign-in continues in the background; the account route reports the result.",
+      }),
+    ),
+  )
+  .add(
+    HttpApiEndpoint.post("provider.claudeCode.loginCode", "/api/provider/claude-code/login/code", {
+      payload: Schema.Struct({ code: Schema.String }),
+      success: Schema.Boolean,
+    }).annotateMerge(
+      OpenApi.annotations({
+        identifier: "v2.provider.claudeCode.loginCode",
+        summary: "Send Claude Code sign-in code",
+        description: "Hand the code shown by the fallback sign-in page to the running Claude Code sign-in.",
+      }),
+    ),
+  )
+  .annotateMerge(
+    OpenApi.annotations({
+      title: "providers",
+      description: "Experimental provider routes.",
+    }),
+  )
+````
+
+## REUSE-119-E119-021
+
+{
+  "id": "REUSE-119-E119-021",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/server/src/handlers/provider.ts",
+    "git_blob_sha": "407a5c5ce66f41da27a4f793cbe8ff3c9c9bbafd",
+    "sha256": "9d0167b85aaebb4db6c802ea918c1ff38f47978c6877aadd788863201593714d",
+    "byte_length": 2475,
+    "local_source_path": "_inputs/review119-current/packages/server/src/handlers/provider.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 2475,
+  "byte_length": 2475,
+  "sha256": "9d0167b85aaebb4db6c802ea918c1ff38f47978c6877aadd788863201593714d",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:1545"
+}
+
+````
+import { Catalog } from "@orchestra/core/catalog"
+import { ClaudeCodeAccount } from "@orchestra/core/claude-code-account"
+import { Effect } from "effect"
+import { HttpApiBuilder } from "effect/unstable/httpapi"
+import { Api } from "../api"
+import { ProviderNotFoundError, ServiceUnavailableError } from "@orchestra/protocol/errors"
+import { response } from "../location"
+import { CatalogAvailability } from "@orchestra/core/host/catalog-availability"
+
+export const ProviderHandler = HttpApiBuilder.group(Api, "server.provider", (handlers) =>
+  Effect.gen(function* () {
+    return handlers
+      .handle(
+        "provider.list",
+        Effect.fn(function* () {
+          const catalog = yield* Catalog.Service
+          const additional = yield* CatalogAvailability.AdditionalProviders
+          return yield* response(Effect.gen(function* () {
+            const available = yield* catalog.provider.available()
+            const extra = yield* additional(catalog)
+            return [...available, ...extra.filter((provider) => !available.some((item) => item.id === provider.id))]
+          }))
+        }),
+      )
+      .handle(
+        "provider.claudeCode.account",
+        Effect.fn(function* () {
+          const account = yield* ClaudeCodeAccount.Service
+          return yield* account.account
+        }),
+      )
+      .handle(
+        "provider.claudeCode.login",
+        Effect.fn(function* () {
+          const account = yield* ClaudeCodeAccount.Service
+          return yield* account.startLogin.pipe(
+            Effect.catchTag("ClaudeCodeAccount.LoginError", (error) =>
+              Effect.fail(new ServiceUnavailableError({ message: error.message, service: "claude-code" })),
+            ),
+          )
+        }),
+      )
+      .handle(
+        "provider.claudeCode.loginCode",
+        Effect.fn(function* (ctx) {
+          const account = yield* ClaudeCodeAccount.Service
+          return yield* account.sendCode(ctx.payload.code)
+        }),
+      )
+      .handle(
+        "provider.get",
+        Effect.fn(function* (ctx) {
+          const catalog = yield* Catalog.Service
+          const provider = yield* catalog.provider.get(ctx.params.providerID)
+          if (!provider)
+            return yield* new ProviderNotFoundError({
+              providerID: ctx.params.providerID,
+              message: `Provider not found: ${ctx.params.providerID}`,
+            })
+          return yield* response(Effect.succeed(provider))
+        }),
+      )
+  }),
+)
+````
+
+## REUSE-119-E119-022
+
+{
+  "id": "REUSE-119-E119-022",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/protocol/src/groups/fs.ts",
+    "git_blob_sha": "eccec0c8ed488b71958a7e93f9ab13450c1cfacd",
+    "sha256": "ed0e8f1055b56d07e227c6218b6a46a9c5cbe559ea12f11b2229e0d78f558dbd",
+    "byte_length": 2803,
+    "local_source_path": "_inputs/review118-current/packages/protocol/src/groups/fs.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 802,
+  "byte_length": 802,
+  "sha256": "31ae3390cff23cc07ac11d9b5bf6daf040987ab574fadd1822d726fc744aa4c0",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:1618"
+}
+
+````
+import { FileSystem } from "@orchestra/schema/filesystem"
+import { Location } from "@orchestra/schema/location"
+import { PositiveInt, RelativePath } from "@orchestra/schema/schema"
+import { type Context, Schema } from "effect"
+import { HttpApiEndpoint, HttpApiGroup, HttpApiMiddleware, HttpApiSchema, OpenApi } from "effect/unstable/httpapi"
+import { InvalidRequestError } from "../errors"
+import { LocationQuery, locationQueryOpenApi } from "./location"
+
+const ListQuery = Schema.Struct({
+  ...LocationQuery.fields,
+  path: RelativePath.pipe(Schema.optional),
+})
+
+const FindQuery = Schema.Struct({
+  ...LocationQuery.fields,
+  query: FileSystem.FindInput.fields.query,
+  type: FileSystem.FindInput.fields.type,
+  limit: Schema.NumberFromString.pipe(Schema.decodeTo(PositiveInt), Schema.optional),
+})
+
+````
+
+## REUSE-119-E119-023
+
+{
+  "id": "REUSE-119-E119-023",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/protocol/src/groups/fs.ts",
+    "git_blob_sha": "eccec0c8ed488b71958a7e93f9ab13450c1cfacd",
+    "sha256": "ed0e8f1055b56d07e227c6218b6a46a9c5cbe559ea12f11b2229e0d78f558dbd",
+    "byte_length": 2803,
+    "local_source_path": "_inputs/review118-current/packages/protocol/src/groups/fs.ts"
+  },
+  "byte_start": 1675,
+  "byte_end_exclusive": 2160,
+  "byte_length": 485,
+  "sha256": "29d16593ccd2bd0d17e837ce8adfb08e80ced5b680e3426aff53185d80938da5",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:1645"
+}
+
+````
+  .add(
+    HttpApiEndpoint.get("fs.list", "/api/fs/list", {
+      query: ListQuery,
+      success: Location.response(Schema.Array(FileSystem.Entry)),
+      error: InvalidRequestError,
+    })
+      .annotateMerge(locationQueryOpenApi)
+      .annotateMerge(
+        OpenApi.annotations({
+          identifier: "v2.fs.list",
+          summary: "List directory",
+          description: "List direct children of one directory relative to the requested location.",
+        }),
+      ),
+  )
+````
+
+## REUSE-119-E119-024
+
+{
+  "id": "REUSE-119-E119-024",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/server/src/handlers/fs.ts",
+    "git_blob_sha": "8745b364e102233e24a674b900fcda1a45980981",
+    "sha256": "9aa3cd33cdfe5c9a456cf0aa5aae46136604dc783662c78538b0364227d96bd4",
+    "byte_length": 3527,
+    "local_source_path": "_inputs/review119-current/packages/server/src/handlers/fs.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 3527,
+  "byte_length": 3527,
+  "sha256": "9aa3cd33cdfe5c9a456cf0aa5aae46136604dc783662c78538b0364227d96bd4",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:1667"
+}
+
+````
+import { FileSystem } from "@orchestra/core/filesystem"
+import { FSUtil } from "@orchestra/core/fs-util"
+import { Location } from "@orchestra/core/location"
+import { ProjectV2 } from "@orchestra/core/project"
+import { RelativePath } from "@orchestra/core/schema"
+import { Effect } from "effect"
+import { HttpServerRequest, HttpServerResponse } from "effect/unstable/http"
+import { HttpApiBuilder } from "effect/unstable/httpapi"
+import { InvalidRequestError } from "@orchestra/protocol/errors"
+import { Api } from "../api"
+import { ref, response } from "../location"
+
+// The declared 400 for a path fs.read cannot serve, so the client sees why instead of an empty 500.
+const readFailure = {
+  outside: { kind: "path_outside_location", message: "Path is outside the location" },
+  missing: { kind: "file_not_found", message: "File not found" },
+  "not-file": { kind: "not_a_file", message: "Not a file" },
+  "too-large": { kind: "file_too_large", message: "File is too large to read" },
+}
+
+export const FileSystemHandler = HttpApiBuilder.group(Api, "server.fs", (handlers) =>
+  Effect.gen(function* () {
+    const fsUtil = yield* FSUtil.Service
+    const projects = yield* ProjectV2.Service
+    return handlers
+      .handleRaw("fs.read", (ctx) =>
+        Effect.gen(function* () {
+          const fs = yield* FileSystem.Service
+          const file = yield* fs.read({ path: RelativePath.make(ctx.query.path) }).pipe(
+            Effect.mapError(
+              (error) =>
+                new InvalidRequestError({
+                  message: `${readFailure[error.reason].message}: ${error.path}`,
+                  kind: readFailure[error.reason].kind,
+                  field: "path",
+                }),
+            ),
+          )
+          // The bytes are project content in whatever type the extension names. nosniff stops the browser from guessing
+          // a more dangerous type, and the sandbox CSP keeps an HTML or SVG file opened directly from running scripts
+          // with this server's origin.
+          return HttpServerResponse.uint8Array(file.content, {
+            contentType: file.mime,
+            headers: { "x-content-type-options": "nosniff", "content-security-policy": "sandbox" },
+          })
+        }),
+      )
+      .handle("fs.list", (ctx) =>
+        Effect.gen(function* () {
+          const location = ref(yield* HttpServerRequest.HttpServerRequest)
+          const project = yield* projects.resolve(location.directory)
+          return {
+            location: new Location.Info({
+              directory: location.directory,
+              workspaceID: location.workspaceID,
+              project: { id: project.id, directory: project.directory },
+            }),
+            data: yield* FileSystem.list(fsUtil, location.directory, { path: ctx.query.path }).pipe(
+              Effect.mapError(
+                (error) =>
+                  new InvalidRequestError({
+                    message: `${readFailure[error.reason].message}: ${error.path}`,
+                    kind: readFailure[error.reason].kind,
+                    field: "path",
+                  }),
+              ),
+            ),
+          }
+        }),
+      )
+      .handle("fs.find", (ctx) =>
+        response(
+          Effect.gen(function* () {
+            const fs = yield* FileSystem.Service
+            // The API declares no search error; ripgrep's reason (missing, still downloading) reaches the server log.
+            return yield* fs.find(ctx.query).pipe(Effect.orDie)
+          }),
+        ),
+      )
+  }),
+)
+````
+
+## REUSE-119-E119-025
+
+{
+  "id": "REUSE-119-E119-025",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+    "path": "packages/server/src/handlers/pty.ts",
+    "git_blob_sha": "8510e41f51ddc8738229a529fdbc9382324ff94e",
+    "sha256": "7f01e2f1e3c36979200fa6f3395ce8a6e448e153d5b7f027df03ee24f09e117d",
+    "byte_length": 8563,
+    "local_source_path": "_inputs/review121-historical/packages/server/src/handlers/pty.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 1049,
+  "byte_length": 1049,
+  "sha256": "6ea04428787b0c861d79e2a6610b877de0ba97c34563c9ea2ffe06211504380e",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:2102"
+}
+
+````
+import { Pty } from "@orchestra/core/pty"
+import { PtyProtocol } from "@orchestra/core/pty/protocol"
+import { PtyTicket } from "@orchestra/core/pty/ticket"
+import { Location } from "@orchestra/core/location"
+import { Effect, Queue } from "effect"
+import { HttpServerRequest, HttpServerResponse } from "effect/unstable/http"
+import { HttpApiBuilder, HttpApiSchema } from "effect/unstable/httpapi"
+import * as Socket from "effect/unstable/socket/Socket"
+import { Api } from "../api"
+import { CorsConfig, isAllowedRequestOrigin } from "../cors"
+import { ForbiddenError, PtyNotFoundError } from "@orchestra/protocol/errors"
+import {
+  PTY_CONNECT_TICKET_QUERY,
+  PTY_CONNECT_TOKEN_HEADER,
+  PTY_CONNECT_TOKEN_HEADER_VALUE,
+} from "@orchestra/protocol/groups/pty"
+import { response } from "../location"
+import { PtyEnvironment } from "@orchestra/core/host/pty-environment"
+
+const ticketScope = Effect.gen(function* () {
+  const location = yield* Location.Service
+  return { directory: location.directory as string, workspaceID: location.workspaceID }
+})
+````
+
+## REUSE-119-E119-026
+
+{
+  "id": "REUSE-119-E119-026",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+    "path": "packages/server/src/handlers/pty.ts",
+    "git_blob_sha": "8510e41f51ddc8738229a529fdbc9382324ff94e",
+    "sha256": "7f01e2f1e3c36979200fa6f3395ce8a6e448e153d5b7f027df03ee24f09e117d",
+    "byte_length": 8563,
+    "local_source_path": "_inputs/review121-historical/packages/server/src/handlers/pty.ts"
+  },
+  "byte_start": 4943,
+  "byte_end_exclusive": 8555,
+  "byte_length": 3612,
+  "sha256": "ced33fd0ca74d1bf8ca178dd70e76340242c59624c1ae6d01cee2e56143c132e",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:2134"
+}
+
+````
+      .handleRaw(
+        "pty.connect",
+        Effect.fn("PtyHandler.connect")(function* (ctx) {
+          const pty = yield* Pty.Service
+          const exists = yield* pty.get(ctx.params.ptyID).pipe(
+            Effect.as(true),
+            Effect.catchTag("Pty.NotFoundError", () => Effect.succeed(false)),
+          )
+          if (!exists) return HttpServerResponse.empty({ status: 404 })
+
+          const url = new URL(ctx.request.url, "http://localhost")
+          const ticket = url.searchParams.get(PTY_CONNECT_TICKET_QUERY)
+          if (ticket) {
+            const valid = isAllowedRequestOrigin(ctx.request.headers.origin, ctx.request.headers.host, cors)
+              ? yield* tickets.consume({ ticket, ptyID: ctx.params.ptyID, ...(yield* ticketScope) })
+              : false
+            if (!valid) return HttpServerResponse.empty({ status: 403 })
+          }
+          const parsedCursor = url.searchParams.get("cursor")
+          const cursorNumber = parsedCursor === null ? undefined : Number(parsedCursor)
+          const cursor =
+            cursorNumber !== undefined && Number.isSafeInteger(cursorNumber) && cursorNumber >= -1
+              ? cursorNumber
+              : undefined
+
+          const socket = yield* Effect.orDie(ctx.request.upgrade)
+          const write = yield* socket.writer
+          const closeAccepted = (event: Socket.CloseEvent) =>
+            socket
+              .runRaw(() => Effect.void, { onOpen: write(event).pipe(Effect.catch(() => Effect.void)) })
+              .pipe(
+                Effect.timeout("1 second"),
+                Effect.catchReason("SocketError", "SocketCloseError", () => Effect.void),
+                Effect.catch(() => Effect.void),
+              )
+
+          // Outbound frames flow through one queue drained by a single writer so replay, live
+          // output, and the close frame keep their order.
+          // TODO: Integrate graceful-shutdown socket tracking before clients migrate to this route.
+          const outbox = yield* Queue.unbounded<string | Uint8Array | Socket.CloseEvent>()
+          const attachment = yield* pty
+            .attach(ctx.params.ptyID, {
+              cursor,
+              onData: (chunk) => Queue.offerUnsafe(outbox, chunk),
+              onEnd: () => Queue.offerUnsafe(outbox, new Socket.CloseEvent(1000)),
+            })
+            .pipe(
+              Effect.catchTags({
+                "Pty.NotFoundError": () =>
+                  closeAccepted(new Socket.CloseEvent(4404, "session not found")).pipe(Effect.as(undefined)),
+              }),
+            )
+          if (!attachment) return HttpServerResponse.empty()
+
+          for (const chunk of PtyProtocol.chunks(attachment.replay)) Queue.offerUnsafe(outbox, chunk)
+          Queue.offerUnsafe(outbox, PtyProtocol.metaFrame(attachment.cursor))
+          attachment.activate()
+
+          const drain = Effect.gen(function* () {
+            while (true) {
+              const item = yield* Queue.take(outbox)
+              yield* write(item)
+              if (item instanceof Socket.CloseEvent) return
+            }
+          })
+
+          yield* Effect.race(
+            drain,
+            socket.runRaw((message) => {
+              const decoded = PtyProtocol.decodeInput(message)
+              if (decoded !== undefined) attachment.write(decoded)
+            }),
+          ).pipe(
+            Effect.catchReason("SocketError", "SocketCloseError", () => Effect.void),
+            Effect.ensuring(Effect.sync(() => attachment.detach())),
+            Effect.orDie,
+          )
+          return HttpServerResponse.empty()
+        }),
+      )
+````
+
+## REUSE-119-E119-027
+
+{
+  "id": "REUSE-119-E119-027",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/sdk-next/package.json",
+    "git_blob_sha": "7b96125b9aa768181cc99c19028659e6d9e72da3",
+    "sha256": "abcd041f5e0e271cde8f11debbd7bbe214a627474423e0c65fe2d3bce5196931",
+    "byte_length": 677,
+    "local_source_path": "_inputs/review118-current/packages/sdk-next/package.json"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 290,
+  "byte_length": 290,
+  "sha256": "aa71588cfceac9301cb63b10e8a83f81aa06f497745b3d400d9994315d6edf40",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:2225"
+}
+
+````
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "@orchestra/sdk-next",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "bun test --timeout 5000",
+    "typecheck": "tsgo --noEmit"
+  },
+````
+
+## REUSE-119-E119-028
+
+{
+  "id": "REUSE-119-E119-028",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/sdk-next/src/index.ts",
+    "git_blob_sha": "d930c903cba0747d0890494405cc4ceb660e5718",
+    "sha256": "5719769ca28277393544200e3c5907f28e8a66d2e331711e04f510a57feec017",
+    "byte_length": 438,
+    "local_source_path": "_inputs/review119-current/packages/sdk-next/src/index.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 438,
+  "byte_length": 438,
+  "sha256": "5719769ca28277393544200e3c5907f28e8a66d2e331711e04f510a57feec017",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:2245"
+}
+
+````
+export * as Orchestra from "./orchestra"
+export * as Tool from "./tool"
+export { StoreInUseError, UnsupportedStoreError } from "./storage-custody"
+
+export { ClientError } from "@orchestra/client/effect"
+export {
+  AbsolutePath,
+  Agent,
+  Location,
+  Model,
+  Prompt,
+  Provider,
+  RelativePath,
+  Session,
+  SessionInput,
+  SessionMessage,
+} from "@orchestra/client/effect"
+export type { OrchestraEvent } from "@orchestra/client/effect"
+````
+
+## REUSE-119-E119-029
+
+{
+  "id": "REUSE-119-E119-029",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/sdk-next/src/tool.ts",
+    "git_blob_sha": "3250ee802f6aeb08799db7b124140ca1aa274292",
+    "sha256": "230c88017a69b9dee4e9cdbdcde6f2d5cfc9b62bebc4a5a3d347762a74688b1c",
+    "byte_length": 164,
+    "local_source_path": "_inputs/review119-current/packages/sdk-next/src/tool.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 164,
+  "byte_length": 164,
+  "sha256": "230c88017a69b9dee4e9cdbdcde6f2d5cfc9b62bebc4a5a3d347762a74688b1c",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:2270"
+}
+
+````
+export { Failure, RegistrationError, make } from "@orchestra/core/tool/tool"
+export type { AnyTool, Content, Context, Definition } from "@orchestra/core/tool/tool"
+````
+
+## REUSE-119-E119-030
+
+{
+  "id": "REUSE-119-E119-030",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/core/src/host.ts",
+    "git_blob_sha": "a0fc5bc9a36e50315b0ddddf4de3566555711250",
+    "sha256": "9c20433f123ac8ea41773434faaceaecfe87787143689f6862ef28e05a87cb0f",
+    "byte_length": 3802,
+    "local_source_path": "_inputs/review118-current/packages/core/src/host.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 1866,
+  "byte_length": 1866,
+  "sha256": "abe7947b9b2c573139d05f5d5940868e27644529b808a4d308249836266b5791",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:2279"
+}
+
+````
+export * as Host from "./host"
+
+import { Layer } from "effect"
+import type { ClaudeCodeAccount } from "./claude-code-account"
+import type { Database } from "./database/database"
+import type { EventV2 } from "./event"
+import type { LayerNode } from "./effect/layer-node"
+import type { Node } from "./effect/app-node"
+import { LocationServiceMap } from "./location-service-map"
+import { locationServices, type LocationError } from "./location-services"
+import { ScheduledTask } from "./scheduled-task"
+import { SessionV2 } from "./session"
+import { SessionExecution } from "./session/execution"
+
+/** Global services every composition root provides to a contribution's reference overrides. */
+export type ReferenceServices =
+  | Database.Service
+  | EventV2.Service
+  | LocationServiceMap.Service
+  | ClaudeCodeAccount.Service
+
+/**
+ * What a product module hands a composition root. A root applies all contributions once, to its single
+ * application graph (AGENTS "V2 Session Core": one process-local SessionExecution, one Location map).
+ */
+export interface Contribution {
+  /** Stable module id ("maestro", "app-dock", ...). Duplicates are a composition error. */
+  readonly id: string
+  /** Node replacements for the root graph; AppNodeBuilder also applies them to every Location map it builds. */
+  readonly replacements?: LayerNode.Replacements
+  /** Extra global nodes owned by the module. They must not fail: the root's error type does not grow. */
+  readonly nodes?: ReadonlyArray<Node.GlobalNode<unknown>>
+  /** Extra Location-scoped nodes appended to `locationServices` in every Location map the root builds. */
+  readonly locationNodes?: ReadonlyArray<Node.LocationNode<unknown, LocationError>>
+  /** Context.Reference overrides (core/host/* references), provided to the API layer. */
+  readonly references?: Layer.Layer<never, never, ReferenceServices>
+}
+
+````
+
+## REUSE-119-E119-031
+
+{
+  "id": "REUSE-119-E119-031",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/core/src/host.ts",
+    "git_blob_sha": "a0fc5bc9a36e50315b0ddddf4de3566555711250",
+    "sha256": "9c20433f123ac8ea41773434faaceaecfe87787143689f6862ef28e05a87cb0f",
+    "byte_length": 3802,
+    "local_source_path": "_inputs/review118-current/packages/core/src/host.ts"
+  },
+  "byte_start": 3679,
+  "byte_end_exclusive": 3802,
+  "byte_length": 123,
+  "sha256": "c220554678e6b1d28f3187fc5927adb11147a46db5dde8c37951736cd2e1214a",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-119/dispatch-packet.md:fence:2324"
+}
+
+````
+}
+
+function repeated(names: ReadonlyArray<string>) {
+  return names.find((name, index) => names.indexOf(name) !== index)
+}
+````

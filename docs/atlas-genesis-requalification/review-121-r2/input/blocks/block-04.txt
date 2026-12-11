@@ -1,0 +1,782 @@
+````text
+{
+  "schema": "genesis-producer-mechanical-verification/v1",
+  "task": "S1-L1-B-v3",
+  "source_revision": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+  "protocol_revision": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+  "result": "verified_mechanics_only",
+  "final_response_bound": true,
+  "scope": "Hash/byte/line/membership/transport checks only; no semantic judgment or product execution.",
+  "frozen_original_files_unchanged": 330,
+  "base_package_snapshot": {
+    "path": "output/snapshots/native-package-l1-bv2.json",
+    "sha256": "d8db24cc3e63225fbee28a9a0fc0ea1d16d4894a87500d5c6e765c369370ba3e",
+    "byte_length": 443671
+  },
+  "working_package_note": "The principal separately changed old B validity in the working package; that file is intentionally not required to match the preserved B-v2 snapshot.",
+  "source_files_verified": 206,
+  "source_bytes_verified": 911836,
+  "copied_core_sources": 2,
+  "copied_core_bytes": 38548,
+  "historical_assigned_count": 472,
+  "historical_families": 52,
+  "new_full_read_members": 190,
+  "new_read_counts": {
+    "schema": 94,
+    "protocol": 44,
+    "server": 51,
+    "sdk": 1
+  },
+  "new_read_source_bytes": 654395,
+  "reader_counts": {
+    "/root/producer_b": 95,
+    "/root/producer_b/protocol_triage": 44,
+    "/root/producer_c": 51
+  },
+  "unchanged_coverage_members": 282,
+  "review_domains": 24,
+  "compact_source_records": 237,
+  "compact_unique_sources": 196,
+  "compact_ranges": 326,
+  "compact_literal_lines": 4102,
+  "compact_literal_bytes": 193362,
+  "compact_markdown": {
+    "path": "revisions/b-l1-v3/review-supplement.md",
+    "sha256": "316ad6cf3d8004a2c42298f7e9408ec5d31c5fbf4084c9301c863300ea994f3a",
+    "byte_length": 288867
+  },
+  "compact_prior_line_overlap": 0,
+  "compact_duplicate_new_lines": 0,
+  "complete_branch_prior_overlap": [
+    {
+      "path": "packages/client/src/generated/client.ts",
+      "line": 597
+    },
+    {
+      "path": "packages/client/src/generated/client.ts",
+      "line": 653
+    },
+    {
+      "path": "packages/client/src/generated/client.ts",
+      "line": 654
+    }
+  ],
+  "preserved_full_support_ranges": 444,
+  "preserved_full_support_literal_lines": 6070,
+  "preserved_full_support_literal_bytes": 285298,
+  "bodies": 9,
+  "changed_bodies": [
+    "s1.api.schema-contracts",
+    "s1.api.server-edge",
+    "s1.api.surface-disposition"
+  ],
+  "unchanged_bodies": 6,
+  "prior_MCP_correction_unchanged": true,
+  "F02_F08_verbatim_preserved": true,
+  "resolved_payload_refs": 21,
+  "native_delegations_completed": 2,
+  "current_local_source_gaps": [],
+  "conditional_limits_ref": {
+    "path": "revisions/b-l1-v3/conditional-needs.json",
+    "sha256": "2cf85ff08aa787dd6567345901416e40e70633380de9c0c5dde633e0824bab90",
+    "byte_length": 81780
+  },
+  "pending_semantic_gate": "The two persistent independent judges must review the exact B-v3 body/evidence version.",
+  "not_observed": [
+    "Product execution/tests",
+    "generation/freshness",
+    "runtime/CI/Atlas import",
+    "independent semantic acceptance"
+  ],
+  "checked_fragment": {
+    "path": "revisions/b-l1-v3/fragment-metadata.json",
+    "sha256": "d901a3567948944fbaabc398ceb3fc593d785cfb2a84f9854636f8812d9a7bec",
+    "byte_length": 255131
+  }
+}
+````
+
+### S121-E029 — Preserved historical obligation F02
+
+S121-S004; lines 24–35; bytes [943,1639); SHA-256 `0399f6241f0c13cbc1b48c85891ac407832edfa4cd4b2aae8a6475d00f49853d`; JSON pointer `/historical_obligations_verbatim/1`.
+
+````text
+{
+      "id": "F02",
+      "keys": [
+        "s1.api.surface-disposition",
+        "s1.api.sdk-composition",
+        "s1.api.schema-contracts"
+      ],
+      "condition": "Antes de afirmar entendimento semântico completo dos módulos de domínio",
+      "obligation": "Tratar as 190 fontes apenas indexadas (94 Schema, 44 Protocol, 51 Server e SDK tool.ts) com a profundidade justificada para a necessidade real. O inventário não prova regras internas.",
+      "blocked_dependents": "Explicações ou procedimentos sobre regras/efeitos/falhas dos domínios ainda não lidos semanticamente.",
+      "basis": "coverage: L1_literal_surface; surface-disposition.gaps; schema-contracts.gaps."
+    }
+````
+
+### S121-E030 — Preserved historical obligation F03
+
+S121-S004; lines 36–47; bytes [1645,2384); SHA-256 `b3d7c9bab11f8a328ab0676b3a583e49b3da4013b8736712fee65b2e2f1cb8eb`; JSON pointer `/historical_obligations_verbatim/2`.
+
+````text
+{
+      "id": "F03",
+      "keys": [
+        "s1.api.surface-disposition",
+        "s1.api.client-projection",
+        "s1.api.codegen"
+      ],
+      "condition": "Antes de elevar inventário de gerados/testes/fixtures/configs a prova de comportamento",
+      "obligation": "Manter as 183 entradas inventory-only e os 2 gerados capturados sem leitura distintos de fonte lida. Agrupamento por autoridade de geração continua válido para disposição; não exige ler todos os gerados por rotina.",
+      "blocked_dependents": "Alegações de comportamento ou sucesso derivadas apenas desses arquivos não lidos.",
+      "basis": "coverage: inventory_only/captured_only e justificativas exatas; client-projection.gaps; codegen.gaps."
+    }
+````
+
+### S121-E031 — Preserved historical obligation F04
+
+S121-S004; lines 48–59; bytes [2390,3109); SHA-256 `955beb0f1e3ad91a185367d24590ce487adbcb7ac5f236c8631571ef9f0577c7`; JSON pointer `/historical_obligations_verbatim/3`.
+
+````text
+{
+      "id": "F04",
+      "keys": [
+        "s1.api.boundaries",
+        "s1.api.session-contract",
+        "s1.api.sdk-composition"
+      ],
+      "condition": "Antes de afirmar ciclo de sessão, persistência, agendamento ou recuperação ponta a ponta",
+      "obligation": "Vincular evidência aceita dos donos Core às delegações observadas. Os adaptadores por si só não provam transação, execução exatamente uma vez, recuperação distribuída ou isolamento sob toda concorrência.",
+      "blocked_dependents": "Fluxos integrados de sessão, impacto de mudanças de runtime e diagnósticos de recuperação.",
+      "basis": "boundaries/session-contract/sdk-composition gaps e limites dos corpos."
+    }
+````
+
+### S121-E032 — Preserved historical obligation F05
+
+S121-S004; lines 60–71; bytes [3115,3794); SHA-256 `6d55f291d7cff1c39e548d77b660fadf953cf9e833f81a94e9462dca86298fd3`; JSON pointer `/historical_obligations_verbatim/4`.
+
+````text
+{
+      "id": "F05",
+      "keys": [
+        "s1.api.codegen",
+        "s1.api.client-projection",
+        "s1.api.boundaries"
+      ],
+      "condition": "Após mudança pública de HttpApi ou antes de alegar frescor/import boundary executado",
+      "obligation": "Seguir a autoridade de regeneração e obter as verificações reais pertinentes. Este trabalho executou zero geração/build/testes; não transforma testes lidos em PASS.",
+      "blocked_dependents": "Procedimento de mudança segura com frescor de gerados, prova de bundle/browser e interoperabilidade executada.",
+      "basis": "AGENTS.md 1–2; Client package scripts; gaps codegen/client/boundaries."
+    }
+````
+
+### S121-E033 — Preserved historical obligation F06
+
+S121-S004; lines 72–83; bytes [3800,4465); SHA-256 `0718f4c7d4f5d651fa979482071d01f5ae63fff8fc193ebfc419ffa89c944f14`; JSON pointer `/historical_obligations_verbatim/5`.
+
+````text
+{
+      "id": "F06",
+      "keys": [
+        "s1.api.server-edge",
+        "s1.api.stream-contract",
+        "s1.api.sdk-composition"
+      ],
+      "condition": "Antes de afirmar comportamento operacional observado",
+      "obligation": "Produzir a prova de runtime correspondente quando autorizada. Manter distintos origem/autoridade, live versus durable, limite de fila e ausência de reconnect automático; os testes existentes aqui são apenas fonte.",
+      "blocked_dependents": "Garantias operacionais de autorização, boot, socket, overflow/replay, transporte e concorrência SDK.",
+      "basis": "server-edge/stream-contract/sdk-composition gaps."
+    }
+````
+
+### S121-E034 — Preserved historical obligation F07
+
+S121-S004; lines 84–95; bytes [4471,5124); SHA-256 `32bd2a792cb09c44ef76e9cfb6b979c4e58856e45e5145b325ac6fa6e0547e3e`; JSON pointer `/historical_obligations_verbatim/6`.
+
+````text
+{
+      "id": "F07",
+      "keys": [
+        "s1.api.client-projection",
+        "s1.api.schema-contracts",
+        "s1.api.codegen"
+      ],
+      "condition": "Ao manter as superfícies onde fonte e intenção divergem",
+      "obligation": "Preservar e resolver com o dono a divergência README/fs.read, o upload sem declaração no grupo/handler inspecionado e os identificadores V2. Não alegar que esta revisão os corrigiu.",
+      "blocked_dependents": "Manutenção que pressupõe alinhamento total de documentação, nomes e transporte de upload.",
+      "basis": "Gaps congelados client-projection/schema-contracts; corpos respectivos."
+    }
+````
+
+### S121-E035 — Preserved historical obligation F08
+
+S121-S004; lines 96–107; bytes [5130,5790); SHA-256 `436635e91f73a432aae208e87627a9483ac1787dfb550b38d67f53244bff2f20`; JSON pointer `/historical_obligations_verbatim/7`.
+
+````text
+{
+      "id": "F08",
+      "keys": [
+        "s1.api.client-projection",
+        "s1.api.codegen",
+        "s1.api.surface-disposition"
+      ],
+      "condition": "Antes de binding do input generated/types.ts no runtime atual",
+      "obligation": "Resolver explicitamente o limite de 256.000 bytes para o arquivo capturado de 462.732 bytes, ou manter o binding bloqueado. Não omitir, subdividir disfarçadamente ou fabricar versão observada.",
+      "blocked_dependents": "Import/binding/publicação que dependem da observação fiel desse input.",
+      "basis": "source-manifest exact bytes; transport current observer boundary; gaps respectivos."
+    }
+````
+
+### S121-E036 — Historical conditional-needs field: F02_update
+
+S121-S004; lines 127–127; bytes [6682,7014); SHA-256 `580fb4a6b7d29a4e6de0af79dffad82320c6a3c6ced80203622b3a0e72bd8599`; JSON pointer `/F02_update`.
+
+````text
+"The historical 190 surface-indexed record remains verbatim. This revision performs the mandatory local L1 domain reading now and supplies the exact need disposition. Broader implementation/operational claims still require the explicitly named conditional evidence; F02 is not erased or treated as blanket full semantic acceptance."
+````
+
+### S121-E037 — Historical conditional-needs field: F04_update
+
+S121-S004; lines 128–128; bytes [7032,7176); SHA-256 `2a35bc0868eab63e281080b798449b6fbe3c300cc92d8429334bb0d89a28c231`; JSON pointer `/F04_update`.
+
+````text
+"B2 adds literal Core message-ID/session-ID comparison only; no general lifecycle, transaction, recovery or scheduler obligation is discharged."
+````
+
+### S121-E038 — Historical conditional-needs field: acceptance_gap
+
+S121-S004; lines 1285–1285; bytes [81688,81777); SHA-256 `0e20acaf2c04ddb69b2b85fb3bb2a0bfd39ba1c8e3fbd9522a8a53bd08cfa406`; JSON pointer `/acceptance_gap`.
+
+````text
+"Both exact-version independent judgments remain required; this file does not mark PASS."
+````
+
+### S121-E039 — Historical oversized generated/types.ts: exact capture identity, size and method
+
+S121-S006; lines 206–215; bytes [12642,13251); SHA-256 `ae446034d5679013808e4681575f3fc7115585c2192a0fe683401092f7702e9a`; JSON pointer `/sources/20`.
+
+````text
+{
+      "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "path": "packages/client/src/generated/types.ts",
+      "git_blob_sha": "fca4633666a639d550065312a13e48c6ce221d12",
+      "sha256": "2763d389d2694a6737719865cbabbbdfee937d81a86497b783c246cdaf76ef0f",
+      "byte_length": 462732,
+      "capture_path": "sources/packages/client/src/generated/types.ts",
+      "capture_method": "GitHub connector fetch_file base64, decoded unchanged",
+      "display_url": "https://github.com/gustavomhss/hugr-orchestra/blob/1cde2ff7a71bcf7aecb5d030917b577165135d38/packages/client/src/generated/types.ts"
+    }
+````
+
+### S121-E040 — Previously frozen mechanical count result: exact stored object; no counting or generation rerun
+
+S121-S009; lines 290–312; bytes [14943,15596); SHA-256 `f6e3d16ca95fe9621e40337710b2bbfbd4ab3f570c77e8027c434a9dd2eab9ba`; JSON pointer `/computed`.
+
+````text
+{
+    "types": {
+      "historical_named_declarations": 519,
+      "current_named_declarations": 650,
+      "identical": 497,
+      "changed": 22,
+      "added": 131,
+      "removed": 0
+    },
+    "operations": {
+      "historical_promise_methods": 264,
+      "current_promise_methods": 333,
+      "historical_effect_endpoints": 264,
+      "current_effect_endpoints": 333,
+      "promise_added": 69,
+      "effect_added": 69,
+      "promise_removed": 0,
+      "effect_removed": 0,
+      "new_public_operation_key_sets_equal": true,
+      "historical_public_operation_key_sets_equal": true,
+      "current_public_operation_key_sets_equal": true
+    }
+  }
+````
+
+### S121-E041 — Location schema: complete current module; new excerpt, not previously delivered
+
+S121-S015; lines 1–25; bytes [0,743); SHA-256 `69198bd4bcbec4dc406d5e8d35977ccb3174828fee859814462e3278caf2a603`.
+
+````typescript
+export * as Location from "./location"
+
+import { Schema } from "effect"
+import { AbsolutePath, optional } from "./schema"
+import { ProjectID } from "./project-id"
+import { WorkspaceID } from "./workspace-id"
+
+export interface Ref extends Schema.Schema.Type<typeof Ref> {}
+export const Ref = Schema.Struct({
+  directory: AbsolutePath,
+  workspaceID: optional(WorkspaceID),
+}).annotate({ identifier: "Location.Ref" })
+
+export class Info extends Schema.Class<Info>("Location.Info")({
+  directory: AbsolutePath,
+  workspaceID: optional(WorkspaceID),
+  project: Schema.Struct({
+    id: ProjectID,
+    directory: AbsolutePath,
+  }),
+}) {}
+
+export function response<S extends Schema.Top>(data: S) {
+  return Schema.Struct({ location: Info, data })
+}
+````
+
+## Historical read-classification members relevant to Schema and the ten declared test reads
+
+Cells are **literal individual members**, not a reconstructed JSON object. These recorded statuses do not assert current complete delivery or test execution. Earlier planning-card/generated/generator cells remain reusable through the S1-120 H-READS map.
+
+| Path | Source line and byte range | Literal member |
+|---|---|---|
+
+| `packages/client/test/effect.test.ts` | S121-S008:29 [2097,2164) | `"packages/client/test/effect.test.ts": "captured_full_source_read",` |
+
+| `packages/client/test/promise.test.ts` | S121-S008:30 [2169,2237) | `"packages/client/test/promise.test.ts": "captured_full_source_read",` |
+
+| `packages/client/test/type-conformance.test.ts` | S121-S008:31 [2242,2319) | `"packages/client/test/type-conformance.test.ts": "captured_full_source_read",` |
+
+| `packages/schema/src/durable-event-manifest.ts` | S121-S008:123 [9754,9831) | `"packages/schema/src/durable-event-manifest.ts": "captured_full_source_read",` |
+
+| `packages/schema/src/event-manifest.ts` | S121-S008:125 [9906,9975) | `"packages/schema/src/event-manifest.ts": "captured_full_source_read",` |
+
+| `packages/schema/src/event.ts` | S121-S008:126 [9980,10040) | `"packages/schema/src/event.ts": "captured_full_source_read",` |
+
+| `packages/schema/src/location.ts` | S121-S008:145 [11445,11508) | `"packages/schema/src/location.ts": "captured_full_source_read",` |
+
+| `packages/schema/src/model.ts` | S121-S008:153 [12041,12101) | `"packages/schema/src/model.ts": "captured_full_source_read",` |
+
+| `packages/schema/src/prompt-input.ts` | S121-S008:163 [12813,12880) | `"packages/schema/src/prompt-input.ts": "captured_full_source_read",` |
+
+| `packages/schema/src/prompt.ts` | S121-S008:164 [12885,12946) | `"packages/schema/src/prompt.ts": "captured_full_source_read",` |
+
+| `packages/schema/src/schema.ts` | S121-S008:183 [14340,14401) | `"packages/schema/src/schema.ts": "captured_full_source_read",` |
+
+| `packages/schema/src/session-delivery.ts` | S121-S008:187 [14659,14730) | `"packages/schema/src/session-delivery.ts": "captured_full_source_read",` |
+
+| `packages/schema/src/session-event.ts` | S121-S008:188 [14735,14803) | `"packages/schema/src/session-event.ts": "captured_full_source_read",` |
+
+| `packages/schema/src/session-id.ts` | S121-S008:189 [14808,14873) | `"packages/schema/src/session-id.ts": "captured_full_source_read",` |
+
+| `packages/schema/src/session-input.ts` | S121-S008:190 [14878,14946) | `"packages/schema/src/session-input.ts": "captured_full_source_read",` |
+
+| `packages/schema/src/session-message.ts` | S121-S008:191 [14951,15021) | `"packages/schema/src/session-message.ts": "captured_full_source_read",` |
+
+| `packages/schema/src/session-status-event.ts` | S121-S008:192 [15026,15101) | `"packages/schema/src/session-status-event.ts": "captured_full_source_read",` |
+
+| `packages/schema/src/session.ts` | S121-S008:195 [15275,15337) | `"packages/schema/src/session.ts": "captured_full_source_read",` |
+
+| `packages/schema/test/compatibility.test.ts` | S121-S008:205 [16041,16115) | `"packages/schema/test/compatibility.test.ts": "captured_full_source_read",` |
+
+| `packages/schema/test/contract-hygiene.test.ts` | S121-S008:206 [16120,16197) | `"packages/schema/test/contract-hygiene.test.ts": "captured_full_source_read",` |
+
+| `packages/schema/test/event-manifest.test.ts` | S121-S008:207 [16202,16277) | `"packages/schema/test/event-manifest.test.ts": "captured_full_source_read",` |
+
+| `packages/sdk-next/test/embedded.test.ts` | S121-S008:214 [16704,16775) | `"packages/sdk-next/test/embedded.test.ts": "captured_full_source_read",` |
+
+| `packages/sdk-next/test/import-boundaries.test.ts` | S121-S008:215 [16780,16860) | `"packages/sdk-next/test/import-boundaries.test.ts": "captured_full_source_read",` |
+
+| `packages/server/test/client-contract-identity.test.ts` | S121-S008:288 [22802,22887) | `"packages/server/test/client-contract-identity.test.ts": "captured_full_source_read",` |
+
+| `packages/server/test/event-stream.test.ts` | S121-S008:289 [22892,22965) | `"packages/server/test/event-stream.test.ts": "captured_full_source_read",` |
+
+## S121-MEMBERS-190 — complete projection of historical B-v3 read-state membership
+
+This is a **projection**, not verbatim JSON: each row selects path, historical group, review domain, recorded reader and complete recorded line span. All 190 source identities were matched to H and every historical-record field was compared with the original coverage record. Full pin/blob/SHA/size values and JSON pointers are preserved in the component JSON; this compact table does not claim those unprinted fields or full source bodies were sent. Reader codes: B = `/root/producer_b`; P = `/root/producer_b/protocol_triage`; C = `/root/producer_c`. Every row records `full_source_read_for_L1_contract_semantics`, execution `none`, semantic review `unjudged`.
+
+| Exact path | Group | Domain | Reader | Recorded span |
+|---|---|---|---|---|
+
+| `packages/protocol/src/groups/actions-binding.ts` | G30 | D01 | P | 1–34 |
+
+| `packages/protocol/src/groups/actions-common.ts` | G30 | D01 | P | 1–17 |
+
+| `packages/protocol/src/groups/actions-job.ts` | G30 | D01 | P | 1–26 |
+
+| `packages/protocol/src/groups/actions-operation.ts` | G30 | D01 | P | 1–21 |
+
+| `packages/protocol/src/groups/actions-pipeline.ts` | G30 | D01 | P | 1–18 |
+
+| `packages/protocol/src/groups/actions-resource.ts` | G30 | D01 | P | 1–19 |
+
+| `packages/protocol/src/groups/actions-run.ts` | G30 | D01 | P | 1–45 |
+
+| `packages/protocol/src/groups/actions-source.ts` | G30 | D01 | P | 1–30 |
+
+| `packages/protocol/src/groups/actions-workflow.ts` | G30 | D01 | P | 1–29 |
+
+| `packages/protocol/src/groups/agent.ts` | G30 | D02 | P | 1–93 |
+
+| `packages/protocol/src/groups/atlas.ts` | G30 | D12 | P | 1–381 |
+
+| `packages/protocol/src/groups/behavior.ts` | G30 | D02 | P | 1–31 |
+
+| `packages/protocol/src/groups/board.ts` | G30 | D13 | P | 1–286 |
+
+| `packages/protocol/src/groups/capability-connections.ts` | G30 | D11 | P | 1–95 |
+
+| `packages/protocol/src/groups/capability-operator.ts` | G30 | D11 | P | 1–16 |
+
+| `packages/protocol/src/groups/capability-schedules.ts` | G30 | D11 | P | 1–43 |
+
+| `packages/protocol/src/groups/command.ts` | G30 | D02 | P | 1–27 |
+
+| `packages/protocol/src/groups/config.ts` | G30 | D10 | P | 1–80 |
+
+| `packages/protocol/src/groups/credential.ts` | G30 | D08 | P | 1–40 |
+
+| `packages/protocol/src/groups/formatter.ts` | G30 | D09 | P | 1–27 |
+
+| `packages/protocol/src/groups/guardrail.ts` | G30 | D20 | P | 1–56 |
+
+| `packages/protocol/src/groups/health.ts` | G30 | D21 | P | 1–18 |
+
+| `packages/protocol/src/groups/installation.ts` | G30 | D21 | P | 1–17 |
+
+| `packages/protocol/src/groups/integration.ts` | G30 | D08 | P | 1–202 |
+
+| `packages/protocol/src/groups/lean.ts` | G30 | D18 | P | 1–57 |
+
+| `packages/protocol/src/groups/location.ts` | G30 | D05 | P | 1–55 |
+
+| `packages/protocol/src/groups/lsp.ts` | G30 | D09 | P | 1–27 |
+
+| `packages/protocol/src/groups/mcp.ts` | G30 | D09 | P | 1–222 |
+
+| `packages/protocol/src/groups/meeting.ts` | G30 | D16 | P | 1–184 |
+
+| `packages/protocol/src/groups/permission.ts` | G30 | D03 | P | 1–137 |
+
+| `packages/protocol/src/groups/project-copy.ts` | G30 | D05 | P | 1–66 |
+
+| `packages/protocol/src/groups/project.ts` | G30 | D05 | P | 1–66 |
+
+| `packages/protocol/src/groups/pull-request.ts` | G30 | D06 | P | 1–62 |
+
+| `packages/protocol/src/groups/question.ts` | G30 | D03 | P | 1–84 |
+
+| `packages/protocol/src/groups/rag-studio.ts` | G30 | D19 | P | 1–155 |
+
+| `packages/protocol/src/groups/reference.ts` | G30 | D06 | P | 1–27 |
+
+| `packages/protocol/src/groups/relay-document.ts` | G30 | D14 | P | 1–463 |
+
+| `packages/protocol/src/groups/relay-hook.ts` | G30 | D14 | P | 1–185 |
+
+| `packages/protocol/src/groups/relay-run.ts` | G30 | D14 | P | 1–116 |
+
+| `packages/protocol/src/groups/research-artifact.ts` | G30 | D19 | P | 1–24 |
+
+| `packages/protocol/src/groups/schedule.ts` | G30 | D17 | P | 1–107 |
+
+| `packages/protocol/src/groups/skill.ts` | G30 | D02 | P | 1–65 |
+
+| `packages/protocol/src/groups/trust.ts` | G30 | D10 | P | 1–48 |
+
+| `packages/protocol/src/groups/vcs.ts` | G30 | D06 | P | 1–93 |
+
+| `packages/schema/src/actions.ts` | G39 | D01 | B | 1–18 |
+
+| `packages/schema/src/actions/command.ts` | G39 | D01 | B | 1–68 |
+
+| `packages/schema/src/actions/identity.ts` | G39 | D01 | B | 1–93 |
+
+| `packages/schema/src/actions/operation.ts` | G39 | D01 | B | 1–79 |
+
+| `packages/schema/src/actions/resource.ts` | G39 | D01 | B | 1–57 |
+
+| `packages/schema/src/actions/run.ts` | G39 | D01 | B | 1–84 |
+
+| `packages/schema/src/actions/workflow.ts` | G39 | D01 | B | 1–96 |
+
+| `packages/schema/src/agent-file.ts` | G39 | D02 | B | 1–45 |
+
+| `packages/schema/src/agent.ts` | G39 | D02 | B | 1–65 |
+
+| `packages/schema/src/atlas-knowledge.ts` | G39 | D12 | B | 1–66 |
+
+| `packages/schema/src/atlas-review.ts` | G39 | D12 | B | 1–96 |
+
+| `packages/schema/src/atlas-screen.ts` | G39 | D12 | B | 1–365 |
+
+| `packages/schema/src/atlas-setup.ts` | G39 | D12 | B | 1–28 |
+
+| `packages/schema/src/behavior.ts` | G39 | D02 | B | 1–22 |
+
+| `packages/schema/src/board-queue.ts` | G39 | D13 | B | 1–121 |
+
+| `packages/schema/src/board.ts` | G39 | D13 | B | 1–796 |
+
+| `packages/schema/src/capability-artifact-management.ts` | G39 | D11 | B | 1–32 |
+
+| `packages/schema/src/capability-management.ts` | G39 | D11 | B | 1–45 |
+
+| `packages/schema/src/capability-schedule-management.ts` | G39 | D11 | B | 1–54 |
+
+| `packages/schema/src/capability-setup.ts` | G39 | D11 | B | 1–22 |
+
+| `packages/schema/src/capability.ts` | G39 | D11 | B | 1–216 |
+
+| `packages/schema/src/catalog.ts` | G39 | D08 | B | 1–6 |
+
+| `packages/schema/src/command.ts` | G39 | D02 | B | 1–15 |
+
+| `packages/schema/src/config-maestro.ts` | G39 | D15 | B | 1–15 |
+
+| `packages/schema/src/config-mcp.ts` | G39 | D09 | B | 1–48 |
+
+| `packages/schema/src/connection.ts` | G39 | D08 | B | 1–22 |
+
+| `packages/schema/src/credential.ts` | G39 | D08 | B | 1–35 |
+
+| `packages/schema/src/elf.ts` | G39 | D23 | B | 1–89 |
+
+| `packages/schema/src/file-diff.ts` | G39 | D06 | B | 1–13 |
+
+| `packages/schema/src/filesystem-watcher.ts` | G39 | D06 | B | 1–13 |
+
+| `packages/schema/src/filesystem.ts` | G39 | D06 | B | 1–40 |
+
+| `packages/schema/src/formatter.ts` | G39 | D09 | B | 1–11 |
+
+| `packages/schema/src/guardrail.ts` | G39 | D20 | B | 1–100 |
+
+| `packages/schema/src/hook-glob.ts` | G39 | D14 | B | 1–343 |
+
+| `packages/schema/src/hook-match.ts` | G39 | D14 | B | 1–66 |
+
+| `packages/schema/src/ide-event.ts` | G39 | D21 | B | 1–13 |
+
+| `packages/schema/src/identifier.ts` | G39 | D05 | B | 1–30 |
+
+| `packages/schema/src/index.ts` | G39 | D21 | B | 1–39 |
+
+| `packages/schema/src/installation-event.ts` | G39 | D21 | B | 1–20 |
+
+| `packages/schema/src/integration-id.ts` | G39 | D08 | B | 1–7 |
+
+| `packages/schema/src/integration.ts` | G39 | D08 | B | 1–131 |
+
+| `packages/schema/src/lean-coverage.ts` | G39 | D18 | B | 1–55 |
+
+| `packages/schema/src/lean-dashboard.ts` | G39 | D18 | B | 1–76 |
+
+| `packages/schema/src/lean-engine.ts` | G39 | D18 | B | 1–9 |
+
+| `packages/schema/src/lean-metrics.ts` | G39 | D18 | B | 1–98 |
+
+| `packages/schema/src/llm.ts` | G39 | D02 | B | 1–28 |
+
+| `packages/schema/src/lsp-event.ts` | G39 | D09 | B | 1–7 |
+
+| `packages/schema/src/lsp.ts` | G39 | D09 | B | 1–12 |
+
+| `packages/schema/src/maestro-context.ts` | G39 | D15 | B | 1–66 |
+
+| `packages/schema/src/maestro-event.ts` | G39 | D15 | B | 1–768 |
+
+| `packages/schema/src/mcp-event.ts` | G39 | D09 | B | 1–28 |
+
+| `packages/schema/src/mcp.ts` | G39 | D09 | B | 1–106 |
+
+| `packages/schema/src/meeting.ts` | G39 | D16 | B | 1–226 |
+
+| `packages/schema/src/models-dev.ts` | G39 | D08 | B | 1–9 |
+
+| `packages/schema/src/permission-saved.ts` | G39 | D03 | B | 1–20 |
+
+| `packages/schema/src/permission.ts` | G39 | D03 | B | 1–78 |
+
+| `packages/schema/src/plugin.ts` | G39 | D21 | B | 1–13 |
+
+| `packages/schema/src/project-copy.ts` | G39 | D05 | B | 1–30 |
+
+| `packages/schema/src/project-directories.ts` | G39 | D05 | B | 1–10 |
+
+| `packages/schema/src/project-id.ts` | G39 | D05 | B | 1–8 |
+
+| `packages/schema/src/project.ts` | G39 | D05 | B | 1–44 |
+
+| `packages/schema/src/prompt-context.ts` | G39 | D02 | B | 1–9 |
+
+| `packages/schema/src/provider.ts` | G39 | D08 | B | 1–72 |
+
+| `packages/schema/src/pty-ticket.ts` | G39 | D07 | B | 1–10 |
+
+| `packages/schema/src/pty.ts` | G39 | D07 | B | 1–61 |
+
+| `packages/schema/src/pull-request.ts` | G39 | D06 | B | 1–80 |
+
+| `packages/schema/src/question.ts` | G39 | D03 | B | 1–86 |
+
+| `packages/schema/src/rag-studio.ts` | G39 | D19 | B | 1–182 |
+
+| `packages/schema/src/reference.ts` | G39 | D06 | B | 1–39 |
+
+| `packages/schema/src/relay-arm.ts` | G39 | D14 | B | 1–336 |
+
+| `packages/schema/src/relay-authoring.ts` | G39 | D14 | B | 1–175 |
+
+| `packages/schema/src/relay-external.ts` | G39 | D14 | B | 1–172 |
+
+| `packages/schema/src/relay-hook.ts` | G39 | D14 | B | 1–195 |
+
+| `packages/schema/src/relay-ledger.ts` | G39 | D14 | B | 1–385 |
+
+| `packages/schema/src/relay-run.ts` | G39 | D14 | B | 1–122 |
+
+| `packages/schema/src/relay-sprint.ts` | G39 | D14 | B | 1–109 |
+
+| `packages/schema/src/research-event.ts` | G39 | D19 | B | 1–72 |
+
+| `packages/schema/src/research.ts` | G39 | D19 | B | 1–408 |
+
+| `packages/schema/src/revert.ts` | G39 | D04 | B | 1–24 |
+
+| `packages/schema/src/scheduled-task.ts` | G39 | D17 | B | 1–101 |
+
+| `packages/schema/src/server-event.ts` | G39 | D21 | B | 1–7 |
+
+| `packages/schema/src/session-activity.ts` | G39 | D04 | B | 1–47 |
+
+| `packages/schema/src/session-compaction-event.ts` | G39 | D04 | B | 1–13 |
+
+| `packages/schema/src/session-subagent-models.ts` | G39 | D02 | B | 1–15 |
+
+| `packages/schema/src/session-todo.ts` | G39 | D04 | B | 1–25 |
+
+| `packages/schema/src/skill.ts` | G39 | D02 | B | 1–70 |
+
+| `packages/schema/src/tui-event.ts` | G39 | D21 | B | 1–58 |
+
+| `packages/schema/src/upstream-attribution.ts` | G39 | D15 | B | 1–82 |
+
+| `packages/schema/src/vcs-event.ts` | G39 | D06 | B | 1–14 |
+
+| `packages/schema/src/vcs.ts` | G39 | D06 | B | 1–96 |
+
+| `packages/schema/src/workspace-event.ts` | G39 | D05 | B | 1–32 |
+
+| `packages/schema/src/workspace-id.ts` | G39 | D05 | B | 1–19 |
+
+| `packages/schema/src/workspace.ts` | G39 | D05 | B | 1–9 |
+
+| `packages/schema/src/worktree-event.ts` | G39 | D05 | B | 1–22 |
+
+| `packages/sdk-next/src/tool.ts` | G52 | D24 | B | 1–2 |
+
+| `packages/server/src/capability-content-ticket.ts` | G57 | D11 | C | 1–51 |
+
+| `packages/server/src/capability-verification.ts` | G57 | D11 | C | 1–12 |
+
+| `packages/server/src/cors.ts` | G57 | D22 | C | 1–69 |
+
+| `packages/server/src/handlers/actions-binding.ts` | G57 | D01 | C | 1–43 |
+
+| `packages/server/src/handlers/actions-common.ts` | G57 | D01 | C | 1–21 |
+
+| `packages/server/src/handlers/actions-job.ts` | G57 | D01 | C | 1–25 |
+
+| `packages/server/src/handlers/actions-operation.ts` | G57 | D01 | C | 1–21 |
+
+| `packages/server/src/handlers/actions-pipeline.ts` | G57 | D01 | C | 1–17 |
+
+| `packages/server/src/handlers/actions-resource.ts` | G57 | D01 | C | 1–34 |
+
+| `packages/server/src/handlers/actions-run.ts` | G57 | D01 | C | 1–51 |
+
+| `packages/server/src/handlers/actions-source.ts` | G57 | D01 | C | 1–26 |
+
+| `packages/server/src/handlers/actions-workflow.ts` | G57 | D01 | C | 1–32 |
+
+| `packages/server/src/handlers/agent.ts` | G57 | D02 | C | 1–144 |
+
+| `packages/server/src/handlers/atlas.ts` | G57 | D12 | C | 1–117 |
+
+| `packages/server/src/handlers/behavior.ts` | G57 | D02 | C | 1–20 |
+
+| `packages/server/src/handlers/board.ts` | G57 | D13 | C | 1–58 |
+
+| `packages/server/src/handlers/capability-connections.ts` | G57 | D11 | C | 1–69 |
+
+| `packages/server/src/handlers/capability-operator.ts` | G57 | D11 | C | 1–27 |
+
+| `packages/server/src/handlers/capability-schedules.ts` | G57 | D11 | C | 1–48 |
+
+| `packages/server/src/handlers/command.ts` | G57 | D02 | C | 1–8 |
+
+| `packages/server/src/handlers/config.ts` | G57 | D10 | C | 1–48 |
+
+| `packages/server/src/handlers/credential.ts` | G57 | D08 | C | 1–34 |
+
+| `packages/server/src/handlers/formatter.ts` | G57 | D09 | C | 1–8 |
+
+| `packages/server/src/handlers/guardrail.ts` | G57 | D20 | C | 1–32 |
+
+| `packages/server/src/handlers/health.ts` | G57 | D21 | C | 1–10 |
+
+| `packages/server/src/handlers/installation.ts` | G57 | D21 | C | 1–26 |
+
+| `packages/server/src/handlers/integration.ts` | G57 | D08 | C | 1–163 |
+
+| `packages/server/src/handlers/lean.ts` | G57 | D18 | C | 1–49 |
+
+| `packages/server/src/handlers/location.ts` | G57 | D05 | C | 1–34 |
+
+| `packages/server/src/handlers/lsp.ts` | G57 | D09 | C | 1–8 |
+
+| `packages/server/src/handlers/mcp.ts` | G57 | D09 | C | 1–95 |
+
+| `packages/server/src/handlers/meeting.ts` | G57 | D16 | C | 1–99 |
+
+| `packages/server/src/handlers/permission.ts` | G57 | D03 | C | 1–98 |
+
+| `packages/server/src/handlers/project-copy.ts` | G57 | D05 | C | 1–116 |
+
+| `packages/server/src/handlers/project.ts` | G57 | D05 | C | 1–49 |
+
+| `packages/server/src/handlers/pull-request.ts` | G57 | D06 | C | 1–41 |
+
+| `packages/server/src/handlers/question.ts` | G57 | D03 | C | 1–62 |
+
+| `packages/server/src/handlers/rag-studio-session.ts` | G57 | D19 | C | 1–282 |
+
+| `packages/server/src/handlers/rag-studio.ts` | G57 | D19 | C | 1–123 |
+
+| `packages/server/src/handlers/reference.ts` | G57 | D06 | C | 1–8 |
+
+| `packages/server/src/handlers/relay-document.ts` | G57 | D14 | C | 1–342 |
+
+| `packages/server/src/handlers/relay-hook.ts` | G57 | D14 | C | 1–237 |
+
+| `packages/server/src/handlers/relay-run.ts` | G57 | D14 | C | 1–127 |
+
+| `packages/server/src/handlers/research-artifact.ts` | G57 | D19 | C | 1–36 |
+
+| `packages/server/src/handlers/schedule.ts` | G57 | D17 | C | 1–83 |
+
+| `packages/server/src/handlers/skill.ts` | G57 | D02 | C | 1–47 |
+
+| `packages/server/src/handlers/trust.ts` | G57 | D10 | C | 1–64 |
+
+| `packages/server/src/handlers/vcs.ts` | G57 | D06 | C | 1–91 |
+
+| `packages/server/src/operator.ts` | G57 | D11 | C | 1–15 |
+
+| `packages/server/src/relay-documents.ts` | G57 | D14 | C | 1–245 |
+
+| `packages/server/src/web-ui.ts` | G57 | D22 | C | 1–55 |
+
+## Exact public content already received by both persistent handles
+
+This table is a **reuse locator projection**. It binds each prior literal interval or derived diff to its previously delivered ID, exact source object and slice/diff digest. It does not retransmit the content or inherit a prior verdict. Prior 118/120/119 messages and ACKs are separately archived. Known corrected transmission defects remain recorded: R1 B-1 extra conjunction; R2 R030 label and J2 H-READS planning-card name; J2 S1-119 E007 success type. Corrections preceded the applicable final judgments. No full superset is assumed delivered.
+

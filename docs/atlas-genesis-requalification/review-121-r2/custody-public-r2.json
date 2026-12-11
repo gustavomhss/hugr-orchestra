@@ -1,0 +1,120 @@
+{
+  "schema": "genesis.review.custody-public-r2.v1",
+  "round_id": "S1-121-R2",
+  "custodian": "/root/gene10_custodian",
+  "created_at_utc": "2026-12-11T20:48:47.138957+00:00",
+  "state": "DISPATCHED_NEW_ROUND_AWAITING_ACTUAL_FULL_READS_AND_JUDGMENTS",
+  "legacy_round_retained": true,
+  "legacy_handles_unavailable_in_current_conversation": true,
+  "continuity_of_legacy_handles_claimed": false,
+  "original_index": {
+    "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+    "git_blob_sha": "ffbbc9a1bbcf9fefb335caecaa8f3949ce05d58b",
+    "sha256": "99a85fae87218a021642a66a26335c9ef1bedc86f5baeea28951e820de701618",
+    "byte_length": 2490
+  },
+  "original_oracle": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/oracles/reserved.json",
+    "git_blob_sha": "caf67600b43a82881f9b7eb7c6db6d78a0a115b4",
+    "sha256": "d6966c3eb500b6c2061cef8ced0cb57de3ab253bc1744ee83cf1489f3ad63023",
+    "byte_length": 17333
+  },
+  "selected_exact_case_objects": [
+    {
+      "id": "S1-04-D02",
+      "target": "s1.api.schema-contracts",
+      "original_json_field": "/cases/10",
+      "byte_length": 565,
+      "sha256": "e5ffa9841e31da1774853b31f2d66379bdd628477e7c9e4ded2f0f274ac5d31e"
+    },
+    {
+      "id": "S1-04-D03",
+      "target": "s1.api.session-contract",
+      "original_json_field": "/cases/11",
+      "byte_length": 581,
+      "sha256": "6e475df0ef5fff383d6f690e19ff1ab15213b087d1d1c24c7b804fe0647a86d5"
+    },
+    {
+      "id": "S1-04-D09",
+      "target": "s1.api.surface-disposition",
+      "original_json_field": "/cases/17",
+      "byte_length": 541,
+      "sha256": "26a648a29aa06384a9972e8115cf724d3f2a0a98aed0bed5ab09b54c2afd15ff"
+    }
+  ],
+  "original_objects_verified_by": [
+    "UTF8_BYTE_LENGTH",
+    "SHA256",
+    "GIT_BLOB_SHA1"
+  ],
+  "selected_objects_verified_by": [
+    "EXACT_ORIGINAL_JSON_SUBSTRING",
+    "UTF8_BYTE_LENGTH",
+    "SHA256"
+  ],
+  "retrieval_channel": "GitHub MCP exact Git blob fetch",
+  "new_cases_or_expectations_created": false,
+  "reserved_private_message_identity": {
+    "byte_length": 3377,
+    "sha256": "9a0de0d7c91dec5b67a3aab920332a845f14938141137fa564046ed66c6efe43"
+  },
+  "reserved_answers_in_this_public_receipt": false,
+  "custody_boundary": "Custodian/judge contexts and designated private files only. Filesystem shared; instructional separation, not technical isolation.",
+  "declared_chronology": {
+    "execution_id": "94f1e157-8c44-4e6e-a4af-7690a8845ecf",
+    "public_frozen_at_utc": "2026-11-14 22:46:16 UTC",
+    "reserved_frozen_at_utc": "2026-11-14 22:46:16 UTC",
+    "reserved_status": "FROZEN_BEFORE_NEW_UPPER_LAYER_PRODUCTION_AND_CONSUMERS",
+    "reserved_commit_author_and_committer_date_utc": "2026-11-15T01:23:23Z",
+    "index_commit_author_and_committer_date_utc": "2026-11-29T14:53:28Z",
+    "index_is_transport_of_existing_obligations": true,
+    "independent_preproduction_chronology_reestablished": false,
+    "qualification": "Preserves the original declaration and immutable commit metadata. Neither this retrieval nor the later index backdates the oracle or proves it preceded every historical L1 body."
+  },
+  "judges": [
+    "/root/gene10_custodian/review121_j1",
+    "/root/gene10_custodian/review121_j2"
+  ],
+  "delivered_to_judges": true,
+  "semantic_decisions": [],
+  "judge_spawn_configuration": {
+    "fork_turns": "none",
+    "model_override": false,
+    "number_of_judges": 2,
+    "same_pair_required_for_round_corrections": true
+  },
+  "delivery_meaning": "Same exact local file paths and content identities assigned in both actual spawn tasks; both acknowledged the assignment. Reading is not inferred from delivery or hashes.",
+  "fim_sent_to_both": true,
+  "actual_reading_completion": "AWAITING_JUDGE_RECEIPTS",
+  "record_updated_at_utc": "2026-12-11T20:50:31.410416+00:00",
+  "process_transport_addendum": {
+    "recorded_at_utc": "2026-12-11T20:52:19.415318+00:00",
+    "source": "Parent supplied exact clause of execute-genesis at original pin ee2521a5b966bd505cc95bd1c733e09e12f33531; judges did not fetch the skill.",
+    "sender_copy": "ADENDO DE PROCESSO idêntico para ambos, sem novas evidências: root recuperou a skill execute-genesis no pin original ee2521a5b966bd505cc95bd1c733e09e12f33531. A cláusula original diz: “Fornecer aos juízes os corpos e evidências decisivas, não somente links: seu papel não usa ferramentas.” O modo efetivo desta rodada usa ferramentas para exibir bytes locais congelados, verificar identidade e escrever suas próprias notas/pareceres; não equivale ao modo original sem ferramentas. Restrição explícita: leia somente os arquivos já designados e congelados; não faça busca externa, não consulte novas fontes, não execute produto, não mude entradas/fontes/repositório e não produza evidência nova por conta própria. Notas e pareceres próprios continuam autorizados nos diretórios designados. Declare esta diferença como limitação de qualificação do processo e avalie seus efeitos no parecer; não alegue aderência literal integral ao papel original sem ferramentas. Se precisar de fonte faltante, faça REQUEST_EVIDENCE ao custodiante.",
+    "utf8_identity": {
+      "byte_length": 1065,
+      "sha256": "f47d4a148664c44103435e4b1cc2fec90cd6e315d5e4f4513d6549ef82755239"
+    },
+    "delivered_to_both": true,
+    "acknowledged_by_both": true,
+    "actual_transport_mode": "Tools used only to display assigned frozen local input bytes, verify identities and write own notes/receipts/reviews.",
+    "original_tool_free_mode_literal_adherence": false,
+    "process_qualification_limitation": true,
+    "new_source_evidence_added": false,
+    "forbidden_actions": [
+      "EXTERNAL_SEARCH",
+      "UNASSIGNED_SOURCES",
+      "PRODUCT_EXECUTION",
+      "SOURCE_OR_REPOSITORY_MUTATION",
+      "INDEPENDENT_NEW_EVIDENCE_PRODUCTION"
+    ],
+    "authorized_own_writes": [
+      "PRIVATE_NOTES",
+      "READ_RECEIPTS",
+      "PUBLIC_REVIEW",
+      "PRIVATE_REVIEW"
+    ],
+    "judges_not_replaced": true
+  }
+}

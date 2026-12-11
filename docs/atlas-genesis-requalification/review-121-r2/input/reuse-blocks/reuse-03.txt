@@ -1,0 +1,748 @@
+
+## REUSE-118-D-05
+
+{
+  "id": "REUSE-118-D-05",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "tooling/httpapi-codegen/src/index.ts",
+    "git_blob_sha": "bc1fb010eb8b6856a1dee1720caf3b142395db4f",
+    "sha256": "e83fb89c668d2fdcf51c7cb6568585811713d5042d2340bc8c9e2f038e34abe9",
+    "byte_length": 60208,
+    "local_source_path": "_inputs/review118-current/tooling/httpapi-codegen/src/index.ts"
+  },
+  "byte_start": 6916,
+  "byte_end_exclusive": 7035,
+  "byte_length": 119,
+  "sha256": "7f8d9604225a9ce387a22e04cf8b41ecbadba514be3d87c032137c4ac6e523f0",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.json:X036:subrange"
+}
+
+````
+          inputMode: inputs.length === 0 ? "none" : inputs.every((field) => field.optional) ? "optional" : "required",
+````
+
+## REUSE-118-D-06
+
+{
+  "id": "REUSE-118-D-06",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "tooling/httpapi-codegen/src/index.ts",
+    "git_blob_sha": "bc1fb010eb8b6856a1dee1720caf3b142395db4f",
+    "sha256": "e83fb89c668d2fdcf51c7cb6568585811713d5042d2340bc8c9e2f038e34abe9",
+    "byte_length": 60208,
+    "local_source_path": "_inputs/review118-current/tooling/httpapi-codegen/src/index.ts"
+  },
+  "byte_start": 8307,
+  "byte_end_exclusive": 9027,
+  "byte_length": 720,
+  "sha256": "bdc34c3934a85946aa11b7357cd9004d948d193f200e2046a9324a7a7ac953af",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:2024"
+}
+
+````
+  const publicNames = new Set<string>()
+  for (const group of groups) {
+    const endpointNames = new Set<string>()
+    for (const endpoint of group.endpoints) {
+      if (endpointNames.has(endpoint.operation.name)) {
+        throw new GenerationError({
+          reason: `Client endpoint name collision: ${group.identifier}.${endpoint.operation.name}`,
+        })
+      }
+      endpointNames.add(endpoint.operation.name)
+    }
+    const names = group.endpoints[0]?.topLevel ? group.endpoints.map((item) => item.operation.name) : [group.identifier]
+    for (const name of names) {
+      if (publicNames.has(name)) throw new GenerationError({ reason: `Client name collision: ${name}` })
+      publicNames.add(name)
+    }
+````
+
+## REUSE-118-D-07
+
+{
+  "id": "REUSE-118-D-07",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "tooling/httpapi-codegen/src/index.ts",
+    "git_blob_sha": "bc1fb010eb8b6856a1dee1720caf3b142395db4f",
+    "sha256": "e83fb89c668d2fdcf51c7cb6568585811713d5042d2340bc8c9e2f038e34abe9",
+    "byte_length": 60208,
+    "local_source_path": "_inputs/review118-current/tooling/httpapi-codegen/src/index.ts"
+  },
+  "byte_start": 9061,
+  "byte_end_exclusive": 9513,
+  "byte_length": 452,
+  "sha256": "bea33f12948ac280d4c95abae5181aa7b4b6e9c671af8b83301b736e7405b9f4",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.json:X037:subrange"
+}
+
+````
+export function emitEffect(contract: Contract): Output {
+  const endpoint = contract.groups.flatMap((group) => group.endpoints).find((endpoint) => !endpoint.effectPortable)
+  if (endpoint !== undefined) {
+    throw new GenerationError({
+      reason: `Effect schema requires authoritative import: ${endpoint.group}.${endpoint.endpoint.name}`,
+    })
+  }
+  return { operations: operations(contract.groups), files: renderEffectFiles(contract.groups) }
+}
+````
+
+## REUSE-118-D-08
+
+{
+  "id": "REUSE-118-D-08",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "tooling/httpapi-codegen/src/index.ts",
+    "git_blob_sha": "bc1fb010eb8b6856a1dee1720caf3b142395db4f",
+    "sha256": "e83fb89c668d2fdcf51c7cb6568585811713d5042d2340bc8c9e2f038e34abe9",
+    "byte_length": 60208,
+    "local_source_path": "_inputs/review118-current/tooling/httpapi-codegen/src/index.ts"
+  },
+  "byte_start": 13476,
+  "byte_end_exclusive": 15061,
+  "byte_length": 1585,
+  "sha256": "866d221998e03b07541de867c06c11d5f947f4d2d9c15963e5eebfa4874ced12",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:2074"
+}
+
+````
+function assertPromiseEndpoint(endpoint: Endpoint) {
+  const name = `${endpoint.group}.${endpoint.endpoint.name}`
+  const payload = endpoint.payloads[0]
+  const payloadEncoding = payload === undefined ? undefined : resolveHttpApiEncoding(payload.ast)
+  if (
+    payload !== undefined &&
+    (payloadEncoding?._tag ?? (HttpMethod.hasBody(endpoint.endpoint.method) ? "Json" : "FormUrlEncoded")) !== "Json"
+  ) {
+    throw new GenerationError({ reason: `Unsupported Promise payload encoding: ${name}` })
+  }
+  const success = endpoint.successes[0]
+  const successEncoding = resolveHttpApiEncoding(success.ast)?._tag ?? "Json"
+  if (isStreamSchema(success)) {
+    if (
+      success._tag !== "StreamSse" ||
+      success.sseMode !== "data" ||
+      !SchemaAST.isNever(Schema.toType(success.error).ast)
+    ) {
+      throw new GenerationError({ reason: `Unsupported Promise stream: ${name}` })
+    }
+  } else if (
+    !HttpApiSchema.isNoContent(success.ast) &&
+    successEncoding !== "Json" &&
+    successEncoding !== "Uint8Array"
+  ) {
+    throw new GenerationError({ reason: `Unsupported Promise success encoding: ${name}` })
+  }
+  if (successEncoding === "Uint8Array") endpoint.binary = true
+  for (const error of endpoint.errors) {
+    if (declaredErrorFields(error.schema) === undefined) {
+      throw new GenerationError({ reason: `Promise error must have a literal discriminator: ${name}` })
+    }
+    if ((resolveHttpApiEncoding(error.schema.ast)?._tag ?? "Json") !== "Json") {
+      throw new GenerationError({ reason: `Unsupported Promise error encoding: ${name}` })
+    }
+  }
+}
+````
+
+## REUSE-118-D-09
+
+{
+  "id": "REUSE-118-D-09",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "tooling/httpapi-codegen/src/index.ts",
+    "git_blob_sha": "bc1fb010eb8b6856a1dee1720caf3b142395db4f",
+    "sha256": "e83fb89c668d2fdcf51c7cb6568585811713d5042d2340bc8c9e2f038e34abe9",
+    "byte_length": 60208,
+    "local_source_path": "_inputs/review118-current/tooling/httpapi-codegen/src/index.ts"
+  },
+  "byte_start": 21002,
+  "byte_end_exclusive": 21091,
+  "byte_length": 89,
+  "sha256": "b4b322bc1c895bc036dad25b2265f637c51c6e7fbb60db01f2e703f571431ec3",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.json:X039:subrange"
+}
+
+````
+        endpoint.payloads.length === 0 ? undefined : `body: ${part("payload") ?? "{}"}`,
+````
+
+## REUSE-118-D-10
+
+{
+  "id": "REUSE-118-D-10",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "tooling/httpapi-codegen/src/index.ts",
+    "git_blob_sha": "bc1fb010eb8b6856a1dee1720caf3b142395db4f",
+    "sha256": "e83fb89c668d2fdcf51c7cb6568585811713d5042d2340bc8c9e2f038e34abe9",
+    "byte_length": 60208,
+    "local_source_path": "_inputs/review118-current/tooling/httpapi-codegen/src/index.ts"
+  },
+  "byte_start": 37463,
+  "byte_end_exclusive": 38885,
+  "byte_length": 1422,
+  "sha256": "6bc981ecc899a1ab9fc940f19f1ffaf6d815be00c35474083d3cb45f06cd2197",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:2190"
+}
+
+````
+    const files = yield* Effect.tryPromise({
+      try: () => formatFiles(output.files),
+      catch: (error) => (error instanceof GenerationError ? error : new GenerationError({ reason: String(error) })),
+    })
+    const paths = new Set<string>()
+    const normalizedPaths = new Set<string>()
+    for (const file of files) {
+      if (!isSafeOutputPath(file.path)) yield* new GenerationError({ reason: `Unsafe output path: ${file.path}` })
+      const path = file.path.toLowerCase()
+      if (normalizedPaths.has(path)) yield* new GenerationError({ reason: `Duplicate output path: ${file.path}` })
+      normalizedPaths.add(path)
+      paths.add(file.path)
+    }
+    const fs = yield* FileSystem.FileSystem
+    yield* fs.makeDirectory(directory, { recursive: true })
+    const manifest = join(directory, manifestName)
+    const previous = (yield* fs.exists(manifest))
+      ? yield* fs.readFileString(manifest).pipe(
+          Effect.flatMap(Schema.decodeUnknownEffect(Manifest)),
+          Effect.mapError(() => new GenerationError({ reason: `Invalid generated file manifest: ${manifest}` })),
+        )
+      : []
+    if (previous.some((path) => !isSafeOutputPath(path))) {
+      yield* new GenerationError({ reason: `Invalid generated file manifest: ${manifest}` })
+    }
+    yield* Effect.forEach(
+      previous.filter((path) => !paths.has(path)),
+      (path) => fs.remove(join(directory, path), { force: true }),
+````
+
+## REUSE-118-D-11
+
+{
+  "id": "REUSE-118-D-11",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "tooling/httpapi-codegen/src/index.ts",
+    "git_blob_sha": "bc1fb010eb8b6856a1dee1720caf3b142395db4f",
+    "sha256": "e83fb89c668d2fdcf51c7cb6568585811713d5042d2340bc8c9e2f038e34abe9",
+    "byte_length": 60208,
+    "local_source_path": "_inputs/review118-current/tooling/httpapi-codegen/src/index.ts"
+  },
+  "byte_start": 38988,
+  "byte_end_exclusive": 39841,
+  "byte_length": 853,
+  "sha256": "ea29fe24e1b976dd27133397a15c111b98109326faa89a4c6fc779d8481bc797",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:2223"
+}
+
+````
+        fs.exists(join(directory, file.path)).pipe(
+          Effect.flatMap((exists) => (exists ? fs.stat(join(directory, file.path)) : Effect.succeed(undefined))),
+          Effect.flatMap((info) =>
+            info?.type === "SymbolicLink"
+              ? new GenerationError({ reason: `Unsafe output path: ${file.path}` })
+              : Effect.void,
+          ),
+        ),
+      { concurrency: 8, discard: true },
+    )
+    yield* Effect.forEach(files, (file) => fs.writeFileString(join(directory, file.path), file.content), {
+      concurrency: 8,
+      discard: true,
+    })
+    yield* fs.writeFileString(manifest, JSON.stringify(files.map((file) => file.path).sort(), null, 2) + "\n")
+  })
+}
+
+function isSafeOutputPath(path: string) {
+  return path !== manifestName && !isAbsolute(path) && path !== "." && path !== ".." && !/[\\/]/.test(path)
+````
+
+## REUSE-118-D-12
+
+{
+  "id": "REUSE-118-D-12",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "tooling/httpapi-codegen/src/index.ts",
+    "git_blob_sha": "bc1fb010eb8b6856a1dee1720caf3b142395db4f",
+    "sha256": "e83fb89c668d2fdcf51c7cb6568585811713d5042d2340bc8c9e2f038e34abe9",
+    "byte_length": 60208,
+    "local_source_path": "_inputs/review118-current/tooling/httpapi-codegen/src/index.ts"
+  },
+  "byte_start": 40349,
+  "byte_end_exclusive": 41014,
+  "byte_length": 665,
+  "sha256": "cef26238f77e09b78cc9d97b62099931987e7dd7c7cae244757e375d39d4993a",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:2248"
+}
+
+````
+function inputFields(schema: Schema.Top | undefined, source: InputField["source"], operation: string) {
+  if (schema === undefined) return []
+  const ast = Schema.toType(schema).ast
+  if (!SchemaAST.isObjects(ast) || ast.indexSignatures.length > 0) {
+    throw new GenerationError({ reason: `Input schema must be a struct: ${operation}.${source}` })
+  }
+  return ast.propertySignatures.map((field) => {
+    if (typeof field.name !== "string") {
+      throw new GenerationError({ reason: `Input field must have a string name: ${operation}.${source}` })
+    }
+    return {
+      name: field.name,
+      source,
+      optional: SchemaAST.isOptional(field.type),
+    }
+````
+
+## REUSE-118-D-13
+
+{
+  "id": "REUSE-118-D-13",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "tooling/httpapi-codegen/src/index.ts",
+    "git_blob_sha": "bc1fb010eb8b6856a1dee1720caf3b142395db4f",
+    "sha256": "e83fb89c668d2fdcf51c7cb6568585811713d5042d2340bc8c9e2f038e34abe9",
+    "byte_length": 60208,
+    "local_source_path": "_inputs/review118-current/tooling/httpapi-codegen/src/index.ts"
+  },
+  "byte_start": 48116,
+  "byte_end_exclusive": 48465,
+  "byte_length": 349,
+  "sha256": "f62a22f753f6645945733c920212700f48665ebbb505c2f5298b879d5f85f063",
+  "applies_to": [
+    "s1.api.surface-disposition",
+    "s1.api.schema-contracts"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:2268"
+}
+
+````
+function isDataEnvelope(schema: Schema.Top) {
+  if (isStreamSchema(schema) || HttpApiSchema.isNoContent(schema.ast)) return false
+  const ast = Schema.toType(schema).ast
+  return (
+    SchemaAST.isObjects(ast) &&
+    ast.indexSignatures.length === 0 &&
+    ast.propertySignatures.length === 1 &&
+    ast.propertySignatures[0]?.name === "data"
+  )
+}
+````
+
+## REUSE-118-D-14
+
+{
+  "id": "REUSE-118-D-14",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "tooling/httpapi-codegen/src/imported-effect.ts",
+    "git_blob_sha": "31a83c34a3503ef25efc08a117d6dfb1e8e12e42",
+    "sha256": "6d964ffc3b8cab09862ab6380cb096847b80f79bc01e7ace5a1bebdafcf3f0ed",
+    "byte_length": 7674,
+    "local_source_path": "_inputs/review118-current/tooling/httpapi-codegen/src/imported-effect.ts"
+  },
+  "byte_start": 960,
+  "byte_end_exclusive": 1615,
+  "byte_length": 655,
+  "sha256": "34b61603250320a97a45cb2fef6833d94ec8088d2b37ae50d35d5c009e1c9c59",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.json:X044:subrange"
+}
+
+````
+      const request = (["params", "query", "headers", "payload"] as const)
+        .flatMap((source) => {
+          const fields = item.input.filter((field) => field.source === source)
+          // The raw client encodes declared queries and payloads even when they have no fields.
+          const declared =
+            source === "query" ? item.query !== undefined : source === "payload" && item.payloads.length > 0
+          if (fields.length === 0 && !declared) return []
+          return [
+            `${source}: { ${fields.map((field) => renderInputField(field, item.operation.inputMode)).join(", ")} }`,
+          ]
+        })
+        .join(", ")
+````
+
+## REUSE-118-D-15
+
+{
+  "id": "REUSE-118-D-15",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "tooling/httpapi-codegen/src/effect-headers.ts",
+    "git_blob_sha": "cd6db4e5b5128fe0464830b4e971b79d0cdaca5d",
+    "sha256": "0f05ed0863d42e80922c9cb64d68aea03680d6e7dcef77e342b22c8b665efdd6",
+    "byte_length": 2473,
+    "local_source_path": "_inputs/review118-current/tooling/httpapi-codegen/src/effect-headers.ts"
+  },
+  "byte_start": 1991,
+  "byte_end_exclusive": 2473,
+  "byte_length": 482,
+  "sha256": "5507b533a66c8ca3c1ddff42df6c2dc3583bbb6808d6bff0d02e2d41d2e83fc4",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:2344"
+}
+
+````
+export function renderInputField(
+  field: { readonly name: string; readonly source: string; readonly optional?: boolean },
+  inputMode: "none" | "optional" | "required",
+) {
+  const key = JSON.stringify(field.name)
+  const value = `input${inputMode === "optional" ? "?." : ""}[${key}]`
+  // Strict optional keys accept absence, not an own property whose value is undefined.
+  return field.optional ? `...(${value} === undefined ? {} : { ${key}: ${value} })` : `${key}: ${value}`
+}
+````
+
+## REUSE-118-D-16
+
+{
+  "id": "REUSE-118-D-16",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "tooling/httpapi-codegen/src/layout.ts",
+    "git_blob_sha": "b14d3a3f669e096c4e72d1fd2ad65ed8c483826f",
+    "sha256": "5776ea12d48453e3858c455e01a927e2a55f60bf44637ee6309137ac48ba24dd",
+    "byte_length": 11580,
+    "local_source_path": "_inputs/review118-current/tooling/httpapi-codegen/src/layout.ts"
+  },
+  "byte_start": 3821,
+  "byte_end_exclusive": 4847,
+  "byte_length": 1026,
+  "sha256": "be14c3b80ef56444ee2ad3f57327b23baa6c894add619deb2e9111def4e2d1f8",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:2402"
+}
+
+````
+export async function formatFile(file: Output["files"][number]) {
+  const formatted = await format(file.content, {
+    filepath: file.path,
+    parser: "typescript",
+    semi: false,
+    printWidth: 120,
+  })
+  if (!file.boundedTypes || physicalLines(formatted) <= 400) return [{ path: file.path, content: formatted }]
+  const ast: unknown = Reflect.apply(parsers.typescript.parse, undefined, [formatted, {}])
+  if (!isNode(ast) || !Array.isArray(ast.body)) {
+    throw new GenerationError({ reason: `Invalid bounded type layout: ${file.path}` })
+  }
+  const statements = ast.body.filter(isNode)
+  const imports = statements.filter((node) => node.type === "ImportDeclaration")
+  const declarations = statements.filter((node) => node.type !== "ImportDeclaration")
+  if (
+    !declarations.length ||
+    declarations.some((node) => !isNode(node.declaration) || node.declaration.type !== "TSTypeAliasDeclaration")
+  ) {
+    throw new GenerationError({ reason: `Bounded type layout requires exported aliases: ${file.path}` })
+  }
+````
+
+## REUSE-118-D-17
+
+{
+  "id": "REUSE-118-D-17",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "tooling/httpapi-codegen/src/layout.ts",
+    "git_blob_sha": "b14d3a3f669e096c4e72d1fd2ad65ed8c483826f",
+    "sha256": "5776ea12d48453e3858c455e01a927e2a55f60bf44637ee6309137ac48ba24dd",
+    "byte_length": 11580,
+    "local_source_path": "_inputs/review118-current/tooling/httpapi-codegen/src/layout.ts"
+  },
+  "byte_start": 6537,
+  "byte_end_exclusive": 7134,
+  "byte_length": 597,
+  "sha256": "b26d17a78e69b1387ecbabb8a87afc6ded6f4e6bb57e7e14c3edc498f47692c7",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:2428"
+}
+
+````
+  for (const node of declarations) {
+    const current = parts[parts.length - 1]
+    const candidate = await print(render([...current, node], provisional))
+    if (physicalLines(candidate) <= 350) {
+      current.push(node)
+      continue
+    }
+    const single = await print(render([node], provisional))
+    if (physicalLines(single) > 400) {
+      throw new GenerationError({
+        reason: `Promise declaration exceeds 400 lines: ${file.path}:${declarationName(node)}`,
+      })
+    }
+    if (!current.length) current.push(node)
+    if (current.includes(node)) continue
+    parts.push([node])
+````
+
+## REUSE-120-R001
+
+{
+  "id": "REUSE-120-R001",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/sdk-next/src/orchestra.ts",
+    "git_blob_sha": "f8fa48388bd094b8e139e27b0bf19bdbfde57d3f",
+    "sha256": "90df48fce5236899aff1a53fc541e58735024e4a1113d5823764dcd75956a278",
+    "byte_length": 6018,
+    "local_source_path": "_inputs/review119-current/packages/sdk-next/src/orchestra.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 6018,
+  "byte_length": 6018,
+  "sha256": "90df48fce5236899aff1a53fc541e58735024e4a1113d5823764dcd75956a278",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:177"
+}
+
+````
+import { Orchestra } from "@orchestra/client/effect"
+import { ClaudeCodeAccount } from "@orchestra/core/claude-code-account"
+import { Database } from "@orchestra/core/database/database"
+import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
+import { LayerNode } from "@orchestra/core/effect/layer-node"
+import { Host } from "@orchestra/core/host"
+import { PermissionSaved } from "@orchestra/core/permission"
+import { ApplicationTools } from "@orchestra/core/tool/application-tools"
+import { createEmbeddedRoutes } from "@orchestra/server/routes"
+import { Principal } from "@orchestra/server/principal"
+import { CapabilityOperator } from "@orchestra/core/capability/operator/index"
+import { Context, Effect, Exit, Layer, Scope } from "effect"
+import { FetchHttpClient, HttpRouter, HttpServer } from "effect/unstable/http"
+import { makeOperatorTransport } from "./operator-transport"
+import { StorageCustody } from "./storage-custody"
+
+export { StoreInUseError, UnsupportedStoreError } from "./storage-custody"
+
+export type Options = {
+  readonly database?: string
+  readonly host?: ReadonlyArray<Host.Contribution>
+}
+
+const databaseContribution = "sdk-next-database"
+
+export const create = Effect.fn("Orchestra.create")(function* (options?: Options) {
+  const filename = options?.database ?? Database.defaultFilename
+  const contributions = (options?.host ?? []).map((item) =>
+    Object.freeze({
+      ...item,
+      replacements:
+        item.replacements && Object.freeze(item.replacements.map((pair) => Object.freeze([pair[0], pair[1]] as const))),
+      nodes: item.nodes && Object.freeze([...item.nodes]),
+      locationNodes: item.locationNodes && Object.freeze([...item.locationNodes]),
+    }),
+  )
+  yield* Effect.try({
+    try: () => {
+      Host.merge([...contributions, { id: databaseContribution }])
+      if (
+        contributions.some(
+          (item) =>
+            item.replacements?.some((pair) => pair[0].name === Database.node.name) ||
+            item.nodes?.some((node) => node.name === Database.node.name),
+        )
+      )
+        throw new Error("Host contributions may not own Database; use the database option")
+    },
+    catch: (cause) => new StorageCustody.UnsupportedStoreError({ filename, reason: String(cause) }),
+  })
+  const parent = yield* Scope.Scope
+  return yield* Effect.uninterruptibleMask((restore) =>
+    Effect.gen(function* () {
+      const scope = yield* Scope.make()
+      yield* Scope.addFinalizerExit(parent, (exit) => Scope.close(scope, exit))
+      return yield* restore(
+        Effect.gen(function* () {
+          // Registered first, custody closes its retained handle and releases its token after every host resource.
+          const custody = yield* StorageCustody.acquire(filename)
+          const memoMap = yield* Layer.makeMemoMap
+          const selected = Database.layerFromPath(custody.filename)
+          const databaseContext = yield* Layer.buildWithMemoMap(
+            filename === ":memory:" ? Layer.fresh(selected) : selected,
+            memoMap,
+            scope,
+          )
+          const database = Context.get(databaseContext, Database.Service)
+          yield* custody.confirm(database)
+          // Acquire memory only once: passing a fresh layer to both graphs would create two separate stores.
+          const bound = Layer.succeed(Database.Service, database)
+          const hosts: readonly Host.Contribution[] = Object.freeze([
+            ...contributions,
+            { id: databaseContribution, replacements: [[Database.node, bound]] },
+          ])
+          const merged = Host.merge(hosts)
+          const context = yield* Layer.buildWithMemoMap(
+            AppNodeBuilder.build(
+              LayerNode.group([
+                Database.node,
+                ApplicationTools.node,
+                PermissionSaved.node,
+                ClaudeCodeAccount.node,
+                ...merged.nodes,
+              ]),
+              merged.replacements,
+              merged.locationNodes,
+            ),
+            memoMap,
+            scope,
+          )
+          const tools = Context.get(context, ApplicationTools.Service)
+          const permissions = Context.get(context, PermissionSaved.Service)
+          const account = Context.get(context, ClaudeCodeAccount.Service)
+          const operator = yield* CapabilityOperator.make({
+            principal: Principal.account(),
+            scope: { placements: "instance", actions: ["*"] },
+          }).pipe(Effect.orDie)
+          const web = yield* Effect.acquireRelease(
+            Effect.sync(() =>
+              HttpRouter.toWebHandler(
+                createEmbeddedRoutes({ operator, host: hosts }).pipe(
+                  HttpRouter.provideRequest(
+                    Layer.mergeAll(
+                      Layer.succeed(PermissionSaved.Service, permissions),
+                      Layer.succeed(ClaudeCodeAccount.Service, account),
+                    ),
+                  ),
+                  Layer.provide(HttpServer.layerServices),
+                ),
+                { disableLogger: true, memoMap },
+              ),
+            ),
+            (web) => Effect.promise(web.dispose),
+          )
+          const transport = yield* makeOperatorTransport(web.handler, operator).pipe(Effect.orDie)
+          const client = yield* Orchestra.make({ baseUrl: "http://orchestra.local", headers: transport.headers }).pipe(
+            Effect.provide(FetchHttpClient.layer),
+            Effect.provideService(FetchHttpClient.Fetch, transport.fetch),
+          )
+          return { ...client, tools: { register: tools.register } }
+        }).pipe(
+          Effect.provideService(Scope.Scope, scope),
+          Effect.onExit((exit) => (Exit.isFailure(exit) ? Scope.close(scope, exit) : Effect.void)),
+        ),
+      )
+    }),
+  )
+})
+
+export type Interface = Effect.Success<ReturnType<typeof create>>
+
+export class Service extends Context.Service<Service, Interface>()("@orchestra/sdk-next/Orchestra") {}
+
+export const layer = Layer.effect(Service, create())
+````
+
+## REUSE-120-R002
+
+{
+  "id": "REUSE-120-R002",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/sdk-next/src/operator-transport.ts",
+    "git_blob_sha": "ef67f666b8ef7a94c270058903d1f8ecf34abbf0",
+    "sha256": "66c8859b258c61ee0aa245c3758707eccc73ef3478b1b222f4865e6bfa30e768",
+    "byte_length": 1926,
+    "local_source_path": "_inputs/review119-current/packages/sdk-next/src/operator-transport.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 1926,
+  "byte_length": 1926,
+  "sha256": "66c8859b258c61ee0aa245c3758707eccc73ef3478b1b222f4865e6bfa30e768",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:319"
+}
+
+````
+import type { CapabilityOperatorContract } from "@orchestra/core/capability/operator/contract"
+import { Effect, Exit, Semaphore } from "effect"
+
+/** Owning host transport: bearer renewal never delegates authority to request bodies or foreign headers. */
+export const makeOperatorTransport = Effect.fn("Orchestra.makeOperatorTransport")(function* (
+  handler: (request: Request) => Promise<Response>, operator: CapabilityOperatorContract.Interface,
+) {
+  const first = yield* operator.issue({ origin: "sdk" })
+  const current = { credential: first }
+  const renewal = Semaphore.makeUnsafe(1)
+  const fetch = Object.assign((input: RequestInfo | URL, init?: RequestInit) => Effect.runPromise(Effect.gen(function* () {
+    const request = new Request(input, init)
+    // Preserve explicit per-request credentials. Only our captured default is eligible for host renewal.
+    if (request.headers.get("authorization") !== `Bearer ${first.bearer}`) return yield* Effect.promise(() => handler(request))
+    const credential = yield* renewal.withPermit(Effect.gen(function* () {
+      const authenticated = yield* operator.authenticate(current.credential.bearer).pipe(Effect.exit)
+      if (Exit.isSuccess(authenticated)) return current.credential
+      if (!authenticated.cause.reasons.length || !authenticated.cause.reasons.every((reason) => reason._tag === "Fail" &&
+        reason.error._tag === "Capability.Failure" && reason.error.code === "authentication_required"))
+        return yield* Effect.failCause(authenticated.cause)
+      current.credential = yield* operator.issue({ origin: "sdk" })
+      return current.credential
+    }))
+    request.headers.set("authorization", `Bearer ${credential.bearer}`)
+    return yield* Effect.promise(() => handler(request))
+  })), { preconnect: () => undefined }) satisfies typeof globalThis.fetch
+  return { fetch, headers: Object.freeze({ Authorization: `Bearer ${first.bearer}` }) }
+})
+````

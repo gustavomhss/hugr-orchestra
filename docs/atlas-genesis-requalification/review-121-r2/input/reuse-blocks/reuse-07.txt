@@ -1,0 +1,741 @@
+
+## REUSE-120-R033
+
+{
+  "id": "REUSE-120-R033",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "tooling/httpapi-codegen/src/index.ts",
+    "git_blob_sha": "bc1fb010eb8b6856a1dee1720caf3b142395db4f",
+    "sha256": "e83fb89c668d2fdcf51c7cb6568585811713d5042d2340bc8c9e2f038e34abe9",
+    "byte_length": 60208,
+    "local_source_path": "_inputs/review118-current/tooling/httpapi-codegen/src/index.ts"
+  },
+  "byte_start": 19350,
+  "byte_end_exclusive": 22450,
+  "byte_length": 3100,
+  "sha256": "e12adaef798234ae6e54a7344c142300058a821a7085ae61f4a74abe135c0a18",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:2147"
+}
+
+````
+function renderPromiseClient(
+  groups: ReadonlyArray<Group>,
+  splitGroups?: ReadonlySet<string>,
+  splitFiles: Array<{ path: string; content: string }> = [],
+) {
+  const imports = groups
+    .filter((group) => !splitGroups?.has(group.identifier))
+    .flatMap((group) =>
+      group.endpoints.flatMap((endpoint) => {
+        const prefix = promiseTypePrefix(group.identifier, endpoint.operation.name)
+        return [...(endpoint.operation.inputMode === "none" ? [] : [`${prefix}Input`]), `${prefix}Output`]
+      }),
+    )
+  const fields = groups.map((group) => {
+    const methods = group.endpoints.map((endpoint) => {
+      const prefix = promiseTypePrefix(group.identifier, endpoint.operation.name)
+      const argument =
+        endpoint.operation.inputMode === "none"
+          ? "requestOptions?: RequestOptions"
+          : `input${endpoint.operation.inputMode === "optional" ? "?" : ""}: ${prefix}Input, requestOptions?: RequestOptions`
+      const path = promisePath(endpoint.endpoint.path, endpoint.input)
+      const access = (name: string) =>
+        `input${endpoint.operation.inputMode === "optional" ? "?." : ""}[${JSON.stringify(name)}]`
+      const part = (source: InputField["source"]) => {
+        const inputs = endpoint.input.filter((field) => field.source === source)
+        return inputs.length === 0
+          ? undefined
+          : `{ ${inputs.map((field) => `${JSON.stringify(field.name)}: ${access(field.name)}`).join(", ")} }`
+      }
+      const parts = [
+        endpoint.query === undefined ? undefined : `query: ${part("query")}`,
+        endpoint.headers === undefined ? undefined : `headers: ${part("headers")}`,
+        endpoint.payloads.length === 0 ? undefined : `body: ${part("payload") ?? "{}"}`,
+      ].filter((value): value is string => value !== undefined)
+      const declaredStatuses = [...new Set(endpoint.errors.map((error) => error.status))]
+      const descriptor = `{ method: ${JSON.stringify(endpoint.endpoint.method)}, path: ${path}${parts.length === 0 ? "" : `, ${parts.join(", ")}`}, successStatus: ${resolveHttpApiStatus(endpoint.successes[0].ast) ?? 200}, declaredStatuses: [${declaredStatuses.join(", ")}], empty: ${endpoint.operation.success === "void"}${endpoint.binary ? ", binary: true" : ""} }`
+      if (endpoint.operation.success === "stream") {
+        const success = endpoint.successes[0]
+        if (!isStreamSchema(success) || success._tag !== "StreamSse" || success.sseMode !== "data") {
+          throw new GenerationError({
+            reason: `Promise stream emission is not implemented: ${group.identifier}.${endpoint.endpoint.name}`,
+          })
+        }
+        return `${JSON.stringify(endpoint.operation.name)}: (${argument}): AsyncIterable<${prefix}Output> => sse<${prefix}Output>(${descriptor}, requestOptions)`
+      }
+      const unwrap = endpoint.unwrapData ? ".then((value) => value.data)" : ""
+      return `${JSON.stringify(endpoint.operation.name)}: (${argument}) => request<${endpoint.unwrapData ? `{ readonly data: ${prefix}Output }` : `${prefix}Output`}>(${descriptor}, requestOptions)${unwrap}`
+    })
+````
+
+## REUSE-120-R034
+
+{
+  "id": "REUSE-120-R034",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "tooling/httpapi-codegen/src/index.ts",
+    "git_blob_sha": "bc1fb010eb8b6856a1dee1720caf3b142395db4f",
+    "sha256": "e83fb89c668d2fdcf51c7cb6568585811713d5042d2340bc8c9e2f038e34abe9",
+    "byte_length": 60208,
+    "local_source_path": "_inputs/review118-current/tooling/httpapi-codegen/src/index.ts"
+  },
+  "byte_start": 30219,
+  "byte_end_exclusive": 31541,
+  "byte_length": 1322,
+  "sha256": "641cb478e6ad32f01a3c9aa618fd9e99a624b1ce8f9163ba492ecbc68d28b0f5",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:2203"
+}
+
+````
+function structuralType(schema: Schema.Top) {
+  const document = SchemaRepresentation.toCodeDocument(SchemaRepresentation.fromASTs([schema.ast]))
+  if (
+    document.artifacts.some(
+      (artifact) =>
+        artifact._tag !== "Import" || artifact.importDeclaration !== 'import type * as Brand from "effect/Brand"',
+    ) ||
+    Object.keys(document.references.recursives).length > 0
+  ) {
+    throw new GenerationError({ reason: "Referenced Promise types are not implemented" })
+  }
+  const references = new Map(
+    document.references.nonRecursives.map((reference) => [reference.$ref, reference.code.Type]),
+  )
+  const expand = (type: string, seen = new Set<string>()): string => {
+    for (const [reference, value] of references) {
+      const pattern = `(?<![A-Za-z0-9_$.'"])${reference.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![A-Za-z0-9_$.'"])`
+      if (!new RegExp(pattern).test(type)) continue
+      if (seen.has(reference)) {
+        throw new GenerationError({ reason: `Recursive Promise types are not implemented: ${reference}` })
+      }
+      type = type.replace(new RegExp(pattern, "g"), `(${expand(value, new Set([...seen, reference]))})`)
+    }
+    return type
+  }
+  return expand(document.codes[0].Type)
+    .replaceAll(/ & Brand\.Brand<"[^"]+">/g, "")
+    .replaceAll("Schema.Json", "JsonValue")
+}
+
+````
+
+## REUSE-120-R035
+
+{
+  "id": "REUSE-120-R035",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "tooling/httpapi-codegen/src/imported-effect.ts",
+    "git_blob_sha": "31a83c34a3503ef25efc08a117d6dfb1e8e12e42",
+    "sha256": "6d964ffc3b8cab09862ab6380cb096847b80f79bc01e7ace5a1bebdafcf3f0ed",
+    "byte_length": 7674,
+    "local_source_path": "_inputs/review118-current/tooling/httpapi-codegen/src/imported-effect.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 2955,
+  "byte_length": 2955,
+  "sha256": "819bc187fdee7a66384937ecd0ee13df80e0fc4c6c5fb4bdea96e38399ea72b8",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:2243"
+}
+
+````
+import { renderEffectMake, renderInputField } from "./effect-headers"
+import { GenerationError } from "./error-symbol"
+import type { Group, Output } from "./index"
+
+export function renderImportedEffectFiles(
+  groups: ReadonlyArray<Group>,
+  options:
+    | { readonly module: string; readonly api: string }
+    | { readonly module: string; readonly group: string }
+    | { readonly module: string; readonly endpoints: Readonly<Record<string, string>> },
+  splitGroups?: ReadonlySet<string>,
+): Output["files"] {
+  if (splitGroups?.size && !("api" in options)) {
+    throw new GenerationError({ reason: "Split Effect groups require an imported API" })
+  }
+  const adapters = groups.map((group, groupIndex) => {
+    const rawGroup = group.endpoints[0]?.topLevel ? "RawClient" : `RawClient[${JSON.stringify(group.sourceIdentifier)}]`
+    const methods = group.endpoints.map((item, endpointIndex) => {
+      const prefix = `Endpoint${groupIndex}_${endpointIndex}`
+      const request = (["params", "query", "headers", "payload"] as const)
+        .flatMap((source) => {
+          const fields = item.input.filter((field) => field.source === source)
+          // The raw client encodes declared queries and payloads even when they have no fields.
+          const declared =
+            source === "query" ? item.query !== undefined : source === "payload" && item.payloads.length > 0
+          if (fields.length === 0 && !declared) return []
+          return [
+            `${source}: { ${fields.map((field) => renderInputField(field, item.operation.inputMode)).join(", ")} }`,
+          ]
+        })
+        .join(", ")
+      const input = item.input
+        .map(
+          (field) =>
+            `readonly ${JSON.stringify(field.name)}${field.optional ? "?" : ""}: ${prefix}Request[${JSON.stringify(field.source)}][${JSON.stringify(field.name)}]`,
+        )
+        .join("; ")
+      const argument =
+        item.operation.inputMode === "none"
+          ? ""
+          : `input${item.operation.inputMode === "optional" ? "?" : ""}: ${prefix}Input`
+      const rawCall = `raw[${JSON.stringify(item.endpoint.name)}]({ ${request} })`
+      const mapped = `${rawCall}.pipe(Effect.mapError(mapClientError)${item.unwrapData ? ", Effect.map((value) => value.data)" : ""})`
+      return `${item.operation.inputMode === "none" ? "" : `type ${prefix}Request = Parameters<${rawGroup}[${JSON.stringify(item.endpoint.name)}]>[0]\ntype ${prefix}Input = { ${input} }\n`}const ${prefix} = (raw: ${rawGroup}) => (${argument}) => ${item.operation.success === "stream" ? `Stream.unwrap(${rawCall}.pipe(Effect.mapError(mapClientError), Effect.map((stream) => stream.pipe(Stream.mapError(mapClientError)))))` : mapped}`
+    })
+    return `${methods.join("\n\n")}\n\nconst adaptGroup${groupIndex} = (raw: ${rawGroup}) => ({ ${group.endpoints.map((item, endpointIndex) => `${JSON.stringify(item.operation.name)}: Endpoint${groupIndex}_${endpointIndex}(raw)`).join(", ")} })`
+  })
+````
+
+## REUSE-120-R036
+
+{
+  "id": "REUSE-120-R036",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "tooling/httpapi-codegen/src/index.ts",
+    "git_blob_sha": "bc1fb010eb8b6856a1dee1720caf3b142395db4f",
+    "sha256": "e83fb89c668d2fdcf51c7cb6568585811713d5042d2340bc8c9e2f038e34abe9",
+    "byte_length": 60208,
+    "local_source_path": "_inputs/review118-current/tooling/httpapi-codegen/src/index.ts"
+  },
+  "byte_start": 50023,
+  "byte_end_exclusive": 50428,
+  "byte_length": 405,
+  "sha256": "afc50e5ae8b11b6954ecdfe41313f25487b6c189bda2a9120220174fca7f689b",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:2298"
+}
+
+````
+function renderGroup(group: Group, groupIndex: number) {
+  const slots: Array<Slot> = []
+  const adapters: Array<string> = []
+  const endpointSources = group.endpoints.map((operation, endpointIndex) => {
+    const {
+      endpoint,
+      errors,
+      headers: endpointHeaders,
+      params: endpointParams,
+      payloads: endpointPayloads,
+      query: endpointQuery,
+      successes,
+    } = operation
+````
+
+## REUSE-120-R037
+
+{
+  "id": "REUSE-120-R037",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "tooling/httpapi-codegen/src/index.ts",
+    "git_blob_sha": "bc1fb010eb8b6856a1dee1720caf3b142395db4f",
+    "sha256": "e83fb89c668d2fdcf51c7cb6568585811713d5042d2340bc8c9e2f038e34abe9",
+    "byte_length": 60208,
+    "local_source_path": "_inputs/review118-current/tooling/httpapi-codegen/src/index.ts"
+  },
+  "byte_start": 52733,
+  "byte_end_exclusive": 54105,
+  "byte_length": 1372,
+  "sha256": "9b5defc3b36af882822932538f127138a3ab93d6205de03a3d83358ec61cb738",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:2321"
+}
+
+````
+    const declared = [...errorSlots, ...(success.streamError === undefined ? [] : [success.streamError])]
+    const declaredSchema =
+      declared.length === 0 ? "Schema.Never" : `Schema.Union([${declared.map((slot) => slot.name).join(", ")}])`
+    const rawCall = `raw[${JSON.stringify(endpoint.name)}]({ ${request} })`
+    const mapped = `${rawCall}.pipe(Effect.mapError(map${prefix}Error)${operation.unwrapData ? ", Effect.map((value) => value.data)" : ""})`
+    const inputDeclaration = operation.operation.inputMode === "none" ? "" : `type ${prefix}Input = { ${inputType} }\n`
+    adapters.push(
+      `${inputDeclaration}const ${prefix}DeclaredError = ${declaredSchema}\nconst map${prefix}Error = (error: unknown) => HttpClientError.isHttpClientError(error) || Schema.isSchemaError(error) || Sse.Retry.is(error) ? new ClientError({ cause: error }) : Schema.is(${prefix}DeclaredError)(error) ? error : new ClientError({ cause: error })\nconst ${prefix} = (raw: RawGroup) => (${argument}) => ${operation.operation.success === "stream" ? `Stream.unwrap(${rawCall}.pipe(Effect.mapError(map${prefix}Error), Effect.map((stream) => stream.pipe(Stream.mapError(map${prefix}Error)))))` : mapped}`,
+    )
+    return `HttpApiEndpoint.make(${JSON.stringify(endpoint.method)})(${JSON.stringify(endpoint.name)}, ${JSON.stringify(endpoint.path)}, { ${options.join(", ")} })`
+  })
+````
+
+## REUSE-120-R038
+
+{
+  "id": "REUSE-120-R038",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/src/generated/client.ts",
+    "git_blob_sha": "e39b4833b48288e04fc6cb33cc1b590157cbc643",
+    "sha256": "866c6a4c73ee9f4c8c56507a72f527c76ed623f1725e9152391b9a668ff8b94b",
+    "byte_length": 160218,
+    "local_source_path": "_inputs/review118-current/packages/client/src/generated/client.ts"
+  },
+  "byte_start": 18429,
+  "byte_end_exclusive": 20730,
+  "byte_length": 2301,
+  "sha256": "8854d8aae202797ebe1fc2a868ef50e5c807f1b951d50cbf7dd69a890706ab56",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:2340:no-final-lf"
+}
+
+````
+  const sse = <A>(descriptor: RequestDescriptor, requestOptions?: RequestOptions): AsyncIterable<A> => ({
+    async *[Symbol.asyncIterator]() {
+      const response = await execute(descriptor, requestOptions)
+      if (response.status !== descriptor.successStatus) await responseError(response, descriptor)
+      if (!isContentType(response, "text/event-stream")) {
+        try {
+          await response.body?.cancel()
+        } catch {
+          /* Cancellation may race a closed response; keep the request outcome. */
+        }
+        throw new ClientError("UnsupportedContentType")
+      }
+      if (response.body === null) throw new ClientError("MalformedResponse")
+      const reader = response.body.getReader()
+      const decoder = new TextDecoder()
+      let buffer = ""
+      try {
+        while (true) {
+          let next
+          try {
+            next = await reader.read()
+          } catch (cause) {
+            throw new ClientError("Transport", { cause })
+          }
+          buffer += decoder.decode(next.value, { stream: !next.done })
+          const trailingCarriageReturn = !next.done && buffer.endsWith("\r")
+          if (trailingCarriageReturn) buffer = buffer.slice(0, -1)
+          buffer = buffer.replaceAll("\r\n", "\n").replaceAll("\r", "\n")
+          if (trailingCarriageReturn) buffer += "\r"
+          if (next.done && buffer !== "") buffer += "\n\n"
+          let boundary = buffer.indexOf("\n\n")
+          while (boundary >= 0) {
+            const block = buffer.slice(0, boundary)
+            buffer = buffer.slice(boundary + 2)
+            const data = block
+              .split("\n")
+              .flatMap((line) => (line.startsWith("data:") ? [line.slice(5).trimStart()] : []))
+              .join("\n")
+            if (data !== "") {
+              try {
+                yield JSON.parse(data) as A
+              } catch (cause) {
+                throw new ClientError("MalformedResponse", { cause })
+              }
+            }
+            boundary = buffer.indexOf("\n\n")
+          }
+          if (next.done) return
+        }
+      } finally {
+        try {
+          await reader.cancel()
+        } catch {
+          /* Cancellation may race a closed response; keep the request outcome. */
+        }
+        reader.releaseLock()
+      }
+    },
+  })
+````
+
+## REUSE-120-R039
+
+{
+  "id": "REUSE-120-R039",
+  "kind": "PREVIOUSLY_DELIVERED_DERIVED_DIFF_OF_LITERAL_RANGES",
+  "historical_source": {
+    "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+    "path": "packages/client/src/generated/client.ts",
+    "git_blob_sha": "93cab27e0b902d6e8fbd21d6aaec320a2b9fe09c",
+    "sha256": "f032a64d8223ac1b584ba17cf39e7f8da9e0be05f88682425692304a3a8ba20b",
+    "byte_length": 146714,
+    "local_source_path": "_inputs/review118-counter-historical/packages/client/src/generated/client.ts"
+  },
+  "current_source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/src/generated/client.ts",
+    "git_blob_sha": "e39b4833b48288e04fc6cb33cc1b590157cbc643",
+    "sha256": "866c6a4c73ee9f4c8c56507a72f527c76ed623f1725e9152391b9a668ff8b94b",
+    "byte_length": 160218,
+    "local_source_path": "_inputs/review118-current/packages/client/src/generated/client.ts"
+  },
+  "old_byte_start": 16322,
+  "old_byte_end_exclusive": 18523,
+  "new_byte_start": 18429,
+  "new_byte_end_exclusive": 20730,
+  "byte_length": 1180,
+  "sha256": "d7e810c2c20d1f08a7c6b486a03eab2e748d2c5e42748aba600152ff40aa9824",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:2407"
+}
+
+````
+--- S120-034:X046
++++ S120-033:X047
+@@ -5,7 +5,9 @@
+       if (!isContentType(response, "text/event-stream")) {
+         try {
+           await response.body?.cancel()
+-        } catch {}
++        } catch {
++          /* Cancellation may race a closed response; keep the request outcome. */
++        }
+         throw new ClientError("UnsupportedContentType")
+       }
+       if (response.body === null) throw new ClientError("MalformedResponse")
+@@ -21,7 +23,6 @@
+             throw new ClientError("Transport", { cause })
+           }
+           buffer += decoder.decode(next.value, { stream: !next.done })
+-          if (buffer.length > 1_048_576) throw new ClientError("MalformedResponse")
+           const trailingCarriageReturn = !next.done && buffer.endsWith("\r")
+           if (trailingCarriageReturn) buffer = buffer.slice(0, -1)
+           buffer = buffer.replaceAll("\r\n", "\n").replaceAll("\r", "\n")
+@@ -49,7 +50,9 @@
+       } finally {
+         try {
+           await reader.cancel()
+-        } catch {}
++        } catch {
++          /* Cancellation may race a closed response; keep the request outcome. */
++        }
+         reader.releaseLock()
+       }
+     },
+````
+
+## REUSE-120-R040
+
+{
+  "id": "REUSE-120-R040",
+  "kind": "PREVIOUSLY_DELIVERED_DERIVED_DIFF_OF_LITERAL_RANGES",
+  "historical_source": {
+    "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+    "path": "tooling/httpapi-codegen/src/index.ts",
+    "git_blob_sha": "0467e68001715795e0851cf5d8a8b3dad1d75126",
+    "sha256": "8a0e0c82edbddb08097d285ce523a80f70e9d98b764073941fecdefd0390b069",
+    "byte_length": 59915,
+    "local_source_path": "_work/review120-capture/old-codegen-index.source"
+  },
+  "current_source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "tooling/httpapi-codegen/src/index.ts",
+    "git_blob_sha": "bc1fb010eb8b6856a1dee1720caf3b142395db4f",
+    "sha256": "e83fb89c668d2fdcf51c7cb6568585811713d5042d2340bc8c9e2f038e34abe9",
+    "byte_length": 60208,
+    "local_source_path": "_inputs/review118-current/tooling/httpapi-codegen/src/index.ts"
+  },
+  "old_byte_start": 26152,
+  "old_byte_end_exclusive": 28411,
+  "new_byte_start": 26308,
+  "new_byte_end_exclusive": 28630,
+  "byte_length": 4689,
+  "sha256": "0756e3094f8359f366488ea0a4694868a74d8e7f25527e07cff3eb61c85efdb3",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:2449"
+}
+
+````
+--- S120-035:X048
++++ S120-030:X049
+@@ -1 +1 @@
+-  const sse = <A>(descriptor: RequestDescriptor, requestOptions?: RequestOptions): AsyncIterable<A> => ({\n    async *[Symbol.asyncIterator]() {\n      const response = await execute(descriptor, requestOptions)\n      if (response.status !== descriptor.successStatus) await responseError(response, descriptor)\n      if (!isContentType(response, "text/event-stream")) {\n        try {\n          await response.body?.cancel()\n        } catch {}\n        throw new ClientError("UnsupportedContentType")\n      }\n      if (response.body === null) throw new ClientError("MalformedResponse")\n      const reader = response.body.getReader()\n      const decoder = new TextDecoder()\n      let buffer = ""\n      try {\n        while (true) {\n          let next: ReadableStreamReadResult<Uint8Array>\n          try {\n            next = await reader.read()\n          } catch (cause) {\n            throw new ClientError("Transport", { cause })\n          }\n          buffer += decoder.decode(next.value, { stream: !next.done })\n          if (buffer.length > 1_048_576) throw new ClientError("MalformedResponse")\n          const trailingCarriageReturn = !next.done && buffer.endsWith("\\r")\n          if (trailingCarriageReturn) buffer = buffer.slice(0, -1)\n          buffer = buffer.replaceAll("\\r\\n", "\\n").replaceAll("\\r", "\\n")\n          if (trailingCarriageReturn) buffer += "\\r"\n          if (next.done && buffer !== "") buffer += "\\n\\n"\n          let boundary = buffer.indexOf("\\n\\n")\n          while (boundary >= 0) {\n            const block = buffer.slice(0, boundary)\n            buffer = buffer.slice(boundary + 2)\n            const data = block.split("\\n").flatMap((line) => line.startsWith("data:") ? [line.slice(5).trimStart()] : []).join("\\n")\n            if (data !== "") {\n              try {\n                yield JSON.parse(data) as A\n              } catch (cause) {\n                throw new ClientError("MalformedResponse", { cause })\n              }\n            }\n            boundary = buffer.indexOf("\\n\\n")\n          }\n          if (next.done) return\n        }\n      } finally {\n        try {\n          await reader.cancel()\n        } catch {}\n        reader.releaseLock()\n      }\n    },\n  })
+\ No newline at end of file
++  const sse = <A>(descriptor: RequestDescriptor, requestOptions?: RequestOptions): AsyncIterable<A> => ({\n    async *[Symbol.asyncIterator]() {\n      const response = await execute(descriptor, requestOptions)\n      if (response.status !== descriptor.successStatus) await responseError(response, descriptor)\n      if (!isContentType(response, "text/event-stream")) {\n        try {\n          await response.body?.cancel()\n        } catch { /* Cancellation may race a closed response; keep the request outcome. */ }\n        throw new ClientError("UnsupportedContentType")\n      }\n      if (response.body === null) throw new ClientError("MalformedResponse")\n      const reader = response.body.getReader()\n      const decoder = new TextDecoder()\n      let buffer = ""\n      try {\n        while (true) {\n          let next: ReadableStreamReadResult<Uint8Array>\n          try {\n            next = await reader.read()\n          } catch (cause) {\n            throw new ClientError("Transport", { cause })\n          }\n          buffer += decoder.decode(next.value, { stream: !next.done })\n          const trailingCarriageReturn = !next.done && buffer.endsWith("\\r")\n          if (trailingCarriageReturn) buffer = buffer.slice(0, -1)\n          buffer = buffer.replaceAll("\\r\\n", "\\n").replaceAll("\\r", "\\n")\n          if (trailingCarriageReturn) buffer += "\\r"\n          if (next.done && buffer !== "") buffer += "\\n\\n"\n          let boundary = buffer.indexOf("\\n\\n")\n          while (boundary >= 0) {\n            const block = buffer.slice(0, boundary)\n            buffer = buffer.slice(boundary + 2)\n            const data = block.split("\\n").flatMap((line) => line.startsWith("data:") ? [line.slice(5).trimStart()] : []).join("\\n")\n            if (data !== "") {\n              try {\n                yield JSON.parse(data) as A\n              } catch (cause) {\n                throw new ClientError("MalformedResponse", { cause })\n              }\n            }\n            boundary = buffer.indexOf("\\n\\n")\n          }\n          if (next.done) return\n        }\n      } finally {\n        try {\n          await reader.cancel()\n        } catch { /* Cancellation may race a closed response; keep the request outcome. */ }\n        reader.releaseLock()\n      }\n    },\n  })
+\ No newline at end of file
+````
+
+## REUSE-120-R041
+
+{
+  "id": "REUSE-120-R041",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "tooling/httpapi-codegen/src/index.ts",
+    "git_blob_sha": "bc1fb010eb8b6856a1dee1720caf3b142395db4f",
+    "sha256": "e83fb89c668d2fdcf51c7cb6568585811713d5042d2340bc8c9e2f038e34abe9",
+    "byte_length": 60208,
+    "local_source_path": "_inputs/review118-current/tooling/httpapi-codegen/src/index.ts"
+  },
+  "byte_start": 2512,
+  "byte_end_exclusive": 2625,
+  "byte_length": 113,
+  "sha256": "160eff20eaa70d450c22b04e8587ba697e7d153b385646e1c4dd41a866c1cf05",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:2464"
+}
+
+````
+const Manifest = Schema.fromJsonString(Schema.Array(Schema.String))
+const manifestName = ".httpapi-codegen.json"
+````
+
+## REUSE-120-R042
+
+{
+  "id": "REUSE-120-R042",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+    "path": "packages/client/src/generated/.httpapi-codegen.json",
+    "git_blob_sha": "190f92c2c10e6b0126e10ef23b217ef33688dd68",
+    "sha256": "8c3b0fc3a95aed8ba5a2efe2033addb2e753444a15bc4b308f5deb618096b243",
+    "byte_length": 1086,
+    "local_source_path": "_work/review120-capture/old-promise-manifest.source"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 1086,
+  "byte_length": 1086,
+  "sha256": "8c3b0fc3a95aed8ba5a2efe2033addb2e753444a15bc4b308f5deb618096b243",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:2474"
+}
+
+````
+[
+  "actionsBindings-types.ts",
+  "actionsBindings.ts",
+  "actionsJobs-types-part-1.ts",
+  "actionsJobs-types-part-2.ts",
+  "actionsJobs-types.ts",
+  "actionsJobs.ts",
+  "actionsOperations-types-part-1.ts",
+  "actionsOperations-types-part-2.ts",
+  "actionsOperations-types.ts",
+  "actionsOperations.ts",
+  "actionsPipelines-types.ts",
+  "actionsPipelines.ts",
+  "actionsResources-types-part-1.ts",
+  "actionsResources-types-part-2.ts",
+  "actionsResources-types.ts",
+  "actionsResources.ts",
+  "actionsRuns-types-part-1.ts",
+  "actionsRuns-types-part-2.ts",
+  "actionsRuns-types-part-3.ts",
+  "actionsRuns-types-part-4.ts",
+  "actionsRuns-types.ts",
+  "actionsRuns.ts",
+  "actionsSource-types.ts",
+  "actionsSource.ts",
+  "actionsTransfers-types.ts",
+  "actionsTransfers.ts",
+  "actionsWorkflows-types-part-1.ts",
+  "actionsWorkflows-types-part-2.ts",
+  "actionsWorkflows-types.ts",
+  "actionsWorkflows.ts",
+  "client-error.ts",
+  "client.ts",
+  "errors.ts",
+  "index.ts",
+  "request.ts",
+  "research-types.ts",
+  "research.ts",
+  "schedules-types.ts",
+  "schedules.ts",
+  "types.ts"
+]
+````
+
+## REUSE-120-R043
+
+{
+  "id": "REUSE-120-R043",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/src/generated/.httpapi-codegen.json",
+    "git_blob_sha": "9fcb59790658a841edc7ba21ed8b2576f398c04b",
+    "sha256": "f76d26c34fbc7f0341c4f40f9d7ce983e320721740d384877c81d0e3a1366a07",
+    "byte_length": 1445,
+    "local_source_path": "_inputs/review118-current/packages/client/src/generated/.httpapi-codegen.json"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 1445,
+  "byte_length": 1445,
+  "sha256": "f76d26c34fbc7f0341c4f40f9d7ce983e320721740d384877c81d0e3a1366a07",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:1834"
+}
+
+````
+[
+  "actionsBindings-types.ts",
+  "actionsBindings.ts",
+  "actionsJobs-types-part-1.ts",
+  "actionsJobs-types-part-2.ts",
+  "actionsJobs-types.ts",
+  "actionsJobs.ts",
+  "actionsOperations-types-part-1.ts",
+  "actionsOperations-types-part-2.ts",
+  "actionsOperations-types.ts",
+  "actionsOperations.ts",
+  "actionsPipelines-types.ts",
+  "actionsPipelines.ts",
+  "actionsResources-types-part-1.ts",
+  "actionsResources-types-part-2.ts",
+  "actionsResources-types.ts",
+  "actionsResources.ts",
+  "actionsRuns-types-part-1.ts",
+  "actionsRuns-types-part-2.ts",
+  "actionsRuns-types-part-3.ts",
+  "actionsRuns-types-part-4.ts",
+  "actionsRuns-types.ts",
+  "actionsRuns.ts",
+  "actionsSource-types.ts",
+  "actionsSource.ts",
+  "actionsTransfers-types.ts",
+  "actionsTransfers.ts",
+  "actionsWorkflows-types-part-1.ts",
+  "actionsWorkflows-types-part-2.ts",
+  "actionsWorkflows-types.ts",
+  "actionsWorkflows.ts",
+  "activity-types-part-1.ts",
+  "activity-types-part-2.ts",
+  "activity-types.ts",
+  "activity.ts",
+  "atlas-types-part-1.ts",
+  "atlas-types-part-2.ts",
+  "atlas-types-part-3.ts",
+  "atlas-types-part-4.ts",
+  "atlas-types-part-5.ts",
+  "atlas-types-part-6.ts",
+  "atlas-types-part-7.ts",
+  "atlas-types.ts",
+  "atlas.ts",
+  "client-error.ts",
+  "client.ts",
+  "errors.ts",
+  "index.ts",
+  "models-types.ts",
+  "models.ts",
+  "request.ts",
+  "research-types.ts",
+  "research.ts",
+  "schedules-types.ts",
+  "schedules.ts",
+  "types.ts"
+]
+````
+
+## REUSE-120-R044
+
+{
+  "id": "REUSE-120-R044",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+    "path": "packages/client/src/generated-effect/.httpapi-codegen.json",
+    "git_blob_sha": "4caf4225fe4d24c569bcdc5b4c4310580cea4bbb",
+    "sha256": "4e839ccacb669ba2392da1a5173c08c6636c0b64f86f8faa79b0051969bd7285",
+    "byte_length": 300,
+    "local_source_path": "_work/review120-capture/old-effect-manifest.source"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 300,
+  "byte_length": 300,
+  "sha256": "4e839ccacb669ba2392da1a5173c08c6636c0b64f86f8faa79b0051969bd7285",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.md:fence:2589"
+}
+
+````
+[
+  "actionsBindings.ts",
+  "actionsJobs.ts",
+  "actionsOperations.ts",
+  "actionsPipelines.ts",
+  "actionsResources.ts",
+  "actionsRuns.ts",
+  "actionsSource.ts",
+  "actionsTransfers.ts",
+  "actionsWorkflows.ts",
+  "client-error.ts",
+  "client.ts",
+  "index.ts",
+  "research.ts",
+  "schedules.ts"
+]
+````
+
+## REUSE-120-R045
+
+{
+  "id": "REUSE-120-R045",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/src/generated-effect/.httpapi-codegen.json",
+    "git_blob_sha": "649f772e74fe8eec764fe221700d11853962d9c6",
+    "sha256": "295e1aafa18f26d118427a95df3d4c3898c8c6f167ee4ac929c3e80f83297182",
+    "byte_length": 346,
+    "local_source_path": "_inputs/review118-current/packages/client/src/generated-effect/.httpapi-codegen.json"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 346,
+  "byte_length": 346,
+  "sha256": "295e1aafa18f26d118427a95df3d4c3898c8c6f167ee4ac929c3e80f83297182",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:1902"
+}
+
+````
+[
+  "actionsBindings.ts",
+  "actionsJobs.ts",
+  "actionsOperations.ts",
+  "actionsPipelines.ts",
+  "actionsResources.ts",
+  "actionsRuns.ts",
+  "actionsSource.ts",
+  "actionsTransfers.ts",
+  "actionsWorkflows.ts",
+  "activity.ts",
+  "atlas.ts",
+  "client-error.ts",
+  "client.ts",
+  "index.ts",
+  "models.ts",
+  "research.ts",
+  "schedules.ts"
+]
+````

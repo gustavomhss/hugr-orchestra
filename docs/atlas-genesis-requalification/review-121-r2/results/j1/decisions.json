@@ -1,0 +1,1635 @@
+{
+  "schema": "s1-121-r2-independent-documentary-review/v1",
+  "round": "S1-121-R2",
+  "judge": "J1",
+  "judge_handle": "/root/gene10_custodian/review121_j1",
+  "independence": {
+    "author": false,
+    "previous_vote_inherited": false,
+    "other_judge_consulted": false,
+    "third_vote_created": false,
+    "contact": "/root/gene10_custodian",
+    "FIM_received": true,
+    "integral_read_completed_before_decisions": true
+  },
+  "comparison_baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "historical_product_pin": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+  "reported_resume_snapshot": {
+    "commit": "bdde4d70f96972b28283684604f73546004b3306",
+    "role": "somente snapshot de retomada informado",
+    "dispatch_receipt": false
+  },
+  "effective_input": {
+    "original_blocks": {
+      "count": 21,
+      "bytes": 592370,
+      "sha256": "7381d200e2e581baa93227a696955821115c40af84159bc78df680a4c56af664"
+    },
+    "reuse_blocks": {
+      "count": 16,
+      "bytes": 465874,
+      "sha256": "f5e4d96a33793923cb203ce1b76dca0ff39051c7c961ef1602292ed74e813183"
+    },
+    "new_dispatch_commit_receipt_received": false
+  },
+  "criterion_ids": [
+    "GO-A1",
+    "GO-A2",
+    "GO-A3",
+    "GO-A4",
+    "GO-A5",
+    "GO-A6",
+    "GO-A7",
+    "QS-1",
+    "QS-2",
+    "QS-3",
+    "QS-4",
+    "QS-5",
+    "QS-6",
+    "CC-1",
+    "CC-2",
+    "CC-3",
+    "CC-7",
+    "GO-I1",
+    "GO-I2",
+    "GO-I7",
+    "GO-I8"
+  ],
+  "documents": [
+    {
+      "key": "s1.api.schema-contracts",
+      "title": "Schema",
+      "byte_length": 10075,
+      "sha256": "1206109b07417146217dedcdf90904f2df18efbad8b6a5dd48e5663d04fe9858",
+      "criteria": [
+        {
+          "criterion_id": "GO-A1",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Explica o significado dos registros, o que os helpers fazem e as fronteiras de persistência, autorização e manutenção. Entrega distinções utilizáveis, não apenas nomes ou contagens.",
+          "public_evidence": [
+            "BS",
+            "S1",
+            "S2",
+            "S3"
+          ],
+          "preserved_limit": "Transferência operacional de ownership e aplicação por consumidor não demonstradas.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-A2",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Conserva o fundamento histórico e incorpora deltas identificados sem substituir lacunas antigas. A explicação L1 funciona como conhecimento intermediário independente.",
+          "public_evidence": [
+            "BS",
+            "P1",
+            "S3"
+          ],
+          "preserved_limit": "Persistência/publicação governada de todos os níveis não demonstrada por este corpo.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-A3",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Seções de primitivos, registros e eventos respondem D02 diretamente e delimitam quando buscar Core, gerador ou evidência de consumidor. O corpo não se apresenta como skill executada.",
+          "public_evidence": [
+            "P0",
+            "BS",
+            "S1",
+            "S2"
+          ],
+          "preserved_limit": "Caminho real skill/index/read e seus budgets continuam em HOLD.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-A4",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Registra alterações concretas de campos, inventários e exports, restringindo o reaproveitamento por identidade às observações aplicáveis. Distingue módulos extraídos da população antiga.",
+          "public_evidence": [
+            "BS",
+            "S2",
+            "S3"
+          ],
+          "preserved_limit": "As 114 referências reconciliadas não equivalem a validação integral do código atual.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-A5",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Expõe os pins, a identidade do sucessor e a obrigação de migração deliberada de nomes V2. Separa intenção de manutenção, atualidade estrutural e aceitação.",
+          "public_evidence": [
+            "BS",
+            "S3",
+            "G1"
+          ],
+          "preserved_limit": "CI, regeneração, migração de dados e publicação não qualificadas.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-A6",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Usa identidades/diffs e declarações determináveis para limitar a interpretação. Testes e inventários são tratados como texto, sem criar resultados de execução.",
+          "public_evidence": [
+            "BS",
+            "S3",
+            "S4"
+          ],
+          "preserved_limit": "Custo/tokens/modelo físico e execução do produto não estabelecidos.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-A7",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Descreve contratos existentes de Atlas e limites de seus recibos; não propõe armazenamento ou governança paralela para fechar a revisão.",
+          "public_evidence": [
+            "BS",
+            "S3"
+          ],
+          "preserved_limit": "Verificação, binding e ativação de Atlas permanecem separados.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "QS-1",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "É preciso sobre SessionID aceitar ses, brands não autorizarem acesso, optional omitir undefined e ausência de usageKnown não medir zero. Não transforma evento público em fato persistido.",
+          "public_evidence": [
+            "BS",
+            "S1",
+            "S2"
+          ],
+          "preserved_limit": "Sem compatibilidade geral de históricos ou serviços.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "QS-2",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "As distinções DTO/helper/evento/fato durável aparecem em prosa direta e exemplos de campos. D02 tem suporte no corpo, com fontes para aprofundamento.",
+          "public_evidence": [
+            "P0",
+            "BS",
+            "S1",
+            "S2"
+          ],
+          "preserved_limit": "Utilidade documental não substitui uma leitura cega real.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "QS-3",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "As formas novas são explicadas pelo delta observado; não há mecanismos especulativos para preencher lacunas de serviço ou inventário.",
+          "public_evidence": [
+            "BS",
+            "S3"
+          ],
+          "preserved_limit": "Extrações e módulos novos mantêm necessidades próprias de evidência.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "QS-4",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Preserva autoridade Schema/Protocol/gerador, cuidado com identidades wire e diferença entre validação de dados e autorização. Não sugere corrigir saídas geradas manualmente.",
+          "public_evidence": [
+            "BS",
+            "S1",
+            "S3",
+            "G1"
+          ],
+          "preserved_limit": "Conformidade de todos os schemas, imports transitivos e enforcement em callers não provados.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "QS-5",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Asserções de compatibilidade/higiene/inventário e casos negativos estão disponíveis como código; o texto lhes dá esse alcance sem aprovação inferida. A barra é fixa.",
+          "public_evidence": [
+            "P0",
+            "BS",
+            "S4"
+          ],
+          "preserved_limit": "Testes, controles reais de leitor e mutações operacionais não executados nesta rodada.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "QS-6",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "O corpo de 10075 bytes concentra contratos e deltas, preservando evidência compartilhada sem contabilizá-la como votos independentes. Desconhecidos de execução ficam explícitos.",
+          "public_evidence": [
+            "P0",
+            "BS",
+            "P3"
+          ],
+          "preserved_limit": "Não demonstra custo mínimo nem sucesso de budget de consumidor.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "CC-1",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Chave, pins, 114 ocorrências e população histórica estão delimitados. Exclui auditoria exaustiva atual e conserva fontes adicionais sem binding.",
+          "public_evidence": [
+            "BS",
+            "P1",
+            "P3"
+          ],
+          "preserved_limit": "Inventário completo atual e binding nativo de inputs não aprovados.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "CC-2",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "O L1 exato está disponível, preserva conhecimento anterior e é diretamente legível para seu tema. Não atribui conclusão aos demais níveis ou ao índice real.",
+          "public_evidence": [
+            "P0",
+            "BS"
+          ],
+          "preserved_limit": "Critério integral de níveis persistidos/alcançáveis mantém obrigação de campanha.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "CC-3",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Comportamento dos codecs/helpers e contratos de eventos são apoiados por fonte literal; decisões de manutenção são atribuídas à orientação. Efeitos de serviço ficam delimitados.",
+          "public_evidence": [
+            "BS",
+            "S1",
+            "S2",
+            "S3"
+          ],
+          "preserved_limit": "Comportamento de produto, replay e migração além dessas fontes continuam abertos.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "CC-7",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Compatibilidade é delimitada por ausência histórica, stamps aceitos, V2 wire e Review extraído. Mantém obrigações de testes, geração, migração e consumo.",
+          "public_evidence": [
+            "BS",
+            "S2",
+            "S3",
+            "S4"
+          ],
+          "preserved_limit": "Sem certificado geral de compatibilidade de dados, eventos ou clientes.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-I1",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Preserva histórico, pins, ordem/duplicatas de referências e o corpo histórico; o sucessor tem identidade própria. Nenhum voto antigo foi usado por este juiz.",
+          "public_evidence": [
+            "BS",
+            "P1",
+            "P0"
+          ],
+          "preserved_limit": "Cadeia de publicação/dispatch R2 não demonstrada por novo commit-recibo.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-I2",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Diferencia formas observadas, intenção de comentários/guias, interpretação e lacunas. O vendor Lean fica atribuído ao registro anterior, sem alegar rerun.",
+          "public_evidence": [
+            "BS",
+            "S3",
+            "S4"
+          ],
+          "preserved_limit": "Integridade reportada de vendor não prova engine, equivalência ou execução atual.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-I7",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Brands e recibos são explicitamente insuficientes para autoridade/runtime; o corpo não expõe segredos nem mistura memória com conhecimento publicado. Fontes foram dados.",
+          "public_evidence": [
+            "BS",
+            "S1",
+            "S3",
+            "P0"
+          ],
+          "preserved_limit": "Nenhuma porta governada, verificação de recibo ou publicação aprovada aqui.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-I8",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Referências reconciliadas e testes listados nunca são conclusão semântica total. Retém limites de emissão, projeção, migração e domínio.",
+          "public_evidence": [
+            "BS",
+            "S2",
+            "S4"
+          ],
+          "preserved_limit": "PASS vale para este texto, não para a campanha ou sua execução.",
+          "full_campaign_criterion_passed": false
+        }
+      ],
+      "body_anchor": "BS",
+      "case_id": "S1-04-D02",
+      "decision": "PASS",
+      "decision_scope": "Suficiência do corpo L1 exato e de suas afirmações/limites no componente textual e de fonte dos 21 critérios; não é admissão operacional.",
+      "mandatory_body_findings": [],
+      "optional_body_findings": [],
+      "body_evidence_requests": [],
+      "operational_qualification": "HOLD",
+      "process_literal_qualification": "HOLD",
+      "dependent_documents_released": false,
+      "campaign_completed": false
+    },
+    {
+      "key": "s1.api.session-contract",
+      "title": "Session",
+      "byte_length": 7039,
+      "sha256": "ed01b806b845da757893e112a57cd0e8604c3daba81e58f86922ecf4c313d745",
+      "criteria": [
+        {
+          "criterion_id": "GO-A1",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "A tabela explica entradas, páginas, respostas e erros; a prosa liga operações aos responsáveis e provas faltantes. Orienta manutenção sem presumir lifecycle executado.",
+          "public_evidence": [
+            "BT",
+            "T1",
+            "T2",
+            "T3"
+          ],
+          "preserved_limit": "Ownership operacional e comportamento completo de Core não qualificados.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-A2",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Mantém tabela histórica com escopo explícito e acrescenta deltas atuais. O sucessor e os dois patches preservam o preparado anterior e tornam a mudança rastreável.",
+          "public_evidence": [
+            "BT",
+            "A1"
+          ],
+          "preserved_limit": "Dependentes e demais níveis não recebem reescrita ou aprovação automática.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-A3",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Os quatro temas de D03 estão no corpo, que identifica aprofundamentos em protocolo, handler, Store e lifecycle. Não exige conhecer toda a implementação para responder localmente.",
+          "public_evidence": [
+            "P0",
+            "BT",
+            "T1",
+            "T2"
+          ],
+          "preserved_limit": "Caminho real index/read e limite de chamadas não testados.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-A4",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Corrige diferenças reais: annotation de archive versus stopped e implementação inline versus contrato context retido. O impacto lista oito dependentes sem promovê-los.",
+          "public_evidence": [
+            "A1",
+            "BT",
+            "T1",
+            "T3"
+          ],
+          "preserved_limit": "Comparação Core permanece focalizada, sem qualificação integral dos callers.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-A5",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Pins e sucessor exato rastreiam manutenção; contrato declarado e branch atual são distinguidos. Esse vínculo documental não vira CI ou admissão.",
+          "public_evidence": [
+            "BT",
+            "A1",
+            "T1",
+            "T3"
+          ],
+          "preserved_limit": "Binding, commit de dispatch R2 e publicação permanecem não demonstrados.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-A6",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Dois patches localizáveis e evidência delimitada sustentam a interpretação. Leitura de código ou schema não é transformada em execução presumida.",
+          "public_evidence": [
+            "A1",
+            "BT",
+            "T3"
+          ],
+          "preserved_limit": "Nenhum custo/tokens físico ou recibo de execução de sessão medido.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-A7",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Segue os serviços existentes e a delegação SessionLifecycle/reads.api. Não introduz coordenador ou armazenamento paralelo para suprir qualificação faltante.",
+          "public_evidence": [
+            "BT",
+            "T3"
+          ],
+          "preserved_limit": "Efeitos desses serviços exigem evidência própria.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "QS-1",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "A discordância de archive permanece atribuída e context não é declarado removido. Admitted, active, history e mensagem cruzada têm limites e fontes precisos.",
+          "public_evidence": [
+            "BT",
+            "T1",
+            "T2",
+            "T3",
+            "A1"
+          ],
+          "preserved_limit": "Tabela histórica e observações atuais delimitadas não certificam toda rota/branch atual.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "QS-2",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Tabela e erros respondem D03 e distinguem paginação de mensagens de paginação durável. Defaults, cursor exclusivo e conflitos estão claros.",
+          "public_evidence": [
+            "P0",
+            "BT",
+            "T1",
+            "T2"
+          ],
+          "preserved_limit": "Sem novo experimento cego, budget satisfeito ou exercício HTTP.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "QS-3",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Descreve contratos e pontos de delegação necessários sem inventar arquitetura de recovery, transações ou exactly-once para fechar lacunas.",
+          "public_evidence": [
+            "BT",
+            "T1",
+            "T3"
+          ],
+          "preserved_limit": "Recovery, move e política de admissão continuam dependências de evidência.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "QS-4",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Localização armazenada, mapeamentos específicos e falha de escopo malformado estão ancorados. Não alega autorização geral nem atomicidade entre processos.",
+          "public_evidence": [
+            "BT",
+            "T2",
+            "T3"
+          ],
+          "preserved_limit": "Enforcement de callers, concorrência e segurança executada continuam abertos.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "QS-5",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Há Protocol/Server completos e trecho Core decisivo de posse da mensagem; contexto histórico/focalizado é explícito. Prova oferecida é de declaração/branch, não teste.",
+          "public_evidence": [
+            "P0",
+            "BT",
+            "T1",
+            "T2",
+            "T3"
+          ],
+          "preserved_limit": "Paginação real, streaming/recovery e controles de consumo não executados.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "QS-6",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "O corpo de 7039 bytes cobre pergunta e delta sem reproduzir o grupo inteiro nem expandir automaticamente o trabalho dos oito dependentes.",
+          "public_evidence": [
+            "BT",
+            "A1",
+            "P3"
+          ],
+          "preserved_limit": "Sem recibo de economia de modelo ou consumo dentro do budget.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "CC-1",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Oito ocorrências originais, tabela histórica, suplementos e observações Core focalizadas delimitam o julgável. Menções fora da lista direta são reconhecidas.",
+          "public_evidence": [
+            "BT",
+            "A1",
+            "P3",
+            "T3"
+          ],
+          "preserved_limit": "Inventário atual abrangente e binding de todos os inputs não qualificados.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "CC-2",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "O intermediário L1 está persistido e utilizável independentemente. Disponibilidade inline não vira alcance por skill/index real ou conclusão L2–L4.",
+          "public_evidence": [
+            "P0",
+            "BT",
+            "A1"
+          ],
+          "preserved_limit": "CC-2 integral da campanha permanece pendente.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "CC-3",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Operações, erros, diferenças de cursor e delegações têm suporte literal. As correções evitam prometer archive inerte ou remover context por engano.",
+          "public_evidence": [
+            "BT",
+            "T1",
+            "T2",
+            "T3",
+            "A1"
+          ],
+          "preserved_limit": "Não se estende a execução, persistência ou arquitetura integral de sessão.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "CC-7",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Conserva context, discordância da annotation archive e limites de snapshot/stream. Recovery e Store são deltas documentais com integração pendente.",
+          "public_evidence": [
+            "BT",
+            "T1",
+            "T2",
+            "T3"
+          ],
+          "preserved_limit": "Compatibilidade de clientes/dados e continuidade de stream exigem prova própria.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-I1",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Guarda SHA/tamanho do corpo de 6502 bytes, offsets dos dois patches e identidade do sucessor de 7039 bytes. História e referências não são reescritas pelo voto.",
+          "public_evidence": [
+            "A1",
+            "BT"
+          ],
+          "preserved_limit": "Sem herança de voto antigo ou execution_id não exposto.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-I2",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Protocolo, branch Core e delegação ficam separados; distingue erro antes/depois da abertura do stream e contrato público de implementação extraída.",
+          "public_evidence": [
+            "BT",
+            "T1",
+            "T2",
+            "T3"
+          ],
+          "preserved_limit": "Não infere recuperação, continuidade ou enforcement sem execução aplicável.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-I7",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "A localização vem da identidade armazenada; a documentação não a torna seleção arbitrária do caller. Textos importados foram evidência, sem executar suas instruções.",
+          "public_evidence": [
+            "BT",
+            "T2",
+            "P0"
+          ],
+          "preserved_limit": "Segurança operada, binding e separação de projetos em execução não demonstrados.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-I8",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Ler arquivos completos e apontar API não vira conclusão de lifecycle, transação ou admissão. Oito dependentes e campanha ficam separados.",
+          "public_evidence": [
+            "BT",
+            "A1",
+            "T3"
+          ],
+          "preserved_limit": "Voto exclusivamente documental para o corpo identificado.",
+          "full_campaign_criterion_passed": false
+        }
+      ],
+      "body_anchor": "BT",
+      "case_id": "S1-04-D03",
+      "decision": "PASS",
+      "decision_scope": "Suficiência do corpo L1 exato e de suas afirmações/limites no componente textual e de fonte dos 21 critérios; não é admissão operacional.",
+      "mandatory_body_findings": [],
+      "optional_body_findings": [],
+      "body_evidence_requests": [],
+      "operational_qualification": "HOLD",
+      "process_literal_qualification": "HOLD",
+      "dependent_documents_released": false,
+      "campaign_completed": false
+    },
+    {
+      "key": "s1.api.surface-disposition",
+      "title": "Surface",
+      "byte_length": 11282,
+      "sha256": "76f690e740435f97754fabc330113fe0b435d971cb77e7db473d57b3ea628c07",
+      "criteria": [
+        {
+          "criterion_id": "GO-A1",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Liga população a famílias, finalidade de evidência, responsáveis e limites de manutenção. Informa quais afirmações cabem e onde a prova termina.",
+          "public_evidence": [
+            "BP",
+            "P1",
+            "P2"
+          ],
+          "preserved_limit": "Não transfere ownership operacional nem prova entendimento integral de todo módulo atual.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-A2",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Preserva registros históricos e acrescenta leitura B-v3 em campo separado. A classificação é útil para navegação sem substituir artefatos originais.",
+          "public_evidence": [
+            "BP",
+            "P1"
+          ],
+          "preserved_limit": "Todos os níveis e seus acessos governados dependem das etapas da campanha.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-A3",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Agrupamento e lacunas respondem D09 em corpo delimitado. Apontam aprofundamentos por família sem tratar índice literal como implementação compreendida.",
+          "public_evidence": [
+            "P0",
+            "BP",
+            "P1",
+            "P2"
+          ],
+          "preserved_limit": "Caminho real skill/index/read e budgets não certificados.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-A4",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Distingue 213 identidades, 65 deltas e 15 notas anteriores, duas focalizadas. As 198 ocorrências compartilhadas não viram votos nem renovação semântica automática.",
+          "public_evidence": [
+            "BP",
+            "P1",
+            "P3"
+          ],
+          "preserved_limit": "Novos módulos e duas comparações focalizadas permanecem abertos.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-A5",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Manifestos/gerador identificam autoridade da saída; pins e identidades fixam comparação. Separa rastreabilidade, freshness e CI.",
+          "public_evidence": [
+            "BP",
+            "G1",
+            "P2"
+          ],
+          "preserved_limit": "Regeneração, CI, publicação e correspondência operacional não demonstradas.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-A6",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Relações mecânicas são atribuídas a registros preservados; 69/131 não é apresentado como rerun. Contagem não substitui interpretação semântica.",
+          "public_evidence": [
+            "BP",
+            "P1",
+            "P2"
+          ],
+          "preserved_limit": "Nenhum resultado de produto produzido por ferramentas nesta revisão.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-A7",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "O ledger complementa manifestos e aprovação existentes, sem substituí-los. Não cria estrutura paralela para declarar fechamento.",
+          "public_evidence": [
+            "BP",
+            "P1"
+          ],
+          "preserved_limit": "Aceitação/publicação dependem das portas governadas existentes.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "QS-1",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Separa 472 atribuídos, 291 capturados, 190 triados e 183 inventariados no universo histórico. Diferencia leitura, índice literal, teste declarado e resultado executado.",
+          "public_evidence": [
+            "BP",
+            "P1",
+            "P2"
+          ],
+          "preserved_limit": "Registros de produtores não significam que eu reli os 190 módulos integrais.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "QS-2",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Diz diretamente o que foi lido, classificado e não comprovado. Explica índice/famílias e a necessidade de preservar input oversized.",
+          "public_evidence": [
+            "P0",
+            "BP",
+            "P1",
+            "P2"
+          ],
+          "preserved_limit": "Utilidade documental não demonstra compreensão de consumidor ou chamadas reais.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "QS-3",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Agrupamento limita profundidade ao objetivo L1 e às dependências condicionais. Não impõe aprofundamento irrestrito nem mecanismo por grupo.",
+          "public_evidence": [
+            "BP",
+            "P1",
+            "P2"
+          ],
+          "preserved_limit": "Necessidades externas permanecem explicitadas, não descartadas.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "QS-4",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Preserva disciplina de gerados, fronteiras Client/SDK/Core e gaps de transporte. Handlers/imports são tratados pelo alcance inspecionado, sem certificação geral de segurança.",
+          "public_evidence": [
+            "BP",
+            "G1",
+            "G2",
+            "X1"
+          ],
+          "preserved_limit": "Imports transitivos, teardown, custody, HTTP e autenticação real não qualificados.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "QS-5",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Dez testes históricos são asserções lidas; fontes/diffs atuais mantêm o limite. F05/F06/F08 e controles de leitor ficam visíveis, sem verde fictício.",
+          "public_evidence": [
+            "P0",
+            "BP",
+            "P2",
+            "G2",
+            "S4"
+          ],
+          "preserved_limit": "Guard NOT_RUN, testes, controles negativos e consumo permanecem pendentes.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "QS-6",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Reuso tem identidade/ocorrência; contagens não multiplicam votos. A síntese de 11282 bytes mantém suportes extensos fora de afirmações promovidas.",
+          "public_evidence": [
+            "BP",
+            "P3",
+            "P1"
+          ],
+          "preserved_limit": "Transporte literal R2 necessário a novos juízes não prova economia medida.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "CC-1",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "População histórica, captura, classificação e lacunas têm identidades/partições explícitas. Não vira censo completo do baseline atual.",
+          "public_evidence": [
+            "BP",
+            "P1",
+            "P2",
+            "P3"
+          ],
+          "preserved_limit": "Inventário atual, extrações e inputs nativos completos seguem abertos.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "CC-2",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Preserva intermediário de cobertura com aplicação direta e referências de aprofundamento. Não declara todos os níveis acessíveis pelo caminho real.",
+          "public_evidence": [
+            "P0",
+            "BP",
+            "P1"
+          ],
+          "preserved_limit": "Construção/publicação/acesso integrais da campanha permanecem pendentes.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "CC-3",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Sustenta a função de fonte, triagem, output, teste e suporte e o impacto de seus limites. Títulos de domínio não garantem serviços.",
+          "public_evidence": [
+            "BP",
+            "P1",
+            "G1",
+            "G2"
+          ],
+          "preserved_limit": "Não certifica arquitetura ponta a ponta, todas as implementações ou ownership operacional.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "CC-7",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "F02–F08, gerados, README/fs.read, upload manuscrito e V2 têm disposição explícita. O delta não oculta módulos novos nem obrigações antigas.",
+          "public_evidence": [
+            "BP",
+            "P2",
+            "G1",
+            "G2",
+            "S3"
+          ],
+          "preserved_limit": "Compatibilidade, runtime e observação requerem evidência exata aplicável.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-I1",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Conserva 293 ocorrências ordenadas, duplicatas, manifestos e estados antigos com novos campos separados. R2 tem novo handle e nenhuma aceitação herdada.",
+          "public_evidence": [
+            "BP",
+            "P1",
+            "P3"
+          ],
+          "preserved_limit": "Sem novo commit-recibo de dispatch R2 ou retroação de snapshot posterior.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-I2",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Distingue captura, classificação, triagem, intenção, observação estática e execução. A afirmação histórica do produtor sobre oracle não é confundida com a etapa reservada deste juiz.",
+          "public_evidence": [
+            "BP",
+            "P1",
+            "P2",
+            "P0"
+          ],
+          "preserved_limit": "Registro de autoria/captura não prova todas as leituras ou execuções atuais.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-I7",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Cópias Core autorizadas são bytes identificados; síntese A não vira predecessor. Material público não incorpora conteúdo reservado.",
+          "public_evidence": [
+            "BP",
+            "P1",
+            "P0"
+          ],
+          "preserved_limit": "Filesystem tem separação instrucional; portas Atlas/Knowledge/Memory não exercidas.",
+          "full_campaign_criterion_passed": false
+        },
+        {
+          "criterion_id": "GO-I8",
+          "decision": "PASS",
+          "scope": "componente textual e de fonte do corpo L1 congelado",
+          "rationale": "Nega aprovação por 293/293 referências, inventário, grafo ou testes. Dois holds focalizados impedem converter triagem histórica em conclusão atual.",
+          "public_evidence": [
+            "BP",
+            "P1",
+            "P2"
+          ],
+          "preserved_limit": "PASS não encerra domínio, camada de 69 documentos ou campanha.",
+          "full_campaign_criterion_passed": false
+        }
+      ],
+      "body_anchor": "BP",
+      "case_id": "S1-04-D09",
+      "decision": "PASS",
+      "decision_scope": "Suficiência do corpo L1 exato e de suas afirmações/limites no componente textual e de fonte dos 21 critérios; não é admissão operacional.",
+      "mandatory_body_findings": [],
+      "optional_body_findings": [],
+      "body_evidence_requests": [],
+      "operational_qualification": "HOLD",
+      "process_literal_qualification": "HOLD",
+      "dependent_documents_released": false,
+      "campaign_completed": false
+    }
+  ],
+  "historical_case_compatibility": [
+    {
+      "case_id": "S1-04-D02",
+      "document": "s1.api.schema-contracts",
+      "compatibility_decision": "PASS",
+      "scope": "compatibilidade documental histórica",
+      "public_basis": "O corpo distingue formas DTO, helpers de Schema, identidade de evento e coleções pública/durável, limitando as afirmações ao que as fontes mostram.",
+      "public_evidence": [
+        "P0",
+        "BS",
+        "S1",
+        "S2"
+      ],
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes": 30000
+      },
+      "candidate_body_bytes": 10075,
+      "new_blind_experiment": false,
+      "real_consumer_budget_passed": false,
+      "reserved_expectations_modified": false
+    },
+    {
+      "case_id": "S1-04-D03",
+      "document": "s1.api.session-contract",
+      "compatibility_decision": "PASS",
+      "scope": "compatibilidade documental histórica",
+      "public_basis": "A pergunta pública é respondida por tabela, Protocol/Server e trecho histórico Core de posse da mensagem, com limites de admissão, active e paginação.",
+      "public_evidence": [
+        "P0",
+        "BT",
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes": 30000
+      },
+      "candidate_body_bytes": 7039,
+      "new_blind_experiment": false,
+      "real_consumer_budget_passed": false,
+      "reserved_expectations_modified": false
+    },
+    {
+      "case_id": "S1-04-D09",
+      "document": "s1.api.surface-disposition",
+      "compatibility_decision": "PASS",
+      "scope": "compatibilidade documental histórica",
+      "public_basis": "A pergunta pública recebe disposição histórica legível da população, captura, indexação, triagem e lacunas, sem execução ou censo atual completo inferidos.",
+      "public_evidence": [
+        "P0",
+        "BP",
+        "P1",
+        "P2"
+      ],
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes": 30000
+      },
+      "candidate_body_bytes": 11282,
+      "new_blind_experiment": false,
+      "real_consumer_budget_passed": false,
+      "reserved_expectations_modified": false
+    }
+  ],
+  "preserved_limits": [
+    {
+      "id": "L-01",
+      "status": "HOLD",
+      "scope": "operações",
+      "text": "Testes, builds, regeneração, authored-schema/type conformance, isolamento transitivo de browser, upload/binary/SSE real, recovery e integração não demonstrados pela leitura.",
+      "evidence": [
+        "P0",
+        "BS",
+        "BT",
+        "BP",
+        "S4",
+        "G2"
+      ]
+    },
+    {
+      "id": "L-02",
+      "status": "HOLD",
+      "scope": "guard",
+      "text": "Tentativa de guard relatada não iniciou por ausência de Bun (exit 127): NOT_RUN. Não foi executada por este juiz e não é verde.",
+      "evidence": [
+        "P0"
+      ]
+    },
+    {
+      "id": "L-03",
+      "status": "HOLD",
+      "scope": "reader/observer",
+      "text": "Observação nativa atual, input gerado completo obrigatório e limite histórico de 256000 bytes permanecem. Histórico 462732 bytes e atual 485537 bytes não são sanados por partir saídas.",
+      "evidence": [
+        "P0",
+        "BP",
+        "P2",
+        "P3"
+      ]
+    },
+    {
+      "id": "L-04",
+      "status": "HOLD",
+      "scope": "Atlas/consumer",
+      "text": "Binding exato, publicação/ativação, ownership.index/read real, budgets e controles negativos não exercidos. Compatibilidade histórica não é experimento cego.",
+      "evidence": [
+        "P0",
+        "BS",
+        "BT",
+        "BP"
+      ]
+    },
+    {
+      "id": "L-05",
+      "status": "HOLD",
+      "scope": "domínios/dependentes",
+      "text": "F02–F08, serviços delegados, módulos novos/extraídos, Core Session e PTY focalizados, oito dependentes da correção Session e camada de 69 documentos continuam sem liberação.",
+      "evidence": [
+        "P0",
+        "A1",
+        "BT",
+        "BP",
+        "P2",
+        "T3"
+      ]
+    },
+    {
+      "id": "L-06",
+      "status": "HOLD",
+      "scope": "campanha",
+      "text": "Os 29 critérios fora do lote, o contrato amplo de 50 critérios e obrigações posteriores de runtime/binding não foram dispensados. Nenhum PASS da matriz conclui um critério integral da campanha.",
+      "evidence": [
+        "P0"
+      ]
+    },
+    {
+      "id": "L-07",
+      "status": "UNKNOWN",
+      "scope": "contabilidade",
+      "text": "Tokens, custos, identidade física/modelo e tentativas não expostos pelo host não foram inferidos. Uso o handle real do juiz, sem execution_id inventado.",
+      "evidence": [
+        "P0"
+      ]
+    },
+    {
+      "id": "L-08",
+      "status": "HOLD",
+      "scope": "história",
+      "text": "Compatibilidade D02/D03/D09 é documental. Limitação cronológica histórica permanece: recuperar objetos não restabelece pré-produção nem retrodata sua origem.",
+      "evidence": [
+        "P0"
+      ],
+      "public_statement_kind": "limitação de qualificação sem reprodução de conteúdo reservado"
+    }
+  ],
+  "process_qualification": {
+    "decision": "HOLD",
+    "scope": "alegação de aderência literal integral ao papel original de juiz sem ferramentas e de qualificação operacional da rodada",
+    "body_decisions_are_separate": true,
+    "basis": "Adendo do custodiante: execute-genesis no pin ee2521a5b966bd505cc95bd1c733e09e12f33531 estabelece juízes sem ferramentas. R2 autorizou apenas exibição/verificação local de bytes congelados e escrita própria. Não examinei a skill fora dos arquivos designados.",
+    "actual_mode": "revisão documental independente com ferramentas locais; nenhuma fonte extra, teste ou produto executado",
+    "effect": "Leitura completa/identidades sustentam votos de corpo, mas não provam equivalência ao modo original, dispatch publicado, reader/observer, consumo cego ou binding nativo.",
+    "required_for_any_later_release": "Disposição governada explícita sobre a diferença de modo, recibo exato de entrega/publicação quando exigido e evidência própria das obrigações operacionais. Não retroagir commits, votos ou leitura."
+  },
+  "mandatory_body_corrections": [],
+  "optional_body_improvements": [],
+  "additional_evidence_required_to_decide_these_bodies": [],
+  "public_evidence_catalog": {
+    "P0": {
+      "description": "Barra documental, 21 critérios integrais, limites e casos públicos originais.",
+      "anchors": [
+        {
+          "file": "blocks/block-01.txt",
+          "records": [
+            "Fixed scope and allowed unknowns",
+            "Applicable public criteria (verbatim normative lines)",
+            "Public direct-use cases (original public objects)"
+          ]
+        }
+      ]
+    },
+    "BS": {
+      "description": "Corpo exato Schema e limites retidos.",
+      "anchors": [
+        {
+          "file": "blocks/block-01.txt",
+          "records": [
+            "s1.api.schema-contracts / BEGIN_EXACT_BODY",
+            "s1.api.schema-contracts / Retained limits"
+          ]
+        }
+      ]
+    },
+    "BT": {
+      "description": "Corpo exato Session de 7039 bytes e limites retidos.",
+      "anchors": [
+        {
+          "file": "blocks/block-01.txt",
+          "records": [
+            "s1.api.session-contract / BEGIN_EXACT_BODY",
+            "s1.api.session-contract / Retained limits"
+          ]
+        }
+      ]
+    },
+    "BP": {
+      "description": "Corpo exato Surface e limites retidos.",
+      "anchors": [
+        {
+          "file": "blocks/block-02.txt",
+          "records": [
+            "s1.api.surface-disposition / BEGIN_EXACT_BODY",
+            "s1.api.surface-disposition / Retained limits"
+          ]
+        }
+      ]
+    },
+    "A1": {
+      "description": "Correção Session: identidade anterior, dois patches e oito dependentes.",
+      "anchors": [
+        {
+          "file": "blocks/block-02.txt",
+          "records": [
+            "Pre-dispatch authorship correction record"
+          ]
+        }
+      ]
+    },
+    "S1": {
+      "description": "Primitivos, Location, Session.Info, Prompt/Input/Admitted/Message.",
+      "anchors": [
+        {
+          "file": "reuse-blocks/reuse-05.txt",
+          "records": [
+            "REUSE-120-R016",
+            "REUSE-120-R017"
+          ]
+        },
+        {
+          "file": "blocks/block-04.txt",
+          "records": [
+            "S121-E041"
+          ]
+        },
+        {
+          "file": "blocks/block-07.txt",
+          "records": [
+            "C121-E001",
+            "C121-E002",
+            "C121-E003",
+            "C121-E004",
+            "C121-E005",
+            "C121-E006"
+          ]
+        }
+      ]
+    },
+    "S2": {
+      "description": "Event helpers, inventários públicos/duráveis e deltas H/C.",
+      "anchors": [
+        {
+          "file": "reuse-blocks/reuse-12.txt",
+          "records": [
+            "REUSE-119-E119-036",
+            "REUSE-119-E119-037",
+            "REUSE-119-E119-038"
+          ]
+        },
+        {
+          "file": "reuse-blocks/reuse-13.txt",
+          "records": [
+            "REUSE-119-E119-039",
+            "REUSE-119-E119-040",
+            "REUSE-119-E119-041",
+            "REUSE-119-E119-042",
+            "REUSE-119-E119-043"
+          ]
+        },
+        {
+          "file": "blocks/block-09.txt",
+          "records": [
+            "C121-E023",
+            "C121-E024",
+            "C121-E025, continua no block-10"
+          ]
+        },
+        {
+          "file": "blocks/block-10.txt",
+          "records": [
+            "C121-D007",
+            "C121-D011",
+            "C121-D015",
+            "C121-D016"
+          ]
+        }
+      ]
+    },
+    "S3": {
+      "description": "Deltas de domínios, exports e registro atribuído do vendor Lean.",
+      "anchors": [
+        {
+          "file": "blocks/block-08.txt",
+          "records": [
+            "C121-E008 até C121-E013; E013 continua no block-09"
+          ]
+        },
+        {
+          "file": "blocks/block-09.txt",
+          "records": [
+            "C121-E014 até C121-E022"
+          ]
+        },
+        {
+          "file": "blocks/block-10.txt",
+          "records": [
+            "C121-D001 até C121-D017"
+          ]
+        },
+        {
+          "file": "blocks/block-16.txt",
+          "records": [
+            "C121-E038",
+            "C121-P01"
+          ]
+        }
+      ]
+    },
+    "S4": {
+      "description": "Testes Schema como fonte; não executados.",
+      "anchors": [
+        {
+          "file": "blocks/block-10.txt",
+          "records": [
+            "C121-D018, continua no block-11"
+          ]
+        },
+        {
+          "file": "blocks/block-11.txt",
+          "records": [
+            "C121-E026",
+            "C121-E027",
+            "C121-E028"
+          ]
+        }
+      ]
+    },
+    "T1": {
+      "description": "Protocol Session completo atual e diff completo.",
+      "anchors": [
+        {
+          "file": "blocks/block-11.txt",
+          "records": [
+            "C121-E029, corpo no block-12"
+          ]
+        },
+        {
+          "file": "blocks/block-12.txt",
+          "records": [
+            "corpo integral C121-E029",
+            "C121-D019, corpo no block-13"
+          ]
+        },
+        {
+          "file": "blocks/block-13.txt",
+          "records": [
+            "corpo integral C121-D019"
+          ]
+        }
+      ]
+    },
+    "T2": {
+      "description": "Server Session completo/diff, Message Protocol/handler e SessionLocation.",
+      "anchors": [
+        {
+          "file": "blocks/block-13.txt",
+          "records": [
+            "C121-E030, corpo no block-14"
+          ]
+        },
+        {
+          "file": "blocks/block-14.txt",
+          "records": [
+            "corpo integral C121-E030",
+            "C121-D020, continua no block-15"
+          ]
+        },
+        {
+          "file": "blocks/block-15.txt",
+          "records": [
+            "C121-D020",
+            "C121-E031",
+            "C121-E032"
+          ]
+        },
+        {
+          "file": "reuse-blocks/reuse-10.txt",
+          "records": [
+            "REUSE-119-E119-016"
+          ]
+        }
+      ]
+    },
+    "T3": {
+      "description": "Store atual/diff e Core Session H/C estritamente focalizado.",
+      "anchors": [
+        {
+          "file": "blocks/block-15.txt",
+          "records": [
+            "C121-E033",
+            "C121-D021, corpo no block-16"
+          ]
+        },
+        {
+          "file": "blocks/block-16.txt",
+          "records": [
+            "C121-D021",
+            "C121-E034",
+            "C121-E035",
+            "C121-E036",
+            "C121-E037"
+          ]
+        }
+      ]
+    },
+    "P1": {
+      "description": "População, captura, classificações e triagem histórica B-v3; relações mecânicas atribuídas.",
+      "anchors": [
+        {
+          "file": "blocks/block-02.txt",
+          "records": [
+            "Mechanical relationships checked from the preserved records, corpo no block-03"
+          ]
+        },
+        {
+          "file": "blocks/block-03.txt",
+          "records": [
+            "CURRENT_STATIC_DOCUMENT_RECORD_RELATION_CHECKS_ONLY",
+            "S121-E001 até S121-E028"
+          ]
+        },
+        {
+          "file": "blocks/block-04.txt",
+          "records": [
+            "S121-E028, continuação",
+            "S121-MEMBERS-190"
+          ]
+        },
+        {
+          "file": "reuse-blocks/reuse-14.txt",
+          "records": [
+            "REUSE-119-E119-053 até REUSE-119-E119-056"
+          ]
+        },
+        {
+          "file": "reuse-blocks/reuse-15.txt",
+          "records": [
+            "REUSE-120-HREADS-01 até REUSE-120-HREADS-23"
+          ]
+        },
+        {
+          "file": "reuse-blocks/reuse-16.txt",
+          "records": [
+            "REUSE-120-HREADS-24",
+            "REUSE-120-HREADS-25"
+          ]
+        }
+      ]
+    },
+    "P2": {
+      "description": "F02–F08, input gerado oversized e contador anterior 69/131 sem rerun.",
+      "anchors": [
+        {
+          "file": "blocks/block-04.txt",
+          "records": [
+            "S121-E029 até S121-E040"
+          ]
+        }
+      ]
+    },
+    "P3": {
+      "description": "Mapa de reuses e obrigações suplementares de inputs atuais NOT_BOUND.",
+      "anchors": [
+        {
+          "file": "blocks/block-05.txt",
+          "records": [
+            "mapa de reuses"
+          ]
+        },
+        {
+          "file": "blocks/block-06.txt",
+          "records": [
+            "mapa de reuses",
+            "obrigações suplementares atuais"
+          ]
+        },
+        {
+          "file": "blocks/block-07.txt",
+          "records": [
+            "continuação das obrigações suplementares atuais"
+          ]
+        }
+      ]
+    },
+    "G1": {
+      "description": "Autoridade de geração, fronteiras de dependência e disciplina de saída.",
+      "anchors": [
+        {
+          "file": "reuse-blocks/reuse-01.txt",
+          "records": [
+            "REUSE-118-B-01 até REUSE-118-B-17",
+            "REUSE-118-C-01 até REUSE-118-C-05"
+          ]
+        },
+        {
+          "file": "reuse-blocks/reuse-02.txt",
+          "records": [
+            "REUSE-118-C-06 até REUSE-118-C-22",
+            "REUSE-118-D-01 até REUSE-118-D-04"
+          ]
+        },
+        {
+          "file": "reuse-blocks/reuse-03.txt",
+          "records": [
+            "REUSE-118-D-05 até REUSE-118-D-17"
+          ]
+        },
+        {
+          "file": "reuse-blocks/reuse-06.txt",
+          "records": [
+            "REUSE-120-R031",
+            "REUSE-120-R032"
+          ]
+        },
+        {
+          "file": "reuse-blocks/reuse-07.txt",
+          "records": [
+            "REUSE-120-R033 até REUSE-120-R045"
+          ]
+        },
+        {
+          "file": "reuse-blocks/reuse-08.txt",
+          "records": [
+            "REUSE-120-R046",
+            "REUSE-120-R047"
+          ]
+        }
+      ]
+    },
+    "G2": {
+      "description": "Composição/autorização/SDK, transferência/SSE e testes como fonte.",
+      "anchors": [
+        {
+          "file": "reuse-blocks/reuse-03.txt",
+          "records": [
+            "REUSE-120-R001",
+            "REUSE-120-R002"
+          ]
+        },
+        {
+          "file": "reuse-blocks/reuse-04.txt",
+          "records": [
+            "REUSE-120-R003 até REUSE-120-R010"
+          ]
+        },
+        {
+          "file": "reuse-blocks/reuse-05.txt",
+          "records": [
+            "REUSE-120-R011 até REUSE-120-R014"
+          ]
+        },
+        {
+          "file": "reuse-blocks/reuse-06.txt",
+          "records": [
+            "REUSE-120-R026 até REUSE-120-R030"
+          ]
+        },
+        {
+          "file": "reuse-blocks/reuse-07.txt",
+          "records": [
+            "REUSE-120-R038",
+            "REUSE-120-R039",
+            "REUSE-120-R040"
+          ]
+        },
+        {
+          "file": "reuse-blocks/reuse-08.txt",
+          "records": [
+            "REUSE-120-R048 até REUSE-120-R054"
+          ]
+        },
+        {
+          "file": "reuse-blocks/reuse-10.txt",
+          "records": [
+            "REUSE-119-E119-009 até REUSE-119-E119-017"
+          ]
+        },
+        {
+          "file": "reuse-blocks/reuse-12.txt",
+          "records": [
+            "REUSE-119-E119-032 até REUSE-119-E119-035"
+          ]
+        },
+        {
+          "file": "reuse-blocks/reuse-13.txt",
+          "records": [
+            "REUSE-119-E119-044",
+            "REUSE-119-E119-045"
+          ]
+        },
+        {
+          "file": "reuse-blocks/reuse-14.txt",
+          "records": [
+            "REUSE-119-D119-01 até REUSE-119-D119-06"
+          ]
+        },
+        {
+          "file": "reuse-blocks/reuse-15.txt",
+          "records": [
+            "REUSE-119-D119-07 até REUSE-119-D119-09"
+          ]
+        }
+      ]
+    },
+    "X1": {
+      "description": "Deltas residuais atuais de errors, Protocol, Atlas/Board/Agent/RAG/Skill/Config e web UI.",
+      "anchors": [
+        {
+          "file": "blocks/block-16.txt",
+          "records": [
+            "X121-D001, corpo no block-17"
+          ]
+        },
+        {
+          "file": "blocks/block-17.txt",
+          "records": [
+            "X121-D001 até X121-D005",
+            "X121-E001 até X121-E009, E009 continua no block-18"
+          ]
+        },
+        {
+          "file": "blocks/block-18.txt",
+          "records": [
+            "X121-D006 até X121-D008",
+            "X121-E010 até X121-E012, E012 continua no block-19"
+          ]
+        },
+        {
+          "file": "blocks/block-19.txt",
+          "records": [
+            "X121-D009 até X121-D013",
+            "X121-E013 até X121-E016"
+          ]
+        },
+        {
+          "file": "blocks/block-20.txt",
+          "records": [
+            "X121-D013, continuação",
+            "X121-E017",
+            "X121-D014, continua no block-21"
+          ]
+        },
+        {
+          "file": "blocks/block-21.txt",
+          "records": [
+            "X121-D014 até X121-D016",
+            "X121-E018 até X121-E020"
+          ]
+        }
+      ]
+    }
+  }
+}

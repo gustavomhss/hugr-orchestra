@@ -1,0 +1,353 @@
+| S1-119 E119-017 / REUSE-119-E119-017 | C `packages/server/src/principal.ts` blob `f854d83e8c4b760f9c56282a59af87e73a7fbf51`, lines 1–20, bytes [0,829) | `e0932d6e27e750a1664b3a9c20818610126c810d8b41ad8e3900a1c43dd3f260` |
+
+| S1-119 E119-018 / REUSE-119-E119-018 | C `packages/protocol/src/groups/model.ts` blob `56829a7ecdf6dcc61d34fc1fcca117c216c35a07`, lines 1–62, bytes [0,2301) | `1eacc86d3041803884b451ac5cf0e4a0ea2c389d5bd80b954069b46434ce6c85` |
+
+| S1-119 E119-019 / REUSE-119-E119-019 | C `packages/server/src/handlers/model.ts` blob `e283c195f973ccdb3afeac6dd83c9e88167e4b2d`, lines 1–73, bytes [0,2962) | `0caedd2307f41e26e84998ffcca8b2735ef0450894abb14ac884962c83906e83` |
+
+| S1-119 E119-020 / REUSE-119-E119-020 | C `packages/protocol/src/groups/provider.ts` blob `a363af9f1e44f96ec4f938388732e1e026f76e14`, lines 1–88, bytes [0,3551) | `0c33aa94c1f97e66f30a3dfcf67e63e62ce63b27a3c2f8c67124187e2c706d9c` |
+
+| S1-119 E119-021 / REUSE-119-E119-021 | C `packages/server/src/handlers/provider.ts` blob `407a5c5ce66f41da27a4f793cbe8ff3c9c9bbafd`, lines 1–64, bytes [0,2475) | `9d0167b85aaebb4db6c802ea918c1ff38f47978c6877aadd788863201593714d` |
+
+| S1-119 E119-022 / REUSE-119-E119-022 | C `packages/protocol/src/groups/fs.ts` blob `eccec0c8ed488b71958a7e93f9ab13450c1cfacd`, lines 1–20, bytes [0,802) | `31ae3390cff23cc07ac11d9b5bf6daf040987ab574fadd1822d726fc744aa4c0` |
+
+| S1-119 E119-023 / REUSE-119-E119-023 | C `packages/protocol/src/groups/fs.ts` blob `eccec0c8ed488b71958a7e93f9ab13450c1cfacd`, lines 44–58, bytes [1675,2160) | `29d16593ccd2bd0d17e837ce8adfb08e80ced5b680e3426aff53185d80938da5` |
+
+| S1-119 E119-024 / REUSE-119-E119-024 | C `packages/server/src/handlers/fs.ts` blob `8745b364e102233e24a674b900fcda1a45980981`, lines 1–81, bytes [0,3527) | `9aa3cd33cdfe5c9a456cf0aa5aae46136604dc783662c78538b0364227d96bd4` |
+
+| S1-119 E119-025 / REUSE-119-E119-025 | H `packages/server/src/handlers/pty.ts` blob `8510e41f51ddc8738229a529fdbc9382324ff94e`, lines 1–23, bytes [0,1049) | `6ea04428787b0c861d79e2a6610b877de0ba97c34563c9ea2ffe06211504380e` |
+
+| S1-119 E119-026 / REUSE-119-E119-026 | H `packages/server/src/handlers/pty.ts` blob `8510e41f51ddc8738229a529fdbc9382324ff94e`, lines 140–219, bytes [4943,8555) | `ced33fd0ca74d1bf8ca178dd70e76340242c59624c1ae6d01cee2e56143c132e` |
+
+| S1-119 E119-027 / REUSE-119-E119-027 | C `packages/sdk-next/package.json` blob `7b96125b9aa768181cc99c19028659e6d9e72da3`, lines 1–13, bytes [0,290) | `aa71588cfceac9301cb63b10e8a83f81aa06f497745b3d400d9994315d6edf40` |
+
+| S1-119 E119-028 / REUSE-119-E119-028 | C `packages/sdk-next/src/index.ts` blob `d930c903cba0747d0890494405cc4ceb660e5718`, lines 1–18, bytes [0,438) | `5719769ca28277393544200e3c5907f28e8a66d2e331711e04f510a57feec017` |
+
+| S1-119 E119-029 / REUSE-119-E119-029 | C `packages/sdk-next/src/tool.ts` blob `3250ee802f6aeb08799db7b124140ca1aa274292`, lines 1–2, bytes [0,164) | `230c88017a69b9dee4e9cdbdcde6f2d5cfc9b62bebc4a5a3d347762a74688b1c` |
+
+| S1-119 E119-030 / REUSE-119-E119-030 | C `packages/core/src/host.ts` blob `a0fc5bc9a36e50315b0ddddf4de3566555711250`, lines 1–38, bytes [0,1866) | `abe7947b9b2c573139d05f5d5940868e27644529b808a4d308249836266b5791` |
+
+| S1-119 E119-031 / REUSE-119-E119-031 | C `packages/core/src/host.ts` blob `a0fc5bc9a36e50315b0ddddf4de3566555711250`, lines 60–64, bytes [3679,3802) | `c220554678e6b1d28f3187fc5927adb11147a46db5dde8c37951736cd2e1214a` |
+
+| S1-119 E119-032 / REUSE-119-E119-032 | C `packages/sdk-next/README.md` blob `00a9aedf6f858019cf4d5e5a093a9b5685063ff2`, lines 1–13, bytes [0,1025) | `d1b1118008b14c8e02153d5bcab9e55d432535e1661475cbf2ca1545b8c47a54` |
+
+| S1-119 E119-033 / REUSE-119-E119-033 | C `packages/sdk-next/README.md` blob `00a9aedf6f858019cf4d5e5a093a9b5685063ff2`, lines 34–49, bytes [1601,3991) | `1b6108454f9e43eb61b72a4cf995f7fc0fb0602bab6da9de2a5436257a7a9feb` |
+
+| S1-119 E119-034 / REUSE-119-E119-034 | H `packages/sdk-next/src/orchestra.ts` blob `0a8009ba9ac8d51b0a0c27363786176479dc8532`, lines 1–59, bytes [0,2642) | `9d85372836e38cf77d1b0ff9093a0bfa5ebfaed1dc0059c5a385ff917606e320` |
+
+| S1-119 E119-035 / REUSE-119-E119-035 | C `packages/sdk-next/test/embedded.test.ts` blob `4c0d07f583290610ebabd92ad20989c39a7f52f9`, lines 1–219, bytes [0,10624) | `000589d2df364e997d8d654b4cac8669aac907f8c569397c18bac29fcf5d2ffa` |
+
+| S1-119 E119-036 / REUSE-119-E119-036 | C `packages/protocol/src/groups/event.ts` blob `fd237077e949ffd4d7453e1c1e09b6d3a833b380`, lines 1–56, bytes [0,2257) | `2c9dced0b41d0ea55d97361273dd1f4bb6fc4d295c3927a2905c6a7deefe7e22` |
+
+| S1-119 E119-037 / REUSE-119-E119-037 | C `packages/schema/src/event.ts` blob `21d0aceeaeb06247f4b2f2ceaeee53f81e1b9cf6`, lines 1–129, bytes [0,4331) | `0542c9dedbd6f769cd95bb8624ff9449067b56b66c52d818bb7f11b78bcb75de` |
+
+| S1-119 E119-038 / REUSE-119-E119-038 | C `packages/schema/src/event-manifest.ts` blob `12c988bd667a781e53928fc86cf2e1af99c185cc`, lines 1–83, bytes [0,2774) | `ab974f317880b2e6fdec70607a58da6c492dfd205fe9b275bfbe6ddd44d6430c` |
+
+| S1-119 E119-039 / REUSE-119-E119-039 | C `packages/schema/src/durable-event-manifest.ts` blob `5cae2642fa7997a9f845464c4073533bfe79390b`, lines 1–22, bytes [0,738) | `2e7387c7039c94f398e504fd2e53449d40e7ef614e73eb2c774b8619848410a6` |
+
+| S1-119 E119-040 / REUSE-119-E119-040 | C `packages/schema/src/session-event.ts` blob `3a4a13afdcadfca857415de1cbaa7efe1e4411e5`, lines 1–57, bytes [0,1585) | `8af4622530c7e376e3ea4c20e46a45dbb18aafae65a72b8dcd278e4d6daf989e` |
+
+| S1-119 E119-041 / REUSE-119-E119-041 | C `packages/schema/src/session-event.ts` blob `3a4a13afdcadfca857415de1cbaa7efe1e4411e5`, lines 220–244, bytes [5573,6439) | `e6523da55d450643e165c126c459206d27720c213d07a02daf87c8edeb72623b` |
+
+| S1-119 E119-042 / REUSE-119-E119-042 | C `packages/schema/src/session-event.ts` blob `3a4a13afdcadfca857415de1cbaa7efe1e4411e5`, lines 462–508, bytes [12290,13451) | `74ac6c299230f55cce08d805814102e651f86185a1c7c469798c107ccb825709` |
+
+| S1-119 E119-043 / REUSE-119-E119-043 | C `packages/schema/src/session-event.ts` blob `3a4a13afdcadfca857415de1cbaa7efe1e4411e5`, lines 524–611, bytes [13899,15647) | `fb934e3d9b76e0c4ec6066ac5f477da9170ca68d91a4d09e736dbcfe2f2aea1d` |
+
+| S1-119 E119-044 / REUSE-119-E119-044 | C `packages/server/src/handlers/event.ts` blob `6992b3105f23e77ff7997d7c61d6025eab4ddbdb`, lines 1–91, bytes [0,3939) | `c7afc21f7b2b1697cc91856891fd875cc90fe18cab8b4c5bab17b046231f5adb` |
+
+| S1-119 E119-045 / REUSE-119-E119-045 | H `packages/server/test/event-stream.test.ts` blob `fbff2eb0f6d4e4affd069c662da7c61c4ead7a2a`, lines 1–96, bytes [0,3896) | `fb7b290eab795201302829f1e2b78a7a836b0eec42af50a03c96e3dd68681be6` |
+
+| S1-119 E119-046 / REUSE-119-E119-046 | C `packages/protocol/src/groups/session.ts` blob `e1eb2c953daf8022322746dfa92c17d4691f4e3d`, lines 1–31, bytes [0,1553) | `f6ec40bb860f29de93525df7b8aad1e9c37b6e59336edfd637eaa06ad1073daf` |
+
+| S1-119 E119-047 / REUSE-119-E119-047 | C `packages/protocol/src/groups/session.ts` blob `e1eb2c953daf8022322746dfa92c17d4691f4e3d`, lines 634–671, bytes [26483,28010) | `97008797ee755bb18dfba7f9b869e4dec2b34369c5a258cdfe4f1298c0b901e6` |
+
+| S1-119 E119-048 / REUSE-119-E119-048 | H `packages/server/src/handlers/session.ts` blob `1ce1cd359f5c9bbfc12122fad3d4439655a1e5bb`, lines 1–22, bytes [0,987) | `8f0c0c1b5c67094148035a74527e146e288085faaf0ab3c12d314d839a1d7141` |
+
+| S1-119 E119-049 / REUSE-119-E119-049 | H `packages/server/src/handlers/session.ts` blob `1ce1cd359f5c9bbfc12122fad3d4439655a1e5bb`, lines 48–56, bytes [2181,2657) | `3e05ced86a5b5e8b37ecc94ec222eaa050c564c68bc82207d2b2d785b20dd763` |
+
+| S1-119 E119-050 / REUSE-119-E119-050 | H `packages/server/src/handlers/session.ts` blob `1ce1cd359f5c9bbfc12122fad3d4439655a1e5bb`, lines 614–646, bytes [24195,25215) | `d9ff7619ff355fd6e17230a6779c470119795e7d8ae3a839d4177070fe05d1fc` |
+
+| S1-119 E119-051 / REUSE-119-E119-051 | C `packages/client/src/generated-effect/client.ts` blob `841eb5ea3207fb66438e79be496b8a38ef98783f`, lines 1289–1297, bytes [62649,62985) | `0bdaa63a2213403272bbc5c7055748baaf1e001adf8caa1669bb063f5713b616` |
+
+| S1-119 E119-052 / REUSE-119-E119-052 | C `packages/client/src/generated-effect/client-error.ts` blob `b8731eec8a26bd7bb8a76d16c67666e6db5af3d1`, lines 1–7, bytes [0,256) | `e4de39bf354af007ecd504af05a620a2991a0c24b92d96821787eecf6084c0a2` |
+
+| S1-119 E119-053 / REUSE-119-E119-053 | P `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/revisions/b-l1-v3/review-domain-disposition.md` blob `b25b8d836a3ccc00e7a2f0dbbc8067395fdf7753`, lines 1–11, bytes [0,1355) | `77bf60e3eccbe77b20a020e6b4d6bdf82b62d90b203ee6693e59b10078ee0693` |
+
+| S1-119 E119-054 / REUSE-119-E119-054 | P `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/coverage.json` blob `0d0b5ee24aa23ff8c509ebcfb8ec90837ce3b9f3`, lines 6510–6525, bytes [290629,291333) | `a3c5bbb99314c9cc8c51b5600c2b60ecfd6e6bd9b83db9b15b745ba54f478ffe` |
+
+| S1-119 E119-055 / REUSE-119-E119-055 | P `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/coverage.json` blob `0d0b5ee24aa23ff8c509ebcfb8ec90837ce3b9f3`, lines 6983–6996, bytes [312041,312770) | `56de28f3713df933194170e4b1e92b636d6314e28627136f54489f2fe3b7e0d7` |
+
+| S1-119 E119-056 / REUSE-119-E119-056 | P `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/coverage.json` blob `0d0b5ee24aa23ff8c509ebcfb8ec90837ce3b9f3`, lines 7451–7464, bytes [334032,334759) | `9f54c9f98f4679f1cc90102c8314fded90fd04b825ff39d5f0a7e523deca6a0d` |
+
+| S1-119 D119-01 / REUSE-119-D119-01 | `packages/protocol/src/api.ts` H blob `40b5b5bd266b8a9bd3893f74d5429bf535dc01d7` → C blob `6cc658a87209de58667cd4ddf897134305646751`; complete-file derived diff | `0539fdd55374dafb5f62dcd67a7ee20cc6d3a8e504bfc8fe67b3766efd5739b3` |
+
+| S1-119 D119-02 / REUSE-119-D119-02 | `packages/protocol/src/errors.ts` H blob `040460309fbd868f937b7511ddd378942c0c2ac9` → C blob `8598ac751b61ef957dbd34b00204a9b080a68c46`; complete-file derived diff | `5a205e196e7bd2692471c145667f0a12516e864c67f1c1625565b0123a56b7e9` |
+
+| S1-119 D119-03 / REUSE-119-D119-03 | `packages/protocol/src/groups/fs.ts` H blob `5702e0dc78bba10bedd25bb171cbf3edec70928a` → C blob `eccec0c8ed488b71958a7e93f9ab13450c1cfacd`; complete-file derived diff | `a83a5c553ac5ecf42e1f730eed60d2b2943abe652c5ffd8140b34b7de927bbe0` |
+
+| S1-119 D119-04 / REUSE-119-D119-04 | `packages/server/src/location.ts` H blob `1881a570a893ec8c55aa436598db44ad19edde04` → C blob `7803000eaf97ee24252755dae0eef91e9101fec5`; complete-file derived diff | `5abe4c267f103c2a49d2b068335098d9646ab0d0730cebe3c88b0d3a44a9e309` |
+
+| S1-119 D119-05 / REUSE-119-D119-05 | `packages/server/src/routes.ts` H blob `75b0f9753e4c879767ef186f5003519e2b681025` → C blob `70ad073d310d48ddf01435807714645bf1650cf5`; complete-file derived diff | `063456aed6298109b8e44544eb1d6a31fa06c3e5f6e392b5c7827aa5f12a2e55` |
+
+| S1-119 D119-06 / REUSE-119-D119-06 | `packages/sdk-next/test/embedded.test.ts` H blob `6fe30ce4ee65de629cbb63dbba7de447a0a2464c` → C blob `4c0d07f583290610ebabd92ad20989c39a7f52f9`; complete-file derived diff | `0a8afae306d97e644fdae356b0610557cb76412049cf99e4d9ec8112236e85d3` |
+
+| S1-119 D119-07 / REUSE-119-D119-07 | `packages/schema/src/session-event.ts` H blob `e314b7942bd0d7d56328a27d2cc11a0fa53da481` → C blob `3a4a13afdcadfca857415de1cbaa7efe1e4411e5`; complete-file derived diff | `aa1ae02cf6d66bf5256b5efe23e455b16ec8575131e069c1b6879e897a258ef8` |
+
+| S1-119 D119-08 / REUSE-119-D119-08 | `packages/schema/src/durable-event-manifest.ts` H blob `e9c9f78dd4defc0bf2299ac2f9214d45fd67ead9` → C blob `5cae2642fa7997a9f845464c4073533bfe79390b`; complete-file derived diff | `8106a1afe0279095b60362032ad9d4463f624021109208bbcf5067babb8e234e` |
+
+| S1-119 D119-09 / REUSE-119-D119-09 | `packages/server/test/event-stream.test.ts` H blob `fbff2eb0f6d4e4affd069c662da7c61c4ead7a2a` → C blob `ea60b7b3fac020ce17078dea6b8884fa9b54a63e`; complete-file derived diff | `986d79f10f889c352ea41b40482bef0218b1df8ea61d8a09796410d6ce4266e8` |
+
+| S1-120 H-READS row 1 / REUSE-120-HREADS-01 | P `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json` blob `4d8825b9905a31e42ea6eeca82c40955350ab883`, lines 7–7, bytes [336,426) | `c4b0bd64679de90b88b3e37c28f69a4586bd7c2c184880a53488f1f74e436359` |
+
+| S1-120 H-READS row 2 / REUSE-120-HREADS-02 | P `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json` blob `4d8825b9905a31e42ea6eeca82c40955350ab883`, lines 8–8, bytes [431,519) | `c052252515499e4bacf3c7f39303860dd4404c8d741f1dab07ce018fd42ae5ed` |
+
+| S1-120 H-READS row 3 / REUSE-120-HREADS-03 | P `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json` blob `4d8825b9905a31e42ea6eeca82c40955350ab883`, lines 9–9, bytes [524,612) | `65f3019741940882095bae76cf9a2d40f2d442c6916afcfe9d982b5fb5162fc2` |
+
+| S1-120 H-READS row 4 / REUSE-120-HREADS-04 | P `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json` blob `4d8825b9905a31e42ea6eeca82c40955350ab883`, lines 10–10, bytes [617,701) | `a427a42ff3c60fe13900c38001aa892f9e5db4d14273a4075e7f0a9b543ecc80` |
+
+| S1-120 H-READS row 5 / REUSE-120-HREADS-05 | P `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json` blob `4d8825b9905a31e42ea6eeca82c40955350ab883`, lines 12–12, bytes [768,828) | `93b09608152d04ce0f15efa6b542b55c99a45f5bf0e0efcba19c900538148c41` |
+
+| S1-120 H-READS row 6 / REUSE-120-HREADS-06 | P `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json` blob `4d8825b9905a31e42ea6eeca82c40955350ab883`, lines 13–13, bytes [833,896) | `29054c19ffda2446b69dbffabf21479dfa2d6b8ef4521acda24c9de91e51edae` |
+
+| S1-120 H-READS row 7 / REUSE-120-HREADS-07 | P `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json` blob `4d8825b9905a31e42ea6eeca82c40955350ab883`, lines 15–15, bytes [983,1054) | `383a2a84485ae422ecb8ac11b65adfe7d540fb26a2575e243c6934236244b08d` |
+
+| S1-120 H-READS row 8 / REUSE-120-HREADS-08 | P `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json` blob `4d8825b9905a31e42ea6eeca82c40955350ab883`, lines 16–16, bytes [1059,1122) | `49469e856bd294a1de46bc565c76becac64c8a82ff0f19ba1b03bb10a3e994f8` |
+
+| S1-120 H-READS row 9 / REUSE-120-HREADS-09 | P `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json` blob `4d8825b9905a31e42ea6eeca82c40955350ab883`, lines 18–18, bytes [1193,1283) | `0a84498bcad6d9d487824deeb12798046a34f59e8b36642d9ebfbc6f3341ba89` |
+
+| S1-120 H-READS row 10 / REUSE-120-HREADS-10 | P `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json` blob `4d8825b9905a31e42ea6eeca82c40955350ab883`, lines 19–19, bytes [1288,1372) | `82bb4879fb37bd17c9b78a5fd2c6431ecea31d761c1af25b076b11404063489d` |
+
+| S1-120 H-READS row 11 / REUSE-120-HREADS-11 | P `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json` blob `4d8825b9905a31e42ea6eeca82c40955350ab883`, lines 20–20, bytes [1377,1467) | `47ffd764713fec148f0b5a766ae80dfe7f9a42ab8bb09500995418c3b1890edf` |
+
+| S1-120 H-READS row 12 / REUSE-120-HREADS-12 | P `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json` blob `4d8825b9905a31e42ea6eeca82c40955350ab883`, lines 21–21, bytes [1472,1555) | `bb7fdffe9d558f76045b869294be24e25cf518c09888ea39b058ee3307ef4e4a` |
+
+| S1-120 H-READS row 13 / REUSE-120-HREADS-13 | P `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json` blob `4d8825b9905a31e42ea6eeca82c40955350ab883`, lines 22–22, bytes [1560,1637) | `0373910c9e0cd2331cba81174a6220bd5b95570760861b1f5f426630312d26dd` |
+
+| S1-120 H-READS row 14 / REUSE-120-HREADS-14 | P `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json` blob `4d8825b9905a31e42ea6eeca82c40955350ab883`, lines 23–23, bytes [1642,1725) | `3ded1bbfbf0ffb81d5891a93324ffcd4f1e02908c294ccfee037f4d4fd1fdc4b` |
+
+| S1-120 H-READS row 15 / REUSE-120-HREADS-15 | P `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json` blob `4d8825b9905a31e42ea6eeca82c40955350ab883`, lines 24–24, bytes [1730,1806) | `52495b0379d20449a9a65166ef1bb24116f1bd0990a22ccdc5043b1af4a0a7ea` |
+
+| S1-120 H-READS row 16 / REUSE-120-HREADS-16 | P `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json` blob `4d8825b9905a31e42ea6eeca82c40955350ab883`, lines 25–25, bytes [1811,1883) | `9c3eb2e4078023857f83cc0f35de0f86b3fda82a6e82ec0c618852527d1d3126` |
+
+| S1-120 H-READS row 17 / REUSE-120-HREADS-17 | P `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json` blob `4d8825b9905a31e42ea6eeca82c40955350ab883`, lines 26–26, bytes [1888,1963) | `1ffec1dc3cbd993770a7be4819bec8df8f813561a751af9f44d250986f1f4394` |
+
+| S1-120 H-READS row 18 / REUSE-120-HREADS-18 | P `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json` blob `4d8825b9905a31e42ea6eeca82c40955350ab883`, lines 35–35, bytes [2517,2577) | `f81638210a5961b8157b6ce68a8ffeee7c37dc140a31098e09cac4b167fd02fb` |
+
+| S1-120 H-READS row 19 / REUSE-120-HREADS-19 | P `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json` blob `4d8825b9905a31e42ea6eeca82c40955350ab883`, lines 290–290, bytes [22970,23035) | `dc38a06aed724a454ba96822f15d375d68ffc3ae54ca9e01d4cfd4363c7c52f6` |
+
+| S1-120 H-READS row 20 / REUSE-120-HREADS-20 | P `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json` blob `4d8825b9905a31e42ea6eeca82c40955350ab883`, lines 291–291, bytes [23040,23108) | `f8bdf26990558718618017f3c546f713f174a6c538cae3f4ff7223107fc4a4f4` |
+
+| S1-120 H-READS row 21 / REUSE-120-HREADS-21 | P `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json` blob `4d8825b9905a31e42ea6eeca82c40955350ab883`, lines 292–292, bytes [23113,23190) | `34af2f182e7a1f3406ad649814a0f65648b729711301f8357caa6d540361026a` |
+
+| S1-120 H-READS row 22 / REUSE-120-HREADS-22 | P `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json` blob `4d8825b9905a31e42ea6eeca82c40955350ab883`, lines 293–293, bytes [23195,23270) | `596d08b3337614e97c3c4500143cccbc876fdce7cb4894f0b37c1c9ce7fe797a` |
+
+| S1-120 H-READS row 23 / REUSE-120-HREADS-23 | P `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json` blob `4d8825b9905a31e42ea6eeca82c40955350ab883`, lines 294–294, bytes [23275,23353) | `87710366bc1358c7cd547a365d7fea50c68ff0fae2fd1a169cb477c37b15a92e` |
+
+| S1-120 H-READS row 24 / REUSE-120-HREADS-24 | P `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json` blob `4d8825b9905a31e42ea6eeca82c40955350ab883`, lines 295–295, bytes [23358,23426) | `70531efb5e1731521292938afecbba02cd65bb8da23991ce0e7a4b7828dd7836` |
+
+| S1-120 H-READS row 25 / REUSE-120-HREADS-25 | P `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json` blob `4d8825b9905a31e42ea6eeca82c40955350ab883`, lines 296–296, bytes [23431,23499) | `c227742b0c216131c7cac75a377247a8115da9fe66b676eaa41fc3bba9bd8bf2` |
+
+S1-120 O-69 is additionally reused as the complete previously delivered public-key/raw-group/raw-operation projection from the existing counter receipt. I-IDENTITY retains the original 462732-byte and current 485537-byte generated input identities and the unchanged layout/error-symbol/actions-transfer comparisons. These are recorded comparisons, not an observer qualification or regenerated code.
+
+## Current changed-reference coverage, including contracts and extra components
+
+Every row below is a **coverage projection**, not a statement of full current implementation review. Prior IDs identify actually delivered content. C121 and X121 IDs identify new prepared excerpts/diffs that still require actual delivery. The existence of an interval does not certify an omitted branch. Complete current Core Session and PTY qualification remain on hold.
+
+| Original index / path | Previously delivered evidence | Prepared C121 evidence | Prepared X121 evidence |
+|---|---|---|---|
+
+| 0 / `AGENTS.md` | REUSE-118-B-01 | — | — |
+
+| 5 / `packages/client/README.md` | REUSE-118-C-01, REUSE-118-C-02, REUSE-118-C-03 | — | — |
+
+| 7 / `packages/client/script/build.ts` | REUSE-118-D-01, REUSE-120-R010 | — | — |
+
+| 10 / `packages/client/src/contract.ts` | REUSE-118-B-12, REUSE-118-B-13, REUSE-120-R008, REUSE-120-R009 | — | — |
+
+| 12 / `packages/client/src/generated-effect/.httpapi-codegen.json` | REUSE-120-R044, REUSE-120-R045, REUSE-120-R047 | — | — |
+
+| 14 / `packages/client/src/generated-effect/client.ts` | REUSE-118-C-13, REUSE-120-R021, REUSE-120-R022, REUSE-120-R023, REUSE-120-R024, REUSE-119-E119-051 | — | — |
+
+| 15 / `packages/client/src/generated/.httpapi-codegen.json` | REUSE-120-R042, REUSE-120-R043, REUSE-120-R046 | — | — |
+
+| 17 / `packages/client/src/generated/client.ts` | REUSE-118-C-06, REUSE-118-C-07, REUSE-118-C-08, REUSE-120-R038, REUSE-120-R039 | — | — |
+
+| 18 / `packages/client/src/generated/errors.ts` | — | — | X121-E001, X121-E002, X121-E003, X121-D001 |
+
+| 20 / `packages/client/src/generated/types.ts` | REUSE-118-C-10, REUSE-118-C-11, REUSE-118-C-12 | — | — |
+
+| 21 / `packages/client/src/index.ts` | REUSE-118-C-04 | — | — |
+
+| 22 / `packages/client/src/wire.ts` | REUSE-118-C-05 | — | — |
+
+| 23 / `packages/client/test/effect.test.ts` | REUSE-118-C-15, REUSE-120-R051, REUSE-120-R054 | — | — |
+
+| 24 / `packages/client/test/promise.test.ts` | REUSE-120-R052, REUSE-120-R053 | — | — |
+
+| 25 / `packages/client/test/type-conformance.test.ts` | REUSE-120-R050 | — | — |
+
+| 27 / `packages/core/src/session.ts` | — | C121-E034, C121-E035, C121-E036, C121-E037 | — |
+
+| 28 / `packages/core/src/session/store.ts` | — | C121-E033, C121-D021 | — |
+
+| 29 / `packages/protocol/README.md` | — | — | X121-E004, X121-D002 |
+
+| 30 / `packages/protocol/package.json` | REUSE-118-B-03, REUSE-120-R014 | — | — |
+
+| 31 / `packages/protocol/src/api.ts` | REUSE-118-B-09, REUSE-118-B-10, REUSE-118-B-11, REUSE-120-R007, REUSE-119-E119-002, REUSE-119-E119-003, REUSE-119-D119-01 | — | — |
+
+| 32 / `packages/protocol/src/errors.ts` | REUSE-119-E119-001, REUSE-119-D119-02 | — | — |
+
+| 44 / `packages/protocol/src/groups/atlas.ts` | — | — | X121-E005, X121-E006, X121-E007, X121-D003 |
+
+| 46 / `packages/protocol/src/groups/board.ts` | — | — | X121-E008, X121-D004 |
+
+| 56 / `packages/protocol/src/groups/fs.ts` | REUSE-118-C-09, REUSE-119-E119-022, REUSE-119-E119-023, REUSE-119-D119-03 | — | — |
+
+| 67 / `packages/protocol/src/groups/model.ts` | REUSE-119-E119-018 | — | — |
+
+| 75 / `packages/protocol/src/groups/rag-studio.ts` | — | — | X121-E009, X121-D005 |
+
+| 82 / `packages/protocol/src/groups/session.ts` | REUSE-120-R018, REUSE-120-R019, REUSE-120-R020, REUSE-119-E119-046, REUSE-119-E119-047 | C121-E029, C121-D019 | — |
+
+| 83 / `packages/protocol/src/groups/skill.ts` | — | — | X121-E010, X121-D006 |
+
+| 89 / `packages/schema/AGENTS.md` | REUSE-118-B-15, REUSE-118-B-16, REUSE-118-B-17 | C121-D001 | — |
+
+| 91 / `packages/schema/package.json` | REUSE-118-B-04, REUSE-120-R013 | — | — |
+
+| 100 / `packages/schema/src/agent.ts` | — | C121-E008, C121-D002 | — |
+
+| 102 / `packages/schema/src/atlas-review.ts` | — | C121-E011, C121-D003 | — |
+
+| 103 / `packages/schema/src/atlas-screen.ts` | — | C121-E012, C121-D004 | — |
+
+| 106 / `packages/schema/src/board-queue.ts` | — | C121-E013, C121-D005 | — |
+
+| 107 / `packages/schema/src/board.ts` | — | C121-E019, C121-E020, C121-E021, C121-E022, C121-D006 | — |
+
+| 119 / `packages/schema/src/durable-event-manifest.ts` | REUSE-119-E119-039, REUSE-119-D119-08 | C121-D007 | — |
+
+| 132 / `packages/schema/src/index.ts` | — | C121-E018, C121-D008 | — |
+
+| 138 / `packages/schema/src/lean-engine.ts` | — | C121-E014, C121-D009 | — |
+
+| 140 / `packages/schema/src/llm.ts` | — | C121-E009, C121-D010 | — |
+
+| 145 / `packages/schema/src/maestro-event.ts` | — | C121-E024, C121-E025, C121-D011 | — |
+
+| 149 / `packages/schema/src/model.ts` | REUSE-120-R015 | C121-E010, C121-D012 | — |
+
+| 152 / `packages/schema/src/permission.ts` | — | C121-E016, C121-D013 | — |
+
+| 166 / `packages/schema/src/rag-studio.ts` | — | C121-E017, C121-D014 | — |
+
+| 184 / `packages/schema/src/session-event.ts` | REUSE-119-E119-040, REUSE-119-E119-041, REUSE-119-E119-042, REUSE-119-E119-043, REUSE-119-D119-07 | C121-E023, C121-D015 | — |
+
+| 187 / `packages/schema/src/session-message.ts` | — | C121-E006, C121-D016 | — |
+
+| 192 / `packages/schema/src/skill.ts` | — | C121-E015, C121-D017 | — |
+
+| 203 / `packages/schema/test/event-manifest.test.ts` | — | C121-E028, C121-D018 | — |
+
+| 204 / `packages/sdk-next/README.md` | REUSE-119-E119-032, REUSE-119-E119-033 | — | — |
+
+| 206 / `packages/sdk-next/src/index.ts` | REUSE-119-E119-028 | — | — |
+
+| 208 / `packages/sdk-next/src/orchestra.ts` | REUSE-120-R001, REUSE-119-E119-034 | — | — |
+
+| 210 / `packages/sdk-next/test/embedded.test.ts` | REUSE-119-E119-035, REUSE-119-D119-06 | — | — |
+
+| 213 / `packages/server/package.json` | REUSE-118-B-05, REUSE-120-R012 | — | — |
+
+| 214 / `packages/server/src/api.ts` | REUSE-118-B-14 | — | — |
+
+| 215 / `packages/server/src/auth.ts` | REUSE-120-R004 | — | — |
+
+| 219 / `packages/server/src/handlers.ts` | REUSE-120-R011 | — | — |
+
+| 228 / `packages/server/src/handlers/actions-transfer.ts` | REUSE-120-R030 | — | — |
+
+| 230 / `packages/server/src/handlers/agent.ts` | — | — | X121-E011, X121-D007 |
+
+| 231 / `packages/server/src/handlers/atlas.ts` | — | — | X121-E012, X121-D008 |
+
+| 233 / `packages/server/src/handlers/board.ts` | — | — | X121-E013, X121-D009 |
+
+| 234 / `packages/server/src/handlers/capability-artifacts.ts` | REUSE-119-E119-010, REUSE-119-E119-011 | — | — |
+
+| 239 / `packages/server/src/handlers/config.ts` | — | — | X121-E014, X121-D010 |
+
+| 241 / `packages/server/src/handlers/event.ts` | REUSE-119-E119-044 | — | — |
+
+| 243 / `packages/server/src/handlers/fs.ts` | REUSE-119-E119-024 | — | — |
+
+| 254 / `packages/server/src/handlers/model.ts` | REUSE-119-E119-019 | — | — |
+
+| 255 / `packages/server/src/handlers/permission.ts` | — | — | X121-E015, X121-D011 |
+
+| 256 / `packages/server/src/handlers/project-copy.ts` | — | — | X121-E016, X121-D012 |
+
+| 259 / `packages/server/src/handlers/pty.ts` | REUSE-119-E119-012, REUSE-119-E119-013, REUSE-119-E119-025, REUSE-119-E119-026 | — | — |
+
+| 262 / `packages/server/src/handlers/rag-studio-session.ts` | — | — | X121-E017, X121-D013 |
+
+| 263 / `packages/server/src/handlers/rag-studio.ts` | — | — | X121-E018, X121-D014 |
+
+| 270 / `packages/server/src/handlers/session.ts` | REUSE-119-E119-048, REUSE-119-E119-049, REUSE-119-E119-050 | C121-E030, C121-D020 | — |
+
+| 271 / `packages/server/src/handlers/skill.ts` | — | — | X121-E019, X121-D015 |
+
+| 274 / `packages/server/src/location.ts` | REUSE-119-E119-015, REUSE-119-D119-04 | — | — |
+
+| 282 / `packages/server/src/routes.ts` | REUSE-120-R003, REUSE-119-D119-05 | — | — |
+
+| 283 / `packages/server/src/web-ui.ts` | — | — | X121-E020, X121-D016 |
+
+| 285 / `packages/server/test/event-stream.test.ts` | REUSE-119-E119-045, REUSE-119-D119-09 | — | — |
+
+| 286 / `tooling/httpapi-codegen/README.md` | REUSE-118-D-02, REUSE-118-D-03 | — | — |
+
+| 287 / `tooling/httpapi-codegen/package.json` | REUSE-118-B-07 | — | — |
+
+| 288 / `tooling/httpapi-codegen/src/effect-headers.ts` | REUSE-118-D-15 | — | — |
+
+| 290 / `tooling/httpapi-codegen/src/imported-effect.ts` | REUSE-118-D-14, REUSE-120-R035 | — | — |
+
+| 291 / `tooling/httpapi-codegen/src/index.ts` | REUSE-118-D-04, REUSE-118-D-05, REUSE-118-D-06, REUSE-118-D-07, REUSE-118-D-08, REUSE-118-D-09, REUSE-118-D-10, REUSE-118-D-11, REUSE-118-D-12, REUSE-118-D-13, REUSE-120-R031, REUSE-120-R032, REUSE-120-R033, REUSE-120-R034, REUSE-120-R036, REUSE-120-R037, REUSE-120-R040, REUSE-120-R041 | — | — |
+
+## Claim-family map and remaining scope
+
+| Claim family | Public support | Limit |
+|---|---|---|
+
+| Historical population, capture, read depth and index fidelity | S121-MECHANICS; S121-E001..E009; S1-120 R055..R061 and H-READS | Historical declarations and current static record equality; no semantic acceptance by counts. |
+
+| Historical B-v3 domain triage, immutable historical classifications, full-read span declaration and Core copy provenance | S121-E010..E028; S121-E029..E038 obligations/limits; S121-MEMBERS-190; S121-MECHANICS | Historical 190 read statements are not 190 complete files sent to current judges. Full producer support corpus is not transmitted. |
+
+| Current Client/generator declarations and existing 69 operations / 131 types receipt | S1-118 R1 Client/codegen ranges; S1-120 R007..R054; S1-120 O-69 and I-ADDITIONAL; S121-E039 oversized historical identity; S121-E040 frozen computed object; X121 generated/errors and Protocol README deltas | No source count or generation rerun; full generated input observer hold remains. |
+
+| Current composition and domain declarations | S1-118 R1 composition intervals; S1-120 R001..R014; S1-119 composition and Model intervals/diffs; C121 Schema deltas; X121 complete residual diffs and decisive branches | Delegated behavior, new extracted implementation and execution remain unqualified. |
+
+| Current Session/event/SDK boundaries | S1-119 E119-027..E119-052 and D119-06..D119-09; C121 Session/Store literals and diffs; S1-120 R001..R006 and R016..R025 | Two targeted comparison holds and full operational limitations retained. |
+
+| Remaining changes, import relocations and changed test declarations | C121 Schema guidance, Lean, permission and test deltas; X121 config/permission/project-copy/web-ui diffs and branches; S1-120 declared tests; S1-119 test deltas | Text only; historical and current tests NOT_RUN. |
+
+## Mandatory additional inputs by artifact
+
+These are additions to the documentary evidence dependency, **not replacements or reordered original occurrences**. All are current C sources with exact captured identities; future binding remains mandatory and NOT_BOUND. Split comparison inputs preserve the already frozen counter population, without recopying their bodies or rerunning the counter. Location is supplied newly in this packet but is already an original Schema/Surface reference; it is not silently added to Session scope.
+
+| Artifact | Source path | Git blob | SHA-256 | Bytes | Evidence |
+|---|---|---|---|---:|---|
+
+| `s1.api.schema-contracts` | `packages/core/vendor/README.md` | `ee3e8515694a7a5588f7aed14ce39096a186b410` | `b5f49e40a5b64676a3f8196e1350a5514418ce914e8065d99a7bda872c91715c` | 2916 | C121-E038 |
+
+| `s1.api.surface-disposition` | `packages/core/vendor/README.md` | `ee3e8515694a7a5588f7aed14ce39096a186b410` | `b5f49e40a5b64676a3f8196e1350a5514418ce914e8065d99a7bda872c91715c` | 2916 | C121-E038 |
+
+| `s1.api.schema-contracts` | `tooling/httpapi-codegen/src/index.ts` | `bc1fb010eb8b6856a1dee1720caf3b142395db4f` | `e83fb89c668d2fdcf51c7cb6568585811713d5042d2340bc8c9e2f038e34abe9` | 60208 | REUSE-118-D-13 |
+
+| `s1.api.session-contract` | `packages/schema/src/session.ts` | `8319d3369ebf6ac5952dd390b3ff8844e995b280` | `79fb348dc00ce9e06fc01fb595df8c05730bb3cbdd604b55c7b57e6d8321cdfa` | 1672 | REUSE-120-R017 |
+
+| `s1.api.session-contract` | `packages/schema/src/prompt-input.ts` | `f2a0d460dfdd10275fc7b7c3e13c49ec80151e64` | `f8c6363251babacd5dfc0c5e5e7413e0efd44bd6f56612a380286f61df23ba46` | 900 | C121-E003 |
+
+| `s1.api.session-contract` | `packages/schema/src/session-message.ts` | `7d5c2866f2a2ad6de9e058bfb447cd9d3fdc852c` | `afd006fa249a3f3cfa9d5ebfcf2c6474a8ec1a2bb0ee40b661cfa9592e1e893a` | 8666 | C121-E006 |
+

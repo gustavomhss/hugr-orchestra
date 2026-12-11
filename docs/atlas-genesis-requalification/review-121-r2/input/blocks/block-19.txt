@@ -1,0 +1,427 @@
+```typescript
+import { AgentV2 } from "@orchestra/core/agent"
+import { SessionV2 } from "@orchestra/core/session"
+import { Atlas, AtlasWorkspace, AtlasQuery, AtlasHost, AtlasImpact } from "@orchestra/core/atlas"
+import { Global } from "@orchestra/core/global"
+import { readAtlasGenesisKnowledge } from "@orchestra/core/atlas-genesis"
+import { SessionRunnerModel } from "@orchestra/core/session/runner"
+import { Catalog } from "@orchestra/core/catalog"
+import { Integration } from "@orchestra/core/integration"
+import { Location } from "@orchestra/core/location"
+import { Npm } from "@orchestra/core/npm"
+import { AppProcess } from "@orchestra/core/process"
+import { LLM, LLMClient, LLMEvent, SystemPart } from "@orchestra/llm"
+import { ServiceUnavailableError } from "@orchestra/protocol/errors"
+import { SessionID } from "@orchestra/schema/session-id"
+import { Effect, Stream } from "effect"
+import { HttpApiBuilder } from "effect/unstable/httpapi"
+import { Api } from "../api"
+import { makeAtlasSnapshotResponse } from "../atlas-snapshot-response"
+import { response } from "../location"
+
+// The Atlas screen over the requested Location's store, through the same surface the legacy instance routes open
+// (@orchestra/core/atlas). The store root is the Location's project worktree, or its directory when the project has no
+// worktree. Delegation and mining resolve the chosen model from the Location's catalog, outside any Session.
+export const AtlasHandler = HttpApiBuilder.group(Api, "server.atlas", (handlers) =>
+  Effect.gen(function* () {
+    const dependencies = { npm: yield* Npm.Service, processes: yield* AppProcess.Service }
+    const client = yield* LLMClient.Service
+    const global = yield* Global.Service
+    // Capture the global service here so embedded HTTP transports need no per-request Session context.
+    const sessions = yield* SessionV2.Service
+    const unavailable = (error: Atlas.Unavailable) =>
+      new ServiceUnavailableError({ service: "atlas", message: error.message })
+    const at = <A, R>(call: (atlas: Atlas.Interface) => Effect.Effect<A, Atlas.Unavailable, R>) =>
+      response(
+        Effect.gen(function* () {
+          const location = yield* Location.Service
+          return yield* call(
+            Atlas.open(
+              dependencies,
+              Atlas.storeRoot(location.project.directory, location.directory),
+              location.project.id,
+            ),
+          )
+        }).pipe(Effect.mapError(unavailable)),
+      )
+    const snapshot = makeAtlasSnapshotResponse(() => at((atlas) => atlas.snapshot()), (location) => ({
+      root: Atlas.storeRoot(location.project.directory, location.directory),
+      accessContextId: `project:${location.project.id}:local-project-read`,
+    }))
+    const workspaceAt = <A>(call: (workspace: ReturnType<typeof AtlasWorkspace.open>) => Effect.Effect<A, AtlasWorkspace.Unavailable>) =>
+      response(Effect.gen(function* () {
+        const location = yield* Location.Service
+        return yield* call(AtlasWorkspace.open({
+          data: global.data,
+          projectId: location.project.id,
+          accessContextId: `project:${location.project.id}:local-project-read`,
+        }))
+      }).pipe(Effect.mapError((error) => new ServiceUnavailableError({ service: "atlas-workspace", message: error.message }))))
+    const hostAt = <A>(call: (host: ReturnType<typeof AtlasHost.open>) => Effect.Effect<A, AtlasWorkspace.Unavailable>) =>
+      response(Effect.gen(function* () {
+        const location = yield* Location.Service
+        const root = Atlas.storeRoot(location.project.directory, location.directory)
+        return yield* call(AtlasHost.open({
+          atlas: Atlas.open(dependencies, root, location.project.id),
+          agents: yield* AgentV2.Service, sessions,
+        }, { data: global.data, root, projectId: location.project.id,
+          accessContextId: `project:${location.project.id}:local-project-read`,
+          location: { directory: location.directory, ...(location.workspaceID ? { workspaceID: location.workspaceID } : {}) },
+        }))
+      }).pipe(Effect.mapError((error) => new ServiceUnavailableError({ service: "atlas-host", message: error.message }))))
+    // One plain call to the chosen model; `system` keeps the model off its general coding prompt. The Location's catalog
+    // and integrations are read per request, so the returned Effect needs nothing more.
+    const model = Effect.fn(function* (providerID: string, modelID: string, system: string) {
+      const catalog = yield* Catalog.Service
+      const integrations = yield* Integration.Service
+      return Effect.gen(function* () {
+        const selected = (yield* catalog.model.available()).find(
+          (item) => item.providerID === providerID && item.id === modelID,
+        )
+        if (!selected) return yield* Effect.fail(new Error(`Model unavailable: ${providerID}/${modelID}`))
+        const resolved = yield* SessionRunnerModel.fromCatalogModel(
+          selected,
+          yield* SessionRunnerModel.credential(catalog, integrations, selected),
+        )
+        return (prompt: string) => {
+          // Gateways such as OpenCode Go refuse a request without a session to route it by; each call is its own.
+          const sessionID = SessionID.descending()
+          return client
+            .stream(
+              LLM.request({
+                model: resolved,
+                http: { headers: SessionRunnerModel.sessionHeaders(resolved, sessionID) },
+                system: [SystemPart.make(system)],
+                prompt,
+              }),
+            )
+            .pipe(
+              Stream.filter(LLMEvent.is.textDelta),
+              Stream.map((event) => event.text),
+              Stream.mkString,
+            )
+        }
+      })
+    })
+    return handlers
+      .handle("atlas.workspaceImpact", (ctx) => response(Effect.gen(function* () {
+        const location = yield* Location.Service
+        return yield* AtlasImpact.run(dependencies, Atlas.storeRoot(location.project.directory, location.directory), {
+          data: global.data, projectId: location.project.id,
+          accessContextId: `project:${location.project.id}:local-project-read`,
+        }, ctx.payload)
+      }).pipe(Effect.mapError(unavailable))))
+      .handle("atlas.workspacePrepare", (ctx) => hostAt((host) => host.prepare(ctx.payload.request)))
+      .handle("atlas.workspaceExecute", (ctx) => hostAt((host) => host.execute(ctx.payload)))
+      .handle("atlas.workspaceOperation", (ctx) => hostAt((host) => host.operation(ctx.params.id)))
+      .handle("atlas.workspaceActivity", () => hostAt((host) => host.activity()))
+      .handle("atlas.workspaceQuery", (ctx) => at((atlas) => AtlasQuery.run(atlas, ctx.payload)))
+      .handle("atlas.workspaceQueryPlan", (ctx) => Effect.gen(function* () {
+        const ask = yield* model(ctx.payload.providerID, ctx.payload.modelID, AtlasQuery.SYSTEM)
+        return yield* at((atlas) => AtlasQuery.plan({ atlas, model: ask }, ctx.payload))
+      }))
+      .handle("atlas.workspaceList", () => workspaceAt((workspace) => workspace.list()))
+      .handle("atlas.workspaceRead", (ctx) => workspaceAt((workspace) => workspace.read(ctx.params.id)))
+      .handle("atlas.workspaceSave", (ctx) => workspaceAt((workspace) => workspace.save(ctx.payload)))
+      .handle("atlas.workspaceLabel", (ctx) => workspaceAt((workspace) => workspace.label(ctx.params.id, ctx.payload)))
+      .handle("atlas.snapshot", snapshot)
+      .handle("atlas.genesisKnowledge", () =>
+        response(
+          Effect.gen(function* () {
+            const location = yield* Location.Service
+            return yield* readAtlasGenesisKnowledge(
+              Atlas.storeRoot(location.project.directory, location.directory),
+              dependencies.processes,
+            )
+          }).pipe(Effect.mapError(unavailable)),
+        ),
+      )
+      .handle("atlas.reasoning", (ctx) => at((atlas) => atlas.reasoning(ctx.params.id)))
+      .handle("atlas.own", (ctx) => at((atlas) => atlas.own(ctx.query.scope)))
+      .handle("atlas.health", () => at((atlas) => atlas.health()))
+      .handle("atlas.promote", (ctx) => at((atlas) => atlas.promote(ctx.payload)))
+      .handle("atlas.draft", (ctx) => at((atlas) => atlas.draft(ctx.payload)))
+      .handle("atlas.emit", (ctx) => at((atlas) => atlas.emit(ctx.payload)))
+      .handle("atlas.link", (ctx) => at((atlas) => atlas.link(ctx.payload)))
+      .handle("atlas.verify", (ctx) => at((atlas) => atlas.verify(ctx.payload)))
+      .handle("atlas.review", () => at((atlas) => atlas.review()))
+      .handle("atlas.hold", (ctx) => at((atlas) => atlas.hold(ctx.payload)))
+      .handle("atlas.release", (ctx) => at((atlas) => atlas.release(ctx.payload)))
+      .handle("atlas.propose", (ctx) => at((atlas) => atlas.propose(ctx.payload)))
+      .handle("atlas.decide", (ctx) => at((atlas) => atlas.decide(ctx.payload)))
+      .handle("atlas.answer", (ctx) => at((atlas) => atlas.answer(ctx.payload)))
+      .handle("atlas.memoryDecide", (ctx) => at((atlas) => atlas.memoryDecide(ctx.payload)))
+      .handle("atlas.territory", (ctx) => at((atlas) => atlas.territory(ctx.payload)))
+      .handle("atlas.install", () => at((atlas) => atlas.install()))
+      .handle("atlas.index", () => at((atlas) => atlas.index()))
+      .handle("atlas.delegate", (ctx) =>
+        Effect.gen(function* () {
+          const ask = yield* model(ctx.payload.providerID, ctx.payload.modelID, Atlas.DELEGATE_SYSTEM)
+          return yield* at((atlas) =>
+            Atlas.delegate(
+              {
+                atlas,
+                draft: (prompt) =>
+                  ask.pipe(
+                    Effect.flatMap((call) => call(prompt)),
+                    Effect.map(Atlas.decodeReply),
+                  ),
+              },
+              ctx.payload,
+            ),
+          )
+        }),
+      )
+      .handle("atlas.mine", (ctx) =>
+        Effect.gen(function* () {
+          const ask = yield* model(ctx.payload.providerID, ctx.payload.modelID, Atlas.MINE_SYSTEM)
+          return yield* at((atlas) => Atlas.mine({ atlas, model: ask }, ctx.payload))
+        }),
+      )
+  }),
+)
+```
+
+### X121-D009 — Complete H/C diff for `packages/server/src/handlers/board.ts`
+
+Original occurrence 233 / S1-R-1813; compared X121-S017 and X121-S018; derived diff SHA-256 `6f05e56c7d4e87e47570fda7290084f6c893fbb18dc98f83963fd6cc9e6e369d`.
+
+```diff
+--- H/packages/server/src/handlers/board.ts
++++ C/packages/server/src/handlers/board.ts
+@@ -9,6 +9,11 @@
+     const board = yield* Board.Service
+ 
+     return handlers
++      .handle("board.create", (ctx) => board.issue(
++        { ...ctx.payload, project: ctx.params.key, reason: "Created by the owner." },
++        { kind: "owner", seat: null, sessionID: null, messageID: null, callID: null, model: null },
++      ).pipe(mapErrors))
++      .handle("board.execution", (ctx) => board.execution(ctx.params.key, ctx.params.number).pipe(mapNotFound))
+       .handle("board.list", (ctx) => board.summaries({ archived: ctx.query.archived }))
+       .handle("board.get", (ctx) => board.snapshot(ctx.params.key).pipe(mapNotFound))
+       .handle("board.issue", (ctx) => board.issuePage(ctx.params.key, ctx.params.number).pipe(mapNotFound))
+```
+
+### X121-E013 — FULL_CURRENT_FILE
+
+X121-S018 `packages/server/src/handlers/board.ts`, C lines 1–63, bytes [0,4169); SHA-256 `f002c6faf58b215a5b0c6d0bdc86095e553f24e8aaed8cba7707b2ada4aaf86f`.
+
+```typescript
+import { Board } from "@orchestra/core/board/board"
+import { BoardNotFoundError, BoardRefusedError } from "@orchestra/protocol/groups/board"
+import { Effect } from "effect"
+import { HttpApiBuilder } from "effect/unstable/httpapi"
+import { Api } from "../api"
+
+export const BoardHandler = HttpApiBuilder.group(Api, "server.board", (handlers) =>
+  Effect.gen(function* () {
+    const board = yield* Board.Service
+
+    return handlers
+      .handle("board.create", (ctx) => board.issue(
+        { ...ctx.payload, project: ctx.params.key, reason: "Created by the owner." },
+        { kind: "owner", seat: null, sessionID: null, messageID: null, callID: null, model: null },
+      ).pipe(mapErrors))
+      .handle("board.execution", (ctx) => board.execution(ctx.params.key, ctx.params.number).pipe(mapNotFound))
+      .handle("board.list", (ctx) => board.summaries({ archived: ctx.query.archived }))
+      .handle("board.get", (ctx) => board.snapshot(ctx.params.key).pipe(mapNotFound))
+      .handle("board.issue", (ctx) => board.issuePage(ctx.params.key, ctx.params.number).pipe(mapNotFound))
+      .handle("board.activity", (ctx) => board.activity(ctx.params.key, ctx.query.since).pipe(mapNotFound))
+      .handle("board.spend", (ctx) => board.spend(ctx.params.key).pipe(mapNotFound))
+      .handle("board.decisions", (ctx) => board.decisions(ctx.params.key).pipe(mapNotFound))
+      .handle("board.proof", (ctx) => board.proof(ctx.params.key, ctx.params.number).pipe(mapNotFound))
+      .handle("board.decisionChange", (ctx) => board.changeDecision(ctx.params.key, ctx.params.id, ctx.payload).pipe(mapErrors))
+      .handle("board.settings", (ctx) => board.settings(ctx.params.key, ctx.payload, "owner").pipe(mapErrors))
+      .handle("board.answer", (ctx) => board.answer(ctx.params.key, ctx.params.id, ctx.payload).pipe(mapErrors))
+      .handle("board.note", (ctx) => board.note(ctx.params.key, ctx.params.number, ctx.payload).pipe(mapErrors))
+      .handle("board.attach", (ctx) => board.attach(ctx.params.key, ctx.params.number, ctx.payload).pipe(mapErrors))
+      .handle("board.noteEdit", (ctx) =>
+        board.editNote(ctx.params.key, ctx.params.number, ctx.params.id, ctx.payload).pipe(mapErrors),
+      )
+      .handle("board.noteDelete", (ctx) => board.deleteNote(ctx.params.key, ctx.params.number, ctx.params.id).pipe(mapErrors))
+      .handle("board.attachmentRemove", (ctx) =>
+        board.removeAttachment(ctx.params.key, ctx.params.number, ctx.params.id).pipe(mapErrors),
+      )
+      .handle("board.undo", (ctx) => board.undo(ctx.params.key, ctx.params.id).pipe(mapErrors))
+      .handle("board.pause", (ctx) => board.pause(ctx.params.key, ctx.payload).pipe(mapErrors))
+      .handle("board.resume", (ctx) => board.resume(ctx.params.key).pipe(mapErrors))
+      .handle("board.archive", (ctx) => board.archive(ctx.params.key).pipe(mapErrors))
+      .handle("board.unarchive", (ctx) => board.unarchive(ctx.params.key).pipe(mapErrors))
+      .handle("board.githubSync", (ctx) => board.sync(ctx.params.key).pipe(mapErrors))
+      .handle("board.pauseIssue", (ctx) => board.pauseIssue(ctx.params.key, ctx.params.number).pipe(mapErrors))
+      .handle("board.resumeIssue", (ctx) => board.resumeIssue(ctx.params.key, ctx.params.number).pipe(mapErrors))
+      .handle("board.hold", (ctx) => board.hold(ctx.params.key, ctx.params.number, ctx.payload).pipe(mapErrors))
+      .handle("board.accept", (ctx) => board.accept(ctx.params.key, ctx.params.number).pipe(mapErrors))
+      .handle("board.decline", (ctx) => board.decline(ctx.params.key, ctx.params.number).pipe(mapErrors))
+  }),
+)
+
+function mapNotFound<A, R>(effect: Effect.Effect<A, Board.NotFoundError, R>) {
+  return effect.pipe(Effect.mapError((error) => new BoardNotFoundError({ message: error.message })))
+}
+
+// Core errors become the protocol's tagged errors so the HTTP layer can set 404 and 409.
+function mapErrors<A, R>(effect: Effect.Effect<A, Board.Error, R>) {
+  return effect.pipe(
+    Effect.mapError((error) =>
+      error._tag === "Board.NotFoundError"
+        ? new BoardNotFoundError({ message: error.message })
+        : new BoardRefusedError({ message: error.message }),
+    ),
+  )
+}
+```
+
+### X121-D010 — Complete H/C diff for `packages/server/src/handlers/config.ts`
+
+Original occurrence 239 / S1-R-1819; compared X121-S019 and X121-S020; derived diff SHA-256 `ce83956aa55b750119d3b21f0dafbe6846d2349225e93cfc077580af32c056aa`.
+
+```diff
+--- H/packages/server/src/handlers/config.ts
++++ C/packages/server/src/handlers/config.ts
+@@ -38,7 +38,7 @@
+                   yield* Context.get(context, AgentV2.Service).reload()
+                   yield* Context.get(context, Catalog.Service).reload()
+                 }),
+-              ).pipe(Effect.ignore),
++              ),
+             { discard: true },
+           )
+           return HttpApiSchema.NoContent.make()
+```
+
+### X121-E014 — FULL_CURRENT_FILE
+
+X121-S020 `packages/server/src/handlers/config.ts`, C lines 1–48, bytes [0,2074); SHA-256 `37e52b736a18852ca086ced047a0817168f58bbf4dd90ecdb5af5db816db99d6`.
+
+```typescript
+import { AgentV2 } from "@orchestra/core/agent"
+import { Catalog } from "@orchestra/core/catalog"
+import { Config } from "@orchestra/core/config"
+import { FSUtil } from "@orchestra/core/fs-util"
+import { Global } from "@orchestra/core/global"
+import { Shell } from "@orchestra/core/shell"
+import { LocationServiceMap } from "@orchestra/core/location-service-map"
+import { Context, Effect, RcMap } from "effect"
+import { HttpApiBuilder, HttpApiSchema } from "effect/unstable/httpapi"
+import { Api } from "../api"
+
+export const ConfigHandler = HttpApiBuilder.group(Api, "server.config", (handlers) =>
+  Effect.gen(function* () {
+    // Settings are global: the document is written with process-global services and every open location reloads.
+    const fs = yield* FSUtil.Service
+    const global = yield* Global.Service
+    const locations = yield* LocationServiceMap.Service
+    return handlers
+      .handle("config.shells", () => Effect.promise(() => Shell.list()))
+      .handle("config.get", () =>
+        Config.readGlobal().pipe(Effect.provideService(FSUtil.Service, fs), Effect.provideService(Global.Service, global)),
+      )
+      .handle(
+        "config.update",
+        Effect.fn(function* (ctx) {
+          yield* Config.updateGlobal(ctx.payload).pipe(
+            Effect.provideService(FSUtil.Service, fs),
+            Effect.provideService(Global.Service, global),
+          )
+          // Agents carry the Maestro engine; the catalog carries the default model and the provider policies.
+          const refs = yield* RcMap.keys(locations.rcMap)
+          yield* Effect.forEach(
+            refs,
+            (ref) =>
+              Effect.scoped(
+                Effect.gen(function* () {
+                  const context = yield* locations.contextEffect(ref)
+                  yield* Context.get(context, AgentV2.Service).reload()
+                  yield* Context.get(context, Catalog.Service).reload()
+                }),
+              ),
+            { discard: true },
+          )
+          return HttpApiSchema.NoContent.make()
+        }),
+      )
+  }),
+)
+```
+
+### X121-D011 — Complete H/C diff for `packages/server/src/handlers/permission.ts`
+
+Original occurrence 255 / S1-R-1835; compared X121-S021 and X121-S022; derived diff SHA-256 `21d6febec321927584bed9d55460eeb2c0514cf42e109a4e6105d4208eab370f`.
+
+```diff
+--- H/packages/server/src/handlers/permission.ts
++++ C/packages/server/src/handlers/permission.ts
+@@ -1,6 +1,6 @@
+ import { Location } from "@orchestra/core/location"
+ import { PermissionV2 } from "@orchestra/core/permission"
+-import { PermissionSaved } from "@orchestra/core/permission/saved"
++import { PermissionSaved } from "@orchestra/core/permission"
+ import { Effect } from "effect"
+ import { HttpApiBuilder, HttpApiSchema } from "effect/unstable/httpapi"
+ import { Api } from "../api"
+```
+
+### X121-E015 — EXACT_BOUNDED_CURRENT_RANGE
+
+X121-S022 `packages/server/src/handlers/permission.ts`, C lines 1–13, bytes [0,589); SHA-256 `f55a770843f7be28508facce1ee3727619036315beef3887d6ebd04775111749`.
+
+```typescript
+import { Location } from "@orchestra/core/location"
+import { PermissionV2 } from "@orchestra/core/permission"
+import { PermissionSaved } from "@orchestra/core/permission"
+import { Effect } from "effect"
+import { HttpApiBuilder, HttpApiSchema } from "effect/unstable/httpapi"
+import { Api } from "../api"
+import { PermissionNotFoundError, SessionNotFoundError } from "@orchestra/protocol/errors"
+import { response } from "../location"
+
+function missingRequest(id: PermissionV2.ID) {
+  return new PermissionNotFoundError({ requestID: id, message: `Permission request not found: ${id}` })
+}
+
+```
+
+### X121-D012 — Complete H/C diff for `packages/server/src/handlers/project-copy.ts`
+
+Original occurrence 256 / S1-R-1836; compared X121-S023 and X121-S024; derived diff SHA-256 `b3a1dca9e5301d9f834fcf6905d7c35a85304b870b5b3a6f62297988dab3d0ed`.
+
+```diff
+--- H/packages/server/src/handlers/project-copy.ts
++++ C/packages/server/src/handlers/project-copy.ts
+@@ -1,7 +1,7 @@
+ import { Catalog } from "@orchestra/core/catalog"
+ import { Integration } from "@orchestra/core/integration"
+ import { Location } from "@orchestra/core/location"
+-import { ProjectCopy } from "@orchestra/core/project/copy"
++import { ProjectCopy } from "@orchestra/core/project-copy"
+ import { Git } from "@orchestra/core/git"
+ import { SessionRunnerModel } from "@orchestra/core/session/runner"
+ import { Slug } from "@orchestra/core/util/slug"
+```
+
+### X121-E016 — EXACT_BOUNDED_CURRENT_RANGE
+
+X121-S024 `packages/server/src/handlers/project-copy.ts`, C lines 1–13, bytes [0,721); SHA-256 `6035e3fad51eb6ccb1b9ebf4d92e8ac1f0add6afce0fa72e454062f97191fcc2`.
+
+```typescript
+import { Catalog } from "@orchestra/core/catalog"
+import { Integration } from "@orchestra/core/integration"
+import { Location } from "@orchestra/core/location"
+import { ProjectCopy } from "@orchestra/core/project-copy"
+import { Git } from "@orchestra/core/git"
+import { SessionRunnerModel } from "@orchestra/core/session/runner"
+import { Slug } from "@orchestra/core/util/slug"
+import { LLM, LLMClient, LLMEvent, SystemPart } from "@orchestra/llm"
+import { SessionID } from "@orchestra/schema/session-id"
+import { Effect, Stream } from "effect"
+import { HttpApiBuilder, HttpApiSchema } from "effect/unstable/httpapi"
+import { Api } from "../api"
+import { ProjectCopyError } from "@orchestra/protocol/groups/project-copy"
+```
+
+### X121-D013 — Complete H/C diff for `packages/server/src/handlers/rag-studio-session.ts`
+
+Original occurrence 262 / S1-R-1842; compared X121-S025 and X121-S026; derived diff SHA-256 `38fce9ef5870b9538f18369406e5674d43a3a0952c20a682e16a15aa315548ce`.
+

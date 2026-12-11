@@ -1,0 +1,204 @@
+{
+  "schema": "genesis.review.custodian-verification.v1",
+  "round_id": "S1-121-R2",
+  "recorded_at_utc": "2026-12-11T21:14:35.853184+00:00",
+  "custodian": "/root/gene10_custodian",
+  "status": "TWO_ACTUAL_DOCUMENTARY_REVIEWS_COMPLETED_OPERATIONAL_AND_LITERAL_PROCESS_HOLDS_RETAINED",
+  "new_round_not_legacy_handle_continuity": true,
+  "prior_votes_transferred": false,
+  "third_semantic_vote_created": false,
+  "scope": "Custody, identities, coverage, consistency and disclosure checks; the custodian does not re-adjudicate or replace either judge.",
+  "judges": [
+    {
+      "judge": "J1",
+      "handle": "/root/gene10_custodian/review121_j1",
+      "documents": 3,
+      "criterion_cells": 63,
+      "all_21_ids_per_document": true,
+      "body_identities_match_frozen_input": true,
+      "public_input_files": 37,
+      "private_input_files": 4,
+      "public_bytes": 1058244,
+      "private_bytes": 5064,
+      "declared_read_ranges_cover_all_input_lines": true,
+      "identity_and_range_validation_passed": true,
+      "public_evidence_aliases_resolve": true,
+      "literal_evidence_ids_found_in_assigned_corpus": true,
+      "unresolved_truncations": 0,
+      "public_markdown_and_json_criterion_reasons_consistent": true,
+      "public_private_decision_consistency_checked_without_disclosing_reserved_content": true
+    },
+    {
+      "judge": "J2",
+      "handle": "/root/gene10_custodian/review121_j2",
+      "documents": 3,
+      "criterion_cells": 63,
+      "all_21_ids_per_document": true,
+      "body_identities_match_frozen_input": true,
+      "public_input_files": 37,
+      "private_input_files": 4,
+      "public_bytes": 1058244,
+      "private_bytes": 5064,
+      "declared_read_ranges_cover_all_input_lines": true,
+      "identity_and_range_validation_passed": true,
+      "public_evidence_aliases_resolve": true,
+      "literal_evidence_ids_found_in_assigned_corpus": true,
+      "unresolved_truncations": 0,
+      "public_markdown_and_json_criterion_reasons_consistent": true,
+      "public_private_decision_consistency_checked_without_disclosing_reserved_content": true
+    }
+  ],
+  "public_review_artifacts": [
+    {
+      "path": "results/j1/review.md",
+      "byte_length": 43651,
+      "sha256": "cc7d9b6edc2665dbbb8f8472c7561cf4798ddaa745b3ad13a4f0c9c406df4350"
+    },
+    {
+      "path": "results/j1/decisions.json",
+      "byte_length": 61213,
+      "sha256": "91d72535a8f528f34c6352b1bf17ef55570db99d21c1e4fdaf3a83e48f56352c"
+    },
+    {
+      "path": "results/j1/read-receipt.json",
+      "byte_length": 28197,
+      "sha256": "7ab4da209b2a632def2ca96491bf21a7737da2cbbb96ea59d3cd4cf54963fa01"
+    },
+    {
+      "path": "results/j2/review.md",
+      "byte_length": 55041,
+      "sha256": "09b6eb539c3699810a111d21f73dc919699cc7614607092371bcc2494d6adca3"
+    },
+    {
+      "path": "results/j2/decisions.json",
+      "byte_length": 55658,
+      "sha256": "77f6346f8690ec4b6e2df624aa19832a868715d8028b99b05377f831a16f5c96"
+    },
+    {
+      "path": "results/j2/read-receipt.json",
+      "byte_length": 22953,
+      "sha256": "1b340518b7c20eae8daa4f1ecaae5ce3cbcc5473febb9394f67a420993e1a601"
+    }
+  ],
+  "body_decisions": {
+    "s1.api.schema-contracts": {
+      "J1": {
+        "decision": "PASS",
+        "body_sha256": "1206109b07417146217dedcdf90904f2df18efbad8b6a5dd48e5663d04fe9858",
+        "scope": "Suficiência do corpo L1 exato e de suas afirmações/limites no componente textual e de fonte dos 21 critérios; não é admissão operacional.",
+        "operational": "HOLD",
+        "literal_process": "HOLD"
+      },
+      "J2": {
+        "decision": "PASS",
+        "body_sha256": "1206109b07417146217dedcdf90904f2df18efbad8b6a5dd48e5663d04fe9858",
+        "scope": "Suficiência do componente textual/fonte do corpo L1 congelado nos 21 critérios; não é aceitação operacional da campanha.",
+        "operational": "HOLD",
+        "literal_process": "HOLD"
+      }
+    },
+    "s1.api.session-contract": {
+      "J1": {
+        "decision": "PASS",
+        "body_sha256": "ed01b806b845da757893e112a57cd0e8604c3daba81e58f86922ecf4c313d745",
+        "scope": "Suficiência do corpo L1 exato e de suas afirmações/limites no componente textual e de fonte dos 21 critérios; não é admissão operacional.",
+        "operational": "HOLD",
+        "literal_process": "HOLD"
+      },
+      "J2": {
+        "decision": "PASS",
+        "body_sha256": "ed01b806b845da757893e112a57cd0e8604c3daba81e58f86922ecf4c313d745",
+        "scope": "Suficiência do componente textual/fonte do corpo L1 congelado nos 21 critérios; não é aceitação operacional da campanha.",
+        "operational": "HOLD",
+        "literal_process": "HOLD"
+      }
+    },
+    "s1.api.surface-disposition": {
+      "J1": {
+        "decision": "PASS",
+        "body_sha256": "76f690e740435f97754fabc330113fe0b435d971cb77e7db473d57b3ea628c07",
+        "scope": "Suficiência do corpo L1 exato e de suas afirmações/limites no componente textual e de fonte dos 21 critérios; não é admissão operacional.",
+        "operational": "HOLD",
+        "literal_process": "HOLD"
+      },
+      "J2": {
+        "decision": "PASS",
+        "body_sha256": "76f690e740435f97754fabc330113fe0b435d971cb77e7db473d57b3ea628c07",
+        "scope": "Suficiência do componente textual/fonte do corpo L1 congelado nos 21 critérios; não é aceitação operacional da campanha.",
+        "operational": "HOLD",
+        "literal_process": "HOLD"
+      }
+    }
+  },
+  "criteria": [
+    "GO-A1",
+    "GO-A2",
+    "GO-A3",
+    "GO-A4",
+    "GO-A5",
+    "GO-A6",
+    "GO-A7",
+    "QS-1",
+    "QS-2",
+    "QS-3",
+    "QS-4",
+    "QS-5",
+    "QS-6",
+    "CC-1",
+    "CC-2",
+    "CC-3",
+    "CC-7",
+    "GO-I1",
+    "GO-I2",
+    "GO-I7",
+    "GO-I8"
+  ],
+  "combined_criterion_cells": 126,
+  "mandatory_body_corrections": [],
+  "body_evidence_requests": [],
+  "optional_body_findings": [
+    {
+      "id": "O-SCH-01",
+      "document": "s1.api.schema-contracts",
+      "severity": "optional_precision",
+      "affects_verdict": false,
+      "body_location": {
+        "path": "review121-r2/input/blocks/block-01.txt",
+        "lines": [
+          151,
+          155
+        ]
+      },
+      "source_location": {
+        "path": "review121-r2/input/reuse-blocks/reuse-12.txt",
+        "lines": [
+          599,
+          630
+        ]
+      },
+      "finding": "Explicitar que Event.latest também retém definições não duráveis; sua escolha de maior versão aplica-se quando as definições comparadas são duráveis. Event.durable é o filtro separado.",
+      "rationale": "A frase atual sobre a maior versão durável é resumida, mas o restante da seção distingue público de persistido e a coleção durável. Não afirma que latest seja filtro de persistência; não identifiquei contradição material no conjunto."
+    }
+  ],
+  "historical_case_compatibility": "Both judges found D02/D03/D09 documentary historical compatibility; no new blind experiment, reader budget success or native admission.",
+  "operational_status": "HOLD",
+  "literal_original_tool_free_process_status": "HOLD",
+  "process_qualification_requires_explicit_disposition": true,
+  "new_git_dispatch_commit_receipt_supplied_to_judges": false,
+  "resume_snapshot_only": "bdde4d70f96972b28283684604f73546004b3306",
+  "frozen_public_input_unchanged": true,
+  "native_admissions_created": 0,
+  "native_runtime_commands_by_custodian": [],
+  "published_or_merged_by_custodian": false,
+  "opaque_runtime_copy_receipt": "opaque-runtime-copy.json",
+  "public_disclosure_scan": "public-material-scan.json",
+  "same_two_handles_retained_for_corrections": true,
+  "limitations": [
+    "Detailed reading receipts are the judges own accounts of actual display/comprehension, mechanically checked against immutable files; they are not host-exported or host-hashed transcripts.",
+    "Hashes verify identity, not semantic reading; actual read claims and recovered truncation events remain separately documented.",
+    "The shared filesystem provides instruction-based separation, not technical isolation.",
+    "The original 50-criterion contract and subsequent runtime binding obligation are not discharged by the documentary component of 21 criteria.",
+    "Local-tool transport differs from the original no-tool judge role; both judges retain HOLD for literal process qualification.",
+    "A later commit cannot retrospectively become the reviewed input or a prior dispatch receipt."
+  ]
+}

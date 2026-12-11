@@ -1,0 +1,834 @@
+{
+  "schema": "s1-121-r2-actual-reading-receipt/v1",
+  "round": "S1-121-R2",
+  "judge_handle": "/root/gene10_custodian/review121_j1",
+  "FIM_received": true,
+  "complete": true,
+  "public_files_read": 37,
+  "private_files_read": 4,
+  "public_bytes": 1058244,
+  "private_bytes": 5064,
+  "reading_claim": "Todos os 37 blocos e quatro privados foram exibidos integralmente, lidos e compreendidos antes do voto. Hashes verificam identidade, não substituem leitura.",
+  "files": [
+    {
+      "path": "/workspace/scratch/c9b200e3f6e3/private-review121/private-message-r2.md",
+      "visibility": "private identity only",
+      "byte_length": 3377,
+      "sha256": "9a0de0d7c91dec5b67a3aab920332a845f14938141137fa564046ed66c6efe43",
+      "line_count": 15,
+      "ranges_actually_read": [
+        {
+          "line_start_inclusive": 1,
+          "line_end_inclusive": 15,
+          "byte_start": 0,
+          "byte_end_exclusive": 3377
+        }
+      ],
+      "complete_display_and_comprehension": true,
+      "source_read_not_product_execution": true
+    },
+    {
+      "path": "/workspace/scratch/c9b200e3f6e3/private-review121/S1-04-D02.json",
+      "visibility": "private identity only",
+      "byte_length": 565,
+      "sha256": "e5ffa9841e31da1774853b31f2d66379bdd628477e7c9e4ded2f0f274ac5d31e",
+      "line_count": 17,
+      "ranges_actually_read": [
+        {
+          "line_start_inclusive": 1,
+          "line_end_inclusive": 17,
+          "byte_start": 0,
+          "byte_end_exclusive": 565
+        }
+      ],
+      "complete_display_and_comprehension": true,
+      "source_read_not_product_execution": true
+    },
+    {
+      "path": "/workspace/scratch/c9b200e3f6e3/private-review121/S1-04-D03.json",
+      "visibility": "private identity only",
+      "byte_length": 581,
+      "sha256": "6e475df0ef5fff383d6f690e19ff1ab15213b087d1d1c24c7b804fe0647a86d5",
+      "line_count": 17,
+      "ranges_actually_read": [
+        {
+          "line_start_inclusive": 1,
+          "line_end_inclusive": 17,
+          "byte_start": 0,
+          "byte_end_exclusive": 581
+        }
+      ],
+      "complete_display_and_comprehension": true,
+      "source_read_not_product_execution": true
+    },
+    {
+      "path": "/workspace/scratch/c9b200e3f6e3/private-review121/S1-04-D09.json",
+      "visibility": "private identity only",
+      "byte_length": 541,
+      "sha256": "26a648a29aa06384a9972e8115cf724d3f2a0a98aed0bed5ab09b54c2afd15ff",
+      "line_count": 17,
+      "ranges_actually_read": [
+        {
+          "line_start_inclusive": 1,
+          "line_end_inclusive": 17,
+          "byte_start": 0,
+          "byte_end_exclusive": 541
+        }
+      ],
+      "complete_display_and_comprehension": true,
+      "source_read_not_product_execution": true
+    },
+    {
+      "path": "/workspace/scratch/c9b200e3f6e3/review121-r2/input/blocks/block-01.txt",
+      "visibility": "public",
+      "byte_length": 32893,
+      "sha256": "08d20b4466b5e285576c509817590e8d3b7d593e9e8f8a9ed08fc3544a393b79",
+      "line_count": 273,
+      "ranges_actually_read": [
+        {
+          "line_start_inclusive": 1,
+          "line_end_inclusive": 105,
+          "byte_start": 0,
+          "byte_end_exclusive": 10191
+        },
+        {
+          "line_start_inclusive": 106,
+          "line_end_inclusive": 273,
+          "byte_start": 10191,
+          "byte_end_exclusive": 32893
+        }
+      ],
+      "complete_display_and_comprehension": true,
+      "source_read_not_product_execution": true
+    },
+    {
+      "path": "/workspace/scratch/c9b200e3f6e3/review121-r2/input/blocks/block-02.txt",
+      "visibility": "public",
+      "byte_length": 27794,
+      "sha256": "9c55d4f7d57a2ca69631f973bfd55754e099c192d3e41c9e7b21f6209dcc9b98",
+      "line_count": 273,
+      "ranges_actually_read": [
+        {
+          "line_start_inclusive": 1,
+          "line_end_inclusive": 273,
+          "byte_start": 0,
+          "byte_end_exclusive": 27794
+        }
+      ],
+      "complete_display_and_comprehension": true,
+      "source_read_not_product_execution": true
+    },
+    {
+      "path": "/workspace/scratch/c9b200e3f6e3/review121-r2/input/blocks/block-03.txt",
+      "visibility": "public",
+      "byte_length": 31228,
+      "sha256": "bdcda0fddb4a3e284805800e87c2615d6668c73f14f3b63fd4125e34c2627ed7",
+      "line_count": 689,
+      "ranges_actually_read": [
+        {
+          "line_start_inclusive": 1,
+          "line_end_inclusive": 689,
+          "byte_start": 0,
+          "byte_end_exclusive": 31228
+        }
+      ],
+      "complete_display_and_comprehension": true,
+      "source_read_not_product_execution": true
+    },
+    {
+      "path": "/workspace/scratch/c9b200e3f6e3/review121-r2/input/blocks/block-04.txt",
+      "visibility": "public",
+      "byte_length": 32994,
+      "sha256": "5754274968147bcdef8ee9c5d8ade4ff8064897494816c3d9a17822c38dc4af5",
+      "line_count": 782,
+      "ranges_actually_read": [
+        {
+          "line_start_inclusive": 1,
+          "line_end_inclusive": 782,
+          "byte_start": 0,
+          "byte_end_exclusive": 32994
+        }
+      ],
+      "complete_display_and_comprehension": true,
+      "source_read_not_product_execution": true
+    },
+    {
+      "path": "/workspace/scratch/c9b200e3f6e3/review121-r2/input/blocks/block-05.txt",
+      "visibility": "public",
+      "byte_length": 32812,
+      "sha256": "58d06fe24f8007ecee63743182c08627a07bb786f2f30470ec6c6c1621871978",
+      "line_count": 269,
+      "ranges_actually_read": [
+        {
+          "line_start_inclusive": 1,
+          "line_end_inclusive": 269,
+          "byte_start": 0,
+          "byte_end_exclusive": 32812
+        }
+      ],
+      "complete_display_and_comprehension": true,
+      "source_read_not_product_execution": true
+    },
+    {
+      "path": "/workspace/scratch/c9b200e3f6e3/review121-r2/input/blocks/block-06.txt",
+      "visibility": "public",
+      "byte_length": 32830,
+      "sha256": "86e211331cd55b2f5d0a140118f0ec30c2b977fdd6af340d12879f96e214525f",
+      "line_count": 353,
+      "ranges_actually_read": [
+        {
+          "line_start_inclusive": 1,
+          "line_end_inclusive": 353,
+          "byte_start": 0,
+          "byte_end_exclusive": 32830
+        }
+      ],
+      "complete_display_and_comprehension": true,
+      "source_read_not_product_execution": true
+    },
+    {
+      "path": "/workspace/scratch/c9b200e3f6e3/review121-r2/input/blocks/block-07.txt",
+      "visibility": "public",
+      "byte_length": 32046,
+      "sha256": "f25c703ab4b715d3be3b8cb46e5bc7aa108cd591f6ebc698f78b0b9f48449454",
+      "line_count": 536,
+      "ranges_actually_read": [
+        {
+          "line_start_inclusive": 1,
+          "line_end_inclusive": 536,
+          "byte_start": 0,
+          "byte_end_exclusive": 32046
+        }
+      ],
+      "complete_display_and_comprehension": true,
+      "source_read_not_product_execution": true
+    },
+    {
+      "path": "/workspace/scratch/c9b200e3f6e3/review121-r2/input/blocks/block-08.txt",
+      "visibility": "public",
+      "byte_length": 28900,
+      "sha256": "a32d7ae9bc4a842f36d260777f598821e049e2f83fa3be383c18060584ccc37e",
+      "line_count": 829,
+      "ranges_actually_read": [
+        {
+          "line_start_inclusive": 1,
+          "line_end_inclusive": 829,
+          "byte_start": 0,
+          "byte_end_exclusive": 28900
+        }
+      ],
+      "complete_display_and_comprehension": true,
+      "source_read_not_product_execution": true
+    },
+    {
+      "path": "/workspace/scratch/c9b200e3f6e3/review121-r2/input/blocks/block-09.txt",
+      "visibility": "public",
+      "byte_length": 32754,
+      "sha256": "5e4b7b906dd9d9d91f703218d2e51e5f9c9d21dc1647d92529074e36126a5cf3",
+      "line_count": 845,
+      "ranges_actually_read": [
+        {
+          "line_start_inclusive": 1,
+          "line_end_inclusive": 845,
+          "byte_start": 0,
+          "byte_end_exclusive": 32754
+        }
+      ],
+      "complete_display_and_comprehension": true,
+      "source_read_not_product_execution": true
+    },
+    {
+      "path": "/workspace/scratch/c9b200e3f6e3/review121-r2/input/blocks/block-10.txt",
+      "visibility": "public",
+      "byte_length": 31655,
+      "sha256": "be617bd7469d40b1174a36d85c9252f5d7a4f1d84d66f4535287553f1ac9af4a",
+      "line_count": 758,
+      "ranges_actually_read": [
+        {
+          "line_start_inclusive": 1,
+          "line_end_inclusive": 758,
+          "byte_start": 0,
+          "byte_end_exclusive": 31655
+        }
+      ],
+      "complete_display_and_comprehension": true,
+      "source_read_not_product_execution": true
+    },
+    {
+      "path": "/workspace/scratch/c9b200e3f6e3/review121-r2/input/blocks/block-11.txt",
+      "visibility": "public",
+      "byte_length": 23013,
+      "sha256": "41a1fd91289caa92b719acf2fbf0eb40a94d7fadc947518a971a15bd6003c18c",
+      "line_count": 458,
+      "ranges_actually_read": [
+        {
+          "line_start_inclusive": 1,
+          "line_end_inclusive": 458,
+          "byte_start": 0,
+          "byte_end_exclusive": 23013
+        }
+      ],
+      "complete_display_and_comprehension": true,
+      "source_read_not_product_execution": true
+    },
+    {
+      "path": "/workspace/scratch/c9b200e3f6e3/review121-r2/input/blocks/block-12.txt",
+      "visibility": "public",
+      "byte_length": 30953,
+      "sha256": "a8817af98da5c2e6545547475b1a1517255272e91c0d69f7f83743ba7d715089",
+      "line_count": 747,
+      "ranges_actually_read": [
+        {
+          "line_start_inclusive": 1,
+          "line_end_inclusive": 747,
+          "byte_start": 0,
+          "byte_end_exclusive": 30953
+        }
+      ],
+      "complete_display_and_comprehension": true,
+      "source_read_not_product_execution": true
+    },
+    {
+      "path": "/workspace/scratch/c9b200e3f6e3/review121-r2/input/blocks/block-13.txt",
+      "visibility": "public",
+      "byte_length": 4212,
+      "sha256": "6701b590e6e90b8daf2c56b122c293a025205b22dac2785fa9031f9d485c7223",
+      "line_count": 76,
+      "ranges_actually_read": [
+        {
+          "line_start_inclusive": 1,
+          "line_end_inclusive": 76,
+          "byte_start": 0,
+          "byte_end_exclusive": 4212
+        }
+      ],
+      "complete_display_and_comprehension": true,
+      "source_read_not_product_execution": true
+    },
+    {
+      "path": "/workspace/scratch/c9b200e3f6e3/review121-r2/input/blocks/block-14.txt",
+      "visibility": "public",
+      "byte_length": 29457,
+      "sha256": "efe26b350d0c96f77a2ef74aa31769207d6aacfa6f395b208d2b78bab209364c",
+      "line_count": 726,
+      "ranges_actually_read": [
+        {
+          "line_start_inclusive": 1,
+          "line_end_inclusive": 726,
+          "byte_start": 0,
+          "byte_end_exclusive": 29457
+        }
+      ],
+      "complete_display_and_comprehension": true,
+      "source_read_not_product_execution": true
+    },
+    {
+      "path": "/workspace/scratch/c9b200e3f6e3/review121-r2/input/blocks/block-15.txt",
+      "visibility": "public",
+      "byte_length": 24017,
+      "sha256": "195d730cb5ac513502cb34ecd71f329bbaeb28414aa1acdc558a395dbffbb534",
+      "line_count": 512,
+      "ranges_actually_read": [
+        {
+          "line_start_inclusive": 1,
+          "line_end_inclusive": 512,
+          "byte_start": 0,
+          "byte_end_exclusive": 24017
+        }
+      ],
+      "complete_display_and_comprehension": true,
+      "source_read_not_product_execution": true
+    },
+    {
+      "path": "/workspace/scratch/c9b200e3f6e3/review121-r2/input/blocks/block-16.txt",
+      "visibility": "public",
+      "byte_length": 32204,
+      "sha256": "a1cea20b63805ae173d351ec1038053517a7d84f6db5a30ea5de7beb75521380",
+      "line_count": 542,
+      "ranges_actually_read": [
+        {
+          "line_start_inclusive": 1,
+          "line_end_inclusive": 300,
+          "byte_start": 0,
+          "byte_end_exclusive": 14660
+        },
+        {
+          "line_start_inclusive": 301,
+          "line_end_inclusive": 542,
+          "byte_start": 14660,
+          "byte_end_exclusive": 32204
+        }
+      ],
+      "complete_display_and_comprehension": true,
+      "source_read_not_product_execution": true
+    },
+    {
+      "path": "/workspace/scratch/c9b200e3f6e3/review121-r2/input/blocks/block-17.txt",
+      "visibility": "public",
+      "byte_length": 30803,
+      "sha256": "345202d217b76bea2bea1a0f8985bb54f0a0393ed579d9b2b0ddb5bae563da41",
+      "line_count": 639,
+      "ranges_actually_read": [
+        {
+          "line_start_inclusive": 1,
+          "line_end_inclusive": 639,
+          "byte_start": 0,
+          "byte_end_exclusive": 30803
+        }
+      ],
+      "complete_display_and_comprehension": true,
+      "source_read_not_product_execution": true
+    },
+    {
+      "path": "/workspace/scratch/c9b200e3f6e3/review121-r2/input/blocks/block-18.txt",
+      "visibility": "public",
+      "byte_length": 25910,
+      "sha256": "ff2eb4b8ef3a269fb86fe19d394896b4e68265e481773dba892e6d8d602ca9cd",
+      "line_count": 601,
+      "ranges_actually_read": [
+        {
+          "line_start_inclusive": 1,
+          "line_end_inclusive": 601,
+          "byte_start": 0,
+          "byte_end_exclusive": 25910
+        }
+      ],
+      "complete_display_and_comprehension": true,
+      "source_read_not_product_execution": true
+    },
+    {
+      "path": "/workspace/scratch/c9b200e3f6e3/review121-r2/input/blocks/block-19.txt",
+      "visibility": "public",
+      "byte_length": 22191,
+      "sha256": "84291d5c2b94e07b7aa900d287b5a9a8a7033884d65182c7c744811b38b7b8c8",
+      "line_count": 427,
+      "ranges_actually_read": [
+        {
+          "line_start_inclusive": 1,
+          "line_end_inclusive": 427,
+          "byte_start": 0,
+          "byte_end_exclusive": 22191
+        }
+      ],
+      "complete_display_and_comprehension": true,
+      "source_read_not_product_execution": true
+    },
+    {
+      "path": "/workspace/scratch/c9b200e3f6e3/review121-r2/input/blocks/block-20.txt",
+      "visibility": "public",
+      "byte_length": 28172,
+      "sha256": "5f7ed376042a299c88ffcd7b0278941a794cd28fee26b06bec819935299663aa",
+      "line_count": 809,
+      "ranges_actually_read": [
+        {
+          "line_start_inclusive": 1,
+          "line_end_inclusive": 809,
+          "byte_start": 0,
+          "byte_end_exclusive": 28172
+        }
+      ],
+      "complete_display_and_comprehension": true,
+      "source_read_not_product_execution": true
+    },
+    {
+      "path": "/workspace/scratch/c9b200e3f6e3/review121-r2/input/blocks/block-21.txt",
+      "visibility": "public",
+      "byte_length": 25532,
+      "sha256": "1ad455117d5ddce289d015e77c3b9d3baba0b54f9dccbeb057979dffe2222a5d",
+      "line_count": 543,
+      "ranges_actually_read": [
+        {
+          "line_start_inclusive": 1,
+          "line_end_inclusive": 543,
+          "byte_start": 0,
+          "byte_end_exclusive": 25532
+        }
+      ],
+      "complete_display_and_comprehension": true,
+      "source_read_not_product_execution": true
+    },
+    {
+      "path": "/workspace/scratch/c9b200e3f6e3/review121-r2/input/reuse-blocks/reuse-01.txt",
+      "visibility": "public",
+      "byte_length": 30027,
+      "sha256": "7b9f140f87c0c7d84780dd3e09ee8089d3a2fd2ff1df7656541b1e141c41f72d",
+      "line_count": 820,
+      "ranges_actually_read": [
+        {
+          "line_start_inclusive": 1,
+          "line_end_inclusive": 820,
+          "byte_start": 0,
+          "byte_end_exclusive": 30027
+        }
+      ],
+      "complete_display_and_comprehension": true,
+      "source_read_not_product_execution": true
+    },
+    {
+      "path": "/workspace/scratch/c9b200e3f6e3/review121-r2/input/reuse-blocks/reuse-02.txt",
+      "visibility": "public",
+      "byte_length": 31706,
+      "sha256": "dd434b4288e786ef387e0b75857642e6f5b44cf4bc607b7888234134fd827bd9",
+      "line_count": 876,
+      "ranges_actually_read": [
+        {
+          "line_start_inclusive": 1,
+          "line_end_inclusive": 876,
+          "byte_start": 0,
+          "byte_end_exclusive": 31706
+        }
+      ],
+      "complete_display_and_comprehension": true,
+      "source_read_not_product_execution": true
+    },
+    {
+      "path": "/workspace/scratch/c9b200e3f6e3/review121-r2/input/reuse-blocks/reuse-03.txt",
+      "visibility": "public",
+      "byte_length": 28767,
+      "sha256": "3d80ea3478e38569bf6fffa4bfeb0ac2ce59ff3acfa26276bf3d2ac51cc11384",
+      "line_count": 748,
+      "ranges_actually_read": [
+        {
+          "line_start_inclusive": 1,
+          "line_end_inclusive": 748,
+          "byte_start": 0,
+          "byte_end_exclusive": 28767
+        }
+      ],
+      "complete_display_and_comprehension": true,
+      "source_read_not_product_execution": true
+    },
+    {
+      "path": "/workspace/scratch/c9b200e3f6e3/review121-r2/input/reuse-blocks/reuse-04.txt",
+      "visibility": "public",
+      "byte_length": 31605,
+      "sha256": "45fd4bc15ffeb5001a4cc95bc1191d6882b9665f2c793fb887beeb7971fdc441",
+      "line_count": 770,
+      "ranges_actually_read": [
+        {
+          "line_start_inclusive": 1,
+          "line_end_inclusive": 770,
+          "byte_start": 0,
+          "byte_end_exclusive": 31605
+        }
+      ],
+      "complete_display_and_comprehension": true,
+      "source_read_not_product_execution": true
+    },
+    {
+      "path": "/workspace/scratch/c9b200e3f6e3/review121-r2/input/reuse-blocks/reuse-05.txt",
+      "visibility": "public",
+      "byte_length": 30311,
+      "sha256": "a109379c80e78fff5999d1ccbbe62f3fc0b5d349da8a52b6f3b0ba1b254cd7fa",
+      "line_count": 857,
+      "ranges_actually_read": [
+        {
+          "line_start_inclusive": 1,
+          "line_end_inclusive": 857,
+          "byte_start": 0,
+          "byte_end_exclusive": 30311
+        }
+      ],
+      "complete_display_and_comprehension": true,
+      "source_read_not_product_execution": true
+    },
+    {
+      "path": "/workspace/scratch/c9b200e3f6e3/review121-r2/input/reuse-blocks/reuse-06.txt",
+      "visibility": "public",
+      "byte_length": 28726,
+      "sha256": "5dd592937eaea4bae5c48d823681fde2266c23703360986cfd4fcac438313289",
+      "line_count": 725,
+      "ranges_actually_read": [
+        {
+          "line_start_inclusive": 1,
+          "line_end_inclusive": 725,
+          "byte_start": 0,
+          "byte_end_exclusive": 28726
+        }
+      ],
+      "complete_display_and_comprehension": true,
+      "source_read_not_product_execution": true
+    },
+    {
+      "path": "/workspace/scratch/c9b200e3f6e3/review121-r2/input/reuse-blocks/reuse-07.txt",
+      "visibility": "public",
+      "byte_length": 31892,
+      "sha256": "f5219dbf3d84c014319faffc76bd9a701f6daa138c40c87f86fa4a86ad165e22",
+      "line_count": 741,
+      "ranges_actually_read": [
+        {
+          "line_start_inclusive": 1,
+          "line_end_inclusive": 741,
+          "byte_start": 0,
+          "byte_end_exclusive": 31892
+        }
+      ],
+      "complete_display_and_comprehension": true,
+      "source_read_not_product_execution": true
+    },
+    {
+      "path": "/workspace/scratch/c9b200e3f6e3/review121-r2/input/reuse-blocks/reuse-08.txt",
+      "visibility": "public",
+      "byte_length": 31148,
+      "sha256": "29cb3a0333df5243da8ce3f7a824e34b734fae60e6697cd30b56ee1028a586e3",
+      "line_count": 777,
+      "ranges_actually_read": [
+        {
+          "line_start_inclusive": 1,
+          "line_end_inclusive": 777,
+          "byte_start": 0,
+          "byte_end_exclusive": 31148
+        }
+      ],
+      "complete_display_and_comprehension": true,
+      "source_read_not_product_execution": true
+    },
+    {
+      "path": "/workspace/scratch/c9b200e3f6e3/review121-r2/input/reuse-blocks/reuse-09.txt",
+      "visibility": "public",
+      "byte_length": 31215,
+      "sha256": "452fc7bf16b4b80cb72ceeb9137aaaaf313cefeae14f683ca755a67af66b8af0",
+      "line_count": 878,
+      "ranges_actually_read": [
+        {
+          "line_start_inclusive": 1,
+          "line_end_inclusive": 878,
+          "byte_start": 0,
+          "byte_end_exclusive": 31215
+        }
+      ],
+      "complete_display_and_comprehension": true,
+      "source_read_not_product_execution": true
+    },
+    {
+      "path": "/workspace/scratch/c9b200e3f6e3/review121-r2/input/reuse-blocks/reuse-10.txt",
+      "visibility": "public",
+      "byte_length": 31307,
+      "sha256": "a9a0116c8a856423204ad5d9be7c6ac7f31945e62d4aabd6279aa465f2bec12c",
+      "line_count": 768,
+      "ranges_actually_read": [
+        {
+          "line_start_inclusive": 1,
+          "line_end_inclusive": 768,
+          "byte_start": 0,
+          "byte_end_exclusive": 31307
+        }
+      ],
+      "complete_display_and_comprehension": true,
+      "source_read_not_product_execution": true
+    },
+    {
+      "path": "/workspace/scratch/c9b200e3f6e3/review121-r2/input/reuse-blocks/reuse-11.txt",
+      "visibility": "public",
+      "byte_length": 31523,
+      "sha256": "cdcb73f33aee4bbd163eca6fd21850ec2214a41af2349cc8181abf6c5dab87bf",
+      "line_count": 858,
+      "ranges_actually_read": [
+        {
+          "line_start_inclusive": 1,
+          "line_end_inclusive": 858,
+          "byte_start": 0,
+          "byte_end_exclusive": 31523
+        }
+      ],
+      "complete_display_and_comprehension": true,
+      "source_read_not_product_execution": true
+    },
+    {
+      "path": "/workspace/scratch/c9b200e3f6e3/review121-r2/input/reuse-blocks/reuse-12.txt",
+      "visibility": "public",
+      "byte_length": 31591,
+      "sha256": "404c64393f695f1cd496d81333063c4ddbdb11d5f1a7ba0203588d63c69f6341",
+      "line_count": 759,
+      "ranges_actually_read": [
+        {
+          "line_start_inclusive": 1,
+          "line_end_inclusive": 759,
+          "byte_start": 0,
+          "byte_end_exclusive": 31591
+        }
+      ],
+      "complete_display_and_comprehension": true,
+      "source_read_not_product_execution": true
+    },
+    {
+      "path": "/workspace/scratch/c9b200e3f6e3/review121-r2/input/reuse-blocks/reuse-13.txt",
+      "visibility": "public",
+      "byte_length": 31579,
+      "sha256": "407f7c6f42692583df4e704ee8bbe75c65e5f892a96d8c8cdf974d5c55d735a2",
+      "line_count": 949,
+      "ranges_actually_read": [
+        {
+          "line_start_inclusive": 1,
+          "line_end_inclusive": 949,
+          "byte_start": 0,
+          "byte_end_exclusive": 31579
+        }
+      ],
+      "complete_display_and_comprehension": true,
+      "source_read_not_product_execution": true
+    },
+    {
+      "path": "/workspace/scratch/c9b200e3f6e3/review121-r2/input/reuse-blocks/reuse-14.txt",
+      "visibility": "public",
+      "byte_length": 31342,
+      "sha256": "c9cf8a28ddf689309b648084447e276bb8eb08c6607c75014f7e8343a70095bd",
+      "line_count": 731,
+      "ranges_actually_read": [
+        {
+          "line_start_inclusive": 1,
+          "line_end_inclusive": 731,
+          "byte_start": 0,
+          "byte_end_exclusive": 31342
+        }
+      ],
+      "complete_display_and_comprehension": true,
+      "source_read_not_product_execution": true
+    },
+    {
+      "path": "/workspace/scratch/c9b200e3f6e3/review121-r2/input/reuse-blocks/reuse-15.txt",
+      "visibility": "public",
+      "byte_length": 31261,
+      "sha256": "8c34342b8bda4e8398dfdc638c7029ff958d5e465add0febccee1d27c284c5a6",
+      "line_count": 882,
+      "ranges_actually_read": [
+        {
+          "line_start_inclusive": 1,
+          "line_end_inclusive": 882,
+          "byte_start": 0,
+          "byte_end_exclusive": 31261
+        }
+      ],
+      "complete_display_and_comprehension": true,
+      "source_read_not_product_execution": true
+    },
+    {
+      "path": "/workspace/scratch/c9b200e3f6e3/review121-r2/input/reuse-blocks/reuse-16.txt",
+      "visibility": "public",
+      "byte_length": 1874,
+      "sha256": "e180ee82f418c0b1d8214d938054e6b94dedc9711937a74d3990de159a0b040c",
+      "line_count": 54,
+      "ranges_actually_read": [
+        {
+          "line_start_inclusive": 1,
+          "line_end_inclusive": 54,
+          "byte_start": 0,
+          "byte_end_exclusive": 1874
+        }
+      ],
+      "complete_display_and_comprehension": true,
+      "source_read_not_product_execution": true
+    }
+  ],
+  "consolidation_rereads": [
+    {
+      "file": "review121-r2/input/blocks/block-01.txt",
+      "ranges_lines_inclusive": [
+        [
+          1,
+          128
+        ],
+        [
+          129,
+          273
+        ]
+      ],
+      "purpose": "normative bar and exact bodies before final decision",
+      "truncated": false
+    },
+    {
+      "file": "review121-r2/input/blocks/block-02.txt",
+      "ranges_lines_inclusive": [
+        [
+          1,
+          205
+        ],
+        [
+          270,
+          273
+        ]
+      ],
+      "purpose": "Surface exact body, correction record and mechanics header",
+      "truncated": false
+    },
+    {
+      "file": "review121-r2/input/blocks/block-03.txt",
+      "ranges_lines_inclusive": [
+        [
+          1,
+          99
+        ]
+      ],
+      "purpose": "attribution of mechanical record relationships",
+      "truncated": false
+    },
+    {
+      "files": [
+        "private-review121/private-message-r2.md",
+        "private-review121/S1-04-D02.json",
+        "private-review121/S1-04-D03.json",
+        "private-review121/S1-04-D09.json"
+      ],
+      "range": "complete",
+      "purpose": "reserved compatibility consolidation",
+      "truncated": false
+    }
+  ],
+  "truncation_events": [
+    {
+      "file": "/workspace/scratch/c9b200e3f6e3/review121-r2/input/blocks/block-16.txt",
+      "initial_attempt": "exibição conjunta block-15/block-16",
+      "observed": "marcador de 2096 tokens truncados dentro de block-16 e metadata final não exibida",
+      "initial_attempt_counted_as_complete": false,
+      "exact_missing_byte_interval": "não determinável pela saída truncada; não inventado",
+      "recovery": "releitura de TODO block-16 em L1–300 e L301–542, sem truncamento",
+      "recovery_complete": true
+    }
+  ],
+  "unresolved_truncations": 0,
+  "body_identity_checks": [
+    {
+      "key": "s1.api.schema-contracts",
+      "transport_file": "/workspace/scratch/c9b200e3f6e3/review121-r2/input/blocks/block-01.txt",
+      "byte_start": 10777,
+      "byte_end_exclusive": 20852,
+      "byte_length": 10075,
+      "sha256": "1206109b07417146217dedcdf90904f2df18efbad8b6a5dd48e5663d04fe9858",
+      "terminal_LF_included": true,
+      "matches_assigned_identity": true
+    },
+    {
+      "key": "s1.api.session-contract",
+      "transport_file": "/workspace/scratch/c9b200e3f6e3/review121-r2/input/blocks/block-01.txt",
+      "byte_start": 24363,
+      "byte_end_exclusive": 31402,
+      "byte_length": 7039,
+      "sha256": "ed01b806b845da757893e112a57cd0e8604c3daba81e58f86922ecf4c313d745",
+      "terminal_LF_included": true,
+      "matches_assigned_identity": true
+    },
+    {
+      "key": "s1.api.surface-disposition",
+      "transport_file": "/workspace/scratch/c9b200e3f6e3/review121-r2/input/blocks/block-02.txt",
+      "byte_start": 199,
+      "byte_end_exclusive": 11481,
+      "byte_length": 11282,
+      "sha256": "76f690e740435f97754fabc330113fe0b435d971cb77e7db473d57b3ea628c07",
+      "terminal_LF_included": true,
+      "matches_assigned_identity": true
+    }
+  ],
+  "identity_check_note": "Extração inicial sem LF terminal ficou um byte abaixo nos três corpos. A verificação correta inclui LF e reproduz todos os tamanhos/SHA256 sem alterar entradas.",
+  "reading_order": "originais 01–21; reuses 01–16; privados completos no início e relidos na consolidação; notas próprias cumulativas.",
+  "additional_inputs_read": [],
+  "reconstruction_json_read": false,
+  "historical_or_other_judge_verdicts_read": false,
+  "CURRENT_md_read": false,
+  "product_code_or_tests_executed": false,
+  "interpretation_limits": [
+    "Ler registro histórico de full read não equivale a reler o arquivo produto integral nele citado.",
+    "Somente trechos/diffs literais transmitidos foram examinados; JSONs fonte amplos não são considerados lidos.",
+    "Reuses lidos de novo na R2; continuidade antiga de handles não foi usada como memória/voto.",
+    "Separação privada é instrucional. Este recibo contém identidades/cobertura, sem arrays reservados."
+  ]
+}

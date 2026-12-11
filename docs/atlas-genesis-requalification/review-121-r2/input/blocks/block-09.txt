@@ -1,0 +1,845 @@
+```typescript
+import { Schema } from "effect"
+import { ascending } from "./identifier"
+import { NonNegativeInt, optional, PositiveInt, statics } from "./schema"
+
+export const BundleID = Schema.String.pipe(
+  Schema.brand("Board.BundleID"),
+  statics((schema) => ({ create: () => schema.make("bbu_" + ascending()) })),
+)
+export type BundleID = typeof BundleID.Type
+
+export const RiskLevel = Schema.Literals(["low", "medium", "high"]).annotate({ identifier: "Board.RiskLevel" })
+export type RiskLevel = typeof RiskLevel.Type
+
+/**
+ * The part of a card's PR record Maestro writes (docs/specs/maestro-lead/merge-queue.md section 4.5). The host adds
+ * Evidence, Cost, Lineage and Integration when it renders the PR body. `follow_ups` are card keys such as `LCH-12`.
+ */
+export interface PrRecord extends Schema.Schema.Type<typeof PrRecord> {}
+export const PrRecord = Schema.Struct({
+  intent: Schema.String.pipe(optional),
+  change: Schema.String.pipe(optional),
+  decisions: Schema.String.pipe(optional),
+  not_covered: Schema.String.pipe(optional),
+  risk: Schema.Struct({
+    level: RiskLevel.pipe(optional),
+    breaks: Schema.String.pipe(optional),
+    undo: Schema.String.pipe(optional),
+  }).pipe(optional),
+  follow_ups: Schema.Array(Schema.String).pipe(optional),
+}).annotate({ identifier: "Board.PrRecord" })
+
+// Derived from the queue and bundle rows, never stored.
+export const QueueStatus = Schema.Literals(["waiting", "running", "green", "conflict", "held"]).annotate({
+  identifier: "Board.QueueStatus",
+})
+export type QueueStatus = typeof QueueStatus.Type
+
+export interface QueueState extends Schema.Schema.Type<typeof QueueState> {}
+export const QueueState = Schema.Struct({
+  status: QueueStatus,
+  /** The bundle number, `B<n>`, once the card is cut into one. */
+  bundle: Schema.NullOr(PositiveInt),
+  urgent: Schema.Boolean,
+  queuedAt: Schema.Finite,
+}).annotate({ identifier: "Board.QueueState" })
+
+// Section 12 of the merge-queue spec: the conveyor's numbers for the project's pool. Times are milliseconds; null means no data yet.
+export interface Ledger extends Schema.Schema.Type<typeof Ledger> {}
+export const Ledger = Schema.Struct({
+  queueWait: Schema.NullOr(Schema.Finite),
+  redRate: Schema.NullOr(Schema.Finite),
+  reworkRate: Schema.NullOr(Schema.Finite),
+  leadTime: Schema.NullOr(Schema.Finite),
+}).annotate({ identifier: "Board.Ledger" })
+
+/** Whether the card's work is on the remote: `local` until the worktree's tree equals the last pushed snapshot. */
+export const PushState = Schema.NullOr(Schema.Literals(["local", "pushed"]))
+export type PushState = typeof PushState.Type
+
+export const CheckID = Schema.String.pipe(
+  Schema.brand("Board.CheckID"),
+  statics((schema) => ({ create: () => schema.make("bck_" + ascending()) })),
+)
+export type CheckID = typeof CheckID.Type
+
+export const CheckKind = Schema.Literals(["scoped", "workflow", "full"])
+export type CheckKind = typeof CheckKind.Type
+export const CheckOutcome = Schema.Literals(["pass", "fail", "pending", "error"])
+export type CheckOutcome = typeof CheckOutcome.Type
+/** Derived from `board_check` on the card's current tree, never stored. Null: nothing required has a result there yet. */
+export const ScopedState = Schema.NullOr(Schema.Literals(["scoped-green", "scoped-red"]))
+export type ScopedState = typeof ScopedState.Type
+
+/** How an attempt ended; null while it is open. Only a merge or a cut ends a card's last attempt. */
+export const AttemptOutcome = Schema.Literals(["merged", "ejected", "failed", "superseded", "cut"])
+export type AttemptOutcome = typeof AttemptOutcome.Type
+
+/** Host-produced identity of the scope actually checked. Legacy rows have no receipt and cannot prove coverage. */
+export const CheckReceipt = Schema.Union([
+  Schema.Struct({
+    kind: Schema.Literal("scoped"),
+    baseSha: Schema.String,
+    planSha: Schema.String,
+    required: Schema.Array(Schema.String),
+    package: Schema.NullOr(Schema.String),
+    files: Schema.Array(Schema.String),
+  }),
+  Schema.Struct({
+    kind: Schema.Literal("workflow"),
+    requestId: Schema.String,
+    requestInput: Schema.String,
+    scopeSha: Schema.String,
+    workflowSha: Schema.String,
+    inputs: Schema.Record(Schema.String, Schema.String),
+    expectedJobs: Schema.Array(Schema.String),
+    runId: Schema.NullOr(PositiveInt),
+    runAttempt: Schema.NullOr(PositiveInt),
+    jobs: Schema.Array(Schema.Struct({ id: PositiveInt, name: Schema.String, conclusion: Schema.NullOr(Schema.String) })),
+    artifact: Schema.NullOr(Schema.Struct({ id: PositiveInt, digest: Schema.String })),
+  }),
+]).annotate({ identifier: "Board.CheckReceipt" })
+export type CheckReceipt = typeof CheckReceipt.Type
+
+/** One pass or fail fact, keyed by the tree it ran on. `board_ci_run` keeps the billing next to it. */
+export const Check = Schema.Struct({
+  id: CheckID,
+  attempt: NonNegativeInt,
+  kind: CheckKind,
+  command: Schema.String,
+  treeSha: Schema.String,
+  commitSha: Schema.NullOr(Schema.String),
+  outcome: CheckOutcome,
+  url: Schema.NullOr(Schema.String),
+  failing: Schema.Array(Schema.String),
+  startedAt: Schema.Finite,
+  endedAt: Schema.NullOr(Schema.Finite),
+  receipt: Schema.NullOr(CheckReceipt).pipe(optional),
+}).annotate({ identifier: "Board.Check" })
+export type Check = typeof Check.Type
+
+export const CiRunResult = Schema.Struct({
+  tree: Schema.String,
+  state: ScopedState,
+  checks: Schema.Array(Check),
+  /** What the contract left out or could not do, in plain words. */
+  notes: Schema.Array(Schema.String),
+}).annotate({ identifier: "Board.CiRunResult" })
+export type CiRunResult = typeof CiRunResult.Type
+
+export const QueueResult = Schema.Struct({
+  /** The PR head the card queued at; the bundle merges exactly this commit. */
+  head: Schema.String,
+  tree: Schema.String,
+  state: ScopedState,
+}).annotate({ identifier: "Board.QueueResult" })
+export type QueueResult = typeof QueueResult.Type
+
+export const DequeueResult = Schema.Struct({
+  /** The open bundle the card was in, dissolved with its PR closed; its other members stay queued. */
+  dissolved: Schema.NullOr(PositiveInt),
+}).annotate({ identifier: "Board.DequeueResult" })
+export type DequeueResult = typeof DequeueResult.Type
+
+export const BundleResult = Schema.Struct({
+  /** The bundle's status after the verdict: `accepted` merges on the next tick, `dissolved` or `infra` lets the queue cut again. */
+  status: Schema.Literals(["accepted", "dissolved", "infra", "released"]),
+}).annotate({ identifier: "Board.BundleResult" })
+export type BundleResult = typeof BundleResult.Type
+```
+
+### C121-E014 — Complete literal file
+
+C121-S014 `packages/schema/src/lean-engine.ts` at `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; lines 1–13; UTF-8 bytes [0,867); excerpt SHA-256 `ebd795232db31ba802839cc55c7232d8cbfda183052e4c61d337e9634a6f616f`.
+
+```typescript
+export * as LeanEngine from "./lean-engine"
+
+export const legacy = "hugr-lean@0.2.0:4e46ae0534937bdf" as const
+/** Lossless 0.2.0 engine; its saved decisions stay decodable after the 0.4.0 upgrade. */
+export const lossless = "hugr-lean@0.2.0:369206cd0a468904" as const
+/** Historical engine stamps for saved decisions. */
+const v040 = "hugr-lean@0.4.0:5ff983c58aa056d8" as const
+const v041 = "hugr-lean@0.4.1:c950d03e77a86190" as const
+const v050 = "hugr-lean@0.5.0:0fef86eb7c39edcd" as const
+/** Parent updates this only after verifying the immutable package artifact (sha256 prefix). */
+export const current = "hugr-lean@0.6.0:72b237195ec3fc2" as const
+export type ID = typeof legacy | typeof lossless | typeof v040 | typeof v041 | typeof v050 | typeof current
+export const accepted: readonly string[] = Object.freeze([legacy, lossless, v040, v041, v050, current])
+```
+
+### C121-E015 — Complete literal file
+
+C121-S015 `packages/schema/src/skill.ts` at `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; lines 1–81; UTF-8 bytes [0,3260); excerpt SHA-256 `656a7d847b2b1b4f4acd19c2a5fa02d26488fb5fbdc1ef3dd31eb76bc6801518`.
+
+```typescript
+export * as Skill from "./skill"
+
+import { Schema } from "effect"
+import { optional } from "./schema"
+import { AbsolutePath } from "./schema"
+
+export interface DirectorySource extends Schema.Schema.Type<typeof DirectorySource> {}
+export const DirectorySource = Schema.Struct({
+  type: Schema.Literal("directory"),
+  path: AbsolutePath,
+}).annotate({ identifier: "SkillV2.DirectorySource" })
+
+export interface UrlSource extends Schema.Schema.Type<typeof UrlSource> {}
+export const UrlSource = Schema.Struct({
+  type: Schema.Literal("url"),
+  url: Schema.String,
+}).annotate({ identifier: "SkillV2.UrlSource" })
+
+export interface Info extends Schema.Schema.Type<typeof Info> {}
+export const Info = Schema.Struct({
+  name: Schema.String,
+  description: Schema.String.pipe(optional),
+  slash: Schema.Boolean.pipe(optional),
+  /** Set by `internal: true` in the frontmatter: the skill is for agents only, so user-facing pickers leave it out. */
+  internal: Schema.Boolean.pipe(optional),
+  location: AbsolutePath,
+  content: Schema.String,
+  /** Last modification time (ms) of the skill file, for optimistic concurrency on save. */
+  mtime: Schema.Finite.pipe(optional),
+}).annotate({ identifier: "SkillV2.Info" })
+
+export interface Metadata extends Schema.Schema.Type<typeof Metadata> {}
+/** Catalog fields only; load the body by exact registered name when it is needed. */
+export const Metadata = Schema.Struct({
+  name: Info.fields.name,
+  description: Info.fields.description,
+  slash: Info.fields.slash,
+  internal: Info.fields.internal,
+  location: Info.fields.location,
+  mtime: Info.fields.mtime,
+}).annotate({ identifier: "SkillV2.Metadata" })
+
+export interface SaveInput extends Schema.Schema.Type<typeof SaveInput> {}
+export const SaveInput = Schema.Struct({
+  name: Schema.String,
+  description: Schema.String,
+  content: Schema.String,
+  /** Location of the registered skill to rewrite. Omit to create a project skill. */
+  path: AbsolutePath.pipe(optional),
+  /** The `mtime` read from the catalog; a save fails with a conflict when the file changed since. */
+  mtime: Schema.Finite.pipe(optional),
+}).annotate({ identifier: "SkillV2.SaveInput" })
+
+export interface EmbeddedSource extends Schema.Schema.Type<typeof EmbeddedSource> {}
+export const EmbeddedSource = Schema.Struct({
+  type: Schema.Literal("embedded"),
+  skill: Schema.suspend(() => Info),
+}).annotate({ identifier: "SkillV2.EmbeddedSource" })
+
+export type Source = DirectorySource | UrlSource | EmbeddedSource
+export const Source = Object.assign(
+  Schema.Union([DirectorySource, UrlSource, EmbeddedSource]).pipe(
+    Schema.toTaggedUnion("type"),
+    Schema.annotate({ identifier: "SkillV2.Source" }),
+  ),
+  {
+    equals: (a: Source, b: Source) => {
+      if (a.type !== b.type) return false
+      if (a.type === "directory" && b.type === "directory") return a.path === b.path
+      if (a.type === "url" && b.type === "url") return a.url === b.url
+      if (a.type === "embedded" && b.type === "embedded") return a.skill.name === b.skill.name
+      return false
+    },
+    key: (source: Source) =>
+      source.type === "directory"
+        ? `directory:${source.path}`
+        : source.type === "url"
+          ? `url:${source.url}`
+          : `embedded:${source.skill.name}`,
+  },
+)
+```
+
+### C121-E016 — Complete literal file
+
+C121-S016 `packages/schema/src/permission.ts` at `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; lines 1–83; UTF-8 bytes [0,3155); excerpt SHA-256 `554453daf0366b883193ea7398dd1e471be2b425161b6c89fb4831f1e64a3a18`.
+
+```typescript
+export * as Permission from "./permission"
+
+import { Schema } from "effect"
+import { optional } from "./schema"
+import { define, inventory } from "./event"
+import { ascending } from "./identifier"
+import { SessionID } from "./session-id"
+import { statics } from "./schema"
+
+export const ID = Schema.String.check(Schema.isStartsWith("per")).pipe(
+  Schema.brand("PermissionV2.ID"),
+  statics((schema) => ({ create: (id?: string) => schema.make(id ?? "per_" + ascending()) })),
+)
+export type ID = typeof ID.Type
+
+export const Source = Schema.Union([
+  Schema.Struct({
+    type: Schema.Literal("tool"),
+    messageID: Schema.String,
+    callID: Schema.String,
+  }),
+]).annotate({ identifier: "PermissionV2.Source" })
+export type Source = typeof Source.Type
+
+const RequestFields = {
+  sessionID: SessionID,
+  action: Schema.String,
+  resources: Schema.Array(Schema.String),
+  save: Schema.Array(Schema.String).pipe(optional),
+  metadata: Schema.Record(Schema.String, Schema.Unknown).pipe(optional),
+  source: Source.pipe(optional),
+}
+
+export const Request = Schema.Struct({
+  id: ID,
+  ...RequestFields,
+}).annotate({ identifier: "PermissionV2.Request" })
+export interface Request extends Schema.Schema.Type<typeof Request> {}
+
+/** ToolSafety approvals require a reply from the owner in this invocation. */
+export function requiresOwnerReply(request: Pick<Request, "metadata">) {
+  return request.metadata?.nativeSafety === true || request.metadata?.action === "relay_hook"
+}
+
+export const Reply = Schema.Literals(["once", "always", "reject"]).annotate({ identifier: "PermissionV2.Reply" })
+export type Reply = typeof Reply.Type
+
+const Asked = define({ type: "permission.v2.asked", schema: Request.fields })
+const Replied = define({
+  type: "permission.v2.replied",
+  schema: {
+    sessionID: SessionID,
+    requestID: ID,
+    reply: Reply,
+  },
+})
+export const Event = { Asked, Replied, Definitions: inventory(Asked, Replied) }
+
+export const Effect = Schema.Literals(["allow", "deny", "ask"]).annotate({ identifier: "PermissionV2.Effect" })
+export type Effect = typeof Effect.Type
+
+export interface Rule extends Schema.Schema.Type<typeof Rule> {}
+export const Rule = Schema.Struct({
+  action: Schema.String,
+  resource: Schema.String,
+  effect: Effect,
+}).annotate({ identifier: "PermissionV2.Rule" })
+
+export const Ruleset = Schema.Array(Rule).annotate({ identifier: "PermissionV2.Ruleset" })
+export type Ruleset = typeof Ruleset.Type
+
+// A Session's stored permission overrides keep their original `{ permission, pattern, action }` shape; the identifiers
+// stay the public names generated clients already use.
+export const SessionAction = Schema.Literals(["allow", "deny", "ask"]).annotate({ identifier: "PermissionAction" })
+export type SessionAction = typeof SessionAction.Type
+
+export const SessionRule = Schema.Struct({ permission: Schema.String, pattern: Schema.String, action: SessionAction }).annotate({
+  identifier: "PermissionRule",
+})
+export type SessionRule = typeof SessionRule.Type
+
+export const SessionRuleset = Schema.Array(SessionRule).annotate({ identifier: "PermissionRuleset" })
+export type SessionRuleset = typeof SessionRuleset.Type
+```
+
+### C121-E017 — Complete literal file
+
+C121-S017 `packages/schema/src/rag-studio.ts` at `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; lines 1–220; UTF-8 bytes [0,7377); excerpt SHA-256 `e7783b3c2162dc3fca7ebf1566eaa0355b97235c4ea84e7bf9fd7a85549af60e`.
+
+```typescript
+export * as RagStudio from "./rag-studio"
+
+import { Schema } from "effect"
+
+export const FileStatus = Schema.Literals(["not_yet_read", "read", "failed"]).annotate({
+  identifier: "RagStudioFileStatus",
+})
+export type FileStatus = typeof FileStatus.Type
+
+export const Light = Schema.Literals(["not_in_corpus", "search_miss", "dropped_before_model", "sent"]).annotate({
+  identifier: "RagStudioLight",
+})
+export type Light = typeof Light.Type
+
+export const PassName = Schema.Literals(["reparse", "rechunk", "redo_numbers", "orphan_delete"]).annotate({
+  identifier: "RagStudioPassName",
+})
+export type PassName = typeof PassName.Type
+
+export const Fill = Schema.Literals(["complete", "failed"]).annotate({ identifier: "RagStudioFill" })
+export type Fill = typeof Fill.Type
+
+export const NumericType = Schema.Literals(["float32", "int8", "binary"]).annotate({
+  identifier: "RagStudioNumericType",
+})
+export type NumericType = typeof NumericType.Type
+
+export const Metric = Schema.Literals(["cosine", "dot", "distance"]).annotate({
+  identifier: "RagStudioMetric",
+})
+export type Metric = typeof Metric.Type
+
+export const Sense = Schema.Literals(["off", "missing", "fused"]).annotate({
+  identifier: "RagStudioSense",
+})
+export type Sense = typeof Sense.Type
+
+export const PipelineField = Schema.Literals([
+  "parser",
+  "boundary",
+  "tokenizer",
+  "k",
+  "embedding_model",
+  "query_model",
+  "dimension",
+  "numeric_type",
+  "metric",
+]).annotate({
+  identifier: "RagStudioPipelineField",
+})
+export type PipelineField = typeof PipelineField.Type
+
+export interface Source extends Schema.Schema.Type<typeof Source> {}
+export const Source = Schema.Struct({
+  id: Schema.String,
+  locationId: Schema.String,
+  path: Schema.String,
+  contentHash: Schema.String,
+  status: FileStatus,
+}).annotate({ identifier: "RagStudioSource" })
+
+export interface Chunk extends Schema.Schema.Type<typeof Chunk> {}
+export const Chunk = Schema.Struct({
+  id: Schema.String,
+  sourceId: Schema.String,
+  start: Schema.Int,
+  end: Schema.Int,
+  text: Schema.String,
+  sourceHash: Schema.String,
+}).annotate({ identifier: "RagStudioChunk" })
+
+export interface Pipeline extends Schema.Schema.Type<typeof Pipeline> {}
+export const Pipeline = Schema.Struct({
+  parser: Schema.String,
+  boundary: Schema.String,
+  tokenizer: Schema.String,
+  lexical: Schema.Literal(true),
+  embedding: Schema.Boolean,
+  embeddingModel: Schema.String,
+  queryModel: Schema.String,
+  dimension: Schema.Int,
+  numericType: NumericType,
+  metric: Metric,
+  k: Schema.Int,
+}).annotate({ identifier: "RagStudioPipeline" })
+
+export interface Revision extends Schema.Schema.Type<typeof Revision> {}
+export const Revision = Schema.Struct({
+  id: Schema.String,
+  snapshot: Schema.String,
+  pipelineHash: Schema.String,
+  fill: Fill,
+}).annotate({ identifier: "RagStudioRevision" })
+
+export interface Span extends Schema.Schema.Type<typeof Span> {}
+export const Span = Schema.Struct({
+  sourceId: Schema.String,
+  start: Schema.Int,
+  end: Schema.Int,
+}).annotate({ identifier: "RagStudioSpan" })
+
+export interface Reasons extends Schema.Schema.Type<typeof Reasons> {}
+export const Reasons = Schema.Struct({
+  not_in_corpus: Schema.String,
+  search_miss: Schema.String,
+  dropped_before_model: Schema.String,
+  sent: Schema.String,
+}).annotate({ identifier: "RagStudioReasons" })
+
+export interface QuestionResult extends Schema.Schema.Type<typeof QuestionResult> {}
+export const QuestionResult = Schema.Struct({
+  revisionId: Schema.String,
+  light: Schema.NullOr(Light),
+  reasons: Reasons,
+  fileStatus: Schema.NullOr(FileStatus),
+  span: Schema.NullOr(Span),
+  hits: Schema.Array(Schema.String),
+  dropped: Schema.Array(Schema.String),
+  promptText: Schema.String,
+  promptChunkIds: Schema.Array(Schema.String),
+  retrievalOptional: Schema.Boolean,
+  sense: Sense,
+}).annotate({ identifier: "RagStudioQuestionResult" })
+
+export const AdmitResult = Schema.Union([
+  Source,
+  Schema.Struct({ refused: Schema.Literals(["atlas", "permission"]) }),
+]).annotate({
+  identifier: "RagStudioAdmitResult",
+})
+export type AdmitResult = typeof AdmitResult.Type
+
+export const PathInput = Schema.Struct({ path: Schema.String }).annotate({ identifier: "RagStudioPathInput" })
+export type PathInput = typeof PathInput.Type
+
+export interface SourceDetail extends Schema.Schema.Type<typeof SourceDetail> {}
+export const SourceDetail = Schema.Struct({
+  source: Source,
+  text: Schema.String,
+  chunks: Schema.Array(Chunk),
+}).annotate({ identifier: "RagStudioSourceDetail" })
+
+export const SearchInput = Schema.Struct({ revisionId: Schema.String, word: Schema.String }).annotate({
+  identifier: "RagStudioSearchInput",
+})
+export type SearchInput = typeof SearchInput.Type
+
+export const AskInput = Schema.Struct({ revisionId: Schema.String, text: Schema.String }).annotate({
+  identifier: "RagStudioAskInput",
+})
+export type AskInput = typeof AskInput.Type
+
+export const QuestionInput = Schema.Struct({
+  revisionId: Schema.String,
+  text: Schema.String,
+  span: Span,
+}).annotate({ identifier: "RagStudioQuestionInput" })
+export type QuestionInput = typeof QuestionInput.Type
+
+export const ProofInput = Schema.Struct({ revisionId: Schema.String }).annotate({ identifier: "RagStudioProofInput" })
+export type ProofInput = typeof ProofInput.Type
+
+export const CitationInput = Schema.Struct({ sentence: Schema.String }).annotate({
+  identifier: "RagStudioCitationInput",
+})
+export type CitationInput = typeof CitationInput.Type
+
+export const CompareInput = Schema.Struct({
+  leftId: Schema.String,
+  rightId: Schema.String,
+  proofSetId: Schema.String,
+}).annotate({ identifier: "RagStudioCompareInput" })
+export type CompareInput = typeof CompareInput.Type
+
+export const CompareResult = Schema.Union([
+  Schema.Struct({ rejected: Schema.Literal(true) }),
+  Schema.Struct({
+    questions: Schema.Array(
+      Schema.Struct({
+        id: Schema.String,
+        text: Schema.String,
+        startChanged: Schema.Boolean,
+        endChanged: Schema.Boolean,
+        textChanged: Schema.Boolean,
+      }),
+    ),
+  }),
+]).annotate({ identifier: "RagStudioCompareResult" })
+export type CompareResult = typeof CompareResult.Type
+
+export const PassInput = Schema.Struct({ pass: PassName, sourceId: Schema.String }).annotate({
+  identifier: "RagStudioPassInput",
+})
+export type PassInput = typeof PassInput.Type
+
+export const PassResult = Schema.Union([
+  Schema.Struct({
+    pass: Schema.Literal("redo_numbers"),
+    result: Schema.Literals(["not_applicable", "no_key"]),
+  }),
+  Schema.Struct({ pass: PassName, fill: Fill }),
+]).annotate({ identifier: "RagStudioPassResult" })
+export type PassResult = typeof PassResult.Type
+
+export const PassesInput = Schema.Struct({ passes: Schema.Array(PassName) }).annotate({
+  identifier: "RagStudioPassesInput",
+})
+export type PassesInput = typeof PassesInput.Type
+
+export const IdResult = Schema.Struct({ id: Schema.String }).annotate({ identifier: "RagStudioIdResult" })
+export type IdResult = typeof IdResult.Type
+
+export const BoolResult = Schema.Struct({ ok: Schema.Boolean }).annotate({ identifier: "RagStudioBoolResult" })
+export type BoolResult = typeof BoolResult.Type
+
+export const PipelineUpdate = Schema.Struct({
+  field: PipelineField,
+  value: Schema.Union([Schema.String, Schema.Number]),
+}).annotate({ identifier: "RagStudioPipelineUpdate" })
+export type PipelineUpdate = typeof PipelineUpdate.Type
+```
+
+### C121-E018 — Complete literal file
+
+C121-S018 `packages/schema/src/index.ts` at `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; lines 1–42; UTF-8 bytes [0,1711); excerpt SHA-256 `cd037907b4534d9e39bc86b9ac1a264825b79013963b029554672f94b5ee4fd1`.
+
+```typescript
+export { ActivityMonitor } from "./activity-monitor"
+export { Agent } from "./agent"
+export { Actions } from "./actions"
+export { AgentFile } from "./agent-file"
+export { Behavior } from "./behavior"
+export { Board } from "./board"
+export { Capability } from "./capability"
+export { Command } from "./command"
+export { Connection } from "./connection"
+export { Credential } from "./credential"
+export { Event } from "./event"
+export { FileSystem } from "./filesystem"
+export { Formatter } from "./formatter"
+export { Integration } from "./integration"
+export { LLM } from "./llm"
+export { Location } from "./location"
+export { Lsp } from "./lsp"
+export { MaestroEvent } from "./maestro-event"
+export { Model } from "./model"
+export { ModelExecution } from "./model-execution"
+export { Permission } from "./permission"
+export { PermissionSaved } from "./permission-saved"
+export { Project } from "./project"
+export { ProjectCopy } from "./project-copy"
+export { Provider } from "./provider"
+export { Reference } from "./reference"
+export { Research } from "./research"
+export { ResearchEvent } from "./research-event"
+export { Revert } from "./revert"
+export { ScheduledTask } from "./scheduled-task"
+export { Session } from "./session"
+export { SessionInput } from "./session-input"
+export { SessionMessage } from "./session-message"
+export { SessionRecovery } from "./session-recovery"
+export { Skill } from "./skill"
+export { Pty } from "./pty"
+export { PtyTicket } from "./pty-ticket"
+export { Question } from "./question"
+export { Workspace } from "./workspace"
+export { Prompt, Source, FileAttachment, AgentAttachment } from "./prompt"
+export { PromptInput } from "./prompt-input"
+export * from "./schema"
+```
+
+### C121-E019 — Board imports and export seams
+
+C121-S019 `packages/schema/src/board.ts` at `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; lines 1–13; UTF-8 bytes [0,619); excerpt SHA-256 `ace0c743eae0f6b7ff5cd145f0a45aeba705d918c3a3b222e6a8177df853680e`.
+
+```typescript
+export * as Board from "./board"
+
+import { Schema } from "effect"
+import { define, inventory } from "./event"
+import { ascending } from "./identifier"
+import { PullRequest } from "./pull-request"
+import { NonNegativeInt, optional, PositiveInt, statics } from "./schema"
+import { Ledger, PrRecord, PushState, QueueState } from "./board-queue"
+export * from "./board-queue"
+export * from "./board-execution"
+
+// The Projects board: Maestro plans projects, epics, issues and steps; the owner answers, comments, attaches,
+// undoes, pauses and holds. "Project" elsewhere is the git repo, so board types are always Board.*.
+```
+
+### C121-E020 — Complete Board Actor, Action and Project declarations
+
+C121-S019 `packages/schema/src/board.ts` at `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; lines 115–177; UTF-8 bytes [4515,6493); excerpt SHA-256 `a89f693aa16827218084ae9a25d6b80ae983ac09e8382bcba0d55106d6a00f2b`.
+
+```typescript
+export const Actor = Schema.Literals(["maestro", "owner", "github", "seat"]).annotate({ identifier: "Board.Actor" })
+export type Actor = typeof Actor.Type
+
+export const Action = Schema.Literals([
+  "project.upsert",
+  "epic.upsert",
+  "issue.create",
+  "issue.update",
+  "issue.move",
+  "issue.move.request",
+  "steps.set",
+  "question.ask",
+  "question.withdraw",
+  "question.answer",
+  "note.add",
+  "note.edit",
+  "note.delete",
+  "attachment.add",
+  "attachment.remove",
+  "intake.accept",
+  "intake.decline",
+  "hold.set",
+  "pause.set",
+  "archive.set",
+  "github.overwrite",
+  "github.state",
+  "undo",
+  "queue.add",
+  "queue.remove",
+  "bundle.cut",
+  "bundle.merge",
+  "bundle.dissolve",
+]).annotate({ identifier: "Board.Action" })
+export type Action = typeof Action.Type
+
+export const Health = Schema.Literals(["on_track", "at_risk", "waiting_on_owner", "paused"]).annotate({
+  identifier: "Board.Health",
+})
+export type Health = typeof Health.Type
+
+export interface Project extends Schema.Schema.Type<typeof Project> {}
+export const Project = Schema.Struct({
+  id: ProjectID,
+  key: Schema.String,
+  name: Schema.String,
+  goal: Schema.String,
+  /** Epoch milliseconds, date only. */
+  targetDate: Schema.NullOr(Schema.Finite),
+  budgetUsd: Schema.NullOr(Schema.Finite),
+  /** The git repo (core Project) the agents work in. */
+  repoProjectID: Schema.NullOr(Schema.String),
+  githubRepo: Schema.NullOr(Schema.String),
+  status: ProjectStatus,
+  pausedReason: Schema.NullOr(Schema.String),
+  autoAcceptIntake: Schema.Boolean,
+  githubState: GithubState,
+  githubError: Schema.NullOr(Schema.String),
+  githubSyncedAt: Schema.NullOr(Schema.Finite),
+  /** The review tier the owner pinned (`review.tier`); null pins none. */
+  reviewTier: Schema.NullOr(Schema.String),
+  /** Review lanes or checks the owner accepts as unavailable (`review.acceptedUnavailable`). */
+  reviewAcceptedUnavailable: Schema.Array(Schema.String),
+}).annotate({ identifier: "Board.Project" })
+```
+
+### C121-E021 — Complete Board Note declaration
+
+C121-S019 `packages/schema/src/board.ts` at `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; lines 258–271; UTF-8 bytes [9405,10092); excerpt SHA-256 `d7f657788762aa21616bd9c669a8378a6281606d93a988a20e8c83fa1584d6b4`.
+
+```typescript
+export interface Note extends Schema.Schema.Type<typeof Note> {}
+export const Note = Schema.Struct({
+  id: NoteID,
+  issue: PositiveInt,
+  /** `owner`, `maestro`, `orchestra`, `github:<login>`, or a seat id on a thread note. */
+  author: Schema.String,
+  /** Null on a plain note; set on a host-written thread note, which is read-only. */
+  kind: Schema.NullOr(NoteKind),
+  /** Host-recorded association; omitted on old wire payloads and null on unassociated historical notes. */
+  attempt: Schema.NullOr(PositiveInt).pipe(optional),
+  sessionID: Schema.NullOr(Schema.String).pipe(optional),
+  body: Schema.String,
+  timeCreated: Schema.Finite,
+}).annotate({ identifier: "Board.Note" })
+```
+
+### C121-E022 — Complete Board settings input declarations
+
+C121-S019 `packages/schema/src/board.ts` at `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; lines 718–737; UTF-8 bytes [28157,29327); excerpt SHA-256 `0a0725c9bc237937b2c91f5e007d48f36ec0890a5f30c836d21f158ae254e913`.
+
+```typescript
+/** Target date, budget and review settings of a project; omitted fields stay, null clears one. Owner route. */
+export const SettingsInput = Schema.Struct({
+  target_date: Schema.NullOr(Schema.Finite).pipe(optional),
+  budget_usd: Schema.NullOr(Schema.Finite.check(Schema.isGreaterThanOrEqualTo(0))).pipe(optional),
+  review_tier: Schema.NullOr(Schema.String).pipe(optional),
+  review_accepted_unavailable: Schema.NullOr(Schema.Array(Schema.String)).pipe(optional),
+  reason: Schema.String.pipe(optional),
+}).annotate({ identifier: "Board.SettingsInput" })
+export type SettingsInput = typeof SettingsInput.Type
+
+/** The same settings as a Maestro tool call. */
+export const SettingsToolInput = Schema.Struct({
+  project: Key,
+  target_date: Schema.NullOr(Schema.Finite).pipe(optional),
+  budget_usd: Schema.NullOr(Schema.Finite.check(Schema.isGreaterThanOrEqualTo(0))).pipe(optional),
+  review_tier: Schema.NullOr(Schema.String).pipe(optional),
+  review_accepted_unavailable: Schema.NullOr(Schema.Array(Schema.String)).pipe(optional),
+  reason: Reason,
+}).annotate({ identifier: "Board.SettingsToolInput" })
+export type SettingsToolInput = typeof SettingsToolInput.Type
+```
+
+### C121-E023 — Complete Step namespace: started, ended and failed
+
+C121-S020 `packages/schema/src/session-event.ts` at `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; lines 206–256; UTF-8 bytes [5225,6704); excerpt SHA-256 `5e56e077be71d70715e1e2cd45e81505d983194ff5aed054aba5f762add0eaeb`.
+
+```typescript
+export namespace Step {
+  export const Started = Event.define({
+    type: "session.next.step.started",
+    ...options,
+    schema: {
+      ...Base,
+      assistantMessageID: SessionMessage.ID,
+      agent: Schema.String,
+      model: Model.Ref,
+      snapshot: Schema.String.pipe(optional),
+    },
+  })
+  export type Started = typeof Started.Type
+
+  export const Ended = Event.define({
+    type: "session.next.step.ended",
+    ...stepSettlementOptions,
+    schema: {
+      ...Base,
+      assistantMessageID: SessionMessage.ID,
+      finish: Schema.String,
+      cost: Schema.Finite,
+      costSource: SessionMessage.CostSource.pipe(optional),
+      /** Absent in historical events: billing availability was not captured. */
+      usageKnown: Schema.Boolean.pipe(optional),
+      tokens: Schema.Struct({
+        input: Schema.Finite,
+        output: Schema.Finite,
+        reasoning: Schema.Finite,
+        cache: Schema.Struct({
+          read: Schema.Finite,
+          write: Schema.Finite,
+        }),
+      }).annotate({ identifier: "SessionStepTokens" }),
+      snapshot: Schema.String.pipe(optional),
+      files: Schema.Array(RelativePath).pipe(optional),
+    },
+  })
+  export type Ended = typeof Ended.Type
+
+  export const Failed = Event.define({
+    type: "session.next.step.failed",
+    ...stepSettlementOptions,
+    schema: {
+      ...Base,
+      assistantMessageID: SessionMessage.ID,
+      error: UnknownError,
+    },
+  })
+  export type Failed = typeof Failed.Type
+}
+```
+
+### C121-E024 — Maestro imports and explicit Review re-export
+
+C121-S021 `packages/schema/src/maestro-event.ts` at `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; lines 1–13; UTF-8 bytes [0,415); excerpt SHA-256 `26df220d84b6464d3719c82ae87379837c78129ed6dce2e81b284411b50ebd3c`.
+
+```typescript
+export * as MaestroEvent from "./maestro-event"
+
+import { Event } from "./event"
+import { Schema } from "effect"
+import { NonNegativeInt, optional, statics } from "./schema"
+import { MaestroContext } from "./maestro-context"
+import { Review } from "./maestro-review"
+import { RelayArm } from "./relay-arm"
+import { UpstreamAttribution } from "./upstream-attribution"
+
+export { Review }
+
+export namespace Approval {
+```
+
+### C121-E025 — Complete Maestro event inventories; extracted Review implementation remains outside this evidence
+
+C121-S021 `packages/schema/src/maestro-event.ts` at `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; lines 679–710; UTF-8 bytes [24831,25699); excerpt SHA-256 `685d0020cea2c7df5a6dd1e1217f0c0724af4cf287501aaee3072c4b65651adf`.
+

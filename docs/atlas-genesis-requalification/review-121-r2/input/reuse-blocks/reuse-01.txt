@@ -1,0 +1,820 @@
+# S1-121-R2 — complete reconstructed prior public content
+
+These are newly reconstructed literal evidence inputs for new reviewer identities. No prior semantic votes or prior reviewer memory are transferred. The original S1-121 packet remains unchanged. All 207 records are present in their original order; each exact evidence payload matches its recorded SHA-256 and byte length. Markdown fence separators are transport, not evidence bytes.
+
+## REUSE-118-B-01
+
+{
+  "id": "REUSE-118-B-01",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "AGENTS.md",
+    "git_blob_sha": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+    "sha256": "f87f3c732f8aafec8d02501a5f11f050c07d33d350890fb12f69d8b288b830f9",
+    "byte_length": 16583,
+    "local_source_path": "_inputs/review118-current/AGENTS.md"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 405,
+  "byte_length": 405,
+  "sha256": "d106c475e9cb2805443695dc5d251d955b070bbdc991d59c29477328a71d5fc2",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:314"
+}
+
+````
+- After changing the public Protocol or Server `HttpApi`, run `bun run generate` from `packages/client`. Do not edit `src/generated` or `src/generated-effect` directly.
+- Keep runtime dependencies directed from Schema to Core and Protocol, then from Core and Protocol to Server. Client runtime code may depend on Schema and Protocol but never Core or Server; `sdk-next` composes Client, Core, and Server.
+````
+
+## REUSE-118-B-02
+
+{
+  "id": "REUSE-118-B-02",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/package.json",
+    "git_blob_sha": "4cd0244e98ff18b5e65d3c2808196705095b6691",
+    "sha256": "ef573a29ebca082018b27e72dcaf96771daa9286d5ce8537b56d4f12126ab881",
+    "byte_length": 1006,
+    "local_source_path": "_inputs/review118-current/packages/client/package.json"
+  },
+  "byte_start": 270,
+  "byte_end_exclusive": 1004,
+  "byte_length": 734,
+  "sha256": "222ce5fd1e8a0a963ff18f63b22bafa189925bbfc9db6331a92b41748dd9d142",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:327"
+}
+
+````
+  "scripts": {
+    "generate": "bun run script/build.ts",
+    "check:generated": "bun run generate && git diff --exit-code -- src/generated src/generated-effect",
+    "test": "bun test --timeout 5000",
+    "typecheck": "tsgo --noEmit"
+  },
+  "dependencies": {
+    "@orchestra/schema": "workspace:*",
+    "@orchestra/protocol": "workspace:*"
+  },
+  "peerDependencies": {
+    "effect": "4.0.0-beta.83"
+  },
+  "peerDependenciesMeta": {
+    "effect": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@effect/platform-node": "catalog:",
+    "@orchestra/httpapi-codegen": "workspace:*",
+    "@tsconfig/bun": "catalog:",
+    "@types/bun": "catalog:",
+    "@typescript/native-preview": "catalog:",
+    "effect": "catalog:"
+  }
+````
+
+## REUSE-118-B-03
+
+{
+  "id": "REUSE-118-B-03",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/protocol/package.json",
+    "git_blob_sha": "3cc21997dfb0b33d011af7c7da765363ccd2bd44",
+    "sha256": "d90987e0a8bb7c3c4f25edbaf9aee05f1d115cd2bdb0d70851d4432095886d81",
+    "byte_length": 3951,
+    "local_source_path": "_inputs/review118-current/packages/protocol/package.json"
+  },
+  "byte_start": 3724,
+  "byte_end_exclusive": 3951,
+  "byte_length": 227,
+  "sha256": "1b49bb22aed87c1ade885231561c835a897d44424e981871a1bcba9d7a90be96",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:364"
+}
+
+````
+  "dependencies": {
+    "@orchestra/schema": "workspace:*",
+    "effect": "catalog:"
+  },
+  "devDependencies": {
+    "@tsconfig/bun": "catalog:",
+    "@types/bun": "catalog:",
+    "@typescript/native-preview": "catalog:"
+  }
+}
+````
+
+## REUSE-118-B-04
+
+{
+  "id": "REUSE-118-B-04",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/schema/package.json",
+    "git_blob_sha": "d33f9ca6cebf6ebc635cdbcd1995f55c02fba73d",
+    "sha256": "08ec98cc44da4c884d4a20a806dcc4b396fec6e97f1fd28c37557fc4b2af8c80",
+    "byte_length": 6860,
+    "local_source_path": "_inputs/review118-current/packages/schema/package.json"
+  },
+  "byte_start": 6673,
+  "byte_end_exclusive": 6860,
+  "byte_length": 187,
+  "sha256": "822dc63c1eb61dff54025f54551b71d6106fda74c6313976d1a321928d710fc5",
+  "applies_to": [
+    "s1.api.surface-disposition",
+    "s1.api.schema-contracts"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:385"
+}
+
+````
+  "dependencies": {
+    "effect": "catalog:"
+  },
+  "devDependencies": {
+    "@tsconfig/bun": "catalog:",
+    "@types/bun": "catalog:",
+    "@typescript/native-preview": "catalog:"
+  }
+}
+````
+
+## REUSE-118-B-05
+
+{
+  "id": "REUSE-118-B-05",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/server/package.json",
+    "git_blob_sha": "24d03614559dd2592d2aeca8f948df3becd38410",
+    "sha256": "d53ee1e4d2fd49d83e6d24a7810b58db8573426d5d3a8bc954c09fc149d79495",
+    "byte_length": 2550,
+    "local_source_path": "_inputs/review118-current/packages/server/package.json"
+  },
+  "byte_start": 1882,
+  "byte_end_exclusive": 2550,
+  "byte_length": 668,
+  "sha256": "7bc385433198fa05104631473801d7676762e8d57e564f5abc430f767d5cf996",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:405"
+}
+
+````
+  "dependencies": {
+    "@orchestra/core": "workspace:*",
+    "@orchestra/llm": "workspace:*",
+    "@orchestra/protocol": "workspace:*",
+    "@orchestra/rag-studio": "workspace:*",
+    "@orchestra/relay": "workspace:*",
+    "@orchestra/schema": "workspace:*",
+    "drizzle-orm": "catalog:",
+    "effect": "catalog:"
+  },
+  "devDependencies": {
+    "@effect/platform-node": "catalog:",
+    "@orchestra/client": "workspace:*",
+    "@orchestra/httpapi-codegen": "workspace:*",
+    "@orchestra/plugin": "workspace:*",
+    "@orchestra/script": "workspace:*",
+    "@tsconfig/bun": "catalog:",
+    "@types/bun": "catalog:",
+    "@typescript/native-preview": "catalog:"
+  }
+}
+````
+
+## REUSE-118-B-06
+
+{
+  "id": "REUSE-118-B-06",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/sdk-next/package.json",
+    "git_blob_sha": "7b96125b9aa768181cc99c19028659e6d9e72da3",
+    "sha256": "abcd041f5e0e271cde8f11debbd7bbe214a627474423e0c65fe2d3bce5196931",
+    "byte_length": 677,
+    "local_source_path": "_inputs/review118-current/packages/sdk-next/package.json"
+  },
+  "byte_start": 290,
+  "byte_end_exclusive": 677,
+  "byte_length": 387,
+  "sha256": "bd9c50a73f559afa1877797cbd75093310369882fa4a8304206f8f44985b6a5d",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:437"
+}
+
+````
+  "dependencies": {
+    "@orchestra/client": "workspace:*",
+    "@orchestra/core": "workspace:*",
+    "@orchestra/protocol": "workspace:*",
+    "@orchestra/schema": "workspace:*",
+    "@orchestra/server": "workspace:*",
+    "effect": "catalog:"
+  },
+  "devDependencies": {
+    "@tsconfig/bun": "catalog:",
+    "@types/bun": "catalog:",
+    "@typescript/native-preview": "catalog:"
+  }
+}
+````
+
+## REUSE-118-B-07
+
+{
+  "id": "REUSE-118-B-07",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "tooling/httpapi-codegen/package.json",
+    "git_blob_sha": "df532cc32b5b3f4dd263829de12b90c527423d36",
+    "sha256": "10393b16720f339f8cebd5fc3667945605563dd9614cb892b587c1cfdb5fe199",
+    "byte_length": 545,
+    "local_source_path": "_inputs/review118-current/tooling/httpapi-codegen/package.json"
+  },
+  "byte_start": 293,
+  "byte_end_exclusive": 545,
+  "byte_length": 252,
+  "sha256": "950e37bd87c872156bddd676d86b245efea93af3d34c82fd86da6ee5e6978ce5",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:462"
+}
+
+````
+  "dependencies": {
+    "effect": "catalog:",
+    "prettier": "3.6.2"
+  },
+  "devDependencies": {
+    "@orchestra/schema": "workspace:*",
+    "@tsconfig/bun": "catalog:",
+    "@types/bun": "catalog:",
+    "@typescript/native-preview": "catalog:"
+  }
+}
+````
+
+## REUSE-118-B-08
+
+{
+  "id": "REUSE-118-B-08",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/core/src/host.ts",
+    "git_blob_sha": "a0fc5bc9a36e50315b0ddddf4de3566555711250",
+    "sha256": "9c20433f123ac8ea41773434faaceaecfe87787143689f6862ef28e05a87cb0f",
+    "byte_length": 3802,
+    "local_source_path": "_inputs/review118-current/packages/core/src/host.ts"
+  },
+  "byte_start": 1866,
+  "byte_end_exclusive": 3679,
+  "byte_length": 1813,
+  "sha256": "2f3076690d5fe051d51b7c4d6834434369c1c32e7e9f32ffa0ea9fea03fb2a89",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:484"
+}
+
+````
+// One coordinator per process: these stay owned by the composition root.
+const reserved = [SessionExecution.node, SessionV2.node, LocationServiceMap.node, ScheduledTask.node, ScheduledTask.daemonNode]
+
+/** Flatten contributions in order; synchronous because it only validates data. */
+export function merge(contributions: ReadonlyArray<Contribution>) {
+  const duplicate = repeated(contributions.map((item) => item.id))
+  if (duplicate) throw new Error(`Host contribution id is not unique: ${duplicate}`)
+  const replacements = contributions.flatMap((item) => item.replacements ?? [])
+  const nodes = contributions.flatMap((item) => item.nodes ?? [])
+  const locationNodes = contributions.flatMap((item) => item.locationNodes ?? [])
+  const claimed = [...replacements.map(([source]) => source), ...nodes].find((node) => reserved.some((owned) => owned.name === node.name))
+  if (claimed) throw new Error(`Host contribution may not own ${claimed.name}`)
+  const node = repeated(nodes.map((item) => item.name))
+  if (node) throw new Error(`Host contribution node is not unique: ${node}`)
+  // A contributed Location node may not shadow a built-in one either; changing a built-in is a replacement.
+  const builtIn = new Set(locationServices.dependencies.map((item) => item.name))
+  const location = repeated(locationNodes.map((item) => item.name)) ?? locationNodes.find((item) => builtIn.has(item.name))?.name
+  if (location) throw new Error(`Host contribution Location node is not unique: ${location}`)
+  const [first, ...rest] = contributions.flatMap((item) => (item.references ? [item.references] : []))
+  const references: Layer.Layer<never, never, ReferenceServices> = !first ? Layer.empty : rest.length === 0 ? first : Layer.mergeAll(first, ...rest)
+  return { replacements, nodes, locationNodes, references }
+````
+
+## REUSE-118-B-09
+
+{
+  "id": "REUSE-118-B-09",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/protocol/src/api.ts",
+    "git_blob_sha": "6cc658a87209de58667cd4ddf897134305646751",
+    "sha256": "707ce39fb210ff5f9a9bfae826685a82cbe0412c2d22e1ef4859a691ca80fe02",
+    "byte_length": 8652,
+    "local_source_path": "_inputs/review118-current/packages/protocol/src/api.ts"
+  },
+  "byte_start": 3268,
+  "byte_end_exclusive": 4137,
+  "byte_length": 869,
+  "sha256": "ad1a9f7ec7fc25c9a9721d4e6f21312018155128556b6ef9878070c1c5dc16e5",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:516"
+}
+
+````
+// Protocol owns middleware placement, while Server injects concrete keys so Core service identities stay downstream.
+const makeApiFromGroup = <
+  const Group extends HttpApiGroup.Any,
+  LocationId extends HttpApiMiddleware.AnyId,
+  LocationService,
+  InboxLocationId extends HttpApiMiddleware.AnyId,
+  InboxLocationService,
+  SessionLocationId extends HttpApiMiddleware.AnyId,
+  SessionLocationService,
+>(
+  eventGroup: Group,
+  locationMiddleware: Context.Key<LocationId, LocationService>,
+  inboxLocationMiddleware: Context.Key<InboxLocationId, InboxLocationService>,
+  sessionLocationMiddleware: Context.Key<SessionLocationId, SessionLocationService>,
+) =>
+  HttpApi.make("server")
+    .add(HealthGroup)
+    .add(LocationGroup.middleware(locationMiddleware))
+    .add(AgentGroup.middleware(locationMiddleware))
+    .add(makeSessionGroup(sessionLocationMiddleware))
+````
+
+## REUSE-118-B-10
+
+{
+  "id": "REUSE-118-B-10",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/protocol/src/api.ts",
+    "git_blob_sha": "6cc658a87209de58667cd4ddf897134305646751",
+    "sha256": "707ce39fb210ff5f9a9bfae826685a82cbe0412c2d22e1ef4859a691ca80fe02",
+    "byte_length": 8652,
+    "local_source_path": "_inputs/review118-current/packages/protocol/src/api.ts"
+  },
+  "byte_start": 6510,
+  "byte_end_exclusive": 7242,
+  "byte_length": 732,
+  "sha256": "09715b2a27988e8dfa7d4f02787d5e0818433f99b472957448722dfa4acddeb4",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:541"
+}
+
+````
+    // Last-applied middleware runs first: authenticate before caller-selected Location construction.
+    .add(makeCapabilityOperatorGroup(locationMiddleware))
+    .add(makeCapabilityConnectionsGroup(locationMiddleware))
+    .add(makeCapabilityArtifactsGroup(locationMiddleware))
+    .add(makeCapabilitySchedulesGroup(locationMiddleware))
+    .add(CapabilityContentGroup)
+    .add(InboxGroup.middleware(inboxLocationMiddleware))
+    .add(ActivityGroup)
+    .annotateMerge(
+      OpenApi.annotations({
+        title: "orchestra HttpApi",
+        version: "0.0.1",
+        description: "Experimental HttpApi surface for selected instance routes.",
+      }),
+    )
+    .middleware(Authorization)
+    .middleware(SchemaErrorMiddleware)
+````
+
+## REUSE-118-B-11
+
+{
+  "id": "REUSE-118-B-11",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/protocol/src/api.ts",
+    "git_blob_sha": "6cc658a87209de58667cd4ddf897134305646751",
+    "sha256": "707ce39fb210ff5f9a9bfae826685a82cbe0412c2d22e1ef4859a691ca80fe02",
+    "byte_length": 8652,
+    "local_source_path": "_inputs/review118-current/packages/protocol/src/api.ts"
+  },
+  "byte_start": 8233,
+  "byte_end_exclusive": 8652,
+  "byte_length": 419,
+  "sha256": "baf92f9f6f6569bd6c03dc513ea73cea6d0af6563aeee5a61db769d4b8331400",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:563"
+}
+
+````
+>(options: {
+  readonly locationMiddleware: Context.Key<LocationId, LocationService>
+  readonly inboxLocationMiddleware: Context.Key<InboxLocationId, InboxLocationService>
+  readonly sessionLocationMiddleware: Context.Key<SessionLocationId, SessionLocationService>
+}) =>
+  makeApiFromGroup(
+    EventGroup,
+    options.locationMiddleware,
+    options.inboxLocationMiddleware,
+    options.sessionLocationMiddleware,
+  )
+````
+
+## REUSE-118-B-12
+
+{
+  "id": "REUSE-118-B-12",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/src/contract.ts",
+    "git_blob_sha": "d7bbcd221a31238cdd8fcbba354d608fb68a81a2",
+    "sha256": "e2958c1aa94eedc1ca06cdcb572d2854f8d8bd6cbf0ae8fa13c474948ebfcb18",
+    "byte_length": 4957,
+    "local_source_path": "_inputs/review118-current/packages/client/src/contract.ts"
+  },
+  "byte_start": 205,
+  "byte_end_exclusive": 952,
+  "byte_length": 747,
+  "sha256": "7f010884d4c7f27b5e2b5af56eedaae028275dad7c0b4ff3f54ad86abec44934",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:585"
+}
+
+````
+class LocationMiddleware extends HttpApiMiddleware.Service<LocationMiddleware>()(
+  "@orchestra/client/LocationMiddleware",
+  { error: InvalidRequestError },
+) {}
+
+class InboxLocationMiddleware extends HttpApiMiddleware.Service<InboxLocationMiddleware>()(
+  "@orchestra/client/InboxLocationMiddleware",
+  { error: InvalidRequestError },
+) {}
+
+class SessionLocationMiddleware extends HttpApiMiddleware.Service<SessionLocationMiddleware>()(
+  "@orchestra/client/SessionLocationMiddleware",
+  { error: [InvalidRequestError, SessionNotFoundError] },
+) {}
+
+export const ClientApi = makeDefaultApi({
+  locationMiddleware: LocationMiddleware,
+  inboxLocationMiddleware: InboxLocationMiddleware,
+  sessionLocationMiddleware: SessionLocationMiddleware,
+})
+````
+
+## REUSE-118-B-13
+
+{
+  "id": "REUSE-118-B-13",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/src/contract.ts",
+    "git_blob_sha": "d7bbcd221a31238cdd8fcbba354d608fb68a81a2",
+    "sha256": "e2958c1aa94eedc1ca06cdcb572d2854f8d8bd6cbf0ae8fa13c474948ebfcb18",
+    "byte_length": 4957,
+    "local_source_path": "_inputs/review118-current/packages/client/src/contract.ts"
+  },
+  "byte_start": 4662,
+  "byte_end_exclusive": 4957,
+  "byte_length": 295,
+  "sha256": "084114d5eb12240c6750e66d2f6774712a21eee2c89986ce958744c94bd64c01",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:625"
+}
+
+````
+// Raw transfers use the handwritten streaming adapter; JSON metadata/admission stay generated.
+export const omitEndpoints = new Set([
+  "pty.connect",
+  "pty.connectToken",
+  "actions.transfer.read",
+  "actions.transfer.upload",
+  "capability.artifact.content",
+  "capability.content.read",
+])
+````
+
+## REUSE-118-B-14
+
+{
+  "id": "REUSE-118-B-14",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/server/src/api.ts",
+    "git_blob_sha": "aaca192905ac5a35bce566873cc33fe2afbe58bd",
+    "sha256": "b3a8f5e4d929bd2a27b370c29205c514d52ef6e75fd9342460c7d076dc71fe6a",
+    "byte_length": 428,
+    "local_source_path": "_inputs/review118-current/packages/server/src/api.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 428,
+  "byte_length": 428,
+  "sha256": "b3a8f5e4d929bd2a27b370c29205c514d52ef6e75fd9342460c7d076dc71fe6a",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:645"
+}
+
+````
+import { makeDefaultApi } from "@orchestra/protocol/api"
+import { InboxLocationMiddleware } from "./inbox-location"
+import { LocationMiddleware } from "./location"
+import { SessionLocationMiddleware } from "./middleware/session-location"
+
+export const Api = makeDefaultApi({
+  locationMiddleware: LocationMiddleware,
+  inboxLocationMiddleware: InboxLocationMiddleware,
+  sessionLocationMiddleware: SessionLocationMiddleware,
+})
+````
+
+## REUSE-118-B-15
+
+{
+  "id": "REUSE-118-B-15",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/schema/AGENTS.md",
+    "git_blob_sha": "2dc577ff394a02b4c6812d78e23ef43da869f850",
+    "sha256": "515ca4cf2fbacb438bbb24c457e33103d212ab2398a9992617c99bae89398c18",
+    "byte_length": 6040,
+    "local_source_path": "_inputs/review118-current/packages/schema/AGENTS.md"
+  },
+  "byte_start": 294,
+  "byte_end_exclusive": 2001,
+  "byte_length": 1707,
+  "sha256": "f8c33030772fcb40a62d3beaa611e41f694815a95d25f5aa1f28c74953b31298",
+  "applies_to": [
+    "s1.api.surface-disposition",
+    "s1.api.schema-contracts"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:717"
+}
+
+````
+- Preserve the dependency direction: `@orchestra/schema <- @orchestra/protocol <- @orchestra/server`.
+- Schema values should be serializable contract definitions, not service implementations or runtime registries.
+- A domain may keep a minimal public wire contract here when SDK generation needs it, but do not move the broader runtime model into Schema just because an event is public. `plugin.added` is the current example: Schema may own the minimum browser-safe event payload, while plugin runtime behavior stays outside Schema.
+- The root barrel exports canonical current domain contracts. Specialized event modules, manifests, and infrastructure modules use direct entrypoints instead of becoming first-class root exports.
+
+## Naming
+
+- Contracts are unversioned: use names like `Session`, `Permission`, `Question`, and identifiers like `Permission.Request`.
+- Do not preserve `V2` as the permanent name for the replacement architecture, and do not add it to new contracts. Some shipped identifiers still carry it, for example the `AgentV2.ID` brand and `AgentV2.Info` identifier in `agent.ts`, the `ModelV2.*` ones in `model.ts`, `SessionV2.Info` in `session.ts` and `QuestionV2.*` in `question.ts`. Those strings are visible in the wire format and the generated clients, so rename one only as a deliberate contract change that runs `bun run generate` in `packages/client` and updates its stored data; never as a drive-by cleanup.
+- There is no legacy contract subtree. Old stored rows that need reading are decoded privately by the package that imports them (Core's legacy transcript decoder), never through Schema.
+- `@orchestra/protocol` and `@orchestra/sdk-next` are current `/api/...` surfaces.
+````
+
+## REUSE-118-B-16
+
+{
+  "id": "REUSE-118-B-16",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/schema/AGENTS.md",
+    "git_blob_sha": "2dc577ff394a02b4c6812d78e23ef43da869f850",
+    "sha256": "515ca4cf2fbacb438bbb24c457e33103d212ab2398a9992617c99bae89398c18",
+    "byte_length": 6040,
+    "local_source_path": "_inputs/review118-current/packages/schema/AGENTS.md"
+  },
+  "byte_start": 2013,
+  "byte_end_exclusive": 2685,
+  "byte_length": 672,
+  "sha256": "6560d37401712ddff1691fd171e12e5bb63d256778865ada24d6ce48db9bd6b6",
+  "applies_to": [
+    "s1.api.surface-disposition",
+    "s1.api.schema-contracts"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:733"
+}
+
+````
+- Add an event to a public manifest only when a current client needs it.
+- Preserve a single canonical event definition. Do not duplicate definitions for generation convenience.
+
+## Module Shape
+
+- Use one canonical exported value for each contract. Avoid bridge aliases such as `PluginID`, `PluginEvent`, `PtyInfo`, `PtyEvent`, and `SessionTodoInfo`.
+- Prefer importing the schema module namespace and reading canonical members, for example `Plugin.ID` or `SessionTodo.Info`.
+- Core may compose Schema contracts with runtime behavior into a deliberate domain facade, but the facade must re-export the exact canonical Schema value. Do not create a second schema identity.
+````
+
+## REUSE-118-B-17
+
+{
+  "id": "REUSE-118-B-17",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/schema/AGENTS.md",
+    "git_blob_sha": "2dc577ff394a02b4c6812d78e23ef43da869f850",
+    "sha256": "515ca4cf2fbacb438bbb24c457e33103d212ab2398a9992617c99bae89398c18",
+    "byte_length": 6040,
+    "local_source_path": "_inputs/review118-current/packages/schema/AGENTS.md"
+  },
+  "byte_start": 4349,
+  "byte_end_exclusive": 4632,
+  "byte_length": 283,
+  "sha256": "97c0ecfa8bf41cd63f0c5c061f0817d5538fdac003ed0aad66632f08100225f4",
+  "applies_to": [
+    "s1.api.surface-disposition",
+    "s1.api.schema-contracts"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:746"
+}
+
+````
+- Public Schema contracts are readonly by default.
+- Do not use `Schema.mutable(...)` in public contracts for runtime convenience.
+- Runtime code that needs mutation should opt in at the boundary with `Types.DeepMutable`, a purpose-built draft type, or another explicit mutable API.
+````
+
+## REUSE-118-C-01
+
+{
+  "id": "REUSE-118-C-01",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/README.md",
+    "git_blob_sha": "fb3e4ba5c2ee79adb82a9fd088f80b5e769f1db7",
+    "sha256": "a47aaa9181805b95fc97d825a1612015321fee558863372ab547a9a9876af3b7",
+    "byte_length": 3210,
+    "local_source_path": "_inputs/review118-current/packages/client/README.md"
+  },
+  "byte_start": 547,
+  "byte_end_exclusive": 954,
+  "byte_length": 407,
+  "sha256": "eef98477b0922cf6c949a16958b33121e4efefd4ee64d0e3ed558992b3ff8934",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:819"
+}
+
+````
+- `@orchestra/client`: Promise client over `fetch`, with no Effect runtime dependency.
+- `@orchestra/client/effect`: Effect client over an environment-provided `HttpClient`; safe to bundle for the browser. It re-exports canonical Schema types such as `Session.ID`, `Location.Ref` and `Prompt`.
+- `@orchestra/client/contract`: the client-local API projection (`src/contract.ts`) that the generator compiles.
+````
+
+## REUSE-118-C-02
+
+{
+  "id": "REUSE-118-C-02",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/README.md",
+    "git_blob_sha": "fb3e4ba5c2ee79adb82a9fd088f80b5e769f1db7",
+    "sha256": "a47aaa9181805b95fc97d825a1612015321fee558863372ab547a9a9876af3b7",
+    "byte_length": 3210,
+    "local_source_path": "_inputs/review118-current/packages/client/README.md"
+  },
+  "byte_start": 1348,
+  "byte_end_exclusive": 1759,
+  "byte_length": 411,
+  "sha256": "914bdb8d7325be266d1b41cbf974b6713463e3f2b67a7129be70151956df85bb",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-118-r1/requests/message-C.txt:fence:9"
+}
+
+````
+Promise event streams parse incrementally and preserve valid event payloads without a fixed frame-size ceiling, like the current Effect event decoder and Promise JSON transport. This is not a bounded-memory guarantee: an incomplete frame or a large payload can retain substantial memory. Cancel the request with its `AbortSignal`, or end iteration, to close the reader. Neither client reconnects automatically.
+````
+
+## REUSE-118-C-03
+
+{
+  "id": "REUSE-118-C-03",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/README.md",
+    "git_blob_sha": "fb3e4ba5c2ee79adb82a9fd088f80b5e769f1db7",
+    "sha256": "a47aaa9181805b95fc97d825a1612015321fee558863372ab547a9a9876af3b7",
+    "byte_length": 3210,
+    "local_source_path": "_inputs/review118-current/packages/client/README.md"
+  },
+  "byte_start": 1775,
+  "byte_end_exclusive": 2087,
+  "byte_length": 312,
+  "sha256": "71e336e48595d0c1a6f7e4b92373819a10adb6998d63a1b9ee7f4a4a92f3a2f2",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "review-118-r1/requests/message-C.txt:fence:12"
+}
+
+````
+`script/build.ts` compiles `ClientApi` from `src/contract.ts`, which composes Protocol with client-local middleware tags, group and method names, and an omission set. Raw file reads and PTY WebSocket operations are omitted; their transports are separate. Tests compare the projection with Server's concrete API.
+````
+
+## REUSE-118-C-04
+
+{
+  "id": "REUSE-118-C-04",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/src/index.ts",
+    "git_blob_sha": "b411540241e98e995b9a43cf9dbdf82f31d0ee62",
+    "sha256": "8c26a3c448b739797ee01fa55d2766815e1591a89149360b501b7022a7f6c69a",
+    "byte_length": 280,
+    "local_source_path": "_inputs/review118-current/packages/client/src/index.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 280,
+  "byte_length": 280,
+  "sha256": "8c26a3c448b739797ee01fa55d2766815e1591a89149360b501b7022a7f6c69a",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:852"
+}
+
+````
+export * from "./generated/index"
+export type { EventsSubscribeOutput as OrchestraEvent } from "./generated/types"
+export { ActionsTransferError, makeActionsTransfer } from "./actions-transfer"
+export { makeModelExecutionQuery, type ModelExecutionState } from "./model-execution"
+````
+
+## REUSE-118-C-05
+
+{
+  "id": "REUSE-118-C-05",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "path": "packages/client/src/wire.ts",
+    "git_blob_sha": "7891cecf4191e3935712a7f2dfcd3b8d6594c4f1",
+    "sha256": "bff79eb1591e7b7f24b2c995b6ddf473fa2992f81df51cb70f5f8a91c370aa52",
+    "byte_length": 539,
+    "local_source_path": "_inputs/review118-current/packages/client/src/wire.ts"
+  },
+  "byte_start": 0,
+  "byte_end_exclusive": 539,
+  "byte_length": 539,
+  "sha256": "bff79eb1591e7b7f24b2c995b6ddf473fa2992f81df51cb70f5f8a91c370aa52",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-request-118.md:fence:893"
+}
+
+````
+import type { SessionEvent } from "@orchestra/schema/session-event"
+import type { AtlasWorkspaceImpactResponse } from "@orchestra/protocol/groups/atlas"
+import type { Schema } from "effect"
+
+export type SessionEventEncoded = Schema.Codec.Encoded<typeof SessionEvent.Durable>
+
+// HttpApi's Json wrapper widens Encoded to Schema.Json. Use the same pre-transport
+// schema as the endpoint so the generated Client retains precise wire fields.
+export type AtlasWorkspaceImpactEncoded = Schema.Codec.Encoded<typeof AtlasWorkspaceImpactResponse>
+````

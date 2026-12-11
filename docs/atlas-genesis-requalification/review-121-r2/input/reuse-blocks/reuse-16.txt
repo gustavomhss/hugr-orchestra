@@ -1,0 +1,54 @@
+
+## REUSE-120-HREADS-24
+
+{
+  "id": "REUSE-120-HREADS-24",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json",
+    "git_blob_sha": "4d8825b9905a31e42ea6eeca82c40955350ab883",
+    "sha256": "b803b166faa49ddbcf033f383e44fa55d12356cddabbf2f3de59c980b5ebd032",
+    "byte_length": 23506,
+    "local_source_path": "_work/review120-capture/hist-reading-classification.source"
+  },
+  "byte_start": 23358,
+  "byte_end_exclusive": 23426,
+  "byte_length": 68,
+  "sha256": "70531efb5e1731521292938afecbba02cd65bb8da23991ce0e7a4b7828dd7836",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.json:X138:subrange"
+}
+
+````
+"tooling/httpapi-codegen/src/index.ts": "captured_full_source_read",
+````
+
+## REUSE-120-HREADS-25
+
+{
+  "id": "REUSE-120-HREADS-25",
+  "kind": "PREVIOUSLY_DELIVERED_LITERAL_SOURCE_RANGE",
+  "source": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/b/reading-classification.json",
+    "git_blob_sha": "4d8825b9905a31e42ea6eeca82c40955350ab883",
+    "sha256": "b803b166faa49ddbcf033f383e44fa55d12356cddabbf2f3de59c980b5ebd032",
+    "byte_length": 23506,
+    "local_source_path": "_work/review120-capture/hist-reading-classification.source"
+  },
+  "byte_start": 23431,
+  "byte_end_exclusive": 23499,
+  "byte_length": 68,
+  "sha256": "c227742b0c216131c7cac75a377247a8115da9fe66b676eaa41fc3bba9bd8bf2",
+  "applies_to": [
+    "s1.api.surface-disposition"
+  ],
+  "reconstructed_from": "s1-review-supplement-120.json:X139:subrange"
+}
+
+````
+"tooling/httpapi-codegen/src/layout.ts": "captured_full_source_read"
+````

@@ -1,0 +1,829 @@
+```typescript
+export * as SessionStatusEvent from "./session-status-event"
+
+import { Schema } from "effect"
+import { optional } from "./schema"
+import { Event } from "./event"
+import { NonNegativeInt } from "./schema"
+import { SessionID } from "./session-id"
+
+export const Info = Schema.Union([
+  Schema.Struct({
+    type: Schema.Literal("idle"),
+  }),
+  Schema.Struct({
+    type: Schema.Literal("retry"),
+    attempt: NonNegativeInt,
+    message: Schema.String,
+    action: optional(
+      Schema.Struct({
+        reason: Schema.String,
+        provider: Schema.String,
+        title: Schema.String,
+        message: Schema.String,
+        label: Schema.String,
+        link: optional(Schema.String),
+      }),
+    ),
+    next: NonNegativeInt,
+  }),
+  Schema.Struct({
+    type: Schema.Literal("busy"),
+  }),
+]).annotate({ identifier: "SessionStatus" })
+export type Info = Schema.Schema.Type<typeof Info>
+
+export const Status = Event.define({
+  type: "session.status",
+  schema: {
+    sessionID: SessionID,
+    status: Info,
+  },
+})
+
+// deprecated
+export const Idle = Event.define({
+  type: "session.idle",
+  schema: {
+    sessionID: SessionID,
+  },
+})
+
+export const Definitions = Event.inventory(Status, Idle)
+```
+
+### C121-E008 — Complete literal file
+
+C121-S008 `packages/schema/src/agent.ts` at `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; lines 1–67; UTF-8 bytes [0,2822); excerpt SHA-256 `1428e30e5abf77a0c2c5de85a1e866d211c61daa630bb701438969d7c8f1d8bd`.
+
+```typescript
+export * as Agent from "./agent"
+
+import { Schema } from "effect"
+import { optional } from "./schema"
+import { Model } from "./model"
+import { Permission } from "./permission"
+import { Provider } from "./provider"
+import { PositiveInt, statics } from "./schema"
+
+export const ID = Schema.String.pipe(Schema.brand("AgentV2.ID"))
+export type ID = typeof ID.Type
+
+export const Color = Schema.Union([
+  Schema.String.check(Schema.isPattern(/^#[0-9a-fA-F]{6}$/)),
+  Schema.Literals(["primary", "secondary", "accent", "success", "warning", "error", "info"]),
+]).annotate({ identifier: "Agent.Color" })
+export type Color = typeof Color.Type
+
+// A bundled picture (`lib:<slug>`) or an uploaded raster image inlined as a data URL. SVG is refused: it can carry
+// script, and the app renders this value as an image source.
+export const Avatar = Schema.String.check(
+  Schema.isPattern(/^(lib:[a-z0-9][a-z0-9_-]{0,63}|data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2})$/),
+  Schema.isMaxLength(200_000),
+).annotate({ identifier: "Agent.Avatar" })
+export type Avatar = typeof Avatar.Type
+
+export interface Info extends Schema.Schema.Type<typeof Info> {}
+export const Info = Schema.Struct({
+  id: ID,
+  /** Display label; the id stays the address. */
+  name: Schema.String.pipe(optional),
+  /** Runtime-managed agents keep their mode and identity; configuration can customize their other settings. */
+  native: Schema.Boolean.pipe(optional),
+  engine: Schema.Literals(["orchestra", "claude-code"]).pipe(optional),
+  model: Model.Ref.pipe(optional),
+  request: Provider.Request,
+  system: Schema.String.pipe(optional),
+  description: Schema.String.pipe(optional),
+  mode: Schema.Literals(["subagent", "primary", "all"]),
+  hidden: Schema.Boolean,
+  color: Color.pipe(optional),
+  avatar: Avatar.pipe(optional),
+  steps: PositiveInt.pipe(optional),
+  /**
+   * The skill tree packaged with this agent, read from its own tree rather than the project's catalog. Each node is a
+   * directory with a `SKILL.md`, named by its path; nodes come depth first and a child names its `parent`.
+   */
+  skills: Schema.Array(
+    Schema.Struct({
+      name: Schema.String,
+      description: Schema.String.pipe(optional),
+      /** When to open the node; a root has none. */
+      when: Schema.String.pipe(optional),
+      parent: Schema.String.pipe(optional),
+    }),
+  ).pipe(optional),
+  /** The pinned engine set the agent's commands run with: the backend toolkit or the research toolkit. */
+  toolkit: Schema.Literals(["backend", "research"]).pipe(optional),
+  permissions: Permission.Ruleset,
+})
+  .annotate({ identifier: "AgentV2.Info" })
+  .pipe(
+    statics((schema) => ({
+      empty: (id: ID) =>
+        schema.make({ id, native: false, request: { headers: {}, body: {} }, mode: "all", hidden: false, permissions: [] }),
+    })),
+  )
+```
+
+### C121-E009 — Complete literal file
+
+C121-S009 `packages/schema/src/llm.ts` at `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; lines 1–49; UTF-8 bytes [0,2089); excerpt SHA-256 `2e4674f0231cffde58ad8a84620a96e7af159e397022a41f3948a60023e78efa`.
+
+```typescript
+export * as LLM from "./llm"
+
+import { Schema } from "effect"
+import { optional } from "./schema"
+
+export class GenerationOptions extends Schema.Class<GenerationOptions>("LLM.GenerationOptions")({
+  maxTokens: Schema.optional(Schema.Number),
+  temperature: Schema.optional(Schema.Number),
+  topP: Schema.optional(Schema.Number),
+  topK: Schema.optional(Schema.Number),
+  frequencyPenalty: Schema.optional(Schema.Number),
+  presencePenalty: Schema.optional(Schema.Number),
+  seed: Schema.optional(Schema.Number),
+  stop: Schema.optional(Schema.Array(Schema.String)),
+}) {}
+
+export namespace GenerationOptions {
+  export type Input = GenerationOptions | ConstructorParameters<typeof GenerationOptions>[0]
+
+  /** Normalize generation option input into the canonical `GenerationOptions` class. */
+  export const make = (input: Input = {}) => (input instanceof GenerationOptions ? input : new GenerationOptions(input))
+}
+
+export const ProviderOptions = Schema.Record(Schema.String, Schema.Record(Schema.String, Schema.Unknown))
+export type ProviderOptions = Schema.Schema.Type<typeof ProviderOptions>
+
+export const ProviderMetadata = Schema.Record(Schema.String, Schema.Record(Schema.String, Schema.Unknown)).annotate({
+  identifier: "LLM.ProviderMetadata",
+})
+export type ProviderMetadata = Schema.Schema.Type<typeof ProviderMetadata>
+
+export interface ToolTextContent extends Schema.Schema.Type<typeof ToolTextContent> {}
+export const ToolTextContent = Schema.Struct({
+  type: Schema.Literal("text"),
+  text: Schema.String,
+}).annotate({ identifier: "Tool.TextContent" })
+
+export interface ToolFileContent extends Schema.Schema.Type<typeof ToolFileContent> {}
+export const ToolFileContent = Schema.Struct({
+  type: Schema.Literal("file"),
+  uri: Schema.String,
+  mime: Schema.String,
+  name: optional(Schema.String),
+}).annotate({ identifier: "Tool.FileContent" })
+
+export const ToolContent = Schema.Union([ToolTextContent, ToolFileContent])
+  .pipe(Schema.toTaggedUnion("type"))
+  .annotate({ identifier: "LLM.ToolContent" })
+export type ToolContent = Schema.Schema.Type<typeof ToolContent>
+```
+
+### C121-E010 — Complete literal file
+
+C121-S010 `packages/schema/src/model.ts` at `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; lines 1–109; UTF-8 bytes [0,3225); excerpt SHA-256 `ec20224d23df14ed691f438718c5c69afeae29adff3724ca791edfbf09a3a718`.
+
+```typescript
+export * as Model from "./model"
+
+import { Schema } from "effect"
+import { optional } from "./schema"
+import { Provider } from "./provider"
+import { GenerationOptions, ProviderOptions } from "./llm"
+import { statics } from "./schema"
+
+export const ID = Schema.String.pipe(Schema.brand("ModelV2.ID"))
+export type ID = typeof ID.Type
+
+export const VariantID = Schema.String.pipe(Schema.brand("VariantID"))
+export type VariantID = typeof VariantID.Type
+
+export const Ref = Schema.Struct({
+  id: ID,
+  providerID: Provider.ID,
+  variant: VariantID.pipe(optional),
+}).annotate({ identifier: "Model.Ref" })
+export interface Ref extends Schema.Schema.Type<typeof Ref> {}
+
+export const Family = Schema.String.pipe(Schema.brand("Family"))
+export type Family = typeof Family.Type
+
+export interface Capabilities extends Schema.Schema.Type<typeof Capabilities> {}
+export const Capabilities = Schema.Struct({
+  tools: Schema.Boolean,
+  input: Schema.Array(Schema.String),
+  output: Schema.Array(Schema.String),
+}).annotate({ identifier: "Model.Capabilities" })
+
+export interface Cost extends Schema.Schema.Type<typeof Cost> {}
+export const Cost = Schema.Struct({
+  tier: Schema.Struct({
+    type: Schema.Literal("context"),
+    size: Schema.Int,
+  }).pipe(optional),
+  input: Schema.Finite,
+  output: Schema.Finite,
+  cache: Schema.Struct({
+    read: Schema.Finite,
+    write: Schema.Finite,
+  }),
+}).annotate({ identifier: "Model.Cost" })
+
+export const Api = Schema.Union([
+  Schema.Struct({
+    id: ID,
+    ...Provider.AISDK.fields,
+  }),
+  Schema.Struct({
+    id: ID,
+    ...Provider.Native.fields,
+  }),
+])
+  .pipe(Schema.toTaggedUnion("type"))
+  .annotate({ identifier: "Model.Api" })
+export type Api = typeof Api.Type
+
+export interface Info extends Schema.Schema.Type<typeof Info> {}
+export const Info = Schema.Struct({
+  id: ID,
+  providerID: Provider.ID,
+  family: Family.pipe(optional),
+  name: Schema.String,
+  api: Api,
+  capabilities: Capabilities,
+  request: Schema.Struct({
+    ...Provider.Request.fields,
+    variant: Schema.String.pipe(optional),
+  }),
+  variants: Schema.Struct({
+    id: VariantID,
+    ...Provider.Request.fields,
+    generation: GenerationOptions.annotate({ parseOptions: { onExcessProperty: "error" } }).pipe(optional),
+    providerOptions: ProviderOptions.pipe(optional),
+  }).pipe(Schema.Array),
+  time: Schema.Struct({
+    released: Schema.Finite,
+  }),
+  cost: Schema.Array(Cost),
+  status: Schema.Literals(["alpha", "beta", "deprecated", "active"]),
+  enabled: Schema.Boolean,
+  limit: Schema.Struct({
+    context: Schema.Int,
+    input: Schema.Int.pipe(optional),
+    output: Schema.Int,
+  }),
+})
+  .annotate({ identifier: "ModelV2.Info" })
+  .pipe(
+    statics((schema) => ({
+      empty: (providerID: Provider.ID, modelID: ID) =>
+        schema.make({
+          id: modelID,
+          providerID,
+          name: modelID,
+          api: { id: modelID, type: "native", settings: {} },
+          capabilities: { tools: false, input: [], output: [] },
+          request: { headers: {}, body: {} },
+          variants: [],
+          time: { released: 0 },
+          cost: [],
+          status: "active",
+          enabled: true,
+          limit: { context: 0, output: 0 },
+        }),
+    })),
+  )
+```
+
+### C121-E011 — Complete literal file
+
+C121-S011 `packages/schema/src/atlas-review.ts` at `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; lines 1–99; UTF-8 bytes [0,3726); excerpt SHA-256 `cfc6a6a376ad087322219e94488d9c0e5854c89d09701b7ae4ff0238506b875a`.
+
+```typescript
+import { Schema } from "effect"
+import { optional } from "./schema"
+
+// The wire shapes of the Atlas review routes (DECISIONS.md D31, D35), transcribing
+// modules/atlas/packages/adapter-io/src/surface/types-review.ts. An absent value is `null` on the wire, never omitted.
+// The `AtlasEmpty` unions and the write verdict are composed in atlas-screen.ts, which owns `AtlasEmpty`; this file
+// imports nothing from it, so the two modules never import each other.
+
+const Tier = Schema.Literals(["T1", "T0"])
+
+export const AtlasReviewProposal = Schema.Struct({
+  id: Schema.String,
+  nodeKey: Schema.String,
+  toTier: Tier,
+  reason: Schema.String,
+  by: Schema.String,
+  at: Schema.String,
+}).annotate({ identifier: "AtlasReviewProposal" })
+
+export const AtlasMemoryProposal = Schema.Struct({
+  id: Schema.String,
+  member: Schema.String,
+  rule: Schema.String,
+  scope: Schema.String,
+  by: Schema.String,
+  at: Schema.String,
+}).annotate({ identifier: "AtlasMemoryProposal" })
+
+export const AtlasInterviewDraft = Schema.Struct({
+  answer: Schema.String,
+  model: Schema.String,
+  why: Schema.String,
+  by: Schema.String,
+  at: Schema.String,
+}).annotate({ identifier: "AtlasInterviewDraft" })
+
+export const AtlasInterviewQuestion = Schema.Struct({
+  id: Schema.String,
+  kind: Schema.Literals(["owner", "tier", "contested", "intent"]),
+  subject: Schema.String,
+  ask: Schema.String,
+  rank: Schema.Finite,
+  site: Schema.String,
+  options: Schema.NullOr(Schema.Array(Schema.String)),
+  nodeKey: Schema.NullOr(Schema.String),
+  draft: Schema.NullOr(AtlasInterviewDraft),
+}).annotate({ identifier: "AtlasInterviewQuestion" })
+
+export const AtlasReview = Schema.Struct({
+  state: Schema.Literal("ok"),
+  unreadable: Schema.Boolean,
+  held: Schema.Array(Schema.String),
+  proposals: Schema.Array(AtlasReviewProposal),
+  memoryProposals: Schema.Array(AtlasMemoryProposal),
+  interview: Schema.Struct({ batch: Schema.Array(AtlasInterviewQuestion), deferred: Schema.Finite }),
+}).annotate({ identifier: "AtlasReview" })
+
+export const AtlasHoldInput = Schema.Struct({ nodeKey: Schema.String })
+export const AtlasReleaseInput = Schema.Struct({ nodeKey: Schema.String })
+export const AtlasProposeInput = Schema.Struct({ nodeKey: Schema.String, toTier: Tier, reason: Schema.String })
+export const AtlasDecideInput = Schema.Struct({
+  proposalId: Schema.String,
+  verdict: Schema.Literals(["ratified", "rejected"]),
+  reason: Schema.String,
+  token: Schema.optional(Schema.String),
+  // Existing CLI/API clients may omit this; the workspace supplies the frozen reviewed fact hash.
+  expectedHash: optional(Schema.String.check(Schema.isMinLength(1), Schema.isMaxLength(4096))),
+})
+export const AtlasAnswerInput = Schema.Struct({
+  questionId: Schema.String,
+  answer: Schema.String,
+  drafted: Schema.optional(Schema.Struct({ model: Schema.String, why: Schema.String })),
+})
+export const AtlasMemoryDecideInput = Schema.Struct({
+  proposalId: Schema.String,
+  verdict: Schema.Literals(["indexed", "discarded"]),
+  rule: Schema.optional(Schema.String),
+  scope: Schema.optional(Schema.String),
+})
+export const AtlasTerritoryInput = Schema.Struct({
+  name: Schema.String,
+  owner: Schema.String,
+  tier: Schema.Literals(["T0", "T1", "T2"]),
+  globs: Schema.Array(Schema.String),
+  token: Schema.optional(Schema.String),
+})
+
+export const AtlasDelegateInput = Schema.Struct({
+  questionIds: Schema.Array(Schema.String),
+  providerID: Schema.String,
+  modelID: Schema.String,
+})
+
+export const AtlasDelegateOk = Schema.Struct({
+  state: Schema.Literal("ok"),
+  drafted: Schema.Array(
+    Schema.Struct({ questionId: Schema.String, ok: Schema.Boolean, rejected: Schema.NullOr(Schema.String) }),
+  ),
+}).annotate({ identifier: "AtlasDelegate" })
+```
+
+### C121-E012 — Complete literal file
+
+C121-S012 `packages/schema/src/atlas-screen.ts` at `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; lines 1–412; UTF-8 bytes [0,14205); excerpt SHA-256 `c03d20990083ed0b23978105c723f2a2fea07e14c96385d9a459aaf5f2b058db`.
+
+```typescript
+import { Schema } from "effect"
+import { AtlasDelegateOk, AtlasReview } from "./atlas-review"
+import { AtlasIndexOk, AtlasMineOk } from "./atlas-setup"
+import { AtlasCatalog, AtlasReadManifest, AtlasReadOperationIdentity } from "./atlas-read"
+import { optional } from "./schema"
+
+// The Atlas screen's wire shapes, shared by the legacy instance routes and the V2 server. They transcribe
+// modules/atlas/packages/adapter-io/src/surface/types.ts and types-memory.ts field for field; a repository with no
+// `.atlas/` answers `{ state: "empty" }` on every route.
+
+export const AtlasEmpty = Schema.Struct({ state: Schema.Literal("empty") }).annotate({ identifier: "AtlasEmpty" })
+
+const Strings = Schema.Array(Schema.String)
+
+export const AtlasDrift = Schema.Struct({
+  hunks: Schema.Array(Schema.Struct({ at: Schema.String, lines: Strings })),
+  stat: Schema.String,
+  commits: Schema.Array(Schema.Tuple([Schema.String, Schema.String])),
+}).annotate({ identifier: "AtlasDrift" })
+
+export const AtlasFact = Schema.Struct({
+  key: Schema.String,
+  hash: Schema.String,
+  claim: Schema.String,
+  file: Schema.String,
+  family: Schema.String,
+  tier: Schema.String,
+  scope: Schema.String,
+  derivedAt: Schema.String,
+  subtree: Schema.String,
+  obvious: Schema.NullOr(Schema.String),
+  promoted: Schema.Boolean,
+  why: Schema.NullOr(Schema.String),
+  kind: Schema.NullOr(Schema.String),
+  authoring: Schema.NullOr(Schema.String),
+  storedFreshness: Schema.NullOr(Schema.String),
+  obviousBy: Schema.NullOr(Schema.String),
+  anchor: Schema.NullOr(Schema.Struct({ kind: Schema.String, qualifiedPath: Schema.String })),
+  slot: Schema.NullOr(Schema.String),
+  seal: Schema.NullOr(Schema.String),
+  supersededBy: Schema.NullOr(Schema.String),
+  sameAs: Schema.NullOr(Strings),
+  provenance: Schema.NullOr(
+    Schema.Record(
+      Schema.String,
+      Schema.Struct({ source: Schema.String, trusted: Schema.Boolean, sha: Schema.optional(Schema.String) }),
+    ),
+  ),
+  drift: Schema.optional(AtlasDrift),
+}).annotate({ identifier: "AtlasFact" })
+
+export const AtlasOwnSnapshot = Schema.Struct({
+  status: Schema.Literals(["READY", "HOLD"]),
+  reason: Schema.NullOr(Schema.String),
+  snapshot: Schema.NullOr(Schema.String),
+  sourceRevision: Schema.NullOr(Schema.String),
+  sourcePaths: Strings,
+  units: Schema.Array(Schema.Unknown),
+  coverage: Schema.NullOr(Schema.Struct({ snapshot: Schema.String, sourceRevision: Schema.String, units: Strings })),
+  skills: Schema.Array(Schema.Struct({ path: Schema.String, size: Schema.Finite, head: Schema.String })),
+}).annotate({ identifier: "AtlasOwnSnapshot" })
+
+export const AtlasMemoryRecord = Schema.Struct({
+  eventId: Schema.String,
+  seq: Schema.Finite,
+  member: Schema.String,
+  kind: Schema.String,
+  text: Schema.String,
+  scope: Schema.NullOr(Schema.String),
+  at: Schema.NullOr(Schema.String),
+  refs: Strings,
+  entry: Schema.Unknown,
+}).annotate({ identifier: "AtlasMemoryRecord" })
+
+export const AtlasOrientationEvent = Schema.Struct({
+  eventId: Schema.String,
+  seq: Schema.Finite,
+  channel: Schema.String,
+  label: Schema.String,
+  supersedes: Strings,
+}).annotate({ identifier: "AtlasOrientationEvent" })
+
+export const AtlasTerritory = Schema.Struct({
+  name: Schema.String,
+  owner: Schema.String,
+  tier: Schema.String,
+  globs: Strings,
+}).annotate({ identifier: "AtlasTerritory" })
+
+export const AtlasGenesisDigest = Schema.String.check(Schema.isPattern(/^[0-9a-f]{64}$/))
+
+export const AtlasGenesisScope = Schema.Literals([
+  "orchestra.s1",
+  "orchestra.interfaces",
+  "orchestra.s3.agents",
+  "atlas-continuity-rag-genesis",
+  "s5-isolated-20261129",
+])
+
+export const AtlasGenesisKnowledge = Schema.Struct({
+  kind: Schema.Literal("knowledge"),
+  generation: AtlasGenesisDigest,
+  documents: Schema.Array(Schema.Struct({
+    scope: AtlasGenesisScope,
+    key: Schema.String,
+    title: Schema.String,
+    layer: Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 4 })),
+    manifest: AtlasGenesisDigest,
+    artifact: AtlasGenesisDigest,
+    result: AtlasGenesisDigest,
+    body: AtlasGenesisDigest,
+    authority: Schema.String,
+    receipt: AtlasGenesisDigest,
+    reviews: Schema.Array(Schema.Struct({
+      hash: AtlasGenesisDigest,
+      reviewer: Schema.String,
+      provenance: Schema.String,
+    })),
+    inputs: Schema.Array(Schema.Struct({ key: Schema.String, version: AtlasGenesisDigest })),
+    evidence: Strings,
+    gaps: Strings,
+    text: Schema.String,
+  })),
+}).annotate({ identifier: "AtlasGenesisKnowledge" })
+
+export const AtlasGenesisKnowledgeResult = Schema.Union([
+  Schema.Struct({ kind: Schema.Literal("not-configured") }),
+  AtlasGenesisKnowledge,
+]).annotate({ identifier: "AtlasGenesisKnowledgeResult" })
+
+export const AtlasSnapshot = Schema.Struct({
+  state: Schema.Literal("ok"),
+  // New readers always supply these. Optional on the wire keeps older servers and historical captures readable.
+  readManifest: optional(AtlasReadManifest),
+  readOperation: optional(AtlasReadOperationIdentity),
+  catalog: optional(AtlasCatalog),
+  project: Schema.String,
+  head: Schema.String,
+  builtAt: Schema.String,
+  gen: Schema.Finite,
+  stagingGen: Schema.Finite,
+  identity: Schema.NullOr(Schema.String),
+  casObjects: Schema.Finite,
+  policy: Schema.Record(Schema.String, Strings),
+  t0Keywords: Strings,
+  scip: Schema.Boolean,
+  tracked: Schema.Struct({
+    projection: Schema.Boolean,
+    cas: Schema.Finite,
+    staging: Schema.Boolean,
+    policy: Schema.Boolean,
+    memory: Schema.Boolean,
+  }),
+  sealed: Schema.Finite,
+  casAudit: Schema.Struct({
+    objects: Schema.Finite,
+    referenced: Schema.Finite,
+    missing: Schema.Finite,
+    orphan: Schema.Finite,
+  }),
+  generations: Strings,
+  abstained: Schema.Finite,
+  langs: Schema.Record(Schema.String, Schema.Finite),
+  facts: Schema.Array(AtlasFact),
+  candidates: Schema.Array(AtlasFact),
+  dependents: Schema.Record(Schema.String, Strings),
+  dependentCount: Schema.Record(Schema.String, Schema.Finite),
+  children: Schema.Record(Schema.String, Strings),
+  own: Schema.NullOr(AtlasOwnSnapshot),
+  memory: Schema.Record(Schema.String, Schema.Array(AtlasMemoryRecord)),
+  orientation: Schema.Array(AtlasOrientationEvent),
+  territories: Schema.Array(AtlasTerritory),
+}).annotate({ identifier: "AtlasSnapshot" })
+
+export const AtlasSnapshotResult = Schema.Union([AtlasEmpty, AtlasSnapshot]).annotate({
+  identifier: "AtlasSnapshotResult",
+})
+
+export const AtlasReasoningResult = Schema.Union([
+  AtlasEmpty,
+  Schema.Struct({ state: Schema.Literal("ok"), id: Schema.String, text: Schema.String }),
+  Schema.Struct({ state: Schema.Literal("missing"), id: Schema.String }),
+]).annotate({ identifier: "AtlasReasoningResult" })
+
+export const AtlasOwnResult = Schema.Union([
+  AtlasEmpty,
+  Schema.Struct({
+    state: Schema.Literal("ok"),
+    scope: Schema.String,
+    tool: Schema.String,
+    pack: Schema.Unknown,
+    readRefusal: Schema.NullOr(Schema.String),
+  }).annotate({ identifier: "AtlasOwn" }),
+]).annotate({ identifier: "AtlasOwnResult" })
+
+const AtlasPlannedLang = Schema.Struct({
+  plan: Schema.Struct({
+    lang: Schema.String,
+    tool: Schema.String,
+    args: Strings,
+    version: Schema.optional(Schema.String),
+  }),
+  files: Schema.Finite,
+})
+
+const AtlasIndexPlan = Schema.Struct({
+  scipRel: Schema.String,
+  scip: Schema.Union([
+    Schema.Struct({ kind: Schema.Literal("absent") }),
+    Schema.Struct({ kind: Schema.Literal("unreadable"), reason: Schema.String }),
+    Schema.Struct({ kind: Schema.Literal("present"), documents: Schema.Finite }),
+  ]),
+  configured: Schema.Array(AtlasPlannedLang),
+  holes: Schema.Array(AtlasPlannedLang),
+})
+
+export const AtlasHealth = Schema.Struct({
+  state: Schema.Literal("ok"),
+  actor: Schema.String,
+  provenance: Schema.Literals(["trusted", "tracked-staging", "tracked-provable"]),
+  readRefusal: Schema.NullOr(Schema.String),
+  readAdvisory: Schema.NullOr(Schema.String),
+  cas: Schema.Struct({
+    objects: Schema.Finite,
+    corrupt: Strings,
+    unreadable: Strings,
+    missing: Strings,
+    orphan: Schema.Finite,
+    referenced: Schema.Finite,
+    sound: Schema.Boolean,
+  }),
+  proofs: Schema.Struct({
+    sealedProven: Schema.Finite,
+    reProven: Schema.Finite,
+    broken: Schema.Finite,
+    unverifiable: Schema.Finite,
+    dangling: Schema.Finite,
+  }),
+  index: AtlasIndexPlan,
+  hotSet: Schema.Finite,
+}).annotate({ identifier: "AtlasHealth" })
+
+export const AtlasHealthResult = Schema.Union([AtlasEmpty, AtlasHealth]).annotate({ identifier: "AtlasHealthResult" })
+
+export const AtlasPromoteResult = Schema.Union([
+  AtlasEmpty,
+  Schema.Struct({
+    state: Schema.Literal("ok"),
+    read: Schema.Boolean,
+    refusal: Schema.optional(Schema.Literals(["contended", "unreadable", "untrusted"])),
+    candidates: Schema.Finite,
+    promoted: Schema.Finite,
+    refused: Schema.Finite,
+    rows: Schema.Array(
+      Schema.Struct({
+        nodeKey: Schema.String,
+        settled: Schema.Boolean,
+        id: Schema.optional(Schema.String),
+        rejected: Schema.optional(Schema.String),
+      }),
+    ),
+    held: Schema.optional(Strings),
+    unknown: Schema.optional(Strings),
+  }).annotate({ identifier: "AtlasPromote" }),
+]).annotate({ identifier: "AtlasPromoteResult" })
+
+/** The fields every door verdict carries (surface `AtlasVerdict`); each verdict struct adds its own `data`. */
+const VerdictFields = {
+  state: Schema.Literal("ok"),
+  ok: Schema.Boolean,
+  rejected: Schema.optional(Schema.String),
+  guidance: Schema.Struct({ next: Schema.String, invariant: Schema.String }),
+}
+
+export const AtlasDraftResult = Schema.Union([
+  AtlasEmpty,
+  Schema.Struct({
+    ...VerdictFields,
+    data: Schema.optional(
+      Schema.Struct({
+        draft: Schema.Struct({
+          fact: Schema.Unknown,
+          rev: Schema.String,
+          operation: Schema.Literals(["CREATE", "UPDATE"]),
+          route: Schema.Literals(["auto-accept", "full-ratify"]),
+          requires: Schema.optional(Schema.String),
+        }),
+        check: Schema.NullOr(
+          Schema.Struct({
+            wouldEmit: Schema.Boolean,
+            gates: Schema.Array(
+              Schema.Struct({
+                gate: Schema.Literals(["shape", "truth", "authz", "ratify"]),
+                pass: Schema.Boolean,
+                reason: Schema.optional(Schema.String),
+                remedy: Schema.optional(Schema.String),
+              }),
+            ),
+          }),
+        ),
+      }),
+    ),
+  }).annotate({ identifier: "AtlasDraft" }),
+]).annotate({ identifier: "AtlasDraftResult" })
+
+export const AtlasEmitResult = Schema.Union([
+  AtlasEmpty,
+  Schema.Struct({
+    ...VerdictFields,
+    data: Schema.optional(
+      Schema.Struct({
+        emitted: Schema.Boolean,
+        id: Schema.optional(Schema.String),
+        nodeKey: Schema.optional(Schema.String),
+        rejected: Schema.optional(Schema.String),
+      }),
+    ),
+  }).annotate({ identifier: "AtlasEmit" }),
+]).annotate({ identifier: "AtlasEmitResult" })
+
+export const AtlasLinkResult = Schema.Union([
+  AtlasEmpty,
+  Schema.Struct({
+    ...VerdictFields,
+    data: Schema.optional(
+      Schema.Struct({
+        linked: Schema.Boolean,
+        rejected: Schema.optional(Schema.String),
+        a: Schema.optional(Schema.String),
+        b: Schema.optional(Schema.String),
+        retracted: Schema.optional(Schema.Boolean),
+      }),
+    ),
+  }).annotate({ identifier: "AtlasLink" }),
+]).annotate({ identifier: "AtlasLinkResult" })
+
+export const AtlasVerifyResult = Schema.Union([
+  AtlasEmpty,
+  Schema.Struct({
+    ...VerdictFields,
+    data: Schema.optional(
+      Schema.Struct({
+        kind: Schema.Literals(["dependency", "count", "definition", "negation"]),
+        verdict: Schema.Literals(["proven", "refuted", "abstain"]),
+        reason: Schema.optional(Schema.String),
+        oracle: Schema.String,
+        target: Schema.String,
+        scope: Schema.String,
+      }),
+    ),
+  }).annotate({ identifier: "AtlasVerify" }),
+]).annotate({ identifier: "AtlasVerifyResult" })
+
+export const AtlasReviewResult = Schema.Union([AtlasEmpty, AtlasReview]).annotate({ identifier: "AtlasReviewResult" })
+
+/** Every review write (hold, release, propose, decide, answer, memory-decide, territory) answers this verdict. */
+export const AtlasReviewWriteResult = Schema.Union([
+  AtlasEmpty,
+  Schema.Struct({
+    ...VerdictFields,
+    data: Schema.optional(Schema.Struct({ id: Schema.String })),
+  }).annotate({ identifier: "AtlasReviewWrite" }),
+]).annotate({ identifier: "AtlasReviewWriteResult" })
+
+export const AtlasDelegateResult = Schema.Union([AtlasEmpty, AtlasDelegateOk]).annotate({
+  identifier: "AtlasDelegateResult",
+})
+
+export const AtlasInstall = Schema.Struct({
+  state: Schema.Literal("ok"),
+  installed: Schema.Boolean,
+  refusal: Schema.NullOr(Schema.Literals(["already-installed", "no-git", "no-actor"])),
+  actor: Schema.String,
+  scopes: Strings,
+  gitignore: Schema.NullOr(Schema.Literals(["installed", "already-present", "partial-repaired", "failed"])),
+  index: Schema.NullOr(AtlasIndexPlan),
+}).annotate({ identifier: "AtlasInstall" })
+
+export const AtlasIndexResult = Schema.Union([AtlasEmpty, AtlasIndexOk]).annotate({ identifier: "AtlasIndexResult" })
+
+export const AtlasMineResult = Schema.Union([AtlasEmpty, AtlasMineOk]).annotate({ identifier: "AtlasMineResult" })
+
+export const AtlasPromoteInput = Schema.Struct({
+  token: Schema.optional(Schema.String),
+  nodeKeys: Schema.optional(Schema.Array(Schema.String)),
+})
+export const AtlasDraftInput = Schema.Struct({
+  anchor: Schema.String,
+  slot: Schema.String,
+  claim: Schema.String,
+  supersede: Schema.optional(Schema.Boolean),
+  token: Schema.optional(Schema.String),
+})
+export const AtlasEmitInput = Schema.Struct({
+  fact: Schema.Unknown,
+  at: Schema.String,
+  token: Schema.optional(Schema.String),
+})
+export const AtlasLinkInput = Schema.Struct({
+  a: Schema.String,
+  b: Schema.String,
+  retract: Schema.optional(Schema.Boolean),
+  token: Schema.optional(Schema.String),
+})
+export const AtlasVerifyInput = Schema.Struct({
+  kind: Schema.String,
+  target: Schema.String,
+  scope: Schema.String,
+  world: Schema.optional(Schema.String),
+  min: Schema.optional(Schema.Finite),
+  exact: Schema.optional(Schema.Boolean),
+})
+```
+
+### C121-E013 — Complete literal file
+
+C121-S013 `packages/schema/src/board-queue.ts` at `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; lines 1–148; UTF-8 bytes [0,6534); excerpt SHA-256 `cf9d3b50aa410039bef59eb26ee3403efcb053b464ad5f3a09c225914972fa13`.
+
