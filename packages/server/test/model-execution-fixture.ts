@@ -1,8 +1,10 @@
 export * as ModelExecutionFixture from "./model-execution-fixture"
 
+import { expect } from "bun:test"
 import { NodeHttpServer, NodeServices } from "@effect/platform-node"
 import { AgentV2 } from "@orchestra/core/agent"
 import { Catalog } from "@orchestra/core/catalog"
+import { ClaudeCodeAccount } from "@orchestra/core/claude-code-account"
 import { CommandV2 } from "@orchestra/core/command"
 import { Database } from "@orchestra/core/database/database"
 import { Credential } from "@orchestra/core/credential"
@@ -30,6 +32,7 @@ import { Tool } from "@orchestra/core/tool/tool"
 import { tmpdir } from "@orchestra/core/test/fixture/tmpdir"
 import { testEffect } from "@orchestra/core/test/lib/effect"
 import { ModelGroup } from "@orchestra/protocol/groups/model"
+import { ProviderGroup } from "@orchestra/protocol/groups/provider"
 import { Authorization } from "@orchestra/protocol/middleware/authorization"
 import { SchemaErrorMiddleware } from "@orchestra/protocol/middleware/schema-error"
 import { Context, Deferred, Effect, Layer, Option, Schema, Stream } from "effect"
@@ -39,6 +42,7 @@ import { mkdir, realpath } from "node:fs/promises"
 import path from "node:path"
 import { ServerAuth } from "../src/auth"
 import { ModelHandler } from "../src/handlers/model"
+import { ProviderHandler } from "../src/handlers/provider"
 import { LocationMiddleware, layer } from "../src/location"
 import { authorizationLayer } from "../src/middleware/authorization"
 import { schemaErrorLayer } from "../src/middleware/schema-error"
@@ -53,6 +57,7 @@ export const state = {
   tools: 0,
   provider: 0,
   mcpServers: [] as McpProvided.Server[],
+  browserAttempt: undefined as { id: string; status: "pending" | "cancelled" } | undefined,
   wait: undefined as
     | { entered: Deferred.Deferred<void>; interrupted: Deferred.Deferred<void>; release: Deferred.Deferred<void> }
     | undefined,
@@ -63,6 +68,15 @@ const hosts = Layer.succeed(
     {
       id: "claude-code",
       stateKey: "wireFixture",
+      account: {
+        observe: Effect.succeed({ installation: "installed", authentication: "signed-in" }),
+        login: "supported",
+        signIn: {
+          kind: "browser-code",
+          start: Effect.succeed({ url: "https://login.example.test/authorize?state=fixture" }),
+          submitCode: (code) => Effect.succeed(code === "fixture#state"),
+        },
+      },
       // This fixture declares a registered host's answer. Actual Claude eligibility was verified in its own package.
       describeModel: () =>
         Effect.suspend((): Effect.Effect<ExecutionHost.Decision> => {
@@ -86,6 +100,40 @@ const hosts = Layer.succeed(
             return Stream.die("No execution during eligibility")
           }),
         ),
+    },
+    {
+      id: "wire-unqualified",
+      stateKey: "wireUnqualified",
+      providerID: ProviderV2.ID.anthropic,
+      account: { observe: Effect.die("Fictitious account probe failure"), login: "unsupported" },
+      describeModel: () => Effect.die("Account discovery must not assess model eligibility"),
+      stream: () => Stream.die("Account discovery must not execute a model"),
+    },
+    {
+      id: "wire-browser-only",
+      stateKey: "wireBrowserOnly",
+      providerID: ProviderV2.ID.anthropic,
+      account: {
+        observe: Effect.succeed({ installation: "installed", authentication: "unknown" }),
+        login: "supported",
+        signIn: {
+          kind: "browser-only",
+          start: Effect.suspend(() => {
+            if (state.browserAttempt?.status === "pending") return Effect.fail(new Error("Fixture attempt busy"))
+            const id = crypto.randomUUID()
+            state.browserAttempt = { id, status: "pending" }
+            return Effect.succeed({ id, url: "https://login.example.test/browser" })
+          }),
+          status: (id) => Effect.sync(() => state.browserAttempt?.id === id ? state.browserAttempt.status : undefined),
+          cancel: (id) => Effect.sync(() => {
+            if (state.browserAttempt?.id !== id) return undefined
+            state.browserAttempt.status = "cancelled"
+            return "cancelled" as const
+          }),
+        },
+      },
+      describeModel: () => Effect.die("Browser authorization must not assess model eligibility"),
+      stream: () => Stream.die("Browser authorization must not execute a model"),
     },
   ]),
 )
@@ -194,6 +242,7 @@ const services = Layer.unwrap(
     return AppNodeBuilder.build(
       LayerNode.group([
         Database.node,
+        ClaudeCodeAccount.node,
         Credential.node,
         Global.node,
         LocationServiceMap.node,
@@ -238,10 +287,12 @@ const currentLocation = Layer.effect(
 const routes = HttpApiBuilder.layer(
   HttpApi.make("server")
     .add(ModelGroup.middleware(LocationMiddleware))
+    .add(ProviderGroup.middleware(LocationMiddleware))
     .middleware(Authorization)
     .middleware(SchemaErrorMiddleware),
 ).pipe(
   Layer.provide(ModelHandler),
+  Layer.provide(ProviderHandler),
   Layer.provide(currentLocation),
   Layer.provide(schemaErrorLayer),
   Layer.provide(authorizationLayer),
@@ -293,6 +344,7 @@ export const setup = Effect.gen(function* () {
   state.tools = 0
   state.provider = 0
   state.mcpServers = []
+  state.browserAttempt = undefined
   state.wait = undefined
   const tmp = yield* Effect.acquireRelease(
     Effect.promise(() => tmpdir()),
@@ -349,3 +401,23 @@ export const setup = Effect.gen(function* () {
     })
   return { context, directory, location, session, sessions, database, agents, catalog, baseUrl, request, snapshot }
 })
+
+export const untouched = () =>
+  expect({
+    streams: state.streams,
+    provider: state.provider,
+    materializations: state.materializations,
+    tools: state.tools,
+  }).toEqual({ streams: 0, provider: 0, materializations: 0, tools: 0 })
+export const reachable = (fixture: Effect.Success<typeof setup>) =>
+  Effect.gen(function* () {
+    const response = yield* fixture.request("/api/model/execution", {
+      context: { type: "draft", agentID: "maestro" },
+      model: ref(),
+    })
+    expect(response.status).toBe(200) // Baseline404 is API RED, never mislabeled an original behavioral regression.
+    const wire = yield* Effect.promise(() => import("@orchestra/schema/model-execution"))
+    return yield* json(response).pipe(
+      Effect.flatMap(Schema.decodeUnknownEffect(Location.response(wire.ModelExecution.Response))),
+    )
+  })

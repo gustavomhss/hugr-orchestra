@@ -54,6 +54,7 @@ import { SessionRunnerModel } from "./model"
 import { ModelExecution } from "../../model-execution"
 import { createLLMEventPublisher } from "./publish-llm-event"
 import { createJournalPublisher } from "./journal-publisher"
+import { validateHostedStream } from "./hosted-stream"
 import { Prompt } from "../prompt"
 import { ExecutionHost } from "./execution-host"
 import { toLLMMessages } from "./to-llm-message"
@@ -140,7 +141,8 @@ const layer = Layer.effect(
       return session
     })
 
-    const engineOf = ExecutionHost.engineOf(agents, store)
+    const hosts = yield* ExecutionHost.Service
+    const engineOf = ExecutionHost.engineOf(agents, store, hosts)
 
     const getContext = Effect.fn("SessionRunner.getContext")(function* (sessionID: SessionSchema.ID) {
       return yield* store.context(sessionID)
@@ -191,7 +193,9 @@ const layer = Layer.effect(
       // A hosted input stays in the inbox until this turn can run, so restoring access can wake the same input.
       const hosted = engine ? yield* modelExecution.assertHost({ session, agent, engine }) : undefined
       const host = hosted?.host
-      const systemContextForTurn = loadSystemContext(session.id, agent, host?.id === "claude-code")
+      const orchestraTools = !host || ExecutionHost.supports(host, "orchestra-tools")
+      const nativeTools = ExecutionHost.supports(host, "native-tools")
+      const systemContextForTurn = loadSystemContext(session.id, agent, ExecutionHost.supports(host, "native-environment"))
       const initialized = yield* SessionContextEpoch.initialize(db, systemContextForTurn, session.id)
       const toolFibers = yield* FiberSet.make<void, ToolOutputStore.Error>()
       let needsContinuation = false
@@ -231,9 +235,9 @@ const layer = Layer.effect(
       const scoped = yield* store.scope(session.id)
       const isLastStep =
         attempt.terminal || currentStep >= (agent.info?.steps ?? DEFAULT_MAX_STEPS) || (scoped !== undefined && SessionScope.exhausted(scoped))
-      if (!isLastStep) yield* mcp.ready()
+      if (!isLastStep && orchestraTools) yield* mcp.ready()
       const stepTools = narrowStepTools(workflow?.view.tools, workflow?.view.tools?.mcp ? yield* mcp.toolIds() : {})
-      const materialized = isLastStep ? undefined : yield* tools.materialize([...effectiveRules, ...stepTools.hidden])
+      const materialized = isLastStep || !orchestraTools ? undefined : yield* tools.materialize([...effectiveRules, ...stepTools.hidden])
       // The scope narrows what is advertised; `settle` and `authorize` refuse the rest.
       const toolMaterialization = materialized && {
         ...materialized,
@@ -285,7 +289,7 @@ const layer = Layer.effect(
         agent: agent.id,
         model: {
           id: model ? ModelV2.ID.make(model.id) : (modelRef?.id ?? ModelV2.ID.make("default")),
-          providerID: model ? ProviderV2.ID.make(model.provider) : (modelRef?.providerID ?? ProviderV2.ID.make("anthropic")),
+          providerID: model ? ProviderV2.ID.make(model.provider) : (modelRef?.providerID ?? ExecutionHost.providerFor(host?.id, hosts) ?? ProviderV2.ID.make("unknown")),
           ...(modelVariant === undefined ? {} : { variant: modelVariant }),
         },
         snapshot: startSnapshot,
@@ -330,6 +334,7 @@ const layer = Layer.effect(
       // local call, persisted provider-executed so no continuation turn is scheduled for it.
       const execute: ExecutionHost.Turn["execute"] = (input) =>
         Effect.gen(function* () {
+          if (!orchestraTools) return { result: { type: "error" as const, value: "Host has no qualified Orchestra tool support" } }
           if (!toolMaterialization) return { result: { type: "error" as const, value: "Tools are disabled after the maximum agent steps" } }
           const call = LLMEvent.toolCall({ ...input, providerExecuted: true, providerMetadata: { orchestra: { executor: "orchestra" } } })
           yield* publish(call)
@@ -345,12 +350,15 @@ const layer = Layer.effect(
           )
           return settlement
         })
-      const authorize = createHostedAuthorization({ isLastStep, stepTools, scoped, store, sessionID: session.id,
+      const authorizeNative = createHostedAuthorization({ isLastStep, stepTools, scoped, store, sessionID: session.id,
         agentID: agent.id, toolkit: agent.info?.toolkit, mutations, permissions, tools, location, fs, scope: yield* Scope.Scope, relay,
         beforeAllow: (input) => SessionRecovery.tool(db, attempt, { callID: input.callID,
           name: input.projectedName ?? input.safety?.tool ?? input.tool, executor: "host" }),
         refused: (input) => SessionRecovery.settleTool(db, attempt, input.callID, "failed", "Authorization refused before engine handoff"),
       })
+      const authorize: ExecutionHost.Turn["authorize"] = (input) => nativeTools
+        ? authorizeNative(input)
+        : Effect.fail(new ToolSafety.Denied({ reason: "host-native-tools-unqualified" }))
       const memory = createHostedMemory(db, events, session.id)
       // Steers promoted live and not yet reported consumed; any left when the host stream ends get a turn of their own.
       const liveSteers = new Set<string>()
@@ -414,16 +422,18 @@ const layer = Layer.effect(
               ...(scoped ? { scope: scoped.scope } : {}),
               execute,
               authorize,
-              question: (input) => questions.ask({ sessionID: session.id, questions: input.questions }),
-              memory,
-              steers,
-              consumed: (id) => Effect.sync(() => void liveSteers.delete(id)),
-              notify,
-              todos: (list) => SessionTodo.write(db, events, { sessionID: session.id, todos: list }),
+              ...ExecutionHost.optionalPorts(host, {
+                question: (input) => questions.ask({ sessionID: session.id, questions: input.questions }),
+                memory,
+                steers,
+                consumed: (id) => Effect.sync(() => void liveSteers.delete(id)),
+                notify,
+                todos: (list) => SessionTodo.write(db, events, { sessionID: session.id, todos: list }),
+              }),
               state: ExecutionHost.state(db, session.id, host.stateKey),
             })
           : Stream.die("SessionRunner: no provider for this turn")
-      const providerStream = RequestAdmission.gate(source, admission,
+      const providerStream = RequestAdmission.gate(host ? validateHostedStream(host.id, source, nativeTools) : source, admission,
         host ? { provider: host.id, url: "https://hosted-engine.local", headers: {} } : undefined).pipe(
         Stream.runForEach((event) =>
           Effect.gen(function* () {
@@ -506,9 +516,7 @@ const layer = Layer.effect(
             yield* withPublication(publisher.failUnsettledTools("Tool execution interrupted"))
           }
           if (settled._tag === "Failure" && !Cause.hasInterrupts(settled.cause)) {
-            const failure = Cause.squash(settled.cause)
-            const message = failure instanceof Error ? failure.message : String(failure)
-            yield* withPublication(publisher.failUnsettledTools(`Tool execution failed: ${message}`))
+            yield* withPublication(publisher.failUnsettledTools(`Tool execution failed: ${messageOf(Cause.squash(settled.cause))}`))
           }
           const stepSettlement = publisher.stepSettlement()
           if (stepSettlement && !publisher.hasProviderError()) {
@@ -728,6 +736,7 @@ export const node = makeLocationNode({
     ReadToolFileSystem.node,
     SessionRunnerModel.node,
     ModelExecution.node,
+    ExecutionHost.node,
     SessionSubagentModels.node,
     SessionStore.node,
     Location.node,

@@ -1,5 +1,5 @@
 import { createMemo, createSignal, createUniqueId, Show } from "solid-js"
-import { createQuery, keepPreviousData } from "@tanstack/solid-query"
+import { createQuery } from "@tanstack/solid-query"
 import { Icon } from "@orchestra/ui/icon"
 import { Button } from "@orchestra/ui/button"
 import { SessionFilePanelV2, SessionFilePanelV2Empty } from "@orchestra/session-ui/v2/session-file-panel-v2"
@@ -47,15 +47,17 @@ export function SessionFileBrowserTab(props: {
   const query = createMemo(() => filter().trim())
   const search = createQuery(() => {
     const value = query()
+    const workspace = workspaceKey()
     return {
-      queryKey: ["session-open-file", workspaceKey(), value] as const,
+      queryKey: ["session-open-file", workspace, value] as const,
       enabled: value.length > 0,
       queryFn: ({ signal }) => file.searchFiles(value, { limit: 200, signal }),
-      placeholderData: keepPreviousData,
+      placeholderData: (previous, previousQuery) =>
+        previousQuery?.queryKey[1] === workspace ? previous : undefined,
     }
   })
   const files = createMemo(() => {
-    if (!query() || search.isPending || search.isPlaceholderData || search.isError) return emptyFiles
+    if (!query() || search.isPending || search.isError) return emptyFiles
     return [...new Set(search.data ?? emptyFiles)]
   })
   const highlighted = createMemo(() => {
@@ -109,7 +111,7 @@ export function SessionFileBrowserTab(props: {
           filterRef={props.filterRef}
           filterControls={resultsID}
           filterActiveDescendant={!loading() && !failed() && highlighted() ? optionID(highlighted()!) : undefined}
-          filterExpanded={!loading() && !failed() && query().length > 0 && files().length > 0}
+          filterExpanded={!failed() && query().length > 0 && files().length > 0}
           width={props.state.sidebarWidth()}
           onWidthChange={props.state.resizeSidebar}
         >
@@ -124,27 +126,27 @@ export function SessionFileBrowserTab(props: {
               />
             }
           >
-            <Show
-              when={!loading()}
-              fallback={
-                <div role="status" class="px-2 py-2 text-12-regular text-text-weak">
-                  {language.t("common.loading")}
-                  {language.t("common.loading.ellipsis")}
-                </div>
-              }
-            >
-              <Show when={!failed()} fallback={<div role="alert" class="flex min-w-0 flex-col gap-2 px-2 py-3 text-12-regular text-text-weak [overflow-wrap:anywhere]"><span>{language.t("common.requestFailed")}</span><Button size="small" variant="secondary" onClick={() => void search.refetch()}>{language.t("common.retry")}</Button></div>}>
+            <Show when={loading()}>
+              <div role="status" class="px-2 py-2 text-12-regular text-text-weak">
+                {language.t("common.loading")}
+                {language.t("common.loading.ellipsis")}
+              </div>
+            </Show>
+            <Show when={!failed()} fallback={<div role="alert" class="flex min-w-0 flex-col gap-2 px-2 py-3 text-12-regular text-text-weak [overflow-wrap:anywhere]"><span>{language.t("common.requestFailed")}</span><Button size="small" variant="secondary" onClick={() => void search.refetch()}>{language.t("common.retry")}</Button></div>}>
               <Show
                 when={files().length > 0}
                 fallback={
-                  <div role="status" class="px-2 py-2 text-12-regular text-text-weak">
-                    {language.t("palette.empty")}
-                  </div>
+                  <Show when={!loading()}>
+                    <div role="status" class="px-2 py-2 text-12-regular text-text-weak">
+                      {language.t("palette.empty")}
+                    </div>
+                  </Show>
                 }
               >
                 <SessionFileListV2
                   id={resultsID}
                   role="listbox"
+                  pending={loading()}
                   optionID={optionID}
                   files={files()}
                   kinds={props.kinds}
@@ -156,7 +158,6 @@ export function SessionFileBrowserTab(props: {
                   }}
                   onFileDoubleClick={props.onSelectPermanent}
                 />
-              </Show>
               </Show>
             </Show>
           </Show>

@@ -3,7 +3,7 @@ name: maestro-orchestra-engines-models
 description: Which model providers and wire protocols Orchestra uses, how a model is picked and called, where credentials live, and the stated limits.
 internal: true
 when: The owner asks which providers or models work, why a model is unavailable or unsupported, how to connect or remove a credential, or what the model layer does.
-not-when: The question is about running on a Claude subscription; open claude-mode.
+not-when: The question is about Plugin Mode and external harnesses, including a Claude subscription; open claude-mode.
 covers: [packages/llm]
 ---
 
@@ -27,7 +27,7 @@ covers: [packages/llm]
 | OpenAI Responses | yes, for `@ai-sdk/openai` models |
 | OpenAI-compatible chat | yes |
 | Bedrock Converse | no; implemented in the model layer |
-| Gemini | no; implemented in the model layer |
+| Gemini | yes, for `@ai-sdk/google` models |
 | OpenAI Chat | no; implemented in the model layer |
 
 `packages/core/src/session/runner/model.ts` picks the route. Any other model fails with an unsupported-API error naming
@@ -43,11 +43,11 @@ provider, model and API. A malformed `api.settings.generation` fails as model un
 - A secret that cannot be decrypted is logged and skipped, never deleted. A damaged `mcp-auth.json` is moved aside to
   `mcp-auth.json.corrupt-<timestamp>` and MCP logins start empty.
 - Remove: `orchestra providers logout [provider]`, `orchestra mcp logout [name]`.
-- Claude mode stores no Claude credential; Claude Code holds the login.
+- Plugin Mode with Claude Code stores no Claude credential; Claude Code holds the login.
 
 ## Limits the owner should know
 
-Early release. The session core routes three of six protocols. Provider work is not retried automatically after a crash.
+Early release. The session core routes four of six protocols. Provider work is not retried automatically after a crash.
 Builds are unsigned. The limits guide lists the rest.
 
 ## Not matching the guide

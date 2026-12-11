@@ -121,10 +121,27 @@ test("keeps previous file search results visible while the next search loads", a
   await filter.fill("file-7")
   await nextSearch
   await expect(panel.getByRole("option", { name: "file-00.ts" })).toBeVisible()
+  await expect(panel.getByRole("option", { name: "file-00.ts" })).toBeDisabled()
+  await expect(panel.getByRole("listbox")).toHaveAttribute("aria-busy", "true")
+  await expect(panel.locator('[data-component="session-review-v2-sidebar-root"]').getByRole("status")).toBeVisible()
+  await expect(filter).toHaveAttribute("aria-expanded", "true")
+  await expect(filter).not.toHaveAttribute("aria-activedescendant")
+  await filter.press("ArrowDown")
+  await filter.press("Enter")
+  await expect(panel.getByRole("tab", { name: "Open file", exact: true })).toHaveAttribute("data-selected", "")
+  await expect(panel.getByRole("tab", { name: "file-00.ts", exact: true })).toHaveCount(0)
 
   searchPending.resolve()
   await expect(panel.getByRole("option", { name: "file-79.ts" })).toBeVisible()
   await expect(panel.getByRole("option", { name: "file-00.ts" })).toBeHidden()
+  await expect(panel.getByRole("option", { name: "file-79.ts" })).toBeEnabled()
+  await expect(panel.getByRole("listbox")).not.toHaveAttribute("aria-busy")
+  const resultID = await panel.getByRole("option", { name: "file-79.ts" }).getAttribute("id")
+  expect(resultID).toBeTruthy()
+  await expect(filter).toHaveAttribute("aria-activedescendant", resultID!)
+  await filter.press("Enter")
+  await expect(panel.getByRole("tab", { name: "file-79.ts", exact: true })).toHaveAttribute("data-selected", "")
+  await expect(panel.getByText("contents:file-79.ts", { exact: true })).toBeVisible()
 })
 
 test("keeps long search-result filenames within a narrow file sidebar", async ({ page }) => {

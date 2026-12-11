@@ -1,17 +1,17 @@
-# Claude mode
+# Plugin Mode: Claude Code
 
-Claude mode runs Orchestra on your Claude subscription. To you it is Orchestra as in any other mode: the same app,
+Plugin Mode runs Orchestra through an external execution harness instead of Orchestra's native model loop. Claude Code is the currently supported harness and runs on your Claude subscription. To you it is Orchestra as in any other mode: the same app,
 the same screens and widgets, the same Maestro, seats, board, workflows, permissions and skills. Only the way Orchestra
-reaches the model changes.
+reaches the model changes. Gemini and GLM are not available as Plugin Mode engines in the current product.
 
-## Set up Claude mode
+## Set up Plugin Mode with Claude Code
 
 1. **Check the prerequisites.** Have a Claude subscription. Packaged Orchestra uses its deployed Claude Code
    resources. For the optional terminal route below, install Claude Code separately if you do not already have a
    `claude` command; follow the [official installation instructions](https://code.claude.com/docs/en/setup#install-claude-code).
-   See the adapter's [executable lookup](../../modules/engine-adapters/claude-code/src/executable.ts#L34-L124)
-   for the deployed-resource and explicit-install rules. Claude mode does not need an API key.
-2. **Sign in to Claude.** Open **Providers**, find **Claude mode**, and choose **Sign in to Claude**. Claude Code opens
+   See the adapter's [executable lookup](../../modules/engine-adapters/claude-code/src/executable.ts)
+   for the deployed-resource and explicit-install rules. Plugin Mode with Claude Code does not need an API key.
+2. **Sign in to Claude.** Open **Providers**, find **Plugin Mode**, and choose **Sign in to Claude**. Claude Code opens
    the browser; the page also offers a fallback link and a field for the sign-in page's code. Alternatively, with the
    Claude Code CLI installed, run this in a terminal on the machine running Orchestra's server:
 
@@ -20,10 +20,10 @@ reaches the model changes.
    ```
 
    Claude Code owns and stores this login; Orchestra relays the browser URL and pasted code, not the credential.
-3. **Choose the engine.** Once **Claude account** shows **Signed in**, select **Claude Code** under **Maestro engine**.
-   The other choice, **Orchestra**, uses Orchestra's normal engine. These controls are on the
-   [Providers page](../../packages/app-shell/src/orchestra/chapters/claude-mode.tsx#L116-L209), with these
-   [English labels](../../packages/app-shell/src/i18n/orchestra-chapters/providers.ts#L25-L67).
+3. **Choose the engine.** Once **Claude account** shows **Signed in**, select **Plugin Mode — Claude Code** under **Maestro execution mode**.
+   **Native Mode — Orchestra** uses Orchestra's own engine. These controls are on the
+   [Providers page](../../packages/app-shell/src/orchestra/chapters/claude-mode.tsx), with these
+   [English labels](../../packages/app-shell/src/i18n/orchestra-chapters/providers.ts).
 
 For manual configuration, the current JSON key is `agents.maestro.engine`, with value `"claude-code"` (or `"orchestra"`
 for the normal engine):
@@ -37,27 +37,41 @@ for the normal engine):
 ```
 
 The global settings writer uses an existing `orchestra.jsonc`, otherwise an existing `orchestra.json`, otherwise creates
-`orchestra.json` in Orchestra's global config directory. See the [config writer](../../packages/core/src/config.ts#L272-L317),
-[file selection](../../packages/core/src/config.ts#L372-L380) and [engine schema](../../packages/core/src/config/agent.ts#L14-L21).
-The [configuration schema](../../packages/core/src/config.ts#L34-L54) uses plural `agents`. Changing the engine does not sign you in.
+`orchestra.json` in Orchestra's global config directory. The [configuration schema and writer](../../packages/core/src/config.ts)
+use plural `agents`; the [engine schema](../../packages/core/src/config/agent.ts) retains `claude-code` as its identifier.
+Changing the engine does not sign you in.
 
-### Signed-out status and availability
+### Account status and engine availability
 
-When the account check reports signed out, **Claude account** shows **Not connected** and the **Claude Code** engine
-choice is disabled. Sign in before selecting it. Subscription-backed Anthropic availability is added to the catalog
-only when Maestro uses `claude-code`, the provider is enabled and the account is signed in; signing out does not provide
-subscription-backed models. See the [availability rules](../../modules/engine-adapters/claude-code/src/v2/catalog.ts#L13-L54).
+The engine picker uses the harnesses registered on the connected server and their observed account status. Claude Code
+can be selected only when it is registered, qualified, installed and signed in. **Not signed in**, **Not installed**,
+**Not qualified**, **Not registered** and **Status unknown** explain unavailable choices. A previously configured engine
+stays visible when unavailable; Orchestra does not replace it automatically with Native Mode or another harness.
+See the [selection rules](../../packages/app-shell/src/orchestra/chapters/claude-mode-account.ts).
 
-Account checks have a **30-second cache**. After a terminal login, a subsequent check can still return the cached
-signed-out result until that cache expires; expiry alone does not schedule a refresh. A successful signed-in status is
-remembered for **10 minutes**. If a later probe fails or times out, the last known signed-in status is kept rather than
-treated as a sign-out; without one, the service returns signed out. A sign-in started through Orchestra clears both
-caches when its CLI process ends, whatever the outcome. These are status-cache lifetimes, **not session expiry or a
-general error timeout**. See the [account service](../../modules/engine-adapters/claude-code/src/v2/account.ts#L13-L84)
-and [subscription login command](../../modules/engine-adapters/claude-code/src/v2/login.ts#L8-L32).
+When the account observation reports signed out, **Claude account** shows **Not connected** and the Claude Code choice
+is disabled. Sign in before selecting it. If the page says **Could not check the Claude sign-in. This is not a sign-out.**,
+the observation is unknown; use **Try again**. A failed harness-discovery request instead shows
+**Could not verify registered harnesses. Existing engine settings are unchanged.** Unknown status never becomes signed in
+just because an older account response remembers a successful login.
 
-If the page instead says **Could not check the Claude sign-in. This is not a sign-out.**, use **Try again**. That message
-means the page's status request failed, not that your Claude session expired.
+A successful signed-in observation is cached for up to **10 minutes**; other observations and failed probes are cached
+for **30 seconds** before another check can probe again. Expiry alone does not schedule a refresh. After a terminal login,
+a cached signed-out observation may therefore remain until the next check after expiry. A login started through Orchestra
+invalidates the cache when its CLI process ends, whatever the outcome. These are status-cache lifetimes, not session expiry.
+See the [account service](../../modules/engine-adapters/claude-code/src/v2/account.ts) and
+[subscription login command](../../modules/engine-adapters/claude-code/src/v2/login.ts).
+
+The compatibility account endpoint can retain its last known signed-in value after a failed probe. On servers with harness
+discovery, the page uses that endpoint only for account details after the registered host reports signed in; it cannot
+override an unknown observation. Older servers without harness discovery retain the Claude-specific account flow.
+
+The model catalog and execution assessment check the configured host, the same installed-and-signed-in observation, and the
+exact enabled model. If a probe returns unknown, a previously configured Claude session also remains unavailable; its pending
+prompt remains pending until availability returns. Hosted Anthropic models are added for Maestro's selected Claude Code host only
+when its model assessment is ready and the provider is enabled. A secondary hosted seat does not change Maestro's global
+provider picker. A ready account observation cannot guarantee that the provider will accept a later turn. See the [catalog availability rules](../../packages/core/src/host/catalog-availability.ts)
+and [Claude model assessment](../../modules/engine-adapters/claude-code/src/v2/host.ts).
 
 ## Why Claude mode exists
 
@@ -97,7 +111,7 @@ These follow from Claude Code running the model. None of them changes what you s
   task tool and the skill tool, are offered to it beside them.
 - Built-in reading, editing and shell work still pass Orchestra's authorization gate. Orchestra-specific tools are served
   as `mcp__orchestra__*`, with their permissions settled by Orchestra's runner; selecting Claude Code is not permission
-  bypass. See the [host's tool gate](../../modules/engine-adapters/claude-code/src/v2/host.ts#L152-L224).
+  bypass. See the [host's tool gate](../../modules/engine-adapters/claude-code/src/v2/host.ts).
 - For the backend seat, an authorized Bash command can use `$BACKEND_TOOLKIT_BIN/<engine>` to acquire and run a pinned
   toolkit engine. Orchestra prepares the named engine and its dependencies, then supplies the command's toolkit
   environment while retaining its current sandbox restrictions. If preparation returns a blocker, Bash does not run.
@@ -127,7 +141,7 @@ These follow from Claude Code running the model. None of them changes what you s
 - If Anthropic bills a turn as extra usage or refuses it, the app shows the provider's message. You can enable extra
   usage, use an API key, or pick another provider.
 
-Design and decisions: `docs/specs/claude-mode/meta-harness.md`.
+Design and decisions: [Plugin Mode contract](../specs/plugin-mode/contract.md) and `docs/specs/claude-mode/meta-harness.md`.
 
 ## Context, attachments and background work
 
@@ -144,3 +158,4 @@ The runner retains decoded histories within a 32 MiB estimated payload budget an
 After an application crash, a Session resumes automatically only when its stored evidence shows it had not dispatched work, or had already settled a turn and was waiting to continue. An interrupted provider request or tool with no conclusive result places the Session on hold. New prompts remain admitted while the hold is reviewed.
 
 The recovery view shows the attempt and known tool outcomes. Reviewing it can stop the old execution or request one summary with all tools disabled. The review keeps an outcome marked unknown when it cannot be verified, and neither choice repeats the interrupted tools or consumes queued prompts. A later explicit prompt can start new work with the review in the conversation.
+

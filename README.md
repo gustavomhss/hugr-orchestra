@@ -65,7 +65,7 @@ The [getting started guide](docs/guides/getting-started.md) covers the first fiv
 | Tools | Built-in tools, MCP Dock, toolkit, skills, plugins and hooks | [Tools](docs/guides/tools.md), [skills](docs/guides/skills.md), [hooks](docs/guides/hooks.md) |
 | Atlas | Project knowledge versioned in git, and what each task cost | [Atlas](docs/guides/atlas.md) |
 | Omni | Native layer that owns every child process tree | [Omni](docs/guides/omni.md) |
-| Models | About 30 providers, or Claude Code on your subscription | [Models and engines](docs/guides/models.md), [Claude mode](docs/guides/claude-mode.md) |
+| Models | About 30 providers, or Plugin Mode on a supported harness (currently Claude Code) | [Models and engines](docs/guides/models.md), [Plugin Mode: Claude Code](docs/guides/claude-mode.md) |
 | Architecture and security | Layers, sessions, sandbox, interfaces (desktop, CLI, ACP, HTTP API) and the security model | [Architecture and security](docs/guides/architecture.md), [permissions](docs/guides/permissions.md) |
 
 When something fails: [desktop startup](docs/guides/desktop-startup.md), [app error messages](docs/guides/app-error-messages.md), [config errors](docs/guides/config-errors.md), [MCP and CLI failures](docs/guides/mcp-and-cli-failures.md). Every guide is listed in [`docs/guides`](docs/guides/README.md).

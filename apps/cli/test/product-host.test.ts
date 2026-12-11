@@ -6,8 +6,10 @@ import { productHost } from "./fixture/product-host"
 
 test("the product composes Maestro, continuity and the Claude Code engine, and the Dock only with a channel", async () => {
   const host = await productHost()
-  expect(host.ids()).toEqual(["maestro", "continuity", "engine-claude-code"])
-  expect(host.ids(host.dock)).toEqual(["maestro", "continuity", "engine-claude-code", "app-dock"])
+  expect(host.ids()).toEqual(["maestro", "continuity", "engine-claude-code", "plugin-mode"])
+  expect(host.ids(host.dock)).toEqual(["maestro", "continuity", "engine-claude-code", "plugin-mode", "app-dock"])
+  expect(host.registryOwners).toEqual(["plugin-mode"])
+  expect(host.registryReplacementCount).toBe(1)
 }, 60_000)
 
 test("the composed host boots a Location with the seats and the module tools", async () => {

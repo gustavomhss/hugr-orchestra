@@ -20,25 +20,8 @@ import { ModelExecutionFixture } from "./model-execution-fixture"
 const it = ModelExecutionFixture.it
 const ref = ModelExecutionFixture.ref
 const json = ModelExecutionFixture.json
-const untouched = () =>
-  expect({
-    streams: ModelExecutionFixture.state.streams,
-    provider: ModelExecutionFixture.state.provider,
-    materializations: ModelExecutionFixture.state.materializations,
-    tools: ModelExecutionFixture.state.tools,
-  }).toEqual({ streams: 0, provider: 0, materializations: 0, tools: 0 })
-const reachable = (fixture: Effect.Success<typeof ModelExecutionFixture.setup>) =>
-  Effect.gen(function* () {
-    const response = yield* fixture.request("/api/model/execution", {
-      context: { type: "draft", agentID: "maestro" },
-      model: ref(),
-    })
-    expect(response.status).toBe(200) // Baseline404 is API RED, never mislabeled an original behavioral regression.
-    const wire = yield* Effect.promise(() => import("@orchestra/schema/model-execution"))
-    return yield* json(response).pipe(
-      Effect.flatMap(Schema.decodeUnknownEffect(Location.response(wire.ModelExecution.Response))),
-    )
-  })
+const untouched = ModelExecutionFixture.untouched
+const reachable = ModelExecutionFixture.reachable
 
 it.live("CONTROL E6 wire: actual TCP list/default and both imported clients keep the existing catalog contract", () =>
   Effect.gen(function* () {

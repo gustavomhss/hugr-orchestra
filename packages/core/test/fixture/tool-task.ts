@@ -185,7 +185,11 @@ const execution = Layer.effect(SessionExecution.Service, Effect.gen(function* ()
   })
 })).pipe(Layer.provide(harnessLayer))
 
-export const taskLayer = (location: Location.Interface, resolve: ProjectV2.Interface["resolve"]) => AppNodeBuilder.build(LayerNode.group([
+export const taskLayer = (
+  location: Location.Interface,
+  resolve: ProjectV2.Interface["resolve"],
+  hostedProvider = ProviderV2.ID.anthropic,
+) => AppNodeBuilder.build(LayerNode.group([
   Database.node, EventV2.node, AgentV2.node, Catalog.node, Integration.node, PermissionV2.node, PermissionSaved.node,
   SessionSubagentModels.node, SessionExecution.node, SessionV2.node, Credential.node, ModelExecution.node,
   ToolRegistry.node, ToolRegistry.toolsNode, ReadReferences.node, TaskTool.node, node,
@@ -202,7 +206,7 @@ export const taskLayer = (location: Location.Interface, resolve: ProjectV2.Inter
       Layer.effectContext<LocationServices, never, never>(Effect.die("Unexpected hook Location acquisition"))))],
   [SessionExecution.node, execution],
   [TaskGovernance.node, governance],
-  [ExecutionHost.node, Layer.succeed(ExecutionHost.Service, ExecutionHost.of([host]))],
+  [ExecutionHost.node, Layer.succeed(ExecutionHost.Service, ExecutionHost.of([{ ...host, providerID: hostedProvider }]))],
   [LayerNodePlatform.llmClient, client],
   [Snapshot.node, Snapshot.noopLayer],
   [Config.node, Layer.succeed(Config.Service, { entries: () => Effect.succeed([]) })],

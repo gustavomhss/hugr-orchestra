@@ -1,4 +1,5 @@
 import { expect, test, type Page, type Route } from "@playwright/test"
+import type { ProvidersExecutionHostsOutput } from "@orchestra/client"
 
 const server = "http://127.0.0.1:4096"
 const directory = "/repo/providers"
@@ -13,6 +14,11 @@ type Mock = {
   fillers?: number
   engine?: string
   claude?: { signedIn: boolean; loginError?: string }
+  legacyLogin?: boolean
+  loginKind?: "browser-code" | "browser-only"
+  managedLogin?: boolean
+  loginAttempt?: { id: string; status: "pending" | "completed" | "failed" | "cancelled" | "expired" }
+  hosts?: ProvidersExecutionHostsOutput["data"]
 }
 
 const v2Model = (providerID: string, id: string) => ({
@@ -240,13 +246,12 @@ test("v2: Claude mode engine write and sign-in states", async ({ page }) => {
   await setup(page, mock)
   await openProviders(page)
   const section = page.locator("[data-providers-claude-mode]")
-  await expect(section.getByRole("heading", { name: "Claude mode" })).toBeVisible()
-  const engine = section.getByRole("combobox", { name: "Maestro engine" })
+  await expect(section.getByRole("heading", { name: "Plugin Mode" })).toBeVisible()
+  const engine = section.getByRole("combobox", { name: "Maestro execution mode" })
   await expect(engine).toHaveValue("orchestra")
-  await engine.selectOption("claude-code")
-  await expect.poll(() => patches(mock).at(-1)).toEqual({ agents: { maestro: { engine: "claude-code" } } })
-  await expect(engine).toHaveValue("claude-code")
-  await expect(engine).toBeEnabled()
+  // Native HTMLOptionElement.disabled is the browser selection gate, not the combobox's accessibility state.
+  await expect(engine.locator('option[value="claude-code"]')).toHaveJSProperty("disabled", true)
+  expect(patches(mock)).toEqual([])
 
   // Claude Code opens the browser itself, so the app must not open the fallback URL on its own.
   await page.evaluate(() => {
@@ -260,7 +265,8 @@ test("v2: Claude mode engine write and sign-in states", async ({ page }) => {
   const opened = () => page.evaluate(() => (window as unknown as { opened: string[] }).opened)
   await section.getByRole("button", { name: "Sign in to Claude" }).click()
   await expect(section.getByRole("status")).toHaveText("Waiting for your browser…")
-  expect(mock.calls.filter((call) => call.path === "/api/provider/claude-code/login")).toHaveLength(1)
+  expect(mock.calls.filter((call) => call.path === "/api/provider/execution-hosts/claude-code/login")).toHaveLength(1)
+  expect(mock.calls.filter((call) => call.path === "/api/provider/claude-code/login")).toHaveLength(0)
   expect(await opened()).toEqual([])
   await section.getByRole("button", { name: "Browser didn't open? Open the sign-in page" }).click()
   await expect.poll(opened).toEqual(["https://claude.example.test/login"])
@@ -273,7 +279,12 @@ test("v2: Claude mode engine write and sign-in states", async ({ page }) => {
   await section.getByLabel("Paste the code from the sign-in page").fill(" abc#state ")
   await submit.click()
   await expect(section.getByText("Signed in as me@example.com · Max")).toBeVisible()
-  expect(mock.calls.find((call) => call.path === "/api/provider/claude-code/login/code")?.body).toEqual({
+  await expect(engine.locator('option[value="claude-code"]')).toHaveJSProperty("disabled", false)
+  await engine.selectOption("claude-code")
+  await expect.poll(() => patches(mock).at(-1)).toEqual({ agents: { maestro: { engine: "claude-code" } } })
+  await expect(engine).toHaveValue("claude-code")
+  await expect(engine).toBeEnabled()
+  expect(mock.calls.find((call) => call.path === "/api/provider/execution-hosts/claude-code/login/code")?.body).toEqual({
     code: "abc#state",
   })
   await expect(section.getByRole("button", { name: "Sign in to Claude" })).toHaveCount(0)
@@ -281,13 +292,138 @@ test("v2: Claude mode engine write and sign-in states", async ({ page }) => {
 })
 
 test("v2: Claude mode shows the sign-in failure message", async ({ page }) => {
-  const mock: Mock = { calls: [], claude: { signedIn: false, loginError: "Managed settings block sign-in." } }
+  const mock: Mock = { calls: [], legacyLogin: true, claude: { signedIn: false, loginError: "Managed settings block sign-in." } }
   await setup(page, mock)
   await openProviders(page)
   const section = page.locator("[data-providers-claude-mode]")
   await section.getByRole("button", { name: "Sign in to Claude" }).click()
   await expect(section.getByRole("alert")).toHaveText("Sign-in failed: Managed settings block sign-in.")
   await expect(section.getByRole("button", { name: "Sign in to Claude" })).toBeVisible()
+  expect(mock.calls.filter((call) => call.path === "/api/provider/execution-hosts/claude-code/login")).toHaveLength(1)
+  expect(mock.calls.filter((call) => call.path === "/api/provider/claude-code/login")).toHaveLength(1)
+})
+
+test("v2: plugin selector uses registered hosts and preserves an unavailable configured identity", async ({ page }) => {
+  const mock: Mock = { calls: [], engine: "missing-engine", hosts: [
+    { id: "fixture-ready", registration: "registered", providerID: "anthropic", qualification: "qualified",
+      account: { installation: "installed", authentication: "signed-in" }, login: "supported" },
+    { id: "fixture-unqualified", registration: "registered", providerID: "anthropic", qualification: "unqualified",
+      account: { installation: "installed", authentication: "signed-in" }, login: "unsupported" },
+  ] }
+  await setup(page, mock)
+  await openProviders(page)
+  const engine = page.locator("[data-providers-claude-mode]").getByRole("combobox", { name: "Maestro execution mode" })
+  await expect(engine).toHaveValue("missing-engine")
+  await expect(engine.locator('option[value="missing-engine"]')).toContainText("Not registered")
+  await expect(engine.locator('option[value="fixture-unqualified"]')).toHaveJSProperty("disabled", true)
+  await expect(engine.locator('option[value="fixture-ready"]')).toHaveJSProperty("disabled", false)
+  await expect(engine.locator('option[value="missing-engine"]')).toHaveJSProperty("disabled", true)
+  await expect(engine.locator('option[value="claude-code"]')).toHaveCount(0)
+  expect(patches(mock)).toEqual([])
+  await engine.selectOption("fixture-ready")
+  await expect.poll(() => patches(mock).at(-1)).toEqual({ agents: { maestro: { engine: "fixture-ready" } } })
+  await expect(engine).toHaveValue("fixture-ready")
+})
+
+test("v2: another registered harness signs in without selecting an unqualified engine or calling Claude", async ({ page }) => {
+  const mock: Mock = { calls: [], hosts: [
+    { id: "fixture-other", registration: "registered", providerID: "google", qualification: "unqualified",
+      account: { installation: "installed", authentication: "signed-out" }, login: "supported" },
+  ] }
+  await setup(page, mock)
+  await openProviders(page)
+  const section = page.locator("[data-providers-claude-mode]")
+  const account = section.locator('[data-providers-host-account="fixture-other"]')
+  await expect(account.getByText("Not signed in")).toBeVisible()
+  await account.getByRole("button", { name: "Sign in to fixture-other" }).click()
+  const form = section.locator('[data-providers-host-signin="fixture-other"]')
+  await expect(form.getByLabel("Paste the code from the sign-in page")).toBeEnabled()
+  await form.getByLabel("Paste the code from the sign-in page").fill("fixture#state")
+  await form.getByRole("button", { name: "Submit code" }).click()
+  await expect(account.getByText("Signed in", { exact: true })).toBeVisible()
+  await expect(form).toHaveCount(0)
+  const engine = section.getByRole("combobox", { name: "Maestro execution mode" })
+  await expect(engine).toHaveValue("orchestra")
+  await expect(engine.locator('option[value="fixture-other"]')).toHaveJSProperty("disabled", true)
+  expect(mock.calls.filter((call) => call.path.includes("/login")).map((call) => call.path)).toEqual([
+    "/api/provider/execution-hosts/fixture-other/login",
+    "/api/provider/execution-hosts/fixture-other/login/code",
+  ])
+  expect(patches(mock)).toEqual([])
+})
+
+test("v2: browser-only harness authorization observes native completion without a code or engine switch", async ({ page }) => {
+  const mock: Mock = { calls: [], loginKind: "browser-only", hosts: [
+    { id: "fixture-browser", registration: "registered", providerID: "google", qualification: "unqualified",
+      account: { installation: "installed", authentication: "signed-out" }, login: "supported" },
+  ] }
+  await setup(page, mock)
+  await openProviders(page)
+  const section = page.locator("[data-providers-claude-mode]")
+  const account = section.locator('[data-providers-host-account="fixture-browser"]')
+  await page.evaluate(() => {
+    const opened: string[] = []
+    Object.assign(window, { opened })
+    window.open = (url) => { opened.push(String(url)); return null }
+  })
+  const opened = () => page.evaluate(() => (window as unknown as { opened: string[] }).opened)
+  await account.getByRole("button", { name: "Sign in to fixture-browser" }).click()
+  const form = section.locator('[data-providers-host-signin="fixture-browser"]')
+  await expect(form.getByRole("button", { name: "Open the sign-in page" })).toBeEnabled()
+  expect(await opened()).toEqual([])
+  await expect(form.getByLabel("Paste the code from the sign-in page")).toHaveCount(0)
+  await expect(form.getByRole("button", { name: "Submit code" })).toHaveCount(0)
+  await expect(form.getByRole("button", { name: "Cancel" })).toHaveCount(0)
+  await form.getByRole("button", { name: "Open the sign-in page" }).click()
+  await expect.poll(opened).toEqual(["https://claude.example.test/login"])
+  await expect(account.getByText("Not signed in")).toBeVisible()
+  mock.hosts = mock.hosts?.map((host) => host.registration === "registered"
+    ? { ...host, account: { ...host.account, authentication: "signed-in" } } : host)
+  await expect(account.getByText("Signed in", { exact: true })).toBeVisible()
+  await expect(form).toHaveCount(0)
+  const engine = section.getByRole("combobox", { name: "Maestro execution mode" })
+  await expect(engine).toHaveValue("orchestra")
+  await expect(engine.locator('option[value="fixture-browser"]')).toHaveJSProperty("disabled", true)
+  expect(mock.calls.filter((call) => call.path.includes("/login")).map((call) => call.path)).toEqual([
+    "/api/provider/execution-hosts/fixture-browser/login",
+  ])
+  expect(patches(mock)).toEqual([])
+})
+
+test("v2: managed browser authorization cancels exactly one attempt and separates terminal receipt from account readiness", async ({ page }) => {
+  const mock: Mock = { calls: [], loginKind: "browser-only", managedLogin: true, hosts: [
+    { id: "fixture-managed", registration: "registered", providerID: "google", qualification: "unqualified",
+      account: { installation: "installed", authentication: "unknown" }, login: "supported" },
+  ] }
+  await setup(page, mock)
+  await openProviders(page)
+  const section = page.locator("[data-providers-claude-mode]")
+  const account = section.locator('[data-providers-host-account="fixture-managed"]')
+  const signIn = account.getByRole("button", { name: "Sign in to fixture-managed" })
+  const form = section.locator('[data-providers-host-signin="fixture-managed"]')
+  await signIn.click()
+  await expect(form.getByRole("button", { name: "Cancel" })).toBeEnabled()
+  const first = mock.loginAttempt!.id
+  await expect(form.getByRole("button", { name: "Submit code" })).toHaveCount(0)
+  await form.getByRole("button", { name: "Cancel" }).click()
+  await expect(section.getByRole("status")).toHaveText("Browser authorization cancelled.")
+  await expect(form).toHaveCount(0)
+  expect(mock.loginAttempt?.status).toBe("cancelled")
+  expect(mock.calls.filter((call) => call.path.endsWith("/cancel")).map((call) => call.path)).toEqual([
+    "/api/provider/execution-hosts/fixture-managed/login/" + first + "/cancel",
+  ])
+  await signIn.click()
+  await expect(form.getByRole("button", { name: "Cancel" })).toBeEnabled()
+  expect(mock.loginAttempt?.id).not.toBe(first)
+  mock.loginAttempt!.status = "completed"
+  await expect(section.getByRole("status")).toHaveText("Browser authorization completed. Account status is verified separately.")
+  await expect(form).toHaveCount(0)
+  await expect(account.getByText("Status unknown")).toBeVisible()
+  const engine = section.getByRole("combobox", { name: "Maestro execution mode" })
+  await expect(engine).toHaveValue("orchestra")
+  await expect(engine.locator('option[value="fixture-managed"]')).toHaveJSProperty("disabled", true)
+  expect(patches(mock)).toEqual([])
+  expect(mock.calls.some((call) => call.path.endsWith("/login/code"))).toBe(false)
 })
 
 function body(call: Call) {
@@ -376,6 +512,46 @@ async function setup(page: Page, mock: Mock, scheme: "dark" | "light" = "dark") 
         disabledProviders: config.disabled_providers,
         agents: mock.engine ? { maestro: { engine: mock.engine } } : {},
       })
+    if (path === "/api/provider/execution-hosts/status") {
+      const data = mock.hosts !== undefined ? mock.hosts : mock.claude ? [{
+        id: "claude-code", registration: "registered", providerID: "anthropic", qualification: "qualified",
+        account: { installation: "installed", authentication: mock.claude.signedIn ? "signed-in" : "signed-out" },
+        login: "supported",
+      }] : []
+      return json(route, { location, data })
+    }
+    const attempt = /^\/api\/provider\/execution-hosts\/([^/]+)\/login\/([^/]+)\/(status|cancel)$/.exec(path)
+    if (attempt) {
+      if (attempt[1] !== "fixture-managed" || attempt[2] !== mock.loginAttempt?.id)
+        return json(route, { location, data: null })
+      if (attempt[3] === "cancel" && mock.loginAttempt.status === "pending") mock.loginAttempt.status = "cancelled"
+      return json(route, { location, data: mock.loginAttempt.status })
+    }
+    const login = /^\/api\/provider\/execution-hosts\/([^/]+)\/login(\/code)?$/.exec(path)
+    if (login) {
+      if (mock.legacyLogin) return json(route, { message: "Not found" }, 404)
+      const id = decodeURIComponent(login[1])
+      const host = mock.hosts?.find((item) => item.id === id && item.registration === "registered")
+      const claude = id === "claude-code" ? mock.claude : undefined
+      if (!claude && (!host || host.registration !== "registered" || host.login !== "supported"))
+        return json(route, { _tag: "ServiceUnavailableError", message: "Official harness sign-in is unavailable" }, 503)
+      if (login[2]) {
+        if (mock.loginKind === "browser-only") return json(route, { _tag: "ServiceUnavailableError", message: "Code submission is unavailable" }, 503)
+        if (claude) claude.signedIn = true
+        if (host?.registration === "registered") mock.hosts = mock.hosts?.map((item) => item.id === id
+          ? { ...host, account: { ...host.account, authentication: "signed-in" } } : item)
+        return json(route, { location, data: true })
+      }
+      if (mock.managedLogin && mock.loginKind === "browser-only") {
+        if (mock.loginAttempt?.status === "pending")
+          return json(route, { _tag: "ServiceUnavailableError", message: "Attempt already running" }, 503)
+        mock.loginAttempt = { id: crypto.randomUUID(), status: "pending" }
+        return json(route, { location, data: { kind: "browser-only", url: "https://claude.example.test/login", attemptID: mock.loginAttempt.id } })
+      }
+      return claude?.loginError
+        ? json(route, { _tag: "ServiceUnavailableError", message: claude.loginError }, 503)
+        : json(route, { location, data: { kind: mock.loginKind ?? "browser-code", url: "https://claude.example.test/login" } })
+    }
     if (path === "/api/provider/claude-code/account" && mock.claude)
       return json(
         route,

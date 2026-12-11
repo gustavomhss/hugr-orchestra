@@ -1,6 +1,6 @@
 # Models and engines
 
-Which model providers Orchestra can use and how they are routed, plus Claude mode, which runs Orchestra on Claude Code with your Claude subscription. Read this when choosing or connecting a model.
+Which model providers Orchestra can use and how they are routed, plus Plugin Mode, which runs Orchestra through a supported external harness. Claude Code is the currently supported harness. Read this when choosing or connecting a model.
 
 ## Concurrent requests
 
@@ -94,7 +94,7 @@ Later trusted configuration layers merge generation fields and nested provider o
 
 Availability is assessed for the selected executor. A connected provider can expose an API that the native engine does not support. A ready assessment checks executor support, current availability, model policies and structural variant options; protocol-specific combinations are checked when preparing the actual request. For example, enabled Anthropic thinking still requires a token budget.
 
-Claude mode checks its cached account status and accepts enabled Anthropic catalog models with supported effort levels. Canonical generation/provider options run through the native engine; Claude mode refuses those options instead of silently ignoring them. Its account status is advisory and cannot guarantee that a later provider call will be accepted.
+For model-execution assessments, the Claude Code host uses the same account observation as the Settings engine picker and requires a known installation and sign-in. That observation keeps the account service's existing cache lifetimes; checking a model does not necessarily start another account probe. If a probe fails, an older signed-in value from the compatibility account endpoint cannot make the host ready. Claude accepts enabled Anthropic catalog models with supported effort levels and refuses unsupported canonical generation/provider options instead of silently ignoring them. A ready assessment cannot guarantee that the provider will accept a later turn. Legacy embedded account services without the observation port retain their existing boolean account contract.
 
 Clients can request a contextual assessment with `models.execution({ location, context, model })`, backed by `POST /api/model/execution`. Use a context with `type: "session"` and `sessionID` for a prospective selection in an existing Session, or `type: "draft"` before creating one. Both accept an optional `agentID`; a draft can also name a `parentID`. The response retains its Location and contains model entries plus an optional assessment of the exact requested Ref. An unknown candidate remains in `selection` with `model-missing`; it does not become an invented catalog entry. Omitting `model` omits `selection` and does not resolve the execution host's SDK default.
 
@@ -116,9 +116,9 @@ For native HTTP provider calls, including title and compaction requests, reading
 
 This limit begins when the response body is consumed after headers; it is not a connection or header deadline and does not apply to WebSocket or hosted engine iterators such as Claude mode. Developers using a custom `httpJson` transport can set `idleTimeout` on its input or via `.with(...)` to another Effect duration, or `false` to disable it and retain owner-controlled cancellation.
 
-## Claude mode
+## Plugin Mode
 
-Runs an agent's turns inside Claude Code, on your Claude subscription. Turn it on in Settings › Providers › Claude mode. Claude Code signs in with your own account (`claude auth login --claudeai`); Orchestra stores no Claude credential.
+Native Mode uses Orchestra's own model loop. Plugin Mode runs an agent's turns inside a supported external harness without using the provider's IDE. Currently, this means Claude Code on your Claude subscription. Gemini and GLM are not available as Plugin Mode engines in the current product. Choose Claude Code in Settings › Providers › Plugin Mode. Claude Code signs in with your own account (`claude auth login --claudeai`); Orchestra stores no Claude credential.
 
 <img src="../images/readme/settings-providers-claude-mode.png" alt="Settings, Providers, Claude mode: the switch that runs agents through Claude Code and the sign-in status of the local Claude Code.">
 
@@ -137,4 +137,5 @@ Orchestra keeps its rules by treating Claude Code as an execution host for one p
 | Seats stay real sessions | Agent and Task are refused, so a seat is dispatched with `mcp__orchestra__task` and becomes an Orchestra session. SendMessage, ListAgents, RemoteTrigger and PushNotification are refused too. A child seat runs on Claude Code only with a Claude model; otherwise on Orchestra's own loop. |
 | Billing passed through | A billing refusal is shown word for word and never retried. Cost comes from Claude Code's own total. Each turn starts one Claude Code process. |
 
-See the [Claude mode guide](claude-mode.md).
+See the [Plugin Mode: Claude Code guide](claude-mode.md) and the [host contract](../specs/plugin-mode/contract.md).
+

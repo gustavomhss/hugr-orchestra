@@ -19,9 +19,14 @@ export const ModelHandler = HttpApiBuilder.group(Api, "server.model", (handlers)
         Effect.fn(function* () {
           const catalog = yield* Catalog.Service
           const additional = yield* CatalogAvailability.AdditionalProviders
+          const hostedModels = yield* CatalogAvailability.AdditionalModels
           return yield* response(
             Effect.gen(function* () {
               const available = yield* catalog.model.available()
+              const hosted = yield* hostedModels(catalog)
+              if (hosted !== undefined) {
+                return [...available, ...hosted.filter((model) => !available.some((item) => item.providerID === model.providerID && item.id === model.id))]
+              }
               const extra = new Set((yield* additional(catalog)).map((provider) => provider.id))
               if (extra.size === 0) return available
               return [

@@ -263,7 +263,7 @@ export function ProviderList(props: {
               </Show>
             </p>
           </div>
-          <ClaudeModeSection />
+          <ClaudeModeSection directory={props.directory} />
           <Show when={!cards().length && !popular().length && state.search.trim()}>
             <div class="mx-empty" role="status">
               {language.t("orchestra.providers.noMatches")}

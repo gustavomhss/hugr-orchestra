@@ -51,13 +51,11 @@ export function AgentProfile(props: {
           <div>
             <dt>{language.t("orchestra.agents.execution")}</dt>
             <dd>
-              {language.t(
-                props.agent.engine === "claude-code"
-                  ? "orchestra.agents.engine.claude"
-                  : props.agent.engine === "orchestra"
-                    ? "orchestra.agents.engine.orchestra"
-                    : "orchestra.agents.engine.inherited",
-              )}
+              {props.agent.engine === "claude-code"
+                ? language.t("orchestra.agents.engine.claude")
+                : props.agent.engine === "orchestra"
+                  ? language.t("orchestra.agents.engine.orchestra")
+                  : props.agent.engine ?? language.t("orchestra.agents.engine.inherited")}
             </dd>
           </div>
           <div class="agent-fact-mode">

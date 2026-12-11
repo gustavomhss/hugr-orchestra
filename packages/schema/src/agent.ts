@@ -10,6 +10,13 @@ import { PositiveInt, statics } from "./schema"
 export const ID = Schema.String.pipe(Schema.brand("AgentV2.ID"))
 export type ID = typeof ID.Type
 
+/** External harness identity or the reserved native sentinel. Registration is a separate product decision. */
+export const EngineID = Schema.String.check(
+  Schema.isPattern(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+  Schema.isMaxLength(64),
+).annotate({ identifier: "Agent.EngineID" })
+export type EngineID = typeof EngineID.Type
+
 export const Color = Schema.Union([
   Schema.String.check(Schema.isPattern(/^#[0-9a-fA-F]{6}$/)),
   Schema.Literals(["primary", "secondary", "accent", "success", "warning", "error", "info"]),
@@ -31,7 +38,7 @@ export const Info = Schema.Struct({
   name: Schema.String.pipe(optional),
   /** Runtime-managed agents keep their mode and identity; configuration can customize their other settings. */
   native: Schema.Boolean.pipe(optional),
-  engine: Schema.Literals(["orchestra", "claude-code"]).pipe(optional),
+  engine: EngineID.pipe(optional),
   model: Model.Ref.pipe(optional),
   request: Provider.Request,
   system: Schema.String.pipe(optional),

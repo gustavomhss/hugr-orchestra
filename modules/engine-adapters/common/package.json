@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "@orchestra/engine-common",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    "./acp-session": "./src/acp-session.ts",
+    "./acp-process": "./src/acp-process.ts",
+    "./acp-output": "./src/acp-output.ts",
+    "./ndjson-process": "./src/ndjson-process.ts",
+    "./hosted-text": "./src/hosted-text.ts",
+    "./cli-observation": "./src/cli-observation.ts",
+    "./browser-authorization": "./src/browser-authorization.ts"
+  },
+  "scripts": {
+    "test": "bun test --timeout 30000",
+    "typecheck": "tsgo --noEmit"
+  },
+  "dependencies": {
+    "@agentclientprotocol/sdk": "0.21.0",
+    "@orchestra/core": "workspace:*",
+    "@orchestra/llm": "workspace:*",
+    "effect": "catalog:"
+  },
+  "devDependencies": {
+    "@tsconfig/bun": "catalog:",
+    "@types/bun": "catalog:",
+    "@typescript/native-preview": "catalog:",
+    "typescript": "catalog:"
+  }
+}

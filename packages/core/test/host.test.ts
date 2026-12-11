@@ -6,6 +6,7 @@ import { LocationServiceMap } from "../src/location-service-map"
 import { ScheduledTask } from "../src/scheduled-task"
 import { SessionV2 } from "../src/session"
 import { SessionExecution } from "../src/session/execution"
+import { ExecutionHost } from "../src/session/runner"
 import { ToolRegistry } from "../src/tool/registry"
 
 class First extends Context.Service<First, { readonly value: number }>()("@test/host/First") {}
@@ -58,6 +59,18 @@ describe("Host.merge", () => {
     )
     expect(() => Host.merge([{ id: "rogue", nodes: [{ ...first, name: SessionV2.node.name }] }])).toThrow(
       `Host contribution may not own ${SessionV2.node.name}`,
+    )
+  })
+
+  test("allows a single execution registry owner but rejects competing replacements", () => {
+    const registry = [ExecutionHost.node, ExecutionHost.layer] as const
+    expect(Host.merge([{ id: "plugin-mode", replacements: [registry] }]).replacements).toEqual([registry])
+    expect(() => Host.merge([
+      { id: "plugin-mode", replacements: [registry] },
+      { id: "another-host", replacements: [registry] },
+    ])).toThrow(`Host contribution execution registry has multiple owners: ${ExecutionHost.node.name}`)
+    expect(() => Host.merge([{ id: "duplicate", replacements: [registry, registry] }])).toThrow(
+      `Host contribution execution registry has multiple owners: ${ExecutionHost.node.name}`,
     )
   })
 

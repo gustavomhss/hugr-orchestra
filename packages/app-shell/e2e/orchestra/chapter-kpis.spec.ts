@@ -337,7 +337,7 @@ test("empty, unavailable, partial, non-git and partial-git states are explicit",
   activity.mode = "missing"
   git.mode = "missing"
   await page.reload()
-  await expect(home(page).getByRole("status")).toContainText("Recorded activity is unavailable on this server.")
+  await expect(home(page).locator('.home-status[role="status"]')).toContainText("Recorded activity is unavailable on this server.")
   await expect(value(page, "tokens")).toHaveText("Unavailable")
   await expect(value(page, "commits")).toHaveText("Unavailable")
   await expect(tile(page, "commits").locator(".home-kpi-foot")).toHaveText("this server cannot read commits")

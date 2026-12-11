@@ -121,6 +121,39 @@ it.live("BEHAVIOR E6: signed-out host cannot execute an admitted SDK-default pro
   )).toHaveLength(1)
 }))
 
+it.live("a fresh unknown Claude observation holds an admitted exact-model prompt despite cached sign-in", () => Effect.gen(function* () {
+  const session = yield* setup
+  yield* session.switchModel({ sessionID: Harness.sessionID, model: EligibilityFixture.ref("anthropic", "high") })
+  EligibilityFixture.state.signedIn = true
+  EligibilityFixture.state.observation = { installation: "unknown", authentication: "unknown" }
+  const admitted = yield* admitOnly()
+  yield* expectFailedBeforeExecution("wake")
+  const database = yield* Database.Service
+  expect(yield* SessionInput.find(database.db, admitted.id)).toEqual(admitted)
+  expect((yield* session.messages({ sessionID: Harness.sessionID })).filter((message) => message.type === "user")).toEqual([])
+
+  EligibilityFixture.state.observation = { installation: "installed", authentication: "signed-in" }
+  const retried = yield* session.prompt({
+    sessionID: Harness.sessionID,
+    id: admitted.id,
+    prompt: admitted.prompt,
+    delivery: admitted.delivery,
+  })
+  expect(retried.admittedSeq).toBe(admitted.admittedSeq)
+  yield* session.wait(Harness.sessionID)
+  expect(EligibilityFixture.state.options).toHaveLength(1)
+  expect(EligibilityFixture.state.options[0]).toMatchObject({ model: "fixture", effort: "high" })
+  expect(EligibilityFixture.state.nativeResolves).toBe(0)
+  const promoted = yield* SessionInput.find(database.db, admitted.id)
+  expect(promoted?.promotedSeq).toEqual(expect.any(Number))
+  const events = yield* database.db.select().from(EventTable).where(eq(EventTable.aggregate_id, Harness.sessionID))
+    .all().pipe(Effect.orDie)
+  expect(events.filter((event) =>
+    event.type === EventV2.versionedType(SessionEvent.Prompted.type, SessionEvent.Prompted.durable!.version) &&
+    event.data.messageID === admitted.id,
+  )).toHaveLength(1)
+}))
+
 it.live("BEHAVIOR E6: canonical variant generation is refused instead of ignored by Claude", () => Effect.gen(function* () {
   const session = yield* setup
   const catalog = yield* Catalog.Service

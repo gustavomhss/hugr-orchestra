@@ -39,6 +39,7 @@ for (const item of cases) {
   test(`API E6 actual Claude descriptor: ${item.name}`, async () => {
     EligibilityFixture.state.signedIn = true
     EligibilityFixture.state.accountFails = false
+    EligibilityFixture.state.observation = undefined
     EligibilityFixture.state.options.length = 0
     const result = await Effect.runPromise(EligibilityFixture.claude.pipe(Effect.flatMap((host) => {
       if (typeof Reflect.get(host, "describeModel") !== "function")
@@ -55,6 +56,7 @@ for (const broken of ["signed-out", "account-error"]) {
   test(`API E6 actual Claude descriptor: ${broken} account is unavailable without SDK work`, async () => {
     EligibilityFixture.state.signedIn = broken !== "signed-out"
     EligibilityFixture.state.accountFails = broken === "account-error"
+    EligibilityFixture.state.observation = undefined
     EligibilityFixture.state.options.length = 0
     const result = await Effect.runPromise(EligibilityFixture.claude.pipe(Effect.flatMap((host) => {
       if (typeof Reflect.get(host, "describeModel") !== "function")
@@ -62,6 +64,40 @@ for (const broken of ["signed-out", "account-error"]) {
       return host.describeModel({})
     })))
     expect(result).toMatchObject({ status: "unavailable", reason: "host-unavailable" })
+    expect(EligibilityFixture.state.options).toEqual([])
+  })
+}
+
+const observations = [
+  { name: "fresh signed-in overrides stale signed-out metadata",
+    observation: { installation: "installed", authentication: "signed-in" }, signedIn: false, status: "ready" },
+  { name: "fresh signed-out refuses stale signed-in metadata",
+    observation: { installation: "installed", authentication: "signed-out" }, signedIn: true, status: "unavailable" },
+  { name: "unknown authentication refuses stale signed-in metadata",
+    observation: { installation: "installed", authentication: "unknown" }, signedIn: true, status: "unavailable" },
+  { name: "uninstalled host refuses signed-in metadata",
+    observation: { installation: "uninstalled", authentication: "signed-in" }, signedIn: true, status: "unavailable" },
+  { name: "unknown installation refuses signed-in metadata",
+    observation: { installation: "unknown", authentication: "signed-in" }, signedIn: true, status: "unavailable" },
+  { name: "unknown probe refuses stale signed-in metadata",
+    observation: { installation: "unknown", authentication: "unknown" }, signedIn: true, status: "unavailable" },
+  { name: "not-applicable authentication is not Claude sign-in evidence",
+    observation: { installation: "installed", authentication: "not-applicable" }, signedIn: true, status: "unavailable" },
+] as const
+
+for (const item of observations) {
+  test("actual Claude admission: " + item.name, async () => {
+    EligibilityFixture.state.signedIn = item.signedIn
+    EligibilityFixture.state.accountFails = false
+    EligibilityFixture.state.observation = item.observation
+    EligibilityFixture.state.options.length = 0
+    const host = await Effect.runPromise(EligibilityFixture.claude)
+    const expected = item.status === "ready"
+      ? { status: "ready" } as const : { status: "unavailable", reason: "host-unavailable" } as const
+    expect(await Effect.runPromise(host.describeModel({}))).toEqual(expected)
+    expect(await Effect.runPromise(host.describeModel({
+      ref: EligibilityFixture.ref("anthropic", "high"), model: base,
+    }))).toEqual(expected)
     expect(EligibilityFixture.state.options).toEqual([])
   })
 }

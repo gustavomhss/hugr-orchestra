@@ -37,6 +37,7 @@ import { RelayHookRecovery } from "./relay-hook-recovery"
 import { SessionCompaction } from "./session/compaction"
 import * as SessionRunnerLLM from "./session/runner/llm"
 import { SessionRunnerModel } from "./session/runner/model"
+import { ExecutionHost } from "./session/runner/execution-host"
 import { Inbox } from "./inbox/service"
 import { InboxHandoff } from "./inbox/handoff"
 import { SessionMeeting } from "./session/meeting"
@@ -108,6 +109,7 @@ export const locationServices = LayerNode.group([
   Mcp.node,
   LSP.node,
   Format.node,
+  ExecutionHost.node,
   SessionRunnerModel.node,
   Snapshot.node,
   Relay.node,

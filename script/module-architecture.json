@@ -180,6 +180,30 @@
       "exportsPolicy": "demanded",
       "sourceWildcards": {"./*": "./src/*.ts"}
     },
+    "engine-common": {
+      "layer": "product",
+      "status": "canonical",
+      "owner": "Plugin Mode maintainer",
+      "summary": "Shared ACP conversation and scoped subprocess transport for external execution hosts; fixture qualification only.",
+      "exportsPolicy": "demanded",
+      "sourceWildcards": { "./*": "./src/*.ts" }
+    },
+    "engine-gemini": {
+      "layer": "product",
+      "status": "canonical",
+      "owner": "Gemini engine maintainer",
+      "summary": "Gemini external harness adapter: ACP session transport and qualification; not registered for production.",
+      "exportsPolicy": "demanded",
+      "sourceWildcards": { "./*": "./src/*.ts" }
+    },
+    "engine-glm": {
+      "layer": "product",
+      "status": "canonical",
+      "owner": "GLM engine maintainer",
+      "summary": "GLM ZCode standalone harness adapter: read-only protocol qualification; not registered for production.",
+      "exportsPolicy": "demanded",
+      "sourceWildcards": { "./*": "./src/*.ts" }
+    },
     "engine-claude-code": {
       "layer": "product",
       "status": "canonical",

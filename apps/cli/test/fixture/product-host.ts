@@ -45,6 +45,7 @@ export async function productHost() {
   const { LocationServiceMap } = await import("@orchestra/core/location-service-map")
   const { AbsolutePath } = await import("@orchestra/core/schema")
   const { SessionExecution } = await import("@orchestra/core/session/execution")
+  const { ExecutionHost } = await import("@orchestra/core/session/runner")
   const { SessionExecutionLocal } = await import("@orchestra/core/session/execution/local")
   const { ApplicationTools } = await import("@orchestra/core/tool/application-tools")
   const { ToolRegistry } = await import("@orchestra/core/tool/registry")
@@ -84,6 +85,10 @@ export async function productHost() {
     rosterSeats: Object.keys(Seats.all),
     arsenal: Object.values(MaestroArsenal.names),
     ids: (channel?: typeof dock) => ProductHost.contributions(channel).map((item) => item.id),
+    registryOwners: ProductHost.contributions(dock).filter((item) =>
+      item.replacements?.some(([source]) => source.name === ExecutionHost.node.name),
+    ).map((item) => item.id),
+    registryReplacementCount: merged.replacements.filter(([source]) => source.name === ExecutionHost.node.name).length,
     dock,
   }
 }

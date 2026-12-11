@@ -93,6 +93,18 @@ import type {
   ProvidersListOutput,
   ProvidersGetInput,
   ProvidersGetOutput,
+  ProvidersExecutionHostsInput,
+  ProvidersExecutionHostsOutput,
+  ProvidersExecutionHostStatusInput,
+  ProvidersExecutionHostStatusOutput,
+  ProvidersExecutionHostLoginInput,
+  ProvidersExecutionHostLoginOutput,
+  ProvidersExecutionHostLoginCodeInput,
+  ProvidersExecutionHostLoginCodeOutput,
+  ProvidersExecutionHostLoginStatusInput,
+  ProvidersExecutionHostLoginStatusOutput,
+  ProvidersExecutionHostLoginCancelInput,
+  ProvidersExecutionHostLoginCancelOutput,
   ProvidersClaudeCodeAccountOutput,
   ProvidersClaudeCodeLoginOutput,
   ProvidersClaudeCodeLoginCodeInput,
@@ -1308,6 +1320,79 @@ export function make(options: ClientOptions) {
             query: { location: input["location"] },
             successStatus: 200,
             declaredStatuses: [404, 503, 400, 401],
+            empty: false,
+          },
+          requestOptions,
+        ),
+      executionHosts: (input?: ProvidersExecutionHostsInput, requestOptions?: RequestOptions) =>
+        request<ProvidersExecutionHostsOutput>(
+          {
+            method: "GET",
+            path: `/api/provider/execution-hosts/status`,
+            query: { location: input?.["location"] },
+            successStatus: 200,
+            declaredStatuses: [503, 400, 401],
+            empty: false,
+          },
+          requestOptions,
+        ),
+      executionHostStatus: (input: ProvidersExecutionHostStatusInput, requestOptions?: RequestOptions) =>
+        request<ProvidersExecutionHostStatusOutput>(
+          {
+            method: "GET",
+            path: `/api/provider/execution-hosts/${encodeURIComponent(input.engine)}/status`,
+            query: { location: input["location"] },
+            successStatus: 200,
+            declaredStatuses: [503, 400, 401],
+            empty: false,
+          },
+          requestOptions,
+        ),
+      executionHostLogin: (input: ProvidersExecutionHostLoginInput, requestOptions?: RequestOptions) =>
+        request<ProvidersExecutionHostLoginOutput>(
+          {
+            method: "POST",
+            path: `/api/provider/execution-hosts/${encodeURIComponent(input.engine)}/login`,
+            query: { location: input["location"] },
+            successStatus: 200,
+            declaredStatuses: [503, 400, 401],
+            empty: false,
+          },
+          requestOptions,
+        ),
+      executionHostLoginCode: (input: ProvidersExecutionHostLoginCodeInput, requestOptions?: RequestOptions) =>
+        request<ProvidersExecutionHostLoginCodeOutput>(
+          {
+            method: "POST",
+            path: `/api/provider/execution-hosts/${encodeURIComponent(input.engine)}/login/code`,
+            query: { location: input["location"] },
+            body: { code: input["code"] },
+            successStatus: 200,
+            declaredStatuses: [503, 400, 401],
+            empty: false,
+          },
+          requestOptions,
+        ),
+      executionHostLoginStatus: (input: ProvidersExecutionHostLoginStatusInput, requestOptions?: RequestOptions) =>
+        request<ProvidersExecutionHostLoginStatusOutput>(
+          {
+            method: "GET",
+            path: `/api/provider/execution-hosts/${encodeURIComponent(input.engine)}/login/${encodeURIComponent(input.attemptID)}/status`,
+            query: { location: input["location"] },
+            successStatus: 200,
+            declaredStatuses: [503, 400, 401],
+            empty: false,
+          },
+          requestOptions,
+        ),
+      executionHostLoginCancel: (input: ProvidersExecutionHostLoginCancelInput, requestOptions?: RequestOptions) =>
+        request<ProvidersExecutionHostLoginCancelOutput>(
+          {
+            method: "POST",
+            path: `/api/provider/execution-hosts/${encodeURIComponent(input.engine)}/login/${encodeURIComponent(input.attemptID)}/cancel`,
+            query: { location: input["location"] },
+            successStatus: 200,
+            declaredStatuses: [503, 400, 401],
             empty: false,
           },
           requestOptions,

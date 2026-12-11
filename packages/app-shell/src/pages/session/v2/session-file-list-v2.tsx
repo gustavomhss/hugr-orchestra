@@ -45,6 +45,7 @@ export function SessionFileListV2(props: {
   kinds?: ReadonlyMap<string, Kind>
   id?: string
   role?: "listbox"
+  pending?: boolean
   optionID?: (path: string) => string
   onFileClick: (path: string) => void
   onFileDoubleClick?: (path: string) => void
@@ -94,6 +95,7 @@ export function SessionFileListV2(props: {
       ref={setRoot}
       id={props.id}
       role={props.role}
+      aria-busy={props.pending || undefined}
       data-component="file-tree-v2"
       data-total-rows={props.files.length}
       style={{ position: "relative", height: `${virtualizer.getTotalSize()}px` }}
@@ -122,6 +124,7 @@ export function SessionFileListV2(props: {
                 >
                   <button
                     type="button"
+                    disabled={props.pending}
                     id={props.optionID?.(path)}
                     role={props.role ? "option" : undefined}
                     aria-selected={props.role ? selected() : undefined}

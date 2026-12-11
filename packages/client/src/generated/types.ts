@@ -44,7 +44,7 @@ export type AgentsListOutput = {
     readonly id: string
     readonly name?: string
     readonly native?: boolean
-    readonly engine?: "orchestra" | "claude-code"
+    readonly engine?: string
     readonly model?: { readonly id: string; readonly providerID: string; readonly variant?: string }
     readonly request: {
       readonly headers: { readonly [x: string]: string }
@@ -2402,6 +2402,129 @@ export type ProvidersGetOutput = {
       readonly body: { readonly [x: string]: JsonValue }
     }
   }
+}
+
+export type ProvidersExecutionHostsInput = {
+  readonly location?: {
+    readonly location?: { readonly directory?: string | undefined; readonly workspace?: string | undefined } | undefined
+  }["location"]
+}
+
+export type ProvidersExecutionHostsOutput = {
+  readonly location: {
+    readonly directory: string
+    readonly workspaceID?: string
+    readonly project: { readonly id: string; readonly directory: string }
+  }
+  readonly data: ReadonlyArray<
+    | { readonly id: string; readonly registration: "unregistered" }
+    | {
+        readonly id: string
+        readonly registration: "registered"
+        readonly providerID?: string
+        readonly qualification: "qualified" | "unqualified"
+        readonly account: {
+          readonly installation: "installed" | "uninstalled" | "unknown"
+          readonly authentication: "signed-in" | "signed-out" | "unknown" | "not-applicable"
+        }
+        readonly login: "supported" | "unsupported" | "unknown"
+      }
+  > | null
+}
+
+export type ProvidersExecutionHostStatusInput = {
+  readonly engine: { readonly engine: string }["engine"]
+  readonly location?: {
+    readonly location?: { readonly directory?: string | undefined; readonly workspace?: string | undefined } | undefined
+  }["location"]
+}
+
+export type ProvidersExecutionHostStatusOutput = {
+  readonly location: {
+    readonly directory: string
+    readonly workspaceID?: string
+    readonly project: { readonly id: string; readonly directory: string }
+  }
+  readonly data:
+    | { readonly id: string; readonly registration: "unregistered" }
+    | {
+        readonly id: string
+        readonly registration: "registered"
+        readonly providerID?: string
+        readonly qualification: "qualified" | "unqualified"
+        readonly account: {
+          readonly installation: "installed" | "uninstalled" | "unknown"
+          readonly authentication: "signed-in" | "signed-out" | "unknown" | "not-applicable"
+        }
+        readonly login: "supported" | "unsupported" | "unknown"
+      }
+}
+
+export type ProvidersExecutionHostLoginInput = {
+  readonly engine: { readonly engine: string }["engine"]
+  readonly location?: {
+    readonly location?: { readonly directory?: string | undefined; readonly workspace?: string | undefined } | undefined
+  }["location"]
+}
+
+export type ProvidersExecutionHostLoginOutput = {
+  readonly location: {
+    readonly directory: string
+    readonly workspaceID?: string
+    readonly project: { readonly id: string; readonly directory: string }
+  }
+  readonly data: { readonly kind: "browser-code" | "browser-only"; readonly url: string; readonly attemptID?: string }
+}
+
+export type ProvidersExecutionHostLoginCodeInput = {
+  readonly engine: { readonly engine: string }["engine"]
+  readonly location?: {
+    readonly location?: { readonly directory?: string | undefined; readonly workspace?: string | undefined } | undefined
+  }["location"]
+  readonly code: { readonly code: string }["code"]
+}
+
+export type ProvidersExecutionHostLoginCodeOutput = {
+  readonly location: {
+    readonly directory: string
+    readonly workspaceID?: string
+    readonly project: { readonly id: string; readonly directory: string }
+  }
+  readonly data: boolean
+}
+
+export type ProvidersExecutionHostLoginStatusInput = {
+  readonly engine: { readonly engine: string; readonly attemptID: string }["engine"]
+  readonly attemptID: { readonly engine: string; readonly attemptID: string }["attemptID"]
+  readonly location?: {
+    readonly location?: { readonly directory?: string | undefined; readonly workspace?: string | undefined } | undefined
+  }["location"]
+}
+
+export type ProvidersExecutionHostLoginStatusOutput = {
+  readonly location: {
+    readonly directory: string
+    readonly workspaceID?: string
+    readonly project: { readonly id: string; readonly directory: string }
+  }
+  readonly data: "pending" | "completed" | "failed" | "cancelled" | "expired" | null
+}
+
+export type ProvidersExecutionHostLoginCancelInput = {
+  readonly engine: { readonly engine: string; readonly attemptID: string }["engine"]
+  readonly attemptID: { readonly engine: string; readonly attemptID: string }["attemptID"]
+  readonly location?: {
+    readonly location?: { readonly directory?: string | undefined; readonly workspace?: string | undefined } | undefined
+  }["location"]
+}
+
+export type ProvidersExecutionHostLoginCancelOutput = {
+  readonly location: {
+    readonly directory: string
+    readonly workspaceID?: string
+    readonly project: { readonly id: string; readonly directory: string }
+  }
+  readonly data: "pending" | "completed" | "failed" | "cancelled" | "expired" | null
 }
 
 export type ProvidersClaudeCodeAccountOutput = {
@@ -4856,7 +4979,7 @@ export type RagStudioPassesOutput = {
 export type ConfigGetOutput = {
   readonly model?: string | undefined
   readonly shell?: string | undefined
-  readonly agents: { readonly [x: string]: { readonly engine: "orchestra" | "claude-code" } }
+  readonly agents: { readonly [x: string]: { readonly engine: string } }
   readonly disabledProviders: ReadonlyArray<string>
   readonly permissions: ReadonlyArray<{
     readonly action: string
@@ -4869,9 +4992,7 @@ export type ConfigUpdateInput = {
   readonly model?: {
     readonly model?: string | undefined
     readonly shell?: string | undefined
-    readonly agents?:
-      | { readonly [x: string]: { readonly engine?: "orchestra" | "claude-code" | undefined } }
-      | undefined
+    readonly agents?: { readonly [x: string]: { readonly engine?: string | undefined } } | undefined
     readonly disabledProviders?: ReadonlyArray<string> | undefined
     readonly providers?:
       | {
@@ -4891,9 +5012,7 @@ export type ConfigUpdateInput = {
   readonly shell?: {
     readonly model?: string | undefined
     readonly shell?: string | undefined
-    readonly agents?:
-      | { readonly [x: string]: { readonly engine?: "orchestra" | "claude-code" | undefined } }
-      | undefined
+    readonly agents?: { readonly [x: string]: { readonly engine?: string | undefined } } | undefined
     readonly disabledProviders?: ReadonlyArray<string> | undefined
     readonly providers?:
       | {
@@ -4913,9 +5032,7 @@ export type ConfigUpdateInput = {
   readonly agents?: {
     readonly model?: string | undefined
     readonly shell?: string | undefined
-    readonly agents?:
-      | { readonly [x: string]: { readonly engine?: "orchestra" | "claude-code" | undefined } }
-      | undefined
+    readonly agents?: { readonly [x: string]: { readonly engine?: string | undefined } } | undefined
     readonly disabledProviders?: ReadonlyArray<string> | undefined
     readonly providers?:
       | {
@@ -4935,9 +5052,7 @@ export type ConfigUpdateInput = {
   readonly disabledProviders?: {
     readonly model?: string | undefined
     readonly shell?: string | undefined
-    readonly agents?:
-      | { readonly [x: string]: { readonly engine?: "orchestra" | "claude-code" | undefined } }
-      | undefined
+    readonly agents?: { readonly [x: string]: { readonly engine?: string | undefined } } | undefined
     readonly disabledProviders?: ReadonlyArray<string> | undefined
     readonly providers?:
       | {
@@ -4957,9 +5072,7 @@ export type ConfigUpdateInput = {
   readonly providers?: {
     readonly model?: string | undefined
     readonly shell?: string | undefined
-    readonly agents?:
-      | { readonly [x: string]: { readonly engine?: "orchestra" | "claude-code" | undefined } }
-      | undefined
+    readonly agents?: { readonly [x: string]: { readonly engine?: string | undefined } } | undefined
     readonly disabledProviders?: ReadonlyArray<string> | undefined
     readonly providers?:
       | {
@@ -4979,9 +5092,7 @@ export type ConfigUpdateInput = {
   readonly permissions?: {
     readonly model?: string | undefined
     readonly shell?: string | undefined
-    readonly agents?:
-      | { readonly [x: string]: { readonly engine?: "orchestra" | "claude-code" | undefined } }
-      | undefined
+    readonly agents?: { readonly [x: string]: { readonly engine?: string | undefined } } | undefined
     readonly disabledProviders?: ReadonlyArray<string> | undefined
     readonly providers?:
       | {

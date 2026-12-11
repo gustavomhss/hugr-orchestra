@@ -88,7 +88,7 @@ test("matching a branch permits manual exploration and an empty search has one r
   await expect(entry(page, "backend-implement-stack-typescript")).toHaveCount(0)
 
   await search.fill("unmatched-knowledge-branch")
-  await expect(browser(page).getByRole("status")).toHaveText("Search matches: 0")
+  await expect(browser(page).locator('.agent-skill-results[role="status"]')).toHaveText("Search matches: 0")
   await expect(browser(page).getByText("No items match your search.", { exact: true })).toBeVisible()
   await expect(browser(page).getByRole("button", { name: "Clear search", exact: true })).toHaveCount(1)
   await browser(page).getByRole("button", { name: "Clear search", exact: true }).click()
