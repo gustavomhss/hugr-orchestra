@@ -1,0 +1,3 @@
+# Historical R2 canonical guard
+
+`receipt.json`, `run.json`, `jobs.json` and `workflow.yml` remain unchanged. The raw `job.log` was removed from the current tree after the subsequent canonical guard rejected raw logs. Its exact bytes remain at [the immutable evidence freeze](https://github.com/gustavomhss/hugr-orchestra/blob/985bce374003f93ce075f33bab5041df65602ead/docs/atlas-genesis-requalification/review-121-r2/ci/job.log). See `../../review-121-evaluation/ci/log-locations.json` for its SHA-256, byte count, Git blob and source run. This relocation of the current-tree reference does not change the historical R2 result or claim a pass on later commits.

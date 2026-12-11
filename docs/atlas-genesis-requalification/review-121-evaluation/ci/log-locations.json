@@ -1,0 +1,49 @@
+{
+  "schema": "genesis-public-ci-evidence-locations/v1",
+  "reason": "The canonical agent-scratch gate prohibits raw .log working outputs in the current change. Remove these three raw outputs from the current tree; retain their immutable prior commit locations and source run identities. Do not rename, recode, suppress, baseline, or relax the guard.",
+  "archive_resolution": "Original result/scan manifests remain exact records of the985bce snapshot. Resolve their three removed log paths at the immutable archive_commit below.",
+  "archive_commit": "985bce374003f93ce075f33bab5041df65602ead",
+  "files": [
+    {
+      "path_removed_from_current_tree": "docs/atlas-genesis-requalification/review-121-r2/ci/job.log",
+      "immutable_archive_commit": "985bce374003f93ce075f33bab5041df65602ead",
+      "immutable_archive_path": "docs/atlas-genesis-requalification/review-121-r2/ci/job.log",
+      "immutable_archive_url": "https://github.com/gustavomhss/hugr-orchestra/blob/985bce374003f93ce075f33bab5041df65602ead/docs/atlas-genesis-requalification/review-121-r2/ci/job.log",
+      "bytes": 196944,
+      "sha256": "5ecafb565d5021c4b30204641bffea59878be9b127a35eaf0c076d2388495211",
+      "git_blob_sha": "f4110ad819853ea8a4d987058913b7bf7b9db438",
+      "source_run_id": 48879730044,
+      "source_job_id": 150317825321,
+      "source_run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/48879730044"
+    },
+    {
+      "path_removed_from_current_tree": "docs/atlas-genesis-requalification/review-121-r3/runtime-proof/evaluation-pilot.log",
+      "immutable_archive_commit": "985bce374003f93ce075f33bab5041df65602ead",
+      "immutable_archive_path": "docs/atlas-genesis-requalification/review-121-r3/runtime-proof/evaluation-pilot.log",
+      "immutable_archive_url": "https://github.com/gustavomhss/hugr-orchestra/blob/985bce374003f93ce075f33bab5041df65602ead/docs/atlas-genesis-requalification/review-121-r3/runtime-proof/evaluation-pilot.log",
+      "bytes": 125694,
+      "sha256": "efc3d912bc0ed3cd3d089c290e091bcf28c6d870737e675fd00d4088f0587778",
+      "git_blob_sha": "2b6a95e03dc6cb37586aea76483658aa8508d696",
+      "source_run_id": 43343953480,
+      "source_job_id": 131618674434,
+      "source_run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/43343953480"
+    },
+    {
+      "path_removed_from_current_tree": "docs/atlas-genesis-requalification/review-121-r3/runtime-proof/runtime-build.log",
+      "immutable_archive_commit": "985bce374003f93ce075f33bab5041df65602ead",
+      "immutable_archive_path": "docs/atlas-genesis-requalification/review-121-r3/runtime-proof/runtime-build.log",
+      "immutable_archive_url": "https://github.com/gustavomhss/hugr-orchestra/blob/985bce374003f93ce075f33bab5041df65602ead/docs/atlas-genesis-requalification/review-121-r3/runtime-proof/runtime-build.log",
+      "bytes": 25065,
+      "sha256": "29ef79d17353007ad4c4ed97debf815f9422420a33919e15df99e7d934bb3360",
+      "git_blob_sha": "9e671284d61001a3d89f45b610bbd67880e1dd00",
+      "source_run_id": 48890248054,
+      "source_job_id": 150354589778,
+      "source_run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/48890248054"
+    }
+  ],
+  "protected_candidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "document_bodies_changed": 0,
+  "request_packet_changed": false,
+  "runtime_changed": false,
+  "guard_changed": false
+}

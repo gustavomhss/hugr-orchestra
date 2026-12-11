@@ -1,3 +1,9 @@
+## Canonical guard correction after the R3/E freeze
+
+The exact request and native evaluation candidate remain frozen at `985bce374003f93ce075f33bab5041df65602ead`. The first canonical guard on that archive failed: [run 48896058994](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48896058994), 78 rules, 518 paths, 3 agent-scratch gates for raw CI logs,3 advisory warnings, 0 execution errors. The correction removes only the 3 raw log paths from the current tree and adds explicit immutable evidence locations. Original receipts, request blocks, 9 bodies, candidate and judgments are preserved. See `review-121-evaluation/ci/attempt-1/receipt.json` and `review-121-evaluation/ci/log-locations.json`. A pass on the corrected commit is still pending. The same-pair admission request is in literal transport; no new admission vote, runtime admission or consumer result is claimed here.
+
+---
+
 # Atualização gene10 — 11 de dezembro de 2026
 
 A dupla concluiu a rodada documental R3 de Schema, Session e Surface: ambos deram PASS aos componentes documentais dos 21 critérios por corpo e PASS limitado ao procedimento prospectivo observado. As 126 células estão preservadas nos pareceres originais, com J1 REQUEST_EVIDENCE inicial, suplemento e adendo de J2. O HOLD de processo histórico de R2 permanece. Os nove textos API L1 não mudaram; 9/69 é a quantidade de corpos únicos com pareceres documentais favoráveis nesta continuação, não admissão de nove nem conclusão da camada.

@@ -1,3 +1,5 @@
+> Archive location correction: the raw `runtime-build.log` and `evaluation-pilot.log` files were removed from the current tree to satisfy the canonical `agent-scratch` gate. Their exact bytes remain at [the original evidence freeze](https://github.com/gustavomhss/hugr-orchestra/tree/985bce374003f93ce075f33bab5041df65602ead/docs/atlas-genesis-requalification/review-121-r3/runtime-proof). See `../../review-121-evaluation/ci/log-locations.json` for byte counts, hashes, Git blobs and source runs. The original result and scan manifests below still describe that immutable snapshot.
+
 # Actual evaluation runtime at R
 
 The existing evaluation runtime was packaged on Linux from exact source `34da8aa2aa2685324894aa3f8c52cfcf6d525b12`, with real Bun 1.3.14 and the installed dependency tree. The successful [Actions run](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48890248054) executed `npm ci` and the existing `bun typecheck`, then captured the real runtime identity and uploaded the executable artifact. No implementation changes, bundle or substituted identity fingerprints were used.

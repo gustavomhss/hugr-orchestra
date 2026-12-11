@@ -1,0 +1,138 @@
+{
+  "schema": "genesis.public-custody-scan.v1",
+  "state": "PUBLIC_ALLOWLIST_VERIFIED",
+  "recorded_at_utc": "2026-12-11T23:18:11.807252+00:00",
+  "custodian": "/root/gene10_custodian",
+  "scope": "Disclosure and exact public identities only; neither a guard rerun nor an admission judgment.",
+  "manifest": {
+    "path": "staging/guard-cleanup-manifest.json",
+    "byte_length": 3445,
+    "sha256": "12cba92b1444e7cca170783d249c0897b5b62fe48b4153fd0940c6a3fdc51065",
+    "git_blob_sha": "94d8ec3e508cae6fcb6652544b5b2d49b8d8ff1b"
+  },
+  "file_count": 8,
+  "total_public_bytes": 183852,
+  "files": [
+    {
+      "path": "review121-evaluation/ci/attempt-1/receipt.json",
+      "byte_length": 3694,
+      "sha256": "a52d198c59be69bce210c7ae25a51b5d74e891c0f98897770714096aa2e49c4a",
+      "git_blob_sha": "3f778d784ce01fa48a8d78f4c68f9ec22de675c3",
+      "remote_path": "docs/atlas-genesis-requalification/review-121-evaluation/ci/attempt-1/receipt.json",
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/ci/attempt-1/jobs.json",
+      "byte_length": 1387,
+      "sha256": "c1ed53269da7615a68d74f888c361be9a843cb941f60499cda35da154bd5b277",
+      "git_blob_sha": "11a1cbf21a36e09bd4cb808425abdee7bc7fb852",
+      "remote_path": "docs/atlas-genesis-requalification/review-121-evaluation/ci/attempt-1/jobs.json",
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/ci/attempt-1/workflow.yml",
+      "byte_length": 1098,
+      "sha256": "cc3560aaed2e60582d25e6416a3eaee0681482d444fbea3557e0095e847e07b6",
+      "git_blob_sha": "8c2def1a9872320829bbd185f9178e73d1fbcf66",
+      "remote_path": "docs/atlas-genesis-requalification/review-121-evaluation/ci/attempt-1/workflow.yml",
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/ci/log-locations.json",
+      "byte_length": 3416,
+      "sha256": "ba3885280f3f0b096965df73462953bffb27a01515e0190b4750a6e7369e8c7e",
+      "git_blob_sha": "a1e640e00516aa287439ba54d6b50c150bed4946",
+      "remote_path": "docs/atlas-genesis-requalification/review-121-evaluation/ci/log-locations.json",
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/ci/README.md",
+      "byte_length": 1326,
+      "sha256": "ef593b496e4be445374ca2710c619d1b5c852f92e1517abff97da3b981c8ef2a",
+      "git_blob_sha": "c592fbeb8a3e15953a87436837eb3afa3114eaa2",
+      "remote_path": "docs/atlas-genesis-requalification/review-121-evaluation/ci/README.md",
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "staging/runtime-proof-README-cleanup.md",
+      "byte_length": 3166,
+      "sha256": "76f03bc20847caf8b6e944ac2171adb4b9237e1bf170007fc651c8b1f69f6215",
+      "git_blob_sha": "b40c053e982cfaa2bc5dcf87e294f676b7944822",
+      "remote_path": "docs/atlas-genesis-requalification/review-121-r3/runtime-proof/README.md",
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "staging/r2-ci-README-cleanup.md",
+      "byte_length": 661,
+      "sha256": "fc48a334360fdb8738a25fdfe246fc9ff46e5a83ec5a3c3bf564c9a5b8ba7e7a",
+      "git_blob_sha": "1baac15e944e306d9d1620c3350a4bb86496bc7e",
+      "remote_path": "docs/atlas-genesis-requalification/review-121-r2/ci/README.md",
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "staging/CURRENT-guard-cleanup.md",
+      "byte_length": 169104,
+      "sha256": "9527fe066d1672d2995bc11a25f901c5c85fdce1786729889b9bd836ef331b14",
+      "git_blob_sha": "0896ace03bf1a632870757c5d593b0a4704bdf8f",
+      "remote_path": "docs/atlas-genesis-requalification/CURRENT.md",
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    }
+  ],
+  "additional_custodian_checkpoint": {
+    "path": "review121-evaluation/admission-delivery/checkpoint-02.json",
+    "byte_length": 5174,
+    "sha256": "82bbe4a4a8b67e04615437d0679261e587d283371ee64e46d0595e4c45e9cd6a",
+    "git_blob_sha": "721706b3ba29dda182ac7c73bcec90a3e176805f",
+    "reserved_formulations_found": 0,
+    "complete_reserved_carriers_found": 0,
+    "credential_pattern_candidates": 0,
+    "state": "J1 and J2 acknowledge blocks01–02 only; no FIM or new vote."
+  },
+  "checks": {
+    "all_eight_manifest_size_sha256_git_blob_values_match": true,
+    "current_preserves_previously_scanned_r3_text_as_exact_suffix": true,
+    "three_declared_deletions_match_immutable_log_location_map": true,
+    "uploaded_file_paths_with_log_extension": 0,
+    "original_guard_failure_preserved": true,
+    "raw_ci_logs_opened_by_scan": false,
+    "fresh_guard_pass_claimed": false
+  },
+  "oracle_identity": {
+    "byte_length": 17333,
+    "sha256": "d6966c3eb500b6c2061cef8ced0cb57de3ab253bc1744ee83cf1489f3ad63023"
+  },
+  "all_public_files_no_reserved_content_detected": true,
+  "methods": [
+    "Scan complete raw UTF-8 and decoded JSON values for original protected formulations, complete reserved carriers and recognized credential/private-key patterns.",
+    "Read public CI receipt, location records and README/header disclosure; verify supplied byte sizes, SHA256 and Git blob IDs.",
+    "Preserve all original files; recheck snapshots unchanged and self-screen this separate receipt."
+  ],
+  "source_artifacts_modified": false,
+  "carrier_read_or_modified": false,
+  "runtime_or_guard_executed": false,
+  "judge_contact_during_scan": false,
+  "new_votes": false,
+  "scan_receipt_self_screened": true,
+  "limitations": [
+    "The eight files and the additional custodian transport checkpoint are the only released artifacts in this receipt; no directory-wide disclosure guarantee is made.",
+    "CI facts remain attributed to the preserved CI receipts. This scan does not decide applicability or sufficiency for the four ADMIT criteria.",
+    "Original evidence still resolves at985bce; the scan does not delete remote paths, mutate packet/candidate, or claim the corrected commit passed.",
+    "Known-string/carrier/credential screening is bounded and is not universal detection."
+  ]
+}

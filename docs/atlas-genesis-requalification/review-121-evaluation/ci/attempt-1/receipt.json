@@ -1,0 +1,74 @@
+{
+  "schema": "genesis.canonical-guard-receipt.v1",
+  "tested_commit": "985bce374003f93ce075f33bab5041df65602ead",
+  "workflow_commit": "9e4431c4bae4817a0d3524699a9f65264226d3a1",
+  "workflow_branch": "genesis-guard-gene10",
+  "run_id": 48896058994,
+  "job_id": 150374747016,
+  "attempt": 1,
+  "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/48896058994",
+  "runner": "ubuntu-24.04",
+  "bun": "1.3.14",
+  "full_checkout": true,
+  "checkout_identity_verified_by_job": true,
+  "clean_tree_verified_before_guard": true,
+  "origin_dev_observed": "bc9ba965b0dd17a1da8505596c88dafafc54ec27",
+  "merge_base": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "command": "bun run check:guards --base origin/dev",
+  "conclusion": "failure",
+  "rules": 78,
+  "changed_paths": 518,
+  "gate_findings": 3,
+  "warn_findings": 3,
+  "errors": 0,
+  "findings": [
+    {
+      "severity": "GATE",
+      "path": "docs/atlas-genesis-requalification/review-121-r2/ci/job.log",
+      "rule": "agent-scratch",
+      "message": "Scratch or tool-output file added. Delete it; do not commit agent working files."
+    },
+    {
+      "severity": "GATE",
+      "path": "docs/atlas-genesis-requalification/review-121-r3/runtime-proof/evaluation-pilot.log",
+      "rule": "agent-scratch",
+      "message": "Scratch or tool-output file added. Delete it; do not commit agent working files."
+    },
+    {
+      "severity": "GATE",
+      "path": "docs/atlas-genesis-requalification/review-121-r3/runtime-proof/runtime-build.log",
+      "rule": "agent-scratch",
+      "message": "Scratch or tool-output file added. Delete it; do not commit agent working files."
+    },
+    {
+      "severity": "WARN",
+      "path": "docs/atlas-genesis-requalification/native-api-preparation/input-materialization.json",
+      "rule": "large-file",
+      "message": "Large file added (over 1 MB). Check it belongs in git; generated data and media usually do not."
+    },
+    {
+      "severity": "WARN",
+      "path": "docs/atlas-genesis-requalification/native-api-preparation/intake.json",
+      "rule": "large-file",
+      "message": "Large file added (over 1 MB). Check it belongs in git; generated data and media usually do not."
+    },
+    {
+      "severity": "WARN",
+      "path": "docs/atlas-genesis-requalification/review-121-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/ownership-evaluation-policy.ts:67",
+      "rule": "ts-double-cast",
+      "message": "Double cast through unknown bypasses the type checker. Fix the type, or narrow the value with a guard."
+    }
+  ],
+  "raw_log": {
+    "source_job_id": 150374747016,
+    "source_run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/48896058994",
+    "decoded_bytes": 198852,
+    "sha256": "eb9bff14363817884ae76c9b91ee99a7408b6b09e3b22c268da7f59c1e03dafb",
+    "archive_in_current_tree": false,
+    "reason": "Keep raw CI tool output out of the Git tree as required by agent-scratch; preserve this structured result and the source run."
+  },
+  "correction": "Remove three raw .log paths from current tree, retaining their immutable985bce locations and hashes in log-locations.json. No guard suppression or runtime/candidate/documentary changes.",
+  "warnings_disposition": "The two original large JSON evidence files remain exact provenance. The double-cast warning concerns a byte-exact snapshot of preexisting runtimeR used as source evidence; changing the snapshot would falsify that identity. All remain advisory and visible.",
+  "next_guard": "PENDING_ON_CORRECTED_COMMIT",
+  "scope": "This was a real repository hygiene guard failure. It is not a product-test result or semantic/admission vote."
+}
