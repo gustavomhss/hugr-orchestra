@@ -13,12 +13,12 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
-      REVIEW_TARGET_SHA: 011c5d8dfd62d67c5e8aede1c08231ab8105af78
+      REVIEW_TARGET_SHA: 985bce374003f93ce075f33bab5041df65602ead
     steps:
       - name: Checkout the frozen review commit
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: 011c5d8dfd62d67c5e8aede1c08231ab8105af78
+          ref: 985bce374003f93ce075f33bab5041df65602ead
           fetch-depth: 0
       - name: Setup the repository Bun version
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
@@ -32,5 +32,6 @@ jobs:
           test -z "$(git status --porcelain=v1)"
           git rev-parse HEAD
           git rev-parse origin/dev
+          git merge-base HEAD origin/dev
           bun --version
           bun run check:guards --base origin/dev
