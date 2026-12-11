@@ -90,7 +90,7 @@ The canonical generation fields are `maxTokens`, `temperature`, `topP`, `topK`, 
 
 Move an old variant's `body.temperature` to `generation.temperature`, and its Anthropic `body.thinking` to `providerOptions.anthropic.thinking`. The old body spellings are rejected during native model resolution, before a provider request. Misspelled generation fields are rejected too. Headers and permitted body extensions retain their overlays; protocol-owned fields such as `messages`, `tools` and `model` cannot be overridden through `body`.
 
-Later trusted configuration layers merge generation fields and nested provider options into a variant with the same ID. If `request.variant` names a default variant, that variant must exist. Claude mode retains its host effort selection; this canonical variant lowering applies to the native engine.
+Later trusted configuration layers merge generation fields and nested provider options into a variant with the same ID. If `request.variant` names a default variant, that variant must exist. Plugin Mode with Claude Code retains its host effort selection; this canonical variant lowering applies to the native engine.
 
 Availability is assessed for the selected executor. A connected provider can expose an API that the native engine does not support. A ready assessment checks executor support, current availability, model policies and structural variant options; protocol-specific combinations are checked when preparing the actual request. For example, enabled Anthropic thinking still requires a token budget.
 
@@ -114,19 +114,19 @@ This reuses text-encoding work, not model tokens or provider prompt-cache entrie
 
 For native HTTP provider calls, including title and compaction requests, reading a response body fails with a non-retryable transport timeout after ten minutes while waiting for the next nonempty response-body chunk. This is a conservative per-pull inactivity limit, not a total response or turn deadline or an absolute wall-clock limit between chunks when the consumer is busy. Raw response bytes reset the wait before parsing, including SSE comments and heartbeats; empty chunks do not. A response that continues making progress can therefore run longer than ten minutes.
 
-This limit begins when the response body is consumed after headers; it is not a connection or header deadline and does not apply to WebSocket or hosted engine iterators such as Claude mode. Developers using a custom `httpJson` transport can set `idleTimeout` on its input or via `.with(...)` to another Effect duration, or `false` to disable it and retain owner-controlled cancellation.
+This limit begins when the response body is consumed after headers; it is not a connection or header deadline and does not apply to WebSocket or hosted engine iterators such as Plugin Mode with Claude Code. Developers using a custom `httpJson` transport can set `idleTimeout` on its input or via `.with(...)` to another Effect duration, or `false` to disable it and retain owner-controlled cancellation.
 
 ## Plugin Mode
 
 Native Mode uses Orchestra's own model loop. Plugin Mode runs an agent's turns inside a supported external harness without using the provider's IDE. Currently, this means Claude Code on your Claude subscription. Gemini and GLM are not available as Plugin Mode engines in the current product. Choose Claude Code in Settings › Providers › Plugin Mode. Claude Code signs in with your own account (`claude auth login --claudeai`); Orchestra stores no Claude credential.
 
-<img src="../images/readme/settings-providers-claude-mode.png" alt="Settings, Providers, Claude mode: the switch that runs agents through Claude Code and the sign-in status of the local Claude Code.">
+<img src="../images/readme/settings-providers-claude-mode.png" alt="Settings, Providers, Plugin Mode with Claude Code: the switch that runs agents through Claude Code and the sign-in status of the local Claude Code.">
 
 Orchestra keeps its rules by treating Claude Code as an execution host for one provider turn, not as a second orchestrator.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../images/readme/claude-mode-dark.png">
-  <img src="../images/readme/claude-mode-light.png" alt="Claude mode: Orchestra's session runner calls the execution host once per provider turn; the host starts Claude Code's query with the claude_code system prompt preset plus an appendix; Claude Code's own tools pass a PreToolUse gate of permission, ToolSafety and sandbox that fails closed, while Orchestra's tools served as mcp__orchestra__ settle through the runner; Agent, Task, SendMessage, ListAgents, RemoteTrigger and PushNotification are refused.">
+  <img src="../images/readme/claude-mode-light.png" alt="Plugin Mode with Claude Code: Orchestra's session runner calls the execution host once per provider turn; the host starts Claude Code's query with the claude_code system prompt preset plus an appendix; Claude Code's own tools pass a PreToolUse gate of permission, ToolSafety and sandbox that fails closed, while Orchestra's tools served as mcp__orchestra__ settle through the runner; Agent, Task, SendMessage, ListAgents, RemoteTrigger and PushNotification are refused.">
 </picture>
 
 | Rule | How |

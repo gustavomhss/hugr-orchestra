@@ -73,17 +73,17 @@ when its model assessment is ready and the provider is enabled. A secondary host
 provider picker. A ready account observation cannot guarantee that the provider will accept a later turn. See the [catalog availability rules](../../packages/core/src/host/catalog-availability.ts)
 and [Claude model assessment](../../modules/engine-adapters/claude-code/src/v2/host.ts).
 
-## Why Claude mode exists
+## Why Plugin Mode uses Claude Code
 
-Anthropic lets a Claude subscription be used through Claude Code, not by other apps calling the model directly. Claude
-mode exists only to follow that rule, and it follows everything Anthropic defines for it:
+Anthropic lets a Claude subscription be used through Claude Code, not by other apps calling the model directly.
+Plugin Mode with Claude Code follows that rule and everything Anthropic defines for it:
 
 - **Claude Code runs the model.** Every turn on a Claude model is a Claude Code turn, signed in with your Claude login.
 - **Claude Code's own prompt is kept.** Orchestra adds a short note after it and never replaces it.
 - **Anthropic's billing applies.** Anthropic decides how each turn is billed. Orchestra never changes its prompts,
   tools or requests to influence that, and never tests it.
 
-Claude mode is not meant to look or work differently. Anything that differs from normal mode, other than what the
+Plugin Mode with Claude Code is not meant to look or work differently. Anything that differs from normal mode, other than what the
 rules above require, is a defect.
 
 ## What is the same as normal mode
@@ -132,7 +132,7 @@ These follow from Claude Code running the model. None of them changes what you s
 
 - A process may replace a symlink between permission checking and Claude Code's filesystem operation.
 
-- Your own Claude Code settings in `~/.claude` (user settings, hooks and plugins) do not apply in Claude mode. Only
+- Your own Claude Code settings in `~/.claude` (user settings, hooks and plugins) do not apply in Plugin Mode with Claude Code. Only
   the project's Claude Code settings load.
 - Lean shortens only the results of Orchestra's own tools, not what Claude Code's built-in tools return.
 - Claude Code runs its shell commands itself, so they do not use Orchestra's process runner or its agent terminal.
@@ -145,7 +145,7 @@ Design and decisions: [Plugin Mode contract](../specs/plugin-mode/contract.md) a
 
 ## Context, attachments and background work
 
-Claude mode forwards updated projected system context and supported attachments, including typed document and image tool results. Unsupported or unresolved media returns an error rather than a successful empty result. Engine compaction archives retain their identity so an owned archive is not replayed as fresh user input.
+Plugin Mode with Claude Code forwards updated projected system context and supported attachments, including typed document and image tool results. Unsupported or unresolved media returns an error rather than a successful empty result. Engine compaction archives retain their identity so an owned archive is not replayed as fresh user input.
 
 All tracked background completions are delivered before query handoff. Interrupted work receives a pending notice, and input already handed to the engine stays settled even if notification cleanup fails; the failure remains visible.
 

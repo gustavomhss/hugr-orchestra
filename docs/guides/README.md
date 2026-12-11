@@ -25,7 +25,7 @@ Using it:
 - [The Atlas screen](atlas-screen.md)
 - [Context savings](context-savings.md)
 - [Search](search.md)
-- [Claude mode: Orchestra on Claude Code](claude-mode.md)
+- [Plugin Mode: Claude Code](claude-mode.md)
 - [Database backups and restore](database-backups.md)
 - [Settings: global sections, trusted projects and MCP fields](settings.md)
 - [General settings](settings-advanced.md)
