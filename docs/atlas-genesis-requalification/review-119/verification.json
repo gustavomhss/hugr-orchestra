@@ -1,0 +1,39 @@
+{
+  "schema": "genesis-s1-focused-dispatch-verification/v1",
+  "batch_id": "S1-119",
+  "state": "PREPARED_FOR_SAME_PAIR_DISPATCH_NOT_YET_SENT",
+  "product_baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "original_superset_commit": "e1e5d234ff0765ec506025168ea0d234645aafaa",
+  "packet": {
+    "path": "docs/atlas-genesis-requalification/review-119/dispatch-packet.md",
+    "byte_length": 204141,
+    "sha256": "d59f2ba8a07f8faa370979b7211219cee53192f0fb2f29c4a9f80d4a812913e2",
+    "git_blob_sha": "ad4c100f85ba30e919d66f3fac3d09f1d09b1289"
+  },
+  "selection_plan": {
+    "path": "docs/atlas-genesis-requalification/review-119/dispatch-plan.json",
+    "byte_length": 156609,
+    "sha256": "454f59924f134e5d90530474c6875a4b9659c036124bcf272389e76d6b2476c0",
+    "git_blob_sha": "e16a80e37aa6830d3dbd7c32610b01ff9bc721e9"
+  },
+  "source_identities_verified": 65,
+  "literal_intervals_verified": 56,
+  "full_file_diffs_reproduced": 9,
+  "exact_candidate_bodies_present": 3,
+  "original_ordered_source_occurrences_preserved": {
+    "s1.api.server-edge": 25,
+    "s1.api.sdk-composition": 10,
+    "s1.api.stream-contract": 8
+  },
+  "mandatory_additional_current_input_occurrences": 18,
+  "prior_source_reuse_entries": 20,
+  "reuse_limit": "Only the exact ranges already actually delivered in S1-118 and S1-120; no whole-source reading inferred.",
+  "public_partition_count": 7,
+  "partition_reconstruction_exact": true,
+  "judgments": [],
+  "native_binding": "PENDING",
+  "product_tests_ci": "NOT_RUN",
+  "guard": "NOT_RUN_BUN_UNAVAILABLE",
+  "publication_activation": "NOT_PERFORMED",
+  "scope": "Mechanical byte/range/diff/body/input verification; no semantic vote or product execution."
+}

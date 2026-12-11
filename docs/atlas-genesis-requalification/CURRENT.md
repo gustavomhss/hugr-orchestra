@@ -1,3 +1,14 @@
+# Current review queue — S1-119 (2026-12-11)
+
+The next three complete L1 bodies are frozen for the same independent pair: `s1.api.server-edge`, `s1.api.sdk-composition` and `s1.api.stream-contract`. Their original 25/10/8 ordered source occurrences and candidate hashes are unchanged. No new judgment has been requested at this preparation checkpoint.
+
+- `review-119/dispatch-packet.md` is the exact selected public transport packet; `dispatch-plan.json` records identities, reuse, literal intervals, full-file deltas, original occurrences and mandatory supplemental inputs per artifact.
+- `review-119/verification.json` records 65 verified source/record identities, 56 literal intervals, nine reproduced textual diffs, all three complete bodies and seven reconstructible public partitions. These are documentary mechanics, not product tests.
+- Reuse is limited to exact source ranges actually delivered to the same two handles in 118/120. All 18 additional current input occurrences remain required for later native binding. The original source superset is not represented as fully transmitted.
+- The first three S1 API bodies already have dual documentary PASS recorded in `review-118-r2/result.json`. This preparation adds no votes and no native admissions. Runtime/reader/consumer proof, the unstarted repository guard, CI, activation and merge retain their pending states.
+
+## Preserved preceding result and checkpoint history
+
 # Current review result — S1-118 round 2 (2026-12-11)
 
 **Three of the 69 prepared S1 candidates now have actual dual independent documentary PASS:** `s1.api.boundaries`, `s1.api.client-projection` and `s1.api.codegen`. J1 and J2 each evaluated all 21 applicable documentary criteria and closed their five and six R1 evidence requests. Their persistent handles are unchanged. This is the first current paired documentary acceptance in this continuation, not native admission or release of the layer.
