@@ -29,7 +29,7 @@ The connection returns the exact native session ID, to be persisted by its futur
 
 ## Contracts and verification limits
 
-Fixture-only qualification: real SDK connections over in-memory byte streams and an actual managed local subprocess. The client never grants permissions or offers its filesystem/terminal APIs. Native vendor tools may still act without a client permission request. Therefore this is not a sandbox or an enabled product adapter.
+Model-turn qualification remains fixture-only: real SDK connections over in-memory byte streams and an actual managed local subprocess. The client never grants permissions or offers its filesystem/terminal APIs. Native vendor tools may still act without a client permission request. Therefore this is not a sandbox or an enabled product adapter.
 
 Google documents that hook failures may be ignored. Do not claim fail-closed enforcement until live tests establish an independent deny-by-default boundary covering missing hooks, crashes, timeouts, provider settings, and final turns. Authentication, MCP execution, tool/event mapping, model selection, cancellation and resume still need live provider evidence.
 
@@ -59,3 +59,9 @@ Internal `src/turn.ts` uses the existing Core HostedDelivery cursor and context 
 ## Account qualification observations
 
 Internal `src/account.ts` uses only the documented fixed `--version` and `usage --json` CLI queries through AppProcess/Omni, using a trusted absolute executable, service-owned directory and caller-supplied environment. The [CLI quota reference](https://antigravity.google/docs/cli/commands/usage/) documents the standalone quota query starting at 1.5.22, and says it is unavailable for Gemini API-key sign-in. A successful structured response is recorded only as response evidence: the stable JSON schema, exact auth method, actual account entitlement and qualified binary identity are not proven. No raw quota data, diagnostics, environment contents or credentials are returned. A failed probe remains unknown; no credential store inspection, login initiation, API fallback or model prompt occurs. The [ACP reference](https://antigravity.google/docs/ide/extensions/acp/) documents personal Google and enterprise OAuth methods as distinct from API-key and cloud-platform modes; the adapter must qualify its selected official account route before registering.
+
+## Native CLI without an account (2026-12-11)
+
+[Linux CI run 48854352684](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48854352684) executed the official standalone CLI 1.5.29 through the existing AppProcess/Omni and NDJSON transport. The pinned archive matched the vendor manifest's SHA-512; the executable SHA-256 remained unchanged after execution. ACP initialization reported protocol 1 and server version 1.5.29. `session/new` returned `Authentication required` (`-32000`) with no login or model prompt. Both the process used for setup and a separately interrupted idle ACP process were observed gone after scoped cleanup. The focused test passed with 25 assertions and six Omni spawns.
+
+This establishes the pinned binary and unauthenticated process behavior only. It does not establish subscription entitlement, actual inference identity, pre-effect native-tool enforcement, active-turn cancellation, resume, or termination of unobserved descendants. The commands used fresh HOME/XDG directories and an explicit environment; vendor networking and telemetry were not disabled. Gemini remains private and unregistered. [Issue #1979](https://github.com/gustavomhss/hugr-orchestra/issues/1979) retains the exact digests, snapshot, original failed attempts and remaining admission gates.
