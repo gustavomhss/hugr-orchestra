@@ -1,0 +1,29 @@
+{
+  "schema": "genesis-s1-freeze-mechanical-verification/v1",
+  "batch_id": "S1-121",
+  "state": "PASS_STATIC_ARTIFACT_MECHANICS_ONLY",
+  "packet": {
+    "path": "docs/atlas-genesis-requalification/review-121/dispatch-packet.md",
+    "byte_length": 592370,
+    "sha256": "7381d200e2e581baa93227a696955821115c40af84159bc78df680a4c56af664",
+    "git_blob_sha": "9fb679517ad75d044f6f155d83836f21ec0508c7"
+  },
+  "source_identities_verified": 104,
+  "exact_excerpt_bytes_and_line_ranges_verified": 99,
+  "complete_file_diff_reconstruction_verified": 37,
+  "three_exact_body_markers_and_hashes_verified": true,
+  "original_ordered_reference_checks": {
+    "path": "docs/atlas-genesis-requalification/review-121/reference-verification.json",
+    "byte_length": 1551,
+    "sha256": "eb951f3e359dabd53dc1b82da5b0315f2812b9d648704435aa852624f530646f",
+    "git_blob_sha": "3c40ca58ea42a5db12250c707832ee2cbc12997f"
+  },
+  "additional_input_identities_verified": 24,
+  "partition_reconstructs_packet_exactly": true,
+  "blocks": 21,
+  "largest_block_bytes": 32994,
+  "no_uncovered_changed_path_in_coverage_map": true,
+  "coverage_limit": "Some exact excerpt/diff for a changed file is not complete-file current semantic coverage.",
+  "judge_dispatch_or_verdict": "NOT_PERFORMED_BY_THIS_RECIPE",
+  "product_execution": "NOT_RUN"
+}

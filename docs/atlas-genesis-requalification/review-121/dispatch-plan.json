@@ -1,0 +1,945 @@
+{
+  "schema": "genesis-s1-fixed-documentary-dispatch-plan/v1",
+  "batch_id": "S1-121",
+  "state": "FIXED_PUBLIC_PACKET_PREPARED_BEFORE_FIRST_DISPATCH",
+  "prepared_at_utc": "2026-12-11T17:34:24.708847+00:00",
+  "branch": "genesis-requalification",
+  "comparison_baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "historical_product_pin": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+  "historical_producer_snapshot": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+  "packet": {
+    "path": "docs/atlas-genesis-requalification/review-121/dispatch-packet.md",
+    "byte_length": 592370,
+    "sha256": "7381d200e2e581baa93227a696955821115c40af84159bc78df680a4c56af664",
+    "git_blob_sha": "9fb679517ad75d044f6f155d83836f21ec0508c7"
+  },
+  "subjects": [
+    {
+      "key": "s1.api.schema-contracts",
+      "layer": 1,
+      "need": "component",
+      "body_sha256": "1206109b07417146217dedcdf90904f2df18efbad8b6a5dd48e5663d04fe9858",
+      "body_byte_length": 10075,
+      "effective_body_location": {
+        "kind": "UNCHANGED_PREPARED_LEDGER_BODY",
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-84.json",
+        "git_blob_sha": "44123ee2d6c1620cc5081ac8ada731602856c451",
+        "selector": {
+          "key": "s1.api.schema-contracts",
+          "field": "candidate.body"
+        }
+      },
+      "original_body": {
+        "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/selected/bodies/s1.api.schema-contracts.md",
+        "git_blob_sha": "fed24979c1906c753754b22c3b528631849e3cab",
+        "sha256": "c6ebd6124d89092e859aaa6a6a07c2a6fca5e2cdc82a62254b701b2de60266b2",
+        "byte_length": 5188
+      },
+      "build_dependencies": [],
+      "native_admission": "PENDING"
+    },
+    {
+      "key": "s1.api.session-contract",
+      "layer": 1,
+      "need": "flow",
+      "body_sha256": "ed01b806b845da757893e112a57cd0e8604c3daba81e58f86922ecf4c313d745",
+      "body_byte_length": 7039,
+      "effective_body_location": {
+        "kind": "PRE_DISPATCH_SUCCESSOR",
+        "path": "docs/atlas-genesis-requalification/review-121/session-contract.md",
+        "sha256": "ed01b806b845da757893e112a57cd0e8604c3daba81e58f86922ecf4c313d745",
+        "byte_length": 7039,
+        "git_blob_sha": "f7f2251a25fd9693ac4a770bbad6a3c7b91e4908",
+        "previous_prepared_body": {
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-85.json",
+          "ledger_git_blob_sha": "59210a609ea9077362690f8783c669e45de15593",
+          "selector": {
+            "key": "s1.api.session-contract",
+            "field": "candidate.body"
+          },
+          "sha256": "9a43c85410f0746aae9eb5a582fff8d306b3abb79140349ea417e3133ae2be44",
+          "byte_length": 6502
+        },
+        "prepared_local_path": "_work/review121-session-contract.md",
+        "commit_locator": "THE_COMMIT_CONTAINING_THIS_FREEZE"
+      },
+      "original_body": {
+        "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/selected/bodies/s1.api.session-contract.md",
+        "git_blob_sha": "6b5bb4b3358f67d773e29be7c6f5e74ddb920f1d",
+        "sha256": "22b526a2423572f2bbc17f3bfccd2eb0ea8f7fb16f2215bb0904f1cc5c2125bc",
+        "byte_length": 5155
+      },
+      "build_dependencies": [],
+      "native_admission": "PENDING"
+    },
+    {
+      "key": "s1.api.surface-disposition",
+      "layer": 1,
+      "need": "entry",
+      "body_sha256": "76f690e740435f97754fabc330113fe0b435d971cb77e7db473d57b3ea628c07",
+      "body_byte_length": 11282,
+      "effective_body_location": {
+        "kind": "UNCHANGED_PREPARED_LEDGER_BODY",
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-86.json",
+        "git_blob_sha": "e8a88579edfe32333481092ab3ade3003ddda09c",
+        "selector": {
+          "key": "s1.api.surface-disposition",
+          "field": "candidate.body"
+        }
+      },
+      "original_body": {
+        "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/selected/bodies/s1.api.surface-disposition.md",
+        "git_blob_sha": "5e1c8add7724e525f4ae118beb905b3f96f5ec24",
+        "sha256": "595e0d404064429a953b276141f5601a1bbecceb30242a9914132ebdd26ed5c0",
+        "byte_length": 6726
+      },
+      "build_dependencies": [],
+      "native_admission": "PENDING"
+    }
+  ],
+  "criteria": [
+    "GO-A1",
+    "GO-A2",
+    "GO-A3",
+    "GO-A4",
+    "GO-A5",
+    "GO-A6",
+    "GO-A7",
+    "QS-1",
+    "QS-2",
+    "QS-3",
+    "QS-4",
+    "QS-5",
+    "QS-6",
+    "CC-1",
+    "CC-2",
+    "CC-3",
+    "CC-7",
+    "GO-I1",
+    "GO-I2",
+    "GO-I7",
+    "GO-I8"
+  ],
+  "public_cases": [
+    {
+      "id": "S1-04-D02",
+      "kind": "intermediate-direct-use",
+      "target": "s1.api.schema-contracts",
+      "question": "O que diferenciam DTO, código executável de Schema, identidade de evento e fato durável?",
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes": 30000
+      }
+    },
+    {
+      "id": "S1-04-D03",
+      "kind": "intermediate-direct-use",
+      "target": "s1.api.session-contract",
+      "question": "O que comprovam Admitted, active e history; o que acontece com mensagem de outra sessão?",
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes": 30000
+      }
+    },
+    {
+      "id": "S1-04-D09",
+      "kind": "intermediate-direct-use",
+      "target": "s1.api.surface-disposition",
+      "question": "O que está lido, classificado e não comprovado na população?",
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes": 30000
+      }
+    }
+  ],
+  "blocks": [
+    {
+      "block": 1,
+      "path": "_work/review121-dispatch-blocks/block-01.txt",
+      "byte_start": 0,
+      "byte_end_exclusive": 32893,
+      "byte_length": 32893,
+      "sha256": "08d20b4466b5e285576c509817590e8d3b7d593e9e8f8a9ed08fc3544a393b79",
+      "state": "PREPARED_NOT_SENT"
+    },
+    {
+      "block": 2,
+      "path": "_work/review121-dispatch-blocks/block-02.txt",
+      "byte_start": 32893,
+      "byte_end_exclusive": 60687,
+      "byte_length": 27794,
+      "sha256": "9c55d4f7d57a2ca69631f973bfd55754e099c192d3e41c9e7b21f6209dcc9b98",
+      "state": "PREPARED_NOT_SENT"
+    },
+    {
+      "block": 3,
+      "path": "_work/review121-dispatch-blocks/block-03.txt",
+      "byte_start": 60687,
+      "byte_end_exclusive": 91915,
+      "byte_length": 31228,
+      "sha256": "bdcda0fddb4a3e284805800e87c2615d6668c73f14f3b63fd4125e34c2627ed7",
+      "state": "PREPARED_NOT_SENT"
+    },
+    {
+      "block": 4,
+      "path": "_work/review121-dispatch-blocks/block-04.txt",
+      "byte_start": 91915,
+      "byte_end_exclusive": 124909,
+      "byte_length": 32994,
+      "sha256": "5754274968147bcdef8ee9c5d8ade4ff8064897494816c3d9a17822c38dc4af5",
+      "state": "PREPARED_NOT_SENT"
+    },
+    {
+      "block": 5,
+      "path": "_work/review121-dispatch-blocks/block-05.txt",
+      "byte_start": 124909,
+      "byte_end_exclusive": 157721,
+      "byte_length": 32812,
+      "sha256": "58d06fe24f8007ecee63743182c08627a07bb786f2f30470ec6c6c1621871978",
+      "state": "PREPARED_NOT_SENT"
+    },
+    {
+      "block": 6,
+      "path": "_work/review121-dispatch-blocks/block-06.txt",
+      "byte_start": 157721,
+      "byte_end_exclusive": 190551,
+      "byte_length": 32830,
+      "sha256": "86e211331cd55b2f5d0a140118f0ec30c2b977fdd6af340d12879f96e214525f",
+      "state": "PREPARED_NOT_SENT"
+    },
+    {
+      "block": 7,
+      "path": "_work/review121-dispatch-blocks/block-07.txt",
+      "byte_start": 190551,
+      "byte_end_exclusive": 222597,
+      "byte_length": 32046,
+      "sha256": "f25c703ab4b715d3be3b8cb46e5bc7aa108cd591f6ebc698f78b0b9f48449454",
+      "state": "PREPARED_NOT_SENT"
+    },
+    {
+      "block": 8,
+      "path": "_work/review121-dispatch-blocks/block-08.txt",
+      "byte_start": 222597,
+      "byte_end_exclusive": 251497,
+      "byte_length": 28900,
+      "sha256": "a32d7ae9bc4a842f36d260777f598821e049e2f83fa3be383c18060584ccc37e",
+      "state": "PREPARED_NOT_SENT"
+    },
+    {
+      "block": 9,
+      "path": "_work/review121-dispatch-blocks/block-09.txt",
+      "byte_start": 251497,
+      "byte_end_exclusive": 284251,
+      "byte_length": 32754,
+      "sha256": "5e4b7b906dd9d9d91f703218d2e51e5f9c9d21dc1647d92529074e36126a5cf3",
+      "state": "PREPARED_NOT_SENT"
+    },
+    {
+      "block": 10,
+      "path": "_work/review121-dispatch-blocks/block-10.txt",
+      "byte_start": 284251,
+      "byte_end_exclusive": 315906,
+      "byte_length": 31655,
+      "sha256": "be617bd7469d40b1174a36d85c9252f5d7a4f1d84d66f4535287553f1ac9af4a",
+      "state": "PREPARED_NOT_SENT"
+    },
+    {
+      "block": 11,
+      "path": "_work/review121-dispatch-blocks/block-11.txt",
+      "byte_start": 315906,
+      "byte_end_exclusive": 338919,
+      "byte_length": 23013,
+      "sha256": "41a1fd91289caa92b719acf2fbf0eb40a94d7fadc947518a971a15bd6003c18c",
+      "state": "PREPARED_NOT_SENT"
+    },
+    {
+      "block": 12,
+      "path": "_work/review121-dispatch-blocks/block-12.txt",
+      "byte_start": 338919,
+      "byte_end_exclusive": 369872,
+      "byte_length": 30953,
+      "sha256": "a8817af98da5c2e6545547475b1a1517255272e91c0d69f7f83743ba7d715089",
+      "state": "PREPARED_NOT_SENT"
+    },
+    {
+      "block": 13,
+      "path": "_work/review121-dispatch-blocks/block-13.txt",
+      "byte_start": 369872,
+      "byte_end_exclusive": 374084,
+      "byte_length": 4212,
+      "sha256": "6701b590e6e90b8daf2c56b122c293a025205b22dac2785fa9031f9d485c7223",
+      "state": "PREPARED_NOT_SENT"
+    },
+    {
+      "block": 14,
+      "path": "_work/review121-dispatch-blocks/block-14.txt",
+      "byte_start": 374084,
+      "byte_end_exclusive": 403541,
+      "byte_length": 29457,
+      "sha256": "efe26b350d0c96f77a2ef74aa31769207d6aacfa6f395b208d2b78bab209364c",
+      "state": "PREPARED_NOT_SENT"
+    },
+    {
+      "block": 15,
+      "path": "_work/review121-dispatch-blocks/block-15.txt",
+      "byte_start": 403541,
+      "byte_end_exclusive": 427558,
+      "byte_length": 24017,
+      "sha256": "195d730cb5ac513502cb34ecd71f329bbaeb28414aa1acdc558a395dbffbb534",
+      "state": "PREPARED_NOT_SENT"
+    },
+    {
+      "block": 16,
+      "path": "_work/review121-dispatch-blocks/block-16.txt",
+      "byte_start": 427558,
+      "byte_end_exclusive": 459762,
+      "byte_length": 32204,
+      "sha256": "a1cea20b63805ae173d351ec1038053517a7d84f6db5a30ea5de7beb75521380",
+      "state": "PREPARED_NOT_SENT"
+    },
+    {
+      "block": 17,
+      "path": "_work/review121-dispatch-blocks/block-17.txt",
+      "byte_start": 459762,
+      "byte_end_exclusive": 490565,
+      "byte_length": 30803,
+      "sha256": "345202d217b76bea2bea1a0f8985bb54f0a0393ed579d9b2b0ddb5bae563da41",
+      "state": "PREPARED_NOT_SENT"
+    },
+    {
+      "block": 18,
+      "path": "_work/review121-dispatch-blocks/block-18.txt",
+      "byte_start": 490565,
+      "byte_end_exclusive": 516475,
+      "byte_length": 25910,
+      "sha256": "ff2eb4b8ef3a269fb86fe19d394896b4e68265e481773dba892e6d8d602ca9cd",
+      "state": "PREPARED_NOT_SENT"
+    },
+    {
+      "block": 19,
+      "path": "_work/review121-dispatch-blocks/block-19.txt",
+      "byte_start": 516475,
+      "byte_end_exclusive": 538666,
+      "byte_length": 22191,
+      "sha256": "84291d5c2b94e07b7aa900d287b5a9a8a7033884d65182c7c744811b38b7b8c8",
+      "state": "PREPARED_NOT_SENT"
+    },
+    {
+      "block": 20,
+      "path": "_work/review121-dispatch-blocks/block-20.txt",
+      "byte_start": 538666,
+      "byte_end_exclusive": 566838,
+      "byte_length": 28172,
+      "sha256": "5f7ed376042a299c88ffcd7b0278941a794cd28fee26b06bec819935299663aa",
+      "state": "PREPARED_NOT_SENT"
+    },
+    {
+      "block": 21,
+      "path": "_work/review121-dispatch-blocks/block-21.txt",
+      "byte_start": 566838,
+      "byte_end_exclusive": 592370,
+      "byte_length": 25532,
+      "sha256": "1ad455117d5ddce289d015e77c3b9d3baba0b54f9dccbeb057979dffe2222a5d",
+      "state": "PREPARED_NOT_SENT"
+    }
+  ],
+  "evidence_counts": {
+    "new_literal_intervals": 99,
+    "full_file_diffs": 37,
+    "source_registry_entries": 104,
+    "previously_delivered_reuse_records": 207,
+    "historical_read_members": 190,
+    "original_ordered_occurrences": 415,
+    "original_unique_paths": 293,
+    "mandatory_additional_current_occurrences": 24
+  },
+  "component_files": [
+    {
+      "path": "docs/atlas-genesis-requalification/review-121/contracts-evidence.json",
+      "byte_length": 319366,
+      "sha256": "3e306c53190497dccad108cb0b36fd2dd0e8ddb41b4a848a6064485e35a59a4a",
+      "git_blob_sha": "40441b3b68a6c1415bb96967ec8bc6dcdace8b65"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/review-121/extra-surface-evidence.json",
+      "byte_length": 165241,
+      "sha256": "262551d82beae23f1c7722b44e4be9690afa19a0984055861d6567c9cb2b5d77",
+      "git_blob_sha": "c88ac1d5762f3bf559f85622e4d6196e9644f422"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/review-121/historical-surface-evidence.json",
+      "byte_length": 645033,
+      "sha256": "2421c43f4284a52102018360bf6821c8c0df585a09abc180448c81ab43c8ef23",
+      "git_blob_sha": "f597dbe5a8e91b424c617465b781d04c773384dc"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/review-121/coverage-map.json",
+      "byte_length": 377542,
+      "sha256": "ef553f74b68473f04881002172ae0e6d9ba74ebc3a8cdf79c8afa34ae0e493e6",
+      "git_blob_sha": "8b5cbbbad376a3758feb24ad609b821577541544"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/review-121/source-preparation.json",
+      "byte_length": 505348,
+      "sha256": "12dc65323c422376b0a737dcff5dc310c63118be2d5f5431b73b0c9af908003e",
+      "git_blob_sha": "372fcc3829ebeacfed32a16595a7538a4a1a3a50"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/review-121/prelude.json",
+      "byte_length": 370943,
+      "sha256": "d917540fa32e160c384ecaf14c47554399fd146859e5d24f6dbc8bda5da9ab88",
+      "git_blob_sha": "433c8aa8c2d38ff9dc158390efab270abc532cc2"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/review-121/session-revision.json",
+      "byte_length": 5371,
+      "sha256": "5afad63d7e95e4743b12ed9e3b88b355185904d5bc12b033e46d27c0a2ef8eb2",
+      "git_blob_sha": "29564cb74bc1cf2d35c22216ba9d4fc175a8f7ab"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/review-121/session-contract.md",
+      "byte_length": 7039,
+      "sha256": "ed01b806b845da757893e112a57cd0e8604c3daba81e58f86922ecf4c313d745",
+      "git_blob_sha": "f7f2251a25fd9693ac4a770bbad6a3c7b91e4908"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/review-121/custody-public.json",
+      "byte_length": 3453,
+      "sha256": "86e372906b77546709e51b27ed55fe58f927b28a14dd36b4c493f48e546b3d91",
+      "git_blob_sha": "175475ec85c18269700ec8b3cb7c7d2a46a3a139"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/review-121/reference-verification.json",
+      "byte_length": 1551,
+      "sha256": "eb951f3e359dabd53dc1b82da5b0315f2812b9d648704435aa852624f530646f",
+      "git_blob_sha": "3c40ca58ea42a5db12250c707832ee2cbc12997f"
+    }
+  ],
+  "input_component_markdown_identities": [
+    {
+      "path": "_work/review121-prelude.md",
+      "byte_length": 54909,
+      "sha256": "4d00d693f31de336fbb5341a59701224bc7220a0b667191fb85232b8bf9f2d20",
+      "git_blob_sha": "c1413639b1e47f9777d294ecee4a94193bfc00fb"
+    },
+    {
+      "path": "_work/review121-contracts-reading-map.md",
+      "byte_length": 3320,
+      "sha256": "1720b35840f3d60e6075b12e598d755066723f67ea62b31e13f3bb7c1bfa97a9",
+      "git_blob_sha": "7fc6271a704eefb54aa2aed7399858586b66c668"
+    },
+    {
+      "path": "_work/review121-surface.md",
+      "byte_length": 137395,
+      "sha256": "1d5c9dfd89bc4aa9ce357dd2703307671b813fe3e5958a9582eb1b217451e683",
+      "git_blob_sha": "95801646cab8be43b34231b84cfa3d3f2c38ad40"
+    },
+    {
+      "path": "_work/review121-contracts.md",
+      "byte_length": 256364,
+      "sha256": "675ec4a85e3a68e489aa3765b170cc116946cd83b1e298c7976037ad54195bbe",
+      "git_blob_sha": "fd79cc584aaab678235c4b85c3fe83352d8061f9"
+    },
+    {
+      "path": "_work/review121-contracts-extra.md",
+      "byte_length": 138353,
+      "sha256": "ab29fe4e3cfa05655b3461f623c39210a0c3e4b39a9eda7eb1d4a03493a791ed",
+      "git_blob_sha": "6054a2d336bba09878ca94b58936877de76c34bf"
+    }
+  ],
+  "mandatory_additional_current_inputs_by_artifact": [
+    {
+      "artifact_key": "s1.api.schema-contracts",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "path": "packages/core/vendor/README.md",
+      "git_blob_sha": "ee3e8515694a7a5588f7aed14ce39096a186b410",
+      "sha256": "b5f49e40a5b64676a3f8196e1350a5514418ce914e8065d99a7bda872c91715c",
+      "byte_length": 2916,
+      "local_source_path": "_inputs/review121-current/packages/core/vendor/README.md",
+      "evidence_ids": [
+        "C121-E038"
+      ],
+      "reason": "Vendor stamp source supporting bounded declared digest; independent verification remains attributed to ledger 62.",
+      "obligation": "MANDATORY_ADDITIONAL_CURRENT_INPUT_FOR_FUTURE_BINDING",
+      "binding_state": "NOT_BOUND",
+      "original_occurrences_unchanged": true,
+      "runtime_observation": false
+    },
+    {
+      "artifact_key": "s1.api.surface-disposition",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "path": "packages/core/vendor/README.md",
+      "git_blob_sha": "ee3e8515694a7a5588f7aed14ce39096a186b410",
+      "sha256": "b5f49e40a5b64676a3f8196e1350a5514418ce914e8065d99a7bda872c91715c",
+      "byte_length": 2916,
+      "local_source_path": "_inputs/review121-current/packages/core/vendor/README.md",
+      "evidence_ids": [
+        "C121-E038"
+      ],
+      "reason": "Vendor stamp source supporting bounded declared digest; independent verification remains attributed to ledger 62.",
+      "obligation": "MANDATORY_ADDITIONAL_CURRENT_INPUT_FOR_FUTURE_BINDING",
+      "binding_state": "NOT_BOUND",
+      "original_occurrences_unchanged": true,
+      "runtime_observation": false
+    },
+    {
+      "artifact_key": "s1.api.schema-contracts",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "path": "tooling/httpapi-codegen/src/index.ts",
+      "git_blob_sha": "bc1fb010eb8b6856a1dee1720caf3b142395db4f",
+      "sha256": "e83fb89c668d2fdcf51c7cb6568585811713d5042d2340bc8c9e2f038e34abe9",
+      "byte_length": 60208,
+      "local_source_path": "_inputs/review118-current/tooling/httpapi-codegen/src/index.ts",
+      "evidence_ids": [
+        "REUSE-118-D-13"
+      ],
+      "reason": "Response envelope predicate used by Schema body: exact single-field data can unwrap; location/data envelope does not.",
+      "obligation": "MANDATORY_ADDITIONAL_CURRENT_INPUT_FOR_FUTURE_BINDING",
+      "binding_state": "NOT_BOUND",
+      "original_occurrences_unchanged": true,
+      "runtime_observation": false
+    },
+    {
+      "artifact_key": "s1.api.session-contract",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "path": "packages/schema/src/session.ts",
+      "git_blob_sha": "8319d3369ebf6ac5952dd390b3ff8844e995b280",
+      "sha256": "79fb348dc00ce9e06fc01fb595df8c05730bb3cbdd604b55c7b57e6d8321cdfa",
+      "byte_length": 1672,
+      "local_source_path": "_work/review120-capture/current-schema-session.source",
+      "evidence_ids": [
+        "REUSE-120-R017"
+      ],
+      "reason": "Explicit Schema response/prompt/message evidence outside the eight original Session references; this closes only the documentary input dependency, not delegated implementation.",
+      "obligation": "MANDATORY_ADDITIONAL_CURRENT_INPUT_FOR_FUTURE_BINDING",
+      "binding_state": "NOT_BOUND",
+      "original_occurrences_unchanged": true,
+      "runtime_observation": false
+    },
+    {
+      "artifact_key": "s1.api.session-contract",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "path": "packages/schema/src/prompt-input.ts",
+      "git_blob_sha": "f2a0d460dfdd10275fc7b7c3e13c49ec80151e64",
+      "sha256": "f8c6363251babacd5dfc0c5e5e7413e0efd44bd6f56612a380286f61df23ba46",
+      "byte_length": 900,
+      "local_source_path": "_inputs/review121-current/packages/schema/src/prompt-input.ts",
+      "evidence_ids": [
+        "C121-E003"
+      ],
+      "reason": "Explicit Schema response/prompt/message evidence outside the eight original Session references; this closes only the documentary input dependency, not delegated implementation.",
+      "obligation": "MANDATORY_ADDITIONAL_CURRENT_INPUT_FOR_FUTURE_BINDING",
+      "binding_state": "NOT_BOUND",
+      "original_occurrences_unchanged": true,
+      "runtime_observation": false
+    },
+    {
+      "artifact_key": "s1.api.session-contract",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "path": "packages/schema/src/session-message.ts",
+      "git_blob_sha": "7d5c2866f2a2ad6de9e058bfb447cd9d3fdc852c",
+      "sha256": "afd006fa249a3f3cfa9d5ebfcf2c6474a8ec1a2bb0ee40b661cfa9592e1e893a",
+      "byte_length": 8666,
+      "local_source_path": "_inputs/review121-current/packages/schema/src/session-message.ts",
+      "evidence_ids": [
+        "C121-E006"
+      ],
+      "reason": "Explicit Schema response/prompt/message evidence outside the eight original Session references; this closes only the documentary input dependency, not delegated implementation.",
+      "obligation": "MANDATORY_ADDITIONAL_CURRENT_INPUT_FOR_FUTURE_BINDING",
+      "binding_state": "NOT_BOUND",
+      "original_occurrences_unchanged": true,
+      "runtime_observation": false
+    },
+    {
+      "artifact_key": "s1.api.surface-disposition",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "path": "packages/client/src/generated/models.ts",
+      "git_blob_sha": "898d477cdba99d8a5cdd1db933abdc52440ec30b",
+      "sha256": "92d3ef36f61d63e0606fa8b9147019448b9a7db70315fa05c92c5e4eb60c69bf",
+      "byte_length": 1725,
+      "local_source_path": "_inputs/review118-counter-supporting/packages/client/src/generated/models.ts",
+      "evidence_ids": [
+        "S1-120 O-69",
+        "S1-120 I-ADDITIONAL",
+        "S121-E040"
+      ],
+      "reason": "Existing frozen 69-operation / 131-type comparison includes this exact supporting split. Source body not newly recopied, counter not rerun, no generated freshness inferred.",
+      "obligation": "MANDATORY_ADDITIONAL_CURRENT_INPUT_FOR_FUTURE_BINDING",
+      "binding_state": "NOT_BOUND",
+      "original_occurrences_unchanged": true,
+      "runtime_observation": false
+    },
+    {
+      "artifact_key": "s1.api.surface-disposition",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "path": "packages/client/src/generated/atlas.ts",
+      "git_blob_sha": "6b15bdaab8879c58fcbf584322f860c61f984e20",
+      "sha256": "47ed3094bd9236c8ef2bc5151da54f7d34c58b7d772bb2267fc46be37decad18",
+      "byte_length": 18145,
+      "local_source_path": "_inputs/review118-counter-supporting/packages/client/src/generated/atlas.ts",
+      "evidence_ids": [
+        "S1-120 O-69",
+        "S1-120 I-ADDITIONAL",
+        "S121-E040"
+      ],
+      "reason": "Existing frozen 69-operation / 131-type comparison includes this exact supporting split. Source body not newly recopied, counter not rerun, no generated freshness inferred.",
+      "obligation": "MANDATORY_ADDITIONAL_CURRENT_INPUT_FOR_FUTURE_BINDING",
+      "binding_state": "NOT_BOUND",
+      "original_occurrences_unchanged": true,
+      "runtime_observation": false
+    },
+    {
+      "artifact_key": "s1.api.surface-disposition",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "path": "packages/client/src/generated/activity.ts",
+      "git_blob_sha": "ecc019cc6a1c2ab9d296d4b059951bccc5650d6b",
+      "sha256": "f7502c2bff10f3f9c915da1a4787b40a05d367a952f47a8f8631cdf422f803a0",
+      "byte_length": 4775,
+      "local_source_path": "_inputs/review118-counter-supporting/packages/client/src/generated/activity.ts",
+      "evidence_ids": [
+        "S1-120 O-69",
+        "S1-120 I-ADDITIONAL",
+        "S121-E040"
+      ],
+      "reason": "Existing frozen 69-operation / 131-type comparison includes this exact supporting split. Source body not newly recopied, counter not rerun, no generated freshness inferred.",
+      "obligation": "MANDATORY_ADDITIONAL_CURRENT_INPUT_FOR_FUTURE_BINDING",
+      "binding_state": "NOT_BOUND",
+      "original_occurrences_unchanged": true,
+      "runtime_observation": false
+    },
+    {
+      "artifact_key": "s1.api.surface-disposition",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "path": "packages/client/src/generated/models-types.ts",
+      "git_blob_sha": "cdcf9bfae773f97852d8af6bc58e7af374dfea38",
+      "sha256": "b133ea1cb91a183c021acf595bcd41cefab341f1b886884870d2e2f3ad0d7181",
+      "byte_length": 13933,
+      "local_source_path": "_inputs/review118-counter-supporting/packages/client/src/generated/models-types.ts",
+      "evidence_ids": [
+        "S1-120 O-69",
+        "S1-120 I-ADDITIONAL",
+        "S121-E040"
+      ],
+      "reason": "Existing frozen 69-operation / 131-type comparison includes this exact supporting split. Source body not newly recopied, counter not rerun, no generated freshness inferred.",
+      "obligation": "MANDATORY_ADDITIONAL_CURRENT_INPUT_FOR_FUTURE_BINDING",
+      "binding_state": "NOT_BOUND",
+      "original_occurrences_unchanged": true,
+      "runtime_observation": false
+    },
+    {
+      "artifact_key": "s1.api.surface-disposition",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "path": "packages/client/src/generated/atlas-types.ts",
+      "git_blob_sha": "eded07d611e627918205cf7fbdd909ec45314240",
+      "sha256": "de3fa9315261b425e94d4dc7243b949cf34ed1424f8dc29b90157a8c18ec9b9c",
+      "byte_length": 1890,
+      "local_source_path": "_inputs/review118-counter-supporting/packages/client/src/generated/atlas-types.ts",
+      "evidence_ids": [
+        "S1-120 O-69",
+        "S1-120 I-ADDITIONAL",
+        "S121-E040"
+      ],
+      "reason": "Existing frozen 69-operation / 131-type comparison includes this exact supporting split. Source body not newly recopied, counter not rerun, no generated freshness inferred.",
+      "obligation": "MANDATORY_ADDITIONAL_CURRENT_INPUT_FOR_FUTURE_BINDING",
+      "binding_state": "NOT_BOUND",
+      "original_occurrences_unchanged": true,
+      "runtime_observation": false
+    },
+    {
+      "artifact_key": "s1.api.surface-disposition",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "path": "packages/client/src/generated/atlas-types-part-1.ts",
+      "git_blob_sha": "373f731b003a168adf726d03cfc6a2436d1b6008",
+      "sha256": "b5b5700568db56aad2fdd6c2bef72b5bec08e4b2fd9e712643dcf7ca83a56d90",
+      "byte_length": 13740,
+      "local_source_path": "_inputs/review118-counter-supporting/packages/client/src/generated/atlas-types-part-1.ts",
+      "evidence_ids": [
+        "S1-120 O-69",
+        "S1-120 I-ADDITIONAL",
+        "S121-E040"
+      ],
+      "reason": "Existing frozen 69-operation / 131-type comparison includes this exact supporting split. Source body not newly recopied, counter not rerun, no generated freshness inferred.",
+      "obligation": "MANDATORY_ADDITIONAL_CURRENT_INPUT_FOR_FUTURE_BINDING",
+      "binding_state": "NOT_BOUND",
+      "original_occurrences_unchanged": true,
+      "runtime_observation": false
+    },
+    {
+      "artifact_key": "s1.api.surface-disposition",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "path": "packages/client/src/generated/atlas-types-part-2.ts",
+      "git_blob_sha": "24dc2f7e2fb813910c439ca8025f677fdf622fbd",
+      "sha256": "09f16344c12cd9288514703e9f7af2285996357610e62a6d41460f5ccfd6e835",
+      "byte_length": 9729,
+      "local_source_path": "_inputs/review118-counter-supporting/packages/client/src/generated/atlas-types-part-2.ts",
+      "evidence_ids": [
+        "S1-120 O-69",
+        "S1-120 I-ADDITIONAL",
+        "S121-E040"
+      ],
+      "reason": "Existing frozen 69-operation / 131-type comparison includes this exact supporting split. Source body not newly recopied, counter not rerun, no generated freshness inferred.",
+      "obligation": "MANDATORY_ADDITIONAL_CURRENT_INPUT_FOR_FUTURE_BINDING",
+      "binding_state": "NOT_BOUND",
+      "original_occurrences_unchanged": true,
+      "runtime_observation": false
+    },
+    {
+      "artifact_key": "s1.api.surface-disposition",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "path": "packages/client/src/generated/atlas-types-part-3.ts",
+      "git_blob_sha": "ae6f356b9fe5f9fc286d22dff2d9b01c249f3239",
+      "sha256": "6f4119b27ea023512c9a0c9606491b9264c750e44c1fdc4151ccdd6859230422",
+      "byte_length": 10728,
+      "local_source_path": "_inputs/review118-counter-supporting/packages/client/src/generated/atlas-types-part-3.ts",
+      "evidence_ids": [
+        "S1-120 O-69",
+        "S1-120 I-ADDITIONAL",
+        "S121-E040"
+      ],
+      "reason": "Existing frozen 69-operation / 131-type comparison includes this exact supporting split. Source body not newly recopied, counter not rerun, no generated freshness inferred.",
+      "obligation": "MANDATORY_ADDITIONAL_CURRENT_INPUT_FOR_FUTURE_BINDING",
+      "binding_state": "NOT_BOUND",
+      "original_occurrences_unchanged": true,
+      "runtime_observation": false
+    },
+    {
+      "artifact_key": "s1.api.surface-disposition",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "path": "packages/client/src/generated/atlas-types-part-4.ts",
+      "git_blob_sha": "a529cd150778b45c58846e42e17ddd2e5038fe85",
+      "sha256": "912387b2b9d90166ec9a93446506da6ac9b54bdb993525cdd56ef7c22d28d518",
+      "byte_length": 10477,
+      "local_source_path": "_inputs/review118-counter-supporting/packages/client/src/generated/atlas-types-part-4.ts",
+      "evidence_ids": [
+        "S1-120 O-69",
+        "S1-120 I-ADDITIONAL",
+        "S121-E040"
+      ],
+      "reason": "Existing frozen 69-operation / 131-type comparison includes this exact supporting split. Source body not newly recopied, counter not rerun, no generated freshness inferred.",
+      "obligation": "MANDATORY_ADDITIONAL_CURRENT_INPUT_FOR_FUTURE_BINDING",
+      "binding_state": "NOT_BOUND",
+      "original_occurrences_unchanged": true,
+      "runtime_observation": false
+    },
+    {
+      "artifact_key": "s1.api.surface-disposition",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "path": "packages/client/src/generated/atlas-types-part-5.ts",
+      "git_blob_sha": "1f27eb529ecd0df2ea3edc515710742f501512b0",
+      "sha256": "8f67d13d10faa6c352232caa04e465027c93441179b765105834fc20790e9a9b",
+      "byte_length": 11209,
+      "local_source_path": "_inputs/review118-counter-supporting/packages/client/src/generated/atlas-types-part-5.ts",
+      "evidence_ids": [
+        "S1-120 O-69",
+        "S1-120 I-ADDITIONAL",
+        "S121-E040"
+      ],
+      "reason": "Existing frozen 69-operation / 131-type comparison includes this exact supporting split. Source body not newly recopied, counter not rerun, no generated freshness inferred.",
+      "obligation": "MANDATORY_ADDITIONAL_CURRENT_INPUT_FOR_FUTURE_BINDING",
+      "binding_state": "NOT_BOUND",
+      "original_occurrences_unchanged": true,
+      "runtime_observation": false
+    },
+    {
+      "artifact_key": "s1.api.surface-disposition",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "path": "packages/client/src/generated/atlas-types-part-6.ts",
+      "git_blob_sha": "412c1d8c04ffa255d2ba19045723fc4cf7ba26e1",
+      "sha256": "c635f0058e9435435c05e631090f1f1aeef3a1f8faa17b508cd9778dddefa302",
+      "byte_length": 12790,
+      "local_source_path": "_inputs/review118-counter-supporting/packages/client/src/generated/atlas-types-part-6.ts",
+      "evidence_ids": [
+        "S1-120 O-69",
+        "S1-120 I-ADDITIONAL",
+        "S121-E040"
+      ],
+      "reason": "Existing frozen 69-operation / 131-type comparison includes this exact supporting split. Source body not newly recopied, counter not rerun, no generated freshness inferred.",
+      "obligation": "MANDATORY_ADDITIONAL_CURRENT_INPUT_FOR_FUTURE_BINDING",
+      "binding_state": "NOT_BOUND",
+      "original_occurrences_unchanged": true,
+      "runtime_observation": false
+    },
+    {
+      "artifact_key": "s1.api.surface-disposition",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "path": "packages/client/src/generated/atlas-types-part-7.ts",
+      "git_blob_sha": "78185ee1f15df9858117e5cebe04951ff6aefc3d",
+      "sha256": "7d3600b901fdc06053cb1b797850415e5096388a156bd5a671b9bec7cb3fc29f",
+      "byte_length": 6961,
+      "local_source_path": "_inputs/review118-counter-supporting/packages/client/src/generated/atlas-types-part-7.ts",
+      "evidence_ids": [
+        "S1-120 O-69",
+        "S1-120 I-ADDITIONAL",
+        "S121-E040"
+      ],
+      "reason": "Existing frozen 69-operation / 131-type comparison includes this exact supporting split. Source body not newly recopied, counter not rerun, no generated freshness inferred.",
+      "obligation": "MANDATORY_ADDITIONAL_CURRENT_INPUT_FOR_FUTURE_BINDING",
+      "binding_state": "NOT_BOUND",
+      "original_occurrences_unchanged": true,
+      "runtime_observation": false
+    },
+    {
+      "artifact_key": "s1.api.surface-disposition",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "path": "packages/client/src/generated/activity-types.ts",
+      "git_blob_sha": "b574ffce31983a271a26675ebd1b79c7080a37cf",
+      "sha256": "6dd6d1ecc161e2dbb00d39d390db041321fb63c5b85d30ffcaeab587794167d9",
+      "byte_length": 570,
+      "local_source_path": "_inputs/review118-counter-supporting/packages/client/src/generated/activity-types.ts",
+      "evidence_ids": [
+        "S1-120 O-69",
+        "S1-120 I-ADDITIONAL",
+        "S121-E040"
+      ],
+      "reason": "Existing frozen 69-operation / 131-type comparison includes this exact supporting split. Source body not newly recopied, counter not rerun, no generated freshness inferred.",
+      "obligation": "MANDATORY_ADDITIONAL_CURRENT_INPUT_FOR_FUTURE_BINDING",
+      "binding_state": "NOT_BOUND",
+      "original_occurrences_unchanged": true,
+      "runtime_observation": false
+    },
+    {
+      "artifact_key": "s1.api.surface-disposition",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "path": "packages/client/src/generated/activity-types-part-1.ts",
+      "git_blob_sha": "8ea197cda76424ae91473eb5e08f184a1490edc9",
+      "sha256": "87fbd0442ab33be426874f582adb7de3fcc50ca120e2560951107ac5769d60b1",
+      "byte_length": 10761,
+      "local_source_path": "_inputs/review118-counter-supporting/packages/client/src/generated/activity-types-part-1.ts",
+      "evidence_ids": [
+        "S1-120 O-69",
+        "S1-120 I-ADDITIONAL",
+        "S121-E040"
+      ],
+      "reason": "Existing frozen 69-operation / 131-type comparison includes this exact supporting split. Source body not newly recopied, counter not rerun, no generated freshness inferred.",
+      "obligation": "MANDATORY_ADDITIONAL_CURRENT_INPUT_FOR_FUTURE_BINDING",
+      "binding_state": "NOT_BOUND",
+      "original_occurrences_unchanged": true,
+      "runtime_observation": false
+    },
+    {
+      "artifact_key": "s1.api.surface-disposition",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "path": "packages/client/src/generated/activity-types-part-2.ts",
+      "git_blob_sha": "ed71d06648f3f5cf811a59a7ab25355cb34050be",
+      "sha256": "443c91ae78dda2c4f14e7ebef187cb074b6f02ccd469e192dec0bbe09682fed8",
+      "byte_length": 3629,
+      "local_source_path": "_inputs/review118-counter-supporting/packages/client/src/generated/activity-types-part-2.ts",
+      "evidence_ids": [
+        "S1-120 O-69",
+        "S1-120 I-ADDITIONAL",
+        "S121-E040"
+      ],
+      "reason": "Existing frozen 69-operation / 131-type comparison includes this exact supporting split. Source body not newly recopied, counter not rerun, no generated freshness inferred.",
+      "obligation": "MANDATORY_ADDITIONAL_CURRENT_INPUT_FOR_FUTURE_BINDING",
+      "binding_state": "NOT_BOUND",
+      "original_occurrences_unchanged": true,
+      "runtime_observation": false
+    },
+    {
+      "artifact_key": "s1.api.surface-disposition",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "path": "packages/client/src/generated-effect/models.ts",
+      "git_blob_sha": "428fa889898ece088f863122e9bf06326cba0576",
+      "sha256": "37355b8ff512eab2eac856b82189d976a5fb1edbd59990b82e86e6f878e837ce",
+      "byte_length": 2110,
+      "local_source_path": "_inputs/review118-counter-supporting/packages/client/src/generated-effect/models.ts",
+      "evidence_ids": [
+        "S1-120 O-69",
+        "S1-120 I-ADDITIONAL",
+        "S121-E040"
+      ],
+      "reason": "Existing frozen 69-operation / 131-type comparison includes this exact supporting split. Source body not newly recopied, counter not rerun, no generated freshness inferred.",
+      "obligation": "MANDATORY_ADDITIONAL_CURRENT_INPUT_FOR_FUTURE_BINDING",
+      "binding_state": "NOT_BOUND",
+      "original_occurrences_unchanged": true,
+      "runtime_observation": false
+    },
+    {
+      "artifact_key": "s1.api.surface-disposition",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "path": "packages/client/src/generated-effect/atlas.ts",
+      "git_blob_sha": "f5680aaca44edae996994d240d755e3be691e1b7",
+      "sha256": "d00d792e4498fe7bef43b77a06a82e180c33d503ecf3d207c64c54fd2011cfd3",
+      "byte_length": 24789,
+      "local_source_path": "_inputs/review118-counter-supporting/packages/client/src/generated-effect/atlas.ts",
+      "evidence_ids": [
+        "S1-120 O-69",
+        "S1-120 I-ADDITIONAL",
+        "S121-E040"
+      ],
+      "reason": "Existing frozen 69-operation / 131-type comparison includes this exact supporting split. Source body not newly recopied, counter not rerun, no generated freshness inferred.",
+      "obligation": "MANDATORY_ADDITIONAL_CURRENT_INPUT_FOR_FUTURE_BINDING",
+      "binding_state": "NOT_BOUND",
+      "original_occurrences_unchanged": true,
+      "runtime_observation": false
+    },
+    {
+      "artifact_key": "s1.api.surface-disposition",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "path": "packages/client/src/generated-effect/activity.ts",
+      "git_blob_sha": "12254a627c3fcf1e716ec01a3f90a8881c68461d",
+      "sha256": "0194301270ba238f79332d4e4dbed709b4b205f34005f2aba5c12bef74ab65e7",
+      "byte_length": 3647,
+      "local_source_path": "_inputs/review118-counter-supporting/packages/client/src/generated-effect/activity.ts",
+      "evidence_ids": [
+        "S1-120 O-69",
+        "S1-120 I-ADDITIONAL",
+        "S121-E040"
+      ],
+      "reason": "Existing frozen 69-operation / 131-type comparison includes this exact supporting split. Source body not newly recopied, counter not rerun, no generated freshness inferred.",
+      "obligation": "MANDATORY_ADDITIONAL_CURRENT_INPUT_FOR_FUTURE_BINDING",
+      "binding_state": "NOT_BOUND",
+      "original_occurrences_unchanged": true,
+      "runtime_observation": false
+    }
+  ],
+  "mandatory_documentary_provenance_inputs": [
+    {
+      "artifacts": [
+        "s1.api.schema-contracts",
+        "s1.api.surface-disposition"
+      ],
+      "record": "docs/atlas-genesis-requalification/s1-locator-and-reuse-overlay-62.json",
+      "commit": "19f7e349f291c7e40627dd33566f2725027c737f",
+      "sha256": "572d9b41209be2b8cb3121795bd725bf45c5e96143fb0bfc0000128fab011d9c",
+      "native_binding": "MANDATORY_DOCUMENTARY_PROVENANCE_NOT_BOUND"
+    },
+    {
+      "artifacts": [
+        "s1.api.surface-disposition"
+      ],
+      "record": "docs/atlas-genesis-requalification/s1-review-counter-evidence-118.json",
+      "commit": "efee531e82109807998de5cc4ba5d130bdfbc251",
+      "git_blob_sha": "35bf11da5cba3c11b739ee96d701dab72a876608",
+      "sha256": "dfe5e2552fbf2131c3e1870044a410c30e6b2fca0bd7f32207ccaef62d821190",
+      "byte_length": 443464,
+      "native_binding": "MANDATORY_DOCUMENTARY_PROVENANCE_NOT_BOUND",
+      "reason": "Existing counts and supporting source population; no recount in 121."
+    }
+  ],
+  "same_persistent_judges": [
+    "/root/review118_custodian/review118_j1",
+    "/root/review118_custodian/review118_j2"
+  ],
+  "historical_custody": {
+    "path": "docs/atlas-genesis-requalification/review-121/custody-public.json",
+    "byte_length": 3453,
+    "sha256": "86e372906b77546709e51b27ed55fe58f927b28a14dd36b4c493f48e546b3d91",
+    "git_blob_sha": "175475ec85c18269700ec8b3cb7c7d2a46a3a139"
+  },
+  "code_fences_and_candidate_bodies_kept_whole": true,
+  "superset_json_fully_transmitted": false,
+  "semantic_decisions": [],
+  "product_tests_builds_generation": "NOT_RUN",
+  "native_binding": "PENDING",
+  "publication_activation": "NOT_PERFORMED",
+  "guard": "NOT_RUN_BUN_UNAVAILABLE",
+  "reader_and_observer_proof": "PENDING",
+  "dependent_admission": "NOT_RELEASED"
+}

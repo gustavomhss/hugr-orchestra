@@ -1,3 +1,15 @@
+# Current preparation — S1-121 fixed review input (2026-12-11)
+
+The next three-body documentary review is now frozen for dispatch on this branch: Schema contracts, Session contracts, and API population/evidence depth. **No S1-121 judge result exists yet.** Current cumulative progress remains six paired documentary passes from S1-118/S1-119 and zero native admissions.
+
+- `review-121/dispatch-packet.md` supplies the complete selected public input: 592370 bytes, 21 blocks, all three exact bodies, all 21 criteria, D02/D03/D09 public cases, 99 new literal intervals, 37 complete file-local diffs and 207 prior-content reuse records. The JSON components preserve the larger provenance data without claiming it was all sent.
+- Schema and Surface retain their prepared bodies. Session has a separate 7,039-byte successor at SHA-256 `ed01b806b845da757893e112a57cd0e8604c3daba81e58f86922ecf4c313d745`, with two explicit pre-dispatch authorship corrections. Its original ledger and eight transitive dependents are unchanged; no dependent admission or rebuild is implied.
+- All 415 original ordered occurrences across 293 paths remain intact. The 24 supplemental current occurrences are mandatory for future binding: Schema 2, Session 3, Surface 19. Documentary provenance obligations remain separate. All inputs are still NOT_BOUND.
+- Static verification checked source identities, literal byte/line ranges, complete file-local diffs, body hashes, the reference order, and exact packet partition. Historical 190-member records and current structural counts do not grant semantic acceptance. The same real persistent J1/J2 pair must review the whole fixed bar independently after actual delivery and the custodian's FIM.
+- Runtime/reader/observer qualification, native binding, product CI, publication, activation and merge remain outstanding. Guard remains NOT_RUN after the earlier Bun-unavailable exit 127. This preparation executed no product code.
+
+## Preserved preparation and review history
+
 # Current review result — S1-119 (2026-12-11)
 
 **Six of the 69 prepared S1 candidates now have actual dual independent documentary PASS.** The same persistent J1/J2 pair accepted the exact Server edge, SDK composition and stream-contract bodies in S1-119, independently of the earlier S1-118 votes. Each reviewed all 21 applicable documentary criteria. No mandatory defect or additional evidence request remains for these three body-level decisions.

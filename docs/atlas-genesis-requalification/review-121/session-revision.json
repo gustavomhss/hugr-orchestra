@@ -1,0 +1,138 @@
+{
+  "schema": "genesis-s1-pre-dispatch-author-correction/v1",
+  "batch_id": "S1-121",
+  "key": "s1.api.session-contract",
+  "state": "REVISED_BEFORE_FIRST_DISPATCH_NOT_ADMITTED",
+  "reason": "Disambiguate Protocol annotation versus current Core coordination, and inline implementation versus retained context contract.",
+  "author_source": "Direct inspection of H/C sources; no judge result and no reserved oracle access.",
+  "previous_prepared_body": {
+    "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-85.json",
+    "ledger_git_blob_sha": "59210a609ea9077362690f8783c669e45de15593",
+    "selector": {
+      "key": "s1.api.session-contract",
+      "field": "candidate.body"
+    },
+    "sha256": "9a43c85410f0746aae9eb5a582fff8d306b3abb79140349ea417e3133ae2be44",
+    "byte_length": 6502
+  },
+  "candidate": {
+    "path": "_work/review121-session-contract.md",
+    "sha256": "ed01b806b845da757893e112a57cd0e8604c3daba81e58f86922ecf4c313d745",
+    "byte_length": 7039,
+    "git_blob_sha": "f7f2251a25fd9693ac4a770bbad6a3c7b91e4908"
+  },
+  "patches": [
+    {
+      "prepared_body_utf8_byte_offset": 3346,
+      "before": "Archive is described as a visibility toggle without stopping execution.",
+      "after": "The Protocol annotation still describes archive as a visibility toggle without stopping execution. That annotation is not a current Core behavior guarantee: the inspected current Core archive branch wraps archival in `stopped(..., {discardPending: true})`, delegated to `SessionLifecycle.stopped`, while restoration takes a separate branch. This is a source-level coordination seam; complete lifecycle and caller behavior remain unqualified."
+    },
+    {
+      "prepared_body_utf8_byte_offset": 5931,
+      "before": "The reused Session host comparison is targeted: archive/active-run coordination changed and the old direct context member was removed.",
+      "after": "The reused Session host comparison is targeted: archive/active-run coordination changed and the old inline context implementation was replaced by `...reads.api` delegation. The current public Interface still declares `context`, and its HTTP route remains present; this is not removal of that contract."
+    }
+  ],
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "evidence": [
+    {
+      "path": "packages/protocol/src/groups/session.ts",
+      "scope": "Current complete file, archive annotation and context route"
+    },
+    {
+      "path": "packages/core/src/session.ts",
+      "scope": "H 416–490; C 136–168, 347–351, 483–540; deliberately targeted"
+    }
+  ],
+  "original_ordered_reference_count": 8,
+  "original_ledgers_references_holds_preserved": true,
+  "downstream_impact": {
+    "dependent_keys": [
+      "s1.l3.ownership-impact-map",
+      "s1.l3.session-provider-flow",
+      "s1.l4.ownership-entry",
+      "s1.l4.safe-change",
+      "s1.subslice01.session-lifecycle.l2",
+      "s1.subslice04.integrated-impact",
+      "s1.subslice04.local-contracts",
+      "s1.subslice04.maintenance"
+    ],
+    "edges": [
+      {
+        "predecessor": "s1.api.session-contract",
+        "dependent": "s1.subslice01.session-lifecycle.l2"
+      },
+      {
+        "predecessor": "s1.api.session-contract",
+        "dependent": "s1.subslice04.local-contracts"
+      },
+      {
+        "predecessor": "s1.subslice01.session-lifecycle.l2",
+        "dependent": "s1.l3.session-provider-flow"
+      },
+      {
+        "predecessor": "s1.subslice04.local-contracts",
+        "dependent": "s1.subslice04.integrated-impact"
+      },
+      {
+        "predecessor": "s1.api.session-contract",
+        "dependent": "s1.subslice04.integrated-impact"
+      },
+      {
+        "predecessor": "s1.subslice04.integrated-impact",
+        "dependent": "s1.subslice04.maintenance"
+      },
+      {
+        "predecessor": "s1.subslice04.local-contracts",
+        "dependent": "s1.subslice04.maintenance"
+      },
+      {
+        "predecessor": "s1.subslice01.session-lifecycle.l2",
+        "dependent": "s1.l3.ownership-impact-map"
+      },
+      {
+        "predecessor": "s1.subslice04.local-contracts",
+        "dependent": "s1.l3.ownership-impact-map"
+      },
+      {
+        "predecessor": "s1.subslice04.integrated-impact",
+        "dependent": "s1.l3.ownership-impact-map"
+      },
+      {
+        "predecessor": "s1.l3.session-provider-flow",
+        "dependent": "s1.l4.safe-change"
+      },
+      {
+        "predecessor": "s1.subslice04.integrated-impact",
+        "dependent": "s1.l4.safe-change"
+      },
+      {
+        "predecessor": "s1.subslice01.session-lifecycle.l2",
+        "dependent": "s1.l4.safe-change"
+      },
+      {
+        "predecessor": "s1.l3.ownership-impact-map",
+        "dependent": "s1.l4.safe-change"
+      },
+      {
+        "predecessor": "s1.l3.session-provider-flow",
+        "dependent": "s1.l4.ownership-entry"
+      },
+      {
+        "predecessor": "s1.subslice04.integrated-impact",
+        "dependent": "s1.l4.ownership-entry"
+      },
+      {
+        "predecessor": "s1.subslice01.session-lifecycle.l2",
+        "dependent": "s1.l4.ownership-entry"
+      },
+      {
+        "predecessor": "s1.l3.ownership-impact-map",
+        "dependent": "s1.l4.ownership-entry"
+      }
+    ],
+    "state": "NO_AUTOMATIC_REBUILD_OR_APPROVAL"
+  },
+  "native_binding": "PENDING",
+  "product_tests_builds_generation": "NOT_RUN"
+}

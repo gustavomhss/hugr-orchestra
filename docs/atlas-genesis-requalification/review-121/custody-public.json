@@ -1,0 +1,73 @@
+{
+  "schema": "genesis.review.custody-public.v1",
+  "batch_id": "S1-121",
+  "state": "PREPARED_NOT_DISPATCHED",
+  "created_at_utc": "2026-12-11T17:29:10.079586+00:00",
+  "custodian": "/root/review118_custodian",
+  "original_index": {
+    "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+    "git_blob_sha": "ffbbc9a1bbcf9fefb335caecaa8f3949ce05d58b",
+    "sha256": "99a85fae87218a021642a66a26335c9ef1bedc86f5baeea28951e820de701618",
+    "byte_length": 2490
+  },
+  "original_oracle": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/oracles/reserved.json",
+    "git_blob_sha": "caf67600b43a82881f9b7eb7c6db6d78a0a115b4",
+    "sha256": "d6966c3eb500b6c2061cef8ced0cb57de3ab253bc1744ee83cf1489f3ad63023",
+    "byte_length": 17333
+  },
+  "selected_exact_case_objects": [
+    {
+      "id": "S1-04-D02",
+      "target": "s1.api.schema-contracts",
+      "original_json_field": "/cases/10",
+      "path": "_work/review118-private/121-oracle-S1-04-D02.txt",
+      "byte_length": 565,
+      "sha256": "e5ffa9841e31da1774853b31f2d66379bdd628477e7c9e4ded2f0f274ac5d31e"
+    },
+    {
+      "id": "S1-04-D03",
+      "target": "s1.api.session-contract",
+      "original_json_field": "/cases/11",
+      "path": "_work/review118-private/121-oracle-S1-04-D03.txt",
+      "byte_length": 581,
+      "sha256": "6e475df0ef5fff383d6f690e19ff1ab15213b087d1d1c24c7b804fe0647a86d5"
+    },
+    {
+      "id": "S1-04-D09",
+      "target": "s1.api.surface-disposition",
+      "original_json_field": "/cases/17",
+      "path": "_work/review118-private/121-oracle-S1-04-D09.txt",
+      "byte_length": 541,
+      "sha256": "26a648a29aa06384a9972e8115cf724d3f2a0a98aed0bed5ab09b54c2afd15ff"
+    }
+  ],
+  "covers_all_three_targets": true,
+  "new_cases_or_expectations_created": false,
+  "historical_current_compatibility": "TO_BE_ASSESSED_INDEPENDENTLY_BY_BOTH_EXISTING_JUDGES_AGAINST_FROZEN_CURRENT_BODIES",
+  "prepared_private_message_identity": {
+    "path": "_work/review118-private/121-oracle-message.txt",
+    "byte_length": 4473,
+    "sha256": "97d9014fd538605f10d93b49fc8c13d47d3c863351e8296b80fe82bc791f7033"
+  },
+  "reserved_answers_in_this_public_receipt": false,
+  "custody_boundary": "Reserved content only in custodian/judge contexts and designated private files. Filesystem is shared; separation is by instruction and context, not technical isolation.",
+  "root_access": "Public identities only; restricted objects remain under _work/review118-private/",
+  "judges": [
+    "/root/review118_custodian/review118_j1",
+    "/root/review118_custodian/review118_j2"
+  ],
+  "delivered_to_judges": false,
+  "declared_chronology": {
+    "execution_id": "94f1e157-8c44-4e6e-a4af-7690a8845ecf",
+    "public_frozen_at_utc": "2026-11-14 22:46:16 UTC",
+    "reserved_frozen_at_utc": "2026-11-14 22:46:16 UTC",
+    "reserved_status": "FROZEN_BEFORE_NEW_UPPER_LAYER_PRODUCTION_AND_CONSUMERS",
+    "reserved_commit_author_and_committer_date_utc": "2026-11-15T01:23:23Z",
+    "index_commit_author_and_committer_date_utc": "2026-11-29T14:53:28Z",
+    "index_is_transport_of_existing_obligations": true,
+    "independent_preproduction_chronology_reestablished": false,
+    "qualification": "Preserves the original declaration and immutable commit metadata. Neither this retrieval nor the later index backdates the oracle or proves it preceded every historical L1 body."
+  }
+}

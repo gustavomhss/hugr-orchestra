@@ -1,0 +1,46 @@
+{
+  "schema": "genesis-review121-reference-order-check/v1",
+  "scope": "Mechanical provenance only; no new judgment",
+  "subjects": [
+    {
+      "key": "s1.api.schema-contracts",
+      "original_order_and_identity_match": true,
+      "occurrences": 114,
+      "route_counts": {
+        "CURRENT_DELTA_PRIOR_NOTE_REUSE_CANDIDATE": 2,
+        "CURRENT_EXACT_REUSE_CANDIDATE": 96,
+        "CURRENT_SOURCE_DELTA_REVIEW": 16
+      },
+      "body_sha256": "1206109b07417146217dedcdf90904f2df18efbad8b6a5dd48e5663d04fe9858",
+      "body_byte_length": 10075
+    },
+    {
+      "key": "s1.api.session-contract",
+      "original_order_and_identity_match": true,
+      "occurrences": 8,
+      "route_counts": {
+        "CURRENT_DELTA_PRIOR_NOTE_REUSE_CANDIDATE": 3,
+        "CURRENT_SOURCE_DELTA_REVIEW": 1,
+        "CURRENT_EXACT_REUSE_CANDIDATE": 4
+      },
+      "body_sha256": "ed01b806b845da757893e112a57cd0e8604c3daba81e58f86922ecf4c313d745",
+      "body_byte_length": 7039
+    },
+    {
+      "key": "s1.api.surface-disposition",
+      "original_order_and_identity_match": true,
+      "occurrences": 293,
+      "route_counts": {
+        "CURRENT_DELTA_PRIOR_NOTE_REUSE_CANDIDATE": 15,
+        "CURRENT_EXACT_REUSE_CANDIDATE": 213,
+        "CURRENT_SOURCE_DELTA_REVIEW": 65
+      },
+      "body_sha256": "76f690e740435f97754fabc330113fe0b435d971cb77e7db473d57b3ea628c07",
+      "body_byte_length": 11282
+    }
+  ],
+  "total_occurrences": 415,
+  "unique_original_paths": 293,
+  "additional_inputs_kept_separate": true,
+  "native_binding": "NOT_PERFORMED"
+}
