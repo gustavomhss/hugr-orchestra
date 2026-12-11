@@ -1,0 +1,896 @@
+{
+  "schema": "genesis-s1-preparation-verification-receipt/v1",
+  "repository": "gustavomhss/hugr-orchestra",
+  "comparison_baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "continuation_base_commit": "0a0d32b200f78954a0212cd3f8c06dd6c8d167ee",
+  "candidate_snapshot_commit": "a0e9ed5502203d2f30eb394c17236e7966da6743",
+  "candidate_index": {
+    "path": "docs/atlas-genesis-requalification/s1-prepared-candidate-set-117.json",
+    "git_blob_sha": "a50037cebeb3a3a5e9f242d90b901b92134ef220",
+    "sha256": "dbc2dca0e54a70803c6ad1d96860cd2cb99a40dabcf48bc7f27733495a9e5d39",
+    "byte_length": 187289
+  },
+  "hold_closure": {
+    "path": "docs/atlas-genesis-requalification/s1-transitive-hold-closure-117.json",
+    "git_blob_sha": "fe6de5b9fc592657372c7457a40e715b8bbc9bfa",
+    "sha256": "985c7e5a700a5fb63464edd38a1931c3641a2921b050575261f0f8870afd6e1f",
+    "byte_length": 926365
+  },
+  "mechanical_checks": {
+    "original_hashes_sizes_and_git_blobs": 69,
+    "candidate_hashes_and_sizes": 69,
+    "forward_and_reverse_anchored_patch_replays": 361,
+    "ordered_source_occurrences_against_original_and_routing": 2787,
+    "disjoint_claim_family_coverage": 312,
+    "exact_build_dependency_identities": 121,
+    "dependency_identity_mismatches": 0,
+    "new_direct_note_locators_checked": {
+      "AGENTS_reuse_occurrences": 5,
+      "prior_note_files": 3,
+      "effective_note_occurrences": 1,
+      "effective_note": "s1-shared-source-delta-notes-65.json#/entries/12"
+    },
+    "new_candidate_readbacks": [
+      {
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-109.json",
+        "commit": "7f16a55fbdeb85402e3b8df20b6dfceb8ac7ba3c",
+        "git_blob_sha": "488c068fdac5d983eb58f44f158116d6d5b52191",
+        "sha256": "d5acfae327a0124ae65340c6d13939d55197471b3b4842e4d01d929b550fddda",
+        "byte_length": 138799,
+        "exact_readback": true
+      },
+      {
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-110.json",
+        "commit": "7f16a55fbdeb85402e3b8df20b6dfceb8ac7ba3c",
+        "git_blob_sha": "478719630968f20c98f35b97979c6fed1fa5cf1c",
+        "sha256": "41309f2a257c2c07339791d41d5b5abfffbc57c91d88a6bed5f8135f502c2c73",
+        "byte_length": 53335,
+        "exact_readback": true
+      },
+      {
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-111.json",
+        "commit": "7f16a55fbdeb85402e3b8df20b6dfceb8ac7ba3c",
+        "git_blob_sha": "5372aaee88a77f8f92126653bb153633e72af6e9",
+        "sha256": "2ce9311602dfa5a6c0a9ddf316e060496fb79f5f71bf4a36e44f57cd8d573e6e",
+        "byte_length": 85957,
+        "exact_readback": true
+      },
+      {
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-112.json",
+        "commit": "a4ea4b0f745c8e103ca0d02675e8971e5e847039",
+        "git_blob_sha": "b094a744dfe45e7c6628d1ff3da4927ba65bc823",
+        "sha256": "6c25f85a3ba8417ee4c3553d3a6bb2138c77d6670d37946a154b72c1eff55b90",
+        "byte_length": 63746,
+        "exact_readback": true
+      },
+      {
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-113.json",
+        "commit": "a4ea4b0f745c8e103ca0d02675e8971e5e847039",
+        "git_blob_sha": "7350531ec2c4885efd80107eaa841e3ba3e2b6c2",
+        "sha256": "1cf96826ae33c30d4c17920873bbb5eb90814fb09692ff30412a582ff23a8753",
+        "byte_length": 48806,
+        "exact_readback": true
+      },
+      {
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-114.json",
+        "commit": "a4ea4b0f745c8e103ca0d02675e8971e5e847039",
+        "git_blob_sha": "33b9a4e3c06dd3de689e993fd1ac97ad6ae038b4",
+        "sha256": "b7d036339f078e776c05904666cf59a571f45a48cbba5fca92722eff89fe3715",
+        "byte_length": 41138,
+        "exact_readback": true
+      },
+      {
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-115.json",
+        "commit": "a4ea4b0f745c8e103ca0d02675e8971e5e847039",
+        "git_blob_sha": "4553d349d4e7cf94a94d213a729d054ea4d81a8e",
+        "sha256": "47962fc15b60fddc58cccb77b8d5efda7ba712f73a641bfaf4d20c039ddc156f",
+        "byte_length": 77834,
+        "exact_readback": true
+      },
+      {
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-116.json",
+        "commit": "a0e9ed5502203d2f30eb394c17236e7966da6743",
+        "git_blob_sha": "3ed88a914bdc904b3d9ea19bfb3038a292df4030",
+        "sha256": "86a135f9a47fc49419566f608577f4af638913ce87154b747b618b985168ead1",
+        "byte_length": 184272,
+        "exact_readback": true
+      }
+    ],
+    "original_body_reconstruction": "Reverse each replacement at byte offsets adjusted for prior length differences; match native-package original SHA-256, length and Git blob; replay all unique non-overlapping original anchors and require exact candidate bytes.",
+    "dependency_check": "Reconcile all121 declared build edges with actual pinned ledger blob and original/candidate identities. Verify topology, no unresolved placeholders, and transitive hold closure separately."
+  },
+  "legacy_inline_hold_summaries": {
+    "edges_with_non_exhaustive_literal_summaries": 27,
+    "affected_children": 10,
+    "omitted_inline_value_occurrences": 146,
+    "disposition": "COVERED_BY_TRANSITIVE_OVERLAY",
+    "semantic_clearance": false,
+    "original_ledgers_edited": false,
+    "details_in": "docs/atlas-genesis-requalification/s1-transitive-hold-closure-117.json"
+  },
+  "editorial_review": {
+    "mode": "Independent cross-reading of authored changes, not formal J1/J2 admission",
+    "new_candidates_cross_read": 11,
+    "findings_resolved": [
+      {
+        "key": "s1.subslice03.entry",
+        "type": "EDITORIAL_SCOPE_CORRECTION",
+        "old_candidate_sha256": "045d72b86b71b04d4019fd38507205136e8c2a8f8fb1d16223bd40ab48d494de",
+        "candidate_sha256": "ac2a5cd80d27169ffad95ed684691389d4faa8d1dc878594245b2e533dcecb17",
+        "reason": "Delimit snapshot materialization to the probe path supported by predecessor109 M4, rather than Research snapshots generally.",
+        "semantic_admission": "NOT_PERFORMED"
+      },
+      {
+        "key": "s1.subslice05.ownership.l4",
+        "type": "EDITORIAL_SCOPE_CORRECTION",
+        "old_candidate_sha256": "8ec3958268aa605cb566f8a0e11008144e3b3397f5be3172c8269449bba69e4a",
+        "candidate_sha256": "1d4d7c583f0369ff73077a8a77807f81b0795aaf22ce8468c1b2bff20dc5af37",
+        "reason": "Attribute post-commit migration finalization to Core coordination, keeping the generic SQLite adapter separate as in predecessor104.",
+        "semantic_admission": "NOT_PERFORMED"
+      }
+    ],
+    "additional_qualifications": [
+      "Modelina transport limitation remains explicitly historical and not remeasured.",
+      "Snapshot materialization is limited to the described probe path in both the entry and root summaries."
+    ],
+    "formal_independent_semantic_decisions": []
+  },
+  "repository_guard": {
+    "command": "bun run check:guards --base origin/dev",
+    "status": "NOT_RUN",
+    "attempt_exit_code": 127,
+    "observed_output": "/bin/bash: line 1: bun: command not found",
+    "consequence": "No guardrail-green or merge-ready claim. Run the canonical guard on a full checkout with Bun and the real origin/dev; no fabricated local ref or bypass."
+  },
+  "product_tests": "NOT_RUN",
+  "native_runtime_binding": "NOT_PERFORMED",
+  "publication": "NOT_PERFORMED",
+  "activation": "NOT_PERFORMED",
+  "semantic_admission": "NOT_PERFORMED",
+  "scope_of_remote_diff": {
+    "base": "0a0d32b200f78954a0212cd3f8c06dd6c8d167ee",
+    "head": "a0e9ed5502203d2f30eb394c17236e7966da6743",
+    "added_files": 8,
+    "only_prefix": "docs/atlas-genesis-requalification/",
+    "product_or_original_corpus_files_changed": 0
+  },
+  "documents": [
+    {
+      "key": "s1.subslice03.automation-flow",
+      "original_sha256": "64d97f6da72c92a00ad8e3d91e20a42fd360dbedb502733c0548746462442287",
+      "candidate_sha256": "771b758291d384a9c98ed03c577380914cc27c04e291aba8e45ee942cfcb6d75",
+      "candidate_byte_length": 19814,
+      "patches": 2,
+      "references": 31,
+      "claim_families": 4,
+      "build_edges": 1
+    },
+    {
+      "key": "s1.subslice03.boundary-flow",
+      "original_sha256": "e18fe141b88a3aba6ede8e8a0dd138876161984db36d4b8e5540f9ab329c0771",
+      "candidate_sha256": "fa4c906d0140b06ff8f56a7462e33477ba6e283f8f526a03908836a6b7e18894",
+      "candidate_byte_length": 20205,
+      "patches": 3,
+      "references": 28,
+      "claim_families": 4,
+      "build_edges": 1
+    },
+    {
+      "key": "s1.subslice03.research-flow",
+      "original_sha256": "f2c19caaa501ea0e135cbbfb4768b4bd68c4e729e5545cb5f80e45c655f52ab7",
+      "candidate_sha256": "0730db61da294331d6b22451dc123949bde11dbc17c7a2e363d07cbe66222cc6",
+      "candidate_byte_length": 21435,
+      "patches": 3,
+      "references": 45,
+      "claim_families": 4,
+      "build_edges": 1
+    },
+    {
+      "key": "s1.subslice04.domains",
+      "original_sha256": "12248d1cc39a27b1655f1a683f02cd1af864f87945300a86b0ee4326227a4edd",
+      "candidate_sha256": "2cd8f486b5cd8bde088e92a5cd252eed45d88a281819eef8c8aac8495e4e3832",
+      "candidate_byte_length": 43595,
+      "patches": 12,
+      "references": 190,
+      "claim_families": 24,
+      "build_edges": 3
+    },
+    {
+      "key": "s1.subslice05.extension-contracts.l2",
+      "original_sha256": "59a9f41829855df521efcaf45ff42026f4bf0ff5c227a99a42624808e399d00e",
+      "candidate_sha256": "a3b7b20b10ed17ba91d6c5b2d2bbc1e2a0790b7cbf16aabdf037df6f687cd079",
+      "candidate_byte_length": 11389,
+      "patches": 4,
+      "references": 3,
+      "claim_families": 3,
+      "build_edges": 3
+    },
+    {
+      "key": "s1.subslice05.intent-authority.l2",
+      "original_sha256": "6a11153074477b25fcc7e10bb40946ef36208449cee279b061bb71dd5880d6f9",
+      "candidate_sha256": "3a944306cc03d7db35ce7b62dc521e487e085ade64281a0d58d530b5cba43583",
+      "candidate_byte_length": 12186,
+      "patches": 3,
+      "references": 4,
+      "claim_families": 3,
+      "build_edges": 4
+    },
+    {
+      "key": "s1.subslice05.llm-contracts.l2",
+      "original_sha256": "5a65c4a80bf142d54a5e7eab30718090975d7d0e8d10cd6119340dfc134ed814",
+      "candidate_sha256": "69d122809388ba2ca0eefcc06a95cb8a6d9af84ac6df4beadd2d9b7c4d92863f",
+      "candidate_byte_length": 10225,
+      "patches": 3,
+      "references": 5,
+      "claim_families": 4,
+      "build_edges": 3
+    },
+    {
+      "key": "s1.subslice05.storage-evidence.l2",
+      "original_sha256": "00d7d75ec6663c382bc8655c6b993d9da29dc4a205691a5f5158c882e1672d40",
+      "candidate_sha256": "ebe4a3a632164af1cc9c9c1e37b49a8baff21dd46fa27a0cec81c05aa9aba04a",
+      "candidate_byte_length": 12653,
+      "patches": 4,
+      "references": 4,
+      "claim_families": 4,
+      "build_edges": 4
+    },
+    {
+      "key": "s1.l2.runtime-ownership",
+      "original_sha256": "aafac31bec0f6830bed0bf0dc5496dacd9284422c2cedad3872beddd9a17a9be",
+      "candidate_sha256": "f454edeeab9cd559e9cc4d84d3701e8cc63d30ce0ae2738bcea575a447cacd15",
+      "candidate_byte_length": 12724,
+      "patches": 6,
+      "references": 4,
+      "claim_families": 4,
+      "build_edges": 4
+    },
+    {
+      "key": "s1.subslice01.session-lifecycle.l2",
+      "original_sha256": "4fe8542015f2639ae9089b9e6c7a35bb5091acc47d968b39f4e67764674264e9",
+      "candidate_sha256": "eb518aee9e634159c3dd50f2a61c66bcc2fff782abc96b447335b4da173c9142",
+      "candidate_byte_length": 6390,
+      "patches": 4,
+      "references": 6,
+      "claim_families": 3,
+      "build_edges": 7
+    },
+    {
+      "key": "s1.subslice02.authority.l2",
+      "original_sha256": "27d7cc16e08f55ac91dea6eebffcb24335a4cba7e41b778497656c8774797aa9",
+      "candidate_sha256": "76404de7b190ece8197da57371dff5cc093e53124d613edf443a2ca4a2734993",
+      "candidate_byte_length": 5205,
+      "patches": 4,
+      "references": 1,
+      "claim_families": 1,
+      "build_edges": 7
+    },
+    {
+      "key": "s1.subslice03.automation-impact",
+      "original_sha256": "05aeecb75fb2c4f8afb34fc44cf315490d800ac976eed82100f279ec2402044d",
+      "candidate_sha256": "1abba45a1801905556b49eb76ba6012ab53dcfaa61f891eb53c56f629e3d2a0e",
+      "candidate_byte_length": 16284,
+      "patches": 5,
+      "references": 43,
+      "claim_families": 5,
+      "build_edges": 1
+    },
+    {
+      "key": "s1.subslice03.research-impact",
+      "original_sha256": "4fe6c73bc209b2461f8ef3a342832dd79b5541cf8b2d43afd958bab0327a3d3f",
+      "candidate_sha256": "40d06e600dca7db25902382c839ef1dbcb96defdcbb47c4bfde78288be1237fd",
+      "candidate_byte_length": 17375,
+      "patches": 6,
+      "references": 58,
+      "claim_families": 5,
+      "build_edges": 1
+    },
+    {
+      "key": "s1.subslice04.local-contracts",
+      "original_sha256": "5f5ae9a915ec9a43940963ce69f4563a9a85d51e15d111237ff8b5e02a2d5170",
+      "candidate_sha256": "2e68c339b78f16f0db39818b866b6e7c5bd681fb923d2ff2133aca4964eccef7",
+      "candidate_byte_length": 9568,
+      "patches": 5,
+      "references": 1,
+      "claim_families": 1,
+      "build_edges": 10
+    },
+    {
+      "key": "s1.l3.session-provider-flow",
+      "original_sha256": "07b4766a1d95dce78204b53febafc523cc46e0264733b793a7b8f7cd330eb7ee",
+      "candidate_sha256": "6394b218666f09aa8b53dd28b90a0b442ae4ddf5b71020420267faa5bc86253c",
+      "candidate_byte_length": 10985,
+      "patches": 5,
+      "references": 2,
+      "claim_families": 2,
+      "build_edges": 6
+    },
+    {
+      "key": "s1.subslice02.integration.l3",
+      "original_sha256": "5b6007dfcc857a0c8e049fa5ee1976e94e609022ae85a04f60eaaa2813749a4b",
+      "candidate_sha256": "5d1c048ce0d99dd0790409a361074e43bce65501694a4e949864fea0e417a05f",
+      "candidate_byte_length": 4186,
+      "patches": 3,
+      "references": 1,
+      "claim_families": 1,
+      "build_edges": 2
+    },
+    {
+      "key": "s1.subslice03.automation-maintenance",
+      "original_sha256": "8cb4befb0cef6a35002679580d60f1746fdeac26acf45ff08e04942cff83abc7",
+      "candidate_sha256": "3a05ad28f35eed350557332b1dcd3a71c6b1530775c1c861fc61d30af5cc40ea",
+      "candidate_byte_length": 16885,
+      "patches": 5,
+      "references": 48,
+      "claim_families": 6,
+      "build_edges": 1
+    },
+    {
+      "key": "s1.subslice03.research-maintenance",
+      "original_sha256": "b57970febca6ecd87e6df64586e8a1bf557e112a0761ddc3afc58a92f4fc8025",
+      "candidate_sha256": "9fcef46907a1117cf644c09c73422069ce04a8f0162e636fa7aee7772de3acc9",
+      "candidate_byte_length": 17775,
+      "patches": 6,
+      "references": 65,
+      "claim_families": 6,
+      "build_edges": 1
+    },
+    {
+      "key": "s1.subslice04.integrated-impact",
+      "original_sha256": "ba532f772f8f2f08be5938caf3ba9856c6f185e79d18fb0ed9d016b9d176f0bd",
+      "candidate_sha256": "2f9241b1d0a6d661cefac5dcbd3bf87b200dc49da317848b710df096f0568e22",
+      "candidate_byte_length": 19107,
+      "patches": 10,
+      "references": 1,
+      "claim_families": 1,
+      "build_edges": 9
+    },
+    {
+      "key": "s1.subslice02.ownership.l4",
+      "original_sha256": "04413e4b430a8b8040de8028adb7426ddc2459fc8e8c83f68df301b2cd7fed55",
+      "candidate_sha256": "65a77d452f38b726b7018d3ebc46c0d9a9deb55643235acb6970297ea83326ce",
+      "candidate_byte_length": 7395,
+      "patches": 5,
+      "references": 1,
+      "claim_families": 1,
+      "build_edges": 3
+    },
+    {
+      "key": "s1.subslice05.integration.l3",
+      "original_sha256": "f7c8cf2d976dad06e4d274d5beb16219672c05441ea82f48ed59e46ea3f2234f",
+      "candidate_sha256": "ae94fdf757df6bbe6490fe0f67ed8285b66e11bdefeaeebad5465ea2c2bf1a37",
+      "candidate_byte_length": 8139,
+      "patches": 7,
+      "references": 6,
+      "claim_families": 5,
+      "build_edges": 5
+    },
+    {
+      "key": "s1.subslice03.entry",
+      "original_sha256": "e167d2bc65603a3caffe094f5be269bb428f0636a03e00b66383769566657503",
+      "candidate_sha256": "ac2a5cd80d27169ffad95ed684691389d4faa8d1dc878594245b2e533dcecb17",
+      "candidate_byte_length": 19848,
+      "patches": 5,
+      "references": 21,
+      "claim_families": 9,
+      "build_edges": 4
+    },
+    {
+      "key": "s1.subslice04.maintenance",
+      "original_sha256": "ce0f86d365df573cf89218da7fee86009d1a37c65c775735c02a68079d38160e",
+      "candidate_sha256": "70a0158fdde3d448b9f7e56b092a7625fb8d0156e571a3301cd8272192b7f884",
+      "candidate_byte_length": 14158,
+      "patches": 7,
+      "references": 1,
+      "claim_families": 1,
+      "build_edges": 7
+    },
+    {
+      "key": "s1.subslice05.ownership.l4",
+      "original_sha256": "7f1b6d4ab4d3c7bc1c9c83cef75d1fdc2f433b50c1020ab6ef886a62ec4886e7",
+      "candidate_sha256": "1d4d7c583f0369ff73077a8a77807f81b0795aaf22ce8468c1b2bff20dc5af37",
+      "candidate_byte_length": 5702,
+      "patches": 4,
+      "references": 2,
+      "claim_families": 2,
+      "build_edges": 2
+    },
+    {
+      "key": "s1.l3.ownership-impact-map",
+      "original_sha256": "7c5d80d7fefbd788c2573f7c2d57c0f645a67814999086a53aad81bd428bf2fe",
+      "candidate_sha256": "37898a27b9e62ec4c1d6a86701626d6e3da0c925b8e00624c95f63cb341f211f",
+      "candidate_byte_length": 14233,
+      "patches": 8,
+      "references": 9,
+      "claim_families": 6,
+      "build_edges": 13
+    },
+    {
+      "key": "s1.l4.safe-change",
+      "original_sha256": "1dfc5d41cbc5fc54019337052efe7beeff8fe695b81e41f23760c40adb715e09",
+      "candidate_sha256": "c6591d6ae184dc63b5ef15f07f1865a9a6f27f4058b6c38d465cbc85ab6758eb",
+      "candidate_byte_length": 17147,
+      "patches": 7,
+      "references": 4,
+      "claim_families": 3,
+      "build_edges": 10
+    },
+    {
+      "key": "s1.l4.ownership-entry",
+      "original_sha256": "22f59f0b4935ad6ffbceca24fe6e83d50031479c0b34e06b9805479dad1ecd65",
+      "candidate_sha256": "6f4dc5f79f90220120de92085faefbb10ef91ee3080759072fc033c67c9049cd",
+      "candidate_byte_length": 14492,
+      "patches": 6,
+      "references": 3,
+      "claim_families": 3,
+      "build_edges": 8
+    },
+    {
+      "key": "s1.api.boundaries",
+      "original_sha256": "f6b230ed8578b6bd9fdb1e4eaca26892df9355a58fc1f5e2e6a157bffabf7310",
+      "candidate_sha256": "74ae7b7a836d25d3930060f5b932b1fcab56a150fac54a832922d67d8f90c232",
+      "candidate_byte_length": 5921,
+      "patches": 7,
+      "references": 20,
+      "claim_families": 6,
+      "build_edges": 0
+    },
+    {
+      "key": "s1.api.client-projection",
+      "original_sha256": "089304921b004984de3b15b75af18fea3c7ebf15191f3874e9f668066569d478",
+      "candidate_sha256": "96a2d0ab123e80d938522aef2287dcd2b95b7a0fedc415c57eb99b3d489b8ed5",
+      "candidate_byte_length": 6787,
+      "patches": 10,
+      "references": 26,
+      "claim_families": 5,
+      "build_edges": 0
+    },
+    {
+      "key": "s1.api.codegen",
+      "original_sha256": "2ec55afad54a871de673a252b6b7c604a8ecdb648cc1df9c80128d83a3f8e270",
+      "candidate_sha256": "63795a7fdb9e00af7c9e78965a66e655d6040d553fbc42e3b2e6f560b2b74aac",
+      "candidate_byte_length": 7303,
+      "patches": 9,
+      "references": 13,
+      "claim_families": 3,
+      "build_edges": 0
+    },
+    {
+      "key": "s1.api.schema-contracts",
+      "original_sha256": "c6ebd6124d89092e859aaa6a6a07c2a6fca5e2cdc82a62254b701b2de60266b2",
+      "candidate_sha256": "1206109b07417146217dedcdf90904f2df18efbad8b6a5dd48e5663d04fe9858",
+      "candidate_byte_length": 10075,
+      "patches": 9,
+      "references": 114,
+      "claim_families": 10,
+      "build_edges": 0
+    },
+    {
+      "key": "s1.api.sdk-composition",
+      "original_sha256": "a2cb2fc21fc1a771d81cd83e75dfe8b07c82c1712b15396ff4e40774f861d4d3",
+      "candidate_sha256": "ce4fcf4e264d4ad1b0ebd5b77c2db51121d6838bdd60f5e70eb0891217a5b38a",
+      "candidate_byte_length": 4958,
+      "patches": 6,
+      "references": 10,
+      "claim_families": 3,
+      "build_edges": 0
+    },
+    {
+      "key": "s1.api.server-edge",
+      "original_sha256": "711c744e089e59a11ee0b56ba4ec495277993dc7a58e351c8e2af4dc557ce404",
+      "candidate_sha256": "d9b503632d23fb20ffb41a087f90349fffa8eedf6fe6c620d0cb0345c93aa1c9",
+      "candidate_byte_length": 7476,
+      "patches": 9,
+      "references": 25,
+      "claim_families": 5,
+      "build_edges": 0
+    },
+    {
+      "key": "s1.api.session-contract",
+      "original_sha256": "22b526a2423572f2bbc17f3bfccd2eb0ea8f7fb16f2215bb0904f1cc5c2125bc",
+      "candidate_sha256": "9a43c85410f0746aae9eb5a582fff8d306b3abb79140349ea417e3133ae2be44",
+      "candidate_byte_length": 6502,
+      "patches": 6,
+      "references": 8,
+      "claim_families": 4,
+      "build_edges": 0
+    },
+    {
+      "key": "s1.api.stream-contract",
+      "original_sha256": "8aac12750cd96c30f9bee287bdab2fdbb61ca67903b604aa8a0c1809e7c4bdfa",
+      "candidate_sha256": "c5c7b44625ce128439ea855a086df57c821f7e9374d91268cb26fbd0b314d03c",
+      "candidate_byte_length": 4980,
+      "patches": 7,
+      "references": 8,
+      "claim_families": 4,
+      "build_edges": 0
+    },
+    {
+      "key": "s1.api.surface-disposition",
+      "original_sha256": "595e0d404064429a953b276141f5601a1bbecceb30242a9914132ebdd26ed5c0",
+      "candidate_sha256": "76f690e740435f97754fabc330113fe0b435d971cb77e7db473d57b3ea628c07",
+      "candidate_byte_length": 11282,
+      "patches": 11,
+      "references": 293,
+      "claim_families": 10,
+      "build_edges": 0
+    },
+    {
+      "key": "s1.core.automation",
+      "original_sha256": "968965f1b15d633cefc8a78868d9d1049147f23dff409c6cb05c7a75e3561cae",
+      "candidate_sha256": "4f30391e4efbc064b061a751426f9337c64f8bfca30f790d49294a17469fda4d",
+      "candidate_byte_length": 64159,
+      "patches": 6,
+      "references": 263,
+      "claim_families": 9,
+      "build_edges": 0
+    },
+    {
+      "key": "s1.core.boundaries",
+      "original_sha256": "937208953bb286da7bcefad8fd145d935a0ed00ee7d8f87d87c840973033d070",
+      "candidate_sha256": "e870ded360109b94c331e7c324a4c602827e6eee4f911bb5fdfb0ea82cf326c1",
+      "candidate_byte_length": 26246,
+      "patches": 8,
+      "references": 69,
+      "claim_families": 6,
+      "build_edges": 0
+    },
+    {
+      "key": "s1.core.capability",
+      "original_sha256": "5ee66e805a1a8f51007f2c4462adb1f013115e5becdf1c654bda80b89172f4fd",
+      "candidate_sha256": "322df3a358a46a07c159f14d0cb274211b74d65c5aa3f3d12818aa851fd69731",
+      "candidate_byte_length": 5586,
+      "patches": 4,
+      "references": 6,
+      "claim_families": 3,
+      "build_edges": 0
+    },
+    {
+      "key": "s1.core.configuration",
+      "original_sha256": "eed22f8ddd9f3fdad18b39cfb8e52ca5f412bad8b21de10fef58ce113ba60ab1",
+      "candidate_sha256": "0828bda1e065aac1128a157ef0a9769aad9dea524f0450be12f0da4bc8be1efc",
+      "candidate_byte_length": 5278,
+      "patches": 6,
+      "references": 5,
+      "claim_families": 3,
+      "build_edges": 0
+    },
+    {
+      "key": "s1.core.context",
+      "original_sha256": "94e04589d726a017c3cbeb8f758d5d23aae773733597a15ea5236e8e1288aea7",
+      "candidate_sha256": "8b59aafcd66ffa3a14514916f2de63303bc5f2a2f44ccdf0f93164c2688c008a",
+      "candidate_byte_length": 8656,
+      "patches": 11,
+      "references": 15,
+      "claim_families": 4,
+      "build_edges": 0
+    },
+    {
+      "key": "s1.core.economy",
+      "original_sha256": "74a59d062ae560dc633abd7561b1a763a7a9982db587d5c0076b8fc8f4a9b6bf",
+      "candidate_sha256": "504705e5169d3d935835660afdc43969ab307a9b449975ce17ddaeecc6edb78b",
+      "candidate_byte_length": 4723,
+      "patches": 5,
+      "references": 1,
+      "claim_families": 1,
+      "build_edges": 0
+    },
+    {
+      "key": "s1.core.extensions",
+      "original_sha256": "72b8de263f7d980dbbcfc6e586110a19b1a35d6d0d9bc43a73050056ad2c25eb",
+      "candidate_sha256": "044f6c5792951d9990d64d6171a526ee5d332103758a8c1c40dc7ba2241ce538",
+      "candidate_byte_length": 6444,
+      "patches": 7,
+      "references": 7,
+      "claim_families": 3,
+      "build_edges": 0
+    },
+    {
+      "key": "s1.core.models",
+      "original_sha256": "5a789d39a00798ca0f99384f38315b58a1bbe7dbe0e0d3f9366104a1d0b98091",
+      "candidate_sha256": "982a2f19de3774226ddc8dcc14294922772f90fe82ab2f568430be90e7aceb2b",
+      "candidate_byte_length": 5551,
+      "patches": 8,
+      "references": 9,
+      "claim_families": 4,
+      "build_edges": 0
+    },
+    {
+      "key": "s1.core.persistence",
+      "original_sha256": "0b43f9bd316aca25361f934e63723f2aa6220a3deb97a4447266fbbc5d350762",
+      "candidate_sha256": "d16d4ac4136a9b64a1d42a340954cdf772c97c39a533800ee73527a7b9ae9e8d",
+      "candidate_byte_length": 7530,
+      "patches": 11,
+      "references": 11,
+      "claim_families": 3,
+      "build_edges": 0
+    },
+    {
+      "key": "s1.core.project",
+      "original_sha256": "937f99ba01085530af69abf620793e1b518c32867b956e805a5c68d65f950c43",
+      "candidate_sha256": "5af19d6b90be142e59feae4e6b217a22910e013dc484a01ea7b76d65a1b67fd8",
+      "candidate_byte_length": 6175,
+      "patches": 7,
+      "references": 9,
+      "claim_families": 3,
+      "build_edges": 0
+    },
+    {
+      "key": "s1.core.research",
+      "original_sha256": "c3925ca6e27465598796ef21815e79980277d4c3194a8b2fda7cf433700675d1",
+      "candidate_sha256": "69b1346ff0fa13ed75528cbc03367e3adb7d047af642c0c75ae6fed0191066a7",
+      "candidate_byte_length": 68293,
+      "patches": 9,
+      "references": 168,
+      "claim_families": 6,
+      "build_edges": 0
+    },
+    {
+      "key": "s1.core.runtime",
+      "original_sha256": "01fddc30b43eca26c191999b44e5cebb030aa7d770743827aa4fd0f5794c5108",
+      "candidate_sha256": "d24ea81cef34b102bdd33bd389566274aaad733b111698cd0f4ed32d3b02730e",
+      "candidate_byte_length": 8930,
+      "patches": 10,
+      "references": 13,
+      "claim_families": 4,
+      "build_edges": 0
+    },
+    {
+      "key": "s1.core.security",
+      "original_sha256": "dd6e7372b2c26c8c05435db8a55dfa05cd42813a9f105f48dc8b5d702bacbbcf",
+      "candidate_sha256": "5c6e2e4b20d1abe30918aa3cf29565296ef1318f30374905e41ec832b3ec70d0",
+      "candidate_byte_length": 8791,
+      "patches": 4,
+      "references": 12,
+      "claim_families": 4,
+      "build_edges": 0
+    },
+    {
+      "key": "s1.core.session-admission",
+      "original_sha256": "2535bba77505ed74e7dc2759dce815c8e9684e68e2f0a10fa75f9813192e7ae1",
+      "candidate_sha256": "6105aa67108e80f7091ee71839ef6cb2f5dff024097f6deb8a2c0f04cb69cc6d",
+      "candidate_byte_length": 6010,
+      "patches": 4,
+      "references": 10,
+      "claim_families": 4,
+      "build_edges": 0
+    },
+    {
+      "key": "s1.core.session-execution",
+      "original_sha256": "470ddb1eacfe7294071893968d7de999c90ea98cb0fd48c48e0730ded51d1663",
+      "candidate_sha256": "7aa097d4de37d20d1361b9566ebddd0b3e1b124b5c539653c944e7b7dbf478c2",
+      "candidate_byte_length": 5963,
+      "patches": 4,
+      "references": 5,
+      "claim_families": 3,
+      "build_edges": 0
+    },
+    {
+      "key": "s1.core.tools",
+      "original_sha256": "338e9c518fe457475f26988d440659531651c0886a3f56bf117bc955b27a1787",
+      "candidate_sha256": "a07224cd77ffb52dd1b75f8026fd5dda0dc1962966f908c2c5fb2ca5932f2ab8",
+      "candidate_byte_length": 7073,
+      "patches": 4,
+      "references": 8,
+      "claim_families": 4,
+      "build_edges": 0
+    },
+    {
+      "key": "s1.runtime.codemode.l1",
+      "original_sha256": "be8899d897dec584e7e74c597483dff9417dd1511e00e757e86a05378248487f",
+      "candidate_sha256": "b1751d5a0c1c801b7bccfdbbb486d2f63f47a7cd47f2132811608139bf82f462",
+      "candidate_byte_length": 4465,
+      "patches": 2,
+      "references": 35,
+      "claim_families": 4,
+      "build_edges": 0
+    },
+    {
+      "key": "s1.runtime.codemode_openapi.l1",
+      "original_sha256": "0f906322c8952eb43396870be8fea15b2d47146df43a9d604cfd39c9cb293977",
+      "candidate_sha256": "d9b52e10ea8d0a078dac8c6c7b89be703c976865eef91fb1bbed4bc85c5ccdd8",
+      "candidate_byte_length": 3345,
+      "patches": 2,
+      "references": 10,
+      "claim_families": 3,
+      "build_edges": 0
+    },
+    {
+      "key": "s1.runtime.effect_sqlite.l1",
+      "original_sha256": "b1dc22165fbdcee0a5811dc983548ac26f1189adc311e9855cfc22763b7d9597",
+      "candidate_sha256": "71b9fbf5521fd024b90b83c1bfc51cdc044e4f247042f6fefba253804928cde6",
+      "candidate_byte_length": 4228,
+      "patches": 2,
+      "references": 33,
+      "claim_families": 4,
+      "build_edges": 0
+    },
+    {
+      "key": "s1.runtime.guides_intent.l1",
+      "original_sha256": "22303bf38d880468d845ec54732c2138f293243058d8cf8f1c6b9152c2587488",
+      "candidate_sha256": "c0865b1acb4e8d4033ced448248ef3525ef454e7067a86eb48a42eff1e8f1f2a",
+      "candidate_byte_length": 4648,
+      "patches": 2,
+      "references": 15,
+      "claim_families": 5,
+      "build_edges": 0
+    },
+    {
+      "key": "s1.runtime.http_recorder.l1",
+      "original_sha256": "4857371404625869016238e6ac23fbf7aad5ab0c7538f64df2ebfe91f1935fe7",
+      "candidate_sha256": "0bd59a50c329cae7858a5b035213b65ac853bd04b7ccf5cdd7f6b72982f9f3b9",
+      "candidate_byte_length": 4094,
+      "patches": 2,
+      "references": 25,
+      "claim_families": 4,
+      "build_edges": 0
+    },
+    {
+      "key": "s1.runtime.llm_providers.l1",
+      "original_sha256": "5847b8777ad56f974685bf956a2fcf5ea0b189a6aae14721e544336871e1360f",
+      "candidate_sha256": "91863411fe45db63875ee1986f2250898017a92af9a025afb8c521f1b3a88010",
+      "candidate_byte_length": 5100,
+      "patches": 2,
+      "references": 39,
+      "claim_families": 4,
+      "build_edges": 0
+    },
+    {
+      "key": "s1.runtime.llm_recording.l1",
+      "original_sha256": "28e1d579f17b5463c58c701c8f98c0b131bef0b1bbb2390317d30655c837519d",
+      "candidate_sha256": "af2f69adb8bfc89a1a63caf0997995f4c2630632c72bb2343f32cde8e24438b7",
+      "candidate_byte_length": 3817,
+      "patches": 2,
+      "references": 57,
+      "claim_families": 3,
+      "build_edges": 0
+    },
+    {
+      "key": "s1.runtime.llm_turns.l1",
+      "original_sha256": "c2dacdb2638ff47ffa60a7bb2d7f3e3403f574c0470fc853d45983020d66b831",
+      "candidate_sha256": "6efa37405e10f8d232b60a34e8272fb70d7046e95609c2bddf0a028bd908a8cf",
+      "candidate_byte_length": 4071,
+      "patches": 2,
+      "references": 34,
+      "claim_families": 4,
+      "build_edges": 0
+    },
+    {
+      "key": "s1.runtime.maintenance_intent.l1",
+      "original_sha256": "98d6626bcf2ae923fb8a905cef874bc3e086a42a71abc129a2e9471c0864bcb8",
+      "candidate_sha256": "97b72b595dbbbd2aa46e8ea5df04c1abc82d85e5a8ecfa355308f3dc8534b531",
+      "candidate_byte_length": 4826,
+      "patches": 2,
+      "references": 34,
+      "claim_families": 4,
+      "build_edges": 0
+    },
+    {
+      "key": "s1.runtime.plugin.l1",
+      "original_sha256": "9c3110e3b15b35e85285cab7f9440b6711110aaac8a1ca936c7ca86263c1e382",
+      "candidate_sha256": "2fdfda4c210dc7de2da99a64a6709f3dfa1a9590e46c3288dbcd559efc134abd",
+      "candidate_byte_length": 4240,
+      "patches": 2,
+      "references": 46,
+      "claim_families": 4,
+      "build_edges": 0
+    },
+    {
+      "key": "s1.subslice01.config-project-supplement",
+      "original_sha256": "555549f9971e6b6d8c8edd4799841e3f54259c9289b399da0eeb84336a896b13",
+      "candidate_sha256": "3838142d608f2084d1cf686082ee20a5fe94acfa6aaffa1ca2ecb9c7b3e0d7a7",
+      "candidate_byte_length": 23313,
+      "patches": 4,
+      "references": 93,
+      "claim_families": 7,
+      "build_edges": 0
+    },
+    {
+      "key": "s1.subslice01.runtime-models-economy-completion",
+      "original_sha256": "b508a88285219a8afac0066e5ef80eda06d8397c266dfb6e9294311d74fc659a",
+      "candidate_sha256": "6cfc3a6320ff162120a25786138c07d7a10096902ff8c5e1da906a1fd64a15ed",
+      "candidate_byte_length": 42868,
+      "patches": 3,
+      "references": 236,
+      "claim_families": 7,
+      "build_edges": 0
+    },
+    {
+      "key": "s1.subslice01.session-state-completion",
+      "original_sha256": "63e94f9f51888a6da00033ebc5c02c76ba24da2a1671b50bc3b57174691920a6",
+      "candidate_sha256": "8b4e7c7b59864dda7c6b151f24be2a03b2b46a36ac62836e2e039a44c93d630a",
+      "candidate_byte_length": 30746,
+      "patches": 2,
+      "references": 199,
+      "claim_families": 7,
+      "build_edges": 0
+    },
+    {
+      "key": "s1.subslice03.support",
+      "original_sha256": "498a0454418a14977b9b2f4c4f515711d941b6d4bbece13f1baaa8feaa76d378",
+      "candidate_sha256": "624cdd1b715ea1805dddc6403341c868d3824cfba80e8dcf40719e3bffa0dcd5",
+      "candidate_byte_length": 27354,
+      "patches": 2,
+      "references": 140,
+      "claim_families": 8,
+      "build_edges": 0
+    },
+    {
+      "key": "s1.subslice02.tools-security-completion",
+      "original_sha256": "ea7b09e4a88d3e0d1670b6fa2a2ec91bc14e5dd7da30a26735a2da9e4bc48089",
+      "candidate_sha256": "4f6079fb5d79d386c5debc1a2c3e5cdf1b9217819b91cc3f3dc1a06f6c8a35b1",
+      "candidate_byte_length": 18645,
+      "patches": 2,
+      "references": 32,
+      "claim_families": 5,
+      "build_edges": 0
+    },
+    {
+      "key": "s1.subslice02.extensions-completion",
+      "original_sha256": "801e4fb6ab4847fe1161ccc6037b4cce81ac090800312378fc678ce12ee6c796",
+      "candidate_sha256": "f3a3322241af633e6f90e744ec2a86123c4d800feba5e384488b7b854e271369",
+      "candidate_byte_length": 15903,
+      "patches": 2,
+      "references": 16,
+      "claim_families": 4,
+      "build_edges": 0
+    },
+    {
+      "key": "s1.subslice02.capability-completion",
+      "original_sha256": "c97fa6532f7a380090725c57bd1791978258612a80b621889ffe86abdef4df18",
+      "candidate_sha256": "8b719c0a68d0e49c055e36ced40c4b443a52ea88479393b541dcda1386691380",
+      "candidate_byte_length": 20522,
+      "patches": 2,
+      "references": 28,
+      "claim_families": 6,
+      "build_edges": 0
+    }
+  ],
+  "state": "MECHANICAL_PREPARATION_RECONCILED_GATES_REMAIN_OPEN",
+  "independent_hold_closure_verification": {
+    "schema": "genesis-s1-hold-closure-independent-verification/v1",
+    "overlay_path": "docs/atlas-genesis-requalification/s1-transitive-hold-closure-117.json",
+    "overlay_git_blob_sha": "fe6de5b9fc592657372c7457a40e715b8bbc9bfa",
+    "overlay_sha256": "985c7e5a700a5fb63464edd38a1931c3641a2921b050575261f0f8870afd6e1f",
+    "overlay_byte_length": 926365,
+    "candidate_snapshot_commit": "a0e9ed5502203d2f30eb394c17236e7966da6743",
+    "documents_verified": 69,
+    "build_edges_verified": 121,
+    "omitted_inline_occurrences_verified": 146,
+    "complete_transitive_closure_verified": true,
+    "errors": [],
+    "state": "MECHANICAL_CLOSURE_VERIFIED",
+    "source_ledgers_verified": 35,
+    "source_tree_verification": {
+      "provider": "GitHub MCP",
+      "commit": "a0e9ed5502203d2f30eb394c17236e7966da6743",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/contents/docs/atlas-genesis-requalification?ref=a0e9ed5502203d2f30eb394c17236e7966da6743",
+      "ledger_entries_verified": 35,
+      "intake_entries_verified": 1
+    },
+    "source_json_pointers_verified": 3420,
+    "literal_hold_values_verified": 360,
+    "literal_hold_value_types": {
+      "string": 359,
+      "object": 1
+    },
+    "literal_origin_types": {
+      "string": 3223,
+      "object": 11
+    },
+    "hold_ids_and_full_sha256_verified": true,
+    "effective_hold_memberships_verified": 2287,
+    "historical_gap_values_verified": 127,
+    "historical_gap_origin_records_verified": 186,
+    "effective_historical_gap_memberships_verified": 989,
+    "historical_gaps_separate_from_current_hold_closure": true,
+    "candidate_gate_and_review_states_preserved": true,
+    "cycles_detected": 0,
+    "audit_affected_edges_verified": 27,
+    "audit_unique_missing_hold_values_verified": 116,
+    "semantic_judgments_issued": 0,
+    "product_ci_runs_issued": 0,
+    "runtime_binding_publication_activation": "NOT_PERFORMED_OR_AUTHORIZED",
+    "scope": "Independent literal and graph reconciliation only. Source candidates were read at immutable Git identities; no producer code or shared closure helper was imported. Historical JSON-shaped gap strings remain strings. Documentary coverage does not resolve substantive holds, attest behavior, issue J1/J2 judgment or authorize current use."
+  }
+}
