@@ -1,3 +1,15 @@
+# Current review result — S1-118 round 2 (2026-12-11)
+
+**Three of the 69 prepared S1 candidates now have actual dual independent documentary PASS:** `s1.api.boundaries`, `s1.api.client-projection` and `s1.api.codegen`. J1 and J2 each evaluated all 21 applicable documentary criteria and closed their five and six R1 evidence requests. Their persistent handles are unchanged. This is the first current paired documentary acceptance in this continuation, not native admission or release of the layer.
+
+- Exact decisions and effective body identities: `review-118-r2/result.json`, `j1-review.md` and `j2-review.md`. The two revised bodies and the unchanged Client body are bound to their exact hashes. Original R1 REQUEST_EVIDENCE decisions remain preserved.
+- Actual transmission and original replies: `review-118-r2/dispatch.json` and `transmission.json`. The archive preserves sender copies, acknowledgments, both transcription errors and corrections, and the R030 heading erratum. It does not claim host-echoed hashes or technically isolated filesystems.
+- All 35 supplemental source occurrences remain mandatory for native input binding. Original 59 ordered source occurrences and all historical ledgers remain intact. The six transitive dependents receive no automatic approval or rebuild.
+- Progress: 3 current paired documentary passes; 66 S1 candidates still lack a new paired decision; zero new native admissions. Historical case compatibility is documentary only. Runtime, reader/consumer proof, CI, publication, activation and merge remain outstanding. The repository guard is still **NOT_RUN**, because the prior command could not start without Bun.
+- Next: dispatch frozen batch 119 (Server edge, SDK composition and stream contract) to the same pair using complete bodies, precise evidence reuse and explicit supplemental input obligations.
+
+## Preserved preparation and review history
+
 # Current review — S1-118 round 2 / supplement 120 (2026-12-11)
 
 The same two independent judges' round-1 **REQUEST_EVIDENCE** decisions remain the latest actual verdicts. The response is now frozen for their re-evaluation: all eleven localized requests have source excerpts or historical records, and two successor bodies contain three exact patches. The original bodies, ledgers and judgments remain preserved.

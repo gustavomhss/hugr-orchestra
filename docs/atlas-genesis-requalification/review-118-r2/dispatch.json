@@ -1,0 +1,265 @@
+{
+  "schema": "genesis-s1-documentary-review-dispatch-receipt/v2",
+  "batch_id": "S1-118",
+  "round": 2,
+  "supplement_id": "S1-120",
+  "state": "BOTH_REAL_PERSISTENT_JUDGES_COMPLETED",
+  "archived_at_utc": "2026-12-11T16:49:29.797487+00:00",
+  "repository_full_name": "gustavomhss/hugr-orchestra",
+  "frozen_commit": "e6946b314c44a989b169c711fc9c7cdba8e14795",
+  "branch": "genesis-requalification",
+  "product_baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "r1_freeze": "efee531e82109807998de5cc4ba5d130bdfbc251",
+  "r1_public_receipt": {
+    "path": "_work/review118-dispatch-public.json",
+    "byte_length": 12382,
+    "sha256": "ea46e00c75b6ba161cca0e62b5a625ce7d96c58926b1ce5989bf8300c6a82e7d"
+  },
+  "r1_original_reviews_preserved": [
+    {
+      "path": "_work/review118-j1-public.md",
+      "byte_length": 22621,
+      "sha256": "8ad1b71c20ac28eadf874051d309407718585787618a3c9d18155cfd927bec3b"
+    },
+    {
+      "path": "_work/review118-j2-public.md",
+      "byte_length": 21775,
+      "sha256": "8ad58eed1963c29f8361b61883177c145750d530bdffdab9243846ae87f7cc84"
+    }
+  ],
+  "frozen_delta_source": {
+    "path": "docs/atlas-genesis-requalification/s1-review-supplement-120.md",
+    "byte_length": 183689,
+    "sha256": "94ebea6ad008b9298d26067c2ff4987dab19248258b57c50bb7a1a7a73e0110c"
+  },
+  "evidence_superset": {
+    "path": "docs/atlas-genesis-requalification/s1-review-supplement-120.json",
+    "byte_length": 717316,
+    "sha256": "3e025d26dfb1e26ea0087f5ad1aa1e08d8445061cb94c4a5ad7bc678030885dc",
+    "transmitted_in_full": false,
+    "treated_as_read_in_full": false
+  },
+  "subjects": [
+    {
+      "key": "s1.api.boundaries",
+      "body_sha256": "7e0b9b2089dde4324baf0e1420975aeb993059d117842558fd731b497b2a74cc",
+      "body_byte_length": 6057,
+      "change": "P1_AND_P2_OVER_R1_FULL_BODY"
+    },
+    {
+      "key": "s1.api.client-projection",
+      "body_sha256": "96a2d0ab123e80d938522aef2287dcd2b95b7a0fedc415c57eb99b3d489b8ed5",
+      "body_byte_length": 6787,
+      "change": "UNCHANGED_R1_FULL_BODY"
+    },
+    {
+      "key": "s1.api.codegen",
+      "body_sha256": "d843e26a4a0c62ee8dcfb774108bf4e0572602351c1e9c8e05b19b16d445cb7f",
+      "body_byte_length": 7477,
+      "change": "P3_OVER_R1_FULL_BODY"
+    }
+  ],
+  "applicable_public_criterion_ids": [
+    "GO-A1",
+    "GO-A2",
+    "GO-A3",
+    "GO-A4",
+    "GO-A5",
+    "GO-A6",
+    "GO-A7",
+    "QS-1",
+    "QS-2",
+    "QS-3",
+    "QS-4",
+    "QS-5",
+    "QS-6",
+    "CC-1",
+    "CC-2",
+    "CC-3",
+    "CC-7",
+    "GO-I1",
+    "GO-I2",
+    "GO-I7",
+    "GO-I8"
+  ],
+  "transport": {
+    "mechanism": "ACTUAL_DIRECT_COLLABORATION_FOLLOWUP_TASK_CALLS_WITH_INLINE_TEXT",
+    "partition_plan": {
+      "path": "_work/review118-private/r2/partition-plan.json",
+      "byte_length": 4313,
+      "sha256": "2b41030fe833eb549b672b1acff7041cdd8c13faac5f3f2e6883132e8c476fe4"
+    },
+    "archived_source_partitions_equal_frozen_md": true,
+    "actual_raw_messages_equal_frozen_md": false,
+    "coverage": "All 13 public source partitions were sent to both existing judges; public errata/corrections listed below were delivered and acknowledged/considered before final decisions. No claim of host-verified message hashes.",
+    "judge_acknowledgments": "J1 explicitly acknowledged all 13 before FIM; J2 final reply explicitly confirms all 13 and the applicable corrections.",
+    "custodian_sender_archive": {
+      "path": "_work/review118-private/r2/custodian-message-index.json",
+      "byte_length": 3508,
+      "sha256": "f85dd4003f646420d25e4113cfa232b71e4fbb40bde691afa1e7df372f779365"
+    },
+    "root_sender_archive": {
+      "path": "_work/review120-root-j2-transport.json",
+      "byte_length": 4190,
+      "sha256": "652a6a56ceae1e7a9996edcc426758dd80d3370dad9cf42ebdaa233e52635924"
+    },
+    "custodian_sent_to_both_blocks": [
+      1,
+      2,
+      3
+    ],
+    "custodian_sent_to_j1_blocks": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "root_sent_to_j2_blocks": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "fim_r2_sent_to_both": true,
+    "sender_copy_basis": "Copies reconstructed from actual visible tool-call arguments and immutable source partitions; the host exposes neither auto-echo nor invocation identifiers. Sender copies preserve known transcription mistakes and their subsequent corrections.",
+    "invocation_receipt_ids": "NOT_EXPOSED_BY_HOST",
+    "block_count_is_not_call_count": true,
+    "technical_message_size_limit_observed": false,
+    "errors_and_corrections": [
+      {
+        "kind": "FROZEN_LABEL_ERRATUM",
+        "location": "R030 heading",
+        "description": "Heading read/upload handlers accompanies literal info/read handlers. Both judges were told to follow literal code and not infer missing routes elsewhere. Frozen payload unchanged.",
+        "affected_judges": [
+          "J1",
+          "J2"
+        ],
+        "considered_in_final_replies": true
+      },
+      {
+        "kind": "J1_TRANSCRIPTION",
+        "location": "R047 source metadata separator",
+        "sent": "e S120-039 bytes [0,346); linhas 1–19.",
+        "correct": "e S120-039 bytes [0,346) / linhas 1–19.",
+        "correction_message": "_work/review118-private/r2/J1-blocks-10-11-message.txt",
+        "source_code_or_diff_changed": false,
+        "considered_in_final_reply": true
+      },
+      {
+        "kind": "J2_TRANSCRIPTION",
+        "location": "H-READS first row",
+        "sent": "EXP-PROTOCOLCOL.md",
+        "correct": "EXP-PROTOCOL.md",
+        "correction_message": "_work/review118-private/r2/root-j2-h-reads-correction.txt",
+        "considered_in_final_reply": true
+      }
+    ]
+  },
+  "judges": [
+    {
+      "role": "J1",
+      "persistent_handle": "/root/review118_custodian/review118_j1",
+      "created_fresh_in_r1_with_fork_turns": "none",
+      "same_handle_as_r1": true,
+      "actual_final_reply_received": true,
+      "public_review": {
+        "path": "_work/review118-r2-j1-public.md",
+        "byte_length": 22354,
+        "sha256": "cdbc9db80893a1f97a6a3a74ca0c7119d252547567092e72e6326168d1318d6d"
+      },
+      "private_original_identity": {
+        "path": "_work/review118-private/r2/j1-original-review.md",
+        "byte_length": 22354,
+        "sha256": "cdbc9db80893a1f97a6a3a74ca0c7119d252547567092e72e6326168d1318d6d"
+      },
+      "public_copy_byte_identical_to_original": true,
+      "redactions": [],
+      "public_release_check": "No reserved expected answers reproduced; no substantive rewrite or sanitization needed.",
+      "reported_overall_verdict": "PASS",
+      "scope": "DOCUMENTARY_BODY_LEVEL_ONLY",
+      "per_artifact_verdicts": {
+        "s1.api.boundaries": "PASS",
+        "s1.api.client-projection": "PASS",
+        "s1.api.codegen": "PASS"
+      },
+      "all_21_criterion_ids_present": true,
+      "own_r1_evidence_requests": "RESOLVED_DOCUMENTARILY",
+      "outstanding_documentary_evidence_request": false,
+      "original_r1_verdict_preserved": "REQUEST_EVIDENCE"
+    },
+    {
+      "role": "J2",
+      "persistent_handle": "/root/review118_custodian/review118_j2",
+      "created_fresh_in_r1_with_fork_turns": "none",
+      "same_handle_as_r1": true,
+      "actual_final_reply_received": true,
+      "public_review": {
+        "path": "_work/review118-r2-j2-public.md",
+        "byte_length": 18671,
+        "sha256": "84a8f5f58d6bf776ba8128d58be1f13e59ed5f7781c38ed6fe68a4d267282ccf"
+      },
+      "private_original_identity": {
+        "path": "_work/review118-private/r2/j2-original-review.md",
+        "byte_length": 18671,
+        "sha256": "84a8f5f58d6bf776ba8128d58be1f13e59ed5f7781c38ed6fe68a4d267282ccf"
+      },
+      "public_copy_byte_identical_to_original": true,
+      "redactions": [],
+      "public_release_check": "No reserved expected answers reproduced; no substantive rewrite or sanitization needed.",
+      "reported_overall_verdict": "PASS",
+      "scope": "DOCUMENTARY_BODY_LEVEL_ONLY",
+      "per_artifact_verdicts": {
+        "s1.api.boundaries": "PASS",
+        "s1.api.client-projection": "PASS",
+        "s1.api.codegen": "PASS"
+      },
+      "all_21_criterion_ids_present": true,
+      "own_r1_evidence_requests": "RESOLVED_DOCUMENTARILY",
+      "outstanding_documentary_evidence_request": false,
+      "original_r1_verdict_preserved": "REQUEST_EVIDENCE"
+    }
+  ],
+  "oracle_custody": {
+    "prior_public_identity_receipt": {
+      "path": "_work/review118-custody-public.json",
+      "byte_length": 7217,
+      "sha256": "4ccfbc77f1166ffd42dd54bcbb255699a391630397080c291ca326d52d235a46"
+    },
+    "new_oracle_introduced": false,
+    "reused_reserved_cases": [
+      "S1-04-D01",
+      "S1-04-D06",
+      "S1-04-D07"
+    ],
+    "case_compatibility_reported_by_both": "DOCUMENTARILY_COMPATIBLE",
+    "reserved_answers_exposed_in_public_receipt": false,
+    "historical_case_not_new_blind_experiment": true,
+    "privacy_boundary": "Instruction and context separation only; filesystem is shared, not technically isolated."
+  },
+  "limits": {
+    "custodian_authored_or_edited_candidates": false,
+    "custodian_semantic_vote": "NONE; the only verdicts are the real judge replies linked above.",
+    "tools_for_judges": "Prohibited by instruction: tools, navigation, file reads, delegation, editing, tests. No technical sandbox isolation claimed.",
+    "runtime_tests_builds_generation": "NOT_RUN_BY_CUSTODIAN_OR_AUTHORIZED_FOR_JUDGES",
+    "guard": "Prior attempt did not start because Bun absent; NOT_RUN, exit127.",
+    "native_binding": "PENDING; additional current inputs remain mandatory for future binding.",
+    "reader_consumer_controls": "PENDING",
+    "ci_publication_activation": "NOT_ESTABLISHED",
+    "whole_s1_layer_or_dependents_released": false,
+    "physical_model_identity_attempts_tokens_costs": "UNKNOWN_WHERE_NOT_EXPOSED_BY_HOST",
+    "original_r1_reviews_rewritten": false
+  },
+  "next_batch_119": "PREPARATION_ONLY_NOT_DISPATCHED_AT_RECEIPT_CREATION"
+}

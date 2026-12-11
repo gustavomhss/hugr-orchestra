@@ -1,0 +1,217 @@
+{
+  "schema": "genesis-s1-scoped-documentary-result/v1",
+  "batch_id": "S1-118",
+  "round": 2,
+  "supplement_id": "S1-120",
+  "recorded_at_utc": "2026-12-11T16:51:36.244207+00:00",
+  "repository_full_name": "gustavomhss/hugr-orchestra",
+  "branch": "genesis-requalification",
+  "frozen_input_commit": "e6946b314c44a989b169c711fc9c7cdba8e14795",
+  "product_baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "state": "THREE_EXACT_BODIES_HAVE_DUAL_DOCUMENTARY_PASS",
+  "subjects": [
+    {
+      "key": "s1.api.boundaries",
+      "body_sha256": "7e0b9b2089dde4324baf0e1420975aeb993059d117842558fd731b497b2a74cc",
+      "body_byte_length": 6057,
+      "change": "P1_AND_P2_OVER_R1_FULL_BODY",
+      "effective_body_location": {
+        "commit": "e6946b314c44a989b169c711fc9c7cdba8e14795",
+        "path": "docs/atlas-genesis-requalification/review-118-r2/s1.api.boundaries.md",
+        "byte_length": 6057,
+        "sha256": "7e0b9b2089dde4324baf0e1420975aeb993059d117842558fd731b497b2a74cc",
+        "git_blob_sha": "099a0c82687c09a6275af82d48cbbfa8a812214d",
+        "kind": "EXACT_SUCCESSOR_BODY"
+      },
+      "documentary_decision": "DUAL_INDEPENDENT_PASS",
+      "original_source_occurrences_preserved": 20,
+      "mandatory_additional_current_input_occurrences": 7,
+      "native_admission": "PENDING",
+      "runtime_binding": "PENDING",
+      "publication_activation": "NOT_PERFORMED"
+    },
+    {
+      "key": "s1.api.client-projection",
+      "body_sha256": "96a2d0ab123e80d938522aef2287dcd2b95b7a0fedc415c57eb99b3d489b8ed5",
+      "body_byte_length": 6787,
+      "change": "UNCHANGED_R1_FULL_BODY",
+      "effective_body_location": {
+        "commit": "a0e9ed5502203d2f30eb394c17236e7966da6743",
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-82.json",
+        "ledger_git_blob_sha": "3c69c289e74c517b63d8ed31a71906c2d7856eb4",
+        "selector": {
+          "key": "s1.api.client-projection",
+          "field": "candidate.body"
+        },
+        "kind": "UNCHANGED_LEDGER_BODY"
+      },
+      "documentary_decision": "DUAL_INDEPENDENT_PASS",
+      "original_source_occurrences_preserved": 26,
+      "mandatory_additional_current_input_occurrences": 12,
+      "native_admission": "PENDING",
+      "runtime_binding": "PENDING",
+      "publication_activation": "NOT_PERFORMED"
+    },
+    {
+      "key": "s1.api.codegen",
+      "body_sha256": "d843e26a4a0c62ee8dcfb774108bf4e0572602351c1e9c8e05b19b16d445cb7f",
+      "body_byte_length": 7477,
+      "change": "P3_OVER_R1_FULL_BODY",
+      "effective_body_location": {
+        "commit": "e6946b314c44a989b169c711fc9c7cdba8e14795",
+        "path": "docs/atlas-genesis-requalification/review-118-r2/s1.api.codegen.md",
+        "byte_length": 7477,
+        "sha256": "d843e26a4a0c62ee8dcfb774108bf4e0572602351c1e9c8e05b19b16d445cb7f",
+        "git_blob_sha": "11d92bb06de2e5cfe335090510722d59228f684b",
+        "kind": "EXACT_SUCCESSOR_BODY"
+      },
+      "documentary_decision": "DUAL_INDEPENDENT_PASS",
+      "original_source_occurrences_preserved": 13,
+      "mandatory_additional_current_input_occurrences": 16,
+      "native_admission": "PENDING",
+      "runtime_binding": "PENDING",
+      "publication_activation": "NOT_PERFORMED"
+    }
+  ],
+  "judge_decisions": [
+    {
+      "role": "J1",
+      "persistent_handle": "/root/review118_custodian/review118_j1",
+      "same_handle_as_r1": true,
+      "actual_final_reply_received": true,
+      "verdict": "PASS",
+      "scope": "DOCUMENTARY_BODY_LEVEL_ONLY",
+      "review": {
+        "path": "docs/atlas-genesis-requalification/review-118-r2/j1-review.md",
+        "byte_length": 22354,
+        "sha256": "cdbc9db80893a1f97a6a3a74ca0c7119d252547567092e72e6326168d1318d6d",
+        "git_blob_sha": "999e2bf05c263d2a5bdaa0c47832fbce0e286842"
+      }
+    },
+    {
+      "role": "J2",
+      "persistent_handle": "/root/review118_custodian/review118_j2",
+      "same_handle_as_r1": true,
+      "actual_final_reply_received": true,
+      "verdict": "PASS",
+      "scope": "DOCUMENTARY_BODY_LEVEL_ONLY",
+      "review": {
+        "path": "docs/atlas-genesis-requalification/review-118-r2/j2-review.md",
+        "byte_length": 18671,
+        "sha256": "84a8f5f58d6bf776ba8128d58be1f13e59ed5f7781c38ed6fe68a4d267282ccf",
+        "git_blob_sha": "3aa33562ecc31e485b2fe550c69dc05536c08ed6"
+      }
+    }
+  ],
+  "closed_requests": [
+    "J1-E01",
+    "J1-E02",
+    "J1-E03",
+    "J1-E04",
+    "J1-E05",
+    "J2-E1",
+    "J2-E2",
+    "J2-E3",
+    "J2-E4",
+    "J2-E5",
+    "J2-E6"
+  ],
+  "applicable_criteria": [
+    "GO-A1",
+    "GO-A2",
+    "GO-A3",
+    "GO-A4",
+    "GO-A5",
+    "GO-A6",
+    "GO-A7",
+    "QS-1",
+    "QS-2",
+    "QS-3",
+    "QS-4",
+    "QS-5",
+    "QS-6",
+    "CC-1",
+    "CC-2",
+    "CC-3",
+    "CC-7",
+    "GO-I1",
+    "GO-I2",
+    "GO-I7",
+    "GO-I8"
+  ],
+  "historical_case_compatibility_only": [
+    "S1-04-D01",
+    "S1-04-D06",
+    "S1-04-D07"
+  ],
+  "dispatch_receipt": {
+    "path": "docs/atlas-genesis-requalification/review-118-r2/dispatch.json",
+    "byte_length": 10021,
+    "sha256": "e5d9a11398f5be07df82eb99fad9ae6a521c9efdab48ea7955e6675b24a3ff06",
+    "git_blob_sha": "d05a56d4faa0872bd7b91a97d62d367f4ae93f71"
+  },
+  "public_transmission_archive": {
+    "path": "docs/atlas-genesis-requalification/review-118-r2/transmission.json",
+    "byte_length": 386658,
+    "sha256": "daa9df99601f314274f0249206a1f5e4e2cd080be2feb79d77bb873c4b90f041",
+    "git_blob_sha": "a42e4866e42efd54c7584e86e03f32bd4aba5bd5"
+  },
+  "mandatory_input_obligations": {
+    "path": "docs/atlas-genesis-requalification/s1-review-supplement-120.json",
+    "byte_length": 717316,
+    "sha256": "3e025d26dfb1e26ea0087f5ad1aa1e08d8445061cb94c4a5ad7bc678030885dc",
+    "git_blob_sha": "a2b0965f9d52b8ddac1cb2baf2da6c1ed34424ab",
+    "selector": "additional_current_inputs_by_artifact",
+    "occurrences": 35,
+    "native_binding_state": "NOT_BOUND",
+    "meaning": "The documentary decision accepts the evidence scope. Original ordered occurrences remain intact; all supplemental per-artifact inputs are mandatory for future native binding."
+  },
+  "downstream_impact": {
+    "path": "docs/atlas-genesis-requalification/review-118-r2/impact.json",
+    "byte_length": 1424,
+    "sha256": "df4be89dd958fcaedf55caa5710c091cedcacbebbc8f1bb4f2a0ddf116d7b8b0",
+    "git_blob_sha": "bab9d8dc4555351f2abf8c9d9c9dc9b1f407eb70",
+    "dependent_count": 6,
+    "state": "NO_AUTOMATIC_REBUILD_OR_APPROVAL"
+  },
+  "preserved_limitations": {
+    "path": "docs/atlas-genesis-requalification/s1-transitive-hold-closure-117.json",
+    "byte_length": 926365,
+    "sha256": "985c7e5a700a5fb63464edd38a1931c3641a2921b050575261f0f8870afd6e1f",
+    "git_blob_sha": "fe6de5b9fc592657372c7457a40e715b8bbc9bfa",
+    "state": "UNRESOLVED_HOLDS_REMAIN; documentary requests closed here are not runtime obligations"
+  },
+  "progress_scope": {
+    "prepared_s1_candidates": 69,
+    "new_dual_documentary_passes": 3,
+    "other_s1_candidates_without_new_pair_decision": 66,
+    "new_native_admissions": 0
+  },
+  "original_round1_decisions": "REQUEST_EVIDENCE; preserved without retroactive replacement in review-118-r1/",
+  "earlier_preparation_states": "Historical pending states remain unchanged; this record supplies the later scoped decision.",
+  "remaining_gates": [
+    "NATIVE_INPUT_BINDING",
+    "OBSERVER_AND_READER_APPLICABILITY",
+    "CONSUMER_AND_NEGATIVE_CONTROLS",
+    "OPERATIONAL_CRITERIA",
+    "PRODUCT_CI",
+    "PUBLICATION",
+    "ACTIVATION",
+    "MERGE"
+  ],
+  "guard": {
+    "state": "NOT_RUN",
+    "prior_exit_code": 127,
+    "reason": "Bun unavailable; command did not start"
+  },
+  "product_code_changed": false,
+  "next_review": {
+    "batch_id": "S1-119",
+    "state": "FROZEN_NOT_DISPATCHED",
+    "subjects": [
+      "s1.api.server-edge",
+      "s1.api.sdk-composition",
+      "s1.api.stream-contract"
+    ]
+  }
+}
