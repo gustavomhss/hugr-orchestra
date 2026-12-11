@@ -1,0 +1,329 @@
+BLOCO C — fontes literais para Client/projeção, no mesmo baseline congelado. Trechos delimitados, não leitura integral; ainda falta D e fechamento. Sem ferramentas.
+
+packages/client/README.md, blob fb3e4ba5c2ee79adb82a9fd088f80b5e769f1db7, trechos das linhas 13–15 e 27–40:
+```text
+- `@orchestra/client`: Promise client over `fetch`, with no Effect runtime dependency.
+- `@orchestra/client/effect`: Effect client over an environment-provided `HttpClient`; safe to bundle for the browser. It re-exports canonical Schema types such as `Session.ID`, `Location.Ref` and `Prompt`.
+- `@orchestra/client/contract`: the client-local API projection (`src/contract.ts`) that the generator compiles.
+```
+```text
+Promise event streams parse incrementally and preserve valid event payloads without a fixed frame-size ceiling, like the current Effect event decoder and Promise JSON transport. This is not a bounded-memory guarantee: an incomplete frame or a large payload can retain substantial memory. Cancel the request with its `AbortSignal`, or end iteration, to close the reader. Neither client reconnects automatically.
+```
+```text
+`script/build.ts` compiles `ClientApi` from `src/contract.ts`, which composes Protocol with client-local middleware tags, group and method names, and an omission set. Raw file reads and PTY WebSocket operations are omitted; their transports are separate. Tests compare the projection with Server's concrete API.
+```
+
+packages/client/src/index.ts, blob b411540241e98e995b9a43cf9dbdf82f31d0ee62, linhas 1–4:
+```typescript
+export * from "./generated/index"
+export type { EventsSubscribeOutput as OrchestraEvent } from "./generated/types"
+export { ActionsTransferError, makeActionsTransfer } from "./actions-transfer"
+export { makeModelExecutionQuery, type ModelExecutionState } from "./model-execution"
+```
+packages/client/src/wire.ts, blob 7891cecf4191e3935712a7f2dfcd3b8d6594c4f1, linhas 1–9:
+```typescript
+import type { SessionEvent } from "@orchestra/schema/session-event"
+import type { AtlasWorkspaceImpactResponse } from "@orchestra/protocol/groups/atlas"
+import type { Schema } from "effect"
+
+export type SessionEventEncoded = Schema.Codec.Encoded<typeof SessionEvent.Durable>
+
+// HttpApi's Json wrapper widens Encoded to Schema.Json. Use the same pre-transport
+// schema as the endpoint so the generated Client retains precise wire fields.
+export type AtlasWorkspaceImpactEncoded = Schema.Codec.Encoded<typeof AtlasWorkspaceImpactResponse>
+```
+
+packages/client/src/generated/client.ts, blob e39b4833b48288e04fc6cb33cc1b590157cbc643, trecho inicial da seleção 591–708:
+```typescript
+export function make(options: ClientOptions) {
+  const fetch = options.fetch ?? globalThis.fetch
+
+  const prepare = (descriptor: RequestDescriptor, requestOptions?: RequestOptions) => {
+    const url = new URL(descriptor.path, options.baseUrl)
+    for (const [key, value] of Object.entries(descriptor.query ?? {})) appendQuery(url.searchParams, key, value)
+    const headers = new Headers(options.headers)
+    for (const [key, value] of Object.entries(descriptor.headers ?? {})) {
+      if (value !== undefined && value !== null) headers.set(key, String(value))
+    }
+    for (const [key, value] of new Headers(requestOptions?.headers)) headers.set(key, value)
+    if (descriptor.body !== undefined && !headers.has("content-type")) headers.set("content-type", "application/json")
+    return {
+      url,
+      init: {
+        method: descriptor.method,
+        signal: requestOptions?.signal,
+        headers,
+        body: descriptor.body === undefined ? undefined : JSON.stringify(descriptor.body),
+      } satisfies RequestInit,
+    }
+  }
+
+  const execute = async (descriptor: RequestDescriptor, requestOptions?: RequestOptions) => {
+    try {
+      const prepared = prepare(descriptor, requestOptions)
+      return await fetch(prepared.url, prepared.init)
+    } catch (cause) {
+      throw new ClientError("Transport", { cause })
+    }
+  }
+
+  const responseError = async (response: Response, descriptor: RequestDescriptor): Promise<never> => {
+    if (descriptor.declaredStatuses.includes(response.status)) throw await json(response)
+    try {
+      await response.body?.cancel()
+    } catch {
+      /* Cancellation may race a closed response; keep the request outcome. */
+    }
+    throw new ClientError("UnexpectedStatus", { cause: { status: response.status } })
+  }
+
+  const request = async <A>(descriptor: RequestDescriptor, requestOptions?: RequestOptions): Promise<A> => {
+    const response = await execute(descriptor, requestOptions)
+    if (response.status !== descriptor.successStatus) return responseError(response, descriptor)
+    if (descriptor.empty) {
+      try {
+        await response.body?.cancel()
+      } catch {
+        /* Cancellation may race a closed response; keep the request outcome. */
+      }
+      return undefined as A
+    }
+    if (descriptor.binary) {
+      return new Uint8Array(await response.arrayBuffer()) as A
+    }
+    return (await json(response)) as A
+  }
+```
+Mesmo arquivo, linhas 1606–1619:
+```typescript
+    files: {
+      read: (input: FilesReadInput, requestOptions?: RequestOptions) =>
+        request<FilesReadOutput>(
+          {
+            method: "GET",
+            path: `/api/fs/read`,
+            query: { location: input["location"], path: input["path"] },
+            successStatus: 200,
+            declaredStatuses: [400, 401],
+            empty: false,
+            binary: true,
+          },
+          requestOptions,
+        ),
+```
+Mesmo arquivo, função json da seleção 4412–4450:
+```typescript
+async function json(response: Response): Promise<unknown> {
+  if (!isContentType(response, "application/json") && !response.headers.get("content-type")?.includes("+json")) {
+    try {
+      await response.body?.cancel()
+    } catch {
+      /* Cancellation may race a closed response; keep the request outcome. */
+    }
+    throw new ClientError("UnsupportedContentType")
+  }
+  let text: string
+  try {
+    text = await response.text()
+  } catch (cause) {
+    throw new ClientError("Transport", { cause })
+  }
+  if (text === "") throw new ClientError("MalformedResponse")
+  try {
+    return JSON.parse(text)
+  } catch (cause) {
+    throw new ClientError("MalformedResponse", { cause })
+  }
+}
+```
+
+packages/protocol/src/groups/fs.ts, blob eccec0c8ed488b71958a7e93f9ab13450c1cfacd, trecho de 21–43:
+```typescript
+    HttpApiEndpoint.get("fs.read", "/api/fs/read", {
+      query: Schema.Struct({
+        ...LocationQuery.fields,
+        path: RelativePath,
+      }),
+      success: Schema.Uint8Array.pipe(HttpApiSchema.asUint8Array()),
+      error: InvalidRequestError,
+    })
+```
+packages/client/src/generated/types.ts, blob bb4c294bd85258ba116ee03a58cc7a704fd3f878, 485537 bytes; linhas literais nas seleções 410–431, 1947–1952 e 2942–2953:
+```typescript
+    readonly time: { readonly created: number; readonly updated: number; readonly archived?: number }
+```
+```typescript
+export type SessionsEventsOutput = SessionEventEncoded
+```
+```typescript
+export type FilesReadOutput = globalThis.Uint8Array
+```
+
+packages/client/src/generated-effect/client.ts, blob 841eb5ea3207fb66438e79be496b8a38ef98783f, linhas 3765–3812:
+```typescript
+export const make = (options?: {
+  readonly baseUrl?: URL | string
+  readonly headers?: Readonly<Record<string, string>>
+}) => {
+  if (options?.headers === undefined) return HttpApiClient.make(ClientApi, options).pipe(Effect.map(adaptClient))
+  // Snapshot and validate host configuration now, before this Effect can be executed or reused.
+  const headers = snapshotHeaders(options.headers)
+  if (Object.keys(headers).length === 0) return HttpApiClient.make(ClientApi, options).pipe(Effect.map(adaptClient))
+  // Fetch must supply the multipart boundary; only explicit request headers may override it.
+  const formHeaders = Object.fromEntries(Object.entries(headers).filter(([name]) => name !== "content-type"))
+  return HttpApiClient.make(ClientApi, {
+    baseUrl: options.baseUrl,
+    transformClient: (client) =>
+      HttpClient.mapRequest(client, (request) =>
+        HttpClientRequest.setHeaders(request, {
+          ...(request.body._tag === "FormData" ? formHeaders : headers),
+          ...request.headers,
+        }),
+      ),
+  }).pipe(Effect.map(adaptClient))
+}
+
+function snapshotHeaders(input: Readonly<Record<string, string>>) {
+  if (
+    typeof input !== "object" ||
+    input === null ||
+    (Object.getPrototypeOf(input) !== Object.prototype && Object.getPrototypeOf(input) !== null)
+  ) {
+    throw new TypeError("Invalid client headers")
+  }
+  const entries = Object.entries(Object.getOwnPropertyDescriptors(input)).flatMap(([name, descriptor]) => {
+    if (
+      !/^[!#$%&'*+.^_|~0-9A-Za-z\x60-]+$/.test(name) ||
+      !("value" in descriptor) ||
+      typeof descriptor.value !== "string" ||
+      /[\r\n]/.test(descriptor.value)
+    ) {
+      throw new TypeError("Invalid client headers")
+    }
+    return descriptor.enumerable ? [[name, descriptor.value] as const] : []
+  })
+  try {
+    return Object.freeze(Object.fromEntries(new Headers(Object.fromEntries(entries))))
+  } catch (error) {
+    if (error instanceof TypeError) throw new TypeError("Invalid client headers")
+    throw error
+  }
+}
+```
+packages/client/src/generated-effect/client-error.ts, blob b8731eec8a26bd7bb8a76d16c67666e6db5af3d1, final das linhas 1–12:
+```typescript
+export const mapClientError = <E>(error: E) =>
+  HttpClientError.isHttpClientError(error) || Schema.isSchemaError(error) || Sse.Retry.is(error)
+    ? new ClientError({ cause: error })
+    : error
+```
+
+packages/client/test/effect.test.ts, blob 63b5aab18dacd0867f0003b883c63bf1ee9245d6, linhas 7–17; declaração de teste, NÃO resultado:
+```typescript
+test("sessions.get returns the decoded Effect projection", async () => {
+  const httpClient = HttpClient.make((request) =>
+    Effect.succeed(HttpClientResponse.fromWeb(request, Response.json(session))),
+  )
+  const result = await Effect.gen(function* () {
+    const client = yield* Orchestra.make({ baseUrl: "http://localhost:3000" })
+    return yield* client.sessions.get({ sessionID: Session.ID.make("ses_test") })
+  }).pipe(Effect.provideService(HttpClient.HttpClient, httpClient), Effect.runPromise)
+
+  expect(DateTime.toEpochMillis(result.time.created)).toBe(1_717_171_717_000)
+})
+```
+
+packages/client/src/actions-transfer.ts, blob 0d8607699a560ae9fb671f8bc37bc9d1b473424e, trechos 10–26 e 149–174:
+```typescript
+/**
+ * Raw transfers share generated client configuration and never collect successful bodies.
+ * The caller owns the successful Response lifetime. Use AbortSignal to guarantee disconnect;
+ * reader.cancel() alone follows the configured fetch implementation's cancellation behavior.
+ */
+export function makeActionsTransfer(options: ClientOptions) {
+  const request = async (prepared: ReturnType<typeof prepareTransfer>): Promise<Response> => {
+    const fetch = prepared.fetch
+    const response = await Promise.resolve()
+      .then(() => fetch(prepared.url, prepared.init))
+      .catch((cause: unknown) => {
+        prepared.controller.abort()
+        throw new ActionsTransferError("Transport", { cause })
+      })
+    if (!response.ok) return actionsTransferResponseError(response).finally(() => prepared.controller.abort())
+    return response
+  }
+```
+```typescript
+  const url = new URL(
+    `/api/actions/transfer/${encodeURIComponent(binding.id)}${body === undefined ? "" : "/upload"}`,
+    options.baseUrl,
+  )
+```
+```typescript
+    // A provider/signed redirect must not receive the configured Orchestra credentials.
+    redirect: "manual",
+    ...(body instanceof ReadableStream ? { duplex: "half" } : {}),
+```
+Mesmo arquivo, linhas 63–68:
+```typescript
+    /**
+     * Stream uploads require a fetch implementation supporting request streams (duplex: "half").
+     * Browsers may require HTTPS/HTTP2 and may not expose a reply until upload completes.
+     * A failed capability probe has code "UnsupportedStreaming". A caller-owned Blob skips the
+     * probe; no stream-to-Blob fallback occurs. Constructor detection is not a browser runtime proof.
+     */
+```
+
+packages/client/src/actions-transfer-error.ts, blob 314b2dc47f3e63182dec1324c1c31f3839dc12d9, função capture da seleção 37–74:
+```typescript
+async function capture(response: Response) {
+  const bytes = new Uint8Array(16_384)
+  if (!response.body) return { bytes: bytes.subarray(0, 0), truncated: false }
+  const reader = response.body.getReader()
+  let length = 0
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const deadline = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error("Actions error response read timed out")), 5_000)
+  })
+  try {
+    while (true) {
+      const next = await Promise.race([reader.read(), deadline])
+      if (next.done) return { bytes: bytes.subarray(0, length), truncated: false }
+      if (next.value.byteLength > bytes.length - length) return { bytes: bytes.subarray(0, length), truncated: true }
+      bytes.set(next.value, length)
+      length += next.value.byteLength
+    }
+  } finally {
+    clearTimeout(timer)
+    // Do not let a broken peer extend the capture deadline through cancellation.
+    void reader.cancel().catch(() => undefined)
+    reader.releaseLock()
+  }
+}
+```
+Mesmo arquivo, linhas 28–34:
+```typescript
+    this.data = details.data
+    this.kind = details.data?.kind
+    this.outcome = details.data?.outcome
+    this.retryAfter = details.data?.retryAfter ?? details.retryAfter
+    this.truncated = details.truncated ?? false
+    this.message = details.data?.message ?? details.code ?? reason
+  }
+```
+
+packages/protocol/src/groups/actions-transfer.ts, blob e39a1a8900b6808f0a80be14af702b14c3dc3c44, linhas 8–17:
+```typescript
+export const TransferQuery = Schema.Struct({ ...BindingQuery.fields, ...Actions.TransferInput.fields, attempt: OptionalAttempt })
+
+export const ActionsTransferGroup = HttpApiGroup.make("server.actionsTransfer")
+  .add(HttpApiEndpoint.get("actions.transfer.info", "/api/actions/transfer/:bindingID/info", {
+    params: BindingParams, query: TransferQuery, success: Location.response(Actions.TransferInfo), error: ActionsApiError,
+  }).annotateMerge(locationQueryOpenApi))
+  .add(HttpApiEndpoint.get("actions.transfer.read", "/api/actions/transfer/:bindingID", {
+    params: BindingParams, query: TransferQuery,
+    success: Schema.Uint8Array.pipe(HttpApiSchema.asUint8Array()), error: ActionsApiError,
+  }).annotateMerge(locationQueryOpenApi))
+```
+
+Os demais trechos do request, incluindo o parser SSE completo, ações adicionais, barreis restantes e testes adicionais, não estão nesta mensagem. Solicite qualquer suporte decisivo faltante de forma localizada; não infira resultado operacional.

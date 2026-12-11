@@ -1,0 +1,361 @@
+{
+  "schema": "genesis-s1-118-real-judge-dispatch-public/v1",
+  "recorded_at_utc": "2026-12-11T15:56:56.978460+00:00",
+  "batch_id": "S1-118",
+  "phase": "BOTH_REAL_JUDGMENTS_RECEIVED_REQUEST_EVIDENCE",
+  "frozen_commit": "efee531e82109807998de5cc4ba5d130bdfbc251",
+  "branch": "genesis-requalification",
+  "custodian": "/root/review118_custodian",
+  "judges": [
+    {
+      "role": "J1",
+      "host_returned_task_name": "/root/review118_custodian/review118_j1",
+      "spawn_tool": "collaboration.spawn_agent",
+      "fork_turns": "none",
+      "persistent_for_corrections_and_layers": true,
+      "acknowledged_blocks": [
+        "00",
+        "A",
+        "B",
+        "B-1",
+        "C",
+        "D"
+      ],
+      "final_package_ready_message_sent": true,
+      "judgment_received": true,
+      "final_reply_binds_received_blocks": [
+        "A",
+        "B",
+        "B-1",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    {
+      "role": "J2",
+      "host_returned_task_name": "/root/review118_custodian/review118_j2",
+      "spawn_tool": "collaboration.spawn_agent",
+      "fork_turns": "none",
+      "persistent_for_corrections_and_layers": true,
+      "acknowledged_blocks": [
+        "00",
+        "A",
+        "B",
+        "B-1",
+        "C",
+        "D"
+      ],
+      "final_package_ready_message_sent": true,
+      "judgment_received": true,
+      "final_reply_binds_received_blocks": [
+        "A",
+        "B",
+        "B-1",
+        "C",
+        "D",
+        "E"
+      ]
+    }
+  ],
+  "public_superset": [
+    {
+      "path": "docs/atlas-genesis-requalification/s1-review-request-118.md",
+      "byte_length": 144674,
+      "sha256": "87206d5f3a144e59eb7e8285788233ccb945d0567db1abff1b7d820f0dcd4a5c",
+      "git_blob_sha": "2cad2a2cb7f495ae8250b92a7308f92963704ec8",
+      "full_bytes_preserved": true
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s1-review-batch-118.json",
+      "byte_length": 75183,
+      "sha256": "0ffc7bd4a7142f2f933e4e06df65d5c7b120b6a0421b0c554a659f70e5adb10d",
+      "git_blob_sha": "636122fce7c6c8f48c2d67285434b7e8adafe2ec",
+      "full_bytes_preserved": true
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s1-review-counter-evidence-118.json",
+      "byte_length": 443464,
+      "sha256": "dfe5e2552fbf2131c3e1870044a410c30e6b2fca0bd7f32207ccaef62d821190",
+      "git_blob_sha": "35bf11da5cba3c11b739ee96d701dab72a876608",
+      "full_bytes_preserved": true
+    }
+  ],
+  "transmitted": {
+    "same_data_blocks_sent_to_both": true,
+    "initial_role_emphasis_is_only_role_difference": true,
+    "complete_public_superset_transmitted": false,
+    "all_three_exact_candidate_bodies_transmitted": true,
+    "all_21_applicable_criteria_transmitted": [
+      "GO-A1",
+      "GO-A2",
+      "GO-A3",
+      "GO-A4",
+      "GO-A5",
+      "GO-A6",
+      "GO-A7",
+      "QS-1",
+      "QS-2",
+      "QS-3",
+      "QS-4",
+      "QS-5",
+      "QS-6",
+      "CC-1",
+      "CC-2",
+      "CC-3",
+      "CC-7",
+      "GO-I1",
+      "GO-I2",
+      "GO-I7",
+      "GO-I8"
+    ],
+    "public_cases": [
+      "S1-04-D01",
+      "S1-04-D06",
+      "S1-04-D07"
+    ],
+    "literal_source_blocks": 56,
+    "all_literal_blocks_match_frozen_request_after_recorded_B1": true,
+    "body_bindings": [
+      {
+        "ordinal": 0,
+        "bytes": 5921,
+        "sha256": "74ae7b7a836d25d3930060f5b932b1fcab56a150fac54a832922d67d8f90c232",
+        "matches_candidate": true
+      },
+      {
+        "ordinal": 1,
+        "bytes": 6787,
+        "sha256": "96a2d0ab123e80d938522aef2287dcd2b95b7a0fedc415c57eb99b3d489b8ed5",
+        "matches_candidate": true
+      },
+      {
+        "ordinal": 2,
+        "bytes": 7303,
+        "sha256": "63795a7fdb9e00af7c9e78965a66e655d6040d553fbc42e3b2e6f560b2b74aac",
+        "matches_candidate": true
+      }
+    ],
+    "reserved_case_contents_transmitted_only_to_judges": true,
+    "reserved_cases_available_and_sent": [
+      "S1-04-D01",
+      "S1-04-D06",
+      "S1-04-D07"
+    ],
+    "counter_receipt_subset_fields": [
+      "methods",
+      "computed",
+      "limitations"
+    ],
+    "counter_source_inputs_and_full_lists_not_transmitted": true,
+    "source_omissions_explicit_in_messages": true,
+    "private_message_archive": [
+      {
+        "path": "/workspace/scratch/62607db8922a/gene9/_work/review118-private/message-00-J1.txt",
+        "byte_length": 2234,
+        "sha256": "7ff6300382114b984ed58f6b807eaaa9dd5f85fdcb9f893191113ea8d5c2c4a9"
+      },
+      {
+        "path": "/workspace/scratch/62607db8922a/gene9/_work/review118-private/message-00-J2.txt",
+        "byte_length": 2233,
+        "sha256": "f5fcaf2fa4a8b922a3a887b705344036aca6cb5438b69c57a1705cb559413572"
+      },
+      {
+        "path": "/workspace/scratch/62607db8922a/gene9/_work/review118-private/message-A.txt",
+        "byte_length": 33614,
+        "sha256": "0ac35ecc6c664de9ca1efc4a8bfe93d590b3481c87562b974c7f7136fcc1d392"
+      },
+      {
+        "path": "/workspace/scratch/62607db8922a/gene9/_work/review118-private/message-B.txt",
+        "byte_length": 12906,
+        "sha256": "711a21b633aaf34808e721133bd63431011b618fd59c71afe7610598372706e9"
+      },
+      {
+        "path": "/workspace/scratch/62607db8922a/gene9/_work/review118-private/message-B-1-correction.txt",
+        "byte_length": 517,
+        "sha256": "a6896bf469ea90a50c8066f1d8665eb41f42b15c8a51a279229f652f11f9b6f7"
+      },
+      {
+        "path": "/workspace/scratch/62607db8922a/gene9/_work/review118-private/message-C.txt",
+        "byte_length": 14777,
+        "sha256": "94893092e2afc5986dba9ab26782a1946a73ffb95781dc5e47a4a169b9798b05"
+      },
+      {
+        "path": "/workspace/scratch/62607db8922a/gene9/_work/review118-private/message-D.txt",
+        "byte_length": 15192,
+        "sha256": "ba2dd411d1ebbf6ad54246b2860c79b4c47070f45a9e9c51c19de356d8a4d984"
+      },
+      {
+        "path": "/workspace/scratch/62607db8922a/gene9/_work/review118-private/message-E-private.txt",
+        "byte_length": 8377,
+        "sha256": "8ce7e752cd246cfba52ff76c73d36576e384fb10b4317b28e889ac62dcaf4b97"
+      }
+    ],
+    "archive_basis": "Custodian preserved visible submitted message content using the original immutable source slices and exact visible envelopes. Host spawn/followup API returns handles/acknowledgments, not a server-computed echo hash.",
+    "host_echoed_full_payload_hash_available": false
+  },
+  "transmission_correction": {
+    "id": "B-1",
+    "scope": "One added English conjunction in a Schema guide quotation; original line supplied identically to both before final evaluation.",
+    "candidate_changed": false,
+    "both_acknowledged": true
+  },
+  "constraints": {
+    "tools_browsing_delegation_edits_tests_prohibited": true,
+    "technical_isolation_claimed": false,
+    "mechanism": "Separate fork_turns:none judge contexts and explicit tool-free/confidentiality instructions; shared filesystem and no claimed capability removal.",
+    "runtime_binding_consumer_ci_activation_review": false,
+    "product_tests_executed_by_custodian": false,
+    "github_writes_by_custodian": false,
+    "root_or_producers_received_reserved_answers": false,
+    "model_identity_tokens_costs": "UNKNOWN unless exposed by host; no invented telemetry"
+  },
+  "judgments": [
+    {
+      "role": "J1",
+      "host_returned_task_name": "/root/review118_custodian/review118_j1",
+      "overall_verdict": "REQUEST_EVIDENCE",
+      "per_artifact_verdicts": {
+        "s1.api.boundaries": "REQUEST_EVIDENCE",
+        "s1.api.client-projection": "REQUEST_EVIDENCE",
+        "s1.api.codegen": "REQUEST_EVIDENCE"
+      },
+      "all_21_criteria_present_once": true,
+      "criterion_verdicts": {
+        "GO-A1": "REQUEST_EVIDENCE",
+        "GO-A2": "PASS",
+        "GO-A3": "PASS",
+        "GO-A4": "REQUEST_EVIDENCE",
+        "GO-A5": "PASS",
+        "GO-A6": "PASS",
+        "GO-A7": "PASS",
+        "QS-1": "REQUEST_EVIDENCE",
+        "QS-2": "PASS",
+        "QS-3": "PASS",
+        "QS-4": "REQUEST_EVIDENCE",
+        "QS-5": "REQUEST_EVIDENCE",
+        "QS-6": "PASS",
+        "CC-1": "REQUEST_EVIDENCE",
+        "CC-2": "PASS",
+        "CC-3": "REQUEST_EVIDENCE",
+        "CC-7": "REQUEST_EVIDENCE",
+        "GO-I1": "PASS",
+        "GO-I2": "REQUEST_EVIDENCE",
+        "GO-I7": "PASS",
+        "GO-I8": "PASS"
+      },
+      "public_path": "/workspace/scratch/62607db8922a/gene9/_work/review118-j1-public.md",
+      "original_private_path": "/workspace/scratch/62607db8922a/gene9/_work/review118-private/j1-original-review.md",
+      "byte_length": 22621,
+      "sha256": "8ad1b71c20ac28eadf874051d309407718585787618a3c9d18155cfd927bec3b",
+      "public_copy_equals_original_exact_bytes": true,
+      "redaction_required": false,
+      "merit_rewritten": false,
+      "custodian_confidentiality_review": "No reserved expected/critical_errors reproduced; findings cite public bodies and sources. Exact private-answer string check supplemented by reading the visible replies.",
+      "requests": [
+        [
+          "J1-E01",
+          "Implementação e composição afirmadas em `s1.api.boundaries`"
+        ],
+        [
+          "J1-E02",
+          "Ligação entre codecs de produção e projeções de Client"
+        ],
+        [
+          "J1-E03",
+          "Comportamentos de transferências e SSE descritos como implementação"
+        ],
+        [
+          "J1-E04",
+          "Ligação do unwrapping e limites exatos do compilador"
+        ],
+        [
+          "J1-E05",
+          "Manifests, deltas históricos e declarações de cobertura"
+        ]
+      ],
+      "cases_applicable_compatible_documentary": [
+        "S1-04-D01",
+        "S1-04-D06",
+        "S1-04-D07"
+      ]
+    },
+    {
+      "role": "J2",
+      "host_returned_task_name": "/root/review118_custodian/review118_j2",
+      "overall_verdict": "REQUEST_EVIDENCE",
+      "per_artifact_verdicts": {
+        "s1.api.boundaries": "REQUEST_EVIDENCE",
+        "s1.api.client-projection": "REQUEST_EVIDENCE",
+        "s1.api.codegen": "REQUEST_EVIDENCE"
+      },
+      "all_21_criteria_present_once": true,
+      "criterion_verdicts": {
+        "GO-A1": "REQUEST_EVIDENCE",
+        "GO-A2": "PASS",
+        "GO-A3": "PASS",
+        "GO-A4": "PASS",
+        "GO-A5": "PASS",
+        "GO-A6": "PASS",
+        "GO-A7": "PASS",
+        "QS-1": "REQUEST_EVIDENCE",
+        "QS-2": "REQUEST_EVIDENCE",
+        "QS-3": "PASS",
+        "QS-4": "REQUEST_EVIDENCE",
+        "QS-5": "REQUEST_EVIDENCE",
+        "QS-6": "PASS",
+        "CC-1": "PASS",
+        "CC-2": "PASS",
+        "CC-3": "REQUEST_EVIDENCE",
+        "CC-7": "PASS",
+        "GO-I1": "PASS",
+        "GO-I2": "REQUEST_EVIDENCE",
+        "GO-I7": "PASS",
+        "GO-I8": "PASS"
+      },
+      "public_path": "/workspace/scratch/62607db8922a/gene9/_work/review118-j2-public.md",
+      "original_private_path": "/workspace/scratch/62607db8922a/gene9/_work/review118-private/j2-original-review.md",
+      "byte_length": 21775,
+      "sha256": "8ad58eed1963c29f8361b61883177c145750d530bdffdab9243846ae87f7cc84",
+      "public_copy_equals_original_exact_bytes": true,
+      "redaction_required": false,
+      "merit_rewritten": false,
+      "custodian_confidentiality_review": "No reserved expected/critical_errors reproduced; findings cite public bodies and sources. Exact private-answer string check supplemented by reading the visible replies.",
+      "requests": [
+        [
+          "E1",
+          "Funcionamento atribuído ao transporte embutido de SDK Next"
+        ],
+        [
+          "E2",
+          "Suporte das afirmações adicionais sobre composição, imports, naming e exports"
+        ],
+        [
+          "E3",
+          "Implementação de transferências além dos trechos recebidos"
+        ],
+        [
+          "E4",
+          "Mudança efetiva do parser e do template SSE"
+        ],
+        [
+          "E5",
+          "Precisão dos limites do compilador"
+        ],
+        [
+          "E6",
+          "Conteúdo e retenção dos manifests de geração"
+        ]
+      ],
+      "cases_applicable_compatible_documentary": [
+        "S1-04-D01",
+        "S1-04-D06",
+        "S1-04-D07"
+      ]
+    }
+  ],
+  "updated_at_utc": "2026-12-11T16:02:03.196680+00:00",
+  "next_review_batch_dispatched": false,
+  "resolution_status": "AWAITING_PUBLIC_EVIDENCE_OR_REVISED_FROZEN_CANDIDATES_FROM_COORDINATOR",
+  "no_third_judge_or_replacement_used": true
+}

@@ -1,0 +1,161 @@
+{
+  "schema": "genesis-s1-118-oracle-custody-public/v1",
+  "recorded_at_utc": "2026-12-11T15:37:13.138720+00:00",
+  "repository": "gustavomhss/hugr-orchestra",
+  "custodian_task": "/root/review118_custodian",
+  "phase": "WAITING_FOR_FINAL_FROZEN_PUBLIC_PACKAGE",
+  "public_protocol_inputs": [
+    {
+      "path": "_inputs/protocol/judging.md",
+      "byte_length": 5787,
+      "sha256": "c820270ed2d777777be8794980658f3fcfe6e59cfa05ccac197280c56035f0bb"
+    },
+    {
+      "path": "_inputs/protocol/orchestration.md",
+      "byte_length": 4408,
+      "sha256": "b9c6b6cb8b67b4ff546c99aa62041657482a74f11822514e37e2dbbc755cbbcb"
+    },
+    {
+      "path": "_inputs/protocol/transport.md",
+      "byte_length": 8478,
+      "sha256": "02dbf78b9eb76c894d07c9e498704d2260157b7b10d5e1d159a0fd1037e73e3c"
+    },
+    {
+      "path": "_inputs/protocol/source-metadata.json",
+      "byte_length": 4085,
+      "sha256": "4253ef9c48ddd583443110a6f8308d7d23dbc06031c1e3f42af6b07cf8f852fa"
+    },
+    {
+      "path": "_inputs/protocol/oracle-public-locator.json",
+      "byte_length": 1323,
+      "sha256": "2cfe19046931a700f34a523c2eafb71122e130eb04456d5aca6cded390218cee"
+    }
+  ],
+  "oracle_index": {
+    "ref": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/oracle-index.json",
+    "reported_git_blob_sha": "ffbbc9a1bbcf9fefb335caecaa8f3949ce05d58b",
+    "byte_length": 2490,
+    "sha256": "99a85fae87218a021642a66a26335c9ef1bedc86f5baeea28951e820de701618",
+    "git_blob_sha": "ffbbc9a1bbcf9fefb335caecaa8f3949ce05d58b",
+    "retrieved_at_utc": "2026-12-11T15:35:31.517544+00:00",
+    "tool": "mcp__codex_apps__github_fetch_file"
+  },
+  "relevant_reserved_oracle": {
+    "ref": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/oracles/reserved.json",
+    "reported_git_blob_sha": "caf67600b43a82881f9b7eb7c6db6d78a0a115b4",
+    "byte_length": 17333,
+    "sha256": "d6966c3eb500b6c2061cef8ced0cb57de3ab253bc1744ee83cf1489f3ad63023",
+    "git_blob_sha": "caf67600b43a82881f9b7eb7c6db6d78a0a115b4",
+    "retrieved_at_utc": "2026-12-11T15:35:45.545683+00:00",
+    "tool": "mcp__codex_apps__github_fetch_file"
+  },
+  "public_case_contract": {
+    "ref": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/contracts/public.json",
+    "reported_git_blob_sha": "c4a2b3b359be69ffe54ae6a4ecf8c9b04a859b8d",
+    "byte_length": 10021,
+    "sha256": "7dcc9df0003b99722b18538fab1e45adb3ac60e6697397677200feddce40909e",
+    "git_blob_sha": "c4a2b3b359be69ffe54ae6a4ecf8c9b04a859b8d",
+    "retrieved_at_utc": "2026-12-11T15:36:36.759811+00:00",
+    "tool": "mcp__codex_apps__github_fetch_file",
+    "matches_local_public_contract_exact_bytes": true
+  },
+  "declared_chronology": {
+    "execution_id": "94f1e157-8c44-4e6e-a4af-7690a8845ecf",
+    "public_frozen_at_utc": "2026-11-14 22:46:16 UTC",
+    "reserved_frozen_at_utc": "2026-11-14 22:46:16 UTC",
+    "reserved_status": "FROZEN_BEFORE_NEW_UPPER_LAYER_PRODUCTION_AND_CONSUMERS",
+    "reserved_commit_author_and_committer_date_utc": "2026-11-15T01:23:23Z",
+    "index_commit_author_and_committer_date_utc": "2026-11-29T14:53:28Z",
+    "index_is_transport_of_existing_obligations": true,
+    "independent_preproduction_chronology_reestablished": false,
+    "qualification": "Preserves the original declaration and immutable commit metadata. Neither this retrieval nor the later index backdates the oracle or proves it preceded every historical L1 body."
+  },
+  "coverage": [
+    {
+      "case_id": "S1-04-D01",
+      "target": "s1.api.boundaries",
+      "immutable_private_case_available": true,
+      "public_fields_match_original_private_case": true,
+      "original_block_byte_length": 559,
+      "original_block_sha256": "6564f7b4a4a894571eacc65f1dc120dfeccb244ae16acf81df90bf51cfa7f2ba",
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes": 30000
+      }
+    },
+    {
+      "case_id": "S1-04-D06",
+      "target": "s1.api.client-projection",
+      "immutable_private_case_available": true,
+      "public_fields_match_original_private_case": true,
+      "original_block_byte_length": 546,
+      "original_block_sha256": "78aa670293546ffacd7138f6a06e867ca5d028126562c301709d7db746e4f5bd",
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes": 30000
+      }
+    },
+    {
+      "case_id": "S1-04-D07",
+      "target": "s1.api.codegen",
+      "immutable_private_case_available": true,
+      "public_fields_match_original_private_case": true,
+      "original_block_byte_length": 550,
+      "original_block_sha256": "a0df48b65e13d2209f1f55aa5ce44fc1149df0c265a8a31c290201919f94e582",
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes": 30000
+      }
+    }
+  ],
+  "coverage_complete_for_requested_three_targets": true,
+  "compatibility": {
+    "index_source_revision": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+    "public_contract_source_revision": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+    "source_revision_match": true,
+    "public_private_execution_ids_match": true,
+    "frozen_public_current_package_received": false,
+    "current_package_semantic_compatibility_status": "PENDING_JUDGES_WITH_FROZEN_PACKAGE",
+    "oracle_rewritten": false,
+    "new_cases_or_expectations_created": false,
+    "historical_oracle_promoted_to_current_runtime_evidence": false
+  },
+  "custody_limits": {
+    "reserved_storage": "_work/review118-private/",
+    "public_receipt_contains_expected_answers": false,
+    "separation_mechanism": "Instruction and distinct agent context; shared filesystem. No technical isolation, ACL, sandbox restriction or capability removal claimed.",
+    "reserved_answers_sent_to_root_or_producers": false,
+    "consumer_received_reserved_answers": false,
+    "historical_other_cases_not_selected_as_new_obligations": true,
+    "no_product_or_candidate_edits": true,
+    "no_tests_executed": true,
+    "no_github_writes": true,
+    "oracle_availability_is_not_judgment": true
+  },
+  "judge_dispatch": {
+    "created": false,
+    "real_returned_ids": [],
+    "awaiting_final_frozen_public_package": true,
+    "required_fork_turns": "none",
+    "required_roles": [
+      "parallel-v3-fresh/S1/J1",
+      "parallel-v3-fresh/S1/J2"
+    ],
+    "both_evaluate_all_pertinent_mandatory_criteria": true,
+    "tools_browsing_delegation_edits_tests_prohibited_by_instruction": true,
+    "exact_inline_candidate_bodies_and_decisive_evidence_required": true,
+    "same_real_ids_for_corrections_and_layers": true,
+    "no_historical_judge_handles_reused": true
+  },
+  "availability_notes": [
+    "Original index, applicable reserved oracle and public contract recovered through GitHub MCP and preserved in exact bytes.",
+    "All three requested public cases have corresponding reserved originals.",
+    "An initial probe at oracles/public.json returned NOT_FOUND; directory discovery located the actual public contract at contracts/public.json, which matches local bytes."
+  ]
+}

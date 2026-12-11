@@ -1,3 +1,18 @@
+# Latest review continuation — 118/119 (2026-12-11)
+
+The first real independent S1 review round has completed. Both new native judges returned **REQUEST_EVIDENCE** for `s1.api.boundaries`, `s1.api.client-projection` and `s1.api.codegen`. Both evaluated the 21 applicable public criteria and identified compatible historical direct-use cases; no documentary admission, runtime binding or publication follows from this round.
+
+- Frozen source/candidate request 118: commit `efee531e82109807998de5cc4ba5d130bdfbc251`.
+- Original visible decisions, actual transmitted requests, custody and exact byte records: `review-118-r1/archive.json`, `review-118-r1/j1-review.md`, `review-118-r1/j2-review.md`, `review-118-r1/receipt.json`.
+- Actual persistent handles for this conversation: J1 `/root/review118_custodian/review118_j1`; J2 `/root/review118_custodian/review118_j2`. They were created with `fork_turns:none`; neither authored the candidates. No third vote or replaced veto.
+- The public 144674-byte request is an evidence superset. The archive identifies the transmitted subset, all three exact bodies, all 21 criteria, 56 checked literal source blocks and the B-1 quotation correction sent before final evaluation. No host-echoed full-payload hash or technical filesystem isolation is claimed.
+- Requests concern SDK evidence, imports/naming/exports/handlers, production codec linkage, transfer/SSE branches, exact compiler guard/unwrapping/recursion, manifests and historical read/identity records. Complete the specific evidence and clarify the required-client-middleware condition, then use the same two judges. The global obligations remain intact.
+- Batch 119 is prepared, frozen and exactly read back at `e1e5d234ff0765ec506025168ea0d234645aafaa`: Server edge, SDK composition and stream contract. It has 41 unique source paths (35 newly captured; six reusable) and has not been dispatched.
+
+The 69 S1 base candidates and their original ledgers remain preserved. Two genuine reviewer decisions now exist; zero S1 candidates have new dual documentary acceptance. The repository guard remains **NOT_RUN** after the earlier Bun-unavailable attempt; no product CI, native binding, consumer proof, activation or merge is claimed. This is ongoing work, not delivery completion.
+
+## Preserved checkpoint 117 and earlier history
+
 # Genesis recovery — current execution state
 
 ## Current checkpoint — 117 (2026-12-11)

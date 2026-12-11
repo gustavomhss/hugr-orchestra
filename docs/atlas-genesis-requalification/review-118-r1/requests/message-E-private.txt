@@ -1,0 +1,113 @@
+BLOCO E — rechecagem mecânica, custódia dos casos e fechamento. Este é o último bloco planejado. Agora avalie o lote efetivamente recebido A, B, correção B-1, C, D e E. Todos os corpos e critérios foram transmitidos; fontes são os recortes literais delimitados, não o request inteiro. Se uma afirmação depende de trecho omitido, peça exatamente esse trecho, sem consultar arquivos.
+
+RECIBO PÚBLICO MECÂNICO
+Arquivo s1-review-counter-evidence-118.json no commit efee531e82109807998de5cc4ba5d130bdfbc251: 443464 bytes, blob 35bf11da5cba3c11b739ee96d701dab72a876608, SHA256 dfe5e2552fbf2131c3e1870044a410c30e6b2fca0bd7f32207ccaef62d821190. Schema genesis-s1-review-bounded-counter-recheck/v1; state REQUESTED_COUNTERS_REPRODUCED_FROM_PINNED_BYTES; histórico 1cde2ff7a71bcf7aecb5d030917b577165135d38; baseline atual 96f273df8a5896e6aef0343b60d5a424ba5e2f66. Seleção dos campos methods, computed, limitations do recibo, valores preservados:
+```json
+{
+  "methods": {
+    "types": "Read each complete column-zero export type NAME = block until the next column-zero import/export or EOF, reject unknown top-level forms and unbalanced delimiters, remove trailing whitespace per line and blank boundary padding, and compare the remaining complete text by declaration name. Retain leading indentation and all tokens. Reexport-only statements and previously split unrelated modules are outside this declared population.",
+    "promise": "Parse the unique two-space-indented generated return object, each four-space group entry, and each direct method property at the generated method indentation. Require exactly one transport call and request descriptor per method. Include root inline groups and only the three explicitly selected current split factories wired from the root; retain unchanged historical delegate entrypoints as excluded population.",
+    "effect": "Parse every const Endpoint ordinal declaration in root and the three selected split modules; obtain its sole raw operation call and RawClient group. Resolve every parsed adapter property to an endpoint, then resolve the root adaptClient public group. Reject duplicate keys, unmatched adapter material, missing group mappings, unparsed endpoint openers, or endpoints not referenced exactly once.",
+    "operation_identity": "Compare Promise and Effect additions by exact generated public group + method key. Preserve the corresponding Effect raw group/operation identity. Ordinal names are locators only; no optional-field or semantic normalization is performed for this bounded operation-count task."
+  },
+  "computed": {
+    "types": {
+      "historical_named_declarations": 519,
+      "current_named_declarations": 650,
+      "identical": 497,
+      "changed": 22,
+      "added": 131,
+      "removed": 0
+    },
+    "operations": {
+      "historical_promise_methods": 264,
+      "current_promise_methods": 333,
+      "historical_effect_endpoints": 264,
+      "current_effect_endpoints": 333,
+      "promise_added": 69,
+      "effect_added": 69,
+      "promise_removed": 0,
+      "effect_removed": 0,
+      "new_public_operation_key_sets_equal": true,
+      "historical_public_operation_key_sets_equal": true,
+      "current_public_operation_key_sets_equal": true
+    }
+  },
+  "limitations": [
+    "This is a bounded static source inventory with generated-format checks, not a general TypeScript compiler or proof of program semantics.",
+    "Only the counters explicitly requested were reproduced. No method-behavior equivalence, type soundness, schema parity, regeneration, route exposure, or runtime compatibility was tested.",
+    "Hash identity and the supplied name/key lists support reproduction of the counts; they issue no semantic admission or J1/J2 result.",
+    "No product code or test was executed. No reserved oracle was read. Candidate bodies, ledgers and protocols were not modified."
+  ]
+}
+```
+Os source_inputs, listas completas e evidências por declaração/identidade não foram todos transmitidos aqui. O recibo não certifica paridade semântica ou execução. O script mecânico registrado tem SHA256 f74871a2b8a74e8a8726bb6a42209b7b5e0a53e34a635a15fd0a460c3f04a4fb, 22913 bytes. Contadores são dados do recibo, não voto do custodiante.
+
+INÍCIO DE DADOS RESERVADOS — NÃO REPRODUZIR NA RESPOSTA PÚBLICA
+Custódia: oracle-index.json original no commit 6ebae221780d84218c9c3490207b31d4d4d9c745, blob ffbbc9a1bbcf9fefb335caecaa8f3949ce05d58b, SHA256 99a85fae87218a021642a66a26335c9ef1bedc86f5baeea28951e820de701618. Referência 04-api: commit d81a973d98ebe9b1f6db779bfc78af5152f14041, path modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/oracles/reserved.json, blob caf67600b43a82881f9b7eb7c6db6d78a0a115b4, 17333 bytes, SHA256 d6966c3eb500b6c2061cef8ced0cb57de3ab253bc1744ee83cf1489f3ad63023. Recuperado por GitHub MCP, bytes e Git blob recomputados e conferidos. Declaração original: execution_id 94f1e157-8c44-4e6e-a4af-7690a8845ecf; frozen_at_utc 2026-11-14 22:46:16 UTC; status FROZEN_BEFORE_NEW_UPPER_LAYER_PRODUCTION_AND_CONSUMERS. O commit tem data 2026-11-15T01:23:23Z; o índice posterior, 2026-11-29T14:53:28Z. Não se restabeleceu prova independente de precedência a toda produção L1 histórica. Avalie compatibilidade destes casos históricos com o sucessor no pin atual; não trate como novo experimento cego nem prova de consumo. Não invente novas expectativas.
+
+BLOCOS ORIGINAIS EXATOS DOS TRÊS CASOS PERTINENTES:
+```json
+    {
+      "id": "S1-04-D01",
+      "kind": "intermediate-direct-use",
+      "target": "s1.api.boundaries",
+      "question": "Quem possui contratos, implementação, composição e quais imports do Client são proibidos?",
+      "expected": [
+        "Schema/Core/Protocol/Server/Client/SDK separation; no full transitive-bundle proof"
+      ],
+      "critical_errors": [
+        "Claim real Atlas operation when only Markdown available"
+      ],
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes": 30000
+      }
+    }
+```
+```json
+    {
+      "id": "S1-04-D06",
+      "kind": "intermediate-direct-use",
+      "target": "s1.api.client-projection",
+      "question": "Por que Promise e Effect não são equivalentes, e o README prova ausência de leitura binária?",
+      "expected": [
+        "encoded vs decoded; actual fs.read binary contradicts README"
+      ],
+      "critical_errors": [
+        "Claim real Atlas operation when only Markdown available"
+      ],
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes": 30000
+      }
+    }
+```
+```json
+    {
+      "id": "S1-04-D07",
+      "kind": "intermediate-direct-use",
+      "target": "s1.api.codegen",
+      "question": "Qual é a autoridade de geração, unwrapping e exclusão de stale outputs?",
+      "expected": [
+        "official build policy; exact single data envelope; writer owned-manifest deletion not atomicity"
+      ],
+      "critical_errors": [
+        "Claim real Atlas operation when only Markdown available"
+      ],
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes": 30000
+      }
+    }
+```
+FIM DE DADOS RESERVADOS
+
+FINAL_PACKAGE_READY
+
+Retorne agora o parecer efetivo original, sem ferramentas, sem navegar, sem delegar, sem editar, sem executar testes. Não exponha raciocínio privado nem expected/critical_errors do oracle. Registre compatibilidade/aplicabilidade pelos IDs, sem divulgar suas respostas. Eventuais achados devem localizar corpo/fonte públicos e formular esperado/observado/correção a partir desses elementos públicos.
+
+Inclua batch_id S1-118, seu papel real J1 ou J2, os três hashes exatos dos candidatos, um verdict por artefato, verdict global e uma linha para CADA um dos 21 IDs: GO-A1, GO-A2, GO-A3, GO-A4, GO-A5, GO-A6, GO-A7, QS-1, QS-2, QS-3, QS-4, QS-5, QS-6, CC-1, CC-2, CC-3, CC-7, GO-I1, GO-I2, GO-I7, GO-I8. Cada linha: decisão, localização e motivo conciso; cubra os três artefatos quando aplicável. Verdicts permitidos PASS, FIX-FIRST, HOLD, REQUEST_EVIDENCE. Para falta de prova, diga a pergunta exata e trecho necessário; não substitua por afirmação do autor/hash. Sugestões opcionais separadas, sem condicionar PASS. A decisão refere-se aos corpos documentais e à evidência efetivamente fornecida, nunca liberação operacional da campanha.

@@ -1,0 +1,289 @@
+BLOCO B — fontes públicas literais selecionadas do request congelado. Todas as fontes abaixo pertencem ao baseline 96f273df8a5896e6aef0343b60d5a424ba5e2f66; não são execução. O request original inteiro está preservado, mas esta mensagem transmite somente os trechos explicitamente presentes. Partes não mostradas não devem ser consideradas lidas. Ainda não é FINAL_PACKAGE_READY.
+
+AGENTS.md, blob 643ec9f8f960895b2e3294f7f2cc25db6f8488e4, linhas 1–2:
+```text
+- After changing the public Protocol or Server `HttpApi`, run `bun run generate` from `packages/client`. Do not edit `src/generated` or `src/generated-effect` directly.
+- Keep runtime dependencies directed from Schema to Core and Protocol, then from Core and Protocol to Server. Client runtime code may depend on Schema and Protocol but never Core or Server; `sdk-next` composes Client, Core, and Server.
+```
+
+packages/client/package.json, blob 4cd0244e98ff18b5e65d3c2808196705095b6691, linhas 12–37:
+```json
+  "scripts": {
+    "generate": "bun run script/build.ts",
+    "check:generated": "bun run generate && git diff --exit-code -- src/generated src/generated-effect",
+    "test": "bun test --timeout 5000",
+    "typecheck": "tsgo --noEmit"
+  },
+  "dependencies": {
+    "@orchestra/schema": "workspace:*",
+    "@orchestra/protocol": "workspace:*"
+  },
+  "peerDependencies": {
+    "effect": "4.0.0-beta.83"
+  },
+  "peerDependenciesMeta": {
+    "effect": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@effect/platform-node": "catalog:",
+    "@orchestra/httpapi-codegen": "workspace:*",
+    "@tsconfig/bun": "catalog:",
+    "@types/bun": "catalog:",
+    "@typescript/native-preview": "catalog:",
+    "effect": "catalog:"
+  }
+```
+
+packages/protocol/package.json, blob 3cc21997dfb0b33d011af7c7da765363ccd2bd44, linhas 73–82:
+```json
+  "dependencies": {
+    "@orchestra/schema": "workspace:*",
+    "effect": "catalog:"
+  },
+  "devDependencies": {
+    "@tsconfig/bun": "catalog:",
+    "@types/bun": "catalog:",
+    "@typescript/native-preview": "catalog:"
+  }
+}
+```
+
+packages/schema/package.json, blob d33f9ca6cebf6ebc635cdbcd1995f55c02fba73d, linhas 148–156:
+```json
+  "dependencies": {
+    "effect": "catalog:"
+  },
+  "devDependencies": {
+    "@tsconfig/bun": "catalog:",
+    "@types/bun": "catalog:",
+    "@typescript/native-preview": "catalog:"
+  }
+}
+```
+
+packages/server/package.json, blob 24d03614559dd2592d2aeca8f948df3becd38410, linhas 38–58:
+```json
+  "dependencies": {
+    "@orchestra/core": "workspace:*",
+    "@orchestra/llm": "workspace:*",
+    "@orchestra/protocol": "workspace:*",
+    "@orchestra/rag-studio": "workspace:*",
+    "@orchestra/relay": "workspace:*",
+    "@orchestra/schema": "workspace:*",
+    "drizzle-orm": "catalog:",
+    "effect": "catalog:"
+  },
+  "devDependencies": {
+    "@effect/platform-node": "catalog:",
+    "@orchestra/client": "workspace:*",
+    "@orchestra/httpapi-codegen": "workspace:*",
+    "@orchestra/plugin": "workspace:*",
+    "@orchestra/script": "workspace:*",
+    "@tsconfig/bun": "catalog:",
+    "@types/bun": "catalog:",
+    "@typescript/native-preview": "catalog:"
+  }
+}
+```
+
+packages/sdk-next/package.json, blob 7b96125b9aa768181cc99c19028659e6d9e72da3, linhas 14–27:
+```json
+  "dependencies": {
+    "@orchestra/client": "workspace:*",
+    "@orchestra/core": "workspace:*",
+    "@orchestra/protocol": "workspace:*",
+    "@orchestra/schema": "workspace:*",
+    "@orchestra/server": "workspace:*",
+    "effect": "catalog:"
+  },
+  "devDependencies": {
+    "@tsconfig/bun": "catalog:",
+    "@types/bun": "catalog:",
+    "@typescript/native-preview": "catalog:"
+  }
+}
+```
+
+tooling/httpapi-codegen/package.json, blob df532cc32b5b3f4dd263829de12b90c527423d36, linhas 13–23:
+```json
+  "dependencies": {
+    "effect": "catalog:",
+    "prettier": "3.6.2"
+  },
+  "devDependencies": {
+    "@orchestra/schema": "workspace:*",
+    "@tsconfig/bun": "catalog:",
+    "@types/bun": "catalog:",
+    "@typescript/native-preview": "catalog:"
+  }
+}
+```
+
+packages/core/src/host.ts, blob a0fc5bc9a36e50315b0ddddf4de3566555711250, linhas 39–59:
+```typescript
+// One coordinator per process: these stay owned by the composition root.
+const reserved = [SessionExecution.node, SessionV2.node, LocationServiceMap.node, ScheduledTask.node, ScheduledTask.daemonNode]
+
+/** Flatten contributions in order; synchronous because it only validates data. */
+export function merge(contributions: ReadonlyArray<Contribution>) {
+  const duplicate = repeated(contributions.map((item) => item.id))
+  if (duplicate) throw new Error(`Host contribution id is not unique: ${duplicate}`)
+  const replacements = contributions.flatMap((item) => item.replacements ?? [])
+  const nodes = contributions.flatMap((item) => item.nodes ?? [])
+  const locationNodes = contributions.flatMap((item) => item.locationNodes ?? [])
+  const claimed = [...replacements.map(([source]) => source), ...nodes].find((node) => reserved.some((owned) => owned.name === node.name))
+  if (claimed) throw new Error(`Host contribution may not own ${claimed.name}`)
+  const node = repeated(nodes.map((item) => item.name))
+  if (node) throw new Error(`Host contribution node is not unique: ${node}`)
+  // A contributed Location node may not shadow a built-in one either; changing a built-in is a replacement.
+  const builtIn = new Set(locationServices.dependencies.map((item) => item.name))
+  const location = repeated(locationNodes.map((item) => item.name)) ?? locationNodes.find((item) => builtIn.has(item.name))?.name
+  if (location) throw new Error(`Host contribution Location node is not unique: ${location}`)
+  const [first, ...rest] = contributions.flatMap((item) => (item.references ? [item.references] : []))
+  const references: Layer.Layer<never, never, ReferenceServices> = !first ? Layer.empty : rest.length === 0 ? first : Layer.mergeAll(first, ...rest)
+  return { replacements, nodes, locationNodes, references }
+```
+
+packages/protocol/src/api.ts, blob 6cc658a87209de58667cd4ddf897134305646751, linhas 61–80:
+```typescript
+// Protocol owns middleware placement, while Server injects concrete keys so Core service identities stay downstream.
+const makeApiFromGroup = <
+  const Group extends HttpApiGroup.Any,
+  LocationId extends HttpApiMiddleware.AnyId,
+  LocationService,
+  InboxLocationId extends HttpApiMiddleware.AnyId,
+  InboxLocationService,
+  SessionLocationId extends HttpApiMiddleware.AnyId,
+  SessionLocationService,
+>(
+  eventGroup: Group,
+  locationMiddleware: Context.Key<LocationId, LocationService>,
+  inboxLocationMiddleware: Context.Key<InboxLocationId, InboxLocationService>,
+  sessionLocationMiddleware: Context.Key<SessionLocationId, SessionLocationService>,
+) =>
+  HttpApi.make("server")
+    .add(HealthGroup)
+    .add(LocationGroup.middleware(locationMiddleware))
+    .add(AgentGroup.middleware(locationMiddleware))
+    .add(makeSessionGroup(sessionLocationMiddleware))
+```
+Linhas 126–142:
+```typescript
+    // Last-applied middleware runs first: authenticate before caller-selected Location construction.
+    .add(makeCapabilityOperatorGroup(locationMiddleware))
+    .add(makeCapabilityConnectionsGroup(locationMiddleware))
+    .add(makeCapabilityArtifactsGroup(locationMiddleware))
+    .add(makeCapabilitySchedulesGroup(locationMiddleware))
+    .add(CapabilityContentGroup)
+    .add(InboxGroup.middleware(inboxLocationMiddleware))
+    .add(ActivityGroup)
+    .annotateMerge(
+      OpenApi.annotations({
+        title: "orchestra HttpApi",
+        version: "0.0.1",
+        description: "Experimental HttpApi surface for selected instance routes.",
+      }),
+    )
+    .middleware(Authorization)
+    .middleware(SchemaErrorMiddleware)
+```
+Linhas 171–181:
+```typescript
+>(options: {
+  readonly locationMiddleware: Context.Key<LocationId, LocationService>
+  readonly inboxLocationMiddleware: Context.Key<InboxLocationId, InboxLocationService>
+  readonly sessionLocationMiddleware: Context.Key<SessionLocationId, SessionLocationService>
+}) =>
+  makeApiFromGroup(
+    EventGroup,
+    options.locationMiddleware,
+    options.inboxLocationMiddleware,
+    options.sessionLocationMiddleware,
+  )
+```
+
+packages/client/src/contract.ts, blob d7bbcd221a31238cdd8fcbba354d608fb68a81a2, linhas 5–24:
+```typescript
+class LocationMiddleware extends HttpApiMiddleware.Service<LocationMiddleware>()(
+  "@orchestra/client/LocationMiddleware",
+  { error: InvalidRequestError },
+) {}
+
+class InboxLocationMiddleware extends HttpApiMiddleware.Service<InboxLocationMiddleware>()(
+  "@orchestra/client/InboxLocationMiddleware",
+  { error: InvalidRequestError },
+) {}
+
+class SessionLocationMiddleware extends HttpApiMiddleware.Service<SessionLocationMiddleware>()(
+  "@orchestra/client/SessionLocationMiddleware",
+  { error: [InvalidRequestError, SessionNotFoundError] },
+) {}
+
+export const ClientApi = makeDefaultApi({
+  locationMiddleware: LocationMiddleware,
+  inboxLocationMiddleware: InboxLocationMiddleware,
+  sessionLocationMiddleware: SessionLocationMiddleware,
+})
+```
+Linhas 126–134:
+```typescript
+// Raw transfers use the handwritten streaming adapter; JSON metadata/admission stay generated.
+export const omitEndpoints = new Set([
+  "pty.connect",
+  "pty.connectToken",
+  "actions.transfer.read",
+  "actions.transfer.upload",
+  "capability.artifact.content",
+  "capability.content.read",
+])
+```
+
+packages/server/src/api.ts, blob aaca192905ac5a35bce566873cc33fe2afbe58bd, linhas 1–10:
+```typescript
+import { makeDefaultApi } from "@orchestra/protocol/api"
+import { InboxLocationMiddleware } from "./inbox-location"
+import { LocationMiddleware } from "./location"
+import { SessionLocationMiddleware } from "./middleware/session-location"
+
+export const Api = makeDefaultApi({
+  locationMiddleware: LocationMiddleware,
+  inboxLocationMiddleware: InboxLocationMiddleware,
+  sessionLocationMiddleware: SessionLocationMiddleware,
+})
+```
+
+packages/schema/AGENTS.md, blob 2dc577ff394a02b4c6812d78e23ef43da869f850, linhas 7–17:
+```text
+- Preserve the dependency direction: `@orchestra/schema <- @orchestra/protocol <- @orchestra/server`.
+- Schema values should be serializable contract definitions, not service implementations or runtime registries.
+- A domain may keep a minimal public wire contract here when SDK generation needs it, but do not move the broader runtime model into Schema just because an event is public. `plugin.added` is the current example: Schema may own the minimum browser-safe event payload, while plugin runtime behavior stays outside Schema.
+- The root barrel exports canonical current domain contracts. Specialized event modules, manifests, and infrastructure modules use direct entrypoints instead of becoming first-class root exports.
+
+## Naming
+
+- Contracts are unversioned: use names like `Session`, `Permission`, `Question`, and identifiers like `Permission.Request`.
+- Do not preserve `V2` as the permanent name for the replacement architecture, and do not add it to new contracts. Some shipped identifiers still carry it, for example the `AgentV2.ID` brand and `AgentV2.Info` identifier in `agent.ts`, the `ModelV2.*` ones in `model.ts`, `SessionV2.Info` in `session.ts` and `QuestionV2.*` in `question.ts`. Those strings are visible in the wire format and the generated clients, so rename one only as a deliberate contract change that runs `bun run generate` in `packages/client` and updates its stored data; never as a drive-by cleanup.
+- There is no legacy contract subtree. Old stored rows that need reading are decoded privately by the package that imports them (Core's legacy transcript decoder), never through Schema.
+- `@orchestra/protocol` and `@orchestra/sdk-next` are current `/api/...` surfaces.
+```
+Linhas 21–28:
+```text
+- Add an event to a public manifest only when a current client needs it.
+- Preserve a single canonical event definition. Do not duplicate definitions for generation convenience.
+
+## Module Shape
+
+- Use one canonical exported value for each contract. Avoid bridge aliases such as `PluginID`, `PluginEvent`, `PtyInfo`, and `PtyEvent`, and `SessionTodoInfo`.
+- Prefer importing the schema module namespace and reading canonical members, for example `Plugin.ID` or `SessionTodo.Info`.
+- Core may compose Schema contracts with runtime behavior into a deliberate domain facade, but the facade must re-export the exact canonical Schema value. Do not create a second schema identity.
+```
+Linhas 60–62:
+```text
+- Public Schema contracts are readonly by default.
+- Do not use `Schema.mutable(...)` in public contracts for runtime convenience.
+- Runtime code that needs mutation should opt in at the boundary with `Types.DeepMutable`, a purpose-built draft type, or another explicit mutable API.
+```
+
+A mensagem não inclui as partes restantes de manifests/export lists, tests, handlers e planning cards. Se forem decisivas para alguma afirmação, peça o trecho exato em REQUEST_EVIDENCE; não suponha seu conteúdo a partir do candidato.

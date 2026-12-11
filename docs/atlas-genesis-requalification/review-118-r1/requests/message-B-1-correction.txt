@@ -1,0 +1,3 @@
+CORREÇÃO MATERIAL DE TRANSMISSÃO B-1, idêntica para ambos: na linha de Module Shape do BLOCO B, o custodiante acrescentou por engano um “and” entre PtyInfo e PtyEvent. Não é mudança de fonte nem candidato. Substitua somente essa linha pelo original literal abaixo, preservando o resto:
+- Use one canonical exported value for each contract. Avoid bridge aliases such as `PluginID`, `PluginEvent`, `PtyInfo`, `PtyEvent`, and `SessionTodoInfo`.
+Aguarde os demais blocos e FINAL_PACKAGE_READY, sem ferramentas.

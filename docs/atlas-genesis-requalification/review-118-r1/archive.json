@@ -1,0 +1,84 @@
+{
+  "schema": "genesis-visible-review-archive/v1",
+  "batch_id": "S1-118",
+  "review_round": 1,
+  "state": "BOTH_REQUEST_EVIDENCE_NO_ADMISSION",
+  "source_public_commit": "efee531e82109807998de5cc4ba5d130bdfbc251",
+  "branch": "genesis-requalification",
+  "archive_files": [
+    {
+      "path": "docs/atlas-genesis-requalification/review-118-r1/requests/message-00-J1.txt",
+      "sha256": "7ff6300382114b984ed58f6b807eaaa9dd5f85fdcb9f893191113ea8d5c2c4a9",
+      "git_blob_sha": "18db0f871806021883583bb8d3a56cfff3fb988b",
+      "byte_length": 2234
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/review-118-r1/requests/message-00-J2.txt",
+      "sha256": "f5fcaf2fa4a8b922a3a887b705344036aca6cb5438b69c57a1705cb559413572",
+      "git_blob_sha": "c74b458687b16d49060f3a5ed64e066263bcb222",
+      "byte_length": 2233
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/review-118-r1/requests/message-A.txt",
+      "sha256": "0ac35ecc6c664de9ca1efc4a8bfe93d590b3481c87562b974c7f7136fcc1d392",
+      "git_blob_sha": "48b0aaa38d2565af3a5776a6e343dc5911e39f46",
+      "byte_length": 33614
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/review-118-r1/requests/message-B.txt",
+      "sha256": "711a21b633aaf34808e721133bd63431011b618fd59c71afe7610598372706e9",
+      "git_blob_sha": "f690946da7b959066a6fee3535119d7c4b419505",
+      "byte_length": 12906
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/review-118-r1/requests/message-B-1-correction.txt",
+      "sha256": "a6896bf469ea90a50c8066f1d8665eb41f42b15c8a51a279229f652f11f9b6f7",
+      "git_blob_sha": "1ee161d5c9f60a7cc75a98de933f3a0edd838dcb",
+      "byte_length": 517
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/review-118-r1/requests/message-C.txt",
+      "sha256": "94893092e2afc5986dba9ab26782a1946a73ffb95781dc5e47a4a169b9798b05",
+      "git_blob_sha": "b298d388f50a97ec1a61321cbb06cc6cbe432bd0",
+      "byte_length": 14777
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/review-118-r1/requests/message-D.txt",
+      "sha256": "ba2dd411d1ebbf6ad54246b2860c79b4c47070f45a9e9c51c19de356d8a4d984",
+      "git_blob_sha": "79589ca03693399296c24997a56d5fbefbc7978b",
+      "byte_length": 15192
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/review-118-r1/requests/message-E-private.txt",
+      "sha256": "8ce7e752cd246cfba52ff76c73d36576e384fb10b4317b28e889ac62dcaf4b97",
+      "git_blob_sha": "75af10ff94ab009f74377ced72a7b02b00f20e41",
+      "byte_length": 8377
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/review-118-r1/j1-review.md",
+      "sha256": "8ad1b71c20ac28eadf874051d309407718585787618a3c9d18155cfd927bec3b",
+      "git_blob_sha": "b384ac3d26fb5affe3d1542f69887a239bb024d8",
+      "byte_length": 22621
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/review-118-r1/j2-review.md",
+      "sha256": "8ad58eed1963c29f8361b61883177c145750d530bdffdab9243846ae87f7cc84",
+      "git_blob_sha": "5690fc62f599f6eb6dee9fecf7ab3efef1e3baea",
+      "byte_length": 21775
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/review-118-r1/receipt.json",
+      "sha256": "ea46e00c75b6ba161cca0e62b5a625ce7d96c58926b1ce5989bf8300c6a82e7d",
+      "git_blob_sha": "1c96c17bffee2f9fee37a08a78e9e6c4b1f3663d",
+      "byte_length": 12382
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/review-118-r1/custody.json",
+      "sha256": "4ccfbc77f1166ffd42dd54bcbb255699a391630397080c291ca326d52d235a46",
+      "git_blob_sha": "87be10b24c8c862d89711652822c778db14ca69a",
+      "byte_length": 7217
+    }
+  ],
+  "reserved_input_handling": "The controller copies reserved request bytes opaquely without displaying them in the author model context. Private case content remains in its dedicated request archive; the visible reviewer decisions are byte-identical to the originals and contain no reserved answer payload. Shared filesystem; no technical access isolation or host-echoed request hash claimed.",
+  "next_action": "Resolve the exact requests and use the same two judge handles; no third vote."
+}
