@@ -1,0 +1,181 @@
+{
+  "schema": "genesis-exact-body-assembly-response/v1",
+  "operator": "/root",
+  "operation": "COPY_AND_VERIFY_EXISTING_FROZEN_UTF8_BODIES_WITHOUT_SEMANTIC_EDITS",
+  "request_path": "docs/atlas-genesis-requalification/native-api-preparation/assembly-request.md",
+  "request_sha256": "85e14f14b433e39bdef1d26971419ae859afe509b84b8b692c7ec5858a58ffd7",
+  "recipe_sha256": "835a9348d9101a4a75fcf8293a31281f2083ea09d037ec9b7a212dcf0f5043ae",
+  "outputs": [
+    {
+      "key": "s1.api.boundaries",
+      "path": "docs/atlas-genesis-requalification/native-api-preparation/bodies/s1.api.boundaries.md",
+      "sha256": "7e0b9b2089dde4324baf0e1420975aeb993059d117842558fd731b497b2a74cc",
+      "git_blob_sha": "099a0c82687c09a6275af82d48cbbfa8a812214d",
+      "byte_length": 6057,
+      "exact_frozen_input": {
+        "commit": "e6946b314c44a989b169c711fc9c7cdba8e14795",
+        "path": "docs/atlas-genesis-requalification/review-118-r2/s1.api.boundaries.md",
+        "byte_length": 6057,
+        "sha256": "7e0b9b2089dde4324baf0e1420975aeb993059d117842558fd731b497b2a74cc",
+        "git_blob_sha": "099a0c82687c09a6275af82d48cbbfa8a812214d",
+        "kind": "EXACT_SUCCESSOR_BODY"
+      },
+      "documentary_state_at_assembly": "PAIRED_DOCUMENTARY_PASS_21_CRITERIA_ONLY"
+    },
+    {
+      "key": "s1.api.client-projection",
+      "path": "docs/atlas-genesis-requalification/native-api-preparation/bodies/s1.api.client-projection.md",
+      "sha256": "96a2d0ab123e80d938522aef2287dcd2b95b7a0fedc415c57eb99b3d489b8ed5",
+      "git_blob_sha": "a707e67fd737a13c8c79f264128ee0236a46ca88",
+      "byte_length": 6787,
+      "exact_frozen_input": {
+        "commit": "a0e9ed5502203d2f30eb394c17236e7966da6743",
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-82.json",
+        "ledger_git_blob_sha": "3c69c289e74c517b63d8ed31a71906c2d7856eb4",
+        "selector": {
+          "key": "s1.api.client-projection",
+          "field": "candidate.body"
+        },
+        "kind": "UNCHANGED_LEDGER_BODY"
+      },
+      "documentary_state_at_assembly": "PAIRED_DOCUMENTARY_PASS_21_CRITERIA_ONLY"
+    },
+    {
+      "key": "s1.api.codegen",
+      "path": "docs/atlas-genesis-requalification/native-api-preparation/bodies/s1.api.codegen.md",
+      "sha256": "d843e26a4a0c62ee8dcfb774108bf4e0572602351c1e9c8e05b19b16d445cb7f",
+      "git_blob_sha": "11d92bb06de2e5cfe335090510722d59228f684b",
+      "byte_length": 7477,
+      "exact_frozen_input": {
+        "commit": "e6946b314c44a989b169c711fc9c7cdba8e14795",
+        "path": "docs/atlas-genesis-requalification/review-118-r2/s1.api.codegen.md",
+        "byte_length": 7477,
+        "sha256": "d843e26a4a0c62ee8dcfb774108bf4e0572602351c1e9c8e05b19b16d445cb7f",
+        "git_blob_sha": "11d92bb06de2e5cfe335090510722d59228f684b",
+        "kind": "EXACT_SUCCESSOR_BODY"
+      },
+      "documentary_state_at_assembly": "PAIRED_DOCUMENTARY_PASS_21_CRITERIA_ONLY"
+    },
+    {
+      "key": "s1.api.schema-contracts",
+      "path": "docs/atlas-genesis-requalification/native-api-preparation/bodies/s1.api.schema-contracts.md",
+      "sha256": "1206109b07417146217dedcdf90904f2df18efbad8b6a5dd48e5663d04fe9858",
+      "git_blob_sha": "ac4ab326a568ad502ab904131bd64e82def5044d",
+      "byte_length": 10075,
+      "exact_frozen_input": {
+        "kind": "UNCHANGED_PREPARED_LEDGER_BODY",
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-84.json",
+        "git_blob_sha": "44123ee2d6c1620cc5081ac8ada731602856c451",
+        "selector": {
+          "key": "s1.api.schema-contracts",
+          "field": "candidate.body"
+        }
+      },
+      "documentary_state_at_assembly": "S1_121_ACTUAL_JUDGMENT_PENDING"
+    },
+    {
+      "key": "s1.api.sdk-composition",
+      "path": "docs/atlas-genesis-requalification/native-api-preparation/bodies/s1.api.sdk-composition.md",
+      "sha256": "ce4fcf4e264d4ad1b0ebd5b77c2db51121d6838bdd60f5e70eb0891217a5b38a",
+      "git_blob_sha": "6a0151c4d8d9b7e430f7f04cf21053c1c663d040",
+      "byte_length": 4958,
+      "exact_frozen_input": {
+        "commit": "a0e9ed5502203d2f30eb394c17236e7966da6743",
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-85.json",
+        "ledger_git_blob_sha": "59210a609ea9077362690f8783c669e45de15593",
+        "selector": {
+          "key": "s1.api.sdk-composition",
+          "field": "candidate.body"
+        },
+        "kind": "UNCHANGED_PREPARED_BODY"
+      },
+      "documentary_state_at_assembly": "PAIRED_DOCUMENTARY_PASS_21_CRITERIA_ONLY"
+    },
+    {
+      "key": "s1.api.server-edge",
+      "path": "docs/atlas-genesis-requalification/native-api-preparation/bodies/s1.api.server-edge.md",
+      "sha256": "d9b503632d23fb20ffb41a087f90349fffa8eedf6fe6c620d0cb0345c93aa1c9",
+      "git_blob_sha": "64a43a797b2f130f84ecf8ec48db102b54198520",
+      "byte_length": 7476,
+      "exact_frozen_input": {
+        "commit": "a0e9ed5502203d2f30eb394c17236e7966da6743",
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-85.json",
+        "ledger_git_blob_sha": "59210a609ea9077362690f8783c669e45de15593",
+        "selector": {
+          "key": "s1.api.server-edge",
+          "field": "candidate.body"
+        },
+        "kind": "UNCHANGED_PREPARED_BODY"
+      },
+      "documentary_state_at_assembly": "PAIRED_DOCUMENTARY_PASS_21_CRITERIA_ONLY"
+    },
+    {
+      "key": "s1.api.session-contract",
+      "path": "docs/atlas-genesis-requalification/native-api-preparation/bodies/s1.api.session-contract.md",
+      "sha256": "ed01b806b845da757893e112a57cd0e8604c3daba81e58f86922ecf4c313d745",
+      "git_blob_sha": "f7f2251a25fd9693ac4a770bbad6a3c7b91e4908",
+      "byte_length": 7039,
+      "exact_frozen_input": {
+        "kind": "PRE_DISPATCH_SUCCESSOR",
+        "path": "_work/review121-session-contract.md",
+        "sha256": "ed01b806b845da757893e112a57cd0e8604c3daba81e58f86922ecf4c313d745",
+        "byte_length": 7039,
+        "git_blob_sha": "f7f2251a25fd9693ac4a770bbad6a3c7b91e4908",
+        "previous_prepared_body": {
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-85.json",
+          "ledger_git_blob_sha": "59210a609ea9077362690f8783c669e45de15593",
+          "selector": {
+            "key": "s1.api.session-contract",
+            "field": "candidate.body"
+          },
+          "sha256": "9a43c85410f0746aae9eb5a582fff8d306b3abb79140349ea417e3133ae2be44",
+          "byte_length": 6502
+        }
+      },
+      "documentary_state_at_assembly": "S1_121_ACTUAL_JUDGMENT_PENDING"
+    },
+    {
+      "key": "s1.api.stream-contract",
+      "path": "docs/atlas-genesis-requalification/native-api-preparation/bodies/s1.api.stream-contract.md",
+      "sha256": "c5c7b44625ce128439ea855a086df57c821f7e9374d91268cb26fbd0b314d03c",
+      "git_blob_sha": "8e1114d704b314ea96dc5c9cb1d021890731ba48",
+      "byte_length": 4980,
+      "exact_frozen_input": {
+        "commit": "a0e9ed5502203d2f30eb394c17236e7966da6743",
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-85.json",
+        "ledger_git_blob_sha": "59210a609ea9077362690f8783c669e45de15593",
+        "selector": {
+          "key": "s1.api.stream-contract",
+          "field": "candidate.body"
+        },
+        "kind": "UNCHANGED_PREPARED_BODY"
+      },
+      "documentary_state_at_assembly": "PAIRED_DOCUMENTARY_PASS_21_CRITERIA_ONLY"
+    },
+    {
+      "key": "s1.api.surface-disposition",
+      "path": "docs/atlas-genesis-requalification/native-api-preparation/bodies/s1.api.surface-disposition.md",
+      "sha256": "76f690e740435f97754fabc330113fe0b435d971cb77e7db473d57b3ea628c07",
+      "git_blob_sha": "4ec62d23c038318e74a01a9a894bf9f0eda69055",
+      "byte_length": 11282,
+      "exact_frozen_input": {
+        "kind": "UNCHANGED_PREPARED_LEDGER_BODY",
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-86.json",
+        "git_blob_sha": "e8a88579edfe32333481092ab3ade3003ddda09c",
+        "selector": {
+          "key": "s1.api.surface-disposition",
+          "field": "candidate.body"
+        }
+      },
+      "documentary_state_at_assembly": "S1_121_ACTUAL_JUDGMENT_PENDING"
+    }
+  ],
+  "body_text_changed": false,
+  "total_bytes": 66131,
+  "actual_paired_documentary_pass_at_assembly": 6,
+  "current_documentary_decisions_pending_at_assembly": 3,
+  "native_candidate_created": false,
+  "native_binding_or_admission": "NONE",
+  "product_tests": "NOT_RUN",
+  "publication_activation_merge": "NOT_PERFORMED"
+}

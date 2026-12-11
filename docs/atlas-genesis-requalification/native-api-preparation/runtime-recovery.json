@@ -1,0 +1,230 @@
+{
+  "schema": "genesis-native-runtime-executable-intake/v1",
+  "repository": "gustavomhss/hugr-orchestra",
+  "workflow_run": 47221214925,
+  "artifact_id": 15782542305,
+  "artifact_name": "release-archive-linux-x64-baseline",
+  "release_commit": "d06cc0c09ace3132643379e4320b6fe53631fa34",
+  "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "bundled_runtime_sha256": "a50c7acae33c01ba9eab5dfe95f847fcaa5501d0d3a73857171f398dd2529675",
+  "binary_sha256": "3e79b9e1f9ded16eaf121ce0ece89fe9ce1ef07687f7ca9d226d743542b83afa",
+  "byte_length": 94521472,
+  "published_archive_checksum_matches": true,
+  "invocation": {
+    "arguments": [],
+    "purpose": "obtain actual invocation contract; no data package or publication was supplied",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "{\"kind\":\"error\",\"error\":\"Genesis requires an isolated root with .atlas/genesis-runtime\",\"detail\":\"The \\\"paths[0]\\\" property must be of type string, got undefined\"}\n"
+  },
+  "native_prepare": "NOT_RUN",
+  "product_tests": "NOT_RUN",
+  "admission": "NONE",
+  "artifact_archive_identity": {
+    "artifact_zip_sha256": "e6feb19d23f0858435f3881d25c7d956ad22533edcf5621952fd95b5c0a9dfa8",
+    "artifact_zip_byte_length": 126901666
+  },
+  "source_captures": [
+    {
+      "path": "modules/atlas/packages/adapter-io/src/genesis-native.ts",
+      "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "git_blob_sha": "187610f59758e185a8889412b9058b75eb6e62ca",
+      "local_source_path": "_inputs/binding-runtime/modules/atlas/packages/adapter-io/src/genesis-native.ts",
+      "sha256": "07c8103ef3809ff6d91e8678fa4193e397706a93f7705fc990aaa29d32d44a84",
+      "byte_length": 12432,
+      "line_count": 171
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/genesis-native-format.ts",
+      "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "git_blob_sha": "b12538b8da1aaf75f5f25784704a07b700513c3b",
+      "local_source_path": "_inputs/binding-runtime/modules/atlas/packages/adapter-io/src/genesis-native-format.ts",
+      "sha256": "fe68c090812df6c15fc2dab9d36ec79315e8198908bc7e8570859454da600e21",
+      "byte_length": 13356,
+      "line_count": 218
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/genesis-native-io.ts",
+      "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "git_blob_sha": "01a218ede3f71ef585fd280bc183e545f2a94321",
+      "local_source_path": "_inputs/binding-runtime/modules/atlas/packages/adapter-io/src/genesis-native-io.ts",
+      "sha256": "04d04c1ad64d5f8f916d5416df650d23e13aba997ad19baf78e6ec32e9397983",
+      "byte_length": 4162,
+      "line_count": 88
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/genesis-native-binding.ts",
+      "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "git_blob_sha": "64d29d3e67dea3bb826be5960a5b9bbf6719edc0",
+      "local_source_path": "_inputs/binding-runtime/modules/atlas/packages/adapter-io/src/genesis-native-binding.ts",
+      "sha256": "ef424a0b5bdb9590f48b8b21b418de1aa033189578790c0bb93a92e1c1d38021",
+      "byte_length": 5198,
+      "line_count": 75
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/ownership-input.ts",
+      "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "git_blob_sha": "ef317aab980f42601ce78269fcfba10649f06735",
+      "local_source_path": "_inputs/binding-runtime/modules/atlas/packages/adapter-io/src/ownership-input.ts",
+      "sha256": "9cb3d220d5f2de83e34c0303e5e6744c83e08a22e5ffdf5f5151355d88056f36",
+      "byte_length": 10304,
+      "line_count": 193
+    },
+    {
+      "path": "modules/atlas/packages/knowledge/src/ownership/types.ts",
+      "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "git_blob_sha": "75e76c32c51e88cced872308e6e183fd05792bc5",
+      "local_source_path": "_inputs/binding-runtime/modules/atlas/packages/knowledge/src/ownership/types.ts",
+      "sha256": "3a4bc25ab34d55a771582cb7d5ecbdc274c0763eabefcc9390d46e15bc8c19c7",
+      "byte_length": 5964,
+      "line_count": 187
+    },
+    {
+      "path": "modules/atlas/packages/knowledge/src/ownership/shape.ts",
+      "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "git_blob_sha": "33c5f414ac4264a42b013cc51dca6f07c56e57bb",
+      "local_source_path": "_inputs/binding-runtime/modules/atlas/packages/knowledge/src/ownership/shape.ts",
+      "sha256": "1301342b6072c619a378bfefdc04bea0db66c9bab1464dea18571aa75cd50214",
+      "byte_length": 7089,
+      "line_count": 112
+    },
+    {
+      "path": "modules/atlas/scripts/genesis-native.ts",
+      "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "git_blob_sha": "70ae6794086c73e8178e574c61fbe95739d45a6c",
+      "local_source_path": "_inputs/binding-runtime/modules/atlas/scripts/genesis-native.ts",
+      "sha256": "18dc473b79c9bf986f07677bdba728d38490e0df36e6a39763f3765f422af3ce",
+      "byte_length": 3004,
+      "line_count": 56
+    },
+    {
+      "path": "apps/cli/script/genesis/runtime.json",
+      "commit": "2dbb4794d6d68050308c7292d138e8e7c448c21e",
+      "git_blob_sha": "5055a4707262ebdbf23f64595c472761de4d502f",
+      "local_source_path": "_inputs/binding-current/apps/cli/script/genesis/runtime.json",
+      "sha256": "eb56abe4ee1dec36fae79184ea630745f76e12e66cf70c820681cb059a7c8dcd",
+      "byte_length": 493,
+      "line_count": 10
+    },
+    {
+      "path": "apps/cli/script/genesis/generate.ts",
+      "commit": "2dbb4794d6d68050308c7292d138e8e7c448c21e",
+      "git_blob_sha": "402e0e1e1a46871af6d5741aa929bf228c43edd8",
+      "local_source_path": "_inputs/binding-current/apps/cli/script/genesis/generate.ts",
+      "sha256": "54fc4ea6abd902b59e1976ee4971a23eb422fcd4dfd5ad17958b1b455745e735",
+      "byte_length": 6303,
+      "line_count": 114
+    },
+    {
+      "path": "apps/cli/script/genesis/build.ts",
+      "commit": "2dbb4794d6d68050308c7292d138e8e7c448c21e",
+      "git_blob_sha": "66dd426123cd947d577d2c83898da7d976481017",
+      "local_source_path": "_inputs/binding-current/apps/cli/script/genesis/build.ts",
+      "sha256": "9a1926b63059cad6893dfc41c3bcd494ca52586c05208d37bbb3abafd605a3a8",
+      "byte_length": 1232,
+      "line_count": 35
+    },
+    {
+      "path": "apps/cli/src/commands/handlers/genesis-companion.ts",
+      "commit": "2dbb4794d6d68050308c7292d138e8e7c448c21e",
+      "git_blob_sha": "5a770b82369421671dceb044ee63bb9a7dc339ff",
+      "local_source_path": "_inputs/binding-current/apps/cli/src/commands/handlers/genesis-companion.ts",
+      "sha256": "f1492dc643299aca5d7376ae301a843785fa8426b205d7042e26e0ecff5a9214",
+      "byte_length": 1169,
+      "line_count": 19
+    },
+    {
+      "path": "modules/atlas/scripts/genesis-generation.ts",
+      "commit": "2dbb4794d6d68050308c7292d138e8e7c448c21e",
+      "git_blob_sha": "70c5b23166afa3ed065dafdd1208d073882be768",
+      "local_source_path": "_inputs/binding-current/modules/atlas/scripts/genesis-generation.ts",
+      "sha256": "779a823986b5351d5e027f5c696aa41f02d5f1f55c25d8766a2f6cb2be26ff43",
+      "byte_length": 15985,
+      "line_count": 258
+    },
+    {
+      "path": "modules/atlas/scripts/genesis-generation-fence.ts",
+      "commit": "2dbb4794d6d68050308c7292d138e8e7c448c21e",
+      "git_blob_sha": "72124a4058909ead823a6bd401b853634ad59f35",
+      "local_source_path": "_inputs/binding-current/modules/atlas/scripts/genesis-generation-fence.ts",
+      "sha256": "77f8d437bead28de9facf54d6597b91f43dfef330ed8ae4603637c600e3eb5e3",
+      "byte_length": 311,
+      "line_count": 5
+    },
+    {
+      "path": "packages/core/src/atlas-genesis.ts",
+      "commit": "2dbb4794d6d68050308c7292d138e8e7c448c21e",
+      "git_blob_sha": "28fa6667d07d317bba5324c031c217020a3b072a",
+      "local_source_path": "_inputs/binding-current/packages/core/src/atlas-genesis.ts",
+      "sha256": "2d09f10c8688e47608eb4790331457e8e8ccb118ea4b10f675a2dc11fed2d156",
+      "byte_length": 7779,
+      "line_count": 159
+    },
+    {
+      "path": "packages/core/src/atlas-genesis-bundle.ts",
+      "commit": "2dbb4794d6d68050308c7292d138e8e7c448c21e",
+      "git_blob_sha": "9cb3c39a87dfbcde263b26dd3b28525db1bb68cb",
+      "local_source_path": "_inputs/binding-current/packages/core/src/atlas-genesis-bundle.ts",
+      "sha256": "b0066ecf5953c5211160c15afccf1f75ee385d19d7c817f246fa98a81a62d0e8",
+      "byte_length": 9879,
+      "line_count": 189
+    },
+    {
+      "path": "packages/core/src/atlas-genesis-reader.ts",
+      "commit": "2dbb4794d6d68050308c7292d138e8e7c448c21e",
+      "git_blob_sha": "2ed7224a11ece62a1bdb7f406231115e7a4cbdeb",
+      "local_source_path": "_inputs/binding-current/packages/core/src/atlas-genesis-reader.ts",
+      "sha256": "fffda484b167881016d2e586ffa689b9482532e13504221a1d7362426a7b5041",
+      "byte_length": 1823,
+      "line_count": 35
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/genesis-knowledge.ts",
+      "commit": "2dbb4794d6d68050308c7292d138e8e7c448c21e",
+      "git_blob_sha": "42d8e8073718143ddde3b68cdaf7d4832c009338",
+      "local_source_path": "_inputs/binding-current/modules/atlas/packages/adapter-io/src/genesis-knowledge.ts",
+      "sha256": "c0e5e59a75d02a1a8be82db25d2d3d185db6ba38a2cdd9b79bd1da45405c6747",
+      "byte_length": 5801,
+      "line_count": 108
+    },
+    {
+      "path": ".github/workflows/atlas-genesis-bundle.yml",
+      "commit": "2dbb4794d6d68050308c7292d138e8e7c448c21e",
+      "git_blob_sha": "e8ebf6913984e5afaddb55cb1c3be93dce2e1406",
+      "local_source_path": "_inputs/binding-current/.github/workflows/atlas-genesis-bundle.yml",
+      "sha256": "79ec811de0ac8ae5133f46a0bcf57649c862d645a218d70f3d098393d11bf465",
+      "byte_length": 1920,
+      "line_count": 48
+    },
+    {
+      "path": ".github/workflows/atlas-genesis.yml",
+      "commit": "2dbb4794d6d68050308c7292d138e8e7c448c21e",
+      "git_blob_sha": "8566db0455c17b138b7e80ffe1668c8bb18709d0",
+      "local_source_path": "_inputs/binding-current/.github/workflows/atlas-genesis.yml",
+      "sha256": "13c8a32578c36569c495ccd5bf1aa61bc1a465146066496546979122ec120722",
+      "byte_length": 21646,
+      "line_count": 447
+    },
+    {
+      "path": ".github/workflows/genesis-knowledge-recovery.yml",
+      "commit": "2dbb4794d6d68050308c7292d138e8e7c448c21e",
+      "git_blob_sha": "3cff8f52782b901be1b340fb09947b2823981c18",
+      "local_source_path": "_inputs/binding-current/.github/workflows/genesis-knowledge-recovery.yml",
+      "sha256": "fc06d9d6993a323af56b38b5112ccaca8ef216dd3c573c3639b003b653c05461",
+      "byte_length": 9717,
+      "line_count": 184
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/runtime-release.json",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "git_blob_sha": "7513fcca63664ca02094e9ed9b8fab090c20295d",
+      "local_source_path": "_inputs/binding-current/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/runtime-release.json",
+      "sha256": "6de0b5f7a8911eb40c7fbcf74e74210805175ee580c0c8482249c016af1c0016",
+      "byte_length": 28282,
+      "line_count": 492
+    }
+  ],
+  "scope": "RECOVERED_EXECUTABLE_AND_PINNED_SOURCE_IDENTITIES; NO_NATIVE_PREPARE_OR_CURRENT_BRANCH_CI_CLAIM",
+  "checksum_file_sha256": "36a6d564d161e9f1db13537bfdf34a306c38ae4f42cddec6ad525f287964b674",
+  "expected_binary_checksum_line": "3e79b9e1f9ded16eaf121ce0ece89fe9ce1ef07687f7ca9d226d743542b83afa  bin/orchestra-genesis"
+}

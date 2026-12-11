@@ -1,3 +1,15 @@
+# Current execution — native API input preparation (2026-12-11)
+
+The nine API L1 bodies now have an exact assembly and a verified isolated source carrier for the next native operation. **Current review progress remains six actual paired documentary passes out of 69 S1 bodies; S1-121 is still under actual same-pair review. Native prepare, binding and admission remain NOT_RUN/NONE at this checkpoint.**
+
+- `native-api-preparation/assembly-request.md`, `assembly-recipe.json`, `assembly-response.json` and `bodies/` preserve a newly issued deterministic assembly of the nine exact frozen bodies: 66,131 bytes, no semantic edits. The current assembly is not attributed to a historical producer response.
+- `intake.json` and `input-materialization.json` preserve all 517 original ordered source occurrences, all 662 original file/membership keys and 77 mandatory supplemental current occurrences. Historical inputs retain exact source identities and explicit payload mappings. There are 312 unique current source paths; the nine-body unit preserves 72 navigation links and no build predecessor. The complete 69-body S1 population and original global roots remain obligations.
+- `source-carrier.json` records the real original signed C commit object, 40 verified Git tree objects, 631 files covering the seven required roots, and exact results for all 22 membership queries. The carrier has an explicitly partial index/history; it is not a full repository checkout or proof of application trust. Additional current/provenance overlays are recorded separately in `input-materialization.json`.
+- `runtime-recovery.json` records the Linux companion recovered from successful historical release run 47221214925, artifact 15782542305. Its binary matches the archive checksum, and the declared runtime pin matches the current shipped manifest. The recorded real no-argument invocation reached the isolation guard. This older release success is not current-branch CI, native preparation or runtime binding evidence.
+- The original 50-criterion campaign contract is retained. The 21-criterion documentary reviews waive none of the remaining obligations. The same persistent J1/J2 pair continues S1-121; reserved oracle handling remains with its custodian. No current verdict, runtime input version, native admission, consumer result, guard success, publication, production activation or merge is synthesized by this preparation.
+
+## Preserved preparation and review history
+
 # Current preparation — S1-121 fixed review input (2026-12-11)
 
 The next three-body documentary review is now frozen for dispatch on this branch: Schema contracts, Session contracts, and API population/evidence depth. **No S1-121 judge result exists yet.** Current cumulative progress remains six paired documentary passes from S1-118/S1-119 and zero native admissions.
