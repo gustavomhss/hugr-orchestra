@@ -1,0 +1,976 @@
+{
+  "schema": "genesis-s1-scoped-body-candidates/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "evidence_commit": "97606d725dc2efc498df5bb0cd46048a31138346",
+  "original_package": {
+    "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/native-package-final-o7.json",
+    "git_blob_sha": "fc633d72050be6a6868efe83670409a4eb5ecb3e"
+  },
+  "intake": {
+    "path": "docs/atlas-genesis-requalification/s1-body-review-intake-81.json",
+    "git_blob_sha": "462f4538af5574f8896764bfa9db28b5ae40c0ca"
+  },
+  "routing": {
+    "path": "docs/atlas-genesis-requalification/s1-shared-source-routing-61.json",
+    "git_blob_sha": "0f070907138762ce8dd160bdcc98edd0ff1d0b29"
+  },
+  "effective_notes": {
+    "path": "docs/atlas-genesis-requalification/s1-effective-delta-index-81.json",
+    "git_blob_sha": "3f7a98631b47d32122dbe636382a81ae0939a670"
+  },
+  "counts": {
+    "body_candidates": 4,
+    "reference_occurrences": 16,
+    "exact_patches": 14,
+    "claims": 14,
+    "original_body_sha256_verified": 4
+  },
+  "documents": [
+    {
+      "key": "s1.subslice05.extension-contracts.l2",
+      "layer": 2,
+      "need": "component",
+      "original": {
+        "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/05-libraries/producers/l2-resume/bodies/extension-contracts.md",
+        "git_blob_sha": "01646fda10fc7bdaa7b4fc5fd163fb2ff6fa0681",
+        "sha256": "59a9f41829855df521efcaf45ff42026f4bf0ff5c227a99a42624808e399d00e",
+        "byte_length": 9532
+      },
+      "candidate": {
+        "encoding": "utf-8",
+        "sha256": "a3b7b20b10ed17ba91d6c5b2d2bbc1e2a0790b7cbf16aabdf037df6f687cd079",
+        "byte_length": 11389,
+        "body": "# L2 — Contratos de extensão, CodeMode e OpenAPI\n\n**Chave:** `s1.subslice05.extension-contracts.l2` · **Need:** `component` · **Scope:** `orchestra.s1`.\n**Fonte do produto:** `1cde2ff7a71bcf7aecb5d030917b577165135d38`.\n\n**Limite temporal e de autoridade:** o texto, os hashes dos predecessores aceitos e as contagens abaixo preservam a síntese histórica; os deltas rotulados são derivados dos candidatos L1 no baseline `96f273df8a5896e6aef0343b60d5a424ba5e2f66`, não nova leitura de produto. Todos os predecessores atuais permanecem não admitidos. Gate `BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION`; nenhuma autoridade de runtime, binding, publicação ou ativação decorre deste preparo. Os holds e gaps originais permanecem.\n\n## Propósito e fronteira\n\nUm host pode oferecer uma ferramenta por um contrato de plugin, incorporá-la a uma árvore CodeMode ou derivá-la de OpenAPI. Essas superfícies têm contratos distintos; a presença de uma definição não estabelece autorização do usuário nem instalação bem-sucedida. Esta síntese combina apenas os L1 aceitos P1–P3 para orientar a construção e a revisão da fronteira local. O aceite de Tools/host continua pendente. Não são afirmados loader, política de permissão ou fluxo Core novos.\n\n## Primeiro escolha a superfície de autoria\n\n**Delta atual derivado (não admitido):** O L1 candidato de plugin acrescenta export sdkPackageMetadata, resolução de JSON no tsconfig e opções de geração/provider no schema gerado; contratos Effect/Promise/TUI referenciados conservam identidade. A implementação/resolução do export e a adoção no host exigem prova específica. Não confundir code plugins, plugins de comportamento e Plugin Mode.\n\nNo legado de `@orchestra/plugin`, `Hooks` pode conter mapa de ferramentas e o helper `tool` preserva a definição recebida. Os argumentos usam Zod; o host fornece o contexto de execução, a publicação de metadados e a porta de pedido de permissão. O contexto distingue `agentID` estável de identidade exibida e pode carregar binding readonly de projeto, diretório, workspace, sessões, mensagem e call; parte desse binding é opcional para hosts legados. Tipos não demonstram que o host preencheu ou fiscalizou esses valores. [P1]\n\nAs superfícies V2 Effect e Promise já existem. Ambas definem ID e setup; os helpers não implementam o carregador. Registros Effect requerem Scope e devolvem disposal em Effect; registros Promise devolvem disposal assíncrono. O contexto corrente oferece transformações e `reload`; request/variant continuam abertos a opções de provider. O plano Effect propõe APIs futuras e não substitui as declarações atuais. [P1]\n\nTUI tem cliente Orchestra tipado, rotas, diálogos, estado, keymaps, slots, tema e ciclo de aborto/disposal próprio; sua API de comandos é compatibilidade depreciada. Ausência de cliente no contexto V2 de servidor não implica ausência na TUI. `Config.plugin` dos wire types congelados também não equivale a `Config.Info.plugins` do schema atual. Para uma mudança, selecione explicitamente entry point e consumidor antes de adaptar tipos. [P1]\n\n## Sequência para expor ferramentas a CodeMode\n\n**Delta atual derivado (não admitido):** O L1 candidato registra novo executor regex nativo opcional fornecido pelo host e subpath NativeRegex, mudanças em string/regex, deadline, guard, settlement e helpers de valores. A descrição de limites abaixo é histórica: o guia atual qualifica execução finita, sem preempção síncrona geral nem caps default de memória/saída. A fronteira de dados não prova isolamento, conformance ou fiscalização pelo host; helpers novos e testes controlados permanecem pendentes.\n\n1. **Decidir a autoridade no host.** Determine quais ferramentas o usuário e a Session podem usar e implemente essa decisão nas ferramentas/portas do host. Esse passo é obrigação de integração: P1–P3 não fornecem prova do mecanismo Core correspondente. Não converta descoberta de ferramenta em autorização.\n2. **Construir uma árvore explícita.** `CodeMode.make` prepara ferramentas e índice; `execute` executa um programa. TypeScript é transpilado, Acorn analisa JavaScript e o interpretador próprio fornece builtins controlados e referências às ferramentas. Não há filesystem, ambiente, rede, módulo ou processo ambiente. A autoridade externa entra nas ferramentas fornecidas. [P2]\n3. **Escolher o contrato real de validação.** Effect Schema valida/transforma nos limites declarados. JSON Schema fornece assinatura, sem validador de runtime genérico. Ambos atravessam a fronteira de dados simples. Expor `fetch` ou credenciais como globais modifica essa fronteira e não é uma integração sustentada por P2. Mantenha transporte e resolução de credenciais em capacidades do host; não anuncie segredos como campos de entrada do modelo. [P2–P3]\n4. **Aplicar limites intencionais.** Timeout, número de calls e bytes de saída não têm defaults. Valores fornecidos precisam ser inteiros seguros, timeout de pelo menos um e os demais não negativos. Configuração inválida pode lançar durante construção, antes do Effect de resultado. O host deve distinguir essa falha de construção de um diagnóstico de programa. [P2]\n5. **Observar resultado e falha.** Calls começam em fibers supervisionados, com concorrência fixa de oito. O sucesso do programa drena calls pendentes; falhas não tratadas viram diagnósticos. Causas desconhecidas do host são sanitizadas e `ToolError` oferece mensagem deliberadamente segura para o modelo. Interrupção do host é preservada. Um timeout não demonstra rollback nem exactly-once dos efeitos de uma ferramenta. [P2]\n\nUma entrada incompatível com o JSON Schema descritivo não ganha validação genérica só por estar no catálogo. O mantenedor precisa apontar o validador do handler/adaptador e observar sua falha. Se depois ocorrer timeout, preserve o diagnóstico e a distinção entre falha do programa e interrupção; não deduza que nenhuma call começou. Esse é um limite operacional do contrato, não um teste realizado nesta produção. [P2]\n\nNa passagem de dados, ciclos, objetos host não simples, nomes de propriedades bloqueados e profundidade acima de 32 são recusados. Dates/URLs suportados pelo sandbox viram strings; Map/Set/RegExp viram objetos vazios; referências do runtime e promises não resolvidas não escapam como dados comuns. Valores numéricos não finitos são normalizados na cópia de saída. Uma promise assenta uma vez e os combinadores permitidos são explícitos; encadeamento `.then/.catch/.finally` não é suportado. [P2]\n\n`maxOutputBytes` trunca valor/log serializado e marca truncamento. A mensagem explicativa e o envelope externo impedem tratá-lo como limite de todos os bytes retornados. O orçamento de descoberta é estimado e `$codemode.search` continua disponível. Esses mecanismos não substituem controle de acesso. [P2]\n\n## OpenAPI: da operação representável ao resultado\n\n**Delta atual derivado (não admitido):** As nove referências específicas da biblioteca OpenAPI, inclusive espécime e testes, têm identidade exata no baseline. A única alteração direta no L1 é orientação raiz de terminal sem relação com OpenAPI. Reusar apenas o escopo local, sem inferir nova cobertura de spec, leitura do espécime oversized, network, política de destino ou integração atual.\n\n`OpenAPI.fromSpec` primeiro planeja operações representáveis e mantém razões precisas das operações puladas. A URL base segue opção explícita, servidor da operação, do path e do documento. Precisa ser HTTP(S) absoluta, sem query/fragmento não suportado ou template de servidor não resolvido. Parâmetros, bodies, encodings, respostas e segurança fora das formas suportadas podem excluir a operação; não descarte a lista de skips para anunciar cobertura completa da spec. [P3]\n\nAs ferramentas geradas usam JSON Schema. O adaptador HTTP ainda verifica campos obrigatórios, formas dos valores e serialização antes de resolver credenciais. Segmentos de path são codificados; vazios, `.` e `..` são recusados e placeholders restantes falham. Isso prova validação específica de construção do pedido, sem criar uma validação geral de input ou de response schema. [P3]\n\nObjetos de requirements de segurança são alternativas; dentro de um objeto as exigências são conjuntas. Ausência de credencial permite tentar outra alternativa, enquanto falha do resolver aborta. Credenciais conflitantes em header/query são recusadas; headers de credencial resolvidos vêm depois dos headers do modelo. Essa ordem conserva o resolver como capacidade do host. Não registra uma conexão real nem prova que o host aplica toda política de destino necessária. [P3]\n\nA leitura de resposta tem teto fixo de 50 MiB, conferido no content length declarado e nos chunks consumidos. Falha de parse JSON vira erro de ferramenta e o resumo de status não bem-sucedido é limitado. Decodificar UTF-8 e fazer parse de JSON não valida response schema. Restrições de redirect, tratamento completo de segurança malformada, validação de resposta e controles configuráveis de tamanho permanecem trabalho indicado pelo TODO. [P3]\n\n## Como decidir uma mudança\n\nSe a mudança é de assinatura ou lifecycle de plugin, revise P1 e o entry point exato; peça a evidência aceita do loader antes de garantir ordering, replay, descarte ou instalação. Se muda dados, budgets ou supervisão do interpretador, revise P2 e só os ramos afetados. Se altera spec, autenticação ou HTTP, revise P3, seus skips e a ordem validação → credencial → pedido → leitura. Use fixtures apenas na profundidade já declarada; reabra uma fonte adicional quando a afirmação nova depender dela.\n\nPreserve o conjunto de 323 paths e as 39 entradas metadata-only. O grande espécime OpenAPI de 637.024 bytes não foi lido semanticamente e excede o limite de 256.000 bytes do observador Atlas documentado. N04 impede afirmar conformidade exaustiva do interpretador; N06 mantém essas fixtures não observadas. N03 permanece sem execução de ferramenta, rede, replay, CI ou consumidor. X01 conserva limites de promises, envelope e respostas/redirects. C-N01-host/R2 ficam pendentes; o aceite local deste texto não aprovará capacidades Core nem autorizará L3/L4.\n\n## Proveniência exata\n\nOs predecessores pertencem a `native-package.c-r1-v2.json`, commit `a8df22ae3a140c58c63f62ce2a634c84f415c943`, SHA-256 `6fb6ce93ba167d667f97e987032c9a3d4d8e293653848e2d924c992121ed2060`, no prefixo `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/`.\n\n| Ref | Predecessor aceito | SHA-256 do corpo |\n| --- | --- | --- |\n| P1 | `s1.runtime.plugin.l1` | `9c3110e3b15b35e85285cab7f9440b6711110aaac8a1ca936c7ca86263c1e382` |\n| P2 | `s1.runtime.codemode.l1` | `be8899d897dec584e7e74c597483dff9417dd1511e00e757e86a05378248487f` |\n| P3 | `s1.runtime.codemode_openapi.l1` | `0f906322c8952eb43396870be8fea15b2d47146df43a9d604cfd39c9cb293977` |\n\nEsses corpos conservam os vínculos de fonte de plugin, interpretador e `src/openapi` no pin. Nenhuma releitura ampla ou fonte Core não aceita entrou na síntese. `fragment-metadata.json` fixa as três dependências, receita, limites e referências de cobertura; links de consulta não se tornam dependências novas.\n"
+      },
+      "exact_patches": [
+        {
+          "historical_utf8_byte_offset": 225,
+          "before": "## Propósito e fronteira",
+          "after": "**Limite temporal e de autoridade:** o texto, os hashes dos predecessores aceitos e as contagens abaixo preservam a síntese histórica; os deltas rotulados são derivados dos candidatos L1 no baseline `96f273df8a5896e6aef0343b60d5a424ba5e2f66`, não nova leitura de produto. Todos os predecessores atuais permanecem não admitidos. Gate `BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION`; nenhuma autoridade de runtime, binding, publicação ou ativação decorre deste preparo. Os holds e gaps originais permanecem.\n\n## Propósito e fronteira"
+        },
+        {
+          "historical_utf8_byte_offset": 757,
+          "before": "## Primeiro escolha a superfície de autoria",
+          "after": "## Primeiro escolha a superfície de autoria\n\n**Delta atual derivado (não admitido):** O L1 candidato de plugin acrescenta export sdkPackageMetadata, resolução de JSON no tsconfig e opções de geração/provider no schema gerado; contratos Effect/Promise/TUI referenciados conservam identidade. A implementação/resolução do export e a adoção no host exigem prova específica. Não confundir code plugins, plugins de comportamento e Plugin Mode."
+        },
+        {
+          "historical_utf8_byte_offset": 2223,
+          "before": "## Sequência para expor ferramentas a CodeMode",
+          "after": "## Sequência para expor ferramentas a CodeMode\n\n**Delta atual derivado (não admitido):** O L1 candidato registra novo executor regex nativo opcional fornecido pelo host e subpath NativeRegex, mudanças em string/regex, deadline, guard, settlement e helpers de valores. A descrição de limites abaixo é histórica: o guia atual qualifica execução finita, sem preempção síncrona geral nem caps default de memória/saída. A fronteira de dados não prova isolamento, conformance ou fiscalização pelo host; helpers novos e testes controlados permanecem pendentes."
+        },
+        {
+          "historical_utf8_byte_offset": 5527,
+          "before": "## OpenAPI: da operação representável ao resultado",
+          "after": "## OpenAPI: da operação representável ao resultado\n\n**Delta atual derivado (não admitido):** As nove referências específicas da biblioteca OpenAPI, inclusive espécime e testes, têm identidade exata no baseline. A única alteração direta no L1 é orientação raiz de terminal sem relação com OpenAPI. Reusar apenas o escopo local, sem inferir nova cobertura de spec, leitura do espécime oversized, network, política de destino ou integração atual."
+        }
+      ],
+      "claim_families": [
+        {
+          "claim": "Plugin SDK e host",
+          "indexes": [
+            0
+          ],
+          "hold": "Metadados/loader e autorização ainda delegados.",
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA"
+        },
+        {
+          "claim": "CodeMode e limites",
+          "indexes": [
+            1
+          ],
+          "hold": "Executor regex nativo, conformance, deadlines e isolamento exigem prova própria.",
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA"
+        },
+        {
+          "claim": "OpenAPI e transporte",
+          "indexes": [
+            2
+          ],
+          "hold": "Preservar skips, TODOs, fixture não observada e ausência de execução.",
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA"
+        }
+      ],
+      "occurrence_dispositions": [
+        {
+          "index": 0,
+          "id": "S1-R-0089",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/c/bodies/plugin-contracts.md",
+          "historical_commit": "a8df22ae3a140c58c63f62ce2a634c84f415c943",
+          "historical_git_blob": "d54485779cc57b48a211dfa2c96a8c8d7c398cb5",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Plugin SDK e host",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY",
+          "predecessor_key": "s1.runtime.plugin.l1",
+          "historical_body_sha256": "9c3110e3b15b35e85285cab7f9440b6711110aaac8a1ca936c7ca86263c1e382"
+        },
+        {
+          "index": 1,
+          "id": "S1-R-0084",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/c/bodies/codemode-interpreter.md",
+          "historical_commit": "a8df22ae3a140c58c63f62ce2a634c84f415c943",
+          "historical_git_blob": "a26c0503d7f1b387ef06ae4903ee4c8c57a14b94",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "CodeMode e limites",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY",
+          "predecessor_key": "s1.runtime.codemode.l1",
+          "historical_body_sha256": "be8899d897dec584e7e74c597483dff9417dd1511e00e757e86a05378248487f"
+        },
+        {
+          "index": 2,
+          "id": "S1-R-0085",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/c/bodies/codemode-openapi.md",
+          "historical_commit": "a8df22ae3a140c58c63f62ce2a634c84f415c943",
+          "historical_git_blob": "8cb89ee2c2704711dd1e40f3501ea1fb24c06afe",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "OpenAPI e transporte",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY",
+          "predecessor_key": "s1.runtime.codemode_openapi.l1",
+          "historical_body_sha256": "0f906322c8952eb43396870be8fea15b2d47146df43a9d604cfd39c9cb293977"
+        }
+      ],
+      "build_dependencies": [
+        {
+          "key": "s1.runtime.plugin.l1",
+          "same_package": true
+        },
+        {
+          "key": "s1.runtime.codemode.l1",
+          "same_package": true
+        },
+        {
+          "key": "s1.runtime.codemode_openapi.l1",
+          "same_package": true
+        }
+      ],
+      "predecessor_gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+      "predecessor_candidate_evidence": [
+        {
+          "key": "s1.runtime.plugin.l1",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-92.json",
+          "ledger_git_blob_sha": "0d394c51ca68592efc5d459d3fa65698dfa56cd1",
+          "original_sha256": "9c3110e3b15b35e85285cab7f9440b6711110aaac8a1ca936c7ca86263c1e382",
+          "candidate_sha256": "2fdfda4c210dc7de2da99a64a6709f3dfa1a9590e46c3288dbcd559efc134abd",
+          "candidate_byte_length": 4240,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": [
+            "New metadata export delegates implementation and resolution; no host enforcement or loading evidence.",
+            "Matching source identities preserve original declaration scope only.",
+            "Matching declarations do not qualify actual host disposal/reload or provider behavior.",
+            "Generated schema and TypeScript configuration changes require consumer validation; preserve legacy/current wire distinction."
+          ]
+        },
+        {
+          "key": "s1.runtime.codemode.l1",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-91.json",
+          "ledger_git_blob_sha": "0f08ba6d0f7ce95f50371b4cdde1e12768672f27",
+          "original_sha256": "be8899d897dec584e7e74c597483dff9417dd1511e00e757e86a05378248487f",
+          "candidate_sha256": "b1751d5a0c1c801b7bccfdbbb486d2f63f47a7cd47f2132811608139bf82f462",
+          "candidate_byte_length": 4465,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": [
+            "Verify new host/driver contract and dependency adoption; documentation alone does not establish runtime coverage.",
+            "New delegated string/native-regex behavior, execution limits and controlled conformance tests remain open.",
+            "Verify actual execution integration and caller/guard applicability; no general isolation guarantee.",
+            "Identical test files are not executed tests; require applicable current evidence."
+          ]
+        },
+        {
+          "key": "s1.runtime.codemode_openapi.l1",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-91.json",
+          "ledger_git_blob_sha": "0f08ba6d0f7ce95f50371b4cdde1e12768672f27",
+          "original_sha256": "0f906322c8952eb43396870be8fea15b2d47146df43a9d604cfd39c9cb293977",
+          "candidate_sha256": "d9b52e10ea8d0a078dac8c6c7b89be703c976865eef91fb1bbed4bc85c5ccdd8",
+          "candidate_byte_length": 3345,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": [
+            "Root guidance delta is unrelated terminal attachment guidance; preserve package TODO as historical scope.",
+            "Require current integration and controlled regression evidence before stronger operational claims.",
+            "Identical fixture/test identities do not establish execution or broader specification support."
+          ]
+        }
+      ],
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/reviews/wave-corrected-deltas/source-review-library-bindings-delta/J1-response.json",
+          "sha256": "597960fd0f01b1ffcba00a3f23352c86ba21ae9a04abbcb3303cb9f07a881fbe"
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/reviews/wave-source-evidence/source-review-library-predecessor-bindings/J2-response.json",
+          "sha256": "395b424a999903d6b1807b13688fa1d8effbcfdf370bfe781748c4ae917689f4"
+        }
+      ],
+      "retained_historical_gaps": [
+        "C-N01-host remains pending; no loader, host permission or installation execution claim.",
+        "N04 preserves selected interpreter/operator coverage; N06 preserves unread large OpenAPI and other metadata-only fixtures.",
+        "N03: no network, tool, replay, CI or Atlas execution. X01 preserves output-envelope, Promise, redirect and response-schema limits.",
+        "Candidate L2 only; semantic review and Atlas binding/publication/consumption remain pending. No R2 closure or L3/L4 release.",
+        "Current exact semantic scope adjudicated in final/reviews. Historical status text keeps its original time and is not a current runtime verdict."
+      ],
+      "additional_current_evidence_holds": [
+        "Metadados/loader e autorização ainda delegados.",
+        "Executor regex nativo, conformance, deadlines e isolamento exigem prova própria.",
+        "Preservar skips, TODOs, fixture não observada e ausência de execução.",
+        "New metadata export delegates implementation and resolution; no host enforcement or loading evidence.",
+        "Matching source identities preserve original declaration scope only.",
+        "Matching declarations do not qualify actual host disposal/reload or provider behavior.",
+        "Generated schema and TypeScript configuration changes require consumer validation; preserve legacy/current wire distinction.",
+        "Verify new host/driver contract and dependency adoption; documentation alone does not establish runtime coverage.",
+        "New delegated string/native-regex behavior, execution limits and controlled conformance tests remain open.",
+        "Verify actual execution integration and caller/guard applicability; no general isolation guarantee.",
+        "Identical test files are not executed tests; require applicable current evidence.",
+        "Root guidance delta is unrelated terminal attachment guidance; preserve package TODO as historical scope.",
+        "Require current integration and controlled regression evidence before stronger operational claims.",
+        "Identical fixture/test identities do not establish execution or broader specification support."
+      ],
+      "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED"
+    },
+    {
+      "key": "s1.subslice05.intent-authority.l2",
+      "layer": 2,
+      "need": "maintenance",
+      "original": {
+        "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/05-libraries/producers/l2-resume/bodies/intent-authority.md",
+        "git_blob_sha": "63254948b61bb801a63e93e4b6d1256543745de1",
+        "sha256": "6a11153074477b25fcc7e10bb40946ef36208449cee279b061bb71dd5880d6f9",
+        "byte_length": 10351
+      },
+      "candidate": {
+        "encoding": "utf-8",
+        "sha256": "3a944306cc03d7db35ce7b62dc521e487e085ade64281a0d58d530b5cba43583",
+        "byte_length": 12186,
+        "body": "# L2 — Da orientação documental à afirmação do produto\n\n**Chave:** `s1.subslice05.intent-authority.l2` · **Need:** `maintenance` · **Scope:** `orchestra.s1`.\n**Fonte do produto:** `1cde2ff7a71bcf7aecb5d030917b577165135d38`.\n\n**Limite temporal e de autoridade:** o texto, os hashes dos predecessores aceitos e as contagens abaixo preservam a síntese histórica; os deltas rotulados são derivados dos candidatos L1 no baseline `96f273df8a5896e6aef0343b60d5a424ba5e2f66`, não nova leitura de produto. Todos os predecessores atuais permanecem não admitidos. Gate `BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION`; nenhuma autoridade de runtime, binding, publicação ou ativação decorre deste preparo. Os holds e gaps originais permanecem.\n\n## Propósito\n\nEsta síntese orienta uma decisão recorrente: que evidência falta para transformar uma frase de guia, skill, plano ou schema em uma afirmação atual de comportamento? P1 e P2 classificam as intenções/documentos aceitos no alcance C. C1 e C2 são fornecedores Core já aceitos, usados aqui exclusivamente para decodificação e publicação de configuração. A autoria nova não reaprova nenhum predecessor e não encerra R2.\n\n## Classificar a autoridade antes de agir\n\n| Material consultado | Uso sustentado | Próximo passo para ampliar a afirmação |\n| --- | --- | --- |\n| Guia de usuário | Intenção operacional e vocabulário do produto | Encontrar o consumidor/implementação e seu aceite exato |\n| Skill de manutenção | Instrução de mudança e ponteiros de ownership | Conferir o ramo implementado e as instruções vigentes |\n| Plano histórico ou discussion draft | Decisão proposta em seu tempo/baseline | Comparar com exports, tipos e implementação atuais no pin |\n| Schema gerado | Conteúdo do contrato publicado capturado | Conferir decoder, generator e consumidor relevantes |\n| Código inspecionado e aceito | Mecanismo nos ramos e na profundidade declarados | Obter prova de execução para um resultado runtime |\n| Fixture, teste ou script | Caso declarado, amostra ou procedimento | Registrar execução autorizada do caso e versão exatos |\n\nAtualidade dos bytes, validade semântica e autoridade são perguntas separadas. Um hash identifica o texto consultado; não prova interpretação correta ou adoção. Um artefato aceito herda limites: não remove uma pendência runtime só por estar revisado. Da mesma forma, frase documental antiga não se torna ordem operacional deste produtor. [P1–P2]\n\n## Os documentos C sustentam fronteiras concretas\n\n**Delta atual derivado (não admitido):** Guias candidatos acrescentam host Claude e setup, request admission, distinções de opções/defaults, ceilings, detecção de settings, JSONC, lifecycle, recovery, retenção e aprovação pendente. Skills mudam orientação de host, Effect/CI e separação de permission de interruption; specs acrescentam avisos de paths históricos, não prova de migração. Exports de CodeMode, resolução JSON e opções de provider/geração são declarações. Nenhuma orientação torna uma decisão atual operacionalmente provada.\n\nOs treze guias atribuídos descrevem modelos/Claude mode, permissões, trust, credenciais, integrações, backups, hooks, plugins de comportamento, ferramentas e erros de config. Usar seu vocabulário evita confundir allow-once, regra persistida e auto-accept do cliente; conexão e visibilidade de catálogo; desconexão local e revogação upstream; draft, publicação e instalação. Esses contrastes são intenção documental em P1. Sem o fornecedor aceito correspondente, não certificam enforcement nem execução. [P1]\n\nO guia `plugins.md` trata instruções de comportamento do modelo; o pacote de code plugins tem contratos próprios. O guia de backups recomenda o procedimento de restauração, enquanto o adapter SQLite genérico não prova a política Core. O guia de modelos distingue suporte de protocolo do model layer e rotas documentadas do session core. Assim, procure o dono da afirmação antes de traduzir a orientação em garantia de produto. [P1]\n\nP2 separa quatro skills de manutenção, seis cards de fases e três specs de armazenamento/database. Os seis cards se referem ao baseline histórico `7181942eaa733b9cc3f4ff6aef79231d0d1c2f93`; paths absolutos e comandos antigos são dados de planejamento. A spec de remoção de database legado relata conclusão/supersessão sem fornecer um censo atual. O follow-up de integridade mantém trabalho de foreign keys adiado. As afirmações de que índices ou migrações foram entregues continuam documentais quando sua implementação não foi examinada no alcance. [P2]\n\nREADME/manifest/bunfig/tsconfig estabelecem interfaces, dependências ou comandos declarados. Não demonstram instalação, build ou teste. `LLM/DESIGN.md` é proposta de API; o plano V2 de plugin não sobrepõe declarations atuais, que já incluem Promise e `reload`. Wire types congelados e schema gerado atual também permanecem contratos diferentes. X01 conserva essas separações. [P2]\n\n## Caso resolvido apenas no vínculo específico: configuração\n\n**Delta atual derivado (não admitido):** O vínculo onExcessProperty: ignore versus additionalProperties: false abaixo permanece resolução semântica do pin histórico, não afirmação requalificada do decoder corrente. C1/C2 candidatos registram extração de leitor/erros, identidade de conteúdo global, cache de diretório, clone-on-read, invalidation e node factory. Há deltas de trust/merge de opções, migration MCP, export dedicado de schema, owners de adições Orchestra e Location composition. Não inferir paridade de schema/decoder, reload integral, rollback, autorização, migração ou regeneração; C2 conserva hold targeted S1-R-0950. A comparação anterior de guia isolado não resolve a aplicabilidade atual desses ramos.\n\nP1–P2 preservaram uma diferença de autoridade: `schema/config.json` declara `additionalProperties: false`, enquanto o guia diz que chaves extras são ignoradas. Essa divergência não autoriza concluir rejeição universal nem defeito runtime. Agora C1 e C2, ambos com estado `ACCEPTED_BY_SAME_NATIVE_PAIR`, fornecem um vínculo mais preciso, sem alterar os corpos antigos. [P1–P2, C1–C2]\n\nC1/C2 descrevem `Config.Info` e o loader Location: JSONC aceita comentários/trailing commas e o decode usa explicitamente `onExcessProperty: \"ignore\"`. Há caminho ativo de schema/migração legado; após migrar, recupera permissões correntes do texto e decodifica o resultado atual. Um arquivo legível não vazio com erro de parse/schema falha; texto vazio pode não gerar documento, e a leitura segura pode devolver `undefined` para ausência ou acesso negado. Não generalize isso para toda superfície que aceita config. [C1–C2]\n\nO schema publicado aponta a `Config.Info` e conserva objeto fechado. C2 identifica dois caminhos de fonte para publicação: `apps/cli/script/schema-files.ts` exporta `configSchemaText()`, normaliza o schema e restaura referências de modelos, e seu main escreve config/TUI/tema; `schema.ts` converte `Config.Info` diretamente, valida um argumento de saída e acrescenta newline. Igualdade, atualidade e regeneração desses outputs não foram executadas. Os scripts/schema ficam fora das 123 linhas de ownership daquele suplemento, e uma alteração gerada deve seguir o dono e o generator oficial. [C2, seção A/E06]\n\nPortanto, a afirmação local sustentada é: **o decoder inspecionado ignora propriedades excedentes com opção explícita, enquanto o schema publicado capturado tem política fechada**. Isso não é um PASS de regeneração, de todos os consumidores ou de migração runtime. O vínculo atende à comparação específica de C-N05; o estado global de R2 e as pendências de execução/publicação continuam abertos.\n\n## Sequência de manutenção e decisão\n\n1. **Formule a afirmação e o domínio.** Pergunte se precisa explicar intenção, declarar comportamento de código ou provar resultado observado. Exemplos: orientar restore; afirmar como o decoder trata extras; garantir que restore funcionou. São necessidades diferentes.\n2. **Consulte o artefato aceito mínimo.** Leia a síntese e o L1 relevante antes da fonte bruta. Confira key, corpo/hash, fornecedor, autoridade e gaps. Para configuração, use C1/C2 no vínculo acima; para host/Tools, Models/Runtime ou completions pendentes, conserve a afirmação dependente em HOLD.\n3. **Abra só a lacuna necessária.** Uma claim além do ramo/depth aceito exige leitura adicional no mesmo pin e, quando pertinente, novo fornecedor aceito. Uma fixture metadata-only não pode ser usada por seu conteúdo antes dessa observação. Não invente ausência porque o observador recusou tamanho ou leitura.\n4. **Mude a fonte do dono.** Planos, guias e skills têm impacto semântico próprio. Uma edição de guia ou receita pode invalidar esta síntese mesmo se o código não mudou; uma mudança de código pede revisão da orientação associada. Para gerados, siga o generator oficial e o dono; não edite output como atalho.\n5. **Preserve dependências e incerteza.** Refaça apenas os artefatos afetados por fonte, autoridade, validade, receita ou membership. Dependência de build liga um predecessor usado na afirmação; navegação oferece consulta. Adicionar uma referência de consulta não exige reconstruir um ramo independente. Mudança de autoridade com prosa idêntica ainda requer novo binding/juízo pertinente.\n6. **Obtenha a prova certa.** Uma síntese nova requer juízo próprio; importação/binding/publicação e consumo real exigem recibos Atlas separados. Propostas de impacto e contagens locais não são rebuild observado. Os casos M1–M3 do contrato continuam a exigir o runtime liberado real. Nenhuma dessas operações foi executada aqui.\n\n## Abstenções operacionais que permanecem úteis\n\nNão se pode garantir rejeição de toda chave extra a partir do schema gerado: o loader aceito tem política explícita diferente. Não se pode garantir restore Core porque um guia instrui o procedimento ou um adapter oferece transações. Uma consulta sobre streaming Node deve seguir a `s1.runtime.effect_sqlite.l1`; a presença de um pacote, manifesto ou guia não prova essa capacidade. Uma skill sobre credenciais ou governança oferece ponteiros de manutenção sem permitir assumir que autorização, chaves ou conexão foram verificadas nesta produção. [P1–P2, C1–C2]\n\nN03 mantém ausentes os recibos de build, provider, migração, replay, CI e consumidor/runtime. N04 mantém review selecionado/estrutural onde declarado; N06 preserva 39 entradas metadata-only, sem conteúdo promovido a evidência. Os 323 paths C permanecem reconciliados por referência imutável, sem novos rótulos de profundidade. N01-host e as partes não aceitas de N02 continuam pendentes; este L2 não libera L3/L4 nem substitui decisões do par de juízes.\n\n## Proveniência exata\n\nP1–P2: `native-package.c-r1-v2.json`, commit `a8df22ae3a140c58c63f62ce2a634c84f415c943`, SHA-256 `6fb6ce93ba167d667f97e987032c9a3d4d8e293653848e2d924c992121ed2060`. Prefixo S1: `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/`.\n\n| Ref | Predecessor aceito | SHA-256 do corpo |\n| --- | --- | --- |\n| P1 | `s1.runtime.guides_intent.l1` | `22303bf38d880468d845ec54732c2138f293243058d8cf8f1c6b9152c2587488` |\n| P2 | `s1.runtime.maintenance_intent.l1` | `98d6626bcf2ae923fb8a905cef874bc3e086a42a71abc129a2e9471c0864bcb8` |\n| C1 | `s1.core.configuration` | `eed22f8ddd9f3fdad18b39cfb8e52ca5f412bad8b21de10fef58ce113ba60ab1` |\n| C2 | `s1.subslice01.config-project-supplement` | `555549f9971e6b6d8c8edd4799841e3f54259c9289b399da0eeb84336a896b13` |\n\nC1–C2: `subslices/01-sessions/native-package.json`, commit `9fd024a34e76d2e9328e1f793ef1f69fbf606e51`, SHA-256 `7541d67c8a4c3183429b9600ec6ea947a8b7035bbc6d0e83f7bb2d910b7fc030`. Seu índice aceito fixa os mesmos hashes. C2 foi lido na seção A para esta síntese; nenhum comportamento de projeto fora dela é incorporado. Os vínculos de fonte transitivos, contrato e recipe ficam explícitos em `fragment-metadata.json`.\n"
+      },
+      "exact_patches": [
+        {
+          "historical_utf8_byte_offset": 234,
+          "before": "## Propósito",
+          "after": "**Limite temporal e de autoridade:** o texto, os hashes dos predecessores aceitos e as contagens abaixo preservam a síntese histórica; os deltas rotulados são derivados dos candidatos L1 no baseline `96f273df8a5896e6aef0343b60d5a424ba5e2f66`, não nova leitura de produto. Todos os predecessores atuais permanecem não admitidos. Gate `BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION`; nenhuma autoridade de runtime, binding, publicação ou ativação decorre deste preparo. Os holds e gaps originais permanecem.\n\n## Propósito"
+        },
+        {
+          "historical_utf8_byte_offset": 1987,
+          "before": "## Os documentos C sustentam fronteiras concretas",
+          "after": "## Os documentos C sustentam fronteiras concretas\n\n**Delta atual derivado (não admitido):** Guias candidatos acrescentam host Claude e setup, request admission, distinções de opções/defaults, ceilings, detecção de settings, JSONC, lifecycle, recovery, retenção e aprovação pendente. Skills mudam orientação de host, Effect/CI e separação de permission de interruption; specs acrescentam avisos de paths históricos, não prova de migração. Exports de CodeMode, resolução JSON e opções de provider/geração são declarações. Nenhuma orientação torna uma decisão atual operacionalmente provada."
+        },
+        {
+          "historical_utf8_byte_offset": 3978,
+          "before": "## Caso resolvido apenas no vínculo específico: configuração",
+          "after": "## Caso resolvido apenas no vínculo específico: configuração\n\n**Delta atual derivado (não admitido):** O vínculo onExcessProperty: ignore versus additionalProperties: false abaixo permanece resolução semântica do pin histórico, não afirmação requalificada do decoder corrente. C1/C2 candidatos registram extração de leitor/erros, identidade de conteúdo global, cache de diretório, clone-on-read, invalidation e node factory. Há deltas de trust/merge de opções, migration MCP, export dedicado de schema, owners de adições Orchestra e Location composition. Não inferir paridade de schema/decoder, reload integral, rollback, autorização, migração ou regeneração; C2 conserva hold targeted S1-R-0950. A comparação anterior de guia isolado não resolve a aplicabilidade atual desses ramos."
+        }
+      ],
+      "claim_families": [
+        {
+          "claim": "Guias e intenção",
+          "indexes": [
+            0
+          ],
+          "hold": "Sem prova atual de provider, UX, trust ou recuperação.",
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA"
+        },
+        {
+          "claim": "Skills, planos e gerados",
+          "indexes": [
+            1
+          ],
+          "hold": "Orientação histórica e atual não é execução nem adoção.",
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA"
+        },
+        {
+          "claim": "Configuração e publicação",
+          "indexes": [
+            2,
+            3
+          ],
+          "hold": "Preservar o vínculo histórico do decoder; cache, trust, schema/decoder, migração e publicação atuais exigem prova. Hold de Session facade S1-R-0950 permanece.",
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA"
+        }
+      ],
+      "occurrence_dispositions": [
+        {
+          "index": 0,
+          "id": "S1-R-0093",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/c/bodies/user-guides.md",
+          "historical_commit": "a8df22ae3a140c58c63f62ce2a634c84f415c943",
+          "historical_git_blob": "2ea7925a5e882eeefc298dc7d2e427662948ca61",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Guias e intenção",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY",
+          "predecessor_key": "s1.runtime.guides_intent.l1",
+          "historical_body_sha256": "22303bf38d880468d845ec54732c2138f293243058d8cf8f1c6b9152c2587488"
+        },
+        {
+          "index": 1,
+          "id": "S1-R-0088",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/c/bodies/maintenance-intent.md",
+          "historical_commit": "a8df22ae3a140c58c63f62ce2a634c84f415c943",
+          "historical_git_blob": "d57129a86e289f09330926e910190ab7168183db",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Skills, planos e gerados",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY",
+          "predecessor_key": "s1.runtime.maintenance_intent.l1",
+          "historical_body_sha256": "98d6626bcf2ae923fb8a905cef874bc3e086a42a71abc129a2e9471c0864bcb8"
+        },
+        {
+          "index": 2,
+          "id": "S1-R-0099",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/01-sessions/bodies/configuration.md",
+          "historical_commit": "9fd024a34e76d2e9328e1f793ef1f69fbf606e51",
+          "historical_git_blob": "c9a325719013b75f825f8e8c184b242e565d07e8",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Configuração e publicação",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY",
+          "predecessor_key": "s1.core.configuration",
+          "historical_body_sha256": "eed22f8ddd9f3fdad18b39cfb8e52ca5f412bad8b21de10fef58ce113ba60ab1"
+        },
+        {
+          "index": 3,
+          "id": "S1-R-0107",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/01-sessions/producers/config-project/bodies/config-project-supplement-v2.md",
+          "historical_commit": "9fd024a34e76d2e9328e1f793ef1f69fbf606e51",
+          "historical_git_blob": "3c5641ab03ce65c3d6a35794de55993f721a4d37",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Configuração e publicação",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY",
+          "predecessor_key": "s1.subslice01.config-project-supplement",
+          "historical_body_sha256": "555549f9971e6b6d8c8edd4799841e3f54259c9289b399da0eeb84336a896b13"
+        }
+      ],
+      "build_dependencies": [
+        {
+          "key": "s1.runtime.guides_intent.l1",
+          "same_package": true
+        },
+        {
+          "key": "s1.runtime.maintenance_intent.l1",
+          "same_package": true
+        },
+        {
+          "key": "s1.core.configuration",
+          "same_package": true
+        },
+        {
+          "key": "s1.subslice01.config-project-supplement",
+          "same_package": true
+        }
+      ],
+      "predecessor_gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+      "predecessor_candidate_evidence": [
+        {
+          "key": "s1.runtime.guides_intent.l1",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-91.json",
+          "ledger_git_blob_sha": "0f08ba6d0f7ce95f50371b4cdde1e12768672f27",
+          "original_sha256": "22303bf38d880468d845ec54732c2138f293243058d8cf8f1c6b9152c2587488",
+          "candidate_sha256": "c0865b1acb4e8d4033ced448248ef3525ef454e7067a86eb48a42eff1e8f1f2a",
+          "candidate_byte_length": 4648,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": [
+            "Guide changes are authored intent; confirm current product, provider and UI behavior separately.",
+            "Original config documentation/schema discrepancy remains unresolved pending current decoder evidence.",
+            "No platform custody, live credential handling, backup recovery or upstream connection execution inferred.",
+            "Check real publication, installation, scope and configuration ownership.",
+            "Verify current authority, request lifecycle and tool behavior; preserve distinction between pending decisions and running work."
+          ]
+        },
+        {
+          "key": "s1.runtime.maintenance_intent.l1",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-92.json",
+          "ledger_git_blob_sha": "0d394c51ca68592efc5d459d3fa65698dfa56cd1",
+          "original_sha256": "98d6626bcf2ae923fb8a905cef874bc3e086a42a71abc129a2e9471c0864bcb8",
+          "candidate_sha256": "97b72b595dbbbd2aa46e8ea5df04c1abc82d85e5a8ecfa355308f3dc8534b531",
+          "candidate_byte_length": 4826,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": [
+            "Authored operational guidance only; actual hosted lifecycle, permissions and CI receipts require separate evidence.",
+            "Historical path advisories are navigation aids, not current inventory or migration evidence.",
+            "Declared configuration and exports do not establish build, installation or shipped design adoption.",
+            "Require authored-schema, generation and consumer evidence."
+          ]
+        },
+        {
+          "key": "s1.core.configuration",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-87.json",
+          "ledger_git_blob_sha": "b858950a82819eb86d6d85a10db2ae07043acbb2",
+          "original_sha256": "eed22f8ddd9f3fdad18b39cfb8e52ca5f412bad8b21de10fef58ce113ba60ab1",
+          "candidate_sha256": "0828bda1e065aac1128a157ef0a9769aad9dea524f0450be12f0da4bc8be1efc",
+          "candidate_byte_length": 5278,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": []
+        },
+        {
+          "key": "s1.subslice01.config-project-supplement",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-93.json",
+          "ledger_git_blob_sha": "1f8cb9c86ee865e63a10117fec4ec249152d4e4b",
+          "original_sha256": "555549f9971e6b6d8c8edd4799841e3f54259c9289b399da0eeb84336a896b13",
+          "candidate_sha256": "3838142d608f2084d1cf686082ee20a5fe94acfa6aaffa1ca2ecb9c7b3e0d7a7",
+          "candidate_byte_length": 23313,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": [
+            "Current digest/cache, physical identity, settings publication, parser, write serialization and flag behavior need controlled evidence.",
+            "Trust composition, provider option merging and policy lifecycle remain delegated; no actual authorization verdict.",
+            "Verify numeric/object MCP migration and legacy-policy compatibility with actual fixtures.",
+            "Current schema-generation receipt and decoder/schema parity remain separate.",
+            "Verify physical identity, stale-content handling, bounded acquisition, platform behavior, evidence and permission integration in controlled tests.",
+            "Session facade remains targeted; current host delegation, project placement and directory-registration adoption require proof.",
+            "Current relocation is not complete behavioral qualification; check registration, copy, snapshot, locking, migration and Git evidence."
+          ]
+        }
+      ],
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/reviews/wave-corrected-deltas/source-review-library-bindings-delta/J1-response.json",
+          "sha256": "597960fd0f01b1ffcba00a3f23352c86ba21ae9a04abbcb3303cb9f07a881fbe"
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/reviews/wave-corrected-deltas/source-review-library-bindings-delta/J2-response.json",
+          "sha256": "fbd4a6a3ef0df8eecc10a35ba8cdc30e9eca02f2c1f10c30968092f707e686df"
+        }
+      ],
+      "retained_historical_gaps": [
+        "N05 runtime regeneration/equality/freshness remain unexecuted despite the accepted source-only decoder/publisher comparison.",
+        "C-N01-host and unaccepted parts of C-N02/completions remain pending; no general host-policy or restore assertion.",
+        "N03: M1-M3, import/binding/publication and consumption remain NOT_RUN; N04/N06/X01 retained.",
+        "Candidate L2 only; semantic review and Atlas binding/publication/consumption remain pending. No R2 closure or L3/L4 release.",
+        "Current exact semantic scope adjudicated in final/reviews. Historical status text keeps its original time and is not a current runtime verdict."
+      ],
+      "additional_current_evidence_holds": [
+        "Sem prova atual de provider, UX, trust ou recuperação.",
+        "Orientação histórica e atual não é execução nem adoção.",
+        "Preservar o vínculo histórico do decoder; cache, trust, schema/decoder, migração e publicação atuais exigem prova. Hold de Session facade S1-R-0950 permanece.",
+        "Guide changes are authored intent; confirm current product, provider and UI behavior separately.",
+        "Original config documentation/schema discrepancy remains unresolved pending current decoder evidence.",
+        "No platform custody, live credential handling, backup recovery or upstream connection execution inferred.",
+        "Check real publication, installation, scope and configuration ownership.",
+        "Verify current authority, request lifecycle and tool behavior; preserve distinction between pending decisions and running work.",
+        "Authored operational guidance only; actual hosted lifecycle, permissions and CI receipts require separate evidence.",
+        "Historical path advisories are navigation aids, not current inventory or migration evidence.",
+        "Declared configuration and exports do not establish build, installation or shipped design adoption.",
+        "Require authored-schema, generation and consumer evidence.",
+        "Current digest/cache, physical identity, settings publication, parser, write serialization and flag behavior need controlled evidence.",
+        "Trust composition, provider option merging and policy lifecycle remain delegated; no actual authorization verdict.",
+        "Verify numeric/object MCP migration and legacy-policy compatibility with actual fixtures.",
+        "Current schema-generation receipt and decoder/schema parity remain separate.",
+        "Verify physical identity, stale-content handling, bounded acquisition, platform behavior, evidence and permission integration in controlled tests.",
+        "Session facade remains targeted; current host delegation, project placement and directory-registration adoption require proof.",
+        "Current relocation is not complete behavioral qualification; check registration, copy, snapshot, locking, migration and Git evidence."
+      ],
+      "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED"
+    },
+    {
+      "key": "s1.subslice05.llm-contracts.l2",
+      "layer": 2,
+      "need": "component",
+      "original": {
+        "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/05-libraries/producers/l2-resume/bodies/llm-contracts.md",
+        "git_blob_sha": "458a64382cef3effb93284fffcf6e53f58c88e1c",
+        "sha256": "5a65c4a80bf142d54a5e7eab30718090975d7d0e8d10cd6119340dfc134ed814",
+        "byte_length": 8399
+      },
+      "candidate": {
+        "encoding": "utf-8",
+        "sha256": "69d122809388ba2ca0eefcc06a95cb8a6d9af84ac6df4beadd2d9b7c4d92863f",
+        "byte_length": 10225,
+        "body": "# L2 — Do request ao settlement de uma ferramenta\n\n**Chave:** `s1.subslice05.llm-contracts.l2` · **Need:** `component` · **Scope:** `orchestra.s1`.\n**Fonte do produto:** `1cde2ff7a71bcf7aecb5d030917b577165135d38`.\n\n**Limite temporal e de autoridade:** o texto, os hashes dos predecessores aceitos e as contagens abaixo preservam a síntese histórica; os deltas rotulados são derivados dos candidatos L1 no baseline `96f273df8a5896e6aef0343b60d5a424ba5e2f66`, não nova leitura de produto. Todos os predecessores atuais permanecem não admitidos. Gate `BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION`; nenhuma autoridade de runtime, binding, publicação ou ativação decorre deste preparo. Os holds e gaps originais permanecem.\n\n## Propósito e autoridade\n\nUse esta síntese para localizar uma mudança de provider ou de resultado de ferramenta e para separar um turno de modelo da decisão de continuar uma Session. A base são os dois L1 C aceitos no alcance de código inspecionado [P1–P2], um L1 Core aceito apenas para a fronteira do runner [C1] e duas leituras pontuais do mesmo pin [S1–S2]. Os L1 continuam imutáveis. A síntese é candidata a juízo; não constitui nova aprovação deles, do host ou do runtime.\n\n## Sequência e contratos\n\n**Delta atual derivado (não admitido):** P1 candidato registra completion por consumo: stream concluído sem finish ou provider-error é rejeitado, preservando causa de interrupção; não reduzir esse contrato à antiga descrição de generate. Admissão compartilhada, route/executor, retry e transporte mudaram; GenerationOptions/ProviderOptions delegam ao schema compartilhado. As duas folhas tool.ts/tool-runtime.ts mantêm identidade Git exata; seleção do caller, permission, persistência e efeitos continuam externos. C1 candidato descreve opções interrupt/exclusive e erro resume tipado, reexport da implementação host, descarte de wake opt-in e join do owner. A comparação do runner S1-R-0988 é targeted: a sequência histórica de call/settlement/continuação abaixo não é atestada atual.\n\n1. **Construir o request.** `LLM.request` normaliza mensagens e prompt para a forma canônica. O modelo carrega uma route como valor local ao processo; ela não é configuração persistida nem registro global. Opções de route, modelo e request têm precedência crescente. Objetos de provider fazem merge recursivo; arrays e escalares posteriores substituem os anteriores. [P1]\n2. **Compilar o turno.** `LLMClient.compile` resolve opções, aplica política de cache, monta e valida o corpo do protocolo e prepara o transporte. `prepare` termina nessa fronteira. Facade identifica e configura o provider; protocolo traduz as mensagens; endpoint, autenticação, framing e transporte completam a route. [P1–P2]\n3. **Executar uma vez.** `stream` executa o request preparado e emite eventos. `generate` coleta esses eventos e recusa um stream sem finish terminal. Isso representa um provider turn. `generateObject` exige a chamada sintética `generate_object` e decodifica seu input; falta da chamada ou decode inválido produz `InvalidProviderOutput`. Não é o mesmo mecanismo que response-format nativo do provider. [P1]\n4. **Selecionar uma chamada local.** O chamador decide quais calls são suas. `ToolRuntime.dispatch` não consulta `providerExecuted`; passar indiscriminadamente uma chamada já executada pelo provider não é uma política oferecida por essa função. A seleção e a autorização pertencem ao chamador/host. [P1, S2]\n5. **Liquidar uma chamada.** O dispatcher resolve o nome, decodifica input, chama o handler e codifica o resultado pelo contrato da ferramenta. Em sucesso, projeta saída estruturada/conteúdo para o modelo e devolve settlement mais eventos canônicos. Não faz I/O do provider nem decide o próximo turno. [S1–S2]\n6. **Decidir a continuação fora da biblioteca.** O Core aceito descreve uma chamada explícita `llm.stream(request)` no turno comum, publicação da call completa antes de iniciar seu settlement e espera dos settlements iniciados antes da continuação. O runner controla essa decisão. O caminho de `ExecutionHost` usa uma invocação distinta; seus internos não foram aceitos por esta síntese. [C1]\n\nEssa sequência permite responder ao caso de uma ferramenta que devolve valor incompatível com seu `success`: na ferramenta tipada, `_encode` vem de `Schema.encodeEffect(config.success)`. O erro de schema é convertido por `decodeAndExecute`, em `tool-runtime.ts`, para `ToolFailure`; `dispatch` captura essa tag e devolve `tool-error` e `tool-result` de erro. Falhas de decode do input recebem conversão análoga. Nome desconhecido e handler ausente também geram resultado de erro. Um erro/defeito não mapeado não ganha sucesso artificial e pode falhar a execução. Nenhuma dessas conversões inicia automaticamente outro provider turn. [S1–S2]\n\n| Superfície | Contrato que o mantenedor pode usar | Decisão que continua fora dela |\n| --- | --- | --- |\n| `Tool.make` com Effect schemas | Decode de parâmetros e encode do sucesso | Permissão, persistência e política de repetição |\n| `Tool.make` com `jsonSchema` | Definição para o modelo; `Schema.Unknown` e operações identidade | Validação que o handler precisar |\n| `ToolRuntime.dispatch` | Um settlement e seus eventos; captura de `ToolFailure` | Seleção de calls, I/O do modelo e continuação |\n| Facade/route | Configuração e tradução de um turno | Adoção da route pelo Core e disponibilidade de credenciais |\n\n## Mudar provider sem deslocar responsabilidade\n\n**Delta atual derivado (não admitido):** Treze facades originais mantêm identidade, mas Bedrock terminal/exception, Gemini blocked e Responses hosted-item error mudam classificação; executor/transport alteram falhas tipadas, retry, admission, inatividade de body e lifecycle/buffering WebSocket. Não transportar defaults históricos de retry ou conclusões de route ao baseline sem prova do ramo. Nenhum provider turn, cancelamento, billing, suporte remoto, memória ou throughput executado.\n\nPara endpoint ou autenticação, comece pela facade e pelos componentes de route correspondentes. Preserve o lowering do protocolo e sua posse dos campos. O preparo HTTP recusa overlays de raízes como mensagens, model, tools e campos de geração; campos de extensão permitidos têm seu merge próprio. Autenticação ocorre depois dos overlays de headers e recebe URL/corpo finais. A correção não deve introduzir histórico, persistência ou loop de modelo na biblioteca. [P2]\n\nO executor classifica falhas HTTP e faz, por padrão, duas novas tentativas apenas para classes retryable. Autenticação, quota, pedido inválido, política de conteúdo e falhas de transporte não são uma classe única. Truncar a mensagem de erro depois de ler o texto da resposta não limita o download inteiro. Para uma falha de transporte, preserve a classe e o contexto sanitizado; para uma falha de `success`, investigue codec/handler e settlement antes de atribuí-la ao provider. [P2, S2]\n\nA facade existente demonstra implementação local. O guia de modelos citado por P2 distingue protocolos do model layer e rotas documentadas do session core. A seleção aceita de Models/Runtime ainda não está disponível aqui; portanto, nenhuma lista de facades vira uma lista de rotas produtivas comprovadas. WebSocket ainda exige o serviço injetado. Mudança de endpoint/auth precisa de evidência do consumidor Core e de execução autorizada específica antes de anunciar compatibilidade remota. [P2]\n\n## Impacto, reúso e decisão\n\nSe mudar resultado/erro de `ToolRuntime`, reveja primeiro S1–S2, P1 e esta síntese. Compare a forma canônica, o decode/encode e a projeção de eventos; depois solicite ao dono Core o vínculo da mudança com registry/settlement, persistência e continuação. C1 sustenta a separação do runner, mas não substitui o aceite de Tools nem das completions. Só conecte ramos como plugin/CodeMode se um adaptador consumidor demonstrado os tornar dependentes; referência de consulta não cria dependência de build. Uma alteração de rota passa também por P2 e por seus encoders/transporte afetados. [P1–P2, C1]\n\nO conjunto C mantém 323 paths, dos quais 39 são metadata-only. N04 impede qualificação exaustiva de schemas, reducers e multimodalidade; N06 impede uso de fixtures não lidas. N03 continua aberto: não houve provider, ferramenta, replay, CI, importação Atlas ou consumidor executado nesta produção. X01 preserva diferenças entre API atual e planos. C-N01-host, adoção de rotas de C-N02 e demais pendências R2 não foram encerrados. Nenhum L3/L4 é liberado por este texto.\n\n## Proveniência exata\n\nP1–P2 pertencem a `native-package.c-r1-v2.json`, commit `a8df22ae3a140c58c63f62ce2a634c84f415c943`, SHA-256 `6fb6ce93ba167d667f97e987032c9a3d4d8e293653848e2d924c992121ed2060`, no prefixo S1 `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/`.\n\n| Ref | Predecessor aceito | SHA-256 do corpo |\n| --- | --- | --- |\n| P1 | `s1.runtime.llm_turns.l1` | `c2dacdb2638ff47ffa60a7bb2d7f3e3403f574c0470fc853d45983020d66b831` |\n| P2 | `s1.runtime.llm_providers.l1` | `5847b8777ad56f974685bf956a2fcf5ea0b189a6aae14721e544336871e1360f` |\n| C1 | `s1.core.session-execution` | `470ddb1eacfe7294071893968d7de999c90ea98cb0fd48c48e0730ded51d1663` |\n\nC1 vem de `subslices/01-sessions/native-package.json`, commit `9fd024a34e76d2e9328e1f793ef1f69fbf606e51`, SHA-256 `7541d67c8a4c3183429b9600ec6ea947a8b7035bbc6d0e83f7bb2d910b7fc030`; o índice exato registra `ACCEPTED_BY_SAME_NATIVE_PAIR`.\n\nS1: `packages/llm/src/tool.ts`, blob `11ed9854ca38a9ef648705d1091aaa35e1660da0`, SHA-256 `5a15723f7efb2d01c49fff1fd510cd72ece0c7544a89b37622f4c6c151ff5103`. S2: `packages/llm/src/tool-runtime.ts`, blob `d69bbb9d478ca532a1481e8d7502c8e5c2b55dc6`, SHA-256 `da324a868e54e4f884ca4255ea8d8e34ee080d05daef0afbf11aebe3bdc18e1f`. Ambos no pin de fonte, capturados apenas para a conversão de falha e a projeção de settlement. Os demais vínculos transitivos permanecem nos predecessores; `fragment-metadata.json` registra fontes, receita, build dependencies e limites sem inventar IDs do runtime.\n"
+      },
+      "exact_patches": [
+        {
+          "historical_utf8_byte_offset": 219,
+          "before": "## Propósito e autoridade",
+          "after": "**Limite temporal e de autoridade:** o texto, os hashes dos predecessores aceitos e as contagens abaixo preservam a síntese histórica; os deltas rotulados são derivados dos candidatos L1 no baseline `96f273df8a5896e6aef0343b60d5a424ba5e2f66`, não nova leitura de produto. Todos os predecessores atuais permanecem não admitidos. Gate `BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION`; nenhuma autoridade de runtime, binding, publicação ou ativação decorre deste preparo. Os holds e gaps originais permanecem.\n\n## Propósito e autoridade"
+        },
+        {
+          "historical_utf8_byte_offset": 717,
+          "before": "## Sequência e contratos",
+          "after": "## Sequência e contratos\n\n**Delta atual derivado (não admitido):** P1 candidato registra completion por consumo: stream concluído sem finish ou provider-error é rejeitado, preservando causa de interrupção; não reduzir esse contrato à antiga descrição de generate. Admissão compartilhada, route/executor, retry e transporte mudaram; GenerationOptions/ProviderOptions delegam ao schema compartilhado. As duas folhas tool.ts/tool-runtime.ts mantêm identidade Git exata; seleção do caller, permission, persistência e efeitos continuam externos. C1 candidato descreve opções interrupt/exclusive e erro resume tipado, reexport da implementação host, descarte de wake opt-in e join do owner. A comparação do runner S1-R-0988 é targeted: a sequência histórica de call/settlement/continuação abaixo não é atestada atual."
+        },
+        {
+          "historical_utf8_byte_offset": 4210,
+          "before": "## Mudar provider sem deslocar responsabilidade",
+          "after": "## Mudar provider sem deslocar responsabilidade\n\n**Delta atual derivado (não admitido):** Treze facades originais mantêm identidade, mas Bedrock terminal/exception, Gemini blocked e Responses hosted-item error mudam classificação; executor/transport alteram falhas tipadas, retry, admission, inatividade de body e lifecycle/buffering WebSocket. Não transportar defaults históricos de retry ou conclusões de route ao baseline sem prova do ramo. Nenhum provider turn, cancelamento, billing, suporte remoto, memória ou throughput executado."
+        }
+      ],
+      "claim_families": [
+        {
+          "claim": "Turn, conclusão e request admission",
+          "indexes": [
+            0
+          ],
+          "hold": "Terminal completion, admission, transporte e cancelamento exigem recibos.",
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA"
+        },
+        {
+          "claim": "Rotas e protocolo provider",
+          "indexes": [
+            1
+          ],
+          "hold": "Facades iguais não garantem compatibilidade, roteamento produtivo ou chamadas remotas.",
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA"
+        },
+        {
+          "claim": "Runner e continuação Session",
+          "indexes": [
+            2
+          ],
+          "hold": "Hold targeted S1-R-0988, host e coordinator exigem evidência.",
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA"
+        },
+        {
+          "claim": "Codec e settlement local",
+          "indexes": [
+            3,
+            4
+          ],
+          "hold": "Identidade das duas folhas não comprova caller, execução ou efeitos.",
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA"
+        }
+      ],
+      "occurrence_dispositions": [
+        {
+          "index": 0,
+          "id": "S1-R-0087",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/c/bodies/llm-turns.md",
+          "historical_commit": "a8df22ae3a140c58c63f62ce2a634c84f415c943",
+          "historical_git_blob": "06620b46d0f0acf5df681e17ae7f691b9e86acfe",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Turn, conclusão e request admission",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY",
+          "predecessor_key": "s1.runtime.llm_turns.l1",
+          "historical_body_sha256": "c2dacdb2638ff47ffa60a7bb2d7f3e3403f574c0470fc853d45983020d66b831"
+        },
+        {
+          "index": 1,
+          "id": "S1-R-0090",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/c/bodies/provider-routes.md",
+          "historical_commit": "a8df22ae3a140c58c63f62ce2a634c84f415c943",
+          "historical_git_blob": "730111ce38b2d1f978340e381611870950a96e0c",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Rotas e protocolo provider",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY",
+          "predecessor_key": "s1.runtime.llm_providers.l1",
+          "historical_body_sha256": "5847b8777ad56f974685bf956a2fcf5ea0b189a6aae14721e544336871e1360f"
+        },
+        {
+          "index": 2,
+          "id": "S1-R-0106",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/01-sessions/bodies/session-execution.md",
+          "historical_commit": "9fd024a34e76d2e9328e1f793ef1f69fbf606e51",
+          "historical_git_blob": "c29cc10dae24821077c769d286c6e3ec6ce0fa9a",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Runner e continuação Session",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY",
+          "predecessor_key": "s1.core.session-execution",
+          "historical_body_sha256": "470ddb1eacfe7294071893968d7de999c90ea98cb0fd48c48e0730ded51d1663"
+        },
+        {
+          "index": 3,
+          "id": "S1-R-1512",
+          "path": "packages/llm/src/tool.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "11ed9854ca38a9ef648705d1091aaa35e1660da0",
+          "current_git_blob": "11ed9854ca38a9ef648705d1091aaa35e1660da0",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Codec e settlement local",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "source_observation_scope": "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE"
+        },
+        {
+          "index": 4,
+          "id": "S1-R-1511",
+          "path": "packages/llm/src/tool-runtime.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "d69bbb9d478ca532a1481e8d7502c8e5c2b55dc6",
+          "current_git_blob": "d69bbb9d478ca532a1481e8d7502c8e5c2b55dc6",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "Codec e settlement local",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "source_observation_scope": "EXACT_SOURCE_IDENTITY_REUSE_CANDIDATE"
+        }
+      ],
+      "build_dependencies": [
+        {
+          "key": "s1.runtime.llm_turns.l1",
+          "same_package": true
+        },
+        {
+          "key": "s1.runtime.llm_providers.l1",
+          "same_package": true
+        },
+        {
+          "key": "s1.core.session-execution",
+          "same_package": true
+        }
+      ],
+      "predecessor_gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+      "predecessor_candidate_evidence": [
+        {
+          "key": "s1.runtime.llm_turns.l1",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-92.json",
+          "ledger_git_blob_sha": "0d394c51ca68592efc5d459d3fa65698dfa56cd1",
+          "original_sha256": "c2dacdb2638ff47ffa60a7bb2d7f3e3403f574c0470fc853d45983020d66b831",
+          "candidate_sha256": "6efa37405e10f8d232b60a34e8272fb70d7046e95609c2bddf0a028bd908a8cf",
+          "candidate_byte_length": 4071,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": [
+            "Keep draft and historical call-site paths distinct from current exports and observed execution.",
+            "Verify shared admission service, terminal completion, transport lifecycle and cancellation with controlled current evidence.",
+            "Shared schema declaration equivalence and actual consumer behavior remain delegated.",
+            "No new tool execution or authority inferred from matching source identities."
+          ]
+        },
+        {
+          "key": "s1.runtime.llm_providers.l1",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-92.json",
+          "ledger_git_blob_sha": "0d394c51ca68592efc5d459d3fa65698dfa56cd1",
+          "original_sha256": "5847b8777ad56f974685bf956a2fcf5ea0b189a6aae14721e544336871e1360f",
+          "candidate_sha256": "91863411fe45db63875ee1986f2250898017a92af9a025afb8c521f1b3a88010",
+          "candidate_byte_length": 5100,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": [
+            "Unchanged facade identities are not evidence of deployed routing or remote availability.",
+            "Require current controlled protocol and terminal-event conformance, including changed branches.",
+            "Require actual request-admission, transport, cancellation and retry regression receipts.",
+            "Historical guide route inventory is not current Core routing evidence."
+          ]
+        },
+        {
+          "key": "s1.core.session-execution",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-90.json",
+          "ledger_git_blob_sha": "5d6dff1546e50191a0c47cd145d65431e8ad079d",
+          "original_sha256": "470ddb1eacfe7294071893968d7de999c90ea98cb0fd48c48e0730ded51d1663",
+          "candidate_sha256": "7aa097d4de37d20d1361b9566ebddd0b3e1b124b5c539653c944e7b7dbf478c2",
+          "candidate_byte_length": 5963,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": [
+            "Inspect delegated host and validate exact wake, exclusive-owner and interruption fixtures.",
+            "Inherited targeted comparison is incomplete; no current provider/host or side-effect behavior certified.",
+            "Verify exact route, runner and coordinator behavior with controlled receipts."
+          ]
+        }
+      ],
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/judgments/responses/l01a-j1-v1.md",
+          "sha256": "8e6b754269ca4c695aa18e2e780e1a0907e50f129b43506a80b834fc277659fd"
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/judgments/responses/l01a-j2-v1.md",
+          "sha256": "ac5e9c755506371a8354fc0bfcb5e2348c4c0e7804494a5c1257d544e3c7f748"
+        }
+      ],
+      "retained_historical_gaps": [
+        "C-N01-host remains pending; accepted runner facts do not certify Tools authorization or all Session continuation claims.",
+        "C-N02 route adoption remains pending for Models/Runtime; no remote-provider compatibility is established.",
+        "N03: no provider, tool, CI, Atlas or consumer execution receipt; N04/N06/X01 remain bounded.",
+        "Candidate L2 only; semantic review and Atlas binding/publication/consumption remain pending. No R2 closure or L3/L4 release."
+      ],
+      "additional_current_evidence_holds": [
+        "Terminal completion, admission, transporte e cancelamento exigem recibos.",
+        "Facades iguais não garantem compatibilidade, roteamento produtivo ou chamadas remotas.",
+        "Hold targeted S1-R-0988, host e coordinator exigem evidência.",
+        "Identidade das duas folhas não comprova caller, execução ou efeitos.",
+        "Keep draft and historical call-site paths distinct from current exports and observed execution.",
+        "Verify shared admission service, terminal completion, transport lifecycle and cancellation with controlled current evidence.",
+        "Shared schema declaration equivalence and actual consumer behavior remain delegated.",
+        "No new tool execution or authority inferred from matching source identities.",
+        "Unchanged facade identities are not evidence of deployed routing or remote availability.",
+        "Require current controlled protocol and terminal-event conformance, including changed branches.",
+        "Require actual request-admission, transport, cancellation and retry regression receipts.",
+        "Historical guide route inventory is not current Core routing evidence.",
+        "Inspect delegated host and validate exact wake, exclusive-owner and interruption fixtures.",
+        "Inherited targeted comparison is incomplete; no current provider/host or side-effect behavior certified.",
+        "Verify exact route, runner and coordinator behavior with controlled receipts."
+      ],
+      "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED"
+    },
+    {
+      "key": "s1.subslice05.storage-evidence.l2",
+      "layer": 2,
+      "need": "operational",
+      "original": {
+        "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/05-libraries/producers/l2-resume/bodies/storage-evidence.md",
+        "git_blob_sha": "a4a17423225336aaa2a82da2782c187a95edf329",
+        "sha256": "00d7d75ec6663c382bc8655c6b993d9da29dc4a205691a5f5158c882e1672d40",
+        "byte_length": 10414
+      },
+      "candidate": {
+        "encoding": "utf-8",
+        "sha256": "ebe4a3a632164af1cc9c9c1e37b49a8baff21dd46fa27a0cec81c05aa9aba04a",
+        "byte_length": 12653,
+        "body": "# L2 — Diagnóstico de armazenamento, gravação e replay\n\n**Chave:** `s1.subslice05.storage-evidence.l2` · **Need:** `operational` · **Scope:** `orchestra.s1`.\n**Fonte do produto:** `1cde2ff7a71bcf7aecb5d030917b577165135d38`.\n\n**Limite temporal e de autoridade:** o texto, os hashes dos predecessores aceitos e as contagens abaixo preservam a síntese histórica; os deltas rotulados são derivados dos candidatos L1 no baseline `96f273df8a5896e6aef0343b60d5a424ba5e2f66`, não nova leitura de produto. Todos os predecessores atuais permanecem não admitidos. Gate `BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION`; nenhuma autoridade de runtime, binding, publicação ou ativação decorre deste preparo. Os holds e gaps originais permanecem.\n\n## O que este diagnóstico permite decidir\n\nUse esta síntese para localizar falha de transação, migração ou replay e determinar qual evidência falta antes de alegar um resultado do produto. P1–P3 são os três L1 C aceitos no alcance delimitado. C1 é o L1 Core de persistência aceito e fornece apenas as relações explicitamente citadas. O texto não executa banco, provider ou fixture e não encerra R2.\n\n| Objeto | O que representa | O que ainda requer evidência própria |\n| --- | --- | --- |\n| Adapter SQLite genérico | Contrato de consulta/transação sobre `SqlClient` | Driver/adaptação realmente escolhidos pelo produto |\n| Evento durável Core | Registro, projeção e sequência no caminho aceito de C1 | Restauração, recovery e comportamento após crash |\n| Cassette HTTP/socket | Interações preservadas para um contrato de replay | Execução atual, conformance e fidelidade não gravada |\n| Ledger de casos não gravados | Lacuna nominal e razão da ausência | Uma gravação válida e execução do caso exato |\n| Recibo de execução | Resultado observado no candidato/ambiente identificados | Qualquer cenário ou versão não cobertos pelo recibo |\n\n## Transação: seguir trabalho e finalização\n\n**Delta atual derivado (não admitido):** As 32 referências específicas do adapter SQLite permanecem byte-identitárias no baseline; alteração de AGENTS é terminal attachment. Conservar escopo local, sem transferir integração Core, driver Node, migration, query parity ou execução de transação.\n\n`effect-drizzle-sqlite` é adapter genérico vendorizado. Monta o banco com client, logger e cache e oferece queries yieldable em Effect e migrações. Tabelas Orchestra, paths, hooks e política de startup ficam no consumidor. Uma transação reserva conexão ou reutiliza a conexão do serviço de transação da fiber. A externa inicia com comportamento configurável, deferred por default; aninhamento usa savepoints `effect_sql_N`. [P1]\n\nO callback recebe a conexão de transação e executa com interrupção restaurada. Sucesso é seguido de commit/release. Commit que falha tenta rollback; falhas aninhadas também tentam release. Falha do callback segue rollback/release, e o fechamento do scope adquirido integra a finalização. `finalizedExit` preserva a falha original e as falhas de cleanup, concatenando causas sem eliminar tentativas iguais. Assim, sucesso do callback não basta para declarar sucesso da transação quando o commit ou cleanup falhou. [P1]\n\nAo diagnosticar, separe: aquisição/início, callback, commit ou savepoint, rollback/release e fechamento. Preserve a causa composta e a ordem de tentativas relevantes; não substitua erro original por um único erro de cleanup nem trate cleanup com falha como sucesso. Esse procedimento deriva dos caminhos inspecionados e não é relato de injeção de falha executada. [P1]\n\nNa atualização do journal legado, o adapter procura migrações por tempo normalizado e hashes candidatos/fallback. Recusa linhas sem correspondência antes de montar/executar backfill. O comentário sobre fallback futuro de ID serial não permite adivinhar uma migração. Execução normal usa transação para SQL pendente e journal; init recusa journal já existente e mais de uma migração local, registrando a migração inicial sem executar seu SQL. [P1]\n\n`effect-sqlite-node` é outro pacote: encapsula `node:sqlite`, adquire serialmente, fecha por scope, habilita foreign keys e normalmente WAL. `executeStream` morre como não implementado. `create`/`readwrite` são declarados sem as opções correspondentes nesse construtor. Seu README diz que o pacote não é usado e que Core tem cliente Node próprio; isso continua declaração documental, sem censo atual de imports. Logo, não há base para prometer streaming nem adoção produtiva desse adapter. [P1]\n\n## A ponte aceita para Core é delimitada\n\n**Delta atual derivado (não admitido):** Correção material: C1 candidato identifica o arquivo SQLite aberto canônico, não apenas o filename lexical. O coordenador atual unifica classificação, validação e lote de migração em uma transação immediate, classifica journals, delega captura backup/recovery e separa finalização pós-commit. Não tratar a antiga transação por migration, VACUUM/pruning inline ou retenção histórica abaixo como implementação atual comprovada. EventV2 extrai read/decode helpers, altera composição de transação/notificação, ordem, rollback/replay e paging; manifest inclui ReviewPrecisionEvent, sem prova de emissão ou replay. Session store/history acrescentam metadados de scope, narrowing/charge, identidade de tools ocultas por compaction e janelas decodificadas limitadas por estimativa. Hold de projector e compatibilidade durável, ordenação, recovery e migração permanece.\n\nC1 descreve o startup SQLite e o motor Core de migrações: banco vazio recebe schema gerado e journal em transação immediate; um banco existente recusa IDs desconhecidos, faz backup com `VACUUM INTO` antes de migrações pendentes e conserva os três backups mais novos. A engine relê cada entrada de journal na transação antes de aplicar e registrar a migração. Esse mecanismo é distinto do upgrade genérico descrito acima. Não o atribua ao adapter só porque ambos usam SQLite. [C1]\n\nNo caminho durável de EventV2, C1 liga validação da identidade/sequência, projeção, hook local de commit, avanço de sequência e inserção selada por uma transação. `persist:false` é uma exceção explícita de projeção/notificação sem esse append durável, e não pode receber o hook local. Seals são integridade, não autenticação nem posse de execução da Session. C1 não executou migração, restore ou controles negativos; também não inspecionou exaustivamente drivers e migrações históricas. [C1]\n\nEsse vínculo aproveita persistência aceita sem transformar C-N02 inteiro em resolvido. Uma nova afirmação sobre escolha do driver, ausência de consumidores, recuperação ou restauração exige seu fornecedor e prova específicos. Models/Runtime e completions pendentes não participam da síntese.\n\n## Replay HTTP: sequência de investigação\n\n**Delta atual derivado (não admitido):** As 24 referências específicas do recorder e adapter de testes têm identidade exata; P3 mantém 54 ocorrências exatas e altera duas declarações de teste (assertion de retry-delay e falta de finish em stream/generate). Preservar a distinção record/replay, sampling e metadata-only: identidade ou assertion alterada não é execução. Sem cassette regenerado, chamada live, pack, rede, redaction, conformance ou replay observado.\n\n1. **Fixar o modo e a identidade.** Registre API usada, path/nome do cassette e a versão do caso. O recorder público em modo automático reexecuta cassette existente localmente, grava quando falta localmente e força replay quando CI tem valor não vazio diferente de `false`/`0`. Um diagnóstico que usa auto com arquivo ausente pode chamar serviço real. O harness LLM fornece modo explícito; grava apenas com `RECORD` exatamente `true`. Não execute gravação incidental para investigar. [P2–P3]\n2. **Conferir o contrato de matching.** Replay HTTP consome sequencialmente apenas depois de casar o pedido. O matcher padrão compara método, URL, headers permitidos e JSON canônico: ordena chaves de objetos, preserva ordem de arrays. Matcher customizado muda o contrato relevante. Ausência, mismatch e esgotamento falham. Não pule uma interação para fazer um pedido posterior parecer compatível. [P2]\n3. **Examinar conclusão e consumo.** A finalização verifica interações não usadas depois de pelo menos uma consumida; zero interações consumidas é exceção explícita. Gravação bufferiza respostas completas e preserva ordem de início por encadeamento de append. Existência ou status 200 armazenado não prova que houve consumo, passagem das assertions ou contato atual com o serviço. [P2–P3]\n4. **Conferir filtros e ledger.** Em record, variável obrigatória ausente pode pular o caso; prefixo/provider/tag/filtros também podem pular. Em replay, cassette ausente normalmente falha, salvo lacuna nominal no ledger. Entrada de ledger com cassette já existente falha como stale; duplicatas de paths são recusadas. Cassette antigo de caso renomeado continua não verificado contra o novo request. [P3]\n5. **Identificar a API de socket.** O socket público conserva a sequência intercalada: entrega eventos do servidor até exigir escrita do cliente, valida essa escrita e continua. O helper interno `makeWebSocketExecutor`, usado pelo adapter LLM, separa listas de eventos de cliente/servidor e oferece o stream do servidor. Não transfira a garantia de interleaving do público para o helper interno. [P2–P3]\n6. **Registrar resultado autorizado.** Depois de corrigir fonte/fixture apenas se necessário, obtenha o recibo real no ambiente autorizado e no caso exato. Nesta produção todos esses passos de execução são NOT_RUN; os itens anteriores são instruções de diagnóstico apoiadas em fonte, não um replay bem-sucedido.\n\nO socket público recusa runs concorrentes e frames de cliente divergentes; close verifica tráfego cliente restante. Gravações falhadas/interrompidas não viram transcrições ordinárias de sucesso. O contrato grava frames de aplicação, sem cobrir integralmente timing, cancelamento, backpressure ou close-code terminal. O export workspace `./internal` é removido no pack, de modo que seu uso em testes não prova disponibilidade no pacote publicado. Build/install e verificação do pacote não foram executados. [P2]\n\n## Limites que precisam acompanhar a evidência\n\nNomes de cassette recusam caminhos absolutos, traversal e escape léxico. Redação cobre padrões de headers, URL e JSON; prewrite verifica prováveis segredos e usa temporário/rename. Isso não prova proteção contra symlink nem detector completo: payload binário em base64 não é decodificado para a varredura. Bufferizar respostas também não garante memória limitada. Nenhuma credencial foi lida nesta produção. [P2]\n\nA classificação C continua com 323 paths: 284 capturados e 39 metadata-only. As seis estruturas de fixture amostradas não representam o resto; o espécime OpenAPI de 637.024 bytes segue não observado no alcance e não é ausente. N06 preserva a exclusão de seus conteúdos. N03 impede converter fonte, cassette, nome de teste, script ou hash em PASS runtime. X01 preserva `executeStream` não implementado e os contratos diferentes dos sockets. N04 mantém limites de query/paridade. CI, replay, migração, Atlas e consumo real permanecem sem recibo novo.\n\n## Proveniência exata\n\nP1–P3: `native-package.c-r1-v2.json` em `a8df22ae3a140c58c63f62ce2a634c84f415c943`, SHA-256 `6fb6ce93ba167d667f97e987032c9a3d4d8e293653848e2d924c992121ed2060`. Prefixo: `modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/`.\n\n| Ref | Predecessor aceito | SHA-256 do corpo |\n| --- | --- | --- |\n| P1 | `s1.runtime.effect_sqlite.l1` | `b1dc22165fbdcee0a5811dc983548ac26f1189adc311e9855cfc22763b7d9597` |\n| P2 | `s1.runtime.http_recorder.l1` | `4857371404625869016238e6ac23fbf7aad5ab0c7538f64df2ebfe91f1935fe7` |\n| P3 | `s1.runtime.llm_recording.l1` | `28e1d579f17b5463c58c701c8f98c0b131bef0b1bbb2390317d30655c837519d` |\n| C1 | `s1.core.persistence` | `0b43f9bd316aca25361f934e63723f2aa6220a3deb97a4447266fbbc5d350762` |\n\nC1: `subslices/01-sessions/native-package.json` em `9fd024a34e76d2e9328e1f793ef1f69fbf606e51`, SHA-256 `7541d67c8a4c3183429b9600ec6ea947a8b7035bbc6d0e83f7bb2d910b7fc030`; estado no índice: `ACCEPTED_BY_SAME_NATIVE_PAIR`. Os pacotes preservam as fontes transitivas; `fragment-metadata.json` fixa estas dependências e a cobertura. Este candidato L2 aguarda juízo próprio e não libera L3/L4.\n"
+      },
+      "exact_patches": [
+        {
+          "historical_utf8_byte_offset": 232,
+          "before": "## O que este diagnóstico permite decidir",
+          "after": "**Limite temporal e de autoridade:** o texto, os hashes dos predecessores aceitos e as contagens abaixo preservam a síntese histórica; os deltas rotulados são derivados dos candidatos L1 no baseline `96f273df8a5896e6aef0343b60d5a424ba5e2f66`, não nova leitura de produto. Todos os predecessores atuais permanecem não admitidos. Gate `BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION`; nenhuma autoridade de runtime, binding, publicação ou ativação decorre deste preparo. Os holds e gaps originais permanecem.\n\n## O que este diagnóstico permite decidir"
+        },
+        {
+          "historical_utf8_byte_offset": 1419,
+          "before": "## Transação: seguir trabalho e finalização",
+          "after": "## Transação: seguir trabalho e finalização\n\n**Delta atual derivado (não admitido):** As 32 referências específicas do adapter SQLite permanecem byte-identitárias no baseline; alteração de AGENTS é terminal attachment. Conservar escopo local, sem transferir integração Core, driver Node, migration, query parity ou execução de transação."
+        },
+        {
+          "historical_utf8_byte_offset": 3797,
+          "before": "## A ponte aceita para Core é delimitada",
+          "after": "## A ponte aceita para Core é delimitada\n\n**Delta atual derivado (não admitido):** Correção material: C1 candidato identifica o arquivo SQLite aberto canônico, não apenas o filename lexical. O coordenador atual unifica classificação, validação e lote de migração em uma transação immediate, classifica journals, delega captura backup/recovery e separa finalização pós-commit. Não tratar a antiga transação por migration, VACUUM/pruning inline ou retenção histórica abaixo como implementação atual comprovada. EventV2 extrai read/decode helpers, altera composição de transação/notificação, ordem, rollback/replay e paging; manifest inclui ReviewPrecisionEvent, sem prova de emissão ou replay. Session store/history acrescentam metadados de scope, narrowing/charge, identidade de tools ocultas por compaction e janelas decodificadas limitadas por estimativa. Hold de projector e compatibilidade durável, ordenação, recovery e migração permanece."
+        },
+        {
+          "historical_utf8_byte_offset": 5171,
+          "before": "## Replay HTTP: sequência de investigação",
+          "after": "## Replay HTTP: sequência de investigação\n\n**Delta atual derivado (não admitido):** As 24 referências específicas do recorder e adapter de testes têm identidade exata; P3 mantém 54 ocorrências exatas e altera duas declarações de teste (assertion de retry-delay e falta de finish em stream/generate). Preservar a distinção record/replay, sampling e metadata-only: identidade ou assertion alterada não é execução. Sem cassette regenerado, chamada live, pack, rede, redaction, conformance ou replay observado."
+        }
+      ],
+      "claim_families": [
+        {
+          "claim": "Adapter SQLite e transação",
+          "indexes": [
+            0
+          ],
+          "hold": "32 referências locais idênticas; driver, adoção e falhas controladas ainda pendentes.",
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA"
+        },
+        {
+          "claim": "HTTP/socket recorder",
+          "indexes": [
+            1
+          ],
+          "hold": "24 referências específicas idênticas; replay, redaction, pack e fidelidade não executados.",
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA"
+        },
+        {
+          "claim": "LLM gravação e testes",
+          "indexes": [
+            2
+          ],
+          "hold": "Preservar lacunas metadata-only, alterações de assertions não executadas.",
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA"
+        },
+        {
+          "claim": "Persistência Core e migration/eventos",
+          "indexes": [
+            3
+          ],
+          "hold": "Migração, recovery, ordem, projector e durable compatibility não verificados.",
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA"
+        }
+      ],
+      "occurrence_dispositions": [
+        {
+          "index": 0,
+          "id": "S1-R-0092",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/c/bodies/sqlite-adapters.md",
+          "historical_commit": "a8df22ae3a140c58c63f62ce2a634c84f415c943",
+          "historical_git_blob": "be2559a9a0e9791ecd7d33c40e16e79bf0b6a2a2",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Adapter SQLite e transação",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY",
+          "predecessor_key": "s1.runtime.effect_sqlite.l1",
+          "historical_body_sha256": "b1dc22165fbdcee0a5811dc983548ac26f1189adc311e9855cfc22763b7d9597"
+        },
+        {
+          "index": 1,
+          "id": "S1-R-0086",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/c/bodies/http-recorder.md",
+          "historical_commit": "a8df22ae3a140c58c63f62ce2a634c84f415c943",
+          "historical_git_blob": "afb78fd7a79594d4721b86a80397d5e6a7922ab0",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "HTTP/socket recorder",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY",
+          "predecessor_key": "s1.runtime.http_recorder.l1",
+          "historical_body_sha256": "4857371404625869016238e6ac23fbf7aad5ab0c7538f64df2ebfe91f1935fe7"
+        },
+        {
+          "index": 2,
+          "id": "S1-R-0091",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/producers/c/bodies/recorded-evidence.md",
+          "historical_commit": "a8df22ae3a140c58c63f62ce2a634c84f415c943",
+          "historical_git_blob": "aad637f26b2d8e442ad23599edeaf98d22d334f1",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "LLM gravação e testes",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY",
+          "predecessor_key": "s1.runtime.llm_recording.l1",
+          "historical_body_sha256": "28e1d579f17b5463c58c701c8f98c0b131bef0b1bbb2390317d30655c837519d"
+        },
+        {
+          "index": 3,
+          "id": "S1-R-0103",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/01-sessions/bodies/persistence.md",
+          "historical_commit": "9fd024a34e76d2e9328e1f793ef1f69fbf606e51",
+          "historical_git_blob": "d3aefcacef6bc0a93fcb92daf26cb82bb0e6650a",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Persistência Core e migration/eventos",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY",
+          "predecessor_key": "s1.core.persistence",
+          "historical_body_sha256": "0b43f9bd316aca25361f934e63723f2aa6220a3deb97a4447266fbbc5d350762"
+        }
+      ],
+      "build_dependencies": [
+        {
+          "key": "s1.runtime.effect_sqlite.l1",
+          "same_package": true
+        },
+        {
+          "key": "s1.runtime.http_recorder.l1",
+          "same_package": true
+        },
+        {
+          "key": "s1.runtime.llm_recording.l1",
+          "same_package": true
+        },
+        {
+          "key": "s1.core.persistence",
+          "same_package": true
+        }
+      ],
+      "predecessor_gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+      "predecessor_candidate_evidence": [
+        {
+          "key": "s1.runtime.effect_sqlite.l1",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-91.json",
+          "ledger_git_blob_sha": "0f08ba6d0f7ce95f50371b4cdde1e12768672f27",
+          "original_sha256": "b1dc22165fbdcee0a5811dc983548ac26f1189adc311e9855cfc22763b7d9597",
+          "candidate_sha256": "71b9fbf5521fd024b90b83c1bfc51cdc044e4f247042f6fefba253804928cde6",
+          "candidate_byte_length": 4228,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": [
+            "No current application integration or dependency-graph census established.",
+            "Controlled transaction/failure/query evidence remains required.",
+            "Verify exact application adoption and migration behavior separately.",
+            "Verify current consumer use, dependency behavior and platform execution."
+          ]
+        },
+        {
+          "key": "s1.runtime.http_recorder.l1",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-91.json",
+          "ledger_git_blob_sha": "0f08ba6d0f7ce95f50371b4cdde1e12768672f27",
+          "original_sha256": "4857371404625869016238e6ac23fbf7aad5ab0c7538f64df2ebfe91f1935fe7",
+          "candidate_sha256": "0bd59a50c329cae7858a5b035213b65ac853bd04b7ccf5cdd7f6b72982f9f3b9",
+          "candidate_byte_length": 4094,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": [
+            "Verify actual packed-consumer/export behavior and current dependency compatibility.",
+            "Controlled deterministic replay and redaction evidence required; no comprehensive security or fidelity guarantee.",
+            "Verify chronology, lifecycle and consumer behavior using controlled fixtures.",
+            "Identical fixture/test identities are not evidence of execution."
+          ]
+        },
+        {
+          "key": "s1.runtime.llm_recording.l1",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-92.json",
+          "ledger_git_blob_sha": "0d394c51ca68592efc5d459d3fa65698dfa56cd1",
+          "original_sha256": "28e1d579f17b5463c58c701c8f98c0b131bef0b1bbb2390317d30655c837519d",
+          "candidate_sha256": "af2f69adb8bfc89a1a63caf0997995f4c2630632c72bb2343f32cde8e24438b7",
+          "candidate_byte_length": 3817,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": [
+            "Preserve recording versus replay and gap ownership; no live calls or fixture regeneration.",
+            "Only the original sampled structural scope is retained; unread fixtures remain unobserved.",
+            "Two changed test declarations require applicable execution receipts; matching declarations are not test passes."
+          ]
+        },
+        {
+          "key": "s1.core.persistence",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-89.json",
+          "ledger_git_blob_sha": "31941cba32df448c0deff2b710d88f30114dff51",
+          "original_sha256": "0b43f9bd316aca25361f934e63723f2aa6220a3deb97a4447266fbbc5d350762",
+          "candidate_sha256": "d16d4ac4136a9b64a1d42a340954cdf772c97c39a533800ee73527a7b9ae9e8d",
+          "candidate_byte_length": 7530,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": [
+            "Current projector registration and durable compatibility need exact current proof; retain historical gap without assuming unchanged implementation.",
+            "Historical replay branch ordering and backup/pruning behavior are not certified current."
+          ]
+        }
+      ],
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/reviews/wave-corrected-deltas/source-review-library-bindings-delta/J1-response.json",
+          "sha256": "597960fd0f01b1ffcba00a3f23352c86ba21ae9a04abbcb3303cb9f07a881fbe"
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/reviews/wave-corrected-deltas/source-review-library-bindings-delta/J2-response.json",
+          "sha256": "fbd4a6a3ef0df8eecc10a35ba8cdc30e9eca02f2c1f10c30968092f707e686df"
+        }
+      ],
+      "retained_historical_gaps": [
+        "C-N02 is only partially available: accepted persistence does not establish driver adoption, absence of consumers, restore or pending Models/Runtime completions.",
+        "N03: no database, migration, replay, build, CI, provider or Atlas execution receipt.",
+        "N04/N06 retain depth and unread fixtures; X01 retains unimplemented Node streaming and different public/internal socket chronology.",
+        "Candidate L2 only; semantic review and Atlas binding/publication/consumption remain pending. No R2 closure or L3/L4 release.",
+        "Current exact semantic scope adjudicated in final/reviews. Historical status text keeps its original time and is not a current runtime verdict."
+      ],
+      "additional_current_evidence_holds": [
+        "32 referências locais idênticas; driver, adoção e falhas controladas ainda pendentes.",
+        "24 referências específicas idênticas; replay, redaction, pack e fidelidade não executados.",
+        "Preservar lacunas metadata-only, alterações de assertions não executadas.",
+        "Migração, recovery, ordem, projector e durable compatibility não verificados.",
+        "No current application integration or dependency-graph census established.",
+        "Controlled transaction/failure/query evidence remains required.",
+        "Verify exact application adoption and migration behavior separately.",
+        "Verify current consumer use, dependency behavior and platform execution.",
+        "Verify actual packed-consumer/export behavior and current dependency compatibility.",
+        "Controlled deterministic replay and redaction evidence required; no comprehensive security or fidelity guarantee.",
+        "Verify chronology, lifecycle and consumer behavior using controlled fixtures.",
+        "Identical fixture/test identities are not evidence of execution.",
+        "Preserve recording versus replay and gap ownership; no live calls or fixture regeneration.",
+        "Only the original sampled structural scope is retained; unread fixtures remain unobserved.",
+        "Two changed test declarations require applicable execution receipts; matching declarations are not test passes.",
+        "Current projector registration and durable compatibility need exact current proof; retain historical gap without assuming unchanged implementation.",
+        "Historical replay branch ordering and backup/pruning behavior are not certified current."
+      ],
+      "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED"
+    }
+  ],
+  "limits": [
+    "Four S1-05 L2 scoped candidates. All 16 ordered occurrences reconciled: 14 historical predecessor records and two exact direct tool source identities. Deltas derived from 14 previously prepared L1 predecessors, not new product-source comparisons.",
+    "All predecessor gates blocked; preserve targeted Session facade/runner holds and historical fixture/observer limits. No new CI, product/original corpus edits, judgment, binding, publication or activation."
+  ],
+  "state": "SCOPED_BODY_CANDIDATES_NOT_ADMITTED"
+}
