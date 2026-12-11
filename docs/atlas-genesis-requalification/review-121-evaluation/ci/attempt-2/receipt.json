@@ -1,0 +1,72 @@
+{
+  "schema": "genesis.canonical-guard-receipt.v1",
+  "tested_commit": "d7100f44a098a9bf550cc157118376df1b65e8f2",
+  "workflow_commit": "f8a35212603932830f2e9e73ef431cf27acaa7a7",
+  "workflow_branch": "genesis-guard-gene10",
+  "run_id": 48896795149,
+  "job_id": 150377292697,
+  "attempt": 1,
+  "campaign_sequence": 2,
+  "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/48896795149",
+  "runner": "ubuntu-24.04",
+  "bun": "1.3.14",
+  "full_checkout": true,
+  "checkout_identity_verified_by_job": true,
+  "clean_tree_verified_before_guard": true,
+  "origin_dev_observed": "bc9ba965b0dd17a1da8505596c88dafafc54ec27",
+  "merge_base": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "command": "bun run check:guards --base origin/dev",
+  "conclusion": "success",
+  "rules": 78,
+  "changed_paths": 523,
+  "gate_findings": 0,
+  "warn_findings": 3,
+  "errors": 0,
+  "findings": [
+    {
+      "severity": "WARN",
+      "path": "docs/atlas-genesis-requalification/native-api-preparation/input-materialization.json",
+      "rule": "large-file",
+      "message": "Large file added (over 1 MB). Check it belongs in git; generated data and media usually do not."
+    },
+    {
+      "severity": "WARN",
+      "path": "docs/atlas-genesis-requalification/native-api-preparation/intake.json",
+      "rule": "large-file",
+      "message": "Large file added (over 1 MB). Check it belongs in git; generated data and media usually do not."
+    },
+    {
+      "severity": "WARN",
+      "path": "docs/atlas-genesis-requalification/review-121-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/ownership-evaluation-policy.ts:67",
+      "rule": "ts-double-cast",
+      "message": "Double cast through unknown bypasses the type checker. Fix the type, or narrow the value with a guard."
+    }
+  ],
+  "raw_log": {
+    "source_job_id": 150377292697,
+    "source_run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/48896795149",
+    "decoded_bytes": 197704,
+    "sha256": "f5ca992e06470dc1d0567e750bd0262d2db4205663c40d2d157d9b0d19d4acfc",
+    "archive_in_current_tree": false,
+    "reason": "Raw CI tool output stays outside the current Git tree; retain the structured result and actual source run."
+  },
+  "earlier_failure": {
+    "tested_commit": "985bce374003f93ce075f33bab5041df65602ead",
+    "run_id": 48896058994,
+    "gates": 3,
+    "receipt": "../attempt-1/receipt.json"
+  },
+  "request_packet": {
+    "original_freeze": "985bce374003f93ce075f33bab5041df65602ead",
+    "readback_at_corrected_commit": "d7100f44a098a9bf550cc157118376df1b65e8f2",
+    "path": "docs/atlas-genesis-requalification/review-121-evaluation/admission-request/packet.md",
+    "git_blob_sha": "5dc25b6f1175611dd20b5c62263bf2715bf33176",
+    "sha256": "e47e04b560b39af769165021c2af96b8fcbfc59e6f7de9f9784a0f64cdbef168",
+    "unchanged": true
+  },
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "runtime_or_document_body_changes": 0,
+  "guard_relaxations": 0,
+  "semantic_or_admission_votes_conferred": 0,
+  "scope": "Pass on the exact corrected documentation tree. No product execution, final operational qualification, admission vote or consumer outcome is inferred."
+}

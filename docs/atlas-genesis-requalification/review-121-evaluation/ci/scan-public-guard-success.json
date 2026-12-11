@@ -1,0 +1,128 @@
+{
+  "schema": "genesis.public-custody-scan.v1",
+  "state": "PUBLIC_ALLOWLIST_VERIFIED",
+  "recorded_at_utc": "2026-12-11T23:21:54.144221+00:00",
+  "custodian": "/root/gene10_custodian",
+  "scope": "Disclosure and public-file identities only. No semantic/admission vote, runtime operation or independent CI rerun.",
+  "manifest": {
+    "path": "staging/guard-success-manifest.json",
+    "byte_length": 1303,
+    "sha256": "5a8766eaeb1341568081a30abaa0128c4a103a3db5c90c82f2c107f87429b101",
+    "git_blob_sha": "0f1e22cb3b5f52b09ba8acccb9794531e4eedcd0"
+  },
+  "file_count": 5,
+  "total_public_bytes": 14443,
+  "files": [
+    {
+      "path": "review121-evaluation/ci/attempt-2/receipt.json",
+      "byte_length": 3239,
+      "sha256": "a4a885d8df0d75b581ff02e847edd93cf167617a989837031eba974628669fa2",
+      "git_blob_sha": "26fecea531efeaad5429621d2841aad8f8c1672e",
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/ci/attempt-2/jobs.json",
+      "byte_length": 1387,
+      "sha256": "52aff9a19d9147f5b09ec727056bde45ecf9aa1ad6efafe7f4d01689919afb35",
+      "git_blob_sha": "45317d174415e141b2c84d5a76817de2958a7fc9",
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/ci/attempt-2/workflow.yml",
+      "byte_length": 1098,
+      "sha256": "024d0d669e15edeacf2bbdc3878e5b47e692538062eeab53b4ea925487bd68bb",
+      "git_blob_sha": "43e92e8775178030992b9839f2bb8d01c8622ad7",
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/ci/guard-supplement.md",
+      "byte_length": 2309,
+      "sha256": "b527038a7feaf163cbda1bd371acfc356dda80e8fb84bc8fbba79a5c2c35b3eb",
+      "git_blob_sha": "e157a4b164942924cca41f13a1153f5190f6e70f",
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    },
+    {
+      "path": "review121-evaluation/build-admission-binding.py",
+      "byte_length": 6410,
+      "sha256": "a45325263d6c53a12011c5795389d84d45d59f7d2b8e50bc7c7efffe62970130",
+      "git_blob_sha": "6c401b05ec87f2b200dfb69c492143f91af1302b",
+      "reserved_formulations_found": 0,
+      "complete_reserved_carriers_found": 0,
+      "credential_pattern_candidates": 0
+    }
+  ],
+  "additional_custodian_checkpoint": {
+    "path": "review121-evaluation/admission-delivery/checkpoint-04.json",
+    "byte_length": 6346,
+    "sha256": "32947d0c9f09fc8909f73c177fe7bcc5de27d7765606257a0dc0ffb7f4dad721",
+    "git_blob_sha": "1f1495f175b2e538d84ab50ef83ab31c7503f475"
+  },
+  "checks": {
+    "all_five_manifest_size_sha256_git_blob_values_match": true,
+    "receipt_supplement_tested_commit_run_and_job_agree": true,
+    "preserved_guard_failure_separate_from_success": true,
+    "raw_log_files_opened": false,
+    "builder_inspected_as_text_only": true,
+    "builder_executed": false
+  },
+  "reported_guard_identity": {
+    "tested_commit": "d7100f44a098a9bf550cc157118376df1b65e8f2",
+    "run_id": 48896795149,
+    "job_id": 150377292697,
+    "conclusion": "success",
+    "gate_findings": 0,
+    "warn_findings": 3,
+    "attribution": "Saved root/CI records; this scan does not rerun or expand the guard result to another commit or to ADMIT."
+  },
+  "supplement": {
+    "identity": {
+      "path": "review121-evaluation/ci/guard-supplement.md",
+      "byte_length": 2309,
+      "sha256": "b527038a7feaf163cbda1bd371acfc356dda80e8fb84bc8fbba79a5c2c35b3eb",
+      "git_blob_sha": "e157a4b164942924cca41f13a1153f5190f6e70f"
+    },
+    "remote_freeze": "AWAITING_ROOT_CONFIRMATION",
+    "sent_to_judges": false,
+    "delivery_requirement": "Only after the20 original blocks and a confirmed supplement freeze, before FIM; no original packet/candidate mutation."
+  },
+  "transport_checkpoint": {
+    "last_submitted_block_each": 4,
+    "last_acknowledged_read_block_each": 2,
+    "queued_without_activation": [
+      3,
+      4
+    ],
+    "fim_sent": false,
+    "new_votes": false
+  },
+  "oracle_identity": {
+    "byte_length": 17333,
+    "sha256": "d6966c3eb500b6c2061cef8ced0cb57de3ab253bc1744ee83cf1489f3ad63023"
+  },
+  "all_public_files_no_reserved_content_detected": true,
+  "methods": [
+    "Screen all exact raw UTF-8 streams and decoded JSON values for known original reserved formulations/carriers and recognized credential/private-key patterns.",
+    "Inspect the structured receipt, factual supplement and builder as data; verify every manifest size/SHA256/Git blob and cross-reference recorded CI identifiers.",
+    "Recheck all five snapshots unchanged and screen the separately created checkpoint and this receipt."
+  ],
+  "source_artifacts_modified": false,
+  "carrier_read_or_modified": false,
+  "runtime_or_product_scripts_executed": false,
+  "judge_contact_during_scan": false,
+  "new_votes": false,
+  "scan_receipt_self_screened": true,
+  "limitations": [
+    "Known-pattern screening is bounded to these exact files and is not universal disclosure detection.",
+    "The future binding builder creates no actual decision in this step; all original judge outcomes remain possible and must be preserved.",
+    "A guard success on d7100f44 does not qualify later commits, product behavior, consumer results or any of the four ADMIT cells.",
+    "No remote freeze or actual delivery of the supplement is claimed by this local receipt."
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "schema": "s1-admit-transport-checkpoint/v1",
+  "state": "TRANSMISSION_IN_PROGRESS_NO_FIM",
+  "recorded_at_utc": "2026-12-11T23:21:54.142170+00:00",
+  "custodian": "/root/gene10_custodian",
+  "freeze": {
+    "commit": "985bce374003f93ce075f33bab5041df65602ead",
+    "tree": "a6b3144a2bfdb90e60550719a42327531fd1d71f",
+    "parent": "409694f7eea0ba21686d1fe39425e461b6bb74d5",
+    "packet_git_blob": "5dc25b6f1175611dd20b5c62263bf2715bf33176",
+    "packet_sha256": "e47e04b560b39af769165021c2af96b8fcbfc59e6f7de9f9784a0f64cdbef168",
+    "remote_readback_reported_by": "/root"
+  },
+  "judges": {
+    "j1": {
+      "handle": "/root/gene10_custodian/review121_j1",
+      "envelope_acknowledged": true,
+      "blocks_submitted_successfully": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "blocks_acknowledged_read": [
+        1,
+        2
+      ],
+      "next_block": 5,
+      "fim_sent": false,
+      "no_tools_instruction": true,
+      "recipient_acknowledgments_original_text": {
+        "1": "Recebido e lido o **bloco 01/20**, sem corte aparente.\n\nConteúdo efetivamente recebido: **AR-REQUEST** e as três fontes integrais delimitadas — **AR-CRITERIA** `[0,1560)`, **AR-PROTOCOL** `[0,7386)` e **AR-OBLIGATIONS** `[0,2004)`. Os estados de preparação internos permanecem atribuídos ao momento da montagem; o envelope registra a abertura da transmissão real.\n\nRecepção acumulada: **1/20 blocos**. Não usei ferramentas e aguardarei os demais blocos e o **FIM explícito** antes de emitir decisão.",
+        "2": "Recebido e lido o **bloco 02/20**, sem corte aparente.\n\nRecebi a **projeção AR-BINDINGS**, com os campos declarados do candidato e os nove bindings, incluindo identidades de contrato, resultado e inputs, metadados, navegação, dependências e referências semânticas. **Não contabilizo como recebidos os preimages omitidos**: listas completas de inputs, observations, references e runtime identity.\n\nRecepção acumulada: **2/20 blocos**. Sem ferramentas; aguardo a continuação e o FIM antes de julgar."
+      },
+      "blocks_queued_without_activation": [
+        3,
+        4
+      ]
+    },
+    "j2": {
+      "handle": "/root/gene10_custodian/review121_j2",
+      "envelope_acknowledged": true,
+      "blocks_submitted_successfully": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "blocks_acknowledged_read": [
+        1,
+        2
+      ],
+      "next_block": 5,
+      "fim_sent": false,
+      "no_tools_instruction": true,
+      "recipient_acknowledgments_original_text": {
+        "1": "Recebido e lido o **bloco 01/20 de S1-121-E-ADMIT**, sem corte aparente, incluindo **AR-REQUEST**, **AR-CRITERIA**, **AR-PROTOCOL** e **AR-OBLIGATIONS**, até `END_LITERAL AR-OBLIGATIONS`.\n\nRegistro os quatro critérios ADMIT e as 51 obrigações preservadas como conteúdo efetivamente recebido. As indicações `PREPARED_NOT_DISPATCHED` pertencem ao estado de montagem reproduzido; não substituem o envelope desta entrega.\n\nRecepção acumulada: **01/20 blocos**. Nenhuma ferramenta usada. Aguardo os demais blocos e o **FIM explícito**, sem emitir decisão antecipada.",
+        "2": "Recebido e lido o **bloco 02/20**, contendo **AR-BINDINGS** com a projeção do candidato e os nove bindings, **sem corte aparente**.\n\nRecebi os campos apresentados de identidade, artefatos, navegação, dependências, contratos, resultados, `inputs_id` e referências de evidência semântica. **Não considero recebidos os arrays completos de inputs, as 731 observations, as 16 references ou os 1172 registros de runtime identity explicitamente omitidos**, nem o preimage integral de `prepared.json`.\n\nRecepção acumulada: **02/20 blocos**. Nenhuma ferramenta usada; aguardo a continuação e o FIM, sem decisão antecipada."
+      },
+      "blocks_queued_without_activation": [
+        3,
+        4
+      ]
+    }
+  },
+  "failed_attempts": [
+    {
+      "judge": "j1",
+      "block": 2,
+      "tool": "followup_task",
+      "result": "aborted before dispatch",
+      "later_successful_retry": true
+    },
+    {
+      "judge": "j1",
+      "block": 3,
+      "tool": "followup_task",
+      "result": "aborted before dispatch",
+      "later_successful_retry": true,
+      "retry_tool": "send_message"
+    }
+  ],
+  "fim_sent": false,
+  "native_runtime_admit_or_consumers_executed": false,
+  "host_message_payload_hashes_available": false,
+  "source_hash_scope": "Identities below describe frozen source files, not exported hashes of actual host messages. Recipient acknowledgments are attributed self-reports, not cryptographic reading evidence.",
+  "source_block_identities": [
+    {
+      "order": 1,
+      "path": "blocks/block-01.md",
+      "byte_length": 18347,
+      "sha256": "ad4b5a7091cb11b348b0a0a39355e4f69cf0fd3a666e568a71d98b686afd285f",
+      "sections": [
+        "AR-REQUEST",
+        "AR-CRITERIA",
+        "AR-PROTOCOL",
+        "AR-OBLIGATIONS"
+      ]
+    },
+    {
+      "order": 2,
+      "path": "blocks/block-02.md",
+      "byte_length": 12556,
+      "sha256": "1ca718819593ac101d525fd4157fd821453606ab8eaf3aa6e0573c21d0a8585d",
+      "sections": [
+        "AR-BINDINGS"
+      ]
+    },
+    {
+      "order": 3,
+      "path": "blocks/block-03.md",
+      "byte_length": 20422,
+      "sha256": "d28027aab4c86292106489b0f905652974551855ab6c8b76e55146aaf86222a3",
+      "sections": [
+        "AR-PLAN.1"
+      ]
+    },
+    {
+      "order": 4,
+      "path": "blocks/block-04.md",
+      "byte_length": 17503,
+      "sha256": "e90fa2feab47b10567cec7230709b60cec8f4117e673fa38b4a3ad033f73d0d5",
+      "sections": [
+        "AR-PLAN.2"
+      ]
+    }
+  ],
+  "new_votes": false,
+  "latest_guard_update": "Root reported original985bce hygiene guard failure and corrected d7100f44a098a9bf550cc157118376df1b65e8f2 guard success. Separate factual supplement is locally scanned but awaits its own remote freeze and later literal delivery before FIM.",
+  "updated_at_utc": "2026-12-11T23:21:19.659407+00:00",
+  "transport_mode_note": "Blocks01–02 used followup_task and were acknowledged. From block03, send_message queues literal content without activating idle judges; queued transmission is not counted as acknowledged reading. FIM will activate only after the whole authorized transport.",
+  "prior_public_checkpoint": "review121-evaluation/admission-delivery/checkpoint-02.json"
+}
