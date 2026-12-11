@@ -1,0 +1,185 @@
+{
+  "schema": "custodian-public-disclosure-scan/v1",
+  "recorded_at_utc": "2026-12-11T23:44:14.797315+00:00",
+  "custodian": "/root/gene10_custodian",
+  "purpose": "Disclosure and exact public-file identities only; no third review, admission decision or evidence of runtime execution",
+  "manifest": {
+    "local_path": "/workspace/scratch/c9b200e3f6e3/staging/next-preparation-upload-manifest.json",
+    "byte_length": 4412,
+    "sha256": "6ced216e2882bf281b669a0b87b84591d02e3fa3bcf7b96ed782b643850dc6d5",
+    "base_commit": "0ecfe266b3956328a8dbdc62d27f6d4d46f10360",
+    "base_tree": "8abbc12bb3e8508213572049cae042f5e5e2e9b3"
+  },
+  "scope_from_manifest": "Preserve prepared evidence and known transport status only; no judgment, admission, consumer execution or altered candidate.",
+  "allowlist": [
+    {
+      "local_path": "/workspace/scratch/c9b200e3f6e3/review123-runtime-preparation/consolidated-review/review-index.json",
+      "byte_length": 196683,
+      "sha256": "53f2c7cd8a8554db738cc75d6cc60636cdf3186f9bcb06335d46f1e395cc380a",
+      "git_blob_sha": "91c4dfd5e2bf92e8241a91e33b59a945cacc350a",
+      "remote_path": "docs/atlas-genesis-requalification/review-123-runtime-preparation/review-index.json",
+      "manifest_identity_match": true,
+      "disclosure_screen": {
+        "known_reserved_answer_or_error_string_hits": 0,
+        "whole_private_carrier_hits": 0,
+        "credential_pattern_hits": 0
+      },
+      "public_release": "RELEASED_EXACT_BYTES"
+    },
+    {
+      "local_path": "/workspace/scratch/c9b200e3f6e3/review123-runtime-preparation/consolidated-review/README.md",
+      "byte_length": 2531,
+      "sha256": "8bdd5f93ce1f5baa014ab3f7a5af346686bdc06eb2b8ddb4640e78252dd375d3",
+      "git_blob_sha": "cfdab1c1bd2fce2392cc4b4552143ca464b3ca0e",
+      "remote_path": "docs/atlas-genesis-requalification/review-123-runtime-preparation/README.md",
+      "manifest_identity_match": true,
+      "disclosure_screen": {
+        "known_reserved_answer_or_error_string_hits": 0,
+        "whole_private_carrier_hits": 0,
+        "credential_pattern_hits": 0
+      },
+      "public_release": "RELEASED_EXACT_BYTES"
+    },
+    {
+      "local_path": "/workspace/scratch/c9b200e3f6e3/review123-runtime-preparation/consolidated-review/review-evidence.md",
+      "byte_length": 222434,
+      "sha256": "c8d779731255e1570fde34da67987da332bc2e84da8c6fe8c1710259b51ded5d",
+      "git_blob_sha": "f6249356c6928e5f926677f0e2823d801553e91e",
+      "remote_path": "docs/atlas-genesis-requalification/review-123-runtime-preparation/review-evidence.md",
+      "manifest_identity_match": true,
+      "disclosure_screen": {
+        "known_reserved_answer_or_error_string_hits": 0,
+        "whole_private_carrier_hits": 0,
+        "credential_pattern_hits": 0
+      },
+      "public_release": "RELEASED_EXACT_BYTES"
+    },
+    {
+      "local_path": "/workspace/scratch/c9b200e3f6e3/review123-runtime-preparation/supplement-02/literal-diffs.md",
+      "byte_length": 191660,
+      "sha256": "e4ee2dae704fde43ac56879ca7a2804bcbc238055e8be7b85898bfb2c7091cff",
+      "git_blob_sha": "3e4879b83f5656259dc8cba77dacf48edba255bd",
+      "remote_path": "docs/atlas-genesis-requalification/review-123-runtime-preparation/literal-diffs.md",
+      "manifest_identity_match": true,
+      "disclosure_screen": {
+        "known_reserved_answer_or_error_string_hits": 0,
+        "whole_private_carrier_hits": 0,
+        "credential_pattern_hits": 0
+      },
+      "public_release": "RELEASED_EXACT_BYTES"
+    },
+    {
+      "local_path": "/workspace/scratch/c9b200e3f6e3/review123-runtime-preparation/hold-closure.json",
+      "byte_length": 55400,
+      "sha256": "7f43bec0f617456188c27a16825e3952185713f3c91d372747ce415ce8e37721",
+      "git_blob_sha": "e221eed24ec342b53c3f83b741b1084db2a1e385",
+      "remote_path": "docs/atlas-genesis-requalification/review-123-runtime-preparation/hold-closure.json",
+      "manifest_identity_match": true,
+      "disclosure_screen": {
+        "known_reserved_answer_or_error_string_hits": 0,
+        "whole_private_carrier_hits": 0,
+        "credential_pattern_hits": 0
+      },
+      "public_release": "RELEASED_EXACT_BYTES"
+    },
+    {
+      "local_path": "/workspace/scratch/c9b200e3f6e3/native-consumers/consumer-instructions.md",
+      "byte_length": 3254,
+      "sha256": "3e090fd826204457beb8b5651b366af7b4470ab44a6bdff0751baed4b6e187d2",
+      "git_blob_sha": "f5952335d0a976775517be3ffeb9a8d253952386",
+      "remote_path": "docs/atlas-genesis-requalification/review-121-evaluation/consumer/consumer-instructions.md",
+      "manifest_identity_match": true,
+      "disclosure_screen": {
+        "known_reserved_answer_or_error_string_hits": 0,
+        "whole_private_carrier_hits": 0,
+        "credential_pattern_hits": 0
+      },
+      "public_release": "RELEASED_EXACT_BYTES"
+    },
+    {
+      "local_path": "/workspace/scratch/c9b200e3f6e3/native-consumers/dispatch-preparation.json",
+      "byte_length": 5505,
+      "sha256": "9aa5ccb4a5eaa29fc99178cac13a4c522d2c071a9cc98406178f918c73cf8746",
+      "git_blob_sha": "ce5b89e9da3139bb7c8937992f7f210b9fed0b9b",
+      "remote_path": "docs/atlas-genesis-requalification/review-121-evaluation/consumer/dispatch-preparation.json",
+      "manifest_identity_match": true,
+      "disclosure_screen": {
+        "known_reserved_answer_or_error_string_hits": 0,
+        "whole_private_carrier_hits": 0,
+        "credential_pattern_hits": 0
+      },
+      "public_release": "RELEASED_EXACT_BYTES"
+    },
+    {
+      "local_path": "/workspace/scratch/c9b200e3f6e3/staging/CURRENT-next-preparation.md",
+      "byte_length": 171574,
+      "sha256": "f0c9b53762ae83d10f18e2b12abbee594f6645c2c45d9ab254eb72a1b54637d7",
+      "git_blob_sha": "05a07efab53fce5ae57e1fc9f3cfec0a2c1cb09f",
+      "remote_path": "docs/atlas-genesis-requalification/CURRENT.md",
+      "manifest_identity_match": true,
+      "disclosure_screen": {
+        "known_reserved_answer_or_error_string_hits": 0,
+        "whole_private_carrier_hits": 0,
+        "credential_pattern_hits": 0
+      },
+      "public_release": "RELEASED_EXACT_BYTES"
+    },
+    {
+      "local_path": "/workspace/scratch/c9b200e3f6e3/review121-evaluation/admission-delivery/checkpoint-08.json",
+      "byte_length": 13579,
+      "sha256": "05c2c59b3cc03560adf586678a44a178d6f26a6b7248a19dcaaea7791d2b306f",
+      "git_blob_sha": "6f2ee3d71c2657d13703a686a9be7cce9cb89a32",
+      "remote_path": "docs/atlas-genesis-requalification/review-121-evaluation/admission-delivery/checkpoint-08.json",
+      "manifest_identity_match": true,
+      "disclosure_screen": {
+        "known_reserved_answer_or_error_string_hits": 0,
+        "whole_private_carrier_hits": 0,
+        "credential_pattern_hits": 0
+      },
+      "public_release": "RELEASED_EXACT_BYTES"
+    },
+    {
+      "local_path": "/workspace/scratch/c9b200e3f6e3/review121-evaluation/admission-delivery/scan-checkpoint-08.json",
+      "byte_length": 1489,
+      "sha256": "25e29468093b5eeeb8ecdbbdd36eae65fe9b555db860db25035f2173800687da",
+      "git_blob_sha": "b91fa92fee35847d4836f79d7f420e9a5e376c38",
+      "remote_path": "docs/atlas-genesis-requalification/review-121-evaluation/admission-delivery/scan-checkpoint-08.json",
+      "manifest_identity_match": true,
+      "disclosure_screen": {
+        "known_reserved_answer_or_error_string_hits": 0,
+        "whole_private_carrier_hits": 0,
+        "credential_pattern_hits": 0
+      },
+      "public_release": "RELEASED_EXACT_BYTES"
+    }
+  ],
+  "file_count": 10,
+  "total_byte_length": 864109,
+  "screening_totals": {
+    "known_reserved_answer_or_error_string_hits": 0,
+    "whole_private_carrier_hits": 0,
+    "credential_pattern_hits": 0
+  },
+  "method": [
+    "Read and checked only the ten explicit public paths in the supplied manifest plus the manifest itself.",
+    "Verified every byte length, SHA256 and Git blob SHA against the supplied allowlist.",
+    "Screened complete raw UTF-8 and decoded JSON string values against known complete reserved expected-answer/critical-error strings, complete private carrier preimages and recognized credential patterns.",
+    "Rechecked all ten public byte buffers unchanged before releasing this receipt."
+  ],
+  "limitations": [
+    "Known-pattern disclosure screen is bounded; it is not a universal secrecy guarantee.",
+    "Preparation material, historical opinions and quoted source text retain their attributed scope; this scan does not make semantic findings or supply a new vote.",
+    "The admission packet freeze985bce and evaluation candidate are unchanged by this scan.",
+    "Checkpoint08 remains its historical transport snapshot; later delivery progress is recorded separately."
+  ],
+  "excluded": [
+    "Raw MCP responses and duplicate source copies not enumerated in this manifest.",
+    "Runtime/evaluation carriers and executable product trees.",
+    "Any runtime or consumer dispatch, admission, execution, mutation or new oracle."
+  ],
+  "released_public": true,
+  "judge_contact_for_this_scan": false,
+  "runtime_execution_or_carrier_mutation": false,
+  "new_votes": false,
+  "input_files_mutated": false
+}

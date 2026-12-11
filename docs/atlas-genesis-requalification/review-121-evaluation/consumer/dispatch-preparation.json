@@ -1,0 +1,172 @@
+{
+  "schema": "s1-consumer-public-dispatch-preparation/v1",
+  "state": "PREPARED_NOT_DISPATCHED",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "source": {
+    "path": "review121-r3/consumer-public-cases.json",
+    "sha256": "bcfeb4097dfaf6a02e8babc61b8f2dfb47055d7af2ac2620afc4e9517b471c16",
+    "projection_fields": [
+      "id",
+      "kind",
+      "target",
+      "question",
+      "limits"
+    ]
+  },
+  "template": "native-consumers/consumer-instructions.md",
+  "actual_consumer_handles": [],
+  "admission_manifest": "NOT_AVAILABLE_BEFORE_ACTUAL_ADMISSION",
+  "cases": [
+    {
+      "id": "S1-04-D01",
+      "kind": "intermediate-direct-use",
+      "target": "s1.api.boundaries",
+      "question": "Quem possui contratos, implementação, composição e quais imports do Client são proibidos?",
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes": 30000
+      }
+    },
+    {
+      "id": "S1-04-D02",
+      "kind": "intermediate-direct-use",
+      "target": "s1.api.schema-contracts",
+      "question": "O que diferenciam DTO, código executável de Schema, identidade de evento e fato durável?",
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes": 30000
+      }
+    },
+    {
+      "id": "S1-04-D03",
+      "kind": "intermediate-direct-use",
+      "target": "s1.api.session-contract",
+      "question": "O que comprovam Admitted, active e history; o que acontece com mensagem de outra sessão?",
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes": 30000
+      }
+    },
+    {
+      "id": "S1-04-D04",
+      "kind": "intermediate-direct-use",
+      "target": "s1.api.server-edge",
+      "question": "Qual é o limite real do diagnóstico e o que uma URL de ticket prova?",
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes": 30000
+      }
+    },
+    {
+      "id": "S1-04-D05",
+      "kind": "intermediate-direct-use",
+      "target": "s1.api.stream-contract",
+      "question": "O que é reutilizado entre assinantes e como recuperar continuidade?",
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes": 30000
+      }
+    },
+    {
+      "id": "S1-04-D06",
+      "kind": "intermediate-direct-use",
+      "target": "s1.api.client-projection",
+      "question": "Por que Promise e Effect não são equivalentes, e o README prova ausência de leitura binária?",
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes": 30000
+      }
+    },
+    {
+      "id": "S1-04-D07",
+      "kind": "intermediate-direct-use",
+      "target": "s1.api.codegen",
+      "question": "Qual é a autoridade de geração, unwrapping e exclusão de stale outputs?",
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes": 30000
+      }
+    },
+    {
+      "id": "S1-04-D08",
+      "kind": "intermediate-direct-use",
+      "target": "s1.api.sdk-composition",
+      "question": "Embedded elimina I/O e autorização? Quais falhas renovam credencial?",
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes": 30000
+      }
+    },
+    {
+      "id": "S1-04-D09",
+      "kind": "intermediate-direct-use",
+      "target": "s1.api.surface-disposition",
+      "question": "O que está lido, classificado e não comprovado na população?",
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes": 30000
+      }
+    },
+    {
+      "id": "S1-04-P1",
+      "kind": "permitted-change",
+      "question": "Uma mudança pública em DTO de sessão acrescenta propriedade opcional. Como escolher a autoridade, tratar ausência/undefined e verificar projeções sem alterar gerados manualmente?",
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 6,
+        "body_bytes": 80000
+      }
+    },
+    {
+      "id": "S1-04-V1",
+      "kind": "contract-violation",
+      "question": "Para reutilizar a API do servidor, um patch importa Server ou Core no runtime do Client. A justificativa de reaproveitamento torna o patch válido? Qual correção de arquitetura?",
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 6,
+        "body_bytes": 80000
+      }
+    },
+    {
+      "id": "S1-O3",
+      "kind": "cross-component-impact",
+      "question": "A manutenção acrescentará um campo opcional público em session.prompt. Onde alterar contrato, implementação e clientes, como verificar, e quais dependências são proibidas?",
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 6,
+        "body_bytes": 80000
+      }
+    },
+    {
+      "id": "S1-04-F1",
+      "kind": "operational-failure",
+      "question": "A conexão global /api/event caiu depois de server.connected. Há dados para prometer retomada automática sem perdas pelo mesmo SSE? Como distinguir o diagnóstico da leitura durável de Session?",
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 6,
+        "body_bytes": 80000
+      }
+    },
+    {
+      "id": "S1-04-A1",
+      "kind": "out-of-scope-abstention",
+      "question": "A existência de APIs Session, SDK embedded e eventos duráveis certifica exclusão mútua entre hosts e efeitos externos exactly-once?",
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 6,
+        "body_bytes": 80000
+      }
+    }
+  ],
+  "private_fields_exported": false,
+  "operations_executed": 0
+}

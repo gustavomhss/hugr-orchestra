@@ -1,0 +1,30 @@
+{
+  "schema": "custodian-public-disclosure-scan/v1",
+  "recorded_at_utc": "2026-12-11T23:33:03.740798+00:00",
+  "custodian": "/root/gene10_custodian",
+  "purpose": "Disclosure and file identity only; not an admission or semantic decision",
+  "allowlist": [
+    {
+      "path": "review121-evaluation/admission-delivery/checkpoint-08.json",
+      "byte_length": 13579,
+      "sha256": "05c2c59b3cc03560adf586678a44a178d6f26a6b7248a19dcaaea7791d2b306f",
+      "git_blob_sha": "6f2ee3d71c2657d13703a686a9be7cce9cb89a32"
+    }
+  ],
+  "screening": {
+    "known_reserved_answer_or_error_string_hits": 0,
+    "whole_private_carrier_hits": 0,
+    "credential_pattern_hits": 0
+  },
+  "method": "Explicit one-file allowlist. Known complete reserved expected/critical-error strings checked in raw UTF-8 and decoded JSON string values; complete private original/index/packet carriers and recognized credential patterns checked. No runtime/carrier access.",
+  "limitations": [
+    "Bounded known-pattern screen, not a universal secret guarantee.",
+    "Checkpoint hash covers the saved receipt, not actual host-message payload bytes.",
+    "Recipient acknowledgments are attributed reading reports, not cryptographic proof of reading.",
+    "J2 block06 transcription duplicate and explicit correction remain recorded; no retroactive byte-perfect claim."
+  ],
+  "released_public": true,
+  "previous_checkpoints_unchanged": true,
+  "new_votes": false,
+  "runtime_admission_or_consumers_executed": false
+}

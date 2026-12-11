@@ -1,0 +1,1447 @@
+{
+  "source": {
+    "path": "/workspace/scratch/62607db8922a/gene9/docs/atlas-genesis-requalification/s1-transitive-hold-closure-117.json",
+    "byte_length": 926365,
+    "sha256": "985c7e5a700a5fb63464edd38a1931c3641a2921b050575261f0f8870afd6e1f",
+    "git_blob_sha": "fe6de5b9fc592657372c7457a40e715b8bbc9bfa"
+  },
+  "scope_rules": {
+    "local_limitations": [
+      "claim_families[*].hold",
+      "additional_current_evidence_holds[*]",
+      "occurrence_dispositions[*].explicit_hold",
+      "reader_budget_status and current_claim_status when explicitly held or limited",
+      "predecessor_candidate_evidence[*].inherited_holds[*]"
+    ],
+    "transitive_equation": "effective_hold_ids(document) = unique(local_hold_records.id union effective_hold_ids(each build predecessor)).",
+    "recorded_inheritance_policy": "Existing inherited_holds are recorded at their actual child field. A parent origin is not invented when that copied value has no matching recorded parent field.",
+    "historical_gap_policy": "retained_historical_gaps are stored in a separate HISTORICAL_GAP_RETAINED pool and separate closure. They are never added to effective_hold_ids or converted automatically into current failure/gate decisions.",
+    "meaning_of_coverage": "COVERED_BY_TRANSITIVE_OVERLAY means the exact recorded value is present in the documentary closure. It is not semantic resolution, new evidence, execution or authority.",
+    "gate_policy": "Preserve each candidate gate, or its pinned intake fallback for leaves, and preserve all review states. No gate is closed or derived from pool cardinality.",
+    "value_interpretation": "Recorded holds include limitations, exclusions and evidence needs. Inclusion does not itself establish a product defect, severity or newly adjudicated blocker."
+  },
+  "documents": [
+    {
+      "key": "s1.runtime.codemode.l1",
+      "layer": 1,
+      "need": "component",
+      "source": {
+        "commit": "a0e9ed5502203d2f30eb394c17236e7966da6743",
+        "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-91.json",
+        "ledger_git_blob_sha": "0f08ba6d0f7ce95f50371b4cdde1e12768672f27",
+        "ledger_sha256": "a3675652a8672a45f140d6d88edabaa3f16186746d7e8336fe1eeec1699e628a",
+        "ledger_document_index": 0,
+        "original_body_sha256": "be8899d897dec584e7e74c597483dff9417dd1511e00e757e86a05378248487f",
+        "candidate_body_sha256": "b1751d5a0c1c801b7bccfdbbb486d2f63f47a7cd47f2132811608139bf82f462",
+        "candidate_byte_length": 4465
+      },
+      "predecessor_keys": [],
+      "local_hold_records": [
+        {
+          "id": "a2deb0aa543a6ef2",
+          "source_field": "/claim_families/0/hold"
+        },
+        {
+          "id": "8ef5c36cca6d8806",
+          "source_field": "/claim_families/1/hold"
+        },
+        {
+          "id": "21eb23feece3c4c1",
+          "source_field": "/claim_families/2/hold"
+        },
+        {
+          "id": "d3abb38e18f6ec56",
+          "source_field": "/claim_families/3/hold"
+        },
+        {
+          "id": "a2deb0aa543a6ef2",
+          "source_field": "/additional_current_evidence_holds/0"
+        },
+        {
+          "id": "8ef5c36cca6d8806",
+          "source_field": "/additional_current_evidence_holds/1"
+        },
+        {
+          "id": "21eb23feece3c4c1",
+          "source_field": "/additional_current_evidence_holds/2"
+        },
+        {
+          "id": "d3abb38e18f6ec56",
+          "source_field": "/additional_current_evidence_holds/3"
+        }
+      ],
+      "effective_hold_ids": [
+        "21eb23feece3c4c1",
+        "8ef5c36cca6d8806",
+        "a2deb0aa543a6ef2",
+        "d3abb38e18f6ec56"
+      ],
+      "historical_gap_records": [
+        {
+          "id": "06cfb899e6225653",
+          "source_field": "/retained_historical_gaps/0"
+        },
+        {
+          "id": "baa5ca3b333679af",
+          "source_field": "/retained_historical_gaps/1"
+        },
+        {
+          "id": "778e36fcff973ae0",
+          "source_field": "/retained_historical_gaps/2"
+        }
+      ],
+      "effective_historical_gap_ids": [
+        "06cfb899e6225653",
+        "778e36fcff973ae0",
+        "baa5ca3b333679af"
+      ],
+      "predecessor_gate": "NO_BUILD_PREDECESSORS",
+      "predecessor_gate_source": {
+        "kind": "INTAKE_FALLBACK",
+        "path": "docs/atlas-genesis-requalification/s1-body-review-intake-81.json",
+        "git_blob_sha": "462f4538af5574f8896764bfa9db28b5ae40c0ca",
+        "document_key": "s1.runtime.codemode.l1",
+        "source_field": "/predecessor_gate"
+      },
+      "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+      "semantic_admission": "PENDING",
+      "counts": {
+        "local_hold_records": 8,
+        "local_unique_hold_ids": 4,
+        "effective_hold_ids": 4,
+        "local_historical_gap_records": 3,
+        "effective_historical_gap_ids": 3
+      }
+    },
+    {
+      "key": "s1.runtime.codemode_openapi.l1",
+      "layer": 1,
+      "need": "component",
+      "source": {
+        "commit": "a0e9ed5502203d2f30eb394c17236e7966da6743",
+        "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-91.json",
+        "ledger_git_blob_sha": "0f08ba6d0f7ce95f50371b4cdde1e12768672f27",
+        "ledger_sha256": "a3675652a8672a45f140d6d88edabaa3f16186746d7e8336fe1eeec1699e628a",
+        "ledger_document_index": 1,
+        "original_body_sha256": "0f906322c8952eb43396870be8fea15b2d47146df43a9d604cfd39c9cb293977",
+        "candidate_body_sha256": "d9b52e10ea8d0a078dac8c6c7b89be703c976865eef91fb1bbed4bc85c5ccdd8",
+        "candidate_byte_length": 3345
+      },
+      "predecessor_keys": [],
+      "local_hold_records": [
+        {
+          "id": "fc17baf26a826891",
+          "source_field": "/claim_families/0/hold"
+        },
+        {
+          "id": "14c73f0ee34e4e9c",
+          "source_field": "/claim_families/1/hold"
+        },
+        {
+          "id": "02ffe42af04c8c7b",
+          "source_field": "/claim_families/2/hold"
+        },
+        {
+          "id": "fc17baf26a826891",
+          "source_field": "/additional_current_evidence_holds/0"
+        },
+        {
+          "id": "14c73f0ee34e4e9c",
+          "source_field": "/additional_current_evidence_holds/1"
+        },
+        {
+          "id": "02ffe42af04c8c7b",
+          "source_field": "/additional_current_evidence_holds/2"
+        }
+      ],
+      "effective_hold_ids": [
+        "02ffe42af04c8c7b",
+        "14c73f0ee34e4e9c",
+        "fc17baf26a826891"
+      ],
+      "historical_gap_records": [
+        {
+          "id": "5349939248ceb11f",
+          "source_field": "/retained_historical_gaps/0"
+        },
+        {
+          "id": "721abfcb3ebfc99c",
+          "source_field": "/retained_historical_gaps/1"
+        }
+      ],
+      "effective_historical_gap_ids": [
+        "5349939248ceb11f",
+        "721abfcb3ebfc99c"
+      ],
+      "predecessor_gate": "NO_BUILD_PREDECESSORS",
+      "predecessor_gate_source": {
+        "kind": "INTAKE_FALLBACK",
+        "path": "docs/atlas-genesis-requalification/s1-body-review-intake-81.json",
+        "git_blob_sha": "462f4538af5574f8896764bfa9db28b5ae40c0ca",
+        "document_key": "s1.runtime.codemode_openapi.l1",
+        "source_field": "/predecessor_gate"
+      },
+      "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+      "semantic_admission": "PENDING",
+      "counts": {
+        "local_hold_records": 6,
+        "local_unique_hold_ids": 3,
+        "effective_hold_ids": 3,
+        "local_historical_gap_records": 2,
+        "effective_historical_gap_ids": 2
+      }
+    },
+    {
+      "key": "s1.runtime.effect_sqlite.l1",
+      "layer": 1,
+      "need": "component",
+      "source": {
+        "commit": "a0e9ed5502203d2f30eb394c17236e7966da6743",
+        "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-91.json",
+        "ledger_git_blob_sha": "0f08ba6d0f7ce95f50371b4cdde1e12768672f27",
+        "ledger_sha256": "a3675652a8672a45f140d6d88edabaa3f16186746d7e8336fe1eeec1699e628a",
+        "ledger_document_index": 2,
+        "original_body_sha256": "b1dc22165fbdcee0a5811dc983548ac26f1189adc311e9855cfc22763b7d9597",
+        "candidate_body_sha256": "71b9fbf5521fd024b90b83c1bfc51cdc044e4f247042f6fefba253804928cde6",
+        "candidate_byte_length": 4228
+      },
+      "predecessor_keys": [],
+      "local_hold_records": [
+        {
+          "id": "9fd8d1cd0fbaf848",
+          "source_field": "/claim_families/0/hold"
+        },
+        {
+          "id": "753cc16555c3750c",
+          "source_field": "/claim_families/1/hold"
+        },
+        {
+          "id": "000c569a2b9357bf",
+          "source_field": "/claim_families/2/hold"
+        },
+        {
+          "id": "4b984b5a46103092",
+          "source_field": "/claim_families/3/hold"
+        },
+        {
+          "id": "9fd8d1cd0fbaf848",
+          "source_field": "/additional_current_evidence_holds/0"
+        },
+        {
+          "id": "753cc16555c3750c",
+          "source_field": "/additional_current_evidence_holds/1"
+        },
+        {
+          "id": "000c569a2b9357bf",
+          "source_field": "/additional_current_evidence_holds/2"
+        },
+        {
+          "id": "4b984b5a46103092",
+          "source_field": "/additional_current_evidence_holds/3"
+        }
+      ],
+      "effective_hold_ids": [
+        "000c569a2b9357bf",
+        "4b984b5a46103092",
+        "753cc16555c3750c",
+        "9fd8d1cd0fbaf848"
+      ],
+      "historical_gap_records": [
+        {
+          "id": "1083ff0b5ad8cb45",
+          "source_field": "/retained_historical_gaps/0"
+        },
+        {
+          "id": "25ca417062356c51",
+          "source_field": "/retained_historical_gaps/1"
+        },
+        {
+          "id": "061765121b978bc1",
+          "source_field": "/retained_historical_gaps/2"
+        }
+      ],
+      "effective_historical_gap_ids": [
+        "061765121b978bc1",
+        "1083ff0b5ad8cb45",
+        "25ca417062356c51"
+      ],
+      "predecessor_gate": "NO_BUILD_PREDECESSORS",
+      "predecessor_gate_source": {
+        "kind": "INTAKE_FALLBACK",
+        "path": "docs/atlas-genesis-requalification/s1-body-review-intake-81.json",
+        "git_blob_sha": "462f4538af5574f8896764bfa9db28b5ae40c0ca",
+        "document_key": "s1.runtime.effect_sqlite.l1",
+        "source_field": "/predecessor_gate"
+      },
+      "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+      "semantic_admission": "PENDING",
+      "counts": {
+        "local_hold_records": 8,
+        "local_unique_hold_ids": 4,
+        "effective_hold_ids": 4,
+        "local_historical_gap_records": 3,
+        "effective_historical_gap_ids": 3
+      }
+    },
+    {
+      "key": "s1.runtime.guides_intent.l1",
+      "layer": 1,
+      "need": "operational",
+      "source": {
+        "commit": "a0e9ed5502203d2f30eb394c17236e7966da6743",
+        "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-91.json",
+        "ledger_git_blob_sha": "0f08ba6d0f7ce95f50371b4cdde1e12768672f27",
+        "ledger_sha256": "a3675652a8672a45f140d6d88edabaa3f16186746d7e8336fe1eeec1699e628a",
+        "ledger_document_index": 3,
+        "original_body_sha256": "22303bf38d880468d845ec54732c2138f293243058d8cf8f1c6b9152c2587488",
+        "candidate_body_sha256": "c0865b1acb4e8d4033ced448248ef3525ef454e7067a86eb48a42eff1e8f1f2a",
+        "candidate_byte_length": 4648
+      },
+      "predecessor_keys": [],
+      "local_hold_records": [
+        {
+          "id": "da032facba9ba99c",
+          "source_field": "/claim_families/0/hold"
+        },
+        {
+          "id": "c66955b71583949c",
+          "source_field": "/claim_families/1/hold"
+        },
+        {
+          "id": "7b8183f5ef09fea3",
+          "source_field": "/claim_families/2/hold"
+        },
+        {
+          "id": "6e029b9daabd4163",
+          "source_field": "/claim_families/3/hold"
+        },
+        {
+          "id": "435ca274beedd4f2",
+          "source_field": "/claim_families/4/hold"
+        },
+        {
+          "id": "da032facba9ba99c",
+          "source_field": "/additional_current_evidence_holds/0"
+        },
+        {
+          "id": "c66955b71583949c",
+          "source_field": "/additional_current_evidence_holds/1"
+        },
+        {
+          "id": "7b8183f5ef09fea3",
+          "source_field": "/additional_current_evidence_holds/2"
+        },
+        {
+          "id": "6e029b9daabd4163",
+          "source_field": "/additional_current_evidence_holds/3"
+        },
+        {
+          "id": "435ca274beedd4f2",
+          "source_field": "/additional_current_evidence_holds/4"
+        }
+      ],
+      "effective_hold_ids": [
+        "435ca274beedd4f2",
+        "6e029b9daabd4163",
+        "7b8183f5ef09fea3",
+        "c66955b71583949c",
+        "da032facba9ba99c"
+      ],
+      "historical_gap_records": [
+        {
+          "id": "05e3d34bc1e7f9ac",
+          "source_field": "/retained_historical_gaps/0"
+        },
+        {
+          "id": "cab4abfbb8bc153b",
+          "source_field": "/retained_historical_gaps/1"
+        }
+      ],
+      "effective_historical_gap_ids": [
+        "05e3d34bc1e7f9ac",
+        "cab4abfbb8bc153b"
+      ],
+      "predecessor_gate": "NO_BUILD_PREDECESSORS",
+      "predecessor_gate_source": {
+        "kind": "INTAKE_FALLBACK",
+        "path": "docs/atlas-genesis-requalification/s1-body-review-intake-81.json",
+        "git_blob_sha": "462f4538af5574f8896764bfa9db28b5ae40c0ca",
+        "document_key": "s1.runtime.guides_intent.l1",
+        "source_field": "/predecessor_gate"
+      },
+      "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+      "semantic_admission": "PENDING",
+      "counts": {
+        "local_hold_records": 10,
+        "local_unique_hold_ids": 5,
+        "effective_hold_ids": 5,
+        "local_historical_gap_records": 2,
+        "effective_historical_gap_ids": 2
+      }
+    },
+    {
+      "key": "s1.runtime.http_recorder.l1",
+      "layer": 1,
+      "need": "component",
+      "source": {
+        "commit": "a0e9ed5502203d2f30eb394c17236e7966da6743",
+        "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-91.json",
+        "ledger_git_blob_sha": "0f08ba6d0f7ce95f50371b4cdde1e12768672f27",
+        "ledger_sha256": "a3675652a8672a45f140d6d88edabaa3f16186746d7e8336fe1eeec1699e628a",
+        "ledger_document_index": 4,
+        "original_body_sha256": "4857371404625869016238e6ac23fbf7aad5ab0c7538f64df2ebfe91f1935fe7",
+        "candidate_body_sha256": "0bd59a50c329cae7858a5b035213b65ac853bd04b7ccf5cdd7f6b72982f9f3b9",
+        "candidate_byte_length": 4094
+      },
+      "predecessor_keys": [],
+      "local_hold_records": [
+        {
+          "id": "cc0d9c3d35b6de9f",
+          "source_field": "/claim_families/0/hold"
+        },
+        {
+          "id": "5c5dd1c75bf78d84",
+          "source_field": "/claim_families/1/hold"
+        },
+        {
+          "id": "84844d605667c7dd",
+          "source_field": "/claim_families/2/hold"
+        },
+        {
+          "id": "1389462a890f65a8",
+          "source_field": "/claim_families/3/hold"
+        },
+        {
+          "id": "cc0d9c3d35b6de9f",
+          "source_field": "/additional_current_evidence_holds/0"
+        },
+        {
+          "id": "5c5dd1c75bf78d84",
+          "source_field": "/additional_current_evidence_holds/1"
+        },
+        {
+          "id": "84844d605667c7dd",
+          "source_field": "/additional_current_evidence_holds/2"
+        },
+        {
+          "id": "1389462a890f65a8",
+          "source_field": "/additional_current_evidence_holds/3"
+        }
+      ],
+      "effective_hold_ids": [
+        "1389462a890f65a8",
+        "5c5dd1c75bf78d84",
+        "84844d605667c7dd",
+        "cc0d9c3d35b6de9f"
+      ],
+      "historical_gap_records": [
+        {
+          "id": "c3744d5a3a6ae98a",
+          "source_field": "/retained_historical_gaps/0"
+        },
+        {
+          "id": "07b21f7aaed4789b",
+          "source_field": "/retained_historical_gaps/1"
+        },
+        {
+          "id": "46a483d49c878681",
+          "source_field": "/retained_historical_gaps/2"
+        }
+      ],
+      "effective_historical_gap_ids": [
+        "07b21f7aaed4789b",
+        "46a483d49c878681",
+        "c3744d5a3a6ae98a"
+      ],
+      "predecessor_gate": "NO_BUILD_PREDECESSORS",
+      "predecessor_gate_source": {
+        "kind": "INTAKE_FALLBACK",
+        "path": "docs/atlas-genesis-requalification/s1-body-review-intake-81.json",
+        "git_blob_sha": "462f4538af5574f8896764bfa9db28b5ae40c0ca",
+        "document_key": "s1.runtime.http_recorder.l1",
+        "source_field": "/predecessor_gate"
+      },
+      "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+      "semantic_admission": "PENDING",
+      "counts": {
+        "local_hold_records": 8,
+        "local_unique_hold_ids": 4,
+        "effective_hold_ids": 4,
+        "local_historical_gap_records": 3,
+        "effective_historical_gap_ids": 3
+      }
+    },
+    {
+      "key": "s1.runtime.llm_providers.l1",
+      "layer": 1,
+      "need": "component",
+      "source": {
+        "commit": "a0e9ed5502203d2f30eb394c17236e7966da6743",
+        "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-92.json",
+        "ledger_git_blob_sha": "0d394c51ca68592efc5d459d3fa65698dfa56cd1",
+        "ledger_sha256": "2037274f99f8b2ebef60a0711a119f947d42280ea4f06d13256f6854a2ea0e48",
+        "ledger_document_index": 0,
+        "original_body_sha256": "5847b8777ad56f974685bf956a2fcf5ea0b189a6aae14721e544336871e1360f",
+        "candidate_body_sha256": "91863411fe45db63875ee1986f2250898017a92af9a025afb8c521f1b3a88010",
+        "candidate_byte_length": 5100
+      },
+      "predecessor_keys": [],
+      "local_hold_records": [
+        {
+          "id": "f9b7d743aca2b89b",
+          "source_field": "/claim_families/0/hold"
+        },
+        {
+          "id": "69ec733e897bec57",
+          "source_field": "/claim_families/1/hold"
+        },
+        {
+          "id": "09c0a5b83f902878",
+          "source_field": "/claim_families/2/hold"
+        },
+        {
+          "id": "3fe03e30984653b9",
+          "source_field": "/claim_families/3/hold"
+        },
+        {
+          "id": "f9b7d743aca2b89b",
+          "source_field": "/additional_current_evidence_holds/0"
+        },
+        {
+          "id": "69ec733e897bec57",
+          "source_field": "/additional_current_evidence_holds/1"
+        },
+        {
+          "id": "09c0a5b83f902878",
+          "source_field": "/additional_current_evidence_holds/2"
+        },
+        {
+          "id": "3fe03e30984653b9",
+          "source_field": "/additional_current_evidence_holds/3"
+        }
+      ],
+      "effective_hold_ids": [
+        "09c0a5b83f902878",
+        "3fe03e30984653b9",
+        "69ec733e897bec57",
+        "f9b7d743aca2b89b"
+      ],
+      "historical_gap_records": [
+        {
+          "id": "3aa5e52fbe7ba3b8",
+          "source_field": "/retained_historical_gaps/0"
+        },
+        {
+          "id": "a87b55294897a03d",
+          "source_field": "/retained_historical_gaps/1"
+        }
+      ],
+      "effective_historical_gap_ids": [
+        "3aa5e52fbe7ba3b8",
+        "a87b55294897a03d"
+      ],
+      "predecessor_gate": "NO_BUILD_PREDECESSORS",
+      "predecessor_gate_source": {
+        "kind": "INTAKE_FALLBACK",
+        "path": "docs/atlas-genesis-requalification/s1-body-review-intake-81.json",
+        "git_blob_sha": "462f4538af5574f8896764bfa9db28b5ae40c0ca",
+        "document_key": "s1.runtime.llm_providers.l1",
+        "source_field": "/predecessor_gate"
+      },
+      "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+      "semantic_admission": "PENDING",
+      "counts": {
+        "local_hold_records": 8,
+        "local_unique_hold_ids": 4,
+        "effective_hold_ids": 4,
+        "local_historical_gap_records": 2,
+        "effective_historical_gap_ids": 2
+      }
+    },
+    {
+      "key": "s1.runtime.llm_recording.l1",
+      "layer": 1,
+      "need": "evidence",
+      "source": {
+        "commit": "a0e9ed5502203d2f30eb394c17236e7966da6743",
+        "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-92.json",
+        "ledger_git_blob_sha": "0d394c51ca68592efc5d459d3fa65698dfa56cd1",
+        "ledger_sha256": "2037274f99f8b2ebef60a0711a119f947d42280ea4f06d13256f6854a2ea0e48",
+        "ledger_document_index": 1,
+        "original_body_sha256": "28e1d579f17b5463c58c701c8f98c0b131bef0b1bbb2390317d30655c837519d",
+        "candidate_body_sha256": "af2f69adb8bfc89a1a63caf0997995f4c2630632c72bb2343f32cde8e24438b7",
+        "candidate_byte_length": 3817
+      },
+      "predecessor_keys": [],
+      "local_hold_records": [
+        {
+          "id": "81cceb5994322403",
+          "source_field": "/claim_families/0/hold"
+        },
+        {
+          "id": "d1e29389ea4d1139",
+          "source_field": "/claim_families/1/hold"
+        },
+        {
+          "id": "d75e4b5c7664d851",
+          "source_field": "/claim_families/2/hold"
+        },
+        {
+          "id": "81cceb5994322403",
+          "source_field": "/additional_current_evidence_holds/0"
+        },
+        {
+          "id": "d1e29389ea4d1139",
+          "source_field": "/additional_current_evidence_holds/1"
+        },
+        {
+          "id": "d75e4b5c7664d851",
+          "source_field": "/additional_current_evidence_holds/2"
+        }
+      ],
+      "effective_hold_ids": [
+        "81cceb5994322403",
+        "d1e29389ea4d1139",
+        "d75e4b5c7664d851"
+      ],
+      "historical_gap_records": [
+        {
+          "id": "bbc0f6029f9aded4",
+          "source_field": "/retained_historical_gaps/0"
+        },
+        {
+          "id": "b86934e9cc4057c7",
+          "source_field": "/retained_historical_gaps/1"
+        },
+        {
+          "id": "02adb5ae9b5d3eb2",
+          "source_field": "/retained_historical_gaps/2"
+        }
+      ],
+      "effective_historical_gap_ids": [
+        "02adb5ae9b5d3eb2",
+        "b86934e9cc4057c7",
+        "bbc0f6029f9aded4"
+      ],
+      "predecessor_gate": "NO_BUILD_PREDECESSORS",
+      "predecessor_gate_source": {
+        "kind": "INTAKE_FALLBACK",
+        "path": "docs/atlas-genesis-requalification/s1-body-review-intake-81.json",
+        "git_blob_sha": "462f4538af5574f8896764bfa9db28b5ae40c0ca",
+        "document_key": "s1.runtime.llm_recording.l1",
+        "source_field": "/predecessor_gate"
+      },
+      "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+      "semantic_admission": "PENDING",
+      "counts": {
+        "local_hold_records": 6,
+        "local_unique_hold_ids": 3,
+        "effective_hold_ids": 3,
+        "local_historical_gap_records": 3,
+        "effective_historical_gap_ids": 3
+      }
+    },
+    {
+      "key": "s1.runtime.llm_turns.l1",
+      "layer": 1,
+      "need": "component",
+      "source": {
+        "commit": "a0e9ed5502203d2f30eb394c17236e7966da6743",
+        "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-92.json",
+        "ledger_git_blob_sha": "0d394c51ca68592efc5d459d3fa65698dfa56cd1",
+        "ledger_sha256": "2037274f99f8b2ebef60a0711a119f947d42280ea4f06d13256f6854a2ea0e48",
+        "ledger_document_index": 2,
+        "original_body_sha256": "c2dacdb2638ff47ffa60a7bb2d7f3e3403f574c0470fc853d45983020d66b831",
+        "candidate_body_sha256": "6efa37405e10f8d232b60a34e8272fb70d7046e95609c2bddf0a028bd908a8cf",
+        "candidate_byte_length": 4071
+      },
+      "predecessor_keys": [],
+      "local_hold_records": [
+        {
+          "id": "a20ed2c1ec7da56b",
+          "source_field": "/claim_families/0/hold"
+        },
+        {
+          "id": "cdfdf4aaac67a850",
+          "source_field": "/claim_families/1/hold"
+        },
+        {
+          "id": "4de5584a12d27eb9",
+          "source_field": "/claim_families/2/hold"
+        },
+        {
+          "id": "6697d0f92dee9cba",
+          "source_field": "/claim_families/3/hold"
+        },
+        {
+          "id": "a20ed2c1ec7da56b",
+          "source_field": "/additional_current_evidence_holds/0"
+        },
+        {
+          "id": "cdfdf4aaac67a850",
+          "source_field": "/additional_current_evidence_holds/1"
+        },
+        {
+          "id": "4de5584a12d27eb9",
+          "source_field": "/additional_current_evidence_holds/2"
+        },
+        {
+          "id": "6697d0f92dee9cba",
+          "source_field": "/additional_current_evidence_holds/3"
+        }
+      ],
+      "effective_hold_ids": [
+        "4de5584a12d27eb9",
+        "6697d0f92dee9cba",
+        "a20ed2c1ec7da56b",
+        "cdfdf4aaac67a850"
+      ],
+      "historical_gap_records": [
+        {
+          "id": "a6af9c735644c673",
+          "source_field": "/retained_historical_gaps/0"
+        },
+        {
+          "id": "691725f07fe95a93",
+          "source_field": "/retained_historical_gaps/1"
+        },
+        {
+          "id": "5e00cbebf04acab1",
+          "source_field": "/retained_historical_gaps/2"
+        }
+      ],
+      "effective_historical_gap_ids": [
+        "5e00cbebf04acab1",
+        "691725f07fe95a93",
+        "a6af9c735644c673"
+      ],
+      "predecessor_gate": "NO_BUILD_PREDECESSORS",
+      "predecessor_gate_source": {
+        "kind": "INTAKE_FALLBACK",
+        "path": "docs/atlas-genesis-requalification/s1-body-review-intake-81.json",
+        "git_blob_sha": "462f4538af5574f8896764bfa9db28b5ae40c0ca",
+        "document_key": "s1.runtime.llm_turns.l1",
+        "source_field": "/predecessor_gate"
+      },
+      "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+      "semantic_admission": "PENDING",
+      "counts": {
+        "local_hold_records": 8,
+        "local_unique_hold_ids": 4,
+        "effective_hold_ids": 4,
+        "local_historical_gap_records": 3,
+        "effective_historical_gap_ids": 3
+      }
+    },
+    {
+      "key": "s1.runtime.maintenance_intent.l1",
+      "layer": 1,
+      "need": "maintenance",
+      "source": {
+        "commit": "a0e9ed5502203d2f30eb394c17236e7966da6743",
+        "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-92.json",
+        "ledger_git_blob_sha": "0d394c51ca68592efc5d459d3fa65698dfa56cd1",
+        "ledger_sha256": "2037274f99f8b2ebef60a0711a119f947d42280ea4f06d13256f6854a2ea0e48",
+        "ledger_document_index": 3,
+        "original_body_sha256": "98d6626bcf2ae923fb8a905cef874bc3e086a42a71abc129a2e9471c0864bcb8",
+        "candidate_body_sha256": "97b72b595dbbbd2aa46e8ea5df04c1abc82d85e5a8ecfa355308f3dc8534b531",
+        "candidate_byte_length": 4826
+      },
+      "predecessor_keys": [],
+      "local_hold_records": [
+        {
+          "id": "3fe99b06bdf63298",
+          "source_field": "/claim_families/0/hold"
+        },
+        {
+          "id": "e2cddf3861ce9ddb",
+          "source_field": "/claim_families/1/hold"
+        },
+        {
+          "id": "c2b52a4d8f01626a",
+          "source_field": "/claim_families/2/hold"
+        },
+        {
+          "id": "ad45f020fbad0356",
+          "source_field": "/claim_families/3/hold"
+        },
+        {
+          "id": "3fe99b06bdf63298",
+          "source_field": "/additional_current_evidence_holds/0"
+        },
+        {
+          "id": "e2cddf3861ce9ddb",
+          "source_field": "/additional_current_evidence_holds/1"
+        },
+        {
+          "id": "c2b52a4d8f01626a",
+          "source_field": "/additional_current_evidence_holds/2"
+        },
+        {
+          "id": "ad45f020fbad0356",
+          "source_field": "/additional_current_evidence_holds/3"
+        }
+      ],
+      "effective_hold_ids": [
+        "3fe99b06bdf63298",
+        "ad45f020fbad0356",
+        "c2b52a4d8f01626a",
+        "e2cddf3861ce9ddb"
+      ],
+      "historical_gap_records": [
+        {
+          "id": "aad62dbf27ae9c5d",
+          "source_field": "/retained_historical_gaps/0"
+        },
+        {
+          "id": "dc1b63d0aea69192",
+          "source_field": "/retained_historical_gaps/1"
+        },
+        {
+          "id": "41ddb14212bd00ec",
+          "source_field": "/retained_historical_gaps/2"
+        }
+      ],
+      "effective_historical_gap_ids": [
+        "41ddb14212bd00ec",
+        "aad62dbf27ae9c5d",
+        "dc1b63d0aea69192"
+      ],
+      "predecessor_gate": "NO_BUILD_PREDECESSORS",
+      "predecessor_gate_source": {
+        "kind": "INTAKE_FALLBACK",
+        "path": "docs/atlas-genesis-requalification/s1-body-review-intake-81.json",
+        "git_blob_sha": "462f4538af5574f8896764bfa9db28b5ae40c0ca",
+        "document_key": "s1.runtime.maintenance_intent.l1",
+        "source_field": "/predecessor_gate"
+      },
+      "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+      "semantic_admission": "PENDING",
+      "counts": {
+        "local_hold_records": 8,
+        "local_unique_hold_ids": 4,
+        "effective_hold_ids": 4,
+        "local_historical_gap_records": 3,
+        "effective_historical_gap_ids": 3
+      }
+    },
+    {
+      "key": "s1.runtime.plugin.l1",
+      "layer": 1,
+      "need": "component",
+      "source": {
+        "commit": "a0e9ed5502203d2f30eb394c17236e7966da6743",
+        "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-92.json",
+        "ledger_git_blob_sha": "0d394c51ca68592efc5d459d3fa65698dfa56cd1",
+        "ledger_sha256": "2037274f99f8b2ebef60a0711a119f947d42280ea4f06d13256f6854a2ea0e48",
+        "ledger_document_index": 4,
+        "original_body_sha256": "9c3110e3b15b35e85285cab7f9440b6711110aaac8a1ca936c7ca86263c1e382",
+        "candidate_body_sha256": "2fdfda4c210dc7de2da99a64a6709f3dfa1a9590e46c3288dbcd559efc134abd",
+        "candidate_byte_length": 4240
+      },
+      "predecessor_keys": [],
+      "local_hold_records": [
+        {
+          "id": "b76397b8de730d6f",
+          "source_field": "/claim_families/0/hold"
+        },
+        {
+          "id": "0b3dacb4487fd597",
+          "source_field": "/claim_families/1/hold"
+        },
+        {
+          "id": "859a6d4fe5da3dae",
+          "source_field": "/claim_families/2/hold"
+        },
+        {
+          "id": "04b64658387e0085",
+          "source_field": "/claim_families/3/hold"
+        },
+        {
+          "id": "b76397b8de730d6f",
+          "source_field": "/additional_current_evidence_holds/0"
+        },
+        {
+          "id": "0b3dacb4487fd597",
+          "source_field": "/additional_current_evidence_holds/1"
+        },
+        {
+          "id": "859a6d4fe5da3dae",
+          "source_field": "/additional_current_evidence_holds/2"
+        },
+        {
+          "id": "04b64658387e0085",
+          "source_field": "/additional_current_evidence_holds/3"
+        }
+      ],
+      "effective_hold_ids": [
+        "04b64658387e0085",
+        "0b3dacb4487fd597",
+        "859a6d4fe5da3dae",
+        "b76397b8de730d6f"
+      ],
+      "historical_gap_records": [
+        {
+          "id": "bbdd920b99ab20d1",
+          "source_field": "/retained_historical_gaps/0"
+        },
+        {
+          "id": "7c7fbb184e778327",
+          "source_field": "/retained_historical_gaps/1"
+        }
+      ],
+      "effective_historical_gap_ids": [
+        "7c7fbb184e778327",
+        "bbdd920b99ab20d1"
+      ],
+      "predecessor_gate": "NO_BUILD_PREDECESSORS",
+      "predecessor_gate_source": {
+        "kind": "INTAKE_FALLBACK",
+        "path": "docs/atlas-genesis-requalification/s1-body-review-intake-81.json",
+        "git_blob_sha": "462f4538af5574f8896764bfa9db28b5ae40c0ca",
+        "document_key": "s1.runtime.plugin.l1",
+        "source_field": "/predecessor_gate"
+      },
+      "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+      "semantic_admission": "PENDING",
+      "counts": {
+        "local_hold_records": 8,
+        "local_unique_hold_ids": 4,
+        "effective_hold_ids": 4,
+        "local_historical_gap_records": 2,
+        "effective_historical_gap_ids": 2
+      }
+    }
+  ],
+  "hold_pool": [
+    {
+      "id": "000c569a2b9357bf",
+      "sha256": "000c569a2b9357bf6428263ccf249cb78bac95ccdcfc5165052f4ce4fc9b7991",
+      "value_type": "string",
+      "value": "Verify exact application adoption and migration behavior separately.",
+      "category": "RECORDED_LIMITATION_NOT_SEMANTICALLY_RESOLVED",
+      "recorded_origin_count": 16
+    },
+    {
+      "id": "02ffe42af04c8c7b",
+      "sha256": "02ffe42af04c8c7bec8ac85a10c6a405b315dab6dd56bbae208f89cb5d56764a",
+      "value_type": "string",
+      "value": "Identical fixture/test identities do not establish execution or broader specification support.",
+      "category": "RECORDED_LIMITATION_NOT_SEMANTICALLY_RESOLVED",
+      "recorded_origin_count": 18
+    },
+    {
+      "id": "04b64658387e0085",
+      "sha256": "04b64658387e00853acb50d5bb52891b705ce4dc05977c2a4fc44dd53d7957f2",
+      "value_type": "string",
+      "value": "Generated schema and TypeScript configuration changes require consumer validation; preserve legacy/current wire distinction.",
+      "category": "RECORDED_LIMITATION_NOT_SEMANTICALLY_RESOLVED",
+      "recorded_origin_count": 18
+    },
+    {
+      "id": "09c0a5b83f902878",
+      "sha256": "09c0a5b83f90287885406be6a30157e85e96611dec377c73ecd940ea1648accd",
+      "value_type": "string",
+      "value": "Require actual request-admission, transport, cancellation and retry regression receipts.",
+      "category": "RECORDED_LIMITATION_NOT_SEMANTICALLY_RESOLVED",
+      "recorded_origin_count": 18
+    },
+    {
+      "id": "0b3dacb4487fd597",
+      "sha256": "0b3dacb4487fd597c2f616feb828687bcb5cf1f43b7330f0b431bb3f631ed4e9",
+      "value_type": "string",
+      "value": "Matching source identities preserve original declaration scope only.",
+      "category": "RECORDED_LIMITATION_NOT_SEMANTICALLY_RESOLVED",
+      "recorded_origin_count": 18
+    },
+    {
+      "id": "1389462a890f65a8",
+      "sha256": "1389462a890f65a8227490fa90f9748d5863eb7cdbe0b6a637d63bb3c57dcc5b",
+      "value_type": "string",
+      "value": "Identical fixture/test identities are not evidence of execution.",
+      "category": "RECORDED_LIMITATION_NOT_SEMANTICALLY_RESOLVED",
+      "recorded_origin_count": 16
+    },
+    {
+      "id": "14c73f0ee34e4e9c",
+      "sha256": "14c73f0ee34e4e9c9b77eaba15995c2b57d57cbf869fb6986d74eeca91064e1d",
+      "value_type": "string",
+      "value": "Require current integration and controlled regression evidence before stronger operational claims.",
+      "category": "RECORDED_LIMITATION_NOT_SEMANTICALLY_RESOLVED",
+      "recorded_origin_count": 18
+    },
+    {
+      "id": "21eb23feece3c4c1",
+      "sha256": "21eb23feece3c4c1fae54e98d7e4adb6407fdcfdf1e0b860f3df26249e2fe50b",
+      "value_type": "string",
+      "value": "Verify actual execution integration and caller/guard applicability; no general isolation guarantee.",
+      "category": "RECORDED_LIMITATION_NOT_SEMANTICALLY_RESOLVED",
+      "recorded_origin_count": 18
+    },
+    {
+      "id": "3fe03e30984653b9",
+      "sha256": "3fe03e30984653b92756e18fd2bd8071c9ba77f70098f69e06d594c5c8860bc7",
+      "value_type": "string",
+      "value": "Historical guide route inventory is not current Core routing evidence.",
+      "category": "RECORDED_LIMITATION_NOT_SEMANTICALLY_RESOLVED",
+      "recorded_origin_count": 18
+    },
+    {
+      "id": "3fe99b06bdf63298",
+      "sha256": "3fe99b06bdf6329855771b17fe8a545e8b964ea1ddf1265ae7df1322bb25faa0",
+      "value_type": "string",
+      "value": "Authored operational guidance only; actual hosted lifecycle, permissions and CI receipts require separate evidence.",
+      "category": "RECORDED_LIMITATION_NOT_SEMANTICALLY_RESOLVED",
+      "recorded_origin_count": 13
+    },
+    {
+      "id": "435ca274beedd4f2",
+      "sha256": "435ca274beedd4f20df6349966932e44e8e3cc4840f7c79c9bb187a5940ab082",
+      "value_type": "string",
+      "value": "Verify current authority, request lifecycle and tool behavior; preserve distinction between pending decisions and running work.",
+      "category": "RECORDED_LIMITATION_NOT_SEMANTICALLY_RESOLVED",
+      "recorded_origin_count": 13
+    },
+    {
+      "id": "4b984b5a46103092",
+      "sha256": "4b984b5a461030928dc0af8b034e051a117fe33c5cdd47ee92aff83ae4e54bb2",
+      "value_type": "string",
+      "value": "Verify current consumer use, dependency behavior and platform execution.",
+      "category": "RECORDED_LIMITATION_NOT_SEMANTICALLY_RESOLVED",
+      "recorded_origin_count": 16
+    },
+    {
+      "id": "4de5584a12d27eb9",
+      "sha256": "4de5584a12d27eb9bab4daf0a576cdfd3c7d90b98f78fa6a2d14495f3db8547a",
+      "value_type": "string",
+      "value": "Shared schema declaration equivalence and actual consumer behavior remain delegated.",
+      "category": "RECORDED_LIMITATION_NOT_SEMANTICALLY_RESOLVED",
+      "recorded_origin_count": 18
+    },
+    {
+      "id": "5c5dd1c75bf78d84",
+      "sha256": "5c5dd1c75bf78d84f3f654f280ac312f76f9a4d51cd74c85e0637aca71f7809e",
+      "value_type": "string",
+      "value": "Controlled deterministic replay and redaction evidence required; no comprehensive security or fidelity guarantee.",
+      "category": "RECORDED_LIMITATION_NOT_SEMANTICALLY_RESOLVED",
+      "recorded_origin_count": 16
+    },
+    {
+      "id": "6697d0f92dee9cba",
+      "sha256": "6697d0f92dee9cba485239bdcbb3ba8cffde88fe2aa1bcb5a0572030411eaa5b",
+      "value_type": "string",
+      "value": "No new tool execution or authority inferred from matching source identities.",
+      "category": "RECORDED_LIMITATION_NOT_SEMANTICALLY_RESOLVED",
+      "recorded_origin_count": 18
+    },
+    {
+      "id": "69ec733e897bec57",
+      "sha256": "69ec733e897bec5798fd01e33371ce7d2a2526d49a193e452bb5b599e0baa9ed",
+      "value_type": "string",
+      "value": "Require current controlled protocol and terminal-event conformance, including changed branches.",
+      "category": "RECORDED_LIMITATION_NOT_SEMANTICALLY_RESOLVED",
+      "recorded_origin_count": 18
+    },
+    {
+      "id": "6e029b9daabd4163",
+      "sha256": "6e029b9daabd4163e5b9652787cab8ba4eaf56c7cf4df9de30a2d7e0b3905474",
+      "value_type": "string",
+      "value": "Check real publication, installation, scope and configuration ownership.",
+      "category": "RECORDED_LIMITATION_NOT_SEMANTICALLY_RESOLVED",
+      "recorded_origin_count": 13
+    },
+    {
+      "id": "753cc16555c3750c",
+      "sha256": "753cc16555c3750cbb2067f28502cf72e3a31809d47e420ae4c0d022539c53e9",
+      "value_type": "string",
+      "value": "Controlled transaction/failure/query evidence remains required.",
+      "category": "RECORDED_LIMITATION_NOT_SEMANTICALLY_RESOLVED",
+      "recorded_origin_count": 16
+    },
+    {
+      "id": "7b8183f5ef09fea3",
+      "sha256": "7b8183f5ef09fea3a419f59ec474a190c60257f3c03a185911331a69bc106567",
+      "value_type": "string",
+      "value": "No platform custody, live credential handling, backup recovery or upstream connection execution inferred.",
+      "category": "RECORDED_LIMITATION_NOT_SEMANTICALLY_RESOLVED",
+      "recorded_origin_count": 13
+    },
+    {
+      "id": "81cceb5994322403",
+      "sha256": "81cceb5994322403f2a1952e51192e09d111d02c14d56dae428df9dd3521b17a",
+      "value_type": "string",
+      "value": "Preserve recording versus replay and gap ownership; no live calls or fixture regeneration.",
+      "category": "RECORDED_LIMITATION_NOT_SEMANTICALLY_RESOLVED",
+      "recorded_origin_count": 16
+    },
+    {
+      "id": "84844d605667c7dd",
+      "sha256": "84844d605667c7dd57ceb7a2937f16f7143d8de8415ddd30ba4afa51f1fcc4db",
+      "value_type": "string",
+      "value": "Verify chronology, lifecycle and consumer behavior using controlled fixtures.",
+      "category": "RECORDED_LIMITATION_NOT_SEMANTICALLY_RESOLVED",
+      "recorded_origin_count": 16
+    },
+    {
+      "id": "859a6d4fe5da3dae",
+      "sha256": "859a6d4fe5da3daeadd176e770a597fc690d047a9c54e60f9afdd0365652e619",
+      "value_type": "string",
+      "value": "Matching declarations do not qualify actual host disposal/reload or provider behavior.",
+      "category": "RECORDED_LIMITATION_NOT_SEMANTICALLY_RESOLVED",
+      "recorded_origin_count": 18
+    },
+    {
+      "id": "8ef5c36cca6d8806",
+      "sha256": "8ef5c36cca6d8806ae577da554e9ab072508e4a93595ee1ffa40895648dcacdd",
+      "value_type": "string",
+      "value": "New delegated string/native-regex behavior, execution limits and controlled conformance tests remain open.",
+      "category": "RECORDED_LIMITATION_NOT_SEMANTICALLY_RESOLVED",
+      "recorded_origin_count": 18
+    },
+    {
+      "id": "9fd8d1cd0fbaf848",
+      "sha256": "9fd8d1cd0fbaf8483c45e73ceb33a6d6c10fadb1c4f148e29ad3a43a462c393f",
+      "value_type": "string",
+      "value": "No current application integration or dependency-graph census established.",
+      "category": "RECORDED_LIMITATION_NOT_SEMANTICALLY_RESOLVED",
+      "recorded_origin_count": 16
+    },
+    {
+      "id": "a20ed2c1ec7da56b",
+      "sha256": "a20ed2c1ec7da56b43bf6f4ad02d8d44d70e20b79e957eedd93c8ed8edc540ee",
+      "value_type": "string",
+      "value": "Keep draft and historical call-site paths distinct from current exports and observed execution.",
+      "category": "RECORDED_LIMITATION_NOT_SEMANTICALLY_RESOLVED",
+      "recorded_origin_count": 18
+    },
+    {
+      "id": "a2deb0aa543a6ef2",
+      "sha256": "a2deb0aa543a6ef287f31ca0d816b1c6742dad5d5dad6c5703a3c590dc68ff43",
+      "value_type": "string",
+      "value": "Verify new host/driver contract and dependency adoption; documentation alone does not establish runtime coverage.",
+      "category": "RECORDED_LIMITATION_NOT_SEMANTICALLY_RESOLVED",
+      "recorded_origin_count": 18
+    },
+    {
+      "id": "ad45f020fbad0356",
+      "sha256": "ad45f020fbad03564359429691f5a6c318814d582aca6c2cef470124d720f6fe",
+      "value_type": "string",
+      "value": "Require authored-schema, generation and consumer evidence.",
+      "category": "RECORDED_LIMITATION_NOT_SEMANTICALLY_RESOLVED",
+      "recorded_origin_count": 13
+    },
+    {
+      "id": "b76397b8de730d6f",
+      "sha256": "b76397b8de730d6f03c1d4f54b7a08e63f0374b5e8132bda1367b9a84ad39911",
+      "value_type": "string",
+      "value": "New metadata export delegates implementation and resolution; no host enforcement or loading evidence.",
+      "category": "RECORDED_LIMITATION_NOT_SEMANTICALLY_RESOLVED",
+      "recorded_origin_count": 18
+    },
+    {
+      "id": "c2b52a4d8f01626a",
+      "sha256": "c2b52a4d8f01626a6ff0be4ac619a3ba8fc70eea95b31b560d9ab97e43a84ced",
+      "value_type": "string",
+      "value": "Declared configuration and exports do not establish build, installation or shipped design adoption.",
+      "category": "RECORDED_LIMITATION_NOT_SEMANTICALLY_RESOLVED",
+      "recorded_origin_count": 13
+    },
+    {
+      "id": "c66955b71583949c",
+      "sha256": "c66955b71583949c3d7c5bde3dc59ebcf420d095eac10404956c2687e39ba387",
+      "value_type": "string",
+      "value": "Original config documentation/schema discrepancy remains unresolved pending current decoder evidence.",
+      "category": "RECORDED_LIMITATION_NOT_SEMANTICALLY_RESOLVED",
+      "recorded_origin_count": 13
+    },
+    {
+      "id": "cc0d9c3d35b6de9f",
+      "sha256": "cc0d9c3d35b6de9f7bb915dbd773ea9e9a52f66670da6f9b871e3bf30e59db2d",
+      "value_type": "string",
+      "value": "Verify actual packed-consumer/export behavior and current dependency compatibility.",
+      "category": "RECORDED_LIMITATION_NOT_SEMANTICALLY_RESOLVED",
+      "recorded_origin_count": 16
+    },
+    {
+      "id": "cdfdf4aaac67a850",
+      "sha256": "cdfdf4aaac67a850df15d78504f0631b49072250589a452aa313f66650aeb4a2",
+      "value_type": "string",
+      "value": "Verify shared admission service, terminal completion, transport lifecycle and cancellation with controlled current evidence.",
+      "category": "RECORDED_LIMITATION_NOT_SEMANTICALLY_RESOLVED",
+      "recorded_origin_count": 18
+    },
+    {
+      "id": "d1e29389ea4d1139",
+      "sha256": "d1e29389ea4d1139ee21cde446b37b326b09e20ef4b09e4db8ffeeb9fdba90ff",
+      "value_type": "string",
+      "value": "Only the original sampled structural scope is retained; unread fixtures remain unobserved.",
+      "category": "RECORDED_LIMITATION_NOT_SEMANTICALLY_RESOLVED",
+      "recorded_origin_count": 16
+    },
+    {
+      "id": "d3abb38e18f6ec56",
+      "sha256": "d3abb38e18f6ec56ef88be4a7ce65f89b2af843336a320a22db7b3bc561f90f5",
+      "value_type": "string",
+      "value": "Identical test files are not executed tests; require applicable current evidence.",
+      "category": "RECORDED_LIMITATION_NOT_SEMANTICALLY_RESOLVED",
+      "recorded_origin_count": 18
+    },
+    {
+      "id": "d75e4b5c7664d851",
+      "sha256": "d75e4b5c7664d851f63f08c04a9dd1e23b5415dd86f4ddb30ffb6d7f84fd8617",
+      "value_type": "string",
+      "value": "Two changed test declarations require applicable execution receipts; matching declarations are not test passes.",
+      "category": "RECORDED_LIMITATION_NOT_SEMANTICALLY_RESOLVED",
+      "recorded_origin_count": 16
+    },
+    {
+      "id": "da032facba9ba99c",
+      "sha256": "da032facba9ba99c7c1f14564da71d379ace7cfd535019f2502704c534150764",
+      "value_type": "string",
+      "value": "Guide changes are authored intent; confirm current product, provider and UI behavior separately.",
+      "category": "RECORDED_LIMITATION_NOT_SEMANTICALLY_RESOLVED",
+      "recorded_origin_count": 13
+    },
+    {
+      "id": "e2cddf3861ce9ddb",
+      "sha256": "e2cddf3861ce9ddb269e1c39b3ca49d9c793035e5ae20dc579ae48445ede82c9",
+      "value_type": "string",
+      "value": "Historical path advisories are navigation aids, not current inventory or migration evidence.",
+      "category": "RECORDED_LIMITATION_NOT_SEMANTICALLY_RESOLVED",
+      "recorded_origin_count": 13
+    },
+    {
+      "id": "f9b7d743aca2b89b",
+      "sha256": "f9b7d743aca2b89bde593482f2ee3dc0e306ee4518e61291fab61895fbfb07c0",
+      "value_type": "string",
+      "value": "Unchanged facade identities are not evidence of deployed routing or remote availability.",
+      "category": "RECORDED_LIMITATION_NOT_SEMANTICALLY_RESOLVED",
+      "recorded_origin_count": 18
+    },
+    {
+      "id": "fc17baf26a826891",
+      "sha256": "fc17baf26a8268916bb021f0f330d797cf52ea6603ae2881b63cdf3d69e175cc",
+      "value_type": "string",
+      "value": "Root guidance delta is unrelated terminal attachment guidance; preserve package TODO as historical scope.",
+      "category": "RECORDED_LIMITATION_NOT_SEMANTICALLY_RESOLVED",
+      "recorded_origin_count": 18
+    }
+  ],
+  "historical_gap_pool": [
+    {
+      "id": "02adb5ae9b5d3eb2",
+      "sha256": "02adb5ae9b5d3eb2d1e520b451e3fce1d9ed500cda6b5e926f6f311583de3a27",
+      "value_type": "string",
+      "value": "Large OpenAPI fixture exceeds documented observer file-size limit.",
+      "category": "HISTORICAL_GAP_RETAINED",
+      "recorded_origin_count": 1
+    },
+    {
+      "id": "05e3d34bc1e7f9ac",
+      "sha256": "05e3d34bc1e7f9ac588918ca89a4a06362a4b839a412e385603cd818006d0a13",
+      "value_type": "string",
+      "value": "Host implementation of guide claims was not read in this unit.",
+      "category": "HISTORICAL_GAP_RETAINED",
+      "recorded_origin_count": 1
+    },
+    {
+      "id": "061765121b978bc1",
+      "sha256": "061765121b978bc1160c3da1884329ae12555328e60b8c1248f4d60878ec4d12",
+      "value_type": "string",
+      "value": "Node executeStream is explicitly unimplemented.",
+      "category": "HISTORICAL_GAP_RETAINED",
+      "recorded_origin_count": 1
+    },
+    {
+      "id": "06cfb899e6225653",
+      "sha256": "06cfb899e6225653b5f80a1618dd1694d87c168df5a0963682c8522e815c76ea",
+      "value_type": "string",
+      "value": "Selected interpreter paths and supporting structural scans do not establish full language conformance.",
+      "category": "HISTORICAL_GAP_RETAINED",
+      "recorded_origin_count": 1
+    },
+    {
+      "id": "07b21f7aaed4789b",
+      "sha256": "07b21f7aaed4789ba629bc9d160f0c7b0051e5842e1334120e369edb3536fab5",
+      "value_type": "string",
+      "value": "Recordings do not establish timing, backpressure, cancellation or bounded-memory fidelity.",
+      "category": "HISTORICAL_GAP_RETAINED",
+      "recorded_origin_count": 1
+    },
+    {
+      "id": "1083ff0b5ad8cb45",
+      "sha256": "1083ff0b5ad8cb45b8f160766b14d56b61196999b95ef4f3f2b5ffa9a304cd92",
+      "value_type": "string",
+      "value": "Generic adapter source does not establish Core startup, backup, restoration or after-commit policies.",
+      "category": "HISTORICAL_GAP_RETAINED",
+      "recorded_origin_count": 1
+    },
+    {
+      "id": "25ca417062356c51",
+      "sha256": "25ca417062356c51241f11a652f167a5f21753dd7e8b520ecd9074766bc84b5e",
+      "value_type": "string",
+      "value": "Query-builder parity and Node package consumer absence are not independently proved.",
+      "category": "HISTORICAL_GAP_RETAINED",
+      "recorded_origin_count": 1
+    },
+    {
+      "id": "3aa5e52fbe7ba3b8",
+      "sha256": "3aa5e52fbe7ba3b85d73637e08ae11ea44a1afb1fbc66a02a40d4e50a897c969",
+      "value_type": "string",
+      "value": "Remote compatibility and Core route admission are not established by facade source.",
+      "category": "HISTORICAL_GAP_RETAINED",
+      "recorded_origin_count": 1
+    },
+    {
+      "id": "41ddb14212bd00ec",
+      "sha256": "41ddb14212bd00ec52774e6de58ced71a1d215d564f561d270e433ffdf2866fb",
+      "value_type": "string",
+      "value": "No L2–L4, semantic verdict or Atlas runtime object is produced here.",
+      "category": "HISTORICAL_GAP_RETAINED",
+      "recorded_origin_count": 1
+    },
+    {
+      "id": "46a483d49c878681",
+      "sha256": "46a483d49c8786811e46dbca517fa4941d89f4d49a3373bd4ddecbd60b29b30c",
+      "value_type": "string",
+      "value": "Internal WebSocket helper has different chronology from public socket replay.",
+      "category": "HISTORICAL_GAP_RETAINED",
+      "recorded_origin_count": 1
+    },
+    {
+      "id": "5349939248ceb11f",
+      "sha256": "5349939248ceb11fc0e5bd5cd238bbd75d8186a3a047aa631d070355ed4f7e0b",
+      "value_type": "string",
+      "value": "Response-schema validation and adapter-enforced redirect policy are documented future work.",
+      "category": "HISTORICAL_GAP_RETAINED",
+      "recorded_origin_count": 1
+    },
+    {
+      "id": "5e00cbebf04acab1",
+      "sha256": "5e00cbebf04acab19f50a7b5564651adfb69018fa6cb7728c3cb6b36811dfad4",
+      "value_type": "string",
+      "value": "Session persistence, authorization and continuation require Core evidence.",
+      "category": "HISTORICAL_GAP_RETAINED",
+      "recorded_origin_count": 1
+    },
+    {
+      "id": "691725f07fe95a93",
+      "sha256": "691725f07fe95a93295bf2623fa3226e2882010b18e3c8133c0b3ff7e60bf98e",
+      "value_type": "string",
+      "value": "Selected schema/reducer inspection does not certify every variant.",
+      "category": "HISTORICAL_GAP_RETAINED",
+      "recorded_origin_count": 1
+    },
+    {
+      "id": "721abfcb3ebfc99c",
+      "sha256": "721abfcb3ebfc99ce71284a9223cd4f5ec7d7e5641645466a245b99c11e9f424",
+      "value_type": "string",
+      "value": "Large reference fixture remains unobserved; no network or test execution.",
+      "category": "HISTORICAL_GAP_RETAINED",
+      "recorded_origin_count": 1
+    },
+    {
+      "id": "778e36fcff973ae0",
+      "sha256": "778e36fcff973ae0f4613738c4741c4f3e1c0abc44aa792b8cbdeec75c8cd88a",
+      "value_type": "string",
+      "value": "Result-envelope bytes may exceed configured value/log payload budget.",
+      "category": "HISTORICAL_GAP_RETAINED",
+      "recorded_origin_count": 1
+    },
+    {
+      "id": "7c7fbb184e778327",
+      "sha256": "7c7fbb184e7783277bdf34b1e6ff2ff1a7c8059524f5e046a1c40a67e9b86672",
+      "value_type": "string",
+      "value": "Plan, current declarations and frozen compatibility types must remain distinct.",
+      "category": "HISTORICAL_GAP_RETAINED",
+      "recorded_origin_count": 1
+    },
+    {
+      "id": "a6af9c735644c673",
+      "sha256": "a6af9c735644c673a362d486583188ca94c636794cdcab6d96a12ede1a62ea69",
+      "value_type": "string",
+      "value": "No provider or product execution receipt.",
+      "category": "HISTORICAL_GAP_RETAINED",
+      "recorded_origin_count": 1
+    },
+    {
+      "id": "a87b55294897a03d",
+      "sha256": "a87b55294897a03dce2f7d99974ebc51a54787f88bf12d9d0c0030a5d524e181",
+      "value_type": "string",
+      "value": "Protocol and multimodal helpers were not exhaustively audited.",
+      "category": "HISTORICAL_GAP_RETAINED",
+      "recorded_origin_count": 1
+    },
+    {
+      "id": "aad62dbf27ae9c5d",
+      "sha256": "aad62dbf27ae9c5d56e897c18f34a6fe1e2ce156d09c7213725fdbf576f15653",
+      "value_type": "string",
+      "value": "Historical acceptance commands and completed labels are not current execution evidence.",
+      "category": "HISTORICAL_GAP_RETAINED",
+      "recorded_origin_count": 1
+    },
+    {
+      "id": "b86934e9cc4057c7",
+      "sha256": "b86934e9cc4057c70a428930ad9a6141e7899482f29609d5e41dd5d4f2744194",
+      "value_type": "string",
+      "value": "No declared test or fixture replay was executed.",
+      "category": "HISTORICAL_GAP_RETAINED",
+      "recorded_origin_count": 1
+    },
+    {
+      "id": "baa5ca3b333679af",
+      "sha256": "baa5ca3b333679af29acd5a3c58be20695aefd458349c77ff3100284be45429e",
+      "value_type": "string",
+      "value": "Host adapters and leaf-tool authorization remain external to this implementation proof.",
+      "category": "HISTORICAL_GAP_RETAINED",
+      "recorded_origin_count": 1
+    },
+    {
+      "id": "bbc0f6029f9aded4",
+      "sha256": "bbc0f6029f9aded4f98bd27b31f4f02cab88285344925a4cd65daab0efa83bcb",
+      "value_type": "string",
+      "value": "Thirty-nine assigned fixture/media sources are metadata-only in this unit.",
+      "category": "HISTORICAL_GAP_RETAINED",
+      "recorded_origin_count": 1
+    },
+    {
+      "id": "bbdd920b99ab20d1",
+      "sha256": "bbdd920b99ab20d15ac68cc7d2bbae74f465cd5956703feeddc4cb47d00abfe7",
+      "value_type": "string",
+      "value": "Host loader, ordering, cleanup, installation and permission implementation not established by package types.",
+      "category": "HISTORICAL_GAP_RETAINED",
+      "recorded_origin_count": 1
+    },
+    {
+      "id": "c3744d5a3a6ae98a",
+      "sha256": "c3744d5a3a6ae98a5f665ea62deff9cdb99af0d55e59c5b62ae7d846dc41d155",
+      "value_type": "string",
+      "value": "No build, packed-consumer, replay or network execution receipt.",
+      "category": "HISTORICAL_GAP_RETAINED",
+      "recorded_origin_count": 1
+    },
+    {
+      "id": "cab4abfbb8bc153b",
+      "sha256": "cab4abfbb8bc153bd44789e3731095d3fe270215831f903fb64b2ab14c0ef3c9",
+      "value_type": "string",
+      "value": "Config unknown-key behavior differs in documentary/schema surfaces and needs decoder evidence.",
+      "category": "HISTORICAL_GAP_RETAINED",
+      "recorded_origin_count": 1
+    },
+    {
+      "id": "dc1b63d0aea69192",
+      "sha256": "dc1b63d0aea69192e6e23c521fbe0f879f83d9547e3f93f76d6463dd56d8da10",
+      "value_type": "string",
+      "value": "Generated schema publisher and Core migration implementation are outside this source subset.",
+      "category": "HISTORICAL_GAP_RETAINED",
+      "recorded_origin_count": 1
+    }
+  ],
+  "limits": [
+    "All 69 bodies, candidate digests, original metadata, historical approvals and prior ledgers remain unchanged.",
+    "Only build-dependency edges participate in closure; navigation, source references and same-domain names do not create edges.",
+    "No J1/J2 judgment, semantic PASS, product test, CI, binding, publication, activation or maintenance operation is issued or inferred.",
+    "This closes documentary propagation gaps only; all substantive holds and independent gates retain their existing scope."
+  ],
+  "state": "PRESERVED_NOT_CLEARED"
+}
