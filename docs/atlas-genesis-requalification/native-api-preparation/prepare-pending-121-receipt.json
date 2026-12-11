@@ -1,0 +1,47 @@
+{
+  "schema": "genesis-native-operation/v1",
+  "operation": "prepare",
+  "phase": "API_INPUT_QUALIFICATION_WITH_THREE_EXPLICIT_PENDING_REVIEW_BLOCKS",
+  "argv": [
+    "/workspace/scratch/62607db8922a/gene9/_inputs/genesis-linux-runtime/orchestra-genesis",
+    "prepare",
+    "/workspace/scratch/62607db8922a/gene9/_runtime/s1-api-prepare",
+    "genesis-api/native-package-pending-121.json",
+    "/workspace/scratch/62607db8922a/gene9/_work/native-api-pending-prepared.json"
+  ],
+  "cwd": "/workspace/scratch/62607db8922a/gene9",
+  "exit_code": 0,
+  "duration_seconds": 6.912,
+  "stdout_sha256": "0ec84c0788beb5135436deb2560286eef043f8c1cffc9ebe2456278a1c7b9b91",
+  "stdout_bytes": 429920,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_bytes": 0,
+  "candidate_written": true,
+  "product_tests": "NOT_RUN",
+  "runtime_binding": "NONE",
+  "publication": "NOT_RUN",
+  "native_admissions": 0,
+  "candidate_id": "ba1fb031c65a8866597acd6b35eabd821cadfde23d1a90e79bd8d27882fa7779",
+  "observed_head": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "criteria_count": 51,
+  "entry_count": 9,
+  "observation_count": 673,
+  "reference_count": 12,
+  "candidate_sha256": "15875ef0e24a538cd936d97aa786c3dc6906895ab88cc01593269b44f49b6a34",
+  "candidate_byte_length": 536193,
+  "implementation": {
+    "adapter": "07c8103ef3809ff6d91e8678fa4193e397706a93f7705fc990aaa29d32d44a84",
+    "format": "fe68c090812df6c15fc2dab9d36ec79315e8198908bc7e8570859454da600e21",
+    "io": "04d04c1ad64d5f8f916d5416df650d23e13aba997ad19baf78e6ec32e9397983",
+    "binding": "ef424a0b5bdb9590f48b8b21b418de1aa033189578790c0bb93a92e1c1d38021"
+  },
+  "expected_entry_inputs_match": true,
+  "expected_observation_count_matches": true,
+  "source_revision_matches": true,
+  "transport_sha256_matches": true,
+  "blocked_body_keys_preserved_in_input": [
+    "s1.api.schema-contracts",
+    "s1.api.session-contract",
+    "s1.api.surface-disposition"
+  ]
+}

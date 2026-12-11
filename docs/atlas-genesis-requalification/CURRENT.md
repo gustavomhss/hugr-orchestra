@@ -1,3 +1,16 @@
+# Current native execution — API preparation completed (2026-12-11)
+
+**The real pinned Linux companion completed the first isolated native `prepare`: nine entries, 673 actual input observations, exit 0 and no stderr.** Candidate `ba1fb031c65a8866597acd6b35eabd821cadfde23d1a90e79bd8d27882fa7779` preserves three explicit blocked results for the still-pending S1-121 bodies. Current documentary progress remains six paired passes out of 69 S1 bodies; native admissions remain zero.
+
+- `native-api-preparation/native-package-pending-121.json` is the exact transport used at runtime path `genesis-api/native-package-pending-121.json`. Its assembly inputs are frozen at `3204a7fd8523aa642c8ab1be9a1b592fe7c7d4e8`. `prepared-pending-121.json`, `prepare-pending-121.stdout.json` and `prepare-pending-121-receipt.json` preserve the real candidate file, actual stdout and invocation/result separately. This operation took 6.912 seconds; it was a native data operation, not a product test or current-branch CI run.
+- Runtime observed HEAD and source revision are both C=`96f273df8a5896e6aef0343b60d5a424ba5e2f66`. All four returned implementation identities match the currently shipped companion manifest for runtime R=`34da8aa2aa2685324894aa3f8c52cfcf6d525b12`.
+- `prepare-pending-121-verification.json` confirms nine exact frozen body byte matches, all 312 unique current source hashes, all 662 original file/membership key mappings, all 517 original historical source occurrences and all 77 supplemental current occurrences. Runtime supplied the 651 file versions and 22 membership versions; none was synthesized from transport SHA256.
+- `prepare-pending-121-public-cas-results.json` captures the nine actual public CAS result records. Schema, Session and Surface remain `blocked`; their historical judgments are retained as historical evidence only. The original 50-criterion contract is unchanged, with the runtime adding its binding criterion for a total of 51 IDs. This is not 51 passed decisions.
+- `oracle-custody.json` records exact opaque materialization of the original 2,490-byte oracle index by the custodian. Root did not open its contents or its private CAS body.
+- S1-121 continues with the same persistent J1/J2 pair and the same frozen review input. No binding approval, governed publication, reader/consumer result, current guard success, production activation or merge was created by `prepare`. The candidate's pending blocks must remain until actual new evidence and decisions justify a new candidate; the existing record must not be relabeled as an admitted result.
+
+## Preserved preparation and review history
+
 # Current execution — native API input preparation (2026-12-11)
 
 The nine API L1 bodies now have an exact assembly and a verified isolated source carrier for the next native operation. **Current review progress remains six actual paired documentary passes out of 69 S1 bodies; S1-121 is still under actual same-pair review. Native prepare, binding and admission remain NOT_RUN/NONE at this checkpoint.**

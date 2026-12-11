@@ -1,0 +1,37 @@
+{
+  "schema": "genesis.oracle.materialization-custody.v1",
+  "state": "ORIGINAL_BYTES_MATERIALIZED_FOR_FUTURE_CAS_PREPARE_ONLY",
+  "recorded_at_utc": "2026-12-11T18:13:11.094046+00:00",
+  "source": {
+    "repository": "gustavomhss/hugr-orchestra",
+    "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/oracle-index.json",
+    "git_blob_sha1": "ffbbc9a1bbcf9fefb335caecaa8f3949ce05d58b",
+    "sha256": "99a85fae87218a021642a66a26335c9ef1bedc86f5baeea28951e820de701618",
+    "bytes": 2490
+  },
+  "retrieval_provenance": {
+    "method": "Existing exact-byte custodian cache originally retrieved using GitHub MCP; hashes and Git blob recomputed before opaque copy",
+    "original_cache": "_work/review118-private/oracle-index.json",
+    "original_fetch_receipt": "_work/review118-private/oracle-index-fetch-receipt.json",
+    "original_mcp_response": "_work/review118-private/oracle_index_fetch-mcp-response.json"
+  },
+  "materialization": {
+    "carrier_root": "/workspace/scratch/62607db8922a/gene9/_runtime/s1-api-prepare",
+    "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/oracle-index.json",
+    "absolute_path": "/workspace/scratch/62607db8922a/gene9/_runtime/s1-api-prepare/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/oracle-index.json",
+    "previous_state": "ABSENT",
+    "readback_equal": true,
+    "sha256": "99a85fae87218a021642a66a26335c9ef1bedc86f5baeea28951e820de701618",
+    "git_blob_sha1": "ffbbc9a1bbcf9fefb335caecaa8f3949ce05d58b",
+    "bytes": 2490
+  },
+  "authorization": "Explicit ROOT instruction permits exact opaque materialization of original oracle_ref in isolated carrier; no content disclosed to ROOT",
+  "limits": [
+    "Custody boundary is instructional and contextual; filesystem is shared, not technically isolated.",
+    "No oracle case, criterion, response, source index or candidate was modified.",
+    "No prepare, binding, publication, execution, admission or runtime observation was performed.",
+    "No new input was transmitted to judges by this materialization."
+  ],
+  "reserved_content_included": false
+}
