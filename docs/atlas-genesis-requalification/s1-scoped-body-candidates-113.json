@@ -1,0 +1,414 @@
+{
+  "schema": "genesis-s1-scoped-body-candidates/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "original_package": {
+    "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/native-package-final-o7.json",
+    "git_blob_sha": "fc633d72050be6a6868efe83670409a4eb5ecb3e"
+  },
+  "intake": {
+    "path": "docs/atlas-genesis-requalification/s1-body-review-intake-81.json",
+    "git_blob_sha": "462f4538af5574f8896764bfa9db28b5ae40c0ca"
+  },
+  "routing": {
+    "path": "docs/atlas-genesis-requalification/s1-shared-source-routing-61.json",
+    "git_blob_sha": "0f070907138762ce8dd160bdcc98edd0ff1d0b29"
+  },
+  "effective_notes": {
+    "path": "docs/atlas-genesis-requalification/s1-effective-delta-index-81.json",
+    "git_blob_sha": "3f7a98631b47d32122dbe636382a81ae0939a670"
+  },
+  "evidence_commit": "7f16a55fbdeb85402e3b8df20b6dfceb8ac7ba3c",
+  "counts": {
+    "body_candidates": 1,
+    "reference_occurrences": 1,
+    "exact_patches": 7,
+    "claims": 1,
+    "original_body_sha256_verified": 1
+  },
+  "documents": [
+    {
+      "key": "s1.subslice04.maintenance",
+      "layer": 4,
+      "need": "maintenance",
+      "original": {
+        "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/selected/bodies/s1.subslice04.maintenance.md",
+        "git_blob_sha": "420959643029c286030f2cef684f0bbc63795c3b",
+        "sha256": "ce0f86d365df573cf89218da7fee86009d1a37c65c775735c02a68079d38160e",
+        "byte_length": 10033
+      },
+      "candidate": {
+        "encoding": "utf-8",
+        "sha256": "70a0158fdde3d448b9f7e56b092a7625fb8d0156e571a3301cd8272192b7f884",
+        "byte_length": 14158,
+        "body": "# L4 — procedimento local de ownership e manutenção\n\n**Limite temporal e de autoridade:** o texto e os aceites originais abaixo pertencem à produção histórica no pin 1cde2ff7a71bcf7aecb5d030917b577165135d38. Os deltas rotulados derivam dos candidatos de build preparados no baseline 96f273df8a5896e6aef0343b60d5a424ba5e2f66; todos permanecem não admitidos. A única referência direta é AGENTS.md, com notas anteriores reutilizadas. Gate BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION preservado. Sem nova leitura direta de fonte produtiva, julgamento semântico, execução, binding, publicação ou ativação; limites e gaps históricos continuam aplicáveis.\n\n`s1.subslice04.maintenance` · `orchestra.s1` · fonte API/Core `1cde2ff7a71bcf7aecb5d030917b577165135d38`.\n\nEste procedimento histórico orienta manutenção das fronteiras Schema/Protocol/Server/Client/SDK/gerador e dos contratos Core locais. Sua base original era L3 revisão 3 e conhecimento aceito, incluindo três L1 Core. Os sete predecessores atuais são candidatos não admitidos; este L4 não fornece autorização operacional nem transforma a base histórica em manual corrente aprovado. Regras de consulta/manutenção são normativas; resultados de execução pertencem a recibos vinculados ao candidato e à operação.\n\n## 1. Consultar pouco, pela porta real\n\n**Delta atual delimitado (derivado, não admitido):** O L3 integrado preparado e os predecessores retêm manifesto aceito, inputs e contratos atuais como precondições. A consulta e os tetos por caso abaixo são contratos históricos, não medições do leitor atual; nenhum index/read foi realizado. O gerado atual requerido de 485.537 bytes conserva hold de observer e binding completo. Não usar split, truncamento ou fonte substituta para contornar esse hold, nem presumir que o L3 recém-preparado já possa ser consumido como conhecimento atual.\n\nDelimite a mudança/pergunta, o candidato, o conhecimento necessário e o limite do caso público. Consulte `ownership.index` real no `scope` `orchestra.s1` e selecione pelo `need`: `maintenance` para este procedimento, `component` para contratos locais, `flow` para impacto integrado. Confira a entrada retornada; não suponha que o pacote já esteja disponível no leitor.\n\nUse `ownership.read` real com o mesmo `scope`, **`key` ou `need` como seletor**, e `maxBytes` finito dentro do saldo do caso. Com a chave exata já conhecida, pode ler diretamente, sem percorrer todas as camadas. `s1.subslice04.local-contracts` oferece o mapa local; `s1.subslice04.integrated-impact` decide impacto e comparação de resultados; abra um L1 específico somente se faltar a profundidade necessária. Pare quando o conhecimento exigido estiver sustentado.\n\nNos casos congelados O3/P1/V1/F1/A1/M1/M2, o teto é 2 index, 6 reads e 80.000 bytes de corpos. D01–D09 e D11–D13 têm 2/3/30.000; D10 tem 2/3/100.000. O1/O2 são apoio histórico: 1/2/24.000 e 2/4/60.000, respectivamente. São limites totais por caso, não metas de consumo nem novos limites universais do runtime. Registre consultas, respostas, versões e bytes; evite revisitas mesmo se a navegação contiver ciclos.\n\n**Miss:** registre scope/seletor e a necessidade sem suporte; ausência de resultado não prova ausência de fonte. **Truncamento:** não trate o fragmento como completo; use consulta mais específica ou corpo menor disponível no índice, respeitando o saldo. Se o necessário continuar ausente/truncado, aplique HOLD. Porta, política, store ou projeção indisponíveis são precondições ausentes: não invente CLI/ator/política e não substitua `ownership.read` por fonte ou Markdown para reconstruir entendimento.\n\nCada leitura atual deve vincular versões exatas a um manifesto aceito do escopo e fechamento das dependências, válido para inputs/contratos atuais. Sem esse vínculo, HOLD; histórico deve ser rotulado como histórico. Hash de transporte não é CAS nem `OwnershipInput.version`. A edição posterior de fonte não substitui essa obtenção prévia do conhecimento.\n\n## 2. Localizar a autoridade da mudança\n\n**Delta atual delimitado (derivado, não admitido):** Aplicar a tabela histórica somente com a qualificação correspondente: os candidatos API registram Activity/Inbox e middlewares de Location distintos, Session recovery/reconciliation e novos conflitos, campos wire opcionais e eventos duráveis acrescentados. Schema mantém distinção ausência/desconhecido; declarações não provam execução ou migração. As observações atuais de create/hooks/retry e runner continuam targeted em S1-R-0950/S1-R-0988, e PTY S1-R-1839 não qualifica o outbox delegado. Uma referência de navegação não concede autoridade nem satisfaz um gate de build.\n\n| Necessidade | Consulta e decisão |\n| --- | --- |\n| Tipo compartilhado/campo opcional | L2 → `s1.api.schema-contracts`: alterar a autoridade canônica Schema quando ela possui o DTO; distinguir ausência, `undefined`, `null` e valor. `optional` filtra `undefined`; isso não define sozinho defaults ou compatibilidade histórica. |\n| Pedido, resposta ou erro HTTP | L2 → `s1.api.session-contract`/`s1.api.server-edge`: localizar Protocol e o adapter Server. Para `session.prompt`, conferir declaração e encaminhamento pelo handler, resposta `Admitted` e mapeamentos específicos; usar também os três L1 Core aceitos para distinguir admissão, execução e persistência. |\n| Cliente e fronteiras | `s1.api.boundaries`/`s1.api.client-projection`: manter Schema/Protocol compartilhados; rejeitar imports runtime Core/Server no Client. A composição desses serviços pertence a Server/SDK. Conferir Promise wire e Effect decodificado, incluindo envelopes: só `{data: A}` exato é desembrulhado. |\n| Receita/nome/omissão/gerador | `s1.api.codegen`: Client possui `src/contract.ts` e `script/build.ts`; `tooling/httpapi-codegen` possui compilação/emissão/escrita. Receita alterada exige análise mesmo quando API ou bytes públicos parecem iguais. |\n| Admissão/retry, execução ou dados duráveis | L3 → `s1.core.session-admission`, `s1.core.session-execution`, `s1.core.persistence`: usar os contratos já aceitos de identidade/wake/promoção, coordenação local e EventV2. Pedir complemento somente para requisito fora desses limites. |\n\nRecorra ao índice quando faltar a entrada do assunto e conserve seus gaps. Com a chave vinculada, consulte diretamente a profundidade necessária. Um gap obrigatório vira complemento inferior delimitado e julgado antes do claim dependente; não inicia releitura geral. Claims históricos `RETIRED_EXTRA_CLAIM` continuam retirados, sem resolução por fonte.\n\n## 3. Alterar e verificar o candidato autorizado\n\n**Delta atual delimitado (derivado, não admitido):** Este lote apenas prepara corpos. As verificações abaixo permanecem obrigações de um candidato autorizado futuro, sem geração, teste, provider, migração ou edição produtiva agora. Incluir a semântica declarada de optional undefined e query/payload vazios, os splits Atlas/Models/Activity e a retirada do teto fixo SSE ao escolher casos aplicáveis; paridade e memória limitada não foram demonstradas. Para Session, distinguir recovery input e wake SQL local; para execução, opções interrupt/exclusive, retenção de follow-up por padrão e composição host. Para persistência, conferir a transação atual de migration e os helpers EventV2, em vez de reutilizar ordem histórica de ramos/backup como prova atual.\n\n1. Fixe os inputs/contratos e o delta, incluindo adições, remoções e intenção/documentação ou receita alteradas. Identifique consumidores e conhecimento afetados; não confunda imports de produto com dependências de construção.\n2. Ajuste a autoridade identificada e a implementação/delegação pertinente. Mantenha tipos compartilhados canônicos e erros locais explícitos. Para novo campo de prompt, verifique se altera o JSON canônico/delivery da identidade de retry ou a consistência da projeção; `promptContext` e instante de criação pertencem a esta última. `resume:false` suprime o wake daquela chamada. Use L3 e os três L1 Core aceitos; reserve o handoff para semântica que exceda esses contratos.\n3. Para mudança pública pertinente de Protocol/Server HttpApi, use a geração oficial: em `packages/client`, `bun run generate`. Mudança da receita deve revalidar seus produtos. Não edite manualmente `src/generated`/`src/generated-effect`; confira os outputs e manifestos pertencentes ao gerador. Falha por schema não suportado requer corrigir a entrada/receita autorizada, sem fabricar codec ou substituir gerados à mão.\n4. Em `packages/client`, `bun run check:generated` executa geração e diff dos dois diretórios. Registre revisão, comando e resultado; existência do script ou igualdade aparente dos arquivos não é freshness comprovada.\n5. Selecione os gates reais conforme `AGENTS.md` aplicável e o delta: testes de produto **somente em GitHub Actions**, typechecks dos pacotes afetados e guards. O contrato fixado cita `bun run check:guards --base origin/dev`; use o candidato/base pertinentes e não invente variantes ou nomes de workflows. Registre o que rodou, falhou ou falta. Testes lidos, build local e PASS de conteúdo não substituem CI, prova de browser ou binding runtime.\n\n## 4. Atualizar conhecimento sem reconstruir independentes\n\n**Delta atual delimitado (derivado, não admitido):** O novo L3 integrated-impact e os outros seis predecessores estão vinculados por identidade de candidato e continuam não admitidos. Os sete gates e todos os holds herdados são mantidos; não houve resultado canônico validado que autorize encerrar propagação ou promover validade. Notas AGENTS reutilizadas tratam backpressure/detach e não constituem novos votos nem autorização de publicação. Identidade de bytes não satisfaz compatibilidade, observer, custódia, runtime ou consumo.\n\nRevalide os inputs e dependências de construção atingidos, mantendo identidades exatas dos predecessores aceitos. Rejeite ciclos de build; links de navegação não ampliam automaticamente a invalidação. Conhecimento independente que continua válido é reutilizado; uma checagem determinística pode resolver o delta sem outra interpretação.\n\nCompare o resultado validado visível: **corpo, autoridade, validade, gaps e identidades de evidência pertinentes ao consumidor**. Mesmo corpo com mudança nesses componentes propaga. Pare downstream somente quando a identidade canônica validada permanece igual; mudanças só de recibo/versão de input atualizam bindings auditáveis. Use EX-L3-01/02 de L3 para os casos locais congelados; bytes gerados ou prosa iguais não decidem sozinhos. Impacto indisponível/incompleto é HOLD, não worklist vazia.\n\nPreserve a versão anterior, pedido, resposta, deltas, revisão e recibos. Separe julgamento de conteúdo, binding e autorização de publicação; nenhum deles é inferido dos outros. A seleção requerida deve ficar coerente em um manifesto aceito de versões exatas. Uma revisão antiga só é atual se ainda válida aos inputs/contratos atuais; rollback de conhecimento não desfaz drift da fonte. Execute operações de publicação apenas pelas portas/políticas existentes quando seus requisitos reais estiverem satisfeitos.\n\n## 5. Diagnosticar e encaminhar o que falta\n\n**Delta atual delimitado (derivado, não admitido):** Os diagnósticos da tabela preservam seu escopo histórico. No baseline candidato, a composição EventV2/read helpers, scheduling de notificações, replay e paginação mudou; não atribuir às declarações uma recuperação SSE/global ou entrega durável executada. Store fornece identidade/provider metadata de tools ocultas, não seus outputs; o coordenador conserva pending follow-up salvo descarte opt-in, sem prova de retry seguro ou exclusão distribuída. Diante de efeitos ambíguos, conservar a última evidência e o hold; runner/lifecycle/PTY targeted, geração/observer e gaps históricos exigem seus donos e provas independentes. Nenhum ato de manutenção ou reconciliação foi executado por este corpo.\n\n| Situação | Ação e limite |\n| --- | --- |\n| `/api/event` caiu | Consultar `s1.api.stream-contract` e, para persistência/subscrição, `s1.core.persistence`. A leitura durável de Session usa sequência exclusiva e eventos armazenados, relidos após wakes; `persist:false` não faz append nem avança sequência. O global vivo não oferece aqui retomada automática sem perdas; não prometer sua recomposição por esse caminho. |\n| Prompt admitido, retry ou estado de execução duvidoso | Usar L3 e `s1.core.session-admission`: no mesmo message ID, confrontar Session ID, prompt canônico codificado e delivery; retry exato pode emitir novo wake sem novo input, enquanto delivery divergente gera conflito. Retry histórico requer o `Prompted` durável original. Distinguir inbox admitido, promoção/mensagem visível e tentativa do provider; `Admitted` não comprova turno concluído. Usar `s1.core.session-execution` para coordenação/interrupção local; `active` não é estado distribuído e history não certifica snapshot entre páginas. O1/O2 continuam como apoio. |\n| Garantia de exclusão entre hosts ou efeitos externos exactly-once | Abster-se dessa certificação com a base API/SDK/eventos e os três contratos Core locais aceitos. Nomear o claim, owner Core/serviço pertinente e evidência faltante; HOLD apenas dos dependentes cuja decisão exige esse conhecimento. |\n| Input/gerado indisponível, evidência conflitante ou gate ausente | Preservar o motivo e a versão; indisponível não significa removido. Encaminhar o complemento ou operação ao owner competente. Não ampliar o aceite por contagem, hash, teste isolado ou mudança só do texto. |\n\nEncerre a manutenção com disposição explícita do delta, contratos/conhecimento afetados, provas executadas e pendências. Este procedimento não certifica execução, compatibilidade browser, completude Core, publicação ou consumo real; essas conclusões exigem seus recibos e gates próprios.\n"
+      },
+      "exact_patches": [
+        {
+          "historical_utf8_byte_offset": 0,
+          "before": "# L4 — procedimento local de ownership e manutenção",
+          "after": "# L4 — procedimento local de ownership e manutenção\n\n**Limite temporal e de autoridade:** o texto e os aceites originais abaixo pertencem à produção histórica no pin 1cde2ff7a71bcf7aecb5d030917b577165135d38. Os deltas rotulados derivam dos candidatos de build preparados no baseline 96f273df8a5896e6aef0343b60d5a424ba5e2f66; todos permanecem não admitidos. A única referência direta é AGENTS.md, com notas anteriores reutilizadas. Gate BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION preservado. Sem nova leitura direta de fonte produtiva, julgamento semântico, execução, binding, publicação ou ativação; limites e gaps históricos continuam aplicáveis."
+        },
+        {
+          "historical_utf8_byte_offset": 166,
+          "before": "Use para decidir e verificar manutenção das fronteiras Schema/Protocol/Server/Client/SDK/gerador e seus contratos Core locais. A base é L3 revisão 3 e conhecimento aceito, incluindo três L1 Core; regras de consulta/manutenção são normativas. Resultados de execução pertencem a recibos vinculados ao candidato e à operação.",
+          "after": "Este procedimento histórico orienta manutenção das fronteiras Schema/Protocol/Server/Client/SDK/gerador e dos contratos Core locais. Sua base original era L3 revisão 3 e conhecimento aceito, incluindo três L1 Core. Os sete predecessores atuais são candidatos não admitidos; este L4 não fornece autorização operacional nem transforma a base histórica em manual corrente aprovado. Regras de consulta/manutenção são normativas; resultados de execução pertencem a recibos vinculados ao candidato e à operação."
+        },
+        {
+          "historical_utf8_byte_offset": 503,
+          "before": "## 1. Consultar pouco, pela porta real",
+          "after": "## 1. Consultar pouco, pela porta real\n\n**Delta atual delimitado (derivado, não admitido):** O L3 integrado preparado e os predecessores retêm manifesto aceito, inputs e contratos atuais como precondições. A consulta e os tetos por caso abaixo são contratos históricos, não medições do leitor atual; nenhum index/read foi realizado. O gerado atual requerido de 485.537 bytes conserva hold de observer e binding completo. Não usar split, truncamento ou fonte substituta para contornar esse hold, nem presumir que o L3 recém-preparado já possa ser consumido como conhecimento atual."
+        },
+        {
+          "historical_utf8_byte_offset": 2709,
+          "before": "## 2. Localizar a autoridade da mudança",
+          "after": "## 2. Localizar a autoridade da mudança\n\n**Delta atual delimitado (derivado, não admitido):** Aplicar a tabela histórica somente com a qualificação correspondente: os candidatos API registram Activity/Inbox e middlewares de Location distintos, Session recovery/reconciliation e novos conflitos, campos wire opcionais e eventos duráveis acrescentados. Schema mantém distinção ausência/desconhecido; declarações não provam execução ou migração. As observações atuais de create/hooks/retry e runner continuam targeted em S1-R-0950/S1-R-0988, e PTY S1-R-1839 não qualifica o outbox delegado. Uma referência de navegação não concede autoridade nem satisfaz um gate de build."
+        },
+        {
+          "historical_utf8_byte_offset": 4669,
+          "before": "## 3. Alterar e verificar o candidato autorizado",
+          "after": "## 3. Alterar e verificar o candidato autorizado\n\n**Delta atual delimitado (derivado, não admitido):** Este lote apenas prepara corpos. As verificações abaixo permanecem obrigações de um candidato autorizado futuro, sem geração, teste, provider, migração ou edição produtiva agora. Incluir a semântica declarada de optional undefined e query/payload vazios, os splits Atlas/Models/Activity e a retirada do teto fixo SSE ao escolher casos aplicáveis; paridade e memória limitada não foram demonstradas. Para Session, distinguir recovery input e wake SQL local; para execução, opções interrupt/exclusive, retenção de follow-up por padrão e composição host. Para persistência, conferir a transação atual de migration e os helpers EventV2, em vez de reutilizar ordem histórica de ramos/backup como prova atual."
+        },
+        {
+          "historical_utf8_byte_offset": 6553,
+          "before": "## 4. Atualizar conhecimento sem reconstruir independentes",
+          "after": "## 4. Atualizar conhecimento sem reconstruir independentes\n\n**Delta atual delimitado (derivado, não admitido):** O novo L3 integrated-impact e os outros seis predecessores estão vinculados por identidade de candidato e continuam não admitidos. Os sete gates e todos os holds herdados são mantidos; não houve resultado canônico validado que autorize encerrar propagação ou promover validade. Notas AGENTS reutilizadas tratam backpressure/detach e não constituem novos votos nem autorização de publicação. Identidade de bytes não satisfaz compatibilidade, observer, custódia, runtime ou consumo."
+        },
+        {
+          "historical_utf8_byte_offset": 8007,
+          "before": "## 5. Diagnosticar e encaminhar o que falta",
+          "after": "## 5. Diagnosticar e encaminhar o que falta\n\n**Delta atual delimitado (derivado, não admitido):** Os diagnósticos da tabela preservam seu escopo histórico. No baseline candidato, a composição EventV2/read helpers, scheduling de notificações, replay e paginação mudou; não atribuir às declarações uma recuperação SSE/global ou entrega durável executada. Store fornece identidade/provider metadata de tools ocultas, não seus outputs; o coordenador conserva pending follow-up salvo descarte opt-in, sem prova de retry seguro ou exclusão distribuída. Diante de efeitos ambíguos, conservar a última evidência e o hold; runner/lifecycle/PTY targeted, geração/observer e gaps históricos exigem seus donos e provas independentes. Nenhum ato de manutenção ou reconciliação foi executado por este corpo."
+        }
+      ],
+      "claim_families": [
+        {
+          "claim": "Orientação AGENTS e manutenção API/Core",
+          "indexes": [
+            0
+          ],
+          "hold": "Única referência direta AGENTS reutilizada; sete predecessores atuais não admitidos, inclusive integrated-impact preparado neste lote. Gates, S1-R-0950/S1-R-0988/S1-R-1839, limites de reader/observer, geração, runtime e publicação permanecem pendentes.",
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA"
+        }
+      ],
+      "occurrence_dispositions": [
+        {
+          "index": 0,
+          "id": "S1-R-0015",
+          "path": "AGENTS.md",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "ef3b523b0c00aed722582b870c1919188edc4c4f",
+          "current_git_blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+          "route": "CURRENT_DELTA_PRIOR_NOTE_REUSE_CANDIDATE",
+          "claim_family": "Orientação AGENTS e manutenção API/Core",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+          "reuse_notes": [
+            {
+              "id": "S2-R-014",
+              "path": "docs/atlas-genesis-requalification/s2-locator-and-reuse-overlay-33.json",
+              "git_blob_sha": "9ef44708e4ca150c7ba7d443c448cf5e36121aac",
+              "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+            },
+            {
+              "id": "S3-R-008",
+              "path": "docs/atlas-genesis-requalification/s3-relay-l1-intake-20.json",
+              "git_blob_sha": "586d39962538789465fb9ccbd28e0d144f51ce7f",
+              "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+            },
+            {
+              "id": "S4-R-012",
+              "path": "docs/atlas-genesis-requalification/s4-current-source-delta-notes-05.json",
+              "git_blob_sha": "f70aa7912049a0ec36d655e244287539f9ffb20b",
+              "scope": "COMPLETE_TEXT_DELTA_REVIEW"
+            }
+          ]
+        }
+      ],
+      "build_dependencies": [
+        {
+          "key": "s1.subslice04.integrated-impact",
+          "same_package": true
+        },
+        {
+          "key": "s1.subslice04.local-contracts",
+          "same_package": true
+        },
+        {
+          "key": "s1.api.boundaries",
+          "same_package": true
+        },
+        {
+          "key": "s1.api.codegen",
+          "same_package": true
+        },
+        {
+          "key": "s1.core.session-admission",
+          "same_package": true
+        },
+        {
+          "key": "s1.core.session-execution",
+          "same_package": true
+        },
+        {
+          "key": "s1.core.persistence",
+          "same_package": true
+        }
+      ],
+      "predecessor_gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+      "predecessor_candidate_evidence": [
+        {
+          "key": "s1.subslice04.integrated-impact",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-110.json",
+          "ledger_git_blob_sha": "478719630968f20c98f35b97979c6fed1fa5cf1c",
+          "original_sha256": "ba532f772f8f2f08be5938caf3ba9856c6f185e79d18fb0ed9d016b9d176f0bd",
+          "candidate_sha256": "2f9241b1d0a6d661cefac5dcbd3bf87b200dc49da317848b710df096f0568e22",
+          "candidate_byte_length": 19107,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": [
+            "Única referência direta AGENTS reutilizada; nove predecessores de build não admitidos. S1-R-0950/S1-R-0988/S1-R-1839, observer, geração e compatibilidade durável permanecem abertos.",
+            "S1-R-0950, S1-R-0988 e S1-R-1839 permanecem targeted; nenhum contrato integral atual de lifecycle, runner ou PTY é certificado.",
+            "Limite do observer atual e binding completo do generated/types.ts de 485537 bytes não demonstrados; não dividir ou truncar para contornar.",
+            "A única referência direta é AGENTS.md; demais deltas vêm de predecessores candidatos não admitidos, sem nova comparação direta de código produtivo.",
+            "Única referência direta: orientação atual reutilizada. Dez predecessores de build não admitidos; S1-R-0950/S1-R-1839 e limites de observer e regeneração permanecem.",
+            "S1-R-1839 prior note is targeted; no current queue capacity or full adapter compatibility conclusion.",
+            "Effect projection, Session Protocol/handler and client stream tests mentioned historically are not direct current references; require their own evidence.",
+            "S1-R-0950 is targeted; no full current Session lifecycle qualification.",
+            "Some historical Schema mentions are outside the direct reference list.",
+            "Additional historical server authorization and import-boundary test mentions are not all direct current source references.",
+            "Two targeted prior notes remain open; never inherit complete current Session lifecycle or PTY output semantics.",
+            "Historical 472-path assigned population is not a complete current-baseline inventory; no unreferenced or newly extracted module is silently accepted.",
+            "Prior S1 body candidates checked by exact recorded digest and route identity; reused occurrences are not independent semantic votes.",
+            "All 24 conditional gaps remain mandatory. Historical 190 paths are not a current census. No current semantic admission, runtime, transport, coverage, consumer, security or compatibility proof follows from scoped source comparison.",
+            "Actual import graph, package build and browser transitive dependency proof not established.",
+            "No current authority or count inferred.",
+            "No distributed execution or recovery guarantee.",
+            "End-to-end middleware, route and handler behavior unproved.",
+            "No successful migration or universal naming conformance inferred.",
+            "Exact applicable execution receipts required for behavioral claims.",
+            "Branding and wire names are not runtime authorization, migration or consumer compatibility evidence.",
+            "No event emission, message projection, persistence migration, recovery or actual measured usage receipt inferred.",
+            "Extracted definitions, event compatibility, emission, durable projection and replay remain unproved.",
+            "Runtime-owned identity, effective generation options and provider behavior require delegated evidence.",
+            "Exact receipt and fact verification, reader binding, consumer rendering and activation not established.",
+            "Receipt producer, verifier, storage, projection and independent coverage proof pending.",
+            "Engine behavior, integration, catalog and read service parity remain unproved.",
+            "No exported module behavior, configured RAG execution or owner-reply enforcement inferred.",
+            "No passing test, historical-row migration or replay receipt inferred.",
+            "Do not infer unobserved service behavior or expand the historical domain inventory into a complete current schema audit.",
+            "Full current lifecycle and context interface comparison not established.",
+            "Caller enforcement, recovery and cross-process atomicity remain open.",
+            "Exact endpoint behavior and recovery/move integration remain open.",
+            "No current pagination, migration or transactional proof.",
+            "No complete import graph or provider integration.",
+            "Authored schema parity, decoding/encoding conformance, deterministic generation and native observer binding not established.",
+            "No bounded memory guarantee; binary runtime behavior unproved.",
+            "Upload endpoint support, redirect and browser interoperability not established.",
+            "No exact baseline passing test or compilation receipt inferred.",
+            "Exact-baseline regeneration, deterministic output and dependency resolution remain unproved.",
+            "Full authored-schema parity, consumer conformance, codegen freshness and current observer applicability remain unproved.",
+            "No HTTP request, optional or empty field encoding, SSE lifecycle or bounded resource-use proof inferred.",
+            "Facade comparison remains targeted; verify current exact identity, retry, hook and recovery semantics.",
+            "Check migration, transaction ordering, wake delivery and controlled retry/alias evidence.",
+            "Verify current projection, revert/epoch and accounting fixtures.",
+            "Verify route and coordinator behavior rather than infer from prose.",
+            "Inspect delegated host and validate exact wake, exclusive-owner and interruption fixtures.",
+            "Inherited targeted comparison is incomplete; no current provider/host or side-effect behavior certified.",
+            "Verify exact route, runner and coordinator behavior with controlled receipts.",
+            "Current projector registration and durable compatibility need exact current proof; retain historical gap without assuming unchanged implementation.",
+            "Historical replay branch ordering and backup/pruning behavior are not certified current.",
+            "Delegated backup, recovery, journal compatibility and exact migration/generation execution unproved.",
+            "Event ordering, read helpers, replay and notification behavior require controlled verification; seals are not authentication.",
+            "Caller scope enforcement, projection/cache invariants and runtime evidence remain open."
+          ]
+        },
+        {
+          "key": "s1.subslice04.local-contracts",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-107.json",
+          "ledger_git_blob_sha": "2dfb3394629aa7a32c8325e12ddeaf4ae47baa37",
+          "original_sha256": "5f5ae9a915ec9a43940963ce69f4563a9a85d51e15d111237ff8b5e02a2d5170",
+          "candidate_sha256": "2e68c339b78f16f0db39818b866b6e7c5bd681fb923d2ff2133aca4964eccef7",
+          "candidate_byte_length": 9568,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": [
+            "Única referência direta: orientação atual reutilizada. Dez predecessores de build não admitidos; S1-R-0950/S1-R-1839 e limites de observer e regeneração permanecem.",
+            "S1-R-1839 prior note is targeted; no current queue capacity or full adapter compatibility conclusion.",
+            "Effect projection, Session Protocol/handler and client stream tests mentioned historically are not direct current references; require their own evidence.",
+            "S1-R-0950 is targeted; no full current Session lifecycle qualification.",
+            "Some historical Schema mentions are outside the direct reference list.",
+            "Additional historical server authorization and import-boundary test mentions are not all direct current source references.",
+            "Two targeted prior notes remain open; never inherit complete current Session lifecycle or PTY output semantics.",
+            "Historical 472-path assigned population is not a complete current-baseline inventory; no unreferenced or newly extracted module is silently accepted.",
+            "Prior S1 body candidates checked by exact recorded digest and route identity; reused occurrences are not independent semantic votes.",
+            "All 24 conditional gaps remain mandatory. Historical 190 paths are not a current census. No current semantic admission, runtime, transport, coverage, consumer, security or compatibility proof follows from scoped source comparison."
+          ]
+        },
+        {
+          "key": "s1.api.boundaries",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-82.json",
+          "ledger_git_blob_sha": "3c69c289e74c517b63d8ed31a71906c2d7856eb4",
+          "original_sha256": "f6b230ed8578b6bd9fdb1e4eaca26892df9355a58fc1f5e2e6a157bffabf7310",
+          "candidate_sha256": "74ae7b7a836d25d3930060f5b932b1fcab56a150fac54a832922d67d8f90c232",
+          "candidate_byte_length": 5921,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "NO_BUILD_PREDECESSORS",
+          "inherited_holds": [
+            "Actual import graph, package build and browser transitive dependency proof not established.",
+            "No current authority or count inferred.",
+            "No distributed execution or recovery guarantee.",
+            "End-to-end middleware, route and handler behavior unproved.",
+            "No successful migration or universal naming conformance inferred.",
+            "Exact applicable execution receipts required for behavioral claims."
+          ]
+        },
+        {
+          "key": "s1.api.codegen",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-83.json",
+          "ledger_git_blob_sha": "1458ccc6b78f9ec3929b74563f2f20198f889de0",
+          "original_sha256": "2ec55afad54a871de673a252b6b7c604a8ecdb648cc1df9c80128d83a3f8e270",
+          "candidate_sha256": "63795a7fdb9e00af7c9e78965a66e655d6040d553fbc42e3b2e6f560b2b74aac",
+          "candidate_byte_length": 7303,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "NO_BUILD_PREDECESSORS",
+          "inherited_holds": [
+            "Exact-baseline regeneration, deterministic output and dependency resolution remain unproved.",
+            "Full authored-schema parity, consumer conformance, codegen freshness and current observer applicability remain unproved.",
+            "No HTTP request, optional or empty field encoding, SSE lifecycle or bounded resource-use proof inferred."
+          ]
+        },
+        {
+          "key": "s1.core.session-admission",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-90.json",
+          "ledger_git_blob_sha": "5d6dff1546e50191a0c47cd145d65431e8ad079d",
+          "original_sha256": "2535bba77505ed74e7dc2759dce815c8e9684e68e2f0a10fa75f9813192e7ae1",
+          "candidate_sha256": "6105aa67108e80f7091ee71839ef6cb2f5dff024097f6deb8a2c0f04cb69cc6d",
+          "candidate_byte_length": 6010,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "NO_BUILD_PREDECESSORS",
+          "inherited_holds": [
+            "Facade comparison remains targeted; verify current exact identity, retry, hook and recovery semantics.",
+            "Check migration, transaction ordering, wake delivery and controlled retry/alias evidence.",
+            "Verify current projection, revert/epoch and accounting fixtures.",
+            "Verify route and coordinator behavior rather than infer from prose."
+          ]
+        },
+        {
+          "key": "s1.core.session-execution",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-90.json",
+          "ledger_git_blob_sha": "5d6dff1546e50191a0c47cd145d65431e8ad079d",
+          "original_sha256": "470ddb1eacfe7294071893968d7de999c90ea98cb0fd48c48e0730ded51d1663",
+          "candidate_sha256": "7aa097d4de37d20d1361b9566ebddd0b3e1b124b5c539653c944e7b7dbf478c2",
+          "candidate_byte_length": 5963,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "NO_BUILD_PREDECESSORS",
+          "inherited_holds": [
+            "Inspect delegated host and validate exact wake, exclusive-owner and interruption fixtures.",
+            "Inherited targeted comparison is incomplete; no current provider/host or side-effect behavior certified.",
+            "Verify exact route, runner and coordinator behavior with controlled receipts."
+          ]
+        },
+        {
+          "key": "s1.core.persistence",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-89.json",
+          "ledger_git_blob_sha": "31941cba32df448c0deff2b710d88f30114dff51",
+          "original_sha256": "0b43f9bd316aca25361f934e63723f2aa6220a3deb97a4447266fbbc5d350762",
+          "candidate_sha256": "d16d4ac4136a9b64a1d42a340954cdf772c97c39a533800ee73527a7b9ae9e8d",
+          "candidate_byte_length": 7530,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "NO_BUILD_PREDECESSORS",
+          "inherited_holds": [
+            "Current projector registration and durable compatibility need exact current proof; retain historical gap without assuming unchanged implementation.",
+            "Historical replay branch ordering and backup/pruning behavior are not certified current.",
+            "Delegated backup, recovery, journal compatibility and exact migration/generation execution unproved.",
+            "Event ordering, read helpers, replay and notification behavior require controlled verification; seals are not authentication.",
+            "Caller scope enforcement, projection/cache invariants and runtime evidence remain open."
+          ]
+        }
+      ],
+      "historical_review_refs": [
+        {
+          "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/judgments/11-j1-resolution.md",
+          "sha256": "d1ae0cc3e67ac7db79d8e0274fb43f382c8f54986fd9a1745150a12f47b3a08a"
+        },
+        {
+          "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/judgments/11-j2-resolution.md",
+          "sha256": "1ac5fe2ddcb45878e6a2a7d34b25ec9c2953862a1d4e109286c8269604d4c02e"
+        }
+      ],
+      "retained_historical_gaps": [
+        "{\"blocks\": \"Garantias adicionais não cobertas: ownership distribuído, continuação/recuperação automática pós-crash, efeitos externos exactly-once, internos de engines e prova operacional/histórica além dos corpos.\", \"next\": \"Consultar os três L1 disponíveis; complementar apenas o requisito restante com seu owner, aceite e compatibilidade.\", \"now_available\": \"Identidade/admissão/retry e promoção; coordenação/interrupção local; EventV2 durável e persist:false/subscrição.\", \"scope\": \"Além dos três contratos Core locais aceitos\", \"status\": \"BOUNDED_REMAINING_GAP\"}",
+        "{\"blocks\": \"Afirmação de chamadas index/read, disponibilidade de política/store/projeção, binding, CAS, manutenção/isolamento/publicação ou consumo reais.\", \"next\": \"Operações reais e seus recibos; autorização e políticas existentes não são inventadas pelo procedimento.\", \"scope\": \"Runtime/consumo/atualização\", \"status\": \"NOT_OBSERVED_BY_THIS_PRODUCTION\"}",
+        "{\"blocks\": \"Freshness dos gerados, resultados de gates e compatibilidade browser.\", \"next\": \"Aplicar a geração oficial e os gates pertinentes no candidato autorizado; testes de produto somente Actions.\", \"scope\": \"Geração/CI/browser\", \"status\": \"NOT_EXECUTED_BY_THIS_PRODUCTION\"}",
+        "{\"blocks\": \"Uso de conhecimento não aceito como se estivesse demonstrado.\", \"next\": \"Conservar gaps dos predecessores e RETIRED_EXTRA_CLAIM; completar somente o necessário ao novo claim.\", \"scope\": \"Limites herdados e claims retirados\", \"status\": \"PRESERVED\"}"
+      ],
+      "additional_current_evidence_holds": [
+        "Única referência direta AGENTS reutilizada; sete predecessores atuais não admitidos, inclusive integrated-impact preparado neste lote. Gates, S1-R-0950/S1-R-0988/S1-R-1839, limites de reader/observer, geração, runtime e publicação permanecem pendentes.",
+        "S1-R-0950, S1-R-0988 e S1-R-1839 permanecem targeted; nenhum contrato integral atual de lifecycle, runner ou PTY é certificado.",
+        "Limite do observer atual e binding completo do generated/types.ts de 485537 bytes não demonstrados; não dividir ou truncar para contornar.",
+        "A única referência direta é AGENTS.md; demais deltas vêm de predecessores candidatos não admitidos, sem nova comparação direta de código produtivo.",
+        "Única referência direta AGENTS reutilizada; nove predecessores de build não admitidos. S1-R-0950/S1-R-0988/S1-R-1839, observer, geração e compatibilidade durável permanecem abertos.",
+        "Única referência direta: orientação atual reutilizada. Dez predecessores de build não admitidos; S1-R-0950/S1-R-1839 e limites de observer e regeneração permanecem.",
+        "S1-R-1839 prior note is targeted; no current queue capacity or full adapter compatibility conclusion.",
+        "Effect projection, Session Protocol/handler and client stream tests mentioned historically are not direct current references; require their own evidence.",
+        "S1-R-0950 is targeted; no full current Session lifecycle qualification.",
+        "Some historical Schema mentions are outside the direct reference list.",
+        "Additional historical server authorization and import-boundary test mentions are not all direct current source references.",
+        "Two targeted prior notes remain open; never inherit complete current Session lifecycle or PTY output semantics.",
+        "Historical 472-path assigned population is not a complete current-baseline inventory; no unreferenced or newly extracted module is silently accepted.",
+        "Prior S1 body candidates checked by exact recorded digest and route identity; reused occurrences are not independent semantic votes.",
+        "All 24 conditional gaps remain mandatory. Historical 190 paths are not a current census. No current semantic admission, runtime, transport, coverage, consumer, security or compatibility proof follows from scoped source comparison.",
+        "Actual import graph, package build and browser transitive dependency proof not established.",
+        "No current authority or count inferred.",
+        "No distributed execution or recovery guarantee.",
+        "End-to-end middleware, route and handler behavior unproved.",
+        "No successful migration or universal naming conformance inferred.",
+        "Exact applicable execution receipts required for behavioral claims.",
+        "Branding and wire names are not runtime authorization, migration or consumer compatibility evidence.",
+        "No event emission, message projection, persistence migration, recovery or actual measured usage receipt inferred.",
+        "Extracted definitions, event compatibility, emission, durable projection and replay remain unproved.",
+        "Runtime-owned identity, effective generation options and provider behavior require delegated evidence.",
+        "Exact receipt and fact verification, reader binding, consumer rendering and activation not established.",
+        "Receipt producer, verifier, storage, projection and independent coverage proof pending.",
+        "Engine behavior, integration, catalog and read service parity remain unproved.",
+        "No exported module behavior, configured RAG execution or owner-reply enforcement inferred.",
+        "No passing test, historical-row migration or replay receipt inferred.",
+        "Do not infer unobserved service behavior or expand the historical domain inventory into a complete current schema audit.",
+        "Full current lifecycle and context interface comparison not established.",
+        "Caller enforcement, recovery and cross-process atomicity remain open.",
+        "Exact endpoint behavior and recovery/move integration remain open.",
+        "No current pagination, migration or transactional proof.",
+        "No complete import graph or provider integration.",
+        "Authored schema parity, decoding/encoding conformance, deterministic generation and native observer binding not established.",
+        "No bounded memory guarantee; binary runtime behavior unproved.",
+        "Upload endpoint support, redirect and browser interoperability not established.",
+        "No exact baseline passing test or compilation receipt inferred.",
+        "Exact-baseline regeneration, deterministic output and dependency resolution remain unproved.",
+        "Full authored-schema parity, consumer conformance, codegen freshness and current observer applicability remain unproved.",
+        "No HTTP request, optional or empty field encoding, SSE lifecycle or bounded resource-use proof inferred.",
+        "Facade comparison remains targeted; verify current exact identity, retry, hook and recovery semantics.",
+        "Check migration, transaction ordering, wake delivery and controlled retry/alias evidence.",
+        "Verify current projection, revert/epoch and accounting fixtures.",
+        "Verify route and coordinator behavior rather than infer from prose.",
+        "Inspect delegated host and validate exact wake, exclusive-owner and interruption fixtures.",
+        "Inherited targeted comparison is incomplete; no current provider/host or side-effect behavior certified.",
+        "Verify exact route, runner and coordinator behavior with controlled receipts.",
+        "Current projector registration and durable compatibility need exact current proof; retain historical gap without assuming unchanged implementation.",
+        "Historical replay branch ordering and backup/pruning behavior are not certified current.",
+        "Delegated backup, recovery, journal compatibility and exact migration/generation execution unproved.",
+        "Event ordering, read helpers, replay and notification behavior require controlled verification; seals are not authentication.",
+        "Caller scope enforcement, projection/cache invariants and runtime evidence remain open."
+      ],
+      "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED"
+    }
+  ],
+  "limits": [
+    "Scoped editorial preparation at the frozen comparison baseline. Historical source identities, judgments, fixtures, populations and known gaps retain their original scope. No new source execution or semantic admission.",
+    "Direct ordered references are separate from build dependencies. Current predecessor identities and complete inherited holds are recorded; all current candidates remain unadmitted. Leaf NO_BUILD_PREDECESSORS does not signify leaf admission.",
+    "Mechanical replay, hashes and cross-reference verification are not product tests, reader qualification, J1/J2 judgments, native runtime binding, consumer verification, publication or activation."
+  ],
+  "state": "SCOPED_BODY_CANDIDATES_NOT_ADMITTED"
+}
