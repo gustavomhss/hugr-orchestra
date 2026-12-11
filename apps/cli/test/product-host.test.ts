@@ -10,6 +10,10 @@ test("the product composes Maestro, continuity and the Claude Code engine, and t
   expect(host.ids(host.dock)).toEqual(["maestro", "continuity", "engine-claude-code", "plugin-mode", "app-dock"])
   expect(host.registryOwners).toEqual(["plugin-mode"])
   expect(host.registryReplacementCount).toBe(1)
+  // The approved delivery registers Claude only. Fixture-qualified providers must not leak into this registry.
+  expect(host.executionHosts).toEqual([
+    { id: "claude-code", stateKey: "claudeCode", provider: "anthropic", qualified: true },
+  ])
 }, 60_000)
 
 test("the composed host boots a Location with the seats and the module tools", async () => {

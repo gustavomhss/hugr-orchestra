@@ -19,6 +19,7 @@ Object.assign(process.env, {
 
 // Types only: a static value import would load core before the environment above is set.
 type Services =
+  | import("@orchestra/core/session/runner").ExecutionHost.Service
   | import("@orchestra/core/tool/registry").ToolRegistry.Service
   | import("@orchestra/maestro/v2/seats-service").MaestroSeats.Service
 
@@ -76,7 +77,18 @@ export async function productHost() {
     return yield* Effect.gen(function* () {
       const registry = yield* ToolRegistry.Service
       const seats = yield* MaestroSeats.Service
-      return { tools: (yield* registry.materialize()).definitions.map((tool) => tool.name), seats: seats.ids }
+      const hosts = yield* ExecutionHost.Service
+      // Inspect the actual composed registry, without observing vendor accounts or invoking a host.
+      return {
+        tools: (yield* registry.materialize()).definitions.map((tool) => tool.name),
+        seats: seats.ids,
+        executionHosts: hosts.all?.().map((host) => ({
+          id: host.id,
+          stateKey: host.stateKey,
+          provider: ExecutionHost.providerFor(host.id, hosts),
+          qualified: ExecutionHost.qualified(host),
+        })),
+      }
     }).pipe(Effect.provide(location))
   })
   const state = await Effect.runPromise(inspect.pipe(Effect.provide(services), Effect.scoped))
