@@ -14,7 +14,6 @@ jobs:
     timeout-minutes: 20
     env:
       GENESIS_RUNTIME_SHA: 34da8aa2aa2685324894aa3f8c52cfcf6d525b12
-      GENESIS_OUT: ${{ runner.temp }}/genesis-evaluation-runtime
     steps:
       - name: Checkout the exact runtime source
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
@@ -40,6 +39,8 @@ jobs:
           bun typecheck
           git diff --exit-code "$GENESIS_RUNTIME_SHA" -- .
       - name: Capture the real installed runtime identity
+        env:
+          GENESIS_OUT: ${{ runner.temp }}/genesis-evaluation-runtime
         working-directory: modules/atlas
         shell: bash
         run: |
@@ -73,6 +74,8 @@ jobs:
           print(json.dumps(meta))
           PY
       - name: Archive the executable tree without campaign documents
+        env:
+          GENESIS_OUT: ${{ runner.temp }}/genesis-evaluation-runtime
         shell: bash
         run: |
           set -euo pipefail
