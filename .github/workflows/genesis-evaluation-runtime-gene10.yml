@@ -1,0 +1,98 @@
+name: Genesis evaluation runtime
+
+on:
+  push:
+    branches: [genesis-evaluation-runtime-gene10]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: Package the pinned evaluation runtime
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GENESIS_RUNTIME_SHA: 34da8aa2aa2685324894aa3f8c52cfcf6d525b12
+      GENESIS_OUT: ${{ runner.temp }}/genesis-evaluation-runtime
+    steps:
+      - name: Checkout the exact runtime source
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: 34da8aa2aa2685324894aa3f8c52cfcf6d525b12
+          fetch-depth: 1
+      - name: Setup the qualified Node version
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.22.3
+      - name: Setup the qualified baseline Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-download-url: https://github.com/oven-sh/bun/releases/download/bun-v1.3.14/bun-linux-x64-baseline.zip
+      - name: Verify source and build the installed runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GENESIS_RUNTIME_SHA"
+          test -z "$(git status --porcelain=v1)"
+          cd modules/atlas
+          npm ci
+          bun typecheck
+          git diff --exit-code "$GENESIS_RUNTIME_SHA" -- .
+      - name: Capture the real installed runtime identity
+        working-directory: modules/atlas
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GENESIS_OUT/bin"
+          cp "$(command -v bun)" "$GENESIS_OUT/bin/bun"
+          bun -e 'import { evaluationRuntimeIdentity } from "./packages/adapter-io/src/evaluation-runtime-identity.ts"; await Bun.write(process.env.GENESIS_OUT + "/runtime-identity.json", JSON.stringify(evaluationRuntimeIdentity(), null, 2) + "\n")'
+          python3 - <<'PY'
+          import hashlib, json, os, platform, subprocess
+          from pathlib import Path
+          out = Path(os.environ['GENESIS_OUT'])
+          atlas = Path.cwd()
+          digest = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+          meta = {
+              'schema': 'genesis-evaluation-runtime-materialization/v1',
+              'source_revision': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
+              'bun_version': subprocess.check_output(['bun', '--version'], text=True).strip(),
+              'node_version': subprocess.check_output(['node', '--version'], text=True).strip(),
+              'bun_sha256': digest(out / 'bin/bun'),
+              'runtime_identity_sha256': digest(out / 'runtime-identity.json'),
+              'runtime_identity_entries': len(json.loads((out / 'runtime-identity.json').read_bytes())),
+              'package_sha256': digest(atlas / 'package.json'),
+              'lock_sha256': digest(atlas / 'package-lock.json'),
+              'platform': platform.system(), 'machine': platform.machine(),
+              'product_source_patch': False, 'bundled_or_substituted_fingerprints': False,
+              'source_docs_or_reserved_corpus_packaged': False,
+              'purpose': 'Materialize the existing evaluation runtime; no campaign package, votes, admission or consumers.'
+          }
+          assert meta['source_revision'] == os.environ['GENESIS_RUNTIME_SHA']
+          (out / 'runtime-metadata.json').write_text(json.dumps(meta, indent=2) + '\n')
+          print(json.dumps(meta))
+          PY
+      - name: Archive the executable tree without campaign documents
+        shell: bash
+        run: |
+          set -euo pipefail
+          tar -czf "$GENESIS_OUT/genesis-evaluation-runtime.tar.gz" \
+            -C "$GENESIS_OUT" bin \
+            -C "$GITHUB_WORKSPACE" \
+            modules/atlas/scripts modules/atlas/packages modules/atlas/node_modules \
+            modules/atlas/boundary modules/atlas/package.json modules/atlas/package-lock.json \
+            modules/atlas/tsconfig.json modules/atlas/tsconfig.base.json
+          cd "$GENESIS_OUT"
+          sha256sum genesis-evaluation-runtime.tar.gz runtime-identity.json runtime-metadata.json > checksums.sha256
+      - name: Upload the exact runtime and identity
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-evaluation-runtime-linux-x64
+          path: |
+            ${{ runner.temp }}/genesis-evaluation-runtime/genesis-evaluation-runtime.tar.gz
+            ${{ runner.temp }}/genesis-evaluation-runtime/runtime-identity.json
+            ${{ runner.temp }}/genesis-evaluation-runtime/runtime-metadata.json
+            ${{ runner.temp }}/genesis-evaluation-runtime/checksums.sha256
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
