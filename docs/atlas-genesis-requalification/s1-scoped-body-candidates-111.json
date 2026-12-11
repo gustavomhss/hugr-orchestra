@@ -1,0 +1,775 @@
+{
+  "schema": "genesis-s1-scoped-body-candidates/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "original_package": {
+    "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/native-package-final-o7.json",
+    "git_blob_sha": "fc633d72050be6a6868efe83670409a4eb5ecb3e"
+  },
+  "intake": {
+    "path": "docs/atlas-genesis-requalification/s1-body-review-intake-81.json",
+    "git_blob_sha": "462f4538af5574f8896764bfa9db28b5ae40c0ca"
+  },
+  "routing": {
+    "path": "docs/atlas-genesis-requalification/s1-shared-source-routing-61.json",
+    "git_blob_sha": "0f070907138762ce8dd160bdcc98edd0ff1d0b29"
+  },
+  "effective_notes": {
+    "path": "docs/atlas-genesis-requalification/s1-effective-delta-index-81.json",
+    "git_blob_sha": "3f7a98631b47d32122dbe636382a81ae0939a670"
+  },
+  "evidence_commit": "0a0d32b200f78954a0212cd3f8c06dd6c8d167ee",
+  "counts": {
+    "body_candidates": 2,
+    "reference_occurrences": 7,
+    "exact_patches": 12,
+    "claims": 6,
+    "original_body_sha256_verified": 2
+  },
+  "documents": [
+    {
+      "key": "s1.subslice02.ownership.l4",
+      "layer": 4,
+      "need": "operational",
+      "original": {
+        "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/bodies/s1.subslice02.ownership.l4.md",
+        "git_blob_sha": "ff8a4354492efc5526c6ddbf3e3485243b0ed740",
+        "sha256": "04413e4b430a8b8040de8028adb7426ddc2459fc8e8c83f68df301b2cd7fed55",
+        "byte_length": 4259
+      },
+      "candidate": {
+        "encoding": "utf-8",
+        "sha256": "65a77d452f38b726b7018d3ebc46c0d9a9deb55643235acb6970297ea83326ce",
+        "byte_length": 7395,
+        "body": "# Triagem e manutenção de Tools, Security e Extensions\n\n**Limite temporal e de autoridade:** as afirmações e receitas originais abaixo preservam o pin histórico. Os deltas rotulados derivam exclusivamente de candidatos de build preparados no baseline `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; não são nova leitura de produto nem evidência de operação. Todos os predecessores atuais permanecem não admitidos; gate `BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION`. Referência direta, dependência de build e navegação têm papéis distintos. Holds e gaps permanecem, sem novo julgamento, execução, binding, publicação ou ativação.\n\n## Localizar o dono pelo último fato\n\n**Delta atual delimitado (derivado, não admitido):** Os candidatos de authority/integration registram rejeição opt-in de input excedente, provenance e autorização hosted no registry, revalidação de política antes de settlement positivo e binding de capability revalidado na recusa. Isso muda quais evidências a triagem precisa correlacionar, sem validar toda chamada dinâmica ou estender o gate nativo a plugins arbitrários. Runner S1-R-0988 e MCP comum S1-R-0789 continuam comparações parciais; não diagnosticar autorização, cancelamento ou ausência de efeito só pelo catálogo.\n\nEm stale-call, conecte o registro capturado à identidade atual e à geração da conexão. Em denied, distinga catálogo, regras do agente, regras de Session na materialização de capability, permissão da folha e configuração efetiva do wrapper. Em timeout ou cancelamento, junte o terminal da execução e a evidência do efeito observável antes de classificar conclusão. Comece pelo registro e pela política do host efetivo. Identifique o proprietário do transporte usado e a folha ou port que executou. Recolha prova independente do efeito com esse dono; quando não houver confirmação, mantenha o efeito desconhecido. Em read, edit ou write fora do escopo, registre o caminho resolvido e o gate que recusou, sem tentar ultrapassar a política. [authority.l2, integration.l3]\n\nEm output ausente ou truncado, compare captura disponível, limite genérico de vista e projeção Lean. Structured output e mídia têm limites de outras camadas. Estado salvo pode ser a visão textual completa que chegou à etapa após perdas anteriores. Quando o preview estiver disponível, ele descreve o recorte observado. A telemetria usa uma estimativa heurística; ela não sustenta recuperação integral do original. [tools-security-completion]\n\n**Delta atual delimitado (derivado, não admitido):** tools-security-completion acrescenta guarda opcional de conteúdo desatualizado, tracking de leitura/escrita e identidade física local; Read distingue observação/revisão, seleção e apresentação, e ToolOutputStore declara recibo/identidade de retenção e limpeza. Na triagem, separar a captura do produtor, o que foi retido, a evidência de settlement e o material efetivamente recuperado. As quantidades e exceções históricas de saída não se tornam promessa atual; permanecem limites de plataforma, concorrência, folhas não lidas e redutores externos.\n\n## Manutenção isolada\n\n**Aplicabilidade atual das receitas (não executadas):** M1/M2 abaixo continuam procedimentos históricos. Preparar os três predecessores atuais não admite seus corpos nem autoriza o corpus consumidor. A seleção de alvo e controle deve usar os inputs, autoridade, política e dependências de build exatos da versão a verificar; um link de navegação não comprova essa dependência. Tool strict é opt-in, captura/tracking não é rollback e body idêntico não prova autoridade compatível. Nenhuma mutação de fonte, recusa de binding, readback ou controle independente foi observado nesta preparação.\n\nS1-02-M1 cobre mudança em input de declaração/policy de tool. Capture revisão, bytes, resultado e inputs do alvo, vínculos dependentes e um controle independente. Em corpus isolado autorizado, altere somente uma entrada, observe recusa da versão anterior e a razão da recusa, depois restaure os bytes exatos. Confirme que a leitura compatível volta a apontar para o resultado anterior. mudança de conteúdo permanente exige preparo e binding de novo para o alvo afetado.\n\nS1-02-M2 cobre plugin/capability. Capture a versão inicial. Altere o input de contrato de plugin/capability em corpus isolado. Releia o alvo que depende dela, registre a recusa do binding anterior e confira que um controle de escopo independente mantém o mesmo resultado. Restaure o input exato e compare o readback de alvo e controle. Se a mesma referência é compartilhada, liste os consumidores; a independência só se demonstra com um controle que não depende desse input. Preserve o par de recibos de recusa e readback. Se a evidência acabar no catálogo, no timeout ou no status resumido, conserve o efeito como desconhecido e encaminhe para o owner correto. Para M1, um input concreto é packages/core/src/tool/tool.ts no resultado s1.core.tools; reavalie os dependentes de build efetivos, como s1.subslice02.authority.l2 e s1.subslice02.ownership.l4. Para M2, um input concreto é packages/core/src/capability/invocation.ts no resultado s1.core.capability; siga a mudança até as sínteses de autoridade e integração que o consomem. Em ambos, use como controle um resultado API sem aquele input. Registre digest anterior, mutação de fonte, recusa do recibo/binding que referia a versão anterior, o mesmo resultado independente e o readback após restauração exata. A lista de dependentes vem do candidato e do tipo de mudança.\n\n## Falhas de instalação e de operação remota\n\n**Delta atual delimitado (derivado, não admitido):** integration.l3 distingue export metadata/resolução SDK da implementação de loader e registra CodeMode com executor regex nativo opcional fornecido pelo host e limites/settlement reorganizados. Authority mantém OAuth, aquisição scoped de skill, placement de artefato e lifecycle MCP como fronteiras com evidência própria. O handoff não comprova instalação, descarte, credencial confirmada, isolamento ou durabilidade; preserve S1-R-0789/S1-R-0988 e as pendências de custódia/efeito no destino. As sequências históricas de boot, reload e cleanup precisam da composição e do recibo atuais antes de orientar uma intervenção operacional.\n\nSe instalação falhar após contribuir registros, descubra se era instalação autônoma ou boot em lote. Recolha a cadeia de falha, fechamento de escopo e replay/flush. Para OAuth pendente, preserve a identidade da tentativa e confira se o processo e o waiter ainda existem, se expiração ou cancelamento fizeram cleanup e se houve credencial confirmada. A existência de pendência em memória não qualifica durabilidade. Num MCP interrompido, preserve a causa, o último fato do transporte e a possibilidade de outcome_unknown. A reconciliação do efeito pertence à operação no destino; limpeza do transporte não confirma ausência de mutação. Encaminhe ao dono efetivo da extensão/host e do efeito observado. [authority.l2, integration.l3]\n\nAs duas sequências de manutenção são receitas. Execução, readback e aceite do teste exigem recibos próprios. O recorte observado deixa em aberto garantias universais de sandbox, validação local e proteção em todos os sistemas operacionais.\n"
+      },
+      "exact_patches": [
+        {
+          "historical_utf8_byte_offset": 0,
+          "before": "# Triagem e manutenção de Tools, Security e Extensions",
+          "after": "# Triagem e manutenção de Tools, Security e Extensions\n\n**Limite temporal e de autoridade:** as afirmações e receitas originais abaixo preservam o pin histórico. Os deltas rotulados derivam exclusivamente de candidatos de build preparados no baseline `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; não são nova leitura de produto nem evidência de operação. Todos os predecessores atuais permanecem não admitidos; gate `BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION`. Referência direta, dependência de build e navegação têm papéis distintos. Holds e gaps permanecem, sem novo julgamento, execução, binding, publicação ou ativação."
+        },
+        {
+          "historical_utf8_byte_offset": 58,
+          "before": "## Localizar o dono pelo último fato",
+          "after": "## Localizar o dono pelo último fato\n\n**Delta atual delimitado (derivado, não admitido):** Os candidatos de authority/integration registram rejeição opt-in de input excedente, provenance e autorização hosted no registry, revalidação de política antes de settlement positivo e binding de capability revalidado na recusa. Isso muda quais evidências a triagem precisa correlacionar, sem validar toda chamada dinâmica ou estender o gate nativo a plugins arbitrários. Runner S1-R-0988 e MCP comum S1-R-0789 continuam comparações parciais; não diagnosticar autorização, cancelamento ou ausência de efeito só pelo catálogo."
+        },
+        {
+          "historical_utf8_byte_offset": 888,
+          "before": "Em output ausente ou truncado, compare captura disponível, limite genérico de vista e projeção Lean. Structured output e mídia têm limites de outras camadas. Estado salvo pode ser a visão textual completa que chegou à etapa após perdas anteriores. Quando o preview estiver disponível, ele descreve o recorte observado. A telemetria usa uma estimativa heurística; ela não sustenta recuperação integral do original. [tools-security-completion]",
+          "after": "Em output ausente ou truncado, compare captura disponível, limite genérico de vista e projeção Lean. Structured output e mídia têm limites de outras camadas. Estado salvo pode ser a visão textual completa que chegou à etapa após perdas anteriores. Quando o preview estiver disponível, ele descreve o recorte observado. A telemetria usa uma estimativa heurística; ela não sustenta recuperação integral do original. [tools-security-completion]\n\n**Delta atual delimitado (derivado, não admitido):** tools-security-completion acrescenta guarda opcional de conteúdo desatualizado, tracking de leitura/escrita e identidade física local; Read distingue observação/revisão, seleção e apresentação, e ToolOutputStore declara recibo/identidade de retenção e limpeza. Na triagem, separar a captura do produtor, o que foi retido, a evidência de settlement e o material efetivamente recuperado. As quantidades e exceções históricas de saída não se tornam promessa atual; permanecem limites de plataforma, concorrência, folhas não lidas e redutores externos."
+        },
+        {
+          "historical_utf8_byte_offset": 1345,
+          "before": "## Manutenção isolada",
+          "after": "## Manutenção isolada\n\n**Aplicabilidade atual das receitas (não executadas):** M1/M2 abaixo continuam procedimentos históricos. Preparar os três predecessores atuais não admite seus corpos nem autoriza o corpus consumidor. A seleção de alvo e controle deve usar os inputs, autoridade, política e dependências de build exatos da versão a verificar; um link de navegação não comprova essa dependência. Tool strict é opt-in, captura/tracking não é rollback e body idêntico não prova autoridade compatível. Nenhuma mutação de fonte, recusa de binding, readback ou controle independente foi observado nesta preparação."
+        },
+        {
+          "historical_utf8_byte_offset": 3202,
+          "before": "## Falhas de instalação e de operação remota",
+          "after": "## Falhas de instalação e de operação remota\n\n**Delta atual delimitado (derivado, não admitido):** integration.l3 distingue export metadata/resolução SDK da implementação de loader e registra CodeMode com executor regex nativo opcional fornecido pelo host e limites/settlement reorganizados. Authority mantém OAuth, aquisição scoped de skill, placement de artefato e lifecycle MCP como fronteiras com evidência própria. O handoff não comprova instalação, descarte, credencial confirmada, isolamento ou durabilidade; preserve S1-R-0789/S1-R-0988 e as pendências de custódia/efeito no destino. As sequências históricas de boot, reload e cleanup precisam da composição e do recibo atuais antes de orientar uma intervenção operacional."
+        }
+      ],
+      "claim_families": [
+        {
+          "claim": "Receita histórica e triagem de Tools, Security e Extensions",
+          "indexes": [
+            0
+          ],
+          "hold": "A única referência direta é a receita histórica; os três predecessores de build permanecem não admitidos. S1-R-0988 e S1-R-0789 seguem parciais; M1/M2, loader, autoridade, custódia e efeitos não foram executados.",
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA"
+        }
+      ],
+      "occurrence_dispositions": [
+        {
+          "index": 0,
+          "id": "S1-R-0108",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/02-tools/recipes/public-contract-v1.json",
+          "historical_commit": "dea8dd6842260e9d6dd79f7203d5aceda5deafa6",
+          "historical_git_blob": "eb9f8b44284318e41b54bc4d6b6f6a3eb95a78a7",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Receita histórica e triagem de Tools, Security e Extensions",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY"
+        }
+      ],
+      "build_dependencies": [
+        {
+          "key": "s1.subslice02.authority.l2",
+          "same_package": true
+        },
+        {
+          "key": "s1.subslice02.integration.l3",
+          "same_package": true
+        },
+        {
+          "key": "s1.subslice02.tools-security-completion",
+          "same_package": true
+        }
+      ],
+      "predecessor_gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+      "predecessor_candidate_evidence": [
+        {
+          "key": "s1.subslice02.authority.l2",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-105.json",
+          "ledger_git_blob_sha": "b4f7201bc74102fbfbf976d8e450c3faa3117cc4",
+          "original_sha256": "27d7cc16e08f55ac91dea6eebffcb24335a4cba7e41b778497656c8774797aa9",
+          "candidate_sha256": "76404de7b190ece8197da57371dff5cc093e53124d613edf443a2ca4a2734993",
+          "candidate_byte_length": 5205,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": [
+            "Única referência direta é Security histórico; seis outros predecessores são dependências de build. S1-R-0988 e S1-R-0789 targeted e todos os gates permanecem.",
+            "Verify caller opt-in, schema decoding, name policy and collision tests.",
+            "Verify delegated settlement, authority, output retention, cleanup and reference lifecycle.",
+            "Verify current source/revision, permission, read-record and mutation regressions.",
+            "Reconcile current normative text with exact current leaf and registry behavior.",
+            "Targeted runner comparison remains open; controlled policy-composition, authorization and cancellation evidence required.",
+            "Delegated policy, environment and execution integration and platform regression evidence required.",
+            "Controlled keychain and migration/failure evidence required.",
+            "Reconcile authored guidance with exact runtime and request-lifecycle tests.",
+            "S1-R-0789 current MCP comparison remains targeted; no complete current lifecycle/enforcement statement.",
+            "S1-R-0988 mantém comparação parcial; comprovar adoção, autorização e liquidação em execução antes de inferir cobertura geral.",
+            "Verificar mutação concorrente, integração de tracking, semântica de plataforma e limites originais; sem promessa de rollback universal.",
+            "Verificar serviços delegados, seleção, referência, orçamento, escopo e autorização por testes próprios.",
+            "Captura no produtor, retenção no registry e disponibilidade posterior são fronteiras separadas; não há evidência de execução.",
+            "Identidade das fontes não qualifica engine externo, qualidade de resumo, recall permanente, tokens cobrados ou compatibilidade de formato.",
+            "S1-R-0789 permanece parcial; sem conclusão integral de registro, autorização, transporte ou lifecycle.",
+            "Deltas completos file-local não comprovam custódia operacional, concorrência, compatibilidade SDK ou recuperação durável.",
+            "Declarações, relocação e identidade de fonte não qualificam carregamento, instalação, isolamento ou reversão de efeitos.",
+            "Verificar integração dos consumidores, aquisição, atualização, escopo e comportamento autorizado; sem garantia de rede ou publicação.",
+            "Validar lifecycle, integração da política, concorrência e propagação de resultados; não inferir autorização efetiva pela inspeção.",
+            "Preservar escopo das folhas referenciadas; catálogo, validação e settlement dependem de integração e consumidores.",
+            "Sem comprovação de execução, cancelamento remoto, cobrança, nonexecution ou atomicidade entre provedor e persistência.",
+            "Verificar composição do provider de placement, custódia, transações, readback, limpeza e integração nativa em testes próprios.",
+            "Opções declaradas não comprovam configuração de produção, engines de documento/planilha, fidelidade, OCR ou cálculo.",
+            "Verificar integração dos serviços delegados, políticas defensivas de ambiente, lifecycle, instalação, pins e suporte de plataforma; sem nova qualificação de engines."
+          ]
+        },
+        {
+          "key": "s1.subslice02.integration.l3",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-108.json",
+          "ledger_git_blob_sha": "ead5eb13da8687b50355aa76ad79bbe53a460687",
+          "original_sha256": "5b6007dfcc857a0c8e049fa5ee1976e94e609022ae85a04f60eaaa2813749a4b",
+          "candidate_sha256": "5d1c048ce0d99dd0790409a361074e43bce65501694a4e949864fea0e417a05f",
+          "candidate_byte_length": 4186,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": [
+            "L2 extension-contracts e authority não admitidos; S1-R-0988 e S1-R-0789 mantêm escopo parcial.",
+            "Única referência direta é Security histórico; seis outros predecessores são dependências de build. S1-R-0988 e S1-R-0789 targeted e todos os gates permanecem.",
+            "Verify caller opt-in, schema decoding, name policy and collision tests.",
+            "Verify delegated settlement, authority, output retention, cleanup and reference lifecycle.",
+            "Verify current source/revision, permission, read-record and mutation regressions.",
+            "Reconcile current normative text with exact current leaf and registry behavior.",
+            "Targeted runner comparison remains open; controlled policy-composition, authorization and cancellation evidence required.",
+            "Delegated policy, environment and execution integration and platform regression evidence required.",
+            "Controlled keychain and migration/failure evidence required.",
+            "Reconcile authored guidance with exact runtime and request-lifecycle tests.",
+            "S1-R-0789 current MCP comparison remains targeted; no complete current lifecycle/enforcement statement.",
+            "S1-R-0988 mantém comparação parcial; comprovar adoção, autorização e liquidação em execução antes de inferir cobertura geral.",
+            "Verificar mutação concorrente, integração de tracking, semântica de plataforma e limites originais; sem promessa de rollback universal.",
+            "Verificar serviços delegados, seleção, referência, orçamento, escopo e autorização por testes próprios.",
+            "Captura no produtor, retenção no registry e disponibilidade posterior são fronteiras separadas; não há evidência de execução.",
+            "Identidade das fontes não qualifica engine externo, qualidade de resumo, recall permanente, tokens cobrados ou compatibilidade de formato.",
+            "S1-R-0789 permanece parcial; sem conclusão integral de registro, autorização, transporte ou lifecycle.",
+            "Deltas completos file-local não comprovam custódia operacional, concorrência, compatibilidade SDK ou recuperação durável.",
+            "Declarações, relocação e identidade de fonte não qualificam carregamento, instalação, isolamento ou reversão de efeitos.",
+            "Verificar integração dos consumidores, aquisição, atualização, escopo e comportamento autorizado; sem garantia de rede ou publicação.",
+            "Validar lifecycle, integração da política, concorrência e propagação de resultados; não inferir autorização efetiva pela inspeção.",
+            "Preservar escopo das folhas referenciadas; catálogo, validação e settlement dependem de integração e consumidores.",
+            "Sem comprovação de execução, cancelamento remoto, cobrança, nonexecution ou atomicidade entre provedor e persistência.",
+            "Verificar composição do provider de placement, custódia, transações, readback, limpeza e integração nativa em testes próprios.",
+            "Opções declaradas não comprovam configuração de produção, engines de documento/planilha, fidelidade, OCR ou cálculo.",
+            "Verificar integração dos serviços delegados, políticas defensivas de ambiente, lifecycle, instalação, pins e suporte de plataforma; sem nova qualificação de engines.",
+            "Metadados/loader e autorização ainda delegados.",
+            "Executor regex nativo, conformance, deadlines e isolamento exigem prova própria.",
+            "Preservar skips, TODOs, fixture não observada e ausência de execução.",
+            "New metadata export delegates implementation and resolution; no host enforcement or loading evidence.",
+            "Matching source identities preserve original declaration scope only.",
+            "Matching declarations do not qualify actual host disposal/reload or provider behavior.",
+            "Generated schema and TypeScript configuration changes require consumer validation; preserve legacy/current wire distinction.",
+            "Verify new host/driver contract and dependency adoption; documentation alone does not establish runtime coverage.",
+            "New delegated string/native-regex behavior, execution limits and controlled conformance tests remain open.",
+            "Verify actual execution integration and caller/guard applicability; no general isolation guarantee.",
+            "Identical test files are not executed tests; require applicable current evidence.",
+            "Root guidance delta is unrelated terminal attachment guidance; preserve package TODO as historical scope.",
+            "Require current integration and controlled regression evidence before stronger operational claims.",
+            "Identical fixture/test identities do not establish execution or broader specification support."
+          ]
+        },
+        {
+          "key": "s1.subslice02.tools-security-completion",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-97.json",
+          "ledger_git_blob_sha": "6f7d3ede62925cb211fde261c84933379474e19e",
+          "original_sha256": "ea7b09e4a88d3e0d1670b6fa2a2ec91bc14e5dd7da30a26735a2da9e4bc48089",
+          "candidate_sha256": "4f6079fb5d79d386c5debc1a2c3e5cdf1b9217819b91cc3f3dc1a06f6c8a35b1",
+          "candidate_byte_length": 18645,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "NO_BUILD_PREDECESSORS",
+          "inherited_holds": [
+            "S1-R-0988 mantém comparação parcial; comprovar adoção, autorização e liquidação em execução antes de inferir cobertura geral.",
+            "Verificar mutação concorrente, integração de tracking, semântica de plataforma e limites originais; sem promessa de rollback universal.",
+            "Verificar serviços delegados, seleção, referência, orçamento, escopo e autorização por testes próprios.",
+            "Captura no produtor, retenção no registry e disponibilidade posterior são fronteiras separadas; não há evidência de execução.",
+            "Identidade das fontes não qualifica engine externo, qualidade de resumo, recall permanente, tokens cobrados ou compatibilidade de formato."
+          ]
+        }
+      ],
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/reviews/wave-upper-4m2/source-review-upper-ownership/J1-response.json",
+          "sha256": "bdd6e52e8dc2917f6ceb989b06436c44c2516557691c9811029da063cb379113"
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/reviews/wave-upper-4m2/source-review-upper-ownership/J2-response.json",
+          "sha256": "14d589577afa27a6bd920798711ec1d40012e2d8be7fc3afadbccfe10a6bfcfd"
+        }
+      ],
+      "retained_historical_gaps": [
+        "Local documentary knowledge; executed product behavior depends on actual operation receipts. Unavailable and representative predecessor evidence keeps its limits."
+      ],
+      "additional_current_evidence_holds": [
+        "A única referência direta é a receita histórica; os três predecessores de build permanecem não admitidos. S1-R-0988 e S1-R-0789 seguem parciais; M1/M2, loader, autoridade, custódia e efeitos não foram executados.",
+        "Única referência direta é Security histórico; seis outros predecessores são dependências de build. S1-R-0988 e S1-R-0789 targeted e todos os gates permanecem.",
+        "Verify caller opt-in, schema decoding, name policy and collision tests.",
+        "Verify delegated settlement, authority, output retention, cleanup and reference lifecycle.",
+        "Verify current source/revision, permission, read-record and mutation regressions.",
+        "Reconcile current normative text with exact current leaf and registry behavior.",
+        "Targeted runner comparison remains open; controlled policy-composition, authorization and cancellation evidence required.",
+        "Delegated policy, environment and execution integration and platform regression evidence required.",
+        "Controlled keychain and migration/failure evidence required.",
+        "Reconcile authored guidance with exact runtime and request-lifecycle tests.",
+        "S1-R-0789 current MCP comparison remains targeted; no complete current lifecycle/enforcement statement.",
+        "S1-R-0988 mantém comparação parcial; comprovar adoção, autorização e liquidação em execução antes de inferir cobertura geral.",
+        "Verificar mutação concorrente, integração de tracking, semântica de plataforma e limites originais; sem promessa de rollback universal.",
+        "Verificar serviços delegados, seleção, referência, orçamento, escopo e autorização por testes próprios.",
+        "Captura no produtor, retenção no registry e disponibilidade posterior são fronteiras separadas; não há evidência de execução.",
+        "Identidade das fontes não qualifica engine externo, qualidade de resumo, recall permanente, tokens cobrados ou compatibilidade de formato.",
+        "S1-R-0789 permanece parcial; sem conclusão integral de registro, autorização, transporte ou lifecycle.",
+        "Deltas completos file-local não comprovam custódia operacional, concorrência, compatibilidade SDK ou recuperação durável.",
+        "Declarações, relocação e identidade de fonte não qualificam carregamento, instalação, isolamento ou reversão de efeitos.",
+        "Verificar integração dos consumidores, aquisição, atualização, escopo e comportamento autorizado; sem garantia de rede ou publicação.",
+        "Validar lifecycle, integração da política, concorrência e propagação de resultados; não inferir autorização efetiva pela inspeção.",
+        "Preservar escopo das folhas referenciadas; catálogo, validação e settlement dependem de integração e consumidores.",
+        "Sem comprovação de execução, cancelamento remoto, cobrança, nonexecution ou atomicidade entre provedor e persistência.",
+        "Verificar composição do provider de placement, custódia, transações, readback, limpeza e integração nativa em testes próprios.",
+        "Opções declaradas não comprovam configuração de produção, engines de documento/planilha, fidelidade, OCR ou cálculo.",
+        "Verificar integração dos serviços delegados, políticas defensivas de ambiente, lifecycle, instalação, pins e suporte de plataforma; sem nova qualificação de engines.",
+        "L2 extension-contracts e authority não admitidos; S1-R-0988 e S1-R-0789 mantêm escopo parcial.",
+        "Metadados/loader e autorização ainda delegados.",
+        "Executor regex nativo, conformance, deadlines e isolamento exigem prova própria.",
+        "Preservar skips, TODOs, fixture não observada e ausência de execução.",
+        "New metadata export delegates implementation and resolution; no host enforcement or loading evidence.",
+        "Matching source identities preserve original declaration scope only.",
+        "Matching declarations do not qualify actual host disposal/reload or provider behavior.",
+        "Generated schema and TypeScript configuration changes require consumer validation; preserve legacy/current wire distinction.",
+        "Verify new host/driver contract and dependency adoption; documentation alone does not establish runtime coverage.",
+        "New delegated string/native-regex behavior, execution limits and controlled conformance tests remain open.",
+        "Verify actual execution integration and caller/guard applicability; no general isolation guarantee.",
+        "Identical test files are not executed tests; require applicable current evidence.",
+        "Root guidance delta is unrelated terminal attachment guidance; preserve package TODO as historical scope.",
+        "Require current integration and controlled regression evidence before stronger operational claims.",
+        "Identical fixture/test identities do not establish execution or broader specification support."
+      ],
+      "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED"
+    },
+    {
+      "key": "s1.subslice05.integration.l3",
+      "layer": 3,
+      "need": "flow",
+      "original": {
+        "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/codemode-o7/integration.l3.md",
+        "git_blob_sha": "c556bab012183507e320accab5d3d9f23a9e06ec",
+        "sha256": "f7c8cf2d976dad06e4d274d5beb16219672c05441ea82f48ed59e46ea3f2234f",
+        "byte_length": 3944
+      },
+      "candidate": {
+        "encoding": "utf-8",
+        "sha256": "ae94fdf757df6bbe6490fe0f67ed8285b66e11bdefeaeebad5465ea2c2bf1a37",
+        "byte_length": 8139,
+        "body": "# Composição das bibliotecas e fronteiras de prova\n\n**Limite temporal e de autoridade:** o corpo original, seus offsets de fonte e aceites pertencem ao pin histórico. Os deltas de composição abaixo derivam de cinco candidatos de build no baseline `96f273df8a5896e6aef0343b60d5a424ba5e2f66`. A ocorrência direta S1-R-0364 reaproveita a nota completa 65/entrada 12, e S1-R-0342 conserva identidade de fonte; não houve nova comparação de produto nesta preparação. Todos os predecessores atuais permanecem não admitidos, com gate `BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION`. Referências, holds e gaps mantêm seu alcance; sem novo julgamento, execução, binding, publicação ou ativação.\n\n## Quatro caminhos até a composição real\n\nLLM distingue fachada, modelo/configuração, lowering e execução do turno. Preserve a ordem de contexto e a sequência de tool calls/results ao modificar a conversão. Um provider declarado e uma fixture offline não qualificam a rota física escolhida pelo Core. Para billing ou terminal, correlacione o executor efetivo com o recibo correspondente. [llm-contracts.l2]\n\n**Delta atual delimitado (derivado, não admitido):** O L2 LLM candidato registra conclusão por consumo e rejeição de stream concluído sem finish/provider-error, preservando interrupção; admission compartilhada, retry/transporte e schemas de opções mudam. Facades idênticas não provam rota adotada, credencial, terminal remoto ou billing. O runner S1-R-0988 permanece parcial; não transferir a sequência histórica de call/settlement para todo host ou afirmar um provider turn observado.\n\nPlugin e CodeMode declaram interfaces que o host pode compor. A normalização da definição e a validação do input pertencem ao mecanismo capturado, com alcance distinto para JSON Schema e Effect Schema. Verifique a folha executável, o encerramento e a limitação configurada; disponibilidade sem limite configurado preserva essa lacuna. O handoff de Tools fixa loader/trust, registro/capability e autoridade local no host. O runtime de biblioteca tem sua própria unidade de execução. [extension-contracts.l2, tools.integration.l3]\n\n**Delta atual delimitado (derivado, não admitido):** extension-contracts acrescenta metadata SDK, resolução JSON e o contrato de regex nativo opcional fornecido pelo host; o guia atual qualifica execução finita, sem preempção síncrona geral nem caps default de memória/saída. O handoff Tools candidato delimita strict opt-in, provenance, hosted authorization e revalidação de policy; MCP comum S1-R-0789 e runner S1-R-0988 continuam parciais. Declaração de interface, descoberta, driver e registro não comprovam loader, isolamento ou autorização do efeito.\n\nSQLite de biblioteca oferece contrato de conexão, transação e finalização dentro do adapter. Core projetando EventV2 usa seu contrato de persistência. Recorder HTTP, gravação LLM e replay de eventos observam coisas distintas: requisição/resposta em fixture, fronteira serializada de provider e fatos projetados de domínio. Confira caminho real, representação e modo de gravação antes de usar fixture como confirmação. Um socket ou helper parcial só comprova a fronteira que realmente registra. [storage-evidence.l2]\n\n**Delta atual delimitado (derivado, não admitido):** storage-evidence mantém identidades locais de adapter/recorder, mas distingue o coordenador Core atual com identidade do arquivo aberto, classificação/validação/lote em transação immediate e finalização pós-commit da antiga descrição de migração por entrada. EventV2 e Session store/history têm deltas de transação, ordem, paging e seleção; assertions de retry-delay/finish não são replay executado. Projector, compatibilidade durável, recovery, driver, cassette, memória e pack continuam pendentes.\n\nConfiguração tem evidência de decoder, schema publicado e orientação humana. A tolerância a propriedade excedente no decoder e o schema publicado inspecionado fechado são fatos de caminhos diferentes. Se o contrato muda, examine a fonte autoritativa, o gerador e o consumidor efetivo antes de declarar quebra ou compatibilidade. A orientação de manutenção informa qual evidência buscar. [intent-authority.l2]\n\n**Delta atual delimitado (derivado, não admitido):** A relação decoder/schema descrita acima permanece evidência do pin histórico. intent-authority registra extração de leitura/erros, cache/identidade de configuração, clone-on-read, trust/merge, migration MCP e publicação de schema. Orientação de host, recovery e permission não comprova adoção; hold de Session facade S1-R-0950 permanece. Não afirmar regeneração, paridade de consumidores, reload, rollback ou migração a partir da documentação.\n\n## Sequência observável da chamada no CodeMode\n\n**Delta direto delimitado (nota compartilhada, não admitido):** S1-R-0364, nota 65/entrada 12, compara integralmente o arquivo tool-runtime.ts e registra reconstrução de regex por construtor explícito de estado e um guard Effect injetável em dois checkpoints de execução. O guard é no-op por padrão quando o caller não o fornece. S1-R-0342/codemode.ts mantém identidade exata, preservando apenas o escopo original das opções. A sequência e os números de linha abaixo são históricos: a nota não comprova injeção do guard pelo consumidor, regressões atuais, autorização fiscalizada ou isolamento. Correlacionar o ramo atual, os checkpoints e o settlement efetivo antes de concluir se uma chamada começou, terminou ou foi recusada; timeout continua sem comprovar rollback ou ausência de efeito.\n\nPara investigar input inválido e timeout, acompanhe a chamada no runtime de ferramentas do próprio CodeMode. Ele resolve o caminho da ferramenta e, quando é uma definição tipada, decodifica o input antes de registrá-la. Uma chamada admitida entra na lista antes de executar a folha, respeitando o limite de chamadas quando configurado. onToolCallStart recebe a chamada registrada e os argumentos já preparados. onToolCallEnd observa o sucesso ou a falha emitida pelo settlement; interrupção do Effect, inclusive a do timeout de execução, não dispara nenhum desses dois resultados. Um timeout deixa em aberto a conclusão da folha e um start registrado não demonstra que o efeito terminou. JSON Schema descritivo serve à assinatura; Effect Schema valida nas fronteiras declaradas, e os valores ainda passam pela cópia de dados simples. Se timeout, maxToolCalls ou maxOutputBytes não forem configurados, o runtime não promete esses limites. [Tool Runtime CodeMode, fonte exata abaixo; extension-contracts.l2]\n\nFontes deste parágrafo no baseline da receita: packages/codemode/src/tool-runtime.ts, linhas 721–801; packages/codemode/src/codemode.ts, opções de execução nas linhas 29–46. A prova descreve o código, sem atribuir execução a uma chamada real do produto.\n\n## Diagnosticar pela fronteira\n\n**Aplicabilidade atual (derivada, não admitida):** As quatro referências L2 são históricos diretos; Tools integration é uma quinta dependência de build, não uma quinta referência direta. A consulta à nota completa de CodeMode não remove os holds de callers/host, comparações parciais, fixtures metadata-only, espécime OpenAPI não observado ou predecessor admission. Separar conclusão de stream, resultado da biblioteca, evidência de efeito, persistência e recibo de operação; nenhuma dessas operações foi executada neste preparo.\n\nPara sessão falha depois de tool outcome, considere projeção de histórico, execução do provider e resultado real da ferramenta separadamente. Para commit rejeitado, retenha falha do corpo, commit e cleanup; evite inferir efeito do namespace do pacote. Para replay que divergiu, confira igualdade de input, sequência e estado inicial na porta correta. Em resultado desconhecido ou implantação não capturada, encaminhe para owner da operação com a hipótese ainda aberta. O recorte carrega fontes metadata-only, exports sem composição confirmada e fixtures declaradas com seus limites.\n"
+      },
+      "exact_patches": [
+        {
+          "historical_utf8_byte_offset": 0,
+          "before": "# Composição das bibliotecas e fronteiras de prova",
+          "after": "# Composição das bibliotecas e fronteiras de prova\n\n**Limite temporal e de autoridade:** o corpo original, seus offsets de fonte e aceites pertencem ao pin histórico. Os deltas de composição abaixo derivam de cinco candidatos de build no baseline `96f273df8a5896e6aef0343b60d5a424ba5e2f66`. A ocorrência direta S1-R-0364 reaproveita a nota completa 65/entrada 12, e S1-R-0342 conserva identidade de fonte; não houve nova comparação de produto nesta preparação. Todos os predecessores atuais permanecem não admitidos, com gate `BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION`. Referências, holds e gaps mantêm seu alcance; sem novo julgamento, execução, binding, publicação ou ativação."
+        },
+        {
+          "historical_utf8_byte_offset": 99,
+          "before": "LLM distingue fachada, modelo/configuração, lowering e execução do turno. Preserve a ordem de contexto e a sequência de tool calls/results ao modificar a conversão. Um provider declarado e uma fixture offline não qualificam a rota física escolhida pelo Core. Para billing ou terminal, correlacione o executor efetivo com o recibo correspondente. [llm-contracts.l2]",
+          "after": "LLM distingue fachada, modelo/configuração, lowering e execução do turno. Preserve a ordem de contexto e a sequência de tool calls/results ao modificar a conversão. Um provider declarado e uma fixture offline não qualificam a rota física escolhida pelo Core. Para billing ou terminal, correlacione o executor efetivo com o recibo correspondente. [llm-contracts.l2]\n\n**Delta atual delimitado (derivado, não admitido):** O L2 LLM candidato registra conclusão por consumo e rejeição de stream concluído sem finish/provider-error, preservando interrupção; admission compartilhada, retry/transporte e schemas de opções mudam. Facades idênticas não provam rota adotada, credencial, terminal remoto ou billing. O runner S1-R-0988 permanece parcial; não transferir a sequência histórica de call/settlement para todo host ou afirmar um provider turn observado."
+        },
+        {
+          "historical_utf8_byte_offset": 473,
+          "before": "Plugin e CodeMode declaram interfaces que o host pode compor. A normalização da definição e a validação do input pertencem ao mecanismo capturado, com alcance distinto para JSON Schema e Effect Schema. Verifique a folha executável, o encerramento e a limitação configurada; disponibilidade sem limite configurado preserva essa lacuna. O handoff de Tools fixa loader/trust, registro/capability e autoridade local no host. O runtime de biblioteca tem sua própria unidade de execução. [extension-contracts.l2, tools.integration.l3]",
+          "after": "Plugin e CodeMode declaram interfaces que o host pode compor. A normalização da definição e a validação do input pertencem ao mecanismo capturado, com alcance distinto para JSON Schema e Effect Schema. Verifique a folha executável, o encerramento e a limitação configurada; disponibilidade sem limite configurado preserva essa lacuna. O handoff de Tools fixa loader/trust, registro/capability e autoridade local no host. O runtime de biblioteca tem sua própria unidade de execução. [extension-contracts.l2, tools.integration.l3]\n\n**Delta atual delimitado (derivado, não admitido):** extension-contracts acrescenta metadata SDK, resolução JSON e o contrato de regex nativo opcional fornecido pelo host; o guia atual qualifica execução finita, sem preempção síncrona geral nem caps default de memória/saída. O handoff Tools candidato delimita strict opt-in, provenance, hosted authorization e revalidação de policy; MCP comum S1-R-0789 e runner S1-R-0988 continuam parciais. Declaração de interface, descoberta, driver e registro não comprovam loader, isolamento ou autorização do efeito."
+        },
+        {
+          "historical_utf8_byte_offset": 1015,
+          "before": "SQLite de biblioteca oferece contrato de conexão, transação e finalização dentro do adapter. Core projetando EventV2 usa seu contrato de persistência. Recorder HTTP, gravação LLM e replay de eventos observam coisas distintas: requisição/resposta em fixture, fronteira serializada de provider e fatos projetados de domínio. Confira caminho real, representação e modo de gravação antes de usar fixture como confirmação. Um socket ou helper parcial só comprova a fronteira que realmente registra. [storage-evidence.l2]",
+          "after": "SQLite de biblioteca oferece contrato de conexão, transação e finalização dentro do adapter. Core projetando EventV2 usa seu contrato de persistência. Recorder HTTP, gravação LLM e replay de eventos observam coisas distintas: requisição/resposta em fixture, fronteira serializada de provider e fatos projetados de domínio. Confira caminho real, representação e modo de gravação antes de usar fixture como confirmação. Um socket ou helper parcial só comprova a fronteira que realmente registra. [storage-evidence.l2]\n\n**Delta atual delimitado (derivado, não admitido):** storage-evidence mantém identidades locais de adapter/recorder, mas distingue o coordenador Core atual com identidade do arquivo aberto, classificação/validação/lote em transação immediate e finalização pós-commit da antiga descrição de migração por entrada. EventV2 e Session store/history têm deltas de transação, ordem, paging e seleção; assertions de retry-delay/finish não são replay executado. Projector, compatibilidade durável, recovery, driver, cassette, memória e pack continuam pendentes."
+        },
+        {
+          "historical_utf8_byte_offset": 1550,
+          "before": "Configuração tem evidência de decoder, schema publicado e orientação humana. A tolerância a propriedade excedente no decoder e o schema publicado inspecionado fechado são fatos de caminhos diferentes. Se o contrato muda, examine a fonte autoritativa, o gerador e o consumidor efetivo antes de declarar quebra ou compatibilidade. A orientação de manutenção informa qual evidência buscar. [intent-authority.l2]",
+          "after": "Configuração tem evidência de decoder, schema publicado e orientação humana. A tolerância a propriedade excedente no decoder e o schema publicado inspecionado fechado são fatos de caminhos diferentes. Se o contrato muda, examine a fonte autoritativa, o gerador e o consumidor efetivo antes de declarar quebra ou compatibilidade. A orientação de manutenção informa qual evidência buscar. [intent-authority.l2]\n\n**Delta atual delimitado (derivado, não admitido):** A relação decoder/schema descrita acima permanece evidência do pin histórico. intent-authority registra extração de leitura/erros, cache/identidade de configuração, clone-on-read, trust/merge, migration MCP e publicação de schema. Orientação de host, recovery e permission não comprova adoção; hold de Session facade S1-R-0950 permanece. Não afirmar regeneração, paridade de consumidores, reload, rollback ou migração a partir da documentação."
+        },
+        {
+          "historical_utf8_byte_offset": 1972,
+          "before": "## Sequência observável da chamada no CodeMode",
+          "after": "## Sequência observável da chamada no CodeMode\n\n**Delta direto delimitado (nota compartilhada, não admitido):** S1-R-0364, nota 65/entrada 12, compara integralmente o arquivo tool-runtime.ts e registra reconstrução de regex por construtor explícito de estado e um guard Effect injetável em dois checkpoints de execução. O guard é no-op por padrão quando o caller não o fornece. S1-R-0342/codemode.ts mantém identidade exata, preservando apenas o escopo original das opções. A sequência e os números de linha abaixo são históricos: a nota não comprova injeção do guard pelo consumidor, regressões atuais, autorização fiscalizada ou isolamento. Correlacionar o ramo atual, os checkpoints e o settlement efetivo antes de concluir se uma chamada começou, terminou ou foi recusada; timeout continua sem comprovar rollback ou ausência de efeito."
+        },
+        {
+          "historical_utf8_byte_offset": 3314,
+          "before": "## Diagnosticar pela fronteira",
+          "after": "## Diagnosticar pela fronteira\n\n**Aplicabilidade atual (derivada, não admitida):** As quatro referências L2 são históricos diretos; Tools integration é uma quinta dependência de build, não uma quinta referência direta. A consulta à nota completa de CodeMode não remove os holds de callers/host, comparações parciais, fixtures metadata-only, espécime OpenAPI não observado ou predecessor admission. Separar conclusão de stream, resultado da biblioteca, evidência de efeito, persistência e recibo de operação; nenhuma dessas operações foi executada neste preparo."
+        }
+      ],
+      "claim_families": [
+        {
+          "claim": "Turn, provider e composição efetiva",
+          "indexes": [
+            0
+          ],
+          "hold": "L2 LLM não admitido; terminal/admission/transporte e runner S1-R-0988 exigem evidência própria.",
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA"
+        },
+        {
+          "claim": "Plugin, CodeMode e autoridade do host",
+          "indexes": [
+            1
+          ],
+          "hold": "L2 extension-contracts e Tools integration não admitidos; loader, native-regex, limites, MCP S1-R-0789 e host permanecem pendentes.",
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA"
+        },
+        {
+          "claim": "Persistência, recorder e replay",
+          "indexes": [
+            2
+          ],
+          "hold": "L2 storage-evidence não admitido; identidade local não prova driver, migração/recovery, projector, cassette ou execução.",
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA"
+        },
+        {
+          "claim": "Intenção, decoder e schema",
+          "indexes": [
+            3
+          ],
+          "hold": "L2 intent-authority não admitido; compatibilidade do decoder/schema é histórica, com S1-R-0950 e aplicação de orientação pendentes.",
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA"
+        },
+        {
+          "claim": "CodeMode tool runtime e opções diretas",
+          "indexes": [
+            4,
+            5
+          ],
+          "hold": "Nota completa S1-R-0364 descreve guard opcional no-op e reconstrução regex; comprovar caller injection/regressões sem inferir isolamento ou autorização. S1-R-0342 idêntico preserva só escopo local.",
+          "disposition": "PRESERVE_SCOPE_OR_UPDATE_BOUNDED_STATIC_DELTA"
+        }
+      ],
+      "occurrence_dispositions": [
+        {
+          "index": 0,
+          "id": "S1-R-0312",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/05-libraries/producers/l2-resume/bodies/llm-contracts.md",
+          "historical_commit": "e97ad705820b8a2d5e2ded43425078bd022785c7",
+          "historical_git_blob": "458a64382cef3effb93284fffcf6e53f58c88e1c",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Turn, provider e composição efetiva",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY",
+          "predecessor_key": "s1.subslice05.llm-contracts.l2",
+          "historical_body_sha256": "5a65c4a80bf142d54a5e7eab30718090975d7d0e8d10cd6119340dfc134ed814"
+        },
+        {
+          "index": 1,
+          "id": "S1-R-0310",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/05-libraries/producers/l2-resume/bodies/extension-contracts.md",
+          "historical_commit": "e97ad705820b8a2d5e2ded43425078bd022785c7",
+          "historical_git_blob": "01646fda10fc7bdaa7b4fc5fd163fb2ff6fa0681",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Plugin, CodeMode e autoridade do host",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY",
+          "predecessor_key": "s1.subslice05.extension-contracts.l2",
+          "historical_body_sha256": "59a9f41829855df521efcaf45ff42026f4bf0ff5c227a99a42624808e399d00e"
+        },
+        {
+          "index": 2,
+          "id": "S1-R-0313",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/05-libraries/producers/l2-resume/bodies/storage-evidence.md",
+          "historical_commit": "e97ad705820b8a2d5e2ded43425078bd022785c7",
+          "historical_git_blob": "a4a17423225336aaa2a82da2782c187a95edf329",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Persistência, recorder e replay",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY",
+          "predecessor_key": "s1.subslice05.storage-evidence.l2",
+          "historical_body_sha256": "00d7d75ec6663c382bc8655c6b993d9da29dc4a205691a5f5158c882e1672d40"
+        },
+        {
+          "index": 3,
+          "id": "S1-R-0311",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/05-libraries/producers/l2-resume/bodies/intent-authority.md",
+          "historical_commit": "e97ad705820b8a2d5e2ded43425078bd022785c7",
+          "historical_git_blob": "63254948b61bb801a63e93e4b6d1256543745de1",
+          "current_git_blob": null,
+          "route": "HISTORICAL_GENESIS_RECORD_ONLY",
+          "claim_family": "Intenção, decoder e schema",
+          "semantic_admission": "PENDING",
+          "disposition": "HISTORICAL_SCOPE_ONLY",
+          "predecessor_key": "s1.subslice05.intent-authority.l2",
+          "historical_body_sha256": "6a11153074477b25fcc7e10bb40946ef36208449cee279b061bb71dd5880d6f9"
+        },
+        {
+          "index": 4,
+          "id": "S1-R-0364",
+          "path": "packages/codemode/src/tool-runtime.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "f4ccc61d4c49a4f7572906559e5a4e2a11acdec9",
+          "current_git_blob": "5c721d39586c8baf2ff8aab56b22dba0024540ea",
+          "route": "CURRENT_SOURCE_DELTA_REVIEW",
+          "claim_family": "CodeMode tool runtime e opções diretas",
+          "semantic_admission": "PENDING",
+          "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+          "effective_note": {
+            "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-65.json",
+            "git_blob_sha": "aefb34f634335f90c4058b9d3dd26b29e90d43aa",
+            "entry_index": 12,
+            "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+          }
+        },
+        {
+          "index": 5,
+          "id": "S1-R-0342",
+          "path": "packages/codemode/src/codemode.ts",
+          "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+          "historical_git_blob": "14782d7c8aaed7b4647e64f6631459bdd4684a64",
+          "current_git_blob": "14782d7c8aaed7b4647e64f6631459bdd4684a64",
+          "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+          "claim_family": "CodeMode tool runtime e opções diretas",
+          "semantic_admission": "PENDING",
+          "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE"
+        }
+      ],
+      "build_dependencies": [
+        {
+          "key": "s1.subslice05.llm-contracts.l2",
+          "same_package": true
+        },
+        {
+          "key": "s1.subslice05.extension-contracts.l2",
+          "same_package": true
+        },
+        {
+          "key": "s1.subslice05.storage-evidence.l2",
+          "same_package": true
+        },
+        {
+          "key": "s1.subslice05.intent-authority.l2",
+          "same_package": true
+        },
+        {
+          "key": "s1.subslice02.integration.l3",
+          "same_package": true
+        }
+      ],
+      "predecessor_gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+      "predecessor_candidate_evidence": [
+        {
+          "key": "s1.subslice05.llm-contracts.l2",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-104.json",
+          "ledger_git_blob_sha": "b7799daece33016cafa90ab0d1ab0ef430c51fc8",
+          "original_sha256": "5a65c4a80bf142d54a5e7eab30718090975d7d0e8d10cd6119340dfc134ed814",
+          "candidate_sha256": "69d122809388ba2ca0eefcc06a95cb8a6d9af84ac6df4beadd2d9b7c4d92863f",
+          "candidate_byte_length": 10225,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": [
+            "Terminal completion, admission, transporte e cancelamento exigem recibos.",
+            "Facades iguais não garantem compatibilidade, roteamento produtivo ou chamadas remotas.",
+            "Hold targeted S1-R-0988, host e coordinator exigem evidência.",
+            "Identidade das duas folhas não comprova caller, execução ou efeitos.",
+            "Keep draft and historical call-site paths distinct from current exports and observed execution.",
+            "Verify shared admission service, terminal completion, transport lifecycle and cancellation with controlled current evidence.",
+            "Shared schema declaration equivalence and actual consumer behavior remain delegated.",
+            "No new tool execution or authority inferred from matching source identities.",
+            "Unchanged facade identities are not evidence of deployed routing or remote availability.",
+            "Require current controlled protocol and terminal-event conformance, including changed branches.",
+            "Require actual request-admission, transport, cancellation and retry regression receipts.",
+            "Historical guide route inventory is not current Core routing evidence.",
+            "Inspect delegated host and validate exact wake, exclusive-owner and interruption fixtures.",
+            "Inherited targeted comparison is incomplete; no current provider/host or side-effect behavior certified.",
+            "Verify exact route, runner and coordinator behavior with controlled receipts."
+          ]
+        },
+        {
+          "key": "s1.subslice05.extension-contracts.l2",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-104.json",
+          "ledger_git_blob_sha": "b7799daece33016cafa90ab0d1ab0ef430c51fc8",
+          "original_sha256": "59a9f41829855df521efcaf45ff42026f4bf0ff5c227a99a42624808e399d00e",
+          "candidate_sha256": "a3b7b20b10ed17ba91d6c5b2d2bbc1e2a0790b7cbf16aabdf037df6f687cd079",
+          "candidate_byte_length": 11389,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": [
+            "Metadados/loader e autorização ainda delegados.",
+            "Executor regex nativo, conformance, deadlines e isolamento exigem prova própria.",
+            "Preservar skips, TODOs, fixture não observada e ausência de execução.",
+            "New metadata export delegates implementation and resolution; no host enforcement or loading evidence.",
+            "Matching source identities preserve original declaration scope only.",
+            "Matching declarations do not qualify actual host disposal/reload or provider behavior.",
+            "Generated schema and TypeScript configuration changes require consumer validation; preserve legacy/current wire distinction.",
+            "Verify new host/driver contract and dependency adoption; documentation alone does not establish runtime coverage.",
+            "New delegated string/native-regex behavior, execution limits and controlled conformance tests remain open.",
+            "Verify actual execution integration and caller/guard applicability; no general isolation guarantee.",
+            "Identical test files are not executed tests; require applicable current evidence.",
+            "Root guidance delta is unrelated terminal attachment guidance; preserve package TODO as historical scope.",
+            "Require current integration and controlled regression evidence before stronger operational claims.",
+            "Identical fixture/test identities do not establish execution or broader specification support."
+          ]
+        },
+        {
+          "key": "s1.subslice05.storage-evidence.l2",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-104.json",
+          "ledger_git_blob_sha": "b7799daece33016cafa90ab0d1ab0ef430c51fc8",
+          "original_sha256": "00d7d75ec6663c382bc8655c6b993d9da29dc4a205691a5f5158c882e1672d40",
+          "candidate_sha256": "ebe4a3a632164af1cc9c9c1e37b49a8baff21dd46fa27a0cec81c05aa9aba04a",
+          "candidate_byte_length": 12653,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": [
+            "32 referências locais idênticas; driver, adoção e falhas controladas ainda pendentes.",
+            "24 referências específicas idênticas; replay, redaction, pack e fidelidade não executados.",
+            "Preservar lacunas metadata-only, alterações de assertions não executadas.",
+            "Migração, recovery, ordem, projector e durable compatibility não verificados.",
+            "No current application integration or dependency-graph census established.",
+            "Controlled transaction/failure/query evidence remains required.",
+            "Verify exact application adoption and migration behavior separately.",
+            "Verify current consumer use, dependency behavior and platform execution.",
+            "Verify actual packed-consumer/export behavior and current dependency compatibility.",
+            "Controlled deterministic replay and redaction evidence required; no comprehensive security or fidelity guarantee.",
+            "Verify chronology, lifecycle and consumer behavior using controlled fixtures.",
+            "Identical fixture/test identities are not evidence of execution.",
+            "Preserve recording versus replay and gap ownership; no live calls or fixture regeneration.",
+            "Only the original sampled structural scope is retained; unread fixtures remain unobserved.",
+            "Two changed test declarations require applicable execution receipts; matching declarations are not test passes.",
+            "Current projector registration and durable compatibility need exact current proof; retain historical gap without assuming unchanged implementation.",
+            "Historical replay branch ordering and backup/pruning behavior are not certified current."
+          ]
+        },
+        {
+          "key": "s1.subslice05.intent-authority.l2",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-104.json",
+          "ledger_git_blob_sha": "b7799daece33016cafa90ab0d1ab0ef430c51fc8",
+          "original_sha256": "6a11153074477b25fcc7e10bb40946ef36208449cee279b061bb71dd5880d6f9",
+          "candidate_sha256": "3a944306cc03d7db35ce7b62dc521e487e085ade64281a0d58d530b5cba43583",
+          "candidate_byte_length": 12186,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": [
+            "Sem prova atual de provider, UX, trust ou recuperação.",
+            "Orientação histórica e atual não é execução nem adoção.",
+            "Preservar o vínculo histórico do decoder; cache, trust, schema/decoder, migração e publicação atuais exigem prova. Hold de Session facade S1-R-0950 permanece.",
+            "Guide changes are authored intent; confirm current product, provider and UI behavior separately.",
+            "Original config documentation/schema discrepancy remains unresolved pending current decoder evidence.",
+            "No platform custody, live credential handling, backup recovery or upstream connection execution inferred.",
+            "Check real publication, installation, scope and configuration ownership.",
+            "Verify current authority, request lifecycle and tool behavior; preserve distinction between pending decisions and running work.",
+            "Authored operational guidance only; actual hosted lifecycle, permissions and CI receipts require separate evidence.",
+            "Historical path advisories are navigation aids, not current inventory or migration evidence.",
+            "Declared configuration and exports do not establish build, installation or shipped design adoption.",
+            "Require authored-schema, generation and consumer evidence.",
+            "Current digest/cache, physical identity, settings publication, parser, write serialization and flag behavior need controlled evidence.",
+            "Trust composition, provider option merging and policy lifecycle remain delegated; no actual authorization verdict.",
+            "Verify numeric/object MCP migration and legacy-policy compatibility with actual fixtures.",
+            "Current schema-generation receipt and decoder/schema parity remain separate.",
+            "Verify physical identity, stale-content handling, bounded acquisition, platform behavior, evidence and permission integration in controlled tests.",
+            "Session facade remains targeted; current host delegation, project placement and directory-registration adoption require proof.",
+            "Current relocation is not complete behavioral qualification; check registration, copy, snapshot, locking, migration and Git evidence."
+          ]
+        },
+        {
+          "key": "s1.subslice02.integration.l3",
+          "ledger_path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-108.json",
+          "ledger_git_blob_sha": "ead5eb13da8687b50355aa76ad79bbe53a460687",
+          "original_sha256": "5b6007dfcc857a0c8e049fa5ee1976e94e609022ae85a04f60eaaa2813749a4b",
+          "candidate_sha256": "5d1c048ce0d99dd0790409a361074e43bce65501694a4e949864fea0e417a05f",
+          "candidate_byte_length": 4186,
+          "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+          "gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+          "inherited_holds": [
+            "L2 extension-contracts e authority não admitidos; S1-R-0988 e S1-R-0789 mantêm escopo parcial.",
+            "Única referência direta é Security histórico; seis outros predecessores são dependências de build. S1-R-0988 e S1-R-0789 targeted e todos os gates permanecem.",
+            "Verify caller opt-in, schema decoding, name policy and collision tests.",
+            "Verify delegated settlement, authority, output retention, cleanup and reference lifecycle.",
+            "Verify current source/revision, permission, read-record and mutation regressions.",
+            "Reconcile current normative text with exact current leaf and registry behavior.",
+            "Targeted runner comparison remains open; controlled policy-composition, authorization and cancellation evidence required.",
+            "Delegated policy, environment and execution integration and platform regression evidence required.",
+            "Controlled keychain and migration/failure evidence required.",
+            "Reconcile authored guidance with exact runtime and request-lifecycle tests.",
+            "S1-R-0789 current MCP comparison remains targeted; no complete current lifecycle/enforcement statement.",
+            "S1-R-0988 mantém comparação parcial; comprovar adoção, autorização e liquidação em execução antes de inferir cobertura geral.",
+            "Verificar mutação concorrente, integração de tracking, semântica de plataforma e limites originais; sem promessa de rollback universal.",
+            "Verificar serviços delegados, seleção, referência, orçamento, escopo e autorização por testes próprios.",
+            "Captura no produtor, retenção no registry e disponibilidade posterior são fronteiras separadas; não há evidência de execução.",
+            "Identidade das fontes não qualifica engine externo, qualidade de resumo, recall permanente, tokens cobrados ou compatibilidade de formato.",
+            "S1-R-0789 permanece parcial; sem conclusão integral de registro, autorização, transporte ou lifecycle.",
+            "Deltas completos file-local não comprovam custódia operacional, concorrência, compatibilidade SDK ou recuperação durável.",
+            "Declarações, relocação e identidade de fonte não qualificam carregamento, instalação, isolamento ou reversão de efeitos.",
+            "Verificar integração dos consumidores, aquisição, atualização, escopo e comportamento autorizado; sem garantia de rede ou publicação.",
+            "Validar lifecycle, integração da política, concorrência e propagação de resultados; não inferir autorização efetiva pela inspeção.",
+            "Preservar escopo das folhas referenciadas; catálogo, validação e settlement dependem de integração e consumidores.",
+            "Sem comprovação de execução, cancelamento remoto, cobrança, nonexecution ou atomicidade entre provedor e persistência.",
+            "Verificar composição do provider de placement, custódia, transações, readback, limpeza e integração nativa em testes próprios.",
+            "Opções declaradas não comprovam configuração de produção, engines de documento/planilha, fidelidade, OCR ou cálculo.",
+            "Verificar integração dos serviços delegados, políticas defensivas de ambiente, lifecycle, instalação, pins e suporte de plataforma; sem nova qualificação de engines.",
+            "Metadados/loader e autorização ainda delegados.",
+            "Executor regex nativo, conformance, deadlines e isolamento exigem prova própria.",
+            "Preservar skips, TODOs, fixture não observada e ausência de execução.",
+            "New metadata export delegates implementation and resolution; no host enforcement or loading evidence.",
+            "Matching source identities preserve original declaration scope only.",
+            "Matching declarations do not qualify actual host disposal/reload or provider behavior.",
+            "Generated schema and TypeScript configuration changes require consumer validation; preserve legacy/current wire distinction.",
+            "Verify new host/driver contract and dependency adoption; documentation alone does not establish runtime coverage.",
+            "New delegated string/native-regex behavior, execution limits and controlled conformance tests remain open.",
+            "Verify actual execution integration and caller/guard applicability; no general isolation guarantee.",
+            "Identical test files are not executed tests; require applicable current evidence.",
+            "Root guidance delta is unrelated terminal attachment guidance; preserve package TODO as historical scope.",
+            "Require current integration and controlled regression evidence before stronger operational claims.",
+            "Identical fixture/test identities do not establish execution or broader specification support."
+          ]
+        }
+      ],
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/reviews/wave-o7-documentary-delta/source-review-o7-codemode-lifecycle-delta/J1-response.json",
+          "sha256": "36de81a0849d30f09795b7e4f2ec7aea0f7e4bfaca87b6a70260b127ffcc436b"
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/reviews/wave-o7-documentary-delta/source-review-o7-codemode-lifecycle-delta/J2-response.json",
+          "sha256": "c2830058a8a530518a897eb968e9874cd5b9a283eb6930edebd41623ca5fa735"
+        }
+      ],
+      "retained_historical_gaps": [
+        "Local documentary knowledge; executed product behavior depends on actual operation receipts. Unavailable and representative predecessor evidence keeps its limits."
+      ],
+      "additional_current_evidence_holds": [
+        "L2 LLM não admitido; terminal/admission/transporte e runner S1-R-0988 exigem evidência própria.",
+        "L2 extension-contracts e Tools integration não admitidos; loader, native-regex, limites, MCP S1-R-0789 e host permanecem pendentes.",
+        "L2 storage-evidence não admitido; identidade local não prova driver, migração/recovery, projector, cassette ou execução.",
+        "L2 intent-authority não admitido; compatibilidade do decoder/schema é histórica, com S1-R-0950 e aplicação de orientação pendentes.",
+        "Nota completa S1-R-0364 descreve guard opcional no-op e reconstrução regex; comprovar caller injection/regressões sem inferir isolamento ou autorização. S1-R-0342 idêntico preserva só escopo local.",
+        "Terminal completion, admission, transporte e cancelamento exigem recibos.",
+        "Facades iguais não garantem compatibilidade, roteamento produtivo ou chamadas remotas.",
+        "Hold targeted S1-R-0988, host e coordinator exigem evidência.",
+        "Identidade das duas folhas não comprova caller, execução ou efeitos.",
+        "Keep draft and historical call-site paths distinct from current exports and observed execution.",
+        "Verify shared admission service, terminal completion, transport lifecycle and cancellation with controlled current evidence.",
+        "Shared schema declaration equivalence and actual consumer behavior remain delegated.",
+        "No new tool execution or authority inferred from matching source identities.",
+        "Unchanged facade identities are not evidence of deployed routing or remote availability.",
+        "Require current controlled protocol and terminal-event conformance, including changed branches.",
+        "Require actual request-admission, transport, cancellation and retry regression receipts.",
+        "Historical guide route inventory is not current Core routing evidence.",
+        "Inspect delegated host and validate exact wake, exclusive-owner and interruption fixtures.",
+        "Inherited targeted comparison is incomplete; no current provider/host or side-effect behavior certified.",
+        "Verify exact route, runner and coordinator behavior with controlled receipts.",
+        "Metadados/loader e autorização ainda delegados.",
+        "Executor regex nativo, conformance, deadlines e isolamento exigem prova própria.",
+        "Preservar skips, TODOs, fixture não observada e ausência de execução.",
+        "New metadata export delegates implementation and resolution; no host enforcement or loading evidence.",
+        "Matching source identities preserve original declaration scope only.",
+        "Matching declarations do not qualify actual host disposal/reload or provider behavior.",
+        "Generated schema and TypeScript configuration changes require consumer validation; preserve legacy/current wire distinction.",
+        "Verify new host/driver contract and dependency adoption; documentation alone does not establish runtime coverage.",
+        "New delegated string/native-regex behavior, execution limits and controlled conformance tests remain open.",
+        "Verify actual execution integration and caller/guard applicability; no general isolation guarantee.",
+        "Identical test files are not executed tests; require applicable current evidence.",
+        "Root guidance delta is unrelated terminal attachment guidance; preserve package TODO as historical scope.",
+        "Require current integration and controlled regression evidence before stronger operational claims.",
+        "Identical fixture/test identities do not establish execution or broader specification support.",
+        "32 referências locais idênticas; driver, adoção e falhas controladas ainda pendentes.",
+        "24 referências específicas idênticas; replay, redaction, pack e fidelidade não executados.",
+        "Preservar lacunas metadata-only, alterações de assertions não executadas.",
+        "Migração, recovery, ordem, projector e durable compatibility não verificados.",
+        "No current application integration or dependency-graph census established.",
+        "Controlled transaction/failure/query evidence remains required.",
+        "Verify exact application adoption and migration behavior separately.",
+        "Verify current consumer use, dependency behavior and platform execution.",
+        "Verify actual packed-consumer/export behavior and current dependency compatibility.",
+        "Controlled deterministic replay and redaction evidence required; no comprehensive security or fidelity guarantee.",
+        "Verify chronology, lifecycle and consumer behavior using controlled fixtures.",
+        "Identical fixture/test identities are not evidence of execution.",
+        "Preserve recording versus replay and gap ownership; no live calls or fixture regeneration.",
+        "Only the original sampled structural scope is retained; unread fixtures remain unobserved.",
+        "Two changed test declarations require applicable execution receipts; matching declarations are not test passes.",
+        "Current projector registration and durable compatibility need exact current proof; retain historical gap without assuming unchanged implementation.",
+        "Historical replay branch ordering and backup/pruning behavior are not certified current.",
+        "Sem prova atual de provider, UX, trust ou recuperação.",
+        "Orientação histórica e atual não é execução nem adoção.",
+        "Preservar o vínculo histórico do decoder; cache, trust, schema/decoder, migração e publicação atuais exigem prova. Hold de Session facade S1-R-0950 permanece.",
+        "Guide changes are authored intent; confirm current product, provider and UI behavior separately.",
+        "Original config documentation/schema discrepancy remains unresolved pending current decoder evidence.",
+        "No platform custody, live credential handling, backup recovery or upstream connection execution inferred.",
+        "Check real publication, installation, scope and configuration ownership.",
+        "Verify current authority, request lifecycle and tool behavior; preserve distinction between pending decisions and running work.",
+        "Authored operational guidance only; actual hosted lifecycle, permissions and CI receipts require separate evidence.",
+        "Historical path advisories are navigation aids, not current inventory or migration evidence.",
+        "Declared configuration and exports do not establish build, installation or shipped design adoption.",
+        "Require authored-schema, generation and consumer evidence.",
+        "Current digest/cache, physical identity, settings publication, parser, write serialization and flag behavior need controlled evidence.",
+        "Trust composition, provider option merging and policy lifecycle remain delegated; no actual authorization verdict.",
+        "Verify numeric/object MCP migration and legacy-policy compatibility with actual fixtures.",
+        "Current schema-generation receipt and decoder/schema parity remain separate.",
+        "Verify physical identity, stale-content handling, bounded acquisition, platform behavior, evidence and permission integration in controlled tests.",
+        "Session facade remains targeted; current host delegation, project placement and directory-registration adoption require proof.",
+        "Current relocation is not complete behavioral qualification; check registration, copy, snapshot, locking, migration and Git evidence.",
+        "L2 extension-contracts e authority não admitidos; S1-R-0988 e S1-R-0789 mantêm escopo parcial.",
+        "Única referência direta é Security histórico; seis outros predecessores são dependências de build. S1-R-0988 e S1-R-0789 targeted e todos os gates permanecem.",
+        "Verify caller opt-in, schema decoding, name policy and collision tests.",
+        "Verify delegated settlement, authority, output retention, cleanup and reference lifecycle.",
+        "Verify current source/revision, permission, read-record and mutation regressions.",
+        "Reconcile current normative text with exact current leaf and registry behavior.",
+        "Targeted runner comparison remains open; controlled policy-composition, authorization and cancellation evidence required.",
+        "Delegated policy, environment and execution integration and platform regression evidence required.",
+        "Controlled keychain and migration/failure evidence required.",
+        "Reconcile authored guidance with exact runtime and request-lifecycle tests.",
+        "S1-R-0789 current MCP comparison remains targeted; no complete current lifecycle/enforcement statement.",
+        "S1-R-0988 mantém comparação parcial; comprovar adoção, autorização e liquidação em execução antes de inferir cobertura geral.",
+        "Verificar mutação concorrente, integração de tracking, semântica de plataforma e limites originais; sem promessa de rollback universal.",
+        "Verificar serviços delegados, seleção, referência, orçamento, escopo e autorização por testes próprios.",
+        "Captura no produtor, retenção no registry e disponibilidade posterior são fronteiras separadas; não há evidência de execução.",
+        "Identidade das fontes não qualifica engine externo, qualidade de resumo, recall permanente, tokens cobrados ou compatibilidade de formato.",
+        "S1-R-0789 permanece parcial; sem conclusão integral de registro, autorização, transporte ou lifecycle.",
+        "Deltas completos file-local não comprovam custódia operacional, concorrência, compatibilidade SDK ou recuperação durável.",
+        "Declarações, relocação e identidade de fonte não qualificam carregamento, instalação, isolamento ou reversão de efeitos.",
+        "Verificar integração dos consumidores, aquisição, atualização, escopo e comportamento autorizado; sem garantia de rede ou publicação.",
+        "Validar lifecycle, integração da política, concorrência e propagação de resultados; não inferir autorização efetiva pela inspeção.",
+        "Preservar escopo das folhas referenciadas; catálogo, validação e settlement dependem de integração e consumidores.",
+        "Sem comprovação de execução, cancelamento remoto, cobrança, nonexecution ou atomicidade entre provedor e persistência.",
+        "Verificar composição do provider de placement, custódia, transações, readback, limpeza e integração nativa em testes próprios.",
+        "Opções declaradas não comprovam configuração de produção, engines de documento/planilha, fidelidade, OCR ou cálculo.",
+        "Verificar integração dos serviços delegados, políticas defensivas de ambiente, lifecycle, instalação, pins e suporte de plataforma; sem nova qualificação de engines.",
+        "Check caller injection and runtime regression coverage; do not infer isolation or enforced authorization from this API alone."
+      ],
+      "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED"
+    }
+  ],
+  "limits": [
+    "Scoped editorial preparation at the frozen comparison baseline. Historical source identities, judgments, fixtures, populations and known gaps retain their original scope. No new source execution or semantic admission.",
+    "Direct ordered references are separate from build dependencies. Current predecessor identities and complete inherited holds are recorded; all current candidates remain unadmitted. Leaf NO_BUILD_PREDECESSORS does not signify leaf admission.",
+    "Mechanical replay, hashes and cross-reference verification are not product tests, reader qualification, J1/J2 judgments, native runtime binding, consumer verification, publication or activation."
+  ],
+  "state": "SCOPED_BODY_CANDIDATES_NOT_ADMITTED"
+}
