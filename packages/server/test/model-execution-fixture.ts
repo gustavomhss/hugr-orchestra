@@ -1,5 +1,6 @@
 export * as ModelExecutionFixture from "./model-execution-fixture"
 
+import { expect } from "bun:test"
 import { NodeHttpServer, NodeServices } from "@effect/platform-node"
 import { AgentV2 } from "@orchestra/core/agent"
 import { Catalog } from "@orchestra/core/catalog"
@@ -400,3 +401,23 @@ export const setup = Effect.gen(function* () {
     })
   return { context, directory, location, session, sessions, database, agents, catalog, baseUrl, request, snapshot }
 })
+
+export const untouched = () =>
+  expect({
+    streams: state.streams,
+    provider: state.provider,
+    materializations: state.materializations,
+    tools: state.tools,
+  }).toEqual({ streams: 0, provider: 0, materializations: 0, tools: 0 })
+export const reachable = (fixture: Effect.Success<typeof setup>) =>
+  Effect.gen(function* () {
+    const response = yield* fixture.request("/api/model/execution", {
+      context: { type: "draft", agentID: "maestro" },
+      model: ref(),
+    })
+    expect(response.status).toBe(200) // Baseline404 is API RED, never mislabeled an original behavioral regression.
+    const wire = yield* Effect.promise(() => import("@orchestra/schema/model-execution"))
+    return yield* json(response).pipe(
+      Effect.flatMap(Schema.decodeUnknownEffect(Location.response(wire.ModelExecution.Response))),
+    )
+  })

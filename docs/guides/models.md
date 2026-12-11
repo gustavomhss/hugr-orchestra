@@ -94,7 +94,7 @@ Later trusted configuration layers merge generation fields and nested provider o
 
 Availability is assessed for the selected executor. A connected provider can expose an API that the native engine does not support. A ready assessment checks executor support, current availability, model policies and structural variant options; protocol-specific combinations are checked when preparing the actual request. For example, enabled Anthropic thinking still requires a token budget.
 
-Claude mode checks its cached account status and accepts enabled Anthropic catalog models with supported effort levels. Canonical generation/provider options run through the native engine; Claude mode refuses those options instead of silently ignoring them. Its account status is advisory and cannot guarantee that a later provider call will be accepted.
+For model-execution assessments, the Claude Code host uses the same account observation as the Settings engine picker and requires a known installation and sign-in. That observation keeps the account service's existing cache lifetimes; checking a model does not necessarily start another account probe. If a probe fails, an older signed-in value from the compatibility account endpoint cannot make the host ready. Claude accepts enabled Anthropic catalog models with supported effort levels and refuses unsupported canonical generation/provider options instead of silently ignoring them. A ready assessment cannot guarantee that the provider will accept a later turn. Legacy embedded account services without the observation port retain their existing boolean account contract.
 
 Clients can request a contextual assessment with `models.execution({ location, context, model })`, backed by `POST /api/model/execution`. Use a context with `type: "session"` and `sessionID` for a prospective selection in an existing Session, or `type: "draft"` before creating one. Both accept an optional `agentID`; a draft can also name a `parentID`. The response retains its Location and contains model entries plus an optional assessment of the exact requested Ref. An unknown candidate remains in `selection` with `model-missing`; it does not become an invented catalog entry. Omitting `model` omits `selection` and does not resolve the execution host's SDK default.
 
@@ -118,7 +118,7 @@ This limit begins when the response body is consumed after headers; it is not a 
 
 ## Plugin Mode
 
-Native Mode uses Orchestra's own model loop. Plugin Mode runs an agent's turns inside a supported external harness without using the provider's IDE. Currently, this means Claude Code on your Claude subscription. Choose it in Settings › Providers › Plugin Mode. Claude Code signs in with your own account (`claude auth login --claudeai`); Orchestra stores no Claude credential.
+Native Mode uses Orchestra's own model loop. Plugin Mode runs an agent's turns inside a supported external harness without using the provider's IDE. Currently, this means Claude Code on your Claude subscription. Gemini and GLM are not available as Plugin Mode engines in the current product. Choose Claude Code in Settings › Providers › Plugin Mode. Claude Code signs in with your own account (`claude auth login --claudeai`); Orchestra stores no Claude credential.
 
 <img src="../images/readme/settings-providers-claude-mode.png" alt="Settings, Providers, Claude mode: the switch that runs agents through Claude Code and the sign-in status of the local Claude Code.">
 
@@ -138,3 +138,4 @@ Orchestra keeps its rules by treating Claude Code as an execution host for one p
 | Billing passed through | A billing refusal is shown word for word and never retried. Cost comes from Claude Code's own total. Each turn starts one Claude Code process. |
 
 See the [Plugin Mode: Claude Code guide](claude-mode.md) and the [host contract](../specs/plugin-mode/contract.md).
+

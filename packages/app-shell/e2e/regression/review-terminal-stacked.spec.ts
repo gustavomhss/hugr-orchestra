@@ -226,9 +226,10 @@ test("keeps the review tree and terminal sized when both panels are open", async
   await selectMode(page, "Git changes", "Branch changes")
   await expectTree(page, 2_773, "action.yml")
 
-  const filter = page.getByRole("searchbox", { name: "Filter files" })
+  const filter = page.getByRole("combobox", { name: "Filter files" })
+  await expect(filter).toHaveAttribute("aria-autocomplete", "list")
   await filter.fill("generated-2738")
-  await expectTree(page, 1, "generated-2738.ts")
+  await expectTree(page, 1, "generated-2738.ts", "option")
   await filter.fill("")
   await expectTree(page, 2_773, "action.yml")
 
@@ -265,9 +266,9 @@ async function selectMode(page: Page, current: string, next: string) {
   await option.click()
 }
 
-async function expectTree(page: Page, total: number, file: string) {
+async function expectTree(page: Page, total: number, file: string, role: "button" | "option" = "button") {
   await expectMountedTree(page, total)
-  await expect(page.getByRole("button", { name: file })).toBeVisible()
+  await expect(page.getByRole(role, { name: file })).toBeVisible()
 }
 
 async function expectMountedTree(page: Page, total: number) {

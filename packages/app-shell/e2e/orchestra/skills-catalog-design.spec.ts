@@ -46,7 +46,10 @@ test("source filters and search describe only the registered catalog", async ({ 
       box.height >= 36 && box.width > 0 && box.left >= bounds.left - 1 && box.right <= bounds.right + 1) &&
       Math.abs(boxes[0]!.top - boxes[1]!.top) <= 1 && boxes[2]!.top >= boxes[0]!.bottom - 1
   })).toBe(true)
-  await chapter.getByRole("button", { name: "Clear filters", exact: true }).press("Enter")
+  await chapter
+    .locator(".skills-catalog-toolbar")
+    .getByRole("button", { name: "Clear filters", exact: true })
+    .press("Enter")
   await expect(search).toBeFocused()
   await expect(search).toHaveValue("")
   await expect(filters.getByRole("button", { name: /^All sources/ })).toHaveAttribute("aria-pressed", "true")
@@ -55,6 +58,17 @@ test("source filters and search describe only the registered catalog", async ({ 
   await expect(catalog.getByRole("heading", { level: 3 })).toHaveText(["Workspace guidance"])
   await expect(catalog.getByRole("button", { name: "Read", exact: true })).toBeEnabled()
   await expect(chapter.getByRole("switch")).toHaveCount(0)
+  expect(mock.observed.reads).toEqual([])
+
+  await search.fill("no-matching-skill")
+  await expect(catalog).toHaveCount(0)
+  const empty = chapter.locator(".orchestra-skills-empty")
+  await expect(empty.getByRole("status")).toHaveText("No skills match your search.")
+  await empty.getByRole("button", { name: "Clear filters", exact: true }).press("Enter")
+  await expect(search).toBeFocused()
+  await expect(search).toHaveValue("")
+  await expect(filters.getByRole("button", { name: /^All sources/ })).toHaveAttribute("aria-pressed", "true")
+  await expect(catalog.getByRole("heading", { level: 3 })).toHaveText(librarySkills.map((skill) => skill.name))
   expect(mock.observed.reads).toEqual([])
 })
 

@@ -153,10 +153,15 @@ export const make = Effect.gen(function* () {
         )
           return { status: "unsupported" as const, reason: "host-options-unsupported" as const }
       }
-      return yield* account.account.pipe(
+      // Legacy account metadata can retain a prior sign-in after a failed probe. Modern admission uses only
+      // the current observation; ports predating observations keep their existing boolean contract.
+      return yield* (account.observation
+        ? account.observation.pipe(Effect.map((value) =>
+            value.installation === "installed" && value.authentication === "signed-in"))
+        : account.account.pipe(Effect.map((value) => value.signedIn))).pipe(
         Effect.map(
-          (value): ExecutionHost.Decision =>
-            value.signedIn ? { status: "ready" } : { status: "unavailable", reason: "host-unavailable" },
+          (available): ExecutionHost.Decision =>
+            available ? { status: "ready" } : { status: "unavailable", reason: "host-unavailable" },
         ),
         Effect.catchCause((cause) =>
           Cause.hasInterruptsOnly(cause)

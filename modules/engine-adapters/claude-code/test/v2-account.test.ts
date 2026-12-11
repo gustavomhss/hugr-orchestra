@@ -7,6 +7,8 @@ import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
 import { LayerNode } from "@orchestra/core/effect/layer-node"
 import { ClaudeCodeAccount } from "@orchestra/core/claude-code-account"
 import { ExecutionHost } from "@orchestra/core/session/runner"
+import { ModelV2 } from "@orchestra/core/model"
+import { ProviderV2 } from "@orchestra/core/provider"
 import { ClaudeCodeHost } from "../src/v2/host"
 import { AppProcess } from "@orchestra/core/process"
 import { Cause, Duration, Effect, Exit, Fiber, Layer, Scope } from "effect"
@@ -222,7 +224,7 @@ test.skipIf(process.platform === "win32")("a signed-in status is read once per t
   expect(starts).toEqual([1, 1, 1, 2, 3, 3, 4])
 })
 
-// A status read that fails on a busy machine must not sign the account out: that would drop Anthropic from the catalog.
+// Preserve the legacy account response after a failed probe; modern admission uses the separate observation.
 test.skipIf(process.platform === "win32")("a failed status read keeps the last signed-in status", async () => {
   await using fake = await cli()
   const probe = { fail: false, info: { subscriptionType: "max", email: "owner@example.com", apiProvider: "firstParty" } as Record<string, unknown> }
@@ -355,31 +357,38 @@ test("the real Claude adapter reports fresh account observations through the sha
       Effect.provideService(ClaudeCodeSDK.Environment, {}),
     )
     const status = ExecutionHost.status(ExecutionHost.of([host]), host.id)
+    const model = ModelV2.Info.empty(ProviderV2.ID.anthropic, ModelV2.ID.make("fixture"))
+    const ref = ModelV2.Ref.make({ providerID: model.providerID, id: model.id })
+    const unavailable = { status: "unavailable", reason: "host-unavailable" } as const
     const expectObservation = (installation: ExecutionHost.AccountObservation["installation"],
-      authentication: ExecutionHost.AccountObservation["authentication"]) =>
-      status.pipe(Effect.tap((value) => Effect.sync(() => expect(value).toEqual({
-        id: "claude-code", registration: "registered", providerID: host.providerID,
-        qualification: "qualified", account: { installation, authentication }, login: "supported",
-      }))))
-    yield* expectObservation("unknown", "unknown")
+      authentication: ExecutionHost.AccountObservation["authentication"], decision: ExecutionHost.Decision) =>
+      Effect.gen(function* () {
+        expect(yield* status).toEqual({
+          id: "claude-code", registration: "registered", providerID: host.providerID,
+          qualification: "qualified", account: { installation, authentication }, login: "supported",
+        })
+        expect(yield* host.describeModel({})).toEqual(decision)
+        expect(yield* host.describeModel({ ref, model })).toEqual(decision)
+      })
+    yield* expectObservation("unknown", "unknown", unavailable)
     expect(yield* account.account).toEqual({ signedIn: false })
     expect(state.reads).toBe(1)
     state.fail = false
     state.value = {}
     yield* TestClock.adjust(Duration.seconds(31))
-    yield* expectObservation("installed", "unknown")
+    yield* expectObservation("installed", "unknown", unavailable)
     state.value = { subscriptionType: "max", email: "owner@example.com", apiProvider: "firstParty" }
     yield* TestClock.adjust(Duration.seconds(31))
-    yield* expectObservation("installed", "signed-in")
+    yield* expectObservation("installed", "signed-in", { status: "ready" })
     expect((yield* account.account).signedIn).toBe(true)
     state.fail = true
     yield* TestClock.adjust(Duration.minutes(11))
-    yield* expectObservation("unknown", "unknown")
+    yield* expectObservation("unknown", "unknown", unavailable)
     expect((yield* account.account).signedIn).toBe(true)
     state.fail = false
     state.value = { tokenSource: "none", apiKeySource: "none" }
     yield* TestClock.adjust(Duration.seconds(31))
-    yield* expectObservation("installed", "signed-out")
+    yield* expectObservation("installed", "signed-out", unavailable)
     expect((yield* account.account).signedIn).toBe(false)
     expect(state.reads).toBe(5)
   }).pipe(Effect.provide(TestClock.layer())), observedSDK)
@@ -403,3 +412,22 @@ test.skipIf(process.platform === "win32")("registry login dispatch uses the same
   )
   expect(result).toEqual({ idle: false, started: { kind: "browser-code", url: URL }, sent: true })
 })
+
+for (const signedIn of [false, true]) {
+  test("legacy account ports without observations retain signedIn=" + signedIn + " admission", async () => {
+    const host = await Effect.runPromise(ClaudeCodeHost.make.pipe(
+      Effect.provideService(ClaudeCodeSDK.Service, ClaudeCodeSDK.Service.of({
+        query: () => { throw new Error("Model admission must not start an SDK query") },
+      })),
+      Effect.provideService(ClaudeCodeAccount.Service, ClaudeCodeAccount.Service.of({
+        account: Effect.succeed({ signedIn }),
+        startLogin: Effect.never,
+        sendCode: () => Effect.succeed(false),
+      })),
+      Effect.provideService(ClaudeCodeSDK.Environment, {}),
+    ))
+    expect(await Effect.runPromise(host.describeModel({}))).toEqual(signedIn
+      ? { status: "ready" } : { status: "unavailable", reason: "host-unavailable" })
+    expect(await Effect.runPromise(host.account.observe)).toEqual(ExecutionHost.UNKNOWN_ACCOUNT)
+  })
+}

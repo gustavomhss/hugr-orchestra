@@ -18,6 +18,7 @@ const options: ScriptedSDK.Options[] = []
 // These integration tests also run outside Core's preload, which defaults tests to an in-memory store.
 export const database = Database.layerFromPath(":memory:")
 export const state = { options, signedIn: true, accountFails: false, registered: true,
+  observation: undefined as ExecutionHost.AccountObservation | undefined,
   customReady: false, useCustomHost: false, customCalls: 0, tools: 0, materializations: 0, nativeResolves: 0, nativeModel: undefined as Model | undefined }
 export const ref = (providerID: string, variant?: string) => ModelV2.Ref.make({
   providerID: ProviderV2.ID.make(providerID), id: ModelV2.ID.make("fixture"),
@@ -31,6 +32,10 @@ const sdk = Layer.succeed(ClaudeCodeSDK.Service, ClaudeCodeSDK.Service.of({
 export const account = Layer.succeed(ClaudeCodeAccount.Service, ClaudeCodeAccount.Service.of({
   account: Effect.suspend(() => state.accountFails ? Effect.die(new Error("Fictitious account read failure"))
     : Effect.succeed({ signedIn: state.signedIn })),
+  observation: Effect.suspend(() => state.accountFails ? Effect.die(new Error("Fictitious account observation failure"))
+    : Effect.succeed(state.observation ?? {
+      installation: "installed", authentication: state.signedIn ? "signed-in" : "signed-out",
+    })),
   startLogin: Effect.never,
   sendCode: () => Effect.succeed(false),
 }))
@@ -53,6 +58,7 @@ export const seed = Effect.gen(function* () {
   state.options.length = 0
   state.signedIn = true
   state.accountFails = false
+  state.observation = undefined
   state.registered = true
   state.customReady = false
   state.useCustomHost = false

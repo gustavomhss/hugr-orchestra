@@ -175,7 +175,9 @@ test("roster pagination and search keep stable agent identity with bounded DOM",
     "aria-posinset",
     "25",
   )
-  await page.getByRole("searchbox", { name: "Search agents" }).fill("seat-4999")
+  const search = page.getByRole("searchbox", { name: "Search agents" })
+  expect((await search.boundingBox())?.width).toBeGreaterThan(0)
+  await search.fill("seat-4999")
   await expect(roster.getByRole("listitem")).toHaveCount(1)
   await roster.getByRole("listitem", { name: "Agent 04999", exact: true }).getByRole("link").click()
   await expect(page.getByTestId("opened")).toHaveText("seat-4999")

@@ -164,6 +164,18 @@
       "dependsOn": ["transit"],
       "outputs": []
     },
+    "@orchestra/engine-common#test": {
+      "dependsOn": ["transit"],
+      "outputs": []
+    },
+    "@orchestra/engine-gemini#test": {
+      "dependsOn": ["transit"],
+      "outputs": []
+    },
+    "@orchestra/engine-glm#test": {
+      "dependsOn": ["transit"],
+      "outputs": []
+    },
     "@orchestra/codemode#test": {
       "dependsOn": ["transit"],
       "outputs": []
