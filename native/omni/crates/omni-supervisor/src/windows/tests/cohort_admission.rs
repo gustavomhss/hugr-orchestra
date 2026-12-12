@@ -1,5 +1,6 @@
 use super::{Looped, assign, pause};
 use crate::windows::{cohort_admission::TreeSnapshot, job, selective_stop, tree::Tree};
+use std::sync::Arc;
 
 #[test]
 fn cohort_admission_is_effect_free_and_refuses_drift_or_unowned_trees() {
@@ -15,7 +16,7 @@ fn cohort_admission_is_effect_free_and_refuses_drift_or_unowned_trees() {
         owner
             .sup
             .trees
-            .insert(id, Tree::new(id, child.id(), root, job, None, 0));
+            .insert(id, Tree::new(id, child.id(), Arc::new(root), job, None, 0));
     }
     let snapshot = |owner: &mut Looped, id| TreeSnapshot {
         id,
