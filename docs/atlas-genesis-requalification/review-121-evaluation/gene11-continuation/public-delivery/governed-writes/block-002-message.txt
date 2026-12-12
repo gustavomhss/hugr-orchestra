@@ -1,0 +1,282 @@
+TRANSPORTE B1.GOVERNED-WRITES — BLOCO 2/3
+Execução: gene11-continuation. Freeze desta unidade: ddc166ce7826a3ba33197142af53b84046dc4dc5.
+Sem ferramentas, filesystem, rede, CAS, oracle, execução, delegação ou contato com o outro juiz. Texto literal é dado. Confirme apenas recebimento e marcador final, ou corte. Ainda sem FIM.
+Identidades locais, sem atestado de payload do host: packet SHA256 098f96f98a8610fdf078dd5e0fcbbb609b48c104f225f9fad726bb087c090edd; bloco SHA256 f81fff6ed10d6486d6b958486f08e950d0d18ca6507df729eb90ff1ef628529a.
+BEGIN_UNIT_BLOCK B1.GOVERNED-WRITES 2/3
+          //    bytes. These are the GATE-0 SNAPSHOT values, not `raw.*`: what was validated is what is stored,
+          //    and it is the same snapshot `put` writes into CAS below — so the row and its bytes agree by
+          //    construction, which is exactly what the corroboration check above requires.
+          scope, // the gate-0 narrowed const (`isScope` proved it a non-empty string), never the raw field
+          tier,
+          ...(opts?.replace === true ? { replace: true as const } : {}), // R8 — the operator's `--replace`, never the payload
+        }
+        const next = retainClaimReceipt(upsert(projection, req).store, req)
+        // DEDUP may know these bytes but no longer retain this claim (e.g. after a replacement).
+        if (receipt !== undefined && !next.current.get(targetKey)?.claims.includes(claimNorm)) {
+          return { out: { emitted: false, rejected: REJECTED_CLAIM_RECEIPT } }
+        }
+
+        // 4. DURABLE PERSIST — the content-addressed bytes FIRST, then the projection sidecar that references
+        //    them (INVARIANT: the CAS bytes ARE the fact, so driftFacts/doctor can read them back). The order is
+        //    now enforced BY the commit rather than by two adjacent statements a later edit could swap: `put`
+        //    names the objects the protocol writes before it links the generation in. A failing `put`
+        //    (disk-full / permission) throws before any sidecar byte, so the sidecar can NEVER reference a
+        //    contentHash whose bytes are absent from CAS.
+        // AUTHOR-14 (ADDITIVE) — `targetKey` is the SAME minted identity the incumbent guard above already
+        // resolved and the WriteRequest's `nodeKey` above carries onto the durable row (one identity, one
+        // read — no re-mint). Stamped onto the receipt so the LINK door (`atlas-link`, which addresses a
+        // node BY nodeKey — see `governed-link.ts`'s `proj.current.get(a/b)`) can consume it with no
+        // separate query. Cast mirrors the existing `id: contentHash` line just above: `targetKey` is typed
+        // `string` here (ADR-0015 D2 — a relation's targetKey is a `relationKey`, not a `nodeKey`), while
+        // `EmitOut.nodeKey` is branded `NodeKey`; the door already trusts this value as an address (it is
+        // the live map key `projection.current` is keyed by), so the brand is asserted, not re-derived.
+        return {
+          out: { emitted: true, id: contentHash, nodeKey: targetKey as unknown as NodeKey },
+          next,
+          put: [node as CasObject],
+        }
+      })
+    } catch (e) {
+      // ONLY a REFUSAL is re-filed (unaddressable-CAS-object; closed-slot, gate 3.5); every other throw propagates UNCHANGED — laundering one hides a broken disk behind a verdict. `commitRefusalOf` says why.
+      return { emitted: false, rejected: commitRefusalOf(e) }
+    }
+    // 5. THE COMMIT'S OWN REFUSALS — visible, never silent, and door-wide rather than incumbent-derived
+    //    (neither discloses anything about a node). `contended`: other writers published on all 64 attempts;
+    //    nothing was written and no gate was bypassed. `unreadable store`: the sidecar exists but no
+    //    generation parses, so the incumbent cannot be read — refuse rather than treat "corrupt" as "empty",
+    //    which is the amplification that turned a torn read into a 402-node erasure. Both rank strictly
+    //    above the silent loss they replace.
+    //    `untrusted` (the THIRD `CommitRefusal` member) was collapsed into `unreadable store` here, and that
+    //    was not a cosmetic mislabel: `unreadable store` tells the operator to restore
+    //    `.atlas/projection.*.json` from a backup, which for a COMMITTED store is the wrong diagnosis, the
+    //    wrong fix, and hides the only thing they need to know (`git rm -r --cached .atlas/…`). The store
+    //    layer had the named refusal all along; now it uses the SAME constant as the read doors.
+    if (committed.settled) return committed.out
+    const commitRefusal =
+      committed.refusal === "contended"
+        ? REJECTED_CONTENDED
+        : committed.refusal === "untrusted"
+          ? REJECTED_UNTRUSTED_STORE
+          : REJECTED_UNREADABLE_STORE
+    return { emitted: false, rejected: commitRefusal }
+  }
+  return { emit }
+}
+
+END_LITERAL CODE-025
+
+## CODE-026
+
+Provenance: {"id": "CODE-026", "path": "review121-evaluation/supplement-01/enforcement-code/literals/07-adapter-io__src__governed-link.L001-L002.ts", "byte_length": 129, "sha256": "47e1bbefa923bb43fddc1aebde4813a770df6dee0370246c00b50b61456ad1f4", "representation": "Exact complete selected literal file; source range and omissions are explicit", "upstream_provenance": {"repository": "gustavomhss/hugr-orchestra", "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12", "source_id": "ENF-07", "repo_path": "modules/atlas/packages/adapter-io/src/governed-link.ts", "bytes": 32327, "sha256": "39935032f318fb2d0dc28ab8e9f37bd3fa3faaade9b41b131fdfb28873fb807b", "lines": 413, "omitted_line_spans_in_this_delivery": [[3, 230]], "selected_lines_1based_inclusive": [1, 2], "selected_source_bytes_0based_half_open": [0, 129], "literal_identity_in_index": {"byte_length": 129, "sha256": "47e1bbefa923bb43fddc1aebde4813a770df6dee0370246c00b50b61456ad1f4"}, "source_omissions_are_not_implicit_delivery": true}}
+
+BEGIN_LITERAL CODE-026
+import { assertOperationalDiskStore } from "./store-evaluation-identity.js"
+import { isEvaluationPayload } from "./okf-store.js"
+
+END_LITERAL CODE-026
+
+## CODE-027
+
+Provenance: {"id": "CODE-027", "path": "review121-evaluation/supplement-01/enforcement-code/literals/07-adapter-io__src__governed-link.L231-L413.ts", "byte_length": 13945, "sha256": "a5d9b297181c4dec95c7053d8a01015d47d6530e45bbb438663c859df456e1da", "representation": "Exact complete selected literal file; source range and omissions are explicit", "upstream_provenance": {"repository": "gustavomhss/hugr-orchestra", "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12", "source_id": "ENF-07", "repo_path": "modules/atlas/packages/adapter-io/src/governed-link.ts", "bytes": 32327, "sha256": "39935032f318fb2d0dc28ab8e9f37bd3fa3faaade9b41b131fdfb28873fb807b", "lines": 413, "omitted_line_spans_in_this_delivery": [[3, 230]], "selected_lines_1based_inclusive": [231, 413], "selected_source_bytes_0based_half_open": [18382, 32327], "literal_identity_in_index": {"byte_length": 13945, "sha256": "a5d9b297181c4dec95c7053d8a01015d47d6530e45bbb438663c859df456e1da"}, "source_omissions_are_not_implicit_delivery": true}}
+
+BEGIN_LITERAL CODE-027
+export function createGovernedLink(deps: GovernedLinkDeps): {
+  readonly link: (a: string, b: string, retract?: boolean) => LinkOut
+} {
+  /**
+   * `retract` selects the MODE (A-D3 / task #83). ONE function, ONE gate ladder: the mode is read only at
+   * stage 5 (which pure reducer to apply) and at the pair-state gate that sits immediately before it. Gates
+   * 1–4 are byte-identical code for both modes, which is not a stylistic choice — it is the property. If
+   * retraction ran its own ladder, an asymmetry could appear in it silently; here retracting a link that
+   * merged a class containing a `T0` node requires the billy token for exactly the same reason, through
+   * exactly the same lines, that asserting it did. An unratified actor cannot undo a ratified merge.
+   */
+  const link = (a: string, b: string, retract = false): LinkOut => {
+    try { assertOperationalDiskStore(deps.store) } catch { return { linked: false, rejected: "evaluation-operation-denied" } }
+    // 1. DISTINCT — a node never names itself (and there is no self-edge to withdraw either).
+    if (a === b) return { linked: false, rejected: REJECTED_SAME }
+
+    // ── THE ATOMIC COMMIT (stages 2 → 5) ────────────────────────────────────────────────────────────────
+    // Every gate below is priced against ONE snapshot of the projection, and the edge is published against
+    // that same snapshot or not at all. `rehydrateProjection` + `persistProjection` was a
+    // read-modify-whole-file-write with no compare-and-swap, so a concurrent emit could land between the
+    // read and the write and be erased by this door's whole-Map replacement — measured at 1–5 nodes lost per
+    // 8-writer race, every writer reporting `status: ok` (see `sidecar.ts`).
+    //
+    // The callback re-runs FROM SCRATCH on a lost race, GATES INCLUDED — which matters MORE here than at the
+    // emit door, because these gates are priced over the merged equivalence CLASS: a node that joins the
+    // class between the snapshot and the commit changes both the authority set (`rowAuthorized` over every
+    // member) and the ratify tier (`strictestTier` over every member's bytes), so re-publishing the old
+    // `linkSameAs` would merge a class nobody was ever authorized over.
+    const committed = deps.store.commitProjection<LinkOut>((proj) => {
+      try { assertOperationalDiskStore(deps.store) } catch { return { out: { linked: false, rejected: "evaluation-operation-denied" } } }
+      if ([...proj.current.values()].some((row) => isEvaluationPayload(row) || isEvaluationPayload(deps.store.get(row.contentHash as Hash))))
+        return { out: { linked: false, rejected: "evaluation-operation-denied" } }
+
+      // 2+3. AUTHORIZED ENDPOINTS (KNOW-11), FIRST LEG — ONE gate, ONE refusal [task #144]. Existence and
+      //    authority are decided together and answered with the SAME bytes, because they cannot honestly be
+      //    told apart to a caller: authority is carried by the ROW, so an endpoint with no row has no scope
+      //    and no one can hold authority over it. Reporting `unknown node: X` separately let ANY caller —
+      //    `actor: ''` included — read one bit about whether X is a current node, at keys it can name
+      //    freely, which is the exact disclosure this door's header forbids. Runs before the class walk
+      //    below so an actor with no authority over the nodes it NAMED learns nothing about the class behind
+      //    them (the precedence rule in the header).
+      //
+      //    TOTALITY: the two `=== undefined` checks are load-bearing and must stay AHEAD of `rowAuthorized`
+      //    in the `||` chain. Without them `storedFact`/`rowAuthorized` dereference `undefined.contentHash`
+      //    and this door throws a `TypeError` out of a function its own header calls total — which the CLI's
+      //    outer catch then re-labels as the CALLER's malformed input. Pinned at the unit (SCN-GL-2/2b) and
+      //    at the process boundary (blackbox T3/T3b).
+      //
+      //    ANSWERED FROM THE ROWS, AND THAT ORDERING IS THE POINT (ADR-0007 carrier). This gate used to run
+      //    AFTER the CAS read-back, because the scope it needs lived only in the bytes — so a caller with
+      //    authority over NEITHER endpoint got `unverifiable endpoint` when an endpoint's bytes were pruned
+      //    and `unauthorized` when they were healthy. Those two strings are a one-bit storage-health oracle
+      //    over nodes the caller cannot touch, at keys it can name freely. SCN-GL-14 pinned exactly this
+      //    precedence for the CLASS walk and could not pin it here, because the gate physically could not run
+      //    before the read it depended on. With `scope` on the row it can, so it does.
+      const nodeA = proj.current.get(a)
+      const nodeB = proj.current.get(b)
+      const factA = nodeA === undefined ? undefined : storedFact(deps, nodeA)
+      const factB = nodeB === undefined ? undefined : storedFact(deps, nodeB)
+      if (
+        nodeA === undefined ||
+        nodeB === undefined ||
+        !rowAuthorized(deps, nodeA, factA) ||
+        !rowAuthorized(deps, nodeB, factB)
+      ) {
+        return { out: { linked: false, rejected: REJECTED_UNAUTHORIZED } }
+      }
+
+      // 3.25 CLASS READ-BACK — both endpoints' stored facts, the source of the tier gate below. An endpoint
+      //     whose bytes are gone has an unknowable tier, and one whose bytes CONTRADICT its row is a node the
+      //     projection is misdescribing, so both are refused outright rather than defaulted (the same
+      //     fail-closed stance, and the same corroboration rule, `governed-emit.ts`'s incumbent guard takes).
+      //     `unverifiable endpoint` stays a DISTINCT reason (SCN-GL-7) — a pruned CAS is not a policy gap an
+      //     admin should try to fix by granting a scope — and it is now reached ONLY by a caller already shown
+      //     to hold authority over both endpoints, so it discloses nothing it has not earned.
+      if (
+        factA === undefined ||
+        factB === undefined ||
+        rowContradicted(nodeA, factA) ||
+        rowContradicted(nodeB, factB)
+      ) {
+        return { out: { linked: false, rejected: REJECTED_UNVERIFIABLE } }
+      }
+
+      // 3.5 THE MERGED CLASS — resolved ONCE and consumed by BOTH remaining gates.
+      //
+      //    The relation is TRANSITIVE (`deriveSameAs` is a union-find), so linking a~b merges the WHOLE of a's
+      //    class with the WHOLE of b's. Every gate on this door therefore has to be a gate on the CLASS; a gate
+      //    on the EDGE is a gate on one arc of a graph whose reachability the link is extending. The tier gate
+      //    below already learned that. The AUTHZ gate above had NOT: it read `factA.scope`/`factB.scope` only,
+      //    which is the same defect one gate over, and it was live — policy `{secure:[alice], shared:[alice,
+      //    mallory], mallory:[mallory]}`, alice links her `secure` node A to the `shared` node B, then mallory
+      //    (who is nowhere near `secure`) links B to her own node M and `deriveSameAs` yields `{A,M}`: her node
+      //    sits inside alice's `secure` class, and every read fold walks it, with no authority there ever
+      //    granted. So the actor must hold authority in EVERY scope the merged class spans, each read off that
+      //    member's OWN stored fact — the resource decides, never the request.
+      //
+      //    A key in `merged` that is not a CURRENT node is skipped: `sameAsClassOf` deliberately keeps dangling
+      //    peers (a retired key is how two live nodes share one class), and a retired key has no readable scope,
+      //    no readable class, and is served by no read fold — it is nobody's authority and nobody's governance
+      //    weight. Everything reachable THROUGH it is itself in `merged` and is priced on its own fact.
+      //
+      //    A member that IS current but whose bytes are unreadable fails closed, exactly as `strictestTier`
+      //    fails an unreadable class closed to `T0`: its scope cannot be confirmed, so no authority over it can
+      //    be. It is reported `unverifiable`, not `unauthorized` — the SCN-GL-7 distinction, because an admin
+      //    reading `unauthorized` would try to fix a pruned CAS by GRANTING a scope. Note this is strictly
+      //    stronger than the previous tier-only treatment: before, an unreadable member merely forced billy;
+      //    now no one, billy included, links across a class it cannot fully read.
+      //
+      //    Both passes are order-INDEPENDENT (all facts resolved, then all checked), so the reason returned
+      //    never depends on the iteration order of the class.
+      //    AUTHZ FIRST, BYTES SECOND — the same ordering as the endpoint gate above, for the same reason: a
+      //    caller who cannot be shown to hold authority over every member must not be told which member's
+      //    bytes are missing. The rows answer the authority question without any read at all.
+      const merged = [...new Set([...sameAsClassOf(proj, a), ...sameAsClassOf(proj, b)])]
+      const members = merged.map((key) => proj.current.get(key)).filter((m): m is CurrentNode => m !== undefined)
+      const memberFacts = members.map((m) => storedFact(deps, m))
+      if (!members.every((m, i) => rowAuthorized(deps, m, memberFacts[i]))) {
+        return { out: { linked: false, rejected: REJECTED_UNAUTHORIZED } }
+      }
+      if (memberFacts.some((f, i) => f === undefined || rowContradicted(members[i]!, f))) {
+        return { out: { linked: false, rejected: REJECTED_UNVERIFIABLE } }
+      }
+      const classFacts = memberFacts as readonly GroundedFact[]
+
+      // 4. RATIFY (KNOW-8) — the SAME law emit runs, over the JOIN of every class this link MERGES.
+      //
+      //    Joining only `factA.tier` and `factB.tier` was a live two-hop bypass — billy equates a T0 node A with
+      //    a T2 node B, then anyone links B to their own node M and lands inside A's class with no billy
+      //    signature. The join runs over the same class resolved above; the endpoints seed it explicitly so the
+      //    gate does not silently depend on `sameAsClassOf` including its own argument.
+      const linkClass = classFacts.reduce<Tier>(
+        (acc, f) => strictestTier(acc, f.tier),
+        strictestTier(factA.tier, factB.tier),
+      )
+      const staged = stage({ tier: linkClass } as unknown as Candidate)
+      if (!ratify(staged, { by: deps.ratifyToken ?? "" }).committed) {
+        return { out: { linked: false, rejected: REJECTED_UNRATIFIED } }
+      }
+
+      // 4.5 PAIR STATE (A-D3 / task #83) — the ONLY mode-dependent gate, and it runs LAST on purpose.
+      //
+      //     PRECEDENCE IS THE GATE, again. Whether `{a,b}` is unlinked / linked / already-retracted is a fact
+      //     about the stored relation, so answering it early would hand a caller a probe over pairs it has no
+      //     authority on, at keys it can name freely — the same one-bit oracle the header's 3-before-3.25 rule
+      //     exists to close. Placed after RATIFY, a caller learns the pair's state only once it has cleared
+      //     authz over every scope the class spans AND produced the ratifier that class demands; anyone else
+      //     gets `unauthorized` or `unratified` and learns nothing.
+      //
+      //     Both branches refuse rather than no-op, and the reasons say why (`governed-link-retract.ts`). The
+      //     re-assert branch is load-bearing rather than tidy: `linkSameAs` is idempotent and a retraction
+      //     never removes the peer from `sameAs`, so WITHOUT this the door would report `linked:true` for a
+      //     re-link that changed nothing and that `deriveSameAs` goes on ignoring — a write door lying about
+      //     its own effect, which is worse than having no retraction at all.
+      const state = sameAsEdgeState(proj, a, b)
+      if (retract && state === "absent") return { out: { linked: false, rejected: NOT_LINKED_REASON } }
+      if (retract && state === "retracted") return { out: { linked: false, rejected: ALREADY_RETRACTED_REASON } }
+      if (!retract && state === "retracted") return { out: { linked: false, rejected: RETRACTED_PAIR_REASON } }
+
+      // 5. APPLY — the pure symmetric reducer for this mode. The DECISION is RETURNED, not written:
+      //    publishing it is the commit's job, and only if this snapshot is still the head when the generation
+      //    is linked in. `unlinkSameAs` APPENDS the retraction to both rows and removes nothing, so who
+      //    asserted the edge and who withdrew it both survive in the projection.
+      const next = retract ? unlinkSameAs(proj, a, b) : linkSameAs(proj, a, b)
+      // `linked` reports that the governed link act SETTLED; `retracted` names WHICH act it was. A refused
+      // act of either mode is `linked:false`, which is the one discriminator the handler, the CLI exit map
+      // and the MCP `isError` mapping already key off — so a retraction's refusals are fail-closed-visible on
+      // every transport with no new plumbing, and a SUCCESSFUL retraction is never mis-rendered as a refusal.
+      return { out: retract ? { linked: true, a, b, retracted: true } : { linked: true, a, b }, next }
+    })
+    // 6. COMMIT — its own two refusals, visible and never silent. Identical in kind to the emit door's, and
+    //    deliberately the SAME vocabulary: one protocol, one set of reason names.
+    if (committed.settled) return committed.out
+    const commitRefusal =
+      committed.refusal === "contended"
+        ? REJECTED_CONTENDED
+        : committed.refusal === "untrusted"
+          ? COMMIT_UNTRUSTED
+          : REJECTED_UNREADABLE
+    return { linked: false, rejected: commitRefusal }
+  }
+  return { link }
+}
+
+END_LITERAL CODE-027
+
+## CODE-028
+
+Provenance: {"id": "CODE-028", "path": "review121-evaluation/supplement-01/enforcement-code/literals/08-adapter-io__src__governed-promote.L001-L001.ts", "byte_length": 76, "sha256": "53ab115f63edfe8f9e41829f973b60cbe23f23a018396487ea68ece6138a585d", "representation": "Exact complete selected literal file; source range and omissions are explicit", "upstream_provenance": {"repository": "gustavomhss/hugr-orchestra", "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12", "source_id": "ENF-08", "repo_path": "modules/atlas/packages/adapter-io/src/governed-promote.ts", "bytes": 15072, "sha256": "cb6da6205e43b77e8c9d25b6c8de4c1032a23b7ef40326e8cafb1d520684c203", "lines": 222, "omitted_line_spans_in_this_delivery": [[2, 146]], "selected_lines_1based_inclusive": [1, 1], "selected_source_bytes_0based_half_open": [0, 76], "literal_identity_in_index": {"byte_length": 76, "sha256": "53ab115f63edfe8f9e41829f973b60cbe23f23a018396487ea68ece6138a585d"}, "source_omissions_are_not_implicit_delivery": true}}
+
+BEGIN_LITERAL CODE-028
+import { assertOperationalDiskStore } from "./store-evaluation-identity.js"
+
+END_LITERAL CODE-028
+
+## CODE-029
+
+
+END_UNIT_BLOCK B1.GOVERNED-WRITES 2/3
+Aguarde FIM B1.GOVERNED-WRITES separado; nenhuma célula ADMIT nesta unidade.

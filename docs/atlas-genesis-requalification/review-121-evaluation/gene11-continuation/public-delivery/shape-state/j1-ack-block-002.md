@@ -1,0 +1,1 @@
+BLOCO 2/2 de B1.SHAPE-STATE recebido, incluindo `END_LITERAL CODE-011`, `END_LITERAL CODE-012` e `END_UNIT_BLOCK B1.SHAPE-STATE 2/2`, sem corte aparente do bloco. Aguardando o `FIM B1.SHAPE-STATE` separado, sem análise ou decisão ADMIT.

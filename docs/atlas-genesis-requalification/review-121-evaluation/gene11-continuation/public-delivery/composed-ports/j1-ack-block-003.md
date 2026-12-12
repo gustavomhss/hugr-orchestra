@@ -1,0 +1,1 @@
+BLOCO 3/4 de B1.COMPOSED-PORTS recebido, incluindo `END_UNIT_BLOCK B1.COMPOSED-PORTS 3/4`, sem corte aparente do bloco. `CODE-020` encerrou seu literal; `CODE-021` permanece aberto após os dois imports iniciais. Aguardando o BLOCO 4/4 e o FIM separado, sem análise ou decisão ADMIT.

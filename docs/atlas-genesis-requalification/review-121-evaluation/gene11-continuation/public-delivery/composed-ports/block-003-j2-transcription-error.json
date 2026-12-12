@@ -1,0 +1,16 @@
+{
+  "kind": "operator-transcription-correction",
+  "judge": "/root/gene11_admit_j2",
+  "unit": "B1.COMPOSED-PORTS",
+  "block": 3,
+  "source_and_common_envelope_unchanged": true,
+  "original_delivery_ack_preserved": true,
+  "host_payload_byte_attestation": false,
+  "common_envelope_local_sha256": "2aa693cf6c24f9ced2b4f8860e826abcb61ca4ea23434b8f5e341fc72cafea33",
+  "operator_reconstructed_sent_text_sha256": "80776ad1bb15dd997277e2177883e00d1f6ddd9c54e263a6d4761a652571dd13",
+  "replacement": {
+    "delivered": "missing/foreign indexer",
+    "correct": "missing/foreign dump"
+  },
+  "correction_ack": "block-003-j2-correction-ack.md"
+}

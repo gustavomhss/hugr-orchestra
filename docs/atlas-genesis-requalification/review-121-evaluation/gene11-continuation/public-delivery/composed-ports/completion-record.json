@@ -1,0 +1,134 @@
+{
+  "unit": "B1.COMPOSED-PORTS",
+  "freeze": "ddc166ce7826a3ba33197142af53b84046dc4dc5",
+  "state": "BOTH_DELIVERED_ACKNOWLEDGED_AND_AUTHOR_SUBSCOPE_RESPONSES_RECEIVED",
+  "recorded_at_utc": "2026-12-12T02:39:53.696591+00:00",
+  "prepared_common_messages": [
+    {
+      "path": "block-001-message.txt",
+      "bytes": 22596,
+      "sha256": "399ea2d5523ffb3ac0e7bc645ca8a3208bb7de1f54ef11acca2749e4f279e162"
+    },
+    {
+      "path": "block-002-message.txt",
+      "bytes": 22693,
+      "sha256": "d6642c04142ce42efef77cf9f169aa7dbf2d1752371339d012329f37042edbfe"
+    },
+    {
+      "path": "block-003-message.txt",
+      "bytes": 22691,
+      "sha256": "2aa693cf6c24f9ced2b4f8860e826abcb61ca4ea23434b8f5e341fc72cafea33"
+    },
+    {
+      "path": "block-004-message.txt",
+      "bytes": 9507,
+      "sha256": "cc67c20dcdcb91a8fd45962eb8d94fac1e948a47127f46adbafe9200f57c68b5"
+    }
+  ],
+  "actual_transcription_events": {
+    "j1": "block2 CODE019 comment inserted /rawTree; original retained and explicit correction acknowledged",
+    "j2": "block3 CODE020 comment indexer instead of dump; original retained and explicit correction acknowledged"
+  },
+  "reviewer_records": {
+    "j1": [
+      {
+        "path": "j1-ack-block-001.md",
+        "bytes": 318,
+        "local_sha256": "6aa8aa66fa80702406ec49795d4bbbaf7772a2cf555b5fb1c1c4eb3d9a6f2c2e"
+      },
+      {
+        "path": "j1-ack-block-002-original.md",
+        "bytes": 310,
+        "local_sha256": "591ddf410e1df85acead026e9d6143c42047b30814127f78954ec70619e9c0b0"
+      },
+      {
+        "path": "j1-ack-block-003.md",
+        "bytes": 286,
+        "local_sha256": "1b02652e612091154846703fadbbcbaef3d9e26f9b35c6e23e4e1523f003f570"
+      },
+      {
+        "path": "j1-ack-block-004.md",
+        "bytes": 248,
+        "local_sha256": "2137d78fc8d2f4b9296819ce2702a217568ba375cedbe5e3a3dee493d7db09f8"
+      },
+      {
+        "path": "block-002-j1-transcription-error.json",
+        "bytes": 751,
+        "local_sha256": "a41260295a557822334b3da8cc550a01dc3304a8f10a50cbb653575b6ec5a21a"
+      },
+      {
+        "path": "block-002-j1-correction-message.txt",
+        "bytes": 1053,
+        "local_sha256": "ba9288c23c47974542e0d9b656b15d1908352d9aff36881aad262ef217aff9e7"
+      },
+      {
+        "path": "block-002-j1-correction-ack.md",
+        "bytes": 247,
+        "local_sha256": "aeef4834cb98e9818363a50d907e9f85974fcddfacd3b4d508305f8f7f27e6b9"
+      },
+      {
+        "path": "block-002-message-j1-original-transcribed.txt",
+        "bytes": 22703,
+        "local_sha256": "b7f50d77aafd74cea3bddaaa87b9cd72b5221606dc72ddd2c24b0640814f9b53"
+      },
+      {
+        "path": "j1-response-original.md",
+        "bytes": 6780,
+        "local_sha256": "c43001acf05130c091ee9030c8713f6acd59e886ba14bc55d57fabe37e6411b1"
+      }
+    ],
+    "j2": [
+      {
+        "path": "j2-ack-block-001.md",
+        "bytes": 189,
+        "local_sha256": "a83659ecba491209b4e12fe0b4a0c5ccb7c7da5aaafd563af7a31163f8d7fc03"
+      },
+      {
+        "path": "j2-ack-block-002.md",
+        "bytes": 192,
+        "local_sha256": "a85884be7dabe018a9a00b15703983ad5f8429898ad56663a2f331367e802237"
+      },
+      {
+        "path": "j2-ack-block-003-original.md",
+        "bytes": 191,
+        "local_sha256": "e437c20ebb18769986a01498e1f0ac0a314f7b2be7b5331d2e60d51d547c0bec"
+      },
+      {
+        "path": "j2-ack-block-004.md",
+        "bytes": 191,
+        "local_sha256": "46f958b93c35c57bb7e61b02a32c8f996ab3a18ed2fe25334274099372c510d4"
+      },
+      {
+        "path": "block-003-j2-transcription-error.json",
+        "bytes": 639,
+        "local_sha256": "237b69a76f3a339d909d6e84ceaadfe7cc74bbcea69fd00a121566ec12bce44c"
+      },
+      {
+        "path": "block-003-j2-correction-message.txt",
+        "bytes": 1191,
+        "local_sha256": "da76abcf3706ce2fbdad50bd835c77ffa7fca75ac71afbbfb2d341f4a39c23e4"
+      },
+      {
+        "path": "block-003-j2-correction-ack.md",
+        "bytes": 277,
+        "local_sha256": "2508bd9b14f85e52b9426273a169d3bf090becbd918dedaf7e344a0eac69df6f"
+      },
+      {
+        "path": "block-003-message-j2-original-transcribed.txt",
+        "bytes": 22694,
+        "local_sha256": "80776ad1bb15dd997277e2177883e00d1f6ddd9c54e263a6d4761a652571dd13"
+      },
+      {
+        "path": "j2-response-original.md",
+        "bytes": 6667,
+        "local_sha256": "1bb8fbfc7a0430bfcfd9121cbec66af36877085cfdb3c562dd73757844b031f5"
+      }
+    ]
+  },
+  "author_text_origin": "Actual collaboration.list_agents author completions; J1 saved by custodian and J2 by root",
+  "unit_FIM_sent_to_both": true,
+  "FIM_B1_sent": false,
+  "host_payload_attestation": false,
+  "criterion_cell_decisions": 0,
+  "semantic_or_runtime_acceptance_implied": false
+}

@@ -1,0 +1,1 @@
+BLOCO 2/3 de B1.GOVERNED-WRITES recebido, incluindo `END_UNIT_BLOCK B1.GOVERNED-WRITES 2/3`, sem corte aparente. `CODE-025` a `CODE-028` encerraram seus literais; de `CODE-029`, recebi somente o cabeçalho. Aguardando o BLOCO 3/3, sem decisão ADMIT.

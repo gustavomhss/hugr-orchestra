@@ -1,0 +1,1 @@
+Correção explícita de `CODE-019` recebida, incluindo `END_CORRECTED_SOURCE CODE-019`, sem corte aparente. A transcrição anterior e a correção permanecem registros distintos. Ainda sem FIM B1.COMPOSED-PORTS, sem FIM B1 e sem decisão ADMIT.

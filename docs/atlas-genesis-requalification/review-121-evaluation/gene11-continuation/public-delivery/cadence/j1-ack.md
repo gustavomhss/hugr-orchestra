@@ -1,0 +1,1 @@
+Nota de cadência recebida, incluindo `END_CADENCE_NOTE`, sem corte aparente. Registrada a mudança para fechamento consolidado em `FIM B1`, preservando os pedidos abertos e as respostas anteriores. Nenhuma decisão ADMIT nesta confirmação.

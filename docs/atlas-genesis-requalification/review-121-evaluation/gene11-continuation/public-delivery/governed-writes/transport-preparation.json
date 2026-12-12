@@ -1,0 +1,49 @@
+{
+  "unit": "B1.GOVERNED-WRITES",
+  "freeze": "ddc166ce7826a3ba33197142af53b84046dc4dc5",
+  "state": "PREPARED_NOT_YET_SENT",
+  "recorded_at_utc": "2026-12-12T02:14:01.549583+00:00",
+  "packet_bytes": 64107,
+  "packet_sha256": "098f96f98a8610fdf078dd5e0fcbbb609b48c104f225f9fad726bb087c090edd",
+  "source_literals_match": true,
+  "blocks_reconstruct_packet": true,
+  "sections": [
+    "CODE-024",
+    "CODE-025",
+    "CODE-026",
+    "CODE-027",
+    "CODE-028",
+    "CODE-029",
+    "CODE-030",
+    "CODE-031",
+    "CODE-032",
+    "CODE-033",
+    "CODE-034",
+    "CODE-035",
+    "CODE-036"
+  ],
+  "messages": [
+    {
+      "path": "block-001-message.txt",
+      "bytes": 22602,
+      "sha256": "aa235854d0ffba4db4ed44407a65bba54e1d306cb0c561009c5eb342c8fdf6c5"
+    },
+    {
+      "path": "block-002-message.txt",
+      "bytes": 22419,
+      "sha256": "ac74a6e57b0f127139414367d4db2042d87713f82dc0faf10d1a16bf19e5f932"
+    },
+    {
+      "path": "block-003-message.txt",
+      "bytes": 21201,
+      "sha256": "ea47c284c182afa8d5bbe2c19033155391d2680960a088f36470b8a299ba529c"
+    }
+  ],
+  "fim": {
+    "path": "fim-message.txt",
+    "sha256": "d926dd3591081517861ae2f6d37c5abdd67c9a6a3740f94718be877870998698"
+  },
+  "host_payload_attestation": false,
+  "product_code_executed": false,
+  "final_cells": 0
+}

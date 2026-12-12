@@ -1,0 +1,25 @@
+{
+  "unit": "B1.SHAPE-STATE",
+  "reviewer": "/root/gene11_admit_j1",
+  "state": "DELIVERED_ACKNOWLEDGED_AND_AUTHOR_SUBSCOPE_RESPONSE_RECEIVED",
+  "recorded_at_utc": "2026-12-12T02:22:06.964230+00:00",
+  "freeze": "ddc166ce7826a3ba33197142af53b84046dc4dc5",
+  "messages": [
+    "block-001-message.txt",
+    "block-002-message.txt"
+  ],
+  "acknowledgments": [
+    "j1-ack-block-001.md",
+    "j1-ack-block-002.md"
+  ],
+  "ack_source": "collaboration.list_agents actual completed author text",
+  "fim_message": "fim-message.txt",
+  "tool_status": "Two block calls and one separate FIM call returned without error",
+  "response": "j1-response-original.md",
+  "response_bytes": 6378,
+  "response_local_sha256": "dbf497bc79a90c41dfacacc1e888a0c263b30c0b31d3a13dbc4e45fc70047556",
+  "response_source": "collaboration.list_agents actual completed author text; file terminal newline added",
+  "host_payload_attestation": false,
+  "criterion_cell_decisions": 0,
+  "FIM_B1_sent": false
+}

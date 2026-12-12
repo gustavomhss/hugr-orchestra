@@ -1,0 +1,18 @@
+{
+  "unit": "B1.COMPOSED-PORTS",
+  "block": 2,
+  "reviewer": "/root/gene11_admit_j1",
+  "recorded_at_utc": "2026-12-12T02:25:03.109528+00:00",
+  "source_id": "CODE-019",
+  "source_full_span": [
+    14259,
+    14368
+  ],
+  "frozen_intended": "block-002-message.txt",
+  "known_sent_representation": "block-002-message-j1-original-transcribed.txt",
+  "wrong_line": "  // `symbolReverse`/`targetEscapes`/`dynamicReach` from `repoPath`/`scipPath`/`rawTree` BEFORE calling this assembler,",
+  "correct_line": "  // `symbolReverse`/`targetEscapes`/`dynamicReach` from `repoPath`/`scipPath` BEFORE calling this assembler,",
+  "correction_message": "block-002-j1-correction-message.txt",
+  "host_payload_attestation": false,
+  "correction_ack_pending": true
+}

@@ -1,0 +1,10 @@
+CORREÇÃO EXPLÍCITA DE TRANSCRIÇÃO — B1.COMPOSED-PORTS BLOCO 2/4, CODE-019
+
+Na mensagem que acabei de entregar a você, acrescentei indevidamente `/`rawTree`` à linha de comentário iniciada por `// `symbolReverse`/`targetEscapes`/`dynamicReach``. O arquivo congelado não contém esse acréscimo nessa linha. Preservo a transcrição enviada e esta correção como registros distintos; não há correção silenciosa.
+
+A linha original correta, no arquivo integral wire.ts de R, intervalo UTF-8 [14259,14368), é literalmente:
+BEGIN_CORRECTED_SOURCE CODE-019
+  // `symbolReverse`/`targetEscapes`/`dynamicReach` from `repoPath`/`scipPath` BEFORE calling this assembler,
+END_CORRECTED_SOURCE CODE-019
+
+A representação congelada local permanece inalterada. A correção se refere somente a essa linha de comentário; não cria execução ou conclusão semântica. Confirme recebimento da correção e do END_CORRECTED_SOURCE. Ainda sem FIM B1.COMPOSED-PORTS, sem FIM B1 e sem decisão ADMIT. Continue sem ferramentas ou contato com o outro juiz.

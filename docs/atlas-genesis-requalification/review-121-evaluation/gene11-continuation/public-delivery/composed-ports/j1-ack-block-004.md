@@ -1,0 +1,1 @@
+BLOCO 4/4 de B1.COMPOSED-PORTS recebido, incluindo `END_LITERAL CODE-021`, `END_LITERAL CODE-022` e `END_UNIT_BLOCK B1.COMPOSED-PORTS 4/4`, sem corte aparente do bloco. Aguardando o `FIM B1.COMPOSED-PORTS` separado, sem análise ou decisão ADMIT.

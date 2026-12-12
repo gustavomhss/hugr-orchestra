@@ -1,0 +1,1 @@
+Correção explícita recebida: em `CODE-020`, no comentário indicado, `missing/foreign indexer` passa a `missing/foreign dump`. Marcador `END_TRANSCRIPTION_CORRECTION B1.COMPOSED-PORTS 3/4 J2` visível. Preservo a entrega anterior e esta correção como registros distintos.

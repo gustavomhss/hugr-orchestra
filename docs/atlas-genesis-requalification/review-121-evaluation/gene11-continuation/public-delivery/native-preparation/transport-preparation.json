@@ -1,0 +1,41 @@
+{
+  "unit": "B1.NATIVE-PREPARATION",
+  "freeze": "2e28a614a2779ec30d44b1e9c1260b55830f8af0",
+  "state": "PREPARED_NOT_YET_SENT",
+  "recorded_at_utc": "2026-12-12T02:14:26.510082+00:00",
+  "packet_bytes": 52663,
+  "packet_sha256": "8cc71082b1dd54cfb70b79a2d8f3cb8922ea9e973faaab0bea840ac774d41a5c",
+  "source_literals_match": true,
+  "blocks_reconstruct_packet": true,
+  "sections": [
+    "CODE-001",
+    "CODE-002",
+    "CODE-003",
+    "CODE-004",
+    "CODE-005"
+  ],
+  "messages": [
+    {
+      "path": "block-001-message.txt",
+      "bytes": 22668,
+      "sha256": "5f5fb46ba03864717773063a9977014f89e11b9909e38e1c6aedb0c801191321"
+    },
+    {
+      "path": "block-002-message.txt",
+      "bytes": 22646,
+      "sha256": "3377e9428d81e238490826fe139e53aa06e1eb1c07289d6f200282de1d504170"
+    },
+    {
+      "path": "block-003-message.txt",
+      "bytes": 9500,
+      "sha256": "07eaa52831be800c7720a340d7650bfbeeb9edd1415f216ecfb37f5fabdfa94b"
+    }
+  ],
+  "fim": {
+    "path": "fim-message.txt",
+    "sha256": "5d54936da5c64db56ce4cad1565b9de3c348d7bd62ee695e528c0f8e0225fb82"
+  },
+  "host_payload_attestation": false,
+  "product_code_executed": false,
+  "final_cells": 0
+}

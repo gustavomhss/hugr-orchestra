@@ -1,0 +1,1 @@
+BLOCO 2/3 de B1.NATIVE-PREPARATION recebido, incluindo `END_UNIT_BLOCK B1.NATIVE-PREPARATION 2/3`, sem corte aparente. `CODE-002` e `CODE-003` encerraram seus literais; `CODE-004` permanece aberto em `validateArtifact`, após a verificação de `native-artifact-scope`. Aguardando o BLOCO 3/3, sem decisão ADMIT.

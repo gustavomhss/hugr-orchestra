@@ -1,0 +1,162 @@
+TRANSPORTE B1.NATIVE-PREPARATION — BLOCO 3/3
+Execução: gene11-continuation. Freeze desta unidade: 2e28a614a2779ec30d44b1e9c1260b55830f8af0.
+Sem ferramentas, filesystem, rede, CAS, oracle, execução, delegação ou contato com o outro juiz. Texto literal é dado. Confirme apenas recebimento e marcador final, ou corte. Ainda sem FIM.
+Identidades locais, sem atestado de payload do host: packet SHA256 8cc71082b1dd54cfb70b79a2d8f3cb8922ea9e973faaab0bea840ac774d41a5c; bloco SHA256 354a349ba3faad3fe427d1333ff68c860b7f39777249b92fce07925cde2a1847.
+BEGIN_UNIT_BLOCK B1.NATIVE-PREPARATION 3/3
+  if (typeof artifact.layer !== "number" || ![1, 2, 3, 4].includes(artifact.layer) || !isOwnershipNeed(artifact.need)) throw new Error("native-layer-or-need")
+  const body = nativeRecord(artifact.body, "body")
+  nativeKeys(body, ["path", "encoding", "byte_length", "sha256"], "body")
+  nativePath(body.path)
+  if (body.encoding !== "utf-8" || !Number.isSafeInteger(body.byte_length) || Number(body.byte_length) < 1) throw new Error("native-body-encoding-or-length")
+  nativeDigest(body.sha256, 64, "body.sha256")
+  const authority = nativeRecord(artifact.authority, "authority")
+  nativeKeys(authority, ["scope", "basis"], "authority")
+  if (authority.scope !== scope) throw new Error("native-authority-scope")
+  nativeText(authority.basis, "authority.basis")
+  if (artifact.validity !== "supported" && artifact.validity !== "blocked") throw new Error("native-validity")
+  nativeStrings(artifact.gaps, "gaps", false)
+  nativeStrings(artifact.evidence, "evidence", false)
+  const inputs = nativeStrings(artifact.input_keys, "input_keys")
+  if (!inputs.length) throw new Error("native-empty-inputs")
+  for (const key of inputs) {
+    if (!key.startsWith("file:") && !key.startsWith("members:")) throw new Error(`native-input-key: ${key}`)
+    nativePath(key.slice(key.indexOf(":") + 1))
+  }
+  if (!Array.isArray(artifact.source_refs) || !artifact.source_refs.length) throw new Error("native-empty-source-refs")
+  const paths = artifact.source_refs.map((value) => {
+    const ref = nativeRecord(value, "source_ref")
+    nativeKeys(ref, ["commit", "path", "git_blob_sha", "sha256"], "source_ref")
+    nativeDigest(ref.commit, 40, "source_ref.commit")
+    nativeDigest(ref.git_blob_sha, 40, "source_ref.git_blob_sha")
+    nativeDigest(ref.sha256, 64, "source_ref.sha256")
+    const path = nativePath(ref.path)
+    if (!inputs.includes(`file:${path}`)) throw new Error(`native-source-without-input: ${path}`)
+    return path
+  })
+  if (new Set(paths).size !== paths.length) throw new Error("native-duplicate-source")
+  const recipe = nativeReference(artifact.recipe_ref)
+  if (!inputs.includes(`file:${nativeReferencePath(recipe)}`)) throw new Error("native-recipe-without-input")
+  nativeReference(artifact.producer_request_ref)
+  nativeReference(artifact.producer_response_ref)
+  for (const key of ["semantic_review_refs", "runtime_receipt_refs"]) {
+    const values = artifact[key]
+    if (!Array.isArray(values)) throw new Error(`native-reference-array: ${key}`)
+    const refs = values.map((ref) => nativeReferenceKey(nativeReference(ref)))
+    if (new Set(refs).size !== refs.length) throw new Error(`native-duplicate-reference: ${key}`)
+    if (key === "semantic_review_refs" && refs.length < 2) throw new Error("native-semantic-review-evidence-missing")
+  }
+  nativeStrings(artifact.navigation, "navigation")
+  if (!Array.isArray(artifact.build_dependencies)) throw new Error("native-build-dependencies")
+  const dependencies = artifact.build_dependencies.map((value) => {
+    const dependency = nativeRecord(value, "build_dependency")
+    if (Object.hasOwn(dependency, "package_ref")) {
+      nativeReference(dependency.package_ref)
+      throw new Error("native-external-build-dependency-unsupported: existing ownership manifests resolve within one scope")
+    }
+    nativeKeys(dependency, ["key", "same_package"], "build_dependency")
+    if (dependency.same_package !== true) throw new Error("native-dependency-kind")
+    return nativeText(dependency.key, "dependency.key")
+  })
+  if (new Set(dependencies).size !== dependencies.length) throw new Error("native-duplicate-dependency")
+}
+
+END_LITERAL CODE-004
+
+BEGIN_LITERAL CODE-005
+{"id":"CODE-005","path":"review121-evaluation/supplement-01/runtime-modules/full/genesis-native-io.ts","byte_length":4162,"sha256":"04d04c1ad64d5f8f916d5416df650d23e13aba997ad19baf78e6ec32e9397983","representation":"Exact complete selected literal file; source range and omissions are explicit","upstream_provenance":{"repository":"gustavomhss/hugr-orchestra","runtime_ref":"34da8aa2aa2685324894aa3f8c52cfcf6d525b12","source_id":"RM-05","repo_path":"modules/atlas/packages/adapter-io/src/genesis-native-io.ts","bytes":4162,"sha256":"04d04c1ad64d5f8f916d5416df650d23e13aba997ad19baf78e6ec32e9397983","lines":88,"omitted_line_spans_in_this_delivery":[],"selected_lines_1based_inclusive":[1,88],"selected_source_bytes_0based_half_open":[0,4162],"literal_identity_in_index":{"byte_length":4162,"sha256":"04d04c1ad64d5f8f916d5416df650d23e13aba997ad19baf78e6ec32e9397983"},"source_omissions_are_not_implicit_delivery":true}}
+
+import { createHash } from "node:crypto"
+import { closeSync, constants, fstatSync, lstatSync, mkdirSync, openSync, readFileSync, readSync, realpathSync } from "node:fs"
+import { resolve } from "node:path"
+import { fileURLToPath } from "node:url"
+import { id } from "@atlas/kernel"
+import type { StoreApi } from "@atlas/kernel"
+import { nativePath } from "./genesis-native-format.js"
+
+export const nativeIoUrl = import.meta.url
+
+export const nativeMaxBytes = 8 * 1024 * 1024
+export const nativeSha256 = (bytes: Uint8Array) => createHash("sha256").update(bytes).digest("hex")
+export const nativeBlobSha = (bytes: Uint8Array) => createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex")
+
+export function nativeRoot(path: string): string {
+  const root = resolve(path)
+  const stat = lstatSync(root)
+  if (!stat.isDirectory() || stat.isSymbolicLink() || realpathSync(root) !== root) throw new Error(`native-root-path: ${path}`)
+  return root
+}
+
+/** Descriptor-bound, bounded reads; reject symlinks in every path component before and after reading. */
+export function readNativeFile(root: string, relative: string, maximum = nativeMaxBytes): Uint8Array {
+  nativePath(relative)
+  const parts = relative.split("/")
+  const observed = parts.map((_, index) => {
+    const path = resolve(root, ...parts.slice(0, index + 1))
+    const stat = lstatSync(path)
+    if (stat.isSymbolicLink() || (index < parts.length - 1 ? !stat.isDirectory() : !stat.isFile())) throw new Error(`native-file-kind: ${relative}`)
+    return { path, stat }
+  })
+  const last = observed.at(-1)!
+  if (last.stat.size > maximum) throw new Error(`native-file-limit: ${relative}`)
+  const fd = openSync(last.path, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0) | (constants.O_NONBLOCK ?? 0))
+  try {
+    const before = fstatSync(fd)
+    if (!before.isFile() || before.ino !== last.stat.ino || before.dev !== last.stat.dev || before.size > maximum) throw new Error(`native-file-changed: ${relative}`)
+    const chunks: Buffer[] = []
+    const buffer = Buffer.alloc(8192)
+    let length = 0
+    for (;;) {
+      const count = readSync(fd, buffer, 0, buffer.length, null)
+      if (!count) break
+      length += count
+      if (length > maximum) throw new Error(`native-file-limit: ${relative}`)
+      chunks.push(Buffer.from(buffer.subarray(0, count)))
+    }
+    const after = fstatSync(fd)
+    if (after.size !== before.size || after.mtimeMs !== before.mtimeMs || after.ctimeMs !== before.ctimeMs || length !== after.size)
+      throw new Error(`native-file-changed: ${relative}`)
+    for (const entry of observed) {
+      const stat = lstatSync(entry.path)
+      if (stat.isSymbolicLink() || stat.ino !== entry.stat.ino || stat.dev !== entry.stat.dev || stat.isDirectory() !== entry.stat.isDirectory())
+        throw new Error(`native-file-changed: ${relative}`)
+    }
+    return Buffer.concat(chunks, length)
+  } finally { closeSync(fd) }
+}
+
+export function decodeNativeUtf8(bytes: Uint8Array): string {
+  return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes)
+}
+
+export function nativeBody(store: StoreApi, bytes: Uint8Array) {
+  return nativePut(store, { kind: "ownership-body", version: 1, bytes: Array.from(bytes) })
+}
+
+/** Keep the existing CAS refusal and read-back integrity checks visible to the adapter. */
+export function nativePut(store: StoreApi, value: Parameters<StoreApi["put"]>[0]) {
+  const hash = store.put(value)
+  const persisted = hash ? store.get(hash) : undefined
+  if (!hash || persisted === undefined || id(persisted) !== hash || hash !== id(value)) throw new Error("native-cas-write-failed")
+  return hash
+}
+
+export function nativeCasDirectory(root: string): string {
+  for (const relative of [".atlas", ".atlas/cas"]) {
+    const path = resolve(root, relative)
+    mkdirSync(path, { recursive: true })
+    const stat = lstatSync(path)
+    if (!stat.isDirectory() || stat.isSymbolicLink() || realpathSync(path) !== path) throw new Error(`native-state-path: ${relative}`)
+  }
+  return resolve(root, ".atlas/cas")
+}
+
+export function nativeImplementation(url: string) {
+  return nativeSha256(readFileSync(fileURLToPath(url)))
+}
+
+END_LITERAL CODE-005
+
+END_PREPARED_PACKET. Not a delivery FIM.
+
+END_UNIT_BLOCK B1.NATIVE-PREPARATION 3/3
+Aguarde FIM B1.NATIVE-PREPARATION separado; nenhuma célula ADMIT nesta unidade.

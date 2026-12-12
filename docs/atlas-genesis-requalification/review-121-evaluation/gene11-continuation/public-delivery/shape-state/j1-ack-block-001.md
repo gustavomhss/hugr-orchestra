@@ -1,0 +1,1 @@
+BLOCO 1/2 de B1.SHAPE-STATE recebido, incluindo `END_UNIT_BLOCK B1.SHAPE-STATE 1/2`, sem corte aparente do bloco. `CODE-008`, `CODE-009` e `CODE-010` encerraram seus literais; de `CODE-011`, recebi somente o cabeçalho. Aguardando o BLOCO 2/2 e o FIM separado, sem análise ou decisão ADMIT.

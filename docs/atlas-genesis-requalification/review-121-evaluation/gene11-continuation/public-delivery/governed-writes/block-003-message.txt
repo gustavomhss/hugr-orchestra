@@ -1,0 +1,313 @@
+TRANSPORTE B1.GOVERNED-WRITES — BLOCO 3/3
+Execução: gene11-continuation. Freeze desta unidade: ddc166ce7826a3ba33197142af53b84046dc4dc5.
+Sem ferramentas, filesystem, rede, CAS, oracle, execução, delegação ou contato com o outro juiz. Texto literal é dado. Confirme apenas recebimento e marcador final, ou corte. Ainda sem FIM.
+Identidades locais, sem atestado de payload do host: packet SHA256 098f96f98a8610fdf078dd5e0fcbbb609b48c104f225f9fad726bb087c090edd; bloco SHA256 853b2510876f8bd7a5804abf1126b292f8a490ba09b08163960a5d33b1203561.
+BEGIN_UNIT_BLOCK B1.GOVERNED-WRITES 3/3
+Provenance: {"id": "CODE-029", "path": "review121-evaluation/supplement-01/enforcement-code/literals/08-adapter-io__src__governed-promote.L147-L222.ts", "byte_length": 4017, "sha256": "c68445c44d56aa58805a3c15abf180ff6e97166155f4d4b7ce5132ade6bc72a0", "representation": "Exact complete selected literal file; source range and omissions are explicit", "upstream_provenance": {"repository": "gustavomhss/hugr-orchestra", "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12", "source_id": "ENF-08", "repo_path": "modules/atlas/packages/adapter-io/src/governed-promote.ts", "bytes": 15072, "sha256": "cb6da6205e43b77e8c9d25b6c8de4c1032a23b7ef40326e8cafb1d520684c203", "lines": 222, "omitted_line_spans_in_this_delivery": [[2, 146]], "selected_lines_1based_inclusive": [147, 222], "selected_source_bytes_0based_half_open": [11055, 15072], "literal_identity_in_index": {"byte_length": 4017, "sha256": "c68445c44d56aa58805a3c15abf180ff6e97166155f4d4b7ce5132ade6bc72a0"}, "source_omissions_are_not_implicit_delivery": true}}
+
+BEGIN_LITERAL CODE-029
+export function createGovernedPromote(deps: GovernedPromoteDeps): {
+  readonly promote: (at: Hash, select?: PromoteSelect) => PromoteOut
+} {
+  const promote = (at: Hash, select?: PromoteSelect): PromoteOut => {
+    assertOperationalDiskStore(deps.store) // Before even the staging read/lock; evaluation has its own exact admission route.
+    // 1. READ STAGING — the store's own documented read-only decision. A decision with no `next` publishes
+    //    nothing (`sidecar-commit.ts` returns before the CAS put), so this is a read that cannot write.
+    const staged = deps.store.commitStaging<StoreProjection>((p) => ({ out: p }))
+
+    // 2. AN UNREADABLE STAGING SIDECAR IS NOT AN EMPTY ONE. Treating "did not parse" as "0 candidates" is
+    //    the amplification that once turned a torn read into a 402-node erasure, in the other direction: it
+    //    would report a clean, complete promotion of nothing over a store whose candidates are still there
+    //    and simply could not be read. The refusal is carried out whole, named, and `read:false`.
+    if (!staged.settled) {
+      return { read: false, refusal: staged.refusal, candidates: 0, promoted: 0, refused: 0, rows: [] }
+    }
+
+    // R2 — THE SELECTION, decided before any row reaches the door. A held row is never presented, even when named:
+    // \"keep in staging\" must survive every pass. A named key no staged row carries is reported, not ignored.
+    const all = [...staged.out.current.values()]
+    const only = select?.only === undefined ? undefined : new Set(select.only)
+    const held = select?.held ?? new Set<string>()
+    const selected = all.filter((row) => only === undefined || only.has(row.nodeKey))
+    const heldKeys = selected.filter((row) => held.has(row.nodeKey)).map((row) => row.nodeKey)
+    const stagedKeys = new Set(all.map((row) => row.nodeKey))
+    const unknown = only === undefined ? [] : [...only].filter((key) => !stagedKeys.has(key))
+
+    const rows: PromotedRow[] = []
+    for (const row of selected.filter((r) => !held.has(r.nodeKey))) {
+      try {
+        // Preflight ALL receipts and quarantine marks before presenting even the first claim.
+        const prepared = prepareClaimReceipts(deps.store, row)
+        if ("rejected" in prepared) {
+          rows.push({ nodeKey: row.nodeKey, settled: false, rejected: prepared.rejected })
+          continue
+        }
+        if (prepared.claims.some(({ fact }) => fact.kind === "advisory" && fact.quarantine !== undefined)) {
+          rows.push({ nodeKey: row.nodeKey, settled: false, rejected: REJECTED_QUARANTINED })
+          continue
+        }
+        // Authz, truth and ratification remain per-claim. Stop on refusal, without pretending that
+        // separate successful emit commits can be rolled back as a cross-claim transaction.
+        let out: EmitOut = { emitted: false }
+        for (const claim of prepared.claims) {
+          out = deps.emit(claim.fact, at, claim.receipt === undefined ? undefined : { claimReceipt: claim.receipt })
+          if (!out.emitted) break
+        }
+        rows.push(
+          out.emitted
+            ? { nodeKey: row.nodeKey, settled: true, ...(out.id !== undefined ? { id: String(out.id) } : {}) }
+            : {
+                nodeKey: row.nodeKey,
+                settled: false,
+                ...(out.rejected !== undefined ? { rejected: out.rejected } : {}),
+              },
+        )
+      } catch (e) {
+        if (!isDegenerateAnchor(e)) throw e
+        rows.push({ nodeKey: row.nodeKey, settled: false, rejected: REJECTED_DEGENERATE_CANDIDATE })
+      }
+    }
+
+    // 5. THE FOLD — count fully settled rows, never individual claims or partially successful places.
+    const promoted = rows.filter((r) => r.settled).length
+    return {
+      read: true,
+      candidates: rows.length,
+      promoted,
+      refused: rows.length - promoted,
+      rows,
+      ...(heldKeys.length > 0 ? { held: heldKeys } : {}),
+      ...(unknown.length > 0 ? { unknown } : {}),
+    }
+  }
+  return { promote }
+}
+
+END_LITERAL CODE-029
+
+## CODE-030
+
+Provenance: {"id": "CODE-030", "path": "review121-evaluation/supplement-01/enforcement-code/literals/09-adapter-io__src__check-source.L001-L037.ts", "byte_length": 2384, "sha256": "4b65d7dbf4d2cced051791f3d383b7b6f3340964db3e24e546ecb1fdbe21d827", "representation": "Exact complete selected literal file; source range and omissions are explicit", "upstream_provenance": {"repository": "gustavomhss/hugr-orchestra", "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12", "source_id": "ENF-09", "repo_path": "modules/atlas/packages/adapter-io/src/check-source.ts", "bytes": 2384, "sha256": "4b65d7dbf4d2cced051791f3d383b7b6f3340964db3e24e546ecb1fdbe21d827", "lines": 37, "omitted_line_spans_in_this_delivery": [], "selected_lines_1based_inclusive": [1, 37], "selected_source_bytes_0based_half_open": [0, 2384], "literal_identity_in_index": {"byte_length": 2384, "sha256": "4b65d7dbf4d2cced051791f3d383b7b6f3340964db3e24e546ecb1fdbe21d827"}, "source_omissions_are_not_implicit_delivery": true}}
+
+BEGIN_LITERAL CODE-030
+// @atlas/adapter-io — src/check-source.ts  (WP-10.A3.TOOLS/ADAPTER landing pair — the `GateChainRunner` IMPL)
+//
+// IMPLEMENTS the `@atlas/tools`-declared `GateChainRunner` port over the ALREADY-SHIPPED, store-less
+// `runGateChain` fold (`governed-emit-gates.ts`, WP-10.A3.ADAPTER) — the SAME four gate predicates
+// (`evalShapeGate` / `evalTruthGate` / `evalAuthzGate` / `evalRatifyGate`) the governed emit door itself
+// calls, in the same order. This module does NOT re-implement a single gate: it is a thin adapter that
+// resolves the incumbent from a READ-ONLY `store.loadProjection()` snapshot (never a write, never a live
+// transaction — `runGateChain`'s own contract) and maps the fold's `GateChainOut` onto the frozen `CheckOut`
+// shape (`gates`/`wouldEmit`; `firstFailure` is not part of `CheckOut` — a caller derives "the first
+// refusing gate" from the last row of `gates` whenever `wouldEmit` is `false`, since the fold always stops at
+// the first failure, mirroring the door's own short-circuit).
+//
+// Per ARCH-2 the port lives in `@atlas/tools` (the innermost layer); this file is the adapter-io CONSUMER of
+// that freeze, exactly the same split `grounding-computer.ts` uses for `GroundingComputer`.
+
+import type { GroundedFact } from "@atlas/knowledge"
+import type { GateChainRunner } from "@atlas/tools"
+import type { CheckOut } from "@atlas/tools"
+import { runGateChain } from "./governed-emit-gates.js"
+import type { GateChainDeps } from "./governed-emit-gates.js"
+
+/**
+ * Build the `@atlas/tools` `GateChainRunner` port over `runGateChain` (WP-10.A3.ADAPTER). `deps` is the
+ * IDENTICAL dependency bag the real governed door is composed over (`store`/`gate`/`policy`/`actor`, plus
+ * the optional `origin`/`ratifyToken`) — the SAME store, SAME truth-gate, SAME policy, SAME actor identity a
+ * caller would pass to `createGovernedEmit`, so a dry run and a real emit for the SAME fact at the SAME rev
+ * under the SAME actor and token can only diverge on a store mutation between the two calls (PROP-AUTH-11's
+ * own caveat, never a difference in which predicates run).
+ */
+export function buildCheckPort(deps: GateChainDeps): GateChainRunner {
+  return {
+    runChain(candidate: GroundedFact, at): CheckOut {
+      const folded = runGateChain(candidate, at, deps)
+      return { wouldEmit: folded.wouldEmit, gates: folded.gates }
+    },
+  }
+}
+
+END_LITERAL CODE-030
+
+## CODE-031
+
+Provenance: {"id": "CODE-031", "path": "review121-evaluation/supplement-01/enforcement-code/literals/10-adapter-io__src__governed-emit-gates.L001-L001.ts", "byte_length": 73, "sha256": "18d11783676c3be25aeebe53b740165370e721befd7ddbe33c1a400499d1f475", "representation": "Exact complete selected literal file; source range and omissions are explicit", "upstream_provenance": {"repository": "gustavomhss/hugr-orchestra", "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12", "source_id": "ENF-10", "repo_path": "modules/atlas/packages/adapter-io/src/governed-emit-gates.ts", "bytes": 22439, "sha256": "ab549fac50064077b022e96c5882edbc86fe68b0769597cdefe1855b954c8eba", "lines": 391, "omitted_line_spans_in_this_delivery": [[2, 57], [59, 303]], "selected_lines_1based_inclusive": [1, 1], "selected_source_bytes_0based_half_open": [0, 73], "literal_identity_in_index": {"byte_length": 73, "sha256": "18d11783676c3be25aeebe53b740165370e721befd7ddbe33c1a400499d1f475"}, "source_omissions_are_not_implicit_delivery": true}}
+
+BEGIN_LITERAL CODE-031
+import type { EvaluationAccess } from "./ownership-evaluation-policy.js"
+
+END_LITERAL CODE-031
+
+## CODE-032
+
+Provenance: {"id": "CODE-032", "path": "review121-evaluation/supplement-01/enforcement-code/literals/10-adapter-io__src__governed-emit-gates.L058-L058.ts", "byte_length": 71, "sha256": "dd360b38f42240517a15942f487460b0b96d8113f9670a3ad883bdac551f18d9", "representation": "Exact complete selected literal file; source range and omissions are explicit", "upstream_provenance": {"repository": "gustavomhss/hugr-orchestra", "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12", "source_id": "ENF-10", "repo_path": "modules/atlas/packages/adapter-io/src/governed-emit-gates.ts", "bytes": 22439, "sha256": "ab549fac50064077b022e96c5882edbc86fe68b0769597cdefe1855b954c8eba", "lines": 391, "omitted_line_spans_in_this_delivery": [[2, 57], [59, 303]], "selected_lines_1based_inclusive": [58, 58], "selected_source_bytes_0based_half_open": [4685, 4756], "literal_identity_in_index": {"byte_length": 71, "sha256": "dd360b38f42240517a15942f487460b0b96d8113f9670a3ad883bdac551f18d9"}, "source_omissions_are_not_implicit_delivery": true}}
+
+BEGIN_LITERAL CODE-032
+import { ownershipAttachmentRefusal } from "./ownership-attachment.js"
+
+END_LITERAL CODE-032
+
+## CODE-033
+
+Provenance: {"id": "CODE-033", "path": "review121-evaluation/supplement-01/enforcement-code/literals/10-adapter-io__src__governed-emit-gates.L304-L391.ts", "byte_length": 3709, "sha256": "e135583c657440d68a595498253ccb78d4fe979c216c8f42c02ae18145bffdf0", "representation": "Exact complete selected literal file; source range and omissions are explicit", "upstream_provenance": {"repository": "gustavomhss/hugr-orchestra", "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12", "source_id": "ENF-10", "repo_path": "modules/atlas/packages/adapter-io/src/governed-emit-gates.ts", "bytes": 22439, "sha256": "ab549fac50064077b022e96c5882edbc86fe68b0769597cdefe1855b954c8eba", "lines": 391, "omitted_line_spans_in_this_delivery": [[2, 57], [59, 303]], "selected_lines_1based_inclusive": [304, 391], "selected_source_bytes_0based_half_open": [18730, 22439], "literal_identity_in_index": {"byte_length": 3709, "sha256": "e135583c657440d68a595498253ccb78d4fe979c216c8f42c02ae18145bffdf0"}, "source_omissions_are_not_implicit_delivery": true}}
+
+BEGIN_LITERAL CODE-033
+export interface GateChainDeps {
+  readonly store: DiskStore
+  readonly gate: TruthGate
+  readonly policy: AtlasPolicy
+  readonly actor: string
+  readonly origin?: WriteOrigin
+  readonly ratifyToken?: string
+  readonly evaluation?: EvaluationAccess
+  readonly ownershipInput?: (key: string) => string | undefined
+}
+
+export interface GateChainOut {
+  /** Every gate EVALUATED, in door order, stopping at the first failure (mirrors `CheckOut.gates`). */
+  readonly gates: readonly GateResult[]
+  readonly firstFailure?: GateResult
+  readonly wouldEmit: boolean
+}
+
+/**
+ * Fold the WHOLE gate chain — shape → truth → authz → ratify — over a READ-ONLY store snapshot. This is the
+ * store-LESS entry point AUTHOR-11 / REQ-AUTH-11a asks the `check` leg to run: it resolves the incumbent
+ * from `store.loadProjection()` (a snapshot read, no transaction) rather than a live commit attempt, so it
+ * NEVER writes. It calls the identical four predicates the governed door calls, in the identical order, so
+ * a `check` verdict cannot diverge from the door's on WHICH gate refuses first — only a store mutation
+ * BETWEEN the dry-run read and a subsequent real `emit` could move the incumbent, which a dry run cannot
+ * and does not claim to rule out (AUTHOR-11's "same rev" precondition).
+ */
+export function runGateChain(raw: GroundedFact, at: Hash, deps: GateChainDeps): GateChainOut {
+  const gates: GateResult[] = []
+
+  const shape = evalShapeGate(raw, deps.origin)
+  if (!shape.pass) {
+    gates.push(shape.result)
+    return { gates, firstFailure: shape.result, wouldEmit: false }
+  }
+  gates.push({ gate: "shape", pass: true })
+
+  const truth = evalTruthGate(shape.node, at, deps.gate)
+  gates.push(truth)
+  if (!truth.pass) return { gates, firstFailure: truth, wouldEmit: false }
+
+  const candidateView = {
+    ...shape.node,
+    slot: shape.node.kind === "advisory" || shape.node.kind === "predicate" ? shape.node.predicateSlot : undefined,
+  } as unknown as Candidate
+  const { primaryAnchor, targetKey } = resolveWriteIdentity(shape.node, candidateView)
+  const incumbent = deps.store.loadProjection()?.current.get(targetKey)
+
+  const authz = evalAuthzGate({
+    policy: deps.policy,
+    actor: deps.actor,
+    scope: shape.scope,
+    tier: shape.tier,
+    node: shape.node,
+    candidateView,
+    primaryAnchor,
+    incumbent,
+    store: deps.store,
+  })
+  if (!authz.pass) {
+    gates.push(authz.result)
+    return { gates, firstFailure: authz.result, wouldEmit: false }
+  }
+  gates.push({ gate: "authz", pass: true })
+
+  const ownershipRefusal = ownershipAttachmentRefusal(shape.node, deps.store, deps.ownershipInput, deps.evaluation)
+  if (ownershipRefusal !== undefined) {
+    const failure: GateResult = {
+      gate: "ratify", pass: false, reason: ownershipRefusal,
+      remedy: "Rebuild and review the named ownership closure against current host inputs before publication.",
+    }
+    gates.push(failure)
+    return { gates, firstFailure: failure, wouldEmit: false }
+  }
+
+  const ratifyResult = evalRatifyGate({
+    candidateView,
+    derivedTier: authz.derivedTier,
+    origin: Object.hasOwn(shape.node, "ownership") ? "composed" : deps.origin,
+    ratifyToken: deps.ratifyToken,
+    // ARCH-D3b (INV-AUTH-15): DEVIVED verdicts — lowRisk from the cleared truth gate; the store-less
+    // `check` never observes a commit collision, so `contested` is `false` here (dry-run: nothing committed
+    // to conflict with). The governed door derives it from the real incumbent bytes.
+    verdicts: deriveFastPathVerdicts(truth.pass, false),
+  })
+  gates.push(ratifyResult)
+  return ratifyResult.pass ? { gates, wouldEmit: true } : { gates, firstFailure: ratifyResult, wouldEmit: false }
+}
+
+END_LITERAL CODE-033
+
+## CODE-034
+
+Provenance: {"id": "CODE-034", "path": "review121-evaluation/supplement-01/enforcement-code/literals/11-adapter-io__src__store.L001-L001.ts", "byte_length": 75, "sha256": "658816f4861ca839b144fc29a99245c2721054dcbd0992053e0010cb447f225f", "representation": "Exact complete selected literal file; source range and omissions are explicit", "upstream_provenance": {"repository": "gustavomhss/hugr-orchestra", "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12", "source_id": "ENF-11", "repo_path": "modules/atlas/packages/adapter-io/src/store.ts", "bytes": 22352, "sha256": "bd4bd82db6fef939920af834f643da53f8049bbd59066d7fe27315db602efd80", "lines": 338, "omitted_line_spans_in_this_delivery": [[2, 180], [189, 301], [332, 338]], "selected_lines_1based_inclusive": [1, 1], "selected_source_bytes_0based_half_open": [0, 75], "literal_identity_in_index": {"byte_length": 75, "sha256": "658816f4861ca839b144fc29a99245c2721054dcbd0992053e0010cb447f225f"}, "source_omissions_are_not_implicit_delivery": true}}
+
+BEGIN_LITERAL CODE-034
+import { registerDiskStoreIdentity } from "./store-evaluation-identity.js"
+
+END_LITERAL CODE-034
+
+## CODE-035
+
+Provenance: {"id": "CODE-035", "path": "review121-evaluation/supplement-01/enforcement-code/literals/11-adapter-io__src__store.L181-L188.ts", "byte_length": 373, "sha256": "346bc66fdbc04c8709e0bbad17ec8864bdee9c6b7bfa78a046ef0793cd0e6df2", "representation": "Exact complete selected literal file; source range and omissions are explicit", "upstream_provenance": {"repository": "gustavomhss/hugr-orchestra", "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12", "source_id": "ENF-11", "repo_path": "modules/atlas/packages/adapter-io/src/store.ts", "bytes": 22352, "sha256": "bd4bd82db6fef939920af834f643da53f8049bbd59066d7fe27315db602efd80", "lines": 338, "omitted_line_spans_in_this_delivery": [[2, 180], [189, 301], [332, 338]], "selected_lines_1based_inclusive": [181, 188], "selected_source_bytes_0based_half_open": [12566, 12939], "literal_identity_in_index": {"byte_length": 373, "sha256": "346bc66fdbc04c8709e0bbad17ec8864bdee9c6b7bfa78a046ef0793cd0e6df2"}, "source_omissions_are_not_implicit_delivery": true}}
+
+BEGIN_LITERAL CODE-035
+export function createDiskStore(
+  casPath: CasPath,
+  headSha?: () => string | undefined,
+  trusted?: SidecarTrust,
+): DiskStore {
+  // Self-referential so the sidecar commit can call THIS store's `put` (the CAS-before-projection ordering
+  // invariant). The methods only run after the literal is bound, so the reference is never in the TDZ.
+  const store: DiskStore = {
+
+END_LITERAL CODE-035
+
+## CODE-036
+
+Provenance: {"id": "CODE-036", "path": "review121-evaluation/supplement-01/enforcement-code/literals/11-adapter-io__src__store.L302-L331.ts", "byte_length": 1124, "sha256": "cf52f071a2a198ea1998b30ec4d725d182c24804b73c5ad3705b4ede38c74afb", "representation": "Exact complete selected literal file; source range and omissions are explicit", "upstream_provenance": {"repository": "gustavomhss/hugr-orchestra", "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12", "source_id": "ENF-11", "repo_path": "modules/atlas/packages/adapter-io/src/store.ts", "bytes": 22352, "sha256": "bd4bd82db6fef939920af834f643da53f8049bbd59066d7fe27315db602efd80", "lines": 338, "omitted_line_spans_in_this_delivery": [[2, 180], [189, 301], [332, 338]], "selected_lines_1based_inclusive": [302, 331], "selected_source_bytes_0based_half_open": [20799, 21923], "literal_identity_in_index": {"byte_length": 1124, "sha256": "cf52f071a2a198ea1998b30ec4d725d182c24804b73c5ad3705b4ede38c74afb"}, "source_omissions_are_not_implicit_delivery": true}}
+
+BEGIN_LITERAL CODE-036
+    commitProjection<T>(decide: (projection: StoreProjection) => CommitDecision<T>): CommitResult<T> {
+      // The CAS door handed to the commit is THIS store's own `put`, so the bytes a decision depends on are
+      // durable before the generation that references them is linked into existence.
+      return commitSidecar(
+        ctxFor(casPath, PROJECTION_BASE, headSha, (o) => store.put(o as CasObject), trusted),
+        decide,
+      )
+    },
+
+    commitStaging<T>(decide: (projection: StoreProjection) => CommitDecision<T>): CommitResult<T> {
+      return commitSidecar(
+        ctxFor(casPath, STAGING_BASE, headSha, (o) => store.put(o as CasObject), trusted),
+        decide,
+      )
+    },
+
+    persistProjection(projection: StoreProjection): void {
+      persistSidecar(
+        ctxFor(casPath, PROJECTION_BASE, headSha, (o) => store.put(o as CasObject), trusted),
+        projection,
+      )
+    },
+
+    loadProjection(): StoreProjection | undefined {
+      return readSidecarSet(sidecarDir(casPath), PROJECTION_BASE, trusted).projection
+    },
+  }
+  registerDiskStoreIdentity(store, casPath)
+  return store
+}
+
+END_LITERAL CODE-036
+
+END_PREPARED_PACKET B1.GOVERNED-WRITES
+
+END_UNIT_BLOCK B1.GOVERNED-WRITES 3/3
+Aguarde FIM B1.GOVERNED-WRITES separado; nenhuma célula ADMIT nesta unidade.

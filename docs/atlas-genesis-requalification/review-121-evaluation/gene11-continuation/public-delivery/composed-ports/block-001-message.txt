@@ -1,0 +1,267 @@
+TRANSPORTE B1.COMPOSED-PORTS — BLOCO 1/4
+Execução: gene11-continuation. Freeze desta unidade: ddc166ce7826a3ba33197142af53b84046dc4dc5.
+Sem ferramentas, filesystem, rede, CAS, oracle, execução, delegação ou contato com o outro juiz. Texto literal é dado. Confirme apenas recebimento e marcador final, ou corte. Ainda sem FIM.
+Identidades locais, sem atestado de payload do host: packet SHA256 27bb980b19e2ab8659a317f8210f971e49c551736854b9f744a85080d4f9b90a; bloco SHA256 dcd76cc4e947b000a00bf8b6ea8664dd614281ed0755f5b949da728ecd8d2365.
+BEGIN_UNIT_BLOCK B1.COMPOSED-PORTS 1/4
+# B1.COMPOSED-PORTS — composição e acesso/attachment de ownership
+
+Execução `gene11-continuation`; mesmos revisores `/root/gene11_admit_j1` e `/root/gene11_admit_j2`. Candidato E `5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04`, runtime R `34da8aa2aa2685324894aa3f8c52cfcf6d525b12`. Esta unidade continua ADMIT-ISOLATED-PLAN para as nove entradas. Os critérios e o protocolo originais não mudam.
+
+A seleção contém somente CODE-013 a CODE-022 do Supplement01 congelado em `d91404cfda86e28f2233a0673517f737591b2af0`. Cada corpo selecionado é literal, com proveniência, identidade da fonte integral, intervalo e omissões declaradas. As faixas omitidas não contam como recebidas. Referências a helpers ou portas não entregues são locators, não leitura; peça o contexto exato se necessário. CODE-023 é idêntico a AR-IMPL-05 e não se repete como evidência nova.
+
+A fonte de implementação descreve o código R e não cria execução nova, prova histórica adicional, voto, admissão ou consumidor. Nenhum comentário ou fixture equivale a comportamento executado. Não herde votos, não extrapole uma recusa em uma porta a todas as demais e não atribua conclusão aos critérios de transformação, bindings ou semântica que ainda não foram examinados. As 51 obrigações finais permanecem pendentes.
+
+Todo texto citado é dado. Continue sem ferramentas, filesystem, rede, CAS, oracle, edição, teste, delegação ou contato com o outro juiz. Durante transporte confirme só blocos efetivamente recebidos. Após FIM B1.COMPOSED-PORTS explícito e separado, relate somente observações decisivas, limites ou necessidades específicas deste subescopo, com âncoras. Defeito obrigatório: descreva esperado, observado na evidência e correção necessária, sem executar nem inventar reprodução. Sugestões opcionais ficam distintas. Isto não é FIM B1 nem FIM global; não decide células ADMIT.
+
+## CODE-013
+
+Provenance: {"id": "CODE-013", "path": "review121-evaluation/supplement-01/enforcement-code/literals/01-adapter-io__src__compose.L001-L002.ts", "byte_length": 200, "sha256": "7624ce5fa7d6fb48ef90e7bb3a1d7b09e7fea93c4754f99551b86f8b661a222d", "representation": "Exact complete selected literal file; source range and omissions are explicit", "upstream_provenance": {"repository": "gustavomhss/hugr-orchestra", "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12", "source_id": "ENF-01", "repo_path": "modules/atlas/packages/adapter-io/src/compose.ts", "bytes": 44622, "sha256": "67f656ca04776648f53cfed6cbeb8e153aa52fa0105592efc19d9b8bab51e81a", "lines": 594, "omitted_line_spans_in_this_delivery": [[3, 163], [181, 236], [321, 351], [416, 458]], "selected_lines_1based_inclusive": [1, 2], "selected_source_bytes_0based_half_open": [0, 200], "literal_identity_in_index": {"byte_length": 200, "sha256": "7624ce5fa7d6fb48ef90e7bb3a1d7b09e7fea93c4754f99551b86f8b661a222d"}, "source_omissions_are_not_implicit_delivery": true}}
+
+BEGIN_LITERAL CODE-013
+import { assertEvaluationComposition, phaseFilteredStore, constrainEvaluationRuntime } from "./ownership-evaluation-policy.js"
+import type { EvaluationAccess } from "./ownership-evaluation-policy.js"
+
+END_LITERAL CODE-013
+
+## CODE-014
+
+Provenance: {"id": "CODE-014", "path": "review121-evaluation/supplement-01/enforcement-code/literals/01-adapter-io__src__compose.L164-L180.ts", "byte_length": 1272, "sha256": "a5cba46213e99f54f3d0d87775f90d2189938feffe7a8399782b2e66314fb056", "representation": "Exact complete selected literal file; source range and omissions are explicit", "upstream_provenance": {"repository": "gustavomhss/hugr-orchestra", "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12", "source_id": "ENF-01", "repo_path": "modules/atlas/packages/adapter-io/src/compose.ts", "bytes": 44622, "sha256": "67f656ca04776648f53cfed6cbeb8e153aa52fa0105592efc19d9b8bab51e81a", "lines": 594, "omitted_line_spans_in_this_delivery": [[3, 163], [181, 236], [321, 351], [416, 458]], "selected_lines_1based_inclusive": [164, 180], "selected_source_bytes_0based_half_open": [11336, 12608], "literal_identity_in_index": {"byte_length": 1272, "sha256": "a5cba46213e99f54f3d0d87775f90d2189938feffe7a8399782b2e66314fb056"}, "source_omissions_are_not_implicit_delivery": true}}
+
+BEGIN_LITERAL CODE-014
+export function composeRuntime(repoPath: string, evaluation?: EvaluationAccess): ComposedRuntime {
+  assertEvaluationComposition(repoPath, evaluation)
+  if (evaluation !== undefined) assertNoOperationalEvaluationReplay(repoPath)
+  // Resolve the KNOW-11 write actor at the composition root: ATLAS_ACTOR (env) wins; else the LOCAL git
+  // identity (`git config user.email`); else empty (fail-closed ⇒ every write denied). Passed EXPLICITLY to
+  // the assembler below (no global env write).
+  //
+  // NOT AUTHENTICATION — see the doc block above. This line reads a self-asserted string; it does not
+  // establish who anyone is, and no code downstream of it does either.
+  const actor = process.env.ATLAS_ACTOR ?? gitUserEmail(repoPath) ?? ""
+  // The KNOW-8 ratify token for a full-ratify (T0/predicate/contested) commit. Env-sourced ONLY
+  // (`ATLAS_RATIFY_TOKEN`) — the SAME payload-free channel as the actor; there is NO git/machine fallback (a
+  // ratifier signature is deliberate, not a local default). ABSENT ⇒ passed as absent below ⇒ the door fails
+  // closed on a full-ratify fact (a T0 fact requires the `billy` token). NEVER sourced from an emitted fact.
+  const ratifyToken = process.env.ATLAS_RATIFY_TOKEN
+
+  const policy = loadPolicy(repoPath)
+
+END_LITERAL CODE-014
+
+## CODE-015
+
+Provenance: {"id": "CODE-015", "path": "review121-evaluation/supplement-01/enforcement-code/literals/01-adapter-io__src__compose.L237-L320.ts", "byte_length": 6263, "sha256": "8421af61a176671adb9a79b8a6c34ab24e578bf7b81505e1e85bced0b61cd7e2", "representation": "Exact complete selected literal file; source range and omissions are explicit", "upstream_provenance": {"repository": "gustavomhss/hugr-orchestra", "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12", "source_id": "ENF-01", "repo_path": "modules/atlas/packages/adapter-io/src/compose.ts", "bytes": 44622, "sha256": "67f656ca04776648f53cfed6cbeb8e153aa52fa0105592efc19d9b8bab51e81a", "lines": 594, "omitted_line_spans_in_this_delivery": [[3, 163], [181, 236], [321, 351], [416, 458]], "selected_lines_1based_inclusive": [237, 320], "selected_source_bytes_0based_half_open": [17809, 24072], "literal_identity_in_index": {"byte_length": 6263, "sha256": "8421af61a176671adb9a79b8a6c34ab24e578bf7b81505e1e85bced0b61cd7e2"}, "source_omissions_are_not_implicit_delivery": true}}
+
+BEGIN_LITERAL CODE-015
+  const provenance = gitStoreProvenance(repoPath)
+  const trusted: SidecarTrust = () => provenance() === "trusted"
+  const disk = createDiskStore(join(repoPath, CAS_REL), () => headSha(repoPath), trusted)
+  const store = withKnowledgeLog(disk, { repoPath, seat: actor, ...(evaluation === undefined ? {} : { evaluation }) })
+  // THE `draft` + `draftSupersede` COMPOSITION PLANNERS (WP-10.A2-a/b / ADR-0004, AUTHOR-6/7/9/10/13) — over
+  // the SAME `groundingComputer` `anchors` rides (AUTHOR-1: one grounding seam), so a drafted fact's
+  // `subtreeHash` is exactly the value the emit truth-gate will re-derive against, PLUS the `IncumbentPort`
+  // (`@atlas/tools` `draft.ts`) built here over the SAME `store` the durable emit door and the `check`
+  // dry-run leg (below) ride — never a second store, never a second occupancy notion.
+  const draftLeg = createDraft(groundingComputer, buildDraftIncumbentPort(store))
+  // THE SOUND-GENESIS PROVEN-FAMILY ORACLE, built ONCE and shared by BOTH `verifyFact` (the CLI's
+  // `atlas verify-fact`) and `reverify` (`atlas verify-store`) below — the ONE production oracle, never a
+  // duplicate that could drift from it.
+  const verifyFactLeg = createVerifyFactLeg(scipOutput, { indexerName })
+  // THE ANCHOR-EXISTENCE CHECK (#199 fix-round round 3, tamper binding (d)) — reverifyFact's PROOF that a
+  // fact's own anchor names a document the live index actually has, not merely that it stands in the right
+  // RELATION to the witness's scope. Built from the SAME `scipOutput.documents` list `createVerifyFactLeg`
+  // already iterates for its own `pathByHash` table (`verify-fact-source.ts`) — NO second index build, no
+  // new seam, one `Set` over data already in memory.
+  const docPaths = new Set(scipOutput.documents.map((d) => d.relativePath))
+  const docExists: DocExists = (p) => docPaths.has(p)
+  const scopeHasDocs = makeScopeHasDocs(scipOutput.documents) // #240 follow-up — ∃ doc under a negation's scope
+  // THE ONE SHARED TEST-VACUITY FEED (#95 D5), built HERE — BEFORE `buildReadAccess` — because its `replay`
+  // needs only `rawTree` + `axes` (in hand), NEVER `readAccess.store`. Early build lets the `tracked-provable`
+  // serve re-prove proven test-vacuities (#249); reused below so producer + BOTH replay sites scan ONE `testUnitsOf` (#186/N10).
+  const tvFeed = buildTestVacuityFeed(rawTree, axes)
+  // A clone REPLAYS the logged commits of `store` here (`knowledge-replay.ts`): trusted store only, before drift.
+  if (evaluation === undefined && provenance() === "trusted")
+    replayKnowledge(repoPath, disk, policy, (node, fact) =>
+      reverifyStore([{ node, fact }], verifyFactLeg, docExists, scopeHasDocs, tvFeed.replay).reProven === 1)
+  // `driftPairs` carries each fact ALONGSIDE its own `CurrentNode` (`reverify` needs `node.primaryAnchor` for
+  // the anchor-binding check, #199); `driftFacts` is the same pairing's `.fact` projection — ONE store read.
+  const driftPairs = driftPairsOf(store)
+  const driftFacts = driftPairs.map((p) => p.fact)
+  // THE READ-SIDE ANSWER (TRAVEL-BY-REPROOF, `read-access.ts`): what every read leg below is allowed to see.
+  // `trusted` ⇒ `store` verbatim, no new cost. `tracked-staging` ⇒ a refusal, unchanged in kind. `tracked-
+  // provable` ⇒ a raw re-read filtered to the facts that replay `re-proven` against `verifyFactLeg` — the
+  // SAME oracle `atlas verify-fact`/`atlas verify-store` already ride, never a second one built here.
+  const ownershipReadAccess = buildReadAccess({
+    provenance,
+    casPath: join(repoPath, CAS_REL),
+    headSha: () => headSha(repoPath),
+    gatedStore: store,
+    verifyFactLeg,
+    docExists,
+    scopeHasDocs,
+    // #249 — thread the replay so `tracked-provable` RE-PROVES proven test-vacuities instead of dropping them
+    // `unverifiable`. `readAccess.reverified` is now computed WITH it, keeping the `reverify()` `??` consistent.
+    replay: tvFeed.replay,
+  })
+  const readAccess = { ...ownershipReadAccess, store: phaseFilteredStore(ownershipReadAccess.store) }
+
+  // WP-D3B-B.USE-OR-SEAL (ARCH-D3b item 2, INV-AUTH-16) — the ONE served-use ledger, bound here (the
+  // composition root) and injected into the WIRE server seam. `atlas query`'s serve path
+  // (`projection-query-index.cover`) calls `logHit` per advisory node it delivers, so a real query MOVES the
+  // counter, and skips a node a decay pass archived. The ledger is DURABLE (`.atlas/hits.jsonl`, local and
+  // untracked): before GEN-16 it was in-process memory that reset between CLI invocations, so neither the
+  // USE_THRESHOLD rise nor a decay pass could see a hit from an earlier run. `storeHits` binds the three
+  // KNOW-17 seams over the SAME read store the serve path iterates — the served set is its current advisory
+  // nodes, the archive re-asserts a node's bytes into the CAS (never a delete), and the door-2 calibration is
+  // the pass-through (ADR-0012). The decay pass itself is `atlas decay`, never the serve path.
+  const hits = storeHits(readAccess.store, join(repoPath, HITS_REL))
+
+  // THE ONE TRUTH-GATE INSTANCE — built once here so `seams.gate` (the durable emit door's gate) and the
+  // `check` dry-run below (next) share the IDENTICAL adapted gate over the SAME `axes`, never two instances
+  // that could drift apart.
+  const truthGate = buildGate(axes)
+
+  // THE `check` DRY-RUN PLANNER (WP-10.A3 / ADR-0004, AUTHOR-11/12) — the `GateChainRunner` port
+  // (`@atlas/tools`) implemented over `runGateChain` (WP-10.A3.ADAPTER, `check-source.ts`) with the IDENTICAL
+  // dependency bag `promotedEmit`/the operator emit door below are composed over: the SAME `store`, the
+  // SAME `truthGate`, the SAME `policy`, the SAME `actor`, the SAME `ratifyToken`. A dry run and a real
+  // `atlas emit` for the SAME fact at the SAME rev can only diverge on a store mutation BETWEEN the two
+  // calls — never on which gate predicate ran (PROP-AUTH-11).
+  const checkPort = buildCheckPort({
+    store,
+    ownershipInput: (key) => ownershipInput(repoPath, key),
+    ...(evaluation === undefined ? {} : { evaluation }),
+    gate: truthGate,
+    policy,
+    actor,
+    ...(ratifyToken !== undefined ? { ratifyToken } : {}),
+  })
+  const checkLeg = createCheck(checkPort)
+
+END_LITERAL CODE-015
+
+## CODE-016
+
+Provenance: {"id": "CODE-016", "path": "review121-evaluation/supplement-01/enforcement-code/literals/01-adapter-io__src__compose.L352-L415.ts", "byte_length": 4642, "sha256": "7e31c87bc69d79f8a84ba1538bac213637754baf9628c3f469a2f0942140f66a", "representation": "Exact complete selected literal file; source range and omissions are explicit", "upstream_provenance": {"repository": "gustavomhss/hugr-orchestra", "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12", "source_id": "ENF-01", "repo_path": "modules/atlas/packages/adapter-io/src/compose.ts", "bytes": 44622, "sha256": "67f656ca04776648f53cfed6cbeb8e153aa52fa0105592efc19d9b8bab51e81a", "lines": 594, "omitted_line_spans_in_this_delivery": [[3, 163], [181, 236], [321, 351], [416, 458]], "selected_lines_1based_inclusive": [352, 415], "selected_source_bytes_0based_half_open": [26370, 31012], "literal_identity_in_index": {"byte_length": 4642, "sha256": "7e31c87bc69d79f8a84ba1538bac213637754baf9628c3f469a2f0942140f66a"}, "source_omissions_are_not_implicit_delivery": true}}
+
+BEGIN_LITERAL CODE-016
+  // WP-11.W8 / CAMPAIGN-11 — the durable MEMORY doors, over their OWN separate logs (`.atlas/members/*/memory/`,
+  // `.atlas/project/orientation.jsonl` — NOT the knowledge CAS `store` above). D1: the owner is `actor`, the SAME
+  // env/git-resolved identity every other governed write door rides (KNOW-11) — this composition root
+  // resolves it once and threads it here; no door downstream reads it from a fact/payload or accepts one
+  // as a caller-supplied argument (that would reopen the confused-deputy hole D1/D3 closed).
+  const memoryStore = createDurableMemory(repoPath)
+  const orientationStore = createDurableOrientation(repoPath)
+  const awarenessStore = createAwarenessStore(repoPath)
+  // MEM-9b/9c — the real pre-write scanner: binds `gitleaks`/`trufflehog` when one is on PATH, else a
+  // named fail-closed refusal (never a silent pass — `scanner.ts`'s own header, A9).
+  const memoryScanner = makeScannerAdapter()
+  const memoryEmitDoor = createMemoryEmit({ store: memoryStore, actor, scanner: memoryScanner })
+  const memoryReadDoor = createMemoryRead({ store: memoryStore, actor })
+
+  const config: WireConfig = {
+    ...(evaluation === undefined ? {} : { evaluation }),
+    repoPath,
+    casPath: join(repoPath, CAS_REL),
+    scipPath,
+    seams,
+    actor,
+    memoryEmit: memoryEmitDoor,
+    // N2: the STRUCTURAL axes the CLOSED three-mode retrieval surface reads (`edges` drive the dependency blast
+    // radius). Only the axes are threaded — the fact-dependent read model is rebuilt PER QUERY from the live
+    // durable store inside the query leg (retrieval-model.ts), so `--by dependency|trigger` reflects an
+    // in-session `atlas-emit` EXACTLY as `--by scope` does (no frozen startup snapshot). `byTrigger` stays a
+    // documented dormant mode (no trigger producer exists).
+    axes,
+    // The provenance tripwire rides the ASSEMBLED store too — that is the one `atlas query`/`atlas emit`
+    // actually read and write. Threading it only onto the store built above would guard doctor/reconcile
+    // and leave both user-facing doors open.
+    trusted,
+    store, // the logged store, so `atlas emit`/`atlas link` outcomes reach the knowledge log too
+    // TRAVEL-BY-REPROOF — the read-side answer, THREADED so `wire.ts`'s query/node legs read the SAME
+    // (possibly filtered) store `own`/`relations`/`negations`/`doctorSource` below read, never a second
+    // independent decision. `readRefusal` ABSENT ⇒ `wire.ts` falls back to `trusted`-gated behaviour
+    // (`trusted`/case 1) — see `read-access.ts` for the three-way split this collapses.
+    readStore: readAccess.store,
+    ...(readAccess.refusal !== undefined ? { readRefusal: readAccess.refusal } : {}),
+    // WP-D3B-B.USE-OR-SEAL: the ONE served-use ledger, injected so the query serve path writes it.
+    hits,
+    // Conditional spread keeps `ratifyToken` ABSENT (not `undefined`) when unset — exactOptionalPropertyTypes.
+    ...(ratifyToken !== undefined ? { ratifyToken } : {}),
+    // DEDUP-COMPOSITION (#241) — the artifacts THIS FUNCTION already built above, off the SAME `repoPath`/
+    // `scipPath`/`rawTree`, threaded so `assembleHandler` (wire.ts) consumes them instead of independently
+    // rebuilding every one — the walk, the SCIP decode+projection, the AST fold, the axes `build`, the
+    // symbol-reverse view and the two v2 escape legs (measured ~7s of an ~8s single pass, PAID TWICE per
+    // command before this). See the `WireConfig` doc block (wire.ts) for the coherence obligation this
+    // places on this call site: every field below MUST come from this SAME pass, and it does — none of
+    // them is rebuilt or re-derived between here and its own construction above.
+    rawTree,
+    fileTree,
+    scipOutput,
+    symbolReverse: symbolReverseView,
+    // `indexerName` may be a real `undefined` (no/foreign indexer) — conditional spread keeps it ABSENT
+    // rather than `undefined` (exactOptionalPropertyTypes), matching `ratifyToken`'s discipline above.
+    ...(indexerName !== undefined ? { indexerName } : {}),
+    // `targetEscapes`/`dynamicReach` are threaded INDIVIDUALLY (not `escapeLegs`, the both-or-neither pair
+    // `governedEmit`'s negation deps need): `assembleHandler` re-derives its OWN both-or-neither gate from
+    // whichever of these it ends up with (config-supplied or, when a caller omits one, rebuilt here) — so
+    // threading them individually cannot desync the two doors' half-gate discipline from each other.
+    ...(targetEscapes !== undefined ? { targetEscapes } : {}),
+    ...(dynamicReach !== undefined ? { dynamicReach } : {}),
+  }
+
+END_LITERAL CODE-016
+
+## CODE-017
+
+Provenance: {"id": "CODE-017", "path": "review121-evaluation/supplement-01/enforcement-code/literals/01-adapter-io__src__compose.L459-L594.ts", "byte_length": 10054, "sha256": "d429696754d667e9f60f3ede5021420bcc42bbf2aa7012cb341de835cfb523d0", "representation": "Exact complete selected literal file; source range and omissions are explicit", "upstream_provenance": {"repository": "gustavomhss/hugr-orchestra", "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12", "source_id": "ENF-01", "repo_path": "modules/atlas/packages/adapter-io/src/compose.ts", "bytes": 44622, "sha256": "67f656ca04776648f53cfed6cbeb8e153aa52fa0105592efc19d9b8bab51e81a", "lines": 594, "omitted_line_spans_in_this_delivery": [[3, 163], [181, 236], [321, 351], [416, 458]], "selected_lines_1based_inclusive": [459, 594], "selected_source_bytes_0based_half_open": [34568, 44622], "literal_identity_in_index": {"byte_length": 10054, "sha256": "d429696754d667e9f60f3ede5021420bcc42bbf2aa7012cb341de835cfb523d0"}, "source_omissions_are_not_implicit_delivery": true}}
+
+BEGIN_LITERAL CODE-017
+  const promotedEmit = () =>
+    createGovernedEmit({
+      store,
+      ownershipInput: (key) => ownershipInput(repoPath, key),
+    ...(evaluation === undefined ? {} : { evaluation }),
+      gate: seams.gate,
+      policy,
+      actor,
+      origin: "promoted",
+      ...(ratifyToken !== undefined ? { ratifyToken } : {}),
+      symbolReverse: () => symbolReverseView,
+      axes,
+      nodeHashOfPath,
+      edgeModel: edgeModelVersion(),
+      ...escapeLegs,
+    }).emit
+
+  const promoteLeg = createGovernedPromote({ store, emit: promotedEmit() })
+
+  // THE #99 SOUND-RELATION DERIVE-AND-PERSIST LEG (`atlas derive-relations`, WP-R7). It publishes proven
+  // `depends-on` relations through the SAME `promotedEmit` door above (also the transition producer's door). The
+  // leg is a THUNK; `runDeriveRelations` re-composes `buildMineAdmission` (now carrying the sound `verifyRelation`
+  // oracle) + `ground`-over-`axes` over the SAME index every other leg reads.
+  const relationEmit = promotedEmit()
+  const deriveRelationsLeg = (): DeriveRelationsRun =>
+    runDeriveRelations({
+      axes,
+      scipOutput,
+      ...(indexerName !== undefined ? { indexerName } : {}),
+      emit: relationEmit,
+      // The anchor rev the write is stamped at (the repo's live HEAD, read through the shared no-shell git seam).
+      // The composed truth-gate ignores it (it re-derives freshness against the built `axes`), threaded honestly.
+      at: asHash(headSha(repoPath) ?? ""),
+      maxRelations: DERIVE_RELATIONS_BUDGET,
+    })
+
+  // #95 D5 — the THREE test-vacuity legs built from the ONE shared feed `tvFeed` above (the SAME feed the
+  // `tracked-provable` serve filter already re-proved over). Producer rides `relationEmit`; `replay` feeds `reverify`.
+  const tvLegs = buildTestVacuityLegs(tvFeed, readAccess.store, relationEmit, asHash(headSha(repoPath) ?? ""))
+
+  const runtime: ComposedRuntime = {
+    handler: assembleHandler(config),
+    doctorSource,
+    promote: promoteLeg.promote,
+    // THE #99 SOUND-RELATION DERIVE LEG (`atlas derive-relations`). Rides beside the handler like `promote` — a
+
+END_UNIT_BLOCK B1.COMPOSED-PORTS 1/4
+Aguarde FIM B1.COMPOSED-PORTS separado; nenhuma célula ADMIT nesta unidade.

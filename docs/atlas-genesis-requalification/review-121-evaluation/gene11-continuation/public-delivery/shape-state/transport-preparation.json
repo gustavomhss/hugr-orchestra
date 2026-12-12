@@ -1,0 +1,36 @@
+{
+  "unit": "B1.SHAPE-STATE",
+  "freeze": "ddc166ce7826a3ba33197142af53b84046dc4dc5",
+  "state": "PREPARED_NOT_YET_SENT",
+  "recorded_at_utc": "2026-12-12T02:14:01.537628+00:00",
+  "packet_bytes": 28915,
+  "packet_sha256": "7f52fa57e4d6b5f45bc3db79fe937cb2fe9dda733e7d397594d96ec835a1e6a4",
+  "source_literals_match": true,
+  "blocks_reconstruct_packet": true,
+  "sections": [
+    "CODE-008",
+    "CODE-009",
+    "CODE-010",
+    "CODE-011",
+    "CODE-012"
+  ],
+  "messages": [
+    {
+      "path": "block-001-message.txt",
+      "bytes": 21939,
+      "sha256": "bce52ee640399202d87b4052f8765d1650cf2dc3dba5a20e6194b7c4384d72e2"
+    },
+    {
+      "path": "block-002-message.txt",
+      "bytes": 8354,
+      "sha256": "d83105d8163853e1e22b891a32b07c3a58728210ee3ec1182aa33b256e480698"
+    }
+  ],
+  "fim": {
+    "path": "fim-message.txt",
+    "sha256": "d8d19d80d7f1c9ad3e12e6f750937bc1abe9640c263c73104940f2ed10413735"
+  },
+  "host_payload_attestation": false,
+  "product_code_executed": false,
+  "final_cells": 0
+}

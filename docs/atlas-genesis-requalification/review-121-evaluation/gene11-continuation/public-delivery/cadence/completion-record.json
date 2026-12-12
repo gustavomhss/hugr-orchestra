@@ -1,0 +1,24 @@
+{
+  "state": "BOTH_ACKNOWLEDGED",
+  "freeze": "1017de48912c07cd0e1bafaafe64496bba7b7028",
+  "recorded_at_utc": "2026-12-12T02:46:32.982212+00:00",
+  "files": {
+    "message.txt": {
+      "bytes": 2356,
+      "local_sha256": "2e6117a758557d4d1113fb9f829290d3315a42aae0226198c42a95adab22c3af"
+    },
+    "j1-ack.md": {
+      "bytes": 243,
+      "local_sha256": "8f0b67f56d69a03594a91231f12bac296dc0c08a5ff2bd0667aea14c8c7dc189"
+    },
+    "j2-ack.md": {
+      "bytes": 126,
+      "local_sha256": "fe7f5aae06818407ca7be5147046a0fc49699e8438c251224c305738d5ebeebd"
+    }
+  },
+  "ack_origin": "Actual collaboration.list_agents author completions; J1 saved by custodian, J2 by root",
+  "host_payload_attestation": false,
+  "intermediate_FIMs_after_composed_sent": false,
+  "FIM_B1_sent": false,
+  "final_cells": 0
+}

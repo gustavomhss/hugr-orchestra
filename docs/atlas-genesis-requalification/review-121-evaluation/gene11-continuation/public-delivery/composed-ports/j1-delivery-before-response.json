@@ -1,0 +1,29 @@
+{
+  "unit": "B1.COMPOSED-PORTS",
+  "reviewer": "/root/gene11_admit_j1",
+  "state": "FOUR_BLOCKS_ACKNOWLEDGED_CORRECTION_ACKNOWLEDGED_FIM_SENT_AWAITING_AUTHOR_RESPONSE",
+  "recorded_at_utc": "2026-12-12T02:28:24.794662+00:00",
+  "freeze": "ddc166ce7826a3ba33197142af53b84046dc4dc5",
+  "sent_representations": [
+    "block-001-message.txt",
+    "block-002-message-j1-original-transcribed.txt",
+    "block-002-j1-correction-message.txt",
+    "block-003-message.txt",
+    "block-004-message.txt",
+    "fim-message.txt"
+  ],
+  "ack_source": "collaboration.list_agents actual completed author texts",
+  "ack_records": [
+    "j1-ack-block-001.md",
+    "j1-ack-block-002-original.md",
+    "j1-ack-block-003.md",
+    "j1-ack-block-004.md"
+  ],
+  "correction_ack": "block-002-j1-correction-ack.md",
+  "correction_error_record": "block-002-j1-transcription-error.json",
+  "correction_resolved_by_explicit_ack": true,
+  "followup_tool_results": "All actual delivery calls returned without error",
+  "host_payload_attestation": false,
+  "criterion_cell_decisions": 0,
+  "FIM_B1_sent": false
+}

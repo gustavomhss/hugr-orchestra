@@ -1,0 +1,10 @@
+{
+  "freeze": "1017de48912c07cd0e1bafaafe64496bba7b7028",
+  "source": "delivery-cadence.md",
+  "source_bytes": 2106,
+  "source_sha256": "6aafec999180ad0e28b97b087ab798e61ab0662962a5a2ebbe7efdf5978281c8",
+  "message_bytes": 2356,
+  "message_local_sha256": "2e6117a758557d4d1113fb9f829290d3315a42aae0226198c42a95adab22c3af",
+  "host_payload_attestation": false,
+  "state": "PREPARED_NOT_YET_SENT"
+}

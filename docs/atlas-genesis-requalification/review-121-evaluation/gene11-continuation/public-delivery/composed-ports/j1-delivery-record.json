@@ -1,0 +1,17 @@
+{
+  "unit": "B1.COMPOSED-PORTS",
+  "reviewer": "/root/gene11_admit_j1",
+  "state": "DELIVERED_ACKNOWLEDGED_AND_AUTHOR_SUBSCOPE_RESPONSE_RECEIVED",
+  "recorded_at_utc": "2026-12-12T02:32:02.773879+00:00",
+  "delivery_record": "j1-delivery-before-response.json",
+  "response": "j1-response-original.md",
+  "response_bytes": 6780,
+  "response_local_sha256": "c43001acf05130c091ee9030c8713f6acd59e886ba14bc55d57fabe37e6411b1",
+  "response_source": "collaboration.list_agents actual completed author text; file terminal newline added",
+  "correction_record": "block-002-j1-transcription-error.json",
+  "correction_ack": "block-002-j1-correction-ack.md",
+  "correction_resolved_by_explicit_ack": true,
+  "host_payload_attestation": false,
+  "criterion_cell_decisions": 0,
+  "FIM_B1_sent": false
+}

@@ -1,0 +1,1 @@
+B1.NATIVE-PREPARATION, BLOCO 2/3 recebido; `END_UNIT_BLOCK B1.NATIVE-PREPARATION 2/3` visível. A seção `CODE-004` permanece aberta em `validateArtifact`, após a verificação de scope. Nenhum corte adicional visível.

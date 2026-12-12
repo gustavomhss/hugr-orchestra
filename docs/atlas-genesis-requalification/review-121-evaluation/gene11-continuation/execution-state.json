@@ -1,10 +1,10 @@
 {
   "schema": "genesis-continuation-state/v1",
-  "recorded_at_utc": "2026-12-12T02:13:06.249778+00:00",
+  "recorded_at_utc": "2026-12-12T02:49:34.740058+00:00",
   "execution_id": "gene11-continuation",
   "repository": "gustavomhss/hugr-orchestra",
   "branch": "genesis-requalification",
-  "previous_head": "a44314d56489f240223333688a731ad5da79c690",
+  "previous_head": "1a0547e333ffdad63bfd35b5a4399b51c05a2171",
   "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
   "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
   "C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
@@ -33,16 +33,14 @@
     "transcription_correction": "J2 part 4 original preserved; explicit correction acknowledged; no host-byte attestation."
   },
   "B1_ADMISSION_READER": {
-    "state": "THREE_OF_FOUR_BLOCKS_ACKNOWLEDGED_BOTH_NO_FIM_YET",
+    "state": "TRANSPORT_COMPLETE_TWO_AUTHORED_SUBSCOPE_REVIEWS_PRESERVED",
     "freeze": "51ea00880f4337239778ffcc5b756d58f41b416d",
     "sections": 13,
     "blocks": 4,
-    "packet_sha256": "c0cb6fb37fda7aef5515d941270e82ba7aacd679acca0974d26b9db3a03769d1"
+    "packet_sha256": "c0cb6fb37fda7aef5515d941270e82ba7aacd679acca0974d26b9db3a03769d1",
+    "record": "public-delivery/admission-reader/completion-record.json"
   },
   "remaining_prepared_units": [
-    "shape-state",
-    "composed-ports",
-    "native-preparation",
     "governed-writes",
     "replay-export-ui",
     "other-writers",
@@ -50,10 +48,29 @@
     "historical-reader-tests",
     "historical-lifecycle-tests",
     "historical-runtime-receipts",
-    "public-inventory"
+    "public-inventory",
+    "decision-provenance",
+    "construction-readback"
   ],
   "historical_support": "Frozen original tests, assertions, reuse records and runtime receipts. No new product tests requested.",
-  "B2_B3_B4": "B2 ten finite units frozen at a44314d56489f240223333688a731ad5da79c690, not dispatched. B3 and B4 original public source selections pending assembly.",
+  "B2_B3_B4": {
+    "B2": {
+      "freeze": "a44314d56489f240223333688a731ad5da79c690",
+      "prepared_units": 10,
+      "dispatched": false
+    },
+    "B3": {
+      "freeze": "1a0547e333ffdad63bfd35b5a4399b51c05a2171",
+      "prepared_units": 9,
+      "dispatched": false
+    },
+    "B4": {
+      "freeze": "1a0547e333ffdad63bfd35b5a4399b51c05a2171",
+      "prepared_units": 1,
+      "dispatched": false
+    },
+    "scope": "Existing public literal evidence and source spans, packaging verified; no new product or evidence-source execution."
+  },
   "admit_cells_decided": 0,
   "admissions": 0,
   "consumers": 0,
@@ -102,20 +119,80 @@
     "private oracle CAS body"
   ],
   "permissions": "No PR, merge or production activation. Public evidence commits and isolated governed operations remain authorized; product tests only in Linux CI. Never replace a judge veto, fabricate votes or promote partial results.",
-  "next": "Continue the same new pair through actual source deliveries, preserve authored responses, address precise gaps; only final 4x9 PASS per judge can precede binding and isolated admission.",
+  "next": "Complete the same-pair B1 source coverage and coordinate criterion closing. Retain requests depending on B2/B3 rather than invent PASS. Then complete remaining evidence and obtain two actual final 36-cell decisions before any binding or isolated admission.",
   "B1_CONTRACT": {
     "state": "DELIVERED_AND_ACKNOWLEDGED_BOTH",
     "freeze": "6e2e2ff19cc2bf583fff52a2cf6bf8b62863260d",
     "record": "public-delivery/actual-contract/completion-record.json"
   },
   "maintenance_implementation": {
-    "freeze": "d013d8e7a982753e3ea4b09b145dda9c8e7c1c59",
+    "freeze": "1b4ee507ac1d4c3ca21969bffa235d1f6bdd26de",
     "files": [
       "evaluation-rebuild.ts",
       "ownership-rebuild.ts",
       "ownership/update-plan.ts"
     ],
-    "reason": "Existing tests imported implementations missing from original selected supplement. Exact R files fetched and compared to installed source; zero product changes."
+    "reason": "Existing tests imported implementations missing from original selected supplement. Exact R files fetched and compared to installed source; zero product changes.",
+    "request_revision": "Removed current-peer request attribution before dispatch; original source literals unchanged."
   },
-  "transport_division": "After completion of admission-reader, custodian is to prepare common envelopes and send J1 only; root sends J2 only. Division starts only on explicit coordinator notification."
+  "transport_division": "Custodian /root/gene_current_state now owns both remaining literal deliveries, preserving independent opinions; root suspended judge sends after native-preparation J2 block3 and owns evidence preparation/archive and closing coordination.",
+  "B1_SHAPE_STATE": {
+    "state": "TRANSPORT_COMPLETE_TWO_AUTHORED_SUBSCOPE_REVIEWS_PRESERVED",
+    "record": "public-delivery/shape-state/completion-record.json",
+    "criterion_cell_decisions": 0
+  },
+  "B1_COMPOSED_PORTS": {
+    "state": "TRANSPORT_COMPLETE_TWO_AUTHORED_SUBSCOPE_REVIEWS_PRESERVED",
+    "record": "public-delivery/composed-ports/completion-record.json",
+    "criterion_cell_decisions": 0
+  },
+  "B1_NATIVE_PREPARATION": {
+    "state": "TRANSPORT_COMPLETE_ACKNOWLEDGED_BOTH_NO_INTERMEDIATE_FIM",
+    "record": "public-delivery/native-preparation/completion-record.json",
+    "criterion_cell_decisions": 0
+  },
+  "B1_remaining_transport_units": [
+    "governed-writes",
+    "replay-export-ui",
+    "other-writers",
+    "maintenance-implementation",
+    "historical-reader-tests",
+    "historical-lifecycle-tests",
+    "historical-runtime-receipts",
+    "public-inventory",
+    "decision-provenance",
+    "construction-readback"
+  ],
+  "B1_in_progress": {
+    "governed-writes": {
+      "state": "TRANSPORT_COMPLETE_ACKNOWLEDGED_BOTH_NO_INTERMEDIATE_FIM",
+      "record": "public-delivery/governed-writes/completion-record.json",
+      "criterion_cell_decisions": 0
+    },
+    "replay-export-ui": {
+      "j1_acks_saved": 3,
+      "j2_acks_saved": 0
+    },
+    "scope": "Point-in-time saved acknowledgement counts; not acceptance and not a claim about later dispatches."
+  },
+  "construction_readback": {
+    "freeze": "ba19263bd53e91116585212b0329e28f292084ed",
+    "packet_bytes": 84496,
+    "packet_sha256": "cbe6d34ea75da0db5d63f6c7149bc03f05cb87249852d43dc8185b98bee5bb9d",
+    "state": "PREPARED_FROZEN_NOT_DISPATCHED",
+    "source_identity": "Exact R bytes fetched from GitHub and equal to installed sources; fills declared compose.ts/store.ts omissions and supplies read-access/claim-receipt/awareness-store."
+  },
+  "cadence": {
+    "B1_note_freeze": "1017de48912c07cd0e1bafaafe64496bba7b7028",
+    "B1_note_acknowledged_both": true,
+    "remaining_criteria_note_freeze": "1a0547e333ffdad63bfd35b5a4399b51c05a2171",
+    "remaining_criteria_note_delivered": false,
+    "intermediate_subunit_reports": "No further per-unit FIM/report; criterion/global closure retains every original acceptance requirement."
+  },
+  "documentary_scope": {
+    "supported_unique_bodies": 9,
+    "S1_bodies_in_scope": 69,
+    "operational_qualification": false,
+    "runtime_successor_documents_prepared": 10
+  }
 }

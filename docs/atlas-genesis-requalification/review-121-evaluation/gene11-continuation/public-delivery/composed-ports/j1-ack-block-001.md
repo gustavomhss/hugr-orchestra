@@ -1,0 +1,1 @@
+BLOCO 1/4 de B1.COMPOSED-PORTS recebido, incluindo `END_UNIT_BLOCK B1.COMPOSED-PORTS 1/4`, sem corte aparente do bloco. `CODE-017` permanece aberto na construção de `runtime`, após `promote: promoteLeg.promote` e o comentário seguinte. Aguardando os demais blocos e o FIM separado, sem análise ou decisão ADMIT.

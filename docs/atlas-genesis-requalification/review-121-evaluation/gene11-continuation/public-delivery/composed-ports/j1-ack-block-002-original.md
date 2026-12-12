@@ -1,0 +1,1 @@
+BLOCO 2/4 de B1.COMPOSED-PORTS recebido, incluindo `END_UNIT_BLOCK B1.COMPOSED-PORTS 2/4`, sem corte aparente do bloco. `CODE-020` permanece aberto no início de `assembleHandler`, após os comentários sobre a árvore de arquivos. Aguardando os demais blocos e o FIM separado, sem análise ou decisão ADMIT.

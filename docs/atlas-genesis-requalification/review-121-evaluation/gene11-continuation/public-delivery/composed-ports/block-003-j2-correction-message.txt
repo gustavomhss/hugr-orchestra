@@ -1,0 +1,12 @@
+CORREÇÃO EXPLÍCITA DE TRANSCRIÇÃO — B1.COMPOSED-PORTS, BLOCO 3/4, CODE-020.
+A mensagem que enviei a J2 trocou uma palavra em um comentário do código. O arquivo fonte e o envelope comum congelado não mudaram. Preserve a entrega anterior e esta correção no histórico; não se alega identidade byte a byte do payload do host.
+
+Onde a entrega a J2 trouxe:
+  // frozen projection drops it). `undefined` on a missing/foreign indexer ⇒ heuristic OFF (fail-closed). Bound
+
+A linha literal correta do envelope comum e da fonte é:
+  // frozen projection drops it). `undefined` on a missing/foreign dump ⇒ heuristic OFF (fail-closed). Bound
+
+A alteração é somente `indexer` → `dump` nesse comentário. Origem: CODE-020, wire.ts, runtime R 34da8aa2aa2685324894aa3f8c52cfcf6d525b12; unidade congelada em ddc166ce7826a3ba33197142af53b84046dc4dc5. Packet SHA256 27bb980b19e2ab8659a317f8210f971e49c551736854b9f744a85080d4f9b90a; bloco comum SHA256 799ffe39b0aeed781c18dc34f0ad69cd75a64086cdd5254c55654a905bc7542d.
+Sem ferramentas ou nova avaliação. Confirme somente recebimento desta correção; ainda sem FIM ou célula ADMIT.
+END_TRANSCRIPTION_CORRECTION B1.COMPOSED-PORTS 3/4 J2

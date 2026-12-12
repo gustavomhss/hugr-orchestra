@@ -1,3 +1,15 @@
+# Gene11 — evidências complementadas; validação prática ainda pendente
+
+A continuação preserva o candidato E, runtime R, plano e corpos. As entregas de admissão/leitura, shape/state, composição e preparação nativa estão concluídas para a dupla atual, com acks e pareceres de subescopo preservados. A entrega dos demais caminhos de isolamento continua. Nenhuma célula ADMIT foi decidida; admissões e consumidores permanecem zero; todas as 51 obrigações finais continuam PENDING_FINAL_EVIDENCE.
+
+O suplemento de construção/leitura está congelado em ba19263bd53e91116585212b0329e28f292084ed; as evidências B3/B4 e a cadência consolidada dos critérios restantes estão congeladas em 1a0547e333ffdad63bfd35b5a4399b51c05a2171. São fontes e comprovantes existentes, preparados para revisão; não são execução nova ou aceite. A dupla atual mantém os mesmos IDs. O custodiante agora conduz ambas as entregas sem compartilhar opiniões entre revisores; root prepara evidências e coordena o fechamento.
+
+O quadro legível de feito/falta está em `review-121-evaluation/gene11-continuation/status.md`; o estado detalhado está em `review-121-evaluation/gene11-continuation/execution-state.json`. O alcance documental favorável continua 9/69. Ainda falta a avaliação final dos quatro critérios, a admissão isolada, os 14 consumidores e as obrigações/etapas restantes. O último guard aprovado continua restrito ao snapshot a44314d56489f240223333688a731ad5da79c690, run 48917525982; este arquivo não amplia seu alcance.
+
+Sem PR, merge ou ativação de produção. O histórico abaixo permanece integral.
+
+---
+
 # Gene11 — plano e contrato entregues; implementação em revisão
 
 Os dois revisores atuais receberam e reconheceram as seis partes do plano integral e o contrato concreto de admissão. As confirmações, os envelopes e uma correção explícita de transcrição estão preservados em `gene11-continuation/public-delivery/plan/` e `actual-contract/`; não se alega atestado de bytes do host. O núcleo de admissão/leitura está com três de quatro blocos reconhecidos por ambos neste snapshot, ainda sem FIM. A primeira unidade produziu apenas duas revisões de subescopo, com zero células ADMIT.

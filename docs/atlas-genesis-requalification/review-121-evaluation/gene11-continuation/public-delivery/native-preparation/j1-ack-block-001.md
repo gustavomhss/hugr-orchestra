@@ -1,0 +1,1 @@
+BLOCO 1/3 de B1.NATIVE-PREPARATION recebido, incluindo `END_UNIT_BLOCK B1.NATIVE-PREPARATION 1/3`, sem corte aparente. `CODE-001` encerrou seu literal; `CODE-002` permanece aberto após a declaração de `dirStat`. Conforme a cadência atualizada, aguardo os demais blocos e o fechamento consolidado em `FIM B1`, sem decisão ADMIT.

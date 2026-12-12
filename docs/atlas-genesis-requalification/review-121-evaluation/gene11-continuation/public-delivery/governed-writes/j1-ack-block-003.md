@@ -1,0 +1,1 @@
+BLOCO 3/3 de B1.GOVERNED-WRITES recebido, incluindo `END_UNIT_BLOCK B1.GOVERNED-WRITES 3/3`, sem corte aparente. Os literais `CODE-024` a `CODE-036` desta unidade estão encerrados; as faixas declaradas como omitidas permanecem não recebidas. Conforme a cadência atualizada, aguardo o fechamento consolidado em `FIM B1`, sem decisão ADMIT.

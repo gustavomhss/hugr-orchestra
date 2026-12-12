@@ -1,0 +1,43 @@
+{
+  "unit": "B1.SHAPE-STATE",
+  "freeze": "ddc166ce7826a3ba33197142af53b84046dc4dc5",
+  "state": "DELIVERY_AND_AUTHOR_SUBSCOPE_RESPONSES_COMPLETE",
+  "recorded_at_utc": "2026-12-12T02:27:07.477196+00:00",
+  "common_envelopes": [
+    "block-001-message.txt",
+    "block-002-message.txt",
+    "fim-message.txt"
+  ],
+  "transport_roles": {
+    "j1": "/root/gene_current_state",
+    "j2": "/root"
+  },
+  "responses": [
+    {
+      "reviewer": "/root/gene11_admit_j1",
+      "response": "j1-response-original.md",
+      "bytes": 6378,
+      "local_sha256": "dbf497bc79a90c41dfacacc1e888a0c263b30c0b31d3a13dbc4e45fc70047556",
+      "acks": [
+        "j1-ack-block-001.md",
+        "j1-ack-block-002.md"
+      ],
+      "source": "Actual author response from collaboration.list_agents, custodian save; file terminal newline added"
+    },
+    {
+      "reviewer": "/root/gene11_admit_j2",
+      "response": "j2-response-original.md",
+      "bytes": 6308,
+      "local_sha256": "53b8cd40ce0e0df7f676b38cfd2985a1944c35f9bbb9a32e1e838e822bf98da3",
+      "acks": [
+        "j2-ack-block-001.md",
+        "j2-ack-block-002.md"
+      ],
+      "source": "Actual author response from collaboration.list_agents, root save; file terminal newline added"
+    }
+  ],
+  "criterion_cell_decisions": 0,
+  "FIM_B1_sent": false,
+  "host_payload_attestation": false,
+  "no_current_peer_opinions_transmitted": true
+}

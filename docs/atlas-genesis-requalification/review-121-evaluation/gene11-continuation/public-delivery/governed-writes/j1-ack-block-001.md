@@ -1,0 +1,1 @@
+BLOCO 1/3 de B1.GOVERNED-WRITES recebido, incluindo `END_UNIT_BLOCK B1.GOVERNED-WRITES 1/3`, sem corte aparente. `CODE-025` permanece aberto na construção de `WriteRequest`, após os comentários sobre o carrier de governança. Aguardando os demais blocos, sem decisão ADMIT.
