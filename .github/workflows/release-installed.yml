@@ -10,6 +10,11 @@ on:
         type: boolean
         default: false
 
+      live_mcp:
+        description: Check the public OpenAI documentation MCP catalog with the packaged Linux CLI
+        type: boolean
+        default: false
+
 permissions:
   actions: read
   contents: read
@@ -139,9 +144,9 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-  provider:
+  packaged-cli:
     needs: candidate
-    if: inputs.live_provider && github.run_attempt == '1'
+    if: (inputs.live_provider || inputs.live_mcp) && github.run_attempt == '1'
     runs-on: ubuntu-22.04
     timeout-minutes: 10
     steps:
@@ -158,6 +163,7 @@ jobs:
           name: release-archive-linux-x64-baseline
           path: ${{ runner.temp }}/archive
       - name: Install the original Linux CLI and record the archive digest
+        id: archive
         run: |
           set -euo pipefail
           mkdir "$RUNNER_TEMP/consumer" "$RUNNER_TEMP/evidence"
@@ -175,6 +181,7 @@ jobs:
               chmod +x "$file"
             done
       - name: Run one bounded live task
+        if: inputs.live_provider
         env:
           CLI_ATTEMPT: ${{ needs.candidate.outputs.cli_attempt }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
@@ -182,10 +189,18 @@ jobs:
         run: |
           bun --no-env-file apps/cli/test/release-live-provider.ts "$RUNNER_TEMP/consumer/bin/orchestra" \
             "$ORCHESTRA_RELEASE_VERSION" "$RUNNER_TEMP/evidence/provider.json"
+      - name: Read the public documentation MCP catalog
+        if: "!cancelled() && inputs.live_mcp && steps.archive.outcome == 'success'"
+        env:
+          CLI_ATTEMPT: ${{ needs.candidate.outputs.cli_attempt }}
+          ORCHESTRA_LIVE_MCP_AUTHORIZED: "1"
+        run: |
+          bun --no-env-file apps/cli/test/release-live-mcp.ts "$RUNNER_TEMP/consumer/bin/orchestra" \
+            "$ORCHESTRA_RELEASE_VERSION" "$RUNNER_TEMP/evidence/live-mcp.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: live-provider-${{ github.run_attempt }}
+          name: live-cli-${{ github.run_attempt }}
           path: ${{ runner.temp }}/evidence/
           if-no-files-found: error
           retention-days: 30

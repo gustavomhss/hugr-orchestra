@@ -7,6 +7,7 @@ import { basename, dirname, isAbsolute, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import timers from "node:timers/promises"
 import { rendererCsp } from "../../src/main/renderer-origin"
+import { prepareWindowsFallbackAcl } from "../installed-release/windows-acl"
 import { command } from "./launch.command"
 import { emergency, identity, normalMacQuit, observe, remaining } from "./launch.process"
 import type { Identity } from "./launch.process"
@@ -100,6 +101,7 @@ try {
   result.observations.driver = { bytes: driver.length, sha256: createHash("sha256").update(driver).digest("hex") }
   const native = await prepareProfile({ profile, appId: receipt.appId, cellId: `${receipt.platform}-${receipt.arch}-release`,
     packageSha256: receipt.installer.sha256, generation: 1 })
+  const observeFallbackAcl = process.platform === "win32" ? await prepareWindowsFallbackAcl(profile, native.environment) : undefined
   delete native.environment.ORCHESTRA_TEST_HOME
   delete native.environment.SHELL
   delete native.environment.ENV
@@ -176,6 +178,10 @@ try {
   assert.equal(healthBody.version, receipt.version)
   await sample()
   assert.ok([...known.values()].some((item) => item.pid === healthBody.pid), "The healthy backend must belong to the launched process tree")
+  if (observeFallbackAcl) {
+    result.step = "windows-fallback-file-acl"
+    result.observations.windowsFallbackAcl = await observeFallbackAcl()
+  }
   result.observations.window = { visible: true, renderer: page.url(), mainPID: main.pid, backendPID: healthBody.pid,
     healthVersion: healthBody.version, nativeProfileFresh: true, projectArgument: false,
     isolation: "Fresh hosted native user; isolated Core XDG roots and database; updater disabled; no test onboarding or custom shell" }

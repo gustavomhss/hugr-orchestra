@@ -20,6 +20,13 @@ The normal workflow includes reading project files, approving an external direct
 | UI and API | UI selection supplies context; server handlers and the core operation own their checks. In particular, `packages/server/src/handlers/fs.ts` serves the filesystem API through its own `FileSystem` path, while `handlers/session.ts` handles Session operations. These are distinct surfaces from model tool permissions. File responses have `nosniff` and sandbox CSP; installed renderer behavior remains a separate qualification. |
 | Shared resources | The process-global Session store and coordinator, database/event storage, application tool registrations and project-level configuration or approvals may be shared by design. Location registries overlay process registrations. Sharing a process or backing store does not authorize cross-Session transfers, and these shared resources must not be advertised as isolated tenants. |
 
+## Changes to qualify for 0.3.11
+
+- File reads compare the approved source with the opened file before consuming bytes. Directory and Git paths recheck the relevant identities. A path recheck cannot make a sequence of filesystem or Git operations atomic. Portable directory handling lacks the Linux descriptor path. The contract assumes a trusted local account and filesystem.
+- A shared continuation keeps the original owner. Replaying bytes and baselines requires the live recipient and owner to retain the approved placement. A move must wait until readers have released that placement or return a busy result.
+- `session/store.ts` compares durable placement, current project and the Location context before execution. `host/session-execution.ts` routes forced resumes and background work. `session/hooks.ts` uses the same check for installed hooks. Move coordination covers the durable commit and prevents overlapping execution. Coordination is process-local.
+- Git initialization can change the project identity. The Session page confirms the change and offers a new draft. History stays bound to its original project. The browser fixture uses a simulated server. The Core placement cases exercise real temporary Git repositories.
+
 ## Sandbox and evidence
 
 `ToolSafetySandbox.wrap` prepares bash under the active profile. OS confinement depends on the requested profile and available backend; ordinary execution may be unconfined, and an eligible profile can allow unconfined fallback. Exact network capabilities have stricter fallback rules. This is the existing policy seam, not a second universal sandbox; permission checks, path handling and OS confinement are distinct controls. See [Session API](../specs/v2/session.md) and `packages/core/src/tool-safety-sandbox.ts`. Platform/backend behavior must be stated for the actual run.
@@ -28,8 +35,8 @@ The following are existing test entry points, not a claim that they cover every 
 
 | Area | Test entry points |
 | --- | --- |
-| Resolution and read acquisition | `packages/core/test/location-mutation.test.ts`, `tool-read.test.ts`, `tool-read-acquisition.test.ts`, `tool-read-formats.test.ts`, `tool-read-format-output.test.ts`, `tool-read-references.test.ts` |
-| Transfer and Session placement | `packages/core/test/tool-read-sharing.test.ts`, `tool-task-read-evidence.test.ts`, `session-parent-placement.test.ts`, `move-session.test.ts`, `session-runner-recovery.test.ts` |
+| Resolution and read acquisition | `packages/core/test/location-mutation.test.ts`, `tool-read.test.ts`, `tool-read-acquisition.test.ts`, `tool-read-source.test.ts`, `tool-read-formats.test.ts`, `tool-read-format-output.test.ts`, `tool-read-references.test.ts` |
+| Transfer and Session placement | `packages/core/test/tool-read-sharing.test.ts`, `tool-task-read-evidence.test.ts`, `session-parent-placement.test.ts`, `move-session.test.ts`, `session-run-coordinator-exclusive.test.ts`, `session-runner-recovery.test.ts` |
 | Hooks and API | `packages/core/test/relay-hook-session.test.ts`, `relay-hook-recovery.test.ts`; `packages/server/test/fs-read-http.test.ts`, `session-move-http.test.ts`, `session-background-http.test.ts` |
 | Existing confinement | `packages/core/test/tool-safety-sandbox.test.ts`, `tool-safety-sandbox-repairs.test.ts`, `tool-safety-sandbox-runtime.test.ts`; the Linux witnesses and hosted-probe discovery limitations are described in [modularity contracts](../architecture/modularity-contracts.md). |
 

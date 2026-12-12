@@ -45,7 +45,6 @@ async function openMockedApp(page: Page, root: unknown[], session?: { id: string
       headers: { "access-control-allow-origin": "*" },
     }))
     await page.addInitScript(({ server, session }) => {
-      localStorage.setItem("orchestra.global.dat:layout", JSON.stringify({ review: { panelOpened: true } }))
       localStorage.setItem("orchestra.window.browser.dat:tabs", JSON.stringify([{ type: "session", server, sessionId: session.id }]))
     }, { server, session })
   }
@@ -61,11 +60,13 @@ async function openMockedApp(page: Page, root: unknown[], session?: { id: string
         body: JSON.stringify({ location: { directory, project: { id: project.id, directory } }, data: project }),
       }),
   )
-  await page.addInitScript(() => {
+  await page.addInitScript((worktree) => {
     localStorage.setItem("language.v1", JSON.stringify({ locale: "en" }))
     localStorage.setItem("settings.v3", JSON.stringify({ general: { shouldDisplayTabsToast: false } }))
-    localStorage.setItem("orchestra.global.dat:server", JSON.stringify({ projects: { local: [] } }))
-  })
+    localStorage.setItem("orchestra.global.dat:server", JSON.stringify(worktree
+      ? { projects: { local: [{ worktree, expanded: true }] }, lastProject: { local: worktree } }
+      : { projects: { local: [] } }))
+  }, session ? directory : undefined)
   const pathname = session ? `/server/${base64Encode(server)}/session/${session.id}` : "/"
   await page.goto(pathname)
   return {
@@ -169,6 +170,7 @@ test("an existing session confirms Git setup and opens a fresh draft on request"
   const app = await openMockedApp(page, [readme], session)
   await expectSessionTitle(page, session.title)
 
+  await page.getByRole("button", { name: "Toggle review", exact: true }).click()
   const create = page.locator("#review-panel").getByRole("button", { name: "Create Git repository", exact: true })
   const dialog = page.getByRole("dialog", { name: "Create a Git repository", exact: true })
   await create.click()
@@ -178,7 +180,7 @@ test("an existing session confirms Git setup and opens a fresh draft on request"
   expect(app.initialized()).toEqual([])
 
   await create.click()
-  await dialog.getByRole("button", { name: "Create a Git repository", exact: true }).click()
+  await dialog.getByRole("button", { name: "Create Git repository", exact: true }).click()
   await expect.poll(() => app.initialized()).toEqual([directory])
   await expect(page.getByText("Git repository created", { exact: true })).toBeVisible()
   expect(new URL(page.url()).pathname).toBe(app.pathname)

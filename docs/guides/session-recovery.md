@@ -20,3 +20,5 @@ History recovery is independent. Its notice can remain visible while the session
 If a Session is busy, wait for the current operation to finish before moving it. When a move includes file changes, Orchestra checks that the source and destination still belong to the recorded project. The source keeps its changes.
 
 If Orchestra reports that a Session’s recorded location is unavailable, check that the original project is still open at that path. Restore the expected checkout or choose a valid location in that project before resuming. A different project at the same path can require a new Session.
+
+When you create a Git repository from an existing Session, Orchestra asks for confirmation. After setup, choose **New session** to work in the new project. Your original tab stays open so you can refer to its history.
