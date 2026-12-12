@@ -1,0 +1,331 @@
+import { expect } from "bun:test"
+import { existsSync } from "node:fs"
+import { AgentV2 } from "@orchestra/core/agent"
+import { Database } from "@orchestra/core/database/database"
+import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
+import { EventV2 } from "@orchestra/core/event"
+import { AppProcess } from "@orchestra/core/process"
+import { SessionV2 } from "@orchestra/core/session"
+import { SessionEvent } from "@orchestra/core/session/event"
+import { SessionInput } from "@orchestra/core/session/input"
+import { Prompt } from "@orchestra/core/session/prompt"
+import { ExecutionHost } from "@orchestra/core/session/runner"
+import { SessionRunnerModel } from "@orchestra/core/session/runner/model"
+import { SkillGuidance } from "@orchestra/core/skill/guidance"
+import { SystemContext } from "@orchestra/core/system-context"
+import { ToolRegistry } from "@orchestra/core/tool/registry"
+import { Tool } from "@orchestra/core/tool/tool"
+import { Harness } from "@orchestra/core/test/session-runner-harness"
+import { expectSpawn } from "@orchestra/core/test/fixture/omni-expect"
+import { LLMClient, LLMError, TransportReason, type LLMClientShape } from "@orchestra/llm"
+import { Deferred, Effect, Exit, Fiber, Layer, Schema, Stream } from "effect"
+import { ZCodeHost } from "../src/host"
+import { ZCodeTurn } from "../src/turn"
+import { native, options, ref, sessionId, uuid } from "./fixture/delivery"
+import { processGone, transportFixture, type RecordedRequest } from "./fixture/transport"
+
+const id = "fixture-zcode-transport"
+const stateKey = "fixtureZCodeTransport"
+const seat = AgentV2.ID.make("fixture-zcode-transport-seat")
+const profile = ["stream", "cancel", "session-identity", "context-delivery", "resume", "model-selection", "reasoning-selection", "orchestra-tools"] as const
+const counters = { turns: 0, native: 0, resolves: 0, spawns: 0, toolFinalizers: 0 }
+const invocation = { invalidWorkspaceKey: false }
+const executions: string[] = []
+const governed = ExecutionHost.governedPlaybookGate()
+let peer: Awaited<ReturnType<typeof transportFixture>> | undefined
+let barrier: { entered: Deferred.Deferred<void>; release: Deferred.Deferred<void> } | undefined
+
+const processes = Layer.effect(AppProcess.Service, Effect.gen(function* () {
+  const actual = yield* AppProcess.Service
+  return AppProcess.Service.of({
+    ...actual,
+    spawn: (command) => Effect.suspend(() => {
+      counters.spawns++
+      return actual.spawn(command)
+    }),
+  })
+})).pipe(Layer.provide(AppNodeBuilder.build(AppProcess.node)))
+
+// Only this test registry admits the scripted peer. The real GLM descriptor remains unqualified.
+const witness: ExecutionHost.Interface = {
+  id, stateKey, providerID: ref.providerID,
+  capabilities: { documented: profile, qualified: profile },
+  describeModel: ({ ref: requested }) => Effect.succeed(
+    requested?.providerID === ref.providerID && requested.id === ref.id && requested.variant === ref.variant
+      ? { status: "ready" }
+      : { status: "unsupported", reason: "host-model-unsupported" },
+  ),
+  stream: (turn) => Stream.unwrap(Effect.gen(function* () {
+    counters.turns++
+    expect(turn.tools.map((tool) => tool.name)).toEqual(["echo"])
+    expect(turn.model).toEqual(ref)
+    const active = peer
+    if (!active) return yield* Effect.die("The GLM peer was not selected")
+    const stored = yield* turn.state.get
+    return ZCodeTurn.streamWithTools(turn, {
+      ...options(counters.turns, stored === undefined),
+      workspace: { workspacePath: active.directory, workspaceKey: invocation.invalidWorkspaceKey ? "unsupported-local-identity" : active.directory },
+      executable: active.executable, cwd: active.directory, env: active.env,
+    }, governed).pipe(
+      Stream.provide(processes),
+      Stream.mapError(() => new LLMError({
+        module: "ZCodeTransportFixture", method: "stream", reason: new TransportReason({ message: "Fixture transport failed" }),
+      })),
+    )
+  })),
+}
+
+const it = Harness.make({
+  replacements: [[Database.node, Database.layerFromPath(":memory:")]],
+  client: Layer.succeed(LLMClient.Service, LLMClient.Service.of({
+    prepare: () => Effect.die("Unexpected native preparation"),
+    stream: (() => { counters.native++; return Stream.die("Unexpected native fallback") }) as unknown as LLMClientShape["stream"],
+    generate: () => Effect.die("Unexpected native generation"),
+  })),
+  models: SessionRunnerModel.layerWith(() => Effect.sync(() => { counters.resolves++ }).pipe(
+    Effect.andThen(Effect.die("Unexpected native model resolution")),
+  )),
+  echo: Layer.effectDiscard(ToolRegistry.Service.use((registry) => registry.register({
+    echo: Tool.make({
+      description: "Echo the requested text",
+      input: Schema.Struct({ text: Schema.String }),
+      output: Schema.Struct({ text: Schema.String }),
+      toModelOutput: ({ output }) => [{ type: "text", text: output.text }],
+      execute: ({ text }) => Effect.gen(function* () {
+        executions.push(text)
+        const owned = barrier
+        if (owned) {
+          yield* Deferred.succeed(owned.entered, undefined)
+          yield* Deferred.await(owned.release)
+        }
+        return { text }
+      }).pipe(Effect.ensuring(Effect.sync(() => { counters.toolFinalizers++ }))),
+    }),
+  }))),
+  systemContext: Harness.systemContextLayer,
+  skillGuidance: Layer.succeed(SkillGuidance.Service, { load: () => Effect.succeed(SystemContext.empty) }),
+  hosts: Layer.succeed(ExecutionHost.Service, ExecutionHost.of([witness])),
+})
+
+const setup = (mode: string) => Effect.gen(function* () {
+  counters.turns = counters.native = counters.resolves = counters.spawns = counters.toolFinalizers = 0
+  invocation.invalidWorkspaceKey = false
+  executions.length = 0
+  barrier = undefined
+  peer = undefined
+  yield* Harness.setup
+  const agents = yield* AgentV2.Service
+  yield* agents.transform((draft) => draft.update(seat, (agent) => {
+    agent.engine = id
+    agent.mode = "all"
+  }))
+  const sessions = yield* SessionV2.Service
+  yield* sessions.switchAgent({ sessionID: Harness.sessionID, agent: seat })
+  yield* sessions.switchModel({ sessionID: Harness.sessionID, model: ref })
+  const active = yield* Effect.acquireRelease(
+    Effect.promise(() => transportFixture(mode)),
+    (owned) => Effect.promise(() => owned[Symbol.asyncDispose]()),
+  )
+  peer = active
+  // Join the real runner before deleting the peer's control files, also after assertion failures.
+  yield* Effect.addFinalizer(() => sessions.interrupt(Harness.sessionID).pipe(Effect.asVoid))
+  return { sessions, active }
+})
+
+type Descriptor = { readonly type: string; readonly name: string; readonly url: string; readonly headers: { name: string; value: string }[] }
+function descriptors(requests: readonly RecordedRequest[]) {
+  return requests.flatMap(({ request }) => {
+    const params = request.params as { type?: string; payload?: { mcpServers?: Descriptor[] }; mcpServers?: Descriptor[] }
+    if (request.method === "session/resume") return params.mcpServers ?? []
+    return request.method === "v4/command" && params.type === "createSession" ? params.payload?.mcpServers ?? [] : []
+  })
+}
+function submitted(requests: readonly RecordedRequest[]) {
+  return requests.filter(({ request }) => request.method === "v4/command" && request.params.type === "sendText")
+    .map(({ request }) => request.params as { sessionId: string; commandId: string; payload: { text: string; modelSelection: unknown } })
+}
+const closed = (descriptor: Descriptor) => Effect.promise(async () => {
+  const refused = await fetch(descriptor.url, { signal: AbortSignal.timeout(2_000) }).then(() => false, () => true)
+  expect(refused).toBe(true)
+})
+
+it.live.skipIf(process.platform !== "linux")("GLM invalid local identity has no handoff and corrected configuration can execute", () => Effect.gen(function* () {
+  expectSpawn(import.meta.path)
+  const { sessions, active } = yield* setup("normal")
+  const { db } = yield* Database.Service
+  const state = ExecutionHost.state(db, Harness.sessionID, stateKey)
+  invocation.invalidWorkspaceKey = true
+  const first = yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "Retain input after configuration refusal" }), resume: false })
+  expect(Exit.isFailure(yield* sessions.resume(Harness.sessionID).pipe(Effect.exit))).toBe(true)
+  expect(yield* state.get).toBeUndefined()
+  expect(counters.spawns).toBe(0)
+  expect(executions).toEqual([])
+  expect(existsSync(active.env.FIXTURE_PID_FILE)).toBe(false)
+  expect(yield* SessionInput.find(db, first.id)).toMatchObject({ id: first.id })
+
+  invocation.invalidWorkspaceKey = false
+  yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "Use the corrected local identity" }), resume: false })
+  yield* sessions.resume(Harness.sessionID)
+  expect(yield* state.get).toMatchObject({ sessionId, lastCommandId: uuid(2), delivery: { version: 1, exceptions: [] } })
+  expect(yield* state.get).not.toHaveProperty("pendingDelivery")
+  expect(counters.spawns).toBe(1)
+  expect(counters.native).toBe(0)
+  expect(counters.resolves).toBe(0)
+  expect(executions).toEqual(["fixture mcp echo"])
+  expect((yield* Effect.promise(active.pids)).every(processGone)).toBe(true)
+  yield* closed(descriptors(yield* Effect.promise(active.requests))[0]!)
+}), 60_000)
+
+it.live.skipIf(process.platform !== "linux")("GLM real runner resumes the exact native session with fresh MCP and settles each tool once", () => Effect.gen(function* () {
+  expectSpawn(import.meta.path)
+  const { sessions, active } = yield* setup("normal")
+  const { db } = yield* Database.Service
+  const events = yield* EventV2.Service
+  const state = ExecutionHost.state(db, Harness.sessionID, stateKey)
+  const first = yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "First GLM tool turn" }), resume: false })
+  yield* sessions.resume(Harness.sessionID)
+  expect(yield* state.get).toMatchObject({ sessionId, lastCommandId: uuid(1), delivery: { version: 1, exceptions: [] } })
+  expect(yield* state.get).not.toHaveProperty("pendingDelivery")
+  const firstRequests = yield* Effect.promise(active.requests)
+  const firstMcp = descriptors(firstRequests)[0]!
+  yield* closed(firstMcp)
+
+  const second = yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "Resume GLM tool turn" }), resume: false })
+  yield* sessions.resume(Harness.sessionID)
+  const requests = yield* Effect.promise(active.requests)
+  const pids = yield* Effect.promise(active.pids)
+  expect(pids).toHaveLength(2)
+  expect(new Set(pids).size).toBe(2)
+  expect(pids.every(processGone)).toBe(true)
+  const methods = (pid: number) => requests.filter((entry) => entry.pid === pid).map(({ request }) => request.method)
+  expect(methods(pids[0]!)).toEqual(["runtime/capabilities", "v4/command", "v4/conversation/subscribe", "v4/command", "v4/commands/query"])
+  expect(methods(pids[1]!)).toEqual(["runtime/capabilities", "session/resume", "v4/conversation/subscribe", "v4/command", "v4/commands/query"])
+  const resumed = requests.find(({ request }) => request.method === "session/resume")!.request.params
+  expect(resumed.sessionId).toBe(sessionId)
+  const endpoints = descriptors(requests)
+  expect(endpoints).toHaveLength(2)
+  expect(endpoints[0]).toMatchObject({ type: "http", name: "orchestra" })
+  expect(endpoints[1]).toMatchObject({ type: "http", name: "orchestra" })
+  expect(endpoints[1]?.headers).not.toEqual(endpoints[0]?.headers)
+  yield* closed(endpoints[1]!)
+  const commands = submitted(requests)
+  expect(commands.map((command) => command.sessionId)).toEqual([sessionId, sessionId])
+  expect(commands.map((command) => command.payload.modelSelection)).toEqual([native, native])
+  expect(commands.map((command) => JSON.parse(command.payload.text).history.filter((entry: { type: string }) => entry.type === "user")
+    .map((entry: { id: string }) => entry.id))).toEqual([[first.id], [second.id]])
+  expect((yield* SessionInput.find(db, first.id))?.promotedSeq).toEqual(expect.any(Number))
+  expect((yield* SessionInput.find(db, second.id))?.promotedSeq).toEqual(expect.any(Number))
+  const messages = yield* sessions.messages({ sessionID: Harness.sessionID })
+  const contents = messages.flatMap((message) => message.type === "assistant" ? message.content : [])
+  const calls = contents.filter((part) => part.type === "tool")
+  expect(calls).toHaveLength(2)
+  expect(new Set(calls.map((call) => call.id)).size).toBe(2)
+  expect(calls.some((call) => call.id.startsWith("native-observation-"))).toBe(false)
+  calls.forEach((call) => expect(call).toMatchObject({ name: "echo", state: { status: "completed" },
+    provider: { executed: true, metadata: { orchestra: { executor: "orchestra" } } } }))
+  expect(contents.filter((part) => part.type === "text").map((part) => part.text)).toEqual(["MCP reply: fixture mcp echo", "MCP reply: fixture mcp echo"])
+  const through = yield* EventV2.latestSequence(db, Harness.sessionID)
+  const persisted = yield* events.durable({ aggregateID: Harness.sessionID }).pipe(
+    Stream.takeUntil((event) => event.durable?.seq === through), Stream.runCollect,
+  )
+  const settlements = persisted.filter((event) => event.type === SessionEvent.Tool.Called.type || event.type === SessionEvent.Tool.Success.type || event.type === SessionEvent.Tool.Failed.type)
+  expect(settlements.map((event) => event.type)).toEqual([
+    SessionEvent.Tool.Called.type, SessionEvent.Tool.Success.type, SessionEvent.Tool.Called.type, SessionEvent.Tool.Success.type,
+  ])
+  expect(executions).toEqual(["fixture mcp echo", "fixture mcp echo"])
+  expect(counters).toEqual({ turns: 2, native: 0, resolves: 0, spawns: 2, toolFinalizers: 2 })
+  expect(yield* state.get).toMatchObject({ sessionId, lastCommandId: uuid(2), delivery: { exceptions: [] } })
+  expect(yield* state.get).not.toHaveProperty("pendingDelivery")
+  expect(yield* ExecutionHost.state(db, Harness.sessionID, ZCodeHost.STATE_KEY).get).toBeUndefined()
+}), 60_000)
+
+it.live.skipIf(process.platform !== "linux")("GLM real runner publishes text before the peer releases its terminal", () => Effect.gen(function* () {
+  expectSpawn(import.meta.path)
+  const { sessions, active } = yield* setup("hold")
+  const { db } = yield* Database.Service
+  const events = yield* EventV2.Service
+  const state = ExecutionHost.state(db, Harness.sessionID, stateKey)
+  const published = yield* Stream.toPull(events.subscribe(SessionEvent.Text.Delta).pipe(
+    Stream.filter((event) => event.data.sessionID === Harness.sessionID),
+  ))
+  yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "Publish incrementally" }), resume: false })
+  const running = yield* sessions.resume(Harness.sessionID).pipe(Effect.exit, Effect.forkChild)
+  expect((yield* published.pipe(Effect.timeout("10 seconds"))).map((event) => event.data.delta)).toEqual(["MCP reply: fixture mcp echo"])
+  expect((yield* sessions.active).has(Harness.sessionID)).toBe(true)
+  expect((yield* Effect.promise(active.pids)).every(processGone)).toBe(false)
+  expect(yield* state.get).toMatchObject({ sessionId, pendingDelivery: { commandId: uuid(1) } })
+  expect(yield* state.get).not.toHaveProperty("delivery")
+  expect((yield* sessions.messages({ sessionID: Harness.sessionID })).some((message) => message.type === "assistant" && message.finish === "stop")).toBe(false)
+  yield* Effect.promise(active.release)
+  expect(Exit.isSuccess(yield* Fiber.join(running))).toBe(true)
+  expect(yield* state.get).not.toHaveProperty("pendingDelivery")
+  expect((yield* Effect.promise(active.pids)).every(processGone)).toBe(true)
+  yield* closed(descriptors(yield* Effect.promise(active.requests))[0]!)
+}), 60_000)
+
+it.live.skipIf(process.platform !== "linux")("GLM terminal receipt waits for the real Core tool before delivery acknowledgment", () => Effect.gen(function* () {
+  expectSpawn(import.meta.path)
+  const { sessions, active } = yield* setup("early-terminal")
+  const { db } = yield* Database.Service
+  const state = ExecutionHost.state(db, Harness.sessionID, stateKey)
+  const entered = yield* Deferred.make<void>()
+  const release = yield* Deferred.make<void>()
+  barrier = { entered, release }
+  yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "Wait for Core settlement" }), resume: false })
+  const running = yield* sessions.resume(Harness.sessionID).pipe(Effect.exit, Effect.forkChild)
+  yield* Deferred.await(entered).pipe(Effect.timeout("10 seconds"))
+  yield* Effect.promise(active.release)
+  yield* Effect.gen(function* () {
+    while (!existsSync(`${active.env.FIXTURE_RELEASE}.sealed`)) yield* Effect.sleep("5 millis")
+  }).pipe(Effect.timeout("10 seconds"))
+  expect(counters.toolFinalizers).toBe(0)
+  expect(yield* state.get).toMatchObject({ sessionId, pendingDelivery: { commandId: uuid(1) } })
+  expect(yield* state.get).not.toHaveProperty("delivery")
+  expect((yield* sessions.active).has(Harness.sessionID)).toBe(true)
+  expect((yield* sessions.messages({ sessionID: Harness.sessionID })).some((message) => message.type === "assistant" && message.finish === "stop")).toBe(false)
+  yield* Deferred.succeed(release, undefined)
+  expect(Exit.isSuccess(yield* Fiber.join(running))).toBe(true)
+  expect(counters.toolFinalizers).toBe(1)
+  expect(executions).toEqual(["fixture mcp echo"])
+  expect(yield* state.get).not.toHaveProperty("pendingDelivery")
+  expect((yield* Effect.promise(active.pids)).every(processGone)).toBe(true)
+  yield* closed(descriptors(yield* Effect.promise(active.requests))[0]!)
+}), 60_000)
+
+;(["cancel", "unknown"] as const).forEach((mode) => {
+  it.live.skipIf(process.platform !== "linux")(`GLM ${mode} joins cleanup and keeps exact unresolved input without replay`, () => Effect.gen(function* () {
+    expectSpawn(import.meta.path)
+    const { sessions, active } = yield* setup(mode)
+    const { db } = yield* Database.Service
+    const state = ExecutionHost.state(db, Harness.sessionID, stateKey)
+    const entered = yield* Deferred.make<void>()
+    const release = yield* Deferred.make<void>()
+    if (mode === "cancel") barrier = { entered, release }
+    yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "Retain uncertain GLM input" }), resume: false })
+    const running = yield* sessions.resume(Harness.sessionID).pipe(Effect.exit, Effect.forkChild)
+    if (mode === "cancel") {
+      yield* Deferred.await(entered).pipe(Effect.timeout("10 seconds"))
+      expect(counters.toolFinalizers).toBe(0)
+      yield* sessions.interrupt(Harness.sessionID)
+    }
+    expect(Exit.isFailure(yield* Fiber.join(running))).toBe(true)
+    expect(counters.toolFinalizers).toBe(1)
+    expect((yield* sessions.active).has(Harness.sessionID)).toBe(false)
+    expect((yield* Effect.promise(active.pids)).every(processGone)).toBe(true)
+    const requests = yield* Effect.promise(active.requests)
+    yield* closed(descriptors(requests)[0]!)
+    const pending = yield* state.get
+    expect(pending).toMatchObject({ sessionId, pendingDelivery: { commandId: uuid(1), draftCommandId: uuid(1001) } })
+    expect(pending).not.toHaveProperty("delivery")
+    expect((yield* sessions.messages({ sessionID: Harness.sessionID })).some((message) => message.type === "assistant" && message.finish === "stop")).toBe(false)
+
+    yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "Next durable input" }), resume: false })
+    expect(Exit.isFailure(yield* sessions.resume(Harness.sessionID).pipe(Effect.exit))).toBe(true)
+    expect(yield* state.get).toEqual(pending)
+    expect(yield* Effect.promise(active.requests)).toEqual(requests)
+    expect(counters.spawns).toBe(1)
+    expect(counters.native).toBe(0)
+    expect(counters.resolves).toBe(0)
+    expect(executions).toEqual(["fixture mcp echo"])
+  }), 60_000)
+})
