@@ -1,7 +1,7 @@
 {
   "schema": "genesis.gene11-block-1-result/v1",
   "recorded_at_utc": "2026-12-12T05:40:27.273810+00:00",
-  "state": "NATIVE_ADMISSION_SUCCEEDED_GUARD_PENDING",
+  "state": "BLOCK_1_COMPLETE",
   "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
   "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
   "source_revision": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
@@ -130,10 +130,17 @@
     "runtime_or_reviewed_product_changed": false
   },
   "guard": {
-    "status": "PENDING_ONE_CANONICAL_LINUX_RUN_AFTER_ARCHIVE",
-    "command": "bun run check:guards --base origin/dev",
-    "previous_tested_commit": "a44314d56489f240223333688a731ad5da79c690",
-    "previous_success_not_extended": true
+    "status": "PASS",
+    "receipt": "ci/7fcd52/receipt.json",
+    "tested_commit": "7fcd52b8802f79916d38e93a446edb2b7c20225a",
+    "run_id": 48937816164,
+    "job_id": 150515294539,
+    "rules": 78,
+    "changed_paths": 1119,
+    "gates": 0,
+    "warnings": 7,
+    "errors": 0,
+    "later_receipt_commit_exact_tip_test_claim": false
   },
   "limits": {
     "isolated_evaluation_only": true,
@@ -146,5 +153,6 @@
     "reserved_oracle_bodies_read": false,
     "preservation": "Earlier invalid author responses, author corrections and both native refusals remain separate and unchanged. J1 GLOBAL01 is only partially recovered; GLOBAL02 is a new complete authored response, never a reconstruction.",
     "native_guidance": "The native response includes a generic guidance.next sentence about a rejected write. Its literal bytes are retained; the actual outcome is exit 0, wouldEmit true, all four gates PASS, emission.ok true and emitted true."
-  }
+  },
+  "completed_at_utc": "2026-12-12T05:47:52.648277+00:00"
 }

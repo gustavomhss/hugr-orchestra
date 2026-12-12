@@ -1,0 +1,13 @@
+{
+  "repository": "gustavomhss/hugr-orchestra",
+  "tested_commit": "7fcd52b8802f79916d38e93a446edb2b7c20225a",
+  "control_branch": "genesis-guard-gene10",
+  "control_parent": "8eafd518ade2ed44ae4b1fb467c2a5a5eb7316e5",
+  "control_commit": "12361d45d55677680e36a7f1e5ffcf13f178b0ca",
+  "control_tree": "6380ad28e618c9c0feea4d14054fee621500ac06",
+  "workflow_blob": "63a2ecb50913caee348915c090ffb9cff740e35e",
+  "workflow_sha256": "4c192b8b4f49fbb6ef0b00e5523897b53f032b47649edc525eef01b84360af07",
+  "runner": "ubuntu-24.04",
+  "command": "bun run check:guards --base origin/dev",
+  "branch_updated": true
+}

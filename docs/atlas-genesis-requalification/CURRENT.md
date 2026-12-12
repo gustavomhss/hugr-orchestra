@@ -1,3 +1,15 @@
+# Gene11 — bloco 1 concluído
+
+O lote atual de nove entradas foi admitido de fato no ambiente isolado: saída nativa 0, quatro gates PASS e emissão confirmada. Os dois pareceres finais GLOBAL02 sustentam 72 decisões PASS exatas, sem pedidos abertos. As três tentativas e a ratificação nominal explícita do principal permanecem preservadas; nenhuma política, fonte, decisão ou gate foi alterado para obter o resultado.
+
+O snapshot de arquivo `7fcd52b8802f79916d38e93a446edb2b7c20225a` passou no guard canônico Linux: **78 regras, 1.119 caminhos, zero bloqueios, sete avisos e zero erros**. [Run 48937816164](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48937816164), job 150515294539. O recibo, as identidades e os avisos estão em `review-121-evaluation/gene11-continuation/ci/7fcd52/receipt.json`. O commit posterior de recibo e estado não é apresentado como tip executado no CI.
+
+O próximo bloco contém os 14 casos de consumidores independentes, ainda com zero execuções; as 51 obrigações finais continuam pendentes de suas próprias provas. A preparação histórica permanece disponível, sem porcentagem inventada de esforço restante. O resultado legível está em `review-121-evaluation/gene11-continuation/admission/result.md` e o acompanhamento em `review-121-evaluation/gene11-continuation/status.md`. Sem PR, merge ou ativação de produção.
+
+Os registros abaixo são históricos e permanecem integrais; suas pendências valem para os snapshots respectivos.
+
+---
+
 # Gene11 — lote de nove entradas admitido; guard final pendente
 
 A admissão nativa isolada do bloco 1 foi executada com sucesso: saída 0, quatro gates PASS e `emission.ok: true` / `emitted: true`. Os dois pareceres autorais GLOBAL02 contêm 36 células PASS cada, 72 no total, sem pedidos abertos e com todas as identidades conferidas. O binding estrito e os originais foram materializados byte a byte. O manifest de ownership retornado é `d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0`.

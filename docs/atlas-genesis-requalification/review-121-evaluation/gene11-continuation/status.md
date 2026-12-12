@@ -6,7 +6,7 @@
 
 O resultado e suas fontes estão em [admission/result.md](admission/result.md). As três tentativas estão preservadas: v1 recusada por omissão do ator na invocação, v2 retida por ratificação ausente e v3 concluída após ratificação nominal explícita do principal. Não houve mudança da política, do candidato, do runtime ou dos votos.
 
-**Fechamento deste bloco:** falta arquivar o snapshot final e registrar o guard canônico no CI Linux. O guard anterior de a44314 continua válido apenas para aquele snapshot.
+**Bloco 1 concluído.** O snapshot final `7fcd52b8802f79916d38e93a446edb2b7c20225a` passou no guard Linux: 78 regras, 1.119 caminhos, zero bloqueios, sete avisos e zero erros. [Execução do CI](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48937816164) e [recibo detalhado](ci/7fcd52/receipt.json). O commit posterior de recibo/estado não é apresentado como tip executado no CI.
 
 ## Trabalho acumulado aproveitado
 

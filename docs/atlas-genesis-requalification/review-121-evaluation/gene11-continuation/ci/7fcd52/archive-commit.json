@@ -1,0 +1,12 @@
+{
+  "repository": "gustavomhss/hugr-orchestra",
+  "branch": "genesis-requalification",
+  "parent": "fc7c2d904f7e3c0682878f2ac725bef8650580e3",
+  "tree": "8c1b8cd262a9e3edd7f8c9bd251379ae5531e490",
+  "commit": "7fcd52b8802f79916d38e93a446edb2b7c20225a",
+  "changed_paths": 77,
+  "selected_paths": 91,
+  "branch_updated": true,
+  "guard_pending_at_archive_creation": true,
+  "subsequent_guard_receipt": "receipt.json"
+}

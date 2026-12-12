@@ -1,6 +1,6 @@
 # Bloco 1 — admissão isolada executada
 
-O runtime concluiu a admissão do lote de **nove entradas** com código de saída **0**. A resposta nativa confirma `emission.ok: true`, `emitted: true` e aprovação dos controles `shape`, `truth`, `authz` e `ratify`. O guard canônico do snapshot de arquivo ainda será executado no CI Linux.
+O runtime concluiu a admissão do lote de **nove entradas** com código de saída **0**. A resposta nativa confirma `emission.ok: true`, `emitted: true` e aprovação dos controles `shape`, `truth`, `authz` e `ratify`. O guard canônico do snapshot `7fcd52b8802f79916d38e93a446edb2b7c20225a` passou no CI Linux: 78 regras, 1.119 caminhos, zero bloqueios, sete avisos e zero erros. **O bloco 1 está concluído.**
 
 ## Evidência que sustenta a admissão
 
@@ -28,6 +28,10 @@ A política, o runtime, os corpos e os pareceres não foram alterados para obter
 - Binding: [binding.json](binding-v1/binding.json).
 - Pareceres completos: [J1 GLOBAL02](../public-delivery/closing/j1-global-response-02-original.json) e [J2 GLOBAL02](../public-delivery/closing/j2-global-response-02-original.json).
 - Registro completo de identidades, limites e tentativas: [result.json](result.json).
+
+## Guard final
+
+[Execução 48937816164](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48937816164), job 150515294539. O [recibo](../ci/7fcd52/receipt.json) contém os sete avisos, identidade do checkout e hash do log. Seis avisos são de arquivos grandes de evidência; o outro é de uma conversão de tipo em fonte histórica preservada. Nenhum bypass foi acrescentado. O commit posterior que registra este recibo não é apresentado como tip executado no CI.
 
 ## Escopo restante
 
