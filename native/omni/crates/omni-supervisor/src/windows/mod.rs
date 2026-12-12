@@ -93,7 +93,7 @@ struct Supervisor {
     /// Consumed by every spawn attempt, so an id is never reused.
     next_id: u64,
     root_watch: RootWatch,
-    env_memo: spawn::EnvMemo,
+    launch: spawn::LaunchState,
     /// `Stop` replies owed (they count against `MAX_REPLIES`).
     stop_waiters: usize,
     /// The `Observe` reply owed (request id, tree id), reserved until its worker's event is consumed.
@@ -117,7 +117,7 @@ impl Supervisor {
             max_trees: MAX_TREES,
             next_id: 1,
             root_watch: RootWatch::default(),
-            env_memo: spawn::EnvMemo::default(),
+            launch: spawn::LaunchState::default(),
             stop_waiters: 0,
             observation: None,
             control_stops: Vec::new(),
@@ -313,6 +313,7 @@ impl Supervisor {
         self.send(&reply);
         if matches!(reply, Msg::Spawned { .. }) {
             self.root_watch.replenish(&self.inbox);
+            self.launch.replenish();
         }
     }
 
@@ -335,7 +336,7 @@ impl Supervisor {
         let id = self.next_id;
         self.next_id += 1;
         let members = &self.members;
-        let root = match spawn::spawn(&mut s, self.channel as RawHandle, &mut self.env_memo, |job| {
+        let root = match spawn::spawn(&mut s, self.channel as RawHandle, &mut self.launch, |job| {
             members.watch(id, job)
         }) {
             Ok(root) => root,
@@ -345,11 +346,10 @@ impl Supervisor {
             }
         };
         let (pty, ends) = root.pty.map_or((None, None), |(p, e)| (Some(p), Some(e)));
-        let exit_handle = root.process.try_clone();
-        let tree = Tree::new(id, root.pid, root.process, root.job, pty, s.grace_ms);
+        let process = Arc::new(root.process);
+        let tree = Tree::new(id, root.pid, process.clone(), root.job, pty, s.grace_ms);
         // Rollback on failure: dropping `tree` closes its Job, which ends the root.
-        let watched = exit_handle.and_then(|h| self.root_watch.arm(h, id, &self.inbox));
-        if let Err(e) = watched {
+        if let Err(e) = self.root_watch.arm(process, id, &self.inbox) {
             members.forget(id);
             return failed(FailCode::Io, 0, format!("exit watch: {e}"));
         }
@@ -384,7 +384,7 @@ impl Supervisor {
         self.inbox.close();
         self.out.close();
         self.root_watch = RootWatch::default();
-        self.env_memo.clear();
+        self.launch = spawn::LaunchState::default();
         self.abandon_control_stops();
         let mut last = now;
         for t in self.trees.values_mut().filter(|t| !t.gone) {

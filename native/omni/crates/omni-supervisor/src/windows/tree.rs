@@ -2,6 +2,7 @@
 //! and the single stop deadline shared by every `Stop` waiter (ADR-0005 §3–4, R2).
 
 use std::os::windows::io::{AsRawHandle, OwnedHandle};
+use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use omni_proto::{Ack, ProcEntry};
@@ -30,7 +31,7 @@ pub(super) struct Tree {
     pub pid: u32,
     /// Held until the record is dropped, so the root's pid (also its console process group) is never reused
     /// while this supervisor may still signal it.
-    _process: OwnedHandle,
+    _process: Arc<OwnedHandle>,
     job: Option<OwnedHandle>,
     /// Mutation control: retain the real owned Job after the production gone transition.
     #[cfg(test)]
@@ -50,7 +51,7 @@ impl Tree {
     pub(super) fn new(
         id: u64,
         pid: u32,
-        process: OwnedHandle,
+        process: Arc<OwnedHandle>,
         job: OwnedHandle,
         pty: Option<ConPty>,
         grace_ms: u32,

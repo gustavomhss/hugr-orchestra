@@ -27,7 +27,35 @@ use crate::pty_windows::{self, ConPty, ConPtyEnds};
 
 mod env;
 
-pub(super) use env::EnvMemo;
+use env::EnvMemo;
+
+/// One unassigned Job and one fresh, non-inheritable NUL handle prepared after a reply.
+#[derive(Default)]
+pub(super) struct LaunchState {
+    env: EnvMemo,
+    spare_job: Option<OwnedHandle>,
+    spare_null: Option<OwnedHandle>,
+    refill_null: bool,
+}
+
+impl LaunchState {
+    /// Prepare the next launch after the writer can send `Spawned`. Take each spare exactly once.
+    /// If preparation failed, the next request opens the resource in its original place.
+    pub(super) fn replenish(&mut self) {
+        if self.spare_job.is_none() {
+            self.spare_job = job::create().ok();
+        }
+        if std::mem::take(&mut self.refill_null) {
+            self.spare_null = open_nul().ok();
+        }
+    }
+
+    fn null_input(&mut self) -> io::Result<OwnedHandle> {
+        let handle = self.spare_null.take().map_or_else(open_nul, Ok)?;
+        self.refill_null = true;
+        Ok(handle)
+    }
+}
 
 /// A started root; dropping it before it is recorded ends it (KILL_ON_JOB_CLOSE).
 pub(super) struct Root {
@@ -79,10 +107,12 @@ fn bad_text(what: &str) -> Failure {
 pub(super) fn spawn(
     s: &mut Spawn,
     channel: RawHandle,
-    env_memo: &mut EnvMemo,
+    launch: &mut LaunchState,
     watch: impl FnOnce(&OwnedHandle) -> io::Result<()>,
 ) -> Result<Root, Failure> {
-    let stdio = take_stdio(s, channel)?;
+    let stdio = take_pipes(s, channel)?
+        .map(|pipes| pipes.with_input(launch))
+        .transpose()?;
     let program = text(&s.program, "program")?;
     let argv = s
         .argv
@@ -152,8 +182,12 @@ pub(super) fn spawn(
     };
     let mut line = line.map_err(invalid)?;
     line.push(0);
-    let env = env_memo.get(&mut s.env)?;
-    let job = job::create().map_err(|e| os_failure("job", &e))?;
+    let env = launch.env.get(&mut s.env)?;
+    let job = launch
+        .spare_job
+        .take()
+        .map_or_else(job::create, Ok)
+        .map_err(|e| os_failure("job", &e))?;
     watch(&job).map_err(|e| os_failure("job completion port", &e))?;
     // A terminal root: the ConPTY path is laid out step by step in `pty_windows`; `create` below is its step 5.
     let pty = match s.pty {
@@ -182,15 +216,35 @@ pub(super) struct Stdio {
     pub stderr: Option<OwnedHandle>,
 }
 
+struct Pipes {
+    stdin: Option<OwnedHandle>,
+    stdout: OwnedHandle,
+    stderr: Option<OwnedHandle>,
+}
+
+impl Pipes {
+    fn with_input(self, launch: &mut LaunchState) -> Result<Stdio, Failure> {
+        let stdin = match self.stdin {
+            Some(pipe) => pipe,
+            None => launch.null_input().map_err(|e| os_failure("NUL", &e))?,
+        };
+        Ok(Stdio {
+            stdin,
+            stdout: self.stdout,
+            stderr: self.stderr,
+        })
+    }
+}
+
 /// Closes whatever `s` transferred, for a spawn refused before it starts.
 pub(super) fn discard(s: &Spawn, channel: RawHandle) {
-    drop(take_stdio(s, channel));
+    drop(take_pipes(s, channel));
 }
 
 /// Takes ownership of each distinct transferred pipe exactly once (the host gave it to this process for this
 /// spawn), then checks the slots. A repeated value, or a missing or extra handle, is refused, and every handle
 /// taken is closed on that path. A value that is not a pipe, or is the channel, is not ours to close.
-fn take_stdio(s: &Spawn, channel: RawHandle) -> Result<Option<Stdio>, Failure> {
+fn take_pipes(s: &Spawn, channel: RawHandle) -> Result<Option<Pipes>, Failure> {
     let mut i = 0;
     let [stdin, stdout, stderr] = s.handles.map(|v| {
         let first = !s.handles.iter().take(i).any(|&o| o == v);
@@ -214,16 +268,12 @@ fn take_stdio(s: &Spawn, channel: RawHandle) -> Result<Option<Stdio>, Failure> {
     let (Some(stdout), None) = (stdout, s.pty) else {
         return Ok(None);
     };
-    let stdin = match stdin {
-        Some(pipe) => pipe,
-        None => open_nul().map_err(|e| os_failure("NUL", &e))?,
-    };
-    Ok(Some(Stdio { stdin, stdout, stderr }))
+    Ok(Some(Pipes { stdin, stdout, stderr }))
 }
 
 /// The null device opened for reading: the child reads end of input at once (never a NULL handle).
 fn open_nul() -> io::Result<OwnedHandle> {
-    let name: Vec<u16> = "NUL".encode_utf16().chain([0]).collect();
+    let name = [u16::from(b'N'), u16::from(b'U'), u16::from(b'L'), 0];
     // SAFETY: a NUL-terminated name, null attributes (not inheritable); checked for INVALID_HANDLE_VALUE.
     let h = unsafe {
         CreateFileW(

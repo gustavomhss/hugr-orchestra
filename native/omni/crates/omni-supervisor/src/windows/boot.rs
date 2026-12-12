@@ -1,6 +1,7 @@
 //! Bootstrap (R7): the supervisor's own console, the host-death watch, the channel and `Ready`; and the helper
 //! thread that waits on a process handle.
 
+use std::borrow::Borrow;
 use std::io;
 use std::os::windows::io::{AsRawHandle, HandleOrNull, OwnedHandle};
 use std::sync::Arc;
@@ -61,7 +62,7 @@ fn own_console() {
 
 /// Waits for `handle` on a helper thread, then queues `event(&handle)`.
 pub(super) fn watch(
-    handle: OwnedHandle,
+    handle: impl Borrow<OwnedHandle> + Send + 'static,
     inbox: &Arc<Inbox>,
     event: impl FnOnce(&OwnedHandle) -> Event + Send + 'static,
 ) -> io::Result<()> {
@@ -70,8 +71,16 @@ pub(super) fn watch(
 }
 
 /// Performs the same handle wait on an already started watcher.
-pub(super) fn wait_and_publish(handle: OwnedHandle, inbox: &Inbox, event: impl FnOnce(&OwnedHandle) -> Event) {
-    // SAFETY: a valid process handle owned by this thread.
-    unsafe { WaitForSingleObject(handle.as_raw_handle(), INFINITE) };
-    inbox.event(event(&handle));
+pub(super) fn wait_and_publish(
+    handle: impl Borrow<OwnedHandle>,
+    inbox: &Inbox,
+    event: impl FnOnce(&OwnedHandle) -> Event,
+) {
+    let process = handle.borrow();
+    // SAFETY: `handle` keeps the process handle owned for the entire wait.
+    unsafe { WaitForSingleObject(process.as_raw_handle(), INFINITE) };
+    let event = event(process);
+    // Once the owner sees Exited, only its tree record still pins the process.
+    drop(handle);
+    inbox.event(event);
 }

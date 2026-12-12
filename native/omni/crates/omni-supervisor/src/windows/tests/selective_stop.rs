@@ -1,5 +1,6 @@
 use super::{assign, pause, until};
 use crate::windows::{inventory, job, selective_stop};
+use std::sync::Arc;
 use std::time::Instant;
 
 #[test]
@@ -70,7 +71,7 @@ fn supervisor_control_targets_only_selected_job_member() {
     owner
         .sup
         .trees
-        .insert(42, Tree::new(42, retained.id(), root, job, None, 0));
+        .insert(42, Tree::new(42, retained.id(), Arc::new(root), job, None, 0));
     let req = owner.request(|req| Msg::ControlList { req, id: 42 });
     let (_, reply) = owner.until(|msg| matches!(msg, Msg::ControlMembers { req: r, .. } if *r == req));
     let Msg::ControlMembers { members, .. } = reply else {
