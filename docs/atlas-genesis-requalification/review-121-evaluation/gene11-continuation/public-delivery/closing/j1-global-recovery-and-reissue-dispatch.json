@@ -1,0 +1,13 @@
+{
+  "schema": "gene11-review-dispatch/v1",
+  "message_path": "gene11-continuation/public-delivery/closing/j1-global-recovery-and-reissue-message.txt",
+  "message_bytes": 2394,
+  "message_sha256": "5aaad68fb94f381fdc6ebebd209408fcb8be4945864143705728d726b4886e41",
+  "recipient": "/root/gene11_admit_j1",
+  "tool": "collaboration.followup_task",
+  "actual_tool_result": "returned without error; empty body",
+  "dispatched": true,
+  "host_payload_byte_attestation": false,
+  "recorded_at_utc": "2026-12-12T05:08:42.881744+00:00",
+  "purpose": "recover original or explicitly declare transport gap; same-author complete GLOBAL reissue; no verdict prescribed"
+}

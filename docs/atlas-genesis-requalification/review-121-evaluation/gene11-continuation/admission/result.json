@@ -1,0 +1,150 @@
+{
+  "schema": "genesis.gene11-block-1-result/v1",
+  "recorded_at_utc": "2026-12-12T05:40:27.273810+00:00",
+  "state": "NATIVE_ADMISSION_SUCCEEDED_GUARD_PENDING",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+  "source_revision": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "review": {
+    "reviewers": [
+      "/root/gene11_admit_j1",
+      "/root/gene11_admit_j2"
+    ],
+    "entries": 9,
+    "criteria_per_entry": 4,
+    "cells_per_reviewer": 36,
+    "total_pass_cells": 72,
+    "open_evidence_requests": 0,
+    "selected_responses": [
+      {
+        "path": "public-delivery/closing/j1-global-response-02-original.json",
+        "bytes": 29795,
+        "sha256": "fcc04e3cf55513e95b8f2591b2354fd0e05ec0c801915cb34be40f4bedd86aa3"
+      },
+      {
+        "path": "public-delivery/closing/j2-global-response-02-original.json",
+        "bytes": 33793,
+        "sha256": "2a328e7d315b9aa0d53ecc0d8bb6e0b944e101e056e8db380d4cd53711c7376c"
+      }
+    ],
+    "binding": {
+      "path": "admission/binding-v1/binding.json",
+      "bytes": 15878,
+      "sha256": "5743b7568a233dd54b3717bcd1c720e57a51d9699e7fb06606dee4ea83b4e7ae"
+    },
+    "request_representation": {
+      "path": "public-delivery/request-assembly/final/request-representation.txt",
+      "bytes": 3519775,
+      "sha256": "e6372e3a398076620aa501593aa63ade6ad9ce7e18914f26b64f5adc8d959ad6"
+    },
+    "outgoing_events_preserved": 125,
+    "authorized_public_files": 47,
+    "strict_builder_created_votes": 0
+  },
+  "native": {
+    "successful_batches": 1,
+    "entries_admitted": 9,
+    "attempts": [
+      {
+        "attempt": 1,
+        "outcome": {
+          "path": "admission/native-operation-v1/outcome.json",
+          "bytes": 1272,
+          "sha256": "d38050148ef06361e6ab7978e53fba98800dcea3d0b3ab0ca35f332083800ea1"
+        },
+        "exit_code": 1,
+        "native_admission_success": false,
+        "result_kind": null,
+        "started_at_utc": "2026-12-12T05:25:06.993471+00:00",
+        "completed_at_utc": "2026-12-12T05:25:07.281529+00:00",
+        "reason": "Actor omitted from invocation; evaluation-policy-actor-scope."
+      },
+      {
+        "attempt": 2,
+        "outcome": {
+          "path": "admission/native-operation-v2/outcome.json",
+          "bytes": 1213,
+          "sha256": "b0e9fc2830e6ba1e0bd239446ed56623a3da8ed8e4ab1d9054ecfbf86fae843f"
+        },
+        "exit_code": 2,
+        "native_admission_success": false,
+        "result_kind": "hold",
+        "started_at_utc": "2026-12-12T05:26:29.371672+00:00",
+        "completed_at_utc": "2026-12-12T05:27:41.422138+00:00",
+        "reason": "Full ratification marker absent; ratify gate HOLD."
+      },
+      {
+        "attempt": 3,
+        "outcome": {
+          "path": "admission/native-operation-v3/outcome.json",
+          "bytes": 1422,
+          "sha256": "407528cb4b88387961ef6ff1d7de49d05976d1616d0062f0e81c81539df3d226"
+        },
+        "exit_code": 0,
+        "native_admission_success": true,
+        "result_kind": "evaluation-admission-attempt",
+        "started_at_utc": "2026-12-12T05:37:13.845692+00:00",
+        "completed_at_utc": "2026-12-12T05:38:58.599036+00:00",
+        "reason": "Explicit principal ratification recorded; native emission confirmed."
+      }
+    ],
+    "successful_stdout": {
+      "path": "admission/native-operation-v3/stdout-original.json",
+      "bytes": 880,
+      "sha256": "429cee158ba393b4ba13203e8a1a9c4927abce1762a0911d8551230b07d5feb2"
+    },
+    "exit_code": 0,
+    "gates": [
+      {
+        "gate": "shape",
+        "pass": true
+      },
+      {
+        "gate": "truth",
+        "pass": true
+      },
+      {
+        "gate": "authz",
+        "pass": true
+      },
+      {
+        "gate": "ratify",
+        "pass": true
+      }
+    ],
+    "emission_ok": true,
+    "emitted": true,
+    "ownership_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+    "emission_id": "cb6d50defdc4b9af7d58f5039c6a4c1d49cc9b5a37416b89407c64e1507240cf",
+    "node_key": "eaa787d42a89d3d145951a0b1b84299067d2229528c0894ecdcce9f4c7da8a86",
+    "principal_ratification": {
+      "path": "admission/lead-ratification-v3.json",
+      "bytes": 4214,
+      "sha256": "fd7bebd7233f8dbeb64474c2dcbfd7a98cd8980e708cb9c35a2d19b308139448"
+    },
+    "actor": "/root",
+    "scope": "orchestra.s1",
+    "policy_sha256": "e05c999c75297cae7bc484c62bdf131a1a6b3463fe7c7efcea3074a01ff6b3f0",
+    "policy_changed": false,
+    "runtime_or_reviewed_product_changed": false
+  },
+  "guard": {
+    "status": "PENDING_ONE_CANONICAL_LINUX_RUN_AFTER_ARCHIVE",
+    "command": "bun run check:guards --base origin/dev",
+    "previous_tested_commit": "a44314d56489f240223333688a731ad5da79c690",
+    "previous_success_not_extended": true
+  },
+  "limits": {
+    "isolated_evaluation_only": true,
+    "independent_consumer_cases_executed": 0,
+    "independent_consumer_cases_planned_next": 14,
+    "final_obligations": "ALL_51_PENDING_FINAL_EVIDENCE",
+    "production_activated": false,
+    "merge_or_pr_created": false,
+    "new_product_tests_run": false,
+    "reserved_oracle_bodies_read": false,
+    "preservation": "Earlier invalid author responses, author corrections and both native refusals remain separate and unchanged. J1 GLOBAL01 is only partially recovered; GLOBAL02 is a new complete authored response, never a reconstruction.",
+    "native_guidance": "The native response includes a generic guidance.next sentence about a rejected write. Its literal bytes are retained; the actual outcome is exit 0, wouldEmit true, all four gates PASS, emission.ok true and emitted true."
+  }
+}

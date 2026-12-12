@@ -1,0 +1,197 @@
+G11-GLOBAL-J1-RECOVERY-REISSUE-01 — PRESERVAÇÃO AUTORAL, PARTE 1/3.
+Origem: texto completo da minha primeira resposta GLOBAL ainda visível no contexto de /root/gene11_admit_j1. Transmissão sem correção, inclusive do inputs_id divergente de codegen. Os rótulos BEGIN/END não pertencem ao fragmento. Concatenar os três fragmentos na ordem, conservando as quebras de linha entre eles. Não alego atestado de bytes da mensagem original do host.
+BEGIN_ORIGINAL_FRAGMENT_1
+{
+  "schema": "s1-evaluation-admission-review/v1",
+  "reviewer": "/root/gene11_admit_j1",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "purpose": "isolated-evaluation-admission",
+  "scope_and_limits": "Decisão independente de 36 células para o candidato E, fonte C 96f273df8a5896e6aef0343b60d5a424ba5e2f66, implementação R 34da8aa2aa2685324894aa3f8c52cfcf6d525b12, plano 613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d, geração 0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f e conjunto de obrigações 182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e. Julguei o material efetivamente recebido e examinado, incluindo os nove corpos integrais, valores completos de resultados por reconstrução explícita, bindings ordenados, plano, fontes de transformação e enforcement, evidência histórica atribuída e suplementos posteriores. A leitura direta do controle e dos 47 arquivos públicos foi prospectivamente autorizada pelo usuário; esta revisão não foi integralmente sem ferramentas. Usei ferramentas somente para leitura, extração, parsing e conferência das identidades desses arquivos e dados. Não executei produto, testes, scanners, verifiers ou builders fornecidos, não escrevi arquivos, não consultei CAS ou oracle reservado, não deleguei e não consultei a opinião atual do outro juiz. Reconfirmei as identidades dos nove corpos e a reconstrução dos 107581 bytes do plano, 383452 bytes de EV01-RESULTS e 271002 bytes de EV02-BINDINGS. SHA256 calculado sobre dados recebidos não é atestado dos bytes de mensagens do host nem recálculo dos IDs do kernel. A correlação com C usa a captura externa e seus registros públicos, acrescidos do recibo separado das cinco fontes; não alego releitura dos 631 corpos de produto ou autenticação independente de toda a cadeia Git. A identidade instalada do runtime utiliza o algoritmo, pins e recibos examinados; não alego leitura individual das 1172 entradas integrais do mapa. A primeira falha histórica da comparação integral de observações permanece verdadeira: dez campos auxiliares foram omitidos explicitamente, com chaves e versões preservadas, sem rebatizar aquela tentativa como sucesso. J1-LEITURA-01 foi resolvido pela leitura dos pareceres R3 originais e do adendo; J1-LEITURA-02 e J1-LEITURA-03, pelos corpos delimitados de persistência e inicialização. Os pedidos e pareceres históricos conservam suas próprias disposições, inclusive o HOLD processual de R2. Os votos documentais anteriores são evidência de escopo, não decisões ADMIT herdadas. Esta resposta fornece somente a minha nova decisão exata; não presume a decisão do outro revisor. O builder e a validação nativa exigem duas respostas reais, distintas, completas e vinculadas antes da admissão. Conservo a conclusão de B1 com suas qualificações: sidecars podem usar fallback, sujeito às validações posteriores de autoridade e atualidade; a composição pode sondar um scanner com --version; a fronteira é a recusa pelas portas suportadas, não uma sandbox do sistema operacional. O PASS é exclusivo para admissão deste lote à avaliação isolada. Não afirma admissão já executada, consumidor aprovado, manutenção realizada, publicação operacional, aceite das camadas superiores ou conclusão da campanha. Todas as 51 obrigações finais permanecem PENDING_FINAL_EVIDENCE.",
+  "response_mode": "DECISION",
+  "verdict": "PASS",
+  "entries": [
+    {
+      "key": "s1.api.boundaries",
+      "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+      "result": "d4dccaaa5054fe6fd867a98a938fa305e131d4f96ef771800adc2b08e4e07a78",
+      "inputs_id": "35656cc46ac604db622d35ae57970b256dc84a00dda5f0da4e9ccb937e831535",
+      "criteria": [
+        {
+          "id": "ADMIT-EXACT-TRANSFORM",
+          "verdict": "PASS",
+          "reason": "Conferi o corpo integral de 6057 bytes e seu SHA256, a relação explícita entre corpo e result e os sete campos completos do OwnershipResult reconstruído. A entrada pertence aos seis registros preservados na montagem R3; E conserva esse payload, sua navegação e suas dependências vazias. A autoridade documental, os gaps e as evidências permanecem dados vinculados, sem produzir reviews de admissão. A comparação de observações é qualificada pelas dez omissões auxiliares declaradas, sem omissão de chave ou versão.",
+          "evidence_anchors": [
+            "AR-BODY-01",
+            "EV01-BODY-BINDINGS#/results[key=s1.api.boundaries]",
+            "EV01-RESULTS#/results[key=s1.api.boundaries]",
+            "EV01-REPRESENTATION#nine_original_entry_payload_equalities",
+            "EV01-REPRESENTATION#assembly_unchanged_artifacts_literal/permitted_representation_omissions",
+            "AR-BINDINGS#s1.api.boundaries"
+          ]
+        },
+        {
+          "id": "ADMIT-SOURCE-BINDINGS",
+          "verdict": "PASS",
+          "reason": "Examinei os 88 inputs ordenados e as dependências vazias desta entrada na projeção completa, com correspondência às observações capturadas de E. A captura de C e os mapeamentos de proveniência sustentam os bindings de pacote, protocolo, fontes e receita. O suplemento das cinco fontes acrescenta a correlação específica de AGENTS.md e core/src/host.ts com C; suas versões e posições coincidem com EV02. A preparação nativa compara bytes, SHA256 e blob Git e recusa observações indisponíveis ou divergentes. Isso qualifica os valores capturados, sem prometer identidade futura do filesystem.",
+          "evidence_anchors": [
+            "EV02-BINDINGS#/entries[key=s1.api.boundaries]",
+            "EV02-BINDINGS#candidate_observations/candidate_references",
+            "B3.SOURCE-CAPTURE-01..03#captura integral de 631 caminhos",
+            "B3.SOURCE-CAPTURE-METHOD",
+            "G11-SOURCE-C-FIVE-INPUTS#AGENTS.md/packages/core/src/host.ts",
+            "CODE-001#prepareNativePackage",
+            "CODE-002#observeOwnershipInput"
+          ]
+        },
+        {
+          "id": "ADMIT-SEMANTIC-SCOPE",
+          "verdict": "PASS",
+          "reason": "O plano vincula os dois pareceres S118 R2 ao corpo exato e preserva sua especialização documental. Li a fundamentação sobre os patches P1/P2, a composição embutida, os branches de autorização e a atribuição histórica dos identificadores V2. Minha avaliação é que esse suporte se aplica às afirmações delimitadas do corpo: declarações e composição inspecionada, sem prova transitiva de browser, execução de serviços ou migração. Os gaps correspondentes permanecem no resultado. Os pareceres anteriores não substituem esta decisão nem a segunda decisão atual exigida para o binding.",
+          "evidence_anchors": [
+            "AR-PLAN#/entries[key=s1.api.boundaries]/semantic_refs/applicability/limits",
+            "AR-BODY-01#Authorized intent and observed declarations/Host composition boundary/Evidence and gaps",
+            "S118-R2-J1-E2#s1.api.boundaries",
+            "S118-R2-J2-E2#s1.api.boundaries",
+            "S118-R2-J1-E4",
+            "S118-R2-J2-E4",
+            "G11-ACTUAL-BINDING-BUILDER"
+          ]
+        },
+        {
+          "id": "ADMIT-ISOLATED-PLAN",
+          "verdict": "PASS",
+          "reason": "A entrada participa da autoridade persistente e do plano finito comuns. Inicialização e policy separam raiz, candidato, geração, scope, ator e operações; o contexto emitido é revalidado no uso. A seleção composta verifica o manifesto e todas as observações antes da leitura v2, e a composição operacional padrão recusa o estado de avaliação. S1-04-D01 possui orçamento persistente. Conhecer um endereço CAS ou consultar o conteúdo sobre fronteiras não concede autoridade operacional.",
+          "evidence_anchors": [
+            "AR-PLAN.6#consumer_ids/consumer_modes/read_limits/isolation",
+            "AR-IMPL-04#initializeEvaluationStore/loadEvaluationAccess/constrainEvaluationRuntime",
+            "CODE-010#evaluationManifestRefusal",
+            "CODE-021#createOwnershipAccess",
+            "AR-IMPL-05#chargeEvaluationRead"
+          ]
+        }
+      ],
+      "semantic_scope_and_limits": "Admissível como L1 documental sobre propriedade de pacotes e fronteiras observadas. Não certifica o grafo transitivo completo, isolamento de bundles, conformidade de endpoints, aplicação universal de autorização, execução distribuída ou migração de nomes. S1-04-D01 e os cenários de impacto ainda precisam de consumo real. A admissão deste intermediário não admite automaticamente seus dependentes."
+    },
+    {
+      "key": "s1.api.client-projection",
+      "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+      "result": "22698c411e2f200afe3a20efe6ad8b06eda8d0389beae031437d77bc67572866",
+      "inputs_id": "f7626c9528744b4d1dd077f515c0efe6bdff783a9143b2e210f30952904f2675",
+      "criteria": [
+        {
+          "id": "ADMIT-EXACT-TRANSFORM",
+          "verdict": "PASS",
+          "reason": "O corpo de 6787 bytes confere com a identidade congelada e com a relação pública de body/result. Conferi o resultado completo, incluindo autoridade, validade, gaps e evidências, sem substituir esses campos por um resumo do corpo. O registro preservado continua com suas discrepâncias de README, upload e limites históricos; nenhuma delas foi silenciosamente corrigida pela transformação. Inputs, navegação e dependências permanecem explicitamente contabilizados.",
+          "evidence_anchors": [
+            "AR-BODY-02",
+            "EV01-BODY-BINDINGS#/results[key=s1.api.client-projection]",
+            "EV01-RESULTS#/results[key=s1.api.client-projection]",
+            "EV01-REPRESENTATION#assembly_unchanged_artifacts_literal",
+            "EV02-BINDINGS#/entries[key=s1.api.client-projection]"
+          ]
+        },
+        {
+          "id": "ADMIT-SOURCE-BINDINGS",
+          "verdict": "PASS",
+          "reason": "Os 103 inputs ordenados estão representados com suas versões capturadas e dependências vazias. A fonte de preparação e o observador R verificam conteúdo completo e distinguem indisponibilidade de ausência. O generated/types.ts atual, de 485537 bytes, foi preservado como input inteiro; o limite de R é 2097152 bytes, distinto do limite histórico de 256000 registrado no corpo. A captura e os bindings sustentam sua observação para E sem dividir o arquivo para contornar o limite. Isso não demonstra freshness da geração nem paridade entre clientes.",
+          "evidence_anchors": [
+            "EV02-BINDINGS#/entries[key=s1.api.client-projection]",
+            "EV02-BINDINGS#candidate_observations/membership_observations",
+            "B3.SOURCE-CAPTURE-01..03#packages/client/src/generated/types.ts",
+            "CODE-001#prepareNativePackage",
+            "CODE-002#ownershipInputMaxBytes/observeOwnershipInput",
+            "AR-BODY-02#Evidence and gaps"
+          ]
+        },
+        {
+          "id": "ADMIT-SEMANTIC-SCOPE",
+          "verdict": "PASS",
+          "reason": "A aplicação dos pareceres S118 R2 é sustentada pela identidade do corpo e pela fundamentação recebida: ligação entre codec temporal, Session.Info, contrato Protocol e adaptador Effect, além dos branches de transferência e da alteração do parser SSE. O corpo conserva a diferença entre valores encoded e decoded, a ausência de schema validation completa no Promise e as divergências de leitura binária e upload. Considero o mapeamento semântico adequado a esse alcance documental; inventário estático de operações não é convertido em paridade comportamental ou execução.",
+          "evidence_anchors": [
+            "AR-PLAN#/entries[key=s1.api.client-projection]/semantic_refs/applicability/limits",
+            "AR-BODY-02",
+            "S118-R2-J1-E2#s1.api.client-projection",
+            "S118-R2-J2-E2#s1.api.client-projection",
+            "S118-R2-J1-E4",
+            "S118-R2-J2-E4"
+          ]
+        },
+        {
+          "id": "ADMIT-ISOLATED-PLAN",
+          "verdict": "PASS",
+          "reason": "A leitura de avaliação exige policy, contexto e orçamento válidos e confere o candidato antes de fornecer o corpo. Consultas genéricas e resolução direta de node não oferecem acesso alternativo a ownership CAS como fato aceito. UI, exportação e importação fazem verificações de fase e payload, incluindo revalidação de objetos de superfície guardados. O caso S1-04-D06 é finito; sua existência não autoriza operações de transporte ou publicação.",
+          "evidence_anchors": [
+            "AR-PLAN.6#consumer_modes/S1-04-D06",
+            "AR-IMPL-04#genericOwnershipVisible/phaseFilteredStore",
+            "CODE-020#nodes.resolve",
+            "CODE-021#createOwnershipAccess",
+            "CODE-040#readCas/writeCasObjects",
+            "CODE-043#assertSurfaceFiles",
+            "CODE-044#openSurface"
+          ]
+        }
+      ],
+      "semantic_scope_and_limits": "Admissível para explicar projeções e limites declarados do transporte. Permanecem abertas a discrepância README/fs.read, a qualificação da rota de upload, interoperabilidade de browser, erros de leitura binária, memória e lifecycle de SSE, conformance encoded/decoded e geração atual. O binding do arquivo grande em E não resolve essas obrigações de comportamento."
+    },
+    {
+      "key": "s1.api.codegen",
+      "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+      "result": "dd4be8f9d67921f641dad261c56235946511cabe119bb3df340b893088cb71ca",
+      "inputs_id": "c4886957bca6164b057cd113402b4526a34b0572602351c1e9c8e05b19b16d445cb7f",
+      "criteria": [
+        {
+          "id": "ADMIT-EXACT-TRANSFORM",
+          "verdict": "PASS",
+          "reason": "Conferi o corpo R2 de 7477 bytes e sua identidade, incluindo a regra corrigida pelo patch P3. A relação de body/result e o resultado completo mostram preservação da autoridade documental, dos gaps e das evidências. Codegen pertence aos seis registros mantidos na montagem R3; a transformação para E não executa geração, não troca seu corpo por outputs reconstruídos e não acrescenta dependências de build.",
+          "evidence_anchors": [
+            "AR-BODY-03",
+            "EV01-BODY-BINDINGS#/results[key=s1.api.codegen]",
+            "EV01-RESULTS#/results[key=s1.api.codegen]",
+            "EV01-REPRESENTATION#assembly_unchanged_artifacts_literal",
+            "EV01-ASSEMBLY",
+            "AR-BINDINGS#s1.api.codegen"
+          ]
+        },
+        {
+          "id": "ADMIT-SOURCE-BINDINGS",
+          "verdict": "PASS",
+          "reason": "Os 80 inputs e suas versões estão contabilizados em ordem, com dependências vazias. A captura vincula as fontes de compilação, emissão, layout, manifests e política de geração; a correlação adicional de AGENTS.md coincide com sua posição e versão em EV02. A receita e os arquivos são observados por conteúdo, com recusa de indisponibilidade e divergência. A conferência da fonte capturada não é apresentada como regeneração dos outputs, resolução de dependências ou teste do gerador.",
+          "evidence_anchors": [
+            "EV02-BINDINGS#/entries[key=s1.api.codegen]",
+            "EV02-BINDINGS#candidate_references/candidate_observations",
+            "B3.SOURCE-CAPTURE-01..03#tooling/httpapi-codegen/packages/client",
+            "G11-SOURCE-C-FIVE-INPUTS#AGENTS.md",
+            "CODE-001#prepareNativePackage",
+            "CODE-002#observeOwnershipInput"
+          ]
+        },
+        {
+          "id": "ADMIT-SEMANTIC-SCOPE",
+          "verdict": "PASS",
+          "reason": "Os dois pareceres S118 R2 identificam o corpo sucessor e fundamentam a resolução da descrição do compilador, a ordem entre omissão e middleware obrigatório, o unwrapping e a política de manifests. Conferi que o corpo mantém esses limites: rejeição dos casos não suportados, remoção apenas de outputs possuídos e ausência de atomicidade ou prova de recuperação. O mapeamento permite reúso documental exato, sem transformar os pareceres em recibos de geração determinística, freshness ou conformance de schemas.",
+          "evidence_anchors": [
+            "AR-PLAN#/entries[key=s1.api.codegen]/semantic_refs/applicability/limits",
+            "AR-BODY-03#Compiler constraints/Output ownership and layout",
+            "S118-R2-J1-E2#s1.api.codegen",
+            "S118-R2-J2-E2#E5/E6/s1.api.codegen",
+            "S118-R2-J1-E4",
+            "S118-R2-J2-E4"
+          ]
+        },
+        {
+          "id": "ADMIT-ISOLATED-PLAN",
+          "verdict": "PASS",
+          "reason": "O assunto manutenção não concede uma operação de manutenção. O plano declara NOT_EXECUTED, lista de operações solicitadas vazia e ausência de promoção automática. O rebuild v2 separa produção privada de decisões novas e finalização; captura inputs e membership, exige evidência semântica nova para resultado alterado e mantém a admissão de target como rota distinta. O caminho legado recusa v2. S1-04-D07 permanece uma consulta finita de avaliação.",
+          "evidence_anchors": [
+            "AR-PLAN.6#consumer_modes/S1-04-D07",
+            "AR-PLAN.6#maintenance",
+            "AR-PROTOCOL#Maintenance without promotion",
+            "G11-MAINT-01#prepareEvaluationUpdate/finalizeEvaluationUpdate",
+            "G11-MAINT-02#rebuildOwnershipUpdate",
+            "AR-IMPL-04#initializeEvaluationStore"
+          ]
+        }
+      ],
+      "semantic_scope_and_limits": "Admissível para orientar autoridade de geração, regras inspecionadas do compilador e ownership de outputs. Permanecem pendentes regeneração no baseline exato, freshness, determinismo, schema e typed-consumer conformance, optional/empty-field encoding, comportamento de filesystem sob falha e execução dos testes. Nenhuma geração ou alteração de produto é autorizada por este parecer."
+    },
+END_ORIGINAL_FRAGMENT_1

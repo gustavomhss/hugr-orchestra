@@ -1,0 +1,27 @@
+{
+  "schema": "genesis.gene11-native-admission-outcome/v1",
+  "started_at_utc": "2026-12-12T05:26:29.371672+00:00",
+  "completed_at_utc": "2026-12-12T05:27:41.422138+00:00",
+  "exit_code": 2,
+  "candidate_id_expected": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "generation_expected": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+  "native_admission_success": false,
+  "stdout": {
+    "path": "stdout-original.json",
+    "bytes": 660,
+    "sha256": "8f03dded9a8b5de24e3c8751112e52d0fbc94e77a4f3c1dc0fce1f135458a445"
+  },
+  "stderr": {
+    "path": "stderr-original.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "recording_error": null,
+  "result_kind": "hold",
+  "candidate_id_observed": null,
+  "generation_observed": null,
+  "ownership_manifest": null,
+  "consumer_operations_executed_by_this_command": 0,
+  "final_obligations": "ALL_51_PENDING_FINAL_EVIDENCE",
+  "limits": "The native route performs its own internal ownership checks. They are not the fourteen independent consumer cases. Native refusal or partial effects remain preserved; no policy reset, forced emission or automatic retry."
+}

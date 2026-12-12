@@ -1,0 +1,25 @@
+{
+  "reviewer": "/root/gene11_admit_j1",
+  "part": 1,
+  "parts_expected": 3,
+  "recorded_at_utc": "2026-12-12T05:11:40.816735+00:00",
+  "source": "Actual author collaboration.send_message delivered directly to /root/gene_current_state after root recovery request.",
+  "author_claim": "Complete first GLOBAL text still visible in own context; literal unchanged transmission, including divergent codegen inputs_id.",
+  "transport_message": {
+    "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/j1-global-response-01-fragment-1-message.txt",
+    "bytes": 18589,
+    "sha256": "a4a5342d49ec2341d9c0cfff3e3083fc7bda61c63b3b563cf2dd4f538c3c7a77"
+  },
+  "fragment_span_utf8_half_open": [
+    478,
+    18565
+  ],
+  "fragment_bytes": 18087,
+  "fragment_sha256": "440b7f8cd2e3458072dac4d086a9df94b2dae624b97c909f9b825bf2da12d9b9",
+  "saved_transport_terminal_newline_added": true,
+  "fragment_final_linebreak_retained": true,
+  "host_payload_attestation": false,
+  "original_fields_corrected": false,
+  "complete_first_GLOBAL_recovered": false,
+  "not_eligible_for_native_binding": true
+}

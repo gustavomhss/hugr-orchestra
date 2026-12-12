@@ -1,0 +1,25 @@
+{
+  "schema": "genesis.finite-criterion-closing-dispatch/v1",
+  "recorded_at_utc": "2026-12-12T04:49:01.748262+00:00",
+  "criterion": "ADMIT-ISOLATED-PLAN",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "message_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/b1-fim-direct-reading-message.txt",
+  "message_bytes": 1252,
+  "message_sha256": "8645c6bd350082041b9d88620ecf3ddc34ce869387450bcb09edbc5b94cd9a5c",
+  "calls": [
+    {
+      "operation": "collaboration.followup_task",
+      "target": "/root/gene11_admit_j1",
+      "result": "Returned without error"
+    },
+    {
+      "operation": "collaboration.followup_task",
+      "target": "/root/gene11_admit_j2",
+      "result": "Returned without error"
+    }
+  ],
+  "predecessors": "All six bounded supplement calls returned; R3 sent to each; source material frozen. The factual J1 addendum was received asynchronously just after this followup and is preserved separately.",
+  "response_state": "PENDING_ACTUAL_B1_RESPONSES",
+  "GLOBAL_FIM_sent": false,
+  "host_payload_attestation": false
+}

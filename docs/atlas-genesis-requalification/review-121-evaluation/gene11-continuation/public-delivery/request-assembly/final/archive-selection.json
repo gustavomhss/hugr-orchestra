@@ -1,0 +1,959 @@
+{
+  "schema": "gene11-selective-final-custody-archive/v1",
+  "scope": "Explicit public custody files needed for the final input representation. Root/helper compare this selection against remote tree and uploaded blob receipts; this manifest does not assert remote absence.",
+  "selected_files": [
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/bounded-initializers-message.txt",
+      "relative_path": "public-delivery/bounded-supplements/bounded-initializers-message.txt",
+      "reasons": [
+        "Literal request actually sent in the extension"
+      ],
+      "bytes": 31018,
+      "sha256": "29a5144ccefefb3da7fe00f34c25883149d49c267df27b201864ae4ae00da603"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/bounded-persistence-message.txt",
+      "relative_path": "public-delivery/bounded-supplements/bounded-persistence-message.txt",
+      "reasons": [
+        "Literal request actually sent in the extension"
+      ],
+      "bytes": 60079,
+      "sha256": "2aee06fac99ed6b11da2c41e01af8eff6bb4ced806bbbec5a94fbfbf6be03710"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/dispatch-events.json",
+      "relative_path": "public-delivery/bounded-supplements/dispatch-events.json",
+      "reasons": [
+        "actual dispatch record"
+      ],
+      "bytes": 11701,
+      "sha256": "bb7777da8ca6ec3e440ce9edec362774e8b8a0e79842de4cd05a5c258c1015de"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/j1-reading-addendum-01-original.md",
+      "relative_path": "public-delivery/bounded-supplements/j1-reading-addendum-01-original.md",
+      "reasons": [
+        "author acknowledgment"
+      ],
+      "bytes": 5845,
+      "sha256": "71a6c8c9e5e2f6a4d91b87d994971e2a18714b12341d21af154237081e7d9347"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/j2-reading-addendum-01-original.md",
+      "relative_path": "public-delivery/bounded-supplements/j2-reading-addendum-01-original.md",
+      "reasons": [
+        "author acknowledgment"
+      ],
+      "bytes": 3658,
+      "sha256": "23c507f7182c56c1f8b1e94f506cf17a021ba66d3ad2c381bb63f159aedd8878"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/parallel-reading-dispatch.json",
+      "relative_path": "public-delivery/bounded-supplements/parallel-reading-dispatch.json",
+      "reasons": [
+        "actual dispatch record"
+      ],
+      "bytes": 960,
+      "sha256": "5027f3a7410bc59b72cf71ae3bf13b22347cfa151a932bd7891cd5570ca079d1"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/parallel-reading-message.txt",
+      "relative_path": "public-delivery/bounded-supplements/parallel-reading-message.txt",
+      "reasons": [
+        "Literal request actually sent in the extension"
+      ],
+      "bytes": 1116,
+      "sha256": "c0a65fb276b28bc876cd08ae25fdc7f880b5e51a1b12d78951caf37de27b526d"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/source-c-five-inputs-message.txt",
+      "relative_path": "public-delivery/bounded-supplements/source-c-five-inputs-message.txt",
+      "reasons": [
+        "Literal request actually sent in the extension"
+      ],
+      "bytes": 13550,
+      "sha256": "9b8426d09f490f184fba0302fd4b9e4e1e449e0401215abaaf15fa176f68ed8f"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/b1-fim-direct-reading-message.txt",
+      "relative_path": "public-delivery/closing/b1-fim-direct-reading-message.txt",
+      "reasons": [
+        "Literal request actually sent in the extension"
+      ],
+      "bytes": 1252,
+      "sha256": "8645c6bd350082041b9d88620ecf3ddc34ce869387450bcb09edbc5b94cd9a5c"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/b1-fim-dispatch.json",
+      "relative_path": "public-delivery/closing/b1-fim-dispatch.json",
+      "reasons": [
+        "actual dispatch record"
+      ],
+      "bytes": 1122,
+      "sha256": "05d8d5aa868f68a336259d2d0e916872e60de3d2890b53209d9d7aeab74b636b"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/global-fim-direct-reading-message.txt",
+      "relative_path": "public-delivery/closing/global-fim-direct-reading-message.txt",
+      "reasons": [
+        "Literal request actually sent in the extension"
+      ],
+      "bytes": 1449,
+      "sha256": "c08e8d12c2c9741882361d148956a5fbbc7e089d0a3ed292881891777cd5085b"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/global-fim-dispatch.json",
+      "relative_path": "public-delivery/closing/global-fim-dispatch.json",
+      "reasons": [
+        "actual dispatch record"
+      ],
+      "bytes": 1301,
+      "sha256": "5eaa97781ab34c08a488f34a2f95ead54f29b08bdcab9622ca46f4ecf19da08b"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/j1-b1-preservation.json",
+      "relative_path": "public-delivery/closing/j1-b1-preservation.json",
+      "reasons": [
+        "B1 original preservation and structural validation; J2 mismatch retained"
+      ],
+      "bytes": 1589,
+      "sha256": "f6e00b34c46adf40d4a2ee1ccbb2d5c387a3b378bd256b3b505ffb55cc89a417"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/j1-b1-response-original.json",
+      "relative_path": "public-delivery/closing/j1-b1-response-original.json",
+      "reasons": [
+        "author acknowledgment"
+      ],
+      "bytes": 22701,
+      "sha256": "920b51fd381ea9ebf86f3c118b8ada080e29d26038c13a4829acc53295472a4c"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/j1-global-recovery-and-reissue-dispatch.json",
+      "relative_path": "public-delivery/closing/j1-global-recovery-and-reissue-dispatch.json",
+      "reasons": [
+        "actual dispatch record"
+      ],
+      "bytes": 658,
+      "sha256": "5a0bd64124d665636b7f5672514bf2ee747fad092095fc4a0959c703c33fae0b"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/j1-global-recovery-and-reissue-message.txt",
+      "relative_path": "public-delivery/closing/j1-global-recovery-and-reissue-message.txt",
+      "reasons": [
+        "Literal request actually sent in the extension"
+      ],
+      "bytes": 2394,
+      "sha256": "5aaad68fb94f381fdc6ebebd209408fcb8be4945864143705728d726b4886e41"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/j1-global-response-01-author-recovery-limit-message.txt",
+      "relative_path": "public-delivery/closing/j1-global-response-01-author-recovery-limit-message.txt",
+      "reasons": [
+        "actual author declaration that remaining first GLOBAL text cannot be recovered literally",
+        "Unique first GLOBAL original, received fragment, correction context or explicit preservation limit"
+      ],
+      "bytes": 788,
+      "sha256": "59288527f1ac1bee01aaa62e10e81beb9f367b95fa21c723af0cca5890db4455"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/j1-global-response-01-custodian-view-limit.json",
+      "relative_path": "public-delivery/closing/j1-global-response-01-custodian-view-limit.json",
+      "reasons": [
+        "actual custodian tool-display truncation; not a complete first GLOBAL original",
+        "Unique first GLOBAL original, received fragment, correction context or explicit preservation limit"
+      ],
+      "bytes": 658,
+      "sha256": "e465ac4239e229dd6682e628a8a773cdba911de96eec45388b0dce8cd17e2a4b"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/j1-global-response-01-fragment-1-message.txt",
+      "relative_path": "public-delivery/closing/j1-global-response-01-fragment-1-message.txt",
+      "reasons": [
+        "actual received author original fragment 1; not a complete GLOBAL",
+        "Unique first GLOBAL original, received fragment, correction context or explicit preservation limit"
+      ],
+      "bytes": 18589,
+      "sha256": "a4a5342d49ec2341d9c0cfff3e3083fc7bda61c63b3b563cf2dd4f538c3c7a77"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/j1-global-response-01-fragment-1-preservation.json",
+      "relative_path": "public-delivery/closing/j1-global-response-01-fragment-1-preservation.json",
+      "reasons": [
+        "author original fragment 1 preservation and exact local span",
+        "Unique first GLOBAL original, received fragment, correction context or explicit preservation limit"
+      ],
+      "bytes": 1116,
+      "sha256": "9a0a2fae7147d1dc271b87011a1d7fa8c62e552fab0bec220548f065e302e865"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/j1-global-response-01-recovery-limit-preservation.json",
+      "relative_path": "public-delivery/closing/j1-global-response-01-recovery-limit-preservation.json",
+      "reasons": [
+        "author acknowledgment",
+        "Unique first GLOBAL original, received fragment, correction context or explicit preservation limit"
+      ],
+      "bytes": 1452,
+      "sha256": "6b9b6b40354916ffdcd75b84ce42943a99ae07bf974f736c57de0ec783a3df86"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/j1-global-response-02-original.json",
+      "relative_path": "public-delivery/closing/j1-global-response-02-original.json",
+      "reasons": [
+        "author acknowledgment"
+      ],
+      "bytes": 29795,
+      "sha256": "fcc04e3cf55513e95b8f2591b2354fd0e05ec0c801915cb34be40f4bedd86aa3"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/j1-global-response-02-preservation.json",
+      "relative_path": "public-delivery/closing/j1-global-response-02-preservation.json",
+      "reasons": [
+        "GLOBAL preservation and structural validation"
+      ],
+      "bytes": 2608,
+      "sha256": "d9defce1319e97d8805fccff986b94382e6197a55b4cbc5b94e8ca47503aa814"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/j2-b1-identity-clarification-dispatch.json",
+      "relative_path": "public-delivery/closing/j2-b1-identity-clarification-dispatch.json",
+      "reasons": [
+        "actual dispatch record"
+      ],
+      "bytes": 692,
+      "sha256": "050908c52fa613d804522d5c516e0a1d6afa64c4389f6594c0ddb1b8d89147f1"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/j2-b1-identity-clarification-message.txt",
+      "relative_path": "public-delivery/closing/j2-b1-identity-clarification-message.txt",
+      "reasons": [
+        "Literal request actually sent in the extension"
+      ],
+      "bytes": 1094,
+      "sha256": "9d1da82ab53a60cc7b789d21a25388dac0a1f11ff2853106f1e34b26ff38af7c"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/j2-b1-preservation.json",
+      "relative_path": "public-delivery/closing/j2-b1-preservation.json",
+      "reasons": [
+        "B1 original preservation and structural validation; J2 mismatch retained"
+      ],
+      "bytes": 3014,
+      "sha256": "1d19308c4df928603dbef143d54dc254d614b2dfdc2c069f998811be3b0a887e"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/j2-b1-response-original.json",
+      "relative_path": "public-delivery/closing/j2-b1-response-original.json",
+      "reasons": [
+        "author acknowledgment"
+      ],
+      "bytes": 22569,
+      "sha256": "06f91a5d0ac51ff068d75610820f7fe7571a6d769562c93016c990d286bfd4cb"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/j2-global-identity-reissue-dispatch.json",
+      "relative_path": "public-delivery/closing/j2-global-identity-reissue-dispatch.json",
+      "reasons": [
+        "actual dispatch record"
+      ],
+      "bytes": 807,
+      "sha256": "2168ff6236e25a4a91160d98e001939e5fc5ed72d3f71b23026aa37ca846c32f"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/j2-global-identity-reissue-message.txt",
+      "relative_path": "public-delivery/closing/j2-global-identity-reissue-message.txt",
+      "reasons": [
+        "Literal request actually sent in the extension"
+      ],
+      "bytes": 1620,
+      "sha256": "6f46569b3dc7c744c418626f9920022a29070e3ea4a460b528f74996f329c9f3"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/j2-global-response-01-custodian-view-limit.json",
+      "relative_path": "public-delivery/closing/j2-global-response-01-custodian-view-limit.json",
+      "reasons": [
+        "custodian status retrieval limitation, subsequently root-preserved complete original",
+        "Unique first GLOBAL original, received fragment, correction context or explicit preservation limit"
+      ],
+      "bytes": 824,
+      "sha256": "51717ee4a452c7d4b4966ac24c1bce67839524233391689ffaf6da9388b55ab3"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/j2-global-response-01-original.json",
+      "relative_path": "public-delivery/closing/j2-global-response-01-original.json",
+      "reasons": [
+        "author acknowledgment",
+        "Unique first GLOBAL original, received fragment, correction context or explicit preservation limit"
+      ],
+      "bytes": 45990,
+      "sha256": "6ed3e3e1f6af74212461ef65760e3327cd1d023c95c934521ba248bccbb4549c"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/j2-global-response-01-preservation.json",
+      "relative_path": "public-delivery/closing/j2-global-response-01-preservation.json",
+      "reasons": [
+        "earlier GLOBAL preservation and reported validation errors",
+        "Unique first GLOBAL original, received fragment, correction context or explicit preservation limit"
+      ],
+      "bytes": 41647,
+      "sha256": "228b420c393197308685b6408726e283f88de83deaa68acb2f808456f5ec097c"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/j2-global-response-01-structural-validation.json",
+      "relative_path": "public-delivery/closing/j2-global-response-01-structural-validation.json",
+      "reasons": [
+        "structural validation of unchanged invalid first J2 GLOBAL",
+        "Unique first GLOBAL original, received fragment, correction context or explicit preservation limit"
+      ],
+      "bytes": 1558,
+      "sha256": "25aca7e0e6cacfc2bbba1fe968cba7914dc90babafb6d4e10fc6de5497d86b5d"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/j2-global-response-02-original.json",
+      "relative_path": "public-delivery/closing/j2-global-response-02-original.json",
+      "reasons": [
+        "author acknowledgment"
+      ],
+      "bytes": 33793,
+      "sha256": "2a328e7d315b9aa0d53ecc0d8bb6e0b944e101e056e8db380d4cd53711c7376c"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/j2-global-response-02-preservation.json",
+      "relative_path": "public-delivery/closing/j2-global-response-02-preservation.json",
+      "reasons": [
+        "GLOBAL preservation and structural validation"
+      ],
+      "bytes": 2462,
+      "sha256": "5b0327567f94166ebc609d23b7374c86293e76458a8896e7ad751b4539051577"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/direct-reading/authorization-dispatch.json",
+      "relative_path": "public-delivery/direct-reading/authorization-dispatch.json",
+      "reasons": [
+        "prospective authorization already represented as base M052; not a new dispatch"
+      ],
+      "bytes": 1012,
+      "sha256": "fd3e78255dd9481a8b5aaf38684395d89fa7b11cd93fbf5ade3ccdc2ac53bbf4"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/direct-reading/j1-coverage-original.md",
+      "relative_path": "public-delivery/direct-reading/j1-coverage-original.md",
+      "reasons": [
+        "complete author coverage receipt"
+      ],
+      "bytes": 31076,
+      "sha256": "0447c36fc5497fd7eeaff8173f8e126627f99a5f9db692f9e6225103ce83ae50"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/direct-reading/j1-coverage-preservation.json",
+      "relative_path": "public-delivery/direct-reading/j1-coverage-preservation.json",
+      "reasons": [
+        "receipt preservation and provenance"
+      ],
+      "bytes": 975,
+      "sha256": "96b72473047b2cf91fefe897c373199778733d91f37cf957ba4655aa48b85d37"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/direct-reading/j1-receipt-hash-question-dispatch.json",
+      "relative_path": "public-delivery/direct-reading/j1-receipt-hash-question-dispatch.json",
+      "reasons": [
+        "actual dispatch record"
+      ],
+      "bytes": 567,
+      "sha256": "3204055eb2b0eb2b40539aa4b461703c9c5dcbc4bfb97b24d81d9221ffdc42f6"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/direct-reading/j1-receipt-hash-question.txt",
+      "relative_path": "public-delivery/direct-reading/j1-receipt-hash-question.txt",
+      "reasons": [
+        "Literal request actually sent in the extension"
+      ],
+      "bytes": 877,
+      "sha256": "ab3fa028c1c95168b5b311338aaa6841441c26d024e182afa7d39c2fa1f8b234"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/direct-reading/j2-coverage-original.md",
+      "relative_path": "public-delivery/direct-reading/j2-coverage-original.md",
+      "reasons": [
+        "complete author coverage receipt"
+      ],
+      "bytes": 26729,
+      "sha256": "34c96d7b4d0009bc34925b7f3fa7d532c2fccae902c114cab3492565b5292859"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/direct-reading/j2-coverage-preservation.json",
+      "relative_path": "public-delivery/direct-reading/j2-coverage-preservation.json",
+      "reasons": [
+        "receipt preservation and provenance"
+      ],
+      "bytes": 855,
+      "sha256": "7339f91e0e39036009687a0cbcc1d1fca97f1885fc24bd6660bc530ed601cc46"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/direct-reading/j2-resume-ack-original.md",
+      "relative_path": "public-delivery/direct-reading/j2-resume-ack-original.md",
+      "reasons": [
+        "author acknowledgment"
+      ],
+      "bytes": 1186,
+      "sha256": "6c956eaa8d541e0380104715b0d7f81589a11b6a57687a0c9b9ba9d509b532ed"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/direct-reading/j2-resume-dispatch.json",
+      "relative_path": "public-delivery/direct-reading/j2-resume-dispatch.json",
+      "reasons": [
+        "actual dispatch record"
+      ],
+      "bytes": 623,
+      "sha256": "e420a4b50f28db1885c9bc0cd822249e945f7ff56447115513675e4bda43e3a6"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/direct-reading/j2-resume-message.txt",
+      "relative_path": "public-delivery/direct-reading/j2-resume-message.txt",
+      "reasons": [
+        "Literal request actually sent in the extension"
+      ],
+      "bytes": 1073,
+      "sha256": "42528ac0da75e57063ccc83b3a50797a51cf54955dc8cc554c69ea928492f7e6"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/direct-reading/progress-request-dispatch.json",
+      "relative_path": "public-delivery/direct-reading/progress-request-dispatch.json",
+      "reasons": [
+        "actual dispatch record"
+      ],
+      "bytes": 610,
+      "sha256": "b0a45823bb9eacb55930414a1f788e725c84d3552bfa2ea39e898677dd98dc2f"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/direct-reading/progress-request-message.txt",
+      "relative_path": "public-delivery/direct-reading/progress-request-message.txt",
+      "reasons": [
+        "Literal request actually sent in the extension"
+      ],
+      "bytes": 395,
+      "sha256": "a063724a0c5121a59759c53386d32b8fa939667323bbbe9dd258b8c8f9e18825"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/r3-original-opinions/dispatch-events.json",
+      "relative_path": "public-delivery/r3-original-opinions/dispatch-events.json",
+      "reasons": [
+        "actual dispatch record"
+      ],
+      "bytes": 1312,
+      "sha256": "c3231079ed5690aafd21d56582d88521736d3bbd9006db233a3530cf43849947"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/r3-original-opinions/j2-dispatch-after-resume.json",
+      "relative_path": "public-delivery/r3-original-opinions/j2-dispatch-after-resume.json",
+      "reasons": [
+        "actual dispatch record"
+      ],
+      "bytes": 1326,
+      "sha256": "15e7ce0b5ced40d5bec6f55794acbd6ad6cfbd4e641f844e86bf50afdfae9c1d"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/r3-original-opinions/message.txt",
+      "relative_path": "public-delivery/r3-original-opinions/message.txt",
+      "reasons": [
+        "Literal request actually sent in the extension"
+      ],
+      "bytes": 81468,
+      "sha256": "d87008922b2153482720c2e6f0372f2ae66d176fdc3cc5689956eb9f2e3fade8"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/request-assembly/continuation/assemble-draft-v2.py",
+      "relative_path": "public-delivery/request-assembly/continuation/assemble-draft-v2.py",
+      "reasons": [
+        "Small preserved source needed to reproduce historical drafts; generated draft outputs excluded"
+      ],
+      "bytes": 18041,
+      "sha256": "d21ccb6acc663997234ca1539d82d0842bfe78b8d5b732ad12442f9b3ba5195d"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/request-assembly/continuation/assemble-draft.py",
+      "relative_path": "public-delivery/request-assembly/continuation/assemble-draft.py",
+      "reasons": [
+        "Small preserved source needed to reproduce historical drafts; generated draft outputs excluded"
+      ],
+      "bytes": 15161,
+      "sha256": "daf82eb7c482fed18e3bdf823dbcfcaac0f964669d186f5848c2a39a87289d46"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/request-assembly/continuation/assemble-final.py",
+      "relative_path": "public-delivery/request-assembly/continuation/assemble-final.py",
+      "reasons": [
+        "Final assembler or complete pinned input manifest"
+      ],
+      "bytes": 23410,
+      "sha256": "d93bc0c39af105c04a9975290cdd0df36015fd27ce20dec6f2f3d78875ab8b9f"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/request-assembly/continuation/inputs-01.json",
+      "relative_path": "public-delivery/request-assembly/continuation/inputs-01.json",
+      "reasons": [
+        "Small preserved source needed to reproduce historical drafts; generated draft outputs excluded"
+      ],
+      "bytes": 10497,
+      "sha256": "6dc8cfe3f80d156809d39794d264af0863ca3b00fc509e07dc0d0c0c42514f3d"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/request-assembly/continuation/inputs-02.json",
+      "relative_path": "public-delivery/request-assembly/continuation/inputs-02.json",
+      "reasons": [
+        "Small preserved source needed to reproduce historical drafts; generated draft outputs excluded"
+      ],
+      "bytes": 28753,
+      "sha256": "6fd1d9c941bb49998ba853068ed9e04dcbfa020b4a5166f79b7d9e536c08f1d8"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/request-assembly/continuation/inputs-final.json",
+      "relative_path": "public-delivery/request-assembly/continuation/inputs-final.json",
+      "reasons": [
+        "Final assembler or complete pinned input manifest"
+      ],
+      "bytes": 46068,
+      "sha256": "ded89826a60d08c335deb777bf61d580f644445c97589e2aaf51488d158e36cc"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/request-assembly/final/README.md",
+      "relative_path": "public-delivery/request-assembly/final/README.md",
+      "reasons": [
+        "Final representation deliverable or its custody documentation"
+      ],
+      "bytes": 3726,
+      "sha256": "04349639fbd8def2e23b7edde521ae21c6292129b6a1c6ab0796ade529b794d3"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/request-assembly/final/coverage-support.txt",
+      "relative_path": "public-delivery/request-assembly/final/coverage-support.txt",
+      "reasons": [
+        "Final representation deliverable or its custody documentation"
+      ],
+      "bytes": 326446,
+      "sha256": "54440f50786fa7ebdb67eb9b1a24ef609ff5afd3ced15cecb041ebd4bb25a6de"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/request-assembly/final/index.json",
+      "relative_path": "public-delivery/request-assembly/final/index.json",
+      "reasons": [
+        "Final representation deliverable or its custody documentation"
+      ],
+      "bytes": 235740,
+      "sha256": "505f0734fc3d2ffdc840c6f8cbcafca88afc2b5c63eed9c04754f1d200684aea"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/request-assembly/final/inputs-snapshot.json",
+      "relative_path": "public-delivery/request-assembly/final/inputs-snapshot.json",
+      "reasons": [
+        "Final representation deliverable or its custody documentation"
+      ],
+      "bytes": 46068,
+      "sha256": "ded89826a60d08c335deb777bf61d580f644445c97589e2aaf51488d158e36cc"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/request-assembly/final/request-representation.txt",
+      "relative_path": "public-delivery/request-assembly/final/request-representation.txt",
+      "reasons": [
+        "Final representation deliverable or its custody documentation"
+      ],
+      "bytes": 3519775,
+      "sha256": "e6372e3a398076620aa501593aa63ade6ad9ce7e18914f26b64f5adc8d959ad6"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/request-assembly/final/verification.json",
+      "relative_path": "public-delivery/request-assembly/final/verification.json",
+      "reasons": [
+        "Final representation deliverable or its custody documentation"
+      ],
+      "bytes": 4422,
+      "sha256": "72db1b85e1e05e390c129bc436b272aa25a998ec8e8bffd4a91ad5acec9f80ab"
+    }
+  ],
+  "selection_file_itself": {
+    "relative_path": "public-delivery/request-assembly/final/archive-selection.json",
+    "include": true,
+    "hash_instruction": "Compute its current local SHA256 and Git blob externally; no self-referential hash is embedded."
+  },
+  "required_relative_paths": [
+    "public-delivery/bounded-supplements/bounded-initializers-message.txt",
+    "public-delivery/bounded-supplements/bounded-persistence-message.txt",
+    "public-delivery/bounded-supplements/dispatch-events.json",
+    "public-delivery/bounded-supplements/j1-reading-addendum-01-original.md",
+    "public-delivery/bounded-supplements/j2-reading-addendum-01-original.md",
+    "public-delivery/bounded-supplements/parallel-reading-dispatch.json",
+    "public-delivery/bounded-supplements/parallel-reading-message.txt",
+    "public-delivery/bounded-supplements/source-c-five-inputs-message.txt",
+    "public-delivery/closing/b1-fim-direct-reading-message.txt",
+    "public-delivery/closing/b1-fim-dispatch.json",
+    "public-delivery/closing/global-fim-direct-reading-message.txt",
+    "public-delivery/closing/global-fim-dispatch.json",
+    "public-delivery/closing/j1-b1-preservation.json",
+    "public-delivery/closing/j1-b1-response-original.json",
+    "public-delivery/closing/j1-global-recovery-and-reissue-dispatch.json",
+    "public-delivery/closing/j1-global-recovery-and-reissue-message.txt",
+    "public-delivery/closing/j1-global-response-01-author-recovery-limit-message.txt",
+    "public-delivery/closing/j1-global-response-01-custodian-view-limit.json",
+    "public-delivery/closing/j1-global-response-01-fragment-1-message.txt",
+    "public-delivery/closing/j1-global-response-01-fragment-1-preservation.json",
+    "public-delivery/closing/j1-global-response-01-recovery-limit-preservation.json",
+    "public-delivery/closing/j1-global-response-02-original.json",
+    "public-delivery/closing/j1-global-response-02-preservation.json",
+    "public-delivery/closing/j2-b1-identity-clarification-dispatch.json",
+    "public-delivery/closing/j2-b1-identity-clarification-message.txt",
+    "public-delivery/closing/j2-b1-preservation.json",
+    "public-delivery/closing/j2-b1-response-original.json",
+    "public-delivery/closing/j2-global-identity-reissue-dispatch.json",
+    "public-delivery/closing/j2-global-identity-reissue-message.txt",
+    "public-delivery/closing/j2-global-response-01-custodian-view-limit.json",
+    "public-delivery/closing/j2-global-response-01-original.json",
+    "public-delivery/closing/j2-global-response-01-preservation.json",
+    "public-delivery/closing/j2-global-response-01-structural-validation.json",
+    "public-delivery/closing/j2-global-response-02-original.json",
+    "public-delivery/closing/j2-global-response-02-preservation.json",
+    "public-delivery/direct-reading/authorization-dispatch.json",
+    "public-delivery/direct-reading/j1-coverage-original.md",
+    "public-delivery/direct-reading/j1-coverage-preservation.json",
+    "public-delivery/direct-reading/j1-receipt-hash-question-dispatch.json",
+    "public-delivery/direct-reading/j1-receipt-hash-question.txt",
+    "public-delivery/direct-reading/j2-coverage-original.md",
+    "public-delivery/direct-reading/j2-coverage-preservation.json",
+    "public-delivery/direct-reading/j2-resume-ack-original.md",
+    "public-delivery/direct-reading/j2-resume-dispatch.json",
+    "public-delivery/direct-reading/j2-resume-message.txt",
+    "public-delivery/direct-reading/progress-request-dispatch.json",
+    "public-delivery/direct-reading/progress-request-message.txt",
+    "public-delivery/r3-original-opinions/dispatch-events.json",
+    "public-delivery/r3-original-opinions/j2-dispatch-after-resume.json",
+    "public-delivery/r3-original-opinions/message.txt",
+    "public-delivery/request-assembly/continuation/assemble-draft-v2.py",
+    "public-delivery/request-assembly/continuation/assemble-draft.py",
+    "public-delivery/request-assembly/continuation/assemble-final.py",
+    "public-delivery/request-assembly/continuation/inputs-01.json",
+    "public-delivery/request-assembly/continuation/inputs-02.json",
+    "public-delivery/request-assembly/continuation/inputs-final.json",
+    "public-delivery/request-assembly/final/README.md",
+    "public-delivery/request-assembly/final/archive-selection.json",
+    "public-delivery/request-assembly/final/coverage-support.txt",
+    "public-delivery/request-assembly/final/index.json",
+    "public-delivery/request-assembly/final/inputs-snapshot.json",
+    "public-delivery/request-assembly/final/request-representation.txt",
+    "public-delivery/request-assembly/final/verification.json"
+  ],
+  "frozen_dependencies_not_new_upload_requests": [
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/request-assembly/request-representation.txt",
+      "sha256": "75f60087145531b44f225c7a86d7cf2b26cf1f2366639d948c5b84a1d594f017",
+      "role": "immutable archived base prefix"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/request-assembly/index.json",
+      "sha256": "5a149468447c983c497053ca7891fb8dbb13fcad88bb25b5a5be303ea91b81b8",
+      "role": "immutable base index"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/proposed-public-packet-reading.json",
+      "sha256": "29b0947e2c1ed947737b229d12a9b54f6a9dd8722803709cb319bc61b5272283",
+      "role": "47-file allowlist control"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/response-schema.json",
+      "sha256": "91abaf96d01089ffa242f6b1fc645434080ddf258df0e9ec37dd9985c41a4a13",
+      "role": "unchanged final response schema"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/actual-contract/packet.md",
+      "sha256": "6883ae508791a068385f7f85dfa2c29512c63c94309cbc80ffd8636d2e0b6bca",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/admission-reader/packet.md",
+      "sha256": "c0cb6fb37fda7aef5515d941270e82ba7aacd679acca0974d26b9db3a03769d1",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/composed-ports/packet.md",
+      "sha256": "27bb980b19e2ab8659a317f8210f971e49c551736854b9f744a85080d4f9b90a",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/construction-readback/packet.md",
+      "sha256": "cbe6d34ea75da0db5d63f6c7149bc03f05cb87249852d43dc8185b98bee5bb9d",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/decision-provenance/packet.md",
+      "sha256": "f00b72eab982e4492953a17e8625f1640503091069675fb3ecd8be45846a38e4",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/governed-writes/packet.md",
+      "sha256": "098f96f98a8610fdf078dd5e0fcbbb609b48c104f225f9fad726bb087c090edd",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/historical-lifecycle-tests/packet.md",
+      "sha256": "f2627051bd21a11a65f83703c2d6e5480ce9501fe05033bbe0459758d97c3c15",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/historical-reader-tests/packet.md",
+      "sha256": "f8bff155d82f157ce702a543ab560032cc3b35e08ec678f787bbe0581a941f8d",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/historical-runtime-receipts/packet.md",
+      "sha256": "162cea6f3c8a833019fa76bece1ec361966f77357abfb2a84c14de9dc74fc36b",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/maintenance-implementation/packet.md",
+      "sha256": "700946cb92c7fe25878aef9f6695a2f6eda78801cebd783d6939a240ab27feac",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/native-preparation/packet.md",
+      "sha256": "8cc71082b1dd54cfb70b79a2d8f3cb8922ea9e973faaab0bea840ac774d41a5c",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/other-writers/packet.md",
+      "sha256": "140786fb3784d2ee374575e63c4f3b316ef2254e07f1476e4ad0533043380445",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/public-inventory/packet.md",
+      "sha256": "5f10a668e539215470dca1d1c4c52b5c7f90287f0dcaa3671c5c10c70e578a80",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/replay-export-ui/packet.md",
+      "sha256": "bb68656cc2346ad9272b93a3a97a169993d0bece76daa73fd1b1095f6487e6f0",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/semantic-history/packet.md",
+      "sha256": "659857e2ae4c3006b098994a4f83d69bdcff9091ed67781a5b0c3e75d1bb02f9",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/shape-state/packet.md",
+      "sha256": "7f52fa57e4d6b5f45bc3db79fe937cb2fe9dda733e7d397594d96ec835a1e6a4",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/source-bindings-01/packet.md",
+      "sha256": "8b78a0cb680b940a9d4772f8ef7f9dd5f8f76cc581de9385ed2739057d50f784",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/source-bindings-02/packet.md",
+      "sha256": "e85ebf68d582eceb6d785af8e2d06d3233138fc668636e8c6284a47b1c72c87f",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/source-bindings-03/packet.md",
+      "sha256": "2806e7c629d930ddfdcfc12f0f9c2fcd6f39f056c7d33316b52ae20b46049e61",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/source-bindings-04/packet.md",
+      "sha256": "eb072e3dbb54693df14a90cf027b3547b50274ed9aeb160f4af8e81e27b5ac0b",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/source-bindings-05/packet.md",
+      "sha256": "14bfc4b6b8e2a87aac39b10a607505481e60972556711c71f9df7876a9b8101d",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/source-capture-01/packet.md",
+      "sha256": "bec0b64250b9ee70f2abaa08ea953bf3057fecebfed09eb5542496285d9d7b9d",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/source-capture-02/packet.md",
+      "sha256": "78886a2a4a814c6d248bf96b0ff72148041d7c5447b6fe9238a729b19c5452e3",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/source-capture-03/packet.md",
+      "sha256": "ed48dce757b40dacd464fe348e69f93e08c370c1eea7ea669477915d444f4f97",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/source-capture-method/packet.md",
+      "sha256": "af993691fa2cb0389ededea14c4e8f3bca5cfcf6210a23277945c7edbb6514e0",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/transform-assembly-source/packet.md",
+      "sha256": "dcef2ad27f76bb934b574e9649429203d519e4f204d5b28b1a25903f3ddc4b65",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/transform-bodies/packet.md",
+      "sha256": "f13ea88d166044067d5ab169e3db37e967b7e0f256ee863d2d1962a5cc3ef19c",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/transform-method/packet.md",
+      "sha256": "00bd9a786b078111bd681d0dc5e5a1ab15f1868a646bc40011045e0edf9b68f9",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/transform-representation/packet.md",
+      "sha256": "cf337456aceded3e3b37f1be49ae5a124d1a6d16920dde3876e4e40cc983e3f2",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/transform-results-01/packet.md",
+      "sha256": "182d6f534909679ec69e39463d899431e5fe03eb2dd51b1be98203af8d6f57d6",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/transform-results-02/packet.md",
+      "sha256": "7f79893d24f9be7e456cb8004abb22ed5568ff5033752ff8c9b0ada743c46223",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/transform-results-03/packet.md",
+      "sha256": "9d4cdc29850c806fa02d4130e0f19d93efcaec2d48f2be1ef26c1297e5f0572c",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/transform-results-04/packet.md",
+      "sha256": "7ec3a7df9b8e424d249f1c78f0ac41c8e2ccb23404115abf5cf3a5124bbb37eb",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/transform-results-05/packet.md",
+      "sha256": "62937f7afaeebe89d54441c45bc3a7ccc0a41e2f6e03f632ffc4dfcb058d66b3",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/transform-results-06/packet.md",
+      "sha256": "8f35ebd1d9dfd5a72e9375c956683836ee43a85a31b954cf3bf5ec2e88c0808f",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/plan/part-01.md",
+      "sha256": "edb93c3b56de1f92f356bfaaf072288fde0fc9a2456df0865d9e95c8f2fd9bb6",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/plan/part-02.md",
+      "sha256": "fe3079e996806bf37f9660fb8c3131c7ff280c7a3e3b37b848a27101c77d0966",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/plan/part-03.md",
+      "sha256": "391e7da01d84b0a2ffe8271e175cb1255922a281c8ec63ff385c67dbb670bf66",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/plan/part-04.md",
+      "sha256": "4a6ef9b83dbb63cc05a959c92fe0a2e9943138b90352b20605ae408f1b817b16",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/plan/part-05.md",
+      "sha256": "4ffbaebb622a91fc37c25d0e16068e6ae45695b2ceb8e6dec0ec39a9ac8b0c75",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/plan/part-06.md",
+      "sha256": "961732aed92ef29e45f7ea3eef9fe117714f9b1811fef95e7c86e778bce54edd",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/unit-01-packet.md",
+      "sha256": "ee91a4e47487e5b96db43761481aaf3abb6330c182af9cfaa4a66f7a34b0d734",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/response-schema.json",
+      "sha256": "91abaf96d01089ffa242f6b1fc645434080ddf258df0e9ec37dd9985c41a4a13",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/batch-01-response-schema.json",
+      "sha256": "b62a7101da3d53d410fc5d9c580d3f4cc497a8c87e7d81b754edfc2bcbe86725",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/request.md",
+      "sha256": "a1a7a49c9045368a2dcc279478a43820d241a4af5296949f07b2df3a171b0c5c",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/criterion-closing-cadence.md",
+      "sha256": "3ad501d46b1c962052074bf034f69773f7886cfebaef7b7a4f98e5be15c4ed14",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/whole-unit-transport.md",
+      "sha256": "232115ee1c54fa4946b2bf8b3f26e67dddbe278f643aeff7e4461b82967fe932",
+      "role": "already frozen authorized public source"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/r3-original-opinions/packet.md",
+      "sha256": "1e1bfa420b4188312e6614825a86eec44598bc51c116a777a8a25c0028a0a485",
+      "role": "already frozen supplementary public packet"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/bounded-persistence/packet.md",
+      "sha256": "e0bf13ddb8302dbc53e7651e6122565c105937975119e475ed5bdaafaaf7b664",
+      "role": "already frozen supplementary public packet"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/bounded-initializers/packet.md",
+      "sha256": "35d6cce065e23f5576b1a6ded2aa19e3c9428584964a8a6e04fa35e3e0d08f57",
+      "role": "already frozen supplementary public packet"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/source-c-five-inputs/packet.md",
+      "sha256": "06785f83e4faad292cd6c70fc39e0c73c170756a3aed693f1f7328e560012a82",
+      "role": "already frozen supplementary public packet"
+    }
+  ],
+  "excluded_from_required_upload": [
+    {
+      "paths": [
+        "public-delivery/request-assembly/continuation/draft-01/",
+        "public-delivery/request-assembly/continuation/draft-02/"
+      ],
+      "reason": "Generated intermediate drafts, reproducible from preserved draft scripts and inputs; not used as final --request."
+    },
+    {
+      "paths": [
+        "public-delivery/request-assembly/continuation/inputs-final-preparation.json",
+        "public-delivery/request-assembly/continuation/post-preparation-events-01.json"
+      ],
+      "reason": "Intermediate assembly preparations; all actual request facts are incorporated into inputs-final.json."
+    },
+    {
+      "paths": [
+        "public-delivery/closing/b1-fim-message.txt",
+        "public-delivery/closing/global-fim-message.txt"
+      ],
+      "reason": "Superseded prepared-only old no-tools closing envelopes; never sent."
+    },
+    {
+      "paths": [
+        "public-delivery/whole-units/ prepared-only B2/B3/B4 envelopes",
+        "public-delivery/ prepared-only unsent blocks and FIMs"
+      ],
+      "reason": "Only actual messages represented in the catalogs are selected; prepared bytes are not fabricated as deliveries."
+    }
+  ],
+  "native_operation_artifacts": "Excluded from this custodian selection; root adds its actual binding/admission/guard/state artifacts separately.",
+  "source_or_original_deleted": false,
+  "host_payload_attestation": false,
+  "counts": {
+    "selected_existing_files": 62,
+    "required_files_including_selection": 63,
+    "actual_message_events": 125,
+    "selected_valid_GLOBAL_originals": 2
+  }
+}

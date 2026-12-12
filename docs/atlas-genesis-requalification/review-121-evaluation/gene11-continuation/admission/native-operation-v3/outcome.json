@@ -1,0 +1,27 @@
+{
+  "schema": "genesis.gene11-native-admission-outcome/v1",
+  "started_at_utc": "2026-12-12T05:37:13.845692+00:00",
+  "completed_at_utc": "2026-12-12T05:38:58.599036+00:00",
+  "exit_code": 0,
+  "candidate_id_expected": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "generation_expected": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+  "native_admission_success": true,
+  "stdout": {
+    "path": "stdout-original.json",
+    "bytes": 880,
+    "sha256": "429cee158ba393b4ba13203e8a1a9c4927abce1762a0911d8551230b07d5feb2"
+  },
+  "stderr": {
+    "path": "stderr-original.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "recording_error": null,
+  "result_kind": "evaluation-admission-attempt",
+  "candidate_id_observed": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "generation_observed": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+  "ownership_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+  "consumer_operations_executed_by_this_command": 0,
+  "final_obligations": "ALL_51_PENDING_FINAL_EVIDENCE",
+  "limits": "The native route performs its own internal ownership checks. They are not the fourteen independent consumer cases. Native refusal or partial effects remain preserved; no policy reset, forced emission or automatic retry."
+}

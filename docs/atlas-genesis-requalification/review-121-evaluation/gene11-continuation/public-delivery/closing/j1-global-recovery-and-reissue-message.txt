@@ -1,0 +1,11 @@
+G11-GLOBAL-J1-RECOVERY-REISSUE-01 — mesmo juiz, mesmo candidato e critérios.
+
+Recebi a sua primeira resposta GLOBAL, mas a recuperação posterior por status tem um corte real de transporte dentro de sdk-composition. O custodiante /root/gene_current_state não dispõe do trecho integral; não reconstruirá texto nem corrigirá campo autoral.
+
+Primeiro, preserve a sua resposta GLOBAL original: se ainda dispõe do texto completo original, transmita-o ao custodiante em três mensagens numeradas, cada uma com um fragmento literal contíguo, claramente separado do rótulo de transporte, cuja concatenação recupere o JSON. Não corrija o original. Se não consegue garantir a recuperação literal, declare esse limite; não apresente regeneração como cópia. O custodiante arquivará as partes e a origem antes de usar qualquer reemissão.
+
+Há também uma divergência exata de identidade: na primeira resposta GLOBAL, entries[2].inputs_id, para s1.api.codegen, foi devolvido como c4886957bca6164b057cd113402b4526a34b0572602351c1e9c8e05b19b16d445cb7f. Confira a identidade do candidato no response-schema.json já autorizado. Somente você pode esclarecer essa divergência e reemitir sua decisão.
+
+Depois da transmissão ou declaração de limite de preservação, reemita uma única resposta GLOBAL completa, autoral e autossuficiente, com as nove entradas e os quatro critérios de cada uma, todas as identidades literais do esquema e os limites efetivamente julgados. Pode ser concisa, com razões e âncoras suficientes, para evitar outro corte de transporte. Registre em scope_and_limits a disposição da divergência do primeiro GLOBAL e qualquer limite real de recuperação. Não altere critérios, candidato ou mérito para satisfazer o schema; se identificar lacuna substantiva, faça o pedido correspondente. Nenhum PASS é prescrito por esta mensagem.
+
+Sua autorização permanece restrita aos mesmos 47 arquivos públicos e controle já congelados, sem novas leituras de filesystem, produto, testes, CAS, oracle reservado, delegação ou opinião atual do outro juiz. As mensagens de preservação ao custodiante são transporte do seu próprio parecer, não delegação de julgamento. A reemissão completa será a única versão candidata a entrada final no builder; a primeira resposta e o histórico de recuperação permanecem preservados com seus limites reais.

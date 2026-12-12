@@ -1,0 +1,45 @@
+{
+  "artifact": "Separate custodian structural validation of root-preserved J2 GLOBAL01",
+  "original": {
+    "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/j2-global-response-01-original.json",
+    "bytes": 45990,
+    "sha256": "6ed3e3e1f6af74212461ef65760e3327cd1d023c95c934521ba248bccbb4549c"
+  },
+  "preservation_record": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/j2-global-response-01-preservation.json",
+  "original_unchanged": true,
+  "validation_scope": "JSON schema and exact identities only; no custodian semantic vote",
+  "validator": "jsonschema.Draft202012Validator",
+  "schema_valid": false,
+  "full_schema_error_count": 1,
+  "author_DECISION_branch_errors": [
+    {
+      "path": [
+        "entries",
+        1,
+        "result"
+      ],
+      "validator": "const",
+      "expected": "22698c411e2f200afe3a20efe6ad8b06eda8d0389beae031437d77bc67572866",
+      "actual": "22698c411e2f200afe3a20efe6ad8b06eda8d06eda8d0389beae031437d77bc67572866"
+    }
+  ],
+  "identity_constants_checked": 36,
+  "identity_mismatches": [
+    {
+      "path": [
+        "entries",
+        1,
+        "result"
+      ],
+      "expected": "22698c411e2f200afe3a20efe6ad8b06eda8d0389beae031437d77bc67572866",
+      "actual": "22698c411e2f200afe3a20efe6ad8b06eda8d06eda8d0389beae031437d77bc67572866",
+      "matches": false
+    }
+  ],
+  "entries": 9,
+  "cells": 36,
+  "author_verdict": "PASS",
+  "requests_for_evidence": 0,
+  "native_builder_input": false,
+  "fields_corrected_by_custodian": false
+}

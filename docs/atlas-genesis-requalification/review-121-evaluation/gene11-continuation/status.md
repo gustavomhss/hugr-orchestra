@@ -1,26 +1,26 @@
 # Estado da continuação de gene11
 
-## Leitura correta do progresso
+## Marco alcançado
 
-A contagem 9/69 é de novas revisões documentais favoráveis em S1. Os 69/69 candidatos S1 já estão escritos e mecanicamente conferidos. S2, S3 e S4 também têm preparação concluída para seus 13, 11 e 15 candidatos, respectivamente: 108 candidatos preparados entre essas quatro frentes. Há testes e evidências anteriores preservados. O quadro detalhado e suas fontes estão em [progress-accounting.md](progress-accounting.md).
+**O lote de nove entradas foi admitido de fato no ambiente isolado.** O runtime terminou com código 0, aprovou os quatro controles nativos e confirmou a emissão. Dois pareceres finais completos sustentam o lote: 36 células PASS por juiz, 72 no total, com identidades exatas e nenhum pedido de evidência aberto.
 
-A estimativa de que restaria necessariamente mais de 30% foi retirada: esses contadores não medem esforço ou tempo restante. A preparação acumulada e a aceitação final são etapas diferentes, ambas visíveis no acompanhamento.
+O resultado e suas fontes estão em [admission/result.md](admission/result.md). As três tentativas estão preservadas: v1 recusada por omissão do ator na invocação, v2 retida por ratificação ausente e v3 concluída após ratificação nominal explícita do principal. Não houve mudança da política, do candidato, do runtime ou dos votos.
 
-## Já realizado
+**Fechamento deste bloco:** falta arquivar o snapshot final e registrar o guard canônico no CI Linux. O guard anterior de a44314 continua válido apenas para aquele snapshot.
 
-- Recuperação do acervo original de 190 corpos e roteamento incremental por fonte/alteração/dependência.
-- Preparação de todos os 69 candidatos S1, com 361 patches, 2.787 referências e 121 dependências reconciliados; nove corpos com novas revisões documentais favoráveis.
-- Preparação de 13 candidatos S2, 11 S3 e 15 S4 e conferência dos respectivos pacotes. S2 possui 131 testes selecionados aprovados; S4 possui 78, nos escopos e commits próprios.
-- Runtime existente preparado em CI Linux, candidato atual de nove entradas materializado e armazenamento isolado inicializado.
-- Fontes complementadas e evidências públicas congeladas para a revisão atual. Transporte manual encerrado após DECISION-PROVENANCE para J1 e PUBLIC-INVENTORY para J2. O usuário autorizou prospectivamente os mesmos dois revisores a ler diretamente os 47 arquivos públicos congelados. Ambos receberam essa autorização e estão examinando a evidência; os recibos reais de leitura e as decisões finais ainda são necessários. O pedido atual é concluir a admissão isolada do lote (bloco 1); os 14 consumidores ficam para o passo seguinte.
-- Último guard efetivamente executado: sucesso no snapshot a44314d56489f240223333688a731ad5da79c690, 78 regras, zero bloqueios, quatro avisos, zero erros. Não é um resultado para os commits posteriores.
+## Trabalho acumulado aproveitado
 
-## Ainda falta
+- Acervo original de 190 corpos recuperado.
+- Todos os 69 candidatos S1 preparados, com 361 patches, 2.787 referências e 121 dependências reconciliados.
+- Preparação de 13 candidatos S2, 11 S3 e 15 S4: 108 candidatos preparados entre S1–S4. S2 tem 131 testes selecionados aprovados e S4 tem 78, nos seus próprios escopos e commits históricos.
+- Nove corpos com revisões documentais favoráveis, agora com a admissão isolada deste lote também concluída.
 
-1. Fechar as decisões dos quatro critérios de admissão atuais: transformação, correspondência com as fontes, escopo semântico e isolamento.
-2. Após duas decisões finais suficientes, admitir o candidato no ambiente isolado pela rota existente.
-3. Executar os 14 casos previstos com consumidores independentes e avaliar os resultados. Para este candidato, executados: zero.
-4. Resolver falhas/lacunas materiais e comprovar os 51 critérios finais ainda pendentes, reaproveitando toda evidência aplicável.
-5. Concluir a revisão incremental e as etapas operacionais das demais frentes usando os materiais que já estão preparados.
+O detalhamento e suas fontes estão em [progress-accounting.md](progress-accounting.md). A contagem 9/69 mede o alcance documental desta rodada; não mede esforço global. A estimativa anterior de mais de 30% restante foi retirada, sem substituição por outra porcentagem sem base.
 
-O próximo marco de entrega é o primeiro lote admitido e exercitado nos casos previstos. Não há PR, merge ou ativação de produção autorizado nesta campanha.
+## Próximas etapas
+
+1. Executar os 14 casos de consumidores independentes previstos para este candidato; executados até aqui: zero. Esse é o próximo bloco.
+2. Resolver falhas ou lacunas materiais e comprovar as 51 obrigações finais, ainda pendentes de evidência própria.
+3. Concluir a revisão incremental e as etapas operacionais das demais frentes, aproveitando os materiais e provas aplicáveis já preparados.
+
+A admissão atual é isolada. Não houve PR, merge ou ativação de produção.

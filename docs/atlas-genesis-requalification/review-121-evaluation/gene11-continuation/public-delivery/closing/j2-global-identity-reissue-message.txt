@@ -1,0 +1,7 @@
+G11-GLOBAL-J2-IDENTITY-REISSUE-01 — mesmo juiz, mesmo candidato e critérios.
+
+Sua primeira resposta GLOBAL permanece autoral e será preservada integralmente com os erros, sem emenda de terceiros. A validação de identidade encontrou divergência em entries[1].result, s1.api.client-projection: a resposta contém 22698c411e2f200afe3a20efe6ad8b06eda8d06eda8d0389beae031437d77bc67572866. Confira a constante exata no response-schema.json já autorizado e esclareça a diferença na própria resposta. O GLOBAL01 não será usado como binding válido.
+
+Reemita uma única resposta GLOBAL completa, autoral e autossuficiente, com as nove entradas e seus quatro critérios, todas as identidades literais conferidas no esquema e os limites efetivamente julgados. Use razões e âncoras concisas e suficientes para evitar cortes de transporte, conservando os critérios e as qualificações materiais. Registre em scope_and_limits a disposição da divergência do primeiro GLOBAL e da correção anterior de B1. Não altere o mérito para satisfazer o schema; se houver lacuna substantiva, formule o pedido correspondente. Nenhum PASS é prescrito.
+
+A autorização permanece nos mesmos 47 arquivos públicos e controle, sem novas leituras de filesystem, produto, testes, CAS, oracle reservado, delegação ou opinião atual do outro juiz. Leitura e parsing do esquema para conferir suas constantes são permitidos; não execute o builder nem código do produto. A reemissão completa, após validação, será a única candidata a entrada final do builder; as versões anteriores e este pedido permanecem no histórico.

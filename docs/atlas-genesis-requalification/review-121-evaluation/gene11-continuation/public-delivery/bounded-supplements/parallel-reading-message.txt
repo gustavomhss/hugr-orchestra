@@ -1,0 +1,5 @@
+Continue a análise no mesmo contexto, lendo somente os suplementos literais que efetivamente chegaram à sua fila. R3 foi enviado separadamente; os três complementos de persistência, inicialização e correlação com C estão sendo entregues. Não presuma a recepção de unidade que ainda não consta das suas mensagens.
+
+Aproveite esta etapa para examinar o conteúdo já recebido e registrar de forma breve sua cobertura adicional, eventual corte ou evidência ainda decisiva. Não preencha células ADMIT antes do FIM correspondente, que a raiz enviará separadamente após concluir todos os despachos. Não é necessário repetir o recibo longo dos 47 arquivos. Se houver pergunta dirigida ao seu próprio recibo, responda como adendo preservando o original.
+
+A autorização de ferramentas continua limitada ao controle e aos mesmos 47 arquivos públicos; os suplementos novos são conteúdo literal destas mensagens, sem autorização para abrir os caminhos que citam. Mesmos candidatos, critérios e restrições: nenhuma opinião atual do outro juiz, oracle/CAS, edição, produto/testes ou delegação.

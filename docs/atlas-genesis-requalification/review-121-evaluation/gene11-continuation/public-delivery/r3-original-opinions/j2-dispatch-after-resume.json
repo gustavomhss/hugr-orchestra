@@ -1,0 +1,26 @@
+{
+  "unit": "B4.R3-ORIGINAL-OPINIONS",
+  "recorded_at_utc": "2026-12-12T04:36:14.049265+00:00",
+  "freeze": "f107946e146fb3bcdec40bed1262b4683eeebd57",
+  "later_authorization_freeze": "fc7c2d904f7e3c0682878f2ac725bef8650580e3",
+  "sender": "/root/gene_current_state",
+  "recipient": "/root/gene11_admit_j2",
+  "operation": "collaboration.send_message",
+  "tool_result": "Returned without error",
+  "message": {
+    "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/r3-original-opinions/message.txt",
+    "bytes": 81468,
+    "sha256": "d87008922b2153482720c2e6f0372f2ae66d176fdc3cc5689956eb9f2e3fade8"
+  },
+  "representation_basis": "Saved local literal envelope manually transcribed in the tool call; no host payload export or hash attestation. Local source reads were retrieved in four slices after two tool-display truncations; those local truncations were not sent to the reviewer.",
+  "author_ack": "PENDING",
+  "incorporation_ack": "PENDING",
+  "previous_attempt": {
+    "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/r3-original-opinions/dispatch-events.json",
+    "state": "Earlier J2 attempt aborted before dispatch; original record preserved"
+  },
+  "J1_resent": false,
+  "FIM_sent": false,
+  "followup_task_used": false,
+  "host_payload_attestation": false
+}

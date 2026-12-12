@@ -1,0 +1,89 @@
+{
+  "reviewer": "/root/gene11_admit_j2",
+  "recorded_at_utc": "2026-12-12T04:59:05.057580+00:00",
+  "original": {
+    "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/j2-b1-response-original.json",
+    "bytes": 22569,
+    "sha256": "06f91a5d0ac51ff068d75610820f7fe7571a6d769562c93016c990d286bfd4cb"
+  },
+  "source": "Complete author FINAL_ANSWER in agent_status.completed returned by collaboration.list_agents at exact /root/gene11_admit_j2; complete JSON tail visible, with no truncation marker.",
+  "preservation": "Verbatim visible JSON transcribed, with one file-terminal newline added. The shortened boundaries result remains exactly as authored; no reserialization, field correction, or reconstructed judgment.",
+  "terminal_newline_added": true,
+  "complete_response_visible": true,
+  "host_payload_attestation": false,
+  "forwarded_to_peer": false,
+  "structural_validation": {
+    "schema_path": "/workspace/scratch/da364b89d40c/gene11-continuation/batch-01-response-schema.json",
+    "schema_bytes": 28099,
+    "schema_sha256": "b62a7101da3d53d410fc5d9c580d3f4cc497a8c87e7d81b754edfc2bcbe86725",
+    "validator": "jsonschema.Draft202012Validator",
+    "remote_refs": false,
+    "full_schema_valid": false,
+    "top_level_error_keywords": [
+      "oneOf"
+    ],
+    "selected_author_response_mode": "DECISION",
+    "selected_branch": 0,
+    "selected_branch_errors": [
+      {
+        "path": [
+          "entries",
+          0,
+          "result"
+        ],
+        "schema_path": [
+          "properties",
+          "entries",
+          "prefixItems",
+          0,
+          "properties",
+          "result",
+          "const"
+        ],
+        "keyword": "const",
+        "expected": "d4dccaaa5054fe6fd867a98a938fa305e131d4f96ef771800adc2b08e4e07a78",
+        "actual": "d4dccaaa5054fe6fd867a98a938fa305e131800adc2b08e4e07a78",
+        "message": "'d4dccaaa5054fe6fd867a98a938fa305e131d4f96ef771800adc2b08e4e07a78' was expected"
+      }
+    ],
+    "selected_branch_valid": false,
+    "entries": 9,
+    "cells": 9,
+    "author_verdict_values": [
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS"
+    ],
+    "evidence_requests": 0,
+    "scope": "Schema and exact constants only; no semantic vote by custodian"
+  },
+  "exact_binding_check": {
+    "fields_compared": 36,
+    "mismatches": [
+      {
+        "path": [
+          "entries",
+          0,
+          "result"
+        ],
+        "entry_key": "s1.api.boundaries",
+        "actual": "d4dccaaa5054fe6fd867a98a938fa305e131800adc2b08e4e07a78",
+        "expected": "d4dccaaa5054fe6fd867a98a938fa305e131d4f96ef771800adc2b08e4e07a78",
+        "actual_length": 54,
+        "expected_length": 64
+      }
+    ],
+    "valid": false,
+    "original_values_modified": false
+  },
+  "requires_author_clarification": true,
+  "not_an_exact_valid_B1_binding": true,
+  "product_or_reviewed_code_executed": false,
+  "FIM_GLOBAL_sent_by_custodian": false
+}

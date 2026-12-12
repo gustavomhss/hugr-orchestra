@@ -1,190 +1,77 @@
 {
-  "schema": "genesis-continuation-state/v1",
-  "recorded_at_utc": "2026-12-12T03:56:42.583300+00:00",
+  "schema": "genesis-continuation-state/v2",
+  "recorded_at_utc": "2026-12-12T05:40:27.273810+00:00",
   "execution_id": "gene11-continuation",
   "repository": "gustavomhss/hugr-orchestra",
   "branch": "genesis-requalification",
-  "previous_head": "03d361cd1c6b35ed1486cd2ff57fcf2f291ba3be",
+  "archive_parent": "fc7c2d904f7e3c0682878f2ac725bef8650580e3",
+  "current_phase": "BLOCK_1_NATIVE_ADMITTED_CANONICAL_GUARD_PENDING",
+  "user_requested_block": "1: actual isolated admission of the current nine-entry batch",
   "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
   "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
   "C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
   "R": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
   "source_archive": "d91404cfda86e28f2233a0673517f737591b2af0",
-  "new_reviewers": [
+  "reviewers": [
     "/root/gene11_admit_j1",
     "/root/gene11_admit_j2"
   ],
   "public_custodian": "/root/gene_current_state",
   "previous_workspace": "/workspace/scratch/c9b200e3f6e3",
   "current_workspace": "/workspace/scratch/da364b89d40c",
-  "B1_01": {
-    "state": "TRANSPORT_COMPLETE_TWO_AUTHORED_SUBSCOPE_REVIEWS_PRESERVED",
-    "record": "public-delivery/unit-01/completion-record.json",
-    "criterion_cell_decisions": 0,
-    "j1_requests": 9,
-    "j2_requests": 7
-  },
-  "B1_PLAN": {
-    "state": "ALL_SIX_PARTS_DELIVERED_AND_ACKNOWLEDGED",
-    "freeze": "94df8b10347562e0c2953d829066b1e90adefb31",
-    "source_bytes": 107581,
-    "source_sha256": "fcc98d4800e4bc513f4cc31bef26eebb9dc1a8aab4ed00928d9656707250a143",
-    "record": "public-delivery/plan/completion-record.json",
-    "transcription_correction": "J2 part 4 original preserved; explicit correction acknowledged; no host-byte attestation."
-  },
-  "B1_ADMISSION_READER": {
-    "state": "TRANSPORT_COMPLETE_TWO_AUTHORED_SUBSCOPE_REVIEWS_PRESERVED",
-    "freeze": "51ea00880f4337239778ffcc5b756d58f41b416d",
-    "sections": 13,
-    "blocks": 4,
-    "packet_sha256": "c0cb6fb37fda7aef5515d941270e82ba7aacd679acca0974d26b9db3a03769d1",
-    "record": "public-delivery/admission-reader/completion-record.json"
-  },
-  "remaining_prepared_units": [
-    "maintenance-implementation",
-    "historical-reader-tests",
-    "historical-lifecycle-tests",
-    "historical-runtime-receipts",
-    "public-inventory",
-    "decision-provenance",
-    "construction-readback"
-  ],
-  "historical_support": "Frozen original tests, assertions, reuse records and runtime receipts. No new product tests requested.",
-  "B2_B3_B4": {
-    "B2": {
-      "freeze": "a44314d56489f240223333688a731ad5da79c690",
-      "prepared_units": 10,
-      "dispatched": false
+  "final_review": {
+    "reviewers": [
+      "/root/gene11_admit_j1",
+      "/root/gene11_admit_j2"
+    ],
+    "entries": 9,
+    "criteria_per_entry": 4,
+    "cells_per_reviewer": 36,
+    "total_pass_cells": 72,
+    "open_evidence_requests": 0,
+    "selected_responses": [
+      {
+        "path": "public-delivery/closing/j1-global-response-02-original.json",
+        "bytes": 29795,
+        "sha256": "fcc04e3cf55513e95b8f2591b2354fd0e05ec0c801915cb34be40f4bedd86aa3"
+      },
+      {
+        "path": "public-delivery/closing/j2-global-response-02-original.json",
+        "bytes": 33793,
+        "sha256": "2a328e7d315b9aa0d53ecc0d8bb6e0b944e101e056e8db380d4cd53711c7376c"
+      }
+    ],
+    "binding": {
+      "path": "admission/binding-v1/binding.json",
+      "bytes": 15878,
+      "sha256": "5743b7568a233dd54b3717bcd1c720e57a51d9699e7fb06606dee4ea83b4e7ae"
     },
-    "B3": {
-      "freeze": "1a0547e333ffdad63bfd35b5a4399b51c05a2171",
-      "prepared_units": 9,
-      "dispatched": false
+    "request_representation": {
+      "path": "public-delivery/request-assembly/final/request-representation.txt",
+      "bytes": 3519775,
+      "sha256": "e6372e3a398076620aa501593aa63ade6ad9ce7e18914f26b64f5adc8d959ad6"
     },
-    "B4": {
-      "freeze": "1a0547e333ffdad63bfd35b5a4399b51c05a2171",
-      "prepared_units": 1,
-      "dispatched": false
-    },
-    "scope": "Existing public literal evidence and source spans, packaging verified; no new product or evidence-source execution."
+    "outgoing_events_preserved": 125,
+    "authorized_public_files": 47,
+    "strict_builder_created_votes": 0
   },
-  "admit_cells_decided": 0,
-  "admissions": 0,
+  "admit_cells_decided": 72,
+  "admit_cells_pass": 72,
+  "admissions": 1,
+  "admitted_entries": 9,
+  "native_admission_attempts": 3,
+  "native_admission_result": "admission/result.json",
+  "ownership_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
   "consumers": 0,
+  "consumer_cases_next_block": 14,
   "final_obligations": "ALL_51_PENDING_FINAL_EVIDENCE",
   "guard": {
-    "schema": "genesis.canonical-guard-receipt/v1",
-    "repository": "gustavomhss/hugr-orchestra",
-    "tested_commit": "a44314d56489f240223333688a731ad5da79c690",
-    "control_branch": "genesis-guard-gene10",
-    "control_commit": "8eafd518ade2ed44ae4b1fb467c2a5a5eb7316e5",
-    "workflow_blob": "7e20e7da7d63d2647ec35c3544a3476b9c79d439",
-    "run_id": 48917525982,
-    "job_id": 150448150701,
-    "source_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/48917525982",
-    "conclusion": "success",
-    "runner": "ubuntu-24.04",
-    "bun_version": "1.3.14",
+    "status": "PENDING_ONE_CANONICAL_LINUX_RUN_AFTER_ARCHIVE",
     "command": "bun run check:guards --base origin/dev",
-    "observed_origin_dev": "eab4e20c9a717d1647e1123dcb6d3df5f48f242a",
-    "merge_base": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
-    "rules": 78,
-    "changed_paths": 714,
-    "gates": 0,
-    "warnings": 4,
-    "errors": 0,
-    "warning_scopes": [
-      "Existing large native-api-preparation/input-materialization.json",
-      "Existing large native-api-preparation/intake.json",
-      "Exact frozen supplement-01/delivery/packet.md over 1 MB",
-      "Archived pinned ownership-evaluation-policy.ts line 67 double cast; original source is preserved"
-    ],
-    "log": {
-      "bytes": 198817,
-      "sha256": "de8bd88c55ea026f8ed11c25516c8151a1f43d60e578e27450624ab9547fc46b",
-      "representation": "Exact saved UTF-8 decoded job log returned by GitHub MCP; raw network byte representation not claimed.",
-      "source_job_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/48917525982/job/150448150701"
-    },
-    "scope": "Canonical repository guard for the exact checkout only. Not product tests, semantic approval, admission or consumer execution. Later receipt-only commits do not inherit an exact-tip test claim.",
-    "labels_or_bypasses_added": false,
-    "product_tests_run_locally": false
+    "previous_tested_commit": "a44314d56489f240223333688a731ad5da79c690",
+    "previous_success_not_extended": true
   },
-  "restricted_paths_never_read_by_root": [
-    "/workspace/scratch/c9b200e3f6e3/private-review121",
-    "private R3 oracle",
-    "old gene9/_work/review118-private",
-    "private oracle CAS body"
-  ],
-  "permissions": "No PR, merge or production activation. Public evidence commits and isolated governed operations remain authorized; product tests only in Linux CI. Never replace a judge veto, fabricate votes or promote partial results.",
-  "next": "Complete the same-pair B1 source coverage and coordinate criterion closing. Retain requests depending on B2/B3 rather than invent PASS. Then complete remaining evidence and obtain two actual final 36-cell decisions before any binding or isolated admission.",
-  "B1_CONTRACT": {
-    "state": "DELIVERED_AND_ACKNOWLEDGED_BOTH",
-    "freeze": "6e2e2ff19cc2bf583fff52a2cf6bf8b62863260d",
-    "record": "public-delivery/actual-contract/completion-record.json"
-  },
-  "maintenance_implementation": {
-    "freeze": "1b4ee507ac1d4c3ca21969bffa235d1f6bdd26de",
-    "files": [
-      "evaluation-rebuild.ts",
-      "ownership-rebuild.ts",
-      "ownership/update-plan.ts"
-    ],
-    "reason": "Existing tests imported implementations missing from original selected supplement. Exact R files fetched and compared to installed source; zero product changes.",
-    "request_revision": "Removed current-peer request attribution before dispatch; original source literals unchanged."
-  },
-  "transport_division": "Custodian /root/gene_current_state now owns both remaining literal deliveries, preserving independent opinions; root suspended judge sends after native-preparation J2 block3 and owns evidence preparation/archive and closing coordination.",
-  "B1_SHAPE_STATE": {
-    "state": "TRANSPORT_COMPLETE_TWO_AUTHORED_SUBSCOPE_REVIEWS_PRESERVED",
-    "record": "public-delivery/shape-state/completion-record.json",
-    "criterion_cell_decisions": 0
-  },
-  "B1_COMPOSED_PORTS": {
-    "state": "TRANSPORT_COMPLETE_TWO_AUTHORED_SUBSCOPE_REVIEWS_PRESERVED",
-    "record": "public-delivery/composed-ports/completion-record.json",
-    "criterion_cell_decisions": 0
-  },
-  "B1_NATIVE_PREPARATION": {
-    "state": "TRANSPORT_COMPLETE_ACKNOWLEDGED_BOTH_NO_INTERMEDIATE_FIM",
-    "record": "public-delivery/native-preparation/completion-record.json",
-    "criterion_cell_decisions": 0
-  },
-  "B1_remaining_transport_units": [
-    "historical-runtime-receipts",
-    "public-inventory",
-    "decision-provenance",
-    "construction-readback"
-  ],
-  "B1_in_progress": {
-    "transport_state": "REMAINING_B1_WHOLE_UNITS_IN_DELIVERY",
-    "completed_since_other_writers": [
-      "maintenance-implementation",
-      "historical-reader-tests",
-      "historical-lifecycle-tests"
-    ],
-    "next_unit": "historical-runtime-receipts",
-    "FIM_B1_sent": false,
-    "criterion_cell_decisions": 0
-  },
-  "construction_readback": {
-    "freeze": "ba19263bd53e91116585212b0329e28f292084ed",
-    "packet_bytes": 84496,
-    "packet_sha256": "cbe6d34ea75da0db5d63f6c7149bc03f05cb87249852d43dc8185b98bee5bb9d",
-    "state": "PREPARED_FROZEN_NOT_DISPATCHED",
-    "source_identity": "Exact R bytes fetched from GitHub and equal to installed sources; fills declared compose.ts/store.ts omissions and supplies read-access/claim-receipt/awareness-store."
-  },
-  "cadence": {
-    "B1_note_freeze": "1017de48912c07cd0e1bafaafe64496bba7b7028",
-    "B1_note_acknowledged_both": true,
-    "remaining_criteria_note_freeze": "1a0547e333ffdad63bfd35b5a4399b51c05a2171",
-    "remaining_criteria_note_delivered": false,
-    "intermediate_subunit_reports": "No further per-unit FIM/report; criterion/global closure retains every original acceptance requirement."
-  },
-  "documentary_scope": {
-    "supported_unique_bodies": 9,
-    "S1_bodies_in_scope": 69,
-    "operational_qualification": false,
-    "runtime_successor_documents_prepared": 10
-  },
+  "previous_guard_receipt": "ci/a44314/receipt.json",
   "progress_accounting": {
     "correction": "9/69 is current S1 documentary-pair count, not global work completion. Earlier more-than-30-percent remaining inference withdrawn.",
     "S1_prepared": 69,
@@ -200,40 +87,66 @@
     "source_note": "progress-accounting.md",
     "reuse_rule": "Review changed claims and affected dependency scope; preserve supported historical content and applicable evidence."
   },
-  "user_requested_block": "Block 1: complete isolated admission of the current nine entries; do not run the 14 consumers in this step.",
-  "whole_unit_transport": {
-    "freeze": "386a8e80f5c0dc0cb08887ecf8e89b5e474eae8d",
-    "units_prepared": 24,
-    "replaces_prepared_old_blocks": 83,
-    "maximum_message_bytes": 85378,
-    "literal_sources_unchanged": true,
-    "new_acks_required": true
+  "documentary_scope": {
+    "supported_unique_bodies": 9,
+    "S1_bodies_in_scope": 69,
+    "isolated_current_batch_admitted": true,
+    "independent_consumers_executed": 0,
+    "final_operational_qualification": false
   },
-  "closings_prepared": {
-    "freeze": "03d361cd1c6b35ed1486cd2ff57fcf2f291ba3be",
-    "B1": "public-delivery/closing/b1-fim-direct-reading-message.txt",
-    "global": "public-delivery/closing/global-fim-direct-reading-message.txt",
-    "state": "NOT_SENT"
+  "public_reading_authorization": "public-reading-authorization.json",
+  "request_assembly": "public-delivery/request-assembly/final/index.json",
+  "history": {
+    "previous_status_commit": "fc7c2d904f7e3c0682878f2ac725bef8650580e3",
+    "previous_status_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/execution-state.json",
+    "native_attempts": [
+      {
+        "attempt": 1,
+        "outcome": {
+          "path": "admission/native-operation-v1/outcome.json",
+          "bytes": 1272,
+          "sha256": "d38050148ef06361e6ab7978e53fba98800dcea3d0b3ab0ca35f332083800ea1"
+        },
+        "exit_code": 1,
+        "native_admission_success": false,
+        "result_kind": null,
+        "started_at_utc": "2026-12-12T05:25:06.993471+00:00",
+        "completed_at_utc": "2026-12-12T05:25:07.281529+00:00",
+        "reason": "Actor omitted from invocation; evaluation-policy-actor-scope."
+      },
+      {
+        "attempt": 2,
+        "outcome": {
+          "path": "admission/native-operation-v2/outcome.json",
+          "bytes": 1213,
+          "sha256": "b0e9fc2830e6ba1e0bd239446ed56623a3da8ed8e4ab1d9054ecfbf86fae843f"
+        },
+        "exit_code": 2,
+        "native_admission_success": false,
+        "result_kind": "hold",
+        "started_at_utc": "2026-12-12T05:26:29.371672+00:00",
+        "completed_at_utc": "2026-12-12T05:27:41.422138+00:00",
+        "reason": "Full ratification marker absent; ratify gate HOLD."
+      },
+      {
+        "attempt": 3,
+        "outcome": {
+          "path": "admission/native-operation-v3/outcome.json",
+          "bytes": 1422,
+          "sha256": "407528cb4b88387961ef6ff1d7de49d05976d1616d0062f0e81c81539df3d226"
+        },
+        "exit_code": 0,
+        "native_admission_success": true,
+        "result_kind": "evaluation-admission-attempt",
+        "started_at_utc": "2026-12-12T05:37:13.845692+00:00",
+        "completed_at_utc": "2026-12-12T05:38:58.599036+00:00",
+        "reason": "Explicit principal ratification recorded; native emission confirmed."
+      }
+    ],
+    "response_history": "Earlier authored identity errors and corrections remain preserved; only the complete exact GLOBAL02 responses are used for binding. J1 GLOBAL01 recovery remains explicitly partial."
   },
-  "admission_operation_plan": "block-1-admission-plan.json",
-  "current_phase": "USER_AUTHORIZED_DIRECT_PUBLIC_READING_IN_PROGRESS",
-  "direct_reading": {
-    "authorization": "EXPLICIT_USER_REPLY",
-    "authorization_record": "public-reading-authorization.json",
-    "authorization_commit": "2c0511822414b5c149b158db1840b5409d6b1532",
-    "dispatch_record": "public-delivery/direct-reading/authorization-dispatch.json",
-    "dispatch_commit": "03d361cd1c6b35ed1486cd2ff57fcf2f291ba3be",
-    "allowed_public_files": 47,
-    "source_manifest_sha256": "29b0947e2c1ed947737b229d12a9b54f6a9dd8722803709cb319bc61b5272283",
-    "read_receipts": "PENDING_REAL_REVIEWER_REPORTS",
-    "same_reviewers": true,
-    "no_edits_or_product_tests_or_private_oracle_or_peer_opinions": true,
-    "technical_isolation_claimed": false
-  },
-  "manual_transport_end": {
-    "handoff": "public-delivery/manual-to-direct-handoff.json",
-    "j1_last_whole_unit": "B1.DECISION-PROVENANCE",
-    "j2_last_whole_unit": "B1.PUBLIC-INVENTORY",
-    "prepared_unsent_units_are_not_counted_as_delivered": true
-  }
+  "permissions": "User-authorized block 1 only: public evidence archive, exact same-pair reviews and governed isolated admission. No PR, merge or production activation. Product tests only in Linux CI.",
+  "local_product_tests_run": false,
+  "reserved_oracle_bodies_read": false,
+  "next": "Archive these exact artifacts, run the one canonical Linux guard for the frozen archive commit, then record its exact result. The fourteen independent consumers are the next block."
 }

@@ -1,0 +1,246 @@
+{
+  "schema": "genesis.literal-public-supplement-dispatch/v1",
+  "freeze_commit": "fc7c2d904f7e3c0682878f2ac725bef8650580e3",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "created_at_utc": "2026-12-12T04:32:47.685613+00:00",
+  "method": "collaboration.send_message",
+  "same_envelope_for_both_recipients": true,
+  "envelopes": [
+    {
+      "unit": "B1.BOUNDED-PERSISTENCE",
+      "slug": "bounded-persistence",
+      "envelope_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/bounded-persistence-message.txt",
+      "envelope_bytes": 60079,
+      "envelope_sha256": "2aee06fac99ed6b11da2c41e01af8eff6bb4ced806bbbec5a94fbfbf6be03710",
+      "packet_path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/bounded-persistence/packet.md",
+      "packet_bytes": 59578,
+      "packet_sha256": "e0bf13ddb8302dbc53e7651e6122565c105937975119e475ed5bdaafaaf7b664",
+      "packet_span_0based_half_open": [
+        482,
+        60060
+      ],
+      "literal_packet_identity_verified": true
+    },
+    {
+      "unit": "B1.BOUNDED-INITIALIZERS",
+      "slug": "bounded-initializers",
+      "envelope_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/bounded-initializers-message.txt",
+      "envelope_bytes": 31018,
+      "envelope_sha256": "29a5144ccefefb3da7fe00f34c25883149d49c267df27b201864ae4ae00da603",
+      "packet_path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/bounded-initializers/packet.md",
+      "packet_bytes": 30516,
+      "packet_sha256": "35d6cce065e23f5576b1a6ded2aa19e3c9428584964a8a6e04fa35e3e0d08f57",
+      "packet_span_0based_half_open": [
+        483,
+        30999
+      ],
+      "literal_packet_identity_verified": true
+    },
+    {
+      "unit": "B2.SOURCE-C-FIVE-INPUTS",
+      "slug": "source-c-five-inputs",
+      "envelope_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/source-c-five-inputs-message.txt",
+      "envelope_bytes": 13550,
+      "envelope_sha256": "9b8426d09f490f184fba0302fd4b9e4e1e449e0401215abaaf15fa176f68ed8f",
+      "packet_path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/source-c-five-inputs/packet.md",
+      "packet_bytes": 13048,
+      "packet_sha256": "06785f83e4faad292cd6c70fc39e0c73c170756a3aed693f1f7328e560012a82",
+      "packet_span_0based_half_open": [
+        483,
+        13531
+      ],
+      "literal_packet_identity_verified": true
+    }
+  ],
+  "planned_calls": [
+    {
+      "global_order": 1,
+      "recipient_order": 1,
+      "target": "/root/gene11_admit_j1",
+      "unit": "B1.BOUNDED-PERSISTENCE",
+      "envelope_sha256": "2aee06fac99ed6b11da2c41e01af8eff6bb4ced806bbbec5a94fbfbf6be03710",
+      "envelope_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/bounded-persistence-message.txt",
+      "state": "SEND_MESSAGE_RETURNED_WITHOUT_ERROR"
+    },
+    {
+      "global_order": 2,
+      "recipient_order": 1,
+      "target": "/root/gene11_admit_j2",
+      "unit": "B1.BOUNDED-PERSISTENCE",
+      "envelope_sha256": "2aee06fac99ed6b11da2c41e01af8eff6bb4ced806bbbec5a94fbfbf6be03710",
+      "envelope_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/bounded-persistence-message.txt",
+      "state": "SEND_MESSAGE_RETURNED_OUTPUT_TRUNCATED"
+    },
+    {
+      "global_order": 3,
+      "recipient_order": 2,
+      "target": "/root/gene11_admit_j1",
+      "unit": "B1.BOUNDED-INITIALIZERS",
+      "envelope_sha256": "29a5144ccefefb3da7fe00f34c25883149d49c267df27b201864ae4ae00da603",
+      "envelope_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/bounded-initializers-message.txt",
+      "state": "SEND_MESSAGE_RETURNED_WITHOUT_ERROR"
+    },
+    {
+      "global_order": 4,
+      "recipient_order": 2,
+      "target": "/root/gene11_admit_j2",
+      "unit": "B1.BOUNDED-INITIALIZERS",
+      "envelope_sha256": "29a5144ccefefb3da7fe00f34c25883149d49c267df27b201864ae4ae00da603",
+      "envelope_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/bounded-initializers-message.txt",
+      "state": "SEND_MESSAGE_RETURNED_WITHOUT_ERROR"
+    },
+    {
+      "global_order": 5,
+      "recipient_order": 3,
+      "target": "/root/gene11_admit_j1",
+      "unit": "B2.SOURCE-C-FIVE-INPUTS",
+      "envelope_sha256": "9b8426d09f490f184fba0302fd4b9e4e1e449e0401215abaaf15fa176f68ed8f",
+      "envelope_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/source-c-five-inputs-message.txt",
+      "state": "SEND_MESSAGE_RETURNED_WITHOUT_ERROR"
+    },
+    {
+      "global_order": 6,
+      "recipient_order": 3,
+      "target": "/root/gene11_admit_j2",
+      "unit": "B2.SOURCE-C-FIVE-INPUTS",
+      "envelope_sha256": "9b8426d09f490f184fba0302fd4b9e4e1e449e0401215abaaf15fa176f68ed8f",
+      "envelope_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/source-c-five-inputs-message.txt",
+      "state": "SEND_MESSAGE_RETURNED_WITHOUT_ERROR"
+    }
+  ],
+  "events": [
+    {
+      "global_order": 1,
+      "recipient_order": 1,
+      "target": "/root/gene11_admit_j1",
+      "unit": "B1.BOUNDED-PERSISTENCE",
+      "envelope_sha256": "2aee06fac99ed6b11da2c41e01af8eff6bb4ced806bbbec5a94fbfbf6be03710",
+      "envelope_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/bounded-persistence-message.txt",
+      "state": "SEND_MESSAGE_RETURNED_WITHOUT_ERROR",
+      "recorded_at_utc": "2026-12-12T04:36:46.842276+00:00",
+      "actual_tool": "collaboration.send_message",
+      "tool_response": "Tool returned an empty result without reported error or abort.",
+      "host_payload_hash": null,
+      "reviewer_read_or_acceptance_attested": false
+    },
+    {
+      "global_order": 2,
+      "recipient_order": 1,
+      "target": "/root/gene11_admit_j2",
+      "unit": "B1.BOUNDED-PERSISTENCE",
+      "envelope_sha256": "2aee06fac99ed6b11da2c41e01af8eff6bb4ced806bbbec5a94fbfbf6be03710",
+      "envelope_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/bounded-persistence-message.txt",
+      "state": "SEND_MESSAGE_RETURNED_OUTPUT_TRUNCATED",
+      "recorded_at_utc": "2026-12-12T04:41:07.291638+00:00",
+      "actual_tool": "collaboration.send_message",
+      "tool_response": "Output exceeded the available model context and was truncated",
+      "host_payload_hash": null,
+      "reviewer_read_or_acceptance_attested": false,
+      "qualification": "The full saved envelope was supplied as the direct tool-call message. The tool response was truncated; receiver acceptance is not independently attested."
+    },
+    {
+      "global_order": 3,
+      "recipient_order": 2,
+      "target": "/root/gene11_admit_j1",
+      "unit": "B1.BOUNDED-INITIALIZERS",
+      "envelope_sha256": "29a5144ccefefb3da7fe00f34c25883149d49c267df27b201864ae4ae00da603",
+      "envelope_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/bounded-initializers-message.txt",
+      "state": "SEND_MESSAGE_RETURNED_WITHOUT_ERROR",
+      "recorded_at_utc": "2026-12-12T04:42:59.848020+00:00",
+      "actual_tool": "collaboration.send_message",
+      "tool_response": "Tool returned an empty result without reported error or abort.",
+      "host_payload_hash": null,
+      "reviewer_read_or_acceptance_attested": false
+    },
+    {
+      "global_order": 4,
+      "recipient_order": 2,
+      "target": "/root/gene11_admit_j2",
+      "unit": "B1.BOUNDED-INITIALIZERS",
+      "envelope_sha256": "29a5144ccefefb3da7fe00f34c25883149d49c267df27b201864ae4ae00da603",
+      "envelope_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/bounded-initializers-message.txt",
+      "state": "SEND_MESSAGE_RETURNED_WITHOUT_ERROR",
+      "recorded_at_utc": "2026-12-12T04:44:47.640821+00:00",
+      "actual_tool": "collaboration.send_message",
+      "tool_response": "Tool returned an empty result without reported error or abort.",
+      "host_payload_hash": null,
+      "reviewer_read_or_acceptance_attested": false
+    },
+    {
+      "global_order": 5,
+      "recipient_order": 3,
+      "target": "/root/gene11_admit_j1",
+      "unit": "B2.SOURCE-C-FIVE-INPUTS",
+      "envelope_sha256": "9b8426d09f490f184fba0302fd4b9e4e1e449e0401215abaaf15fa176f68ed8f",
+      "envelope_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/source-c-five-inputs-message.txt",
+      "state": "SEND_MESSAGE_RETURNED_WITHOUT_ERROR",
+      "recorded_at_utc": "2026-12-12T04:45:40.019084+00:00",
+      "actual_tool": "collaboration.send_message",
+      "tool_response": "Tool returned an empty result without reported error or abort.",
+      "host_payload_hash": null,
+      "reviewer_read_or_acceptance_attested": false
+    },
+    {
+      "global_order": 6,
+      "recipient_order": 3,
+      "target": "/root/gene11_admit_j2",
+      "unit": "B2.SOURCE-C-FIVE-INPUTS",
+      "envelope_sha256": "9b8426d09f490f184fba0302fd4b9e4e1e449e0401215abaaf15fa176f68ed8f",
+      "envelope_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/source-c-five-inputs-message.txt",
+      "state": "SEND_MESSAGE_RETURNED_WITHOUT_ERROR",
+      "recorded_at_utc": "2026-12-12T04:46:46.405028+00:00",
+      "actual_tool": "collaboration.send_message",
+      "tool_response": "Tool returned an empty result without reported error or abort.",
+      "host_payload_hash": null,
+      "reviewer_read_or_acceptance_attested": false
+    }
+  ],
+  "reviewer_read_or_acceptance_attested": false,
+  "closure_or_vote_request_sent": false,
+  "operational_allowlist_count": 47,
+  "product_or_tests_executed": false,
+  "actual_calls_recorded": 6,
+  "tool_result_truncation_calls": 1,
+  "tool_returns_without_reported_error": 5,
+  "transport_calls_complete": true,
+  "completed_at_utc": "2026-12-12T04:46:46.405043+00:00",
+  "delivery_qualification": "These are actual tool invocation/return records, not host-exported payload attestations or reviewer reading/admission assertions. The J2 persistence tool result displayed a context truncation notice; it was preserved without retry. Root separately owns any recipient acknowledgment.",
+  "final_local_envelope_checks": [
+    {
+      "slug": "bounded-persistence",
+      "packet_identity": true,
+      "packet_bytes": 59578,
+      "packet_sha256": "e0bf13ddb8302dbc53e7651e6122565c105937975119e475ed5bdaafaaf7b664",
+      "envelope_bytes": 60079,
+      "envelope_sha256": "2aee06fac99ed6b11da2c41e01af8eff6bb4ced806bbbec5a94fbfbf6be03710",
+      "packet_span_zero_based_half_open": [
+        482,
+        60060
+      ]
+    },
+    {
+      "slug": "bounded-initializers",
+      "packet_identity": true,
+      "packet_bytes": 30516,
+      "packet_sha256": "35d6cce065e23f5576b1a6ded2aa19e3c9428584964a8a6e04fa35e3e0d08f57",
+      "envelope_bytes": 31018,
+      "envelope_sha256": "29a5144ccefefb3da7fe00f34c25883149d49c267df27b201864ae4ae00da603",
+      "packet_span_zero_based_half_open": [
+        483,
+        30999
+      ]
+    },
+    {
+      "slug": "source-c-five-inputs",
+      "packet_identity": true,
+      "packet_bytes": 13048,
+      "packet_sha256": "06785f83e4faad292cd6c70fc39e0c73c170756a3aed693f1f7328e560012a82",
+      "envelope_bytes": 13550,
+      "envelope_sha256": "9b8426d09f490f184fba0302fd4b9e4e1e449e0401215abaaf15fa176f68ed8f",
+      "packet_span_zero_based_half_open": [
+        483,
+        13531
+      ]
+    }
+  ]
+}

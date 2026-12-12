@@ -1,0 +1,88 @@
+{
+  "artifact": "Complete author GLOBAL reissue preservation and structural validation",
+  "reviewer": "/root/gene11_admit_j2",
+  "source": {
+    "kind": "collaboration.list_agents",
+    "arguments": {
+      "path_prefix": "/root/gene11_admit_j2"
+    },
+    "selector": "/agents/0/agent_status/completed",
+    "origin": "Complete visible author completed response, transcribed literally by custodian before any new followup",
+    "terminal_newline_added": true,
+    "json_reserialized": false,
+    "host_payload_byte_attestation": false
+  },
+  "complete_response_visible": true,
+  "visible_truncation_marker": false,
+  "original": {
+    "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/j2-global-response-02-original.json",
+    "bytes": 33793,
+    "sha256": "2a328e7d315b9aa0d53ecc0d8bb6e0b944e101e056e8db380d4cd53711c7376c"
+  },
+  "schema": {
+    "path": "/workspace/scratch/da364b89d40c/gene11-continuation/response-schema.json",
+    "bytes": 13862,
+    "sha256": "91abaf96d01089ffa242f6b1fc645434080ddf258df0e9ec37dd9985c41a4a13"
+  },
+  "validation": {
+    "validator": "jsonschema.Draft202012Validator",
+    "scope": "Structure and exact identity constants only; no custodian semantic vote",
+    "schema_valid": true,
+    "error_count": 0,
+    "errors": [],
+    "entry_identity_constants_checked": 36,
+    "entry_identity_mismatches": [],
+    "entries": 9,
+    "criteria_cells": 36,
+    "requests_for_evidence": 0,
+    "author_verdict": "PASS",
+    "author_criterion_verdicts": [
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS"
+    ]
+  },
+  "original_text_unchanged": true,
+  "fields_corrected_by_custodian": false,
+  "author_reissue_not_third_party_field_edit": true,
+  "prior_originals_preserved": [
+    "public-delivery/closing/j2-b1-response-original.json",
+    "public-delivery/closing/j2-global-response-01-original.json"
+  ],
+  "independent_other_reviewer_response_not_shared": true,
+  "binding_builder_executed": false,
+  "native_admission_executed": false
+}

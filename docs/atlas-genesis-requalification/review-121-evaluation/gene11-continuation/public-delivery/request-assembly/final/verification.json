@@ -1,0 +1,157 @@
+{
+  "scope": "Static archival integrity only; not semantic validation",
+  "status": "FINAL_INPUT_REPRESENTATION_COMPLETE_AT_DECLARED_CUTOFF",
+  "base_prefix_unchanged": true,
+  "old_ordinal_prefixes_unchanged": true,
+  "extension_order_is_explicit_partial_order": true,
+  "extension_archive_positions_not_claimed_as_dispatch_order": true,
+  "all_catalog_spans_byte_equal": true,
+  "allowed_manifest_identities_match_local_files": 47,
+  "author_receipt_identity_discrepancies_preserved": [
+    {
+      "recipient": "/root/gene11_admit_j1",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/source-bindings-05/packet.md",
+      "allowed_identity": {
+        "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/source-bindings-05/packet.md",
+        "relative_path": "units/source-bindings-05/packet.md",
+        "bytes": 13467,
+        "sha256": "14bfc4b6b8e2a87aac39b10a607505481e60972556711c71f9df7876a9b8101d"
+      },
+      "receipt_artifact": "X-R022",
+      "author_row_span_in_receipt": [
+        11441,
+        11684
+      ],
+      "reported_bytes": 13467,
+      "reported_sha256": "14fbc4b6b8e2a87aac39b10a607505481e60972556711c71f9df7876a9b8101d",
+      "original_preserved": true,
+      "semantic_defect_inferred": false,
+      "resolution": "No silent correction; any actual author clarification is a later record"
+    }
+  ],
+  "embedded_index_span": [
+    3283953,
+    3519693
+  ],
+  "hash_equals_reading": false,
+  "host_payload_attestation": false,
+  "product_or_reviewed_code_executed": false,
+  "binding_builder_executed": false,
+  "native_admission_executed": false,
+  "final_response_validation": {
+    "/root/gene11_admit_j1": {
+      "schema_valid": true,
+      "entries": 9,
+      "cells": 36,
+      "requests_for_evidence": 0,
+      "execution_id_field_present": false,
+      "author_verdict_values": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "scope": "Schema and identity constants only; no custodian semantic vote"
+    },
+    "/root/gene11_admit_j2": {
+      "schema_valid": true,
+      "entries": 9,
+      "cells": 36,
+      "requests_for_evidence": 0,
+      "execution_id_field_present": false,
+      "author_verdict_values": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "scope": "Schema and identity constants only; no custodian semantic vote"
+    }
+  },
+  "files": [
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/request-assembly/final/request-representation.txt",
+      "bytes": 3519775,
+      "sha256": "e6372e3a398076620aa501593aa63ade6ad9ce7e18914f26b64f5adc8d959ad6"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/request-assembly/final/index.json",
+      "bytes": 235740,
+      "sha256": "505f0734fc3d2ffdc840c6f8cbcafca88afc2b5c63eed9c04754f1d200684aea"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/request-assembly/final/coverage-support.txt",
+      "bytes": 326446,
+      "sha256": "54440f50786fa7ebdb67eb9b1a24ef609ff5afd3ced15cecb041ebd4bb25a6de"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/request-assembly/final/inputs-snapshot.json",
+      "bytes": 46068,
+      "sha256": "ded89826a60d08c335deb777bf61d580f644445c97589e2aaf51488d158e36cc"
+    }
+  ]
+}

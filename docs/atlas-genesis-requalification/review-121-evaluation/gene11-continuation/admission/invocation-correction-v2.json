@@ -1,0 +1,33 @@
+{
+  "schema": "gene11-admission-invocation-correction/v1",
+  "recorded_at_utc": "2026-12-12T05:26:21.278514+00:00",
+  "prior_attempt": "native-operation-v1",
+  "prior_exit_code": 1,
+  "native_error": "evaluation-policy-actor-scope",
+  "cause": "The original recorder omitted ATLAS_ACTOR; observed process value was absent while the existing policy requires /root.",
+  "source_check": "ownership-evaluation-policy.ts loadEvaluationAccess compares policy.actor with process.env.ATLAS_ACTOR.",
+  "policy_sha256": "e05c999c75297cae7bc484c62bdf131a1a6b3463fe7c7efcea3074a01ff6b3f0",
+  "correction": {
+    "ATLAS_ACTOR": "/root",
+    "scope": "orchestra.s1",
+    "operations": [
+      "admit"
+    ]
+  },
+  "policy_modified": false,
+  "candidate_modified": false,
+  "decisions_modified": false,
+  "reviewed_runtime_modified": false,
+  "automatic_retry": false,
+  "recorders": {
+    "first": {
+      "path": "gene11-continuation/admission/run-native-admission.py",
+      "sha256": "a58ad076db02f05aa4ec8d1aed27068a60ff17931535ef114d20302b2ad6caca"
+    },
+    "corrected": {
+      "path": "gene11-continuation/admission/run-native-admission-with-actor.py",
+      "sha256": "29b1fc1f65384aae9b33bdc5be6fcdb9cc78f83ed7545ea0813600674971d7df"
+    }
+  },
+  "second_attempt_executed_at_record_creation": false
+}

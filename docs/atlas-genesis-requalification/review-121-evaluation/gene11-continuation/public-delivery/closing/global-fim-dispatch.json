@@ -1,0 +1,28 @@
+{
+  "schema": "genesis.global-admission-closing-dispatch/v1",
+  "recorded_at_utc": "2026-12-12T04:56:24.559582+00:00",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "message_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/global-fim-direct-reading-message.txt",
+  "message_bytes": 1449,
+  "message_sha256": "c08e8d12c2c9741882361d148956a5fbbc7e089d0a3ed292881891777cd5085b",
+  "calls": [
+    {
+      "operation": "collaboration.followup_task",
+      "target": "/root/gene11_admit_j1",
+      "result": "Returned without error",
+      "after": "Original J1 B1 preserved and schema-checked; own receipt confirms all four supplements"
+    },
+    {
+      "operation": "collaboration.followup_task",
+      "target": "/root/gene11_admit_j2",
+      "result": "Returned without error",
+      "recorded_at_utc": "2026-12-12T05:00:15.015806+00:00",
+      "after": "Original J2 B1 preserved with one exact-identity mismatch; own clarification sent separately; complete final decision must bind all entries exactly."
+    }
+  ],
+  "j2_sent": true,
+  "admission_executed": false,
+  "host_payload_attestation": false,
+  "last_updated_at_utc": "2026-12-12T05:00:15.015806+00:00",
+  "response_state": "PENDING_TWO_ACTUAL_GLOBAL_RESPONSES"
+}

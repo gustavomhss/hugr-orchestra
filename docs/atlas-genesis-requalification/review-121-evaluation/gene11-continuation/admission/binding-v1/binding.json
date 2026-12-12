@@ -1,0 +1,477 @@
+{
+  "schema": "genesis-evaluation-binding/v1",
+  "purpose": "isolated-evaluation-admission",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "reviewers": [
+    "/root/gene11_admit_j1",
+    "/root/gene11_admit_j2"
+  ],
+  "decisions": [
+    {
+      "reviewer": "/root/gene11_admit_j1",
+      "decision_id": "sha256:fcc04e3cf55513e95b8f2591b2354fd0e05ec0c801915cb34be40f4bedd86aa3",
+      "purpose": "isolated-evaluation-admission",
+      "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+      "verdict": "PASS",
+      "entries": [
+        {
+          "key": "s1.api.boundaries",
+          "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+          "result": "d4dccaaa5054fe6fd867a98a938fa305e131d4f96ef771800adc2b08e4e07a78",
+          "inputs": "35656cc46ac604db622d35ae57970b256dc84a00dda5f0da4e9ccb937e831535",
+          "criteria": [
+            {
+              "id": "ADMIT-EXACT-TRANSFORM",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-SOURCE-BINDINGS",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-SEMANTIC-SCOPE",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-ISOLATED-PLAN",
+              "verdict": "PASS"
+            }
+          ]
+        },
+        {
+          "key": "s1.api.client-projection",
+          "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+          "result": "22698c411e2f200afe3a20efe6ad8b06eda8d0389beae031437d77bc67572866",
+          "inputs": "f7626c9528744b4d1dd077f515c0efe6bdff783a9143b2e210f30952904f2675",
+          "criteria": [
+            {
+              "id": "ADMIT-EXACT-TRANSFORM",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-SOURCE-BINDINGS",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-SEMANTIC-SCOPE",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-ISOLATED-PLAN",
+              "verdict": "PASS"
+            }
+          ]
+        },
+        {
+          "key": "s1.api.codegen",
+          "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+          "result": "dd4be8f9d67921f641dad261c56235946511cabe119bb3df340b893088cb71ca",
+          "inputs": "c4886957bca6164b057cd113402b4526a34b7376b96ea89fbc7fe4e6c452bdf6",
+          "criteria": [
+            {
+              "id": "ADMIT-EXACT-TRANSFORM",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-SOURCE-BINDINGS",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-SEMANTIC-SCOPE",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-ISOLATED-PLAN",
+              "verdict": "PASS"
+            }
+          ]
+        },
+        {
+          "key": "s1.api.schema-contracts",
+          "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+          "result": "364844d4dd48d4e6bbb0f7a4fd4184001c5c02884823b2a8c19fbac69e08de98",
+          "inputs": "758754392685cd0fff6501e2d0292cc79e7831a7844566946e6a8c2c97e39d25",
+          "criteria": [
+            {
+              "id": "ADMIT-EXACT-TRANSFORM",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-SOURCE-BINDINGS",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-SEMANTIC-SCOPE",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-ISOLATED-PLAN",
+              "verdict": "PASS"
+            }
+          ]
+        },
+        {
+          "key": "s1.api.sdk-composition",
+          "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+          "result": "d60b57ef6a6dc2905083f2b68d15c7bf7df21391313e5ef03e40ef42c33305f9",
+          "inputs": "84d057478f3e8c74ac536d9474013c17b19c48d4759774f780902417924fdc64",
+          "criteria": [
+            {
+              "id": "ADMIT-EXACT-TRANSFORM",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-SOURCE-BINDINGS",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-SEMANTIC-SCOPE",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-ISOLATED-PLAN",
+              "verdict": "PASS"
+            }
+          ]
+        },
+        {
+          "key": "s1.api.server-edge",
+          "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+          "result": "c5838c48330c76ddc5bf046332f11ae78e1f600589b3a2d135e9fea81a3275c8",
+          "inputs": "46cc55e8a179d931692d8e15d87fac8f3fb37f44748d2d059522ee0f5876728e",
+          "criteria": [
+            {
+              "id": "ADMIT-EXACT-TRANSFORM",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-SOURCE-BINDINGS",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-SEMANTIC-SCOPE",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-ISOLATED-PLAN",
+              "verdict": "PASS"
+            }
+          ]
+        },
+        {
+          "key": "s1.api.session-contract",
+          "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+          "result": "d92c0bea9269754a61d79b24a18e0e007d736106b8ac5f30d04cf2bedeca6a21",
+          "inputs": "b032417c042f415197d1bfc86c68ebe4a7d61f05dff979abb67501bb94ab0507",
+          "criteria": [
+            {
+              "id": "ADMIT-EXACT-TRANSFORM",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-SOURCE-BINDINGS",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-SEMANTIC-SCOPE",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-ISOLATED-PLAN",
+              "verdict": "PASS"
+            }
+          ]
+        },
+        {
+          "key": "s1.api.stream-contract",
+          "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+          "result": "8ed1ded434810323493c13a74ce990cceacd44028b356c79340af701f7927951",
+          "inputs": "7e92cbbba858d7aae6899a732396e5ec655fa1641caf74220448aadebbb06fbc",
+          "criteria": [
+            {
+              "id": "ADMIT-EXACT-TRANSFORM",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-SOURCE-BINDINGS",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-SEMANTIC-SCOPE",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-ISOLATED-PLAN",
+              "verdict": "PASS"
+            }
+          ]
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+          "result": "83c091d16504aa7812696f64d417d707402fe9f93f1d26e13bdb001b923caf3b",
+          "inputs": "ade52b151711a4b207992177dd58ac6dd00d7c30c11cdda91cf9da38f90e7add",
+          "criteria": [
+            {
+              "id": "ADMIT-EXACT-TRANSFORM",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-SOURCE-BINDINGS",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-SEMANTIC-SCOPE",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-ISOLATED-PLAN",
+              "verdict": "PASS"
+            }
+          ]
+        }
+      ],
+      "request_ref": {
+        "payload_path": "admission-evidence-gene11-v1/request-original.md",
+        "sha256": "e6372e3a398076620aa501593aa63ade6ad9ce7e18914f26b64f5adc8d959ad6"
+      },
+      "response_ref": {
+        "payload_path": "admission-evidence-gene11-v1/j1-response-original.md",
+        "sha256": "fcc04e3cf55513e95b8f2591b2354fd0e05ec0c801915cb34be40f4bedd86aa3"
+      }
+    },
+    {
+      "reviewer": "/root/gene11_admit_j2",
+      "decision_id": "sha256:2a328e7d315b9aa0d53ecc0d8bb6e0b944e101e056e8db380d4cd53711c7376c",
+      "purpose": "isolated-evaluation-admission",
+      "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+      "verdict": "PASS",
+      "entries": [
+        {
+          "key": "s1.api.boundaries",
+          "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+          "result": "d4dccaaa5054fe6fd867a98a938fa305e131d4f96ef771800adc2b08e4e07a78",
+          "inputs": "35656cc46ac604db622d35ae57970b256dc84a00dda5f0da4e9ccb937e831535",
+          "criteria": [
+            {
+              "id": "ADMIT-EXACT-TRANSFORM",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-SOURCE-BINDINGS",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-SEMANTIC-SCOPE",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-ISOLATED-PLAN",
+              "verdict": "PASS"
+            }
+          ]
+        },
+        {
+          "key": "s1.api.client-projection",
+          "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+          "result": "22698c411e2f200afe3a20efe6ad8b06eda8d0389beae031437d77bc67572866",
+          "inputs": "f7626c9528744b4d1dd077f515c0efe6bdff783a9143b2e210f30952904f2675",
+          "criteria": [
+            {
+              "id": "ADMIT-EXACT-TRANSFORM",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-SOURCE-BINDINGS",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-SEMANTIC-SCOPE",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-ISOLATED-PLAN",
+              "verdict": "PASS"
+            }
+          ]
+        },
+        {
+          "key": "s1.api.codegen",
+          "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+          "result": "dd4be8f9d67921f641dad261c56235946511cabe119bb3df340b893088cb71ca",
+          "inputs": "c4886957bca6164b057cd113402b4526a34b7376b96ea89fbc7fe4e6c452bdf6",
+          "criteria": [
+            {
+              "id": "ADMIT-EXACT-TRANSFORM",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-SOURCE-BINDINGS",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-SEMANTIC-SCOPE",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-ISOLATED-PLAN",
+              "verdict": "PASS"
+            }
+          ]
+        },
+        {
+          "key": "s1.api.schema-contracts",
+          "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+          "result": "364844d4dd48d4e6bbb0f7a4fd4184001c5c02884823b2a8c19fbac69e08de98",
+          "inputs": "758754392685cd0fff6501e2d0292cc79e7831a7844566946e6a8c2c97e39d25",
+          "criteria": [
+            {
+              "id": "ADMIT-EXACT-TRANSFORM",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-SOURCE-BINDINGS",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-SEMANTIC-SCOPE",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-ISOLATED-PLAN",
+              "verdict": "PASS"
+            }
+          ]
+        },
+        {
+          "key": "s1.api.sdk-composition",
+          "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+          "result": "d60b57ef6a6dc2905083f2b68d15c7bf7df21391313e5ef03e40ef42c33305f9",
+          "inputs": "84d057478f3e8c74ac536d9474013c17b19c48d4759774f780902417924fdc64",
+          "criteria": [
+            {
+              "id": "ADMIT-EXACT-TRANSFORM",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-SOURCE-BINDINGS",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-SEMANTIC-SCOPE",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-ISOLATED-PLAN",
+              "verdict": "PASS"
+            }
+          ]
+        },
+        {
+          "key": "s1.api.server-edge",
+          "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+          "result": "c5838c48330c76ddc5bf046332f11ae78e1f600589b3a2d135e9fea81a3275c8",
+          "inputs": "46cc55e8a179d931692d8e15d87fac8f3fb37f44748d2d059522ee0f5876728e",
+          "criteria": [
+            {
+              "id": "ADMIT-EXACT-TRANSFORM",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-SOURCE-BINDINGS",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-SEMANTIC-SCOPE",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-ISOLATED-PLAN",
+              "verdict": "PASS"
+            }
+          ]
+        },
+        {
+          "key": "s1.api.session-contract",
+          "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+          "result": "d92c0bea9269754a61d79b24a18e0e007d736106b8ac5f30d04cf2bedeca6a21",
+          "inputs": "b032417c042f415197d1bfc86c68ebe4a7d61f05dff979abb67501bb94ab0507",
+          "criteria": [
+            {
+              "id": "ADMIT-EXACT-TRANSFORM",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-SOURCE-BINDINGS",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-SEMANTIC-SCOPE",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-ISOLATED-PLAN",
+              "verdict": "PASS"
+            }
+          ]
+        },
+        {
+          "key": "s1.api.stream-contract",
+          "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+          "result": "8ed1ded434810323493c13a74ce990cceacd44028b356c79340af701f7927951",
+          "inputs": "7e92cbbba858d7aae6899a732396e5ec655fa1641caf74220448aadebbb06fbc",
+          "criteria": [
+            {
+              "id": "ADMIT-EXACT-TRANSFORM",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-SOURCE-BINDINGS",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-SEMANTIC-SCOPE",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-ISOLATED-PLAN",
+              "verdict": "PASS"
+            }
+          ]
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+          "result": "83c091d16504aa7812696f64d417d707402fe9f93f1d26e13bdb001b923caf3b",
+          "inputs": "ade52b151711a4b207992177dd58ac6dd00d7c30c11cdda91cf9da38f90e7add",
+          "criteria": [
+            {
+              "id": "ADMIT-EXACT-TRANSFORM",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-SOURCE-BINDINGS",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-SEMANTIC-SCOPE",
+              "verdict": "PASS"
+            },
+            {
+              "id": "ADMIT-ISOLATED-PLAN",
+              "verdict": "PASS"
+            }
+          ]
+        }
+      ],
+      "request_ref": {
+        "payload_path": "admission-evidence-gene11-v1/request-original.md",
+        "sha256": "e6372e3a398076620aa501593aa63ade6ad9ce7e18914f26b64f5adc8d959ad6"
+      },
+      "response_ref": {
+        "payload_path": "admission-evidence-gene11-v1/j2-response-original.md",
+        "sha256": "2a328e7d315b9aa0d53ecc0d8bb6e0b944e101e056e8db380d4cd53711c7376c"
+      }
+    }
+  ]
+}

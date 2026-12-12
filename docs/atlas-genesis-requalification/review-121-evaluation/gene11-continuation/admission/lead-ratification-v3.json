@@ -1,0 +1,88 @@
+{
+  "schema": "genesis.gene11-principal-ratification/v1",
+  "recorded_at_utc": "2026-12-12T05:37:10.290653+00:00",
+  "decision": "RATIFY_THIS_EXACT_ISOLATED_ADMISSION",
+  "ratifier": "/root",
+  "role": "principal / reconcile lead",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+  "operation": "admit",
+  "scope": "orchestra.s1",
+  "authorization": {
+    "user_instruction": "ok go bloco 1",
+    "scope": "Complete the actual isolated admission of the nine-entry candidate after the same two final exact reviews.",
+    "review_reading_authorization": "Autorizar leitura direta dos pacotes públicos"
+  },
+  "decision_statement": "I, /root, acting as the principal responsible for this authorized isolated operation, deliberately ratify this exact T2 advisory composed evaluation admission after the two selected complete final reviews, all 72 exact PASS cells, the strict binding builder and source identity checks. I take responsibility for releasing this batch through the existing governed writer; this does not constitute a new semantic vote or final campaign acceptance.",
+  "governance_class": {
+    "kind": "advisory",
+    "tier": "T2",
+    "origin": "composed",
+    "predicate": false,
+    "contested": false,
+    "full_ratification_required": true,
+    "fast_path_requested": false
+  },
+  "exact_evidence": [
+    {
+      "path": "admission/binding-v1/binding.json",
+      "bytes": 15878,
+      "sha256": "5743b7568a233dd54b3717bcd1c720e57a51d9699e7fb06606dee4ea83b4e7ae"
+    },
+    {
+      "path": "public-delivery/request-assembly/final/request-representation.txt",
+      "bytes": 3519775,
+      "sha256": "e6372e3a398076620aa501593aa63ade6ad9ce7e18914f26b64f5adc8d959ad6"
+    },
+    {
+      "path": "public-delivery/closing/j1-global-response-02-original.json",
+      "bytes": 29795,
+      "sha256": "fcc04e3cf55513e95b8f2591b2354fd0e05ec0c801915cb34be40f4bedd86aa3"
+    },
+    {
+      "path": "public-delivery/closing/j2-global-response-02-original.json",
+      "bytes": 33793,
+      "sha256": "2a328e7d315b9aa0d53ecc0d8bb6e0b944e101e056e8db380d4cd53711c7376c"
+    }
+  ],
+  "selected_review_cell_count": 72,
+  "selected_reviewers": [
+    "/root/gene11_admit_j1",
+    "/root/gene11_admit_j2"
+  ],
+  "prior_attempts_preserved": [
+    "admission/native-operation-v1/outcome.json",
+    "admission/native-operation-v2/outcome.json"
+  ],
+  "procedure_basis": [
+    {
+      "source": "public-delivery and unit-01-packet.md / G11-JUDGING-POLICY / Decidir e corrigir",
+      "rule": "The principal records release of the layer after both judges and no open mandatory finding; judges do not publish in Atlas."
+    },
+    {
+      "source": "R:modules/atlas/packages/knowledge/src/ratify/ratify.ts / RatifyApi and RatifyToken",
+      "rule": "Ratification belongs to reconcile/lead; by names the ratifier, with human requirement stated for T0, contested or predicate."
+    },
+    {
+      "source": "R:modules/atlas/packages/adapter-io/src/genesis-evaluation.ts / finishEvaluationAdmission",
+      "rule": "This operation constructs an advisory T2 ownership fact with no predicate check."
+    },
+    {
+      "source": "R:modules/atlas/packages/knowledge/src/ratify/fastpath.ts",
+      "rule": "Composed ownership keeps the full ratification gate; no fast-path exemption."
+    }
+  ],
+  "ratifier_marker": {
+    "environment_key": "ATLAS_RATIFY_TOKEN",
+    "value": "/root",
+    "meaning": "Deliberate named responsibility by this principal agent. Advisory marker, not authentication, a credential, or a claim that the human user read every file."
+  },
+  "limits": [
+    "Only this candidate, generation, binding, two originals and request representation.",
+    "No change to policy, reviewed product, runtime, review decisions, source identities or native gates.",
+    "No assumption of another identity or T0 authority.",
+    "No fourteen independent consumer cases, maintenance operation, PR, merge or production activation.",
+    "All 51 campaign obligations remain pending their own final evidence.",
+    "A new contested state or changed governance class is outside this decision."
+  ]
+}

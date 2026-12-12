@@ -1,0 +1,37 @@
+{
+  "schema": "genesis.gene11-native-admission-command/v1",
+  "started_at_utc": "2026-12-12T05:37:13.845692+00:00",
+  "argv": [
+    "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed/bin/bun",
+    "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed/modules/atlas/scripts/genesis-evaluation.ts",
+    "admit",
+    "/workspace/scratch/c9b200e3f6e3/runtime-review121-evaluation",
+    "/workspace/scratch/c9b200e3f6e3/review121-evaluation/prepared.json",
+    "admission-evidence-gene11-v1/binding.json"
+  ],
+  "cwd": "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed/modules/atlas",
+  "operation": "admit",
+  "explicit_environment": {
+    "ATLAS_ACTOR": "/root",
+    "ATLAS_RATIFY_TOKEN": "/root"
+  },
+  "policy_file_sha256": "e05c999c75297cae7bc484c62bdf131a1a6b3463fe7c7efcea3074a01ff6b3f0",
+  "prior_attempts": [
+    "native-operation-v1/outcome.json",
+    "native-operation-v2/outcome.json"
+  ],
+  "principal_ratification": {
+    "path": "lead-ratification-v3.json",
+    "sha256": "fd7bebd7233f8dbeb64474c2dcbfd7a98cd8980e708cb9c35a2d19b308139448"
+  },
+  "invocation_correction": "Supply the deliberate nominal ratification by the authorized principal/lead for this exact T2 advisory composed admission; preserve the full native ratification gate and existing policy.",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+  "plan_file_sha256": "3cce98d0f1e0204d99e4ef38b9f8725b403423eed3fa034d10e1575d385a6bcf",
+  "binding_file_sha256": "5743b7568a233dd54b3717bcd1c720e57a51d9699e7fb06606dee4ea83b4e7ae",
+  "timeout_seconds": 300,
+  "policy_created_or_changed": false,
+  "source_or_runtime_modified": false,
+  "consumer_operations_requested": 0,
+  "local_product_tests_requested": 0
+}

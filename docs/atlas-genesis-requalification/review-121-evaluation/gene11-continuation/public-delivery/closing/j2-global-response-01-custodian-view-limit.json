@@ -1,0 +1,17 @@
+{
+  "artifact": "Custodian retrieval limitation for first J2 GLOBAL",
+  "reviewer": "/root/gene11_admit_j2",
+  "tool": "collaboration.list_agents",
+  "arguments": {
+    "path_prefix": "/root/gene11_admit_j2"
+  },
+  "observed_tool_result_notice": "Output exceeded the available model context and was truncated",
+  "usable_author_json_received_in_that_call": false,
+  "custodian_original_saved_from_that_call": false,
+  "origin_limit": "This record describes the observed status retrieval limitation; it is not a raw host tool-output export or a reconstruction of the author response.",
+  "parent_notified": true,
+  "parent_reported_complete_original_received_directly": true,
+  "parent_preservation_requested_before_followup": true,
+  "host_payload_byte_attestation": false,
+  "fields_or_missing_text_reconstructed": false
+}

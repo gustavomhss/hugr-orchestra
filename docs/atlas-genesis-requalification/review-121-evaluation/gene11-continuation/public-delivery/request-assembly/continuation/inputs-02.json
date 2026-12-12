@@ -1,0 +1,610 @@
+{
+  "status": "DRAFT_NOT_FINAL",
+  "base_archive_commit": "7e882155e5819324968766488eb729fdb2879c6a",
+  "base_representation": {
+    "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/request-assembly/request-representation.txt",
+    "bytes": 1173436,
+    "sha256": "75f60087145531b44f225c7a86d7cf2b26cf1f2366639d948c5b84a1d594f017"
+  },
+  "base_index": {
+    "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/request-assembly/index.json",
+    "bytes": 144253,
+    "sha256": "5a149468447c983c497053ca7891fb8dbb13fcad88bb25b5a5be303ea91b81b8"
+  },
+  "authorized_control": {
+    "path": "/workspace/scratch/da364b89d40c/gene11-continuation/proposed-public-packet-reading.json",
+    "bytes": 14488,
+    "sha256": "29b0947e2c1ed947737b229d12a9b54f6a9dd8722803709cb319bc61b5272283"
+  },
+  "cutoff": "Actual requests through FIM B1 sent to both reviewers, four additional literal supplements, two additive coverage receipts, and any B1 author responses explicitly listed. No FIM GLOBAL or admission. Earlier draft-01 remains immutable.",
+  "ordering_basis": "Base ordinal prefixes 1–52 are unchanged. Extension archive_position is storage only, not a dispatch ordinal. Each extension event has explicit predecessor relations. No total order is asserted for persistence/J2 versus the parallel-reading followup; the parent record explicitly leaves that interleaving unknown. No provider timeline or read timestamp is invented.",
+  "actual_message_events": [
+    {
+      "recipient": "/root/gene11_admit_j1",
+      "unit": "DIRECT_READING_PROGRESS_REQUEST",
+      "sender": "/root",
+      "operation": "collaboration.send_message",
+      "message": {
+        "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/direct-reading/progress-request-message.txt",
+        "bytes": 395,
+        "sha256": "a063724a0c5121a59759c53386d32b8fa939667323bbbe9dd258b8c8f9e18825"
+      },
+      "dispatch_record": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/direct-reading/progress-request-dispatch.json",
+      "dispatch_selector": "/tool_returns",
+      "state": "TOOL_RETURNED_WITHOUT_ERROR",
+      "author_receipt_status": "AUTHOR_ACK_PENDING",
+      "event_id": "E-J1-PROGRESS",
+      "ordering": {
+        "after": [
+          "J1-052"
+        ],
+        "relative_order_unknown_with": []
+      }
+    },
+    {
+      "recipient": "/root/gene11_admit_j2",
+      "unit": "DIRECT_READING_PROGRESS_REQUEST",
+      "sender": "/root",
+      "operation": "collaboration.send_message",
+      "message": {
+        "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/direct-reading/progress-request-message.txt",
+        "bytes": 395,
+        "sha256": "a063724a0c5121a59759c53386d32b8fa939667323bbbe9dd258b8c8f9e18825"
+      },
+      "dispatch_record": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/direct-reading/progress-request-dispatch.json",
+      "dispatch_selector": "/tool_returns",
+      "state": "TOOL_RETURNED_WITHOUT_ERROR",
+      "author_receipt_status": "AUTHOR_ACK_PENDING",
+      "event_id": "E-J2-PROGRESS",
+      "ordering": {
+        "after": [
+          "J2-052"
+        ],
+        "relative_order_unknown_with": []
+      }
+    },
+    {
+      "recipient": "/root/gene11_admit_j1",
+      "unit": "B4.R3-ORIGINAL-OPINIONS",
+      "sender": "/root/gene_current_state",
+      "operation": "collaboration.send_message",
+      "message": {
+        "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/r3-original-opinions/message.txt",
+        "bytes": 81468,
+        "sha256": "d87008922b2153482720c2e6f0372f2ae66d176fdc3cc5689956eb9f2e3fade8"
+      },
+      "dispatch_record": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/r3-original-opinions/dispatch-events.json",
+      "dispatch_selector": "/calls/0",
+      "state": "TOOL_RETURNED_WITHOUT_ERROR",
+      "author_receipt_status": "AUTHOR_ADDITIVE_COVERAGE_PRESERVED",
+      "event_id": "E-J1-R3",
+      "ordering": {
+        "after": [
+          "E-J1-PROGRESS"
+        ],
+        "relative_order_unknown_with": []
+      },
+      "receipt": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/j1-reading-addendum-01-original.md"
+    },
+    {
+      "recipient": "/root/gene11_admit_j2",
+      "unit": "SAME_HANDLE_CONTINUATION",
+      "sender": "/root",
+      "operation": "collaboration.followup_task",
+      "message": {
+        "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/direct-reading/j2-resume-message.txt",
+        "bytes": 1073,
+        "sha256": "42528ac0da75e57063ccc83b3a50797a51cf54955dc8cc554c69ea928492f7e6"
+      },
+      "dispatch_record": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/direct-reading/j2-resume-dispatch.json",
+      "dispatch_selector": "/tool_outcome",
+      "state": "TOOL_RETURNED_WITHOUT_ERROR",
+      "author_receipt_status": "AUTHOR_RETENTION_ACK_PRESERVED",
+      "receipt": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/direct-reading/j2-resume-ack-original.md",
+      "event_id": "E-J2-RESUME",
+      "ordering": {
+        "after": [
+          "E-J2-PROGRESS"
+        ],
+        "relative_order_unknown_with": []
+      }
+    },
+    {
+      "recipient": "/root/gene11_admit_j1",
+      "unit": "OWN_COVERAGE_HASH_CLARIFICATION",
+      "sender": "/root",
+      "operation": "collaboration.send_message",
+      "message": {
+        "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/direct-reading/j1-receipt-hash-question.txt",
+        "bytes": 877,
+        "sha256": "ab3fa028c1c95168b5b311338aaa6841441c26d024e182afa7d39c2fa1f8b234"
+      },
+      "dispatch_record": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/direct-reading/j1-receipt-hash-question-dispatch.json",
+      "dispatch_selector": "/tool_outcome",
+      "state": "TOOL_RETURNED_WITHOUT_ERROR",
+      "author_receipt_status": "AUTHOR_CORRECTION_PRESERVED_WITH_ORIGINAL",
+      "event_id": "E-J1-HASH-QUESTION",
+      "ordering": {
+        "after": [
+          "E-J1-R3"
+        ],
+        "relative_order_unknown_with": []
+      },
+      "receipt": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/j1-reading-addendum-01-original.md"
+    },
+    {
+      "recipient": "/root/gene11_admit_j2",
+      "unit": "B4.R3-ORIGINAL-OPINIONS",
+      "sender": "/root/gene_current_state",
+      "operation": "collaboration.send_message",
+      "message": {
+        "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/r3-original-opinions/message.txt",
+        "bytes": 81468,
+        "sha256": "d87008922b2153482720c2e6f0372f2ae66d176fdc3cc5689956eb9f2e3fade8"
+      },
+      "dispatch_record": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/r3-original-opinions/j2-dispatch-after-resume.json",
+      "dispatch_selector": "/tool_result",
+      "state": "TOOL_RETURNED_WITHOUT_ERROR",
+      "author_receipt_status": "AUTHOR_ADDITIVE_COVERAGE_PRESERVED",
+      "event_id": "E-J2-R3",
+      "ordering": {
+        "after": [
+          "E-J2-RESUME"
+        ],
+        "relative_order_unknown_with": []
+      },
+      "receipt": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/j2-reading-addendum-01-original.md"
+    },
+    {
+      "event_id": "E-J1-PERSISTENCE",
+      "recipient": "/root/gene11_admit_j1",
+      "unit": "B1.BOUNDED-PERSISTENCE",
+      "sender": "/root/supplement_integrity",
+      "operation": "collaboration.send_message",
+      "message": {
+        "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/bounded-persistence-message.txt",
+        "bytes": 60079,
+        "sha256": "2aee06fac99ed6b11da2c41e01af8eff6bb4ced806bbbec5a94fbfbf6be03710"
+      },
+      "dispatch_record": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/dispatch-events.json",
+      "dispatch_selector": "/events/0",
+      "state": "SEND_MESSAGE_RETURNED_WITHOUT_ERROR",
+      "author_receipt_status": "AUTHOR_ADDITIVE_COVERAGE_PRESERVED",
+      "ordering": {
+        "after": [
+          "E-J1-R3",
+          "E-J1-HASH-QUESTION"
+        ],
+        "relative_order_unknown_with": []
+      },
+      "receipt": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/j1-reading-addendum-01-original.md"
+    },
+    {
+      "event_id": "E-J2-PERSISTENCE",
+      "recipient": "/root/gene11_admit_j2",
+      "unit": "B1.BOUNDED-PERSISTENCE",
+      "sender": "/root/supplement_integrity",
+      "operation": "collaboration.send_message",
+      "message": {
+        "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/bounded-persistence-message.txt",
+        "bytes": 60079,
+        "sha256": "2aee06fac99ed6b11da2c41e01af8eff6bb4ced806bbbec5a94fbfbf6be03710"
+      },
+      "dispatch_record": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/dispatch-events.json",
+      "dispatch_selector": "/events/1",
+      "state": "SEND_MESSAGE_RETURNED_OUTPUT_TRUNCATED",
+      "author_receipt_status": "AUTHOR_ADDITIVE_COVERAGE_PRESERVED",
+      "ordering": {
+        "after": [
+          "E-J2-R3"
+        ],
+        "relative_order_unknown_with": [
+          "E-J2-PARALLEL-READING"
+        ]
+      },
+      "receipt": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/j2-reading-addendum-01-original.md"
+    },
+    {
+      "event_id": "E-J1-PARALLEL-READING",
+      "recipient": "/root/gene11_admit_j1",
+      "unit": "PARALLEL_SUPPLEMENT_READING",
+      "sender": "/root",
+      "operation": "collaboration.followup_task",
+      "message": {
+        "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/parallel-reading-message.txt",
+        "bytes": 1116,
+        "sha256": "c0a65fb276b28bc876cd08ae25fdc7f880b5e51a1b12d78951caf37de27b526d"
+      },
+      "dispatch_record": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/parallel-reading-dispatch.json",
+      "dispatch_selector": "/calls/0",
+      "state": "TOOL_RETURNED_WITHOUT_ERROR",
+      "author_receipt_status": "AUTHOR_ADDITIVE_COVERAGE_PRESERVED",
+      "receipt": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/j1-reading-addendum-01-original.md",
+      "ordering": {
+        "after": [
+          "E-J1-R3",
+          "E-J1-PERSISTENCE",
+          "E-J1-HASH-QUESTION"
+        ],
+        "relative_order_unknown_with": []
+      }
+    },
+    {
+      "event_id": "E-J2-PARALLEL-READING",
+      "recipient": "/root/gene11_admit_j2",
+      "unit": "PARALLEL_SUPPLEMENT_READING",
+      "sender": "/root",
+      "operation": "collaboration.followup_task",
+      "message": {
+        "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/parallel-reading-message.txt",
+        "bytes": 1116,
+        "sha256": "c0a65fb276b28bc876cd08ae25fdc7f880b5e51a1b12d78951caf37de27b526d"
+      },
+      "dispatch_record": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/parallel-reading-dispatch.json",
+      "dispatch_selector": "/calls/1",
+      "state": "TOOL_RETURNED_WITHOUT_ERROR",
+      "author_receipt_status": "AUTHOR_ADDITIVE_COVERAGE_PRESERVED",
+      "receipt": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/j2-reading-addendum-01-original.md",
+      "ordering": {
+        "after": [
+          "E-J2-R3"
+        ],
+        "relative_order_unknown_with": [
+          "E-J2-PERSISTENCE"
+        ]
+      }
+    },
+    {
+      "event_id": "E-J1-INITIALIZERS",
+      "recipient": "/root/gene11_admit_j1",
+      "unit": "B1.BOUNDED-INITIALIZERS",
+      "sender": "/root/supplement_integrity",
+      "operation": "collaboration.send_message",
+      "message": {
+        "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/bounded-initializers-message.txt",
+        "bytes": 31018,
+        "sha256": "29a5144ccefefb3da7fe00f34c25883149d49c267df27b201864ae4ae00da603"
+      },
+      "dispatch_record": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/dispatch-events.json",
+      "dispatch_selector": "/events/2",
+      "state": "SEND_MESSAGE_RETURNED_WITHOUT_ERROR",
+      "author_receipt_status": "AUTHOR_ADDITIVE_COVERAGE_PRESERVED",
+      "ordering": {
+        "after": [
+          "E-J1-R3",
+          "E-J1-PERSISTENCE"
+        ],
+        "relative_order_unknown_with": []
+      },
+      "receipt": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/j1-reading-addendum-01-original.md"
+    },
+    {
+      "event_id": "E-J2-INITIALIZERS",
+      "recipient": "/root/gene11_admit_j2",
+      "unit": "B1.BOUNDED-INITIALIZERS",
+      "sender": "/root/supplement_integrity",
+      "operation": "collaboration.send_message",
+      "message": {
+        "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/bounded-initializers-message.txt",
+        "bytes": 31018,
+        "sha256": "29a5144ccefefb3da7fe00f34c25883149d49c267df27b201864ae4ae00da603"
+      },
+      "dispatch_record": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/dispatch-events.json",
+      "dispatch_selector": "/events/3",
+      "state": "SEND_MESSAGE_RETURNED_WITHOUT_ERROR",
+      "author_receipt_status": "PENDING_IN_THIS_CUTOFF",
+      "ordering": {
+        "after": [
+          "E-J2-R3",
+          "E-J2-PERSISTENCE"
+        ],
+        "relative_order_unknown_with": []
+      }
+    },
+    {
+      "event_id": "E-J1-FIVE-INPUTS",
+      "recipient": "/root/gene11_admit_j1",
+      "unit": "B2.SOURCE-C-FIVE-INPUTS",
+      "sender": "/root/supplement_integrity",
+      "operation": "collaboration.send_message",
+      "message": {
+        "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/source-c-five-inputs-message.txt",
+        "bytes": 13550,
+        "sha256": "9b8426d09f490f184fba0302fd4b9e4e1e449e0401215abaaf15fa176f68ed8f"
+      },
+      "dispatch_record": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/dispatch-events.json",
+      "dispatch_selector": "/events/4",
+      "state": "SEND_MESSAGE_RETURNED_WITHOUT_ERROR",
+      "author_receipt_status": "AUTHOR_ADDITIVE_COVERAGE_PRESERVED",
+      "ordering": {
+        "after": [
+          "E-J1-R3",
+          "E-J1-INITIALIZERS"
+        ],
+        "relative_order_unknown_with": []
+      },
+      "receipt": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/j1-reading-addendum-01-original.md"
+    },
+    {
+      "event_id": "E-J2-FIVE-INPUTS",
+      "recipient": "/root/gene11_admit_j2",
+      "unit": "B2.SOURCE-C-FIVE-INPUTS",
+      "sender": "/root/supplement_integrity",
+      "operation": "collaboration.send_message",
+      "message": {
+        "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/source-c-five-inputs-message.txt",
+        "bytes": 13550,
+        "sha256": "9b8426d09f490f184fba0302fd4b9e4e1e449e0401215abaaf15fa176f68ed8f"
+      },
+      "dispatch_record": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/dispatch-events.json",
+      "dispatch_selector": "/events/5",
+      "state": "SEND_MESSAGE_RETURNED_WITHOUT_ERROR",
+      "author_receipt_status": "PENDING_IN_THIS_CUTOFF",
+      "ordering": {
+        "after": [
+          "E-J2-R3",
+          "E-J2-INITIALIZERS"
+        ],
+        "relative_order_unknown_with": []
+      }
+    },
+    {
+      "event_id": "E-J1-FIM-B1",
+      "recipient": "/root/gene11_admit_j1",
+      "unit": "FIM_B1",
+      "sender": "/root",
+      "operation": "collaboration.followup_task",
+      "message": {
+        "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/b1-fim-direct-reading-message.txt",
+        "bytes": 1252,
+        "sha256": "8645c6bd350082041b9d88620ecf3ddc34ce869387450bcb09edbc5b94cd9a5c"
+      },
+      "dispatch_record": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/b1-fim-dispatch.json",
+      "dispatch_selector": "/calls/0",
+      "state": "TOOL_RETURNED_WITHOUT_ERROR",
+      "author_receipt_status": "ACTUAL_B1_RESPONSE_PENDING",
+      "ordering": {
+        "after": [
+          "E-J1-R3",
+          "E-J1-PERSISTENCE",
+          "E-J1-INITIALIZERS",
+          "E-J1-FIVE-INPUTS",
+          "E-J1-PARALLEL-READING"
+        ],
+        "relative_order_unknown_with": []
+      }
+    },
+    {
+      "event_id": "E-J2-FIM-B1",
+      "recipient": "/root/gene11_admit_j2",
+      "unit": "FIM_B1",
+      "sender": "/root",
+      "operation": "collaboration.followup_task",
+      "message": {
+        "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/b1-fim-direct-reading-message.txt",
+        "bytes": 1252,
+        "sha256": "8645c6bd350082041b9d88620ecf3ddc34ce869387450bcb09edbc5b94cd9a5c"
+      },
+      "dispatch_record": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/b1-fim-dispatch.json",
+      "dispatch_selector": "/calls/1",
+      "state": "TOOL_RETURNED_WITHOUT_ERROR",
+      "author_receipt_status": "ACTUAL_B1_RESPONSE_PENDING",
+      "ordering": {
+        "after": [
+          "E-J2-R3",
+          "E-J2-PERSISTENCE",
+          "E-J2-INITIALIZERS",
+          "E-J2-FIVE-INPUTS",
+          "E-J2-PARALLEL-READING"
+        ],
+        "relative_order_unknown_with": []
+      }
+    }
+  ],
+  "coverage_receipts": {
+    "/root/gene11_admit_j1": {
+      "original": {
+        "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/direct-reading/j1-coverage-original.md",
+        "bytes": 31076,
+        "sha256": "0447c36fc5497fd7eeaff8173f8e126627f99a5f9db692f9e6225103ce83ae50"
+      },
+      "preservation_record": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/direct-reading/j1-coverage-preservation.json",
+      "terminal_newline_added": true,
+      "labels_meaning": {
+        "D": "conteúdo examinado diretamente nesta etapa",
+        "R": "conteúdo anteriormente recebido e retido, reutilizado com identidade conferida agora"
+      }
+    },
+    "/root/gene11_admit_j2": {
+      "original": {
+        "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/direct-reading/j2-coverage-original.md",
+        "bytes": 26729,
+        "sha256": "34c96d7b4d0009bc34925b7f3fa7d532c2fccae902c114cab3492565b5292859"
+      },
+      "preservation_record": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/direct-reading/j2-coverage-preservation.json",
+      "terminal_newline_added": false,
+      "labels_meaning": {
+        "L": "conteúdo examinado diretamente nesta etapa",
+        "D": "conteúdo JSON examinado por parsing e seletores",
+        "R": "conteúdo anteriormente recebido, lido e retido, reutilizado com identidade conferida agora"
+      }
+    }
+  },
+  "additional_support_records": [
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/r3-original-opinions/dispatch-events.json",
+      "role": "preserved original J1 dispatch and aborted J2 attempt"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/direct-reading/authorization-dispatch.json",
+      "role": "prospective authorization already represented as base M052; not a new dispatch"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/parallel-reading-dispatch.json",
+      "role": "actual followup dispatch with explicit partial-order limit"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/b1-fim-dispatch.json",
+      "role": "actual finite B1 closure to both; no GLOBAL closure"
+    }
+  ],
+  "preliminary_diagnostic_correction": {
+    "prior_informal_statement": "Custodian initially attributed the source-bindings-05 hash transposition to J2 in a message to root.",
+    "correction": "That attribution was reversed. Exact bytes and authorized control are 14bfc4b6b8e2a87aac39b10a607505481e60972556711c71f9df7876a9b8101d, matching J2. J1 original row has 14fbc4b6b8e2a87aac39b10a607505481e60972556711c71f9df7876a9b8101d.",
+    "basis": "Root correction followed by mechanical parsing and comparison of both 47-row original receipts against the exact permitted files and manifest.",
+    "original_receipts_modified": false,
+    "wrong_diagnosis_previously_written_to_artifact": false,
+    "semantic_defect_inferred": false
+  },
+  "read_phase_partial_order": {
+    "authorization_before_authorized_reading": "base ordinal 52 for each reviewer",
+    "coverage_rows_have_no_host_read_timestamps": true,
+    "J2_coverage_before_same_handle_continuation": true,
+    "J1_coverage_before_own_hash_question": true,
+    "J1_coverage_vs_first_R3_send": "No receipt of R3 in preserved coverage; successful send alone does not establish receipt or incorporation. Do not infer finer timing.",
+    "cross_recipient_order_inferred": false,
+    "supplement_coverage": "Supplement addenda are preserved independently from earlier 47-file receipts. J1 addendum arrived asynchronously just after B1 followup per parent record; J2 addendum-01 reports only R3 and persistence, not later initialization/five-inputs."
+  },
+  "aborted_attempts": [
+    {
+      "recipient": "/root/gene11_admit_j2",
+      "unit": "B4.R3-ORIGINAL-OPINIONS",
+      "record_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/r3-original-opinions/dispatch-events.json",
+      "selector": "/attempts_after_first/0",
+      "dispatched": false,
+      "later_success_record": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/r3-original-opinions/j2-dispatch-after-resume.json"
+    }
+  ],
+  "unresolved_or_future_items": [
+    "Original spawn payloads remain unavailable; preserve base gaps.",
+    "J2 addendum-01 does not acknowledge initialization or five-inputs. Preserve subsequent actual author coverage or criterion response separately without converting send success into reading.",
+    "Actual B1 author responses will be preserved and appended when visible; no custodian vote or response reconstruction.",
+    "FIM GLOBAL has not been sent at this cutoff. Its actual text/dispatch and original final author responses must be added later.",
+    "The request representation remains provisional; no builder, native admission, product or consumer operation occurs in this assembly."
+  ],
+  "coverage_updates": [
+    {
+      "recipient": "/root/gene11_admit_j1",
+      "original": {
+        "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/j1-reading-addendum-01-original.md",
+        "bytes": 5845,
+        "sha256": "71a6c8c9e5e2f6a4d91b87d994971e2a18714b12341d21af154237081e7d9347"
+      },
+      "role": "complete additive author coverage receipt; no ADMIT vote",
+      "applies_to_units": [
+        "B4.R3-ORIGINAL-OPINIONS",
+        "B1.BOUNDED-PERSISTENCE",
+        "B1.BOUNDED-INITIALIZERS",
+        "B2.SOURCE-C-FIVE-INPUTS"
+      ],
+      "limits": "J1 confirms receipt and examination of four supplements and corrects only the hash spelling of its original coverage receipt. It does not issue ADMIT decisions."
+    },
+    {
+      "recipient": "/root/gene11_admit_j2",
+      "original": {
+        "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/j2-reading-addendum-01-original.md",
+        "bytes": 3658,
+        "sha256": "23c507f7182c56c1f8b1e94f506cf17a021ba66d3ad2c381bb63f159aedd8878"
+      },
+      "role": "complete additive author coverage receipt; no ADMIT vote",
+      "applies_to_units": [
+        "B4.R3-ORIGINAL-OPINIONS",
+        "B1.BOUNDED-PERSISTENCE"
+      ],
+      "limits": "J2 addendum-01 explicitly predates receipt of initialization and five-inputs. Preserve those two pending statements; later dispatch success alone does not rewrite this receipt."
+    }
+  ],
+  "receipt_identity_clarifications": [
+    {
+      "recipient": "/root/gene11_admit_j1",
+      "source_file": "units/source-bindings-05/packet.md",
+      "original_receipt_preserved": true,
+      "author_addendum": {
+        "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/j1-reading-addendum-01-original.md",
+        "bytes": 5845,
+        "sha256": "71a6c8c9e5e2f6a4d91b87d994971e2a18714b12341d21af154237081e7d9347"
+      },
+      "author_section_span": [
+        365,
+        884
+      ],
+      "author_statement": "A sequência 14fbc4… foi uma transposição na grafia; o arquivo permitido coincide com 14bfc4…; cobertura e limites permanecem.",
+      "custodian_independent_judgment": false
+    }
+  ],
+  "supplementary_literal_sources": [
+    {
+      "unit": "B4.R3-ORIGINAL-OPINIONS",
+      "source": {
+        "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/r3-original-opinions/packet.md",
+        "bytes": 80591,
+        "sha256": "1e1bfa420b4188312e6614825a86eec44598bc51c116a777a8a25c0028a0a485"
+      },
+      "message_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/r3-original-opinions/message.txt",
+      "freeze": "f107946e146fb3bcdec40bed1262b4683eeebd57",
+      "author_coverage": [
+        {
+          "recipient": "/root/gene11_admit_j1",
+          "receipt_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/j1-reading-addendum-01-original.md"
+        },
+        {
+          "recipient": "/root/gene11_admit_j2",
+          "receipt_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/j2-reading-addendum-01-original.md"
+        }
+      ]
+    },
+    {
+      "unit": "B1.BOUNDED-PERSISTENCE",
+      "source": {
+        "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/bounded-persistence/packet.md",
+        "bytes": 59578,
+        "sha256": "e0bf13ddb8302dbc53e7651e6122565c105937975119e475ed5bdaafaaf7b664"
+      },
+      "message_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/bounded-persistence-message.txt",
+      "freeze": "fc7c2d904f7e3c0682878f2ac725bef8650580e3",
+      "author_coverage": [
+        {
+          "recipient": "/root/gene11_admit_j1",
+          "receipt_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/j1-reading-addendum-01-original.md"
+        },
+        {
+          "recipient": "/root/gene11_admit_j2",
+          "receipt_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/j2-reading-addendum-01-original.md"
+        }
+      ]
+    },
+    {
+      "unit": "B1.BOUNDED-INITIALIZERS",
+      "source": {
+        "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/bounded-initializers/packet.md",
+        "bytes": 30516,
+        "sha256": "35d6cce065e23f5576b1a6ded2aa19e3c9428584964a8a6e04fa35e3e0d08f57"
+      },
+      "message_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/bounded-initializers-message.txt",
+      "freeze": "fc7c2d904f7e3c0682878f2ac725bef8650580e3",
+      "author_coverage": [
+        {
+          "recipient": "/root/gene11_admit_j1",
+          "receipt_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/j1-reading-addendum-01-original.md"
+        }
+      ]
+    },
+    {
+      "unit": "B2.SOURCE-C-FIVE-INPUTS",
+      "source": {
+        "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/source-c-five-inputs/packet.md",
+        "bytes": 13048,
+        "sha256": "06785f83e4faad292cd6c70fc39e0c73c170756a3aed693f1f7328e560012a82"
+      },
+      "message_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/source-c-five-inputs-message.txt",
+      "freeze": "fc7c2d904f7e3c0682878f2ac725bef8650580e3",
+      "author_coverage": [
+        {
+          "recipient": "/root/gene11_admit_j1",
+          "receipt_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/j1-reading-addendum-01-original.md"
+        }
+      ]
+    }
+  ],
+  "criterion_responses": []
+}

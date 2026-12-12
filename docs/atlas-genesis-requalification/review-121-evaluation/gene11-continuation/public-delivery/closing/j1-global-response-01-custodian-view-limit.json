@@ -1,0 +1,15 @@
+{
+  "reviewer": "/root/gene11_admit_j1",
+  "recorded_at_utc": "2026-12-12T05:05:41.370478+00:00",
+  "tool": "collaboration.list_agents",
+  "path_prefix": "/root/gene11_admit_j1",
+  "observed_state": "completed",
+  "complete_response_visible_to_custodian": false,
+  "truncation_notice": "…144 tokens truncated…",
+  "location": "Inside s1.api.sdk-composition, between inputs_id and its first criterion reason.",
+  "original_saved_from_this_partial_view": false,
+  "missing_text_reconstructed": false,
+  "parent_informed": true,
+  "requested_preservation_source": "Full actual FINAL_ANSWER received directly by /root",
+  "host_payload_attestation": false
+}

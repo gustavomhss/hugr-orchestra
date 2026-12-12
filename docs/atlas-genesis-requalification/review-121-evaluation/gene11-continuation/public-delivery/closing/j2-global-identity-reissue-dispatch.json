@@ -1,0 +1,14 @@
+{
+  "schema": "gene11-review-dispatch/v1",
+  "message_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/j2-global-identity-reissue-message.txt",
+  "message_bytes": 1620,
+  "message_sha256": "6f46569b3dc7c744c418626f9920022a29070e3ea4a460b528f74996f329c9f3",
+  "recipient": "/root/gene11_admit_j2",
+  "tool": "collaboration.followup_task",
+  "actual_tool_result": "returned without error; empty body",
+  "dispatched": true,
+  "host_payload_byte_attestation": false,
+  "recorded_at_utc": "2026-12-12T05:18:46.556119+00:00",
+  "after_original_preserved": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/j2-global-response-01-original.json",
+  "purpose": "same-author complete GLOBAL reissue after exact identity mismatch; no verdict prescribed"
+}

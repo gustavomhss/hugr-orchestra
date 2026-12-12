@@ -1,0 +1,13 @@
+{
+  "schema": "genesis.public-receipt-clarification-dispatch/v1",
+  "recorded_at_utc": "2026-12-12T04:33:36.974112+00:00",
+  "operation": "collaboration.send_message",
+  "target": "/root/gene11_admit_j1",
+  "message_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/direct-reading/j1-receipt-hash-question.txt",
+  "bytes": 877,
+  "sha256": "ab3fa028c1c95168b5b311338aaa6841441c26d024e182afa7d39c2fa1f8b234",
+  "tool_outcome": "Returned without error",
+  "author_answer": "PENDING",
+  "FIM_sent": false,
+  "host_payload_attestation": false
+}

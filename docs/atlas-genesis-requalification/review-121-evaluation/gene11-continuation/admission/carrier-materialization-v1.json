@@ -1,0 +1,40 @@
+{
+  "schema": "gene11-carrier-binding-materialization/v1",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "source": "/workspace/scratch/da364b89d40c/gene11-continuation/admission/binding-v1",
+  "destination": "/workspace/scratch/c9b200e3f6e3/runtime-review121-evaluation/admission-evidence-gene11-v1",
+  "copied_at_utc": "2026-12-12T05:25:04.500110+00:00",
+  "new_directory": true,
+  "all_copied_bytes_equal": true,
+  "files": [
+    {
+      "file": "binding.json",
+      "bytes": 15878,
+      "sha256": "5743b7568a233dd54b3717bcd1c720e57a51d9699e7fb06606dee4ea83b4e7ae"
+    },
+    {
+      "file": "j1-response-original.md",
+      "bytes": 29795,
+      "sha256": "fcc04e3cf55513e95b8f2591b2354fd0e05ec0c801915cb34be40f4bedd86aa3"
+    },
+    {
+      "file": "j2-response-original.md",
+      "bytes": 33793,
+      "sha256": "2a328e7d315b9aa0d53ecc0d8bb6e0b944e101e056e8db380d4cd53711c7376c"
+    },
+    {
+      "file": "materialization.json",
+      "bytes": 1446,
+      "sha256": "05758a8c1985a3eca9c063c0e4d8367b046dca51d2a44b0f39d66b0d3a8eb30a"
+    },
+    {
+      "file": "request-original.md",
+      "bytes": 3519775,
+      "sha256": "e6372e3a398076620aa501593aa63ade6ad9ce7e18914f26b64f5adc8d959ad6"
+    }
+  ],
+  "policy_changed": false,
+  "runtime_or_sources_changed": false,
+  "native_admission_executed": false,
+  "builder_materialization_receipt_preserved_as_creation_time_record": true
+}

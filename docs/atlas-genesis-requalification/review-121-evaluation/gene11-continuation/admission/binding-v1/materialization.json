@@ -1,0 +1,32 @@
+{
+  "schema": "genesis.actual-decision-binding-materialization/v1",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "prepared_sha256": "0f142e3c2bafdce7fd061b95565010c8944bbe9372466fa1401cd260c23dba85",
+  "request": {
+    "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/request-assembly/final/request-representation.txt",
+    "bytes": 3519775,
+    "sha256": "e6372e3a398076620aa501593aa63ade6ad9ce7e18914f26b64f5adc8d959ad6"
+  },
+  "responses": [
+    {
+      "reviewer": "/root/gene11_admit_j1",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/j1-global-response-02-original.json",
+      "bytes": 29795,
+      "sha256": "fcc04e3cf55513e95b8f2591b2354fd0e05ec0c801915cb34be40f4bedd86aa3",
+      "cells": 36
+    },
+    {
+      "reviewer": "/root/gene11_admit_j2",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/j2-global-response-02-original.json",
+      "bytes": 33793,
+      "sha256": "2a328e7d315b9aa0d53ecc0d8bb6e0b944e101e056e8db380d4cd53711c7376c",
+      "cells": 36
+    }
+  ],
+  "original_bytes_preserved": true,
+  "mapping": "inputs_id maps to native inputs; original scope, reasons and anchors remain in complete original response evidence",
+  "votes_created": 0,
+  "runtime_executed": false,
+  "final_obligations": "ALL_51_PENDING_FINAL_EVIDENCE",
+  "carrier_materialized": false
+}

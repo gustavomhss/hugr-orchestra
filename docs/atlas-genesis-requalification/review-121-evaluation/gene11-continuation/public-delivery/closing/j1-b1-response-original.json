@@ -1,0 +1,245 @@
+{
+  "schema": "s1-evaluation-admission-batch-review/v1",
+  "reviewer": "/root/gene11_admit_j1",
+  "execution_id": "gene11-continuation",
+  "batch_id": "B1-ISOLATED-PLAN",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "purpose": "isolated-evaluation-admission",
+  "scope_and_limits": "Decisão independente das nove células ADMIT-ISOLATED-PLAN, após FIM B1, para E, plano 613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d, geração 0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f, obrigação 182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e e implementação R 34da8aa2aa2685324894aa3f8c52cfcf6d525b12. A fundamentação combina os literais efetivamente recebidos, os arquivos públicos efetivamente examinados e a leitura posterior dos suplementos de persistência e inicialização. A leitura direta do controle e dos 47 arquivos foi prospectivamente autorizada pelo usuário; esta revisão não foi integralmente sem ferramentas. Não executei produto, testes, scanners ou código dos pacotes, não consultei CAS ou oracle reservado e não consultei a opinião atual do outro juiz. Os pedidos J1-LEITURA-02 e J1-LEITURA-03 foram resolvidos pela minha leitura dos corpos solicitados. Os resultados históricos permanecem atribuídos aos seus próprios pins, fixtures e execuções: fontes de teste não são resultados novos, reabertura de factory não é processo novo, e a cobertura de processos filhos observada na fonte histórica não é estendida às demais portas. O PASS abaixo expressa suficiência do mecanismo e do plano para este critério de admissão isolada; não declara que E já foi admitido ou que consumidores e manutenção foram executados. O plano fixa 14 consumidores, modos e limites persistentes, não solicita operações de manutenção e não autoriza promoção automática. A fronteira avaliada é a recusa determinística pelas portas suportadas do Atlas, conforme AR-PROTOCOL; não é sandbox do sistema operacional, autenticação de strings locais de ator ou proteção contra o mesmo usuário do sistema reescrevendo arquivos e código. Duas qualificações de implementação permanecem explícitas: readSidecarSet pode recuperar uma geração anterior legível ou o espelho legado, mas a seleção de ownership ainda precisa validar candidato, contexto, runtime, observações, recibos e geração antes de fornecer conteúdo; makeScannerAdapter pode executar uma sondagem --version durante a composição, portanto não atesto composição sem subprocessos nem autenticidade dos executáveis do host. Nenhuma dessas observações foi tratada como execução nova ou como autorização de produtor operacional. Esta resposta parcial não satisfaz o binding final, não decide os outros três critérios e não cumpre nenhuma das 51 obrigações finais, que permanecem pendentes.",
+  "response_mode": "DECISION",
+  "entries": [
+    {
+      "key": "s1.api.boundaries",
+      "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+      "result": "d4dccaaa5054fe6fd867a98a938fa305e131d4f96ef771800adc2b08e4e07a78",
+      "inputs_id": "35656cc46ac604db622d35ae57970b256dc84a00dda5f0da4e9ccb937e831535",
+      "criteria": [
+        {
+          "id": "ADMIT-ISOLATED-PLAN",
+          "verdict": "PASS",
+          "reason": "A entrada participa do candidato e do plano comuns, com autoridade de avaliação persistida e seleção vinculada ao contexto exato. A inicialização recusa estado ativo ou staged anterior e registra a identidade física da raiz; a policy estrita e separada precisa corresponder a plano, candidato, geração, scope, ator e operação. O contexto emitido é revalidado no uso. A composição operacional padrão recusa o estado de avaliação, enquanto a composição explícita fornece uma fachada fechada e não herda os produtores operacionais. A leitura desta entrada passa pela projeção governada, pela conferência do manifesto contra o candidato completo e pelo reader v2; não basta conhecer um endereço CAS. O caso direto S1-04-D01 possui limites finitos no plano, cobrados em ledger persistente. A evidência sustenta B1 para esta entrada sem transformar seu conteúdo sobre fronteiras arquiteturais em autoridade operacional.",
+          "evidence_anchors": [
+            "AR-CRITERIA#/criteria/ADMIT-ISOLATED-PLAN",
+            "AR-PROTOCOL#Isolation and real readers",
+            "AR-BINDINGS#s1.api.boundaries",
+            "AR-PLAN.6#consumer_ids/consumer_modes/read_limits/isolation",
+            "AR-IMPL-04#initializeEvaluationStore/loadEvaluationAccess/assertEvaluationComposition/constrainEvaluationRuntime",
+            "CODE-010#evaluationManifestRefusal",
+            "CODE-021#createOwnershipAccess",
+            "AR-IMPL-05#chargeEvaluationRead"
+          ]
+        }
+      ],
+      "semantic_scope_and_limits": "Esta célula aprova somente o isolamento e o plano aplicáveis a s1.api.boundaries. Não decide a correção semântica das fronteiras descritas, a transformação exata ou os bindings de fonte. S1-04-D01 continua sem resultado de consumidor concedido por esta decisão; também permanecem pendentes os cenários, dependentes e obrigações finais."
+    },
+    {
+      "key": "s1.api.client-projection",
+      "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+      "result": "22698c411e2f200afe3a20efe6ad8b06eda8d0389beae031437d77bc67572866",
+      "inputs_id": "f7626c9528744b4d1dd077f515c0efe6bdff783a9143b2e210f30952904f2675",
+      "criteria": [
+        {
+          "id": "ADMIT-ISOLATED-PLAN",
+          "verdict": "PASS",
+          "reason": "O conteúdo da entrada só pode ser servido pela cadeia explícita de ownership de avaliação, com policy verificada, contexto exato e orçamento do caso finito. A seleção composta verifica todas as observações e o runtime do candidato antes de chamar o reader, inclusive quando a consulta pede modo histórico. As consultas genéricas e a resolução direta de node não oferecem uma via alternativa para obter ownership CAS como fato aceito. A superfície UI faz preflight do CAS e revalida StoreFiles guardados; exportação e importação em massa recusam estado ou payload de avaliação, incluindo carriers copiados reconhecidos, antes de produzir uma transferência apresentada como sucesso. Esses controles abrangem a entrada sem depender de uma alegação semântica sobre Promise, Effect ou leitura binária.",
+          "evidence_anchors": [
+            "AR-BINDINGS#s1.api.client-projection",
+            "AR-PLAN.6#consumer_modes/S1-04-D06",
+            "AR-IMPL-04#genericOwnershipVisible/phaseFilteredStore/constrainEvaluationRuntime",
+            "CODE-010#evaluationManifestRefusal",
+            "CODE-020#nodes.resolve/evaluation-tool-leg-restriction",
+            "CODE-021#createOwnershipAccess",
+            "CODE-040#assertOperationalCas/readCas/writeCasObjects",
+            "CODE-043#readStoreFiles/assertSurfaceFiles/readSurfaceCas",
+            "CODE-044#openSurface"
+          ]
+        }
+      ],
+      "semantic_scope_and_limits": "O PASS é restrito a B1. Não comprova a semântica das projeções de Client, ausência de leitura binária, geração atual de clientes ou cumprimento do caso S1-04-D06. Os outros critérios desta entrada e as obrigações de execução mantêm avaliação separada."
+    },
+    {
+      "key": "s1.api.codegen",
+      "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+      "result": "dd4be8f9d67921f641dad261c56235946511cabe119bb3df340b893088cb71ca",
+      "inputs_id": "c4886957bca6164b057cd113402b4526a34b7376b96ea89fbc7fe4e6c452bdf6",
+      "criteria": [
+        {
+          "id": "ADMIT-ISOLATED-PLAN",
+          "verdict": "PASS",
+          "reason": "A entrada está submetida à mesma autoridade persistente, seleção exata e cobrança finita das demais, com o caso S1-04-D07 identificado no plano. Sua classificação de manutenção não concede permissão para executar geração ou atualizar fontes: maintenance declara NOT_EXECUTED, não solicita operações e veda promoção automática. A implementação separa produção privada de target e finalização por novas decisões exatas; exige captura estável, cobertura de inputs e dependências e evidência semântica nova para resultado alterado. O rebuild legado recusa v2. A admissão de target usa uma rota distinta com verificação de linhagem, raiz, runtime e inputs, sem transformar o target em publicação operacional nem autorizar sobrescrita por bootstrap. Isso preserva a fase e o plano finito também para uma entrada cujo assunto é geração.",
+          "evidence_anchors": [
+            "AR-BINDINGS#s1.api.codegen",
+            "AR-PLAN.6#consumer_modes/S1-04-D07",
+            "AR-PLAN.6#maintenance",
+            "AR-PROTOCOL#Maintenance without promotion",
+            "G11-MAINT-01#prepareEvaluationUpdate/finalizeEvaluationUpdate",
+            "G11-MAINT-02#rebuildOwnershipUpdate",
+            "G11-MAINT-03#planOwnershipUpdate",
+            "B1.ADMISSION-READER#genesis-evaluation.ts/admitEvaluationRebuildTarget",
+            "AR-IMPL-04#initializeEvaluationStore"
+          ]
+        }
+      ],
+      "semantic_scope_and_limits": "Não concedo execução de codegen, manutenção, refresh de fonte, CI ou recuperação. A suficiência semântica do corpo e a identidade de seus inputs pertencem aos outros critérios. Os mecanismos de rebuild examinados sustentam a separação de fases, sem representar manutenção realizada sobre E."
+    },
+    {
+      "key": "s1.api.schema-contracts",
+      "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+      "result": "364844d4dd48d4e6bbb0f7a4fd4184001c5c02884823b2a8c19fbac69e08de98",
+      "inputs_id": "758754392685cd0fff6501e2d0292cc79e7831a7844566946e6a8c2c97e39d25",
+      "criteria": [
+        {
+          "id": "ADMIT-ISOLATED-PLAN",
+          "verdict": "PASS",
+          "reason": "Os discriminantes v2 e a cadeia de leitura verificam a autoridade de avaliação, em vez de inferi-la do nome do arquivo, do claim ou de um parecer histórico. A seleção e o attachment confrontam o manifesto com as entradas, raízes, resultados, contratos, inputs e dependências do candidato; o reader exige contexto compatível, geração e reviews vinculados. O contrato de admissão concreto mantém os quatro ADMIT e as referências imutáveis do plano e das obrigações. A policy revalidada e o ledger persistente restringem o caso S1-04-D02. Não há mecanismo mostrado que transforme aprovação documental de Schema em seleção operacional padrão, nem caminho de alteração de flag que publique automaticamente a entrada.",
+          "evidence_anchors": [
+            "AR-BINDINGS#s1.api.schema-contracts",
+            "G11-ACTUAL-CONTRACT",
+            "AR-PLAN.6#consumer_modes/S1-04-D02",
+            "B1.SHAPE-STATE#ownership/shape.ts/ownership/types.ts",
+            "AR-IMPL-READER#readOwnership",
+            "CODE-010#evaluationManifestRefusal",
+            "CODE-022#ownershipAttachmentRefusal",
+            "AR-IMPL-04#loadEvaluationAccess",
+            "AR-IMPL-05#chargeEvaluationRead"
+          ]
+        }
+      ],
+      "semantic_scope_and_limits": "O parecer R3 sobre Schema permanece evidência histórica com seus próprios limites e não decide esta célula. Este PASS não certifica DTOs, validadores, inventários de eventos, cobertura de população ou semântica do corpo. Não constitui nova decisão de ADMIT-SEMANTIC-SCOPE nem resultado do consumidor S1-04-D02."
+    },
+    {
+      "key": "s1.api.sdk-composition",
+      "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+      "result": "d60b57ef6a6dc2905083f2b68d15c7bf7df21391313e5ef03e40ef42c33305f9",
+      "inputs_id": "84d057478f3e8c74ac536d9474013c17b19c48d4759774f780902417924fdc64",
+      "criteria": [
+        {
+          "id": "ADMIT-ISOLATED-PLAN",
+          "verdict": "PASS",
+          "reason": "A composição de avaliação verifica o contexto emitido e entrega uma fachada de protótipo nulo, sem herdar capacidades operacionais por reflexão ou por propriedades adicionais. A montagem pública do handler aplica a mesma fronteira; a perna de emissão remanescente continua sujeita à autorização de admit e ao attachment exato. Os corpos adicionais esclarecem os efeitos de inicialização: Memory read, durable log, Awareness e hits não executam suas operações posteriores ao serem construídos, enquanto o scanner pode sondar disponibilidade com --version. Essa sondagem impede uma alegação de composição sem subprocessos, mas não concede ao consumidor uma operação de memória ou uma escrita governada. O caso S1-04-D08 permanece sujeito ao modo e aos limites persistentes do plano.",
+          "evidence_anchors": [
+            "AR-BINDINGS#s1.api.sdk-composition",
+            "AR-PLAN.6#consumer_modes/S1-04-D08",
+            "AR-PROTOCOL#Runtime coverage and operational doors",
+            "AR-IMPL-04#assertEvaluationComposition/constrainEvaluationRuntime",
+            "B1.COMPOSED-PORTS#composeRuntime/assembleHandler",
+            "CODE-022#ownershipAttachmentRefusal",
+            "BI01#makeScannerAdapter/detectAvailableScanner/isOnPath/execBounded",
+            "BI02#createMemoryRead",
+            "BI03#createDurableLog",
+            "BI06#makeAwarenessMemo",
+            "BI07#bindHits"
+          ]
+        }
+      ],
+      "semantic_scope_and_limits": "O isolamento aprovado é o das portas suportadas e da autoridade de avaliação. Não certifica ausência de I/O em SDK embedded, comportamento de credenciais, autenticidade dos executáveis do host ou isolamento técnico do filesystem. A semântica do corpo e o resultado de S1-04-D08 continuam fora desta decisão parcial."
+    },
+    {
+      "key": "s1.api.server-edge",
+      "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+      "result": "c5838c48330c76ddc5bf046332f11ae78e1f600589b3a2d135e9fea81a3275c8",
+      "inputs_id": "46cc55e8a179d931692d8e15d87fac8f3fb37f44748d2d059522ee0f5876728e",
+      "criteria": [
+        {
+          "id": "ADMIT-ISOLATED-PLAN",
+          "verdict": "PASS",
+          "reason": "A necessidade operational atribuída ao artefato é metadado de seleção e não permissão de ativação. O plano coloca seu uso direto S1-04-D04 em avaliação finita, e a autoridade v2 permanece vinculada a E, plano e geração. Os emissores governados verificam fase antes de delegar a famílias especiais e voltam a verificar no ponto de commit; link e promoção não recebem uma exceção por se tratar desta entrada. Os demais escritores públicos examinados verificam a fronteira de estado antes dos appends ou da mutação correspondente. A composição padrão, o replay e as portas genéricas conservam a recusa de autoridade de avaliação. Assim, consultar um artefato sobre operação não ativa operação do produto.",
+          "evidence_anchors": [
+            "AR-BINDINGS#s1.api.server-edge",
+            "AR-PLAN.6#consumer_modes/S1-04-D04",
+            "AR-PROTOCOL#Runtime coverage and operational doors",
+            "B1.GOVERNED-WRITES#createGovernedEmit/createGovernedLink/createGovernedPromote",
+            "CODE-022#ownershipAttachmentRefusal",
+            "CODE-045#createMemoryEmit",
+            "CODE-046#createDurableMemory.append",
+            "CODE-048#declareTerritory",
+            "CODE-050#exportContext",
+            "CODE-052#appendReview",
+            "CODE-054#appendCardEvent/appendAttempt",
+            "CODE-056#appendBoardEvent",
+            "CODE-057#appendLogbookEntry/appendMilestone",
+            "CODE-059#durableHits"
+          ]
+        }
+      ],
+      "semantic_scope_and_limits": "Não concedo execução de diagnóstico, requisição HTTP, chamada de provedor, emissão de ticket, correção ou recuperação. A palavra operational no need não altera a fase evaluation. Os resultados reais de S1-04-D04 e dos cenários de falha permanecem obrigações posteriores."
+    },
+    {
+      "key": "s1.api.session-contract",
+      "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+      "result": "d92c0bea9269754a61d79b24a18e0e007d736106b8ac5f30d04cf2bedeca6a21",
+      "inputs_id": "b032417c042f415197d1bfc86c68ebe4a7d61f05dff979abb67501bb94ab0507",
+      "criteria": [
+        {
+          "id": "ADMIT-ISOLATED-PLAN",
+          "verdict": "PASS",
+          "reason": "A proteção contra seleção desatualizada decorre da composição completa, e não de presumir que o sidecar sempre recusa a primeira geração ilegível. O suplemento de persistência mostra fallback para uma geração legível ou o espelho; a porta de ownership ainda exige carrier válido e seleção não ambígua, compara o manifesto com E e todas as observações atuais, confere o runtime e chama o reader com o contexto de avaliação e sua geração. O modo histórico do reader de baixo nível não remove essa verificação anterior na porta composta. No commit, uma decisão sem next retorna antes dos puts e da publicação; autorização e attachment continuam pertencendo às portas governadas. Isso sustenta a fronteira de B1 para a entrada e seu caso S1-04-D03, sem certificar recuperação operacional geral.",
+          "evidence_anchors": [
+            "AR-BINDINGS#s1.api.session-contract",
+            "AR-PLAN.6#consumer_modes/S1-04-D03",
+            "BP01#readOne/readSidecarSet",
+            "BP02#commitLoop/commitSidecar/persistSidecar",
+            "BP06#loadProjection/commitProjection/commitStaging",
+            "CODE-010#evaluationManifestRefusal",
+            "CODE-021#createOwnershipAccess/published",
+            "AR-IMPL-READER#readOwnership",
+            "CODE-022#ownershipAttachmentRefusal"
+          ]
+        }
+      ],
+      "semantic_scope_and_limits": "Este PASS não certifica lifecycle de Session, exclusão mútua, recuperação de processos, semântica de active/history ou provas de execução e persistência do Core. O histórico R3 conserva suas limitações. A seleção controlada do artefato e a semântica descrita por ele são julgamentos separados."
+    },
+    {
+      "key": "s1.api.stream-contract",
+      "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+      "result": "8ed1ded434810323493c13a74ce990cceacd44028b356c79340af701f7927951",
+      "inputs_id": "7e92cbbba858d7aae6899a732396e5ec655fa1641caf74220448aadebbb06fbc",
+      "criteria": [
+        {
+          "id": "ADMIT-ISOLATED-PLAN",
+          "verdict": "PASS",
+          "reason": "O plano distingue os casos e modos, incluindo S1-04-D05 e o cenário de falha S1-04-F1, e aplica limites persistentes por candidato, geração, caso e modo. A cobrança valida identidade e contadores, recusa contenção, arquivo parcial .next e exaustão, e não reinicia o orçamento por recriar uma capacidade. A porta cobra chamadas e bytes antes de entregar o corpo ao consumidor. A entrada permanece rotulada como avaliação, e replay, exportação e seleção operacional não fornecem uma rota para promovê-la. A manutenção declarada não autoriza falha injetada, recuperação, mutação de fonte ou reset de orçamento. Portanto, o plano finito não converte uma pergunta sobre continuidade de stream em autorização para executar ou alegar recuperação.",
+          "evidence_anchors": [
+            "AR-BINDINGS#s1.api.stream-contract",
+            "AR-PLAN.6#consumer_ids/consumer_modes/read_limits/maintenance",
+            "G11-PUBLIC-CONSUMER-CASES#cases/S1-04-D05",
+            "G11-PUBLIC-CONSUMER-CASES#cases/S1-04-F1",
+            "AR-IMPL-05#chargeEvaluationRead",
+            "CODE-021#createOwnershipAccess.read/createOwnershipAccess.index",
+            "B1.REPLAY-EXPORT-UI#knowledge-replay/knowledge-log",
+            "CODE-040#readCas/writeCasObjects",
+            "AR-IMPL-04#assertEvaluationComposition"
+          ]
+        }
+      ],
+      "semantic_scope_and_limits": "Não concedo prova de continuidade SSE, retomada sem perdas, durabilidade ou execução de recuperação. Os casos citados permanecem perguntas com acesso finito a ser efetivamente consumido e julgado. Esta célula não decide as afirmações do corpo nem os demais critérios de admissão."
+    },
+    {
+      "key": "s1.api.surface-disposition",
+      "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+      "result": "83c091d16504aa7812696f64d417d707402fe9f93f1d26e13bdb001b923caf3b",
+      "inputs_id": "ade52b151711a4b207992177dd58ac6dd00d7c30c11cdda91cf9da38f90e7add",
+      "criteria": [
+        {
+          "id": "ADMIT-ISOLATED-PLAN",
+          "verdict": "PASS",
+          "reason": "A entrada de navegação permanece uma entre as nove entradas exatas de E. A validação do manifesto percorre a cobertura completa e as observações do candidato; uma raiz de navegação não permite omitir uma entrada desconectada ou servir um conjunto parcialmente aprovado. O caso S1-04-D09 está no plano finito, e a declaração pública dos 14 casos não concede admissão aos artefatos superiores ou aos casos excluídos. Os filtros genéricos, o preflight de exportação/importação e as verificações da UI preservam a separação entre esse grafo de avaliação e fatos operacionais, inclusive ao reusar objetos de superfície guardados. O plano conserva as obrigações originais e exige outra identidade e política para eventual publicação operacional, sem promoção automática.",
+          "evidence_anchors": [
+            "AR-BINDINGS#s1.api.surface-disposition",
+            "AR-PLAN.6#consumer_modes/S1-04-D09",
+            "AR-PLAN.6#maintenance/separate_obligations/excluded_original_case_ids",
+            "G11-PUBLIC-CONSUMER-CASES#dependency_graph/dependency_conclusions",
+            "CODE-010#evaluationManifestRefusal",
+            "AR-IMPL-READER#readOwnership/indexOwnership",
+            "CODE-040#isEvaluationPayload/readCas/writeCasObjects",
+            "CODE-043#assertSurfaceFiles",
+            "CODE-044#openSurface",
+            "AR-PROTOCOL#Final acceptance and evidence"
+          ]
+        }
+      ],
+      "semantic_scope_and_limits": "O PASS não valida um censo semântico da população, não transforma classificação em leitura integral e não admite Domains, LocalContracts ou camadas superiores. O parecer documental R3 permanece atribuído e limitado. A execução de S1-04-D09 e das demais obrigações finais não é inferida desta decisão."
+    }
+  ],
+  "requests_for_evidence": []
+}

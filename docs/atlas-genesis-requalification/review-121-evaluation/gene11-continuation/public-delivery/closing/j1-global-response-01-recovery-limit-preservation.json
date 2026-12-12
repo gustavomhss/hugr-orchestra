@@ -1,0 +1,27 @@
+{
+  "reviewer": "/root/gene11_admit_j1",
+  "recorded_at_utc": "2026-12-12T05:13:41.283772+00:00",
+  "source": "Actual author collaboration.send_message delivered directly to /root/gene_current_state after fragment 1.",
+  "author_limit": {
+    "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/j1-global-response-01-author-recovery-limit-message.txt",
+    "bytes": 788,
+    "sha256": "59288527f1ac1bee01aaa62e10e81beb9f367b95fa21c723af0cca5890db4455"
+  },
+  "transport_terminal_newline_added": true,
+  "actual_fragments_received": [
+    {
+      "message_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/j1-global-response-01-fragment-1-message.txt",
+      "preservation_record": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/j1-global-response-01-fragment-1-preservation.json",
+      "end_marker_visible": true
+    }
+  ],
+  "fragments_2_and_3_received": false,
+  "complete_first_GLOBAL_original_available": false,
+  "initial_custodian_status_view": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/j1-global-response-01-custodian-view-limit.json",
+  "missing_text_reconstructed": false,
+  "first_GLOBAL_original_field_corrected": false,
+  "first_GLOBAL_native_binding_eligible": false,
+  "future_reissue_is_new_author_response_not_literal_recovery": true,
+  "host_payload_attestation": false,
+  "forwarded_to_peer": false
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "genesis.parallel-supplement-reading-dispatch/v1",
+  "recorded_at_utc": "2026-12-12T04:42:11.103043+00:00",
+  "message": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/bounded-supplements/parallel-reading-message.txt",
+  "bytes": 1116,
+  "sha256": "c0a65fb276b28bc876cd08ae25fdc7f880b5e51a1b12d78951caf37de27b526d",
+  "calls": [
+    {
+      "operation": "collaboration.followup_task",
+      "target": "/root/gene11_admit_j1",
+      "tool_outcome": "Returned without error"
+    },
+    {
+      "operation": "collaboration.followup_task",
+      "target": "/root/gene11_admit_j2",
+      "tool_outcome": "Returned without error"
+    }
+  ],
+  "ordering": "After R3 sends to both and the first persistence send observed by root. Persistence send to J2 may overlap this continuation; no unobserved exact interleaving is asserted. All new supplements precede future FIMs.",
+  "FIM_sent": false,
+  "host_payload_attestation": false
+}

@@ -1,0 +1,533 @@
+{
+  "schema": "s1-evaluation-admission-review/v1",
+  "reviewer": "/root/gene11_admit_j2",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "purpose": "isolated-evaluation-admission",
+  "scope_and_limits": "Decisão própria das 36 células, exclusivamente para a admissão isolada deste candidato. Distingo a fonte C, 96f273df8a5896e6aef0343b60d5a424ba5e2f66, do runtime R, 34da8aa2aa2685324894aa3f8c52cfcf6d525b12. A decisão conserva o plano 613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d, a geração 0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f e o conjunto de obrigações 182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e. As 51 obrigações continuam PENDING_FINAL_EVIDENCE. Este parecer não executa admissão, publicação, manutenção ou consumidores e não concede PASS operacional ou de campanha.\n\nA leitura direta foi prospectivamente autorizada pelo usuário, limitada ao controle e aos mesmos 47 arquivos públicos. A revisão não foi integralmente sem ferramentas. Usei leitura, extração, parsing e conferência de identidades dos dados autorizados; não executei código sob revisão, produto ou testes, não consultei rede, CAS ou oracle reservado, não editei arquivos, não deleguei e não consultei a opinião atual do outro juiz. Os suplementos posteriores foram examinados pelos literais efetivamente recebidos, sem ampliar a lista de arquivos permitidos. Não alego isolamento técnico do filesystem nem autenticação independente dos recibos de custódia. Conferência de hash não substituiu leitura de conteúdo.\n\nResolvo os três pedidos delimitados anteriores no escopo desta admissão. B4.R3-ORIGINAL-OPINIONS forneceu os pareceres originais de ambos os autores e o adendo de J2, permitindo examinar a aplicabilidade às três entradas R3 sem depender apenas do resultado consolidado. B2.SOURCE-C-FIVE-INPUTS forneceu a correlação externa dos cinco inputs com C, suas observações e os arquivos do carrier; trato-a como recibo atribuído, não como leitura semântica integral desses cinco corpos nem como nova captura completa de Core. B1.BOUNDED-PERSISTENCE e B1.BOUNDED-INITIALIZERS forneceram os corpos decisivos antes ausentes. A seleção do scanner efetua uma chamada de versão durante a construção; não descrevo a inicialização inteira como desprovida de efeitos. Esse limite permanece compatível com a fronteira declarada de portas suportadas, que não autentica executáveis do host nem constitui sandbox de sistema operacional.\n\nA transformação foi avaliada pelos nove corpos completos, pelos valores completos dos resultados e pelas representações reversíveis dos vínculos, juntamente com o código e os recibos de comparação. Os IDs do kernel são valores congelados vinculados por essa evidência; não alego tê-los recalculado executando o produto. Preservo a primeira falha do verificador, as dez diferenças limitadas ao SHA256 auxiliar das observações, os 706 pares anteriores e as 25 observações adicionais. Preservo também os holds de processo R2, os limites documentais R3, os holds direcionados S1-R-0950 e S1-R-1839 e todos os NOT_RUN históricos. Código de teste, comentário, reabertura de factory e resultado agregado mantêm seus alcances distintos; não representam novas execuções em E.\n\nO PASS de isolamento aplica a cadeia comum de seleção, composição, escrita governada, replay, exportação e orçamento às nove entradas, inclusive às entradas não selecionadas como raiz. O plano fixa nove casos routine com limites 2/3/30000 e cinco casos deep com limites 2/6/80000 para index/read/bytes. Sua manutenção permanece NOT_EXECUTED, sem operações solicitadas, promoção automática ou autorização para reiniciar orçamento. A política capturada de admissão não é autorização automática de consumo. A execução futura ainda deve passar pelas verificações de estado, fonte, runtime e decisões previstas nas portas reais.\n\nCorrijo expressamente meu erro de transcrição no parecer parcial B1: em s1.api.boundaries registrei d4dccaaa5054fe6fd867a98a938fa305e131800adc2b08e4e07a78; o result correto é d4dccaaa5054fe6fd867a98a938fa305e131d4f96ef771800adc2b08e4e07a78. O original parcial deve permanecer preservado com a divergência e não constitui binding exato válido. A correção não altera meu mérito sobre B1. Reconferi os quatro campos de identidade de cada uma das nove entradas deste objeto contra response-schema.json e AR-BINDINGS, com igualdade em todos. Este objeto é somente minha nova decisão exata; não afirma a existência ou o resultado da outra decisão atual. G11-ACTUAL-BINDING-BUILDER e AR-IMPL-03 exigem duas respostas distintas, completas e exatamente vinculadas antes de qualquer admissão.",
+  "response_mode": "DECISION",
+  "verdict": "PASS",
+  "entries": [
+    {
+      "key": "s1.api.boundaries",
+      "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+      "result": "d4dccaaa5054fe6fd867a98a938fa305e131d4f96ef771800adc2b08e4e07a78",
+      "inputs_id": "35656cc46ac604db622d35ae57970b256dc84a00dda5f0da4e9ccb937e831535",
+      "criteria": [
+        {
+          "id": "ADMIT-EXACT-TRANSFORM",
+          "verdict": "PASS",
+          "reason": "O corpo integral de 6057 bytes corresponde ao body vinculado ao resultado exato. Examinei os sete campos do resultado, incluindo a base de autoridade, as lacunas e a evidência, além de título, escopo, layer, need e navegação. A entrada conserva dependências de construção vazias e integra a cobertura completa das nove entradas. A preparação de avaliação acrescenta contrato e referências semânticas próprios sem substituir o conteúdo por um resumo ou converter aprovação histórica em nova decisão.",
+          "evidence_anchors": [
+            "AR-BODY-01",
+            "AR-BINDINGS /entries/0",
+            "EV01-BODY-BINDINGS — s1.api.boundaries",
+            "EV01-RESULTS.P01–P06 — resultado completo de s1.api.boundaries",
+            "EV01-REPRESENTATION /nine_original_entry_payload_equalities",
+            "CODE-001 prepareNativePackage; AR-IMPL-02 prepareEvaluation"
+          ]
+        },
+        {
+          "id": "ADMIT-SOURCE-BINDINGS",
+          "verdict": "PASS",
+          "reason": "Os 88 vínculos ordenados da entrada correspondem às observações congeladas, com versões preservadas e sem dependências omitidas. A captura pública fornece a relação das fontes e memberships com C; o suplemento dos cinco inputs completa especificamente AGENTS.md e core/src/host.ts, nas posições desta entrada. Essa correlação é um recibo externo atribuído, sem alegação de nova leitura integral do carrier. As verificações nativas recusam indisponibilidade, divergência de bytes, receita, pacote e observações antes da admissão.",
+          "evidence_anchors": [
+            "EV02-BINDINGS.P01–P05 — entrada s1.api.boundaries, 88 posições",
+            "SOURCE-PROVENANCE-01, SOURCE-PROVENANCE-03 e SOURCE-PROVENANCE-04",
+            "B2.SOURCE-C-FIVE-INPUTS /rows/0 e /rows/1",
+            "CODE-001, CODE-002 e CODE-005",
+            "AR-IMPL-02 prepareEvaluation e admitEvaluation"
+          ]
+        },
+        {
+          "id": "ADMIT-SEMANTIC-SCOPE",
+          "verdict": "PASS",
+          "reason": "O corpo distingue autoridade contratual, implementação e composição e limita as conclusões sobre imports ao material examinado. Os trechos autorais independentes S118-R2 de J1 e J2 correspondem ao mesmo corpo e documentam as correções de boundaries e suas fontes. A aplicabilidade declarada é documental e delimitada; não atribuo a esses pareceres prova de isolamento transitivo de todo Client, comportamento implantado ou aceitação operacional. A referência histórica fundamenta o escopo desta decisão nova, sem ocupar seu lugar.",
+          "evidence_anchors": [
+            "AR-BODY-01",
+            "S118-R2-J1-E1–E4",
+            "S118-R2-J2-E1–E4",
+            "AR-PLAN /entries/0/semantic_refs, /applicability e /limits",
+            "AR-CRITERIA; AR-OBLIGATIONS"
+          ]
+        },
+        {
+          "id": "ADMIT-ISOLATED-PLAN",
+          "verdict": "PASS",
+          "reason": "A entrada fica subordinada à autoridade persistente de avaliação e à verificação do manifesto contra E, incluindo metadados e observações de todas as entradas. A seleção operacional padrão e as consultas genéricas não a tornam um fato operacional nem expõem seus objetos brutos como resposta aceita. O caso direto D01 possui orçamento routine persistido; sua existência no plano não é uma execução. A cadeia composta conserva fase, candidato e geração e exige política emitida e revalidada.",
+          "evidence_anchors": [
+            "AR-PROTOCOL; AR-IMPL-04; AR-IMPL-05",
+            "CODE-010 evaluationManifestRefusal",
+            "CODE-014 e CODE-019–CODE-022",
+            "AR-PLAN /consumer_modes/S1-04-D01 e /read_limits/routine",
+            "G11-PUBLIC-CONSUMER-CASES — S1-04-D01"
+          ]
+        }
+      ],
+      "semantic_scope_and_limits": "Admito para avaliação isolada o mapa documental de responsabilidades e fronteiras observado nas fontes vinculadas. Permanecem fora da conclusão a prova completa de dependências transitivas no browser, a conformidade operacional de todas as implementações e garantias distribuídas. A correção do result transcrito em B1 está declarada em scope_and_limits."
+    },
+    {
+      "key": "s1.api.client-projection",
+      "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+      "result": "22698c411e2f200afe3a20efe6ad8b06eda8d06eda8d0389beae031437d77bc67572866",
+      "inputs_id": "f7626c9528744b4d1dd077f515c0efe6bdff783a9143b2e210f30952904f2675",
+      "criteria": [
+        {
+          "id": "ADMIT-EXACT-TRANSFORM",
+          "verdict": "PASS",
+          "reason": "O corpo integral de 6787 bytes e seu resultado completo foram vinculados sem alteração de prosa, metadados, navegação ou arestas. A representação reversível conserva os valores e a ordem dos arrays, inclusive as evidências repetidas. A divergência inicial do verificador permanece registrada: a mudança limitada de dez campos SHA256 auxiliares não modificou as respectivas chaves ou versões e não foi tratada como igualdade dos objetos antigos completos. Não identifiquei truncamento ou versão de input fabricada nesta entrada.",
+          "evidence_anchors": [
+            "AR-BODY-02",
+            "AR-BINDINGS /entries/1",
+            "EV01-BODY-BINDINGS — s1.api.client-projection",
+            "EV01-REUSE-VERIFIER e EV01-REUSE-CHECK",
+            "EV01-FIRST-FAILURE, EV01-FIRST-FAILURE-CODE e EV01-REPRESENTATION"
+          ]
+        },
+        {
+          "id": "ADMIT-SOURCE-BINDINGS",
+          "verdict": "PASS",
+          "reason": "Os 103 vínculos da entrada são reconstruídos integralmente e coincidem com as observações correspondentes. O registro de C e das memberships delimita a população Client capturada. O arquivo generated/types.ts é vinculado como um arquivo completo de 485537 bytes; não foi artificialmente dividido para contornar o limite. Esse tamanho cabe no limite de 2 MiB de ownershipInput em R. Isso resolve a vinculação desta captura, sem transformar a limitação do observador histórico em uma execução histórica bem-sucedida.",
+          "evidence_anchors": [
+            "EV02-BINDINGS.P01–P05 — entrada s1.api.client-projection, 103 posições",
+            "SOURCE-PROVENANCE-02.P01–P03 — packages/client e generated/types.ts",
+            "SOURCE-PROVENANCE-03 e SOURCE-PROVENANCE-04",
+            "CODE-002 ownershipInputMaxBytes e observeOwnershipInput",
+            "CODE-001 prepareNativePackage"
+          ]
+        },
+        {
+          "id": "ADMIT-SEMANTIC-SCOPE",
+          "verdict": "PASS",
+          "reason": "A distinção entre projeção Promise e projeção Effect está sustentada no corpo e no encadeamento documental examinado, sem concluir equivalência de codecs, erros ou streams. A incompatibilidade entre a formulação do README e a superfície binária observada permanece explícita. Os pareceres autorais S118-R2 de ambos os revisores estão mapeados ao corpo exato e ao escopo documental. Não infiro ausência universal de rota alternativa, completude de normalização ou geração atualmente fresca a partir desse conjunto.",
+          "evidence_anchors": [
+            "AR-BODY-02",
+            "S118-R2-J1-E1–E4",
+            "S118-R2-J2-E1–E4",
+            "AR-PLAN /entries/1/semantic_refs, /applicability e /limits",
+            "EV01-RESULTS.P01–P06 — autoridade e lacunas de s1.api.client-projection"
+          ]
+        },
+        {
+          "id": "ADMIT-ISOLATED-PLAN",
+          "verdict": "PASS",
+          "reason": "A utilidade documental do Client não muda a fase de seus objetos de ownership. A cadeia de leitura exige contexto de avaliação válido, verifica a correspondência integral do manifesto e aplica o orçamento do caso D06. Leitura operacional, resolução genérica de nó e transferência genérica não podem aceitar esse conteúdo como autoridade ordinária. Os controles são compartilhados por esta entrada e pelo lote, sem exceção baseada no need component ou na aparente inocuidade do corpo.",
+          "evidence_anchors": [
+            "AR-IMPL-04 e AR-IMPL-05",
+            "CODE-008–CODE-010",
+            "CODE-019–CODE-022",
+            "CODE-039–CODE-044",
+            "AR-PLAN /consumer_modes/S1-04-D06; G11-PUBLIC-CONSUMER-CASES — S1-04-D06"
+          ]
+        }
+      ],
+      "semantic_scope_and_limits": "Admito a descrição documental das projeções e divergências observadas. Não certifico interoperabilidade em execução, equivalência Promise/Effect, todos os caminhos binários, normalização universal de erros, limites atuais de memória de SSE ou atualidade dos gerados."
+    },
+    {
+      "key": "s1.api.codegen",
+      "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+      "result": "dd4be8f9d67921f641dad261c56235946511cabe119bb3df340b893088cb71ca",
+      "inputs_id": "c4886957bca6164b057cd113402b4526a34b7376b96ea89fbc7fe4e6c452bdf6",
+      "criteria": [
+        {
+          "id": "ADMIT-EXACT-TRANSFORM",
+          "verdict": "PASS",
+          "reason": "A entrada transporta o corpo completo de 7477 bytes, com o mesmo resultado, título, necessidade maintenance e navegação documentados. As dependências de construção são explicitamente vazias, não deduzidas da ausência de leitura. O resultado preserva suas lacunas e evidências completas. A igualdade entre a entrada original e a de E, retirados apenas os novos campos contract e semanticEvidence, é sustentada pelo procedimento literal e pelo recibo de comparação, sem conferir aprovação operacional herdada.",
+          "evidence_anchors": [
+            "AR-BODY-03",
+            "AR-BINDINGS /entries/2",
+            "EV01-BODY-BINDINGS — s1.api.codegen",
+            "EV01-REPRESENTATION /nine_original_entry_payload_equalities",
+            "EV01-02-MATERIALIZER e EV01-02-PROJECTION-CHECKS"
+          ]
+        },
+        {
+          "id": "ADMIT-SOURCE-BINDINGS",
+          "verdict": "PASS",
+          "reason": "Os 80 inputs ordenados mantêm as versões da captura e suas correspondências com as observações de E. As fontes de codegen, suas memberships, a receita e os documentos vinculados estão delimitados pelos registros públicos. O suplemento de C correlaciona AGENTS.md, usado na posição 3, sem recalcular artificialmente sua versão nativa. O código de preparação verifica referências, bytes e observações novamente; mudanças de receita ou do resultado completo exigem identidade e decisões novas.",
+          "evidence_anchors": [
+            "EV02-BINDINGS.P01–P05 — entrada s1.api.codegen, 80 posições",
+            "SOURCE-PROVENANCE-02.P01–P03 — packages/codegen",
+            "SOURCE-PROVENANCE-03 e SOURCE-PROVENANCE-04",
+            "B2.SOURCE-C-FIVE-INPUTS /rows/0",
+            "CODE-001, CODE-002; AR-IMPL-02"
+          ]
+        },
+        {
+          "id": "ADMIT-SEMANTIC-SCOPE",
+          "verdict": "PASS",
+          "reason": "O corpo separa a transformação genérica da política específica de projeção, delimita o unwrapping e preserva as recusas de formas recursivas ou middleware obrigatório sem adaptação. A exclusão de outputs é descrita a partir da propriedade registrada pelo manifesto, sem promessa de atomicidade. Os dois pareceres S118-R2 correspondem ao corpo corrigido e ao escopo indicado no plano. A conclusão documental não prova que a geração foi executada, que seus testes passaram ou que todos os outputs atuais estão frescos.",
+          "evidence_anchors": [
+            "AR-BODY-03",
+            "S118-R2-J1-E1–E4",
+            "S118-R2-J2-E1–E4",
+            "AR-PLAN /entries/2/semantic_refs, /applicability e /limits",
+            "EV01-ASSEMBLY — artefatos inalterados"
+          ]
+        },
+        {
+          "id": "ADMIT-ISOLATED-PLAN",
+          "verdict": "PASS",
+          "reason": "O need maintenance não concede permissão para executar manutenção. O plano deixa operações solicitadas vazias e promoção automática desativada. A implementação distingue planejamento, produção capturada de alvo privado, novas decisões e admissão de alvo em raiz separada; o executor legado recusa v2. Reúso exato não executa produtores, e resultado alterado exige evidência semântica nova. O caso D07 é apenas uma consulta routine limitada, sem autorização implícita para gerar ou publicar.",
+          "evidence_anchors": [
+            "AR-PLAN /maintenance e /consumer_modes/S1-04-D07",
+            "G11-MAINT-01 prepareEvaluationUpdate e finalizeEvaluationUpdate",
+            "G11-MAINT-02 rebuildOwnershipUpdate",
+            "G11-MAINT-03 planOwnershipUpdate",
+            "AR-IMPL-02 admitEvaluationRebuildTarget; CODE-066"
+          ]
+        }
+      ],
+      "semantic_scope_and_limits": "Admito a explicação delimitada da autoridade de geração, das transformações e da propriedade de outputs. Geração efetiva, verificação de gerados, atomicidade, recuperação e manutenção operacional continuam exigindo evidência própria."
+    },
+    {
+      "key": "s1.api.schema-contracts",
+      "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+      "result": "364844d4dd48d4e6bbb0f7a4fd4184001c5c02884823b2a8c19fbac69e08de98",
+      "inputs_id": "758754392685cd0fff6501e2d0292cc79e7831a7844566946e6a8c2c97e39d25",
+      "criteria": [
+        {
+          "id": "ADMIT-EXACT-TRANSFORM",
+          "verdict": "PASS",
+          "reason": "O corpo integral de 10075 bytes permaneceu inalterado. A montagem R3 modificou metadados documentais desta entrada; a transformação posterior para E preserva exatamente esse resultado, incluindo autoridade, validade, 23 lacunas e evidências ordenadas. Não tratei igualdade de prosa como igualdade automática de resultado. O material reversível e a comparação registrada identificam essa mudança anterior, conservam os relatos R2 e mostram ausência de mudança de dependências, navegação ou remoção silenciosa de inputs.",
+          "evidence_anchors": [
+            "AR-BODY-04",
+            "AR-BINDINGS /entries/3",
+            "EV01-ASSEMBLY /modified_metadata_only",
+            "EV01-BODY-BINDINGS — s1.api.schema-contracts",
+            "EV01-RESULTS.P01–P06 — resultado completo de s1.api.schema-contracts",
+            "EV01-REUSE-VERIFIER e EV01-REUSE-CHECK"
+          ]
+        },
+        {
+          "id": "ADMIT-SOURCE-BINDINGS",
+          "verdict": "PASS",
+          "reason": "A reconstrução conserva os 298 inputs desta entrada e suas versões observadas, incluindo as fontes, memberships e evidências acrescentadas na linhagem R3. A captura de C fornece os preimages públicos das memberships pertinentes, e o suplemento correlaciona core/vendor/README.md com a observação 401 e a posição 257 da entrada. O recibo não transforma captura em leitura semântica integral. Pacote, protocolo, receitas e implementação permanecem vinculados e sujeitos às recusas de divergência na preparação nativa.",
+          "evidence_anchors": [
+            "EV02-BINDINGS.P01–P05 — entrada s1.api.schema-contracts, 298 posições",
+            "SOURCE-PROVENANCE-02.P01–P03",
+            "SOURCE-PROVENANCE-03 e SOURCE-PROVENANCE-04",
+            "B2.SOURCE-C-FIVE-INPUTS /rows/2",
+            "CODE-001–CODE-003; AR-IMPL-02"
+          ]
+        },
+        {
+          "id": "ADMIT-SEMANTIC-SCOPE",
+          "verdict": "PASS",
+          "reason": "Os pareceres R3 originais de J1 e J2, agora examinados, vinculam o corpo exato e delimitam a requalificação documental. A leitura distingue DTO, Schema executável, marca de tipo, identidade de evento e persistência, sem promover validação de formato a autorização. A cobertura de 114 referências mantém suas categorias de igualdade, delta e reúso. Os relatos R2 e o adendo permanecem evidências atribuídas; cinco referências semânticas não equivalem a cinco julgadores. A precisão opcional sobre Event.latest não é convertida em novo bloqueio.",
+          "evidence_anchors": [
+            "AR-BODY-04",
+            "B4.R3-ORIGINAL-OPINIONS — J1 original, SHA256 90508373a92347ddbd07f6d9f0745e4de062adebd32bad53af9eca1cbc687bd7",
+            "B4.R3-ORIGINAL-OPINIONS — J2 original, SHA256 d407c27e535dbca0f9f21a9154201d59b9de757c4e5ac8ece66c33fb0e3a7075",
+            "B4.R3-ORIGINAL-OPINIONS — adendo de J2, SHA256 b149f81ed0d58cb88ed2887a6c08ad99c42bd76d56418faced9919df3089c09d",
+            "AR-PLAN /entries/3/semantic_refs, /applicability e /limits"
+          ]
+        },
+        {
+          "id": "ADMIT-ISOLATED-PLAN",
+          "verdict": "PASS",
+          "reason": "Os envelopes v2 e seus parsers verificam fase, plano, candidato e geração; não aceitam uma mistura de artefatos v1 para tornar esta entrada operacional. A validação do binding exige exatamente duas decisões distintas cobrindo contrato, inputs, resultado e quatro critérios. O caso D02 tem orçamento routine persistido. A presença de pareceres antigos ou de mais de duas referências documentais não substitui as duas decisões novas exigidas para a admissão do candidato completo.",
+          "evidence_anchors": [
+            "AR-IMPL-03 validateEvaluationBinding",
+            "G11-ACTUAL-BINDING-BUILDER",
+            "CODE-008–CODE-010 e CODE-060",
+            "AR-IMPL-04 e AR-IMPL-05",
+            "AR-PLAN /consumer_modes/S1-04-D02"
+          ]
+        }
+      ],
+      "semantic_scope_and_limits": "Admito a requalificação documental delimitada de contratos e schemas. Formas, marcas, codecs e eventos declarados não comprovam autorização, execução, entrega durável ou conformidade de toda a implementação. As limitações de cobertura, os holds R2 e as obrigações operacionais permanecem atribuídos aos seus escopos."
+    },
+    {
+      "key": "s1.api.sdk-composition",
+      "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+      "result": "d60b57ef6a6dc2905083f2b68d15c7bf7df21391313e5ef03e40ef42c33305f9",
+      "inputs_id": "84d057478f3e8c74ac536d9474013c17b19c48d4759774f780902417924fdc64",
+      "criteria": [
+        {
+          "id": "ADMIT-EXACT-TRANSFORM",
+          "verdict": "PASS",
+          "reason": "O corpo de 4958 bytes, o resultado completo e os metadados da entrada correspondem às referências congeladas. Esta é uma das seis entradas que a montagem R3 manteve inalteradas. A navegação está preservada e não foi confundida com dependência de construção; o array de dependências permanece vazio. A representação dos resultados conserva integralmente a autoridade e os limites, e a transformação para avaliação acrescenta os vínculos próprios de E sem fabricar revisão de runtime.",
+          "evidence_anchors": [
+            "AR-BODY-05",
+            "AR-BINDINGS /entries/4",
+            "EV01-ASSEMBLY /unchanged_artifacts",
+            "EV01-BODY-BINDINGS — s1.api.sdk-composition",
+            "EV01-RESULTS.P01–P06 — resultado completo de s1.api.sdk-composition"
+          ]
+        },
+        {
+          "id": "ADMIT-SOURCE-BINDINGS",
+          "verdict": "PASS",
+          "reason": "Os 62 vínculos ordenados são consistentes com as observações de E. A captura externa delimita as fontes SDK e memberships relevantes. O suplemento dos cinco inputs liga core/src/host.ts a C, ao SHA256 da observação 12 e à posição 5 desta entrada. O arquivo é evidência de uma dependência explicitamente registrada, sem extensão automática para todo Core. As verificações de fonte e de identidade do runtime continuam sendo exigidas pela preparação e pela admissão reais.",
+          "evidence_anchors": [
+            "EV02-BINDINGS.P01–P05 — entrada s1.api.sdk-composition, 62 posições",
+            "SOURCE-PROVENANCE-02.P01–P03 — packages/sdk",
+            "SOURCE-PROVENANCE-03 e SOURCE-PROVENANCE-04",
+            "B2.SOURCE-C-FIVE-INPUTS /rows/1",
+            "CODE-001–CODE-003; AR-IMPL-02"
+          ]
+        },
+        {
+          "id": "ADMIT-SEMANTIC-SCOPE",
+          "verdict": "PASS",
+          "reason": "O corpo separa composição embedded sem transporte TCP de ausência de I/O ou autorização. Delimita o reaproveitamento por store/host e a renovação de credencial para o ramo de falha de autenticação descrito, sem atribuir recuperação universal. Os pareceres independentes S119-R1 de J1 e J2 correspondem ao corpo exato e mantêm as limitações de execução e custódia. O README sobre uma instância não é convertido em garantia entre Workers, processos ou hosts.",
+          "evidence_anchors": [
+            "AR-BODY-05",
+            "S119-R1-J1-E1–E4",
+            "S119-R1-J2-E1–E3",
+            "AR-PLAN /entries/4/semantic_refs, /applicability e /limits",
+            "EV01-RESULTS.P01–P06 — lacunas de s1.api.sdk-composition"
+          ]
+        },
+        {
+          "id": "ADMIT-ISOLATED-PLAN",
+          "verdict": "PASS",
+          "reason": "A composição de avaliação fica limitada pela fachada e pelas verificações de identidade do store, mesmo quando capacidades são guardadas ou o CAS aparece por alias. Os complementos esclarecem os efeitos dos construtores: os factories apresentados de Memory read, log, Awareness e hits não executam seus métodos futuros; o scanner faz a consulta de versão já declarada. Isso sustenta a análise das portas suportadas sem alegar sandbox do host. D08 permanece um caso routine finito.",
+          "evidence_anchors": [
+            "AR-IMPL-04 constrainEvaluationRuntime e assertEvaluationComposition",
+            "CODE-012; CODE-014; CODE-024–CODE-033",
+            "G11-COMPOSE-TS-L003-L163 e G11-COMPOSE-TS-L321-L351",
+            "B1.BOUNDED-INITIALIZERS — BI01–BI08",
+            "CODE-065 — cenário de processos filhos para escrita por alias",
+            "AR-PLAN /consumer_modes/S1-04-D08"
+          ]
+        }
+      ],
+      "semantic_scope_and_limits": "Admito o mapa documental de composição SDK, autorização e renovação de credenciais. Não certifico ausência de I/O, custódia operacional em todos os ciclos de vida, isolamento entre processos ou hosts, nem recuperação de falhas fora do ramo examinado."
+    },
+    {
+      "key": "s1.api.server-edge",
+      "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+      "result": "c5838c48330c76ddc5bf046332f11ae78e1f600589b3a2d135e9fea81a3275c8",
+      "inputs_id": "46cc55e8a179d931692d8e15d87fac8f3fb37f44748d2d059522ee0f5876728e",
+      "criteria": [
+        {
+          "id": "ADMIT-EXACT-TRANSFORM",
+          "verdict": "PASS",
+          "reason": "O corpo completo de 7476 bytes está ligado ao resultado e ao body registrados, com autoridade, validade, lacunas e evidências completas. A montagem conserva esta entrada entre as seis inalteradas e E preserva seu payload original. Need operational é metadado do assunto tratado, não concessão de fase operacional. A navegação e as dependências vazias permanecem explícitas e o conjunto obrigatório de nove entradas não perdeu este resultado.",
+          "evidence_anchors": [
+            "AR-BODY-06",
+            "AR-BINDINGS /entries/5",
+            "EV01-ASSEMBLY /unchanged_artifacts",
+            "EV01-BODY-BINDINGS — s1.api.server-edge",
+            "EV01-REPRESENTATION /nine_original_entry_payload_equalities"
+          ]
+        },
+        {
+          "id": "ADMIT-SOURCE-BINDINGS",
+          "verdict": "PASS",
+          "reason": "A entrada conserva 89 inputs ordenados e suas versões correspondentes nas observações capturadas. A evidência externa liga a população Server e suas memberships ao commit C, distinguindo as declarações contratuais dos módulos efetivamente capturados. Os vínculos de receita, protocolo e implementação não são substituídos por nomes de arquivos. O caminho de preparação confere bytes e referências, e a admissão compara o candidato novamente preparado; indisponibilidade ou mudança não recebem uma versão substituta.",
+          "evidence_anchors": [
+            "EV02-BINDINGS.P01–P05 — entrada s1.api.server-edge, 89 posições",
+            "SOURCE-PROVENANCE-02.P01–P03 — packages/server e memberships",
+            "SOURCE-PROVENANCE-03 e SOURCE-PROVENANCE-04",
+            "CODE-001, CODE-002 e CODE-005",
+            "AR-IMPL-02 admitEvaluation"
+          ]
+        },
+        {
+          "id": "ADMIT-SEMANTIC-SCOPE",
+          "verdict": "PASS",
+          "reason": "A exposição de diagnóstico distingue o prefixo limitado em unidades de string JavaScript de um teto para toda a mensagem ou seus bytes. A existência de URL de ticket não é tratada como prova autônoma de autorização; os ramos de validação e resposta conservam suas diferenças. Os pareceres autorais S119-R1 correspondem ao corpo exato. A dependência PTY mantém o hold direcionado S1-R-1839, de modo que não há certificação integral da fila atual ou de recuperação operacional.",
+          "evidence_anchors": [
+            "AR-BODY-06",
+            "S119-R1-J1-E1–E4",
+            "S119-R1-J2-E1–E3",
+            "AR-PLAN /entries/5/semantic_refs, /applicability e /limits",
+            "EV01-RESULTS.P01–P06 — limites de s1.api.server-edge"
+          ]
+        },
+        {
+          "id": "ADMIT-ISOLATED-PLAN",
+          "verdict": "PASS",
+          "reason": "O assunto operacional desta entrada não permite contornar a fase. A composição e os emissores governados verificam a autoridade antes dos ramos de emissão e novamente no commit; writers públicos de memória e registros também recusam o store de avaliação. Exportação, importação genérica e superfície de UI recusam estados ou carriers de avaliação conforme as portas examinadas. D04 é uma leitura routine limitada, sem autorização para HTTP, geração de ticket ou injeção de falha.",
+          "evidence_anchors": [
+            "CODE-024–CODE-033",
+            "CODE-039–CODE-059",
+            "CODE-061–CODE-065 — testes sintéticos e respectivos limites",
+            "B1.BOUNDED-PERSISTENCE — BP01–BP07",
+            "AR-PLAN /consumer_modes/S1-04-D04",
+            "G11-PUBLIC-CONSUMER-CASES — S1-04-D04 e classificação das ações"
+          ]
+        }
+      ],
+      "semantic_scope_and_limits": "Admito o diagnóstico documental das bordas HTTP, tickets e dependências observadas. Não concedo garantia de autorização implantada, teto global de bytes, ausência de perda, comportamento integral de PTY ou recuperação operacional; S1-R-1839 permanece delimitado."
+    },
+    {
+      "key": "s1.api.session-contract",
+      "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+      "result": "d92c0bea9269754a61d79b24a18e0e007d736106b8ac5f30d04cf2bedeca6a21",
+      "inputs_id": "b032417c042f415197d1bfc86c68ebe4a7d61f05dff979abb67501bb94ab0507",
+      "criteria": [
+        {
+          "id": "ADMIT-EXACT-TRANSFORM",
+          "verdict": "PASS",
+          "reason": "O corpo de 7039 bytes permaneceu exato na linhagem R3 e em E. A alteração anterior de metadados documentais está declarada, e o resultado atual conserva integralmente a base de autoridade, as 18 lacunas e as evidências, sem apagar os registros R2. A reconstrução e o recibo de comparação sustentam a relação entre o resultado congelado, o body e o texto efetivamente examinado. Metadados, navegação, inputs e dependências da entrada não foram silenciosamente normalizados.",
+          "evidence_anchors": [
+            "AR-BODY-07",
+            "AR-BINDINGS /entries/6",
+            "EV01-ASSEMBLY /modified_metadata_only",
+            "EV01-BODY-BINDINGS — s1.api.session-contract",
+            "EV01-RESULTS.P01–P06 — resultado completo de s1.api.session-contract",
+            "EV01-02-MATERIALIZER e EV01-02-PROJECTION-CHECKS"
+          ]
+        },
+        {
+          "id": "ADMIT-SOURCE-BINDINGS",
+          "verdict": "PASS",
+          "reason": "Os 85 vínculos da entrada coincidem com as observações congeladas. O suplemento de C resolve a correlação antes faltante para core/src/session.ts e core/src/session/store.ts, respectivamente nas observações 497 e 498 e nas posições 14 e 15 desta entrada. Os hashes e blobs são atribuídos ao recibo externo de leitura no commit explícito. Essa conclusão de vinculação não remove o limite da revisão semântica de Core. A preparação real continua obrigada a recusar drift ou indisponibilidade.",
+          "evidence_anchors": [
+            "EV02-BINDINGS.P01–P05 — entrada s1.api.session-contract, 85 posições",
+            "B2.SOURCE-C-FIVE-INPUTS /rows/3 e /rows/4",
+            "SOURCE-PROVENANCE-03 e SOURCE-PROVENANCE-04",
+            "CODE-001 e CODE-002",
+            "AR-IMPL-02 prepareEvaluation e admitEvaluation"
+          ]
+        },
+        {
+          "id": "ADMIT-SEMANTIC-SCOPE",
+          "verdict": "PASS",
+          "reason": "O corpo distingue admissão de prompt, execução, atividade local e histórico paginado, além de delimitar o tratamento de mensagem de outra sessão. Os pareceres R3 originais de ambos os autores aplicam-se ao corpo exato e permitem avaliar a requalificação documental sem depender do consolidado. A leitura direcionada de Core permanece identificada como tal, com S1-R-0950 preservado. A mudança observada em archive não vira prova de todo o ciclo atual, de replay completo ou de exclusão mútua distribuída.",
+          "evidence_anchors": [
+            "AR-BODY-07",
+            "B4.R3-ORIGINAL-OPINIONS — pareceres originais de J1 e J2",
+            "B4.R3-ORIGINAL-OPINIONS — adendo de J2 e limites de SUP01",
+            "AR-PLAN /entries/6/semantic_refs, /applicability e /limits",
+            "EV01-RESULTS.P01–P06 — autoridade e lacunas de s1.api.session-contract"
+          ]
+        },
+        {
+          "id": "ADMIT-ISOLATED-PLAN",
+          "verdict": "PASS",
+          "reason": "A leitura desta entrada é sujeita à seleção composta e ao orçamento persistido de D03. O ledger vincula candidato, geração, caso e modo; nova instância de capacidade não cria orçamento novo. Contenção, estado inválido e arquivos parciais seguem os ramos de recusa examinados. O modo histórico do reader inferior não elimina a verificação composta do candidato e das observações. Distingo essa conclusão de código dos cenários de teste não executados ou não explicitamente cobertos pelos asserts fornecidos.",
+          "evidence_anchors": [
+            "AR-IMPL-05 chargeEvaluationRead",
+            "AR-IMPL-04 loadEvaluationAccess",
+            "CODE-010 e CODE-021–CODE-022",
+            "CODE-060 e CODE-062",
+            "CODE-INDEX — limites dos asserts históricos",
+            "AR-PLAN /consumer_modes/S1-04-D03"
+          ]
+        }
+      ],
+      "semantic_scope_and_limits": "Admito o contrato documental de Session e suas distinções observáveis. Admitted não prova conclusão; active não prova exclusão mútua entre hosts; history não constitui snapshot ou entrega sem perdas. A cobertura direcionada de Core e S1-R-0950 permanecem, assim como as obrigações de execução e persistência reais."
+    },
+    {
+      "key": "s1.api.stream-contract",
+      "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+      "result": "8ed1ded434810323493c13a74ce990cceacd44028b356c79340af701f7927951",
+      "inputs_id": "7e92cbbba858d7aae6899a732396e5ec655fa1641caf74220448aadebbb06fbc",
+      "criteria": [
+        {
+          "id": "ADMIT-EXACT-TRANSFORM",
+          "verdict": "PASS",
+          "reason": "O corpo integral de 4980 bytes e o resultado completo estão vinculados exatamente e permanecem entre os seis artefatos inalterados na montagem R3. A representação conserva a receita de correção indicada, a autoridade e as limitações do stream, sem substituição por uma conclusão genérica de continuidade. Navegação e dependências são preservadas separadamente. A igualdade da entrada original com E, fora os campos novos de contrato e evidência semântica, está explicitamente demonstrada pelos valores e comparações fornecidos.",
+          "evidence_anchors": [
+            "AR-BODY-08",
+            "AR-BINDINGS /entries/7",
+            "EV01-ASSEMBLY /unchanged_artifacts",
+            "EV01-BODY-BINDINGS — s1.api.stream-contract",
+            "EV01-REPRESENTATION /nine_original_entry_payload_equalities"
+          ]
+        },
+        {
+          "id": "ADMIT-SOURCE-BINDINGS",
+          "verdict": "PASS",
+          "reason": "Os 66 vínculos mantêm suas posições e versões, incluindo a receita e a correção específicas de stream. A captura pública relaciona as fontes e memberships pertinentes com C sem confundir os pins históricos citados pela evidência com o commit atual da captura. As referências de receita não são inferidas pela semelhança do corpo. O código de preparação verifica arquivos, referências e observações, e a identidade de R limita a implementação que pode realizar a admissão desse candidato.",
+          "evidence_anchors": [
+            "EV02-BINDINGS.P01–P05 — entrada s1.api.stream-contract, 66 posições",
+            "SOURCE-PROVENANCE-02.P01–P03",
+            "SOURCE-PROVENANCE-03 e SOURCE-PROVENANCE-04",
+            "CODE-001–CODE-003",
+            "AR-IMPL-02 prepareEvaluation"
+          ]
+        },
+        {
+          "id": "ADMIT-SEMANTIC-SCOPE",
+          "verdict": "PASS",
+          "reason": "O corpo distingue o JSON reutilizado por payload dos frames construídos em cada chamada, o limite de 4096 itens de um teto em bytes e prontidão da assinatura de replay durável. Os pareceres independentes S119-R1 correspondem ao corpo corrigido e preservam a ausência de garantia de retomada sem perdas pelo SSE global. A análise não transfere a durabilidade de Session para o transporte global nem trata fixtures e declarações de testes como execução atual. Esses limites tornam a aplicação documental suficientemente determinada.",
+          "evidence_anchors": [
+            "AR-BODY-08",
+            "S119-R1-J1-E1–E4",
+            "S119-R1-J2-E1–E3",
+            "AR-PLAN /entries/7/semantic_refs, /applicability e /limits",
+            "EV01-RESULTS.P01–P06 — lacunas de s1.api.stream-contract"
+          ]
+        },
+        {
+          "id": "ADMIT-ISOLATED-PLAN",
+          "verdict": "PASS",
+          "reason": "A entrada usa a mesma seleção restrita e o orçamento routine de D05, com rótulos de avaliação preservados. Os caminhos de replay, logging, transferência e superfície recusam a atribuição operacional de carriers de avaliação, inclusive a evidência de cópias examinada. O plano também delimita o caso F1 como diagnóstico com orçamento deep, sem autorizar queda ou recuperação real. O alcance do cenário histórico com processos filhos não é estendido às demais portas.",
+          "evidence_anchors": [
+            "CODE-037–CODE-044",
+            "AR-IMPL-04 e AR-IMPL-05",
+            "CODE-063–CODE-065",
+            "AR-PLAN /consumer_modes/S1-04-D05 e /consumer_modes/S1-04-F1",
+            "G11-PUBLIC-CONSUMER-CASES — S1-04-D05 e S1-04-F1"
+          ]
+        }
+      ],
+      "semantic_scope_and_limits": "Admito a distinção documental entre streaming global, prontidão, reaproveitamento e leitura durável. Não certifico retomada automática, entrega exactly-once, ausência de perdas, teto global de memória ou comportamento completo dos caminhos delegados a Core."
+    },
+    {
+      "key": "s1.api.surface-disposition",
+      "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+      "result": "83c091d16504aa7812696f64d417d707402fe9f93f1d26e13bdb001b923caf3b",
+      "inputs_id": "ade52b151711a4b207992177dd58ac6dd00d7c30c11cdda91cf9da38f90e7add",
+      "criteria": [
+        {
+          "id": "ADMIT-EXACT-TRANSFORM",
+          "verdict": "PASS",
+          "reason": "O corpo completo de 11282 bytes está ligado ao resultado exato. Examinei a reconstrução do resultado inteiro, incluindo a base de autoridade extensa, as 26 lacunas e todas as posições de evidência, sem substituir seus valores por contagens. A montagem R3 alterou somente os metadados documentais declarados desta entrada; E conserva esse resultado. A necessidade entry, a navegação, as dependências vazias e a cobertura de todos os artefatos obrigatórios permanecem explícitas.",
+          "evidence_anchors": [
+            "AR-BODY-09",
+            "AR-BINDINGS /entries/8",
+            "EV01-ASSEMBLY /modified_metadata_only",
+            "EV01-BODY-BINDINGS — s1.api.surface-disposition",
+            "EV01-RESULTS.P01–P06 — resultado completo de s1.api.surface-disposition",
+            "EV01-REUSE-VERIFIER e EV01-REUSE-CHECK"
+          ]
+        },
+        {
+          "id": "ADMIT-SOURCE-BINDINGS",
+          "verdict": "PASS",
+          "reason": "Os 679 inputs são reconstruídos na ordem original e encontram suas versões nas observações de E. A captura de 631 paths e as 22 memberships conservam preimages e relações explícitas; paths individuais e conjuntos não são confundidos. O suplemento dos cinco inputs cobre as correlações adicionais usadas por esta entrada. O inventário anterior com arquivos faltantes permanece histórico, sem retroagir a captura posterior. Essa evidência sustenta os vínculos capturados, não uma nova inspeção integral ao vivo ou uma nova leitura semântica de toda a população.",
+          "evidence_anchors": [
+            "EV02-BINDINGS.P01–P05 — entrada s1.api.surface-disposition, 679 posições",
+            "SOURCE-PROVENANCE-02.P01–P03 — 631 paths e 22 memberships",
+            "SOURCE-PROVENANCE-01, SOURCE-PROVENANCE-03 e SOURCE-PROVENANCE-04",
+            "B2.SOURCE-C-FIVE-INPUTS /rows/0–4",
+            "CODE-001 e CODE-002"
+          ]
+        },
+        {
+          "id": "ADMIT-SEMANTIC-SCOPE",
+          "verdict": "PASS",
+          "reason": "O corpo distingue inventário, captura, leitura integral, amostragem e classificação. Os pareceres R3 originais de ambos os autores avaliam o mesmo corpo e conservam a decomposição das 293 referências em igualdades, deltas, reúso integral e duas leituras direcionadas. Compartilhamento de referências não aumenta artificialmente o número de leituras ou votos. Os holds S1-R-0950 e S1-R-1839 permanecem. Não infiro completude semântica atual de todos os arquivos nem admissão das camadas superiores a partir deste mapa.",
+          "evidence_anchors": [
+            "AR-BODY-09",
+            "B4.R3-ORIGINAL-OPINIONS — pareceres originais de J1 e J2",
+            "B4.R3-ORIGINAL-OPINIONS — adendo de J2 e recibo público de readback",
+            "AR-PLAN /entries/8/semantic_refs, /applicability e /limits",
+            "G11-PUBLIC-CONSUMER-CASES /dependency_graph e /excluded_original_case_ids"
+          ]
+        },
+        {
+          "id": "ADMIT-ISOLATED-PLAN",
+          "verdict": "PASS",
+          "reason": "A posição de entrada principal não permite ocultar artefatos desconectados: a preparação, a seleção e a admissão conferem a cobertura completa e o mapeamento de todas as nove entradas. Os helpers de persistência esclarecem quando uma decisão sem próximo estado retorna antes de publicar; os guards das portas continuam necessários e foram examinados. D09 possui orçamento routine, e o subconjunto de quatorze casos não dispensa os casos excluídos, as dependências superiores ou as obrigações finais. Não há promoção automática.",
+          "evidence_anchors": [
+            "AR-IMPL-02 prepareEvaluation e finishEvaluationAdmission",
+            "CODE-010 evaluationManifestRefusal",
+            "B1.BOUNDED-PERSISTENCE — BP01–BP07",
+            "G11-STORE-TS-L189-L301",
+            "AR-PLAN /consumer_modes/S1-04-D09 e /maintenance",
+            "AR-OBLIGATIONS; G11-PUBLIC-CONSUMER-CASES"
+          ]
+        }
+      ],
+      "semantic_scope_and_limits": "Admito o mapa documental de disposição da superfície com suas categorias de cobertura preservadas. Inventário ou captura não equivalem a leitura semântica integral. Não concedo censo completo atualizado, aceitação dos módulos apenas classificados, resolução dos dois holds direcionados, admissão de camadas superiores ou PASS de consumidores e campanha."
+    }
+  ],
+  "requests_for_evidence": []
+}

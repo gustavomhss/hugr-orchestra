@@ -1,3 +1,15 @@
+# Gene11 — lote de nove entradas admitido; guard final pendente
+
+A admissão nativa isolada do bloco 1 foi executada com sucesso: saída 0, quatro gates PASS e `emission.ok: true` / `emitted: true`. Os dois pareceres autorais GLOBAL02 contêm 36 células PASS cada, 72 no total, sem pedidos abertos e com todas as identidades conferidas. O binding estrito e os originais foram materializados byte a byte. O manifest de ownership retornado é `d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0`.
+
+As duas recusas anteriores permanecem preservadas: ator omitido em v1 e ausência de ratificação em v2. A v3 nomeia `/root` como principal/lead responsável, com ratificação deliberada deste lote T2/advisory. Nenhum gate, política, fonte ou voto foi modificado. O resultado completo está em `review-121-evaluation/gene11-continuation/admission/result.md` e o estado atual em `review-121-evaluation/gene11-continuation/execution-state.json`.
+
+Resta registrar o guard canônico do snapshot final no CI Linux para fechar este bloco. Os 14 consumidores independentes seguem para o bloco seguinte, com zero execuções; as 51 obrigações finais continuam pendentes de suas próprias provas. O trabalho acumulado está preservado: 190 corpos recuperados, 69/69 candidatos S1 e 108 entre S1–S4 preparados. A contagem 9/69 não estima esforço restante. Sem PR, merge ou produção.
+
+Os registros abaixo são históricos e permanecem integrais; suas contagens refletem seus próprios snapshots.
+
+---
+
 # Correção de contabilização — progresso acumulado preservado
 
 O 9/69 atual conta novos pareceres documentais favoráveis de S1, sem medir esforço global. A preparação S1 está em 69/69 desde o checkpoint 117; S2, S3 e S4 têm 13, 11 e 15 candidatos preparados, respectivamente. Os recibos primários confirmam 361 patches/2.787 referências/121 dependências de S1, 131 testes selecionados em S2 e 78 em S4 nos respectivos escopos. O acervo original de 190 corpos e as provas históricas permanecem preservados.
