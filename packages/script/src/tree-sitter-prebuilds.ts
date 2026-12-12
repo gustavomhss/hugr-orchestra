@@ -316,8 +316,10 @@ function rebuildPackage(root: string, dir: string, files: string[], machine: num
   // gyp also stamps targets of dependency .gyp files outside the tree (node-addon-api) into the package directory.
   const before = new Set(entries(dir))
   try {
+    // Node's own PGO profile is absent from addon builds. On Windows its inherited flag also splits at spaces in the path.
+    const flags = process.platform === "win32" ? ["--enable-pgo-use=false"] : []
     // This fresh build has no incremental state. MSBuild's C++ file tracker can crash with isolated Windows profiles.
-    const result = spawnSync("node", [gyp, "rebuild", "--release", "--jobs=max"], {
+    const result = spawnSync("node", [gyp, "rebuild", "--release", "--jobs=max", ...flags], {
       cwd: dir,
       stdio: "inherit",
       env: process.platform === "win32" ? { ...process.env, TrackFileAccess: "false" } : undefined,
