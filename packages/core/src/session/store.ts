@@ -9,9 +9,9 @@ import type { Permission } from "@orchestra/schema/permission"
 import { Database } from "../database/database"
 import { makeGlobalNode } from "../effect/app-node"
 import { Location } from "../location"
-import type { LocationServiceMap } from "../location-service-map"
+import { LocationServiceMap } from "../location-service-map"
 import type { LocationServices } from "../location-services"
-import type { ProjectV2 } from "../project"
+import { ProjectV2 } from "../project"
 import { SessionHistory } from "./history"
 import { MessageDecodeError } from "./error"
 import { SessionMessage } from "./message"
@@ -102,7 +102,22 @@ export function withPlacement<A, E>(
   )
 }
 
-export function provideLocation<A, E>(
+// Only execution and maintenance need the live Location map. Recording-only stores stay independent of it.
+const makePlacement = Effect.gen(function* () {
+  const store = yield* Service
+  const projects = yield* ProjectV2.Service
+  const locations = yield* LocationServiceMap.Service
+  return {
+    provideLocation: <A, E>(session: SessionSchema.Info, effect: Effect.Effect<A, E, LocationServices>) =>
+      provideLocation({ store, projects, locations }, session, effect),
+  }
+})
+
+export class PlacementService extends Context.Service<PlacementService, Effect.Success<typeof makePlacement>>()(
+  "@orchestra/v2/SessionPlacement",
+) {}
+
+function provideLocation<A, E>(
   services: {
     readonly store: Interface
     readonly projects: ProjectV2.Interface
@@ -318,3 +333,9 @@ const layer = Layer.effect(
 )
 
 export const node = makeGlobalNode({ service: Service, layer, deps: [Database.node] })
+
+export const placementNode = makeGlobalNode({
+  service: PlacementService,
+  layer: Layer.effect(PlacementService, makePlacement),
+  deps: [node, ProjectV2.node, LocationServiceMap.node],
+})

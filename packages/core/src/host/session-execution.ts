@@ -1,5 +1,4 @@
 import { Cause, Effect, Layer } from "effect"
-import { LocationServiceMap } from "../location-service-map"
 import { makeGlobalNode } from "../effect/app-node"
 import { SessionRunCoordinator } from "../session/run-coordinator"
 import { SessionRunner } from "../session/runner"
@@ -7,7 +6,6 @@ import { SessionSchema } from "../session/schema"
 import { SessionStore } from "../session/store"
 import { SessionExecution } from "../session/execution"
 import { Database } from "../database/database"
-import { ProjectV2 } from "../project"
 import { SessionExecutionFence } from "../session/execution/fence"
 import { SessionRecovery } from "../session/recovery"
 
@@ -18,9 +16,7 @@ const layer = Layer.effect(
     yield* SessionExecutionFence.Service
     const database = yield* Database.Service
     const store = yield* SessionStore.Service
-    const locations = yield* LocationServiceMap.Service
-    const projects = yield* ProjectV2.Service
-    const placement = { store, locations, projects }
+    const placement = yield* SessionStore.PlacementService
     const coordinator = yield* SessionRunCoordinator.make<
       SessionSchema.ID,
       SessionRunner.RunError | SessionExecution.PlacementError
@@ -36,8 +32,8 @@ const layer = Layer.effect(
           if (force) return yield* new SessionRunner.BusyError({ sessionID })
           return
         }
-        return yield* SessionStore.provideLocation(
-          placement, session, SessionRunner.Service.use((runner) => runner.run({ sessionID, force })),
+        return yield* placement.provideLocation(
+          session, SessionRunner.Service.use((runner) => runner.run({ sessionID, force })),
         ).pipe(
           Effect.mapError((error) => error as SessionRunner.RunError | SessionStore.LocationMismatchError),
           Effect.tapCause((cause) =>
@@ -61,7 +57,7 @@ const layer = Layer.effect(
         Effect.gen(function* () {
           const session = yield* store.get(sessionID)
           if (!session) return yield* new SessionExecution.MissingSessionError({ sessionID })
-          return yield* SessionStore.provideLocation(placement, session, SessionRunner.Service.use(use)).pipe(
+          return yield* placement.provideLocation(session, SessionRunner.Service.use(use)).pipe(
             Effect.mapError((error) => error as E | SessionStore.LocationMismatchError),
           )
         }),
@@ -72,7 +68,7 @@ const layer = Layer.effect(
 export const node = makeGlobalNode({
   service: SessionExecution.Service,
   layer,
-  deps: [SessionStore.node, LocationServiceMap.node, Database.node, SessionExecutionFence.node, ProjectV2.node],
+  deps: [SessionStore.node, SessionStore.placementNode, Database.node, SessionExecutionFence.node],
 })
 
 export * as SessionExecutionLocal from "./session-execution"

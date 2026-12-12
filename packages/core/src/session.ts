@@ -23,7 +23,6 @@ import { makeRead } from "./session/read"
 import { resolvePrompt } from "./session/resolve-prompt"
 import { SessionExecution } from "./session/execution"
 import { makeGlobalNode } from "./effect/app-node"
-import { LocationServiceMap } from "./location-service-map"
 import { MessageDecodeError, PromptBlockedError } from "./session/error"
 import { SessionEvent } from "./session/event"
 import { SessionInput } from "./session/input"
@@ -251,13 +250,12 @@ const layer = Layer.effect(
     const topology = Semaphore.makeUnsafe(1)
     const closing = new Map<SessionSchema.ID, object>()
     const store = yield* SessionStore.Service
-    const locations = yield* LocationServiceMap.Service
-    const placement = { store, projects, locations }
+    const placement = yield* SessionStore.PlacementService
     const global = yield* Global.Service
     const encodeMessage = Schema.encodeSync(SessionMessage.Message)
     const reads = makeRead({ db, events, store, get: (id) => result.get(id) })
 
-    const hooks = SessionHooks.make({ ...placement, data: global.data, db, get: (id) => result.get(id) })
+    const hooks = SessionHooks.make({ store, placement, data: global.data, db, get: (id) => result.get(id) })
 
     // Session execution places the Session and hands over its Location's runner.
     const runner = <A, E>(session: SessionSchema.Info, use: (runner: SessionRunner.Interface) => Effect.Effect<A, E>) =>
@@ -749,7 +747,7 @@ const layer = Layer.effect(
       ),
       diff: Effect.fn("V2Session.diff")(function* (input) {
         const session = yield* result.get(input.sessionID)
-        return yield* SessionStore.provideLocation(placement, session, SessionRevert.diff(input).pipe(
+        return yield* placement.provideLocation(session, SessionRevert.diff(input).pipe(
           Effect.provideService(Database.Service, database),
         )).pipe(
           Effect.catchTag("SessionStore.LocationMismatchError", (error) =>
@@ -760,7 +758,7 @@ const layer = Layer.effect(
       revert: {
         stage: Effect.fn("V2Session.revert.stage")(function* (input) {
           return yield* exclusiveRevert(input.sessionID, (session) =>
-            SessionStore.provideLocation(placement, session, SessionRevert.stage({ session, messageID: input.messageID, files: input.files }).pipe(
+            placement.provideLocation(session, SessionRevert.stage({ session, messageID: input.messageID, files: input.files }).pipe(
               Effect.provideService(Database.Service, database),
               Effect.provideService(EventV2.Service, events),
             )).pipe(
@@ -772,7 +770,7 @@ const layer = Layer.effect(
         }),
         clear: Effect.fn("V2Session.revert.clear")(function* (sessionID) {
           return yield* exclusiveRevert(sessionID, (session) =>
-            (session.revert ? SessionStore.provideLocation(placement, session, SessionRevert.clear(session).pipe(
+            (session.revert ? placement.provideLocation(session, SessionRevert.clear(session).pipe(
               Effect.provideService(EventV2.Service, events),
             )).pipe(
               Effect.catchTag("SessionStore.LocationMismatchError", (error) =>
@@ -812,7 +810,7 @@ export const node = makeGlobalNode({
     ProjectV2.node,
     SessionExecution.node,
     SessionStore.node,
-    LocationServiceMap.node,
+    SessionStore.placementNode,
     SessionProjector.node,
     SessionArchive.node,
     SessionSubagentModels.node,

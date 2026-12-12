@@ -1,6 +1,6 @@
 export * as SessionHooks from "./hooks"
 
-import { Effect } from "effect"
+import { type Context, Effect } from "effect"
 import { existsSync } from "fs"
 import type { PromptInput } from "@orchestra/schema/prompt-input"
 import type { Database } from "../database/database"
@@ -9,9 +9,11 @@ import { PromptBlockedError } from "./error"
 import { SessionInput } from "./input"
 import type { SessionMessage } from "./message"
 import type { SessionSchema } from "./schema"
-import { SessionStore } from "./store"
+import type { SessionStore } from "./store"
 
-export function make<E>(services: Parameters<typeof SessionStore.provideLocation>[0] & {
+export function make<E>(services: {
+  readonly store: SessionStore.Interface
+  readonly placement: Context.Service.Shape<typeof SessionStore.PlacementService>
   readonly data: string
   readonly db: Database.Interface["db"]
   readonly get: (sessionID: SessionSchema.ID) => Effect.Effect<SessionSchema.Info, E>
@@ -26,7 +28,7 @@ export function make<E>(services: Parameters<typeof SessionStore.provideLocation
     const { ToolRegistry } = yield* Effect.promise(() => import("../tool/registry"))
     return {
       session,
-      notes: yield* SessionStore.provideLocation(services, session, ToolRegistry.Service.use((registry) =>
+      notes: yield* services.placement.provideLocation(session, ToolRegistry.Service.use((registry) =>
         registry.session({ ...event, sessionID: session.id, ...(session.agent ? { agent: session.agent } : {}) }),
       )),
     }

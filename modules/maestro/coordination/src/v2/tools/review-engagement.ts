@@ -14,8 +14,9 @@ import type { ReviewTools } from "@orchestra/core/review/tools"
 import { ReviewScopedHistory } from "@orchestra/core/review-toolkit/index"
 import { ReviewProbe } from "@orchestra/core/review-toolkit/probe"
 import { ReviewScratch } from "@orchestra/core/review-toolkit/scratch-copy"
-import { SessionSchema, type SessionV2 } from "@orchestra/core/session"
+import { SessionSchema, SessionStore, type SessionV2 } from "@orchestra/core/session"
 import type { SessionExecution } from "@orchestra/core/session/execution"
+import type { SessionRunner } from "@orchestra/core/session/runner"
 import { Tool } from "@orchestra/core/tool/tool"
 import { ReviewResultV2 } from "../governance/review-result"
 import { ReviewEngagementEvidenceV2 } from "../workflow/review-engagement-evidence"
@@ -48,6 +49,10 @@ export type Input = {
   readonly settings: (projectID: SessionSchema.Info["projectID"]) => Effect.Effect<ReviewRoute.Request["settings"]>
 }
 const failure = (reason: string, detail: string) => new Tool.Failure({ message: `${reason}: ${detail}`, metadata: { reason } })
+type HistoricalRuntime = {
+  readonly runner: SessionRunner.Interface
+  readonly repository: Effect.Success<ReturnType<typeof ReviewEngagementRuntimeV2.repository>>
+}
 
 /** In-process admission only. An unfinished record with no live owner never resumes a provider after reopening. */
 export const run = Effect.fn("ReviewEngagementRequestV2.run")(function* (params: ReviewEngagementPolicyV2.Input, input: Input) {
@@ -95,7 +100,25 @@ export const run = Effect.fn("ReviewEngagementRequestV2.run")(function* (params:
       // The yield gives Effect's timeout fiber a turn before any capture observer or provider can advance the clock.
       const work = Effect.gen(function* () {
         yield* Effect.yieldNow
-        return yield* perform(params, input, parent, sessions, execution, admitted, store, artifacts, owned)
+        if (params.profile !== "audit" && params.profile !== "diligence")
+          return yield* perform(params, input, parent, sessions, execution, admitted, store, artifacts, owned)
+        // Bind the normal Session runner before any historic Git read can change the visible graph.
+        const placement = input.services.store
+        return yield* ReviewEngagementRuntimeV2.holdPlacement(placement, parent.id, Effect.gen(function* () {
+          const current = yield* placement.get(parent.id)
+          if (!current || !SessionStore.samePlacement(current, parent))
+            return yield* failure("engagement-placement-changed", "the parent Session moved")
+          const repository = yield* ReviewEngagementRuntimeV2.repository(input.services.atlas.git, input.services.atlas.fs,
+            parent.location.directory)
+          return yield* execution.withRunner(identity.leadID, (runner) => repository.active.pipe(
+            Effect.andThen(perform(params, input, parent, sessions, execution, admitted, store, artifacts, owned,
+              { runner, repository })),
+            Effect.scoped,
+          )).pipe(Effect.catchTags({
+            "SessionExecution.MissingSessionError": () => failure("engagement-placement-changed", "the lead Session is unavailable"),
+            "SessionStore.LocationMismatchError": () => failure("engagement-placement-changed", "the recorded review placement is unavailable"),
+          }))
+        }))
       }).pipe(Effect.scoped, Effect.timeoutOption(Duration.millis(remaining)))
       const result = yield* (remaining === 0 ? Effect.succeed(Option.none<string>()) : restore(work)).pipe(Effect.exit)
       const cleaned = yield* Effect.forEach([...owned], (child) => execution.interrupt(child, { discardPending: true }),
@@ -119,18 +142,19 @@ export const run = Effect.fn("ReviewEngagementRequestV2.run")(function* (params:
 
 function perform(params: ReviewEngagementPolicyV2.Input, input: Input, parent: SessionSchema.Info,
   sessions: SessionV2.Interface, execution: SessionExecution.Interface, admitted: ReviewEngagementStoreV2.Running,
-  store: ReviewEngagementStoreV2.Interface, artifacts: ReviewEngagementArtifactsV2.Repository, owned: Set<SessionSchema.ID>) {
+  store: ReviewEngagementStoreV2.Interface, artifacts: ReviewEngagementArtifactsV2.Repository, owned: Set<SessionSchema.ID>,
+  pinned?: HistoricalRuntime) {
   return Effect.gen(function* () {
     const identity = admitted.identity
     const ticket = { identity, owner: admitted.owner }
     const git = input.services.atlas.git
-    const worktree = yield* ReviewEngagementRuntimeV2.root(git, parent.location.directory)
+    const worktree = pinned?.repository.worktree ?? (yield* ReviewEngagementRuntimeV2.root(git, parent.location.directory))
     const source = yield* ReviewEngagementEvidenceV2.prepare(git, { worktree,
       ...(params.revision === undefined ? {} : { revision: params.revision }),
       ...(params.paths === undefined ? {} : { paths: params.paths }) })
     const captured = yield* store.capture(ticket, source)
     if (captured.state === "terminal") return yield* artifacts.replay(captured)
-    const active = Effect.gen(function* () {
+    const running = Effect.gen(function* () {
       const current = yield* store.read(identity)
       if (!current || current.state !== "running" || current.owner !== admitted.owner)
         return yield* failure("engagement-owner-lost", "evidence publication is no longer owned")
@@ -138,7 +162,9 @@ function perform(params: ReviewEngagementPolicyV2.Input, input: Input, parent: S
         return yield* failure("engagement-evidence-corrupt", "captured evidence source changed")
       if ((yield* Clock.currentTimeMillis) >= admitted.budget.deadlineAt)
         return yield* failure("engagement-expired", "the original evidence publication deadline elapsed")
+      return current
     })
+    const active = running.pipe(Effect.asVoid)
     const authority: Effect.Effect<ReviewVariantValidationV2.Authority, Tool.Failure> = Effect.gen(function* () {
       const current = yield* store.read(identity)
       if (!current || current.state !== "running" || current.owner !== admitted.owner)
@@ -191,6 +217,7 @@ function perform(params: ReviewEngagementPolicyV2.Input, input: Input, parent: S
       ReviewEngagementSourceV2.read(git, { worktree, prepared: source, path, startLine, endLine })
     const variants = ReviewEngagementVariantsV2.make({ ticket, store, collector, source, read })
     const children = new Map<SessionSchema.ID, ReviewEngagementStoreV2.Child>([[lead, { id: lead, key: "lead", role: "lead" }]])
+    const bindings = new Map<SessionSchema.ID, ReviewFanoutV2.Role>()
     const runProbe = ReviewScopedProbeV2.make({ git, worktree, source, collector, processes: input.processes })
     const port: ReviewFanoutV2.Port = {
       ...(params.profile !== "diligence" ? {} : { scopedProbe: runProbe.initial }),
@@ -208,10 +235,33 @@ function perform(params: ReviewEngagementPolicyV2.Input, input: Input, parent: S
         return id
       }),
       run: (child, brief, turn) => Effect.gen(function* () {
-        if (!owned.has(child)) return yield* failure("engagement-child-invalid", "Session is not owned by this request")
-        const native = yield* ReviewEngagementRuntimeV2.turn(sessions, execution, identity, child, brief, turn.key)
         const admission = children.get(child)
-        if (!admission) return yield* failure("engagement-child-invalid", "native turn has no owned child admission")
+        if (!owned.has(child) || !admission) return yield* failure("engagement-child-invalid", "Session is not owned by this request")
+        const current = Effect.gen(function* () {
+          const record = yield* running
+          if (bindings.get(child) !== admission.role)
+            return yield* failure("engagement-child-invalid", "native turn has no active review binding")
+          if (!record.children.some((entry) => entry.id === child && entry.key === admission.key && entry.role === admission.role))
+            return yield* failure("engagement-child-invalid", "native turn has no durable child admission")
+          const placements = input.services.store
+          const placed = (session: SessionSchema.Info | undefined, id: SessionSchema.ID, parentID: SessionSchema.ID) =>
+            session?.id === id && session.parentID === parentID && session.agent === "lucy" &&
+            !session.time.archived && !session.revert && SessionStore.samePlacement(session, parent) &&
+            session.model?.providerID === record.model?.providerID && session.model?.id === record.model?.id &&
+            session.model?.variant === record.model?.variant
+          const currentParent = yield* placements.get(identity.parentID)
+          const currentLead = yield* placements.get(lead)
+          const currentChild = child === lead ? currentLead : yield* placements.get(child)
+          if (!currentParent || currentParent.id !== identity.parentID || currentParent.time.archived ||
+            !SessionStore.samePlacement(currentParent, parent) || !placed(currentLead, lead, currentParent.id) ||
+            (child !== lead && !placed(currentChild, child, lead)) || !(yield* placements.scope(child)))
+            return yield* failure("engagement-placement-changed", "the review Session moved or lost its scope")
+        })
+        const native = pinned
+          ? yield* ReviewEngagementRuntimeV2.historicalTurn(sessions, execution, identity, child, brief, turn.key, {
+              store: input.services.store, runner: pinned.runner, active: current.pipe(Effect.andThen(pinned.repository.active)),
+            })
+          : yield* ReviewEngagementRuntimeV2.turn(sessions, execution, identity, child, brief, turn.key)
         yield* collector.acknowledge(child, native.messages, { promptMessageID: native.prompt, childKey: admission.key,
           role: admission.role, turnKey: turn.key, ...(native.reply ? { reply: native.reply } : {}) })
         return native.reply?.text ?? ""
@@ -224,6 +274,10 @@ function perform(params: ReviewEngagementPolicyV2.Input, input: Input, parent: S
       region: (path, startLine, endLine) => read(path, startLine, endLine).pipe(Effect.map((quote) => quote.text)),
       binding: (bound) => Effect.gen(function* () {
         const granted = yield* binding({ ...bound, offered: {} })
+        if (pinned) {
+          yield* Effect.addFinalizer(() => Effect.sync(() => { bindings.delete(bound.sessionID) }))
+          bindings.set(bound.sessionID, bound.role)
+        }
         if (!historyCoverage || bound.role !== "lead" || bound.sessionID !== lead) return granted
         const retain = granted.retain
         return {
