@@ -195,6 +195,11 @@ async function turn(command: Command) {
   const startSeq = saved.seq
   const startRevision = saved.revision
   const turnId = `turn-${command.commandId}`
+  // This legacy notification family also carries ordinary text-turn lifecycle observations.
+  if (mode === "text-only") write({ method: "computer-use/operation-event", params: {
+    kind: "turn-started", eventId: `fixture-turn-started-${command.commandId}`, sequenceNumber: 1,
+    sessionId: command.sessionId, timestamp: 123, turnId,
+  } })
   const base = (rowId: number) => ({ rowId: offset + rowId, turnId, createdAt: 123, createdAtSeq: startSeq + (rowId === 3 ? 4 : rowId) })
   const header = (state: string) => ({ ...base(1), kind: "turnHeader", origin: "userInput", executionKind: "agent",
     sourceCommandId: command.commandId, state, startedAt: 123 })
@@ -228,6 +233,10 @@ async function turn(command: Command) {
     ])
     completed = true
     writeFileSync(savedPath, JSON.stringify(saved))
+    if (mode === "text-only") write({ method: "computer-use/operation-event", params: {
+      kind: "turn-completed", eventId: `fixture-turn-completed-${command.commandId}`, sequenceNumber: 2,
+      sessionId: command.sessionId, timestamp: 124, turnId,
+    } })
     return
   }
   if (!mcp) throw new Error("Missing fixture MCP client")

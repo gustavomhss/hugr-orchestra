@@ -8,7 +8,7 @@ type Context = { readonly commandId: string; readonly selection?: ZCodeSelection
   readonly terminal?: "completedSuccess" | "completedInterrupted" | "failed" }
 const patchKeys = new Set(["revision", "control", "inputRouting", "availability", "config", "usage", "meta",
   "pendingCommands", "pendingInteractions", "backgroundWorks", "queue", "runtimeInitialization", "subagents",
-  "modelTransition", "goal", "plan", "workspaceHookAdmission", "workspaceMcpAdmission", "latestFileChanges"])
+  "modelTransition", "goal", "plan", "workspaceHookAdmission", "workspaceMcpAdmission", "latestFileChanges", "activitySummaryDismissed"])
 const actionKeys = new Set(["fork", "compact", "switchModelConfig", "setFollowupMode", "queueEdit",
   "sendQueuedNow", "pauseGoal", "resumeGoal", "rewindFiles"])
 function invalid(): never { throw new Error("Invalid or unsupported ZCode lifecycle observation") }
@@ -35,6 +35,10 @@ function subagents(value: unknown) {
     nat(value.revision) && empty(value.childSessionIds) && empty(value.running) && value.endedTotal === 0 &&
     (value.ended === undefined || empty(value.ended))
 }
+function activityDismissal(value: unknown) {
+  return record(value) && keys(value, ["at", "workIds", "subagentIds", "workflowRunIds"]) &&
+    nat(value.at) && empty(value.workIds) && empty(value.subagentIds) && empty(value.workflowRunIds)
+}
 function config(value: unknown) {
   if (!record(value) || !keys(value, ["modelSelection", "provider", "model", "thought", "thoughtLevels",
       "followupMode", "mode", "planEnabled"]) || !text(value.provider) || !text(value.model) || !text(value.thought) ||
@@ -55,6 +59,7 @@ function ready(value: unknown) {
 export function initial(snapshot: Record<string, unknown>): State {
   if ((snapshot.queue !== undefined && !queue(snapshot.queue)) ||
       (snapshot.subagents !== undefined && !subagents(snapshot.subagents)) ||
+      (snapshot.activitySummaryDismissed !== undefined && !activityDismissal(snapshot.activitySummaryDismissed)) ||
       ["goal", "plan", "modelTransition", "workspaceHookAdmission", "workspaceMcpAdmission", "sharedContextImport"]
         .some((key) => snapshot[key] !== undefined && snapshot[key] !== null) ||
       (record(snapshot.control) && snapshot.control.phase !== undefined &&
@@ -104,6 +109,9 @@ export function apply(value: unknown, prior: State, context: Context): State {
       if (!queue(item)) return invalid()
     } else if (key === "subagents") {
       if (!subagents(item)) return invalid()
+    } else if (key === "activitySummaryDismissed") {
+      // Every real user input refreshes this UI marker, including turns with no background work.
+      if (!activityDismissal(item)) return invalid()
     } else if (key === "inputRouting") {
       if (!record(item) || !keys(item, ["mode", "reasonCode"]) ||
           !["startNow", "enqueue", "guide", "reject", "choice"].includes(String(item.mode)) ||
