@@ -1,0 +1,35 @@
+{
+  "unit": "B1.PUBLIC-INVENTORY",
+  "unit_freeze": "a44314d56489f240223333688a731ad5da79c690",
+  "envelope_freeze": "386a8e80f5c0dc0cb08887ecf8e89b5e474eae8d",
+  "state": "BOTH_WHOLE_UNIT_ACKNOWLEDGED_CRITERION_OPEN",
+  "recorded_at_utc": "2026-12-12T03:45:04.027158+00:00",
+  "sent_message": {
+    "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/whole-units/public-inventory-message.txt",
+    "bytes": 44953,
+    "local_sha256": "2dcb200d8e428524dae127cf71c0ac6a1ae6dcc3be5d27e8d1eabdb7f60ee306"
+  },
+  "recipients": [
+    "/root/gene11_admit_j1",
+    "/root/gene11_admit_j2"
+  ],
+  "acks": [
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/public-inventory/j1-ack-whole-unit.md",
+      "bytes": 312,
+      "local_sha256": "2d85a2b8c5f1af47cef07a9cb6a6ef6fdec99b4f8a766391b763836ecad56575"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/public-inventory/j2-ack-whole-unit.md",
+      "bytes": 206,
+      "local_sha256": "48b273b35d311623f49c966c6687d7aa4df40502301833c69d1c0238576e9933"
+    }
+  ],
+  "ack_origin": "Actual collaboration.list_agents author completions preserved before next followup",
+  "transport": "Literal whole envelope transcribed into direct collaboration.followup_task for each named recipient; local file identity is not host payload attestation",
+  "old_block_messages_sent": false,
+  "unit_fim_sent": false,
+  "FIM_B1_sent": false,
+  "host_payload_attestation": false,
+  "final_cells": 0
+}

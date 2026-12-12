@@ -1,0 +1,46 @@
+{
+  "recorded_at_utc": "2026-12-12T03:58:20.561628+00:00",
+  "scope": "Static archival integrity only",
+  "result": "PASS_FOR_BASE_CUTOFF_WITH_DECLARED_TRACE_LIMITS",
+  "sent_message_events": 104,
+  "distinct_literal_messages": 57,
+  "literal_spans_byte_equal_to_saved_sources": 57,
+  "recipient_ordinals_contiguous": true,
+  "json_receipt_selectors_resolve": true,
+  "supporting_record_count": 112,
+  "original_variants_preserved": 3,
+  "explicit_correction_messages_preserved": 3,
+  "bootstrap_payloads_unavailable": 2,
+  "direct_reads_claimed": 0,
+  "FIM_B1_claimed": 0,
+  "FIM_GLOBAL_claimed": 0,
+  "embedded_index_span": [
+    1029165,
+    1173418
+  ],
+  "embedded_index_equal_to_index_file": true,
+  "host_payload_attestation": false,
+  "product_or_reviewed_code_executed": false,
+  "files": [
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/request-assembly/request-representation.txt",
+      "bytes": 1173436,
+      "sha256": "75f60087145531b44f225c7a86d7cf2b26cf1f2366639d948c5b84a1d594f017"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/request-assembly/index.json",
+      "bytes": 144253,
+      "sha256": "5a149468447c983c497053ca7891fb8dbb13fcad88bb25b5a5be303ea91b81b8"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/request-assembly/README.md",
+      "bytes": 4273,
+      "sha256": "25b9e5085e83ed3238553234bfd0e9f3e3fd5facb5848945cfa682d9b46773f5"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/request-assembly/build-base.py",
+      "bytes": 24868,
+      "sha256": "e2e5ac44cd895a8bdb2e360ce9d2347f7f6e08cdf75f6d5df1ef945e2eb8bddd"
+    }
+  ]
+}

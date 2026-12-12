@@ -1,0 +1,96 @@
+{
+  "record_type": "MANUAL_TRANSPORT_TO_AUTHORIZED_DIRECT_READING_HANDOFF",
+  "recorded_at_utc": "2026-12-12T03:52:06.470191+00:00",
+  "execution_id": "gene11-continuation",
+  "author": "/root/gene_current_state",
+  "reason": "Parent reported explicit user authorization for direct reading of 47 frozen public files by the same reviewers and ordered manual retransmission stopped. Parent will issue the transition and closings.",
+  "manual_transport_stopped": true,
+  "last_actual_delivery": [
+    {
+      "recipient": "/root/gene11_admit_j1",
+      "unit": "B1.DECISION-PROVENANCE",
+      "unit_freeze": "a4eb5c0ad60087b7f187c1929874da2ca79142b2",
+      "envelope_freeze": "386a8e80f5c0dc0cb08887ecf8e89b5e474eae8d",
+      "sent_message": {
+        "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/whole-units/decision-provenance-message.txt",
+        "bytes": 60005,
+        "local_sha256": "262622b36206a53eb06fbfda9c6ba0682a7671ca839af5ba960aa6553441a438"
+      },
+      "ack": {
+        "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/decision-provenance/j1-ack-whole-unit.md",
+        "bytes": 400,
+        "local_sha256": "0484896f444deaf5ebedf501931782ce4b6cd592f26cc60744a2292f0a83129f"
+      },
+      "ack_source": "Actual collaboration.list_agents author completion observed immediately after resumed context; END_WHOLE_UNIT plus all five literals acknowledged without apparent cut."
+    },
+    {
+      "recipient": "/root/gene11_admit_j2",
+      "unit": "B1.PUBLIC-INVENTORY",
+      "unit_freeze": "a44314d56489f240223333688a731ad5da79c690",
+      "envelope_freeze": "386a8e80f5c0dc0cb08887ecf8e89b5e474eae8d",
+      "sent_message": {
+        "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/whole-units/public-inventory-message.txt",
+        "bytes": 44953,
+        "local_sha256": "2dcb200d8e428524dae127cf71c0ac6a1ae6dcc3be5d27e8d1eabdb7f60ee306"
+      },
+      "ack": {
+        "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/public-inventory/j2-ack-whole-unit.md",
+        "bytes": 206,
+        "local_sha256": "48b273b35d311623f49c966c6687d7aa4df40502301833c69d1c0238576e9933"
+      },
+      "ack_source": "Actual collaboration.list_agents author completion re-observed at handoff; END_WHOLE_UNIT and two literals acknowledged without visible cut."
+    }
+  ],
+  "interruption": {
+    "event": "Turn interrupted after followup_task of whole decision-provenance to J1 returned success and before J2 dispatch.",
+    "resolution": "J1 author completion confirms receipt of the complete unit. No resend made.",
+    "unresolved_delivery_uncertainty": false,
+    "host_payload_attestation": false
+  },
+  "prepared_but_not_dispatched_by_this_custodian": [
+    {
+      "unit": "B1.DECISION-PROVENANCE",
+      "recipients": [
+        "/root/gene11_admit_j2"
+      ]
+    },
+    {
+      "unit": "B1.CONSTRUCTION-READBACK",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ]
+    },
+    {
+      "message": "public-delivery/criterion-cadence/message.txt",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ]
+    },
+    {
+      "message": "public-delivery/closing/b1-fim-message.txt",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ]
+    },
+    {
+      "units": "All 20 B2/B3/B4 whole-unit envelopes",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ]
+    },
+    {
+      "message": "public-delivery/closing/global-fim-message.txt",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ]
+    }
+  ],
+  "new_permissions_or_closings_sent_by_this_custodian": false,
+  "final_admit_cells_created_by_this_custodian": 0,
+  "limits": "Local hashes identify saved intended envelopes and actual copied author acknowledgments; they are not a host attestation of message bytes. Historical transcription discrepancies and explicit corrections remain separately preserved. No opinion or response from one reviewer was transmitted to the other. No product, tests, CAS, private oracle, consumer, Git, or root status files accessed or mutated for this handoff."
+}

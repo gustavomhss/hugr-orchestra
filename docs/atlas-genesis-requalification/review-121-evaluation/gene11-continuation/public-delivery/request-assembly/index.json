@@ -1,0 +1,4067 @@
+{
+  "artifact": "Traceable archival request assembly; no change to judging protocol or schemas",
+  "execution_id": "gene11-continuation",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "recorded_at_utc": "2026-12-12T03:58:20.561628+00:00",
+  "cutoff": {
+    "event": "Both prospective public-reading authorizations dispatched; no reading receipts or FIM B1/GLOBAL included",
+    "authorization_freeze": "2c0511822414b5c149b158db1840b5409d6b1532",
+    "dispatch_record_freeze": "03d361cd1c6b35ed1486cd2ff57fcf2f291ba3be",
+    "dispatch_record": {
+      "artifact": "R071"
+    }
+  },
+  "base_status": "RECORDED_MESSAGE_TEXTS_ASSEMBLED_WITH_EXPLICIT_BOOTSTRAP_TRACE_GAP",
+  "counts": {
+    "recipient_streams": 2,
+    "sent_message_events": 104,
+    "sent_messages_per_reviewer": {
+      "j1": 52,
+      "j2": 52
+    },
+    "distinct_saved_message_texts": 57,
+    "common_saved_texts_sent_to_both": 47,
+    "recipient_specific_saved_texts": 10,
+    "original_erroneous_variants": 3,
+    "explicit_correction_messages": 3,
+    "unavailable_bootstrap_payloads": 2,
+    "direct_file_read_events_included": 0,
+    "FIM_B1_messages_included": 0,
+    "FIM_GLOBAL_messages_included": 0
+  },
+  "ordering_basis": "Within each recipient: observed dispatch sequence and saved unit/ack/correction records. Creation times are not exact dispatch times. No global interleaving or provider message IDs invented.",
+  "manual_handoff": {
+    "j1_last_manual": "B1.DECISION-PROVENANCE",
+    "j2_last_manual": "B1.PUBLIC-INVENTORY",
+    "interrupted_j1_send_confirmed_by_actual_ack": true,
+    "j2_decision_provenance_sent_manually": false,
+    "construction_readback_sent_manually_to_either": false,
+    "record": {
+      "artifact": "R069"
+    }
+  },
+  "bootstrap_gaps": {
+    "j1": {
+      "recipient": "/root/gene11_admit_j1",
+      "position": "Before ordinal 1; exact original spawn message unavailable",
+      "source_record": {
+        "artifact": "R111"
+      },
+      "reported_configuration": {
+        "role": "fidelity/authority",
+        "fork_turns": "none"
+      },
+      "reported_author_acknowledgment": "J1 pronto para receber o pacote; nenhum conteúdo de evidência ou critério ADMIT julgado.",
+      "literal_request_text_available": false,
+      "invented_reconstruction": false
+    },
+    "j2": {
+      "recipient": "/root/gene11_admit_j2",
+      "position": "Before ordinal 1; exact original spawn message unavailable",
+      "source_record": {
+        "artifact": "R111"
+      },
+      "reported_configuration": {
+        "role": "completeness/utility",
+        "fork_turns": "none"
+      },
+      "reported_author_acknowledgment": "J2 pronto para receber o pacote; nenhum conteúdo de evidência ou critério ADMIT julgado.",
+      "literal_request_text_available": false,
+      "invented_reconstruction": false
+    }
+  },
+  "bootstrap_source_limit": "Parent explicitly reported that the literal initial spawn payload is unavailable in its current context. Configuration and acknowledgments are not a reconstruction. The literal review request was delivered in B1.01; it does not recover the spawn text.",
+  "literal_review_request_location": {
+    "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/request.md",
+    "included_within_saved_message": "M001",
+    "separately_sent_message_claimed": false
+  },
+  "recipient_streams": {
+    "/root/gene11_admit_j1": [
+      {
+        "event_id": "J1-001",
+        "ordinal": 1,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M001",
+        "unit": "B1.01-CONTRACT-IDENTITIES",
+        "delivery_records": [
+          {
+            "artifact": "R001"
+          },
+          {
+            "artifact": "R002"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R003",
+          "selector": "/0/text"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-002",
+        "ordinal": 2,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M002",
+        "unit": "B1.01-CONTRACT-IDENTITIES",
+        "delivery_records": [
+          {
+            "artifact": "R001"
+          },
+          {
+            "artifact": "R002"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R003",
+          "selector": "/2/text"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-003",
+        "ordinal": 3,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M003",
+        "unit": "B1.01-CONTRACT-IDENTITIES",
+        "delivery_records": [
+          {
+            "artifact": "R001"
+          },
+          {
+            "artifact": "R002"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R003",
+          "selector": "/4/text"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-004",
+        "ordinal": 4,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M004",
+        "unit": "B1.01-CONTRACT-IDENTITIES",
+        "delivery_records": [
+          {
+            "artifact": "R004"
+          },
+          {
+            "artifact": "R002"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R005"
+        },
+        "receipt_status": "AUTHOR_SUBSCOPE_RESPONSE_PRESERVED"
+      },
+      {
+        "event_id": "J1-005",
+        "ordinal": 5,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M005",
+        "unit": "B1.PLAN",
+        "delivery_records": [
+          {
+            "artifact": "R006"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R007",
+          "selector": "/0/text"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-006",
+        "ordinal": 6,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M006",
+        "unit": "B1.PLAN",
+        "delivery_records": [
+          {
+            "artifact": "R006"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R008",
+          "selector": "/0/text"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-007",
+        "ordinal": 7,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M007",
+        "unit": "B1.PLAN",
+        "delivery_records": [
+          {
+            "artifact": "R006"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R009",
+          "selector": "/0/text"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-008",
+        "ordinal": 8,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M008",
+        "unit": "B1.PLAN",
+        "delivery_records": [
+          {
+            "artifact": "R006"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R010",
+          "selector": "/0/text"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-009",
+        "ordinal": 9,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M009",
+        "unit": "B1.PLAN",
+        "delivery_records": [
+          {
+            "artifact": "R006"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R011",
+          "selector": "/0/text"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-010",
+        "ordinal": 10,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M010",
+        "unit": "B1.PLAN",
+        "delivery_records": [
+          {
+            "artifact": "R006"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R012",
+          "selector": "/acks/~1root~1gene11_admit_j1"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-011",
+        "ordinal": 11,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M011",
+        "unit": "B1.CONTRACT",
+        "delivery_records": [
+          {
+            "artifact": "R013"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R013",
+          "selector": "/acks/~1root~1gene11_admit_j1"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-012",
+        "ordinal": 12,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M012",
+        "unit": "B1.ADMISSION-READER",
+        "delivery_records": [
+          {
+            "artifact": "R014"
+          },
+          {
+            "artifact": "R015"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R016",
+          "selector": "/acks/~1root~1gene11_admit_j1"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-013",
+        "ordinal": 13,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M013",
+        "unit": "B1.ADMISSION-READER",
+        "delivery_records": [
+          {
+            "artifact": "R014"
+          },
+          {
+            "artifact": "R015"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R017",
+          "selector": "/acks/~1root~1gene11_admit_j1"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-014",
+        "ordinal": 14,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M014",
+        "unit": "B1.ADMISSION-READER",
+        "delivery_records": [
+          {
+            "artifact": "R014"
+          },
+          {
+            "artifact": "R015"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R018",
+          "selector": "/acks/~1root~1gene11_admit_j1"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-015",
+        "ordinal": 15,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M015",
+        "unit": "B1.ADMISSION-READER",
+        "delivery_records": [
+          {
+            "artifact": "R014"
+          },
+          {
+            "artifact": "R015"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R019",
+          "selector": "/acks/~1root~1gene11_admit_j1"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-016",
+        "ordinal": 16,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M016",
+        "unit": "B1.ADMISSION-READER",
+        "delivery_records": [
+          {
+            "artifact": "R014"
+          },
+          {
+            "artifact": "R015"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R020"
+        },
+        "receipt_status": "AUTHOR_SUBSCOPE_RESPONSE_PRESERVED"
+      },
+      {
+        "event_id": "J1-017",
+        "ordinal": 17,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M017",
+        "unit": "B1.SHAPE-STATE",
+        "delivery_records": [
+          {
+            "artifact": "R021"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R022"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-018",
+        "ordinal": 18,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M018",
+        "unit": "B1.SHAPE-STATE",
+        "delivery_records": [
+          {
+            "artifact": "R021"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R023"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-019",
+        "ordinal": 19,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M019",
+        "unit": "B1.SHAPE-STATE",
+        "delivery_records": [
+          {
+            "artifact": "R021"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R024"
+        },
+        "receipt_status": "AUTHOR_SUBSCOPE_RESPONSE_PRESERVED"
+      },
+      {
+        "event_id": "J1-020",
+        "ordinal": 20,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M020",
+        "unit": "B1.COMPOSED-PORTS",
+        "delivery_records": [
+          {
+            "artifact": "R025"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R026"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-021",
+        "ordinal": 21,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M021",
+        "unit": "B1.COMPOSED-PORTS",
+        "delivery_records": [
+          {
+            "artifact": "R025"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R028"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-022",
+        "ordinal": 22,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M022",
+        "unit": "B1.COMPOSED-PORTS",
+        "delivery_records": [
+          {
+            "artifact": "R025"
+          },
+          {
+            "artifact": "R027"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R029"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED",
+        "corrects_message_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/composed-ports/block-002-message-j1-original-transcribed.txt"
+      },
+      {
+        "event_id": "J1-023",
+        "ordinal": 23,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M023",
+        "unit": "B1.COMPOSED-PORTS",
+        "delivery_records": [
+          {
+            "artifact": "R025"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R030"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-024",
+        "ordinal": 24,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M024",
+        "unit": "B1.COMPOSED-PORTS",
+        "delivery_records": [
+          {
+            "artifact": "R025"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R031"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-025",
+        "ordinal": 25,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M025",
+        "unit": "B1.COMPOSED-PORTS",
+        "delivery_records": [
+          {
+            "artifact": "R025"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R032"
+        },
+        "receipt_status": "AUTHOR_SUBSCOPE_RESPONSE_PRESERVED"
+      },
+      {
+        "event_id": "J1-026",
+        "ordinal": 26,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M026",
+        "unit": "CONSOLIDATED_B1_CADENCE",
+        "delivery_records": [
+          {
+            "artifact": "R033"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R034"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-027",
+        "ordinal": 27,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M027",
+        "unit": "B1.NATIVE-PREPARATION",
+        "delivery_records": [
+          {
+            "artifact": "R035"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R036"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-028",
+        "ordinal": 28,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M028",
+        "unit": "B1.NATIVE-PREPARATION",
+        "delivery_records": [
+          {
+            "artifact": "R035"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R037"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-029",
+        "ordinal": 29,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M029",
+        "unit": "B1.NATIVE-PREPARATION",
+        "delivery_records": [
+          {
+            "artifact": "R035"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R038"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-030",
+        "ordinal": 30,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M030",
+        "unit": "B1.GOVERNED-WRITES",
+        "delivery_records": [
+          {
+            "artifact": "R039"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R040"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-031",
+        "ordinal": 31,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M031",
+        "unit": "B1.GOVERNED-WRITES",
+        "delivery_records": [
+          {
+            "artifact": "R039"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R041"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-032",
+        "ordinal": 32,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M032",
+        "unit": "B1.GOVERNED-WRITES",
+        "delivery_records": [
+          {
+            "artifact": "R039"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R042"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-033",
+        "ordinal": 33,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M033",
+        "unit": "B1.REPLAY-EXPORT-UI",
+        "delivery_records": [
+          {
+            "artifact": "R043"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R044"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-034",
+        "ordinal": 34,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M034",
+        "unit": "B1.REPLAY-EXPORT-UI",
+        "delivery_records": [
+          {
+            "artifact": "R043"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R045"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-035",
+        "ordinal": 35,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M035",
+        "unit": "B1.REPLAY-EXPORT-UI",
+        "delivery_records": [
+          {
+            "artifact": "R043"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R046"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-036",
+        "ordinal": 36,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M036",
+        "unit": "B1.OTHER-WRITERS",
+        "delivery_records": [
+          {
+            "artifact": "R047"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R048"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-037",
+        "ordinal": 37,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M037",
+        "unit": "B1.OTHER-WRITERS",
+        "delivery_records": [
+          {
+            "artifact": "R047"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R049"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-038",
+        "ordinal": 38,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M038",
+        "unit": "B1.OTHER-WRITERS",
+        "delivery_records": [
+          {
+            "artifact": "R047"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R050"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-039",
+        "ordinal": 39,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M039",
+        "unit": "B1.MAINTENANCE-IMPLEMENTATION",
+        "delivery_records": [
+          {
+            "artifact": "R051"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R052"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-040",
+        "ordinal": 40,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M040",
+        "unit": "B1.MAINTENANCE-IMPLEMENTATION",
+        "delivery_records": [
+          {
+            "artifact": "R051"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R053"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-041",
+        "ordinal": 41,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M041",
+        "unit": "B1.MAINTENANCE-IMPLEMENTATION",
+        "delivery_records": [
+          {
+            "artifact": "R051"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R054"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-042",
+        "ordinal": 42,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M042",
+        "unit": "B1.HISTORICAL-READER-TESTS",
+        "delivery_records": [
+          {
+            "artifact": "R055"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R056"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-043",
+        "ordinal": 43,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M043",
+        "unit": "B1.HISTORICAL-READER-TESTS",
+        "delivery_records": [
+          {
+            "artifact": "R055"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R057"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-044",
+        "ordinal": 44,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M044",
+        "unit": "B1.HISTORICAL-READER-TESTS",
+        "delivery_records": [
+          {
+            "artifact": "R055"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R058"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-045",
+        "ordinal": 45,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M045",
+        "unit": "B1.HISTORICAL-LIFECYCLE-TESTS",
+        "delivery_records": [
+          {
+            "artifact": "R059"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R060"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-046",
+        "ordinal": 46,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M046",
+        "unit": "B1.HISTORICAL-LIFECYCLE-TESTS",
+        "delivery_records": [
+          {
+            "artifact": "R059"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R061"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-047",
+        "ordinal": 47,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M047",
+        "unit": "B1.HISTORICAL-LIFECYCLE-TESTS",
+        "delivery_records": [
+          {
+            "artifact": "R059"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R062"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-048",
+        "ordinal": 48,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M048",
+        "unit": "WHOLE_UNIT_TRANSPORT",
+        "delivery_records": [
+          {
+            "artifact": "R063"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R064"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-049",
+        "ordinal": 49,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M049",
+        "unit": "B1.HISTORICAL-RUNTIME-RECEIPTS",
+        "delivery_records": [
+          {
+            "artifact": "R065"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R066"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-050",
+        "ordinal": 50,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M050",
+        "unit": "B1.PUBLIC-INVENTORY",
+        "delivery_records": [
+          {
+            "artifact": "R067"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R068"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-051",
+        "ordinal": 51,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M051",
+        "unit": "B1.DECISION-PROVENANCE",
+        "delivery_records": [
+          {
+            "artifact": "R069"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R070"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J1-052",
+        "ordinal": 52,
+        "type": "sent_message",
+        "sender": "/root",
+        "recipient": "/root/gene11_admit_j1",
+        "message": "M052",
+        "unit": "AUTHORIZED_PUBLIC_READING",
+        "delivery_records": [
+          {
+            "artifact": "R071"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt_status": "PARENT_DISPATCH_RECORDED_READING_RECEIPT_PENDING"
+      }
+    ],
+    "/root/gene11_admit_j2": [
+      {
+        "event_id": "J2-001",
+        "ordinal": 1,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M001",
+        "unit": "B1.01-CONTRACT-IDENTITIES",
+        "delivery_records": [
+          {
+            "artifact": "R001"
+          },
+          {
+            "artifact": "R002"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R003",
+          "selector": "/1/text"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-002",
+        "ordinal": 2,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M002",
+        "unit": "B1.01-CONTRACT-IDENTITIES",
+        "delivery_records": [
+          {
+            "artifact": "R001"
+          },
+          {
+            "artifact": "R002"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R003",
+          "selector": "/3/text"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-003",
+        "ordinal": 3,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M003",
+        "unit": "B1.01-CONTRACT-IDENTITIES",
+        "delivery_records": [
+          {
+            "artifact": "R001"
+          },
+          {
+            "artifact": "R002"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R003",
+          "selector": "/5/text"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-004",
+        "ordinal": 4,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M004",
+        "unit": "B1.01-CONTRACT-IDENTITIES",
+        "delivery_records": [
+          {
+            "artifact": "R004"
+          },
+          {
+            "artifact": "R002"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R072"
+        },
+        "receipt_status": "AUTHOR_SUBSCOPE_RESPONSE_PRESERVED"
+      },
+      {
+        "event_id": "J2-005",
+        "ordinal": 5,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M005",
+        "unit": "B1.PLAN",
+        "delivery_records": [
+          {
+            "artifact": "R006"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R007",
+          "selector": "/1/text"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-006",
+        "ordinal": 6,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M006",
+        "unit": "B1.PLAN",
+        "delivery_records": [
+          {
+            "artifact": "R006"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R008",
+          "selector": "/1/text"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-007",
+        "ordinal": 7,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M007",
+        "unit": "B1.PLAN",
+        "delivery_records": [
+          {
+            "artifact": "R006"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R009",
+          "selector": "/1/text"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-008",
+        "ordinal": 8,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M053",
+        "unit": "B1.PLAN",
+        "delivery_records": [
+          {
+            "artifact": "R006"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R010",
+          "selector": "/1/text"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-009",
+        "ordinal": 9,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M054",
+        "unit": "B1.PLAN",
+        "delivery_records": [
+          {
+            "artifact": "R006"
+          },
+          {
+            "artifact": "R073"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R074",
+          "selector": "/text"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED",
+        "corrects_message_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/plan/part-04-message-j2-original-transcribed.txt"
+      },
+      {
+        "event_id": "J2-010",
+        "ordinal": 10,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M009",
+        "unit": "B1.PLAN",
+        "delivery_records": [
+          {
+            "artifact": "R006"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R011",
+          "selector": "/1/text"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-011",
+        "ordinal": 11,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M010",
+        "unit": "B1.PLAN",
+        "delivery_records": [
+          {
+            "artifact": "R006"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R012",
+          "selector": "/acks/~1root~1gene11_admit_j2"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-012",
+        "ordinal": 12,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M011",
+        "unit": "B1.CONTRACT",
+        "delivery_records": [
+          {
+            "artifact": "R013"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R013",
+          "selector": "/acks/~1root~1gene11_admit_j2"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-013",
+        "ordinal": 13,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M012",
+        "unit": "B1.ADMISSION-READER",
+        "delivery_records": [
+          {
+            "artifact": "R014"
+          },
+          {
+            "artifact": "R015"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R016",
+          "selector": "/acks/~1root~1gene11_admit_j2"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-014",
+        "ordinal": 14,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M013",
+        "unit": "B1.ADMISSION-READER",
+        "delivery_records": [
+          {
+            "artifact": "R014"
+          },
+          {
+            "artifact": "R015"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R017",
+          "selector": "/acks/~1root~1gene11_admit_j2"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-015",
+        "ordinal": 15,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M014",
+        "unit": "B1.ADMISSION-READER",
+        "delivery_records": [
+          {
+            "artifact": "R014"
+          },
+          {
+            "artifact": "R015"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R018",
+          "selector": "/acks/~1root~1gene11_admit_j2"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-016",
+        "ordinal": 16,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M015",
+        "unit": "B1.ADMISSION-READER",
+        "delivery_records": [
+          {
+            "artifact": "R014"
+          },
+          {
+            "artifact": "R015"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R019",
+          "selector": "/acks/~1root~1gene11_admit_j2"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-017",
+        "ordinal": 17,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M016",
+        "unit": "B1.ADMISSION-READER",
+        "delivery_records": [
+          {
+            "artifact": "R014"
+          },
+          {
+            "artifact": "R015"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R075"
+        },
+        "receipt_status": "AUTHOR_SUBSCOPE_RESPONSE_PRESERVED"
+      },
+      {
+        "event_id": "J2-018",
+        "ordinal": 18,
+        "type": "sent_message",
+        "sender": "/root",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M017",
+        "unit": "B1.SHAPE-STATE",
+        "delivery_records": [
+          {
+            "artifact": "R021"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R076"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-019",
+        "ordinal": 19,
+        "type": "sent_message",
+        "sender": "/root",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M018",
+        "unit": "B1.SHAPE-STATE",
+        "delivery_records": [
+          {
+            "artifact": "R021"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R077"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-020",
+        "ordinal": 20,
+        "type": "sent_message",
+        "sender": "/root",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M019",
+        "unit": "B1.SHAPE-STATE",
+        "delivery_records": [
+          {
+            "artifact": "R021"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R078"
+        },
+        "receipt_status": "AUTHOR_SUBSCOPE_RESPONSE_PRESERVED"
+      },
+      {
+        "event_id": "J2-021",
+        "ordinal": 21,
+        "type": "sent_message",
+        "sender": "/root",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M020",
+        "unit": "B1.COMPOSED-PORTS",
+        "delivery_records": [
+          {
+            "artifact": "R025"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R079"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-022",
+        "ordinal": 22,
+        "type": "sent_message",
+        "sender": "/root",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M055",
+        "unit": "B1.COMPOSED-PORTS",
+        "delivery_records": [
+          {
+            "artifact": "R025"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R080"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-023",
+        "ordinal": 23,
+        "type": "sent_message",
+        "sender": "/root",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M056",
+        "unit": "B1.COMPOSED-PORTS",
+        "delivery_records": [
+          {
+            "artifact": "R025"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R082"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-024",
+        "ordinal": 24,
+        "type": "sent_message",
+        "sender": "/root",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M057",
+        "unit": "B1.COMPOSED-PORTS",
+        "delivery_records": [
+          {
+            "artifact": "R025"
+          },
+          {
+            "artifact": "R081"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R083"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED",
+        "corrects_message_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/composed-ports/block-003-message-j2-original-transcribed.txt"
+      },
+      {
+        "event_id": "J2-025",
+        "ordinal": 25,
+        "type": "sent_message",
+        "sender": "/root",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M024",
+        "unit": "B1.COMPOSED-PORTS",
+        "delivery_records": [
+          {
+            "artifact": "R025"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R084"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-026",
+        "ordinal": 26,
+        "type": "sent_message",
+        "sender": "/root",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M025",
+        "unit": "B1.COMPOSED-PORTS",
+        "delivery_records": [
+          {
+            "artifact": "R025"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R085"
+        },
+        "receipt_status": "AUTHOR_SUBSCOPE_RESPONSE_PRESERVED"
+      },
+      {
+        "event_id": "J2-027",
+        "ordinal": 27,
+        "type": "sent_message",
+        "sender": "/root",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M026",
+        "unit": "CONSOLIDATED_B1_CADENCE",
+        "delivery_records": [
+          {
+            "artifact": "R033"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R086"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-028",
+        "ordinal": 28,
+        "type": "sent_message",
+        "sender": "/root",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M027",
+        "unit": "B1.NATIVE-PREPARATION",
+        "delivery_records": [
+          {
+            "artifact": "R035"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R087"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-029",
+        "ordinal": 29,
+        "type": "sent_message",
+        "sender": "/root",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M028",
+        "unit": "B1.NATIVE-PREPARATION",
+        "delivery_records": [
+          {
+            "artifact": "R035"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R088"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-030",
+        "ordinal": 30,
+        "type": "sent_message",
+        "sender": "/root",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M029",
+        "unit": "B1.NATIVE-PREPARATION",
+        "delivery_records": [
+          {
+            "artifact": "R035"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R089"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-031",
+        "ordinal": 31,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M030",
+        "unit": "B1.GOVERNED-WRITES",
+        "delivery_records": [
+          {
+            "artifact": "R039"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R090"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-032",
+        "ordinal": 32,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M031",
+        "unit": "B1.GOVERNED-WRITES",
+        "delivery_records": [
+          {
+            "artifact": "R039"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R091"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-033",
+        "ordinal": 33,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M032",
+        "unit": "B1.GOVERNED-WRITES",
+        "delivery_records": [
+          {
+            "artifact": "R039"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R092"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-034",
+        "ordinal": 34,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M033",
+        "unit": "B1.REPLAY-EXPORT-UI",
+        "delivery_records": [
+          {
+            "artifact": "R043"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R093"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-035",
+        "ordinal": 35,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M034",
+        "unit": "B1.REPLAY-EXPORT-UI",
+        "delivery_records": [
+          {
+            "artifact": "R043"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R094"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-036",
+        "ordinal": 36,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M035",
+        "unit": "B1.REPLAY-EXPORT-UI",
+        "delivery_records": [
+          {
+            "artifact": "R043"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R095"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-037",
+        "ordinal": 37,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M036",
+        "unit": "B1.OTHER-WRITERS",
+        "delivery_records": [
+          {
+            "artifact": "R047"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R096"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-038",
+        "ordinal": 38,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M037",
+        "unit": "B1.OTHER-WRITERS",
+        "delivery_records": [
+          {
+            "artifact": "R047"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R097"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-039",
+        "ordinal": 39,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M038",
+        "unit": "B1.OTHER-WRITERS",
+        "delivery_records": [
+          {
+            "artifact": "R047"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R098"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-040",
+        "ordinal": 40,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M039",
+        "unit": "B1.MAINTENANCE-IMPLEMENTATION",
+        "delivery_records": [
+          {
+            "artifact": "R051"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R099"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-041",
+        "ordinal": 41,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M040",
+        "unit": "B1.MAINTENANCE-IMPLEMENTATION",
+        "delivery_records": [
+          {
+            "artifact": "R051"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R100"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-042",
+        "ordinal": 42,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M041",
+        "unit": "B1.MAINTENANCE-IMPLEMENTATION",
+        "delivery_records": [
+          {
+            "artifact": "R051"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R101"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-043",
+        "ordinal": 43,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M042",
+        "unit": "B1.HISTORICAL-READER-TESTS",
+        "delivery_records": [
+          {
+            "artifact": "R055"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R102"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-044",
+        "ordinal": 44,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M043",
+        "unit": "B1.HISTORICAL-READER-TESTS",
+        "delivery_records": [
+          {
+            "artifact": "R055"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R103"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-045",
+        "ordinal": 45,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M044",
+        "unit": "B1.HISTORICAL-READER-TESTS",
+        "delivery_records": [
+          {
+            "artifact": "R055"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R104"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-046",
+        "ordinal": 46,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M045",
+        "unit": "B1.HISTORICAL-LIFECYCLE-TESTS",
+        "delivery_records": [
+          {
+            "artifact": "R059"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R105"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-047",
+        "ordinal": 47,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M046",
+        "unit": "B1.HISTORICAL-LIFECYCLE-TESTS",
+        "delivery_records": [
+          {
+            "artifact": "R059"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R106"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-048",
+        "ordinal": 48,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M047",
+        "unit": "B1.HISTORICAL-LIFECYCLE-TESTS",
+        "delivery_records": [
+          {
+            "artifact": "R059"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R107"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-049",
+        "ordinal": 49,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M048",
+        "unit": "WHOLE_UNIT_TRANSPORT",
+        "delivery_records": [
+          {
+            "artifact": "R063"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R108"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-050",
+        "ordinal": 50,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M049",
+        "unit": "B1.HISTORICAL-RUNTIME-RECEIPTS",
+        "delivery_records": [
+          {
+            "artifact": "R065"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R109"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-051",
+        "ordinal": 51,
+        "type": "sent_message",
+        "sender": "/root/gene_current_state",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M050",
+        "unit": "B1.PUBLIC-INVENTORY",
+        "delivery_records": [
+          {
+            "artifact": "R067"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt": {
+          "artifact": "R110"
+        },
+        "receipt_status": "AUTHOR_RECEIPT_PRESERVED"
+      },
+      {
+        "event_id": "J2-052",
+        "ordinal": 52,
+        "type": "sent_message",
+        "sender": "/root",
+        "recipient": "/root/gene11_admit_j2",
+        "message": "M052",
+        "unit": "AUTHORIZED_PUBLIC_READING",
+        "delivery_records": [
+          {
+            "artifact": "R071"
+          }
+        ],
+        "host_payload_attestation": false,
+        "receipt_status": "PARENT_DISPATCH_RECORDED_READING_RECEIPT_PENDING"
+      }
+    ]
+  },
+  "message_catalog": [
+    {
+      "id": "M001",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/unit-01/block-001-message.txt",
+      "unit": "B1.01-CONTRACT-IDENTITIES",
+      "kind": "evidence",
+      "bytes": 22741,
+      "sha256": "9bfe19b72560e3344c4671ecffb20bd16873e6b708b383519d2a8a262afbfe6d",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        621,
+        23362
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M002",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/unit-01/block-002-message.txt",
+      "unit": "B1.01-CONTRACT-IDENTITIES",
+      "kind": "evidence",
+      "bytes": 22944,
+      "sha256": "16800b7f812f216f5b8bfbc3b6486bfa111321f9eec10e4d35ffdec783b9ff1e",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        23496,
+        46440
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M003",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/unit-01/block-003-message.txt",
+      "unit": "B1.01-CONTRACT-IDENTITIES",
+      "kind": "evidence",
+      "bytes": 9555,
+      "sha256": "e77ed2b0373e243362dbe9c0da48f33f2c5469aecdb5d9785a90cf6754c70199",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        46573,
+        56128
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M004",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/unit-01/fim-message.txt",
+      "unit": "B1.01-CONTRACT-IDENTITIES",
+      "kind": "subscope_closing",
+      "bytes": 841,
+      "sha256": "95428783cced411997de50bc22e33acc8c9a008e9e94ce292b64821e3ae73a1f",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        56260,
+        57101
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M005",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/plan/part-01-message.txt",
+      "unit": "B1.PLAN",
+      "kind": "evidence",
+      "bytes": 22633,
+      "sha256": "1b93c8d7ca903c73ba19d3c1118f00d8a63d3b118c1da9de559546928ffc223b",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        57235,
+        79868
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M006",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/plan/part-02-message.txt",
+      "unit": "B1.PLAN",
+      "kind": "evidence",
+      "bytes": 17899,
+      "sha256": "068314fe4987ffc5a9166be93034cf535efa780b0ffbd6ed8090ec8d767caecd",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        80002,
+        97901
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M007",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/plan/part-03-message.txt",
+      "unit": "B1.PLAN",
+      "kind": "evidence",
+      "bytes": 21254,
+      "sha256": "00540e4523d2aa70db96384ad5f91e381843561843c8581a6f82b9d9ac302f25",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        98035,
+        119289
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M008",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/plan/part-04-message.txt",
+      "unit": "B1.PLAN",
+      "kind": "evidence",
+      "bytes": 19758,
+      "sha256": "f418d291847d0b7ecc6455f44b778f312056c3ae48dfc7069ea0a65404fb5b92",
+      "recipients": [
+        "/root/gene11_admit_j1"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        119423,
+        139181
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M009",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/plan/part-05-message.txt",
+      "unit": "B1.PLAN",
+      "kind": "evidence",
+      "bytes": 17868,
+      "sha256": "e1d16f3b0eaa1adfeec3fe1e7ac2b2eec1f5bd3810fc7415690605b7681ad402",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        139315,
+        157183
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M010",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/plan/part-06-message.txt",
+      "unit": "B1.PLAN",
+      "kind": "evidence",
+      "bytes": 15063,
+      "sha256": "2ba54d636678260795d0bec7c1a54b0534896e835e0608e635b8400ed3892ad6",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        157317,
+        172380
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M011",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/actual-contract/message.txt",
+      "unit": "B1.CONTRACT",
+      "kind": "evidence",
+      "bytes": 4015,
+      "sha256": "2aab153d2259285b4f14155d2c0f041341acb82a2cf8feb3b10ce5c10b18a226",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        172513,
+        176528
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M012",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/admission-reader/block-001-message.txt",
+      "unit": "B1.ADMISSION-READER",
+      "kind": "evidence",
+      "bytes": 22638,
+      "sha256": "0430ec9425dc0ba3402fc21e5195d30e7b33c12ac02a904a3310ac9966464d1f",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        176662,
+        199300
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M013",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/admission-reader/block-002-message.txt",
+      "unit": "B1.ADMISSION-READER",
+      "kind": "evidence",
+      "bytes": 22581,
+      "sha256": "d843ae2307d81a32aaf4ce0cf65c3244cd022a6b603be6d37e589e5f0b27bd95",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        199434,
+        222015
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M014",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/admission-reader/block-003-message.txt",
+      "unit": "B1.ADMISSION-READER",
+      "kind": "evidence",
+      "bytes": 22654,
+      "sha256": "b7568f498f6fad5305bbea87e7f0e0b5e3025a9257723ffc3dc0422f89a1ee8b",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        222149,
+        244803
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M015",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/admission-reader/block-004-message.txt",
+      "unit": "B1.ADMISSION-READER",
+      "kind": "evidence",
+      "bytes": 5241,
+      "sha256": "540f54ce185b15382c7a2a7652007f0e12e9b0d83fb7d7fb147560ae350c7494",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        244936,
+        250177
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M016",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/admission-reader/fim-message.txt",
+      "unit": "B1.ADMISSION-READER",
+      "kind": "subscope_closing",
+      "bytes": 964,
+      "sha256": "565d9e33f4ee1387b1e04b394a382c840db288a42353d7766c2a33a357bb057e",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        250309,
+        251273
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M017",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/shape-state/block-001-message.txt",
+      "unit": "B1.SHAPE-STATE",
+      "kind": "evidence",
+      "bytes": 21939,
+      "sha256": "bce52ee640399202d87b4052f8765d1650cf2dc3dba5a20e6194b7c4384d72e2",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        251407,
+        273346
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M018",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/shape-state/block-002-message.txt",
+      "unit": "B1.SHAPE-STATE",
+      "kind": "evidence",
+      "bytes": 8354,
+      "sha256": "d83105d8163853e1e22b891a32b07c3a58728210ee3ec1182aa33b256e480698",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        273479,
+        281833
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M019",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/shape-state/fim-message.txt",
+      "unit": "B1.SHAPE-STATE",
+      "kind": "subscope_closing",
+      "bytes": 827,
+      "sha256": "d8d19d80d7f1c9ad3e12e6f750937bc1abe9640c263c73104940f2ed10413735",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        281965,
+        282792
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M020",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/composed-ports/block-001-message.txt",
+      "unit": "B1.COMPOSED-PORTS",
+      "kind": "evidence",
+      "bytes": 22596,
+      "sha256": "399ea2d5523ffb3ac0e7bc645ca8a3208bb7de1f54ef11acca2749e4f279e162",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        282926,
+        305522
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M021",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/composed-ports/block-002-message-j1-original-transcribed.txt",
+      "unit": "B1.COMPOSED-PORTS",
+      "kind": "evidence",
+      "bytes": 22703,
+      "sha256": "b7f50d77aafd74cea3bddaaa87b9cd72b5221606dc72ddd2c24b0640814f9b53",
+      "recipients": [
+        "/root/gene11_admit_j1"
+      ],
+      "representation_basis": "Preserved operator reconstruction of the known actual erroneous transcription; original and later correction remain distinct.",
+      "variant": {
+        "intended_common_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/composed-ports/block-002-message.txt",
+        "event_record": {
+          "artifact": "R027"
+        },
+        "known_difference": "Added /rawTree after scipPath in CODE-019 comment."
+      },
+      "literal_span_in_request_representation": [
+        305656,
+        328359
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M022",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/composed-ports/block-002-j1-correction-message.txt",
+      "unit": "B1.COMPOSED-PORTS",
+      "kind": "explicit_correction",
+      "bytes": 1053,
+      "sha256": "ba9288c23c47974542e0d9b656b15d1908352d9aff36881aad262ef217aff9e7",
+      "recipients": [
+        "/root/gene11_admit_j1"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        328492,
+        329545
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M023",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/composed-ports/block-003-message.txt",
+      "unit": "B1.COMPOSED-PORTS",
+      "kind": "evidence",
+      "bytes": 22691,
+      "sha256": "2aa693cf6c24f9ced2b4f8860e826abcb61ca4ea23434b8f5e341fc72cafea33",
+      "recipients": [
+        "/root/gene11_admit_j1"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        329679,
+        352370
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M024",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/composed-ports/block-004-message.txt",
+      "unit": "B1.COMPOSED-PORTS",
+      "kind": "evidence",
+      "bytes": 9507,
+      "sha256": "cc67c20dcdcb91a8fd45962eb8d94fac1e948a47127f46adbafe9200f57c68b5",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        352503,
+        362010
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M025",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/composed-ports/fim-message.txt",
+      "unit": "B1.COMPOSED-PORTS",
+      "kind": "subscope_closing",
+      "bytes": 830,
+      "sha256": "d0df47a322f7d615fd6fd54202d35dde9e4f2d990883714bce0ccc148af8df10",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        362142,
+        362972
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M026",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/cadence/message.txt",
+      "unit": "CONSOLIDATED_B1_CADENCE",
+      "kind": "cadence_instruction",
+      "bytes": 2356,
+      "sha256": "2e6117a758557d4d1113fb9f829290d3315a42aae0226198c42a95adab22c3af",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        363105,
+        365461
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M027",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/native-preparation/block-001-message.txt",
+      "unit": "B1.NATIVE-PREPARATION",
+      "kind": "evidence",
+      "bytes": 22668,
+      "sha256": "5f5fb46ba03864717773063a9977014f89e11b9909e38e1c6aedb0c801191321",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        365595,
+        388263
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M028",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/native-preparation/block-002-message.txt",
+      "unit": "B1.NATIVE-PREPARATION",
+      "kind": "evidence",
+      "bytes": 22646,
+      "sha256": "3377e9428d81e238490826fe139e53aa06e1eb1c07289d6f200282de1d504170",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        388397,
+        411043
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M029",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/native-preparation/block-003-message.txt",
+      "unit": "B1.NATIVE-PREPARATION",
+      "kind": "evidence",
+      "bytes": 9500,
+      "sha256": "07eaa52831be800c7720a340d7650bfbeeb9edd1415f216ecfb37f5fabdfa94b",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        411176,
+        420676
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M030",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/governed-writes/block-001-message.txt",
+      "unit": "B1.GOVERNED-WRITES",
+      "kind": "evidence",
+      "bytes": 22602,
+      "sha256": "aa235854d0ffba4db4ed44407a65bba54e1d306cb0c561009c5eb342c8fdf6c5",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        420810,
+        443412
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M031",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/governed-writes/block-002-message.txt",
+      "unit": "B1.GOVERNED-WRITES",
+      "kind": "evidence",
+      "bytes": 22419,
+      "sha256": "ac74a6e57b0f127139414367d4db2042d87713f82dc0faf10d1a16bf19e5f932",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        443546,
+        465965
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M032",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/governed-writes/block-003-message.txt",
+      "unit": "B1.GOVERNED-WRITES",
+      "kind": "evidence",
+      "bytes": 21201,
+      "sha256": "ea47c284c182afa8d5bbe2c19033155391d2680960a088f36470b8a299ba529c",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        466099,
+        487300
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M033",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/replay-export-ui/block-001-message.txt",
+      "unit": "B1.REPLAY-EXPORT-UI",
+      "kind": "evidence",
+      "bytes": 22685,
+      "sha256": "01c709c3014c03890fa7b7ba1d6f559f8d7e782f08163f668bf836cbce3cba7c",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        487434,
+        510119
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M034",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/replay-export-ui/block-002-message.txt",
+      "unit": "B1.REPLAY-EXPORT-UI",
+      "kind": "evidence",
+      "bytes": 22670,
+      "sha256": "4fd2195076950937a2c54f5857182e244ef2f297be1fd24657c4ba3a277524a9",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        510253,
+        532923
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M035",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/replay-export-ui/block-003-message.txt",
+      "unit": "B1.REPLAY-EXPORT-UI",
+      "kind": "evidence",
+      "bytes": 13878,
+      "sha256": "5c974c745a515bce515b87cc3ad854ddb3b4909602f48c7f1fd1e30b682e6031",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        533057,
+        546935
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M036",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/other-writers/block-001-message.txt",
+      "unit": "B1.OTHER-WRITERS",
+      "kind": "evidence",
+      "bytes": 22667,
+      "sha256": "0c1a5888598eaeb4adc77c89801777c226279dd41146b565eca6d2749c069a46",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        547069,
+        569736
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M037",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/other-writers/block-002-message.txt",
+      "unit": "B1.OTHER-WRITERS",
+      "kind": "evidence",
+      "bytes": 21786,
+      "sha256": "cc59550b226f8c11501f40087d1373e2e157f6f9f381cb63fe7058e4935096d1",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        569870,
+        591656
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M038",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/other-writers/block-003-message.txt",
+      "unit": "B1.OTHER-WRITERS",
+      "kind": "evidence",
+      "bytes": 16418,
+      "sha256": "8911b0baa8bd5feebb8b74c9f2f20b9bb6a04de4f1ff97667930f780b2e0ada5",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        591790,
+        608208
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M039",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/maintenance-implementation/block-001-message.txt",
+      "unit": "B1.MAINTENANCE-IMPLEMENTATION",
+      "kind": "evidence",
+      "bytes": 22692,
+      "sha256": "a9e7ceeab17299354e6e94653ea735f12c4942a4edf53747c0e7ec252c9f02bd",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        608342,
+        631034
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M040",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/maintenance-implementation/block-002-message.txt",
+      "unit": "B1.MAINTENANCE-IMPLEMENTATION",
+      "kind": "evidence",
+      "bytes": 22642,
+      "sha256": "bec8e48d5518af4df368efe1cae70fe5bcbf89f0fec05992b55dd6fb7b84c344",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        631168,
+        653810
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M041",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/maintenance-implementation/block-003-message.txt",
+      "unit": "B1.MAINTENANCE-IMPLEMENTATION",
+      "kind": "evidence",
+      "bytes": 13298,
+      "sha256": "cbb8d62ef6cae3f08f4b45165283233572eca735fd14a57d8b89205ae05d3634",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        653944,
+        667242
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M042",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/historical-reader-tests/block-001-message.txt",
+      "unit": "B1.HISTORICAL-READER-TESTS",
+      "kind": "evidence",
+      "bytes": 22552,
+      "sha256": "c280fdc479e36abd2da4cb69dadfa8760f5fe3192349f36590a9881a0c9e2d33",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        667376,
+        689928
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M043",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/historical-reader-tests/block-002-message.txt",
+      "unit": "B1.HISTORICAL-READER-TESTS",
+      "kind": "evidence",
+      "bytes": 22728,
+      "sha256": "5c9cc5ddf054e9247a0cf881ee1b96bcd7c416fe4144520ca2d86fd0e4de65a7",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        690062,
+        712790
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M044",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/historical-reader-tests/block-003-message.txt",
+      "unit": "B1.HISTORICAL-READER-TESTS",
+      "kind": "evidence",
+      "bytes": 2840,
+      "sha256": "780477269fdd9917b32ed3ce9e41592b2e1b426c5d4c4a3705d51ca214ef6ef7",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        712923,
+        715763
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M045",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/historical-lifecycle-tests/block-001-message.txt",
+      "unit": "B1.HISTORICAL-LIFECYCLE-TESTS",
+      "kind": "evidence",
+      "bytes": 22723,
+      "sha256": "1db530bf01e0e6d83b1c912663d2c636980d88d79f2204501d0b8543234f78ee",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        715897,
+        738620
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M046",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/historical-lifecycle-tests/block-002-message.txt",
+      "unit": "B1.HISTORICAL-LIFECYCLE-TESTS",
+      "kind": "evidence",
+      "bytes": 22399,
+      "sha256": "57fc0d54236c2eb20eb75435cfdc14294dd9b9151e68d0f60e0b66ae6c332387",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        738754,
+        761153
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M047",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/historical-lifecycle-tests/block-003-message.txt",
+      "unit": "B1.HISTORICAL-LIFECYCLE-TESTS",
+      "kind": "evidence",
+      "bytes": 17732,
+      "sha256": "f1044e2e9c734755551e4e896ee6449be979a269d7c2419f9ba4215297766ca4",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        761287,
+        779019
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M048",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/whole-unit-note/message.txt",
+      "unit": "WHOLE_UNIT_TRANSPORT",
+      "kind": "transport_instruction",
+      "bytes": 1945,
+      "sha256": "232115ee1c54fa4946b2bf8b3f26e67dddbe278f643aeff7e4461b82967fe932",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        779152,
+        781097
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M049",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/whole-units/historical-runtime-receipts-message.txt",
+      "unit": "B1.HISTORICAL-RUNTIME-RECEIPTS",
+      "kind": "evidence",
+      "bytes": 71096,
+      "sha256": "aee4c11d6981d32e1ec925d1a2ec71161dfd0adfdb6e501e2ea3828083a6fc30",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        781231,
+        852327
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M050",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/whole-units/public-inventory-message.txt",
+      "unit": "B1.PUBLIC-INVENTORY",
+      "kind": "evidence",
+      "bytes": 44953,
+      "sha256": "2dcb200d8e428524dae127cf71c0ac6a1ae6dcc3be5d27e8d1eabdb7f60ee306",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        852461,
+        897414
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M051",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/whole-units/decision-provenance-message.txt",
+      "unit": "B1.DECISION-PROVENANCE",
+      "kind": "evidence",
+      "bytes": 60005,
+      "sha256": "262622b36206a53eb06fbfda9c6ba0682a7671ca839af5ba960aa6553441a438",
+      "recipients": [
+        "/root/gene11_admit_j1"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        897548,
+        957553
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M052",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/direct-reading/authorization-message.txt",
+      "unit": "AUTHORIZED_PUBLIC_READING",
+      "kind": "prospective_authorization",
+      "bytes": 3230,
+      "sha256": "ccc88485be211b4358d817fa7be740db682e8f1fba56bcfe5532a543978ab851",
+      "recipients": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        957686,
+        960916
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M053",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/plan/part-04-message-j2-original-transcribed.txt",
+      "unit": "B1.PLAN",
+      "kind": "evidence",
+      "bytes": 19759,
+      "sha256": "96dc08714fb204604a124333cced1c6993d1995afa5ac62f1ed7cfbf3b115359",
+      "recipients": [
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Preserved operator reconstruction of the known actual erroneous transcription; original and later correction remain distinct.",
+      "variant": {
+        "intended_common_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/plan/part-04-message.txt",
+        "event_record": {
+          "artifact": "R073"
+        },
+        "known_difference": "First obligation was transcribed as obrigação."
+      },
+      "literal_span_in_request_representation": [
+        961050,
+        980809
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M054",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/plan/part-04-j2-correction-message.txt",
+      "unit": "B1.PLAN",
+      "kind": "explicit_correction",
+      "bytes": 1199,
+      "sha256": "1ed50cd4f4c44510af00b488a6a88a74b6bcd22e0e6f911c258cc68be1363193",
+      "recipients": [
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        980942,
+        982141
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M055",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/composed-ports/block-002-message.txt",
+      "unit": "B1.COMPOSED-PORTS",
+      "kind": "evidence",
+      "bytes": 22693,
+      "sha256": "d6642c04142ce42efef77cf9f169aa7dbf2d1752371339d012329f37042edbfe",
+      "recipients": [
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        982275,
+        1004968
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M056",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/composed-ports/block-003-message-j2-original-transcribed.txt",
+      "unit": "B1.COMPOSED-PORTS",
+      "kind": "evidence",
+      "bytes": 22694,
+      "sha256": "80776ad1bb15dd997277e2177883e00d1f6ddd9c54e263a6d4761a652571dd13",
+      "recipients": [
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Preserved operator reconstruction of the known actual erroneous transcription; original and later correction remain distinct.",
+      "variant": {
+        "intended_common_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/composed-ports/block-003-message.txt",
+        "event_record": {
+          "artifact": "R081"
+        },
+        "known_difference": "missing/foreign indexer instead of missing/foreign dump in CODE-020 comment."
+      },
+      "literal_span_in_request_representation": [
+        1005102,
+        1027796
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    },
+    {
+      "id": "M057",
+      "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/composed-ports/block-003-j2-correction-message.txt",
+      "unit": "B1.COMPOSED-PORTS",
+      "kind": "explicit_correction",
+      "bytes": 1191,
+      "sha256": "da76abcf3706ce2fbdad50bd835c77ffa7fca75ac71afbbfb2d341f4a39c23e4",
+      "recipients": [
+        "/root/gene11_admit_j2"
+      ],
+      "representation_basis": "Saved local message representation used for manual transport; not host-exported payload bytes.",
+      "literal_span_in_request_representation": [
+        1027929,
+        1029120
+      ],
+      "span_convention": "UTF-8 bytes [start,end); excludes archival wrappers"
+    }
+  ],
+  "direct_reading": {
+    "control_manifest_path": "/workspace/scratch/da364b89d40c/gene11-continuation/proposed-public-packet-reading.json",
+    "control_manifest_bytes": 14488,
+    "control_manifest_sha256": "29b0947e2c1ed947737b229d12a9b54f6a9dd8722803709cb319bc61b5272283",
+    "allowed_file_count": 47,
+    "status": "AUTHORIZED_ONLY_PENDING_ACTUAL_AUTHOR_READING_RECEIPTS_AT_CUTOFF",
+    "file_read_events": [],
+    "coverage_inferred_from_allowlist": false,
+    "authorization_record": {
+      "artifact": "R112"
+    }
+  },
+  "prepared_without_dispatch_in_this_base": {
+    "status": "PREPARED_ONLY_NOT_INCLUDED_AS_SENT_REQUESTS",
+    "paths": [
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/b1-fim-direct-reading-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/b1-fim-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/global-fim-direct-reading-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/closing/global-fim-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/construction-readback/block-001-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/construction-readback/block-002-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/construction-readback/block-003-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/construction-readback/block-004-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/criterion-cadence/message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/decision-provenance/block-001-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/decision-provenance/block-002-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/decision-provenance/block-003-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/decision-provenance/fim-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/governed-writes/fim-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/historical-lifecycle-tests/fim-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/historical-reader-tests/fim-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/historical-runtime-receipts/block-001-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/historical-runtime-receipts/block-002-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/historical-runtime-receipts/block-003-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/historical-runtime-receipts/block-004-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/historical-runtime-receipts/fim-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/maintenance-implementation/fim-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/maintenance-implementation/pre-neutral-revision-not-dispatched/block-001-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/maintenance-implementation/pre-neutral-revision-not-dispatched/block-002-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/maintenance-implementation/pre-neutral-revision-not-dispatched/block-003-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/maintenance-implementation/pre-neutral-revision-not-dispatched/fim-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/native-preparation/fim-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/other-writers/fim-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/public-inventory/block-001-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/public-inventory/block-002-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/public-inventory/block-003-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/public-inventory/fim-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/replay-export-ui/fim-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/whole-units/construction-readback-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/whole-units/semantic-history-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/whole-units/source-bindings-01-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/whole-units/source-bindings-02-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/whole-units/source-bindings-03-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/whole-units/source-bindings-04-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/whole-units/source-bindings-05-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/whole-units/source-capture-01-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/whole-units/source-capture-02-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/whole-units/source-capture-03-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/whole-units/source-capture-method-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/whole-units/transform-assembly-source-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/whole-units/transform-bodies-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/whole-units/transform-method-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/whole-units/transform-representation-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/whole-units/transform-results-01-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/whole-units/transform-results-02-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/whole-units/transform-results-03-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/whole-units/transform-results-04-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/whole-units/transform-results-05-message.txt",
+      "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/whole-units/transform-results-06-message.txt"
+    ],
+    "reason": "Preparation or existence is not delivery."
+  },
+  "limits": [
+    "Original spawn/bootstrap payloads unavailable; not synthesized from configuration or author acknowledgments.",
+    "Local saved envelopes and operator reconstructions are not host-exported payloads. SHA256 and sizes identify representations only.",
+    "End-marker acknowledgments state visible receipt, not byte-level host delivery or retained semantic coverage.",
+    "Three erroneous originals remain in their recipient streams followed by separately acknowledged corrections; corrected envelopes never replace originals.",
+    "Acknowledgments and author subreview responses are supporting records, not outgoing request text; peer opinions are not added as request evidence.",
+    "Unused prepared envelopes, old block alternatives, unsent intermediate FIMs and future closings are excluded as delivered messages.",
+    "The 47-file manifest is authorized control, not proof of any file read.",
+    "This cutoff is not the final binding request. Future real reads, supplements and FIM B1/GLOBAL must be appended. No vote is synthesized."
+  ],
+  "extension_guidance": [
+    "Preserve this base and its hashes. Create a versioned derivative with subsequent events in each recipient order; preserve the old ordinal prefix and literal bytes.",
+    "For an actually sent closing/clarification/correction, append its literal saved text and actual dispatch record for each recipient. Link actual replies separately.",
+    "For direct reads, attach actual author receipts with identities and only the ranges/sections/selectors reported examined. Hash computation is not content reading.",
+    "Include exact newly read bytes, or immutable spans into literal content already included, in the final representation. Keep missing/skipped material explicit; never infer all 47 files read.",
+    "Do not invent bootstrap text or provider trace. Preserve that limitation in the final derivative.",
+    "Do not fill or alter author decisions or send peer response bodies as evidence."
+  ],
+  "extensions": [],
+  "host_payload_attestation": false,
+  "supporting_record_catalog": [
+    {
+      "id": "R001",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/unit-01/send-events.json",
+      "bytes": 1690,
+      "sha256": "c7301413ce6cd01bb151a258ccc46d7a29de08451aa6c030663f1d846ed42ed9",
+      "role": "delivery_record"
+    },
+    {
+      "id": "R002",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/unit-01/completion-record.json",
+      "bytes": 3331,
+      "sha256": "53b118728ae1111bdc85299f18ae2c5b4a3d6fdcb4c023532cf3100666b8a070",
+      "role": "delivery_record"
+    },
+    {
+      "id": "R003",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/unit-01/acknowledgments-complete.json",
+      "bytes": 3199,
+      "sha256": "5b74d489d6c7888b3986df5c497e82372295ae474e27de2c0e6cddefe47637e5",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R004",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/unit-01/fim-events.json",
+      "bytes": 708,
+      "sha256": "0c1c00570694812f029df82934e2cefbeb29a00fbae1919adc578c30da61c2f4",
+      "role": "delivery_record"
+    },
+    {
+      "id": "R005",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/unit-01/j1-response-original.md",
+      "bytes": 21921,
+      "sha256": "daefdcfc0fb48df61ed9e733f94bbb739b0e7255ea8ccaa8da7e5a9f54cbc015",
+      "role": "author_response"
+    },
+    {
+      "id": "R006",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/plan/completion-record.json",
+      "bytes": 1263,
+      "sha256": "d3c868c6345ee5cff8b803b2657d9d3d150c7ccd9e5d11937d3295d4432125bd",
+      "role": "delivery_record"
+    },
+    {
+      "id": "R007",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/plan/acknowledgments-part-01.json",
+      "bytes": 702,
+      "sha256": "5e9dd767300e41eb4a0df1792d0e28c8b3d578fc6a7e8105e938806cf8620702",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R008",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/plan/acknowledgments-part-02.json",
+      "bytes": 702,
+      "sha256": "b4df626efc80af71be62abdc18d6a254ef8ba8d2ac205b736082abcb9767a266",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R009",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/plan/acknowledgments-part-03.json",
+      "bytes": 702,
+      "sha256": "60db2a6ba63b02a290e73a090585d94904b075fe651bb2d9b8833d6a9d4afc51",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R010",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/plan/acknowledgments-part-04-original.json",
+      "bytes": 736,
+      "sha256": "472b0e36624b7c266c908aefbc734179f825605be6653025690dfe37c2e6fc6d",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R011",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/plan/acknowledgments-part-05.json",
+      "bytes": 702,
+      "sha256": "53fc60559c1b7cf80150fb7afe403dc90773118048d5a1de1c27763c7d27f163",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R012",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/plan/acknowledgments-part-06.json",
+      "bytes": 450,
+      "sha256": "f453075b3296abeecb92e9fa2e98420d23613587444fdd5e090c13434ffc9acd",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R013",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/actual-contract/completion-record.json",
+      "bytes": 940,
+      "sha256": "75907360308f24aa328af3c2d7217ab7bd661a716e25f226f08ad1805c2883d3",
+      "role": "delivery_record"
+    },
+    {
+      "id": "R014",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/admission-reader/delivery-record-before-response.json",
+      "bytes": 1353,
+      "sha256": "0db2b0bff9423b13b3f5bf267c51bfc1e1fb763a99f9cb6c29da4ad7c0e333e0",
+      "role": "delivery_record"
+    },
+    {
+      "id": "R015",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/admission-reader/completion-record.json",
+      "bytes": 1265,
+      "sha256": "1ac8f0d136a53de901712b9328f96adde010135b2a01adf7d876ed7698de6daf",
+      "role": "delivery_record"
+    },
+    {
+      "id": "R016",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/admission-reader/acknowledgments-block-001.json",
+      "bytes": 659,
+      "sha256": "51c4142f41fc4d71d3a8ff4fad36b6932cde0191ecefd793945b284f516d080d",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R017",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/admission-reader/acknowledgments-block-002.json",
+      "bytes": 659,
+      "sha256": "7a558d4ca163aa0d01b77c8ab499da38292d6bb7ab11615af22a0467350f4d4b",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R018",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/admission-reader/acknowledgments-block-003.json",
+      "bytes": 642,
+      "sha256": "1221cb3028bd6bf5c308a71e74d5c858e1122839910604ee4cb451178063bf67",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R019",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/admission-reader/acknowledgments-block-004.json",
+      "bytes": 597,
+      "sha256": "fc24a2d8e4166123cdf6cf391ddd7387f742ed790a0c70a0c87ac7013926ac76",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R020",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/admission-reader/j1-response-original.md",
+      "bytes": 8812,
+      "sha256": "829e1f02cd957384617319d1c2c058eb1f4e91d11d49035ad383db738a202e38",
+      "role": "author_response"
+    },
+    {
+      "id": "R021",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/shape-state/completion-record.json",
+      "bytes": 1387,
+      "sha256": "d66d3370ff3e61bfc651fff1c63775af34a91664d66ff492c0545d1786f7b443",
+      "role": "delivery_record"
+    },
+    {
+      "id": "R022",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/shape-state/j1-ack-block-001.md",
+      "bytes": 293,
+      "sha256": "5e46c2fb4071adf65740e14a0aaa40ddb38505a47ac5c397c8b09708c5346ba0",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R023",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/shape-state/j1-ack-block-002.md",
+      "bytes": 239,
+      "sha256": "a8561b0c5acec09cfe72c2a87ba24b2477605a3d6e1bcf1280739a0ad0e14597",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R024",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/shape-state/j1-response-original.md",
+      "bytes": 6378,
+      "sha256": "dbf497bc79a90c41dfacacc1e888a0c263b30c0b31d3a13dbc4e45fc70047556",
+      "role": "author_response"
+    },
+    {
+      "id": "R025",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/composed-ports/completion-record.json",
+      "bytes": 4733,
+      "sha256": "f14da583fbe6edb1873acad26e48d49357962a50fcdfa2fbe2ae459d00fb1d54",
+      "role": "delivery_record"
+    },
+    {
+      "id": "R026",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/composed-ports/j1-ack-block-001.md",
+      "bytes": 318,
+      "sha256": "6aa8aa66fa80702406ec49795d4bbbaf7772a2cf555b5fb1c1c4eb3d9a6f2c2e",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R027",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/composed-ports/block-002-j1-transcription-error.json",
+      "bytes": 751,
+      "sha256": "a41260295a557822334b3da8cc550a01dc3304a8f10a50cbb653575b6ec5a21a",
+      "role": "delivery_record"
+    },
+    {
+      "id": "R028",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/composed-ports/j1-ack-block-002-original.md",
+      "bytes": 310,
+      "sha256": "591ddf410e1df85acead026e9d6143c42047b30814127f78954ec70619e9c0b0",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R029",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/composed-ports/block-002-j1-correction-ack.md",
+      "bytes": 247,
+      "sha256": "aeef4834cb98e9818363a50d907e9f85974fcddfacd3b4d508305f8f7f27e6b9",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R030",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/composed-ports/j1-ack-block-003.md",
+      "bytes": 286,
+      "sha256": "1b02652e612091154846703fadbbcbaef3d9e26f9b35c6e23e4e1523f003f570",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R031",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/composed-ports/j1-ack-block-004.md",
+      "bytes": 248,
+      "sha256": "2137d78fc8d2f4b9296819ce2702a217568ba375cedbe5e3a3dee493d7db09f8",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R032",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/composed-ports/j1-response-original.md",
+      "bytes": 6780,
+      "sha256": "c43001acf05130c091ee9030c8713f6acd59e886ba14bc55d57fabe37e6411b1",
+      "role": "author_response"
+    },
+    {
+      "id": "R033",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/cadence/completion-record.json",
+      "bytes": 810,
+      "sha256": "d68c7564881090f484519d261d8ef881421a1f09fc86fdf0826f3febefbe8a6f",
+      "role": "delivery_record"
+    },
+    {
+      "id": "R034",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/cadence/j1-ack.md",
+      "bytes": 243,
+      "sha256": "8f0b67f56d69a03594a91231f12bac296dc0c08a5ff2bd0667aea14c8c7dc189",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R035",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/native-preparation/completion-record.json",
+      "bytes": 2109,
+      "sha256": "db49cbbb8464c7b1ea07a590efd7f09e816d722d1b8d0c0ad5aa218ed92dcdac",
+      "role": "delivery_record"
+    },
+    {
+      "id": "R036",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/native-preparation/j1-ack-block-001.md",
+      "bytes": 333,
+      "sha256": "e66bb83923ae93086fc3ce06860775b851681a3c235608481adfcc33d50aa368",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R037",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/native-preparation/j1-ack-block-002.md",
+      "bytes": 314,
+      "sha256": "b397518d3d9a87cda47cb482904c9e5b7d42d5d873fdd9acfe0d87a043305061",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R038",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/native-preparation/j1-ack-block-003.md",
+      "bytes": 318,
+      "sha256": "eff8b712fc8c3b83695610ab3f8adea88a64eff5ae326a212a36864f8771073f",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R039",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/governed-writes/completion-record.json",
+      "bytes": 2113,
+      "sha256": "e681cd901088a24dfc6dfcf2176dab99d404a2ca599d3960e5b4c8c457a45abd",
+      "role": "delivery_record"
+    },
+    {
+      "id": "R040",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/governed-writes/j1-ack-block-001.md",
+      "bytes": 279,
+      "sha256": "535d7e139f8040e3a097fb8b39612fa7a988c14aa161020c8c36d5dff45e88e3",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R041",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/governed-writes/j1-ack-block-002.md",
+      "bytes": 251,
+      "sha256": "c0a20095594c3ff49678dab710bb450a0e1376608b2095f189ebf11645a5b8ff",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R042",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/governed-writes/j1-ack-block-003.md",
+      "bytes": 343,
+      "sha256": "1a68d3faa3b3f9e7f78aa119e44ad3d5898625509b86723d69ea48ada9a2a61d",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R043",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/replay-export-ui/completion-record.json",
+      "bytes": 2114,
+      "sha256": "1181535b36086ecde54ff4930be7679159faf80acda8f912157fa26375361e67",
+      "role": "delivery_record"
+    },
+    {
+      "id": "R044",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/replay-export-ui/j1-ack-block-001.md",
+      "bytes": 318,
+      "sha256": "cec69a29d0b9871d66de62af1d55ccce86dc2cf346a0b7560c012caf482a9ccf",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R045",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/replay-export-ui/j1-ack-block-002.md",
+      "bytes": 291,
+      "sha256": "71c00e447750c872f71995903b80265f751d623ad706587e5d3d960ca97aed35",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R046",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/replay-export-ui/j1-ack-block-003.md",
+      "bytes": 340,
+      "sha256": "479f1a559425c24aff266213338675e16a0ff8792828173457017b6b139a56b7",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R047",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/other-writers/completion-record.json",
+      "bytes": 2214,
+      "sha256": "a3bc4130632219d9ff378019c12ceb7e318bea5bca97ff8d586983b293255d62",
+      "role": "delivery_record"
+    },
+    {
+      "id": "R048",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/other-writers/j1-ack-block-001.md",
+      "bytes": 289,
+      "sha256": "342388ed06c13497d556dcd16aca58beeed21191c6c3fda8246ae6263ffe1898",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R049",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/other-writers/j1-ack-block-002.md",
+      "bytes": 247,
+      "sha256": "b459fcfb949cc8d3443a8d19451afdadacc2c64009d26f004bfc32fa854bf9fc",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R050",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/other-writers/j1-ack-block-003.md",
+      "bytes": 324,
+      "sha256": "ea769d2bcc2e796afc4fdca0b73fefe9b1d4aedac692ec39a9a0c4c0b8a74ff3",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R051",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/maintenance-implementation/completion-record.json",
+      "bytes": 2124,
+      "sha256": "582cb754aa38d2d11bdda8310f689eb177d70f38e3fdb5361f2c4723b3ac4b0f",
+      "role": "delivery_record"
+    },
+    {
+      "id": "R052",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/maintenance-implementation/j1-ack-block-001.md",
+      "bytes": 286,
+      "sha256": "a0ea24be38f25b9482c35d226a9b6316b610d7ed9ec51ca741fc3d133df043b5",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R053",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/maintenance-implementation/j1-ack-block-002.md",
+      "bytes": 311,
+      "sha256": "77dfc505e797ddd93a2c923f99600b63386cc29543075506987016b37ac7ca58",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R054",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/maintenance-implementation/j1-ack-block-003.md",
+      "bytes": 342,
+      "sha256": "fa5d1d63d42c7535e0d6f9202547a8c57928c19d4ee623801dff400cc4e53341",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R055",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/historical-reader-tests/completion-record.json",
+      "bytes": 2120,
+      "sha256": "0bde6a7e0063d204f059a28edbcf0edf2595a60d80ae39afa3083f269a22492e",
+      "role": "delivery_record"
+    },
+    {
+      "id": "R056",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/historical-reader-tests/j1-ack-block-001.md",
+      "bytes": 324,
+      "sha256": "d384a90edac6145fff1513959a880dda40e5551a76c2907a756cc3b1ea59a8c2",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R057",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/historical-reader-tests/j1-ack-block-002.md",
+      "bytes": 357,
+      "sha256": "af4efc4ad06d8a32cca5dc2748b98aae7965aefedaf0fc41aede4ef6c57847d1",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R058",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/historical-reader-tests/j1-ack-block-003.md",
+      "bytes": 308,
+      "sha256": "2184f5aa5a91b01668292ee07c31cce269d4161029b7a7e0b5c54f5ba8a55e22",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R059",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/historical-lifecycle-tests/completion-record.json",
+      "bytes": 2124,
+      "sha256": "97cbc76e1b9b58b6e8b72882829b2bf8cfd9590551ec4346dac3a918a9c43aaf",
+      "role": "delivery_record"
+    },
+    {
+      "id": "R060",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/historical-lifecycle-tests/j1-ack-block-001.md",
+      "bytes": 288,
+      "sha256": "f64f8b52bb788e9bf885bf807320f4caee0208601c1a89450f5a8adbed4a31df",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R061",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/historical-lifecycle-tests/j1-ack-block-002.md",
+      "bytes": 273,
+      "sha256": "6f38ee810ae31c707dde6bae9132608adc2989a491a6ae726132942176a654ec",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R062",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/historical-lifecycle-tests/j1-ack-block-003.md",
+      "bytes": 356,
+      "sha256": "21ec3f71934a74a74dfe6fc476b92d27a50815f3de6ad44b060a9e2610b32e68",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R063",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/whole-unit-note/completion-record.json",
+      "bytes": 1157,
+      "sha256": "9d3b052cf6f5a8ba485d166ff577c3a16b0d82005bff27fcc47b0ba74eb9e416",
+      "role": "delivery_record"
+    },
+    {
+      "id": "R064",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/whole-unit-note/j1-ack-original.md",
+      "bytes": 469,
+      "sha256": "82748f28ab8288749a44946a601794aeea7f2393276d6f5c1b602c19130afdbd",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R065",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/historical-runtime-receipts/completion-record.json",
+      "bytes": 1579,
+      "sha256": "b5a954548bb1e1f4e3226539d1cf19ba1608e73a508d40dd9c10aac08da68cee",
+      "role": "delivery_record"
+    },
+    {
+      "id": "R066",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/historical-runtime-receipts/j1-ack-whole-unit.md",
+      "bytes": 399,
+      "sha256": "cb4650deee37f2baa4fbec92c5db70abfc7d4390f8683588f7594d780aeeae91",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R067",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/public-inventory/completion-record.json",
+      "bytes": 1535,
+      "sha256": "71d29574dccdd427f31f97986f50cb9e1d7630b204705c9906d2d0fce34e6c3f",
+      "role": "delivery_record"
+    },
+    {
+      "id": "R068",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/public-inventory/j1-ack-whole-unit.md",
+      "bytes": 312,
+      "sha256": "2d85a2b8c5f1af47cef07a9cb6a6ef6fdec99b4f8a766391b763836ecad56575",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R069",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/manual-to-direct-handoff.json",
+      "bytes": 4280,
+      "sha256": "a878580e53a539f642d1bf59b552a9bb13b2626d5ff930a9c5fe3cee4878fa97",
+      "role": "delivery_record"
+    },
+    {
+      "id": "R070",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/decision-provenance/j1-ack-whole-unit.md",
+      "bytes": 400,
+      "sha256": "0484896f444deaf5ebedf501931782ce4b6cd592f26cc60744a2292f0a83129f",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R071",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/direct-reading/authorization-dispatch.json",
+      "bytes": 1012,
+      "sha256": "fd3e78255dd9481a8b5aaf38684395d89fa7b11cd93fbf5ade3ccdc2ac53bbf4",
+      "role": "delivery_record"
+    },
+    {
+      "id": "R072",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/unit-01/j2-response-original.md",
+      "bytes": 21021,
+      "sha256": "01015af58bc8d7a2947c8b6350ca99eb408428b0a7a96b4397f4a7882bed78ca",
+      "role": "author_response"
+    },
+    {
+      "id": "R073",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/plan/part-04-j2-transcription-error.json",
+      "bytes": 693,
+      "sha256": "8835647128ca41c658e86808b97dc947ac64574bded7ba6ec25f0a897ee0fce3",
+      "role": "delivery_record"
+    },
+    {
+      "id": "R074",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/plan/part-04-j2-correction-ack.json",
+      "bytes": 575,
+      "sha256": "d27f364ea0ffaf33fd4ca31ded6a5ac8f7c8196eef7218a067deef654d026479",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R075",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/admission-reader/j2-response-original.md",
+      "bytes": 8425,
+      "sha256": "844edf97351553cb8c6f9712739f36907fc2ca628d99d94c80a9f09e721807d0",
+      "role": "author_response"
+    },
+    {
+      "id": "R076",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/shape-state/j2-ack-block-001.md",
+      "bytes": 185,
+      "sha256": "4dd7570b7d18e2a80680aa96cd5fa2b6ad560de0ca9ecbd9580d0452b9bdf697",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R077",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/shape-state/j2-ack-block-002.md",
+      "bytes": 182,
+      "sha256": "95c286cfe654a23229d109ee38ee0a186070f08c66684c1ead8fcb06b99767a0",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R078",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/shape-state/j2-response-original.md",
+      "bytes": 6308,
+      "sha256": "53b8cd40ce0e0df7f676b38cfd2985a1944c35f9bbb9a32e1e838e822bf98da3",
+      "role": "author_response"
+    },
+    {
+      "id": "R079",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/composed-ports/j2-ack-block-001.md",
+      "bytes": 189,
+      "sha256": "a83659ecba491209b4e12fe0b4a0c5ccb7c7da5aaafd563af7a31163f8d7fc03",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R080",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/composed-ports/j2-ack-block-002.md",
+      "bytes": 192,
+      "sha256": "a85884be7dabe018a9a00b15703983ad5f8429898ad56663a2f331367e802237",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R081",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/composed-ports/block-003-j2-transcription-error.json",
+      "bytes": 639,
+      "sha256": "237b69a76f3a339d909d6e84ceaadfe7cc74bbcea69fd00a121566ec12bce44c",
+      "role": "delivery_record"
+    },
+    {
+      "id": "R082",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/composed-ports/j2-ack-block-003-original.md",
+      "bytes": 191,
+      "sha256": "e437c20ebb18769986a01498e1f0ac0a314f7b2be7b5331d2e60d51d547c0bec",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R083",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/composed-ports/block-003-j2-correction-ack.md",
+      "bytes": 277,
+      "sha256": "2508bd9b14f85e52b9426273a169d3bf090becbd918dedaf7e344a0eac69df6f",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R084",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/composed-ports/j2-ack-block-004.md",
+      "bytes": 191,
+      "sha256": "46f958b93c35c57bb7e61b02a32c8f996ab3a18ed2fe25334274099372c510d4",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R085",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/composed-ports/j2-response-original.md",
+      "bytes": 6667,
+      "sha256": "1bb8fbfc7a0430bfcfd9121cbec66af36877085cfdb3c562dd73757844b031f5",
+      "role": "author_response"
+    },
+    {
+      "id": "R086",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/cadence/j2-ack.md",
+      "bytes": 126,
+      "sha256": "fe7f5aae06818407ca7be5147046a0fc49699e8438c251224c305738d5ebeebd",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R087",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/native-preparation/j2-ack-block-001.md",
+      "bytes": 197,
+      "sha256": "8c404351e6f8e06040a4f72e7859154999295f37e347eef7eae06e455875c644",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R088",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/native-preparation/j2-ack-block-002.md",
+      "bytes": 222,
+      "sha256": "dcf292968c719f599b86ed3b342af7d7a89ac7fe6b3d7a8e41a1513348270686",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R089",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/native-preparation/j2-ack-block-003.md",
+      "bytes": 155,
+      "sha256": "73fc0e0b0f96749ce68107b71e68dae4c82d2479bbc6925249c30ff8b7dcfacb",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R090",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/governed-writes/j2-ack-block-001.md",
+      "bytes": 196,
+      "sha256": "387e8d86d1f6c4180c654af29f8aed34a887594481e71c91482598914e354403",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R091",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/governed-writes/j2-ack-block-002.md",
+      "bytes": 193,
+      "sha256": "62cf8b41e5ee6b52a4c95ad78a5c6e5d411c4b4328e1dbfd9b01eca869654c8e",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R092",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/governed-writes/j2-ack-block-003.md",
+      "bytes": 149,
+      "sha256": "3a3016b475f7d6463e7aabafb55da9764c22893a20f22d681a3e392f554c6256",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R093",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/replay-export-ui/j2-ack-block-001.md",
+      "bytes": 239,
+      "sha256": "995277d3fbc86db8665522d471445f662d0fa0c27e674cd843142177af7202b4",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R094",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/replay-export-ui/j2-ack-block-002.md",
+      "bytes": 211,
+      "sha256": "c31a377cd9ddd783fa5f54a92b7a17fca5ceae7e5018112ebb69120956c16f27",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R095",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/replay-export-ui/j2-ack-block-003.md",
+      "bytes": 151,
+      "sha256": "2c0a490a57497c1fc59f9c88dc9db326f675138c43207b437009d129f98576b6",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R096",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/other-writers/j2-ack-block-001.md",
+      "bytes": 202,
+      "sha256": "123aecb82dd45a65245c1e22c09fafaa9dea0d0ba8b0ae37eede3eacbe8dfb02",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R097",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/other-writers/j2-ack-block-002.md",
+      "bytes": 189,
+      "sha256": "32c8b093d2365d84e7e8dc5f018b1479782af335b797078ea9335116f8d0a706",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R098",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/other-writers/j2-ack-block-003.md",
+      "bytes": 145,
+      "sha256": "8c151e6bfcb81eec817306ad403464efcc2a10ae08f437762261dcb2f1236eff",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R099",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/maintenance-implementation/j2-ack-block-001.md",
+      "bytes": 234,
+      "sha256": "fab216a4742d0c7d46170cd8828fb71251ac9f26dec96ad98d8b0270c5aae64a",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R100",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/maintenance-implementation/j2-ack-block-002.md",
+      "bytes": 250,
+      "sha256": "124913dfd7fe7eab09ed18303f69e0a021fd68b28cb7fbfd6503c94efd8333a8",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R101",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/maintenance-implementation/j2-ack-block-003.md",
+      "bytes": 175,
+      "sha256": "ea1d4373b314268990ec2f0821a9491547f782e61628bb91281680706c6d2783",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R102",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/historical-reader-tests/j2-ack-block-001.md",
+      "bytes": 227,
+      "sha256": "4a6bb292d90e3cb4ab944ad882ac6260a23dfc35583462a4f861e4611f4b9666",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R103",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/historical-reader-tests/j2-ack-block-002.md",
+      "bytes": 257,
+      "sha256": "5bc0b3f140b02676384aededc7a0a7dec8b5c5fe6bf56841ba8fc4688caab8ac",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R104",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/historical-reader-tests/j2-ack-block-003.md",
+      "bytes": 165,
+      "sha256": "ea333518885be798c511c96238d8b889308f137d274b477f43373d9931b80ecc",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R105",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/historical-lifecycle-tests/j2-ack-block-001.md",
+      "bytes": 226,
+      "sha256": "05c66078b1341221db8d52a54210de8bd75be6cc8c34fe3dd084421ea4688428",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R106",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/historical-lifecycle-tests/j2-ack-block-002.md",
+      "bytes": 215,
+      "sha256": "43c64d5721a682d6fcfef8d599a5c72657d76a7d035d0a46cd7c6b807d5ba8e0",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R107",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/historical-lifecycle-tests/j2-ack-block-003.md",
+      "bytes": 197,
+      "sha256": "99d9b4233a7d3625f48dd6f20b4db8aa4e2b9aa7a1c1d8eecbc4e5361b687ea9",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R108",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/whole-unit-note/j2-ack-original.md",
+      "bytes": 257,
+      "sha256": "8b69a38ce2e1935fca88007b0574a400ec7bb1a528ac8033fe97904d24e2df05",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R109",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/historical-runtime-receipts/j2-ack-whole-unit.md",
+      "bytes": 277,
+      "sha256": "b8715edc2c90c4bd244ff0c98787f19f212c830035fc19fa437ac33759c5985b",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R110",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/public-inventory/j2-ack-whole-unit.md",
+      "bytes": 206,
+      "sha256": "48b273b35d311623f49c966c6687d7aa4df40502301833c69d1c0238576e9933",
+      "role": "author_acknowledgment"
+    },
+    {
+      "id": "R111",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/recovery.json",
+      "bytes": 3481,
+      "sha256": "fbf1149dbe26537126b3a141e44c08344aff2b18bb8ed28f0160d7aee08826fc",
+      "role": "delivery_record"
+    },
+    {
+      "id": "R112",
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-reading-authorization.json",
+      "bytes": 1085,
+      "sha256": "c778d6bbc7372d06108a03bc9da9e549b69fab1c702b44bf25255ad01ab26db9",
+      "role": "delivery_record"
+    }
+  ]
+}

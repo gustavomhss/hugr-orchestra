@@ -1,0 +1,1 @@
+B1.PUBLIC-INVENTORY recebida integralmente no texto apresentado; `END_WHOLE_UNIT B1.PUBLIC-INVENTORY` visível. CODE-INDEX e G11-PUBLIC-CONSUMER-CASES encerrados com seus marcadores. Nenhum corte visível.

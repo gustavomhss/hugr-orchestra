@@ -4,7 +4,7 @@ O 9/69 atual conta novos pareceres documentais favoráveis de S1, sem medir esfo
 
 A afirmação verbal de que restaria necessariamente mais de 30% não tem sustentação quantitativa e fica retirada. O quadro corrigido, com fontes e limites, está em `review-121-evaluation/gene11-continuation/progress-accounting.md`. Continuam pendentes as decisões e execuções aplicáveis; não são inferidas novas aprovações nem uma porcentagem alternativa. O handoff 117 orienta revisar as alterações e dependências afetadas, preservando o conteúdo histórico apoiado.
 
-O transporte foi pausado apenas para esta conferência depois de REPLAY-EXPORT-UI e OTHER-WRITERS completos para os dois juízes e retomado pelo mesmo custodiante e pela mesma dupla em maintenance-implementation. Não houve FIM B1, admissão ou consumidores novos. Nenhum teste de produto foi reexecutado nesta conferência. O histórico abaixo fica integral, inclusive os relatos cuja interpretação de progresso está corrigida aqui.
+O usuário pediu concluir o bloco 1, a admissão isolada do lote. Depois das entregas manuais posteriores, autorizou prospectivamente leitura direta dos 47 arquivos públicos pelos mesmos dois revisores. O último conteúdo manual foi DECISION-PROVENANCE para J1 e PUBLIC-INVENTORY para J2; não são presumidas entregas das unidades restantes. A autorização e o despacho estão preservados em `review-121-evaluation/gene11-continuation/public-reading-authorization.json` e `public-delivery/direct-reading/authorization-dispatch.json`. A revisão direta está em andamento. Não houve FIM B1, admissão ou consumidores novos. Nenhum teste de produto foi reexecutado nesta conferência. O histórico abaixo fica integral, inclusive os relatos cuja interpretação de progresso está corrigida aqui.
 
 ---
 

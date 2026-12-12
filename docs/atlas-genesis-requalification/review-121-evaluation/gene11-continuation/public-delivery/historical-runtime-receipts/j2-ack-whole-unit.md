@@ -1,0 +1,1 @@
+B1.HISTORICAL-RUNTIME-RECEIPTS recebida integralmente no texto apresentado; `END_WHOLE_UNIT B1.HISTORICAL-RUNTIME-RECEIPTS` visível. HISTORY-01 a HISTORY-08, AR-RUNTIME-RESULT, AR-RUNTIME-METADATA e AR-RUNTIME-RELOCATION encerrados com seus marcadores. Nenhum corte visível.

@@ -1,10 +1,10 @@
 {
   "schema": "genesis-continuation-state/v1",
-  "recorded_at_utc": "2026-12-12T03:36:00.657906+00:00",
+  "recorded_at_utc": "2026-12-12T03:56:42.583300+00:00",
   "execution_id": "gene11-continuation",
   "repository": "gustavomhss/hugr-orchestra",
   "branch": "genesis-requalification",
-  "previous_head": "f78383a40112a69ded632084269033dff13af1fe",
+  "previous_head": "03d361cd1c6b35ed1486cd2ff57fcf2f291ba3be",
   "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
   "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
   "C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
@@ -210,10 +210,30 @@
     "new_acks_required": true
   },
   "closings_prepared": {
-    "freeze": "f78383a40112a69ded632084269033dff13af1fe",
-    "B1": "public-delivery/closing/b1-fim-message.txt",
-    "global": "public-delivery/closing/global-fim-message.txt",
+    "freeze": "03d361cd1c6b35ed1486cd2ff57fcf2f291ba3be",
+    "B1": "public-delivery/closing/b1-fim-direct-reading-message.txt",
+    "global": "public-delivery/closing/global-fim-direct-reading-message.txt",
     "state": "NOT_SENT"
   },
-  "admission_operation_plan": "block-1-admission-plan.json"
+  "admission_operation_plan": "block-1-admission-plan.json",
+  "current_phase": "USER_AUTHORIZED_DIRECT_PUBLIC_READING_IN_PROGRESS",
+  "direct_reading": {
+    "authorization": "EXPLICIT_USER_REPLY",
+    "authorization_record": "public-reading-authorization.json",
+    "authorization_commit": "2c0511822414b5c149b158db1840b5409d6b1532",
+    "dispatch_record": "public-delivery/direct-reading/authorization-dispatch.json",
+    "dispatch_commit": "03d361cd1c6b35ed1486cd2ff57fcf2f291ba3be",
+    "allowed_public_files": 47,
+    "source_manifest_sha256": "29b0947e2c1ed947737b229d12a9b54f6a9dd8722803709cb319bc61b5272283",
+    "read_receipts": "PENDING_REAL_REVIEWER_REPORTS",
+    "same_reviewers": true,
+    "no_edits_or_product_tests_or_private_oracle_or_peer_opinions": true,
+    "technical_isolation_claimed": false
+  },
+  "manual_transport_end": {
+    "handoff": "public-delivery/manual-to-direct-handoff.json",
+    "j1_last_whole_unit": "B1.DECISION-PROVENANCE",
+    "j2_last_whole_unit": "B1.PUBLIC-INVENTORY",
+    "prepared_unsent_units_are_not_counted_as_delivered": true
+  }
 }
