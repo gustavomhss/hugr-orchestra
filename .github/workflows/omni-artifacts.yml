@@ -53,6 +53,7 @@ jobs:
           assert.equal(qa.source.head, process.env.HUGR_PROOF_HEAD);
           assert.equal(qa.github.runId, "48937196878");
           assert.equal(qa.status, "pass");
+          assert.deepEqual(qa.phases.map(({ name, pass }) => [name, pass]), [["full", true], ["negative", true]]);
           const dist = "dist/omni/win32-arm64-msvc";
           const paths = {
             qa: "target/release/omni-qa.exe",
@@ -70,7 +71,9 @@ jobs:
           for (const [name, path] of Object.entries(paths)) {
             const actual = hash(path);
             assert.equal(actual, qa.identityBefore[name].sha256, name);
-            assert.equal(actual, qa.identityAfter[name].sha256, name);
+            for (const phase of qa.phases) {
+              assert.equal(actual, phase.identityAfter[name].sha256, phase.name + ": " + name);
+            }
             console.log(name, actual);
           }
           JS
