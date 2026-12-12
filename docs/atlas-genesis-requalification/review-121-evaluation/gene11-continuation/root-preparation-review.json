@@ -1,0 +1,17 @@
+{
+  "schema": "genesis-root-document-review/v1",
+  "execution_id": "gene11-continuation",
+  "recorded_at_utc": "2026-12-12T01:35:14.584851+00:00",
+  "scope": "Preparation documents and identity bindings only; no semantic admission judgment",
+  "request_read_in_full": true,
+  "unit_request_read_in_full": true,
+  "response_schema_json_changes_only": "4 reviewer enum values; exact equality after those substitutions independently checked",
+  "builder_bytes_changes_only": "2 reviewer handles and 1 payload namespace; all other bytes independently checked equal",
+  "unit_sections_checked": 9,
+  "unit_blocks_checked": 3,
+  "packet_sha256": "ee91a4e47487e5b96db43761481aaf3abb6330c182af9cfaa4a66f7a34b0d734",
+  "product_tests_or_runtime_executed": false,
+  "binding_builder_executed": false,
+  "new_admission_decisions": 0,
+  "final_obligations": "ALL_51_PENDING_FINAL_EVIDENCE"
+}

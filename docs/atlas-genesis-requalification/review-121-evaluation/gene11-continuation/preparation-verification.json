@@ -1,0 +1,28 @@
+{
+  "schema": "genesis.public-criterion-batch-preparation/v1",
+  "scope": "Deterministic document identities, frozen source ranges and block concatenation only; no semantic or runtime test.",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "packet": {
+    "byte_length": 52406,
+    "sha256": "ee91a4e47487e5b96db43761481aaf3abb6330c182af9cfaa4a66f7a34b0d734",
+    "git_blob_sha": "4a98510d917e1aa0ecf802a4fd4839ee630c6fbc"
+  },
+  "section_count": 9,
+  "block_count": 3,
+  "literal_source_bytes": 47041,
+  "all_source_identity_checks_passed": true,
+  "every_literal_matches_section_hash": true,
+  "blocks_reconstruct_packet_exactly": true,
+  "maximum_block_bytes": 21999,
+  "unit": "B1.01-CONTRACT-IDENTITIES",
+  "remaining_units_assembled": false,
+  "final_schema_reviewer_literal_changes": 4,
+  "no_original_file_mutated": true,
+  "binding_builder_executed": false,
+  "evidence_scripts_or_product_executed": false,
+  "judge_contacts": 0,
+  "new_votes": 0,
+  "runtime_admissions": 0,
+  "consumers": 0,
+  "host_payload_or_read_attestation": false
+}

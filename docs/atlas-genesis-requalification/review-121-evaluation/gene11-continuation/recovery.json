@@ -1,0 +1,76 @@
+{
+  "schema": "genesis-review-execution-recovery/v1",
+  "recorded_at_utc": "2026-12-12T01:25:19.555208+00:00",
+  "requested_session": "gene11",
+  "execution_id": "gene11-continuation",
+  "repository": "gustavomhss/hugr-orchestra",
+  "branch": "genesis-requalification",
+  "recovered_head": "2e7711b75cf0eafa3f453e2fffc037a85636f4b1",
+  "supplement_freeze": {
+    "commit": "d91404cfda86e28f2233a0673517f737591b2af0",
+    "tree": "6faf197bed027abc01e67ce484e31afb94099d21",
+    "files": 28,
+    "packet_bytes": 1521648,
+    "packet_sha256": "d4bc8023a3c758194f49e7ec8ce85e7eef27303dfced7bc14d85a20f1b5f0e8a",
+    "packet_git_blob": "0e3e5f79c48a184c87523fab156ba312d5c80d03",
+    "sections": 97,
+    "blocks": 75,
+    "independent_local_integrity_check": "PASS",
+    "remote_packet_blob_readback": "MATCH",
+    "remote_CURRENT_blob_readback": "MATCH"
+  },
+  "old_handles": [
+    {
+      "target": "/root/gene10_custodian",
+      "operation": "collaboration.followup_task",
+      "result": "live agent path `/root/gene10_custodian` not found"
+    },
+    {
+      "target": "/root/gene10_custodian/review121_j1",
+      "operation": "collaboration.followup_task",
+      "result": "live agent path `/root/gene10_custodian/review121_j1` not found"
+    },
+    {
+      "target": "/root/gene10_custodian/review121_j2",
+      "operation": "collaboration.followup_task",
+      "result": "live agent path `/root/gene10_custodian/review121_j2` not found"
+    }
+  ],
+  "continuity_claim": "NONE: new conversation cannot resume the old live handles",
+  "governing_policy": {
+    "original_commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+    "original_path": ".orchestra/skills/execute-genesis/references/judging.md",
+    "archived_path": "docs/atlas-genesis-requalification/review-121-r3/policy-judging.md",
+    "git_blob": "452dc16776f84a6b0010dafa217564fc6411f183",
+    "verbatim_new_chat_rule": "Novos chats têm pares novos; não recuperar handles históricos.",
+    "verbatim_batch_rule": "Dividir pacotes grandes em lotes por critério/artefato com cobertura rastreada pelos mesmos dois IDs."
+  },
+  "new_reviewers": [
+    {
+      "handle": "/root/gene11_admit_j1",
+      "role": "fidelity/authority",
+      "fork_turns": "none",
+      "bootstrap_ack": "J1 pronto para receber o pacote; nenhum conteúdo de evidência ou critério ADMIT julgado."
+    },
+    {
+      "handle": "/root/gene11_admit_j2",
+      "role": "completeness/utility",
+      "fork_turns": "none",
+      "bootstrap_ack": "J2 pronto para receber o pacote; nenhum conteúdo de evidência ou critério ADMIT julgado."
+    }
+  ],
+  "prior_responses": {
+    "state": "PRESERVED_REQUEST_EVIDENCE",
+    "current_round_reinterpreted": false,
+    "prior_decided_cells": 0,
+    "peer_responses_forwarded": false
+  },
+  "new_execution_state": "BOOTSTRAP_COMPLETE_EVIDENCE_NOT_DISPATCHED",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "new_admit_decisions": 0,
+  "new_admissions": 0,
+  "consumer_operations": 0,
+  "final_obligations": "ALL_51_PENDING_FINAL_EVIDENCE",
+  "authorizations_preserved": "Public evidence commits and isolated governed operations; no PR, merge, production activation or product test outside Linux CI.",
+  "judge_restrictions": "No tools, filesystem, network, CAS, oracle, delegation, candidate editing or test execution. All judged source must be delivered literally. Final 4x9 coverage required independently from each actual new judge; no inherited vote."
+}

@@ -1,0 +1,240 @@
+{
+  "schema": "genesis.new-conversation-admission-transport-plan/v1",
+  "execution_id": "gene11-continuation",
+  "state": "PREPARED_NOT_FROZEN_NOT_DISPATCHED",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+  "reviewers": [
+    "/root/gene11_admit_j1",
+    "/root/gene11_admit_j2"
+  ],
+  "new_pair_policy": {
+    "commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+    "path": ".orchestra/skills/execute-genesis/references/judging.md",
+    "git_blob_sha": "452dc16776f84a6b0010dafa217564fc6411f183"
+  },
+  "frozen_source_archive": "d91404cfda86e28f2233a0673517f737591b2af0",
+  "old_admit_responses": "Preserved as original REQUEST_EVIDENCE; neither transferred nor reinterpreted as new decisions.",
+  "all_criteria_final_order": [
+    "ADMIT-EXACT-TRANSFORM",
+    "ADMIT-SOURCE-BINDINGS",
+    "ADMIT-SEMANTIC-SCOPE",
+    "ADMIT-ISOLATED-PLAN"
+  ],
+  "entries": [
+    "s1.api.boundaries",
+    "s1.api.client-projection",
+    "s1.api.codegen",
+    "s1.api.schema-contracts",
+    "s1.api.sdk-composition",
+    "s1.api.server-edge",
+    "s1.api.session-contract",
+    "s1.api.stream-contract",
+    "s1.api.surface-disposition"
+  ],
+  "required_final_cells_per_judge": 36,
+  "final_obligations": "ALL_51_PENDING_FINAL_EVIDENCE",
+  "batches": [
+    {
+      "id": "B1-ISOLATED-PLAN",
+      "criterion": "ADMIT-ISOLATED-PLAN",
+      "entries": 9,
+      "state": "FIRST_UNIT_PREPARED_REMAINING_COVERAGE_PENDING",
+      "units": [
+        {
+          "id": "B1.01-CONTRACT-IDENTITIES",
+          "state": "PREPARED_NOT_DISPATCHED",
+          "packet": {
+            "path": "unit-01-packet.md",
+            "byte_length": 52406,
+            "sha256": "ee91a4e47487e5b96db43761481aaf3abb6330c182af9cfaa4a66f7a34b0d734",
+            "git_blob_sha": "4a98510d917e1aa0ecf802a4fd4839ee630c6fbc"
+          },
+          "blocks": 3,
+          "literal_source_bytes": 47041,
+          "section_ids": [
+            "G11-REQUEST",
+            "G11-UNIT-01-REQUEST",
+            "G11-UNIT-01-RESPONSE-SCHEMA",
+            "G11-JUDGING-POLICY",
+            "AR-CRITERIA",
+            "AR-PROTOCOL",
+            "AR-OBLIGATIONS",
+            "AR-BINDINGS",
+            "G11-UNIT-01-DISCLOSURE"
+          ],
+          "criterion_decisions_allowed": false
+        },
+        {
+          "id": "B1.PLAN",
+          "state": "PLANNED_NOT_ASSEMBLED",
+          "sources": [
+            "AR-PLAN.1",
+            "AR-PLAN.2",
+            "AR-PLAN.3",
+            "AR-PLAN.4",
+            "AR-PLAN.5",
+            "AR-PLAN.6"
+          ],
+          "whole_value_bytes": 107581,
+          "whole_value_sha256": "fcc98d4800e4bc513f4cc31bef26eebb9dc1a8aab4ed00928d9656707250a143",
+          "split": "At original source-part boundaries, each delivery unit <= 90000 bytes"
+        },
+        {
+          "id": "B1.ADMISSION-READER",
+          "state": "PLANNED_NOT_ASSEMBLED",
+          "sources": [
+            "AR-E-PREPARE",
+            "AR-STORE",
+            "AR-POLICY",
+            "AR-SCOPE-POLICY",
+            "AR-SETUP",
+            "AR-INIT",
+            "AR-IMPL-01..06",
+            "CODE-006",
+            "AR-IMPL-READER",
+            "CODE-007"
+          ],
+          "reader_full_sha256": "3489e4b680a53b32bc03456d7bdaea2334a72141ba772189aed561abd5fd3404",
+          "reader_middle_original_packet_span": [
+            359059,
+            365151
+          ]
+        },
+        {
+          "id": "B1.COMPOSED-PORTS",
+          "state": "PLANNED_NOT_ASSEMBLED",
+          "sources": [
+            "CODE-008..022"
+          ],
+          "deduplication": "CODE-023 equals AR-IMPL-05; do not silently count as a separate delivery"
+        },
+        {
+          "id": "B1.GOVERNED-WRITES",
+          "state": "PLANNED_NOT_ASSEMBLED",
+          "sources": [
+            "CODE-024..036"
+          ]
+        },
+        {
+          "id": "B1.REPLAY-EXPORT-UI",
+          "state": "PLANNED_NOT_ASSEMBLED",
+          "sources": [
+            "CODE-037..044"
+          ]
+        },
+        {
+          "id": "B1.OTHER-WRITERS",
+          "state": "PLANNED_NOT_ASSEMBLED",
+          "sources": [
+            "CODE-045..059"
+          ]
+        },
+        {
+          "id": "B1.HISTORICAL-SUPPORT",
+          "state": "SELECTION_PENDING_NO_IMPLICIT_DELIVERY",
+          "source_pool": [
+            "CODE-060..069",
+            "HISTORY-01..08",
+            "AR-RUNTIME-RESULT",
+            "AR-RUNTIME-METADATA",
+            "AR-RUNTIME-RELOCATION"
+          ],
+          "selection_rule": "Only decisive exact source ranges, asserted behavior and compatible receipts actually needed for the criterion; carry original limitations; no invented test or duplicate previously received source. Reviewer requests can require additional ranges."
+        }
+      ]
+    },
+    {
+      "id": "B2-EXACT-TRANSFORM",
+      "criterion": "ADMIT-EXACT-TRANSFORM",
+      "entries": 9,
+      "state": "SELECTION_PLANNED_NOT_ASSEMBLED",
+      "selection": [
+        "EV01-DISCLOSURE",
+        "EV01-RESULTS",
+        "EV01-REUSE-VERIFIER",
+        "EV01-REUSE-CHECK",
+        "EV01-BODY-BINDINGS",
+        "EV01-VERIFIER",
+        "EV01-FIRST-FAILURE",
+        "EV01-FIRST-FAILURE-CODE",
+        "EV01-ASSEMBLY",
+        "EV01-REPRESENTATION",
+        "EV01-02-MATERIALIZER",
+        "EV01-02-PROJECTION-CHECKS",
+        "AR-BODY-01..09 complete bodies"
+      ],
+      "conditional_prior_reuse": "Six complete AR-PLAN parts and exact nine bindings only if both actually received and retain them; otherwise resend required ranges."
+    },
+    {
+      "id": "B3-SOURCE-BINDINGS",
+      "criterion": "ADMIT-SOURCE-BINDINGS",
+      "entries": 9,
+      "state": "SELECTION_PLANNED_NOT_ASSEMBLED",
+      "selection": [
+        "EV02-BINDINGS",
+        "SOURCE-PROVENANCE-01..04",
+        "CODE-001..005",
+        "EV01-02-MATERIALIZER",
+        "EV01-02-PROJECTION-CHECKS",
+        "actual verification records and native preparation sources as required"
+      ],
+      "conditional_prior_reuse": "Existing current-runtime receipts and complete plan from B1; no implicit delivery or source-file reading."
+    },
+    {
+      "id": "B4-SEMANTIC-SCOPE",
+      "criterion": "ADMIT-SEMANTIC-SCOPE",
+      "entries": 9,
+      "state": "SELECTION_PLANNED_NOT_ASSEMBLED",
+      "selection": [
+        "Nine complete bodies from B2 if still retained",
+        "Each complete applicability/limits from six AR-PLAN parts",
+        "15 original S118/S119 semantic evidence excerpts",
+        "R3 result projection with original limits",
+        "Required exact body-to-result and authority relations"
+      ],
+      "conditional_prior_reuse": "Previously delivered values only; historical documentary judgments are attributed evidence and cannot decide the new ADMIT cells."
+    }
+  ],
+  "source_indexes": {
+    "archive_commit": "d91404cfda86e28f2233a0673517f737591b2af0",
+    "original_ar_packet": {
+      "byte_length": 392818,
+      "sha256": "e47e04b560b39af769165021c2af96b8fcbfc59e6f7de9f9784a0f64cdbef168",
+      "git_blob_sha": "5dc25b6f1175611dd20b5c62263bf2715bf33176"
+    },
+    "original_ar_section_map": {
+      "byte_length": 25671,
+      "sha256": "212e34e240a15c126da36f1f478a5eecf441dbb484650d0f3097206a8eece51f",
+      "git_blob_sha": "21cdfddeae1925ecd1afe46fe76d4d9785205ab6"
+    },
+    "supplement_packet": {
+      "byte_length": 1521648,
+      "sha256": "d4bc8023a3c758194f49e7ec8ce85e7eef27303dfced7bc14d85a20f1b5f0e8a",
+      "git_blob_sha": "0e3e5f79c48a184c87523fab156ba312d5c80d03"
+    },
+    "supplement_selected_sources": {
+      "byte_length": 110990,
+      "sha256": "b4c3c4c156af4484946e8c98fc16f6029657410a723dffb01ad2eebb2f97843e",
+      "git_blob_sha": "c054fcfea93a877cb3eb214764d4bbb837ce3ab1"
+    },
+    "rule": "An ID resolves to the exact frozen literal range and hash in these indexes; index listing is not delivery."
+  },
+  "operating_order": [
+    "Root reviews preparation and freezes new exact request/schema/unit before transmission.",
+    "Root records the two actual identities and delivers identical neutral evidence without current peer results.",
+    "After actual B1.01 delivery, separate FIM B1.01 permits subscope observations and gaps only; zero ADMIT cells.",
+    "Assemble next finite units adaptively, preserve source ranges and omissions, and avoid duplicating material actually delivered.",
+    "After complete acknowledged B1 delivery, separate FIM B1 allows nine partial criterion decisions or REQUEST_EVIDENCE.",
+    "Resolve requests with the same new pair and preserve every original response; no third vote.",
+    "Repeat remaining criterion batches; no earlier scoped verdict implies a later criterion.",
+    "Only after all four batches and explicit global FIM do both reviewers author one complete 36-cell final response under response-schema.json.",
+    "Preserve the complete representation of all actually delivered texts/envelopes/supplements and original responses. The builder --request must use that complete representation, not request.md alone; record host limits honestly.",
+    "Admit/consumer execution remains a separate action after genuine paired admission decisions."
+  ],
+  "partial_results_are_runtime_binding": false,
+  "new_judge_contacts_by_preparer": 0,
+  "product_or_runtime_executions": 0,
+  "new_votes": 0,
+  "prior_handles_revived": false
+}

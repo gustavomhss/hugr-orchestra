@@ -1,0 +1,64 @@
+{
+  "schema": "genesis.criterion-unit-transport-slices/v1",
+  "state": "PREPARED_NOT_DISPATCHED",
+  "packet": {
+    "byte_length": 52406,
+    "sha256": "ee91a4e47487e5b96db43761481aaf3abb6330c182af9cfaa4a66f7a34b0d734",
+    "git_blob_sha": "4a98510d917e1aa0ecf802a4fd4839ee630c6fbc"
+  },
+  "block_count": 3,
+  "concatenate_without_separators": true,
+  "complete_message_envelope_limit_utf8": 25000,
+  "blocks": [
+    {
+      "number": 1,
+      "path": "unit-01-blocks/block-001.txt",
+      "packet_span": [
+        0,
+        21796
+      ],
+      "byte_length": 21796,
+      "sha256": "b786ef894288ecd6ebb6e06ddaf25e811aa4852d96aefdbeefb54913af6a59ba",
+      "git_blob_sha": "55086897175131dda01296dce2baf24ce7f93311",
+      "section_ids": [
+        "G11-REQUEST",
+        "G11-UNIT-01-REQUEST",
+        "G11-UNIT-01-RESPONSE-SCHEMA",
+        "G11-JUDGING-POLICY",
+        "AR-CRITERIA"
+      ]
+    },
+    {
+      "number": 2,
+      "path": "unit-01-blocks/block-002.txt",
+      "packet_span": [
+        21796,
+        43795
+      ],
+      "byte_length": 21999,
+      "sha256": "1545a5212628016aed9346ca4eb4e9231cb255937d18f995fd30e20bda4b39be",
+      "git_blob_sha": "f8744a1537cd82b24131d2b5199cc626ecee51bc",
+      "section_ids": [
+        "AR-CRITERIA",
+        "AR-PROTOCOL",
+        "AR-OBLIGATIONS",
+        "AR-BINDINGS"
+      ]
+    },
+    {
+      "number": 3,
+      "path": "unit-01-blocks/block-003.txt",
+      "packet_span": [
+        43795,
+        52406
+      ],
+      "byte_length": 8611,
+      "sha256": "49fe44c0fd8159a231c0334b6fc78159d7c0ca055b4668494dd555dfe42c2b4e",
+      "git_blob_sha": "d0277b3f41c678a165b032d2f4cb9a792f1b6923",
+      "section_ids": [
+        "AR-BINDINGS",
+        "G11-UNIT-01-DISCLOSURE"
+      ]
+    }
+  ]
+}

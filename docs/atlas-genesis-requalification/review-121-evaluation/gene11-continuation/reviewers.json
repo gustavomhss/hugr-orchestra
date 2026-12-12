@@ -1,0 +1,24 @@
+{
+  "schema": "genesis.new-conversation-reviewer-pair/v1",
+  "execution_id": "gene11-continuation",
+  "reviewers": [
+    "/root/gene11_admit_j1",
+    "/root/gene11_admit_j2"
+  ],
+  "identity_source": "Root reported actual returned spawn handles in the preparation assignment; not a provider execution ID or host-exported spawn receipt.",
+  "reported_configuration": {
+    "fork_turns": "none",
+    "model_override": false,
+    "no_tools": true,
+    "bootstrap_only_no_judgment": true
+  },
+  "old_handles_preserved": [
+    "/root/gene10_custodian/review121_j1",
+    "/root/gene10_custodian/review121_j2"
+  ],
+  "old_handle_continuity_claimed": false,
+  "prior_admit_results_preserved": "Two original REQUEST_EVIDENCE responses; no ADMIT cells decided.",
+  "current_peer_responses_selected": false,
+  "author_is_judge": false,
+  "decisions_created_by_preparation": 0
+}

@@ -1,0 +1,103 @@
+{
+  "schema": "genesis.new-conversation-review-contract-diff/v1",
+  "candidate_unchanged": {
+    "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+    "prepared": {
+      "byte_length": 708751,
+      "sha256": "0f142e3c2bafdce7fd061b95565010c8944bbe9372466fa1401cd260c23dba85",
+      "git_blob_sha": "dc0d3f63897afa076e4611cb877ef15d5d4a4978"
+    }
+  },
+  "final_response_schema": {
+    "original": {
+      "byte_length": 13918,
+      "sha256": "d62f4ef3d9f9bc9a37375eaf78ec032d71ebd7bf14cdd54344052541ae0f8d6d",
+      "git_blob_sha": "b6e45d4eb281d0e54b4d0731dfe049ce8a348693"
+    },
+    "new": {
+      "byte_length": 13862,
+      "sha256": "91abaf96d01089ffa242f6b1fc645434080ddf258df0e9ec37dd9985c41a4a13",
+      "git_blob_sha": "29f0097aecfa6cc5a9886d749339d15ac1892995"
+    },
+    "json_value_changes_only": [
+      {
+        "pointer": "/oneOf/0/properties/reviewer/enum/0",
+        "old": "/root/gene10_custodian/review121_j1",
+        "new": "/root/gene11_admit_j1"
+      },
+      {
+        "pointer": "/oneOf/0/properties/reviewer/enum/1",
+        "old": "/root/gene10_custodian/review121_j2",
+        "new": "/root/gene11_admit_j2"
+      },
+      {
+        "pointer": "/oneOf/1/properties/reviewer/enum/0",
+        "old": "/root/gene10_custodian/review121_j1",
+        "new": "/root/gene11_admit_j1"
+      },
+      {
+        "pointer": "/oneOf/1/properties/reviewer/enum/1",
+        "old": "/root/gene10_custodian/review121_j2",
+        "new": "/root/gene11_admit_j2"
+      }
+    ],
+    "criteria_and_entry_constraints_unchanged": true
+  },
+  "final_binding_builder": {
+    "original": {
+      "byte_length": 6762,
+      "sha256": "c1f981999afb5a6bdcdd84ad99477966b807653f524afa7e504ea0a8c2420a62",
+      "git_blob_sha": "19830c723d61fc15b0a690d594ed802a256630bb"
+    },
+    "new": {
+      "byte_length": 6741,
+      "sha256": "27fc258f75a95e987457be76b26ce45d225d8a7f6f1b0695d8cd05fabf9de46a",
+      "git_blob_sha": "c10da8efabd688641310c14df34fb83e4235db32"
+    },
+    "literal_replacements_only": [
+      {
+        "old": "/root/gene10_custodian/review121_j1",
+        "new": "/root/gene11_admit_j1",
+        "occurrences": 1
+      },
+      {
+        "old": "/root/gene10_custodian/review121_j2",
+        "new": "/root/gene11_admit_j2",
+        "occurrences": 1
+      },
+      {
+        "old": "admission-evidence-v1",
+        "new": "admission-evidence-gene11-v1",
+        "occurrences": 1
+      }
+    ],
+    "other_bytes_unchanged": true,
+    "executed": false
+  },
+  "partial_batch_schema": {
+    "identity": {
+      "byte_length": 28099,
+      "sha256": "b62a7101da3d53d410fc5d9c580d3f4cc497a8c87e7d81b754edfc2bcbe86725",
+      "git_blob_sha": "04a86de0ca288d40bb438e95a0f55eee8e7f7fa6"
+    },
+    "schema": "s1-evaluation-admission-batch-review/v1",
+    "native_final_builder_accepts_it": false
+  },
+  "first_unit_schema": {
+    "identity": {
+      "byte_length": 6682,
+      "sha256": "8349fa8a66db87ba785d32f739f99174f4040899208086baa293af481bd94e98",
+      "git_blob_sha": "7711d0acaf117f88568f4deeedd48e832fadd630"
+    },
+    "schema": "s1-evaluation-admission-subscope-review/v1",
+    "criterion_decisions_allowed": false,
+    "native_final_builder_accepts_it": false
+  },
+  "reviewer_metadata": {
+    "byte_length": 867,
+    "sha256": "f547ae1effa30814aa37dbf2f4c6a2b549e8155b60ed12cfbb67f23e4ce549aa",
+    "git_blob_sha": "b44ea9f9a09c1509568652e3d76c3d2c278e31e3"
+  },
+  "original_files_mutated": false,
+  "change_reason": "Original policy creates a new pair in a new chat; old conversation handles were unavailable. Fresh literal review, not transfer of memory or prior votes."
+}

@@ -1,0 +1,294 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "B1.01 contract and identity observations only; no criterion decision",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "criterion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "verdict",
+        "reason",
+        "evidence_anchors"
+      ],
+      "properties": {
+        "id": {
+          "enum": [
+            "ADMIT-EXACT-TRANSFORM",
+            "ADMIT-SOURCE-BINDINGS",
+            "ADMIT-SEMANTIC-SCOPE",
+            "ADMIT-ISOLATED-PLAN"
+          ]
+        },
+        "verdict": {
+          "enum": [
+            "PASS",
+            "HOLD",
+            "FIX_FIRST"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_anchors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "contract",
+        "result",
+        "inputs_id",
+        "criteria",
+        "semantic_scope_and_limits"
+      ],
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "contract": {
+          "type": "string"
+        },
+        "result": {
+          "type": "string"
+        },
+        "inputs_id": {
+          "type": "string"
+        },
+        "semantic_scope_and_limits": {
+          "type": "string",
+          "minLength": 1
+        },
+        "criteria": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "prefixItems": [
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/criterion"
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "ADMIT-EXACT-TRANSFORM"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/criterion"
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "ADMIT-SOURCE-BINDINGS"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/criterion"
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "ADMIT-SEMANTIC-SCOPE"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/criterion"
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "ADMIT-ISOLATED-PLAN"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "evidence_request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "criterion_id",
+        "missing_evidence",
+        "why_needed"
+      ],
+      "properties": {
+        "key": {
+          "enum": [
+            "s1.api.boundaries",
+            "s1.api.client-projection",
+            "s1.api.codegen",
+            "s1.api.schema-contracts",
+            "s1.api.sdk-composition",
+            "s1.api.server-edge",
+            "s1.api.session-contract",
+            "s1.api.stream-contract",
+            "s1.api.surface-disposition",
+            "ALL"
+          ]
+        },
+        "criterion_id": {
+          "enum": [
+            "ADMIT-EXACT-TRANSFORM",
+            "ADMIT-SOURCE-BINDINGS",
+            "ADMIT-SEMANTIC-SCOPE",
+            "ADMIT-ISOLATED-PLAN",
+            "ALL"
+          ]
+        },
+        "missing_evidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "why_needed": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "execution_id",
+    "unit_id",
+    "reviewer",
+    "candidate_id",
+    "response_mode",
+    "received_section_ids",
+    "entries_in_scope",
+    "scope_and_limits",
+    "observations",
+    "pending_coverage",
+    "requests_for_evidence",
+    "criterion_cell_decisions"
+  ],
+  "properties": {
+    "schema": {
+      "const": "s1-evaluation-admission-subscope-review/v1"
+    },
+    "execution_id": {
+      "const": "gene11-continuation"
+    },
+    "unit_id": {
+      "const": "B1.01-CONTRACT-IDENTITIES"
+    },
+    "reviewer": {
+      "enum": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ]
+    },
+    "candidate_id": {
+      "const": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04"
+    },
+    "response_mode": {
+      "enum": [
+        "SUBSCOPE_REVIEW",
+        "REQUEST_EVIDENCE"
+      ]
+    },
+    "received_section_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "entries_in_scope": {
+      "const": [
+        "s1.api.boundaries",
+        "s1.api.client-projection",
+        "s1.api.codegen",
+        "s1.api.schema-contracts",
+        "s1.api.sdk-composition",
+        "s1.api.server-edge",
+        "s1.api.session-contract",
+        "s1.api.stream-contract",
+        "s1.api.surface-disposition"
+      ]
+    },
+    "scope_and_limits": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "claim",
+          "evidence_anchors",
+          "scope_and_limits"
+        ],
+        "properties": {
+          "claim": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_anchors": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "scope_and_limits": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "pending_coverage": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "requests_for_evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence_request"
+      }
+    },
+    "criterion_cell_decisions": {
+      "const": 0
+    }
+  }
+}

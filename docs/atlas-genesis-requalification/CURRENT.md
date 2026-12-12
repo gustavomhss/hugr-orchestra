@@ -1,3 +1,19 @@
+# Gene11 — evidências recuperadas; nova revisão independente preparada
+
+O suplemento pendente da sessão anterior foi congelado em `d91404cfda86e28f2233a0673517f737591b2af0`: 28 arquivos, 97 seções literais e 75 blocos. O packet e CURRENT foram relidos no GitHub e seus blobs correspondem às identidades locais conferidas. Os dois REQUEST_EVIDENCE anteriores permanecem preservados e nenhuma aprovação é inferida desse registro.
+
+A tentativa real de retomar o custodiante e cada juiz antigo retornou `live agent path not found`. A política original de julgamento, blob `452dc16776f84a6b0010dafa217564fc6411f183`, determina pares novos em conversas novas. Foram criados `/root/gene11_admit_j1` e `/root/gene11_admit_j2`, ambos com `fork_turns: none`, sem override de modelo e instruídos a não usar ferramentas. Os dois confirmaram apenas bootstrap. Não se alega continuidade de memória ou de leitura dos juízes anteriores.
+
+A execução nova é `gene11-continuation`. O candidato E, generation, plano, corpos, runtime R e 51 obrigações finais permanecem iguais. O schema final e o builder foram copiados em diretório separado; root confirmou que só os IDs dos revisores e o namespace dos novos comprovantes mudaram. O builder continua exigindo 36 células PASS reais de cada juiz e não foi executado.
+
+O pedido, os schemas, o plano de entrega e a unidade B1.01 estão em `review-121-evaluation/gene11-continuation/`. B1.01 contém contrato e nove identidades: 52.406 bytes, nove seções e três blocos, SHA256 `ee91a4e47487e5b96db43761481aaf3abb6330c182af9cfaa4a66f7a34b0d734`. Root conferiu os intervalos e a reconstrução integral. A unidade permite observações de escopo e lacunas, não decisão ADMIT. Plano e implementação ainda não foram entregues nesta execução. Entrega, FIM e respostas terão registros próprios.
+
+Este checkpoint acrescenta preparação e recuperação verificadas. Células ADMIT novas: 0. Admissões: 0. Consumidores: 0. As 51 obrigações finais continuam `PENDING_FINAL_EVIDENCE`. O último guard aprovado continua atribuído somente a `d7100f44a098a9bf550cc157118376df1b65e8f2`; não é estendido a este snapshot. Escopo: sem PR, merge ou ativação de produção.
+
+O histórico abaixo permanece integral.
+
+---
+
 # S1-121-E — Supplement01 concluído; transporte e nova decisão pendentes
 
 ## Estado neste snapshot

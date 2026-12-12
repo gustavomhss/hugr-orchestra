@@ -1,0 +1,225 @@
+{
+  "schema": "genesis.criterion-unit-literal-sections/v1",
+  "state": "PREPARED_NOT_DISPATCHED",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "packet": {
+    "byte_length": 52406,
+    "sha256": "ee91a4e47487e5b96db43761481aaf3abb6330c182af9cfaa4a66f7a34b0d734",
+    "git_blob_sha": "4a98510d917e1aa0ecf802a4fd4839ee630c6fbc"
+  },
+  "byte_convention": "UTF-8, zero-based half-open",
+  "sections": [
+    {
+      "id": "G11-REQUEST",
+      "byte_length": 4926,
+      "sha256": "a1a7a49c9045368a2dcc279478a43820d241a4af5296949f07b2df3a171b0c5c",
+      "git_blob_sha": "d4753ad38c1fa714face3f4dad5cbcc8b42a8ec4",
+      "provenance": {
+        "kind": "New neutral request; not a semantic vote"
+      },
+      "packet_frame_span": [
+        283,
+        5501
+      ],
+      "packet_literal_span": [
+        550,
+        5476
+      ],
+      "source_final_newline_preserved": true
+    },
+    {
+      "id": "G11-UNIT-01-REQUEST",
+      "byte_length": 1673,
+      "sha256": "a9c0d0254d81b9582d8bccfc2d62b4a035179997bba4979f39e8229719b8c0bf",
+      "git_blob_sha": "05d394e2be68b169ac022d9868d8bcc93caf8952",
+      "provenance": {
+        "kind": "New finite unit request; observations and gaps only"
+      },
+      "packet_frame_span": [
+        5501,
+        7501
+      ],
+      "packet_literal_span": [
+        5795,
+        7468
+      ],
+      "source_final_newline_preserved": true
+    },
+    {
+      "id": "G11-UNIT-01-RESPONSE-SCHEMA",
+      "byte_length": 6682,
+      "sha256": "8349fa8a66db87ba785d32f739f99174f4040899208086baa293af481bd94e98",
+      "git_blob_sha": "7711d0acaf117f88568f4deeedd48e832fadd630",
+      "provenance": {
+        "kind": "Subscope-only response schema; no criterion decision; final builder rejects this schema"
+      },
+      "packet_frame_span": [
+        7501,
+        14570
+      ],
+      "packet_literal_span": [
+        7847,
+        14529
+      ],
+      "source_final_newline_preserved": true
+    },
+    {
+      "id": "G11-JUDGING-POLICY",
+      "byte_length": 5787,
+      "sha256": "c820270ed2d777777be8794980658f3fcfe6e59cfa05ccac197280c56035f0bb",
+      "git_blob_sha": "452dc16776f84a6b0010dafa217564fc6411f183",
+      "provenance": {
+        "repository": "gustavomhss/hugr-orchestra",
+        "commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+        "path": ".orchestra/skills/execute-genesis/references/judging.md",
+        "kind": "Complete unchanged policy source"
+      },
+      "packet_frame_span": [
+        14570,
+        20821
+      ],
+      "packet_literal_span": [
+        15002,
+        20789
+      ],
+      "source_final_newline_preserved": true
+    },
+    {
+      "id": "AR-CRITERIA",
+      "byte_length": 1560,
+      "sha256": "fe3d5a382e705da7fb2464bf9c62f52be410313bdbbaae3263d3f158470ac392",
+      "git_blob_sha": "6cf5254c0270da92398776a1ea4473dfbff0f545",
+      "provenance": {
+        "id": "AR-CRITERIA",
+        "title": "Quatro critérios ADMIT — fonte integral",
+        "source": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/normative/evaluation-admission-criteria-v1.json",
+        "source_span": [
+          0,
+          1560
+        ],
+        "literal_sha256": "fe3d5a382e705da7fb2464bf9c62f52be410313bdbbaae3263d3f158470ac392",
+        "block": "blocks/block-01.md",
+        "source_full_identity": {
+          "byte_length": 1560,
+          "sha256": "fe3d5a382e705da7fb2464bf9c62f52be410313bdbbaae3263d3f158470ac392",
+          "git_blob_sha": "6cf5254c0270da92398776a1ea4473dfbff0f545"
+        },
+        "archive_commit": "d91404cfda86e28f2233a0673517f737591b2af0",
+        "source_ref": "Original AR frozen public evidence; exact bytes reused, not prior reviewer memory."
+      },
+      "packet_frame_span": [
+        20821,
+        23293
+      ],
+      "packet_literal_span": [
+        21708,
+        23268
+      ],
+      "source_final_newline_preserved": true
+    },
+    {
+      "id": "AR-PROTOCOL",
+      "byte_length": 7386,
+      "sha256": "1ec5b3e0deb36a0b793621b75263f36fed4e4e94889ae56951de36c66e2c29e3",
+      "git_blob_sha": "974736437d308736eb508423bc22564d358bd3f3",
+      "provenance": {
+        "id": "AR-PROTOCOL",
+        "title": "Protocolo de admissão — fonte integral",
+        "source": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/normative/evaluation-admission.md",
+        "source_span": [
+          0,
+          7386
+        ],
+        "literal_sha256": "1ec5b3e0deb36a0b793621b75263f36fed4e4e94889ae56951de36c66e2c29e3",
+        "block": "blocks/block-01.md",
+        "source_full_identity": {
+          "byte_length": 7386,
+          "sha256": "1ec5b3e0deb36a0b793621b75263f36fed4e4e94889ae56951de36c66e2c29e3",
+          "git_blob_sha": "974736437d308736eb508423bc22564d358bd3f3"
+        },
+        "archive_commit": "d91404cfda86e28f2233a0673517f737591b2af0",
+        "source_ref": "Original AR frozen public evidence; exact bytes reused, not prior reviewer memory."
+      },
+      "packet_frame_span": [
+        23293,
+        31576
+      ],
+      "packet_literal_span": [
+        24165,
+        31551
+      ],
+      "source_final_newline_preserved": true
+    },
+    {
+      "id": "AR-OBLIGATIONS",
+      "byte_length": 2004,
+      "sha256": "82aa6d7d1bf946efefc04c9fcf447b28e42dc7f60c1aa09316bc229f4a3a9614",
+      "git_blob_sha": "f52141fef356e5e6115d8bb9b3cdb205d2f8a24f",
+      "provenance": {
+        "id": "AR-OBLIGATIONS",
+        "title": "51 obrigações preservadas — fonte integral",
+        "source": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/obligations.json",
+        "source_span": [
+          0,
+          2004
+        ],
+        "literal_sha256": "82aa6d7d1bf946efefc04c9fcf447b28e42dc7f60c1aa09316bc229f4a3a9614",
+        "block": "blocks/block-01.md",
+        "source_full_identity": {
+          "byte_length": 2004,
+          "sha256": "82aa6d7d1bf946efefc04c9fcf447b28e42dc7f60c1aa09316bc229f4a3a9614",
+          "git_blob_sha": "f52141fef356e5e6115d8bb9b3cdb205d2f8a24f"
+        },
+        "archive_commit": "d91404cfda86e28f2233a0673517f737591b2af0",
+        "source_ref": "Original AR frozen public evidence; exact bytes reused, not prior reviewer memory."
+      },
+      "packet_frame_span": [
+        31576,
+        34477
+      ],
+      "packet_literal_span": [
+        32445,
+        34449
+      ],
+      "source_final_newline_preserved": true
+    },
+    {
+      "id": "AR-BINDINGS",
+      "byte_length": 15016,
+      "sha256": "4819f61340ed0d8497ddb55a47373f60b52c79150d2801e335d70f9a890a328c",
+      "git_blob_sha": "18e4ced2d5d76fa89b43e488a7c3f4a7bcdd0496",
+      "provenance": {
+        "path": "docs/atlas-genesis-requalification/review-121-evaluation/admission-request/binding-rows.json",
+        "commit": "d91404cfda86e28f2233a0673517f737591b2af0",
+        "kind": "Complete existing binding projection; omitted prepared arrays remain omitted"
+      },
+      "packet_frame_span": [
+        34477,
+        49976
+      ],
+      "packet_literal_span": [
+        34935,
+        49951
+      ],
+      "source_final_newline_preserved": true
+    },
+    {
+      "id": "G11-UNIT-01-DISCLOSURE",
+      "byte_length": 2007,
+      "sha256": "3cc23635998fea57d682259d06f6fda4b41937d3bf5cdeed693bf21ee2300f44",
+      "git_blob_sha": "210921805b7347cc7345b5d8e52b961254ac0e21",
+      "provenance": {
+        "kind": "Exact delivered selection and non-delivery limits; no semantic conclusion"
+      },
+      "packet_frame_span": [
+        49976,
+        52341
+      ],
+      "packet_literal_span": [
+        50298,
+        52305
+      ],
+      "source_final_newline_preserved": true
+    }
+  ]
+}
