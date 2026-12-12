@@ -13,12 +13,12 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
-      REVIEW_TARGET_SHA: a44314d56489f240223333688a731ad5da79c690
+      REVIEW_TARGET_SHA: 7fcd52b8802f79916d38e93a446edb2b7c20225a
     steps:
       - name: Checkout the frozen review commit
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: a44314d56489f240223333688a731ad5da79c690
+          ref: 7fcd52b8802f79916d38e93a446edb2b7c20225a
           fetch-depth: 0
       - name: Setup the repository Bun version
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
