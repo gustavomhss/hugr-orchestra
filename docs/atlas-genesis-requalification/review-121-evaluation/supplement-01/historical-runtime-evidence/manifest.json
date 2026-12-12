@@ -1,0 +1,93 @@
+{
+  "schema": "genesis-existing-runtime-history-supplement/v1",
+  "state": "PREPARED_NOT_FROZEN_NOT_DISPATCHED",
+  "requests": [
+    "J1 EV03",
+    "J1 EV05",
+    "J2 source binding",
+    "J2 historical mechanism evidence"
+  ],
+  "candidate_unchanged": true,
+  "files": [
+    {
+      "path": "review121-evaluation/supplement-01/historical-runtime-evidence/prior-evidence-reuse.json",
+      "bytes": 16429,
+      "sha256": "2d9ff47154baeaf2c29199d671f2851ebaa66444177efd7746081cfc140b6e2a",
+      "file": "prior-evidence-reuse.json"
+    },
+    {
+      "path": "review121-evaluation/supplement-01/historical-runtime-evidence/native-runtime-evidence-reuse.json",
+      "bytes": 10597,
+      "sha256": "48de442eaaab24a6eb6edd3d624b1b9c2998fbe781a6d5931c7a6df16abcd685",
+      "file": "native-runtime-evidence-reuse.json"
+    },
+    {
+      "path": "review121-evaluation/supplement-01/historical-runtime-evidence/noble-control-excerpt.json",
+      "bytes": 5881,
+      "sha256": "7ff6034d22fa3329ac91eea941d0f91d7b2f9d5ef53925a4758e9810330e3eb8",
+      "file": "noble-control-excerpt.json"
+    },
+    {
+      "path": "review121-evaluation/supplement-01/historical-runtime-evidence/prepare-summary-excerpt.json",
+      "bytes": 4257,
+      "sha256": "813c755f8160dd68e76bae2a168b875182d39b93d351c573a0c411c1cf05a955",
+      "file": "prepare-summary-excerpt.json"
+    },
+    {
+      "path": "review121-evaluation/supplement-01/historical-runtime-evidence/pilot-log-excerpts.json",
+      "bytes": 12698,
+      "sha256": "1807194d8c89d8ee332cd1f3ef08b1d1b6cc0edf06ca42087677a8658b2cc2f7",
+      "file": "pilot-log-excerpts.json"
+    },
+    {
+      "path": "review121-evaluation/supplement-01/historical-runtime-evidence/pilot-log-identity.json",
+      "bytes": 794,
+      "sha256": "c289e11c3e99499e0599cdf87ec92ed70e04ff62485ff7ebaccb7367d80557c5",
+      "file": "pilot-log-identity.json"
+    },
+    {
+      "path": "review121-evaluation/supplement-01/historical-runtime-evidence/test-source-identity.json",
+      "bytes": 5407,
+      "sha256": "6f0d6dc938f3b3d1afccdf1e716aa289a37b14ecea600225acf8e234a51b04a6",
+      "file": "test-source-identity.json"
+    },
+    {
+      "path": "review121-evaluation/supplement-01/historical-runtime-evidence/cli-source-identity.json",
+      "bytes": 1043,
+      "sha256": "c826a99b738c60d94d57fafe4331a17477dca4fe6b35294adb1cb9f4aa08d58e",
+      "file": "cli-source-identity.json"
+    },
+    {
+      "path": "review121-evaluation/supplement-01/historical-runtime-evidence/materialize-history.py",
+      "bytes": 5868,
+      "sha256": "41fc40f23c209dbcf1f6ae1c5c748a71972dfa66c2658599a976f21b89c24c52",
+      "file": "materialize-history.py"
+    },
+    {
+      "path": "review121-evaluation/supplement-01/historical-runtime-evidence/README.md",
+      "bytes": 3903,
+      "sha256": "b92d7f4ad8f749e25ce45d7612244130da658c42358dfaf95bfb4767fffa7046",
+      "file": "README.md"
+    }
+  ],
+  "complete_original_records": [
+    {
+      "path": "review121-r3/runtime-proof/prior-evidence-reuse.json",
+      "bytes": 16429,
+      "sha256": "2d9ff47154baeaf2c29199d671f2851ebaa66444177efd7746081cfc140b6e2a",
+      "delivered_as": "prior-evidence-reuse.json",
+      "representation": "Complete original bytes, unchanged"
+    },
+    {
+      "path": "review121-r2/native/runtime-evidence-reuse.json",
+      "bytes": 10597,
+      "sha256": "48de442eaaab24a6eb6edd3d624b1b9c2998fbe781a6d5931c7a6df16abcd685",
+      "delivered_as": "native-runtime-evidence-reuse.json",
+      "representation": "Complete original bytes, unchanged"
+    }
+  ],
+  "product_tests_executed": false,
+  "native_runtime_executed": false,
+  "new_votes": 0,
+  "limits": "Existing evidence plus current mechanical source-identity/readback checks. Scope and stale historical states of copied records remain unchanged."
+}

@@ -1,0 +1,78 @@
+{
+  "schema": "custodian-public-disclosure-scan/v1",
+  "recorded_at_utc": "2026-12-12T00:52:42.904371+00:00",
+  "custodian": "/root/gene10_custodian",
+  "purpose": "Disclosure-only scan of the shared 631-file capture table, ordered22scope maps and metadata verifier, for Supplement01 preparation.",
+  "allowlist": [
+    {
+      "path": "review121-evaluation/supplement-01/source-provenance/README.md",
+      "byte_length": 5551,
+      "sha256": "3ac2658542495036e9d8847d1280232f30a6a96ecbbe8988a3da48c908a7f82e",
+      "git_blob_sha": "78d98bab1f636b2294bef37089be7568e664804b",
+      "screening": {
+        "known_reserved_answer_or_error_string_hits": 0,
+        "whole_private_carrier_hits": 0,
+        "credential_pattern_hits": 0
+      }
+    },
+    {
+      "path": "review121-evaluation/supplement-01/source-provenance/capture-projection.json",
+      "byte_length": 180888,
+      "sha256": "117f1be7c0233d5aaa8fec132e01f7224054f509149567c83739bba2d1af3559",
+      "git_blob_sha": "21f2a97296bc8d8ed54ffbf73539ccc5fff0d723",
+      "screening": {
+        "known_reserved_answer_or_error_string_hits": 0,
+        "whole_private_carrier_hits": 0,
+        "credential_pattern_hits": 0
+      }
+    },
+    {
+      "path": "review121-evaluation/supplement-01/source-provenance/verify-projection.py",
+      "byte_length": 13178,
+      "sha256": "1016084f0c5e8f63190e781e2dbd74f25d32dbf2f98a50b9b88b51bf69b56f96",
+      "git_blob_sha": "85f2e8b33182e54c96718583c2cd3fe5df8fd00c",
+      "screening": {
+        "known_reserved_answer_or_error_string_hits": 0,
+        "whole_private_carrier_hits": 0,
+        "credential_pattern_hits": 0
+      }
+    },
+    {
+      "path": "review121-evaluation/supplement-01/source-provenance/verification.json",
+      "byte_length": 1485,
+      "sha256": "fc769d93466242ac1cb44f4db6e71d0f883f52db47de48d73b82d30f74dc5ae9",
+      "git_blob_sha": "5c0ffdd85a141c09be0db6415a945cc7d1abed66",
+      "screening": {
+        "known_reserved_answer_or_error_string_hits": 0,
+        "whole_private_carrier_hits": 0,
+        "credential_pattern_hits": 0
+      }
+    },
+    {
+      "path": "review121-evaluation/supplement-01/source-provenance/manifest.json",
+      "byte_length": 4773,
+      "sha256": "f109c7cf4d185b1303dd961e3344c2dd956134dd1cdb00776c3e49875402043c",
+      "git_blob_sha": "45a71fe2a8eba7cc1bd6ef1411df5fa611ad40f7",
+      "screening": {
+        "known_reserved_answer_or_error_string_hits": 0,
+        "whole_private_carrier_hits": 0,
+        "credential_pattern_hits": 0
+      }
+    }
+  ],
+  "method": "Explicit public allowlist only. Raw UTF-8, decoded JSON strings and embedded serialized JSON strings screened for known complete reserved expected/critical-error strings; full private original/index/packet preimages and recognized credential patterns screened. No referenced file is opened by decoding strings. No runtime/carrier access.",
+  "limitations": [
+    "Bounded known-pattern disclosure check, not a universal secrecy guarantee.",
+    "File hashes identify local saved representations, not actual host-message payloads.",
+    "No semantic decision, admission, binding, consumer result or product test is issued by this scan."
+  ],
+  "released_public": true,
+  "runtime_carrier_mutation": false,
+  "native_runtime_admission_or_consumers_executed": false,
+  "projection_uses_only_previously_released_capture_metadata": true,
+  "oracle_reference_scope": "Previously held fixed originals only; no new oracle objects acquired.",
+  "four_original_json_values_reconstructed_and_compared": true,
+  "release_scope": "These exact five public files and this receipt; no whole-directory release.",
+  "judge_response_or_outcome_included": false,
+  "evidence_gate_decision": "NONE"
+}

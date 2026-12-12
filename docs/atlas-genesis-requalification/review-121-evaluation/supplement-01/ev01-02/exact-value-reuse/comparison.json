@@ -1,0 +1,129 @@
+{
+  "schema": "ownership-result-exact-value-reuse-comparison/v1",
+  "state": "ADDITIVE_PROPOSAL_MECHANICAL_ONLY_NOT_DISPATCHED",
+  "source_results": {
+    "path": "/workspace/scratch/c9b200e3f6e3/review121-evaluation/supplement-01/ev01-02/ev01-complete-public-results.json",
+    "byte_length": 462493,
+    "sha256": "211a64f81f7cf5a144823b6c6c491b8a4c34d3a396feb136761bfbee6e65c61e"
+  },
+  "plan": {
+    "path": "/workspace/scratch/c9b200e3f6e3/evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/plan.json",
+    "byte_length": 107581,
+    "sha256": "fcc98d4800e4bc513f4cc31bef26eebb9dc1a8aab4ed00928d9656707250a143",
+    "reuse_condition": "Exactly this complete plan must already be available to the reviewers. The projection itself is not a delivery receipt."
+  },
+  "matches": [
+    {
+      "key": "s1.api.boundaries",
+      "authority_scope_literal": "orchestra.s1",
+      "authority_basis_exact_whole_value_match": true,
+      "authority_basis_plan_selector": "/entries/0/applicability",
+      "gaps_exact_whole_array_match": true,
+      "gaps_plan_selector": "/entries/0/limits -> JSON /original_gaps",
+      "evidence_positions_preserved": 8
+    },
+    {
+      "key": "s1.api.client-projection",
+      "authority_scope_literal": "orchestra.s1",
+      "authority_basis_exact_whole_value_match": true,
+      "authority_basis_plan_selector": "/entries/1/applicability",
+      "gaps_exact_whole_array_match": true,
+      "gaps_plan_selector": "/entries/1/limits -> JSON /original_gaps",
+      "evidence_positions_preserved": 11
+    },
+    {
+      "key": "s1.api.codegen",
+      "authority_scope_literal": "orchestra.s1",
+      "authority_basis_exact_whole_value_match": true,
+      "authority_basis_plan_selector": "/entries/2/applicability",
+      "gaps_exact_whole_array_match": true,
+      "gaps_plan_selector": "/entries/2/limits -> JSON /original_gaps",
+      "evidence_positions_preserved": 8
+    },
+    {
+      "key": "s1.api.schema-contracts",
+      "authority_scope_literal": "orchestra.s1",
+      "authority_basis_exact_whole_value_match": true,
+      "authority_basis_plan_selector": "/entries/3/applicability",
+      "gaps_exact_whole_array_match": true,
+      "gaps_plan_selector": "/entries/3/limits -> JSON /original_gaps",
+      "evidence_positions_preserved": 14
+    },
+    {
+      "key": "s1.api.sdk-composition",
+      "authority_scope_literal": "orchestra.s1",
+      "authority_basis_exact_whole_value_match": true,
+      "authority_basis_plan_selector": "/entries/4/applicability",
+      "gaps_exact_whole_array_match": true,
+      "gaps_plan_selector": "/entries/4/limits -> JSON /original_gaps",
+      "evidence_positions_preserved": 12
+    },
+    {
+      "key": "s1.api.server-edge",
+      "authority_scope_literal": "orchestra.s1",
+      "authority_basis_exact_whole_value_match": true,
+      "authority_basis_plan_selector": "/entries/5/applicability",
+      "gaps_exact_whole_array_match": true,
+      "gaps_plan_selector": "/entries/5/limits -> JSON /original_gaps",
+      "evidence_positions_preserved": 10
+    },
+    {
+      "key": "s1.api.session-contract",
+      "authority_scope_literal": "orchestra.s1",
+      "authority_basis_exact_whole_value_match": true,
+      "authority_basis_plan_selector": "/entries/6/applicability",
+      "gaps_exact_whole_array_match": true,
+      "gaps_plan_selector": "/entries/6/limits -> JSON /original_gaps",
+      "evidence_positions_preserved": 12
+    },
+    {
+      "key": "s1.api.stream-contract",
+      "authority_scope_literal": "orchestra.s1",
+      "authority_basis_exact_whole_value_match": true,
+      "authority_basis_plan_selector": "/entries/7/applicability",
+      "gaps_exact_whole_array_match": true,
+      "gaps_plan_selector": "/entries/7/limits -> JSON /original_gaps",
+      "evidence_positions_preserved": 11
+    },
+    {
+      "key": "s1.api.surface-disposition",
+      "authority_scope_literal": "orchestra.s1",
+      "authority_basis_exact_whole_value_match": true,
+      "authority_basis_plan_selector": "/entries/8/applicability",
+      "gaps_exact_whole_array_match": true,
+      "gaps_plan_selector": "/entries/8/limits -> JSON /original_gaps",
+      "evidence_positions_preserved": 14
+    }
+  ],
+  "evidence": {
+    "complete_literal_values": 25,
+    "ordered_positions": 100,
+    "values_are_whole_items_not_fragments": true,
+    "items_omitted": 0
+  },
+  "field_preservation": "Every original result field and field order is encoded. authority.scope remains literal. The full authority.basis field is selected from the fixed applicability wrapper, and the full gaps array from parsed limits.original_gaps. No other text substrings or deltas are used. All evidence items remain literal whole values in a zero-based dictionary and ordered per-result maps.",
+  "projection": {
+    "path": "projection.json",
+    "byte_length": 383452,
+    "sha256": "46b321f23971a50331e32bbbe635964cbdde8f9e5888a70af6abdaf49051769c",
+    "avoided_bytes_before_verifier_and_receipt": 79041,
+    "percent_before_verifier_and_receipt": 17.0902
+  },
+  "verification_state": "NINE_COMPLETE_RESULT_VALUES_RECONSTRUCTED_EXACTLY_WITH_ORIGINAL_FIELD_AND_ARRAY_ORDER",
+  "first_failure_remains_explicit": {
+    "path": "../verification-attempt-1.json",
+    "sha256": "629a703f009ec03a2921986d29d06bb52729885cdb3d47d82c915d69e6b3471b"
+  },
+  "ten_omissions_remain_explicit": {
+    "path": "../ev01-representation-and-assembly.json",
+    "sha256": "f553f5ca465199b68d9ae3c35510f0d7cdc8be7523921a0b500116cbf9eb0a9c"
+  },
+  "unchanged_original_manifest_sha256": "a4a15768cc2d603f03940d2a56f0cfee661dffb54c178f373d3dbcba2fdf5e64",
+  "ev02_unchanged_sha256": "e0bf73f10c547dd47b685be57dae4bd270f1ebf0a2d95fc85a7ededfe02949bc",
+  "runtime_product_cas_git_or_dispatch_actions": 0,
+  "verification_record": {
+    "path": "verification.json",
+    "byte_length": 448,
+    "sha256": "560fb4a7d62c7c1ff92faef0218852445b70f7ccd727e6e51fa6e30aaa60dab3"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "schema": "source-provenance-literal-delivery-manifest/v1",
+  "recorded_at_utc": "2026-12-12T00:52:42.880117+00:00",
+  "state": "PREPARED_NOT_DISPATCHED_NO_NEW_CAPTURE_NO_NEW_JUDGMENT",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "source_revision": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "reference_commit_verification": "external-capture-evidence-required",
+  "literal_order": [
+    {
+      "path": "review121-evaluation/supplement-01/source-provenance/README.md",
+      "byte_length": 5551,
+      "sha256": "3ac2658542495036e9d8847d1280232f30a6a96ecbbe8988a3da48c908a7f82e",
+      "git_blob_sha": "78d98bab1f636b2294bef37089be7568e664804b"
+    },
+    {
+      "path": "review121-evaluation/supplement-01/source-provenance/capture-projection.json",
+      "byte_length": 180888,
+      "sha256": "117f1be7c0233d5aaa8fec132e01f7224054f509149567c83739bba2d1af3559",
+      "git_blob_sha": "21f2a97296bc8d8ed54ffbf73539ccc5fff0d723"
+    },
+    {
+      "path": "review121-evaluation/supplement-01/source-provenance/verify-projection.py",
+      "byte_length": 13178,
+      "sha256": "1016084f0c5e8f63190e781e2dbd74f25d32dbf2f98a50b9b88b51bf69b56f96",
+      "git_blob_sha": "85f2e8b33182e54c96718583c2cd3fe5df8fd00c"
+    },
+    {
+      "path": "review121-evaluation/supplement-01/source-provenance/verification.json",
+      "byte_length": 1485,
+      "sha256": "fc769d93466242ac1cb44f4db6e71d0f883f52db47de48d73b82d30f74dc5ae9",
+      "git_blob_sha": "5c0ffdd85a141c09be0db6415a945cc7d1abed66"
+    }
+  ],
+  "literal_byte_length": 201102,
+  "literal_dependency": {
+    "filename": "ev02-bindings.json",
+    "path": "review121-evaluation/supplement-01/ev01-02/ev02-bindings.json",
+    "byte_length": 271002,
+    "sha256": "e0bf73f10c547dd47b685be57dae4bd270f1ebf0a2d95fc85a7ededfe02949bc",
+    "git_blob_sha": "f4669ec3352f610040f796003555d65bf69b7003",
+    "prepared_source_preserved": {
+      "path": "/workspace/scratch/c9b200e3f6e3/review121-evaluation/prepared.json",
+      "byte_length": 708751,
+      "sha256": "0f142e3c2bafdce7fd061b95565010c8944bbe9372466fa1401cd260c23dba85",
+      "kind": "public-file",
+      "selector": ""
+    }
+  },
+  "dependency_requirement": "Deliver the exact EV02 JSON literally before or with this component; selectors and hashes alone do not count as evidence reading.",
+  "archive_only": [
+    "manifest.json",
+    "scan-source-provenance.json"
+  ],
+  "original_receipts_not_duplicated": {
+    "plan": {
+      "filename": "binding-membership-capture-plan.json",
+      "original_path": "/workspace/scratch/62607db8922a/gene9/_work/binding-membership-capture-plan.json",
+      "byte_length": 226779,
+      "sha256": "3e82ba509560684429c21dd8e9ddba532065a2e171ccc8c284c9377ed76389f7",
+      "git_blob_sha": "f29c0cdcdd905de772eef827d37cc517d5fbf40f",
+      "json_value_sha256": "e65ef461cc9836ff81427b55b6dcf4661157d5d4601dbb5859849a6fd2d100f4"
+    },
+    "fetched": {
+      "filename": "binding-membership-fetched.json",
+      "original_path": "/workspace/scratch/62607db8922a/gene9/_work/binding-membership-fetched.json",
+      "byte_length": 136979,
+      "sha256": "7374752029d17af3e5e25d50554a7cea4a9a7524200a31ec20bbdd3fbf85e687",
+      "git_blob_sha": "65d2b76efc5d81729f814d7a99863d9a80dccb31",
+      "json_value_sha256": "63a0fb7e56184c683d5c2a89301389c3e67fcbc27777b3f9b5527d3bd60d7aa8"
+    },
+    "carrier": {
+      "filename": "binding-source-carrier.json",
+      "original_path": "/workspace/scratch/62607db8922a/gene9/_work/binding-source-carrier.json",
+      "byte_length": 384467,
+      "sha256": "e938222834cb36c8afe87c284a25376439b66ae448f9e042e97a7a52c7d005c0",
+      "git_blob_sha": "508ea2a77c81114f4655c0a67c488ff9a1b91124",
+      "json_value_sha256": "2e3951ca7d9abc17aa85b7b228ba7261417d1a9c51ce42478b783421487e9c8e"
+    },
+    "tree_intake": {
+      "filename": "binding-source-tree-intake.json",
+      "original_path": "/workspace/scratch/62607db8922a/gene9/_work/binding-source-tree-intake.json",
+      "byte_length": 223742,
+      "sha256": "efeed09f0ce1154f01caf15759c95628570abdcdb9abf666d44bb8844d379cad",
+      "git_blob_sha": "7b9d71bdb36f9f41a6d11730b106c8daf84f5afb",
+      "json_value_sha256": "633bcf5f2726612c5fcd9a86853f94d3f6dd821211cf974552696589cf4f0c77"
+    }
+  },
+  "projection_kind": "All four original JSON values reconstruct exactly; original whitespace and object-key serialization order omitted; original array order preserved.",
+  "scope": "Existing public C capture metadata and exact EV02 linkage only. Other requested code/compatibility/Noble components are outside this selection.",
+  "no_new_source_carrier_cas_oracle_reads_by_projection": true,
+  "product_runtime_tests_admission_consumers_executed": false,
+  "judges_contacted": false
+}

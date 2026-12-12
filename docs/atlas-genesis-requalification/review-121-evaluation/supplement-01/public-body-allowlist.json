@@ -1,0 +1,63 @@
+{
+  "schema": "genesis-public-body-cas-allowlist/v1",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "public_result_source": "review121-r3/native/public-cas-results.json",
+  "public_result_source_sha256": "211a64f81f7cf5a144823b6c6c491b8a4c34d3a396feb136761bfbee6e65c61e",
+  "rows": [
+    {
+      "key": "s1.api.boundaries",
+      "result_id": "d4dccaaa5054fe6fd867a98a938fa305e131d4f96ef771800adc2b08e4e07a78",
+      "body_id": "dfc721a5b0c82e06a4ff918b74dbba649d07021693abf11db2596684cb5a3c01",
+      "public_body": "review121-evaluation/bodies/s1.api.boundaries.md"
+    },
+    {
+      "key": "s1.api.client-projection",
+      "result_id": "22698c411e2f200afe3a20efe6ad8b06eda8d0389beae031437d77bc67572866",
+      "body_id": "61128c238d3d37592d91ecd20167ebd99d6a4304358b9aa73ae910119f8fd6dc",
+      "public_body": "review121-evaluation/bodies/s1.api.client-projection.md"
+    },
+    {
+      "key": "s1.api.codegen",
+      "result_id": "dd4be8f9d67921f641dad261c56235946511cabe119bb3df340b893088cb71ca",
+      "body_id": "c52964752e693f4d736b97dd91751e31a58145f0aa11db45c6be44c66a76041e",
+      "public_body": "review121-evaluation/bodies/s1.api.codegen.md"
+    },
+    {
+      "key": "s1.api.schema-contracts",
+      "result_id": "364844d4dd48d4e6bbb0f7a4fd4184001c5c02884823b2a8c19fbac69e08de98",
+      "body_id": "5efb803b51026357c511d01c8263788932231c89308b13a3b44cb3dfafaab4ed",
+      "public_body": "review121-evaluation/bodies/s1.api.schema-contracts.md"
+    },
+    {
+      "key": "s1.api.sdk-composition",
+      "result_id": "d60b57ef6a6dc2905083f2b68d15c7bf7df21391313e5ef03e40ef42c33305f9",
+      "body_id": "aadd55073f8582921c4eccd55874c15a84fc70bc589d661d7244a2df7f3b1ed2",
+      "public_body": "review121-evaluation/bodies/s1.api.sdk-composition.md"
+    },
+    {
+      "key": "s1.api.server-edge",
+      "result_id": "c5838c48330c76ddc5bf046332f11ae78e1f600589b3a2d135e9fea81a3275c8",
+      "body_id": "9abd87c581de620e71065af67e4f0d3713fc04a08c29995d09c18632ad1eae67",
+      "public_body": "review121-evaluation/bodies/s1.api.server-edge.md"
+    },
+    {
+      "key": "s1.api.session-contract",
+      "result_id": "d92c0bea9269754a61d79b24a18e0e007d736106b8ac5f30d04cf2bedeca6a21",
+      "body_id": "e47baa6b22ef815aaed53e644f496da7ef7268e24e884f5b53892be86fa262b4",
+      "public_body": "review121-evaluation/bodies/s1.api.session-contract.md"
+    },
+    {
+      "key": "s1.api.stream-contract",
+      "result_id": "8ed1ded434810323493c13a74ce990cceacd44028b356c79340af701f7927951",
+      "body_id": "9a0c3f34a668f504e1abcea77d36269e14467504d074f171aad1c528cc20841c",
+      "public_body": "review121-evaluation/bodies/s1.api.stream-contract.md"
+    },
+    {
+      "key": "s1.api.surface-disposition",
+      "result_id": "83c091d16504aa7812696f64d417d707402fe9f93f1d26e13bdb001b923caf3b",
+      "body_id": "b381f696a4ae593eb1d115a9bf27db2b271e4f3086fc6d3cf70c749129aade94",
+      "public_body": "review121-evaluation/bodies/s1.api.surface-disposition.md"
+    }
+  ],
+  "scope": "Exactly the nine result and body refs already captured publicly; no other CAS access permitted."
+}

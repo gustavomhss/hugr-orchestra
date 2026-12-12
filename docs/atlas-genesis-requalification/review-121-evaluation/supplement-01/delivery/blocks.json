@@ -1,0 +1,3108 @@
+{
+  "schema": "s1-supplement-contiguous-blocks/v1",
+  "state": "PREPARED_NOT_FROZEN_NOT_DISPATCHED",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "packet": {
+    "path": "packet.md",
+    "byte_length": 1521648,
+    "sha256": "d4bc8023a3c758194f49e7ec8ce85e7eef27303dfced7bc14d85a20f1b5f0e8a"
+  },
+  "target_max_payload_bytes": 22000,
+  "hard_max_block_file_bytes": 25000,
+  "external_transport_envelopes_included": false,
+  "external_transport_envelope_limit_note": "Block file is the complete literal payload. If an operator adds an external message envelope, measure that assembled message independently and keep it <=25000 UTF-8 bytes; do not modify this payload.",
+  "concatenation": "Join raw block files in listed order with no inserted bytes; result must equal packet.md exactly.",
+  "long_line_rule": "UTF8_BYTE_CONTINUATION_OF_LONG_LINE means only the existing byte stream was partitioned. No substring, JSON string, escape, source value or line ending was rewritten.",
+  "blocks": [
+    {
+      "id": "SUP01-001",
+      "path": "blocks/block-001.txt",
+      "packet_span_0based_half_open": [
+        0,
+        14656
+      ],
+      "byte_length": 14656,
+      "sha256": "65d242ef88e52c5ada2092b66023f07e389831953ef8c3c95b84b47dda08ed3d",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "SUP01-REQUEST",
+          "source_file_span_0based_half_open": [
+            0,
+            7865
+          ],
+          "block_span_0based_half_open": [
+            1287,
+            9152
+          ]
+        },
+        {
+          "section_id": "EV01-DISCLOSURE",
+          "source_file_span_0based_half_open": [
+            0,
+            2113
+          ],
+          "block_span_0based_half_open": [
+            9622,
+            11735
+          ]
+        },
+        {
+          "section_id": "EV01-RESULTS",
+          "source_file_span_0based_half_open": [
+            0,
+            2375
+          ],
+          "block_span_0based_half_open": [
+            12281,
+            14656
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-002",
+      "path": "blocks/block-002.txt",
+      "packet_span_0based_half_open": [
+        14656,
+        36656
+      ],
+      "byte_length": 22000,
+      "sha256": "129555bb17236115d3376b987174911fd284eb03f360defd2333a4bd5cddc13b",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": true,
+      "split_end_mode": "UTF8_BYTE_CONTINUATION_OF_LONG_LINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "EV01-RESULTS",
+          "source_file_span_0based_half_open": [
+            2375,
+            24375
+          ],
+          "block_span_0based_half_open": [
+            0,
+            22000
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-003",
+      "path": "blocks/block-003.txt",
+      "packet_span_0based_half_open": [
+        36656,
+        46335
+      ],
+      "byte_length": 9679,
+      "sha256": "55d51b756450194236221f805e9cc0648dcd4d7344c285c4ac2e5a47a309a017",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": true,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "EV01-RESULTS",
+          "source_file_span_0based_half_open": [
+            24375,
+            34054
+          ],
+          "block_span_0based_half_open": [
+            0,
+            9679
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-004",
+      "path": "blocks/block-004.txt",
+      "packet_span_0based_half_open": [
+        46335,
+        68335
+      ],
+      "byte_length": 22000,
+      "sha256": "5d65a7501764e8f2c680aa78a216a565078caa1dc979a711b5b5c8785ff8ddad",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": true,
+      "split_end_mode": "UTF8_BYTE_CONTINUATION_OF_LONG_LINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "EV01-RESULTS",
+          "source_file_span_0based_half_open": [
+            34054,
+            56054
+          ],
+          "block_span_0based_half_open": [
+            0,
+            22000
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-005",
+      "path": "blocks/block-005.txt",
+      "packet_span_0based_half_open": [
+        68335,
+        79223
+      ],
+      "byte_length": 10888,
+      "sha256": "88559e4ce6c8eda233f5b5a1b18b47454408b2d3893954ee02aa34353953e449",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": true,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "EV01-RESULTS",
+          "source_file_span_0based_half_open": [
+            56054,
+            66942
+          ],
+          "block_span_0based_half_open": [
+            0,
+            10888
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-006",
+      "path": "blocks/block-006.txt",
+      "packet_span_0based_half_open": [
+        79223,
+        101223
+      ],
+      "byte_length": 22000,
+      "sha256": "3d4625a902fd1c3eda50a723a6c3023133004f311e9fab884c3265d1bbbaec93",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": true,
+      "split_end_mode": "UTF8_BYTE_CONTINUATION_OF_LONG_LINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "EV01-RESULTS",
+          "source_file_span_0based_half_open": [
+            66942,
+            88942
+          ],
+          "block_span_0based_half_open": [
+            0,
+            22000
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-007",
+      "path": "blocks/block-007.txt",
+      "packet_span_0based_half_open": [
+        101223,
+        108267
+      ],
+      "byte_length": 7044,
+      "sha256": "5d4bc4abbf16329c1ebdd1d8a5d507df778ed3aee361f0abe79b00b414579975",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": true,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "EV01-RESULTS",
+          "source_file_span_0based_half_open": [
+            88942,
+            95986
+          ],
+          "block_span_0based_half_open": [
+            0,
+            7044
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-008",
+      "path": "blocks/block-008.txt",
+      "packet_span_0based_half_open": [
+        108267,
+        130267
+      ],
+      "byte_length": 22000,
+      "sha256": "e9c06d66888dbde1be19d68453aa50b9224fedcfb7a2d9cab5dc49cec1b4e408",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": true,
+      "split_end_mode": "UTF8_BYTE_CONTINUATION_OF_LONG_LINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "EV01-RESULTS",
+          "source_file_span_0based_half_open": [
+            95986,
+            117986
+          ],
+          "block_span_0based_half_open": [
+            0,
+            22000
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-009",
+      "path": "blocks/block-009.txt",
+      "packet_span_0based_half_open": [
+        130267,
+        152267
+      ],
+      "byte_length": 22000,
+      "sha256": "474bea22989367f4b28d22494bcd42e03fd201da7ab3b820922ed22d6d8dc21d",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": true,
+      "ends_mid_packet_line": true,
+      "split_end_mode": "UTF8_BYTE_CONTINUATION_OF_LONG_LINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "EV01-RESULTS",
+          "source_file_span_0based_half_open": [
+            117986,
+            139986
+          ],
+          "block_span_0based_half_open": [
+            0,
+            22000
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-010",
+      "path": "blocks/block-010.txt",
+      "packet_span_0based_half_open": [
+        152267,
+        161665
+      ],
+      "byte_length": 9398,
+      "sha256": "7683259c88da5761af2fc47b1cf83b7d01b46f18fba594197f20827183c202a4",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": true,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "EV01-RESULTS",
+          "source_file_span_0based_half_open": [
+            139986,
+            149384
+          ],
+          "block_span_0based_half_open": [
+            0,
+            9398
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-011",
+      "path": "blocks/block-011.txt",
+      "packet_span_0based_half_open": [
+        161665,
+        183665
+      ],
+      "byte_length": 22000,
+      "sha256": "06777e8f9ad8cd5c4870f72dafd8b8d5d06ed6b7f4942ac3765f05bcb19d66cc",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": true,
+      "split_end_mode": "UTF8_BYTE_CONTINUATION_OF_LONG_LINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "EV01-RESULTS",
+          "source_file_span_0based_half_open": [
+            149384,
+            171384
+          ],
+          "block_span_0based_half_open": [
+            0,
+            22000
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-012",
+      "path": "blocks/block-012.txt",
+      "packet_span_0based_half_open": [
+        183665,
+        192315
+      ],
+      "byte_length": 8650,
+      "sha256": "6fa2cc760c85fde6ca2fdc019182ab6422d7d6462c25a934c1b7518bbdb50ba8",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": true,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "EV01-RESULTS",
+          "source_file_span_0based_half_open": [
+            171384,
+            180034
+          ],
+          "block_span_0based_half_open": [
+            0,
+            8650
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-013",
+      "path": "blocks/block-013.txt",
+      "packet_span_0based_half_open": [
+        192315,
+        214315
+      ],
+      "byte_length": 22000,
+      "sha256": "c9cf27d61d665fc0870d0aa9dd8a517b958f49fcee994660254c053ee3761136",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": true,
+      "split_end_mode": "UTF8_BYTE_CONTINUATION_OF_LONG_LINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "EV01-RESULTS",
+          "source_file_span_0based_half_open": [
+            180034,
+            202034
+          ],
+          "block_span_0based_half_open": [
+            0,
+            22000
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-014",
+      "path": "blocks/block-014.txt",
+      "packet_span_0based_half_open": [
+        214315,
+        227715
+      ],
+      "byte_length": 13400,
+      "sha256": "2572997ae1edf23f89115f388e41d0bce985f6c98dea362e1e97073d5fe8b534",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": true,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "EV01-RESULTS",
+          "source_file_span_0based_half_open": [
+            202034,
+            215434
+          ],
+          "block_span_0based_half_open": [
+            0,
+            13400
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-015",
+      "path": "blocks/block-015.txt",
+      "packet_span_0based_half_open": [
+        227715,
+        249715
+      ],
+      "byte_length": 22000,
+      "sha256": "ca70db42cb2345662a19055ec24f562ec95cd55c7c8e38f253542ed0da765a7f",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": true,
+      "split_end_mode": "UTF8_BYTE_CONTINUATION_OF_LONG_LINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "EV01-RESULTS",
+          "source_file_span_0based_half_open": [
+            215434,
+            237434
+          ],
+          "block_span_0based_half_open": [
+            0,
+            22000
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-016",
+      "path": "blocks/block-016.txt",
+      "packet_span_0based_half_open": [
+        249715,
+        256196
+      ],
+      "byte_length": 6481,
+      "sha256": "33d0394fd67f1b05977db646a33a6d7af2e09d8e2ca252f8963f68aba9d05b44",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": true,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "EV01-RESULTS",
+          "source_file_span_0based_half_open": [
+            237434,
+            243915
+          ],
+          "block_span_0based_half_open": [
+            0,
+            6481
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-017",
+      "path": "blocks/block-017.txt",
+      "packet_span_0based_half_open": [
+        256196,
+        278196
+      ],
+      "byte_length": 22000,
+      "sha256": "409c3fea5469e72a74ac74d44a2ea5aa0b390de79401fe7c5abd17f254cccc3e",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": true,
+      "split_end_mode": "UTF8_BYTE_CONTINUATION_OF_LONG_LINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "EV01-RESULTS",
+          "source_file_span_0based_half_open": [
+            243915,
+            265915
+          ],
+          "block_span_0based_half_open": [
+            0,
+            22000
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-018",
+      "path": "blocks/block-018.txt",
+      "packet_span_0based_half_open": [
+        278196,
+        287980
+      ],
+      "byte_length": 9784,
+      "sha256": "f5276da15b7798bf84f09ec12f609a59bac56f9abc1fe7eb2c1473e70a9f819b",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": true,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "EV01-RESULTS",
+          "source_file_span_0based_half_open": [
+            265915,
+            275699
+          ],
+          "block_span_0based_half_open": [
+            0,
+            9784
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-019",
+      "path": "blocks/block-019.txt",
+      "packet_span_0based_half_open": [
+        287980,
+        309980
+      ],
+      "byte_length": 22000,
+      "sha256": "8e2a538a69249747dd4405b953169881d33defc2994da12da480e22fd76cb944",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": true,
+      "split_end_mode": "UTF8_BYTE_CONTINUATION_OF_LONG_LINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "EV01-RESULTS",
+          "source_file_span_0based_half_open": [
+            275699,
+            297699
+          ],
+          "block_span_0based_half_open": [
+            0,
+            22000
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-020",
+      "path": "blocks/block-020.txt",
+      "packet_span_0based_half_open": [
+        309980,
+        331980
+      ],
+      "byte_length": 22000,
+      "sha256": "67c866d647e1af39be956f857729e9b5b87a53bf8abbc7de870e3d44c5ebb933",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": true,
+      "ends_mid_packet_line": true,
+      "split_end_mode": "UTF8_BYTE_CONTINUATION_OF_LONG_LINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "EV01-RESULTS",
+          "source_file_span_0based_half_open": [
+            297699,
+            319699
+          ],
+          "block_span_0based_half_open": [
+            0,
+            22000
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-021",
+      "path": "blocks/block-021.txt",
+      "packet_span_0based_half_open": [
+        331980,
+        353980
+      ],
+      "byte_length": 22000,
+      "sha256": "0acb3564a2c457a717ef6621a57a3391752aa1c539ebd113acce15c50909d4b7",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": true,
+      "ends_mid_packet_line": true,
+      "split_end_mode": "UTF8_BYTE_CONTINUATION_OF_LONG_LINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "EV01-RESULTS",
+          "source_file_span_0based_half_open": [
+            319699,
+            341699
+          ],
+          "block_span_0based_half_open": [
+            0,
+            22000
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-022",
+      "path": "blocks/block-022.txt",
+      "packet_span_0based_half_open": [
+        353980,
+        375980
+      ],
+      "byte_length": 22000,
+      "sha256": "3626faf919c23b82cab495e7d5a0803b825f1b20902841da118014f425ffa3a7",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": true,
+      "ends_mid_packet_line": true,
+      "split_end_mode": "UTF8_BYTE_CONTINUATION_OF_LONG_LINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "EV01-RESULTS",
+          "source_file_span_0based_half_open": [
+            341699,
+            363699
+          ],
+          "block_span_0based_half_open": [
+            0,
+            22000
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-023",
+      "path": "blocks/block-023.txt",
+      "packet_span_0based_half_open": [
+        375980,
+        397971
+      ],
+      "byte_length": 21991,
+      "sha256": "a26b9e3c1dda3408a14dae2781d1635fbacff0db7374d2031f6fdbe1e4f281df",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": true,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "EV01-RESULTS",
+          "source_file_span_0based_half_open": [
+            363699,
+            383452
+          ],
+          "block_span_0based_half_open": [
+            0,
+            19753
+          ]
+        },
+        {
+          "section_id": "EV01-REUSE-VERIFIER",
+          "source_file_span_0based_half_open": [
+            0,
+            1692
+          ],
+          "block_span_0based_half_open": [
+            20299,
+            21991
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-024",
+      "path": "blocks/block-024.txt",
+      "packet_span_0based_half_open": [
+        397971,
+        419965
+      ],
+      "byte_length": 21994,
+      "sha256": "8a5f68eb059cc4d9110783adc27f18755b1d10d3705016182132b5cbfb4f0e50",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "EV01-REUSE-VERIFIER",
+          "source_file_span_0based_half_open": [
+            1692,
+            3455
+          ],
+          "block_span_0based_half_open": [
+            0,
+            1763
+          ]
+        },
+        {
+          "section_id": "EV01-REUSE-CHECK",
+          "source_file_span_0based_half_open": [
+            0,
+            448
+          ],
+          "block_span_0based_half_open": [
+            2268,
+            2716
+          ]
+        },
+        {
+          "section_id": "EV01-BODY-BINDINGS",
+          "source_file_span_0based_half_open": [
+            0,
+            18739
+          ],
+          "block_span_0based_half_open": [
+            3255,
+            21994
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-025",
+      "path": "blocks/block-025.txt",
+      "packet_span_0based_half_open": [
+        419965,
+        441889
+      ],
+      "byte_length": 21924,
+      "sha256": "c8e4ee1ba618c893ee4ebf7af6ce9fe5c31b859c180f357a1c981f38fdea714f",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "EV01-BODY-BINDINGS",
+          "source_file_span_0based_half_open": [
+            18739,
+            27411
+          ],
+          "block_span_0based_half_open": [
+            0,
+            8672
+          ]
+        },
+        {
+          "section_id": "EV01-VERIFIER",
+          "source_file_span_0based_half_open": [
+            0,
+            5592
+          ],
+          "block_span_0based_half_open": [
+            9166,
+            14758
+          ]
+        },
+        {
+          "section_id": "EV01-FIRST-FAILURE",
+          "source_file_span_0based_half_open": [
+            0,
+            921
+          ],
+          "block_span_0based_half_open": [
+            15245,
+            16166
+          ]
+        },
+        {
+          "section_id": "EV01-FIRST-FAILURE-CODE",
+          "source_file_span_0based_half_open": [
+            0,
+            870
+          ],
+          "block_span_0based_half_open": [
+            16712,
+            17582
+          ]
+        },
+        {
+          "section_id": "EV01-ASSEMBLY",
+          "source_file_span_0based_half_open": [
+            0,
+            3844
+          ],
+          "block_span_0based_half_open": [
+            18080,
+            21924
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-026",
+      "path": "blocks/block-026.txt",
+      "packet_span_0based_half_open": [
+        441889,
+        463839
+      ],
+      "byte_length": 21950,
+      "sha256": "3acda9a13ea4aba8c9bf2f0c2b2396970eb168a213b18861fd2546ecb32466b9",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "EV01-ASSEMBLY",
+          "source_file_span_0based_half_open": [
+            3844,
+            7577
+          ],
+          "block_span_0based_half_open": [
+            0,
+            3733
+          ]
+        },
+        {
+          "section_id": "EV01-REPRESENTATION",
+          "source_file_span_0based_half_open": [
+            0,
+            17655
+          ],
+          "block_span_0based_half_open": [
+            4295,
+            21950
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-027",
+      "path": "blocks/block-027.txt",
+      "packet_span_0based_half_open": [
+        463839,
+        485808
+      ],
+      "byte_length": 21969,
+      "sha256": "7c4e893443fed2e33ea2f521fec02192142d8a352bacfeabfa92870203625486",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "EV01-REPRESENTATION",
+          "source_file_span_0based_half_open": [
+            17655,
+            39624
+          ],
+          "block_span_0based_half_open": [
+            0,
+            21969
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-028",
+      "path": "blocks/block-028.txt",
+      "packet_span_0based_half_open": [
+        485808,
+        507768
+      ],
+      "byte_length": 21960,
+      "sha256": "8a8b70659365c03c5df80188a5177de42df285c582ac4d701f44cc4b817420fa",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "EV01-REPRESENTATION",
+          "source_file_span_0based_half_open": [
+            39624,
+            43624
+          ],
+          "block_span_0based_half_open": [
+            0,
+            4000
+          ]
+        },
+        {
+          "section_id": "EV02-BINDINGS",
+          "source_file_span_0based_half_open": [
+            0,
+            17445
+          ],
+          "block_span_0based_half_open": [
+            4515,
+            21960
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-029",
+      "path": "blocks/block-029.txt",
+      "packet_span_0based_half_open": [
+        507768,
+        529754
+      ],
+      "byte_length": 21986,
+      "sha256": "26a195eada3740599c24ae7635cba01b5f21f4927d9a4c46074764ae52d2e0c7",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "EV02-BINDINGS",
+          "source_file_span_0based_half_open": [
+            17445,
+            39431
+          ],
+          "block_span_0based_half_open": [
+            0,
+            21986
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-030",
+      "path": "blocks/block-030.txt",
+      "packet_span_0based_half_open": [
+        529754,
+        551747
+      ],
+      "byte_length": 21993,
+      "sha256": "d5d95b447665ade0c31c1f06234b8f288ed9102685ce32b219745e5c31ad5e4f",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "EV02-BINDINGS",
+          "source_file_span_0based_half_open": [
+            39431,
+            61424
+          ],
+          "block_span_0based_half_open": [
+            0,
+            21993
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-031",
+      "path": "blocks/block-031.txt",
+      "packet_span_0based_half_open": [
+        551747,
+        573722
+      ],
+      "byte_length": 21975,
+      "sha256": "9dfbb061956006b104e5956c0cc3eeadf326f07c82cd81113d0708c43c7e1716",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "EV02-BINDINGS",
+          "source_file_span_0based_half_open": [
+            61424,
+            83399
+          ],
+          "block_span_0based_half_open": [
+            0,
+            21975
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-032",
+      "path": "blocks/block-032.txt",
+      "packet_span_0based_half_open": [
+        573722,
+        595702
+      ],
+      "byte_length": 21980,
+      "sha256": "9669cfbc5c601e9b119f76ddf590bcdbf986d670c95438d2f52500508d774960",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "EV02-BINDINGS",
+          "source_file_span_0based_half_open": [
+            83399,
+            105379
+          ],
+          "block_span_0based_half_open": [
+            0,
+            21980
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-033",
+      "path": "blocks/block-033.txt",
+      "packet_span_0based_half_open": [
+        595702,
+        617674
+      ],
+      "byte_length": 21972,
+      "sha256": "122dbf9d22a03cde2620002dbf205c7646dadcc925f51126c2f27b4d22d02502",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "EV02-BINDINGS",
+          "source_file_span_0based_half_open": [
+            105379,
+            127351
+          ],
+          "block_span_0based_half_open": [
+            0,
+            21972
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-034",
+      "path": "blocks/block-034.txt",
+      "packet_span_0based_half_open": [
+        617674,
+        639662
+      ],
+      "byte_length": 21988,
+      "sha256": "7093a8c16aad1c8b6d8b85cec547f081cd9ffd32051d01d6e831220c119aa03d",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "EV02-BINDINGS",
+          "source_file_span_0based_half_open": [
+            127351,
+            149339
+          ],
+          "block_span_0based_half_open": [
+            0,
+            21988
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-035",
+      "path": "blocks/block-035.txt",
+      "packet_span_0based_half_open": [
+        639662,
+        661654
+      ],
+      "byte_length": 21992,
+      "sha256": "23278fcbc4f062b71e30e86965169d2ea96fe8f2bb632fdabb7c1a969a7c50b3",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "EV02-BINDINGS",
+          "source_file_span_0based_half_open": [
+            149339,
+            171331
+          ],
+          "block_span_0based_half_open": [
+            0,
+            21992
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-036",
+      "path": "blocks/block-036.txt",
+      "packet_span_0based_half_open": [
+        661654,
+        683591
+      ],
+      "byte_length": 21937,
+      "sha256": "67b7fa058a156008f37f79ac90e827a7dcabdcb9d963460f0d3eacec0e53b410",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "EV02-BINDINGS",
+          "source_file_span_0based_half_open": [
+            171331,
+            193268
+          ],
+          "block_span_0based_half_open": [
+            0,
+            21937
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-037",
+      "path": "blocks/block-037.txt",
+      "packet_span_0based_half_open": [
+        683591,
+        705571
+      ],
+      "byte_length": 21980,
+      "sha256": "aadb9d9b5bebce82e17b0a0199e8f6dc7eacc76fe6ee23b5ab854400f064fd32",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "EV02-BINDINGS",
+          "source_file_span_0based_half_open": [
+            193268,
+            215248
+          ],
+          "block_span_0based_half_open": [
+            0,
+            21980
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-038",
+      "path": "blocks/block-038.txt",
+      "packet_span_0based_half_open": [
+        705571,
+        727529
+      ],
+      "byte_length": 21958,
+      "sha256": "f6ba19e53036bd9744d36cfd457e44b627b42f5f6cbe8f18b8d6333ac5092e68",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "EV02-BINDINGS",
+          "source_file_span_0based_half_open": [
+            215248,
+            237206
+          ],
+          "block_span_0based_half_open": [
+            0,
+            21958
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-039",
+      "path": "blocks/block-039.txt",
+      "packet_span_0based_half_open": [
+        727529,
+        749526
+      ],
+      "byte_length": 21997,
+      "sha256": "ce1a0deab38eff6cb0e7ba5b777e6988509eae3843b4ec11f51ba0411b84848b",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "EV02-BINDINGS",
+          "source_file_span_0based_half_open": [
+            237206,
+            259203
+          ],
+          "block_span_0based_half_open": [
+            0,
+            21997
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-040",
+      "path": "blocks/block-040.txt",
+      "packet_span_0based_half_open": [
+        749526,
+        771510
+      ],
+      "byte_length": 21984,
+      "sha256": "8d36bd5a6b1c67210b703e202d9f26ee693c25f5889fc593cf7f54c44be0f707",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "EV02-BINDINGS",
+          "source_file_span_0based_half_open": [
+            259203,
+            271002
+          ],
+          "block_span_0based_half_open": [
+            0,
+            11799
+          ]
+        },
+        {
+          "section_id": "EV01-02-MATERIALIZER",
+          "source_file_span_0based_half_open": [
+            0,
+            9645
+          ],
+          "block_span_0based_half_open": [
+            12339,
+            21984
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-041",
+      "path": "blocks/block-041.txt",
+      "packet_span_0based_half_open": [
+        771510,
+        793504
+      ],
+      "byte_length": 21994,
+      "sha256": "9346b33462b8f6ceec3a41be5c5b49a2d8d84aa19a9f7ff804942ccb53fa5522",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "EV01-02-MATERIALIZER",
+          "source_file_span_0based_half_open": [
+            9645,
+            26149
+          ],
+          "block_span_0based_half_open": [
+            0,
+            16504
+          ]
+        },
+        {
+          "section_id": "EV01-02-PROJECTION-CHECKS",
+          "source_file_span_0based_half_open": [
+            0,
+            4955
+          ],
+          "block_span_0based_half_open": [
+            17039,
+            21994
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-042",
+      "path": "blocks/block-042.txt",
+      "packet_span_0based_half_open": [
+        793504,
+        814820
+      ],
+      "byte_length": 21316,
+      "sha256": "5961a0a9f90af83c4428da5762854dff88f9c2c2b501ad651c515c1c15fa826b",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "EV01-02-PROJECTION-CHECKS",
+          "source_file_span_0based_half_open": [
+            4955,
+            8133
+          ],
+          "block_span_0based_half_open": [
+            0,
+            3178
+          ]
+        },
+        {
+          "section_id": "SOURCE-PROVENANCE-01",
+          "source_file_span_0based_half_open": [
+            0,
+            5551
+          ],
+          "block_span_0based_half_open": [
+            3771,
+            9322
+          ]
+        },
+        {
+          "section_id": "SOURCE-PROVENANCE-02",
+          "source_file_span_0based_half_open": [
+            0,
+            11388
+          ],
+          "block_span_0based_half_open": [
+            9928,
+            21316
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-043",
+      "path": "blocks/block-043.txt",
+      "packet_span_0based_half_open": [
+        814820,
+        836809
+      ],
+      "byte_length": 21989,
+      "sha256": "e10f624951f1987def9d4a5352f123f24b4c9d3574fd42d046d4144d0ae1e59f",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "SOURCE-PROVENANCE-02",
+          "source_file_span_0based_half_open": [
+            11388,
+            33377
+          ],
+          "block_span_0based_half_open": [
+            0,
+            21989
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-044",
+      "path": "blocks/block-044.txt",
+      "packet_span_0based_half_open": [
+        836809,
+        858706
+      ],
+      "byte_length": 21897,
+      "sha256": "d1947cc132d378f24ddd43c9d9de421d811372805dd35cdc4dbec1ce41d3c76a",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "SOURCE-PROVENANCE-02",
+          "source_file_span_0based_half_open": [
+            33377,
+            55274
+          ],
+          "block_span_0based_half_open": [
+            0,
+            21897
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-045",
+      "path": "blocks/block-045.txt",
+      "packet_span_0based_half_open": [
+        858706,
+        880694
+      ],
+      "byte_length": 21988,
+      "sha256": "94236bc256aed8f992dd90618452833cabed2e6ff5f0f590c8b2102960bcf1eb",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "SOURCE-PROVENANCE-02",
+          "source_file_span_0based_half_open": [
+            55274,
+            77262
+          ],
+          "block_span_0based_half_open": [
+            0,
+            21988
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-046",
+      "path": "blocks/block-046.txt",
+      "packet_span_0based_half_open": [
+        880694,
+        902566
+      ],
+      "byte_length": 21872,
+      "sha256": "304bdc480f0e99ac7d98d49f2e3a6cee7cfa30de90cd769094af3b8d42ed339a",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "SOURCE-PROVENANCE-02",
+          "source_file_span_0based_half_open": [
+            77262,
+            99134
+          ],
+          "block_span_0based_half_open": [
+            0,
+            21872
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-047",
+      "path": "blocks/block-047.txt",
+      "packet_span_0based_half_open": [
+        902566,
+        924523
+      ],
+      "byte_length": 21957,
+      "sha256": "acbe1379ec9357e329faed3daa33f44982244b4b576ef8f77e6f2de8fca26c65",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "SOURCE-PROVENANCE-02",
+          "source_file_span_0based_half_open": [
+            99134,
+            121091
+          ],
+          "block_span_0based_half_open": [
+            0,
+            21957
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-048",
+      "path": "blocks/block-048.txt",
+      "packet_span_0based_half_open": [
+        924523,
+        946449
+      ],
+      "byte_length": 21926,
+      "sha256": "4db241cc07df7977aca6b3e7a1388ac0450d0e4827b88fc284a2ba36a1d4ce6c",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "SOURCE-PROVENANCE-02",
+          "source_file_span_0based_half_open": [
+            121091,
+            143017
+          ],
+          "block_span_0based_half_open": [
+            0,
+            21926
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-049",
+      "path": "blocks/block-049.txt",
+      "packet_span_0based_half_open": [
+        946449,
+        968268
+      ],
+      "byte_length": 21819,
+      "sha256": "cae2fe70e8368f1f874cec88d2d924093a8f4e7b2ad0ed28854bffda147788df",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "SOURCE-PROVENANCE-02",
+          "source_file_span_0based_half_open": [
+            143017,
+            164836
+          ],
+          "block_span_0based_half_open": [
+            0,
+            21819
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-050",
+      "path": "blocks/block-050.txt",
+      "packet_span_0based_half_open": [
+        968268,
+        990265
+      ],
+      "byte_length": 21997,
+      "sha256": "0302887e6987c8794433e6e57ccbb2d944dca31fda4e8909f12c16a41b426899",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "SOURCE-PROVENANCE-02",
+          "source_file_span_0based_half_open": [
+            164836,
+            180888
+          ],
+          "block_span_0based_half_open": [
+            0,
+            16052
+          ]
+        },
+        {
+          "section_id": "SOURCE-PROVENANCE-03",
+          "source_file_span_0based_half_open": [
+            0,
+            5344
+          ],
+          "block_span_0based_half_open": [
+            16653,
+            21997
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-051",
+      "path": "blocks/block-051.txt",
+      "packet_span_0based_half_open": [
+        990265,
+        1012258
+      ],
+      "byte_length": 21993,
+      "sha256": "edcb874b2b398fbf8bb43bd73f8d2474cc455dc09ec1987f07d6ffa8b0fdd11a",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "SOURCE-PROVENANCE-03",
+          "source_file_span_0based_half_open": [
+            5344,
+            13178
+          ],
+          "block_span_0based_half_open": [
+            0,
+            7834
+          ]
+        },
+        {
+          "section_id": "SOURCE-PROVENANCE-04",
+          "source_file_span_0based_half_open": [
+            0,
+            1485
+          ],
+          "block_span_0based_half_open": [
+            8430,
+            9915
+          ]
+        },
+        {
+          "section_id": "CODE-INDEX",
+          "source_file_span_0based_half_open": [
+            0,
+            7453
+          ],
+          "block_span_0based_half_open": [
+            10435,
+            17888
+          ]
+        },
+        {
+          "section_id": "CODE-001",
+          "source_file_span_0based_half_open": [
+            0,
+            2973
+          ],
+          "block_span_0based_half_open": [
+            19020,
+            21993
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-052",
+      "path": "blocks/block-052.txt",
+      "packet_span_0based_half_open": [
+        1012258,
+        1033188
+      ],
+      "byte_length": 20930,
+      "sha256": "02fad223750af1b01d17e35abfd7fb8ad6d71412fbe94c22717a70a8036093b5",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "CODE-001",
+          "source_file_span_0based_half_open": [
+            2973,
+            12432
+          ],
+          "block_span_0based_half_open": [
+            0,
+            9459
+          ]
+        },
+        {
+          "section_id": "CODE-002",
+          "source_file_span_0based_half_open": [
+            0,
+            10304
+          ],
+          "block_span_0based_half_open": [
+            10591,
+            20895
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-053",
+      "path": "blocks/block-053.txt",
+      "packet_span_0based_half_open": [
+        1033188,
+        1054435
+      ],
+      "byte_length": 21247,
+      "sha256": "91cf9df3e2a0b6e157d0e141fa406470ffe47a32bee34b389bec882881b6d415",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "CODE-003",
+          "source_file_span_0based_half_open": [
+            0,
+            5598
+          ],
+          "block_span_0based_half_open": [
+            1114,
+            6712
+          ]
+        },
+        {
+          "section_id": "CODE-004",
+          "source_file_span_0based_half_open": [
+            0,
+            13356
+          ],
+          "block_span_0based_half_open": [
+            7856,
+            21212
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-054",
+      "path": "blocks/block-054.txt",
+      "packet_span_0based_half_open": [
+        1054435,
+        1076352
+      ],
+      "byte_length": 21917,
+      "sha256": "9e0c340332d808d6e5dce7dbfbc5e32d85c2bb6981ca92a5d464819c569dab10",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "CODE-005",
+          "source_file_span_0based_half_open": [
+            0,
+            4162
+          ],
+          "block_span_0based_half_open": [
+            1094,
+            5256
+          ]
+        },
+        {
+          "section_id": "CODE-006",
+          "source_file_span_0based_half_open": [
+            0,
+            1135
+          ],
+          "block_span_0based_half_open": [
+            6396,
+            7531
+          ]
+        },
+        {
+          "section_id": "CODE-007",
+          "source_file_span_0based_half_open": [
+            0,
+            5752
+          ],
+          "block_span_0based_half_open": [
+            8678,
+            14430
+          ]
+        },
+        {
+          "section_id": "CODE-008",
+          "source_file_span_0based_half_open": [
+            0,
+            6371
+          ],
+          "block_span_0based_half_open": [
+            15546,
+            21917
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-055",
+      "path": "blocks/block-055.txt",
+      "packet_span_0based_half_open": [
+        1076352,
+        1097718
+      ],
+      "byte_length": 21366,
+      "sha256": "ffbc50a50ddadc1a0803c9cfec776cbffbc0beb9f485966b894c432e5b367741",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "CODE-008",
+          "source_file_span_0based_half_open": [
+            6371,
+            7089
+          ],
+          "block_span_0based_half_open": [
+            0,
+            718
+          ]
+        },
+        {
+          "section_id": "CODE-009",
+          "source_file_span_0based_half_open": [
+            0,
+            5964
+          ],
+          "block_span_0based_half_open": [
+            1834,
+            7798
+          ]
+        },
+        {
+          "section_id": "CODE-010",
+          "source_file_span_0based_half_open": [
+            0,
+            3164
+          ],
+          "block_span_0based_half_open": [
+            8947,
+            12111
+          ]
+        },
+        {
+          "section_id": "CODE-011",
+          "source_file_span_0based_half_open": [
+            0,
+            1467
+          ],
+          "block_span_0based_half_open": [
+            13244,
+            14711
+          ]
+        },
+        {
+          "section_id": "CODE-012",
+          "source_file_span_0based_half_open": [
+            0,
+            4096
+          ],
+          "block_span_0based_half_open": [
+            15856,
+            19952
+          ]
+        },
+        {
+          "section_id": "CODE-013",
+          "source_file_span_0based_half_open": [
+            0,
+            200
+          ],
+          "block_span_0based_half_open": [
+            21131,
+            21331
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-056",
+      "path": "blocks/block-056.txt",
+      "packet_span_0based_half_open": [
+        1097718,
+        1119698
+      ],
+      "byte_length": 21980,
+      "sha256": "a3cc00dec7a15c0c599010b07150d394fb35fe3f9b78447510091606206d909c",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "CODE-014",
+          "source_file_span_0based_half_open": [
+            0,
+            1272
+          ],
+          "block_span_0based_half_open": [
+            1157,
+            2429
+          ]
+        },
+        {
+          "section_id": "CODE-015",
+          "source_file_span_0based_half_open": [
+            0,
+            6263
+          ],
+          "block_span_0based_half_open": [
+            3621,
+            9884
+          ]
+        },
+        {
+          "section_id": "CODE-016",
+          "source_file_span_0based_half_open": [
+            0,
+            4642
+          ],
+          "block_span_0based_half_open": [
+            11076,
+            15718
+          ]
+        },
+        {
+          "section_id": "CODE-017",
+          "source_file_span_0based_half_open": [
+            0,
+            5067
+          ],
+          "block_span_0based_half_open": [
+            16913,
+            21980
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-057",
+      "path": "blocks/block-057.txt",
+      "packet_span_0based_half_open": [
+        1119698,
+        1141686
+      ],
+      "byte_length": 21988,
+      "sha256": "0084d87116345881913592fc58d9c46f9efa2c9f6e0c60082e2acfddd9802af4",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "CODE-017",
+          "source_file_span_0based_half_open": [
+            5067,
+            10054
+          ],
+          "block_span_0based_half_open": [
+            0,
+            4987
+          ]
+        },
+        {
+          "section_id": "CODE-018",
+          "source_file_span_0based_half_open": [
+            0,
+            197
+          ],
+          "block_span_0based_half_open": [
+            6140,
+            6337
+          ]
+        },
+        {
+          "section_id": "CODE-019",
+          "source_file_span_0based_half_open": [
+            0,
+            9292
+          ],
+          "block_span_0based_half_open": [
+            7502,
+            16794
+          ]
+        },
+        {
+          "section_id": "CODE-020",
+          "source_file_span_0based_half_open": [
+            0,
+            4025
+          ],
+          "block_span_0based_half_open": [
+            17963,
+            21988
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-058",
+      "path": "blocks/block-058.txt",
+      "packet_span_0based_half_open": [
+        1141686,
+        1163599
+      ],
+      "byte_length": 21913,
+      "sha256": "62b1d08e4740dc07ca8ecfc8192380cf85dce5a900b09d4460b021c16a5d2fe7",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "CODE-020",
+          "source_file_span_0based_half_open": [
+            4025,
+            22130
+          ],
+          "block_span_0based_half_open": [
+            0,
+            18105
+          ]
+        },
+        {
+          "section_id": "CODE-021",
+          "source_file_span_0based_half_open": [
+            0,
+            2645
+          ],
+          "block_span_0based_half_open": [
+            19268,
+            21913
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-059",
+      "path": "blocks/block-059.txt",
+      "packet_span_0based_half_open": [
+        1163599,
+        1185516
+      ],
+      "byte_length": 21917,
+      "sha256": "7e3b7ca0cd4aece93496422b17a4f29ba521d1f499d50459eae4392d659d33d1",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "CODE-021",
+          "source_file_span_0based_half_open": [
+            2645,
+            4582
+          ],
+          "block_span_0based_half_open": [
+            0,
+            1937
+          ]
+        },
+        {
+          "section_id": "CODE-022",
+          "source_file_span_0based_half_open": [
+            0,
+            3247
+          ],
+          "block_span_0based_half_open": [
+            3108,
+            6355
+          ]
+        },
+        {
+          "section_id": "CODE-023",
+          "source_file_span_0based_half_open": [
+            0,
+            2548
+          ],
+          "block_span_0based_half_open": [
+            7530,
+            10078
+          ]
+        },
+        {
+          "section_id": "CODE-024",
+          "source_file_span_0based_half_open": [
+            0,
+            308
+          ],
+          "block_span_0based_half_open": [
+            11239,
+            11547
+          ]
+        },
+        {
+          "section_id": "CODE-025",
+          "source_file_span_0based_half_open": [
+            0,
+            9193
+          ],
+          "block_span_0based_half_open": [
+            12724,
+            21917
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-060",
+      "path": "blocks/block-060.txt",
+      "packet_span_0based_half_open": [
+        1185516,
+        1207459
+      ],
+      "byte_length": 21943,
+      "sha256": "12c82221ecb46c754b1ce35553b2fc5ddb5009d60fea101935d4b068ec96babf",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "CODE-025",
+          "source_file_span_0based_half_open": [
+            9193,
+            21846
+          ],
+          "block_span_0based_half_open": [
+            0,
+            12653
+          ]
+        },
+        {
+          "section_id": "CODE-026",
+          "source_file_span_0based_half_open": [
+            0,
+            129
+          ],
+          "block_span_0based_half_open": [
+            13814,
+            13943
+          ]
+        },
+        {
+          "section_id": "CODE-027",
+          "source_file_span_0based_half_open": [
+            0,
+            6823
+          ],
+          "block_span_0based_half_open": [
+            15120,
+            21943
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-061",
+      "path": "blocks/block-061.txt",
+      "packet_span_0based_half_open": [
+        1207459,
+        1229368
+      ],
+      "byte_length": 21909,
+      "sha256": "93804639935722b50f53e4354fe8b7380ef3526125490f8c9cf83602372106d7",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "CODE-027",
+          "source_file_span_0based_half_open": [
+            6823,
+            13945
+          ],
+          "block_span_0based_half_open": [
+            0,
+            7122
+          ]
+        },
+        {
+          "section_id": "CODE-028",
+          "source_file_span_0based_half_open": [
+            0,
+            76
+          ],
+          "block_span_0based_half_open": [
+            8285,
+            8361
+          ]
+        },
+        {
+          "section_id": "CODE-029",
+          "source_file_span_0based_half_open": [
+            0,
+            4017
+          ],
+          "block_span_0based_half_open": [
+            9541,
+            13558
+          ]
+        },
+        {
+          "section_id": "CODE-030",
+          "source_file_span_0based_half_open": [
+            0,
+            2384
+          ],
+          "block_span_0based_half_open": [
+            14713,
+            17097
+          ]
+        },
+        {
+          "section_id": "CODE-031",
+          "source_file_span_0based_half_open": [
+            0,
+            73
+          ],
+          "block_span_0based_half_open": [
+            18274,
+            18347
+          ]
+        },
+        {
+          "section_id": "CODE-032",
+          "source_file_span_0based_half_open": [
+            0,
+            71
+          ],
+          "block_span_0based_half_open": [
+            19531,
+            19602
+          ]
+        },
+        {
+          "section_id": "CODE-033",
+          "source_file_span_0based_half_open": [
+            0,
+            1113
+          ],
+          "block_span_0based_half_open": [
+            20796,
+            21909
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-062",
+      "path": "blocks/block-062.txt",
+      "packet_span_0based_half_open": [
+        1229368,
+        1251328
+      ],
+      "byte_length": 21960,
+      "sha256": "5b5d64bad0b65a169f79339d56370d4962b571e12a03e2fd4edc9d93b43d77c0",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "CODE-033",
+          "source_file_span_0based_half_open": [
+            1113,
+            3709
+          ],
+          "block_span_0based_half_open": [
+            0,
+            2596
+          ]
+        },
+        {
+          "section_id": "CODE-034",
+          "source_file_span_0based_half_open": [
+            0,
+            75
+          ],
+          "block_span_0based_half_open": [
+            3757,
+            3832
+          ]
+        },
+        {
+          "section_id": "CODE-035",
+          "source_file_span_0based_half_open": [
+            0,
+            373
+          ],
+          "block_span_0based_half_open": [
+            5007,
+            5380
+          ]
+        },
+        {
+          "section_id": "CODE-036",
+          "source_file_span_0based_half_open": [
+            0,
+            1124
+          ],
+          "block_span_0based_half_open": [
+            6558,
+            7682
+          ]
+        },
+        {
+          "section_id": "CODE-037",
+          "source_file_span_0based_half_open": [
+            0,
+            8532
+          ],
+          "block_span_0based_half_open": [
+            8841,
+            17373
+          ]
+        },
+        {
+          "section_id": "CODE-038",
+          "source_file_span_0based_half_open": [
+            0,
+            3422
+          ],
+          "block_span_0based_half_open": [
+            18538,
+            21960
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-063",
+      "path": "blocks/block-063.txt",
+      "packet_span_0based_half_open": [
+        1251328,
+        1273316
+      ],
+      "byte_length": 21988,
+      "sha256": "596c57ff6f470b4effc94113068559898a443f3a30132ff6e0f24628ccc379cf",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "CODE-038",
+          "source_file_span_0based_half_open": [
+            3422,
+            6397
+          ],
+          "block_span_0based_half_open": [
+            0,
+            2975
+          ]
+        },
+        {
+          "section_id": "CODE-039",
+          "source_file_span_0based_half_open": [
+            0,
+            4694
+          ],
+          "block_span_0based_half_open": [
+            4126,
+            8820
+          ]
+        },
+        {
+          "section_id": "CODE-040",
+          "source_file_span_0based_half_open": [
+            0,
+            6653
+          ],
+          "block_span_0based_half_open": [
+            9971,
+            16624
+          ]
+        },
+        {
+          "section_id": "CODE-041",
+          "source_file_span_0based_half_open": [
+            0,
+            4215
+          ],
+          "block_span_0based_half_open": [
+            17773,
+            21988
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-064",
+      "path": "blocks/block-064.txt",
+      "packet_span_0based_half_open": [
+        1273316,
+        1295228
+      ],
+      "byte_length": 21912,
+      "sha256": "02cd6e5e755633d609f90b9f57abdb0e902da27eaab5b1021036ee9d0f771930",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "CODE-041",
+          "source_file_span_0based_half_open": [
+            4215,
+            4964
+          ],
+          "block_span_0based_half_open": [
+            0,
+            749
+          ]
+        },
+        {
+          "section_id": "CODE-042",
+          "source_file_span_0based_half_open": [
+            0,
+            2396
+          ],
+          "block_span_0based_half_open": [
+            1903,
+            4299
+          ]
+        },
+        {
+          "section_id": "CODE-043",
+          "source_file_span_0based_half_open": [
+            0,
+            10621
+          ],
+          "block_span_0based_half_open": [
+            5474,
+            16095
+          ]
+        },
+        {
+          "section_id": "CODE-044",
+          "source_file_span_0based_half_open": [
+            0,
+            2342
+          ],
+          "block_span_0based_half_open": [
+            17278,
+            19620
+          ]
+        },
+        {
+          "section_id": "CODE-045",
+          "source_file_span_0based_half_open": [
+            0,
+            1132
+          ],
+          "block_span_0based_half_open": [
+            20780,
+            21912
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-065",
+      "path": "blocks/block-065.txt",
+      "packet_span_0based_half_open": [
+        1295228,
+        1317225
+      ],
+      "byte_length": 21997,
+      "sha256": "a200445af50b39a2c6d6fe381d053346018730b73c1ec1384fe884b8527da00b",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "CODE-045",
+          "source_file_span_0based_half_open": [
+            1132,
+            14899
+          ],
+          "block_span_0based_half_open": [
+            0,
+            13767
+          ]
+        },
+        {
+          "section_id": "CODE-046",
+          "source_file_span_0based_half_open": [
+            0,
+            4758
+          ],
+          "block_span_0based_half_open": [
+            14922,
+            19680
+          ]
+        },
+        {
+          "section_id": "CODE-047",
+          "source_file_span_0based_half_open": [
+            0,
+            1152
+          ],
+          "block_span_0based_half_open": [
+            20845,
+            21997
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-066",
+      "path": "blocks/block-066.txt",
+      "packet_span_0based_half_open": [
+        1317225,
+        1338443
+      ],
+      "byte_length": 21218,
+      "sha256": "bd825cda96132e33ec7edff8efc508c464f275eac9db4345472eb8ca9a7804c7",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "CODE-047",
+          "source_file_span_0based_half_open": [
+            1152,
+            5533
+          ],
+          "block_span_0based_half_open": [
+            0,
+            4381
+          ]
+        },
+        {
+          "section_id": "CODE-048",
+          "source_file_span_0based_half_open": [
+            0,
+            4233
+          ],
+          "block_span_0based_half_open": [
+            5542,
+            9775
+          ]
+        },
+        {
+          "section_id": "CODE-049",
+          "source_file_span_0based_half_open": [
+            0,
+            81
+          ],
+          "block_span_0based_half_open": [
+            10951,
+            11032
+          ]
+        },
+        {
+          "section_id": "CODE-050",
+          "source_file_span_0based_half_open": [
+            0,
+            2041
+          ],
+          "block_span_0based_half_open": [
+            12215,
+            14256
+          ]
+        },
+        {
+          "section_id": "CODE-051",
+          "source_file_span_0based_half_open": [
+            0,
+            81
+          ],
+          "block_span_0based_half_open": [
+            15431,
+            15512
+          ]
+        },
+        {
+          "section_id": "CODE-052",
+          "source_file_span_0based_half_open": [
+            0,
+            899
+          ],
+          "block_span_0based_half_open": [
+            16691,
+            17590
+          ]
+        },
+        {
+          "section_id": "CODE-053",
+          "source_file_span_0based_half_open": [
+            0,
+            81
+          ],
+          "block_span_0based_half_open": [
+            18759,
+            18840
+          ]
+        },
+        {
+          "section_id": "CODE-054",
+          "source_file_span_0based_half_open": [
+            0,
+            1168
+          ],
+          "block_span_0based_half_open": [
+            20015,
+            21183
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-067",
+      "path": "blocks/block-067.txt",
+      "packet_span_0based_half_open": [
+        1338443,
+        1360373
+      ],
+      "byte_length": 21930,
+      "sha256": "b2f422464a6f20f4726b4bc5c7764230356426f371a90f46d07affaef198341e",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "CODE-055",
+          "source_file_span_0based_half_open": [
+            0,
+            81
+          ],
+          "block_span_0based_half_open": [
+            1146,
+            1227
+          ]
+        },
+        {
+          "section_id": "CODE-056",
+          "source_file_span_0based_half_open": [
+            0,
+            1118
+          ],
+          "block_span_0based_half_open": [
+            2415,
+            3533
+          ]
+        },
+        {
+          "section_id": "CODE-057",
+          "source_file_span_0based_half_open": [
+            0,
+            1735
+          ],
+          "block_span_0based_half_open": [
+            4722,
+            6457
+          ]
+        },
+        {
+          "section_id": "CODE-058",
+          "source_file_span_0based_half_open": [
+            0,
+            81
+          ],
+          "block_span_0based_half_open": [
+            7614,
+            7695
+          ]
+        },
+        {
+          "section_id": "CODE-059",
+          "source_file_span_0based_half_open": [
+            0,
+            3851
+          ],
+          "block_span_0based_half_open": [
+            8868,
+            12719
+          ]
+        },
+        {
+          "section_id": "CODE-060",
+          "source_file_span_0based_half_open": [
+            0,
+            8023
+          ],
+          "block_span_0based_half_open": [
+            13907,
+            21930
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-068",
+      "path": "blocks/block-068.txt",
+      "packet_span_0based_half_open": [
+        1360373,
+        1382303
+      ],
+      "byte_length": 21930,
+      "sha256": "da5660a0f4aac8494b517ad673c5383c3c376c573d1d58e90f434e653cf37a55",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "CODE-060",
+          "source_file_span_0based_half_open": [
+            8023,
+            11348
+          ],
+          "block_span_0based_half_open": [
+            0,
+            3325
+          ]
+        },
+        {
+          "section_id": "CODE-061",
+          "source_file_span_0based_half_open": [
+            0,
+            7425
+          ],
+          "block_span_0based_half_open": [
+            4513,
+            11938
+          ]
+        },
+        {
+          "section_id": "CODE-062",
+          "source_file_span_0based_half_open": [
+            0,
+            8795
+          ],
+          "block_span_0based_half_open": [
+            13135,
+            21930
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-069",
+      "path": "blocks/block-069.txt",
+      "packet_span_0based_half_open": [
+        1382303,
+        1403489
+      ],
+      "byte_length": 21186,
+      "sha256": "29fe2697af3c28c83ca3974df598722512945db0fb185f2b026eaa90008b8f08",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "CODE-062",
+          "source_file_span_0based_half_open": [
+            8795,
+            13174
+          ],
+          "block_span_0based_half_open": [
+            0,
+            4379
+          ]
+        },
+        {
+          "section_id": "CODE-063",
+          "source_file_span_0based_half_open": [
+            0,
+            7169
+          ],
+          "block_span_0based_half_open": [
+            5574,
+            12743
+          ]
+        },
+        {
+          "section_id": "CODE-064",
+          "source_file_span_0based_half_open": [
+            0,
+            7226
+          ],
+          "block_span_0based_half_open": [
+            13925,
+            21151
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-070",
+      "path": "blocks/block-070.txt",
+      "packet_span_0based_half_open": [
+        1403489,
+        1425457
+      ],
+      "byte_length": 21968,
+      "sha256": "e176d1eaa71c8c7072b8b761428fb4fee19acd4215d2b47fa3cd3eec3262c6a9",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "CODE-065",
+          "source_file_span_0based_half_open": [
+            0,
+            19626
+          ],
+          "block_span_0based_half_open": [
+            1156,
+            20782
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-071",
+      "path": "blocks/block-071.txt",
+      "packet_span_0based_half_open": [
+        1425457,
+        1447366
+      ],
+      "byte_length": 21909,
+      "sha256": "c41e3e0c20fdec0c10ccc2ed84109b07f4868f49eabed990befd857f4aa453b8",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "CODE-066",
+          "source_file_span_0based_half_open": [
+            0,
+            11211
+          ],
+          "block_span_0based_half_open": [
+            0,
+            11211
+          ]
+        },
+        {
+          "section_id": "CODE-067",
+          "source_file_span_0based_half_open": [
+            0,
+            4485
+          ],
+          "block_span_0based_half_open": [
+            12395,
+            16880
+          ]
+        },
+        {
+          "section_id": "CODE-068",
+          "source_file_span_0based_half_open": [
+            0,
+            3861
+          ],
+          "block_span_0based_half_open": [
+            18048,
+            21909
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-072",
+      "path": "blocks/block-072.txt",
+      "packet_span_0based_half_open": [
+        1447366,
+        1469332
+      ],
+      "byte_length": 21966,
+      "sha256": "df83bd3283a2538b8a649821251f2efa18ff9528544becb3476eec9cc8f13f33",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "CODE-068",
+          "source_file_span_0based_half_open": [
+            3861,
+            5000
+          ],
+          "block_span_0based_half_open": [
+            0,
+            1139
+          ]
+        },
+        {
+          "section_id": "CODE-069",
+          "source_file_span_0based_half_open": [
+            0,
+            3958
+          ],
+          "block_span_0based_half_open": [
+            2305,
+            6263
+          ]
+        },
+        {
+          "section_id": "HISTORY-01",
+          "source_file_span_0based_half_open": [
+            0,
+            15146
+          ],
+          "block_span_0based_half_open": [
+            6820,
+            21966
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-073",
+      "path": "blocks/block-073.txt",
+      "packet_span_0based_half_open": [
+        1469332,
+        1491304
+      ],
+      "byte_length": 21972,
+      "sha256": "0d0b32d7c4af03af63f75a95a2d5465e3ba228aff8c17ee0f4d8a495ffecbe4d",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "HISTORY-01",
+          "source_file_span_0based_half_open": [
+            15146,
+            16429
+          ],
+          "block_span_0based_half_open": [
+            0,
+            1283
+          ]
+        },
+        {
+          "section_id": "HISTORY-02",
+          "source_file_span_0based_half_open": [
+            0,
+            10597
+          ],
+          "block_span_0based_half_open": [
+            1851,
+            12448
+          ]
+        },
+        {
+          "section_id": "HISTORY-03",
+          "source_file_span_0based_half_open": [
+            0,
+            5881
+          ],
+          "block_span_0based_half_open": [
+            13006,
+            18887
+          ]
+        },
+        {
+          "section_id": "HISTORY-04",
+          "source_file_span_0based_half_open": [
+            0,
+            2525
+          ],
+          "block_span_0based_half_open": [
+            19447,
+            21972
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-074",
+      "path": "blocks/block-074.txt",
+      "packet_span_0based_half_open": [
+        1491304,
+        1513199
+      ],
+      "byte_length": 21895,
+      "sha256": "5557334aa37b2a80081b71036b1ec69e0ec2a8f4945f55249706e2cdd1205409",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "AFTER_ORIGINAL_NEWLINE",
+      "source_literal_overlaps": [
+        {
+          "section_id": "HISTORY-04",
+          "source_file_span_0based_half_open": [
+            2525,
+            4257
+          ],
+          "block_span_0based_half_open": [
+            0,
+            1732
+          ]
+        },
+        {
+          "section_id": "HISTORY-05",
+          "source_file_span_0based_half_open": [
+            0,
+            12698
+          ],
+          "block_span_0based_half_open": [
+            2289,
+            14987
+          ]
+        },
+        {
+          "section_id": "HISTORY-06",
+          "source_file_span_0based_half_open": [
+            0,
+            794
+          ],
+          "block_span_0based_half_open": [
+            15540,
+            16334
+          ]
+        },
+        {
+          "section_id": "HISTORY-07",
+          "source_file_span_0based_half_open": [
+            0,
+            5004
+          ],
+          "block_span_0based_half_open": [
+            16891,
+            21895
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUP01-075",
+      "path": "blocks/block-075.txt",
+      "packet_span_0based_half_open": [
+        1513199,
+        1521648
+      ],
+      "byte_length": 8449,
+      "sha256": "894396dbb743fc7349e0631650f130deeaa729e66e3f3b8aef509fa4c428438f",
+      "payload_is_entire_file": true,
+      "utf8_decodable": true,
+      "starts_mid_packet_line": false,
+      "ends_mid_packet_line": false,
+      "split_end_mode": "END_OF_PACKET",
+      "source_literal_overlaps": [
+        {
+          "section_id": "HISTORY-07",
+          "source_file_span_0based_half_open": [
+            5004,
+            5407
+          ],
+          "block_span_0based_half_open": [
+            0,
+            403
+          ]
+        },
+        {
+          "section_id": "HISTORY-08",
+          "source_file_span_0based_half_open": [
+            0,
+            1043
+          ],
+          "block_span_0based_half_open": [
+            959,
+            2002
+          ]
+        },
+        {
+          "section_id": "HISTORY-09",
+          "source_file_span_0based_half_open": [
+            0,
+            5868
+          ],
+          "block_span_0based_half_open": [
+            2556,
+            8424
+          ]
+        }
+      ]
+    }
+  ]
+}

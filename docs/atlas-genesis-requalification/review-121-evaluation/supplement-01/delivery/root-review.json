@@ -1,0 +1,66 @@
+{
+  "schema": "s1-supplement-root-review/v1",
+  "recorded_at_utc": "2026-12-12T00:56:19.153090+00:00",
+  "scope": "Public evidence preparation and exact local byte/value checks; not reviewer sufficiency or ADMIT judgment.",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "packet": {
+    "bytes": 1521648,
+    "sha256": "d4bc8023a3c758194f49e7ec8ce85e7eef27303dfced7bc14d85a20f1b5f0e8a"
+  },
+  "request_read_in_full": true,
+  "EV01_independent_check": {
+    "kind": "Root independent public frozen-value reconstruction",
+    "files_hashed": 4,
+    "projection_check": {
+      "exact_complete_result_values": 9,
+      "original_field_and_array_order_preserved": true,
+      "whole_authority_basis_values_reused": 9,
+      "whole_gaps_arrays_reused": 9,
+      "evidence_positions_preserved": 100,
+      "literal_evidence_values": 25,
+      "source_sha256": "211a64f81f7cf5a144823b6c6c491b8a4c34d3a396feb136761bfbee6e65c61e",
+      "plan_sha256": "fcc98d4800e4bc513f4cc31bef26eebb9dc1a8aab4ed00928d9656707250a143",
+      "runtime_or_cas_access": false
+    },
+    "no_product_runtime_or_cas_execution": true
+  },
+  "EV02_independent_check": {
+    "kind": "Root independent public frozen-value reconstruction",
+    "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+    "entries": 9,
+    "ordered_input_positions": 1550,
+    "observation_values": 731,
+    "reference_values": 16,
+    "membership_records": 22,
+    "additional_records": 25,
+    "exact_values_and_order": true,
+    "native_inputs_id_recomputed": false,
+    "product_runtime_or_cas_executed": false
+  },
+  "final_packaging_check": {
+    "command": "python review121-evaluation/supplement-01/delivery/verify-delivery.py --against-sources",
+    "exit_code": 0,
+    "sections": 97,
+    "blocks": 75,
+    "exact_section_identities": true,
+    "exact_block_reconstruction": true,
+    "product_source_executed": false
+  },
+  "actual_historical_source_readbacks": {
+    "test_files": 4,
+    "test_commit_readbacks": 8,
+    "CLI_commit_readbacks": 2,
+    "historical_test_commit": "db9b4235022c4df32fe3bfd4faeea8adcd69abb7",
+    "runtime_R": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+    "no_new_test_execution": true
+  },
+  "custodian_capture_scope": "Existing metadata receipts; no new signature verification or current carrier reading.",
+  "remaining": {
+    "same_pair_supplement_transport": "NOT_STARTED",
+    "updated_admission_responses": "NOT_REQUESTED_BEFORE_FIM",
+    "admissions": 0,
+    "consumer_operations": 0,
+    "final_obligations": "ALL_51_PENDING_FINAL_EVIDENCE"
+  },
+  "external_capture_status": "external-capture-evidence-required"
+}

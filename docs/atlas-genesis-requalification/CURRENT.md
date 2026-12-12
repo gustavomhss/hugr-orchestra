@@ -1,3 +1,29 @@
+# S1-121-E — Supplement01 concluído; transporte e nova decisão pendentes
+
+## Estado neste snapshot
+
+Os dois pareceres autorais da primeira resposta continuam `REQUEST_EVIDENCE`, preservados no commit `2e7711b75cf0eafa3f453e2fffc037a85636f4b1`. Não há célula ADMIT decidida, admissão, consumidor ou aceitação de obrigação final acrescentada por este suplemento.
+
+O Supplement01 reúne os materiais públicos solicitados para o mesmo candidato E `5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04`, sem alteração do prepared, runtime R, plano, corpos, generation, store ou política. A dupla continua `/root/gene10_custodian/review121_j1` e `/root/gene10_custodian/review121_j2`.
+
+## Evidência preparada
+
+- Os nove resultados completos podem ser reconstruídos por valores inteiros e seletores exatos do plano já entregue. Root conferiu independentemente todos os campos e as 100 posições de evidence. A primeira falha do verificador e as dez omissões auxiliares de SHA256 permanecem literais.
+- EV02 preserva 1.550 posições de inputs, 731 observações, 16 referências, 22 registros de membership e 25 observações adicionais. A reconstrução de valores e ordem foi conferida; nenhum inputs_id nativo foi recalculado.
+- Os recibos existentes da captura C foram localizados: tabela de 631 caminhos e 22 mapas de membership. A projeção recompõe integralmente os valores dos quatro recibos, preserva o plano anterior 303/328 e o recibo posterior 328/328. Não constitui captura nova, leitura atual do carrier ou autenticação nova da assinatura. Permanece `external-capture-evidence-required`.
+- Foram reunidas 69 partes literais da implementação, incluindo quatro arquivos históricos de testes completos. Oito readbacks dos testes em db9b4235022c4df32fe3bfd4faeea8adcd69abb7/R e dois do CLI confirmam suas identidades. Fontes, comentários, asserts e resultados históricos permanecem distintos.
+- Os recortes de log, os registros de reúso/compatibilidade e o controle Noble conservam seus limites. Nos quatro testes fornecidos, não há assert específico de `historical:true` na porta composta depois de drift, nem de `.next` parcial/orçamento corrompido; a implementação correspondente é literal. Nenhum teste novo foi produzido para preencher essas ausências.
+
+## Pacote e continuação
+
+O packet em `review-121-evaluation/supplement-01/delivery/packet.md` tem 1.521.648 bytes, SHA256 `d4bc8023a3c758194f49e7ec8ce85e7eef27303dfced7bc14d85a20f1b5f0e8a`: 97 seções e 75 blocos de até 22.000 bytes. Os intervalos de cada fonte e bloco são explícitos; root verificou igualdade com os arquivos selecionados e reconstrução integral. Esses hashes locais não atestam bytes de mensagens do host ou leitura de um juiz.
+
+O transporte deve usar os mesmos dois juízes, sem ferramentas, com preservação dos textos/acknowledgments disponíveis e FIM explícito. Depois de FIM, cada juiz responde pelo contrato AR-RESPONSE, com liberdade de REQUEST_EVIDENCE/PASS/HOLD/FIX_FIRST. A decisão continua cobrindo nove entradas e quatro critérios; as 51 obrigações finais continuam `PENDING_FINAL_EVIDENCE`. Somente dois PASS reais exatos permitem a posterior admissão isolada e os 14 consumidores previstos.
+
+O último guard efetivamente executado permanece o PASS de `d7100f44a098a9bf550cc157118376df1b65e8f2`; esse resultado não é estendido automaticamente a commits documentais posteriores. Sem PR, merge ou ativação de produção. O histórico abaixo permanece byte a byte.
+
+---
+
 # CURRENT — dois pedidos de evidência; admissão ainda não decidida
 
 J1 e J2 concluíram suas primeiras respostas formais de S1-121-E-ADMIT como `REQUEST_EVIDENCE`: cinco pedidos de J1 e quatro de J2. Nenhuma das 72 células ADMIT foi decidida. Esse estado não é convertido em HOLD, FIX_FIRST ou PASS. A ausência de pedido específico sobre ADMIT-SEMANTIC-SCOPE também não constitui aprovação desse critério.

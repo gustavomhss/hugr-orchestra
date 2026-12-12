@@ -1,0 +1,314 @@
+{
+  "schema": "s1-evaluation-supplement-delivery/v1",
+  "state": "PREPARED_NOT_FROZEN_NOT_DISPATCHED",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "reviewers": [
+    "/root/gene10_custodian/review121_j1",
+    "/root/gene10_custodian/review121_j2"
+  ],
+  "purpose": "isolated-evaluation-admission",
+  "criteria_per_entry": 4,
+  "entries": 9,
+  "cells_per_reviewer": 36,
+  "final_obligations": {
+    "count": 51,
+    "status": "PENDING_FINAL_EVIDENCE"
+  },
+  "freeze_commit": null,
+  "dispatch_ref": null,
+  "section_count": 97,
+  "block_count": 75,
+  "source_literal_bytes": 1425078,
+  "packet": {
+    "path": "packet.md",
+    "byte_length": 1521648,
+    "sha256": "d4bc8023a3c758194f49e7ec8ce85e7eef27303dfced7bc14d85a20f1b5f0e8a"
+  },
+  "selected_sources": {
+    "path": "selected-sources.json",
+    "byte_length": 110990,
+    "sha256": "b4c3c4c156af4484946e8c98fc16f6029657410a723dffb01ad2eebb2f97843e"
+  },
+  "section_map": {
+    "path": "sections.json",
+    "byte_length": 141634,
+    "sha256": "c937f14c9131663f2816ef9b6121f246e73d2e92c318314c7de69ffa583df622"
+  },
+  "block_map": {
+    "path": "blocks.json",
+    "byte_length": 79592,
+    "sha256": "604c2a86ee802f37a34a3eecb088419202e3677942934e951f1be5e9f2cdbab4"
+  },
+  "scripts": [
+    {
+      "path": "assemble-delivery.py",
+      "byte_length": 11320,
+      "sha256": "f5940a7d4bada8af1d18961efcbdea7cf941ecf2ff598950f6eeb6fdde59c676"
+    },
+    {
+      "path": "verify-delivery.py",
+      "byte_length": 4844,
+      "sha256": "0a1aa41d79ebd7a6b10d443c91cc7686a81409ad08ecee1823f1d21777d5b0a8"
+    }
+  ],
+  "largest_block_file_bytes": 22000,
+  "long_line_byte_partitions": 13,
+  "prior_context_refs": [
+    {
+      "path": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/plan.json",
+      "byte_length": 107581,
+      "sha256": "fcc98d4800e4bc513f4cc31bef26eebb9dc1a8aab4ed00928d9656707250a143",
+      "earlier_sections": [
+        "AR-PLAN.1",
+        "AR-PLAN.2",
+        "AR-PLAN.3",
+        "AR-PLAN.4",
+        "AR-PLAN.5",
+        "AR-PLAN.6"
+      ],
+      "new_literal_delivery": false
+    },
+    {
+      "path": "review121-evaluation/bodies/s1.api.boundaries.md",
+      "byte_length": 6057,
+      "sha256": "7e0b9b2089dde4324baf0e1420975aeb993059d117842558fd731b497b2a74cc",
+      "earlier_sections": [
+        "AR-BODY-01"
+      ],
+      "new_literal_delivery": false
+    },
+    {
+      "path": "review121-evaluation/bodies/s1.api.client-projection.md",
+      "byte_length": 6787,
+      "sha256": "96a2d0ab123e80d938522aef2287dcd2b95b7a0fedc415c57eb99b3d489b8ed5",
+      "earlier_sections": [
+        "AR-BODY-02"
+      ],
+      "new_literal_delivery": false
+    },
+    {
+      "path": "review121-evaluation/bodies/s1.api.codegen.md",
+      "byte_length": 7477,
+      "sha256": "d843e26a4a0c62ee8dcfb774108bf4e0572602351c1e9c8e05b19b16d445cb7f",
+      "earlier_sections": [
+        "AR-BODY-03"
+      ],
+      "new_literal_delivery": false
+    },
+    {
+      "path": "review121-evaluation/bodies/s1.api.schema-contracts.md",
+      "byte_length": 10075,
+      "sha256": "1206109b07417146217dedcdf90904f2df18efbad8b6a5dd48e5663d04fe9858",
+      "earlier_sections": [
+        "AR-BODY-04"
+      ],
+      "new_literal_delivery": false
+    },
+    {
+      "path": "review121-evaluation/bodies/s1.api.sdk-composition.md",
+      "byte_length": 4958,
+      "sha256": "ce4fcf4e264d4ad1b0ebd5b77c2db51121d6838bdd60f5e70eb0891217a5b38a",
+      "earlier_sections": [
+        "AR-BODY-05"
+      ],
+      "new_literal_delivery": false
+    },
+    {
+      "path": "review121-evaluation/bodies/s1.api.server-edge.md",
+      "byte_length": 7476,
+      "sha256": "d9b503632d23fb20ffb41a087f90349fffa8eedf6fe6c620d0cb0345c93aa1c9",
+      "earlier_sections": [
+        "AR-BODY-06"
+      ],
+      "new_literal_delivery": false
+    },
+    {
+      "path": "review121-evaluation/bodies/s1.api.session-contract.md",
+      "byte_length": 7039,
+      "sha256": "ed01b806b845da757893e112a57cd0e8604c3daba81e58f86922ecf4c313d745",
+      "earlier_sections": [
+        "AR-BODY-07"
+      ],
+      "new_literal_delivery": false
+    },
+    {
+      "path": "review121-evaluation/bodies/s1.api.stream-contract.md",
+      "byte_length": 4980,
+      "sha256": "c5c7b44625ce128439ea855a086df57c821f7e9374d91268cb26fbd0b314d03c",
+      "earlier_sections": [
+        "AR-BODY-08"
+      ],
+      "new_literal_delivery": false
+    },
+    {
+      "path": "review121-evaluation/bodies/s1.api.surface-disposition.md",
+      "byte_length": 11282,
+      "sha256": "76f690e740435f97754fabc330113fe0b435d971cb77e7db473d57b3ea628c07",
+      "earlier_sections": [
+        "AR-BODY-09"
+      ],
+      "new_literal_delivery": false
+    },
+    {
+      "path": "review121-evaluation/admission-request/response-schema.json",
+      "byte_length": 13918,
+      "sha256": "d62f4ef3d9f9bc9a37375eaf78ec032d71ebd7bf14cdd54344052541ae0f8d6d",
+      "earlier_section": "AR-RESPONSE",
+      "new_literal_delivery": false
+    },
+    {
+      "path": "review121-evaluation/admission-request/binding-rows.json",
+      "byte_length": 15016,
+      "sha256": "4819f61340ed0d8497ddb55a47373f60b52c79150d2801e335d70f9a890a328c",
+      "earlier_section": "AR-BINDINGS",
+      "new_literal_delivery": false
+    },
+    {
+      "path": "review121-evaluation/admission-request/packet.md",
+      "byte_length": 392818,
+      "sha256": "e47e04b560b39af769165021c2af96b8fcbfc59e6f7de9f9784a0f64cdbef168",
+      "earlier_section": "original admission request packet",
+      "new_literal_delivery": false
+    },
+    {
+      "earlier_section": "AR-IMPL-04",
+      "source_path": "modules/atlas/packages/adapter-io/src/ownership-evaluation-policy.ts",
+      "source_sha256": "cb59a6c0befa1563d1aa90f858028d2d1bb7f2c7506951c3b4263ec2ca36ffdb",
+      "lines": [
+        1,
+        174
+      ],
+      "bytes": 12532,
+      "sha256": "cb59a6c0befa1563d1aa90f858028d2d1bb7f2c7506951c3b4263ec2ca36ffdb",
+      "packet": {
+        "path": "review121-evaluation/admission-request/packet.md",
+        "bytes": 392818,
+        "sha256": "e47e04b560b39af769165021c2af96b8fcbfc59e6f7de9f9784a0f64cdbef168"
+      },
+      "packet_literal_bytes": [
+        340684,
+        353216
+      ],
+      "original_block": {
+        "path": "review121-evaluation/admission-request/blocks/block-18.md",
+        "bytes": 18237,
+        "sha256": "4a3071b780a17018521d3dd4057961c8176c40ac00c735d6c4fdfaae5f8627fd"
+      },
+      "host_payload_hash_claimed": false,
+      "new_literal_delivery": false
+    },
+    {
+      "earlier_section": "AR-IMPL-READER",
+      "source_path": "modules/atlas/packages/knowledge/src/ownership/read.ts",
+      "source_sha256": "3489e4b680a53b32bc03456d7bdaea2334a72141ba772189aed561abd5fd3404",
+      "lines": [
+        20,
+        106
+      ],
+      "bytes": 6092,
+      "sha256": "821f3c7aca9b1b2b04548205cf3853c1ddda0069c7dcfcc3ae231b32e4eaf072",
+      "packet": {
+        "path": "review121-evaluation/admission-request/packet.md",
+        "bytes": 392818,
+        "sha256": "e47e04b560b39af769165021c2af96b8fcbfc59e6f7de9f9784a0f64cdbef168"
+      },
+      "packet_literal_bytes": [
+        359059,
+        365151
+      ],
+      "original_block": {
+        "path": "review121-evaluation/admission-request/blocks/block-19.md",
+        "bytes": 13803,
+        "sha256": "2f43a703af07688fa7de5e5ce17cef91118417357c6cd7192d09ace7d1cd1518"
+      },
+      "host_payload_hash_claimed": false,
+      "new_literal_delivery": false
+    }
+  ],
+  "control_refs_not_literal_payload": [
+    {
+      "path": "review121-evaluation/supplement-01/ev01-02/manifest.json",
+      "byte_length": 13827,
+      "sha256": "a4a15768cc2d603f03940d2a56f0cfee661dffb54c178f373d3dbcba2fdf5e64"
+    },
+    {
+      "path": "review121-evaluation/supplement-01/ev01-02/exact-value-reuse/manifest.json",
+      "byte_length": 3184,
+      "sha256": "2b1faa0592704ba135e52ff3d20110c9554b990d65a36cdd83e8c1956e709112"
+    },
+    {
+      "path": "review121-evaluation/supplement-01/ev01-02/exact-value-reuse/comparison.json",
+      "byte_length": 5931,
+      "sha256": "f6d581e198fcf50b67b1355bfde2413ab0f7e21c1406490472f86b552f4eb797"
+    },
+    {
+      "path": "review121-evaluation/supplement-01/public-body-allowlist.json",
+      "byte_length": 3132,
+      "sha256": "40f8cb47dedb8b4d734087115950c64e913412e613894b48446fd1fcb25623f8"
+    },
+    {
+      "path": "review121-evaluation/supplement-01/code-delivery/delivery-index.json",
+      "byte_length": 38526,
+      "sha256": "650a6a2ee1a62653e819cbf09a0820130f64ce3ad09857f259e5d64f85c11962"
+    },
+    {
+      "path": "review121-evaluation/supplement-01/runtime-modules/manifest.json",
+      "byte_length": 30664,
+      "sha256": "db65c81c57a7a657d7c05d8b2011f46277c41b8b9902144ce0731344126a106a"
+    },
+    {
+      "path": "review121-evaluation/supplement-01/runtime-modules/README.md",
+      "byte_length": 4000,
+      "sha256": "3bbfe979e92ba2a935e086576ac4213e258af26431c9a53cc8d18aac2ca19b37"
+    },
+    {
+      "path": "review121-evaluation/supplement-01/enforcement-code/manifest.json",
+      "byte_length": 74665,
+      "sha256": "3653652d1f9f5d59a85b0f29b54afd31238a610e164ff70b051e09d0a5656337"
+    },
+    {
+      "path": "review121-evaluation/supplement-01/enforcement-code/coverage-map.md",
+      "byte_length": 23883,
+      "sha256": "7584490725b815a5ceffb8720c6a8fccfd3673be31f968af3357d990f075b1d0"
+    },
+    {
+      "path": "review121-evaluation/supplement-01/enforcement-code/test-map.json",
+      "byte_length": 25935,
+      "sha256": "d68e1d59246f036b3e26ef7149ea8bc48694ea1b6971313f15abfa4d4ed725bc"
+    },
+    {
+      "path": "review121-evaluation/supplement-01/historical-runtime-evidence/manifest.json",
+      "byte_length": 3809,
+      "sha256": "2d5b896f1664d7bd70eab3e3e0807e0986bb2a639b3d9ab4062cdf967b36343a"
+    },
+    {
+      "path": "review121-evaluation/supplement-01/source-provenance/manifest.json",
+      "byte_length": 4773,
+      "sha256": "f109c7cf4d185b1303dd961e3344c2dd956134dd1cdb00776c3e49875402043c"
+    },
+    {
+      "path": "review121-evaluation/supplement-01/source-provenance/scan-source-provenance.json",
+      "byte_length": 3723,
+      "sha256": "065dbb78f68d1b41246f77b7c6d6faa2304e06f36e502451fb6ebe35aaeca405"
+    }
+  ],
+  "omissions_and_limits": [
+    "No current J1/J2 response text, decisions or opinions is selected. The request maps evidence themes neutrally.",
+    "AR-PLAN, nine complete bodies, AR-RESPONSE, AR-BINDINGS, policy AR-IMPL-04 and prior reader interval are not retransmitted. Their exact prior references remain explicit; no new read receipt is asserted.",
+    "The immutable 462493-byte complete result capture is not retransmitted. All nine OwnershipResult values are reconstructible using approved whole-value reuse and the exact previously delivered plan; evidence values and every ordered association are literal.",
+    "EV02 preserves all ordered positions and optional fields, but is not the complete prepared serialization, source file bytes, directory preimages or a new product inputs_id calculation. Its own omissions remain binding.",
+    "Code snippets retain all source omission ranges. Historical tests, fixtures, comments, source identity and current candidate operations are separate categories.",
+    "Existing historical logs and receipts are transmitted only in their declared scope and exact selected projections. No per-assertion result absent from the log is fabricated.",
+    "External C capture remains external-capture-evidence-required; no external signature/authentication or new capture is created.",
+    "No candidate, criterion, plan, runtime, body or carrier mutation; no Git, CI, product invocation, consumer, judgment, admission, private scan or current reviewer contact.",
+    "51 original final obligations remain PENDING_FINAL_EVIDENCE. Four ADMIT criteria do not satisfy the final campaign.",
+    "Local SHA/byte reconstruction checks do not attest host payloads or reviewer reading. Root owns later public scan, freeze, dispatch and FIM."
+  ],
+  "external_capture_status": "external-capture-evidence-required",
+  "product_executions": 0,
+  "Git_operations": 0,
+  "CI_operations": 0,
+  "judge_contacts": 0,
+  "new_votes": 0,
+  "host_payload_attestation": false
+}

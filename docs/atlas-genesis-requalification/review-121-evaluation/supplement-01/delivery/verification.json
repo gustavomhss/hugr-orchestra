@@ -1,0 +1,15 @@
+{
+  "schema": "s1-supplement-assembly-byte-verification/v1",
+  "state": "PREPARED_NOT_FROZEN_NOT_DISPATCHED",
+  "packet_sha256": "d4bc8023a3c758194f49e7ec8ce85e7eef27303dfced7bc14d85a20f1b5f0e8a",
+  "packet_bytes": 1521648,
+  "all_selected_source_files_matched_declared_identity": true,
+  "all_section_literal_bytes_equal_selected_source_files": true,
+  "concatenated_block_bytes_equal_packet": true,
+  "all_blocks_valid_utf8": true,
+  "all_blocks_within_22000_bytes": true,
+  "sections": 97,
+  "blocks": 75,
+  "long_line_byte_partitions": 13,
+  "scope": "Mechanical public text packaging only; no evidence sufficiency decision, semantic judgment, product invocation, runtime, CI or host receipt."
+}

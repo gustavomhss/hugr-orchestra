@@ -1,0 +1,2404 @@
+{
+  "schema": "s1-evaluation-admission-enforcement-code/v1",
+  "state": "PREPARED_NOT_FROZEN_NOT_DISPATCHED",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "runtime_R": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "historical_test_commit": "db9b4235022c4df32fe3bfd4faeea8adcd69abb7",
+  "requested_criterion": "ADMIT-ISOLATED-PLAN",
+  "request_refs": [
+    {
+      "path": "review121-evaluation/admission-results/j1/response-01-original.md",
+      "bytes": 12269,
+      "sha256": "2e66704cb30f9bcef4a463f1f96d9bb0415eb36517c67c78c0c3f4a9718c9d30",
+      "reviewer": "/root/gene10_custodian/review121_j1",
+      "selectors": [
+        "fenced JSON /requests_for_evidence/4"
+      ]
+    },
+    {
+      "path": "review121-evaluation/admission-results/j2/response-01-original.md",
+      "bytes": 13878,
+      "sha256": "f6bb6598fd0cc6cae98b61f4cf612c1bb254a3b97f6bc57d641d4dc917f09140",
+      "reviewer": "/root/gene10_custodian/review121_j2",
+      "selectors": [
+        "fenced JSON /requests_for_evidence/2",
+        "fenced JSON /requests_for_evidence/3"
+      ]
+    }
+  ],
+  "runtime_identity_ref": {
+    "path": "evaluation-runtime/relocated-identity.json",
+    "bytes": 128329,
+    "sha256": "30719c33f328d0a12ef752a72dae2ade3aedf5904e974ad02891a9fabb9fa398"
+  },
+  "runtime_metadata_ref": {
+    "path": "evaluation-runtime/download/runtime-metadata.json",
+    "bytes": 868,
+    "sha256": "8974114b37db6cf7bd118585d87d7321d44ad55d18c2eb1d600633304f3e4b57"
+  },
+  "test_source_identity_ref": {
+    "path": "review121-evaluation/supplement-01/historical-runtime-evidence/test-source-identity.json",
+    "bytes": 5407,
+    "sha256": "6f0d6dc938f3b3d1afccdf1e716aa289a37b14ecea600225acf8e234a51b04a6"
+  },
+  "cli_source_identity_ref": {
+    "path": "review121-evaluation/supplement-01/historical-runtime-evidence/cli-source-identity.json",
+    "bytes": 1043,
+    "sha256": "c826a99b738c60d94d57fafe4331a17477dca4fe6b35294adb1cb9f4aa08d58e"
+  },
+  "source_root": "evaluation-runtime/installed",
+  "selector_convention": "Lines one-based inclusive; bytes zero-based half-open. Literal files preserve original bytes. Separate files are not implicitly concatenated across omissions. Selected spans exceeding 24,000 bytes split only at original line boundaries with selected_span retained.",
+  "sources": [
+    {
+      "id": "ENF-01",
+      "source_path": "modules/atlas/packages/adapter-io/src/compose.ts",
+      "group": "COMPOSITION",
+      "full_bytes": 44622,
+      "full_sha256": "67f656ca04776648f53cfed6cbeb8e153aa52fa0105592efc19d9b8bab51e81a",
+      "full_git_blob_sha1": "0ad7dc7760331669e7084e0316f8d17e22f1eea1",
+      "full_lines": 594,
+      "selected_spans": [
+        [
+          1,
+          2
+        ],
+        [
+          164,
+          180
+        ],
+        [
+          237,
+          320
+        ],
+        [
+          352,
+          415
+        ],
+        [
+          459,
+          594
+        ]
+      ],
+      "omitted_line_spans": [
+        [
+          3,
+          163
+        ],
+        [
+          181,
+          236
+        ],
+        [
+          321,
+          351
+        ],
+        [
+          416,
+          458
+        ]
+      ],
+      "complete_source_delivered": false,
+      "context": "Selected composeRuntime contexts: entry gate, logged store/replay/read views, WireConfig propagation, special emit construction, ownership port and returned facade.",
+      "parts": [
+        {
+          "file": "literals/01-adapter-io__src__compose.L001-L002.ts",
+          "lines": [
+            1,
+            2
+          ],
+          "bytes_half_open": [
+            0,
+            200
+          ],
+          "bytes": 200,
+          "sha256": "7624ce5fa7d6fb48ef90e7bb3a1d7b09e7fea93c4754f99551b86f8b661a222d",
+          "selected_span": [
+            1,
+            2
+          ]
+        },
+        {
+          "file": "literals/01-adapter-io__src__compose.L164-L180.ts",
+          "lines": [
+            164,
+            180
+          ],
+          "bytes_half_open": [
+            11336,
+            12608
+          ],
+          "bytes": 1272,
+          "sha256": "a5cba46213e99f54f3d0d87775f90d2189938feffe7a8399782b2e66314fb056",
+          "selected_span": [
+            164,
+            180
+          ]
+        },
+        {
+          "file": "literals/01-adapter-io__src__compose.L237-L320.ts",
+          "lines": [
+            237,
+            320
+          ],
+          "bytes_half_open": [
+            17809,
+            24072
+          ],
+          "bytes": 6263,
+          "sha256": "8421af61a176671adb9a79b8a6c34ab24e578bf7b81505e1e85bced0b61cd7e2",
+          "selected_span": [
+            237,
+            320
+          ]
+        },
+        {
+          "file": "literals/01-adapter-io__src__compose.L352-L415.ts",
+          "lines": [
+            352,
+            415
+          ],
+          "bytes_half_open": [
+            26370,
+            31012
+          ],
+          "bytes": 4642,
+          "sha256": "7e31c87bc69d79f8a84ba1538bac213637754baf9628c3f469a2f0942140f66a",
+          "selected_span": [
+            352,
+            415
+          ]
+        },
+        {
+          "file": "literals/01-adapter-io__src__compose.L459-L594.ts",
+          "lines": [
+            459,
+            594
+          ],
+          "bytes_half_open": [
+            34568,
+            44622
+          ],
+          "bytes": 10054,
+          "sha256": "d429696754d667e9f60f3ede5021420bcc42bbf2aa7012cb341de835cfb523d0",
+          "selected_span": [
+            459,
+            594
+          ]
+        }
+      ],
+      "runtime_manifest_entry": {
+        "key": "adapter/compose.ts",
+        "json_pointer": "/adapter~1compose.ts",
+        "value": "67f656ca04776648f53cfed6cbeb8e153aa52fa0105592efc19d9b8bab51e81a",
+        "exact_match": true
+      }
+    },
+    {
+      "id": "ENF-02",
+      "source_path": "modules/atlas/packages/adapter-io/src/wire.ts",
+      "group": "ASSEMBLER",
+      "full_bytes": 41319,
+      "full_sha256": "2f5a7c4572a31ecfb0aaab25113cbfacdae6cc1c7bd6bf3d2a15de419c619e72",
+      "full_git_blob_sha1": "b3d5a39a5287145589ee635278eed0ee0bb53926",
+      "full_lines": 556,
+      "selected_spans": [
+        [
+          1,
+          2
+        ],
+        [
+          135,
+          249
+        ],
+        [
+          259,
+          556
+        ]
+      ],
+      "omitted_line_spans": [
+        [
+          3,
+          134
+        ],
+        [
+          250,
+          258
+        ]
+      ],
+      "complete_source_delivered": false,
+      "context": "WireConfig context and complete assembleHandler function: direct entry gate, generic read store, emit/link legs, node lookup and final operation restriction.",
+      "parts": [
+        {
+          "file": "literals/02-adapter-io__src__wire.L001-L002.ts",
+          "lines": [
+            1,
+            2
+          ],
+          "bytes_half_open": [
+            0,
+            197
+          ],
+          "bytes": 197,
+          "sha256": "f5afbc23273b9ecbdf907a03926fec459057ba8806baa3fe1e2469b809be23d3",
+          "selected_span": [
+            1,
+            2
+          ]
+        },
+        {
+          "file": "literals/02-adapter-io__src__wire.L135-L249.ts",
+          "lines": [
+            135,
+            249
+          ],
+          "bytes_half_open": [
+            9193,
+            18485
+          ],
+          "bytes": 9292,
+          "sha256": "54421ffa55e62f66dcc8670aba08fa25e7e49806c506dbedacf9ff8cdcc850cc",
+          "selected_span": [
+            135,
+            249
+          ]
+        },
+        {
+          "file": "literals/02-adapter-io__src__wire.L259-L556.ts",
+          "lines": [
+            259,
+            556
+          ],
+          "bytes_half_open": [
+            19189,
+            41319
+          ],
+          "bytes": 22130,
+          "sha256": "9f9b09331a5ec7c9656bc05e65b056834ffd8b348365d0a50871bf2438d36eda",
+          "selected_span": [
+            259,
+            556
+          ]
+        }
+      ],
+      "runtime_manifest_entry": {
+        "key": "adapter/wire.ts",
+        "json_pointer": "/adapter~1wire.ts",
+        "value": "2f5a7c4572a31ecfb0aaab25113cbfacdae6cc1c7bd6bf3d2a15de419c619e72",
+        "exact_match": true
+      }
+    },
+    {
+      "id": "ENF-03",
+      "source_path": "modules/atlas/packages/adapter-io/src/ownership-access.ts",
+      "group": "READER",
+      "full_bytes": 4582,
+      "full_sha256": "b7c401180b3e9f6d634e6c2de0bb920751dcb2a0072887902cd6e1e9ccd60308",
+      "full_git_blob_sha1": "d1fbb41a7c009f9a0709ba29af601d6424c2c008",
+      "full_lines": 75,
+      "selected_spans": [
+        [
+          1,
+          75
+        ]
+      ],
+      "omitted_line_spans": [],
+      "complete_source_delivered": true,
+      "context": "Complete createOwnershipAccess, including published manifest selection before reader dispatch and read/index/body budget charges.",
+      "parts": [
+        {
+          "file": "literals/03-adapter-io__src__ownership-access.L001-L075.ts",
+          "lines": [
+            1,
+            75
+          ],
+          "bytes_half_open": [
+            0,
+            4582
+          ],
+          "bytes": 4582,
+          "sha256": "b7c401180b3e9f6d634e6c2de0bb920751dcb2a0072887902cd6e1e9ccd60308",
+          "selected_span": [
+            1,
+            75
+          ]
+        }
+      ],
+      "runtime_manifest_entry": {
+        "key": "adapter/ownership-access.ts",
+        "json_pointer": "/adapter~1ownership-access.ts",
+        "value": "b7c401180b3e9f6d634e6c2de0bb920751dcb2a0072887902cd6e1e9ccd60308",
+        "exact_match": true
+      }
+    },
+    {
+      "id": "ENF-04",
+      "source_path": "modules/atlas/packages/adapter-io/src/ownership-attachment.ts",
+      "group": "ATTACHMENT",
+      "full_bytes": 3247,
+      "full_sha256": "924b0e058b1577d326efba827a863c5dba35c7dc5baa568c37e2e84d73da1b0f",
+      "full_git_blob_sha1": "538fdc7c8356c2f4f5800131b9663435e6206f83",
+      "full_lines": 52,
+      "selected_spans": [
+        [
+          1,
+          52
+        ]
+      ],
+      "omitted_line_spans": [],
+      "complete_source_delivered": true,
+      "context": "Complete attachment refusal, exact manifest binding and required-entry traversal.",
+      "parts": [
+        {
+          "file": "literals/04-adapter-io__src__ownership-attachment.L001-L052.ts",
+          "lines": [
+            1,
+            52
+          ],
+          "bytes_half_open": [
+            0,
+            3247
+          ],
+          "bytes": 3247,
+          "sha256": "924b0e058b1577d326efba827a863c5dba35c7dc5baa568c37e2e84d73da1b0f",
+          "selected_span": [
+            1,
+            52
+          ]
+        }
+      ],
+      "runtime_manifest_entry": {
+        "key": "adapter/ownership-attachment.ts",
+        "json_pointer": "/adapter~1ownership-attachment.ts",
+        "value": "924b0e058b1577d326efba827a863c5dba35c7dc5baa568c37e2e84d73da1b0f",
+        "exact_match": true
+      }
+    },
+    {
+      "id": "ENF-05",
+      "source_path": "modules/atlas/packages/adapter-io/src/evaluation-read-budget.ts",
+      "group": "BUDGET",
+      "full_bytes": 2548,
+      "full_sha256": "83183525ba94a45128e777dbe6542151beb70a9db27c03b871dd787eeafb2d83",
+      "full_git_blob_sha1": "5add31b2c957ed0ff28820ee01cf2e465d914f5c",
+      "full_lines": 32,
+      "selected_spans": [
+        [
+          1,
+          32
+        ]
+      ],
+      "omitted_line_spans": [],
+      "complete_source_delivered": true,
+      "context": "Complete persistent ledger charging, lock, identity/limit validation and exclusive next-file write.",
+      "parts": [
+        {
+          "file": "literals/05-adapter-io__src__evaluation-read-budget.L001-L032.ts",
+          "lines": [
+            1,
+            32
+          ],
+          "bytes_half_open": [
+            0,
+            2548
+          ],
+          "bytes": 2548,
+          "sha256": "83183525ba94a45128e777dbe6542151beb70a9db27c03b871dd787eeafb2d83",
+          "selected_span": [
+            1,
+            32
+          ]
+        }
+      ],
+      "runtime_manifest_entry": {
+        "key": "adapter/evaluation-read-budget.ts",
+        "json_pointer": "/adapter~1evaluation-read-budget.ts",
+        "value": "83183525ba94a45128e777dbe6542151beb70a9db27c03b871dd787eeafb2d83",
+        "exact_match": true
+      }
+    },
+    {
+      "id": "ENF-06",
+      "source_path": "modules/atlas/packages/adapter-io/src/governed-emit.ts",
+      "group": "EMIT",
+      "full_bytes": 33517,
+      "full_sha256": "ae1c8d39a315a109772eb1068e8e5bd835408f341d520265662108cae9d8d3c5",
+      "full_git_blob_sha1": "4323013b646bbc8ea0d5f7d6cfae359b861606e9",
+      "full_lines": 429,
+      "selected_spans": [
+        [
+          1,
+          4
+        ],
+        [
+          140,
+          429
+        ]
+      ],
+      "omitted_line_spans": [
+        [
+          5,
+          139
+        ]
+      ],
+      "complete_source_delivered": false,
+      "context": "Dependency context and complete createGovernedEmit. Phase guards precede special emit branches and recur inside projection commit.",
+      "parts": [
+        {
+          "file": "literals/06-adapter-io__src__governed-emit.L001-L004.ts",
+          "lines": [
+            1,
+            4
+          ],
+          "bytes_half_open": [
+            0,
+            308
+          ],
+          "bytes": 308,
+          "sha256": "40a01d6cb19f1d6d501a8cd64b582f361929ca0f7967e8674607acd7632a6cfd",
+          "selected_span": [
+            1,
+            4
+          ]
+        },
+        {
+          "file": "literals/06-adapter-io__src__governed-emit.L140-L429.ts",
+          "lines": [
+            140,
+            429
+          ],
+          "bytes_half_open": [
+            11671,
+            33517
+          ],
+          "bytes": 21846,
+          "sha256": "8837308e174cf1faf0b1558bc26f43f9cd1e6251879cdfa97b06f5fce1c48b13",
+          "selected_span": [
+            140,
+            429
+          ]
+        }
+      ],
+      "runtime_manifest_entry": {
+        "key": "adapter/governed-emit.ts",
+        "json_pointer": "/adapter~1governed-emit.ts",
+        "value": "ae1c8d39a315a109772eb1068e8e5bd835408f341d520265662108cae9d8d3c5",
+        "exact_match": true
+      }
+    },
+    {
+      "id": "ENF-07",
+      "source_path": "modules/atlas/packages/adapter-io/src/governed-link.ts",
+      "group": "LINK",
+      "full_bytes": 32327,
+      "full_sha256": "39935032f318fb2d0dc28ab8e9f37bd3fa3faaade9b41b131fdfb28873fb807b",
+      "full_git_blob_sha1": "f54e86fbf0c1134c4455ce72142eb9c1d3479e2a",
+      "full_lines": 413,
+      "selected_spans": [
+        [
+          1,
+          2
+        ],
+        [
+          231,
+          413
+        ]
+      ],
+      "omitted_line_spans": [
+        [
+          3,
+          230
+        ]
+      ],
+      "complete_source_delivered": false,
+      "context": "Complete createGovernedLink, with refusal before dispatch and inside commit.",
+      "parts": [
+        {
+          "file": "literals/07-adapter-io__src__governed-link.L001-L002.ts",
+          "lines": [
+            1,
+            2
+          ],
+          "bytes_half_open": [
+            0,
+            129
+          ],
+          "bytes": 129,
+          "sha256": "47e1bbefa923bb43fddc1aebde4813a770df6dee0370246c00b50b61456ad1f4",
+          "selected_span": [
+            1,
+            2
+          ]
+        },
+        {
+          "file": "literals/07-adapter-io__src__governed-link.L231-L413.ts",
+          "lines": [
+            231,
+            413
+          ],
+          "bytes_half_open": [
+            18382,
+            32327
+          ],
+          "bytes": 13945,
+          "sha256": "a5d9b297181c4dec95c7053d8a01015d47d6530e45bbb438663c859df456e1da",
+          "selected_span": [
+            231,
+            413
+          ]
+        }
+      ],
+      "runtime_manifest_entry": {
+        "key": "adapter/governed-link.ts",
+        "json_pointer": "/adapter~1governed-link.ts",
+        "value": "39935032f318fb2d0dc28ab8e9f37bd3fa3faaade9b41b131fdfb28873fb807b",
+        "exact_match": true
+      }
+    },
+    {
+      "id": "ENF-08",
+      "source_path": "modules/atlas/packages/adapter-io/src/governed-promote.ts",
+      "group": "PROMOTE",
+      "full_bytes": 15072,
+      "full_sha256": "cb6da6205e43b77e8c9d25b6c8de4c1032a23b7ef40326e8cafb1d520684c203",
+      "full_git_blob_sha1": "150cc3f9a0523e5e506e96ba68075d17436d3955",
+      "full_lines": 222,
+      "selected_spans": [
+        [
+          1,
+          1
+        ],
+        [
+          147,
+          222
+        ]
+      ],
+      "omitted_line_spans": [
+        [
+          2,
+          146
+        ]
+      ],
+      "complete_source_delivered": false,
+      "context": "Complete createGovernedPromote: store check before staging access or downstream emits.",
+      "parts": [
+        {
+          "file": "literals/08-adapter-io__src__governed-promote.L001-L001.ts",
+          "lines": [
+            1,
+            1
+          ],
+          "bytes_half_open": [
+            0,
+            76
+          ],
+          "bytes": 76,
+          "sha256": "53ab115f63edfe8f9e41829f973b60cbe23f23a018396487ea68ece6138a585d",
+          "selected_span": [
+            1,
+            1
+          ]
+        },
+        {
+          "file": "literals/08-adapter-io__src__governed-promote.L147-L222.ts",
+          "lines": [
+            147,
+            222
+          ],
+          "bytes_half_open": [
+            11055,
+            15072
+          ],
+          "bytes": 4017,
+          "sha256": "c68445c44d56aa58805a3c15abf180ff6e97166155f4d4b7ce5132ade6bc72a0",
+          "selected_span": [
+            147,
+            222
+          ]
+        }
+      ],
+      "runtime_manifest_entry": {
+        "key": "adapter/governed-promote.ts",
+        "json_pointer": "/adapter~1governed-promote.ts",
+        "value": "cb6da6205e43b77e8c9d25b6c8de4c1032a23b7ef40326e8cafb1d520684c203",
+        "exact_match": true
+      }
+    },
+    {
+      "id": "ENF-09",
+      "source_path": "modules/atlas/packages/adapter-io/src/check-source.ts",
+      "group": "CHECK",
+      "full_bytes": 2384,
+      "full_sha256": "4b65d7dbf4d2cced051791f3d383b7b6f3340964db3e24e546ecb1fdbe21d827",
+      "full_git_blob_sha1": "ebed95e59b1518b29b49d85fa572114ea166d754",
+      "full_lines": 37,
+      "selected_spans": [
+        [
+          1,
+          37
+        ]
+      ],
+      "omitted_line_spans": [],
+      "complete_source_delivered": true,
+      "context": "Complete buildCheckPort adapter to runGateChain.",
+      "parts": [
+        {
+          "file": "literals/09-adapter-io__src__check-source.L001-L037.ts",
+          "lines": [
+            1,
+            37
+          ],
+          "bytes_half_open": [
+            0,
+            2384
+          ],
+          "bytes": 2384,
+          "sha256": "4b65d7dbf4d2cced051791f3d383b7b6f3340964db3e24e546ecb1fdbe21d827",
+          "selected_span": [
+            1,
+            37
+          ]
+        }
+      ],
+      "runtime_manifest_entry": {
+        "key": "adapter/check-source.ts",
+        "json_pointer": "/adapter~1check-source.ts",
+        "value": "4b65d7dbf4d2cced051791f3d383b7b6f3340964db3e24e546ecb1fdbe21d827",
+        "exact_match": true
+      }
+    },
+    {
+      "id": "ENF-10",
+      "source_path": "modules/atlas/packages/adapter-io/src/governed-emit-gates.ts",
+      "group": "CHECK",
+      "full_bytes": 22439,
+      "full_sha256": "ab549fac50064077b022e96c5882edbc86fe68b0769597cdefe1855b954c8eba",
+      "full_git_blob_sha1": "d1759b2c20a94b87de1db51e1351907807575e83",
+      "full_lines": 391,
+      "selected_spans": [
+        [
+          1,
+          1
+        ],
+        [
+          58,
+          58
+        ],
+        [
+          304,
+          391
+        ]
+      ],
+      "omitted_line_spans": [
+        [
+          2,
+          57
+        ],
+        [
+          59,
+          303
+        ]
+      ],
+      "complete_source_delivered": false,
+      "context": "GateChainDeps and complete runGateChain with ownershipAttachmentRefusal.",
+      "parts": [
+        {
+          "file": "literals/10-adapter-io__src__governed-emit-gates.L001-L001.ts",
+          "lines": [
+            1,
+            1
+          ],
+          "bytes_half_open": [
+            0,
+            73
+          ],
+          "bytes": 73,
+          "sha256": "18d11783676c3be25aeebe53b740165370e721befd7ddbe33c1a400499d1f475",
+          "selected_span": [
+            1,
+            1
+          ]
+        },
+        {
+          "file": "literals/10-adapter-io__src__governed-emit-gates.L058-L058.ts",
+          "lines": [
+            58,
+            58
+          ],
+          "bytes_half_open": [
+            4685,
+            4756
+          ],
+          "bytes": 71,
+          "sha256": "dd360b38f42240517a15942f487460b0b96d8113f9670a3ad883bdac551f18d9",
+          "selected_span": [
+            58,
+            58
+          ]
+        },
+        {
+          "file": "literals/10-adapter-io__src__governed-emit-gates.L304-L391.ts",
+          "lines": [
+            304,
+            391
+          ],
+          "bytes_half_open": [
+            18730,
+            22439
+          ],
+          "bytes": 3709,
+          "sha256": "e135583c657440d68a595498253ccb78d4fe979c216c8f42c02ae18145bffdf0",
+          "selected_span": [
+            304,
+            391
+          ]
+        }
+      ],
+      "runtime_manifest_entry": {
+        "key": "adapter/governed-emit-gates.ts",
+        "json_pointer": "/adapter~1governed-emit-gates.ts",
+        "value": "ab549fac50064077b022e96c5882edbc86fe68b0769597cdefe1855b954c8eba",
+        "exact_match": true
+      }
+    },
+    {
+      "id": "ENF-11",
+      "source_path": "modules/atlas/packages/adapter-io/src/store.ts",
+      "group": "STORE_IDENTITY",
+      "full_bytes": 22352,
+      "full_sha256": "bd4bd82db6fef939920af834f643da53f8049bbd59066d7fe27315db602efd80",
+      "full_git_blob_sha1": "2679bc965f9a7e1724177b25e76fcddfa8509a10",
+      "full_lines": 338,
+      "selected_spans": [
+        [
+          1,
+          1
+        ],
+        [
+          181,
+          188
+        ],
+        [
+          302,
+          331
+        ]
+      ],
+      "omitted_line_spans": [
+        [
+          2,
+          180
+        ],
+        [
+          189,
+          301
+        ],
+        [
+          332,
+          338
+        ]
+      ],
+      "complete_source_delivered": false,
+      "context": "Factory entry and method/registration tail binding returned store to casPath. Middle CAS methods omitted.",
+      "parts": [
+        {
+          "file": "literals/11-adapter-io__src__store.L001-L001.ts",
+          "lines": [
+            1,
+            1
+          ],
+          "bytes_half_open": [
+            0,
+            75
+          ],
+          "bytes": 75,
+          "sha256": "658816f4861ca839b144fc29a99245c2721054dcbd0992053e0010cb447f225f",
+          "selected_span": [
+            1,
+            1
+          ]
+        },
+        {
+          "file": "literals/11-adapter-io__src__store.L181-L188.ts",
+          "lines": [
+            181,
+            188
+          ],
+          "bytes_half_open": [
+            12566,
+            12939
+          ],
+          "bytes": 373,
+          "sha256": "346bc66fdbc04c8709e0bbad17ec8864bdee9c6b7bfa78a046ef0793cd0e6df2",
+          "selected_span": [
+            181,
+            188
+          ]
+        },
+        {
+          "file": "literals/11-adapter-io__src__store.L302-L331.ts",
+          "lines": [
+            302,
+            331
+          ],
+          "bytes_half_open": [
+            20799,
+            21923
+          ],
+          "bytes": 1124,
+          "sha256": "cf52f071a2a198ea1998b30ec4d725d182c24804b73c5ad3705b4ede38c74afb",
+          "selected_span": [
+            302,
+            331
+          ]
+        }
+      ],
+      "runtime_manifest_entry": {
+        "key": "adapter/store.ts",
+        "json_pointer": "/adapter~1store.ts",
+        "value": "bd4bd82db6fef939920af834f643da53f8049bbd59066d7fe27315db602efd80",
+        "exact_match": true
+      }
+    },
+    {
+      "id": "ENF-12",
+      "source_path": "modules/atlas/packages/adapter-io/src/knowledge-log.ts",
+      "group": "LOGGING",
+      "full_bytes": 8532,
+      "full_sha256": "88dc07f064acec3f48d5fef2a738714d10ed29dcb4ff004bf9dd76d9f470ea4c",
+      "full_git_blob_sha1": "f5d073bf87c5120b5458bb8c0747ab8ca192ca19",
+      "full_lines": 165,
+      "selected_spans": [
+        [
+          1,
+          165
+        ]
+      ],
+      "omitted_line_spans": [],
+      "complete_source_delivered": true,
+      "context": "Complete public log entry and withKnowledgeLog implementation, including capability/store checks and append propagation.",
+      "parts": [
+        {
+          "file": "literals/12-adapter-io__src__knowledge-log.L001-L165.ts",
+          "lines": [
+            1,
+            165
+          ],
+          "bytes_half_open": [
+            0,
+            8532
+          ],
+          "bytes": 8532,
+          "sha256": "88dc07f064acec3f48d5fef2a738714d10ed29dcb4ff004bf9dd76d9f470ea4c",
+          "selected_span": [
+            1,
+            165
+          ]
+        }
+      ],
+      "runtime_manifest_entry": {
+        "key": "adapter/knowledge-log.ts",
+        "json_pointer": "/adapter~1knowledge-log.ts",
+        "value": "88dc07f064acec3f48d5fef2a738714d10ed29dcb4ff004bf9dd76d9f470ea4c",
+        "exact_match": true
+      }
+    },
+    {
+      "id": "ENF-13",
+      "source_path": "modules/atlas/packages/adapter-io/src/knowledge-replay.ts",
+      "group": "REPLAY",
+      "full_bytes": 6397,
+      "full_sha256": "d12558a818f0c8e1129b84b51b71830a09d38f82a86ad2a0a9db846e8b5c8644",
+      "full_git_blob_sha1": "11fa9b0024d32b4fd3c4ab5b8e5bb820083107b0",
+      "full_lines": 120,
+      "selected_spans": [
+        [
+          1,
+          120
+        ]
+      ],
+      "omitted_line_spans": [],
+      "complete_source_delivered": true,
+      "context": "Complete replayKnowledge and assertNoOperationalEvaluationReplay, including staging and generic visibility filtering.",
+      "parts": [
+        {
+          "file": "literals/13-adapter-io__src__knowledge-replay.L001-L120.ts",
+          "lines": [
+            1,
+            120
+          ],
+          "bytes_half_open": [
+            0,
+            6397
+          ],
+          "bytes": 6397,
+          "sha256": "d12558a818f0c8e1129b84b51b71830a09d38f82a86ad2a0a9db846e8b5c8644",
+          "selected_span": [
+            1,
+            120
+          ]
+        }
+      ],
+      "runtime_manifest_entry": {
+        "key": "adapter/knowledge-replay.ts",
+        "json_pointer": "/adapter~1knowledge-replay.ts",
+        "value": "d12558a818f0c8e1129b84b51b71830a09d38f82a86ad2a0a9db846e8b5c8644",
+        "exact_match": true
+      }
+    },
+    {
+      "id": "ENF-14",
+      "source_path": "modules/atlas/packages/adapter-io/src/own-export.ts",
+      "group": "OWN_EXPORT",
+      "full_bytes": 4694,
+      "full_sha256": "f164ef835caeaf6d555e40815141c6815a9ea2eccf0d03b1780567a6270a4b8c",
+      "full_git_blob_sha1": "4d2dff4fe2096072384cfb9f1278bcc88142b0ca",
+      "full_lines": 90,
+      "selected_spans": [
+        [
+          1,
+          90
+        ]
+      ],
+      "omitted_line_spans": [],
+      "complete_source_delivered": true,
+      "context": "Complete own snapshot builder, including refusal before source/own reads.",
+      "parts": [
+        {
+          "file": "literals/14-adapter-io__src__own-export.L001-L090.ts",
+          "lines": [
+            1,
+            90
+          ],
+          "bytes_half_open": [
+            0,
+            4694
+          ],
+          "bytes": 4694,
+          "sha256": "f164ef835caeaf6d555e40815141c6815a9ea2eccf0d03b1780567a6270a4b8c",
+          "selected_span": [
+            1,
+            90
+          ]
+        }
+      ],
+      "runtime_manifest_entry": {
+        "key": "adapter/own-export.ts",
+        "json_pointer": "/adapter~1own-export.ts",
+        "value": "f164ef835caeaf6d555e40815141c6815a9ea2eccf0d03b1780567a6270a4b8c",
+        "exact_match": true
+      }
+    },
+    {
+      "id": "ENF-15",
+      "source_path": "modules/atlas/packages/adapter-io/src/okf-store.ts",
+      "group": "BULK_TRANSFER",
+      "full_bytes": 6653,
+      "full_sha256": "9b403de9b2f57e0c214902b7852bb5d8f8dbb4eaa100e657f2e307462282760e",
+      "full_git_blob_sha1": "f6f26055e8d825d0dace0839f1238750cb4994ef",
+      "full_lines": 136,
+      "selected_spans": [
+        [
+          1,
+          136
+        ]
+      ],
+      "omitted_line_spans": [],
+      "complete_source_delivered": true,
+      "context": "Complete marker/payload preflight and bulk export/import functions.",
+      "parts": [
+        {
+          "file": "literals/15-adapter-io__src__okf-store.L001-L136.ts",
+          "lines": [
+            1,
+            136
+          ],
+          "bytes_half_open": [
+            0,
+            6653
+          ],
+          "bytes": 6653,
+          "sha256": "9b403de9b2f57e0c214902b7852bb5d8f8dbb4eaa100e657f2e307462282760e",
+          "selected_span": [
+            1,
+            136
+          ]
+        }
+      ],
+      "runtime_manifest_entry": {
+        "key": "adapter/okf-store.ts",
+        "json_pointer": "/adapter~1okf-store.ts",
+        "value": "9b403de9b2f57e0c214902b7852bb5d8f8dbb4eaa100e657f2e307462282760e",
+        "exact_match": true
+      }
+    },
+    {
+      "id": "ENF-16",
+      "source_path": "modules/atlas/packages/cli/src/okf-cli.ts",
+      "group": "BULK_TRANSFER",
+      "full_bytes": 8715,
+      "full_sha256": "dc0899c0c808107ca60505abb609fc2f9c149c561b1148b3cb55bc945222ca59",
+      "full_git_blob_sha1": "9a5fc55e212909c3c98b54d5b5f3d8008f6ceba6",
+      "full_lines": 166,
+      "selected_spans": [
+        [
+          1,
+          79
+        ],
+        [
+          96,
+          152
+        ]
+      ],
+      "omitted_line_spans": [
+        [
+          80,
+          95
+        ],
+        [
+          153,
+          166
+        ]
+      ],
+      "complete_source_delivered": false,
+      "context": "Imports/error helper and complete runOkfExport/runOkfImport callers. Success rendering outside selectors omitted.",
+      "parts": [
+        {
+          "file": "literals/16-cli__src__okf-cli.L001-L079.ts",
+          "lines": [
+            1,
+            79
+          ],
+          "bytes_half_open": [
+            0,
+            4964
+          ],
+          "bytes": 4964,
+          "sha256": "b05dc6c58278f57fabfbde43d657aa9b2a9748ce38204f8a172b4fac5cb50699",
+          "selected_span": [
+            1,
+            79
+          ]
+        },
+        {
+          "file": "literals/16-cli__src__okf-cli.L096-L152.ts",
+          "lines": [
+            96,
+            152
+          ],
+          "bytes_half_open": [
+            5599,
+            7995
+          ],
+          "bytes": 2396,
+          "sha256": "4c2d1188259e5975d24fbc2db366d624808087e91991213fe7b613a293e1d831",
+          "selected_span": [
+            96,
+            152
+          ]
+        }
+      ],
+      "runtime_manifest_entry": null,
+      "identity_limit": "No direct TypeScript entry in the existing runtime identity. See separate source identity provenance, where supplied.",
+      "source_identity_receipt": {
+        "path": "review121-evaluation/supplement-01/historical-runtime-evidence/cli-source-identity.json",
+        "matched_refs": [
+          "db9b4235022c4df32fe3bfd4faeea8adcd69abb7",
+          "34da8aa2aa2685324894aa3f8c52cfcf6d525b12"
+        ],
+        "matches_local_bytes": true,
+        "limit": "Source identity only. CLI remains outside the 1172 runtime entries; no execution/build equivalence is inferred."
+      }
+    },
+    {
+      "id": "ENF-17",
+      "source_path": "modules/atlas/packages/adapter-io/src/surface/read-store.ts",
+      "group": "UI",
+      "full_bytes": 10621,
+      "full_sha256": "4cc82e054609fde074cc8bdc8c0117b6136a5a4e564a2f8d9463db5b11005c6b",
+      "full_git_blob_sha1": "c4442d4d56964805353abfdffb6b7f3dc1c54158",
+      "full_lines": 245,
+      "selected_spans": [
+        [
+          1,
+          245
+        ]
+      ],
+      "omitted_line_spans": [],
+      "complete_source_delivered": true,
+      "context": "Complete UI store-reading preflight, including cached StoreFiles rechecks.",
+      "parts": [
+        {
+          "file": "literals/17-adapter-io__src__surface__read-store.L001-L245.ts",
+          "lines": [
+            1,
+            245
+          ],
+          "bytes_half_open": [
+            0,
+            10621
+          ],
+          "bytes": 10621,
+          "sha256": "4cc82e054609fde074cc8bdc8c0117b6136a5a4e564a2f8d9463db5b11005c6b",
+          "selected_span": [
+            1,
+            245
+          ]
+        }
+      ],
+      "runtime_manifest_entry": {
+        "key": "adapter/surface/read-store.ts",
+        "json_pointer": "/adapter~1surface~1read-store.ts",
+        "value": "4cc82e054609fde074cc8bdc8c0117b6136a5a4e564a2f8d9463db5b11005c6b",
+        "exact_match": true
+      }
+    },
+    {
+      "id": "ENF-18",
+      "source_path": "modules/atlas/packages/adapter-io/src/surface/index.ts",
+      "group": "UI",
+      "full_bytes": 11767,
+      "full_sha256": "cfde045db0c14c733f9947e5509ccbca60a284de316606c1880e0218a41997b0",
+      "full_git_blob_sha1": "d6f6468cf2ba6986a491dfda7077df4890adf294",
+      "full_lines": 280,
+      "selected_spans": [
+        [
+          136,
+          186
+        ]
+      ],
+      "omitted_line_spans": [
+        [
+          1,
+          135
+        ],
+        [
+          187,
+          280
+        ]
+      ],
+      "complete_source_delivered": false,
+      "context": "Complete openSurface factory and snapshot function; the wrapper preflights each listed public method.",
+      "parts": [
+        {
+          "file": "literals/18-adapter-io__src__surface__index.L136-L186.ts",
+          "lines": [
+            136,
+            186
+          ],
+          "bytes_half_open": [
+            5244,
+            7586
+          ],
+          "bytes": 2342,
+          "sha256": "f2d2013a1698ae3ba79f915bcfee6f82f5e56fe6ad0b044dd2875f741bbf4f1d",
+          "selected_span": [
+            136,
+            186
+          ]
+        }
+      ],
+      "runtime_manifest_entry": {
+        "key": "adapter/surface/index.ts",
+        "json_pointer": "/adapter~1surface~1index.ts",
+        "value": "cfde045db0c14c733f9947e5509ccbca60a284de316606c1880e0218a41997b0",
+        "exact_match": true
+      }
+    },
+    {
+      "id": "ENF-19",
+      "source_path": "modules/atlas/packages/adapter-io/src/memory-emit.ts",
+      "group": "PUBLIC_WRITERS",
+      "full_bytes": 14899,
+      "full_sha256": "ace68e6fd19d921874bd959d651ee15bec29e0c8f5b4ccd952bc45c6e5bf1661",
+      "full_git_blob_sha1": "0767cf4ef0ef8e8ab632ffd49c7358e7eb6a624d",
+      "full_lines": 280,
+      "selected_spans": [
+        [
+          1,
+          280
+        ]
+      ],
+      "omitted_line_spans": [],
+      "complete_source_delivered": true,
+      "context": "Complete emitter: phase checks before processing and after scanning, and shared memory phase helper.",
+      "parts": [
+        {
+          "file": "literals/19-adapter-io__src__memory-emit.L001-L280.ts",
+          "lines": [
+            1,
+            280
+          ],
+          "bytes_half_open": [
+            0,
+            14899
+          ],
+          "bytes": 14899,
+          "sha256": "ace68e6fd19d921874bd959d651ee15bec29e0c8f5b4ccd952bc45c6e5bf1661",
+          "selected_span": [
+            1,
+            280
+          ]
+        }
+      ],
+      "runtime_manifest_entry": {
+        "key": "adapter/memory-emit.ts",
+        "json_pointer": "/adapter~1memory-emit.ts",
+        "value": "ace68e6fd19d921874bd959d651ee15bec29e0c8f5b4ccd952bc45c6e5bf1661",
+        "exact_match": true
+      }
+    },
+    {
+      "id": "ENF-20",
+      "source_path": "modules/atlas/packages/adapter-io/src/memory-store.ts",
+      "group": "PUBLIC_WRITERS",
+      "full_bytes": 4758,
+      "full_sha256": "4f21a3e38c49f6c618810a2696e650cd67f30729a004d8d373a873d583129508",
+      "full_git_blob_sha1": "19af6ece51e52b589fbb82c3ed0a82cb2a83e487",
+      "full_lines": 77,
+      "selected_spans": [
+        [
+          1,
+          77
+        ]
+      ],
+      "omitted_line_spans": [],
+      "complete_source_delivered": true,
+      "context": "Complete durable memory store with append checks.",
+      "parts": [
+        {
+          "file": "literals/20-adapter-io__src__memory-store.L001-L077.ts",
+          "lines": [
+            1,
+            77
+          ],
+          "bytes_half_open": [
+            0,
+            4758
+          ],
+          "bytes": 4758,
+          "sha256": "4f21a3e38c49f6c618810a2696e650cd67f30729a004d8d373a873d583129508",
+          "selected_span": [
+            1,
+            77
+          ]
+        }
+      ],
+      "runtime_manifest_entry": {
+        "key": "adapter/memory-store.ts",
+        "json_pointer": "/adapter~1memory-store.ts",
+        "value": "4f21a3e38c49f6c618810a2696e650cd67f30729a004d8d373a873d583129508",
+        "exact_match": true
+      }
+    },
+    {
+      "id": "ENF-21",
+      "source_path": "modules/atlas/packages/adapter-io/src/orientation-store.ts",
+      "group": "PUBLIC_WRITERS",
+      "full_bytes": 5533,
+      "full_sha256": "79db473cec8ab773790063f997e39de26bee6704b4516c053c6ac21fba331611",
+      "full_git_blob_sha1": "ae33c751faeeb75a6125934572ab715e0b3aac22",
+      "full_lines": 81,
+      "selected_spans": [
+        [
+          1,
+          81
+        ]
+      ],
+      "omitted_line_spans": [],
+      "complete_source_delivered": true,
+      "context": "Complete durable orientation store with append check.",
+      "parts": [
+        {
+          "file": "literals/21-adapter-io__src__orientation-store.L001-L081.ts",
+          "lines": [
+            1,
+            81
+          ],
+          "bytes_half_open": [
+            0,
+            5533
+          ],
+          "bytes": 5533,
+          "sha256": "79db473cec8ab773790063f997e39de26bee6704b4516c053c6ac21fba331611",
+          "selected_span": [
+            1,
+            81
+          ]
+        }
+      ],
+      "runtime_manifest_entry": {
+        "key": "adapter/orientation-store.ts",
+        "json_pointer": "/adapter~1orientation-store.ts",
+        "value": "79db473cec8ab773790063f997e39de26bee6704b4516c053c6ac21fba331611",
+        "exact_match": true
+      }
+    },
+    {
+      "id": "ENF-22",
+      "source_path": "modules/atlas/packages/adapter-io/src/territory-write.ts",
+      "group": "PUBLIC_WRITERS",
+      "full_bytes": 4233,
+      "full_sha256": "20692bffdc24946e5932cbf51282e5064da3169239a7c8c21b70ce9bc4a5b731",
+      "full_git_blob_sha1": "d78ff3990aab01c64258b4e50dc3d33b8857f7ee",
+      "full_lines": 76,
+      "selected_spans": [
+        [
+          1,
+          76
+        ]
+      ],
+      "omitted_line_spans": [],
+      "complete_source_delivered": true,
+      "context": "Complete territory writer: phase refusal before payload validation/persistence.",
+      "parts": [
+        {
+          "file": "literals/22-adapter-io__src__territory-write.L001-L076.ts",
+          "lines": [
+            1,
+            76
+          ],
+          "bytes_half_open": [
+            0,
+            4233
+          ],
+          "bytes": 4233,
+          "sha256": "20692bffdc24946e5932cbf51282e5064da3169239a7c8c21b70ce9bc4a5b731",
+          "selected_span": [
+            1,
+            76
+          ]
+        }
+      ],
+      "runtime_manifest_entry": {
+        "key": "adapter/territory-write.ts",
+        "json_pointer": "/adapter~1territory-write.ts",
+        "value": "20692bffdc24946e5932cbf51282e5064da3169239a7c8c21b70ce9bc4a5b731",
+        "exact_match": true
+      }
+    },
+    {
+      "id": "ENF-23",
+      "source_path": "modules/atlas/packages/adapter-io/src/context-log.ts",
+      "group": "PUBLIC_WRITERS",
+      "full_bytes": 8945,
+      "full_sha256": "c55654767293ec341a5124e286fc46c0156f448a990e5c10085a801aa1b32366",
+      "full_git_blob_sha1": "66a3c5313802b25a881f107ec5e72d4679917d02",
+      "full_lines": 204,
+      "selected_spans": [
+        [
+          19,
+          19
+        ],
+        [
+          66,
+          118
+        ]
+      ],
+      "omitted_line_spans": [
+        [
+          1,
+          18
+        ],
+        [
+          20,
+          65
+        ],
+        [
+          119,
+          204
+        ]
+      ],
+      "complete_source_delivered": false,
+      "context": "Guard import and complete exportContext.",
+      "parts": [
+        {
+          "file": "literals/23-adapter-io__src__context-log.L019-L019.ts",
+          "lines": [
+            19,
+            19
+          ],
+          "bytes_half_open": [
+            1148,
+            1229
+          ],
+          "bytes": 81,
+          "sha256": "f541fd3cd5c595526c25f6f9d408d427b77fdcf89bf22c3294d521037ee52ae0",
+          "selected_span": [
+            19,
+            19
+          ]
+        },
+        {
+          "file": "literals/23-adapter-io__src__context-log.L066-L118.ts",
+          "lines": [
+            66,
+            118
+          ],
+          "bytes_half_open": [
+            3269,
+            5310
+          ],
+          "bytes": 2041,
+          "sha256": "4e48351b28a83e83b17033e1d50e3f87fa49e1eb2c13f70c13b39a11abf4ca7a",
+          "selected_span": [
+            66,
+            118
+          ]
+        }
+      ],
+      "runtime_manifest_entry": {
+        "key": "adapter/context-log.ts",
+        "json_pointer": "/adapter~1context-log.ts",
+        "value": "c55654767293ec341a5124e286fc46c0156f448a990e5c10085a801aa1b32366",
+        "exact_match": true
+      }
+    },
+    {
+      "id": "ENF-24",
+      "source_path": "modules/atlas/packages/adapter-io/src/review-log.ts",
+      "group": "PUBLIC_WRITERS",
+      "full_bytes": 11923,
+      "full_sha256": "bcbd609b32f8cad42472279c786dce99a1682c668967e76aae4ea85749f9d570",
+      "full_git_blob_sha1": "b18745d3483f2b5d5291d0c135e9e661a09c2912",
+      "full_lines": 231,
+      "selected_spans": [
+        [
+          18,
+          18
+        ],
+        [
+          86,
+          100
+        ]
+      ],
+      "omitted_line_spans": [
+        [
+          1,
+          17
+        ],
+        [
+          19,
+          85
+        ],
+        [
+          101,
+          231
+        ]
+      ],
+      "complete_source_delivered": false,
+      "context": "Guard import and complete appendReview.",
+      "parts": [
+        {
+          "file": "literals/24-adapter-io__src__review-log.L018-L018.ts",
+          "lines": [
+            18,
+            18
+          ],
+          "bytes_half_open": [
+            1403,
+            1484
+          ],
+          "bytes": 81,
+          "sha256": "f541fd3cd5c595526c25f6f9d408d427b77fdcf89bf22c3294d521037ee52ae0",
+          "selected_span": [
+            18,
+            18
+          ]
+        },
+        {
+          "file": "literals/24-adapter-io__src__review-log.L086-L100.ts",
+          "lines": [
+            86,
+            100
+          ],
+          "bytes_half_open": [
+            4425,
+            5324
+          ],
+          "bytes": 899,
+          "sha256": "4fa5f88561eb010939986f9688f73036e4db9d92347f0312bc9ccc8433eb5ea0",
+          "selected_span": [
+            86,
+            100
+          ]
+        }
+      ],
+      "runtime_manifest_entry": {
+        "key": "adapter/review-log.ts",
+        "json_pointer": "/adapter~1review-log.ts",
+        "value": "bcbd609b32f8cad42472279c786dce99a1682c668967e76aae4ea85749f9d570",
+        "exact_match": true
+      }
+    },
+    {
+      "id": "ENF-25",
+      "source_path": "modules/atlas/packages/adapter-io/src/card-log.ts",
+      "group": "PUBLIC_WRITERS",
+      "full_bytes": 8303,
+      "full_sha256": "ef0ac237b55df0c7f6124efed26a03ebc2222e03e0ffe0fff23483ee09823296",
+      "full_git_blob_sha1": "92ffedd91c298d7a5c814a973a2feb04f2e70f27",
+      "full_lines": 184,
+      "selected_spans": [
+        [
+          15,
+          15
+        ],
+        [
+          65,
+          89
+        ]
+      ],
+      "omitted_line_spans": [
+        [
+          1,
+          14
+        ],
+        [
+          16,
+          64
+        ],
+        [
+          90,
+          184
+        ]
+      ],
+      "complete_source_delivered": false,
+      "context": "Guard import and complete appendCardEvent/appendAttempt. Generic append helper omitted.",
+      "parts": [
+        {
+          "file": "literals/25-adapter-io__src__card-log.L015-L015.ts",
+          "lines": [
+            15,
+            15
+          ],
+          "bytes_half_open": [
+            1003,
+            1084
+          ],
+          "bytes": 81,
+          "sha256": "f541fd3cd5c595526c25f6f9d408d427b77fdcf89bf22c3294d521037ee52ae0",
+          "selected_span": [
+            15,
+            15
+          ]
+        },
+        {
+          "file": "literals/25-adapter-io__src__card-log.L065-L089.ts",
+          "lines": [
+            65,
+            89
+          ],
+          "bytes_half_open": [
+            3030,
+            4198
+          ],
+          "bytes": 1168,
+          "sha256": "7745d2352e433bcfe4137d18aa0deca9e61087090e2c62ffc5d29e831056c719",
+          "selected_span": [
+            65,
+            89
+          ]
+        }
+      ],
+      "runtime_manifest_entry": {
+        "key": "adapter/card-log.ts",
+        "json_pointer": "/adapter~1card-log.ts",
+        "value": "ef0ac237b55df0c7f6124efed26a03ebc2222e03e0ffe0fff23483ee09823296",
+        "exact_match": true
+      }
+    },
+    {
+      "id": "ENF-26",
+      "source_path": "modules/atlas/packages/adapter-io/src/record-log.ts",
+      "group": "PUBLIC_WRITERS",
+      "full_bytes": 7451,
+      "full_sha256": "dabab90b9000ef008952f0b8ed3e6d9ae59665061e990f7bbcbb7b55606ad95c",
+      "full_git_blob_sha1": "ff77db4b46f46f9f95ca77ade2decb2a602db0c4",
+      "full_lines": 151,
+      "selected_spans": [
+        [
+          14,
+          14
+        ],
+        [
+          54,
+          76
+        ],
+        [
+          95,
+          123
+        ]
+      ],
+      "omitted_line_spans": [
+        [
+          1,
+          13
+        ],
+        [
+          15,
+          53
+        ],
+        [
+          77,
+          94
+        ],
+        [
+          124,
+          151
+        ]
+      ],
+      "complete_source_delivered": false,
+      "context": "Guard import and complete appendBoardEvent/appendLogbookEntry/appendMilestone.",
+      "parts": [
+        {
+          "file": "literals/26-adapter-io__src__record-log.L014-L014.ts",
+          "lines": [
+            14,
+            14
+          ],
+          "bytes_half_open": [
+            956,
+            1037
+          ],
+          "bytes": 81,
+          "sha256": "f541fd3cd5c595526c25f6f9d408d427b77fdcf89bf22c3294d521037ee52ae0",
+          "selected_span": [
+            14,
+            14
+          ]
+        },
+        {
+          "file": "literals/26-adapter-io__src__record-log.L054-L076.ts",
+          "lines": [
+            54,
+            76
+          ],
+          "bytes_half_open": [
+            2741,
+            3859
+          ],
+          "bytes": 1118,
+          "sha256": "e4de211b978081dd431abcdad2ae72f27719699edf71e2266f3a192de925d78a",
+          "selected_span": [
+            54,
+            76
+          ]
+        },
+        {
+          "file": "literals/26-adapter-io__src__record-log.L095-L123.ts",
+          "lines": [
+            95,
+            123
+          ],
+          "bytes_half_open": [
+            4536,
+            6271
+          ],
+          "bytes": 1735,
+          "sha256": "54f98bbce012e8563976e724599e4d6e590ba58fdd640074c9d2ea7b540e3466",
+          "selected_span": [
+            95,
+            123
+          ]
+        }
+      ],
+      "runtime_manifest_entry": {
+        "key": "adapter/record-log.ts",
+        "json_pointer": "/adapter~1record-log.ts",
+        "value": "dabab90b9000ef008952f0b8ed3e6d9ae59665061e990f7bbcbb7b55606ad95c",
+        "exact_match": true
+      }
+    },
+    {
+      "id": "ENF-27",
+      "source_path": "modules/atlas/packages/adapter-io/src/hits-log.ts",
+      "group": "PUBLIC_WRITERS",
+      "full_bytes": 12942,
+      "full_sha256": "78216d9c414aec4c1a366d99d45bca4a587b35b35f4bf4e79c2ba23b2df5f014",
+      "full_git_blob_sha1": "4a66132f338db7d076d797f3e80af565091ea38d",
+      "full_lines": 255,
+      "selected_spans": [
+        [
+          1,
+          1
+        ],
+        [
+          140,
+          230
+        ]
+      ],
+      "omitted_line_spans": [
+        [
+          2,
+          139
+        ],
+        [
+          231,
+          255
+        ]
+      ],
+      "complete_source_delivered": false,
+      "context": "Complete durableHits factory: append guard and hit/decay callers.",
+      "parts": [
+        {
+          "file": "literals/27-adapter-io__src__hits-log.L001-L001.ts",
+          "lines": [
+            1,
+            1
+          ],
+          "bytes_half_open": [
+            0,
+            81
+          ],
+          "bytes": 81,
+          "sha256": "f541fd3cd5c595526c25f6f9d408d427b77fdcf89bf22c3294d521037ee52ae0",
+          "selected_span": [
+            1,
+            1
+          ]
+        },
+        {
+          "file": "literals/27-adapter-io__src__hits-log.L140-L230.ts",
+          "lines": [
+            140,
+            230
+          ],
+          "bytes_half_open": [
+            8219,
+            12070
+          ],
+          "bytes": 3851,
+          "sha256": "1f37a8a49ab615aef5ce708ff4f99cf2ffdedacd78b63015aa7a4200806c4b78",
+          "selected_span": [
+            140,
+            230
+          ]
+        }
+      ],
+      "runtime_manifest_entry": {
+        "key": "adapter/hits-log.ts",
+        "json_pointer": "/adapter~1hits-log.ts",
+        "value": "78216d9c414aec4c1a366d99d45bca4a587b35b35f4bf4e79c2ba23b2df5f014",
+        "exact_match": true
+      }
+    },
+    {
+      "id": "ENF-28",
+      "source_path": "modules/atlas/packages/knowledge/test/ownership-evaluation.test.ts",
+      "group": "TEST",
+      "full_bytes": 11348,
+      "full_sha256": "b177cbd8a9956911e6ff0d78f8da909836c7a11bb540213d9e2d0099e0e37a6b",
+      "full_git_blob_sha1": "2c0dcf9478fd0cab2990d245f934a3a8df40e1a6",
+      "full_lines": 168,
+      "selected_spans": [
+        [
+          1,
+          168
+        ]
+      ],
+      "omitted_line_spans": [],
+      "complete_source_delivered": true,
+      "context": "Complete original test source. Existing synthetic decisions are test data, not current votes.",
+      "parts": [
+        {
+          "file": "literals/28-knowledge__test__ownership-evaluation.test.L001-L168.ts",
+          "lines": [
+            1,
+            168
+          ],
+          "bytes_half_open": [
+            0,
+            11348
+          ],
+          "bytes": 11348,
+          "sha256": "b177cbd8a9956911e6ff0d78f8da909836c7a11bb540213d9e2d0099e0e37a6b",
+          "selected_span": [
+            1,
+            168
+          ]
+        }
+      ],
+      "runtime_manifest_entry": null,
+      "identity_limit": "No direct TypeScript entry in the existing runtime identity. See separate source identity provenance, where supplied.",
+      "source_identity_receipt": {
+        "path": "review121-evaluation/supplement-01/historical-runtime-evidence/test-source-identity.json",
+        "matched_refs": [
+          "db9b4235022c4df32fe3bfd4faeea8adcd69abb7",
+          "34da8aa2aa2685324894aa3f8c52cfcf6d525b12"
+        ],
+        "matches_local_bytes": true
+      }
+    },
+    {
+      "id": "ENF-29",
+      "source_path": "modules/atlas/packages/adapter-io/test/evaluation-boundaries.test.ts",
+      "group": "TEST",
+      "full_bytes": 27768,
+      "full_sha256": "ef5769de70dca81ffe81aba076054d408ae889ea42a36322c79ae46dee62291b",
+      "full_git_blob_sha1": "36132aee55f5d09e679c6398507a3a6573e1df1a",
+      "full_lines": 432,
+      "selected_spans": [
+        [
+          1,
+          106
+        ],
+        [
+          107,
+          312
+        ],
+        [
+          313,
+          432
+        ]
+      ],
+      "omitted_line_spans": [],
+      "complete_source_delivered": true,
+      "context": "Complete original test source in contiguous parts. Final comments remain distinct from executable assertions.",
+      "parts": [
+        {
+          "file": "literals/29-adapter-io__test__evaluation-boundaries.test.L001-L106.ts",
+          "lines": [
+            1,
+            106
+          ],
+          "bytes_half_open": [
+            0,
+            7425
+          ],
+          "bytes": 7425,
+          "sha256": "3fe4186187942ea3f8bce0a8eb696dbd1f9ceb5ed1209eebfb7e786f2e77658b",
+          "selected_span": [
+            1,
+            106
+          ]
+        },
+        {
+          "file": "literals/29-adapter-io__test__evaluation-boundaries.test.L107-L312.ts",
+          "lines": [
+            107,
+            312
+          ],
+          "bytes_half_open": [
+            7425,
+            20599
+          ],
+          "bytes": 13174,
+          "sha256": "c80d64fad6a75803f7f5dc2069e0f657e51910e53222385474c7f4967830b944",
+          "selected_span": [
+            107,
+            312
+          ]
+        },
+        {
+          "file": "literals/29-adapter-io__test__evaluation-boundaries.test.L313-L432.ts",
+          "lines": [
+            313,
+            432
+          ],
+          "bytes_half_open": [
+            20599,
+            27768
+          ],
+          "bytes": 7169,
+          "sha256": "4740429baa3694c70fccd168f4c2c3be50ebb7e15795f0d04b3d53ab17cc84b2",
+          "selected_span": [
+            313,
+            432
+          ]
+        }
+      ],
+      "runtime_manifest_entry": null,
+      "identity_limit": "No direct TypeScript entry in the existing runtime identity. See separate source identity provenance, where supplied.",
+      "source_identity_receipt": {
+        "path": "review121-evaluation/supplement-01/historical-runtime-evidence/test-source-identity.json",
+        "matched_refs": [
+          "db9b4235022c4df32fe3bfd4faeea8adcd69abb7",
+          "34da8aa2aa2685324894aa3f8c52cfcf6d525b12"
+        ],
+        "matches_local_bytes": true
+      }
+    },
+    {
+      "id": "ENF-30",
+      "source_path": "modules/atlas/packages/adapter-io/test/genesis-evaluation.test.ts",
+      "group": "TEST",
+      "full_bytes": 26852,
+      "full_sha256": "40c8ff865358b4b609ba01c2ec2af97380f972ae78592dc6a2101782b8043989",
+      "full_git_blob_sha1": "46187d0fd1eae9377ddb43192bbbcc82794a9f5b",
+      "full_lines": 317,
+      "selected_spans": [
+        [
+          1,
+          107
+        ],
+        [
+          108,
+          317
+        ]
+      ],
+      "omitted_line_spans": [],
+      "complete_source_delivered": true,
+      "context": "Complete original integrated test source, setup and single async test. No child process is run here.",
+      "parts": [
+        {
+          "file": "literals/30-adapter-io__test__genesis-evaluation.test.L001-L107.ts",
+          "lines": [
+            1,
+            107
+          ],
+          "bytes_half_open": [
+            0,
+            7226
+          ],
+          "bytes": 7226,
+          "sha256": "9c5e2fdfd5807da42c39f9cbfa7a3e4c7678da9bb994cf38f0b610155763a51d",
+          "selected_span": [
+            1,
+            107
+          ]
+        },
+        {
+          "file": "literals/30-adapter-io__test__genesis-evaluation.test.L108-L317.ts",
+          "lines": [
+            108,
+            317
+          ],
+          "bytes_half_open": [
+            7226,
+            26852
+          ],
+          "bytes": 19626,
+          "sha256": "765a85c231b12f556d2c755430b756bc5a4442d2e154b1ba21c276f9591ec4eb",
+          "selected_span": [
+            108,
+            317
+          ]
+        }
+      ],
+      "runtime_manifest_entry": null,
+      "identity_limit": "No direct TypeScript entry in the existing runtime identity. See separate source identity provenance, where supplied.",
+      "source_identity_receipt": {
+        "path": "review121-evaluation/supplement-01/historical-runtime-evidence/test-source-identity.json",
+        "matched_refs": [
+          "db9b4235022c4df32fe3bfd4faeea8adcd69abb7",
+          "34da8aa2aa2685324894aa3f8c52cfcf6d525b12"
+        ],
+        "matches_local_bytes": true
+      }
+    },
+    {
+      "id": "ENF-31",
+      "source_path": "modules/atlas/packages/adapter-io/test/evaluation-rebuild.test.ts",
+      "group": "TEST",
+      "full_bytes": 11211,
+      "full_sha256": "0dfb9a23fb59a906077ca75c010bcf17ea58e39f7e9e93486fa91defff8b3516",
+      "full_git_blob_sha1": "82c4105c13d60f94615302c6975cb2bbd125ecc7",
+      "full_lines": 132,
+      "selected_spans": [
+        [
+          1,
+          132
+        ]
+      ],
+      "omitted_line_spans": [],
+      "complete_source_delivered": true,
+      "context": "Complete original rebuild test source with synthetic fixtures/decisions intact.",
+      "parts": [
+        {
+          "file": "literals/31-adapter-io__test__evaluation-rebuild.test.L001-L132.ts",
+          "lines": [
+            1,
+            132
+          ],
+          "bytes_half_open": [
+            0,
+            11211
+          ],
+          "bytes": 11211,
+          "sha256": "0dfb9a23fb59a906077ca75c010bcf17ea58e39f7e9e93486fa91defff8b3516",
+          "selected_span": [
+            1,
+            132
+          ]
+        }
+      ],
+      "runtime_manifest_entry": null,
+      "identity_limit": "No direct TypeScript entry in the existing runtime identity. See separate source identity provenance, where supplied.",
+      "source_identity_receipt": {
+        "path": "review121-evaluation/supplement-01/historical-runtime-evidence/test-source-identity.json",
+        "matched_refs": [
+          "db9b4235022c4df32fe3bfd4faeea8adcd69abb7",
+          "34da8aa2aa2685324894aa3f8c52cfcf6d525b12"
+        ],
+        "matches_local_bytes": true
+      }
+    },
+    {
+      "id": "ENF-32",
+      "source_path": "modules/atlas/packages/adapter-io/test/harness/ownership-fixture.ts",
+      "group": "FIXTURE",
+      "full_bytes": 4485,
+      "full_sha256": "8d687cb301f038b51f8bec0c50dff789f08d9e6596a72ea0c3e17dd5e8a82d85",
+      "full_git_blob_sha1": "8ef732cc135b72478840e543dae3ed8fd71688b9",
+      "full_lines": 73,
+      "selected_spans": [
+        [
+          1,
+          73
+        ]
+      ],
+      "omitted_line_spans": [],
+      "complete_source_delivered": true,
+      "context": "Directly imported ownership fixture, complete and not executed.",
+      "parts": [
+        {
+          "file": "literals/32-adapter-io__test__harness__ownership-fixture.L001-L073.ts",
+          "lines": [
+            1,
+            73
+          ],
+          "bytes_half_open": [
+            0,
+            4485
+          ],
+          "bytes": 4485,
+          "sha256": "8d687cb301f038b51f8bec0c50dff789f08d9e6596a72ea0c3e17dd5e8a82d85",
+          "selected_span": [
+            1,
+            73
+          ]
+        }
+      ],
+      "runtime_manifest_entry": null,
+      "identity_limit": "No direct TypeScript entry in the existing runtime identity. See separate source identity provenance, where supplied."
+    },
+    {
+      "id": "ENF-33",
+      "source_path": "modules/atlas/packages/adapter-io/test/harness/fix-repo.ts",
+      "group": "FIXTURE",
+      "full_bytes": 5000,
+      "full_sha256": "913802f9a02af72b5edede3beaefe470e98ab5fa1e98cda1a06b2136163c7e4a",
+      "full_git_blob_sha1": "0bbfe374517b4bc2ea27125a5742353c2418c674",
+      "full_lines": 101,
+      "selected_spans": [
+        [
+          1,
+          101
+        ]
+      ],
+      "omitted_line_spans": [],
+      "complete_source_delivered": true,
+      "context": "Public deterministic repository harness imported by ownership-fixture, complete and not executed.",
+      "parts": [
+        {
+          "file": "literals/33-adapter-io__test__harness__fix-repo.L001-L101.ts",
+          "lines": [
+            1,
+            101
+          ],
+          "bytes_half_open": [
+            0,
+            5000
+          ],
+          "bytes": 5000,
+          "sha256": "913802f9a02af72b5edede3beaefe470e98ab5fa1e98cda1a06b2136163c7e4a",
+          "selected_span": [
+            1,
+            101
+          ]
+        }
+      ],
+      "runtime_manifest_entry": null,
+      "identity_limit": "No direct TypeScript entry in the existing runtime identity. See separate source identity provenance, where supplied."
+    },
+    {
+      "id": "ENF-34",
+      "source_path": "modules/atlas/packages/adapter-io/test/harness/fix-scip.ts",
+      "group": "FIXTURE",
+      "full_bytes": 3958,
+      "full_sha256": "36903628e2008e6ae832bb734ca68e85d68486c6731c1af1f8891e5a59baa1a2",
+      "full_git_blob_sha1": "ad0f0e33b00430f83f4a663a5d1c4e757a08d48f",
+      "full_lines": 96,
+      "selected_spans": [
+        [
+          1,
+          96
+        ]
+      ],
+      "omitted_line_spans": [],
+      "complete_source_delivered": true,
+      "context": "Public deterministic SCIP harness imported by ownership-fixture, complete and not executed.",
+      "parts": [
+        {
+          "file": "literals/34-adapter-io__test__harness__fix-scip.L001-L096.ts",
+          "lines": [
+            1,
+            96
+          ],
+          "bytes_half_open": [
+            0,
+            3958
+          ],
+          "bytes": 3958,
+          "sha256": "36903628e2008e6ae832bb734ca68e85d68486c6731c1af1f8891e5a59baa1a2",
+          "selected_span": [
+            1,
+            96
+          ]
+        }
+      ],
+      "runtime_manifest_entry": null,
+      "identity_limit": "No direct TypeScript entry in the existing runtime identity. See separate source identity provenance, where supplied."
+    }
+  ],
+  "prior_literal_context": [
+    {
+      "source_path": "modules/atlas/packages/adapter-io/src/ownership-evaluation-policy.ts",
+      "bytes": 12532,
+      "sha256": "cb59a6c0befa1563d1aa90f858028d2d1bb7f2c7506951c3b4263ec2ca36ffdb",
+      "prior_block": "AR-IMPL-04",
+      "related_supplement_path": null,
+      "copied_here": false,
+      "context": "Prior literal definitions: capability checks, policy capture/charge closure, generic filters and restricted facade."
+    },
+    {
+      "source_path": "modules/atlas/packages/adapter-io/src/evaluation-manifest-binding.ts",
+      "bytes": 3164,
+      "sha256": "ed6c4a178c4f720b4db662cb1566252ac2ea885e48faa6548ff1b9b75ea0cee0",
+      "prior_block": null,
+      "related_supplement_path": "review121-evaluation/supplement-01/runtime-modules/full/evaluation-manifest-binding.ts",
+      "copied_here": false,
+      "context": "EV04 complete module: current candidate/runtime/observation/entry/receipt validation used by published() and attachment.",
+      "related_artifact": {
+        "path": "review121-evaluation/supplement-01/runtime-modules/full/evaluation-manifest-binding.ts",
+        "bytes": 3164,
+        "sha256": "ed6c4a178c4f720b4db662cb1566252ac2ea885e48faa6548ff1b9b75ea0cee0"
+      }
+    },
+    {
+      "source_path": "modules/atlas/packages/adapter-io/src/store-evaluation-identity.ts",
+      "bytes": 4096,
+      "sha256": "f8ba09da56a1e117ddd0447a9334bceea20d41458a7da640f49cfa47d16f5552",
+      "prior_block": null,
+      "related_supplement_path": "review121-evaluation/supplement-01/runtime-modules/full/store-evaluation-identity.ts",
+      "copied_here": false,
+      "context": "EV04 complete store identity registration and operational/evaluation checks.",
+      "related_artifact": {
+        "path": "review121-evaluation/supplement-01/runtime-modules/full/store-evaluation-identity.ts",
+        "bytes": 4096,
+        "sha256": "f8ba09da56a1e117ddd0447a9334bceea20d41458a7da640f49cfa47d16f5552"
+      }
+    },
+    {
+      "source_path": "modules/atlas/packages/adapter-io/src/evaluation-state-io.ts",
+      "bytes": 1467,
+      "sha256": "0765038123585bc707c5369add97727cac8a603362ffa8ffe1cf970d6d549388",
+      "prior_block": null,
+      "related_supplement_path": "review121-evaluation/supplement-01/runtime-modules/full/evaluation-state-io.ts",
+      "copied_here": false,
+      "context": "EV04 bounded internal state read used by policy and budgets.",
+      "related_artifact": {
+        "path": "review121-evaluation/supplement-01/runtime-modules/full/evaluation-state-io.ts",
+        "bytes": 1467,
+        "sha256": "0765038123585bc707c5369add97727cac8a603362ffa8ffe1cf970d6d549388"
+      }
+    },
+    {
+      "source_path": "modules/atlas/packages/knowledge/src/ownership/read.ts",
+      "bytes": 12979,
+      "sha256": "3489e4b680a53b32bc03456d7bdaea2334a72141ba772189aed561abd5fd3404",
+      "prior_block": "AR-IMPL-READER",
+      "related_supplement_path": "review121-evaluation/supplement-01/runtime-modules/manifest.json",
+      "copied_here": false,
+      "context": "Prior lines 20–106 plus EV04 lines 1–19 / 107–221 preserve the complete same source identity.",
+      "related_artifact": {
+        "path": "review121-evaluation/supplement-01/runtime-modules/manifest.json",
+        "bytes": 30664,
+        "sha256": "db65c81c57a7a657d7c05d8b2011f46277c41b8b9902144ce0731344126a106a"
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "id": "C01",
+      "mechanism": "Composition, facade and direct assembler",
+      "source_ids": [
+        "ENF-01",
+        "ENF-02"
+      ],
+      "observed_text": "composeRuntime checks phase at entry, gates operational replay, threads evaluation into WireConfig and the ownership port, and returns constrainEvaluationRuntime. The complete assembleHandler independently checks entry, filters the generic store/node path and substitutes refusal legs except atlas-emit.",
+      "test_source_anchors": "evaluation-boundaries:108–135,207–226; genesis-evaluation:108–316",
+      "limit": "Literal call sites, not a conclusion that every product path is qualified."
+    },
+    {
+      "id": "C02",
+      "mechanism": "Manifest selection, historical and budgets",
+      "source_ids": [
+        "ENF-03",
+        "ENF-04",
+        "ENF-05"
+      ],
+      "observed_text": "ownership-access.read charges then invokes published() before readOwnership. published() calls evaluationManifestRefusal whenever evaluation exists, with no query.historical branch. The downstream reader retains its historical branch. Index uses published() and charges index; body bytes are charged before a successful return. The ledger code includes lock, candidate/generation/consumer identity, finite counters and exclusive .next creation.",
+      "test_source_anchors": "ownership-evaluation:95–103; evaluation-boundaries:293–310; genesis-evaluation:108–316",
+      "limit": "Low-level historical:true is explicitly accepted in the reader test. No composed-port historical:true-after-drift assert appears in these four sources; the real composed binding chain is supplied as code."
+    },
+    {
+      "id": "C03",
+      "mechanism": "Emit, special branches, link, promote and check",
+      "source_ids": [
+        "ENF-06",
+        "ENF-07",
+        "ENF-08",
+        "ENF-09",
+        "ENF-10",
+        "ENF-11",
+        "ENF-04"
+      ],
+      "observed_text": "Complete emit checks store/phase and admit authority before negation/transition/test-vacuity delegation, and rechecks inside commit before attachment. Link checks before dispatch and inside commit. Promote checks before staging. check-source calls runGateChain, which invokes attachment validation. Store excerpts show registerDiskStoreIdentity before returning the store.",
+      "test_source_anchors": "evaluation-boundaries:108–135; genesis-evaluation:108–316",
+      "limit": "Special sibling implementation bodies and unrelated truth/authz helpers are not retransmitted. The upstream calls/guards and existing assertions are literal. Synthetic decisions are not real judge decisions."
+    },
+    {
+      "id": "C04",
+      "mechanism": "Knowledge logging, replay and staging",
+      "source_ids": [
+        "ENF-01",
+        "ENF-12",
+        "ENF-13"
+      ],
+      "observed_text": "Evaluation access is threaded into withKnowledgeLog and appendKnowledge. Composition checks existing logs for evaluation and only takes operational replay in its operational branch. replayKnowledge checks directories/store before replay/staging and filters resolved payloads.",
+      "test_source_anchors": "genesis-evaluation:108–316",
+      "limit": "The existing synthetic source includes snapshots and ordinary proven/staged controls. It is not a replay of the current nine artifacts."
+    },
+    {
+      "id": "C05",
+      "mechanism": "Own export and bulk transfer",
+      "source_ids": [
+        "ENF-14",
+        "ENF-15",
+        "ENF-16"
+      ],
+      "observed_text": "buildOwnExport gates before building a snapshot. CLI runOkfExport calls readCas before bundle writes; runOkfImport calls writeCasObjects. Complete OKF functions show marker/payload refusal and full preflight before destination creation.",
+      "test_source_anchors": "evaluation-boundaries:314–338",
+      "limit": "The selected tests directly assert OKF helper behavior, not an additional CLI or buildOwnExport end-to-end run. CLI source identity is separately confirmed at H/R and remains outside the 1172 runtime entries."
+    },
+    {
+      "id": "C06",
+      "mechanism": "UI factory, snapshots and cached state",
+      "source_ids": [
+        "ENF-17",
+        "ENF-18"
+      ],
+      "observed_text": "openSurface preflights on construction and each method wrapper; snapshot calls readStoreFiles again. Complete read-store validates bulk CAS, copied payloads and cached StoreFiles before serving facts/reasoning.",
+      "test_source_anchors": "evaluation-boundaries:340–365",
+      "limit": "Concrete snapshot/reasoning/copied payload assertions are present; they are not all UI action scenarios."
+    },
+    {
+      "id": "C07",
+      "mechanism": "Memory and direct public writers",
+      "source_ids": [
+        "ENF-19",
+        "ENF-20",
+        "ENF-21",
+        "ENF-22",
+        "ENF-23",
+        "ENF-24",
+        "ENF-25",
+        "ENF-26",
+        "ENF-27"
+      ],
+      "observed_text": "Literal sources include memory phase checks before/after scanning, append checks, and the context/review/card/board/logbook/milestone/territory/hits write guards.",
+      "test_source_anchors": "evaluation-boundaries:367–429",
+      "limit": "Comments 396–402 and 430–432 are not executable tests. Their additional orientation/direct memory/project-rule/alias/positive-path variants are not counted as assertions."
+    },
+    {
+      "id": "C08",
+      "mechanism": "Complete existing test source and fixtures",
+      "source_ids": [
+        "ENF-28",
+        "ENF-29",
+        "ENF-30",
+        "ENF-31",
+        "ENF-32",
+        "ENF-33",
+        "ENF-34"
+      ],
+      "observed_text": "All four requested original test files and their in-file fixtures are supplied in full, with three directly needed public harness files. They declare reader/binding/phase/budget/drift/refusal and two-stage reuse/rebuild assertions.",
+      "test_source_anchors": "All four complete files; exact per-test selectors in test-map.json",
+      "limit": "The identity receipt confirms four test sources at H and R. Historical execution and empirical reuse require the separate logs/compatibility evidence; no current admission/consumer result is produced."
+    }
+  ],
+  "limitations": [
+    {
+      "id": "L01",
+      "scope": "Execution and external evidence",
+      "detail": "Source/assertions are not execution receipts. Root supplies the frozen pilot invocation/results, compatibility/files, Noble delta and source-C capture. No individual successful result is inferred from a title or source assertion."
+    },
+    {
+      "id": "L02",
+      "scope": "Comments are not assertions",
+      "detail": "evaluation-boundaries.test.ts lines 396–402 and 430–432 are retained comments requesting additional integration/variant controls. They are not executable declarations or proof those variants ran. Concrete preceding assertions remain separately mapped."
+    },
+    {
+      "id": "L03",
+      "scope": "Historical selector scope",
+      "detail": "Only a low-level historical:true assertion occurs at ownership-evaluation.test.ts lines 101–102. No composed ownership.read historical:true-after-drift assertion is present in these four files. The composed selection/binding call chain is supplied literally; no mechanism verdict follows from this absence."
+    },
+    {
+      "id": "L04",
+      "scope": "Partial budget state scope",
+      "detail": "These four tests assert durable exhaustion, lock contention and negative byte counts. No explicit leftover .next partial-budget-file or corrupt-budget-file assertion was found in them. The supplied ledger implementation includes its exclusive .next write and schema/counter checks. No new test is proposed or run here."
+    },
+    {
+      "id": "L05",
+      "scope": "Fresh process scope",
+      "detail": "Factory reopen loops are not fresh processes. genesis-evaluation.test.ts contains an explicit execFileSync child-process scenario for two aliased-store writer modes, with PID and snapshot assertions; the source was not executed here. That scenario does not establish every port after a process restart."
+    },
+    {
+      "id": "L06",
+      "scope": "Source omissions and reuse",
+      "detail": "Each source lists every omitted line span. Helpers/framework/dependency implementations outside the selectors are not deemed delivered. Prior policy and the EV03/EV04 reader/identity modules are referenced with exact identities, not re-copied."
+    },
+    {
+      "id": "L07",
+      "scope": "Coverage meaning",
+      "detail": "C01–C08 are navigation labels, not criteria or verdicts. They organize the existing ADMIT-ISOLATED-PLAN evidence request; related source-binding/rebuild assertions remain synthetic mechanism evidence. No admission/safety/campaign decision is made."
+    },
+    {
+      "id": "L08",
+      "scope": "Identity scope",
+      "detail": "26 adapter source files match direct entries in the existing runtime identity. Four tests and the CLI use root-authored public Git identity receipts; CLI stays outside the 1172 entries. Three harness sources carry installed SHA/Git-blob identities without a new historical comparison or build-equivalence assertion."
+    }
+  ],
+  "counts": {
+    "sources": 34,
+    "production_sources": 27,
+    "test_files": 4,
+    "complete_test_source_bytes": 77179,
+    "fixture_files": 3,
+    "literal_parts": 57,
+    "literal_bytes": 290418,
+    "max_literal_bytes": 22130,
+    "adapter_manifest_matches": 26,
+    "test_Git_receipt_matches": 8,
+    "CLI_Git_receipt_matches": 2,
+    "test_declaration_sites": 52,
+    "statically_declared_test_instances": 54,
+    "new_executions": 0,
+    "new_votes": 0,
+    "identity_mismatches": 0
+  },
+  "maps": [
+    {
+      "file": "coverage-map.md",
+      "bytes": 23883,
+      "sha256": "7584490725b815a5ceffb8720c6a8fccfd3673be31f968af3357d990f075b1d0"
+    },
+    {
+      "file": "test-map.json",
+      "bytes": 25935,
+      "sha256": "d68e1d59246f036b3e26ef7149ea8bc48694ea1b6971313f15abfa4d4ed725bc"
+    }
+  ],
+  "freeze_ref": null,
+  "dispatch_ref": null
+}

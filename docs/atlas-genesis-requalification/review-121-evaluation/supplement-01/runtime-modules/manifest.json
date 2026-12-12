@@ -1,0 +1,643 @@
+{
+  "schema": "s1-evaluation-admission-runtime-module-supplement/v1",
+  "state": "PREPARED_NOT_FROZEN_NOT_DISPATCHED",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "runtime_source_revision_R": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "product_source_baseline_C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "purpose": "Literal public runtime modules requested by J1 EV03/EV04 and the equivalent J2 requests. No decision or execution.",
+  "request_refs": [
+    {
+      "path": "review121-evaluation/admission-results/j1/response-01-original.md",
+      "byte_length": 12269,
+      "sha256": "2e66704cb30f9bcef4a463f1f96d9bb0415eb36517c67c78c0c3f4a9718c9d30",
+      "reviewer": "/root/gene10_custodian/review121_j1",
+      "selector_base": "the original markdown fenced JSON object",
+      "selectors": [
+        "/requests_for_evidence/2",
+        "/requests_for_evidence/3"
+      ],
+      "scope": "Only the listed runtime modules. Other portions of these requests remain assigned outside this module."
+    },
+    {
+      "path": "review121-evaluation/admission-results/j2/response-01-original.md",
+      "byte_length": 13878,
+      "sha256": "f6bb6598fd0cc6cae98b61f4cf612c1bb254a3b97f6bc57d641d4dc917f09140",
+      "reviewer": "/root/gene10_custodian/review121_j2",
+      "selector_base": "the original markdown fenced JSON object",
+      "selectors": [
+        "/requests_for_evidence/1",
+        "/requests_for_evidence/2"
+      ],
+      "scope": "Only the listed runtime modules. Other portions of these requests remain assigned outside this module."
+    }
+  ],
+  "identity_evidence": {
+    "runtime_metadata": {
+      "path": "evaluation-runtime/download/runtime-metadata.json",
+      "byte_length": 868,
+      "sha256": "8974114b37db6cf7bd118585d87d7321d44ad55d18c2eb1d600633304f3e4b57"
+    },
+    "ci_runtime_identity": {
+      "path": "evaluation-runtime/download/runtime-identity.json",
+      "byte_length": 128329,
+      "sha256": "30719c33f328d0a12ef752a72dae2ade3aedf5904e974ad02891a9fabb9fa398"
+    },
+    "relocated_runtime_identity": {
+      "path": "evaluation-runtime/relocated-identity.json",
+      "byte_length": 128329,
+      "sha256": "30719c33f328d0a12ef752a72dae2ade3aedf5904e974ad02891a9fabb9fa398"
+    },
+    "relocation_observation": {
+      "path": "evaluation-runtime/relocation-observation.json",
+      "byte_length": 503,
+      "sha256": "605d251646b7152bb20a14067df6a13374fa46311f4d710597551406451fed22"
+    },
+    "recorded_entry_count": 1172,
+    "ci_and_relocated_identity_bytes_equal": true,
+    "selected_adapter_source_records_checked": 8,
+    "selected_compiled_knowledge_records_checked": 6,
+    "whole_runtime_identity_recomputed": false,
+    "runtime_identity_function_invoked": false,
+    "note": "Selected manifest values below are exact scalar projections from the existing JSON, not a copy of all 1172 entries or a fresh runtime qualification."
+  },
+  "modules": [
+    {
+      "source_path": "modules/atlas/packages/adapter-io/src/genesis-native.ts",
+      "installed_file": {
+        "path": "evaluation-runtime/installed/modules/atlas/packages/adapter-io/src/genesis-native.ts",
+        "byte_length": 12432,
+        "sha256": "07c8103ef3809ff6d91e8678fa4193e397706a93f7705fc990aaa29d32d44a84"
+      },
+      "public_snapshot_file": {
+        "path": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/genesis-native.ts",
+        "byte_length": 12432,
+        "sha256": "07c8103ef3809ff6d91e8678fa4193e397706a93f7705fc990aaa29d32d44a84"
+      },
+      "full_line_count": 171,
+      "installed_equals_public_snapshot_bytes": true,
+      "source_commit_R": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "request_scope": [
+        "J1-E-ADMIT-EV03",
+        "J2 requests_for_evidence/1"
+      ],
+      "original_j2_sha256": "07c8103ef3809ff6d91e8678fa4193e397706a93f7705fc990aaa29d32d44a84",
+      "parts": [
+        {
+          "file": "full/genesis-native.ts",
+          "kind": "FULL_LITERAL_FILE",
+          "line_start_1based_inclusive": 1,
+          "line_end_1based_inclusive": 171,
+          "utf8_byte_start_0based": 0,
+          "utf8_byte_end_0based_exclusive": 12432,
+          "byte_length": 12432,
+          "sha256": "07c8103ef3809ff6d91e8678fa4193e397706a93f7705fc990aaa29d32d44a84",
+          "line_number_prefixes_added": false,
+          "ellipses_or_reformatting_added": false
+        }
+      ],
+      "runtime_manifest_binding": {
+        "kind": "DIRECT_SOURCE_ENTRY",
+        "json_pointer": "/adapter~1genesis-native.ts",
+        "key": "adapter/genesis-native.ts",
+        "sha256": "07c8103ef3809ff6d91e8678fa4193e397706a93f7705fc990aaa29d32d44a84"
+      }
+    },
+    {
+      "source_path": "modules/atlas/packages/adapter-io/src/ownership-input.ts",
+      "installed_file": {
+        "path": "evaluation-runtime/installed/modules/atlas/packages/adapter-io/src/ownership-input.ts",
+        "byte_length": 10304,
+        "sha256": "9cb3d220d5f2de83e34c0303e5e6744c83e08a22e5ffdf5f5151355d88056f36"
+      },
+      "public_snapshot_file": {
+        "path": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/ownership-input.ts",
+        "byte_length": 10304,
+        "sha256": "9cb3d220d5f2de83e34c0303e5e6744c83e08a22e5ffdf5f5151355d88056f36"
+      },
+      "full_line_count": 193,
+      "installed_equals_public_snapshot_bytes": true,
+      "source_commit_R": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "request_scope": [
+        "J1-E-ADMIT-EV03",
+        "J2 requests_for_evidence/1"
+      ],
+      "original_j2_sha256": "9cb3d220d5f2de83e34c0303e5e6744c83e08a22e5ffdf5f5151355d88056f36",
+      "parts": [
+        {
+          "file": "full/ownership-input.ts",
+          "kind": "FULL_LITERAL_FILE",
+          "line_start_1based_inclusive": 1,
+          "line_end_1based_inclusive": 193,
+          "utf8_byte_start_0based": 0,
+          "utf8_byte_end_0based_exclusive": 10304,
+          "byte_length": 10304,
+          "sha256": "9cb3d220d5f2de83e34c0303e5e6744c83e08a22e5ffdf5f5151355d88056f36",
+          "line_number_prefixes_added": false,
+          "ellipses_or_reformatting_added": false
+        }
+      ],
+      "runtime_manifest_binding": {
+        "kind": "DIRECT_SOURCE_ENTRY",
+        "json_pointer": "/adapter~1ownership-input.ts",
+        "key": "adapter/ownership-input.ts",
+        "sha256": "9cb3d220d5f2de83e34c0303e5e6744c83e08a22e5ffdf5f5151355d88056f36"
+      }
+    },
+    {
+      "source_path": "modules/atlas/packages/adapter-io/src/evaluation-runtime-identity.ts",
+      "installed_file": {
+        "path": "evaluation-runtime/installed/modules/atlas/packages/adapter-io/src/evaluation-runtime-identity.ts",
+        "byte_length": 5598,
+        "sha256": "ecdc39431c4e94735099295958af871636edab0bb204f3947a0f20d624ccd013"
+      },
+      "public_snapshot_file": {
+        "path": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/evaluation-runtime-identity.ts",
+        "byte_length": 5598,
+        "sha256": "ecdc39431c4e94735099295958af871636edab0bb204f3947a0f20d624ccd013"
+      },
+      "full_line_count": 96,
+      "installed_equals_public_snapshot_bytes": true,
+      "source_commit_R": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "request_scope": [
+        "J1-E-ADMIT-EV03",
+        "J2 requests_for_evidence/1"
+      ],
+      "original_j2_sha256": "ecdc39431c4e94735099295958af871636edab0bb204f3947a0f20d624ccd013",
+      "parts": [
+        {
+          "file": "full/evaluation-runtime-identity.ts",
+          "kind": "FULL_LITERAL_FILE",
+          "line_start_1based_inclusive": 1,
+          "line_end_1based_inclusive": 96,
+          "utf8_byte_start_0based": 0,
+          "utf8_byte_end_0based_exclusive": 5598,
+          "byte_length": 5598,
+          "sha256": "ecdc39431c4e94735099295958af871636edab0bb204f3947a0f20d624ccd013",
+          "line_number_prefixes_added": false,
+          "ellipses_or_reformatting_added": false
+        }
+      ],
+      "runtime_manifest_binding": {
+        "kind": "DIRECT_SOURCE_ENTRY",
+        "json_pointer": "/adapter~1evaluation-runtime-identity.ts",
+        "key": "adapter/evaluation-runtime-identity.ts",
+        "sha256": "ecdc39431c4e94735099295958af871636edab0bb204f3947a0f20d624ccd013"
+      }
+    },
+    {
+      "source_path": "modules/atlas/packages/adapter-io/src/genesis-native-format.ts",
+      "installed_file": {
+        "path": "evaluation-runtime/installed/modules/atlas/packages/adapter-io/src/genesis-native-format.ts",
+        "byte_length": 13356,
+        "sha256": "fe68c090812df6c15fc2dab9d36ec79315e8198908bc7e8570859454da600e21"
+      },
+      "public_snapshot_file": {
+        "path": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/genesis-native-format.ts",
+        "byte_length": 13356,
+        "sha256": "fe68c090812df6c15fc2dab9d36ec79315e8198908bc7e8570859454da600e21"
+      },
+      "full_line_count": 218,
+      "installed_equals_public_snapshot_bytes": true,
+      "source_commit_R": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "request_scope": [
+        "J1-E-ADMIT-EV03",
+        "J2 requests_for_evidence/1"
+      ],
+      "original_j2_sha256": null,
+      "parts": [
+        {
+          "file": "full/genesis-native-format.ts",
+          "kind": "FULL_LITERAL_FILE",
+          "line_start_1based_inclusive": 1,
+          "line_end_1based_inclusive": 218,
+          "utf8_byte_start_0based": 0,
+          "utf8_byte_end_0based_exclusive": 13356,
+          "byte_length": 13356,
+          "sha256": "fe68c090812df6c15fc2dab9d36ec79315e8198908bc7e8570859454da600e21",
+          "line_number_prefixes_added": false,
+          "ellipses_or_reformatting_added": false
+        }
+      ],
+      "runtime_manifest_binding": {
+        "kind": "DIRECT_SOURCE_ENTRY",
+        "json_pointer": "/adapter~1genesis-native-format.ts",
+        "key": "adapter/genesis-native-format.ts",
+        "sha256": "fe68c090812df6c15fc2dab9d36ec79315e8198908bc7e8570859454da600e21"
+      }
+    },
+    {
+      "source_path": "modules/atlas/packages/adapter-io/src/genesis-native-io.ts",
+      "installed_file": {
+        "path": "evaluation-runtime/installed/modules/atlas/packages/adapter-io/src/genesis-native-io.ts",
+        "byte_length": 4162,
+        "sha256": "04d04c1ad64d5f8f916d5416df650d23e13aba997ad19baf78e6ec32e9397983"
+      },
+      "public_snapshot_file": {
+        "path": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/genesis-native-io.ts",
+        "byte_length": 4162,
+        "sha256": "04d04c1ad64d5f8f916d5416df650d23e13aba997ad19baf78e6ec32e9397983"
+      },
+      "full_line_count": 88,
+      "installed_equals_public_snapshot_bytes": true,
+      "source_commit_R": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "request_scope": [
+        "J1-E-ADMIT-EV03",
+        "J2 requests_for_evidence/1"
+      ],
+      "original_j2_sha256": "04d04c1ad64d5f8f916d5416df650d23e13aba997ad19baf78e6ec32e9397983",
+      "parts": [
+        {
+          "file": "full/genesis-native-io.ts",
+          "kind": "FULL_LITERAL_FILE",
+          "line_start_1based_inclusive": 1,
+          "line_end_1based_inclusive": 88,
+          "utf8_byte_start_0based": 0,
+          "utf8_byte_end_0based_exclusive": 4162,
+          "byte_length": 4162,
+          "sha256": "04d04c1ad64d5f8f916d5416df650d23e13aba997ad19baf78e6ec32e9397983",
+          "line_number_prefixes_added": false,
+          "ellipses_or_reformatting_added": false
+        }
+      ],
+      "runtime_manifest_binding": {
+        "kind": "DIRECT_SOURCE_ENTRY",
+        "json_pointer": "/adapter~1genesis-native-io.ts",
+        "key": "adapter/genesis-native-io.ts",
+        "sha256": "04d04c1ad64d5f8f916d5416df650d23e13aba997ad19baf78e6ec32e9397983"
+      }
+    },
+    {
+      "source_path": "modules/atlas/packages/knowledge/src/ownership/read.ts",
+      "installed_file": {
+        "path": "evaluation-runtime/installed/modules/atlas/packages/knowledge/src/ownership/read.ts",
+        "byte_length": 12979,
+        "sha256": "3489e4b680a53b32bc03456d7bdaea2334a72141ba772189aed561abd5fd3404"
+      },
+      "public_snapshot_file": {
+        "path": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/knowledge/src/ownership/read.ts",
+        "byte_length": 12979,
+        "sha256": "3489e4b680a53b32bc03456d7bdaea2334a72141ba772189aed561abd5fd3404"
+      },
+      "full_line_count": 221,
+      "installed_equals_public_snapshot_bytes": true,
+      "source_commit_R": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "request_scope": [
+        "J1-E-ADMIT-EV04",
+        "J2 requests_for_evidence/2"
+      ],
+      "original_j2_sha256": "3489e4b680a53b32bc03456d7bdaea2334a72141ba772189aed561abd5fd3404",
+      "parts": [
+        {
+          "file": "excerpts/read.lines-001-019.ts",
+          "kind": "LITERAL_LINE_EXCERPT",
+          "line_start_1based_inclusive": 1,
+          "line_end_1based_inclusive": 19,
+          "utf8_byte_start_0based": 0,
+          "utf8_byte_end_0based_exclusive": 1135,
+          "byte_length": 1135,
+          "sha256": "e7222fbd532cc054c82b5456d159457df85685877050c4dc425077a7655ee031",
+          "line_number_prefixes_added": false,
+          "ellipses_or_reformatting_added": false
+        },
+        {
+          "file": "excerpts/read.lines-107-221.ts",
+          "kind": "LITERAL_LINE_EXCERPT",
+          "line_start_1based_inclusive": 107,
+          "line_end_1based_inclusive": 221,
+          "utf8_byte_start_0based": 7227,
+          "utf8_byte_end_0based_exclusive": 12979,
+          "byte_length": 5752,
+          "sha256": "128c93d3744895e9f4ef31e79055deb79ffcca5d8a77339fdc0ca35a0a4c081c",
+          "line_number_prefixes_added": false,
+          "ellipses_or_reformatting_added": false
+        }
+      ],
+      "runtime_manifest_binding": {
+        "kind": "COMPILED_ARTIFACT_ENTRIES_SOURCE_TS_NOT_DIRECTLY_LISTED",
+        "source_ts_identity_basis": "Exact installed TypeScript bytes equal the existing public implementation snapshot; no source-to-output equivalence or rebuild is asserted here.",
+        "related_runtime_entries": [
+          {
+            "json_pointer": "/@atlas~1knowledge~1ownership~1read.js",
+            "key": "@atlas/knowledge/ownership/read.js",
+            "sha256": "32c22fd7c7e754720eee99f4c1ca22453d57ac926ae9e04e7b1dc4b9d09a02ed",
+            "installed_relative_path": "modules/atlas/packages/knowledge/dist/src/ownership/read.js",
+            "installed_bytes_sha256_matches": true,
+            "copied_in_this_supplement": false
+          },
+          {
+            "json_pointer": "/@atlas~1knowledge~1ownership~1read.d.ts",
+            "key": "@atlas/knowledge/ownership/read.d.ts",
+            "sha256": "9608e31971912d85898b6e602eaed411ec83d939d6d459bd1f1d85a5356662e8",
+            "installed_relative_path": "modules/atlas/packages/knowledge/dist/src/ownership/read.d.ts",
+            "installed_bytes_sha256_matches": true,
+            "copied_in_this_supplement": false
+          }
+        ]
+      }
+    },
+    {
+      "source_path": "modules/atlas/packages/knowledge/src/ownership/shape.ts",
+      "installed_file": {
+        "path": "evaluation-runtime/installed/modules/atlas/packages/knowledge/src/ownership/shape.ts",
+        "byte_length": 7089,
+        "sha256": "1301342b6072c619a378bfefdc04bea0db66c9bab1464dea18571aa75cd50214"
+      },
+      "public_snapshot_file": {
+        "path": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/knowledge/src/ownership/shape.ts",
+        "byte_length": 7089,
+        "sha256": "1301342b6072c619a378bfefdc04bea0db66c9bab1464dea18571aa75cd50214"
+      },
+      "full_line_count": 112,
+      "installed_equals_public_snapshot_bytes": true,
+      "source_commit_R": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "request_scope": [
+        "J1-E-ADMIT-EV04",
+        "J2 requests_for_evidence/2"
+      ],
+      "original_j2_sha256": "1301342b6072c619a378bfefdc04bea0db66c9bab1464dea18571aa75cd50214",
+      "parts": [
+        {
+          "file": "full/shape.ts",
+          "kind": "FULL_LITERAL_FILE",
+          "line_start_1based_inclusive": 1,
+          "line_end_1based_inclusive": 112,
+          "utf8_byte_start_0based": 0,
+          "utf8_byte_end_0based_exclusive": 7089,
+          "byte_length": 7089,
+          "sha256": "1301342b6072c619a378bfefdc04bea0db66c9bab1464dea18571aa75cd50214",
+          "line_number_prefixes_added": false,
+          "ellipses_or_reformatting_added": false
+        }
+      ],
+      "runtime_manifest_binding": {
+        "kind": "COMPILED_ARTIFACT_ENTRIES_SOURCE_TS_NOT_DIRECTLY_LISTED",
+        "source_ts_identity_basis": "Exact installed TypeScript bytes equal the existing public implementation snapshot; no source-to-output equivalence or rebuild is asserted here.",
+        "related_runtime_entries": [
+          {
+            "json_pointer": "/@atlas~1knowledge~1ownership~1shape.js",
+            "key": "@atlas/knowledge/ownership/shape.js",
+            "sha256": "346854424bd97844a19105aff5d1241a50efc8b3446d7d6bf87f5690900c5bea",
+            "installed_relative_path": "modules/atlas/packages/knowledge/dist/src/ownership/shape.js",
+            "installed_bytes_sha256_matches": true,
+            "copied_in_this_supplement": false
+          },
+          {
+            "json_pointer": "/@atlas~1knowledge~1ownership~1shape.d.ts",
+            "key": "@atlas/knowledge/ownership/shape.d.ts",
+            "sha256": "f78df10c7162e5299461b805135a690dc24bb821606b03b38ab5513a5e1db87e",
+            "installed_relative_path": "modules/atlas/packages/knowledge/dist/src/ownership/shape.d.ts",
+            "installed_bytes_sha256_matches": true,
+            "copied_in_this_supplement": false
+          }
+        ]
+      }
+    },
+    {
+      "source_path": "modules/atlas/packages/knowledge/src/ownership/types.ts",
+      "installed_file": {
+        "path": "evaluation-runtime/installed/modules/atlas/packages/knowledge/src/ownership/types.ts",
+        "byte_length": 5964,
+        "sha256": "3a4bc25ab34d55a771582cb7d5ecbdc274c0763eabefcc9390d46e15bc8c19c7"
+      },
+      "public_snapshot_file": {
+        "path": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/knowledge/src/ownership/types.ts",
+        "byte_length": 5964,
+        "sha256": "3a4bc25ab34d55a771582cb7d5ecbdc274c0763eabefcc9390d46e15bc8c19c7"
+      },
+      "full_line_count": 187,
+      "installed_equals_public_snapshot_bytes": true,
+      "source_commit_R": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "request_scope": [
+        "J1-E-ADMIT-EV04",
+        "J2 requests_for_evidence/2"
+      ],
+      "original_j2_sha256": null,
+      "parts": [
+        {
+          "file": "full/types.ts",
+          "kind": "FULL_LITERAL_FILE",
+          "line_start_1based_inclusive": 1,
+          "line_end_1based_inclusive": 187,
+          "utf8_byte_start_0based": 0,
+          "utf8_byte_end_0based_exclusive": 5964,
+          "byte_length": 5964,
+          "sha256": "3a4bc25ab34d55a771582cb7d5ecbdc274c0763eabefcc9390d46e15bc8c19c7",
+          "line_number_prefixes_added": false,
+          "ellipses_or_reformatting_added": false
+        }
+      ],
+      "runtime_manifest_binding": {
+        "kind": "COMPILED_ARTIFACT_ENTRIES_SOURCE_TS_NOT_DIRECTLY_LISTED",
+        "source_ts_identity_basis": "Exact installed TypeScript bytes equal the existing public implementation snapshot; no source-to-output equivalence or rebuild is asserted here.",
+        "related_runtime_entries": [
+          {
+            "json_pointer": "/@atlas~1knowledge~1ownership~1types.js",
+            "key": "@atlas/knowledge/ownership/types.js",
+            "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+            "installed_relative_path": "modules/atlas/packages/knowledge/dist/src/ownership/types.js",
+            "installed_bytes_sha256_matches": true,
+            "copied_in_this_supplement": false
+          },
+          {
+            "json_pointer": "/@atlas~1knowledge~1ownership~1types.d.ts",
+            "key": "@atlas/knowledge/ownership/types.d.ts",
+            "sha256": "b7981e379608129bf88ebf0532c5a22789be610c02a4f632bdbbcd893eb84c49",
+            "installed_relative_path": "modules/atlas/packages/knowledge/dist/src/ownership/types.d.ts",
+            "installed_bytes_sha256_matches": true,
+            "copied_in_this_supplement": false
+          }
+        ]
+      }
+    },
+    {
+      "source_path": "modules/atlas/packages/adapter-io/src/evaluation-manifest-binding.ts",
+      "installed_file": {
+        "path": "evaluation-runtime/installed/modules/atlas/packages/adapter-io/src/evaluation-manifest-binding.ts",
+        "byte_length": 3164,
+        "sha256": "ed6c4a178c4f720b4db662cb1566252ac2ea885e48faa6548ff1b9b75ea0cee0"
+      },
+      "public_snapshot_file": {
+        "path": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/evaluation-manifest-binding.ts",
+        "byte_length": 3164,
+        "sha256": "ed6c4a178c4f720b4db662cb1566252ac2ea885e48faa6548ff1b9b75ea0cee0"
+      },
+      "full_line_count": 35,
+      "installed_equals_public_snapshot_bytes": true,
+      "source_commit_R": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "request_scope": [
+        "J1-E-ADMIT-EV04",
+        "J2 requests_for_evidence/2"
+      ],
+      "original_j2_sha256": "ed6c4a178c4f720b4db662cb1566252ac2ea885e48faa6548ff1b9b75ea0cee0",
+      "parts": [
+        {
+          "file": "full/evaluation-manifest-binding.ts",
+          "kind": "FULL_LITERAL_FILE",
+          "line_start_1based_inclusive": 1,
+          "line_end_1based_inclusive": 35,
+          "utf8_byte_start_0based": 0,
+          "utf8_byte_end_0based_exclusive": 3164,
+          "byte_length": 3164,
+          "sha256": "ed6c4a178c4f720b4db662cb1566252ac2ea885e48faa6548ff1b9b75ea0cee0",
+          "line_number_prefixes_added": false,
+          "ellipses_or_reformatting_added": false
+        }
+      ],
+      "runtime_manifest_binding": {
+        "kind": "DIRECT_SOURCE_ENTRY",
+        "json_pointer": "/adapter~1evaluation-manifest-binding.ts",
+        "key": "adapter/evaluation-manifest-binding.ts",
+        "sha256": "ed6c4a178c4f720b4db662cb1566252ac2ea885e48faa6548ff1b9b75ea0cee0"
+      }
+    },
+    {
+      "source_path": "modules/atlas/packages/adapter-io/src/evaluation-state-io.ts",
+      "installed_file": {
+        "path": "evaluation-runtime/installed/modules/atlas/packages/adapter-io/src/evaluation-state-io.ts",
+        "byte_length": 1467,
+        "sha256": "0765038123585bc707c5369add97727cac8a603362ffa8ffe1cf970d6d549388"
+      },
+      "public_snapshot_file": {
+        "path": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/evaluation-state-io.ts",
+        "byte_length": 1467,
+        "sha256": "0765038123585bc707c5369add97727cac8a603362ffa8ffe1cf970d6d549388"
+      },
+      "full_line_count": 23,
+      "installed_equals_public_snapshot_bytes": true,
+      "source_commit_R": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "request_scope": [
+        "J1-E-ADMIT-EV04",
+        "J2 requests_for_evidence/2"
+      ],
+      "original_j2_sha256": "0765038123585bc707c5369add97727cac8a603362ffa8ffe1cf970d6d549388",
+      "parts": [
+        {
+          "file": "full/evaluation-state-io.ts",
+          "kind": "FULL_LITERAL_FILE",
+          "line_start_1based_inclusive": 1,
+          "line_end_1based_inclusive": 23,
+          "utf8_byte_start_0based": 0,
+          "utf8_byte_end_0based_exclusive": 1467,
+          "byte_length": 1467,
+          "sha256": "0765038123585bc707c5369add97727cac8a603362ffa8ffe1cf970d6d549388",
+          "line_number_prefixes_added": false,
+          "ellipses_or_reformatting_added": false
+        }
+      ],
+      "runtime_manifest_binding": {
+        "kind": "DIRECT_SOURCE_ENTRY",
+        "json_pointer": "/adapter~1evaluation-state-io.ts",
+        "key": "adapter/evaluation-state-io.ts",
+        "sha256": "0765038123585bc707c5369add97727cac8a603362ffa8ffe1cf970d6d549388"
+      }
+    },
+    {
+      "source_path": "modules/atlas/packages/adapter-io/src/store-evaluation-identity.ts",
+      "installed_file": {
+        "path": "evaluation-runtime/installed/modules/atlas/packages/adapter-io/src/store-evaluation-identity.ts",
+        "byte_length": 4096,
+        "sha256": "f8ba09da56a1e117ddd0447a9334bceea20d41458a7da640f49cfa47d16f5552"
+      },
+      "public_snapshot_file": {
+        "path": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/store-evaluation-identity.ts",
+        "byte_length": 4096,
+        "sha256": "f8ba09da56a1e117ddd0447a9334bceea20d41458a7da640f49cfa47d16f5552"
+      },
+      "full_line_count": 83,
+      "installed_equals_public_snapshot_bytes": true,
+      "source_commit_R": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "request_scope": [
+        "J1-E-ADMIT-EV04",
+        "J2 requests_for_evidence/2"
+      ],
+      "original_j2_sha256": "f8ba09da56a1e117ddd0447a9334bceea20d41458a7da640f49cfa47d16f5552",
+      "parts": [
+        {
+          "file": "full/store-evaluation-identity.ts",
+          "kind": "FULL_LITERAL_FILE",
+          "line_start_1based_inclusive": 1,
+          "line_end_1based_inclusive": 83,
+          "utf8_byte_start_0based": 0,
+          "utf8_byte_end_0based_exclusive": 4096,
+          "byte_length": 4096,
+          "sha256": "f8ba09da56a1e117ddd0447a9334bceea20d41458a7da640f49cfa47d16f5552",
+          "line_number_prefixes_added": false,
+          "ellipses_or_reformatting_added": false
+        }
+      ],
+      "runtime_manifest_binding": {
+        "kind": "DIRECT_SOURCE_ENTRY",
+        "json_pointer": "/adapter~1store-evaluation-identity.ts",
+        "key": "adapter/store-evaluation-identity.ts",
+        "sha256": "f8ba09da56a1e117ddd0447a9334bceea20d41458a7da640f49cfa47d16f5552"
+      }
+    }
+  ],
+  "read_ts_prior_context": {
+    "source_path": "modules/atlas/packages/knowledge/src/ownership/read.ts",
+    "full_source_sha256": "3489e4b680a53b32bc03456d7bdaea2334a72141ba772189aed561abd5fd3404",
+    "prior_block_id": "AR-IMPL-READER",
+    "line_start_1based_inclusive": 20,
+    "line_end_1based_inclusive": 106,
+    "utf8_byte_start_0based": 1135,
+    "utf8_byte_end_0based_exclusive": 7227,
+    "byte_length": 6092,
+    "sha256": "821f3c7aca9b1b2b04548205cf3853c1ddda0069c7dcfcc3ae231b32e4eaf072",
+    "copied_in_this_supplement": false,
+    "basis": "Both original public responses identify this range as previously received. This records source identity, not a host-payload hash."
+  },
+  "line_and_byte_convention": "Line selectors are one-based inclusive, counted from original bytes using splitlines(keepends=True). Byte selectors are zero-based half-open. Literal files contain only the selected original bytes, with no added headings, line numbers, fences, normalization or final newline.",
+  "counts": {
+    "requested_module_sources": 11,
+    "complete_literal_files": 10,
+    "reader_literal_excerpts": 2,
+    "literal_files": 12,
+    "literal_bytes": 74519,
+    "largest_literal_file_bytes": 13356,
+    "installed_snapshot_identity_mismatches": 0,
+    "selected_manifest_record_mismatches": 0,
+    "new_tests": 0,
+    "new_runtime_invocations": 0,
+    "new_votes": 0,
+    "new_admissions": 0
+  },
+  "scope_boundaries": [
+    {
+      "id": "SOURCE_C_CAPTURE",
+      "request": "J1 EV03",
+      "state": "OUTSIDE_THIS_MODULE",
+      "detail": "Public capture evidence binding current product sources to C is prepared by root. The source literal continues to declare external-capture-evidence-required; this module does not replace that evidence."
+    },
+    {
+      "id": "REUSE_AND_DEPENDENCY_DELTA",
+      "request": "J1 EV03 / J2 requests_for_evidence/3",
+      "state": "OUTSIDE_THIS_MODULE",
+      "detail": "The existing compatibility/files projection, @noble/hashes qualification receipt, decisive historical tests and logs are prepared by root, not copied or declared complete here."
+    },
+    {
+      "id": "EVALUATION_CALLSITES_AND_HISTORICAL",
+      "request": "J1 EV05 / J2 requests_for_evidence/2",
+      "state": "OUTSIDE_THIS_MODULE",
+      "detail": "Root supplies the actual evaluation-port call sites, including historical selection, budget application, generic emission/replay/export restrictions and invocation of manifest validation. This module supplies only the requested definitions and reader remainder; no conclusion about complete enforcement is made."
+    },
+    {
+      "id": "RESULTS_AND_INPUT_BINDINGS",
+      "request": "J1 EV01/EV02 / J2 requests_for_evidence/0 and /1",
+      "state": "OUTSIDE_THIS_MODULE",
+      "detail": "The public result and input objects and mechanical transformation verifier are assigned to the separate objects/inputs helper."
+    }
+  ],
+  "limits": [
+    "All eleven TypeScript sources match the installed files and the exact public implementation snapshot. Eight adapter sources also match direct manifest entries; three knowledge TypeScript sources are not direct entries because the existing manifest records their compiled execution artifacts.",
+    "The six associated compiled knowledge artifact hashes match the existing installed files and manifest. Those artifacts were not copied and no rebuild or source-to-output equivalence proof was produced.",
+    "Complete genesis-native.ts includes its existing publication function because the module was explicitly requested in full. No such function was called or adopted as the isolated-admission route.",
+    "Existing source mentions of oracle or CAS are code text only. No oracle, private path or CAS contents were opened.",
+    "No source, body, candidate, policy, state or earlier response was edited. No product tool, test, runtime, CI, Git, judge contact, custody dispatch, freeze, semantic vote or campaign conclusion is performed by this supplement.",
+    "All hashes in this module describe local source or artifact bytes; none is an attestation of delivered host payload bytes. Existing final campaign obligations remain unchanged."
+  ],
+  "readme": {
+    "file": "README.md",
+    "byte_length": 4000,
+    "sha256": "3bbfe979e92ba2a935e086576ac4213e258af26431c9a53cc8d18aac2ca19b37"
+  }
+}

@@ -1,0 +1,766 @@
+{
+  "schema": "s1-existing-test-source-map/v1",
+  "state": "STATIC_SOURCE_ONLY_NOT_EXECUTED",
+  "historical_source_commit": "db9b4235022c4df32fe3bfd4faeea8adcd69abb7",
+  "runtime_R": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "identity_receipt": {
+    "path": "review121-evaluation/supplement-01/historical-runtime-evidence/test-source-identity.json",
+    "bytes": 5407,
+    "sha256": "6f0d6dc938f3b3d1afccdf1e716aa289a37b14ecea600225acf8e234a51b04a6"
+  },
+  "files": [
+    {
+      "id": "ENF-28",
+      "source_path": "modules/atlas/packages/knowledge/test/ownership-evaluation.test.ts",
+      "full_bytes": 11348,
+      "full_sha256": "b177cbd8a9956911e6ff0d78f8da909836c7a11bb540213d9e2d0099e0e37a6b",
+      "full_git_blob_sha1": "2c0dcf9478fd0cab2990d245f934a3a8df40e1a6",
+      "full_lines": 168,
+      "complete_source_delivered": true
+    },
+    {
+      "id": "ENF-29",
+      "source_path": "modules/atlas/packages/adapter-io/test/evaluation-boundaries.test.ts",
+      "full_bytes": 27768,
+      "full_sha256": "ef5769de70dca81ffe81aba076054d408ae889ea42a36322c79ae46dee62291b",
+      "full_git_blob_sha1": "36132aee55f5d09e679c6398507a3a6573e1df1a",
+      "full_lines": 432,
+      "complete_source_delivered": true
+    },
+    {
+      "id": "ENF-30",
+      "source_path": "modules/atlas/packages/adapter-io/test/genesis-evaluation.test.ts",
+      "full_bytes": 26852,
+      "full_sha256": "40c8ff865358b4b609ba01c2ec2af97380f972ae78592dc6a2101782b8043989",
+      "full_git_blob_sha1": "46187d0fd1eae9377ddb43192bbbcc82794a9f5b",
+      "full_lines": 317,
+      "complete_source_delivered": true
+    },
+    {
+      "id": "ENF-31",
+      "source_path": "modules/atlas/packages/adapter-io/test/evaluation-rebuild.test.ts",
+      "full_bytes": 11211,
+      "full_sha256": "0dfb9a23fb59a906077ca75c010bcf17ea58e39f7e9e93486fa91defff8b3516",
+      "full_git_blob_sha1": "82c4105c13d60f94615302c6975cb2bbd125ecc7",
+      "full_lines": 132,
+      "complete_source_delivered": true
+    }
+  ],
+  "declaration_sites": 52,
+  "declared_instances_after_literal_parameter_expansion": 54,
+  "count_method": "Static original it(...) declarations and the existing it.each([0,1,3]) expansion only; not a result count.",
+  "tests": [
+    {
+      "source_id": "ENF-28",
+      "title_literal": "returns labelled HOLD for a missing explicit key rather than throwing",
+      "lines": [
+        38,
+        42
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 1
+    },
+    {
+      "source_id": "ENF-28",
+      "title_literal": "uses the same resolver, labels reads/index/plans and retains final-obligation reference",
+      "lines": [
+        44,
+        55
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 6
+    },
+    {
+      "source_id": "ENF-28",
+      "title_literal": "denies evaluation through default operational read/index/planner and legacy parser",
+      "lines": [
+        57,
+        64
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 5
+    },
+    {
+      "source_id": "ENF-28",
+      "title_literal": "requires exactly two reviews, not %s",
+      "lines": [
+        66,
+        69
+      ],
+      "parameter_values_literal": [
+        0,
+        1,
+        3
+      ],
+      "declared_instances": 3,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 1
+    },
+    {
+      "source_id": "ENF-28",
+      "title_literal": "rejects duplicate reviewers and HOLD",
+      "lines": [
+        71,
+        76
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 1
+    },
+    {
+      "source_id": "ENF-28",
+      "title_literal": "rejects old candidate review reuse, changed generation and mismatched plan",
+      "lines": [
+        78,
+        87
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 3
+    },
+    {
+      "source_id": "ENF-28",
+      "title_literal": "never accepts AC PASS as the admission contract",
+      "lines": [
+        89,
+        93
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 2
+    },
+    {
+      "source_id": "ENF-28",
+      "title_literal": "preserves drift and limit refusals with evaluation labels",
+      "lines": [
+        95,
+        103
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 3
+    },
+    {
+      "source_id": "ENF-28",
+      "title_literal": "rejects mixed v1 artifacts even when wrapped by an evaluation manifest",
+      "lines": [
+        105,
+        111
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 1
+    },
+    {
+      "source_id": "ENF-28",
+      "title_literal": "rejects unknown version/fields and descriptor stripping",
+      "lines": [
+        113,
+        120
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 4
+    },
+    {
+      "source_id": "ENF-28",
+      "title_literal": "retains navigation as non-build metadata",
+      "lines": [
+        122,
+        128
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 1
+    },
+    {
+      "source_id": "ENF-28",
+      "title_literal": "retains v1 behavior but never serves v1 under evaluation context",
+      "lines": [
+        130,
+        142
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 2
+    },
+    {
+      "source_id": "ENF-28",
+      "title_literal": "changes identity when evaluation authority changes",
+      "lines": [
+        144,
+        149
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 3
+    },
+    {
+      "source_id": "ENF-28",
+      "title_literal": "rejects a disconnected entry with a different evaluation authority",
+      "lines": [
+        152,
+        158
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 2
+    },
+    {
+      "source_id": "ENF-28",
+      "title_literal": "never supplies bytes for a missing declared input",
+      "lines": [
+        160,
+        166
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 3
+    },
+    {
+      "source_id": "ENF-29",
+      "title_literal": "enforces the phase at the direct assembler entry, before creating any legs",
+      "lines": [
+        108,
+        135
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 13
+    },
+    {
+      "source_id": "ENF-29",
+      "title_literal": "detects simulated kernel code drift outside adapter and knowledge",
+      "lines": [
+        137,
+        143
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 1
+    },
+    {
+      "source_id": "ENF-29",
+      "title_literal": "binds mandatory runtime packages beyond adapter/knowledge and their dependency manifests",
+      "lines": [
+        145,
+        152
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 3
+    },
+    {
+      "source_id": "ENF-29",
+      "title_literal": "reads only bounded internal state names without allowing state as package input",
+      "lines": [
+        154,
+        162
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 4
+    },
+    {
+      "source_id": "ENF-29",
+      "title_literal": "refuses a symlink or hardlink internal state file before reading it",
+      "lines": [
+        164,
+        172
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 2
+    },
+    {
+      "source_id": "ENF-29",
+      "title_literal": "rejects unknown policy keys and unknown versions",
+      "lines": [
+        174,
+        180
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 2
+    },
+    {
+      "source_id": "ENF-29",
+      "title_literal": "rejects incorrect root identity even when policy repeats it",
+      "lines": [
+        182,
+        187
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 1
+    },
+    {
+      "source_id": "ENF-29",
+      "title_literal": "rejects mutable state hardlinks",
+      "lines": [
+        189,
+        193
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 1
+    },
+    {
+      "source_id": "ENF-29",
+      "title_literal": "rejects a scope wildcard, wrong actor and operational permission",
+      "lines": [
+        195,
+        205
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 3
+    },
+    {
+      "source_id": "ENF-29",
+      "title_literal": "refuses default composition with an evaluation marker before any operational read",
+      "lines": [
+        207,
+        211
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 2
+    },
+    {
+      "source_id": "ENF-29",
+      "title_literal": "cannot manufacture an issued composition context by matching fields",
+      "lines": [
+        213,
+        217
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 1
+    },
+    {
+      "source_id": "ENF-29",
+      "title_literal": "rechecks policy content and operation permission on each capability use",
+      "lines": [
+        219,
+        226
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 3
+    },
+    {
+      "source_id": "ENF-29",
+      "title_literal": "filters raw ownership CAS and evaluation carrier claims from generic reads",
+      "lines": [
+        228,
+        238
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 5
+    },
+    {
+      "source_id": "ENF-29",
+      "title_literal": "direct composed node lookup does not leak raw ownership CAS by content address",
+      "lines": [
+        240,
+        248
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 3
+    },
+    {
+      "source_id": "ENF-29",
+      "title_literal": "operational attachment refuses evaluation claims even without an ownership field",
+      "lines": [
+        250,
+        255
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 1
+    },
+    {
+      "source_id": "ENF-29",
+      "title_literal": "legacy rebuild explicitly refuses v2 instead of downgrading receipts",
+      "lines": [
+        257,
+        263
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 1
+    },
+    {
+      "source_id": "ENF-29",
+      "title_literal": "checks a synthetic exact two-decision binding without granting runtime authority",
+      "lines": [
+        265,
+        268
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 1
+    },
+    {
+      "source_id": "ENF-29",
+      "title_literal": "rejects zero, one and duplicate decision/reviewer sets",
+      "lines": [
+        270,
+        277
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 1
+    },
+    {
+      "source_id": "ENF-29",
+      "title_literal": "rejects stale candidate, omitted entries, altered contract/input/result and operational criterion PASS",
+      "lines": [
+        279,
+        285
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 2
+    },
+    {
+      "source_id": "ENF-29",
+      "title_literal": "rejects HOLD or copied provenance as new binding decisions",
+      "lines": [
+        287,
+        291
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 2
+    },
+    {
+      "source_id": "ENF-29",
+      "title_literal": "enforces a durable finite budget across new capability instances",
+      "lines": [
+        293,
+        300
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 2
+    },
+    {
+      "source_id": "ENF-29",
+      "title_literal": "budget lock contention refuses without retry and invalid byte counts refuse",
+      "lines": [
+        302,
+        310
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 2
+    },
+    {
+      "source_id": "ENF-29",
+      "title_literal": "OKF rejects copied evaluation object before any destination writes",
+      "lines": [
+        314,
+        327
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 3
+    },
+    {
+      "source_id": "ENF-29",
+      "title_literal": "OKF preserves v1 ownership bytes and ordinary store replay",
+      "lines": [
+        329,
+        338
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 2
+    },
+    {
+      "source_id": "ENF-29",
+      "title_literal": "surface rejects copied evaluation CAS and cached StoreFiles after marker creation",
+      "lines": [
+        340,
+        355
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 4
+    },
+    {
+      "source_id": "ENF-29",
+      "title_literal": "surface refuses copied claim carrier even without CAS object or store marker",
+      "lines": [
+        357,
+        365
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 1
+    },
+    {
+      "source_id": "ENF-29",
+      "title_literal": "direct memory door rejects initialized evaluation root without projection and after restart",
+      "lines": [
+        367,
+        383
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 4
+    },
+    {
+      "source_id": "ENF-29",
+      "title_literal": "cached memory door rechecks marker after scanner and writes no log",
+      "lines": [
+        385,
+        395
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 2
+    },
+    {
+      "source_id": "ENF-29",
+      "title_literal": "public writers refuse initialized evaluation store before payload parsing or mutation",
+      "lines": [
+        404,
+        429
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 7
+    },
+    {
+      "source_id": "ENF-30",
+      "title_literal": "prepares, admits with exact new fixture decisions, reads with bounds, survives restart and refuses operational access and source drift",
+      "lines": [
+        108,
+        316
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 38
+    },
+    {
+      "source_id": "ENF-31",
+      "title_literal": "exact reuse makes zero recipe calls and retains baseline manifest",
+      "lines": [
+        74,
+        79
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 3
+    },
+    {
+      "source_id": "ENF-31",
+      "title_literal": "produces new candidate before new exact reviews, then only a private phase-preserving manifest",
+      "lines": [
+        81,
+        93
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 6
+    },
+    {
+      "source_id": "ENF-31",
+      "title_literal": "will not inherit historical semantic evidence for changed results",
+      "lines": [
+        95,
+        99
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 1
+    },
+    {
+      "source_id": "ENF-31",
+      "title_literal": "rejects omitted recipe dependency and unavailable mandatory source",
+      "lines": [
+        101,
+        106
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 2
+    },
+    {
+      "source_id": "ENF-31",
+      "title_literal": "refuses input drift after target production before finalization",
+      "lines": [
+        108,
+        112
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 1
+    },
+    {
+      "source_id": "ENF-31",
+      "title_literal": "rejects baseline candidate decisions and corrupt response evidence",
+      "lines": [
+        114,
+        118
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 2
+    },
+    {
+      "source_id": "ENF-31",
+      "title_literal": "binds a separate target root without mutating or silently moving baseline authority",
+      "lines": [
+        120,
+        130
+      ],
+      "parameter_values_literal": null,
+      "declared_instances": 1,
+      "task_execution": "NOT_RUN",
+      "historical_result": "See separate frozen log/receipt; not inferred from source.",
+      "expect_calls_in_source": 6
+    }
+  ],
+  "fixture_ids": [
+    "ENF-32",
+    "ENF-33",
+    "ENF-34"
+  ],
+  "limits": [
+    {
+      "id": "L01",
+      "scope": "Execution and external evidence",
+      "detail": "Source/assertions are not execution receipts. Root supplies the frozen pilot invocation/results, compatibility/files, Noble delta and source-C capture. No individual successful result is inferred from a title or source assertion."
+    },
+    {
+      "id": "L02",
+      "scope": "Comments are not assertions",
+      "detail": "evaluation-boundaries.test.ts lines 396–402 and 430–432 are retained comments requesting additional integration/variant controls. They are not executable declarations or proof those variants ran. Concrete preceding assertions remain separately mapped."
+    },
+    {
+      "id": "L03",
+      "scope": "Historical selector scope",
+      "detail": "Only a low-level historical:true assertion occurs at ownership-evaluation.test.ts lines 101–102. No composed ownership.read historical:true-after-drift assertion is present in these four files. The composed selection/binding call chain is supplied literally; no mechanism verdict follows from this absence."
+    },
+    {
+      "id": "L04",
+      "scope": "Partial budget state scope",
+      "detail": "These four tests assert durable exhaustion, lock contention and negative byte counts. No explicit leftover .next partial-budget-file or corrupt-budget-file assertion was found in them. The supplied ledger implementation includes its exclusive .next write and schema/counter checks. No new test is proposed or run here."
+    },
+    {
+      "id": "L05",
+      "scope": "Fresh process scope",
+      "detail": "Factory reopen loops are not fresh processes. genesis-evaluation.test.ts contains an explicit execFileSync child-process scenario for two aliased-store writer modes, with PID and snapshot assertions; the source was not executed here. That scenario does not establish every port after a process restart."
+    }
+  ]
+}
