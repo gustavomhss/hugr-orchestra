@@ -63,7 +63,8 @@ function qualification() {
       const pid = yield* Effect.promise(peer.pid)
       expect(gone(pid)).toBe(false)
       const pending = f.state.value
-      expect(pending).toMatchObject({ sessionId: "fixture-process-conversation", pendingDelivery: expect.any(String) })
+      // Match a detached snapshot so Bun's asymmetric matcher cannot replace the live receipt UUID.
+      expect(structuredClone(pending)).toMatchObject({ sessionId: "fixture-process-conversation", pendingDelivery: expect.any(String) })
       expect(pending).not.toHaveProperty("delivery")
       // Hold the downstream consumer, then fill or exceed the producer's pending queue budget.
       yield* Effect.promise(peer.release)
