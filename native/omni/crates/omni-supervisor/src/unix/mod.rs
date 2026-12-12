@@ -146,6 +146,11 @@ impl Sup {
             broken: false,
             diag: Diag::default(),
         };
+        #[cfg(target_os = "macos")]
+        {
+            // Register only generations that existed before this supervisor could start a managed tree.
+            sup.trees.preexisting = procs::Preexisting::capture();
+        }
         let info = INFO_OBSERVE
             | if cfg!(target_os = "macos") {
                 omni_proto::INFO_FOOTPRINT

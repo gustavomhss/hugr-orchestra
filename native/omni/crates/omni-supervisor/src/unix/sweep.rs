@@ -44,7 +44,7 @@ impl Trees {
             return;
         }
         let sids: HashSet<i32> = ids.iter().filter_map(|id| Some(self.map.get(id)?.pid)).collect();
-        let inventory = self.inventory(&sids, false);
+        let inventory = self.sweep_inventory(&sids);
         self.complete = inventory.is_some();
         let mut tx = Signals {
             pidfd: self.pidfd,
@@ -162,6 +162,20 @@ impl Trees {
             kill_session(t.pid, members, &mut tx);
         }
         inventory.is_some()
+    }
+
+    fn sweep_inventory(&mut self, sids: &HashSet<i32>) -> Option<Inventory> {
+        #[cfg(target_os = "macos")]
+        if self.preexisting.is_some() {
+            return procs::scan_preexisting(sids, &mut self.preexisting).or_else(|| {
+                if self.reserve.release() {
+                    procs::scan(sids, false)
+                } else {
+                    None
+                }
+            });
+        }
+        self.inventory(sids, false)
     }
 
     /// One inventory; if it is incomplete (e.g. EMFILE), once more with the descriptor reserve released.

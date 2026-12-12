@@ -16,6 +16,11 @@ use std::io;
 #[cfg(target_os = "macos")]
 use std::os::unix::ffi::OsStrExt;
 
+#[cfg(target_os = "macos")]
+mod preexisting;
+#[cfg(target_os = "macos")]
+pub(super) use preexisting::Preexisting;
+
 /// One process of a scanned session.
 #[derive(Debug, Clone)]
 pub(super) struct Member {
@@ -60,11 +65,37 @@ pub(super) fn scan(sids: &HashSet<i32>, names: bool) -> Option<Inventory> {
 }
 
 pub(super) fn scan_until(sids: &HashSet<i32>, names: bool, deadline: Option<std::time::Instant>) -> Option<Inventory> {
-    let mut inv = Inventory::default();
     if sids.is_empty() {
-        return Some(inv);
+        return Some(Inventory::default());
     }
-    for pid in all_pids()? {
+    inspect_pids(sids, names, deadline, all_pids()?)
+}
+
+/// Sweeps may skip still-observed generations that predate every managed session.
+#[cfg(target_os = "macos")]
+pub(super) fn scan_preexisting(sids: &HashSet<i32>, watched: &mut Option<Preexisting>) -> Option<Inventory> {
+    let Some(mut pids) = all_pids() else {
+        *watched = None;
+        return None;
+    };
+    // Take the full snapshot before draining the event queue. In the reverse order a PID can be
+    // reused in the snapshot while an unread exit still makes the old generation look watched.
+    Preexisting::prune(watched, sids, &mut pids);
+    let inventory = inspect_pids(sids, false, None, pids);
+    if inventory.is_none() {
+        *watched = None;
+    }
+    inventory
+}
+
+fn inspect_pids(
+    sids: &HashSet<i32>,
+    names: bool,
+    deadline: Option<std::time::Instant>,
+    pids: Vec<i32>,
+) -> Option<Inventory> {
+    let mut inv = Inventory::default();
+    for pid in pids {
         if deadline.is_some_and(|deadline| std::time::Instant::now() >= deadline) {
             return None;
         }
