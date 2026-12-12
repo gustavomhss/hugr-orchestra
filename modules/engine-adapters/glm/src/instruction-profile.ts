@@ -8,6 +8,14 @@ import { Effect } from "effect"
 /** The pinned native loader applies this limit separately to each instruction source. */
 export const MAX_INSTRUCTION_BYTES = 100 * 1024
 
+// Native user configuration disables plugin contributions and default MCP discovery. Workspace
+// hook admission and official plugin preparation retain their separate native owners.
+const NATIVE_CONFIG = JSON.stringify({
+  plugins: { enabled: false },
+  hooks: { enabled: false, events: {} },
+  features: { mcp: false },
+}) + "\n"
+
 export interface Options {
   readonly configuration: "isolated"
   readonly root: string
@@ -60,11 +68,14 @@ export function snap(
   delete environment.ZCODE_SESSION_DB
   delete environment.ZCODE_DATA_BASE_DIR
   return Object.freeze({
-    identity: createHash("sha256").update(JSON.stringify({ version: 1, configuration: "isolated", paths, scope }))
+    // Policy changes cannot silently alter an already-bound native conversation. The home remains
+    // stable; existing delivery identity checks refuse v1 profiles before preparing either file.
+    identity: createHash("sha256").update(JSON.stringify({ version: 2, configuration: "isolated", paths, scope, nativeConfig: NATIVE_CONFIG }))
       .digest("hex"),
     home,
     env: Object.freeze(environment),
     file: path.join(home, ".zcode", "AGENTS.md"),
+    configFile: path.join(home, ".zcode", "cli", "config.json"),
   })
 }
 
@@ -82,38 +93,43 @@ export function open(profile: Profile, text: string) {
       },
       catch: (error) => error,
     })
-    const file = yield* Effect.acquireRelease(
-      Effect.tryPromise({
-        try: async () => {
-          await fs.mkdir(profile.home, { recursive: true, mode: 0o700 })
-          if (!(await fs.lstat(profile.home)).isDirectory())
-            throw new Error("Invalid ZCode instruction profile directory")
-          await fs.mkdir(path.dirname(profile.file), { recursive: true, mode: 0o700 })
-          if (!(await fs.lstat(path.dirname(profile.file))).isDirectory())
-            throw new Error("Invalid ZCode instruction profile directory")
-          return fs.open(profile.file, "wx", 0o600)
-        },
-        catch: (error) => new Error(hasCode(error, "EEXIST")
-          ? "ZCode instruction file already exists"
-          : "ZCode instruction profile preparation failed"),
-      }),
-      (owned) => Effect.promise(() => Promise.all([owned.stat(), fs.lstat(profile.file)])
-        .then(async ([created, current]) => {
-          if (!current.isFile() || current.dev !== created.dev || current.ino !== created.ino)
-            throw new Error("ZCode instruction file was replaced")
-          await fs.unlink(profile.file)
-        })
-        .catch((error: unknown) => {
-          if (!hasCode(error, "ENOENT")) throw new Error("ZCode instruction profile cleanup failed")
-        })
-        .finally(() => owned.close().catch(() => {
-          throw new Error("ZCode instruction profile close failed")
-        }))),
-    )
-    yield* Effect.tryPromise({
-      try: () => file.writeFile(content),
-      catch: () => new Error("ZCode instruction profile write failed"),
-    })
+    for (const source of [
+      { file: profile.file, content, name: "instruction" },
+      { file: profile.configFile, content: NATIVE_CONFIG, name: "native configuration" },
+    ]) {
+      const file = yield* Effect.acquireRelease(
+        Effect.tryPromise({
+          try: async () => {
+            await fs.mkdir(profile.home, { recursive: true, mode: 0o700 })
+            if (!(await fs.lstat(profile.home)).isDirectory())
+              throw new Error("Invalid ZCode instruction profile directory")
+            await fs.mkdir(path.dirname(source.file), { recursive: true, mode: 0o700 })
+            if (!(await fs.lstat(path.dirname(source.file))).isDirectory())
+              throw new Error("Invalid ZCode instruction profile directory")
+            return fs.open(source.file, "wx", 0o600)
+          },
+          catch: (error) => new Error(hasCode(error, "EEXIST")
+            ? `ZCode ${source.name} file already exists`
+            : "ZCode instruction profile preparation failed"),
+        }),
+        (owned) => Effect.promise(() => Promise.all([owned.stat(), fs.lstat(source.file)])
+          .then(async ([created, current]) => {
+            if (!current.isFile() || current.dev !== created.dev || current.ino !== created.ino)
+              throw new Error(`ZCode ${source.name} file was replaced`)
+            await fs.unlink(source.file)
+          })
+          .catch((error: unknown) => {
+            if (!hasCode(error, "ENOENT")) throw new Error("ZCode instruction profile cleanup failed")
+          })
+          .finally(() => owned.close().catch(() => {
+            throw new Error("ZCode instruction profile close failed")
+          }))),
+      )
+      yield* Effect.tryPromise({
+        try: () => file.writeFile(source.content),
+        catch: () => new Error("ZCode instruction profile write failed"),
+      })
+    }
   })
 }
 
