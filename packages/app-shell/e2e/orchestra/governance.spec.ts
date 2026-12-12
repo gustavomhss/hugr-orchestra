@@ -18,7 +18,11 @@ import {
 import { expectStartAligned, expectTrailing, glyphs } from "./bidi"
 import { expandAdvanced } from "./compact-navigation.fixture"
 
-test.use({ viewport: { width: 1400, height: 900 }, serviceWorkers: "block" })
+test.use({
+  viewport: { width: 1400, height: 900 },
+  serviceWorkers: "block",
+  trace: { mode: "retain-on-first-failure", screenshots: false, sources: false },
+})
 test.setTimeout(120_000)
 
 async function openView(dialog: Locator, name: string) {
@@ -323,10 +327,11 @@ test("route disposal closes governance when the session leaves for Home", async 
   // An EOF from the short mock makes the SDK repeatedly bootstrap the session while the route is mounting.
   const events = await createPersistentEventStream()
   try {
-    await page.route(
-      (url) => url.origin === server && url.pathname === "/api/event",
-      (route) => route.continue({ url: `${events.origin}/api/event${new URL(route.request().url()).search}` }),
-    )
+    await page.route(`${server}/api/event*`, (route) => {
+      const url = new URL(route.request().url())
+      if (url.pathname !== "/api/event") return route.fallback()
+      return route.continue({ url: `${events.origin}${url.pathname}${url.search}` })
+    })
     await page.goto(`/server/${base64Encode(server)}/session/${sessionID}`)
     await expectSessionTitle(page, title)
     await expandAdvanced(page)
