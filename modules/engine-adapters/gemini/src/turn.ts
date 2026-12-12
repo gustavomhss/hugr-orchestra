@@ -9,6 +9,7 @@ import { AcpOutput } from "@orchestra/engine-common/acp-output"
 import { LLMEvent } from "@orchestra/llm"
 import { Cause, Effect, Queue, Stream } from "effect"
 import { GeminiProcess } from "./process"
+import { GeminiMcp } from "./mcp"
 
 type Turn = HostedText.Turn & Pick<ExecutionHost.Turn, "model">
 type Options = Omit<GeminiProcess.Options, "resumeID" | "onUpdate" | "mcpServers" | "model" | "thoughtLevel"> & {
@@ -19,6 +20,10 @@ type Options = Omit<GeminiProcess.Options, "resumeID" | "onUpdate" | "mcpServers
   }
 }
 type State = Record<string, unknown>
+type Tools = {
+  readonly turn: ExecutionHost.Turn
+  readonly governed: ReturnType<typeof ExecutionHost.governedPlaybookGate>
+}
 const OUTPUT_EVENTS = 128
 const OUTPUT_BYTES = 4 * 1024 * 1024
 const record = (value: unknown): State => {
@@ -50,7 +55,7 @@ export function run(turn: Turn, options: Options, emit: (event: LLMEvent) => voi
   return execute(turn, capture(turn, options), emit)
 }
 
-function execute(turn: Turn, captured: ReturnType<typeof capture>, emit: (event: LLMEvent) => void) {
+function execute(turn: Turn, captured: ReturnType<typeof capture>, emit: (event: LLMEvent) => void, tools?: Tools) {
   return Effect.gen(function* () {
     if (!captured.selected) return yield* Effect.fail(new Error("Exact Gemini model selection is unavailable"))
     const stored = yield* turn.state.get
@@ -69,32 +74,47 @@ function execute(turn: Turn, captured: ReturnType<typeof capture>, emit: (event:
       emit(event)
     }
     // A normal scoped return alone is not a receipt: require a valid terminal output, then persist acceptance.
-    const accepted = yield* GeminiProcess.withSession({
-      // Only the captured mapping supplies selectors; residual caller fields cannot override it.
-      ...captured.invocation,
-      ...captured.selected,
-      resumeID: sessionId,
-      mcpServers: [],
-      onUpdate: (notification) => {
-        if (!output) throw new Error("Gemini update arrived before qualified prompt")
-        output.update(notification)
-      },
-    }, (session) => Effect.gen(function* () {
-      if (sessionId !== undefined && session.id !== sessionId)
-        return yield* Effect.fail(new Error("Gemini resumed a different conversation"))
-      // Refuse concurrent or changed metadata instead of writing over a different attempt.
-      yield* turn.state.update((current) => {
-        const latest = ready(current)
-        if (JSON.stringify(latest.state) !== JSON.stringify(state))
-          throw new Error("Gemini delivery state changed before handoff")
-        return { ...latest.state, sessionId: session.id, pendingDelivery: attempt }
-      })
-      const projection = AcpOutput.make({ sessionID: session.id, blockPrefix: attempt, emit: projected })
-      output = projection
-      const reply = yield* Effect.tryPromise({ try: () => session.prompt(prompt), catch: (cause) => cause })
-      projection.finish(reply.stopReason)
-      if (!finish) return yield* Effect.fail(new Error("Gemini prompt did not qualify for a delivery receipt"))
-      return session.id
+    const accepted = yield* Effect.scoped(Effect.gen(function* () {
+      const mcp = tools ? yield* GeminiMcp.open(tools.turn, { governed: tools.governed }) : undefined
+      let nativeSessionID: string | undefined
+      return yield* GeminiProcess.withSession({
+        // Only the captured mapping supplies selectors; residual caller fields cannot override it.
+        ...captured.invocation,
+        ...captured.selected,
+        resumeID: sessionId,
+        mcpServers: mcp ? [mcp.descriptor] : [],
+        onUpdate: (notification) => {
+          if (!output) throw new Error("Gemini update arrived before qualified prompt")
+          if (mcp && notification.sessionId === nativeSessionID &&
+              (notification.update.sessionUpdate === "tool_call" || notification.update.sessionUpdate === "tool_call_update")) {
+            // ACP observations carry no documented MCP request identity. The Core records the real
+            // MCP executions; these updates never authorize, settle, mark a playbook or acknowledge delivery.
+            return
+          }
+          output.update(notification)
+        },
+      }, (session) => Effect.gen(function* () {
+        if (sessionId !== undefined && session.id !== sessionId)
+          return yield* Effect.fail(new Error("Gemini resumed a different conversation"))
+        // Refuse concurrent or changed metadata instead of writing over a different attempt.
+        yield* turn.state.update((current) => {
+          const latest = ready(current)
+          if (JSON.stringify(latest.state) !== JSON.stringify(state))
+            throw new Error("Gemini delivery state changed before handoff")
+          return { ...latest.state, sessionId: session.id, pendingDelivery: attempt }
+        })
+        const projection = AcpOutput.make({ sessionID: session.id, blockPrefix: attempt, emit: projected })
+        output = projection
+        nativeSessionID = session.id
+        if (mcp) yield* mcp.activate
+        const reply = yield* Effect.tryPromise({ try: () => session.prompt(prompt), catch: (cause) => cause })
+        projection.finish(reply.stopReason)
+        if (!finish) return yield* Effect.fail(new Error("Gemini prompt did not qualify for a delivery receipt"))
+        // An invalid/cancelled ACP result exits directly into aborting cleanup. For a valid
+        // result, seal admission and join accepted calls before committing or emitting the held terminal.
+        if (mcp) yield* mcp.receipt
+        return session.id
+      }))
     })).pipe(Effect.catchCause((cause) => {
       // Scope cleanup runs before this handler; an interrupted attempt stays unresolved.
       if (Cause.hasInterrupts(cause)) return Effect.failCause(cause)
@@ -124,7 +144,21 @@ function execute(turn: Turn, captured: ReturnType<typeof capture>, emit: (event:
  * bound the pending queue and fail the owned turn on overflow, without silently dropping events or replaying.
  */
 export function stream(turn: Turn, options: Options) {
-  const captured = capture(turn, options)
+  return streamed(turn, capture(turn, options))
+}
+
+/** Private MCP integration: the runner owns execution and persisted tool events. The native vendor
+ * boundary and instruction channel remain unqualified, so this is not a registered product entrypoint.
+ */
+export function streamWithTools(
+  turn: ExecutionHost.Turn,
+  options: Options,
+  governed: ReturnType<typeof ExecutionHost.governedPlaybookGate>,
+) {
+  return streamed(turn, capture(turn, options), { turn, governed })
+}
+
+function streamed(turn: Turn, captured: ReturnType<typeof capture>, tools?: Tools) {
   return Stream.suspend(() => {
     let pendingBytes = 0
     let overflow: Error | undefined
@@ -147,7 +181,7 @@ export function stream(turn: Turn, options: Options) {
         }
         if (!Queue.offerUnsafe(queue, { event, bytes })) throw new Error("Gemini stream consumer is closed")
         pendingBytes += bytes
-      }).pipe(
+      }, tools).pipe(
         // run has already joined its managed process before either terminal reaches the consumer.
         // Keep the first overflow diagnostic even if run's error projection also meets the full queue.
         Effect.matchCauseEffect({
@@ -188,3 +222,4 @@ function identity(value: unknown): value is string {
   return typeof value === "string" && value.length > 0 && value.length <= 512 &&
     value === value.trim() && !/[\x00-\x1f\x7f]/.test(value)
 }
+
