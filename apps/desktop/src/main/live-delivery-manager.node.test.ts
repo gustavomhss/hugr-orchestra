@@ -1,4 +1,5 @@
 import assert from "node:assert/strict"
+import { seed } from "./live-outbox-seed.fixture.ts"
 import { test, type TestContext } from "node:test"
 import { LiveDeliveryError } from "./live-delivery-manager.ts"
 import { attach, rejected } from "./live-delivery-manager-actions.fixture.ts"
@@ -369,7 +370,15 @@ for (const budget of ["items", "bytes"] as const) check(`actual HTTP drain respe
     const value = segment(index + 10, "")
     return { ...value, text: "x".repeat(256 * 1024 - byteLength(value)) }
   })
-  const closeRequested = budget === "bytes", record = f.retained(1, items, closeRequested), manager = attach(f)
+  const closeRequested = budget === "bytes"
+  const record = f.retained(1, closeRequested ? items : items.slice(0, 1), closeRequested)
+  // Only the 129-item fixture needs a bulk insert. One segment still passes through the public append path.
+  if (!closeRequested) {
+    f.sql.exec("PRAGMA synchronous=FULL")
+    seed(f.sql, record.id, items.slice(1))
+  }
+  assert.equal(f.store.summary(record.id).pendingCount, items.length)
+  const manager = attach(f)
   if (!closeRequested) manager.retry(record.id)
   await until(() => closeRequested ? manager.snapshot().items.length === 0 : f.store.summary(record.id).pendingCount === 0, "bounded backlog drained")
   assert.ok(sends(f).length >= 2)

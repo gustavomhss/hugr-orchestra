@@ -9,6 +9,10 @@ inputs:
     description: "Additional flags to pass to 'bun install'"
     required: false
     default: ""
+  seed-release-tests:
+    description: "Seed the Windows test-only dependency cache on the release matrix producer"
+    required: false
+    default: "false"
   allow-lockfile-update:
     description: "Explicit opt-out for jobs whose purpose is updating dependencies; disables installed-tree caching"
     required: false
@@ -59,6 +63,8 @@ runs:
     - name: Compute install identity
       id: inputs
       shell: bash
+      env:
+        RELEASE_TESTS: ${{ runner.os == 'Windows' && github.event_name == 'workflow_dispatch' && github.workflow == 'test' && startsWith(github.ref, 'refs/heads/release-') }}
       run: |
         set -euo pipefail
         git ls-files -z > "$RUNNER_TEMP/orchestra-install-files"
@@ -67,7 +73,10 @@ runs:
         import { installationKey } from './packages/script/src/ci-install-inputs.ts'
         const files = readFileSync(process.env.RUNNER_TEMP + '/orchestra-install-files', 'utf8').split('\0').filter(Boolean)
         const key = installationKey(process.cwd(), files, `bun=${process.env.INSTALL_BUN_VERSION};node=${process.version};abi=${process.versions.modules}`)
-        appendFileSync(process.env.GITHUB_OUTPUT, `hash=${key}\n`)
+        // A qualification install must never supply the dependency tree for a signing or publishing job.
+        const prefix = process.env.RELEASE_TESTS === 'true' ? 'test-only-' : ''
+        appendFileSync(process.env.GITHUB_OUTPUT, `hash=${prefix}${key}\n`)
+        appendFileSync(process.env.GITHUB_OUTPUT, `release-test=${process.env.RELEASE_TESTS}\n`)
         NODE
 
     # Computed once from tracked paths before restore. Installer code, workspace manifests and toolchains
@@ -118,7 +127,11 @@ runs:
     - name: Validate the lockfile on an installed-tree hit
       if: steps.modules-cache.outputs.cache-hit == 'true'
       shell: bash
-      run: bun install --frozen-lockfile --ignore-scripts
+      # Match the cold install layout. Switching linkers here reinstalls the full Windows workspace after a cache hit.
+      run: |
+        layout=()
+        if [ "$RUNNER_OS" = "Windows" ]; then layout=(--linker hoisted); fi
+        bun install --frozen-lockfile --ignore-scripts "${layout[@]}"
 
     - name: Install setuptools for distutils compatibility
       run: python3 -m pip install setuptools || pip install setuptools || true
@@ -161,8 +174,8 @@ runs:
       shell: bash
       run: git diff --exit-code -- ':(glob)**/package.json' package.json ':(glob)**/bun.lock' bun.lock ':(glob)**/bun.lockb' bun.lockb
 
-    # Only dev saves (cache-warm): every other ref can read dev's entries, while a 700 MB copy saved by each
-    # test:ci branch pushed the repository past its 10 GB quota and evicted dev's caches.
+    # Keep ordinary cache writes on dev. A 700 MB copy on each test:ci branch evicts shared entries.
+    # The release matrix may seed one isolated Windows dependency tree before its unit jobs begin.
     - name: Save Bun dependencies
       if: runner.os != 'Windows' && steps.modules-cache.outputs.cache-hit != 'true' && steps.bun-cache.outputs.cache-hit != 'true' && github.ref == 'refs/heads/dev'
       uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
@@ -171,7 +184,7 @@ runs:
         key: ${{ steps.keys.outputs.bun }}
 
     - name: Save node_modules
-      if: inputs.allow-lockfile-update != 'true' && (inputs.install-flags == '' || inputs.install-flags == '--frozen-lockfile') && steps.modules-cache.outputs.cache-hit != 'true' && github.ref == 'refs/heads/dev'
+      if: inputs.allow-lockfile-update != 'true' && (inputs.install-flags == '' || inputs.install-flags == '--frozen-lockfile') && steps.modules-cache.outputs.cache-hit != 'true' && (github.ref == 'refs/heads/dev' || (steps.inputs.outputs.release-test == 'true' && inputs.seed-release-tests == 'true' && github.job == 'omni'))
       uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
       with:
         path: |

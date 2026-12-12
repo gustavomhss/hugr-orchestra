@@ -8,6 +8,7 @@ import { AppProcess } from "@orchestra/core/process"
 import { expectSpawn } from "@orchestra/core/test/fixture/omni-expect"
 import { Cause, Effect, Exit, Fiber } from "effect"
 import { AcpProcess } from "../src/acp-process"
+import { CliObservation } from "../src/cli-observation"
 import { NdjsonProcess } from "../src/ndjson-process"
 
 const processes = AppNodeBuilder.build(AppProcess.node)
@@ -45,6 +46,15 @@ function gone(pid: number) {
 const run = <A, E>(effect: Effect.Effect<A, E, AppProcess.Service>) =>
   Effect.runPromise(effect.pipe(Effect.provide(processes)))
 const attempt = <A>(use: () => Promise<A>) => Effect.tryPromise({ try: use, catch: (error) => error })
+
+test("native CLI observations require successful, bounded output", async () => {
+  expectSpawn(import.meta.path)
+  const options = { executable: process.execPath, cwd: import.meta.dir, env: {} }
+  const read = (args: string[]) => run(CliObservation.read(options, args))
+  expect((await read(["--version"]))?.trim()).toBe(Bun.version)
+  expect(await read(["--eval", 'console.log("partial"); process.exit(2)'])).toBeUndefined()
+  expect(await read(["--eval", 'console.log("x".repeat(65537))'])).toBeUndefined()
+})
 
 test.skipIf(process.platform !== "linux")("managed process exchanges ACP frames, drains stderr and exits with its scope", async () => {
   expectSpawn(import.meta.path)

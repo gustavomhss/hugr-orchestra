@@ -5,7 +5,7 @@
 import { describe, expect, test } from "bun:test"
 import path from "node:path"
 import { readFileSync } from "node:fs"
-import { kept, keptPaths, oldNames, protectedStrings } from "@orchestra/script/rename-ledger"
+import { kept, keptPaths, OLD_NAME, oldNames, protectedStrings } from "@orchestra/script/rename-ledger"
 
 const root = path.resolve(import.meta.dir, "../../..")
 const listing = Bun.spawnSync(["git", "ls-files", "-z"], { cwd: root })
@@ -14,16 +14,24 @@ const tracked = listing.stdout.toString().split("\0").filter(Boolean)
 if (!tracked.length) throw new Error("rename guard: git ls-files returned no tracked files")
 const decoder = new TextDecoder()
 
-async function scanned() {
-  const files: { file: string; text: string }[] = []
-  for (const file of tracked) {
-    if (kept(file)) continue
-    const bytes = await Bun.file(path.join(root, file)).bytes()
-    // Binary contents are skipped, but their paths are checked below.
-    if (bytes.subarray(0, 8000).includes(0)) continue
-    files.push({ file, text: decoder.decode(bytes) })
+// Both tests use the same checkout. Only files containing the old name can match a protected string.
+let snapshot: ReturnType<typeof scan> | undefined
+async function scan() {
+  const candidates = tracked.filter((file) => !kept(file))
+  const files: string[] = []
+  const matches: { file: string; text: string }[] = []
+  for (let start = 0; start < candidates.length; start += 16) {
+    const batch = candidates.slice(start, start + 16)
+    const entries = await Promise.all(batch.map(async (file) => ({ file, bytes: await Bun.file(path.join(root, file)).bytes() })))
+    for (const entry of entries) {
+      // Binary contents are skipped, but their paths are checked below.
+      if (entry.bytes.subarray(0, 8000).includes(0)) continue
+      files.push(entry.file)
+      const text = decoder.decode(entry.bytes)
+      if (OLD_NAME.test(text)) matches.push({ file: entry.file, text })
+    }
   }
-  return files
+  return { files, matches }
 }
 
 describe("rename guard", () => {
@@ -39,18 +47,18 @@ describe("rename guard", () => {
   })
 
   test("no tracked file or path names opencode outside the rename ledger", async () => {
-    const files = await scanned()
+    const result = await (snapshot ??= scan())
     // A broken listing would scan nothing and pass.
     expect(tracked.length).toBeGreaterThan(5000)
-    expect(files.length).toBeGreaterThan(5000)
+    expect(result.files.length).toBeGreaterThan(5000)
     expect(tracked.filter((file) => !kept(file)).flatMap((file) => oldNames(file, ""))).toEqual([])
-    expect(files.flatMap((entry) => oldNames(entry.file, entry.text))).toEqual([])
+    expect(result.matches.flatMap((entry) => oldNames(entry.file, entry.text))).toEqual([])
     // The README is Orchestra's own text now; no ledger entry may exempt it again.
-    expect(files.map((entry) => entry.file)).toContain("README.md")
+    expect(result.files).toContain("README.md")
   })
 
   test("every ledger entry still matches something, so the ledger cannot outlive its reasons", async () => {
-    const files = await scanned()
+    const result = await (snapshot ??= scan())
     expect(
       keptPaths
         .filter((entry) => !entry.requires || tracked.some((file) => file.startsWith(`${entry.requires}/`)))
@@ -61,7 +69,7 @@ describe("rename guard", () => {
       protectedStrings
         .filter(
           (entry) =>
-            !files.some(
+            !result.matches.some(
               (file) =>
                 (!entry.paths || entry.paths.test(file.file)) && file.text.search(entry.pattern) !== -1,
             ),

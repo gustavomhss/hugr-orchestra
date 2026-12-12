@@ -103,12 +103,16 @@ const unpack = Effect.fnUntraced(function* (staging: string, artifact: Artifact,
   if (extractor && !(yield* Effect.promise(() => which(extractor[0], { nothrow: true }))))
     return yield* new Failed({ cause: `extractor-missing:${extractor[0]}` })
 
-  const response = yield* Effect.tryPromise({
-    try: () => fetch(artifact.url, { redirect: "follow", signal: AbortSignal.timeout(DOWNLOAD_MS) }),
-    catch: () => new Failed({ cause: "download:network" }),
-  })
-  if (!response.ok) return yield* new Failed({ cause: `download:${response.status}` })
-  const bytes = yield* step("download:network", async () => new Uint8Array(await response.arrayBuffer()))
+  // A dropped connection can interrupt one of many notice downloads. Only repeat the read, within its original deadline.
+  const deadline = AbortSignal.timeout(DOWNLOAD_MS)
+  const bytes = yield* Effect.tryPromise({
+    try: async (signal) => {
+      const response = await fetch(artifact.url, { redirect: "follow", signal: AbortSignal.any([deadline, signal]) })
+      if (!response.ok) throw new Failed({ cause: `download:${response.status}` })
+      return new Uint8Array(await response.arrayBuffer())
+    },
+    catch: (error) => error instanceof Failed ? error : new Failed({ cause: "download:network" }),
+  }).pipe(Effect.retry({ times: 1, while: (error) => error.cause === "download:network" && !deadline.aborted }))
   // Nothing from the download reaches the disk before its digest matches the pin.
   if (createHash(algorithm).update(bytes).digest("base64") !== artifact.integrity.slice(separator + 1))
     return yield* new Failed({ cause: "integrity-mismatch" })

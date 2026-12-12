@@ -7,8 +7,10 @@ import { lstat, open } from "node:fs/promises"
 import { Effect } from "effect"
 import { FSUtil } from "../fs-util"
 import type { GitCli } from "../git-cli"
+import { LocationMutation } from "../location-mutation"
 import { ToolSafetySandbox } from "../tool-safety-sandbox"
 import { ReadFormats } from "./read-formats"
+import { ReadToolFileSystem } from "./read-filesystem"
 
 export interface Placement {
   readonly repository: string
@@ -16,6 +18,7 @@ export interface Placement {
   readonly commonDir: string
   readonly objectDir: string
   readonly linked: boolean
+  readonly directories: readonly { readonly path: string; readonly identity: LocationMutation.Identity }[]
 }
 
 /** The read leaf uses this additional resource before querying Git; it must authorize every child replay too. */
@@ -28,7 +31,7 @@ export function permissionPath(repository: string, file = "") {
   return file ? path.join(repository, file) : repository
 }
 
-function commands(git: GitCli.Interface, placement: Placement) {
+function commands(fs: FSUtil.Interface, git: GitCli.Interface, placement: Placement) {
   // No inherited Git placement/config injection or lazy fetch. These plumbing commands never check out content.
   const env = {
     ...Object.fromEntries(Object.entries(ToolSafetySandbox.environment()).filter(([key, value]) =>
@@ -39,10 +42,12 @@ function commands(git: GitCli.Interface, placement: Placement) {
     // An explicit common directory makes Git ignore core.bare.
     ...(placement.linked ? { GIT_COMMON_DIR: placement.commonDir } : {}),
   }
-  return (args: string[], maximum = 4096) => git.run([
-    "--no-pager", "--no-replace-objects", "-c", "protocol.allow=never",
-    "-c", "core.fsmonitor=false", "-c", "submodule.recurse=false", ...args,
-  ], { cwd: placement.repository, env, extendEnv: false, maxOutputBytes: maximum, timeout: "5 seconds" }).pipe(
+  return (args: string[], maximum = 4096) => verifyDirectories(fs, placement).pipe(
+    Effect.flatMap(() => git.run([
+      "--no-pager", "--no-replace-objects", "-c", "protocol.allow=never",
+      "-c", "core.fsmonitor=false", "-c", "submodule.recurse=false", ...args,
+    ], { cwd: placement.repository, env, extendEnv: false, maxOutputBytes: maximum, timeout: "5 seconds" })),
+    Effect.tap(() => verifyDirectories(fs, placement)),
     Effect.flatMap((result) => result.exitCode !== 0 || result.truncated
       ? Effect.fail(new ReadFormats.FormatError({ reason: result.truncated ? "limit" : "unavailable",
         detail: "Git object unavailable or exceeds the bounded read budget. Use an existing local immutable object and a narrower path; no fetch was performed." }))
@@ -58,25 +63,38 @@ const rootError = () => new ReadFormats.FormatError({ reason: "invalid", detail:
 const fullOID = /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/i
 
 /** Identify candidate storage without letting Git open metadata before the leaf authorizes it. */
-export const discover = Effect.fn("ReadFormatGit.discover")(function* (fs: FSUtil.Interface, requestedRepository: string) {
+export const discover = Effect.fn("ReadFormatGit.discover")(function* (
+  fs: FSUtil.Interface, requestedRepository: string, source?: ReadToolFileSystem.AuthorizedSource,
+) {
+  const root = source ? yield* ReadToolFileSystem.assertSource(fs, requestedRepository, source) : undefined
   const repository = yield* physicalPath(fs, requestedRepository)
+  const pin = (placement: Omit<Placement, "directories">) => Effect.gen(function* () {
+    const directories = yield* Effect.forEach(new Set([repository, placement.gitDir, placement.commonDir, placement.objectDir]),
+      (directory) => Effect.gen(function* () {
+        const identity = yield* directoryIdentity(fs, directory)
+        if (root && directory === repository && !LocationMutation.sameIdentity(root, identity))
+          return yield* placementError()
+        return { path: directory, identity }
+      }))
+    return { ...placement, directories }
+  })
   const dotGit = path.join(repository, ".git")
   const entry = yield* metadataEntry(dotGit)
   if (!entry) {
     if (!(yield* metadataEntry(path.join(repository, "HEAD")))?.isFile() ||
       !(yield* metadataEntry(path.join(repository, "objects")))?.isDirectory())
       return yield* rootError()
-    return { repository, gitDir: repository, commonDir: repository, objectDir: path.join(repository, "objects"), linked: false }
+    return yield* pin({ repository, gitDir: repository, commonDir: repository, objectDir: path.join(repository, "objects"), linked: false })
   }
   if (entry.isDirectory())
-    return { repository, gitDir: dotGit, commonDir: dotGit, objectDir: path.join(dotGit, "objects"), linked: false }
+    return yield* pin({ repository, gitDir: dotGit, commonDir: dotGit, objectDir: path.join(dotGit, "objects"), linked: false })
   if (!entry.isFile()) return yield* placementError()
   const outward = yield* worktreeTarget(dotGit)
   const gitDir = yield* physicalPath(fs, path.resolve(repository, outward))
   const worktrees = path.dirname(gitDir)
   const commonDir = path.dirname(worktrees)
   if (!samePath(worktrees, path.join(commonDir, "worktrees"))) return yield* placementError()
-  return { repository, gitDir, commonDir, objectDir: path.join(commonDir, "objects"), linked: true }
+  return yield* pin({ repository, gitDir, commonDir, objectDir: path.join(commonDir, "objects"), linked: true })
 })
 
 const confirmPlacement = Effect.fnUntraced(function* (fs: FSUtil.Interface, placement: Placement, query: ReturnType<typeof commands>) {
@@ -119,7 +137,7 @@ export const read = Effect.fn("ReadFormatGit.read")(function* (
     input.revision.startsWith("-") || input.revision === "@" || input.revision.includes("@{") || input.revision.includes(".."))
     return yield* revisionError()
   yield* validatePlacement(fs, placement)
-  const query = commands(git, placement)
+  const query = commands(fs, git, placement)
   yield* confirmPlacement(fs, placement, query)
   const revision = yield* resolveRevision(query, input.revision)
   if (!fullOID.test(revision))
@@ -213,12 +231,22 @@ const resolveRevision = Effect.fnUntraced(function* (query: ReturnType<typeof co
   return (yield* query(["rev-parse", "--verify", "--end-of-options", ref + "^{}"])).toString("utf8").trim()
 })
 
+const directoryIdentity = Effect.fnUntraced(function* (fs: FSUtil.Interface, directory: string) {
+  if (!samePath(directory, yield* physicalPath(fs, directory))) return yield* placementError()
+  const info = yield* fs.stat(directory)
+  if (info.type !== "Directory" || !samePath(directory, yield* physicalPath(fs, directory))) return yield* placementError()
+  return info
+})
+
+const verifyDirectories = Effect.fnUntraced(function* (fs: FSUtil.Interface, placement: Placement) {
+  for (const directory of placement.directories) {
+    if (!LocationMutation.sameIdentity(directory.identity, yield* directoryIdentity(fs, directory.path)))
+      return yield* placementError()
+  }
+})
+
 const validatePlacement = Effect.fnUntraced(function* (placementFS: FSUtil.Interface, placement: Placement) {
-  const directories = [placement.repository, placement.gitDir, placement.commonDir, placement.objectDir]
-  const checked = yield* Effect.forEach(directories, (directory) => Effect.gen(function* () {
-    return samePath(directory, yield* physicalPath(placementFS, directory)) && (yield* placementFS.isDir(directory))
-  }))
-  if (checked.some((valid) => !valid)) return yield* placementError()
+  yield* verifyDirectories(placementFS, placement)
   if (placement.linked) {
     const dotGit = path.join(placement.repository, ".git")
     const outward = yield* worktreeTarget(dotGit)

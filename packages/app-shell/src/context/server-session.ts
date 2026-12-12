@@ -296,16 +296,22 @@ export function createServerSession(
       pickSessionCacheEvictions({ seen, keep: sessionID, limit: SESSION_CACHE_LIMIT, preserve: protectedSessions() }),
     )
 
-  const fetchMessages = async (sessionID: string, limit: number, before?: string, onAttempt?: () => void) => {
-    const request = (cursor?: string) =>
+  const fetchMessages = async (sessionID: string, count: number, before?: string, onAttempt?: () => void) => {
+    // A reconnect can cover an empty history or several retained pages. Each wire request must fit the API.
+    const pageSize = Number.isSafeInteger(count) && count > 0 ? Math.min(count, historyMessagePageSize) : initialMessagePageSize
+    const request = (cursor?: string, limit = pageSize) =>
       (options.retry ?? retry)(() => {
         onAttempt?.()
         return messageApi.list(cursor ? { sessionID, limit, cursor } : { sessionID, limit, order: "desc" })
       })
     const first = await request(before)
     const pages = [first]
-    while (pages.at(-1)?.cursor.next && needsOlderTurnRoot(pages.flatMap((page) => page.data).toReversed())) {
-      const response = await request(pages.at(-1)!.cursor.next ?? undefined)
+    let remaining = count - first.data.length
+    while (pages.at(-1)?.cursor.next) {
+      const fill = count > pageSize && remaining > 0
+      if (!fill && !needsOlderTurnRoot(pages.flatMap((page) => page.data).toReversed())) break
+      const response = await request(pages.at(-1)!.cursor.next ?? undefined, fill ? Math.min(remaining, pageSize) : pageSize)
+      remaining -= response.data.length
       pages.push(response)
       if (!response.data.length) break
     }
@@ -722,7 +728,8 @@ export function createServerSession(
       async loadMore(sessionID: string, count = historyMessagePageSize) {
         if (lifetime.disposed) return
         touch(sessionID)
-        if (meta.loading[sessionID] || meta.complete[sessionID] || !meta.cursor[sessionID]) return
+        // Keep an explicit pagination request made while a refresh is loading; the cursor is checked again after it settles.
+        if (meta.complete[sessionID] || !meta.cursor[sessionID]) return
         const active = recovery.generation(sessionID)
         await ServerSessionRequests.runInflight(inflightPagination, sessionID, async () => {
           // The initial page may already be visible while its sync still waits for session metadata.
