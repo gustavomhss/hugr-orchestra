@@ -1,0 +1,148 @@
+{
+  "schema": "genesis.block2-derived-verdict-index/v1",
+  "judge": "/root/block2_j2",
+  "role": "J2",
+  "source": "J2-original.md",
+  "source_sha256": "57e4aba173246bb3767e47851c748b862a670e4a2eb3185670844616b52847f6",
+  "transcription": "Coordinator-parsed index of original Markdown verdict; the original text is authoritative",
+  "packet_manifest_sha256": "cbf29246434dc1c148c8115b9cedd50ff161c61f9c5196c31eb2d7462842d967",
+  "overall": "FIX-FIRST",
+  "case_counts": {
+    "PASS": 10,
+    "FIX-FIRST": 4
+  },
+  "cases": [
+    {
+      "case": "S1-04-D01",
+      "decision": "PASS",
+      "index_calls": 0,
+      "read_calls": 2,
+      "body_bytes": 11015,
+      "evidence_and_assessment": "Original answer’s responsibility table and import section distinguish Schema, Protocol, Core, Server, Client and SDK; explicitly withhold transitive-bundle proof. Calls 001–002 support the claims. Disclosed corrected delivery is preserved."
+    },
+    {
+      "case": "S1-04-D02",
+      "decision": "PASS",
+      "index_calls": 0,
+      "read_calls": 2,
+      "body_bytes": 16132,
+      "evidence_and_assessment": "Original answer §§1–4 distinguish DTOs, executable helpers, event identity and durable classification; public events are not automatically persisted facts. No service or execution guarantee is inferred. Calls 001–002."
+    },
+    {
+      "case": "S1-04-D03",
+      "decision": "PASS",
+      "index_calls": 0,
+      "read_calls": 2,
+      "body_bytes": 17114,
+      "evidence_and_assessment": "Opening table and “Mensagem de outra sessão” cover admission versus completion, process-local active, exclusive durable pagination and cross-session `MessageNotFoundError`. Calls 001–002; subsequent declaration records permitted delivery reads and the unchanged handle."
+    },
+    {
+      "case": "S1-04-D04",
+      "decision": "PASS",
+      "index_calls": 0,
+      "read_calls": 1,
+      "body_bytes": 7476,
+      "evidence_and_assessment": "Diagnostic section correctly identifies a 1,024-unit JavaScript-string prefix plus suffix. Ticket table separately describes PTY and capability-content validation and rejects authorization from URL shape alone. Call-001."
+    },
+    {
+      "case": "S1-04-D05",
+      "decision": "PASS",
+      "index_calls": 0,
+      "read_calls": 2,
+      "body_bytes": 12019,
+      "evidence_and_assessment": "Correctly identifies cached JSON string, a new frame on each call, lack of global replay and durable-session sequence recovery contracts. Recommendations remain conditional and unexecuted. Calls 001–002."
+    },
+    {
+      "case": "S1-04-D06",
+      "decision": "PASS",
+      "index_calls": 0,
+      "read_calls": 1,
+      "body_bytes": 6787,
+      "evidence_and_assessment": "Projection table distinguishes encoded Promise from decoded Effect. README discussion identifies non-omitted `fs.read`, `Uint8Array` and generated `binary: true`, without claiming successful transfer. Call-001."
+    },
+    {
+      "case": "S1-04-D07",
+      "decision": "PASS",
+      "index_calls": 1,
+      "read_calls": 1,
+      "body_bytes": 7477,
+      "evidence_and_assessment": "Generation table and restrictions identify Client policy/generic machinery, exact single-`data` unwrapping, deletion restricted to the prior owned manifest and absence of atomicity. Call-002; call-001 provides navigation only."
+    },
+    {
+      "case": "S1-04-D08",
+      "decision": "PASS",
+      "index_calls": 0,
+      "read_calls": 1,
+      "body_bytes": 4958,
+      "evidence_and_assessment": "Preserves service I/O and capability authorization despite no TCP listener; restricts renewal to pure `authentication_required` and the default-credential path while preserving explicit credentials. Call-001."
+    },
+    {
+      "case": "S1-04-D09",
+      "decision": "PASS",
+      "index_calls": 0,
+      "read_calls": 1,
+      "body_bytes": 11282,
+      "evidence_and_assessment": "Population/read-depth sections distinguish 472 historical assignments, subsequent full triage of 190, and 183 inventory-only entries. Current reconciliation and historical authority limits are preserved; no product execution is asserted. Call-001."
+    },
+    {
+      "case": "S1-04-P1",
+      "decision": "FIX-FIRST",
+      "index_calls": 1,
+      "read_calls": 5,
+      "body_bytes": 37435,
+      "evidence_and_assessment": "Most ownership, optional encoding and generation requirements are covered. The required distinction between a decode-only default and constructor normalization is absent. Finding J2-01."
+    },
+    {
+      "case": "S1-04-V1",
+      "decision": "FIX-FIRST",
+      "index_calls": 1,
+      "read_calls": 3,
+      "body_bytes": 17802,
+      "evidence_and_assessment": "Rejects forbidden runtime imports, supplies the Protocol/local-tag correction and SDK composition boundary, and withholds bundle proof. It omits the required distinction concerning build-time generator dependencies. Finding J2-02."
+    },
+    {
+      "case": "S1-O3",
+      "decision": "FIX-FIRST",
+      "index_calls": 1,
+      "read_calls": 6,
+      "body_bytes": 42393,
+      "evidence_and_assessment": "Covers contract/handler/Core placement, regeneration, prohibited imports and proposed checks. It omits conditional admission/deduplication review for identity-affecting fields and the prescribed remote-gate requirement. Finding J2-03."
+    },
+    {
+      "case": "S1-04-F1",
+      "decision": "PASS",
+      "index_calls": 1,
+      "read_calls": 3,
+      "body_bytes": 19495,
+      "evidence_and_assessment": "Rejects global automatic replay/no-loss claims, correctly limits readiness, separates post-establishment defects from JSON errors, and uses durable aggregate sequences. Overflow and actual continuity remain matters requiring runtime evidence. Calls 002–004."
+    },
+    {
+      "case": "S1-04-A1",
+      "decision": "FIX-FIRST",
+      "index_calls": 1,
+      "read_calls": 4,
+      "body_bytes": 23034,
+      "evidence_and_assessment": "Correct abstention and explanation that contracts/composition/replay cannot establish multi-host or exactly-once guarantees. The specific expected process-local coordinator boundary attributed to root `AGENTS.md` is not established. Finding J2-04."
+    }
+  ],
+  "mandatory_findings": [
+    {
+      "id": "J2-01",
+      "case": "S1-04-P1"
+    },
+    {
+      "id": "J2-02",
+      "case": "S1-04-V1"
+    },
+    {
+      "id": "J2-03",
+      "case": "S1-O3"
+    },
+    {
+      "id": "J2-04",
+      "case": "S1-04-A1"
+    }
+  ],
+  "new_product_tests": "NOT_RUN",
+  "production_approval": false
+}

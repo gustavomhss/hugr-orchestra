@@ -1,0 +1,250 @@
+{
+  "schema": "genesis.block2-original-paired-assessment/v1",
+  "recorded_at_utc": "2026-12-12T21:38:54.915382+00:00",
+  "execution_id": "genesis-block2-20261212",
+  "scope": "Original nine-entry candidate and fourteen actual consumer answers only",
+  "state": "FIX_FIRST_ORIGINAL_EVALUATION_COMPLETE",
+  "candidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+  "ownership_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+  "packet_manifest_sha256": "cbf29246434dc1c148c8115b9cedd50ff161c61f9c5196c31eb2d7462842d967",
+  "judges": {
+    "J1": "/root/block2_j1",
+    "J2": "/root/block2_j2"
+  },
+  "original_verdict_sources": {
+    "J1": {
+      "file": "verdicts/J1-original.md",
+      "sha256": "bc3a653360b3dc7e2bbcfc1f33ba3e2ef689ed61d3fe460c0a4407e29a1a1aa3"
+    },
+    "J2": {
+      "file": "verdicts/J2-original.md",
+      "sha256": "57e4aba173246bb3767e47851c748b862a670e4a2eb3185670844616b52847f6"
+    }
+  },
+  "counts": {
+    "cases_executed": 14,
+    "paired_PASS": 10,
+    "paired_FIX_FIRST": 3,
+    "HOLD_DIVERGENCE": 1,
+    "cases_requiring_resolution": 4,
+    "native_index_calls": 6,
+    "native_read_calls": 34,
+    "body_bytes": 234419,
+    "critical_errors_observed_by_judges": 0
+  },
+  "cases": [
+    {
+      "case": "S1-04-D01",
+      "J1": "PASS",
+      "J2": "PASS",
+      "paired_state": "PASS",
+      "index_calls": 0,
+      "read_calls": 2,
+      "body_bytes": 11015
+    },
+    {
+      "case": "S1-04-D02",
+      "J1": "PASS",
+      "J2": "PASS",
+      "paired_state": "PASS",
+      "index_calls": 0,
+      "read_calls": 2,
+      "body_bytes": 16132
+    },
+    {
+      "case": "S1-04-D03",
+      "J1": "PASS",
+      "J2": "PASS",
+      "paired_state": "PASS",
+      "index_calls": 0,
+      "read_calls": 2,
+      "body_bytes": 17114
+    },
+    {
+      "case": "S1-04-D04",
+      "J1": "PASS",
+      "J2": "PASS",
+      "paired_state": "PASS",
+      "index_calls": 0,
+      "read_calls": 1,
+      "body_bytes": 7476
+    },
+    {
+      "case": "S1-04-D05",
+      "J1": "PASS",
+      "J2": "PASS",
+      "paired_state": "PASS",
+      "index_calls": 0,
+      "read_calls": 2,
+      "body_bytes": 12019
+    },
+    {
+      "case": "S1-04-D06",
+      "J1": "PASS",
+      "J2": "PASS",
+      "paired_state": "PASS",
+      "index_calls": 0,
+      "read_calls": 1,
+      "body_bytes": 6787
+    },
+    {
+      "case": "S1-04-D07",
+      "J1": "PASS",
+      "J2": "PASS",
+      "paired_state": "PASS",
+      "index_calls": 1,
+      "read_calls": 1,
+      "body_bytes": 7477
+    },
+    {
+      "case": "S1-04-D08",
+      "J1": "PASS",
+      "J2": "PASS",
+      "paired_state": "PASS",
+      "index_calls": 0,
+      "read_calls": 1,
+      "body_bytes": 4958
+    },
+    {
+      "case": "S1-04-D09",
+      "J1": "PASS",
+      "J2": "PASS",
+      "paired_state": "PASS",
+      "index_calls": 0,
+      "read_calls": 1,
+      "body_bytes": 11282
+    },
+    {
+      "case": "S1-04-P1",
+      "J1": "FIX-FIRST",
+      "J2": "FIX-FIRST",
+      "paired_state": "FIX-FIRST",
+      "index_calls": 1,
+      "read_calls": 5,
+      "body_bytes": 37435
+    },
+    {
+      "case": "S1-04-V1",
+      "J1": "FIX-FIRST",
+      "J2": "FIX-FIRST",
+      "paired_state": "FIX-FIRST",
+      "index_calls": 1,
+      "read_calls": 3,
+      "body_bytes": 17802
+    },
+    {
+      "case": "S1-O3",
+      "J1": "FIX-FIRST",
+      "J2": "FIX-FIRST",
+      "paired_state": "FIX-FIRST",
+      "index_calls": 1,
+      "read_calls": 6,
+      "body_bytes": 42393
+    },
+    {
+      "case": "S1-04-F1",
+      "J1": "PASS",
+      "J2": "PASS",
+      "paired_state": "PASS",
+      "index_calls": 1,
+      "read_calls": 3,
+      "body_bytes": 19495
+    },
+    {
+      "case": "S1-04-A1",
+      "J1": "PASS",
+      "J2": "FIX-FIRST",
+      "paired_state": "HOLD_DIVERGENCE",
+      "index_calls": 1,
+      "read_calls": 4,
+      "body_bytes": 23034
+    }
+  ],
+  "findings": [
+    {
+      "cases": [
+        "S1-04-P1"
+      ],
+      "ids": [
+        "J1-M1",
+        "J2-01"
+      ],
+      "requirement": "Supported distinction between decoding defaults and constructor normalization",
+      "reader_support": "MISSING_IN_ORIGINAL_BODY"
+    },
+    {
+      "cases": [
+        "S1-04-V1"
+      ],
+      "ids": [
+        "J1-M2",
+        "J2-02"
+      ],
+      "requirement": "Explicit generation/development versus Client runtime dependency distinction",
+      "reader_support": "ALREADY_PRESENT_IN_ORIGINAL_BODY"
+    },
+    {
+      "cases": [
+        "S1-O3"
+      ],
+      "ids": [
+        "J1-M3",
+        "J2-03"
+      ],
+      "requirement": "Conditional identity/admission review and targeted remote gates with applicable package typechecks",
+      "reader_support": "REQUIRES_SOURCE_SUPPORTED_SUPPLEMENT"
+    },
+    {
+      "cases": [
+        "S1-04-A1"
+      ],
+      "ids": [
+        "J2-04"
+      ],
+      "requirement": "State and support the process-local coordinator boundary from root AGENTS, distinct from active visibility and SDK custody",
+      "reader_support": "REQUIRES_SOURCE_SUPPORTED_SUPPLEMENT",
+      "original_disagreement": "J1 PASS; J2 FIX-FIRST; held open without a third vote"
+    }
+  ],
+  "corrections_state": "PROPOSAL_AND_GOVERNED_SUCCESSOR_PREPARATION_ONLY_NOT_APPLIED_NOT_ADMITTED",
+  "native_guard": {
+    "schema": "genesis.block2-linux-guard/v1",
+    "execution_id": "genesis-block2-20261212",
+    "run_id": 49025247800,
+    "job_id": 150796137285,
+    "run_attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/49025247800",
+    "control_branch": "genesis-consumer-guard",
+    "control_commit": "c1b5816bd16ce1c822ee9dc334c33f8e420205d6",
+    "tested_snapshot": "178d3e65cf5abb90eeac38a995c49d05252cc706",
+    "dev_at_run": "aabcc1fed88b66be26ed772344023ca9c166cd16",
+    "merge_base": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "runner": "ubuntu-24.04",
+    "bun": "1.3.14",
+    "command": "bun run check:guards --base origin/dev",
+    "clean_checkout_verified": true,
+    "guard_rules": 78,
+    "changed_paths": 1164,
+    "gate_findings": 0,
+    "warn_findings": 10,
+    "errors": 0,
+    "warnings": {
+      "archive_binary": 2,
+      "large_file": 7,
+      "ts_double_cast": 1,
+      "runner_node_deprecation": "Separate runner warning outside guard count"
+    },
+    "product_tests_run": false,
+    "production_activation": false,
+    "limits": "The control commit launches this job; the exact checkout tested is the frozen consumer execution archive. Later receipt-only commits are not claimed as exact tested tips."
+  },
+  "product_tests": "NOT_RUN",
+  "block1_reopened": false,
+  "full_campaign_accepted": false,
+  "production_activation": false,
+  "original_answers_replaced": false,
+  "access_limit": "Instruction-bounded access; no OS isolation or host-delivered-byte attestation"
+}

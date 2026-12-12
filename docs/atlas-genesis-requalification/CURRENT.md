@@ -1,21 +1,21 @@
 # Genesis — estado atual da campanha
 
-## Bloco 2: execução dos 14 consumidores concluída; pareceres pendentes
+## Bloco 2 avaliado: dez casos aprovados; quatro a resolver
 
-O candidato de nove entradas S1 API já admitido no bloco 1 foi restaurado exatamente, com a mesma geração e o mesmo manifesto. Nenhum parecer semântico do bloco 1 foi reaberto. A restauração isolada executou prepare, inicialização de store e uma admissão com os quatro gates aprovados.
+Os 14 consumidores terminaram e os dois revisores entregaram seus pareceres independentes. **Dez casos receberam PASS de ambos, três receberam FIX-FIRST de ambos e um ficou em HOLD por divergência.** O resultado completo está no [relatório do bloco 2](review-121-evaluation/gene11-continuation/block-2-20261212/review-01/report.md).
 
-Os **14 consumidores independentes terminaram suas respostas**. Foram realizadas **6 consultas de índice e 34 leituras nativas**, retornando **234.419 bytes de corpo**, dentro dos limites congelados. As nove entradas foram usadas diretamente; os outros cinco casos cobriram mudança permitida, import proibido, impacto entre componentes, falha operacional e abstenção fora do escopo. A verificação mecânica dos arquivos e recibos encontrou zero divergências.
+As pendências são delimitadas: defaults de Schema (P1); distinção entre geração e runtime na resposta (V1); identidade/admissão e gates remotos na mudança de contrato (O3); e a autoridade que limita o coordenador ao processo (A1). Os pareceres originais permanecem preservados. A correção documental e a preparação governada do sucessor estão em andamento; não há revalidação corrigida declarada como concluída.
 
-As respostas originais, consultas, recibos, restrições de acesso e desvios de entrega estão preservados no [checkpoint do bloco 2](review-121-evaluation/gene11-continuation/block-2-20261212/status.md). O par atual de revisores foi inicializado e está recebendo o pacote congelado. **Ainda não existe aprovação dos 14 casos.** Conclusão de execução e aprovação semântica são estados separados.
+A execução original realizou **6 consultas de índice e 34 leituras nativas**, com **234.419 bytes de corpo**, dentro dos limites. Os contadores persistidos pelo Atlas coincidem com os recibos. As nove entradas foram usadas diretamente. O [guard Linux 49025247800](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49025247800) passou no snapshot exato `178d3e65cf5abb90eeac38a995c49d05252cc706`: 78 regras, zero bloqueios, dez avisos e zero erros. O commit posterior de pareceres/recibos não é apresentado como esse checkout testado.
 
-O escopo continua sendo avaliação isolada do candidato `5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04`, geração `0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f`, manifesto `d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0`. O trabalho não executou testes de produto, ativou produção, abriu PR ou fez merge.
+## Continuidade preservada
 
-## O que permanece fora deste resultado
+O candidato original de nove entradas API continua isolado, com as mesmas identidades e sem substituição das respostas. O bloco 1 permanece fechado. As fontes sustentam uma proposta pequena de complementação; qualquer sucessor exige preparação, binding e decisões reais aplicáveis, sem alterar o candidato admitido em lugar ou reutilizar seu orçamento como se fosse uma nova execução.
 
-As 51 obrigações finais conservam sua matriz e exigem análise de aplicabilidade das evidências. Os oito casos originais excluídos deste plano, incluindo manutenção e recuperação, continuam identificados no plano congelado. A campanha completa de 190 corpos e os demais candidatos S1–S5 não recebem aprovação por esta contagem de 14 consumidores. Não há porcentagem de esforço restante derivada desses números.
+A [sequência restante](review-121-evaluation/gene11-continuation/block-2-20261212/review-01/remaining-work.md) separa correções atuais, manutenção/consistência, camadas API posteriores, restante de S1, consolidação S2–S5 e integração. As perguntas e limites dos oito casos excluídos já foram recuperados do registro original. Isso resolve a perda de contexto desses casos, sem mudar o plano atual ou iniciar sua execução.
 
-## Evidência anterior preservada
+A campanha tem 190 corpos recuperados, e as 51 obrigações finais mantêm sua matriz. Essas contagens não equivalem a tarefas novas nem permitem estimar porcentagem de esforço restante. S5 corresponde a CLI, Omni, distribuição e infraestrutura. Este resultado não declara encerramento global, produção, PR ou merge.
 
-O bloco 1 permanece concluído. Seu snapshot de arquivo `7fcd52b8802f79916d38e93a446edb2b7c20225a` passou no [guard Linux 48937816164](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48937816164): 78 regras, zero bloqueios, sete avisos e zero erros. Esse resultado é histórico e não é apresentado como CI deste novo checkpoint.
+## Histórico
 
-O histórico integral que anteriormente ocupava este arquivo está preservado em [CURRENT até o bloco 1](history/CURRENT-20261212-block1.md), com os mesmos bytes do commit `f9fb680c45fd9abe873deff11ea349e9bca55dfb`. Os estados antigos continuam sendo evidência dos respectivos snapshots, sem substituir o estado atual acima.
+O histórico integral até o bloco 1 está em [CURRENT até o bloco 1](history/CURRENT-20261212-block1.md), preservado com os mesmos bytes do commit `f9fb680c45fd9abe873deff11ea349e9bca55dfb`. O [checkpoint de execução dos 14 casos](https://github.com/gustavomhss/hugr-orchestra/commit/178d3e65cf5abb90eeac38a995c49d05252cc706) conserva o estado anterior aos pareceres. Os estados históricos não substituem o resultado atual acima.

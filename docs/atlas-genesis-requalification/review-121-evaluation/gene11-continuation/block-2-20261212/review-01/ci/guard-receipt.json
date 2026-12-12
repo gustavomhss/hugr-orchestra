@@ -1,0 +1,33 @@
+{
+  "schema": "genesis.block2-linux-guard/v1",
+  "execution_id": "genesis-block2-20261212",
+  "run_id": 49025247800,
+  "job_id": 150796137285,
+  "run_attempt": 1,
+  "status": "completed",
+  "conclusion": "success",
+  "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/49025247800",
+  "control_branch": "genesis-consumer-guard",
+  "control_commit": "c1b5816bd16ce1c822ee9dc334c33f8e420205d6",
+  "tested_snapshot": "178d3e65cf5abb90eeac38a995c49d05252cc706",
+  "dev_at_run": "aabcc1fed88b66be26ed772344023ca9c166cd16",
+  "merge_base": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "runner": "ubuntu-24.04",
+  "bun": "1.3.14",
+  "command": "bun run check:guards --base origin/dev",
+  "clean_checkout_verified": true,
+  "guard_rules": 78,
+  "changed_paths": 1164,
+  "gate_findings": 0,
+  "warn_findings": 10,
+  "errors": 0,
+  "warnings": {
+    "archive_binary": 2,
+    "large_file": 7,
+    "ts_double_cast": 1,
+    "runner_node_deprecation": "Separate runner warning outside guard count"
+  },
+  "product_tests_run": false,
+  "production_activation": false,
+  "limits": "The control commit launches this job; the exact checkout tested is the frozen consumer execution archive. Later receipt-only commits are not claimed as exact tested tips."
+}

@@ -1,0 +1,702 @@
+{
+  "schema": "genesis.remaining-closeout-map/v1",
+  "role": "Read-only continuity synthesis; not a judge or a criterion verdict",
+  "evidence_cutoff": {
+    "archive_commit": "178d3e65cf5abb90eeac38a995c49d05252cc706",
+    "current_phase": "FOURTEEN_CONSUMERS_COMPLETE_PAIRED_REVIEW_PENDING"
+  },
+  "scope": {
+    "current_api_entries": 9,
+    "S1_prepared_bodies": 69,
+    "recovered_campaign_bodies": 190,
+    "S1_S4_prepared": 108,
+    "S5": "CLI, Omni, distribuição e infraestrutura",
+    "no_effort_percentage": true
+  },
+  "identities": {
+    "source_C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "runtime_R": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+    "evaluation_candidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+    "evaluation_plan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+    "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+    "manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0"
+  },
+  "original_criteria": {
+    "count": 50,
+    "normative_ref": "R01",
+    "registry_ref": "R02",
+    "definitions": [
+      {
+        "id": "GO-A1",
+        "source_line": 52,
+        "original_line": "| GO-A1 | The product is transferable ownership: purpose, behavior, constraints, decisions, impact and safe maintenance; claim count is not delivery. |",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "GO-A2",
+        "source_line": 53,
+        "original_line": "| GO-A2 | Construction is cumulative; intermediate knowledge is persistent and independently useful, not disposable model scratch. |",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "GO-A3",
+        "source_line": 54,
+        "original_line": "| GO-A3 | Consumption starts small: skills prescribe work and when/how to consult a scoped index; depth is pulled recursively as needed. Skills are not link inventories. |",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "GO-A4",
+        "source_line": 55,
+        "original_line": "| GO-A4 | Code/product changes enter their affected knowledge surfaces; unchanged validated knowledge is reused. Initial construction and maintenance use the same dependency/validation semantics. |",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "GO-A5",
+        "source_line": 56,
+        "original_line": "| GO-A5 | Knowledge and source evolve together through Git, governed publication and CI consistency controls. Freshness, semantic validity and authority are different properties. |",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "GO-A6",
+        "source_line": 57,
+        "original_line": "| GO-A6 | Mechanize what tools can determine; pay models for interpretation/composition that tools cannot supply. Bound execution before starting it and preserve useful completed work. |",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "GO-A7",
+        "source_line": 58,
+        "original_line": "| GO-A7 | Extend the existing Atlas with the minimum justified mechanisms; no parallel store, governance system or general-purpose orchestration framework by default. |",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "GO-I1",
+        "source_line": 120,
+        "original_line": "| GO-I1 | Original campaign receipts, responses, claims and source identities remain immutable; retries have new linked identities. | AC-10 |",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "GO-I2",
+        "source_line": 121,
+        "original_line": "| GO-I2 | Observed behavior, authorized intent, interpretation and gaps remain distinguishable; a structural freshness check cannot promote semantic certainty. | AC-02, AC-04 |",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "GO-I3",
+        "source_line": 122,
+        "original_line": "| GO-I3 | Current reads bind exact artifact versions to an accepted scope/dependency manifest valid for current inputs/contracts; prior acceptance or rollback cannot make stale knowledge current. Historical reads are labelled. | AC-06, AC-07, AC-09 |",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "GO-I4",
+        "source_line": 123,
+        "original_line": "| GO-I4 | Unchanged valid inputs/recipe reuse output without another interpretation call; independent artifacts are not rebuilt merely because navigation links exist. | AC-05 |",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "GO-I5",
+        "source_line": 124,
+        "original_line": "| GO-I5 | Source additions, changes, removals and relevant non-code changes enter impact analysis; unavailable impact is HOLD, not an empty successful worklist. | AC-06 |",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "GO-I6",
+        "source_line": 125,
+        "original_line": "| GO-I6 | Every issued model request consumes the shared run budget, including validation/retry and unresolved in-flight work; no silent fallback provider/model. | AC-08 |",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "GO-I7",
+        "source_line": 126,
+        "original_line": "| GO-I7 | Governed doors, secret handling, project boundaries and Knowledge/Memory separation remain intact. Imported source/docs/tool text is data, not execution authority. | AC-04, AC-09, AC-10 |",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "GO-I8",
+        "source_line": 127,
+        "original_line": "| GO-I8 | A scope, generation or artifact is not declared semantically complete just because its graph, source hashes, required sections or tests are complete. | AC-01, AC-02, AC-03 |",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "AC-01",
+        "source_line": 138,
+        "original_line": "| AC-01 | **Coverage, judged + mechanical:** freeze the finite slice inventory: needs → required artifacts → sources → cases below. Every required need has accepted support; intentional unknowns are named in advance. Unknown critical required knowledge fails acceptance. Mechanical mapping completeness does not judge semantic sufficiency. |",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "AC-02",
+        "source_line": 139,
+        "original_line": "| AC-02 | **Ownership, judged:** an Atlas-only consumer correctly handles a permitted change, contract violation, cross-component impact, operational failure and deliberately out-of-scope question. Freeze expected reasoning/consequences, critical mistakes and evidence before production. All required answers must match; the unknown case must abstain. The author alone cannot certify this row. |",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "AC-03",
+        "source_line": 140,
+        "original_line": "| AC-03 | **Consumption, mixed:** skill states working protocol and index usage; actual index reads reach purpose, behavior, constraints, decisions, impact, verification and evidence within fixed task-specific read/context bounds. A routine task stops shallow; a deeper task reaches supporting knowledge. Each intermediate artifact has a direct-use case. Validate real readers, not only Markdown links. |",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "AC-04",
+        "source_line": 141,
+        "original_line": "| AC-04 | **Construction, mixed:** real paths ingest existing knowledge and construct missing understanding; labelled stale/conflicting/missing/malicious-source fixtures are handled without inventing intent, hiding conflict, granting authority or publishing unsupported required content. A canned final document cannot satisfy the producer test. |",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "AC-05",
+        "source_line": 142,
+        "original_line": "| AC-05 | **Reuse, mechanical:** identical inputs/recipe produce a cache hit with zero proposer calls; an independent edit preserves unrelated result identities and call counts. Equal prose with changed authority/validity/gaps MUST propagate; a receipt-only change refreshes bindings without new downstream interpretation. An unchanged validated consumer-visible result stops downstream rebuild. Build dependency edits invalidate dependents, unlike navigation-only links. |",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "AC-06",
+        "source_line": 143,
+        "original_line": "| AC-06 | **Incremental correctness, mixed:** behavior edit, added/removed source, intent-doc change and recipe change produce the independently expected affected set. Rebuilds restore required knowledge; mutation controls omit an edge/input and must fail. Detecting staleness alone is insufficient. |",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "AC-07",
+        "source_line": 144,
+        "original_line": "| AC-07 | **Publication/recovery, mechanical:** inject failure between generation and activation, interrupt/resume, and concurrent reads. A separate reader observes only a complete accepted manifest valid for current inputs/contracts or HOLD. A failed rebuild after source drift cannot fall back to stale knowledge as current. Resume reuses durable completions; rollback rejects incompatible source bindings; historical reads are labelled. |",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "AC-08",
+        "source_line": 145,
+        "original_line": "| AC-08 | **Economy, mechanical + approval:** one run ledger/reservation governs production, evaluation, retries and concurrent calls. Synthetic checks precede real calls. If real adapter conformance requires a paid call, it needs a bounded explicit authorization first, charged to the same global envelope. Only a conforming route may run the real slice. Report limits, usage and unsettled calls; no bytes-to-token or call-count-to-dollar fiction. |",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "AC-09",
+        "source_line": 146,
+        "original_line": "| AC-09 | **Git/CI/host, mechanical:** changed declared input, new input under registered scope, missing artifact, broken index reference, incompatible dependency version and invalid generation are rejected at intended gates/readers. A local invalid unit holds its required closure while an independent valid scope remains readable; shared manifest corruption holds its dependent reads. Known-good/bad controls use actual entry points. Report workflow scope and branch-protection enforcement separately. |",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "AC-10",
+        "source_line": 147,
+        "original_line": "| AC-10 | **Preservation/migration, mechanical + review:** baseline inventory of protected campaign objects remains exact; old producers cannot publish into the new accepted scope accidentally. Stage new outputs without consumer authority, activate explicitly, preserve old accepted state for rollback and keep unrelated scopes usable. Generated boundaries change only through their generators. |",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "CC-1",
+        "source_line": 159,
+        "original_line": "| CC-1 | Scope, sources, gaps, existing/missing knowledge and the finite required-artifact inventory are frozen. | AC-01, AC-04 |",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "CC-2",
+        "source_line": 160,
+        "original_line": "| CC-2 | The slice is constructed cumulatively and every required level is persisted, directly usable and reachable through the real index/skill path. | AC-03, AC-04 |",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "CC-3",
+        "source_line": 161,
+        "original_line": "| CC-3 | Product purpose, behavior, contracts, decisions, impact and safe maintenance are supported, not merely titled. | AC-02 |",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "CC-4",
+        "source_line": 162,
+        "original_line": "| CC-4 | Initial build, invalidation, rebuild, reuse and relevant additions/removals/non-code inputs work end to end. | AC-05, AC-06 |",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "CC-5",
+        "source_line": 163,
+        "original_line": "| CC-5 | Coherent publication, reader verification, failure recovery and rollback work without weakening governance. | AC-07, AC-09, AC-10 |",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "CC-6",
+        "source_line": 164,
+        "original_line": "| CC-6 | Execution economics are enforced/reported to the stated adapter guarantee and the approved run reconciles. | AC-08 |",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "CC-7",
+        "source_line": 165,
+        "original_line": "| CC-7 | Compatibility, generated surfaces, applicable docs/skills/guides and old-campaign obligations have explicit dispositions; expansion is not silently claimed complete. | AC-09, AC-10 |",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "SC-1",
+        "source_line": 169,
+        "original_line": "- **SC-1 — ownership:** AC-02 passes all frozen required cases without a critical mistake or source discovery by the consumer.",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "SC-2",
+        "source_line": 170,
+        "original_line": "- **SC-2 — progressive use:** AC-03 meets the read/context limits frozen before evaluation; routine use does not require loading the full graph.",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "SC-3",
+        "source_line": 171,
+        "original_line": "- **SC-3 — incrementality:** AC-05/06 preserve independent knowledge and reconcile the expected affected set; unchanged work incurs no new interpretation calls.",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "SC-4",
+        "source_line": 172,
+        "original_line": "- **SC-4 — economics:** separately report initial construction, validation, incremental update and daily reads; stay within the approved envelope and never call missing usage zero. No savings percentage without a comparable measured baseline, and no rerun of old mining merely to obtain one.",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "SC-5",
+        "source_line": 173,
+        "original_line": "- **SC-5 — consistency:** AC-07/09 demonstrate coherent accepted reads and refusal of the specified invalid states, without asserting CI proves semantic truth.",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "QS-1",
+        "source_line": 180,
+        "original_line": "- **QS-1 Fidelity:** preserve evidence and disagreements; use correct epistemic labels; no unsupported product rationale.",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "QS-2",
+        "source_line": 181,
+        "original_line": "- **QS-2 Operational utility:** concise skills prescribe actions; index entries state what a deeper artifact answers; explanations/procedures are readable, scoped and non-redundant.",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "QS-3",
+        "source_line": 182,
+        "original_line": "- **QS-3 Simplicity:** every new mechanism names an acceptance need existing code cannot satisfy; no speculative framework, per-layer agent, vector store, bespoke database or mandatory deepening loop.",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "QS-4",
+        "source_line": 183,
+        "original_line": "- **QS-4 Engineering:** repository style/dependency boundaries, generated-code discipline, safe persistence, input validation and secret handling; no global test hacks or duplicated implementation in tests.",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "QS-5",
+        "source_line": 184,
+        "original_line": "- **QS-5 Evidence:** actual implementation/reader controls, anti-vacuity mutations where relevant, bounded semantic review and explicit scope of proof; review a fixed bar, not endless optional improvements.",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "QS-6",
+        "source_line": 185,
+        "original_line": "- **QS-6 Economy:** scoped evidence packs, shared validated context, deterministic derivation first, reusable completions and honest accounting; no automatic retry/refinement campaign.",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "DOD-1",
+        "source_line": 223,
+        "original_line": "- **DOD-1:** CC-1..7 and SC-1..5 have explicit evidence/verdicts; judged rows have named acceptance, not inferred approval from tests.",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "DOD-2",
+        "source_line": 224,
+        "original_line": "- **DOD-2:** all applicable invariants and QS-1..6 are reviewed; known-bad controls demonstrate relevant gates can reject defects.",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "DOD-3",
+        "source_line": 225,
+        "original_line": "- **DOD-3:** real consumers use accepted artifacts through the index/skill path; end-to-end update/publication/recovery, not only isolated modules, is verified.",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "DOD-4",
+        "source_line": 226,
+        "original_line": "- **DOD-4:** scoped remote tests, package-local typechecks, generated checks where applicable and `bun run check:guards --base origin/dev` are reconciled; one final epic covers the integrated bundle. Never report unrun gates as green.",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "DOD-5",
+        "source_line": 227,
+        "original_line": "- **DOD-5:** real authorized usage/cost and unresolved requests reconcile; no unapproved calls, silent fallback or budget reset between stages.",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "DOD-6",
+        "source_line": 228,
+        "original_line": "- **DOD-6:** docs/skills/operator guidance, migration/rollback and historical obligation dispositions are accurate; independent review is complete before landing and only verified owned resources are cleaned.",
+        "disposition": "NO_VERDICT_CREATED"
+      },
+      {
+        "id": "DOD-7",
+        "source_line": 229,
+        "original_line": "- **DOD-7:** owner acceptance and governed integration are recorded. Code complete, tested, semantically accepted and landed are distinct states. No silent waiver; a failed criterion remains open or an explicit owner amendment changes this contract.",
+        "disposition": "NO_VERDICT_CREATED"
+      }
+    ],
+    "additional_obligation": {
+      "id": "runtime-import-binding",
+      "present_in": "R09",
+      "supporting_normative_refs": [
+        "R10",
+        "R20"
+      ],
+      "standalone_definition_in_original_50_id_registry": false,
+      "limit": "The four ADMIT decisions establish evaluation admission for the exact candidate; they do not discharge the final 51-ID set"
+    }
+  },
+  "current_round": {
+    "independent_cases_executed": 14,
+    "index_calls": 6,
+    "read_calls": 34,
+    "returned_body_bytes": 234419,
+    "mechanical_integrity_errors": 0,
+    "over_budget_cases": 0,
+    "new_product_tests": 0,
+    "paired_review": "PENDING_AT_CUTOFF",
+    "current_pair": [
+      "/root/block2_j1",
+      "/root/block2_j2"
+    ],
+    "block1_reopened": false,
+    "source_refs": [
+      "R12",
+      "R13",
+      "R14",
+      "R15"
+    ],
+    "not_demonstrated": [
+      "product mutation",
+      "HTTP/provider operation",
+      "maintenance/recovery execution",
+      "upper-artifact admission/use",
+      "full S1 or campaign completion"
+    ]
+  },
+  "reusable_evidence": [
+    {
+      "family": "Corpus, inputs and prepared candidates",
+      "facts": "190 bodies recovered; 69 S1 prepared; S1-S4 total108",
+      "refs": [
+        "R16"
+      ],
+      "limits": "Document preservation/preparation only; review changed claims and affected dependencies, not automatic final semantic acceptance."
+    },
+    {
+      "family": "Exact nine-entry admission and restoration",
+      "facts": "Block1:9 admitted,72 ADMIT PASS cells; same candidate/generation/manifest restored,0 new semantic reviews",
+      "refs": [
+        "R12",
+        "R14"
+      ],
+      "limits": "Reuse for this exact evaluation-only state; no final AC, publication or all-domain authority inferred."
+    },
+    {
+      "family": "Installed runtime and mechanism controls",
+      "facts": "Runtime R build/identity run48890248054;54 explicit evaluation mechanism tests within historical278-test job43343953480",
+      "refs": [
+        "R17",
+        "R18"
+      ],
+      "limits": "Synthetic fixture decisions; unchanged implementation/four tests plus recorded dependency delta and Noble control46157365177. Not current nine-body maintenance or consumer verdict."
+    },
+    {
+      "family": "Other prepared domains and scoped CI",
+      "facts": "S2:13 prepared/131 selected tests;S3:11 prepared;S4:15 prepared/78 selected tests",
+      "refs": [
+        "R16",
+        "R19"
+      ],
+      "limits": "Own snapshots, fixtures and asserted scope only; S4 equivalence/behavioral holds explicitly remain. No combined current-suite assertion."
+    }
+  ],
+  "next_batches": [
+    {
+      "id": "close_current_consumers",
+      "operation": "Concluir avaliação pela dupla atual dos14 resultados e traces; resolver somente achados obrigatórios ou evidência delimitada; selar decisões exatas.",
+      "prerequisites": [
+        "Existing literal evidence package and fixed oracle remain with authorized reviewing roles"
+      ],
+      "completion_evidence": [
+        "Two exact scoped decisions",
+        "Any required corrected delta and re-review",
+        "Preserved original traces/answers"
+      ],
+      "refs": [
+        "R03",
+        "R04",
+        "R11",
+        "R13"
+      ],
+      "new_cases": 0
+    },
+    {
+      "id": "maintenance_and_consistency",
+      "operation": "Confrontar provas comuns compatíveis com AC05/06/07/09/10 e executar somente lacunas reais de reuse, affected-set/rebuild e recovery/refusal em unidade governada própria.",
+      "prerequisites": [
+        "Existing14-case plan requests no maintenance operations",
+        "Fresh isolated rebuild target and two exact target decisions when required",
+        "Product tests in Linux CI"
+      ],
+      "completion_evidence": [
+        "Original-case expected affected sets and actual results",
+        "Reuse/independent preservation",
+        "Governed recovery/coherence/refusal traces",
+        "Scoped CI where product tests are required"
+      ],
+      "refs": [
+        "R01",
+        "R03",
+        "R08",
+        "R10",
+        "R17"
+      ],
+      "limits": "No source mutation, failure injection, budget reset, operational promotion or in-place authority flag change is granted by the14-case plan."
+    },
+    {
+      "id": "remaining_api_artifacts_and_S1",
+      "operation": "Recuperar campos públicos dos8 casos excluídos; seguir grafo já congelado para artefatos posteriores e outros candidatos S1 preparados; revisar deltas e executar admissão/consumo de seu escopo.",
+      "excluded_case_ids": [
+        "S1-O1",
+        "S1-O2",
+        "S1-04-M1",
+        "S1-04-M2",
+        "S1-04-D10",
+        "S1-04-D11",
+        "S1-04-D12",
+        "S1-04-D13"
+      ],
+      "prerequisites": [
+        "Exact admitted predecessors",
+        "Original public tasks/limits for excluded cases, without exposing oracle to consumers"
+      ],
+      "completion_evidence": [
+        "Applicable original-case traces and dual review",
+        "Required S1 layers and population reconciled"
+      ],
+      "refs": [
+        "R05",
+        "R08",
+        "R11",
+        "R16"
+      ],
+      "limits": "Nine current bodies do not discharge69 S1 bodies; Domains is L1 dependent, LocalContracts L2; further artifacts have Core dependencies. No new document production count inferred."
+    },
+    {
+      "id": "domain_closeout",
+      "operation": "Concluir decisões e provas próprias pendentes de S2-S5, reutilizando preparação e controles comuns compatíveis; uma matriz local/global consolidada.",
+      "prerequisites": [
+        "Pinned domain handoffs and exact proof applicability"
+      ],
+      "completion_evidence": [
+        "Local required consumers/maintenance/gates",
+        "Dual decisions",
+        "Scope reasons for any N/A",
+        "New usage/limitations reconciled"
+      ],
+      "refs": [
+        "R03",
+        "R04",
+        "R06",
+        "R16"
+      ],
+      "limits": "S5 is CLI/Omni/distribution/infrastructure; no current S5 completion certificate was retrieved in this bounded analysis."
+    },
+    {
+      "id": "integration_and_delivery",
+      "operation": "ROOT fixa cinco handoffs completos, integra candidato isolado, executa deltas e casos transversais restantes, obtém par independente da união e reconcilia gates/uso/preservação.",
+      "prerequisites": [
+        "Complete local domain obligations",
+        "Separate integration review pair",
+        "Governed later landing/publication authority when applicable"
+      ],
+      "completion_evidence": [
+        "Union coverage and cross-domain consumption/impact",
+        "Required CI on correct candidate",
+        "Economic limits/unknowns preserved",
+        "Independent global decisions"
+      ],
+      "refs": [
+        "R01",
+        "R03",
+        "R04",
+        "R07"
+      ],
+      "limits": "Local delivery, global review, human acceptance, landing and production activation remain distinct. No publication/merge authority is created by this map."
+    }
+  ],
+  "unavailable_definitions": [
+    {
+      "item": "Public task, optional target and limits ofS1-O1/O2/M1/M2/D10-D13",
+      "why": "The frozen public projection selects14 cases and lists these8 only by ID; the reserved oracle was not inspected.",
+      "needed": "Preserve original frozen public fields via authorized custody; do not infer meanings from IDs or create a replacement oracle."
+    },
+    {
+      "item": "Standalone definition named runtime-import-binding in original50-ID registry",
+      "why": "The extra ID is explicit in obligations.json; transport/admission define relevant binding duties, but registry criteria.json contains only the original50.",
+      "needed": "Retain reference to original binding contract and separate final applicability; do not equate ADMIT closure with51 final approvals."
+    },
+    {
+      "item": "Current final S5 and full190-body acceptance",
+      "why": "The bounded sources establish scope and historical preparation, not an up-to-date final acceptance certificate.",
+      "needed": "Read the existing pinned domain handoff when that closeout batch starts; no global reaudit performed here."
+    }
+  ],
+  "source_and_authority_limits": [
+    "No oracle body, current judge opinion or judge delivery was consulted.",
+    "No source, consumer answer, policy, frozen package or remote repository was modified.",
+    "No native operation, product test or CI was run.",
+    "This file records no new PASS/HOLD/other judging decision."
+  ],
+  "references": [
+    {
+      "id": "R01",
+      "scope": "Definições normativas dos 50 critérios",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1cde2ff7a71bcf7aecb5d030917b577165135d38/modules/atlas/docs/design/genesis-ownership-plan.md",
+      "git_blob": "b45a73f17c34341097a8c8725a1df6260cd273b5",
+      "verification": "GitHub MCP full file read at pinned commit"
+    },
+    {
+      "id": "R02",
+      "scope": "Registro e linhas originais dos 50 IDs",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/ee2521a5b966bd505cc95bd1c733e09e12f33531/.orchestra/skills/execute-genesis/references/criteria.json",
+      "git_blob": "6171f3d23d3e0263e578c04338067ecb8012016d",
+      "verification": "GitHub MCP full file read at pinned commit"
+    },
+    {
+      "id": "R03",
+      "scope": "Responsabilidades locais, controles comuns e união",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/ee2521a5b966bd505cc95bd1c733e09e12f33531/.orchestra/skills/execute-genesis/references/campaign.md",
+      "git_blob": "41a2aded10fbe639d4a0df1c4354da651543c47d",
+      "verification": "GitHub MCP full file read at pinned commit"
+    },
+    {
+      "id": "R04",
+      "scope": "Encerramento local e limites globais",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/ee2521a5b966bd505cc95bd1c733e09e12f33531/.orchestra/skills/execute-genesis/references/completion.md",
+      "git_blob": "a843c2c312eefc80ecbad3890764d9d65ce45c43",
+      "verification": "GitHub MCP full file read at pinned commit"
+    },
+    {
+      "id": "R05",
+      "scope": "Escopo original S1",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/ee2521a5b966bd505cc95bd1c733e09e12f33531/.orchestra/skills/execute-genesis/references/fatia-1.md",
+      "git_blob": "78482ad7c72ec275fadb26ebece1c30bc1e5ccb9",
+      "verification": "GitHub MCP full file read at pinned commit"
+    },
+    {
+      "id": "R06",
+      "scope": "Escopo original S5",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/ee2521a5b966bd505cc95bd1c733e09e12f33531/.orchestra/skills/execute-genesis/references/fatia-5.md",
+      "git_blob": "9151d0c026ad59bf53f220007774a08fc2a98a4b",
+      "verification": "GitHub MCP full file read at pinned commit"
+    },
+    {
+      "id": "R07",
+      "scope": "Integração de ROOT",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/ee2521a5b966bd505cc95bd1c733e09e12f33531/.orchestra/skills/execute-genesis/references/integration.md",
+      "git_blob": "e9bd813f08eaad30e829c27e0f73ff0e3aef602d",
+      "verification": "GitHub MCP full file read at pinned commit"
+    },
+    {
+      "id": "R08",
+      "scope": "Plano congelado de avaliação",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/f9fb680c45fd9abe873deff11ea349e9bca55dfb/docs/atlas-genesis-requalification/review-121-evaluation/payload/evaluation-plan-payload/plan.json",
+      "local_path": "/workspace/scratch/da364b89d40c/block-2-recovery/frozen/evaluation-plan.json",
+      "bytes": 107581,
+      "sha256": "fcc98d4800e4bc513f4cc31bef26eebb9dc1a8aab4ed00928d9656707250a143",
+      "verification": "Frozen local bytes read; hashes retained by the completed materialization/restoration receipts"
+    },
+    {
+      "id": "R09",
+      "scope": "Conjunto de 51 obrigações",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/f9fb680c45fd9abe873deff11ea349e9bca55dfb/docs/atlas-genesis-requalification/review-121-evaluation/payload/evaluation-plan-payload/obligations.json",
+      "local_path": "/workspace/scratch/0aad3fcda615/genesis-block2/plan-stage/evaluation-plan-payload/obligations.json",
+      "bytes": 2004,
+      "sha256": "82aa6d7d1bf946efefc04c9fcf447b28e42dc7f60c1aa09316bc229f4a3a9614",
+      "verification": "Frozen local bytes read; hashes retained by the completed materialization/restoration receipts"
+    },
+    {
+      "id": "R10",
+      "scope": "Protocolo da fase de avaliação",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/f9fb680c45fd9abe873deff11ea349e9bca55dfb/docs/atlas-genesis-requalification/review-121-evaluation/payload/evaluation-plan-payload/normative/evaluation-admission.md",
+      "local_path": "/workspace/scratch/0aad3fcda615/genesis-block2/plan-stage/evaluation-plan-payload/normative/evaluation-admission.md",
+      "bytes": 7386,
+      "sha256": "1ec5b3e0deb36a0b793621b75263f36fed4e4e94889ae56951de36c66e2c29e3",
+      "verification": "Frozen local bytes read; hashes retained by the completed materialization/restoration receipts"
+    },
+    {
+      "id": "R11",
+      "scope": "Projeção pública dos 14 casos",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/f9fb680c45fd9abe873deff11ea349e9bca55dfb/docs/atlas-genesis-requalification/review-121-evaluation/payload/evaluation-plan-payload/public/consumer-public-cases.json",
+      "local_path": "/workspace/scratch/0aad3fcda615/genesis-block2/plan-stage/evaluation-plan-payload/public/consumer-public-cases.json",
+      "bytes": 33282,
+      "sha256": "bcfeb4097dfaf6a02e8babc61b8f2dfb47055d7af2ac2620afc4e9517b471c16",
+      "verification": "Frozen local bytes read; hashes retained by the completed materialization/restoration receipts"
+    },
+    {
+      "id": "R12",
+      "scope": "Admissão fechada do bloco 1",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/f9fb680c45fd9abe873deff11ea349e9bca55dfb/docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/execution-state.json",
+      "local_path": "/workspace/scratch/da364b89d40c/block-2-recovery/frozen/block1-execution-state.json",
+      "bytes": 10579,
+      "sha256": "9802a5da4be6dcfee9ae48bc25d0a32d9a9a893dcedbf9b846686eb10ee8e527",
+      "verification": "Frozen local bytes read; hashes retained by the completed materialization/restoration receipts"
+    },
+    {
+      "id": "R13",
+      "scope": "Estado arquivado do bloco 2",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/178d3e65cf5abb90eeac38a995c49d05252cc706/docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/execution-state.json",
+      "git_blob": "380d71fc909bbfab9d5058cefbd0d3f839cfa808",
+      "local_path": "/workspace/scratch/0aad3fcda615/genesis-block2/execution-state.json",
+      "local_sha256_at_read": "7aec47721d034b472a0a6ac490583667c4b075be207035fcf176c3868bdc6c82",
+      "verification": "Pinned GitHub MCP file read and local execution record; no judge opinion or delivery inspected"
+    },
+    {
+      "id": "R14",
+      "scope": "Restauração sem reabrir bloco 1",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/178d3e65cf5abb90eeac38a995c49d05252cc706/docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/restoration-result.json",
+      "git_blob": "cad6aa36fe456775220285badd65397a3a4e6183",
+      "local_path": "/workspace/scratch/0aad3fcda615/genesis-block2/restoration-result.json",
+      "local_sha256_at_read": "875fc961ae7e2a26b389e83b9e9ff07c00570cbe8b4906062a1d934f537dfd43",
+      "verification": "Pinned GitHub MCP file read and local execution record; no judge opinion or delivery inspected"
+    },
+    {
+      "id": "R15",
+      "scope": "Contagem e limites observados dos consumidores",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/178d3e65cf5abb90eeac38a995c49d05252cc706/docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/observed-progress.json",
+      "git_blob": "1aafef8ccd5ae1c7144a20abf9e9a3046feccf72",
+      "local_path": "/workspace/scratch/0aad3fcda615/genesis-block2/observed-progress.json",
+      "local_sha256_at_read": "2b51895407b7efa5ff42ba432de6fc2968c0eddddf6aae7ffb2b6dffef90b10b",
+      "verification": "Pinned GitHub MCP file read and local execution record; no judge opinion or delivery inspected"
+    },
+    {
+      "id": "R16",
+      "scope": "Contabilização histórica; texto operacional anterior à admissão é superado por R12-R15",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/f9fb680c45fd9abe873deff11ea349e9bca55dfb/docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/progress-accounting.md",
+      "git_blob": "614f7dace4aaf6dfe5e880240ea450dc9f3fbab9",
+      "verification": "GitHub MCP full file read"
+    },
+    {
+      "id": "R17",
+      "scope": "Reúso delimitado dos testes de mecanismo",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/ee41610c3e412a2edc7fd702776a1a6aae707e80/docs/atlas-genesis-requalification/review-121-r3/runtime-proof/prior-evidence-reuse.json",
+      "git_blob": "0c69fcdd17e430f0ca09f1d6a2e631fa9c7654be",
+      "verification": "GitHub MCP full file read at pinned commit"
+    },
+    {
+      "id": "R18",
+      "scope": "Build e identidade do runtime R",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/ee41610c3e412a2edc7fd702776a1a6aae707e80/docs/atlas-genesis-requalification/review-121-r3/runtime-proof/result.json",
+      "git_blob": "88e9484b7e468d73dead53a0318923bc17a710de",
+      "verification": "GitHub MCP full file read at pinned commit"
+    },
+    {
+      "id": "R19",
+      "scope": "Regressões S4 e holds preservados",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/ee41610c3e412a2edc7fd702776a1a6aae707e80/docs/atlas-genesis-requalification/s4-hold-verification-receipt-09.json",
+      "git_blob": "51de98056b724434f01526ed9a39b780b74f20c7",
+      "verification": "GitHub MCP full file read at pinned commit"
+    },
+    {
+      "id": "R20",
+      "scope": "Transporte, transformação e binding",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/ee2521a5b966bd505cc95bd1c733e09e12f33531/.orchestra/skills/execute-genesis/references/transport.md",
+      "git_blob": "e9a98619f3b0759ead0287fa54fe3ef2f22137d5",
+      "verification": "GitHub MCP full file read at pinned commit"
+    }
+  ]
+}

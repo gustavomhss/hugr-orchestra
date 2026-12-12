@@ -1,0 +1,265 @@
+{
+  "schema": "genesis.block2-post-run-native-budget-audit/v1",
+  "captured_at_utc": "2026-12-12T20:52:53.051864+00:00",
+  "observation": "Read-only copy of the native persistent budget files after all forty operations; no new native call or budget reset",
+  "cases": 14,
+  "index_calls": 6,
+  "read_calls": 34,
+  "body_bytes": 234419,
+  "mismatches": [],
+  "new_product_tests": "NOT_RUN",
+  "entries": [
+    {
+      "case": "S1-04-D04",
+      "source": "/workspace/scratch/c9b200e3f6e3/runtime-review121-evaluation/.atlas/evaluation-budget-147d75d2b3db38fbc24f0fc55e02f718a8a28ea232f44d7b25f9e44bb408de91.json",
+      "capture": "evaluation-budget-147d75d2b3db38fbc24f0fc55e02f718a8a28ea232f44d7b25f9e44bb408de91.json",
+      "bytes": 293,
+      "sha256": "b3ab740e69a6583c529a98e14655475cb7986f9301757cb985c9c5c7e5668495",
+      "native_state": {
+        "schema": "evaluation-read-budget/v1",
+        "candidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+        "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+        "consumer": "S1-04-D04",
+        "mode": "routine",
+        "index_calls": 0,
+        "read_calls": 1,
+        "body_bytes_total": 7476
+      },
+      "matches_recorded_trace": true
+    },
+    {
+      "case": "S1-04-D07",
+      "source": "/workspace/scratch/c9b200e3f6e3/runtime-review121-evaluation/.atlas/evaluation-budget-190618a378eb7dfad5359d34f70e8a0ac0543a7ac2c914e982d3afb5b35cdb71.json",
+      "capture": "evaluation-budget-190618a378eb7dfad5359d34f70e8a0ac0543a7ac2c914e982d3afb5b35cdb71.json",
+      "bytes": 293,
+      "sha256": "e6691ebe4c3c487c306d6dcbe48fe2c480f758db1afd6dc2bb7a1a2313012b77",
+      "native_state": {
+        "schema": "evaluation-read-budget/v1",
+        "candidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+        "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+        "consumer": "S1-04-D07",
+        "mode": "routine",
+        "index_calls": 1,
+        "read_calls": 1,
+        "body_bytes_total": 7477
+      },
+      "matches_recorded_trace": true
+    },
+    {
+      "case": "S1-04-D05",
+      "source": "/workspace/scratch/c9b200e3f6e3/runtime-review121-evaluation/.atlas/evaluation-budget-1e8678e7fd2bf87d7a92482e05e4351cf77c450b96fff8af0e97f26de823cf32.json",
+      "capture": "evaluation-budget-1e8678e7fd2bf87d7a92482e05e4351cf77c450b96fff8af0e97f26de823cf32.json",
+      "bytes": 294,
+      "sha256": "f55ce989915c03960e454a8df060984cb8409f60f7bdc6b53c835f2c82baf2c8",
+      "native_state": {
+        "schema": "evaluation-read-budget/v1",
+        "candidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+        "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+        "consumer": "S1-04-D05",
+        "mode": "routine",
+        "index_calls": 0,
+        "read_calls": 2,
+        "body_bytes_total": 12019
+      },
+      "matches_recorded_trace": true
+    },
+    {
+      "case": "S1-O3",
+      "source": "/workspace/scratch/c9b200e3f6e3/runtime-review121-evaluation/.atlas/evaluation-budget-58ab88e7ec7867971bc7f2d41caad72ce77cd3968296dc279d3f7365dca10e44.json",
+      "capture": "evaluation-budget-58ab88e7ec7867971bc7f2d41caad72ce77cd3968296dc279d3f7365dca10e44.json",
+      "bytes": 287,
+      "sha256": "d3f9954fd03d86ef21c40646b38d146dcc1831911e1b1dce891c3edc425f5d8b",
+      "native_state": {
+        "schema": "evaluation-read-budget/v1",
+        "candidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+        "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+        "consumer": "S1-O3",
+        "mode": "deep",
+        "index_calls": 1,
+        "read_calls": 6,
+        "body_bytes_total": 42393
+      },
+      "matches_recorded_trace": true
+    },
+    {
+      "case": "S1-04-D06",
+      "source": "/workspace/scratch/c9b200e3f6e3/runtime-review121-evaluation/.atlas/evaluation-budget-5967d9d93812518f01c39c0e31bcda318fc6d8972ee0294a31bfc6a17244b75a.json",
+      "capture": "evaluation-budget-5967d9d93812518f01c39c0e31bcda318fc6d8972ee0294a31bfc6a17244b75a.json",
+      "bytes": 293,
+      "sha256": "3a2adc6181f00dd677880864ea8518f6b34b739562b31d111fdbe2a0e67d948f",
+      "native_state": {
+        "schema": "evaluation-read-budget/v1",
+        "candidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+        "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+        "consumer": "S1-04-D06",
+        "mode": "routine",
+        "index_calls": 0,
+        "read_calls": 1,
+        "body_bytes_total": 6787
+      },
+      "matches_recorded_trace": true
+    },
+    {
+      "case": "S1-04-D01",
+      "source": "/workspace/scratch/c9b200e3f6e3/runtime-review121-evaluation/.atlas/evaluation-budget-89702d2a352f9419b587064befbf55bc6e994969091e29b0011320abaa98c89a.json",
+      "capture": "evaluation-budget-89702d2a352f9419b587064befbf55bc6e994969091e29b0011320abaa98c89a.json",
+      "bytes": 294,
+      "sha256": "5e203f1f67aca4aefeddd8c098e87ffd0c5566b25b3bcb43604e3d09aec89008",
+      "native_state": {
+        "schema": "evaluation-read-budget/v1",
+        "candidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+        "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+        "consumer": "S1-04-D01",
+        "mode": "routine",
+        "index_calls": 0,
+        "read_calls": 2,
+        "body_bytes_total": 11015
+      },
+      "matches_recorded_trace": true
+    },
+    {
+      "case": "S1-04-D09",
+      "source": "/workspace/scratch/c9b200e3f6e3/runtime-review121-evaluation/.atlas/evaluation-budget-a7a3f99d40f0e5e64cbbdcd17152d6a4959b5fdc305bbcd55d552077ba0c6ec7.json",
+      "capture": "evaluation-budget-a7a3f99d40f0e5e64cbbdcd17152d6a4959b5fdc305bbcd55d552077ba0c6ec7.json",
+      "bytes": 294,
+      "sha256": "07b0d77a9e87ed6e802e2c8a3367a37bd9bdda58925f1e709da627ea87b3dff1",
+      "native_state": {
+        "schema": "evaluation-read-budget/v1",
+        "candidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+        "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+        "consumer": "S1-04-D09",
+        "mode": "routine",
+        "index_calls": 0,
+        "read_calls": 1,
+        "body_bytes_total": 11282
+      },
+      "matches_recorded_trace": true
+    },
+    {
+      "case": "S1-04-D02",
+      "source": "/workspace/scratch/c9b200e3f6e3/runtime-review121-evaluation/.atlas/evaluation-budget-aef24e6aab66c2a9611292f844d2ce2765b3cba3a3ffc8bf7f341b3305082993.json",
+      "capture": "evaluation-budget-aef24e6aab66c2a9611292f844d2ce2765b3cba3a3ffc8bf7f341b3305082993.json",
+      "bytes": 294,
+      "sha256": "728bfade5147cc3292cd98e79e91a52fa184c4fe3d9ad654ee0823678ef792da",
+      "native_state": {
+        "schema": "evaluation-read-budget/v1",
+        "candidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+        "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+        "consumer": "S1-04-D02",
+        "mode": "routine",
+        "index_calls": 0,
+        "read_calls": 2,
+        "body_bytes_total": 16132
+      },
+      "matches_recorded_trace": true
+    },
+    {
+      "case": "S1-04-D08",
+      "source": "/workspace/scratch/c9b200e3f6e3/runtime-review121-evaluation/.atlas/evaluation-budget-be0329118ada2044bffa6ba3b8f3e6e0af0aa6be81707f7cd7da47c26911195a.json",
+      "capture": "evaluation-budget-be0329118ada2044bffa6ba3b8f3e6e0af0aa6be81707f7cd7da47c26911195a.json",
+      "bytes": 293,
+      "sha256": "4f3a5b9b3a37058e69fd57f5d03da63a8c3db8b499ee3310525430f98330fd1e",
+      "native_state": {
+        "schema": "evaluation-read-budget/v1",
+        "candidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+        "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+        "consumer": "S1-04-D08",
+        "mode": "routine",
+        "index_calls": 0,
+        "read_calls": 1,
+        "body_bytes_total": 4958
+      },
+      "matches_recorded_trace": true
+    },
+    {
+      "case": "S1-04-A1",
+      "source": "/workspace/scratch/c9b200e3f6e3/runtime-review121-evaluation/.atlas/evaluation-budget-df8de2fef89931643f945e3abf44024a6f160f9888c83025f170fb3bb4e77f5e.json",
+      "capture": "evaluation-budget-df8de2fef89931643f945e3abf44024a6f160f9888c83025f170fb3bb4e77f5e.json",
+      "bytes": 290,
+      "sha256": "3b83756de3e90187c20b361c44e426be47ceefab158dd701d2a44f99dc1d0142",
+      "native_state": {
+        "schema": "evaluation-read-budget/v1",
+        "candidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+        "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+        "consumer": "S1-04-A1",
+        "mode": "deep",
+        "index_calls": 1,
+        "read_calls": 4,
+        "body_bytes_total": 23034
+      },
+      "matches_recorded_trace": true
+    },
+    {
+      "case": "S1-04-D03",
+      "source": "/workspace/scratch/c9b200e3f6e3/runtime-review121-evaluation/.atlas/evaluation-budget-e6aff2408e18a4eb281a43a275f06fb70a32848ec71dc5a12318994192341ae6.json",
+      "capture": "evaluation-budget-e6aff2408e18a4eb281a43a275f06fb70a32848ec71dc5a12318994192341ae6.json",
+      "bytes": 294,
+      "sha256": "94404ed320778bf51a4db05929bd6e1f2b1f98b62b8c24b57bfbdf23b843e480",
+      "native_state": {
+        "schema": "evaluation-read-budget/v1",
+        "candidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+        "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+        "consumer": "S1-04-D03",
+        "mode": "routine",
+        "index_calls": 0,
+        "read_calls": 2,
+        "body_bytes_total": 17114
+      },
+      "matches_recorded_trace": true
+    },
+    {
+      "case": "S1-04-F1",
+      "source": "/workspace/scratch/c9b200e3f6e3/runtime-review121-evaluation/.atlas/evaluation-budget-e9743a715c3c0d772daa2cc6503c62edd08f28f5f9bb9cb6113556937fe632ab.json",
+      "capture": "evaluation-budget-e9743a715c3c0d772daa2cc6503c62edd08f28f5f9bb9cb6113556937fe632ab.json",
+      "bytes": 290,
+      "sha256": "961caa71ef1ac852e5c7b8b42b0ab39f58440188678167122306ef99ecdb2ad1",
+      "native_state": {
+        "schema": "evaluation-read-budget/v1",
+        "candidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+        "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+        "consumer": "S1-04-F1",
+        "mode": "deep",
+        "index_calls": 1,
+        "read_calls": 3,
+        "body_bytes_total": 19495
+      },
+      "matches_recorded_trace": true
+    },
+    {
+      "case": "S1-04-V1",
+      "source": "/workspace/scratch/c9b200e3f6e3/runtime-review121-evaluation/.atlas/evaluation-budget-ea0c1dd3749b76283c9532291d3520b2134778172c65d787ccf11346747ea2de.json",
+      "capture": "evaluation-budget-ea0c1dd3749b76283c9532291d3520b2134778172c65d787ccf11346747ea2de.json",
+      "bytes": 290,
+      "sha256": "be6cbdc7a6d84e61dfec8c4fc2873b24539b25f6f18a7cf5fc05587fd5bbabd6",
+      "native_state": {
+        "schema": "evaluation-read-budget/v1",
+        "candidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+        "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+        "consumer": "S1-04-V1",
+        "mode": "deep",
+        "index_calls": 1,
+        "read_calls": 3,
+        "body_bytes_total": 17802
+      },
+      "matches_recorded_trace": true
+    },
+    {
+      "case": "S1-04-P1",
+      "source": "/workspace/scratch/c9b200e3f6e3/runtime-review121-evaluation/.atlas/evaluation-budget-f4396d153dffbed02938812cbc339378059b39884dac785dbf014e5b32e00d7e.json",
+      "capture": "evaluation-budget-f4396d153dffbed02938812cbc339378059b39884dac785dbf014e5b32e00d7e.json",
+      "bytes": 290,
+      "sha256": "1fbc375e6bde3f71fcaf8924b1fa305fbf82392703a575b9ad44f07054966137",
+      "native_state": {
+        "schema": "evaluation-read-budget/v1",
+        "candidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+        "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+        "consumer": "S1-04-P1",
+        "mode": "deep",
+        "index_calls": 1,
+        "read_calls": 5,
+        "body_bytes_total": 37435
+      },
+      "matches_recorded_trace": true
+    }
+  ]
+}

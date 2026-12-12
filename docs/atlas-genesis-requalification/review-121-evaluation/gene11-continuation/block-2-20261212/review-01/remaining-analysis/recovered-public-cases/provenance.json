@@ -1,0 +1,213 @@
+{
+  "schema": "genesis.original-public-case-recovery-provenance/v1",
+  "recorded_at_utc": "2026-12-12T21:07:25.703014+00:00",
+  "custodian": "/root/genesis_history_diagnosis",
+  "authorization_scope": "Parent explicitly authorized bounded custodial extraction of only original public fields for eight excluded cases. No judgment or execution authorization.",
+  "original_source": {
+    "repository": "gustavomhss/hugr-orchestra",
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/oracles/reserved.json",
+    "git_blob_sha": "caf67600b43a82881f9b7eb7c6db6d78a0a115b4",
+    "byte_length": 17333,
+    "sha256": "d6966c3eb500b6c2061cef8ced0cb57de3ab253bc1744ee83cf1489f3ad63023"
+  },
+  "source_local_path": "/workspace/scratch/da364b89d40c/block-2-recovery/library/private-opaque/s1-04-oracle-reserved.json",
+  "public_field_authority": [
+    {
+      "path": "/workspace/scratch/0aad3fcda615/genesis-block2/plan-stage/evaluation-plan-payload/public/consumer-public-cases.json",
+      "sha256": "bcfeb4097dfaf6a02e8babc61b8f2dfb47055d7af2ac2620afc4e9517b471c16",
+      "selector": "/consumer_dispatch_fields"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/block-2-recovery/frozen/consumer-dispatch-preparation.json",
+      "sha256": "9aa5ccb4a5eaa29fc99178cac13a4c522d2c071a9cc98406178f918c73cf8746",
+      "selector": "/source/projection_fields"
+    }
+  ],
+  "cases": [
+    {
+      "id": "S1-O1",
+      "source_json_pointer": "/cases/0",
+      "exported_fields": [
+        "id",
+        "kind",
+        "question",
+        "limits"
+      ],
+      "source_field_pointers": {
+        "id": "/cases/0/id",
+        "kind": "/cases/0/kind",
+        "question": "/cases/0/question",
+        "limits": "/cases/0/limits"
+      },
+      "exact_value_equality_checked": true,
+      "public_object_canonical_utf8_sha256": "ba0345edd2e7cd326e347e31461794cdda4f22c2674fb0dcc03bda4cd6b53cc1",
+      "canonicalization_for_projection_hash_only": "JSON compact separators, ensure_ascii=false, public allowlist insertion order; original source bytes remain unchanged"
+    },
+    {
+      "id": "S1-O2",
+      "source_json_pointer": "/cases/1",
+      "exported_fields": [
+        "id",
+        "kind",
+        "question",
+        "limits"
+      ],
+      "source_field_pointers": {
+        "id": "/cases/1/id",
+        "kind": "/cases/1/kind",
+        "question": "/cases/1/question",
+        "limits": "/cases/1/limits"
+      },
+      "exact_value_equality_checked": true,
+      "public_object_canonical_utf8_sha256": "7c6c3d29996f39ee3376368c5ad65547a2263b8cd061457df741752a0ed32def",
+      "canonicalization_for_projection_hash_only": "JSON compact separators, ensure_ascii=false, public allowlist insertion order; original source bytes remain unchanged"
+    },
+    {
+      "id": "S1-04-M1",
+      "source_json_pointer": "/cases/7",
+      "exported_fields": [
+        "id",
+        "kind",
+        "question",
+        "limits"
+      ],
+      "source_field_pointers": {
+        "id": "/cases/7/id",
+        "kind": "/cases/7/kind",
+        "question": "/cases/7/question",
+        "limits": "/cases/7/limits"
+      },
+      "exact_value_equality_checked": true,
+      "public_object_canonical_utf8_sha256": "39ec7f8cc1cb4fc499c47974abe7ed365a023000d1de1f794f74c1df33bd7f63",
+      "canonicalization_for_projection_hash_only": "JSON compact separators, ensure_ascii=false, public allowlist insertion order; original source bytes remain unchanged"
+    },
+    {
+      "id": "S1-04-M2",
+      "source_json_pointer": "/cases/8",
+      "exported_fields": [
+        "id",
+        "kind",
+        "question",
+        "limits"
+      ],
+      "source_field_pointers": {
+        "id": "/cases/8/id",
+        "kind": "/cases/8/kind",
+        "question": "/cases/8/question",
+        "limits": "/cases/8/limits"
+      },
+      "exact_value_equality_checked": true,
+      "public_object_canonical_utf8_sha256": "e5a67f3333ea16d7369ba69dd68e97ee55a5add65a8903d032cd77b25a1cb4a7",
+      "canonicalization_for_projection_hash_only": "JSON compact separators, ensure_ascii=false, public allowlist insertion order; original source bytes remain unchanged"
+    },
+    {
+      "id": "S1-04-D10",
+      "source_json_pointer": "/cases/18",
+      "exported_fields": [
+        "id",
+        "kind",
+        "target",
+        "question",
+        "limits"
+      ],
+      "source_field_pointers": {
+        "id": "/cases/18/id",
+        "kind": "/cases/18/kind",
+        "target": "/cases/18/target",
+        "question": "/cases/18/question",
+        "limits": "/cases/18/limits"
+      },
+      "exact_value_equality_checked": true,
+      "public_object_canonical_utf8_sha256": "1426ea079ea16e566af396f9d6809d6c20998416f9a03613e29a5f7b87f26885",
+      "canonicalization_for_projection_hash_only": "JSON compact separators, ensure_ascii=false, public allowlist insertion order; original source bytes remain unchanged"
+    },
+    {
+      "id": "S1-04-D11",
+      "source_json_pointer": "/cases/19",
+      "exported_fields": [
+        "id",
+        "kind",
+        "target",
+        "question",
+        "limits"
+      ],
+      "source_field_pointers": {
+        "id": "/cases/19/id",
+        "kind": "/cases/19/kind",
+        "target": "/cases/19/target",
+        "question": "/cases/19/question",
+        "limits": "/cases/19/limits"
+      },
+      "exact_value_equality_checked": true,
+      "public_object_canonical_utf8_sha256": "3a419ddaccf21a8cb870c9e6877fb31b59d8558b9f316ef4f384bdd97dd33977",
+      "canonicalization_for_projection_hash_only": "JSON compact separators, ensure_ascii=false, public allowlist insertion order; original source bytes remain unchanged"
+    },
+    {
+      "id": "S1-04-D12",
+      "source_json_pointer": "/cases/20",
+      "exported_fields": [
+        "id",
+        "kind",
+        "target",
+        "question",
+        "limits"
+      ],
+      "source_field_pointers": {
+        "id": "/cases/20/id",
+        "kind": "/cases/20/kind",
+        "target": "/cases/20/target",
+        "question": "/cases/20/question",
+        "limits": "/cases/20/limits"
+      },
+      "exact_value_equality_checked": true,
+      "public_object_canonical_utf8_sha256": "97ab44f7dab49c901b4b53092803b6c18cc513793ee9135a2740216afd65b288",
+      "canonicalization_for_projection_hash_only": "JSON compact separators, ensure_ascii=false, public allowlist insertion order; original source bytes remain unchanged"
+    },
+    {
+      "id": "S1-04-D13",
+      "source_json_pointer": "/cases/21",
+      "exported_fields": [
+        "id",
+        "kind",
+        "target",
+        "question",
+        "limits"
+      ],
+      "source_field_pointers": {
+        "id": "/cases/21/id",
+        "kind": "/cases/21/kind",
+        "target": "/cases/21/target",
+        "question": "/cases/21/question",
+        "limits": "/cases/21/limits"
+      },
+      "exact_value_equality_checked": true,
+      "public_object_canonical_utf8_sha256": "7201216dc9e615a93641b64175e66743a7b34ce4adcbf9573fb7ce535f464e4a",
+      "canonicalization_for_projection_hash_only": "JSON compact separators, ensure_ascii=false, public allowlist insertion order; original source bytes remain unchanged"
+    }
+  ],
+  "missing_ids": [],
+  "missing_required_fields": [],
+  "missing_optional_targets": [
+    "S1-O1",
+    "S1-O2",
+    "S1-04-M1",
+    "S1-04-M2"
+  ],
+  "missing_limit_fields": [],
+  "public_artifact": {
+    "file": "public-cases.json",
+    "bytes": 4783,
+    "sha256": "8e164d6098512d2d6e5506c4fe78eebdf5b6489ffaf8cef7c175ac5b1c05d7f5"
+  },
+  "actions": {
+    "current_plan_edits": 0,
+    "source_edits": 0,
+    "judge_opinions_read": 0,
+    "native_operations": 0,
+    "product_tests": 0,
+    "ci_runs": 0,
+    "remote_writes": 0,
+    "votes_created": 0
+  }
+}

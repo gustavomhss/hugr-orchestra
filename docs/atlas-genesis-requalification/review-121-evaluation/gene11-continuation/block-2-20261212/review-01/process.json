@@ -1,0 +1,37 @@
+{
+  "schema": "genesis.block2-review-process/v1",
+  "recorded_at_utc": "2026-12-12 21:32:53 UTC",
+  "packet_manifest_sha256": "cbf29246434dc1c148c8115b9cedd50ff161c61f9c5196c31eb2d7462842d967",
+  "judges": {
+    "J1": "/root/block2_j1",
+    "J2": "/root/block2_j2"
+  },
+  "packet_delivery_complete": true,
+  "original_verdicts_received": 2,
+  "events": [
+    {
+      "judge": "J1",
+      "event": "SAME_HANDLE_INTERRUPTED_AND_RESUMED",
+      "previous_status": "running",
+      "reason": "Approximately thirty minutes without a returned initial verdict; coordinator bounded the delivery to the fourteen-case matrix and mandatory findings.",
+      "evidence_changed": false,
+      "criteria_changed": false,
+      "other_judge_opinion_disclosed": false,
+      "prior_verdict_replaced": false,
+      "tools_still_prohibited": true
+    },
+    {
+      "judge": "J2",
+      "event": "SAME_HANDLE_INTERRUPTED_AND_RESUMED",
+      "previous_status": "running",
+      "reason": "Over thirty minutes without a returned initial verdict; coordinator bounded delivery to the fourteen-case matrix and mandatory findings.",
+      "evidence_changed": false,
+      "criteria_changed": false,
+      "other_judge_opinion_disclosed": false,
+      "prior_verdict_replaced": false,
+      "tools_still_prohibited": true
+    }
+  ],
+  "current_state": "ORIGINAL_PAIRED_ASSESSMENT_COMPLETE_FIX_FIRST",
+  "final_recorded_at_utc": "2026-12-12T21:38:54.915382+00:00"
+}

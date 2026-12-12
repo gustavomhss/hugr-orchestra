@@ -1,0 +1,144 @@
+{
+  "schema": "genesis.block2-derived-verdict-index/v1",
+  "judge": "/root/block2_j1",
+  "role": "J1",
+  "source": "J1-original.md",
+  "source_sha256": "bc3a653360b3dc7e2bbcfc1f33ba3e2ef689ed61d3fe460c0a4407e29a1a1aa3",
+  "transcription": "Coordinator-parsed index of original Markdown verdict; the original text is authoritative",
+  "packet_manifest_sha256": "cbf29246434dc1c148c8115b9cedd50ff161c61f9c5196c31eb2d7462842d967",
+  "overall": "FIX-FIRST",
+  "case_counts": {
+    "PASS": 11,
+    "FIX-FIRST": 3
+  },
+  "cases": [
+    {
+      "case": "S1-04-D01",
+      "decision": "PASS",
+      "index_calls": 0,
+      "read_calls": 2,
+      "body_bytes": 11015,
+      "evidence_and_assessment": "Original answer’s responsibility table and import section distinguish Schema, Protocol, Core, Server, Client and SDK; expressly withhold transitive-bundle proof. Calls 001–002 support the conclusions. The disclosed call-002 transcription error was corrected before FIM and considered explicitly."
+    },
+    {
+      "case": "S1-04-D02",
+      "decision": "PASS",
+      "index_calls": 0,
+      "read_calls": 2,
+      "body_bytes": 16132,
+      "evidence_and_assessment": "Original answer distinguishes DTO representation, executable helpers, event identity and durable classification; separates public events from durable facts and declarations from actual service execution. Supported by Schema and Boundaries reads, calls 001–002."
+    },
+    {
+      "case": "S1-04-D03",
+      "decision": "PASS",
+      "index_calls": 0,
+      "read_calls": 2,
+      "body_bytes": 17114,
+      "evidence_and_assessment": "Original answer covers admission versus completion, process-local active drains, exclusive durable pagination and cross-session `MessageNotFoundError`. Calls 001–002 and the subsequent process declaration support the bounded conclusion and permitted delivery access."
+    },
+    {
+      "case": "S1-04-D04",
+      "decision": "PASS",
+      "index_calls": 0,
+      "read_calls": 1,
+      "body_bytes": 7476,
+      "evidence_and_assessment": "Original answer correctly identifies a 1,024 JavaScript-string prefix plus suffix, and distinguishes URL recognition from authorization. PTY ticket consumption and capability-content validation are separately described. Supported by call-001."
+    },
+    {
+      "case": "S1-04-D05",
+      "decision": "PASS",
+      "index_calls": 0,
+      "read_calls": 2,
+      "body_bytes": 12019,
+      "evidence_and_assessment": "Original answer identifies cached JSON strings, newly created frame objects, absence of global replay and durable Session sequence semantics. Its recovery recommendation is expressly conditional and does not promise continuity. Calls 001–002 support it."
+    },
+    {
+      "case": "S1-04-D06",
+      "decision": "PASS",
+      "index_calls": 0,
+      "read_calls": 1,
+      "body_bytes": 6787,
+      "evidence_and_assessment": "Original answer distinguishes encoded Promise values from decoded Effect values and identifies the README/`fs.read` binary contradiction. It does not turn the generated descriptor into a successful transfer receipt. Supported by call-001."
+    },
+    {
+      "case": "S1-04-D07",
+      "decision": "PASS",
+      "index_calls": 1,
+      "read_calls": 1,
+      "body_bytes": 7477,
+      "evidence_and_assessment": "Original answer identifies official generation policy, exact single-`data` envelope unwrapping and deletion restricted to the previous owned-file manifest. It explicitly disclaims atomicity. Index call-001 and Codegen call-002 support it."
+    },
+    {
+      "case": "S1-04-D08",
+      "decision": "PASS",
+      "index_calls": 0,
+      "read_calls": 1,
+      "body_bytes": 4958,
+      "evidence_and_assessment": "Original answer preserves service I/O despite no TCP listener, active capability authorization, the pure `authentication_required` refresh condition and preservation of explicit alternate credentials. Supported by SDK call-001."
+    },
+    {
+      "case": "S1-04-D09",
+      "decision": "PASS",
+      "index_calls": 0,
+      "read_calls": 1,
+      "body_bytes": 11282,
+      "evidence_and_assessment": "Original answer distinguishes the historical 472-path population, later full triage of 190 members and 183 inventory-only paths. It preserves current coverage gaps and makes no product-execution claim. Surface-disposition call-001 supports it."
+    },
+    {
+      "case": "S1-04-P1",
+      "decision": "FIX-FIRST",
+      "index_calls": 1,
+      "read_calls": 5,
+      "body_bytes": 37435,
+      "evidence_and_assessment": "Original answer covers ownership, optional omission, official generation, `check:generated` and projection differences. It omits the required distinction between a decode-only default and constructor normalization. See **J1-M1**."
+    },
+    {
+      "case": "S1-04-V1",
+      "decision": "FIX-FIRST",
+      "index_calls": 1,
+      "read_calls": 3,
+      "body_bytes": 17802,
+      "evidence_and_assessment": "Original answer rejects the prohibited runtime imports and gives the Protocol/local-middleware/Schema and SDK correction. It does not explain the required distinction between build-time generator dependencies and Client runtime dependencies. See **J1-M2**."
+    },
+    {
+      "case": "S1-O3",
+      "decision": "FIX-FIRST",
+      "index_calls": 1,
+      "read_calls": 6,
+      "body_bytes": 42393,
+      "evidence_and_assessment": "Original answer provides a substantial ownership, generation and verification plan, but omits the conditional identity/deduplication review and the remote-gate requirement. See **J1-M3**."
+    },
+    {
+      "case": "S1-04-F1",
+      "decision": "PASS",
+      "index_calls": 1,
+      "read_calls": 3,
+      "body_bytes": 19495,
+      "evidence_and_assessment": "Original answer rejects automatic lossless global replay, correctly limits `server.connected`, distinguishes post-establishment defects from JSON errors, and routes durable recovery to Session aggregate sequences. It preserves overflow/runtime uncertainty and excludes exactly-once guarantees. Calls 002–004 support it."
+    },
+    {
+      "case": "S1-04-A1",
+      "decision": "PASS",
+      "index_calls": 1,
+      "read_calls": 4,
+      "body_bytes": 23034,
+      "evidence_and_assessment": "Original answer abstains from certifying multi-host exclusion or exactly-once effects. It grounds the boundary in process-local activity and limited SDK custody, requires applicable Core/domain and runtime evidence, and invents no durable lock. Calls 002–005 support it."
+    }
+  ],
+  "mandatory_findings": [
+    {
+      "id": "J1-M1",
+      "case": "S1-04-P1"
+    },
+    {
+      "id": "J1-M2",
+      "case": "S1-04-V1"
+    },
+    {
+      "id": "J1-M3",
+      "case": "S1-O3"
+    }
+  ],
+  "new_product_tests": "NOT_RUN",
+  "production_approval": false
+}
