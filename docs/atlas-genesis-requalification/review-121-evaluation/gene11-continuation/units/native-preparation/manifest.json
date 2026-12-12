@@ -1,0 +1,244 @@
+{
+  "schema": "genesis.finite-public-evidence-unit/v1",
+  "execution_id": "gene11-continuation",
+  "unit_id": "B1.NATIVE-PREPARATION",
+  "state": "PREPARED_NOT_FROZEN_NOT_DISPATCHED",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "recorded_at_utc": "2026-12-12T02:02:54.861270+00:00",
+  "source_archive": "d91404cfda86e28f2233a0673517f737591b2af0",
+  "packet_bytes": 52663,
+  "packet_sha256": "8cc71082b1dd54cfb70b79a2d8f3cb8922ea9e973faaab0bea840ac774d41a5c",
+  "sections": [
+    {
+      "id": "CODE-001",
+      "bytes": 12432,
+      "sha256": "07c8103ef3809ff6d91e8678fa4193e397706a93f7705fc990aaa29d32d44a84",
+      "packet_literal_span": [
+        2847,
+        15279
+      ],
+      "provenance": {
+        "id": "CODE-001",
+        "path": "review121-evaluation/supplement-01/runtime-modules/full/genesis-native.ts",
+        "byte_length": 12432,
+        "sha256": "07c8103ef3809ff6d91e8678fa4193e397706a93f7705fc990aaa29d32d44a84",
+        "representation": "Exact complete selected literal file; source range and omissions are explicit",
+        "upstream_provenance": {
+          "repository": "gustavomhss/hugr-orchestra",
+          "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+          "source_id": "RM-01",
+          "repo_path": "modules/atlas/packages/adapter-io/src/genesis-native.ts",
+          "bytes": 12432,
+          "sha256": "07c8103ef3809ff6d91e8678fa4193e397706a93f7705fc990aaa29d32d44a84",
+          "lines": 171,
+          "omitted_line_spans_in_this_delivery": [],
+          "selected_lines_1based_inclusive": [
+            1,
+            171
+          ],
+          "selected_source_bytes_0based_half_open": [
+            0,
+            12432
+          ],
+          "literal_identity_in_index": {
+            "byte_length": 12432,
+            "sha256": "07c8103ef3809ff6d91e8678fa4193e397706a93f7705fc990aaa29d32d44a84"
+          },
+          "source_omissions_are_not_implicit_delivery": true
+        }
+      }
+    },
+    {
+      "id": "CODE-002",
+      "bytes": 10304,
+      "sha256": "9cb3d220d5f2de83e34c0303e5e6744c83e08a22e5ffdf5f5151355d88056f36",
+      "packet_literal_span": [
+        16247,
+        26551
+      ],
+      "provenance": {
+        "id": "CODE-002",
+        "path": "review121-evaluation/supplement-01/runtime-modules/full/ownership-input.ts",
+        "byte_length": 10304,
+        "sha256": "9cb3d220d5f2de83e34c0303e5e6744c83e08a22e5ffdf5f5151355d88056f36",
+        "representation": "Exact complete selected literal file; source range and omissions are explicit",
+        "upstream_provenance": {
+          "repository": "gustavomhss/hugr-orchestra",
+          "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+          "source_id": "RM-02",
+          "repo_path": "modules/atlas/packages/adapter-io/src/ownership-input.ts",
+          "bytes": 10304,
+          "sha256": "9cb3d220d5f2de83e34c0303e5e6744c83e08a22e5ffdf5f5151355d88056f36",
+          "lines": 193,
+          "omitted_line_spans_in_this_delivery": [],
+          "selected_lines_1based_inclusive": [
+            1,
+            193
+          ],
+          "selected_source_bytes_0based_half_open": [
+            0,
+            10304
+          ],
+          "literal_identity_in_index": {
+            "byte_length": 10304,
+            "sha256": "9cb3d220d5f2de83e34c0303e5e6744c83e08a22e5ffdf5f5151355d88056f36"
+          },
+          "source_omissions_are_not_implicit_delivery": true
+        }
+      }
+    },
+    {
+      "id": "CODE-003",
+      "bytes": 5598,
+      "sha256": "ecdc39431c4e94735099295958af871636edab0bb204f3947a0f20d624ccd013",
+      "packet_literal_span": [
+        27537,
+        33135
+      ],
+      "provenance": {
+        "id": "CODE-003",
+        "path": "review121-evaluation/supplement-01/runtime-modules/full/evaluation-runtime-identity.ts",
+        "byte_length": 5598,
+        "sha256": "ecdc39431c4e94735099295958af871636edab0bb204f3947a0f20d624ccd013",
+        "representation": "Exact complete selected literal file; source range and omissions are explicit",
+        "upstream_provenance": {
+          "repository": "gustavomhss/hugr-orchestra",
+          "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+          "source_id": "RM-03",
+          "repo_path": "modules/atlas/packages/adapter-io/src/evaluation-runtime-identity.ts",
+          "bytes": 5598,
+          "sha256": "ecdc39431c4e94735099295958af871636edab0bb204f3947a0f20d624ccd013",
+          "lines": 96,
+          "omitted_line_spans_in_this_delivery": [],
+          "selected_lines_1based_inclusive": [
+            1,
+            96
+          ],
+          "selected_source_bytes_0based_half_open": [
+            0,
+            5598
+          ],
+          "literal_identity_in_index": {
+            "byte_length": 5598,
+            "sha256": "ecdc39431c4e94735099295958af871636edab0bb204f3947a0f20d624ccd013"
+          },
+          "source_omissions_are_not_implicit_delivery": true
+        }
+      }
+    },
+    {
+      "id": "CODE-004",
+      "bytes": 13356,
+      "sha256": "fe68c090812df6c15fc2dab9d36ec79315e8198908bc7e8570859454da600e21",
+      "packet_literal_span": [
+        34115,
+        47471
+      ],
+      "provenance": {
+        "id": "CODE-004",
+        "path": "review121-evaluation/supplement-01/runtime-modules/full/genesis-native-format.ts",
+        "byte_length": 13356,
+        "sha256": "fe68c090812df6c15fc2dab9d36ec79315e8198908bc7e8570859454da600e21",
+        "representation": "Exact complete selected literal file; source range and omissions are explicit",
+        "upstream_provenance": {
+          "repository": "gustavomhss/hugr-orchestra",
+          "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+          "source_id": "RM-04",
+          "repo_path": "modules/atlas/packages/adapter-io/src/genesis-native-format.ts",
+          "bytes": 13356,
+          "sha256": "fe68c090812df6c15fc2dab9d36ec79315e8198908bc7e8570859454da600e21",
+          "lines": 218,
+          "omitted_line_spans_in_this_delivery": [],
+          "selected_lines_1based_inclusive": [
+            1,
+            218
+          ],
+          "selected_source_bytes_0based_half_open": [
+            0,
+            13356
+          ],
+          "literal_identity_in_index": {
+            "byte_length": 13356,
+            "sha256": "fe68c090812df6c15fc2dab9d36ec79315e8198908bc7e8570859454da600e21"
+          },
+          "source_omissions_are_not_implicit_delivery": true
+        }
+      }
+    },
+    {
+      "id": "CODE-005",
+      "bytes": 4162,
+      "sha256": "04d04c1ad64d5f8f916d5416df650d23e13aba997ad19baf78e6ec32e9397983",
+      "packet_literal_span": [
+        48437,
+        52599
+      ],
+      "provenance": {
+        "id": "CODE-005",
+        "path": "review121-evaluation/supplement-01/runtime-modules/full/genesis-native-io.ts",
+        "byte_length": 4162,
+        "sha256": "04d04c1ad64d5f8f916d5416df650d23e13aba997ad19baf78e6ec32e9397983",
+        "representation": "Exact complete selected literal file; source range and omissions are explicit",
+        "upstream_provenance": {
+          "repository": "gustavomhss/hugr-orchestra",
+          "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+          "source_id": "RM-05",
+          "repo_path": "modules/atlas/packages/adapter-io/src/genesis-native-io.ts",
+          "bytes": 4162,
+          "sha256": "04d04c1ad64d5f8f916d5416df650d23e13aba997ad19baf78e6ec32e9397983",
+          "lines": 88,
+          "omitted_line_spans_in_this_delivery": [],
+          "selected_lines_1based_inclusive": [
+            1,
+            88
+          ],
+          "selected_source_bytes_0based_half_open": [
+            0,
+            4162
+          ],
+          "literal_identity_in_index": {
+            "byte_length": 4162,
+            "sha256": "04d04c1ad64d5f8f916d5416df650d23e13aba997ad19baf78e6ec32e9397983"
+          },
+          "source_omissions_are_not_implicit_delivery": true
+        }
+      }
+    }
+  ],
+  "blocks": [
+    {
+      "number": 1,
+      "path": "blocks/block-001.md",
+      "packet_span": [
+        0,
+        21951
+      ],
+      "bytes": 21951,
+      "sha256": "a2c3eec3318368716518a1084b316e152f9e0b8340ba735106f87514054a1f1a"
+    },
+    {
+      "number": 2,
+      "path": "blocks/block-002.md",
+      "packet_span": [
+        21951,
+        43880
+      ],
+      "bytes": 21929,
+      "sha256": "456fb8c8e2210e4eebec17ee36a68c53413e93aceb0da4c62188be8f90b59135"
+    },
+    {
+      "number": 3,
+      "path": "blocks/block-003.md",
+      "packet_span": [
+        43880,
+        52663
+      ],
+      "bytes": 8783,
+      "sha256": "354a349ba3faad3fe427d1333ff68c860b7f39777249b92fce07925cde2a1847"
+    }
+  ],
+  "literal_identity_and_reconstruction": "PASS",
+  "product_or_evidence_code_executed": false,
+  "criterion_cell_decisions": 0,
+  "new_runtime_operations": 0
+}
