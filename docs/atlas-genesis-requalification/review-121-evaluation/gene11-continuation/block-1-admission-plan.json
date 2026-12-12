@@ -1,0 +1,51 @@
+{
+  "schema": "genesis.gene11-block-1-admission-operation-plan/v1",
+  "state": "PREPARED_NOT_EXECUTED_WAITING_FOR_ACTUAL_REVIEWS",
+  "prepared_at_utc": "2026-12-12T03:31:05.796736+00:00",
+  "user_scope": "Conclude block 1: actual isolated admission of the nine-entry candidate; consumer scenarios are the next block.",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+  "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "reviewers": [
+    "/root/gene11_admit_j1",
+    "/root/gene11_admit_j2"
+  ],
+  "required_final_cells_per_reviewer": 36,
+  "prepared_file": "/workspace/scratch/c9b200e3f6e3/review121-evaluation/prepared.json",
+  "prepared_file_sha256": "0f142e3c2bafdce7fd061b95565010c8944bbe9372466fa1401cd260c23dba85",
+  "builder": "/workspace/scratch/da364b89d40c/gene11-continuation/build-admission-binding.py",
+  "request_representation": "All actually delivered review messages, notes and corrections with recipient distinctions, preserved as literal bytes; pending final assembly.",
+  "binding_destination": "/workspace/scratch/c9b200e3f6e3/runtime-review121-evaluation/admission-evidence-gene11-v1",
+  "binding_materialization": "Only after two actual final complete PASS responses with no evidence request. Run the existing builder without Python optimization; preserve original decisions. Copy its generated binding and original request/response files into a new carrier directory without replacing existing data.",
+  "argv": [
+    "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed/bin/bun",
+    "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed/modules/atlas/scripts/genesis-evaluation.ts",
+    "admit",
+    "/workspace/scratch/c9b200e3f6e3/runtime-review121-evaluation",
+    "/workspace/scratch/c9b200e3f6e3/review121-evaluation/prepared.json",
+    "admission-evidence-gene11-v1/binding.json"
+  ],
+  "cwd": "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed/modules/atlas",
+  "existing_operator_policy": {
+    "actor": "/root",
+    "scope": "orchestra.s1",
+    "operations": [
+      "admit"
+    ],
+    "consumer": null
+  },
+  "native_preconditions": "Existing admitEvaluation re-prepares and checks the exact candidate, runtime, policy, inputs, decisions and request/response references before emission. Drift is a refusal, not permission to rewrite identities.",
+  "success_evidence": [
+    "Original stdout and stderr plus exit code",
+    "Expected evaluation candidate and generation",
+    "Native emission.ok true and emission.data.emitted true",
+    "Returned ownership manifest reference and governed admission result"
+  ],
+  "failure_behavior": "Preserve any refusal and partial effects. Diagnose the concrete cause; no automatic policy reset, forced emission or alteration of decisions.",
+  "planned_admission_operations": 1,
+  "admission_operations_executed": 0,
+  "consumer_operations_executed": 0,
+  "local_product_tests_run": false,
+  "reserved_oracle_bodies_selected": false,
+  "final_campaign_obligations": "Remain pending until their own evidence; isolated admission does not discharge them."
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "genesis.separate-criterion-and-final-closings/v1",
+  "execution_id": "gene11-continuation",
+  "state": "PREPARED_NOT_SENT",
+  "actual_send_requires_completed_applicable_transport": true,
+  "decisions_created": 0,
+  "requests": [
+    {
+      "file": "b1-fim-message.txt",
+      "bytes": 29272,
+      "sha256": "de2fcbb4dcc86466ee35c35599164ef64c7ca877367c5dd8704107e64c641898",
+      "schema_source": "batch-01-response-schema.json",
+      "state": "PREPARED_NOT_SENT"
+    },
+    {
+      "file": "global-fim-message.txt",
+      "bytes": 15237,
+      "sha256": "172b7d8e6e6e69f99ecbbec837d63ea9ac064a4846ffb1e2bc2e1c88c7461638",
+      "schema_source": "response-schema.json",
+      "state": "PREPARED_NOT_SENT"
+    }
+  ]
+}
