@@ -1,0 +1,72 @@
+{
+  "schema": "s1-admit-continuity-attempts/v1",
+  "recorded_at_utc": "2026-12-12T00:24:21.337063+00:00",
+  "prompt_local_sha256": "571644381a899e3827bd66bd6d6ce03686a5ac2774030130772940605282002c",
+  "no_new_fim_or_packet": true,
+  "attempts": [
+    {
+      "judge": "/root/gene10_custodian/review121_j1",
+      "tool": "followup_task",
+      "result": "success; empty tool output",
+      "status_response_received": true
+    },
+    {
+      "judge": "/root/gene10_custodian/review121_j2",
+      "tool": "followup_task",
+      "result": "collab tool failed: agent thread limit reached",
+      "retry_pending": false,
+      "successful_retry_recorded": true
+    },
+    {
+      "judge": "/root/gene10_custodian/review121_j2",
+      "tool": "followup_task",
+      "result": "success; empty tool output",
+      "status_response_received": true,
+      "after_root_reported_optional_helper_slot_released": true
+    }
+  ],
+  "handles_replaced": false,
+  "third_judge_created": false,
+  "observed_list_status": {
+    "/root/gene10_custodian/review121_j1": "running",
+    "/root/gene10_custodian/review121_j2": "running"
+  },
+  "updated_at_utc": "2026-12-12T00:24:49.183023+00:00",
+  "closed_at_utc": "2026-12-12T00:29:21.603620+00:00",
+  "state": "SAME_TWO_HANDLES_RETURNED_FIRST_FORMAL_RESPONSES",
+  "prompt_local_text": "Verificação de continuidade da avaliação S1-121-E-ADMIT já entregue à sua mesma handle. Esta mensagem não reenvia o pacote nem o FIM, não altera o pedido e não comunica voto de outro juiz.\n\nInforme o estado real do seu próprio julgamento após o FIM já recebido. Se já concluiu, retransmita o seu resultado original existente e esclareça se o texto integral original está disponível no seu contexto; não reconstrua um original ausente como se fosse byte-exato. Se está idle com a avaliação ainda inconclusa, pode continuar seu próprio julgamento já autorizado sobre o contexto existente, preservando todos os limites e possibilidades de resposta do pedido. Se falta contexto decisivo, declare exatamente a lacuna. Não produza voto em nome de terceiros.\n\nPermanece a regra de nenhuma ferramenta: não ler arquivos, não pesquisar, não executar comandos, não escrever artefatos nem contatar outro agente. Responda normalmente nesta conversa; o custodiante preservará o texto recebido. Não consulte ou compartilhe o voto atual do par.\n",
+  "prompt_local_identity_scope": "Text saved before the continuity calls; not an exported host-message payload or a new FIM.",
+  "interrupted_wait_observed": "aborted by user after 49.4s",
+  "observed_listing_limit": "An initial list_agents query omitted both handles. This was not treated as proof of active evaluation, deletion or availability. Both exact followup handles were then queried under root authorization.",
+  "root_slot_release_report": "Root reported interrupting only the optional preparation helper; no judge was interrupted or replaced by the custodian.",
+  "responses": [
+    {
+      "judge": "/root/gene10_custodian/review121_j1",
+      "state": "FIRST_FORMAL_REQUEST_EVIDENCE",
+      "prior_completed_original_available": false,
+      "basis": "Judge explicitly reports that no formal response had been completed before the interruption.",
+      "original": {
+        "path": "review121-evaluation/admission-results/j1/response-01-original.md",
+        "byte_length": 12269,
+        "sha256": "2e66704cb30f9bcef4a463f1f96d9bb0415eb36517c67c78c0c3f4a9718c9d30",
+        "git_blob_sha": "a19ec334a580f02cfd6bd31acb8939522f60ac7a"
+      }
+    },
+    {
+      "judge": "/root/gene10_custodian/review121_j2",
+      "state": "FIRST_FORMAL_REQUEST_EVIDENCE",
+      "prior_completed_original_available": false,
+      "basis": "Judge explicitly reports that no final ADMIT response had been emitted before the interruption.",
+      "original": {
+        "path": "review121-evaluation/admission-results/j2/response-01-original.md",
+        "byte_length": 13878,
+        "sha256": "f6bb6598fd0cc6cae98b61f4cf612c1bb254a3b97f6bc57d641d4dc917f09140",
+        "git_blob_sha": "053251d0fcf2283136857473b3f4f0e3707e41d5"
+      }
+    }
+  ],
+  "no_current_peer_response_shared": true,
+  "original_request_and_fim_unchanged": true,
+  "host_payload_export_available": false,
+  "scope": "Custody and continuity only; no new custodian semantic vote."
+}

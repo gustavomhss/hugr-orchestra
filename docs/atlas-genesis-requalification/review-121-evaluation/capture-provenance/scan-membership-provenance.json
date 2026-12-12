@@ -1,0 +1,88 @@
+{
+  "schema": "custodian-public-disclosure-scan/v1",
+  "recorded_at_utc": "2026-12-12T00:39:14.534653+00:00",
+  "custodian": "/root/gene10_custodian",
+  "purpose": "Disclosure and identities of existing membership provenance records and limited metadata reconciliation only",
+  "source_allowlist": [
+    {
+      "source_absolute_path": "/workspace/scratch/62607db8922a/gene9/_work/binding-membership-capture-plan.json",
+      "byte_length": 226779,
+      "sha256": "3e82ba509560684429c21dd8e9ddba532065a2e171ccc8c284c9377ed76389f7",
+      "git_blob_sha": "f29c0cdcdd905de772eef827d37cc517d5fbf40f",
+      "schema": null,
+      "root_shape": "object",
+      "released_for_reading_and_publication_at_exact_identity": true,
+      "screening": {
+        "known_reserved_answer_or_error_string_hits": 0,
+        "whole_private_carrier_hits": 0,
+        "credential_pattern_hits": 0
+      }
+    },
+    {
+      "source_absolute_path": "/workspace/scratch/62607db8922a/gene9/_work/binding-membership-fetched.json",
+      "byte_length": 136979,
+      "sha256": "7374752029d17af3e5e25d50554a7cea4a9a7524200a31ec20bbdd3fbf85e687",
+      "git_blob_sha": "65d2b76efc5d81729f814d7a99863d9a80dccb31",
+      "schema": null,
+      "root_shape": "array",
+      "released_for_reading_and_publication_at_exact_identity": true,
+      "screening": {
+        "known_reserved_answer_or_error_string_hits": 0,
+        "whole_private_carrier_hits": 0,
+        "credential_pattern_hits": 0
+      }
+    },
+    {
+      "source_absolute_path": "/workspace/scratch/62607db8922a/gene9/_work/binding-source-carrier.json",
+      "byte_length": 384467,
+      "sha256": "e938222834cb36c8afe87c284a25376439b66ae448f9e042e97a7a52c7d005c0",
+      "git_blob_sha": "508ea2a77c81114f4655c0a67c488ff9a1b91124",
+      "schema": "genesis-source-carrier-materialization/v1",
+      "root_shape": "object",
+      "released_for_reading_and_publication_at_exact_identity": true,
+      "screening": {
+        "known_reserved_answer_or_error_string_hits": 0,
+        "whole_private_carrier_hits": 0,
+        "credential_pattern_hits": 0
+      }
+    },
+    {
+      "source_absolute_path": "/workspace/scratch/62607db8922a/gene9/_work/binding-source-tree-intake.json",
+      "byte_length": 223742,
+      "sha256": "efeed09f0ce1154f01caf15759c95628570abdcdb9abf666d44bb8844d379cad",
+      "git_blob_sha": "7b9d71bdb36f9f41a6d11730b106c8daf84f5afb",
+      "schema": null,
+      "root_shape": "object",
+      "released_for_reading_and_publication_at_exact_identity": true,
+      "screening": {
+        "known_reserved_answer_or_error_string_hits": 0,
+        "whole_private_carrier_hits": 0,
+        "credential_pattern_hits": 0
+      }
+    }
+  ],
+  "new_public_allowlist": [
+    {
+      "path": "review121-evaluation/capture-provenance/membership-provenance.json",
+      "byte_length": 24457,
+      "sha256": "4e228d5309c09407b85f91ba84c0ff17e4de9fe96dfc0ab67e33ac4dbb49cd05",
+      "git_blob_sha": "d648748c4ac42d062396856870cf3a7dae8c95a8"
+    },
+    {
+      "path": "review121-evaluation/capture-provenance/membership-provenance.md",
+      "byte_length": 2769,
+      "sha256": "3ca2034d447cf4d990d99f3f3efd7ac82c77c690d6dcc8e3a7db69b6ef3ea0f7",
+      "git_blob_sha": "ee66cb1b10909af3f8b2bdf595814d2d075277a8"
+    }
+  ],
+  "method": "Explicit metadata-file allowlist. Complete raw UTF-8 and decoded JSON strings checked against known reserved answer/error strings, full private original/index/packet preimages and credential patterns. No referenced file or carrier source was read.",
+  "released_public": true,
+  "source_records_unchanged": true,
+  "fresh_carrier_integrity_claim": false,
+  "runtime_or_product_execution": false,
+  "semantic_vote": false,
+  "limitations": [
+    "Known-pattern disclosure check is bounded, not a universal secrecy guarantee.",
+    "Existing record identities and claims do not establish a new read of source preimages or current carrier bytes."
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "s1-admit-original-response-custody/v1",
+  "recorded_at_utc": "2026-12-12T00:26:55.298778+00:00",
+  "custodian": "/root/gene10_custodian",
+  "judge": "/root/gene10_custodian/review121_j1",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "response_mode": "REQUEST_EVIDENCE",
+  "formal_response_number": 1,
+  "requests_for_evidence_count": 5,
+  "decided_admit_cells": 0,
+  "original_response": {
+    "path": "review121-evaluation/admission-results/j1/response-01-original.md",
+    "byte_length": 12269,
+    "sha256": "2e66704cb30f9bcef4a463f1f96d9bb0415eb36517c67c78c0c3f4a9718c9d30",
+    "git_blob_sha": "a19ec334a580f02cfd6bd31acb8939522f60ac7a"
+  },
+  "extracted_json": {
+    "path": "review121-evaluation/admission-results/j1/response-01.json",
+    "byte_length": 9685,
+    "sha256": "1109ec4ab9af13349d3ef872969de07a31337c5516768927a5df72e524680e90",
+    "git_blob_sha": "05a357b8256dfa4d88dce10ef2ba6a143372a147"
+  },
+  "preservation": "Authored response text received in collaboration and saved verbatim as local UTF-8 with terminal LF; JSON extracted from its single fenced block without reserializing. No host-payload binary export attestation.",
+  "prior_completed_formal_response_availability": "Judge explicitly reports no formal completed response before interruption; this is the first formal response, not a reconstructed earlier vote.",
+  "continuity": "Same handle; no FIM or packet resent; no peer current opinion shared.",
+  "tool_use_self_report": "Judge reports no tools used.",
+  "scope": "Disclosure, identity, branch parse and counts only; no custodian semantic vote, no change to documentary votes, 51 final obligations remain pending.",
+  "basic_structure_check": {
+    "utf8": true,
+    "json_duplicate_keys": false,
+    "candidate_and_judge_exact": true,
+    "request_branch_without_decision_cells": true
+  },
+  "binding_or_runtime_admission_or_consumers_executed": false
+}

@@ -1,0 +1,263 @@
+{
+  "schema": "s1-evaluation-admission-response-consolidation/v1",
+  "recorded_at_utc": "2026-12-12T00:29:21.603620+00:00",
+  "custodian": "/root/gene10_custodian",
+  "round_id": "S1-121-E-ADMIT",
+  "state": "TWO_REQUEST_EVIDENCE_RESPONSES_NO_ADMIT_DECISION",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "purpose": "isolated-evaluation-admission",
+  "request_freeze": "985bce374003f93ce075f33bab5041df65602ead",
+  "supplement_freeze": "0ecfe266b3956328a8dbdc62d27f6d4d46f10360",
+  "common_local_request_representation": {
+    "path": "review121-evaluation/admission-delivery/request-preserved.md",
+    "byte_length": 460716,
+    "sha256": "84730afa6956c8553c85b5ab4b21859e73552acdca93558050ac72ffec2c8453",
+    "git_blob_sha": "a66b9e8fe5d47bba3ca62aa8138c17cf7ca34d79"
+  },
+  "final_transport_record": {
+    "path": "review121-evaluation/admission-delivery/transport-final.json",
+    "byte_length": 39338,
+    "sha256": "26e62105f3ee1d43c5a04fbdd3296720c698044a11b6896c8d07b6459d984ec8",
+    "git_blob_sha": "47b8164d065916145529291682dbdd8d27adb951"
+  },
+  "judges": [
+    {
+      "judge": "/root/gene10_custodian/review121_j1",
+      "formal_response_number": 1,
+      "response_mode": "REQUEST_EVIDENCE",
+      "decided_cells": 0,
+      "requested_cells_in_decision_branch": 36,
+      "request_count": 5,
+      "original_response": {
+        "path": "review121-evaluation/admission-results/j1/response-01-original.md",
+        "byte_length": 12269,
+        "sha256": "2e66704cb30f9bcef4a463f1f96d9bb0415eb36517c67c78c0c3f4a9718c9d30",
+        "git_blob_sha": "a19ec334a580f02cfd6bd31acb8939522f60ac7a"
+      },
+      "extracted_json": {
+        "path": "review121-evaluation/admission-results/j1/response-01.json",
+        "byte_length": 9685,
+        "sha256": "1109ec4ab9af13349d3ef872969de07a31337c5516768927a5df72e524680e90",
+        "git_blob_sha": "05a357b8256dfa4d88dce10ef2ba6a143372a147"
+      },
+      "custody_receipt": {
+        "path": "review121-evaluation/admission-results/j1/receipt-01.json",
+        "byte_length": 1954,
+        "sha256": "a4177686264ec084085b0b64bc2b44dc55089d0e9ee1b06dfc34cb48123e799c",
+        "git_blob_sha": "89dfa8c146070799b26843ecda78929ca3a6d001"
+      },
+      "disclosure_scan": {
+        "path": "review121-evaluation/admission-results/scan-j1-response-01.json",
+        "byte_length": 2523,
+        "sha256": "3a7af817a11f73712a8399d529100c03d10a152af22b10fd26e36272002b3ad7",
+        "git_blob_sha": "d90e74a097fd7eadcf133f9a5e5d918de41d8d43"
+      },
+      "requests_preserved_verbatim": [
+        {
+          "key": "ALL",
+          "criterion_id": "ADMIT-EXACT-TRANSFORM",
+          "missing_evidence": "J1-E-ADMIT-EV01 — Entregar os campos completos dos nove objetos públicos OwnershipResult apontados pelos result IDs de AR-BINDINGS, incluindo kind, version, body, authority, validity e gaps, e a relação de cada body CAS com o corpo textual recebido. Entregar também review121-evaluation/verify-evaluation.py integral, identificado em AR-DISCLOSURE com 5592 bytes e SHA256 71e59b94836b04a598591f5be19b6dc5f1a7c93ea880c2864f04db0dbeb2e369, e o trecho pertinente de review121-r3/native/assembly.json que registra a preservação das seis entradas e a alteração delimitada das três entradas R3. Se uma comparação mecânica congelada já vincula esses campos exatamente aos trechos de authority e gaps do plano, pode fornecê-la com seu verificador literal e selectors exatos, evitando repetir a prosa. A evidência deve mostrar também o controle que limita a diferença de representação às dez omissões auxiliares de SHA256 relatadas, preservando a primeira falha.",
+          "why_needed": "AR-BINDINGS fornece IDs de resultados e metadados de navegação, enquanto o plano fornece applicability e limits atribuídos. Falta o vínculo verificável entre esses textos e os objetos completos de resultado que a admissão servirá. AR-E-VERIFICATION declara nine_original_entry_payloads_exact, mas seu verificador não foi transmitido. A primeira asserção falhou e o controle posterior passou a aceitar uma diferença delimitada de representação; preciso examinar esse controle para avaliar transformação exata, sem presumir que igualdade de corpo implica igualdade de resultado, autoridade, validade ou gaps. Âncoras: AR-BINDINGS, AR-PLAN.1–6, AR-E-FIRST-VERIFIER, AR-E-VERIFICATION, AR-NATIVE-VERIFICATION e AR-DISCLOSURE."
+        },
+        {
+          "key": "ALL",
+          "criterion_id": "ADMIT-SOURCE-BINDINGS",
+          "missing_evidence": "J1-E-ADMIT-EV02 — Fornecer os valores congelados de candidate.entries[*].inputs para as nove entradas e candidate.references, omitidos do prepared de 708751 bytes, SHA256 0f142e3c2bafdce7fd061b95565010c8944bbe9372466fa1401cd260c23dba85. Incluir os registros de observação de membership e os 25 additional_observations omitidos de AR-E-VERIFICATION, com a vinculação às observações usadas pelo candidato. Pode apresentar uma tabela compartilhada de pares key/version e mapas ordenados por entrada, desde que a projeção preserve todos os membros, duplicatas e ordem necessários à reconstrução dos inputs e dependencies que formam cada inputs_id. Não solicito o conteúdo integral dos arquivos de produto correspondentes a esses inputs.",
+          "why_needed": "Os input_count e inputs_id recebidos identificam conjuntos, mas não mostram quais fontes, memberships e versões efetivamente compõem cada entrada. É necessário conferir a inclusão das fontes adicionais obrigatórias, a distinção entre inputs históricos e atuais e a ligação das referências ao baseline C. A preservação declarada de 706 versões e o total de 731 observações não substituem a identificação dos membros pertinentes. Esse material permite avaliar os bindings sem tratar todos os preimages de fonte como já lidos. Âncoras: AR-BINDINGS, AR-E-VERIFICATION, AR-NATIVE-VERIFICATION, AR-PLAN.1–6 e AR-DISCLOSURE."
+        },
+        {
+          "key": "ALL",
+          "criterion_id": "ADMIT-SOURCE-BINDINGS",
+          "missing_evidence": "J1-E-ADMIT-EV03 — Entregar, no runtime R fixado em 34da8aa2aa2685324894aa3f8c52cfcf6d525b12, os módulos omitidos modules/atlas/packages/adapter-io/src/genesis-native.ts, ownership-input.ts e evaluation-runtime-identity.ts, cujos tamanhos informados são respectivamente 12432, 10304 e 5598 bytes. Incluir os trechos chamados de genesis-native-format.ts e genesis-native-io.ts que determinam captura, validação, membership, versões e limites de leitura aplicáveis. Fornecer a evidência pública de captura já existente que vincula as fontes correntes ao pin C, conservando o regime declarado external-capture-evidence-required. Para o runtime instalado, entregar a parte omitida compatibility/files do registro de reuse e o recibo já citado de qualificação da mudança de dependência @noble/hashes, sem nova execução.",
+          "why_needed": "AR-IMPL-02 recaptura o pacote por prepareNativePackage, consulta ownershipInput e incorpora evaluationRuntimeIdentity; essas três operações decisivas estão delegadas a código não transmitido. Os recibos mostram uma preparação real e uma identidade de runtime relatada como igual à CI, mas não permitem, sozinhos, examinar cobertura e recusa perante input indisponível, mudança de membership ou alteração de receita e metadados. A diferença entre a fonte de produto C, a implementação R e o carrier parcial também precisa permanecer verificável. Não solicito os bytes dos 1172 arquivos do runtime nem um novo teste. Âncoras: AR-IMPL-02, AR-RUNTIME-RESULT, AR-RUNTIME-METADATA, AR-RUNTIME-RELOCATION, AR-RUNTIME-REUSE e AR-DISCLOSURE."
+        },
+        {
+          "key": "ALL",
+          "criterion_id": "ADMIT-ISOLATED-PLAN",
+          "missing_evidence": "J1-E-ADMIT-EV04 — Completar a entrega de modules/atlas/packages/knowledge/src/ownership/read.ts com as linhas 1–19 e 107–fim, mantendo a identidade de fonte já informada; entregar os módulos omitidos ownership/shape.ts e ownership/types.ts, além de adapter-io/src/evaluation-manifest-binding.ts, evaluation-state-io.ts e store-evaluation-identity.ts. Os tamanhos destes cinco módulos foram informados em AR-DISCLOSURE como 7089, 5964, 3164, 1467 e 4096 bytes. Usar somente a versão R fixada, com identidades e intervalos de entrega explícitos.",
+          "why_needed": "O trecho AR-IMPL-READER termina ao carregar o body e omite finalização, navegação e helpers. As validações de forma, vínculo do manifesto e leitura segura do estado também foram omitidas. Preciso verificar o fechamento do caminho do reader, a cobertura das entradas exigidas, os reviews, os limites efetivamente aplicados e a identidade persistente do estado. As funções presentes em AR-IMPL-04/05 fornecem controles relevantes, mas não substituem as implementações delegadas que elas utilizam. Âncoras: AR-IMPL-READER, AR-IMPL-04, AR-IMPL-05, AR-PROTOCOL e AR-DISCLOSURE."
+        },
+        {
+          "key": "ALL",
+          "criterion_id": "ADMIT-ISOLATED-PLAN",
+          "missing_evidence": "J1-E-ADMIT-EV05 — Fornecer recortes literais dos pontos de aplicação, no runtime R, dos controles assertEvaluationComposition, constrainEvaluationRuntime, phaseFilteredStore e genericOwnershipVisible, bem como da seleção do manifesto e da cobrança do orçamento pelo reader/index. Incluir os ramos pertinentes de composição, despacho do handler e emissores especiais, seleção direta pelo assembler público, replay/staging, export/import genérico e UI que implementam as recusas declaradas no protocolo. Para cada caminho, identificar arquivo e intervalo e incluir seu contexto de chamada suficiente. Acrescentar os trechos já congelados de testes e log que sustentam a cobertura desses controles e sua reutilização em R; bastam os intervalos decisivos, não o log completo. Se alguma dessas provas não existir, informar a ausência sem produzir execução nova para este pedido.",
+          "why_needed": "ADMIT-ISOLATED-PLAN exige que a política alcance todos os caminhos suportados de leitura, escrita, replay e export. A entrega mostra definições de filtros e uma fachada restrita, mas não mostra todos os locais em que esses controles são aplicados. O handler permanece um objeto delegado, e a definição isolada de um filtro não comprova sua instalação nos caminhos genéricos. O resumo de 54 testes históricos, com decisões sintéticas, não identifica por si só a cobertura de cada caminho nem sua aplicação ao runtime R. Este pedido verifica a fronteira expressamente exigida, sem pedir sandbox de sistema operacional, autenticação de identidade física ou execução de consumidores. Âncoras: AR-CRITERIA, AR-PROTOCOL, AR-IMPL-01, AR-IMPL-02, AR-IMPL-04, AR-RUNTIME-REUSE e AR-DISCLOSURE."
+        }
+      ],
+      "scope_and_limits_preserved_verbatim": "Primeira resposta formal de J1 nesta etapa, emitida após o FIM efetivo. Recebidos e lidos os 20 blocos, as seis partes contíguas do plano, os nove corpos, os 15 excertos históricos e o suplemento factual separado, sem corte aparente. Preservadas a transcrição original de AR-BODY-08 e a errata explícita do historical source pin. Fontes e arrays omitidos nas projeções não foram considerados lidos. Nenhuma ferramenta, consulta a outro juiz, execução ou escrita de arquivo foi realizada por este juiz nesta etapa. As identidades são externas; não há atestação criptográfica dos payloads do host. Este pedido não altera os pareceres documentais anteriores nem seus limites, não requalifica R2, não atribui aprovação operacional ao PASS documental e não produz células ADMIT decididas. Os 51 critérios finais permanecem PENDING_FINAL_EVIDENCE. O guard do suplemento é evidência de higiene do repositório no commit d7100f44a098a9bf550cc157118376df1b65e8f2, sem aprovação ADMIT derivada. Os pedidos abaixo são comuns às nove entradas porque incidem sobre sua transformação e os controles compartilhados do candidato completo."
+    },
+    {
+      "judge": "/root/gene10_custodian/review121_j2",
+      "formal_response_number": 1,
+      "response_mode": "REQUEST_EVIDENCE",
+      "decided_cells": 0,
+      "requested_cells_in_decision_branch": 36,
+      "request_count": 4,
+      "original_response": {
+        "path": "review121-evaluation/admission-results/j2/response-01-original.md",
+        "byte_length": 13878,
+        "sha256": "f6bb6598fd0cc6cae98b61f4cf612c1bb254a3b97f6bc57d641d4dc917f09140",
+        "git_blob_sha": "053251d0fcf2283136857473b3f4f0e3707e41d5"
+      },
+      "extracted_json": {
+        "path": "review121-evaluation/admission-results/j2/response-01.json",
+        "byte_length": 7450,
+        "sha256": "a9cecb6f52642c44ce94fba1d53616cf14341c33d7c6b193ccd659073c2d446c",
+        "git_blob_sha": "1bae1610602df1050c837de37ffe492df87a6984"
+      },
+      "custody_receipt": {
+        "path": "review121-evaluation/admission-results/j2/receipt-01.json",
+        "byte_length": 2097,
+        "sha256": "02e481afcef2144d950fbf8fbc25875e8c7bfe633f6a338e0978797674dd712d",
+        "git_blob_sha": "1f31425c3e709abd9e18a157c3f6a330299b0d77"
+      },
+      "disclosure_scan": {
+        "path": "review121-evaluation/admission-results/scan-j2-response-01.json",
+        "byte_length": 2523,
+        "sha256": "630f018db23a73ced54dedc05fec81d7265f7290f47b09c008e1176b2db6c9b4",
+        "git_blob_sha": "2a5f85e38b010b246f4f63212294315aba35619d"
+      },
+      "requests_preserved_verbatim": [
+        {
+          "key": "ALL",
+          "criterion_id": "ADMIT-EXACT-TRANSFORM",
+          "missing_evidence": "Fornecer literalmente review121-evaluation/verify-evaluation.py, 5592 bytes, SHA256 71e59b94836b04a598591f5be19b6dc5f1a7c93ea880c2864f04db0dbeb2e369, especialmente a comparação dos nove payloads e a delimitação das dez omissões de sha256 auxiliar. Fornecer também os nove registros públicos de resultado correspondentes aos result IDs de AR-BINDINGS, com seus campos de corpo, autoridade, validade e gaps, a partir do pacote ou captura pública congelados. Manter a vinculação exata por key e result e distinguir qualquer projeção de um preimage integral.",
+          "why_needed": "AR-E-FIRST-VERIFIER registra falha da igualdade integral; AR-E-VERIFICATION registra uma comparação posterior com exceção delimitada, mas o verificador não foi transmitido. AR-IMPL-02 explica o merge de observações, sem substituir a verificação de seu resultado concreto. Os corpos completos e os IDs recebidos não permitem, por si, examinar todos os campos que compõem os resultados preservados. Esses elementos são necessários para concluir que a transformação conserva precisamente os dados pertinentes e que a exceção de representação não encobre outra mudança."
+        },
+        {
+          "key": "ALL",
+          "criterion_id": "ADMIT-SOURCE-BINDINGS",
+          "missing_evidence": "Fornecer os valores efetivos de /candidate/entries/*/inputs e as observações e referências correspondentes do prepared.json congelado, SHA256 0f142e3c2bafdce7fd061b95565010c8944bbe9372466fa1401cd260c23dba85. Uma apresentação deduplicada pode ser usada se conservar literalmente cada par key/version, a membresia exata por entrada e a declaração de projeção e omissões. Fornecer os trechos decisivos de prepareNativePackage em genesis-native.ts, SHA256 07c8103ef3809ff6d91e8678fa4193e397706a93f7705fc990aaa29d32d44a84; ownership-input.ts, SHA256 9cb3d220d5f2de83e34c0303e5e6744c83e08a22e5ffdf5f5151355d88056f36; genesis-native-io.ts, SHA256 04d04c1ad64d5f8f916d5416df650d23e13aba997ad19baf78e6ec32e9397983; e evaluation-runtime-identity.ts, SHA256 ecdc39431c4e94735099295958af871636edab0bb204f3947a0f20d624ccd013. Os trechos devem incluir captura e comparação de versões, membresia, leitura integral e limites de tamanho, recusa de indisponibilidade ou drift e composição da identidade do runtime.",
+          "why_needed": "AR-BINDINGS omite os arrays efetivos e fornece apenas inputs_id e contagens. AR-IMPL-02 delega a preparação e a observação corrente às funções indicadas. Sem os conjuntos concretos e esses controles, não posso concluir a correspondência entre inputs, versões, fonte fixada, implementação e candidato, nem qualificar o tratamento atual do input gerado grande com base em um limite histórico. Não solicito a árvore inteira de fontes do produto; solicito os registros de binding e o mecanismo decisivo que lhes dá significado."
+        },
+        {
+          "key": "ALL",
+          "criterion_id": "ADMIT-ISOLATED-PLAN",
+          "missing_evidence": "Fornecer os trechos omitidos de read.ts, linhas 1–19 e 107 até o fim, fonte SHA256 3489e4b680a53b32bc03456d7bdaea2334a72141ba772189aed561abd5fd3404, e os validadores pertinentes de shape.ts, SHA256 1301342b6072c619a378bfefdc04bea0db66c9bab1464dea18571aa75cd50214. Fornecer evaluation-manifest-binding.ts, SHA256 ed6c4a178c4f720b4db662cb1566252ac2ea885e48faa6548ff1b9b75ea0cee0; evaluation-state-io.ts, SHA256 0765038123585bc707c5369add97727cac8a603362ffa8ffe1cf970d6d549388; e store-evaluation-identity.ts, SHA256 f8ba09da56a1e117ddd0447a9334bceea20d41458a7da640f49cfa47d16f5552. Acrescentar os call sites literais do runtime R que aplicam assertEvaluationComposition, constrainEvaluationRuntime, phaseFilteredStore ou controles equivalentes às portas ownership.index/read, ao handler de emissão e aos caminhos genéricos, de replay e de exportação/importação abrangidos por AR-PROTOCOL. Incluir o tratamento do seletor historical na porta de avaliação e o vínculo efetivo do manifesto e das entradas ao candidato.",
+          "why_needed": "AR-IMPL-04 fornece as definições dos controles, mas a aplicação deles às demais portas não foi transmitida. AR-IMPL-READER cobre apenas parte da cadeia e condiciona a verificação corrente de inputs a !query.historical. O critério exige restrição de todas as portas suportadas e recusa da seleção operacional padrão. Preciso das ligações e recusas efetivas para avaliar esse alcance, sem inferir enforcement a partir de nomes de funções, documentação ou arquivos omitidos."
+        },
+        {
+          "key": "ALL",
+          "criterion_id": "ADMIT-ISOLATED-PLAN",
+          "missing_evidence": "Fornecer recortes literais, com arquivo e faixa, dos testes públicos e de evaluation-pilot.log já referidos em AR-RUNTIME-REUSE que demonstrem os controles decisivos: recusa de fase operacional para avaliação, binding exato de candidato e geração, restrições das portas genéricas e de replay/exportação, persistência e exaustão de budgets, recusa de contenção ou estado parcial e recusa de drift aplicável. Fornecer também o conteúdo pertinente de /compatibility/files omitido de prior-evidence-reuse.json, SHA256 2d9ff47154baeaf2c29199d671f2851ebaa66444177efd7746081cfc140b6e2a, e o recorte do recibo já citado para a qualificação do delta de dependência de @noble/hashes no run 46157365177. Identificar explicitamente o que pertence ao mecanismo histórico, o que foi comparado com R e o que não foi executado novamente.",
+          "why_needed": "As contagens de 54 testes específicos e 278 testes totais, somadas à declaração de ausência de mudanças em quatro arquivos de teste, não mostram quais restrições foram exercitadas nem o alcance de sua reutilização no runtime instalado. Os recortes pedidos permitem avaliar o suporte empírico já existente sem convertê-lo em voto semântico, resultado de consumidor atual ou qualificação completa do produto. O guard do suplemento verifica higiene do repositório em outro commit e não resolve essa lacuna."
+        }
+      ],
+      "scope_and_limits_preserved_verbatim": "Resposta original J2 após o FIM efetivo de S1-121-E-ADMIT. Foram recebidos os 20 blocos do pedido congelado em 985bce374003f93ce075f33bab5041df65602ead, as duas erratas explícitas de transporte e o suplemento separado congelado em 0ecfe266b3956328a8dbdc62d27f6d4d46f10360. A cobertura inclui seis partes do plano, nove corpos completos, quinze excertos históricos selecionados, AR-IMPL-01 a AR-IMPL-06 integrais e somente as linhas 20–106 de read.ts. Projeções e identidades externas não equivalem à leitura dos preimages e arrays omitidos. Não houve ferramentas, leitura de arquivos, execução, escrita de artefatos ou consulta ao voto atual do outro juiz. Esta resposta solicita evidência e não produz as 36 decisões ADMIT nem um binding de runtime. Os pareceres e HOLDs históricos permanecem preservados; todos os 51 critérios finais permanecem PENDING_FINAL_EVIDENCE. O guard informado no suplemento aplica-se a d7100f44a098a9bf550cc157118376df1b65e8f2 e não constitui voto ADMIT."
+    }
+  ],
+  "summary_counts": {
+    "judges": 2,
+    "entries_in_target": 9,
+    "admit_criteria_per_entry": 4,
+    "potential_decision_cells_per_judge": 36,
+    "decided_admit_cells_total": 0,
+    "pass_cells": 0,
+    "hold_cells": 0,
+    "fix_first_cells": 0,
+    "request_evidence_responses": 2,
+    "individual_evidence_requests": 9
+  },
+  "criteria": [
+    {
+      "id": "ADMIT-EXACT-TRANSFORM",
+      "state": "NOT_DECIDED_EVIDENCE_REQUESTED_BY_BOTH"
+    },
+    {
+      "id": "ADMIT-SOURCE-BINDINGS",
+      "state": "NOT_DECIDED_EVIDENCE_REQUESTED_BY_BOTH"
+    },
+    {
+      "id": "ADMIT-SEMANTIC-SCOPE",
+      "state": "NOT_DECIDED_NO_SEPARATE_EVIDENCE_REQUEST",
+      "meaning": "Absence of a dedicated request does not constitute PASS or any cell decision."
+    },
+    {
+      "id": "ADMIT-ISOLATED-PLAN",
+      "state": "NOT_DECIDED_EVIDENCE_REQUESTED_BY_BOTH"
+    }
+  ],
+  "editorial_topic_map": [
+    {
+      "topic": "Exact public result objects and verifier",
+      "criterion": "ADMIT-EXACT-TRANSFORM",
+      "j1_request_indices": [
+        0
+      ],
+      "j2_request_indices": [
+        0
+      ],
+      "summary": "Nine complete public OwnershipResult records and body links; literal verifier; exact control of ten auxiliary SHA256 omissions. J1 also requests the relevant native assembly record."
+    },
+    {
+      "topic": "Concrete inputs, references and observation membership",
+      "criterion": "ADMIT-SOURCE-BINDINGS",
+      "j1_request_indices": [
+        1
+      ],
+      "j2_request_indices": [
+        1
+      ],
+      "summary": "Frozen entry inputs, references and observations. Preserve pairs, per-entry membership, order and duplicates when using a shared representation. J1 explicitly names 25 additional observations."
+    },
+    {
+      "topic": "Capture, native observation and runtime identity",
+      "criterion": "ADMIT-SOURCE-BINDINGS",
+      "j1_request_indices": [
+        2
+      ],
+      "j2_request_indices": [
+        1,
+        3
+      ],
+      "summary": "Relevant frozen native preparation, ownership input, I/O, format and runtime identity code; existing capture/reuse compatibility and Noble dependency qualification. The original requests retain their own scope."
+    },
+    {
+      "topic": "Reader, validators and applied isolation controls",
+      "criterion": "ADMIT-ISOLATED-PLAN",
+      "j1_request_indices": [
+        3,
+        4
+      ],
+      "j2_request_indices": [
+        2
+      ],
+      "summary": "Omitted reader ranges, validation/state/binding code and actual call sites at supported ownership, handler, generic, replay and import/export doors. J1 explicitly includes types and UI; J2 explicitly calls out historical selection."
+    },
+    {
+      "topic": "Existing historical test evidence and reuse",
+      "criterion": "ADMIT-ISOLATED-PLAN",
+      "j1_request_indices": [
+        2,
+        4
+      ],
+      "j2_request_indices": [
+        3
+      ],
+      "summary": "Decisive literal historical tests/log ranges, compatibility/files and already-cited Noble receipt. No new execution is requested."
+    }
+  ],
+  "topic_map_limit": "This map only indexes the original requests. It does not merge, relax, expand, resolve or replace a judge request. Zero-based indices refer to requests_for_evidence in each original JSON.",
+  "maintained_states": {
+    "final_51_obligations": "PENDING_FINAL_EVIDENCE",
+    "prior_documentary_opinions": "UNCHANGED_WITH_ORIGINAL_LIMITS",
+    "r2_process_holds": "PRESERVED",
+    "r3_prospective_process_limits": "PRESERVED",
+    "admission_binding_ready": false,
+    "runtime_admissions": 0,
+    "consumers_dispatched": 0,
+    "guard_pass_target_only": "d7100f44a098a9bf550cc157118376df1b65e8f2"
+  },
+  "process": {
+    "same_two_handles": true,
+    "no_new_fim_or_packet_on_continuity_query": true,
+    "no_current_peer_opinion_shared": true,
+    "judge_tools_used_self_report": false,
+    "full_original_formal_response_before_interruption": false,
+    "current_original_responses_preserved": true,
+    "host_payload_export_available": false,
+    "reserved_expected_answers_disclosed": false,
+    "custodian_added_semantic_vote": false
+  },
+  "next_evidence_scope": "Both judges request public evidence from fixed existing sources and receipts. Neither requests new oracle, body changes, admission, consumers or new product execution. Each same judge remains available for the follow-up evidence. This consolidation contains both responses and is not a dispatch packet to either judge."
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "custodian-public-disclosure-scan/v1",
+  "recorded_at_utc": "2026-12-12T00:34:51.732858+00:00",
+  "custodian": "/root/gene10_custodian",
+  "purpose": "Disclosure and exact identity of the factual CURRENT recording two REQUEST_EVIDENCE responses only; no new vote, request, FIM or runtime action",
+  "allowlist": [
+    {
+      "path": "staging/CURRENT-admission-evidence-requested.md",
+      "byte_length": 177712,
+      "sha256": "a9a7e3ccd8d66b29e3506b3d6718f2edf966b5fbd41933a2f2d54221a6c40ec9",
+      "git_blob_sha": "bb1b6af47ec75a2664acbe256ca537c75dee81a8",
+      "screening": {
+        "known_reserved_answer_or_error_string_hits": 0,
+        "whole_private_carrier_hits": 0,
+        "credential_pattern_hits": 0
+      }
+    }
+  ],
+  "method": "Explicit public allowlist only. Raw UTF-8, decoded JSON strings and embedded serialized JSON strings screened for known complete reserved expected/critical-error strings; full private original/index/packet preimages and recognized credential patterns screened. No referenced file is opened by decoding strings. No runtime/carrier access.",
+  "limitations": [
+    "Bounded known-pattern disclosure check, not a universal secrecy guarantee.",
+    "File hashes identify local saved representations, not actual host-message payloads.",
+    "No semantic decision, admission, binding, consumer result or product test is issued by this scan."
+  ],
+  "released_public": true,
+  "runtime_carrier_mutation": false,
+  "native_runtime_admission_or_consumers_executed": false,
+  "manifest": {
+    "path": "staging/admission-requests-archive-manifest.json",
+    "byte_length": 5123,
+    "sha256": "6b5d0be1fcfab53601fbe591df2580c8a78a69d4239ee9e5806403f487bf775d",
+    "git_blob_sha": "4b9c947e3188fc96cf2c3a756faefe83ae669dfb"
+  },
+  "previous_suffix_exact": true,
+  "previous_suffix_bytes": 174427,
+  "previous_suffix_sha256": "060dae3d1ee8357810fa7f33b6e54355bb79dac36afd5f6dbbe8ea6a2b6f0406",
+  "new_header_bytes": 3285,
+  "already_released_12_response_files_not_rescanned": true
+}

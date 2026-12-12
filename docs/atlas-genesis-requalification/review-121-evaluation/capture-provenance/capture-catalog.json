@@ -1,0 +1,306 @@
+{
+  "schema": "s1-capture-provenance-custody-catalog/v1",
+  "recorded_at_utc": "2026-12-12T00:34:26.202868+00:00",
+  "custodian": "/root/gene10_custodian",
+  "scope": "Seven explicitly authorized existing capture metadata records and public archived materialization identity; no product execution or carrier changes",
+  "C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "H": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+  "allowlist": [
+    {
+      "source_absolute_path": "/workspace/scratch/62607db8922a/gene9/_work/binding-input-materialization.json",
+      "file_name": "binding-input-materialization.json",
+      "byte_length": 1241998,
+      "sha256": "7b3091eb0af300d38e1501d2b70a20bbea1145953950f135bd1ea03b37f46a4f",
+      "git_blob_sha": "a320142f2811017a311f11cb37ea40f75a54ecce",
+      "original_schema": "genesis-api-materialized-inputs/v1",
+      "root_shape": "object",
+      "record_count": null,
+      "recursive_field_names": [
+        "actual_current_reviews",
+        "admission",
+        "body",
+        "byte_length",
+        "carrier_root",
+        "commit",
+        "current_supplemental_inputs",
+        "documentary_provenance",
+        "documents",
+        "effective_input_key",
+        "field",
+        "git_blob_sha",
+        "historical_reference_payloads",
+        "historical_source_payloads",
+        "key",
+        "kind",
+        "known_limits",
+        "ledger_git_blob_sha",
+        "ledger_path",
+        "materialized_payloads",
+        "max_payload_bytes",
+        "native_prepare",
+        "origin",
+        "original_file_or_membership_keys_preserved",
+        "original_input_mapping",
+        "original_key",
+        "original_source_occurrences_preserved",
+        "path",
+        "payload_path",
+        "previous_prepared_body",
+        "reason",
+        "reserved_oracle_content_opened_by_root",
+        "role",
+        "schema",
+        "selector",
+        "sha256",
+        "source_revision",
+        "state",
+        "supplemental_current_occurrences_preserved"
+      ],
+      "use_and_limits": "Detailed nine-document mapping and 656 materialized-payload identity records; historical pre-prepare snapshot, not a later completeness receipt.",
+      "screening": {
+        "known_reserved_answer_or_error_string_hits": 0,
+        "whole_private_carrier_hits": 0,
+        "credential_pattern_hits": 0
+      },
+      "released_for_reading_and_publication_at_exact_identity": true
+    },
+    {
+      "source_absolute_path": "/workspace/scratch/62607db8922a/gene9/_work/binding-original-current-captures.json",
+      "file_name": "binding-original-current-captures.json",
+      "byte_length": 111918,
+      "sha256": "1549e6f6dadcc8eec4111c06c6cc12df6ffb22ddf635ebc289a69c4dba8e78b8",
+      "git_blob_sha": "f874f8fafd61260904f46faf5533dbe9836c850c",
+      "original_schema": null,
+      "root_shape": "array",
+      "record_count": 293,
+      "recursive_field_names": [
+        "byte_length",
+        "commit",
+        "git_blob_sha",
+        "local_source_path",
+        "path",
+        "sha256"
+      ],
+      "use_and_limits": "Lean list of293 product-source capture records atC.",
+      "screening": {
+        "known_reserved_answer_or_error_string_hits": 0,
+        "whole_private_carrier_hits": 0,
+        "credential_pattern_hits": 0
+      },
+      "released_for_reading_and_publication_at_exact_identity": true,
+      "commit_distribution": {
+        "96f273df8a5896e6aef0343b60d5a424ba5e2f66": 293
+      }
+    },
+    {
+      "source_absolute_path": "/workspace/scratch/62607db8922a/gene9/_work/binding-external-captures.json",
+      "file_name": "binding-external-captures.json",
+      "byte_length": 36795,
+      "sha256": "6670bce66fca7bcf01666184c83b368b8d68f69b31d61cb7f6dbb9d1f9906bd9",
+      "git_blob_sha": "d1e4a3865216a47539263d59f799d4078699ed42",
+      "original_schema": null,
+      "root_shape": "array",
+      "record_count": 50,
+      "recursive_field_names": [
+        "artifacts",
+        "byte_length",
+        "commit",
+        "git_blob_sha",
+        "local_source_path",
+        "path",
+        "roles",
+        "sha256"
+      ],
+      "use_and_limits": "50 historical/protocol reference capture records across five pins; not a C-only capture list.",
+      "screening": {
+        "known_reserved_answer_or_error_string_hits": 0,
+        "whole_private_carrier_hits": 0,
+        "credential_pattern_hits": 0
+      },
+      "released_for_reading_and_publication_at_exact_identity": true,
+      "commit_distribution": {
+        "d81a973d98ebe9b1f6db779bfc78af5152f14041": 28,
+        "1cde2ff7a71bcf7aecb5d030917b577165135d38": 15,
+        "efee531e82109807998de5cc4ba5d130bdfbc251": 1,
+        "a8df22ae3a140c58c63f62ce2a634c84f415c943": 3,
+        "ee2521a5b966bd505cc95bd1c733e09e12f33531": 3
+      }
+    },
+    {
+      "source_absolute_path": "/workspace/scratch/62607db8922a/gene9/_work/binding-runtime-captures.json",
+      "file_name": "binding-runtime-captures.json",
+      "byte_length": 9393,
+      "sha256": "5b6049a186c77594e83347c4241937462deafa15aad2a28c05d8a5cb386ee991",
+      "git_blob_sha": "7b34bb4043b21966121f0ce6fdf907c5fe7c6330",
+      "original_schema": null,
+      "root_shape": "array",
+      "record_count": 22,
+      "recursive_field_names": [
+        "byte_length",
+        "commit",
+        "git_blob_sha",
+        "line_count",
+        "local_source_path",
+        "path",
+        "sha256"
+      ],
+      "use_and_limits": "22 runtime-related capture records acrossR, another historical pin andC; not the1172-file installed runtime identity.",
+      "screening": {
+        "known_reserved_answer_or_error_string_hits": 0,
+        "whole_private_carrier_hits": 0,
+        "credential_pattern_hits": 0
+      },
+      "released_for_reading_and_publication_at_exact_identity": true,
+      "commit_distribution": {
+        "34da8aa2aa2685324894aa3f8c52cfcf6d525b12": 8,
+        "2dbb4794d6d68050308c7292d138e8e7c448c21e": 13,
+        "96f273df8a5896e6aef0343b60d5a424ba5e2f66": 1
+      }
+    },
+    {
+      "source_absolute_path": "/workspace/scratch/62607db8922a/gene9/_work/binding-membership-capture-plan.json",
+      "file_name": "binding-membership-capture-plan.json",
+      "byte_length": 226779,
+      "sha256": "3e82ba509560684429c21dd8e9ddba532065a2e171ccc8c284c9377ed76389f7",
+      "git_blob_sha": "f29c0cdcdd905de772eef827d37cc517d5fbf40f",
+      "original_schema": null,
+      "root_shape": "object",
+      "record_count": null,
+      "recursive_field_names": [
+        "commit",
+        "existing",
+        "existing_exact",
+        "local_source_path",
+        "missing",
+        "missing_count",
+        "mode",
+        "path",
+        "scope",
+        "sha",
+        "size",
+        "total_paths",
+        "type",
+        "url"
+      ],
+      "use_and_limits": "Membership capture PLAN atC:631 paths,303 existing and328 missing at its own checkpoint; not proof of completed acquisition.",
+      "screening": {
+        "known_reserved_answer_or_error_string_hits": 0,
+        "whole_private_carrier_hits": 0,
+        "credential_pattern_hits": 0
+      },
+      "released_for_reading_and_publication_at_exact_identity": true
+    },
+    {
+      "source_absolute_path": "/workspace/scratch/62607db8922a/gene9/_work/review121-source-captures.json",
+      "file_name": "review121-source-captures.json",
+      "byte_length": 204134,
+      "sha256": "a79526c2fb1feaa0cea1241fca5c5cc8a54cd50f677e14c8a38289ddc382d16e",
+      "git_blob_sha": "6d85da3ad560841e21fab196e879089a77bc5a6c",
+      "original_schema": null,
+      "root_shape": "array",
+      "record_count": 293,
+      "recursive_field_names": [
+        "already_captured",
+        "byte_length",
+        "capture_state",
+        "commit",
+        "git_blob_sha",
+        "index",
+        "key",
+        "line_count",
+        "local_source_path",
+        "occurrences",
+        "path",
+        "reference_id",
+        "sha256"
+      ],
+      "use_and_limits": "293 C source captures with per-document occurrence/ledger references and recorded historical capture_state.",
+      "screening": {
+        "known_reserved_answer_or_error_string_hits": 0,
+        "whole_private_carrier_hits": 0,
+        "credential_pattern_hits": 0
+      },
+      "released_for_reading_and_publication_at_exact_identity": true,
+      "commit_distribution": {
+        "96f273df8a5896e6aef0343b60d5a424ba5e2f66": 293
+      },
+      "historically_recorded_capture_states": {
+        "PINNED_GIT_BLOB_AND_LOCAL_BYTES_VERIFIED": 293
+      }
+    },
+    {
+      "source_absolute_path": "/workspace/scratch/62607db8922a/gene9/_work/review121-historical-captures.json",
+      "file_name": "review121-historical-captures.json",
+      "byte_length": 195228,
+      "sha256": "a54697e351efe64994770081fd79e709972f68c0a85a6979cf2c30a48d518f3b",
+      "git_blob_sha": "cb053dac100568d57d869b19d9404634679a7a23",
+      "original_schema": null,
+      "root_shape": "array",
+      "record_count": 293,
+      "recursive_field_names": [
+        "byte_length",
+        "capture_state",
+        "commit",
+        "git_blob_sha",
+        "index",
+        "key",
+        "line_count",
+        "local_source_path",
+        "occurrences",
+        "path",
+        "reference_id",
+        "sha256"
+      ],
+      "use_and_limits": "293 H source captures with per-document occurrence/ledger references; preserve H identity, never relabel asC.",
+      "screening": {
+        "known_reserved_answer_or_error_string_hits": 0,
+        "whole_private_carrier_hits": 0,
+        "credential_pattern_hits": 0
+      },
+      "released_for_reading_and_publication_at_exact_identity": true,
+      "commit_distribution": {
+        "1cde2ff7a71bcf7aecb5d030917b577165135d38": 293
+      },
+      "historically_recorded_capture_states": {
+        "PINNED_GIT_BLOB_AND_LOCAL_BYTES_VERIFIED": 293
+      }
+    }
+  ],
+  "public_archived_materialization_readback": {
+    "repository": "gustavomhss/hugr-orchestra",
+    "commit_read": "d0d1aeff818cc9febf259e982cc4944583cf538e",
+    "path": "docs/atlas-genesis-requalification/native-api-preparation/input-materialization.json",
+    "github_fetch_file_reported_git_blob_sha": "a320142f2811017a311f11cb37ea40f75a54ecce",
+    "returned_utf8_byte_length": 1241998,
+    "matches_computed_git_blob_and_size_of_local_record": true,
+    "local_record_sha256": "7b3091eb0af300d38e1501d2b70a20bbea1145953950f135bd1ea03b37f46a4f",
+    "remote_sha256_independently_recomputed": false,
+    "remote_content_not_copied_or_printed": true
+  },
+  "record_comparison": {
+    "scope": "Comparison of existing metadata records only; no referenced source file or carrier opened.",
+    "membership_plan_total_paths": 631,
+    "membership_plan_existing_at_checkpoint": 303,
+    "membership_plan_missing_at_checkpoint": 328,
+    "materialization_C_payload_records": 312,
+    "membership_plan_rows_with_same_blob_and_size_in_materialization": 307,
+    "membership_plan_rows_not_listed_in_that_materialization": 324,
+    "matched_path_identity_differences": 0,
+    "not_listed_meaning": "Absence from this historical materialization record only; not a statement of absence from a later or current carrier.",
+    "two_293_C_inventories_have_same_commit_path_blob_sha256_size_set": true,
+    "recorded_capture_state_is_not_a_new_source_verification": true
+  },
+  "limits": [
+    "These are historical capture/mapping records. Their own NOT_RUN, pending or missing states remain attributed to their assembly checkpoints.",
+    "The disclosure scan does not establish that every referenced source preimage was read or recaptured now.",
+    "No oracle expected answer, critical-error answer, full private index or private oracle preimage is included in these metadata files; opaque custody/protocol references and historical custody statements remain metadata only.",
+    "Known-pattern checking is bounded, not a universal secrecy guarantee.",
+    "All seven originals remain unchanged in their original location; only this small catalog and scan are newly written.",
+    "This is a custody/disclosure and record-identity result, not a semantic ADMIT decision or proof of later membership completion."
+  ],
+  "private_mixed_payload_requires_redaction": false,
+  "projection_created": false,
+  "large_original_files_copied": false,
+  "native_runtime_or_carrier_access": false,
+  "new_review_started": false
+}

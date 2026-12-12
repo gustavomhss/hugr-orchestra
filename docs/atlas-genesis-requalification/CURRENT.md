@@ -1,3 +1,29 @@
+# CURRENT — dois pedidos de evidência; admissão ainda não decidida
+
+J1 e J2 concluíram suas primeiras respostas formais de S1-121-E-ADMIT como `REQUEST_EVIDENCE`: cinco pedidos de J1 e quatro de J2. Nenhuma das 72 células ADMIT foi decidida. Esse estado não é convertido em HOLD, FIX_FIRST ou PASS. A ausência de pedido específico sobre ADMIT-SEMANTIC-SCOPE também não constitui aprovação desse critério.
+
+Os originais completos, JSONs literais extraídos, recibos, scans e consolidação factual estão em `review-121-evaluation/admission-results/`. O resultado consolidado tem SHA256 `7ad0d9a135d0bbad1f3552fa8c8fb9cf36af3190c0d3ac9a0049c19c7096393a`. Os dois originais foram lidos pela raiz; suas extrações JSON coincidem com o único bloco JSON de cada resposta.
+
+Os pedidos convergem em cinco conjuntos de evidência existente:
+
+1. Nove OwnershipResult completos, relação com os corpos públicos, verificador da transformação, primeira falha e delimitação das dez omissões auxiliares de SHA256.
+2. Inputs e dependencies por entrada, referências, memberships e observações adicionais, com ordem e membresia reconstruíveis.
+3. Captura das fontes no pin C, preparação e observação nativa, identidade do runtime R, compatibilidade histórica e recibo Noble.
+4. Reader completo, validadores, estado e os pontos efetivos de aplicação dos controles; permanece explícita a questão de J2 sobre historical.
+5. Recortes decisivos dos testes e logs históricos já citados, com o alcance e os limites de reutilização em R.
+
+A preparação do suplemento usa as fontes, objetos públicos e resultados já existentes. Os pedidos não exigem execução nova para sua resposta. Não há mudança do candidato ou dos nove corpos. Depois de congelamento e entrega literal, a mesma dupla avaliará o complemento independentemente; os pareceres atuais não serão encaminhados de um juiz ao outro.
+
+A continuidade também está preservada em `continuity-record.json`: consulta às mesmas handles, erro temporário `collab tool failed: agent thread limit reached`, liberação do slot opcional, retry aceito e posterior confirmação de ambos em execução. Cada juiz declarou não existir resposta formal ADMIT concluída antes da interrupção. Os textos liberados são suas primeiras respostas formais atuais, não reconstruções de um voto anterior. Não houve substituição de juiz ou reenvio do pacote/FIM.
+
+Candidato: `5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04`. Generation: `0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f`. Admissões reais: 0; consumidores e consultas: 0; todas as 51 obrigações finais permanecem `PENDING_FINAL_EVIDENCE`. A cobertura documental suportada continua 9/69. Os dez Runtime permanecem preparação de evidência arquivada, sem pedido despachado ou novo voto.
+
+O guard canônico continua atribuído somente a `d7100f44a098a9bf550cc157118376df1b65e8f2`, run 48896795149, com 0 gates, 3 avisos e 0 erros. Não se estende automaticamente aos arquivos arquivados depois. R2, R3 e seus limites históricos permanecem intactos. Escopo: sem PR, merge ou ativação em produção.
+
+Os checkpoints anteriores são preservados integralmente abaixo e descrevem seus estados anteriores.
+
+---
+
 # CURRENT — entrega da revisão de admissão concluída; decisões pendentes
 
 A dupla existente confirmou a leitura dos 20 blocos, seis partes do plano, nove corpos, 15 excertos históricos, suplemento factual do guard e suas correções explícitas de transporte. O encerramento efetivo foi enviado a ambos. A análise independente está em andamento; este registro não é um voto.

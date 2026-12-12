@@ -1,0 +1,54 @@
+{
+  "schema": "custodian-public-disclosure-scan/v1",
+  "recorded_at_utc": "2026-12-12T00:27:41.295044+00:00",
+  "custodian": "/root/gene10_custodian",
+  "purpose": "Disclosure and local preservation identities of the first original J2 REQUEST_EVIDENCE response only; no third vote",
+  "allowlist": [
+    {
+      "path": "review121-evaluation/admission-results/j2/response-01-original.md",
+      "byte_length": 13878,
+      "sha256": "f6bb6598fd0cc6cae98b61f4cf612c1bb254a3b97f6bc57d641d4dc917f09140",
+      "git_blob_sha": "053251d0fcf2283136857473b3f4f0e3707e41d5",
+      "screening": {
+        "known_reserved_answer_or_error_string_hits": 0,
+        "whole_private_carrier_hits": 0,
+        "credential_pattern_hits": 0
+      }
+    },
+    {
+      "path": "review121-evaluation/admission-results/j2/response-01.json",
+      "byte_length": 7450,
+      "sha256": "a9cecb6f52642c44ce94fba1d53616cf14341c33d7c6b193ccd659073c2d446c",
+      "git_blob_sha": "1bae1610602df1050c837de37ffe492df87a6984",
+      "screening": {
+        "known_reserved_answer_or_error_string_hits": 0,
+        "whole_private_carrier_hits": 0,
+        "credential_pattern_hits": 0
+      }
+    },
+    {
+      "path": "review121-evaluation/admission-results/j2/receipt-01.json",
+      "byte_length": 2097,
+      "sha256": "02e481afcef2144d950fbf8fbc25875e8c7bfe633f6a338e0978797674dd712d",
+      "git_blob_sha": "1f31425c3e709abd9e18a157c3f6a330299b0d77",
+      "screening": {
+        "known_reserved_answer_or_error_string_hits": 0,
+        "whole_private_carrier_hits": 0,
+        "credential_pattern_hits": 0
+      }
+    }
+  ],
+  "method": "Explicit public allowlist only. Raw UTF-8, decoded JSON strings and embedded serialized JSON strings screened for known complete reserved expected/critical-error strings; full private original/index/packet preimages and recognized credential patterns screened. No referenced file is opened by decoding strings. No runtime/carrier access.",
+  "limitations": [
+    "Bounded known-pattern disclosure check, not a universal secrecy guarantee.",
+    "File hashes identify local saved representations, not actual host-message payloads.",
+    "No semantic decision, admission, binding, consumer result or product test is issued by this scan."
+  ],
+  "released_public": true,
+  "runtime_carrier_mutation": false,
+  "native_runtime_admission_or_consumers_executed": false,
+  "response_mode": "REQUEST_EVIDENCE",
+  "decided_admit_cells": 0,
+  "requests_for_evidence_count": 4,
+  "other_judge_opinion_included": false
+}

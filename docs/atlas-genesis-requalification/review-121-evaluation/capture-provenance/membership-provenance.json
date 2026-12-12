@@ -1,0 +1,533 @@
+{
+  "schema": "s1-membership-existing-provenance-reconciliation/v1",
+  "recorded_at_utc": "2026-12-12T00:39:14.530643+00:00",
+  "custodian": "/root/gene10_custodian",
+  "state": "EXISTING_CAPTURE_RECEIPTS_LOCATED_AND_METADATA_BOUND",
+  "evidence_kind": "Existing provenance records with a new read-only record-to-record comparison; no new source-byte capture",
+  "source_pin": {
+    "repository": "gustavomhss/hugr-orchestra",
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "commit_locator_preserved": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/commits/96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "commit_tree": "e5fd0d2f546177004315cab6ffb37eb69ad08b5c",
+    "tree_locator_preserved": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/e5fd0d2f546177004315cab6ffb37eb69ad08b5c",
+    "root_tree_sha": "e5fd0d2f546177004315cab6ffb37eb69ad08b5c",
+    "stored_github_verification": {
+      "verified": true,
+      "reason": "valid"
+    },
+    "signature_independently_reverified_now": false,
+    "stored_original_commit_object_sha256": "a49c3a211d629a5635b43899232296e5735158a3ebe9102729601e9d7896db86"
+  },
+  "prepared": {
+    "path": "review121-evaluation/prepared.json",
+    "byte_length": 708751,
+    "sha256": "0f142e3c2bafdce7fd061b95565010c8944bbe9372466fa1401cd260c23dba85",
+    "git_blob_sha": "dc0d3f63897afa076e4611cb877ef15d5d4a4978",
+    "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+    "source_revision": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "repo_root_from_public_metadata": "/workspace/scratch/c9b200e3f6e3/runtime-review121-evaluation"
+  },
+  "source_receipts": [
+    {
+      "source_absolute_path": "/workspace/scratch/62607db8922a/gene9/_work/binding-membership-capture-plan.json",
+      "byte_length": 226779,
+      "sha256": "3e82ba509560684429c21dd8e9ddba532065a2e171ccc8c284c9377ed76389f7",
+      "git_blob_sha": "f29c0cdcdd905de772eef827d37cc517d5fbf40f",
+      "schema": null,
+      "root_shape": "object",
+      "released_for_reading_and_publication_at_exact_identity": true,
+      "screening": {
+        "known_reserved_answer_or_error_string_hits": 0,
+        "whole_private_carrier_hits": 0,
+        "credential_pattern_hits": 0
+      }
+    },
+    {
+      "source_absolute_path": "/workspace/scratch/62607db8922a/gene9/_work/binding-membership-fetched.json",
+      "byte_length": 136979,
+      "sha256": "7374752029d17af3e5e25d50554a7cea4a9a7524200a31ec20bbdd3fbf85e687",
+      "git_blob_sha": "65d2b76efc5d81729f814d7a99863d9a80dccb31",
+      "schema": null,
+      "root_shape": "array",
+      "released_for_reading_and_publication_at_exact_identity": true,
+      "screening": {
+        "known_reserved_answer_or_error_string_hits": 0,
+        "whole_private_carrier_hits": 0,
+        "credential_pattern_hits": 0
+      }
+    },
+    {
+      "source_absolute_path": "/workspace/scratch/62607db8922a/gene9/_work/binding-source-carrier.json",
+      "byte_length": 384467,
+      "sha256": "e938222834cb36c8afe87c284a25376439b66ae448f9e042e97a7a52c7d005c0",
+      "git_blob_sha": "508ea2a77c81114f4655c0a67c488ff9a1b91124",
+      "schema": "genesis-source-carrier-materialization/v1",
+      "root_shape": "object",
+      "released_for_reading_and_publication_at_exact_identity": true,
+      "screening": {
+        "known_reserved_answer_or_error_string_hits": 0,
+        "whole_private_carrier_hits": 0,
+        "credential_pattern_hits": 0
+      }
+    },
+    {
+      "source_absolute_path": "/workspace/scratch/62607db8922a/gene9/_work/binding-source-tree-intake.json",
+      "byte_length": 223742,
+      "sha256": "efeed09f0ce1154f01caf15759c95628570abdcdb9abf666d44bb8844d379cad",
+      "git_blob_sha": "7b9d71bdb36f9f41a6d11730b106c8daf84f5afb",
+      "schema": null,
+      "root_shape": "object",
+      "released_for_reading_and_publication_at_exact_identity": true,
+      "screening": {
+        "known_reserved_answer_or_error_string_hits": 0,
+        "whole_private_carrier_hits": 0,
+        "credential_pattern_hits": 0
+      }
+    }
+  ],
+  "existing_receipt_scope": {
+    "carrier_schema": "genesis-source-carrier-materialization/v1",
+    "original_carrier_root_from_receipt": "/workspace/scratch/62607db8922a/gene9/_runtime/s1-api-prepare",
+    "identity_claim_preserved": "EXACT_ORIGINAL_SIGNED_COMMIT_OBJECT_AND_VERIFIED_SCOPED_GIT_TREES",
+    "scope_claim_preserved": "COMPLETE_REQUIRED_API_MEMBERSHIP_SCOPES_IN_AN_EXPLICITLY_PARTIAL_INDEX",
+    "captured_files_recorded": 631,
+    "captured_bytes_recorded": 4021286,
+    "fetched_tree_objects_recorded": 40,
+    "full_repository_checkout_recorded": false,
+    "historical_parent_objects_recorded": "NOT_FETCHED; ORIGINAL COMMIT IS A DECLARED SHALLOW BOUNDARY",
+    "product_tests_at_receipt_checkpoint": "NOT_RUN",
+    "native_prepare_at_receipt_checkpoint": "NOT_RUN",
+    "publication_or_admission_at_receipt_checkpoint": "NONE",
+    "limits_preserved_verbatim": [
+      "No synthetic commit was created. The original signed commit bytes hash exactly to the GitHub commit identity.",
+      "Tracking is complete only for the seven captured roots. Every original API membership query is fully contained in those roots.",
+      "No full historical Git checkout, unobserved source semantics, application trust, native admission, publication or CI success is implied.",
+      "Protocol, body and evidence overlays are still to be assembled and individually disclosed before native prepare."
+    ]
+  },
+  "old_plan_relationship": {
+    "plan_existing": 303,
+    "plan_missing": 328,
+    "later_capture_stage_records": 328,
+    "missing_set_equals_fetched_set": true,
+    "all_fetched_commit_blob_and_size_match_original_plan": true,
+    "all_328_fetched_sha256_match_later_carrier_record": true,
+    "all_631_carrier_record_paths_blobs_sizes_match_plan": true,
+    "all_631_paths_blobs_sizes_match_external_tree_records": true,
+    "no_old_plan_or_checkpoint_reclassified": true,
+    "later_stage_meaning": "Logical capture stage demonstrated by the completed record set; this reconciliation does not authenticate a new historical timestamp."
+  },
+  "scope_reconciliation": {
+    "prepared_membership_scope_count": 22,
+    "receipt_membership_scope_count": 22,
+    "scope_key_sets_equal": true,
+    "covered_unique_public_paths": 631,
+    "uncovered_paths": [],
+    "unexpected_file_paths": [],
+    "identity_differences": [],
+    "sum_of_scope_counts_is_not_unique_file_count": true,
+    "scopes": [
+      {
+        "key": "members:docs/architecture/phase-plans/70-90-briefs",
+        "path_count": 38,
+        "membership_paths_selector_in_existing_receipt": "/memberships/0/paths",
+        "recorded_git_listing_exactly_matches_c_tree": true,
+        "paths_equal_sorted_descendants_of_external_631_path_population": true,
+        "prepared_input_version": "c45eeb56399a29ab503f37f8cf13b5757deaf8909a4d75a3e45af5d674381492",
+        "prepared_input_selectors": [
+          "/candidate/entries/0/inputs/25",
+          "/candidate/entries/8/inputs/296"
+        ],
+        "prepared_entries": [
+          "s1.api.boundaries",
+          "s1.api.surface-disposition"
+        ],
+        "prepared_observation_version_matches": true,
+        "native_input_version_recomputed": false
+      },
+      {
+        "key": "members:packages/client",
+        "path_count": 99,
+        "membership_paths_selector_in_existing_receipt": "/memberships/1/paths",
+        "recorded_git_listing_exactly_matches_c_tree": true,
+        "paths_equal_sorted_descendants_of_external_631_path_population": true,
+        "prepared_input_version": "010889f7570b5e7f6ee0f0d65f14ab51c11aed18a1bd0f658975ceb31dba7194",
+        "prepared_input_selectors": [
+          "/candidate/entries/0/inputs/26",
+          "/candidate/entries/8/inputs/297"
+        ],
+        "prepared_entries": [
+          "s1.api.boundaries",
+          "s1.api.surface-disposition"
+        ],
+        "prepared_observation_version_matches": true,
+        "native_input_version_recomputed": false
+      },
+      {
+        "key": "members:packages/client/script",
+        "path_count": 1,
+        "membership_paths_selector_in_existing_receipt": "/memberships/2/paths",
+        "recorded_git_listing_exactly_matches_c_tree": true,
+        "paths_equal_sorted_descendants_of_external_631_path_population": true,
+        "prepared_input_version": "265dfdc819a6c890cdeeb915b4382c1ddbd9527e493d7defc0a077ae4675471e",
+        "prepared_input_selectors": [
+          "/candidate/entries/2/inputs/18"
+        ],
+        "prepared_entries": [
+          "s1.api.codegen"
+        ],
+        "prepared_observation_version_matches": true,
+        "native_input_version_recomputed": false
+      },
+      {
+        "key": "members:packages/client/src",
+        "path_count": 81,
+        "membership_paths_selector_in_existing_receipt": "/memberships/3/paths",
+        "recorded_git_listing_exactly_matches_c_tree": true,
+        "paths_equal_sorted_descendants_of_external_631_path_population": true,
+        "prepared_input_version": "04a7aaee3d769b2331e293ea6ee0f3c46bb1df7813d5b676f3a115877e9a7639",
+        "prepared_input_selectors": [
+          "/candidate/entries/1/inputs/31"
+        ],
+        "prepared_entries": [
+          "s1.api.client-projection"
+        ],
+        "prepared_observation_version_matches": true,
+        "native_input_version_recomputed": false
+      },
+      {
+        "key": "members:packages/client/src/generated",
+        "path_count": 56,
+        "membership_paths_selector_in_existing_receipt": "/memberships/4/paths",
+        "recorded_git_listing_exactly_matches_c_tree": true,
+        "paths_equal_sorted_descendants_of_external_631_path_population": true,
+        "prepared_input_version": "e557df02bd316baf9350d609e9392d4725f0857444604d7d30646d7e9f85efcd",
+        "prepared_input_selectors": [
+          "/candidate/entries/1/inputs/32",
+          "/candidate/entries/2/inputs/19"
+        ],
+        "prepared_entries": [
+          "s1.api.client-projection",
+          "s1.api.codegen"
+        ],
+        "prepared_observation_version_matches": true,
+        "native_input_version_recomputed": false
+      },
+      {
+        "key": "members:packages/client/src/generated-effect",
+        "path_count": 18,
+        "membership_paths_selector_in_existing_receipt": "/memberships/5/paths",
+        "recorded_git_listing_exactly_matches_c_tree": true,
+        "paths_equal_sorted_descendants_of_external_631_path_population": true,
+        "prepared_input_version": "82dbb8792c646e24054ad94f144d28a867269ba7e8efae21ce61eec9d68233ce",
+        "prepared_input_selectors": [
+          "/candidate/entries/1/inputs/33",
+          "/candidate/entries/2/inputs/20"
+        ],
+        "prepared_entries": [
+          "s1.api.client-projection",
+          "s1.api.codegen"
+        ],
+        "prepared_observation_version_matches": true,
+        "native_input_version_recomputed": false
+      },
+      {
+        "key": "members:packages/client/test",
+        "path_count": 13,
+        "membership_paths_selector_in_existing_receipt": "/memberships/6/paths",
+        "recorded_git_listing_exactly_matches_c_tree": true,
+        "paths_equal_sorted_descendants_of_external_631_path_population": true,
+        "prepared_input_version": "6b5263ff9a25155001be1d33a6190888eb73fa0686a18c7e79b186dd71714232",
+        "prepared_input_selectors": [
+          "/candidate/entries/1/inputs/34"
+        ],
+        "prepared_entries": [
+          "s1.api.client-projection"
+        ],
+        "prepared_observation_version_matches": true,
+        "native_input_version_recomputed": false
+      },
+      {
+        "key": "members:packages/protocol",
+        "path_count": 67,
+        "membership_paths_selector_in_existing_receipt": "/memberships/7/paths",
+        "recorded_git_listing_exactly_matches_c_tree": true,
+        "paths_equal_sorted_descendants_of_external_631_path_population": true,
+        "prepared_input_version": "9f7d32ad089f0fdbd4416c20cbc03870bdf9a3f74729b3efc7a9ff6e84caae6e",
+        "prepared_input_selectors": [
+          "/candidate/entries/0/inputs/27",
+          "/candidate/entries/8/inputs/298"
+        ],
+        "prepared_entries": [
+          "s1.api.boundaries",
+          "s1.api.surface-disposition"
+        ],
+        "prepared_observation_version_matches": true,
+        "native_input_version_recomputed": false
+      },
+      {
+        "key": "members:packages/protocol/src/groups",
+        "path_count": 55,
+        "membership_paths_selector_in_existing_receipt": "/memberships/8/paths",
+        "recorded_git_listing_exactly_matches_c_tree": true,
+        "paths_equal_sorted_descendants_of_external_631_path_population": true,
+        "prepared_input_version": "17865cc6869c67311b692a402d288466b08ed9016683bddd4b2c28b53b248dc9",
+        "prepared_input_selectors": [
+          "/candidate/entries/6/inputs/11",
+          "/candidate/entries/7/inputs/13"
+        ],
+        "prepared_entries": [
+          "s1.api.session-contract",
+          "s1.api.stream-contract"
+        ],
+        "prepared_observation_version_matches": true,
+        "native_input_version_recomputed": false
+      },
+      {
+        "key": "members:packages/protocol/src/middleware",
+        "path_count": 3,
+        "membership_paths_selector_in_existing_receipt": "/memberships/9/paths",
+        "recorded_git_listing_exactly_matches_c_tree": true,
+        "paths_equal_sorted_descendants_of_external_631_path_population": true,
+        "prepared_input_version": "e19c94fc6494bb8757e664288aa69c61bdfa04027ef163dbb3b9265ec419ef69",
+        "prepared_input_selectors": [
+          "/candidate/entries/5/inputs/30"
+        ],
+        "prepared_entries": [
+          "s1.api.server-edge"
+        ],
+        "prepared_observation_version_matches": true,
+        "native_input_version_recomputed": false
+      },
+      {
+        "key": "members:packages/schema",
+        "path_count": 154,
+        "membership_paths_selector_in_existing_receipt": "/memberships/10/paths",
+        "recorded_git_listing_exactly_matches_c_tree": true,
+        "paths_equal_sorted_descendants_of_external_631_path_population": true,
+        "prepared_input_version": "59793decc8abd4664e9544f4559dc0393c44f39e0ba6230fdb5afcb29984efed",
+        "prepared_input_selectors": [
+          "/candidate/entries/0/inputs/28",
+          "/candidate/entries/8/inputs/299"
+        ],
+        "prepared_entries": [
+          "s1.api.boundaries",
+          "s1.api.surface-disposition"
+        ],
+        "prepared_observation_version_matches": true,
+        "native_input_version_recomputed": false
+      },
+      {
+        "key": "members:packages/schema/src",
+        "path_count": 134,
+        "membership_paths_selector_in_existing_receipt": "/memberships/11/paths",
+        "recorded_git_listing_exactly_matches_c_tree": true,
+        "paths_equal_sorted_descendants_of_external_631_path_population": true,
+        "prepared_input_version": "28ff4c01b6446d3c120de31d65dabe9f1c3a35215bae77f8623b910fb46da56b",
+        "prepared_input_selectors": [
+          "/candidate/entries/3/inputs/25",
+          "/candidate/entries/7/inputs/14"
+        ],
+        "prepared_entries": [
+          "s1.api.schema-contracts",
+          "s1.api.stream-contract"
+        ],
+        "prepared_observation_version_matches": true,
+        "native_input_version_recomputed": false
+      },
+      {
+        "key": "members:packages/schema/test",
+        "path_count": 15,
+        "membership_paths_selector_in_existing_receipt": "/memberships/12/paths",
+        "recorded_git_listing_exactly_matches_c_tree": true,
+        "paths_equal_sorted_descendants_of_external_631_path_population": true,
+        "prepared_input_version": "3da67ca8edc548052acb50a8a2776b2be70152abe4d43256db1629229a03076c",
+        "prepared_input_selectors": [
+          "/candidate/entries/3/inputs/26"
+        ],
+        "prepared_entries": [
+          "s1.api.schema-contracts"
+        ],
+        "prepared_observation_version_matches": true,
+        "native_input_version_recomputed": false
+      },
+      {
+        "key": "members:packages/sdk-next",
+        "path_count": 19,
+        "membership_paths_selector_in_existing_receipt": "/memberships/13/paths",
+        "recorded_git_listing_exactly_matches_c_tree": true,
+        "paths_equal_sorted_descendants_of_external_631_path_population": true,
+        "prepared_input_version": "047e187d782889700867400c03104a308a315099f23d2845b2e66348b1538861",
+        "prepared_input_selectors": [
+          "/candidate/entries/0/inputs/29",
+          "/candidate/entries/8/inputs/300"
+        ],
+        "prepared_entries": [
+          "s1.api.boundaries",
+          "s1.api.surface-disposition"
+        ],
+        "prepared_observation_version_matches": true,
+        "native_input_version_recomputed": false
+      },
+      {
+        "key": "members:packages/sdk-next/src",
+        "path_count": 5,
+        "membership_paths_selector_in_existing_receipt": "/memberships/14/paths",
+        "recorded_git_listing_exactly_matches_c_tree": true,
+        "paths_equal_sorted_descendants_of_external_631_path_population": true,
+        "prepared_input_version": "add11a01750c77f04068fec717d166cec893a9fce4e19ad873693b9460c7efcf",
+        "prepared_input_selectors": [
+          "/candidate/entries/4/inputs/15"
+        ],
+        "prepared_entries": [
+          "s1.api.sdk-composition"
+        ],
+        "prepared_observation_version_matches": true,
+        "native_input_version_recomputed": false
+      },
+      {
+        "key": "members:packages/sdk-next/test",
+        "path_count": 10,
+        "membership_paths_selector_in_existing_receipt": "/memberships/15/paths",
+        "recorded_git_listing_exactly_matches_c_tree": true,
+        "paths_equal_sorted_descendants_of_external_631_path_population": true,
+        "prepared_input_version": "ed490b9145f7c17494c18019a38fc76b2b97eb41a6e627aa8726976bbd93bc6c",
+        "prepared_input_selectors": [
+          "/candidate/entries/4/inputs/16"
+        ],
+        "prepared_entries": [
+          "s1.api.sdk-composition"
+        ],
+        "prepared_observation_version_matches": true,
+        "native_input_version_recomputed": false
+      },
+      {
+        "key": "members:packages/server",
+        "path_count": 219,
+        "membership_paths_selector_in_existing_receipt": "/memberships/16/paths",
+        "recorded_git_listing_exactly_matches_c_tree": true,
+        "paths_equal_sorted_descendants_of_external_631_path_population": true,
+        "prepared_input_version": "bf7d94f9b6ecf345a5af4bff0dbf10cc81398d663596a4c23d031a7af46203f4",
+        "prepared_input_selectors": [
+          "/candidate/entries/0/inputs/30",
+          "/candidate/entries/8/inputs/301"
+        ],
+        "prepared_entries": [
+          "s1.api.boundaries",
+          "s1.api.surface-disposition"
+        ],
+        "prepared_observation_version_matches": true,
+        "native_input_version_recomputed": false
+      },
+      {
+        "key": "members:packages/server/src/handlers",
+        "path_count": 57,
+        "membership_paths_selector_in_existing_receipt": "/memberships/17/paths",
+        "recorded_git_listing_exactly_matches_c_tree": true,
+        "paths_equal_sorted_descendants_of_external_631_path_population": true,
+        "prepared_input_version": "080ff458b25852902a84e9afb6878dd9df271bc4ad9343788fb4922cbd6320bc",
+        "prepared_input_selectors": [
+          "/candidate/entries/5/inputs/31",
+          "/candidate/entries/6/inputs/12",
+          "/candidate/entries/7/inputs/15"
+        ],
+        "prepared_entries": [
+          "s1.api.server-edge",
+          "s1.api.session-contract",
+          "s1.api.stream-contract"
+        ],
+        "prepared_observation_version_matches": true,
+        "native_input_version_recomputed": false
+      },
+      {
+        "key": "members:packages/server/src/middleware",
+        "path_count": 5,
+        "membership_paths_selector_in_existing_receipt": "/memberships/18/paths",
+        "recorded_git_listing_exactly_matches_c_tree": true,
+        "paths_equal_sorted_descendants_of_external_631_path_population": true,
+        "prepared_input_version": "2f7d249207ab09cdda18639d8e9c2c4a12ac3513f6db7ded00b8c467b789125d",
+        "prepared_input_selectors": [
+          "/candidate/entries/5/inputs/32",
+          "/candidate/entries/6/inputs/13"
+        ],
+        "prepared_entries": [
+          "s1.api.server-edge",
+          "s1.api.session-contract"
+        ],
+        "prepared_observation_version_matches": true,
+        "native_input_version_recomputed": false
+      },
+      {
+        "key": "members:tooling/httpapi-codegen",
+        "path_count": 35,
+        "membership_paths_selector_in_existing_receipt": "/memberships/19/paths",
+        "recorded_git_listing_exactly_matches_c_tree": true,
+        "paths_equal_sorted_descendants_of_external_631_path_population": true,
+        "prepared_input_version": "677037424bdf18aaeef93d3636371f43b99be464f01d7164dc8866803f88ba19",
+        "prepared_input_selectors": [
+          "/candidate/entries/0/inputs/31",
+          "/candidate/entries/8/inputs/302"
+        ],
+        "prepared_entries": [
+          "s1.api.boundaries",
+          "s1.api.surface-disposition"
+        ],
+        "prepared_observation_version_matches": true,
+        "native_input_version_recomputed": false
+      },
+      {
+        "key": "members:tooling/httpapi-codegen/src",
+        "path_count": 5,
+        "membership_paths_selector_in_existing_receipt": "/memberships/20/paths",
+        "recorded_git_listing_exactly_matches_c_tree": true,
+        "paths_equal_sorted_descendants_of_external_631_path_population": true,
+        "prepared_input_version": "1b0f0ca695ea24fb7cbaa7bea13602333fc4b9ff0769f1aeda033dfc75f7e466",
+        "prepared_input_selectors": [
+          "/candidate/entries/2/inputs/21"
+        ],
+        "prepared_entries": [
+          "s1.api.codegen"
+        ],
+        "prepared_observation_version_matches": true,
+        "native_input_version_recomputed": false
+      },
+      {
+        "key": "members:tooling/httpapi-codegen/test",
+        "path_count": 26,
+        "membership_paths_selector_in_existing_receipt": "/memberships/21/paths",
+        "recorded_git_listing_exactly_matches_c_tree": true,
+        "paths_equal_sorted_descendants_of_external_631_path_population": true,
+        "prepared_input_version": "5b4077ff9417e6d0a8be8516c163e2c93e1ba17364cce6f0b4c9725fd14ae370",
+        "prepared_input_selectors": [
+          "/candidate/entries/2/inputs/22"
+        ],
+        "prepared_entries": [
+          "s1.api.codegen"
+        ],
+        "prepared_observation_version_matches": true,
+        "native_input_version_recomputed": false
+      }
+    ]
+  },
+  "considered_public_intake": {
+    "repository": "gustavomhss/hugr-orchestra",
+    "commit_read": "d0d1aeff818cc9febf259e982cc4944583cf538e",
+    "path": "docs/atlas-genesis-requalification/native-api-preparation/intake.json",
+    "github_fetch_file_reported_blob": "c31f0aa58ca9eea50fdcbb715f6a9ef098b4d240",
+    "returned_utf8_bytes": 1530304,
+    "state": "INPUT_INVENTORY_ONLY_NOT_A_NATIVE_CANDIDATE",
+    "used_as_completed_membership_receipt": false
+  },
+  "prior_catalog_preserved": {
+    "path": "review121-evaluation/capture-provenance/capture-catalog.json",
+    "sha256": "64c932c519efd479b6555ffed5fd396cd6ef563460ebf3c933d52da5f3d187c7",
+    "meaning": "Earlier catalog examined only its seven explicit files. Its statement about the older312-C materialization remains unchanged; the additional later receipt is now separately identified."
+  },
+  "limits": [
+    "All source preimage contents, current carrier files, CAS and oracle paths remained unopened by this task.",
+    "The current631 source files were not reread because existing complete capture receipts were found and bound to their external identities. This is not a fresh carrier-integrity observation.",
+    "Native membership input hashes were not recomputed. Their values and equality with prepared observations are read from the public prepared metadata; membership path sets were checked against existing external records.",
+    "Stored source signature and Git listing verification claims remain attributed to the existing records; no independent signature verification or Git tree acquisition was run now.",
+    "No runtime, prepare, product test, binding, admission, consumer, new semantic review or ADMIT PASS is produced."
+  ]
+}
