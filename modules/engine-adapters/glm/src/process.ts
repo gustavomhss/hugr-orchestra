@@ -37,7 +37,8 @@ class ProtocolError extends Error {}
 
 /**
  * Private transport at ZCode 82a618d43999f50b22115cfba5d602ec2c6b9e8b. Each call owns a new
- * app-server: legacy session/resume supplies fresh runtime MCP configuration before V4 subscribe.
+ * app-server: legacy session/create or session/resume supplies runtime MCP configuration and an
+ * explicit tool allowlist before V4 subscribe. V4 createSession has no toolAllowlist field at this pin.
  * V4 cold subscribe alone cannot refresh it, and resume of a resident runtime ignores that configuration.
  * Native observations never execute tools; the caller owns Core settlement and durable acknowledgement.
  */
@@ -58,11 +59,12 @@ export function run(options: Options, plan: Plan, callbacks: Callbacks) {
       name: server.name, type: server.type, url: server.url,
       headers: server.headers.map((header) => ({ name: header.name, value: header.value })),
     })),
-    toolNames: callbacks.toolNames ? [...callbacks.toolNames] : undefined,
+    toolNames: Array.isArray(callbacks.toolNames) ? [...callbacks.toolNames] : callbacks.toolNames,
   }
   return Effect.try({
     try: () => {
       const servers = ZCodeCommand.mcpServers(supplied.mcpServers)
+      const toolNames = ZCodeCommand.toolAllowlist(supplied.toolNames)
       const command = ZCodeCommand.text({ ...text, text: text.payload.text, modelSelection: text.payload.modelSelection })
       // Pinned resolveWorkspaceRefFromId uses the local path itself as the key. Remote/worktree routing is outside this slice.
       if (command.workspace.workspaceKey !== command.workspace.workspacePath)
@@ -71,14 +73,14 @@ export function run(options: Options, plan: Plan, callbacks: Callbacks) {
           draft.workspace.workspacePath !== command.workspace.workspacePath ||
           draft.workspace.workspaceKey !== command.workspace.workspaceKey || draft.commandId === command.commandId))
         throw new ProtocolError("ZCode draft and text identities differ")
-      const create = draft ? ZCodeCommand.createDraft({ ...draft, sessionId: draft.payload.sessionId, mcpServers: servers }) : undefined
-      return { plan: { ...(create ? { draft: create } : {}), text: command }, servers }
+      const create = draft ? ZCodeCommand.createDraft({ ...draft, sessionId: draft.payload.sessionId }) : undefined
+      return { plan: { ...(create ? { draft: create } : {}), text: command }, servers, toolNames }
     },
     catch: () => new ProtocolError("Invalid ZCode private invocation"),
   }).pipe(Effect.flatMap((prepared) => NdjsonProcess.withTransport({
     ...invocation, args: ["app-server"], diagnosticName: "ZCode private turn",
   }, (transport) => Effect.gen(function* () {
-    const client = protocol(transport, prepared.plan, { ...supplied, mcpServers: prepared.servers })
+    const client = protocol(transport, prepared.plan, { ...supplied, mcpServers: prepared.servers, toolNames: prepared.toolNames })
     yield* Effect.addFinalizer(() => Effect.promise(() => client.close(true)))
     return yield* Effect.tryPromise({
       try: (signal) => client.run(signal),
@@ -103,7 +105,7 @@ function admitted(value: ZCodeCommandEvidence.Observation) {
   return value.receipt
 }
 
-function protocol(transport: NdjsonProcess.Transport, plan: Plan, callbacks: Callbacks) {
+function protocol(transport: NdjsonProcess.Transport, plan: Plan, callbacks: Callbacks & { readonly toolNames: readonly string[] }) {
   const reader = transport.input.getReader()
   const writer = transport.output.getWriter()
   const decoder = new TextDecoder("utf-8", { fatal: true })
@@ -199,9 +201,9 @@ function protocol(transport: NdjsonProcess.Transport, plan: Plan, callbacks: Cal
         }
         throw new ProtocolError("Unsupported ZCode notification")
       }
-      const request = async (method: "runtime/capabilities" | "session/resume" | "v4/command" |
-          "v4/conversation/subscribe" | "v4/commands/query", params: unknown) => {
-        const id = ++requestID
+      const request = async (method: "runtime/capabilities" | "session/create" | "session/resume" | "v4/command" |
+          "v4/conversation/subscribe" | "v4/commands/query", params: unknown, requestId?: string) => {
+        const id = requestId ?? ++requestID
         await write({ id, method, params })
         for (;;) {
           const message = await next()
@@ -218,21 +220,23 @@ function protocol(transport: NdjsonProcess.Transport, plan: Plan, callbacks: Cal
         const capabilities = await request("runtime/capabilities", { hostCapabilities: { sessionWorkspaceRouting: true } })
         if (!record(capabilities) || capabilities.sessionLifecycleWorkspace !== true || capabilities.sessionWorkspaceRouting !== true)
           throw new ProtocolError("ZCode workspace lifecycle capabilities are unavailable")
-        if (plan.draft) {
-          const created = admitted(ZCodeCommand.acknowledge(plan.draft, await request("v4/command", plan.draft)))
-          if (created.type !== "createSession" || created.sessionId !== plan.text.sessionId || created.input !== undefined)
-            throw new ProtocolError("ZCode did not create the reserved draft")
-        } else {
-          // This process has no resident sessions. Supply ephemeral MCP configuration before V4 can cold-restore it.
-          const resumed = await request("session/resume", {
-            sessionId: plan.text.sessionId, workspace: plan.text.workspace, mcpServers: callbacks.mcpServers,
-          })
-          if (!record(resumed) || !record(resumed.protocol) || resumed.protocol.name !== "ZCode Protocol" ||
-              resumed.protocol.version !== 1 || !record(resumed.session) || resumed.session.sessionId !== plan.text.sessionId ||
-              !record(resumed.session.workspace) || resumed.session.workspace.workspacePath !== plan.text.workspace.workspacePath ||
-              resumed.session.workspace.workspaceKey !== plan.text.workspace.workspaceKey)
-            throw new ProtocolError("ZCode did not resume the exact native conversation")
+        // This process has no resident sessions. Both legacy boundaries apply the current list,
+        // including [], before V4 can restore the runtime. Creation is an RPC, not a V4 receipt.
+        const setup = {
+          sessionId: plan.text.sessionId, workspace: plan.text.workspace,
+          mcpServers: callbacks.mcpServers, toolAllowlist: callbacks.toolNames,
         }
+        const bootstrap = plan.draft
+          ? await request("session/create", { ...setup, persistence: "deferred" }, plan.draft.commandId)
+          : await request("session/resume", setup)
+        if (!record(bootstrap) || !record(bootstrap.protocol) || Object.keys(bootstrap.protocol).length !== 2 ||
+            bootstrap.protocol.name !== "ZCode Protocol" || bootstrap.protocol.version !== 1 ||
+            !record(bootstrap.session) || bootstrap.session.sessionId !== plan.text.sessionId ||
+            bootstrap.session.sessionKind !== "interactive" || !record(bootstrap.session.workspace) ||
+            Object.keys(bootstrap.session.workspace).length !== 2 ||
+            bootstrap.session.workspace.workspacePath !== plan.text.workspace.workspacePath ||
+            bootstrap.session.workspace.workspaceKey !== plan.text.workspace.workspaceKey)
+          throw new ProtocolError("ZCode did not prepare the exact native conversation")
         const subscribed = await request("v4/conversation/subscribe", {
           topic: "conversation/" + plan.text.sessionId, connectionId: plan.text.clientId,
           clientMode: "desktop-continuous", workspace: plan.text.workspace,

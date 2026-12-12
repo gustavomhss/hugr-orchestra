@@ -53,7 +53,7 @@ function read(value: unknown, options: Omit<Options, "selection">) {
 
 export type Options = Omit<Parameters<typeof ZCodeCommand.text>[0], "text" | "modelSelection"> & {
   readonly selection: Omit<ZCodeSelection.Request, "ref">
-  /** Reserved by the caller before fixture handoff; never invent a replacement session on resume. */
+  /** Reserved creation identity: V4 command in fixtures, session/create RPC ID in the private process. */
   readonly draftCommandId?: string
 }
 
@@ -101,7 +101,7 @@ function qualify(plan: Plan, transcript: Transcript, prompt: string) {
  * Prepare one durable handoff for the private fixture and process consumers. Shared HostedDelivery
  * remains the only context/cursor authority. An uncertain handoff stays pending and cannot replay.
  */
-export function prepare(turn: Turn, options: Options) {
+export function prepare(turn: Turn, options: Options, creation: "v4-command" | "legacy-session" = "v4-command") {
   return Effect.gen(function* () {
     const input = yield* Effect.try({
       try: () => {
@@ -128,7 +128,11 @@ export function prepare(turn: Turn, options: Options) {
           : ZCodeCommand.createDraft({ ...input, commandId: input.draftCommandId })
         const pending = {
           version: 1, commandId: text.commandId,
-          ...(draft ? { draftCommandId: draft.commandId } : {}),
+          ...(creation === "legacy-session"
+            ? { bootstrap: draft
+              ? { method: "session/create", requestId: draft.commandId }
+              : { method: "session/resume" } }
+            : draft ? { draftCommandId: draft.commandId } : {}),
           promptHash: createHash("sha256").update(prompt).digest("hex"), modelSelection: input.modelSelection,
         }
         return { state, prompt, delivery, plan: { ...(draft ? { draft } : {}), text }, pending }
