@@ -46,6 +46,7 @@ function projection() {
     protocolVersion: 1, sessionId, logEpoch, seq, revision: 10,
     control: { phase: "completedSuccess", activeWorks: [], sessionEnded: true },
     config, runtimeInitialization: initial, pendingInteractions: [],
+    activitySummaryDismissed: { at: 1, workIds: [], subagentIds: [], workflowRunIds: [] },
     rows: { totalCount: 1, firstRowId: 1, window: [historical] },
   } }, 0, seq, "initial"))
   return {
@@ -76,6 +77,7 @@ test("ordinary state updates coexist with the source-shaped text lifecycle and p
   const p = projection()
   expect(p.apply(append(header()), append(user), state({
     revision: 11, control: control(false), inputRouting: { mode: "enqueue" },
+    activitySummaryDismissed: { at: 123, workIds: [], subagentIds: [], workflowRunIds: [] },
     config, runtimeInitialization: initial,
     pendingCommands: [{ commandId, clientId: "state-client", type: "sendText", state: "executing", at: 123 }],
     pendingInteractions: [], backgroundWorks: [], queue: { items: [], autoDrain: true },
