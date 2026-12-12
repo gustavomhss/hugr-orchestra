@@ -20,7 +20,7 @@ Pinned upstream [ZCode commit 82a618d](https://github.com/zai-org/ZCode/tree/82a
 
 ## Commands
 
-- `bun run test:ci engine-glm test/probe.test.ts --os linux`
+- `bun run test:ci engine-glm --os linux`
 - `bun typecheck` in this directory.
 
 ## Verification limits
@@ -65,7 +65,7 @@ The private browser authorization owner now delegates lifetime to the shared `Br
 
 ## Private model selection qualification
 
-The pinned upstream [ModelSelection](https://github.com/zai-org/ZCode/blob/82a618d43999f50b22115cfba5d602ec2c6b9e8b/packages/shared/src/model-selection.ts), [model option/settings schema](https://github.com/zai-org/ZCode/blob/82a618d43999f50b22115cfba5d602ec2c6b9e8b/packages/shared/src/zcode-protocol/index.ts) and [V4 command and row schemas](https://github.com/zai-org/ZCode/tree/82a618d43999f50b22115cfba5d602ec2c6b9e8b/packages/shared/src/zcode-protocol-v4) define provider-qualified model identity, explicit reasoning levels and the user row's canonical input intent. The private model-selection seam accepts one trusted canonical mapping and current advertised native options, rejects missing, ambiguous, disabled or mismatched model/variant identities, and never supplies a default. Fixture text admission now always carries the validated selection and requires the native user row to echo it before delivery can settle. Failure before handoff writes nothing; a missing or different receipt preserves the pending marker. This is evidence of exact requested intent, not evidence of actual inference attribution, subscription or permission enforcement. The live provider mapping and independently observed actual model remain gates. No credential fields, tool enablement, arbitrary RPC, production registration or live dispatch are added.
+The pinned upstream [ModelSelection](https://github.com/zai-org/ZCode/blob/82a618d43999f50b22115cfba5d602ec2c6b9e8b/packages/shared/src/model-selection.ts), [model option/settings schema](https://github.com/zai-org/ZCode/blob/82a618d43999f50b22115cfba5d602ec2c6b9e8b/packages/shared/src/zcode-protocol/index.ts) and [V4 command and row schemas](https://github.com/zai-org/ZCode/tree/82a618d43999f50b22115cfba5d602ec2c6b9e8b/packages/shared/src/zcode-protocol-v4) define provider-qualified model identity, explicit reasoning levels and the user row's canonical input intent. The private delivery boundary takes the canonical provider/model/variant only from the Core turn. Composition supplies one trusted mapping and current advertised native options; it cannot supply a second independent requested reference. Missing or mismatched turn identity is refused before metadata mutation or fixture exchange. The model-selection seam also rejects ambiguous, disabled or mismatched native model/variant identities and never supplies a default. Fixture text admission now always carries the validated selection and requires the native user row to echo it before delivery can settle. Failure before handoff writes nothing; a missing or different receipt preserves the pending marker. This is evidence of exact requested intent, not evidence of actual inference attribution, subscription or permission enforcement. The live provider mapping and independently observed actual model remain gates. No credential fields, tool enablement, arbitrary RPC, production registration or live dispatch are added.
 
 ## Native tool governance — qualification decision
 

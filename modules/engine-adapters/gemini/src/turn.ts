@@ -1,14 +1,22 @@
 export * as GeminiTurn from "./turn"
 
 import { randomUUID } from "node:crypto"
+import type { ModelV2 } from "@orchestra/core/model"
+import type { ExecutionHost } from "@orchestra/core/session/runner"
 import { HostedText } from "@orchestra/engine-common/hosted-text"
 import { AcpOutput } from "@orchestra/engine-common/acp-output"
 import { LLMEvent } from "@orchestra/llm"
 import { Cause, Effect } from "effect"
 import { GeminiProcess } from "./process"
 
-type Turn = HostedText.Turn
-type Options = Omit<GeminiProcess.Options, "resumeID" | "onUpdate" | "mcpServers">
+type Turn = HostedText.Turn & Pick<ExecutionHost.Turn, "model">
+type Options = Omit<GeminiProcess.Options, "resumeID" | "onUpdate" | "mcpServers" | "model" | "thoughtLevel"> & {
+  /** Trusted translation only; the runner's model is the requested identity. */
+  readonly mapping: {
+    readonly canonical: ModelV2.Ref
+    readonly native: { readonly model: string; readonly thoughtLevel?: string }
+  }
+}
 type State = Record<string, unknown>
 const record = (value: unknown): State => {
   if (value === undefined) return {}
@@ -36,7 +44,11 @@ function ready(value: unknown) {
  * acceptance, not a replacement runner recovery journal. It has no automatic release or retry operation.
  */
 export function run(turn: Turn, options: Options, emit: (event: LLMEvent) => void) {
+  // Snapshot requested selection before any state read or other asynchronous boundary.
+  const selected = selection(turn.model, options.mapping)
+  const invocation = { executable: options.executable, cwd: options.cwd, env: { ...options.env } }
   return Effect.gen(function* () {
+    if (!selected) return yield* Effect.fail(new Error("Exact Gemini model selection is unavailable"))
     const stored = yield* turn.state.get
     const { state, sessionId } = yield* Effect.try({ try: () => ready(stored), catch: (cause) => cause })
     const { prompt, delivery } = yield* Effect.try({
@@ -54,7 +66,9 @@ export function run(turn: Turn, options: Options, emit: (event: LLMEvent) => voi
     }
     // A normal scoped return alone is not a receipt: require a valid terminal output, then persist acceptance.
     const accepted = yield* GeminiProcess.withSession({
-      ...options,
+      // Only the captured mapping supplies selectors; residual caller fields cannot override it.
+      ...invocation,
+      ...selected,
       resumeID: sessionId,
       mcpServers: [],
       onUpdate: (notification) => {
@@ -100,4 +114,21 @@ export function run(turn: Turn, options: Options, emit: (event: LLMEvent) => voi
     emit(terminal)
     return accepted
   })
+}
+
+function selection(ref: Turn["model"], mapping: Options["mapping"]) {
+  const canonical = mapping?.canonical
+  const native = mapping?.native
+  if (!ref || !canonical || !native ||
+      !identity(ref.providerID) || !identity(ref.id) ||
+      (ref.variant !== undefined && !identity(ref.variant)) ||
+      ref.providerID !== canonical.providerID || ref.id !== canonical.id || ref.variant !== canonical.variant ||
+      !identity(native.model) || (native.thoughtLevel !== undefined && !identity(native.thoughtLevel)) ||
+      (ref.variant !== undefined && native.thoughtLevel === undefined)) return
+  return { model: native.model, ...(native.thoughtLevel === undefined ? {} : { thoughtLevel: native.thoughtLevel }) }
+}
+
+function identity(value: unknown): value is string {
+  return typeof value === "string" && value.length > 0 && value.length <= 512 &&
+    value === value.trim() && !/[\x00-\x1f\x7f]/.test(value)
 }

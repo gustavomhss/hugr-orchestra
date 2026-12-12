@@ -3,7 +3,6 @@ import { AgentV2 } from "@orchestra/core/agent"
 import { Database } from "@orchestra/core/database/database"
 import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
 import { AppProcess } from "@orchestra/core/process"
-import { ProviderV2 } from "@orchestra/core/provider"
 import { SessionV2 } from "@orchestra/core/session"
 import { SessionInput } from "@orchestra/core/session/input"
 import { Prompt } from "@orchestra/core/session/prompt"
@@ -18,11 +17,12 @@ import { Effect, Exit, Fiber, Layer, Stream } from "effect"
 import { GeminiHost } from "../src/host"
 import { GeminiTurn } from "../src/turn"
 import { fixture, gone } from "./fixture/process"
+import { mapping, ref } from "./fixture/selection"
 
-const providerID = ProviderV2.ID.make("fixture-google")
+const providerID = ref.providerID
 const account = { observe: Effect.succeed(ExecutionHost.UNKNOWN_ACCOUNT), login: "unsupported" } as const
 const privateHost = GeminiHost.make(account, providerID)
-const profile = ["stream", "cancel", "session-identity", "context-delivery", "resume"] as const
+const profile = ["stream", "cancel", "session-identity", "context-delivery", "resume", "model-selection", "reasoning-selection"] as const
 const observations = { spawns: 0, onEvent: undefined as ((event: LLMEvent) => void) | undefined }
 // Count calls to the real process service; every spawn still uses AppProcess/Omni.
 const processes = Layer.effect(AppProcess.Service, Effect.gen(function* () {
@@ -47,15 +47,20 @@ const counters = { turns: 0, native: 0, resolves: 0 }
 const witness: ExecutionHost.Interface = {
   id, stateKey, providerID,
   capabilities: { documented: profile, qualified: profile },
-  describeModel: () => Effect.succeed({ status: "ready" }),
+  describeModel: ({ ref: requested }) => Effect.succeed(
+    requested?.providerID === ref.providerID && requested.id === ref.id && requested.variant === ref.variant
+      ? { status: "ready" }
+      : { status: "unsupported", reason: "host-model-unsupported" },
+  ),
   stream: (turn) => Stream.unwrap(Effect.gen(function* () {
     counters.turns++
     expect(turn.tools).toEqual([])
+    expect(turn.model).toEqual(ref)
     const active = peer
     if (!active) return yield* Effect.die("Fixture peer not selected")
     const events: LLMEvent[] = []
     const exit = yield* GeminiTurn.run(turn, {
-      executable: active.executable, cwd: active.directory, env: active.env,
+      executable: active.executable, cwd: active.directory, env: active.env, mapping,
     }, (event) => { events.push(event); observations.onEvent?.(event) }).pipe(Effect.provide(processes), Effect.exit)
     if (Exit.isFailure(exit)) return Stream.fail(new LLMError({
       module: "GeminiRunnerFixture", method: "stream", reason: new TransportReason({ message: "Fixture delivery failed" }),
@@ -96,6 +101,7 @@ const setup = (engine: string) => Effect.gen(function* () {
   }))
   const sessions = yield* SessionV2.Service
   yield* sessions.switchAgent({ sessionID: Harness.sessionID, agent: seat })
+  yield* sessions.switchModel({ sessionID: Harness.sessionID, model: ref })
   yield* Effect.addFinalizer(() => sessions.interrupt(Harness.sessionID).pipe(Effect.asVoid))
   return sessions
 })
@@ -110,7 +116,7 @@ it.live.skipIf(process.platform !== "linux")("real runner persists Gemini fixtur
   const sessions = yield* setup(id)
   const { db } = yield* Database.Service
   const state = ExecutionHost.state(db, Harness.sessionID, stateKey)
-  const first = yield* usePeer("normal")
+  const first = yield* usePeer("select")
   peer = first
   const input = yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "First runner prompt" }), resume: false })
   yield* sessions.resume(Harness.sessionID)
@@ -121,8 +127,12 @@ it.live.skipIf(process.platform !== "linux")("real runner persists Gemini fixtur
   })
   expect(firstState).not.toHaveProperty("pendingDelivery")
   const firstRequests = yield* Effect.promise(first.requests)
-  expect(firstRequests.map((request) => request.method)).toEqual(["initialize", "session/new", "session/prompt"])
-  const firstPrompt = JSON.parse(firstRequests[2].params.prompt[0].text)
+  expect(firstRequests.map((request) => request.method)).toEqual(["initialize", "session/new", "session/set_config_option", "session/set_config_option", "session/prompt"])
+  expect(firstRequests.slice(2, 4).map((request) => request.params)).toEqual([
+    { sessionId: "fixture-process-conversation", configId: "model-selector", value: "fixture-pro" },
+    { sessionId: "fixture-process-conversation", configId: "thinking-selector", value: "high" },
+  ])
+  const firstPrompt = JSON.parse(firstRequests[4].params.prompt[0].text)
   expect(firstPrompt.history).toEqual(expect.arrayContaining([
     expect.objectContaining({ id: input.id, text: "First runner prompt" }),
   ]))

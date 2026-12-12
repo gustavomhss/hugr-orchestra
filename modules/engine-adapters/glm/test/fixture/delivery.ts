@@ -7,7 +7,7 @@ export const sessionId = "fixture-session"
 export const workspace = { workspacePath: "/fixture/project", workspaceKey: "fixture-workspace" }
 export const ref = ModelV2.Ref.make({ providerID: ProviderV2.ID.make("fixture-canonical"), id: ModelV2.ID.make("fixture-model"), variant: ModelV2.VariantID.make("fixture-variant") })
 export const native = { providerId: "fixture-native", modelId: "fixture-native-model", options: { reasoningLevel: "fixture-depth" } }
-const selection = { ref, mapping: { canonical: ref, native }, available: [{ ref: { providerId: native.providerId, modelId: native.modelId },
+const selection = { mapping: { canonical: ref, native }, available: [{ ref: { providerId: native.providerId, modelId: native.modelId },
   reasoning: { levels: [{ value: "fixture-depth" }], defaultLevel: "fixture-depth" } }] }
 export const options = (index: number, draft = false): ZCodeDelivery.Options => ({
   selection,
