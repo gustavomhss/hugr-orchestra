@@ -32,7 +32,7 @@ function record(value: unknown): State {
   if (typeof value !== "object" || value === null || Array.isArray(value)) return invalid("invalid host metadata")
   return value as State
 }
-function read(value: unknown, options: Options) {
+function read(value: unknown, options: Omit<Options, "selection">) {
   const state = record(value)
   if (state.pendingDelivery !== undefined) return invalid("native outcome unresolved; refusing to replay")
   const sessionId = state.sessionId
@@ -111,28 +111,34 @@ export function run<E, R>(
   emit: (event: LLMEvent) => void,
 ) {
   return Effect.gen(function* () {
-    const modelSelection = yield* Effect.try({
+    const input = yield* Effect.try({
       try: () => {
         if (turn.model === undefined) invalid("exact requested model is missing")
-        // Capture the requested model and native mapping before any asynchronous state read.
-        return ZCodeSelection.resolve({
-          ref: turn.model, mapping: options.selection.mapping, available: options.selection.available,
-        })
+        // Keep one invocation identity across asynchronous metadata reads, writes and handoff.
+        return {
+          sessionId: options.sessionId, clientId: options.clientId, commandId: options.commandId,
+          issuedAt: options.issuedAt,
+          workspace: { workspacePath: options.workspace.workspacePath, workspaceKey: options.workspace.workspaceKey },
+          ...(options.draftCommandId === undefined ? {} : { draftCommandId: options.draftCommandId }),
+          modelSelection: ZCodeSelection.resolve({
+            ref: turn.model, mapping: options.selection.mapping, available: options.selection.available,
+          }),
+        }
       },
       catch: (cause) => cause,
     })
     const stored = yield* turn.state.get
     const prepared = yield* Effect.try({
       try: () => {
-        const state = read(stored, options)
+        const state = read(stored, input)
         const { prompt, delivery } = HostedText.prepare(turn, state, "ZCode")
-        const text = ZCodeCommand.text({ ...options, text: prompt, modelSelection })
-        const draft = options.draftCommandId === undefined ? undefined
-          : ZCodeCommand.createDraft({ ...options, commandId: options.draftCommandId })
+        const text = ZCodeCommand.text({ ...input, text: prompt })
+        const draft = input.draftCommandId === undefined ? undefined
+          : ZCodeCommand.createDraft({ ...input, commandId: input.draftCommandId })
         const pending = {
           version: 1, commandId: text.commandId,
           ...(draft ? { draftCommandId: draft.commandId } : {}),
-          promptHash: createHash("sha256").update(prompt).digest("hex"), modelSelection,
+          promptHash: createHash("sha256").update(prompt).digest("hex"), modelSelection: input.modelSelection,
         }
         return { state, prompt, delivery, plan: { ...(draft ? { draft } : {}), text }, pending }
       },
@@ -140,11 +146,11 @@ export function run<E, R>(
     })
     const { state, prompt, delivery, plan, pending } = prepared
     yield* turn.state.update((current) => {
-      const latest = read(current, options)
+      const latest = read(current, input)
       if (JSON.stringify(latest) !== JSON.stringify(state)) return invalid("metadata changed before handoff")
       return {
-        ...latest, sessionId: options.sessionId, clientId: options.clientId,
-        workspacePath: options.workspace.workspacePath, workspaceKey: options.workspace.workspaceKey,
+        ...latest, sessionId: input.sessionId, clientId: input.clientId,
+        workspacePath: input.workspace.workspacePath, workspaceKey: input.workspace.workspaceKey,
         pendingDelivery: pending,
       }
     })
@@ -159,8 +165,8 @@ export function run<E, R>(
     // Keep the terminal event behind the durable write. The existing runner owns actual Session publication.
     yield* turn.state.update((current) => {
       const latest = record(current)
-      if (latest.sessionId !== options.sessionId || latest.clientId !== options.clientId ||
-          latest.workspacePath !== options.workspace.workspacePath || latest.workspaceKey !== options.workspace.workspaceKey ||
+      if (latest.sessionId !== input.sessionId || latest.clientId !== input.clientId ||
+          latest.workspacePath !== input.workspace.workspacePath || latest.workspaceKey !== input.workspace.workspaceKey ||
           JSON.stringify(latest.pendingDelivery) !== JSON.stringify(pending))
         return invalid("terminal evidence does not match pending delivery")
       const next: State = {
@@ -172,6 +178,6 @@ export function run<E, R>(
     })
     for (const event of result.events) emit(event)
     emit(result.terminal)
-    return options.sessionId
+    return input.sessionId
   })
 }

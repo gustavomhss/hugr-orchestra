@@ -215,3 +215,51 @@ test("GLM captures the validated selection before awaiting host metadata", async
   expect(f.state.value).toMatchObject({ sessionId, lastCommandId: uuid(1), delivery: { through: 0, exceptions: [] } })
   expect(f.state.value).not.toHaveProperty("pendingDelivery")
 })
+
+test("GLM keeps one delivery identity when caller options change before the metadata write", async () => {
+  const f = sessionFixture()
+  f.user("msg_first", "First")
+  const turn = f.turn()
+  const configured = { ...options(1, true), workspace: { ...workspace } }
+  const observed: { plan?: Plan; pending?: unknown } = {}
+  let updates = 0
+  const result = await Effect.runPromise(ZCodeDelivery.run({
+    ...turn,
+    state: {
+      ...turn.state,
+      update: (change) => Effect.promise(async () => {
+        await Promise.resolve()
+        if (updates++ === 0) {
+          configured.sessionId = "changed-session"
+          configured.clientId = "changed-client"
+          configured.commandId = uuid(2)
+          configured.draftCommandId = uuid(1002)
+          configured.issuedAt = 456
+          configured.workspace.workspacePath = "/changed/project"
+          configured.workspace.workspaceKey = "changed-workspace"
+        }
+      }).pipe(Effect.andThen(turn.state.update(change))),
+    },
+  }, configured, (plan) => Effect.sync(() => {
+    observed.plan = plan
+    observed.pending = f.state.value
+    return transcript(plan)
+  }), () => {}))
+  expect(updates).toBe(2)
+  expect(observed.plan).toMatchObject({
+    draft: { commandId: uuid(1001), clientId: "fixture-client", issuedAt: 123, workspace,
+      payload: { sessionId, workspaceId: workspace.workspaceKey } },
+    text: { commandId: uuid(1), sessionId, clientId: "fixture-client", issuedAt: 123, workspace,
+      payload: { modelSelection: native } },
+  })
+  expect({ result, pending: observed.pending, settled: f.state.value }).toMatchObject({
+    result: sessionId,
+    pending: { sessionId, clientId: "fixture-client", workspacePath: workspace.workspacePath,
+      workspaceKey: workspace.workspaceKey,
+      pendingDelivery: { commandId: uuid(1), draftCommandId: uuid(1001), modelSelection: native } },
+    settled: { sessionId, clientId: "fixture-client", workspacePath: workspace.workspacePath,
+      workspaceKey: workspace.workspaceKey, lastCommandId: uuid(1), lastInputId: "input-" + uuid(1),
+      lastTurnId: "turn-" + uuid(1), delivery: { through: 0, exceptions: [] } },
+  })
+  expect(f.state.value).not.toHaveProperty("pendingDelivery")
+})
