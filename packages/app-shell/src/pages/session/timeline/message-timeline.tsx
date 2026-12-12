@@ -159,30 +159,22 @@ export function MessageTimeline(props: MessageTimelineProps) {
     return serverSync().session.data.session_status[id] ?? idle
   })
   // Keep the row index and the visible turns on the same transcript when a tab returns after a project change.
-  const sessionMessages = () => props.messages
   const projectedMessages = createMemo(() => {
     const id = sessionID()
     if (!id) return []
     const visible = new Set(props.userMessages.map((message) => message.id))
-    const boundary = sessionMessages().find((message) => message.role === "user" && !visible.has(message.id))?.id
+    const boundary = props.messages.find((message) => message.role === "user" && !visible.has(message.id))?.id
     const messages = withoutShellProjections(serverSync().session.data.session_message[id] ?? [])
     if (!boundary) return messages
     const index = messages.findIndex((message) => message.id === boundary)
     return index < 0 ? messages : messages.slice(0, index)
   })
-  const info = createMemo(() => {
-    const id = sessionID()
-    if (!id) return
-    return sync().session.get(id)
-  })
+  const sessionInfo = (id?: string) => id ? sync().session.get(id) : undefined
+  const info = createMemo(() => sessionInfo(sessionID()))
   const titleValue = createMemo(() => info()?.title)
   const titleLabel = createMemo(() => sessionTitle(titleValue()))
   const parentID = createMemo(() => info()?.parentID)
-  const parent = createMemo(() => {
-    const id = parentID()
-    if (!id) return
-    return sync().session.get(id)
-  })
+  const parent = createMemo(() => sessionInfo(parentID()))
   const parentMessages = createMemo(() => {
     const id = parentID()
     if (!id) return emptyMessages
@@ -217,7 +209,7 @@ export function MessageTimeline(props: MessageTimelineProps) {
   const sessionBrief = createMemo(() => {
     const id = sessionID()
     if (!id || sync().session.history.more(id)) return
-    const first = sessionMessages().find((message) => message.role === "user")
+    const first = props.messages.find((message) => message.role === "user")
     if (!first) return
     return getMsgParts(first.id)
       .flatMap((part) => (part.type === "text" && !part.synthetic ? part.text.split(/\r?\n/) : []))
@@ -225,7 +217,7 @@ export function MessageTimeline(props: MessageTimelineProps) {
       .find((line) => !!line)
   })
   const projection = createTimelineProjection({
-    messages: sessionMessages,
+    messages: () => props.messages,
     userMessages: () => props.userMessages,
     sessionMessages: projectedMessages,
     parts: getMsgParts,
