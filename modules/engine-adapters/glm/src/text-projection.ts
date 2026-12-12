@@ -400,7 +400,7 @@ export function make(options: {
           evidence.key.sessionId !== options.sessionId || evidence.key.commandId !== options.commandId ||
           (evidence.acknowledgement !== "accepted" && evidence.acknowledgement !== "duplicate") ||
           !("receipt" in evidence) || evidence.receipt?.type !== "inputAccepted" ||
-          evidence.receipt.input.delivery !== "startNow" || evidence.turn?.turnId !== state.turnId ||
+          evidence.receipt.input.delivery !== "startNow" || !evidence.turn || evidence.turn.turnId !== state.turnId ||
           evidence.turn.state !== "completedSuccess") {
         unavailable = true
         return invalid()

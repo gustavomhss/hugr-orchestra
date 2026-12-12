@@ -52,7 +52,7 @@ export function mcpServers(input: readonly McpServer[]): McpServer[] {
     const headers = new Set<string>()
     return {
       name: server.name, type: "http", url: server.url,
-      headers: server.headers.map((header) => {
+      headers: server.headers.map((header: McpServer["headers"][number]) => {
         if (!/^[A-Za-z0-9-]+$/.test(header.name) || headers.has(header.name.toLowerCase()) ||
             typeof header.value !== "string" || header.value.length > 8192 || /[\r\n\x00]/.test(header.value))
           throw new Error("Invalid ZCode MCP header")
