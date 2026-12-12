@@ -6,6 +6,7 @@ import { Server } from "@modelcontextprotocol/sdk/server/index.js"
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js"
 import { CallToolRequestSchema, ListToolsRequestSchema, type CallToolResult } from "@modelcontextprotocol/sdk/types.js"
 import { ExecutionHost } from "@orchestra/core/session/runner"
+import type { ToolContent } from "@orchestra/llm"
 import { Effect } from "effect"
 
 type Turn = Pick<ExecutionHost.Turn, "session" | "tools" | "execute" | "terminal">
@@ -36,7 +37,6 @@ export function open(turn: Turn, options: { readonly governed: ReturnType<typeof
     const server = new Server({ name: "orchestra", version: "0.0.0" }, { capabilities: { tools: {} } })
     const transport = new WebStandardStreamableHTTPServerTransport({
       sessionIdGenerator: randomUUID,
-      enableJsonResponse: true,
       maxRequestBodySize: BODY_BYTES,
     })
 
@@ -168,7 +168,7 @@ function refused(text: string): CallToolResult {
 function output(settlement: Effect.Success<ReturnType<Turn["execute"]>>): CallToolResult {
   const result = settlement.result
   const content: CallToolResult["content"] = result.type === "content"
-    ? result.value.map((part) => {
+    ? result.value.map((part: ToolContent) => {
       if (part.type !== "text") throw new Error("Tool media delivery is not qualified for this bridge.")
       return { type: "text", text: part.text }
     })

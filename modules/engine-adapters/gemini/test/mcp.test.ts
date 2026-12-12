@@ -26,7 +26,7 @@ test("Gemini MCP lists the current tools and refuses calls before handoff or out
     const { client } = yield* connect(owner.descriptor)
     const listed = yield* Effect.promise(() => client.listTools())
     expect(listed.tools.map((tool) => tool.name)).toEqual(["echo", "maestro_run"])
-    expect(listed.tools[0]?.inputSchema).toEqual(definition("echo").inputSchema)
+    expect(listed.tools[0]?.inputSchema).toEqual({ ...definition("echo").inputSchema, type: "object" })
     expect((yield* Effect.promise(() => client.callTool({ name: "echo", arguments: { text: "too early" } }))).isError).toBe(true)
     expect(calls).toEqual([])
 
