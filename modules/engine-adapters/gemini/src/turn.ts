@@ -10,9 +10,14 @@ import { LLMEvent } from "@orchestra/llm"
 import { Cause, Effect, Queue, Stream } from "effect"
 import { GeminiProcess } from "./process"
 import { GeminiMcp } from "./mcp"
+import { GeminiInstructionProfile } from "./instruction-profile"
 
-type Turn = HostedText.Turn & Pick<ExecutionHost.Turn, "model">
-type Options = Omit<GeminiProcess.Options, "resumeID" | "onUpdate" | "mcpServers" | "model" | "thoughtLevel"> & {
+type Turn = HostedText.Turn & Pick<ExecutionHost.Turn, "model"> & {
+  readonly session?: Pick<ExecutionHost.Turn["session"], "id">
+}
+type Options = Omit<GeminiProcess.Options, "resumeID" | "onUpdate" | "mcpServers" | "model" | "thoughtLevel" | "instructionProfile"> & {
+  /** Private file-source composition only; native discovery and aggregate rules budgeting remain unqualified. */
+  readonly instructionProfile?: GeminiInstructionProfile.Options
   /** Trusted translation only; the runner's model is the requested identity. */
   readonly mapping: {
     readonly canonical: ModelV2.Ref
@@ -39,15 +44,17 @@ function ready(value: unknown) {
   const sessionId = state.sessionId
   if (sessionId !== undefined && (typeof sessionId !== "string" || !sessionId.trim()))
     throw new Error("Gemini qualification session identity is invalid")
-  if (sessionId === undefined && (state.delivery !== undefined || state.delivered !== undefined || state.contextHash !== undefined))
+  if (sessionId === undefined && (state.delivery !== undefined || state.delivered !== undefined || state.contextHash !== undefined ||
+      state.instructionProfile !== undefined))
     throw new Error("Gemini delivery state has no native conversation identity")
   return { state, sessionId }
 }
 
 /**
  * Internal fixture qualification seam, NOT a registered ExecutionHost or an authenticated product entrypoint.
- * ACP user-text is not an authoritative system channel. This text envelope proves delivery only; native
- * tool governance, system instruction semantics, native compaction and entitlement require separate evidence.
+ * Default ACP user-text is not an authoritative system channel. An opt-in auxiliary workspace projects
+ * instructions separately through native rule discovery; neither path proves authenticated vendor delivery.
+ * Native tool governance, aggregate rules budgeting, native compaction and entitlement need separate evidence.
  * The pending delivery record lives in the existing host metadata namespace and describes uncertain native
  * acceptance, not a replacement runner recovery journal. It has no automatic release or retry operation.
  */
@@ -57,11 +64,26 @@ export function run(turn: Turn, options: Options, emit: (event: LLMEvent) => voi
 
 function execute(turn: Turn, captured: ReturnType<typeof capture>, emit: (event: LLMEvent) => void, tools?: Tools) {
   return Effect.gen(function* () {
-    if (!captured.selected) return yield* Effect.fail(new Error("Exact Gemini model selection is unavailable"))
+    const selected = captured.selected
+    if (!selected) return yield* Effect.fail(new Error("Exact Gemini model selection is unavailable"))
     const stored = yield* turn.state.get
     const { state, sessionId } = yield* Effect.try({ try: () => ready(stored), catch: (cause) => cause })
-    const { prompt, delivery } = yield* Effect.try({
-      try: () => HostedText.prepare(turn, state, "Gemini ACP"),
+    const instructionProfile = yield* Effect.try({
+      try: () => {
+        const profile = captured.instructionProfile ? GeminiInstructionProfile.snap(
+          captured.instructionProfile, captured.coreSessionID,
+          { ...captured.invocation, canonical: captured.canonical, native: selected },
+        ) : undefined
+        if (sessionId !== undefined && (profile
+          ? state.instructionProfile !== GeminiInstructionProfile.binding(profile, sessionId)
+          : state.instructionProfile !== undefined))
+          throw new Error("Gemini instruction profile changed for the existing native conversation")
+        return profile
+      },
+      catch: (cause) => cause,
+    })
+    const { prompt, delivery, instructions } = yield* Effect.try({
+      try: () => HostedText.prepare(turn, state, "Gemini ACP", { separateInstructions: instructionProfile !== undefined }),
       catch: (cause) => cause,
     })
     const attempt = randomUUID()
@@ -75,12 +97,14 @@ function execute(turn: Turn, captured: ReturnType<typeof capture>, emit: (event:
     }
     // A normal scoped return alone is not a receipt: require a valid terminal output, then persist acceptance.
     const accepted = yield* Effect.scoped(Effect.gen(function* () {
+      if (instructionProfile) yield* GeminiInstructionProfile.open(instructionProfile, instructions!)
       const mcp = tools ? yield* GeminiMcp.open(tools.turn, { governed: tools.governed }) : undefined
       let nativeSessionID: string | undefined
       return yield* GeminiProcess.withSession({
         // Only the captured mapping supplies selectors; residual caller fields cannot override it.
         ...captured.invocation,
-        ...captured.selected,
+        ...selected,
+        instructionProfile,
         resumeID: sessionId,
         mcpServers: mcp ? [mcp.descriptor] : [],
         onUpdate: (notification) => {
@@ -101,7 +125,10 @@ function execute(turn: Turn, captured: ReturnType<typeof capture>, emit: (event:
           const latest = ready(current)
           if (JSON.stringify(latest.state) !== JSON.stringify(state))
             throw new Error("Gemini delivery state changed before handoff")
-          return { ...latest.state, sessionId: session.id, pendingDelivery: attempt }
+          return {
+            ...latest.state, sessionId: session.id, pendingDelivery: attempt,
+            ...(instructionProfile ? { instructionProfile: GeminiInstructionProfile.binding(instructionProfile, session.id) } : {}),
+          }
         })
         const projection = AcpOutput.make({ sessionID: session.id, blockPrefix: attempt, emit: projected })
         output = projection
@@ -203,6 +230,9 @@ function capture(turn: Turn, options: Options) {
   return {
     selected: selection(turn.model, options.mapping),
     invocation: { executable: options.executable, cwd: options.cwd, env: { ...options.env } },
+    coreSessionID: turn.session?.id,
+    canonical: turn.model ? { ...turn.model } : undefined,
+    instructionProfile: options.instructionProfile ? { root: options.instructionProfile.root } : undefined,
   }
 }
 
@@ -222,4 +252,3 @@ function identity(value: unknown): value is string {
   return typeof value === "string" && value.length > 0 && value.length <= 512 &&
     value === value.trim() && !/[\x00-\x1f\x7f]/.test(value)
 }
-

@@ -1,5 +1,7 @@
 import { expect } from "bun:test"
-import { existsSync } from "node:fs"
+import { existsSync, readFileSync } from "node:fs"
+import { readFile, writeFile } from "node:fs/promises"
+import path from "node:path"
 import { AgentV2 } from "@orchestra/core/agent"
 import { Database } from "@orchestra/core/database/database"
 import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
@@ -13,6 +15,7 @@ import { ExecutionHost } from "@orchestra/core/session/runner"
 import { SessionRunnerModel } from "@orchestra/core/session/runner/model"
 import { SkillGuidance } from "@orchestra/core/skill/guidance"
 import { SystemContext } from "@orchestra/core/system-context"
+import { SystemContextRegistry } from "@orchestra/core/system-context/registry"
 import { ToolRegistry } from "@orchestra/core/tool/registry"
 import { Tool } from "@orchestra/core/tool/tool"
 import { Harness } from "@orchestra/core/test/session-runner-harness"
@@ -20,6 +23,7 @@ import { expectSpawn } from "@orchestra/core/test/fixture/omni-expect"
 import { LLMClient, LLMError, TransportReason, type LLMClientShape } from "@orchestra/llm"
 import { Deferred, Effect, Exit, Fiber, Layer, Schema, Stream } from "effect"
 import { GeminiHost } from "../src/host"
+import { GeminiInstructionProfile } from "../src/instruction-profile"
 import { GeminiTurn } from "../src/turn"
 import { fixture, gone } from "./fixture/process"
 import { mapping, ref } from "./fixture/selection"
@@ -28,7 +32,7 @@ const providerID = ref.providerID
 const account = { observe: Effect.succeed(ExecutionHost.UNKNOWN_ACCOUNT), login: "unsupported" } as const
 const privateHost = GeminiHost.make(account, providerID)
 const profile = ["stream", "cancel", "session-identity", "context-delivery", "resume", "model-selection", "reasoning-selection"] as const
-const observations = { spawns: 0 }
+const observations = { spawns: 0, instructionReceipts: 0 }
 // Count calls to the real process service; every spawn still uses AppProcess/Omni.
 const processes = Layer.effect(AppProcess.Service, Effect.gen(function* () {
   const actual = yield* AppProcess.Service
@@ -44,6 +48,7 @@ const id = "fixture-gemini-runner"
 const stateKey = "fixtureGeminiRunner"
 const seat = AgentV2.ID.make("fixture-gemini-seat")
 let peer: Awaited<ReturnType<typeof fixture>> | undefined
+let instructionProfile: GeminiInstructionProfile.Options | undefined
 const counters = { turns: 0, native: 0, resolves: 0 }
 const toolExecutions: string[] = []
 let toolBarrier: { entered: Deferred.Deferred<void>; release: Deferred.Deferred<void> } | undefined
@@ -65,8 +70,8 @@ const witness: ExecutionHost.Interface = {
     expect(turn.model).toEqual(ref)
     const active = peer
     if (!active) return yield* Effect.die("Fixture peer not selected")
-    return GeminiTurn.stream(turn, {
-      executable: active.executable, cwd: active.directory, env: active.env, mapping,
+    return GeminiTurn.stream(observeInstructionCleanup(turn, active), {
+      executable: active.executable, cwd: active.directory, env: active.env, mapping, instructionProfile,
     }).pipe(
       Stream.provide(processes),
       Stream.mapError(() => new LLMError({
@@ -89,8 +94,8 @@ const mcpWitness: ExecutionHost.Interface = {
     expect(turn.model).toEqual(ref)
     const active = peer
     if (!active) return yield* Effect.die("Fixture peer not selected")
-    return GeminiTurn.streamWithTools(turn, {
-      executable: active.executable, cwd: active.directory, env: active.env, mapping,
+    return GeminiTurn.streamWithTools(observeInstructionCleanup(turn, active), {
+      executable: active.executable, cwd: active.directory, env: active.env, mapping, instructionProfile,
     }, mcpGoverned).pipe(
       Stream.provide(processes),
       Stream.mapError(() => new LLMError({
@@ -138,9 +143,11 @@ const it = Harness.make({
 const setup = (engine: string) => Effect.gen(function* () {
   counters.turns = counters.native = counters.resolves = 0
   observations.spawns = 0
+  observations.instructionReceipts = 0
   toolExecutions.length = 0
   toolBarrier = undefined
   peer = undefined
+  instructionProfile = undefined
   yield* Harness.setup
   const agents = yield* AgentV2.Service
   yield* agents.transform((draft) => draft.update(seat, (agent) => {
@@ -158,6 +165,171 @@ const usePeer = (mode: string) => Effect.acquireRelease(
   Effect.promise(() => fixture(mode)),
   (owned) => Effect.promise(() => owned[Symbol.asyncDispose]()),
 )
+
+const useInstructions = (active: Awaited<ReturnType<typeof fixture>>) => Effect.gen(function* () {
+  instructionProfile = active.instructionProfile
+  const agents = yield* AgentV2.Service
+  yield* agents.transform((draft) => draft.update(seat, (agent) => { agent.system = "Scoped Gemini fixture instructions" }))
+})
+
+function observeInstructionCleanup(turn: ExecutionHost.Turn, active: Awaited<ReturnType<typeof fixture>>) {
+  if (!instructionProfile) return turn
+  const configured = GeminiInstructionProfile.snap(instructionProfile, turn.session.id, {
+    executable: active.executable, cwd: active.directory, canonical: turn.model, native: mapping.native,
+  })
+  return {
+    ...turn,
+    state: {
+      get: turn.state.get,
+      update: (fn: Parameters<typeof turn.state.update>[0]) => turn.state.update((current) => {
+        const next = fn(current)
+        const before = current as Record<string, unknown> | undefined
+        const after = next as Record<string, unknown>
+        if (before?.pendingDelivery !== undefined && after.pendingDelivery === undefined) {
+          // Observe the real Core metadata write, not an emitted terminal or a helper receipt.
+          expect(existsSync(configured.file)).toBe(false)
+          expect(gone(Number(readFileSync(active.env.FIXTURE_PID_FILE, "utf8")))).toBe(true)
+          observations.instructionReceipts++
+        }
+        return next
+      }),
+    },
+  }
+}
+
+it.live.skipIf(process.platform !== "linux")("Gemini real runner updates the owned rule source on exact cold resume and joins cleanup before acknowledgment", () => Effect.gen(function* () {
+  expectSpawn(import.meta.path)
+  const sessions = yield* setup(id)
+  const { db } = yield* Database.Service
+  const state = ExecutionHost.state(db, Harness.sessionID, stateKey)
+  const active = yield* usePeer("normal")
+  peer = active
+  yield* useInstructions(active)
+  yield* Effect.addFinalizer(() => sessions.interrupt(Harness.sessionID).pipe(Effect.asVoid))
+  const originalEnv = { ...active.env }
+  const projectRules = path.join(active.directory, "AGENTS.md")
+  yield* Effect.promise(() => writeFile(projectRules, "Independent project rules remain unchanged"))
+  const agents = yield* AgentV2.Service
+  const registry = yield* SystemContextRegistry.Service
+  const context = { value: "version-a" }
+  const key = SystemContext.Key.make("fixture/gemini-instructions")
+  yield* registry.register({ key, load: Effect.succeed(SystemContext.make({
+    key, codec: Schema.String, load: Effect.sync(() => context.value),
+    baseline: (value) => `GEMINI_BASELINE:${value}`,
+    update: (previous, value) => `GEMINI_DELTA:${previous}->${value}`,
+  })) })
+  yield* agents.transform((draft) => draft.update(seat, (agent) => { agent.system = "GEMINI_SEAT:first" }))
+  const first = yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "First isolated Gemini input" }), resume: false })
+  yield* sessions.resume(Harness.sessionID)
+  const initial = (yield* Effect.promise(active.profiles))[0]!
+  expect(initial.text).toContain("GEMINI_SEAT:first")
+  expect(initial.text).toContain("GEMINI_BASELINE:version-a")
+  expect(initial.text).not.toContain("GEMINI_DELTA:")
+  expect(existsSync(initial.file)).toBe(false)
+  const saved = yield* state.get
+  expect(saved).toMatchObject({ instructionProfile: expect.stringMatching(/^[a-f0-9]{64}$/) })
+  expect(saved).not.toHaveProperty("pendingDelivery")
+  expect(observations.instructionReceipts).toBe(1)
+
+  context.value = "version-b"
+  yield* agents.transform((draft) => draft.update(seat, (agent) => { agent.system = "GEMINI_SEAT:updated" }))
+  const second = yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "Second isolated Gemini input" }), resume: false })
+  yield* sessions.resume(Harness.sessionID)
+  const refreshed = (yield* Effect.promise(active.profiles))[1]!
+  expect(refreshed.file).toBe(initial.file)
+  expect(refreshed.text).toContain("GEMINI_SEAT:updated")
+  expect(refreshed.text).not.toContain("GEMINI_SEAT:first")
+  expect(refreshed.text).toContain("GEMINI_BASELINE:version-a")
+  expect(refreshed.text).toContain("GEMINI_DELTA:version-a->version-b")
+
+  // Every cold process needs the complete current projection even after its delta was acknowledged.
+  const third = yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "Retain current Gemini context" }), resume: false })
+  yield* sessions.resume(Harness.sessionID)
+  const profiles = yield* Effect.promise(active.profiles)
+  expect(profiles).toHaveLength(3)
+  expect(profiles[2]!.text).toBe(refreshed.text)
+  expect(profiles.every((entry) => entry.file === initial.file && entry.cwd === active.directory && !existsSync(entry.file))).toBe(true)
+  expect(profiles.map((entry) => entry.args)).toEqual(Array.from({ length: 3 }, () => ["acp", "--add-dir", initial.directory]))
+  expect(profiles.map((entry) => entry.sessionId)).toEqual(Array.from({ length: 3 }, () => "fixture-process-conversation"))
+  expect(yield* Effect.promise(() => readFile(projectRules, "utf8"))).toBe("Independent project rules remain unchanged")
+  expect(active.env).toEqual(originalEnv)
+  const requests = yield* Effect.promise(active.requests)
+  expect(requests.filter((request) => request.method === "session/new" || request.method === "session/resume")
+    .map((request) => [request.method, request.params.cwd, request.params.sessionId])).toEqual([
+    ["session/new", active.directory, undefined],
+    ["session/resume", active.directory, "fixture-process-conversation"],
+    ["session/resume", active.directory, "fixture-process-conversation"],
+  ])
+  const prompts = requests.filter((request) => request.method === "session/prompt")
+  expect(prompts.map((request) => JSON.parse(request.params.prompt[0].text).history
+    .filter((entry: { type: string }) => entry.type === "user").map((entry: { id: string }) => entry.id)))
+    .toEqual([[first.id], [second.id], [third.id]])
+  for (const request of prompts) {
+    const envelope = JSON.parse(request.params.prompt[0].text)
+    expect(envelope).not.toHaveProperty("seatInstructions")
+    expect(envelope).not.toHaveProperty("context")
+    expect(request.params.prompt[0].text).not.toContain("GEMINI_")
+  }
+  const pids = yield* Effect.promise(active.pids)
+  expect(new Set(pids).size).toBe(3)
+  expect(pids.every(gone)).toBe(true)
+  expect(observations).toEqual({ spawns: 3, instructionReceipts: 3 })
+  expect((yield* state.get) as { instructionProfile: string }).toMatchObject({ instructionProfile: (saved as { instructionProfile: string }).instructionProfile })
+  expect(yield* state.get).not.toHaveProperty("pendingDelivery")
+  expect(yield* ExecutionHost.state(db, Harness.sessionID, GeminiHost.STATE_KEY).get).toBeUndefined()
+}), 60_000)
+
+;([true, false] as const).forEach((initiallyEnabled) => {
+  it.live.skipIf(process.platform !== "linux")(`Gemini existing conversation refuses instruction profile changes (initially ${initiallyEnabled ? "enabled" : "disabled"})`, () => Effect.gen(function* () {
+    expectSpawn(import.meta.path)
+    const sessions = yield* setup(id)
+    const { db } = yield* Database.Service
+    const state = ExecutionHost.state(db, Harness.sessionID, stateKey)
+    const active = yield* usePeer("normal")
+    peer = active
+    if (initiallyEnabled) yield* useInstructions(active)
+    yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "Bind the native Gemini conversation" }), resume: false })
+    yield* sessions.resume(Harness.sessionID)
+    const saved = yield* state.get
+    const requests = yield* Effect.promise(active.requests)
+    yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "Keep the instruction source identity" }), resume: false })
+    const replacements = initiallyEnabled
+      ? [undefined, { root: `${active.instructionProfile.root}-changed` }]
+      : [active.instructionProfile]
+    for (const replacement of replacements) {
+      instructionProfile = replacement
+      expect(Exit.isFailure(yield* sessions.resume(Harness.sessionID).pipe(Effect.exit))).toBe(true)
+      expect(yield* state.get).toEqual(saved)
+      expect(yield* Effect.promise(active.requests)).toEqual(requests)
+      expect(observations.spawns).toBe(1)
+      expect(existsSync(`${active.instructionProfile.root}-changed`)).toBe(false)
+    }
+    expect(gone(yield* Effect.promise(active.pid))).toBe(true)
+  }), 60_000)
+})
+
+;(["24,000-byte", "include", "file-reference"] as const).forEach((failure) => {
+  it.live.skipIf(process.platform !== "linux")(`Gemini ${failure} rule refusal occurs before process creation or uncertain handoff`, () => Effect.gen(function* () {
+    const sessions = yield* setup(id)
+    const { db } = yield* Database.Service
+    const state = ExecutionHost.state(db, Harness.sessionID, stateKey)
+    const active = yield* usePeer("normal")
+    peer = active
+    yield* useInstructions(active)
+    const agents = yield* AgentV2.Service
+    yield* agents.transform((draft) => draft.update(seat, (agent) => {
+      agent.system = failure === "24,000-byte" ? "é".repeat(12_001)
+        : failure === "include" ? "@[rules](../shared.md)" : "Read @src/config.ts"
+    }))
+    const input = yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "Preserve this Gemini input" }), resume: false })
+    expect(Exit.isFailure(yield* sessions.resume(Harness.sessionID).pipe(Effect.exit))).toBe(true)
+    expect(yield* state.get).toBeUndefined()
+    expect(observations).toEqual({ spawns: 0, instructionReceipts: 0 })
+    expect(existsSync(active.instructionProfile.root)).toBe(false)
+    expect(existsSync(active.env.FIXTURE_PID_FILE)).toBe(false)
+    expect(yield* SessionInput.find(db, input.id)).toMatchObject({ id: input.id })
+  }), 30_000)
+})
 
 it.live.skipIf(process.platform !== "linux")("real runner settles the ACP peer's MCP call once and returns its Core result", () => Effect.gen(function* () {
   expectSpawn(import.meta.path)
@@ -295,7 +467,7 @@ it.live.skipIf(process.platform !== "linux")("real runner persists Gemini fixtur
   expect(yield* ExecutionHost.state(db, Harness.sessionID, GeminiHost.STATE_KEY).get).toBeUndefined()
 }), 60_000)
 
-it.live.skipIf(process.platform !== "linux")("real runner publishes Gemini text before the peer releases its terminal receipt", () => Effect.gen(function* () {
+it.live.skipIf(process.platform !== "linux")("real runner keeps the Gemini instruction file while text is live and closes it before the terminal receipt", () => Effect.gen(function* () {
   expectSpawn(import.meta.path)
   const sessions = yield* setup(id)
   const { db } = yield* Database.Service
@@ -303,6 +475,7 @@ it.live.skipIf(process.platform !== "linux")("real runner publishes Gemini text 
   const state = ExecutionHost.state(db, Harness.sessionID, stateKey)
   const active = yield* usePeer("hold")
   peer = active
+  yield* useInstructions(active)
   yield* Effect.addFinalizer(() => sessions.interrupt(Harness.sessionID).pipe(Effect.asVoid))
   // Acquire the actual Core subscription before starting the runner. The barrier is not the
   // adapter's emit callback; Text.Delta is live publication, while Text.Ended is durable.
@@ -313,6 +486,9 @@ it.live.skipIf(process.platform !== "linux")("real runner publishes Gemini text 
   const running = yield* sessions.resume(Harness.sessionID).pipe(Effect.exit, Effect.forkChild)
   const partial = yield* published.pipe(Effect.timeout("10 seconds"))
   expect(partial.map((event) => event.data.delta)).toEqual(["fixture answer"])
+  const source = (yield* Effect.promise(active.profiles))[0]!
+  expect(existsSync(source.file)).toBe(true)
+  expect(observations.instructionReceipts).toBe(0)
   expect((yield* sessions.active).has(Harness.sessionID)).toBe(true)
   expect(gone(yield* Effect.promise(active.pid))).toBe(false)
   expect(yield* state.get).toMatchObject({ sessionId: "fixture-process-conversation", pendingDelivery: expect.any(String) })
@@ -322,6 +498,8 @@ it.live.skipIf(process.platform !== "linux")("real runner publishes Gemini text 
 
   yield* Effect.promise(active.release)
   expect(Exit.isSuccess(yield* Fiber.join(running))).toBe(true)
+  expect(existsSync(source.file)).toBe(false)
+  expect(observations.instructionReceipts).toBe(1)
   expect((yield* SessionInput.find(db, input.id))?.promotedSeq).toEqual(expect.any(Number))
   expect(yield* state.get).toMatchObject({
     sessionId: "fixture-process-conversation", delivery: { version: 1, through: expect.any(Number), exceptions: [] },
@@ -340,7 +518,7 @@ it.live.skipIf(process.platform !== "linux")("real runner publishes Gemini text 
 }), 60_000)
 
 ;(["exit", "cancel"] as const).forEach((mode) => {
-  it.live.skipIf(process.platform !== "linux")(`real runner preserves uncertain Gemini delivery after peer ${mode} without respawning or replay`, () => Effect.gen(function* () {
+  it.live.skipIf(process.platform !== "linux")(`real runner cleans the Gemini rule source after peer ${mode} and preserves uncertain delivery without replay`, () => Effect.gen(function* () {
     expectSpawn(import.meta.path)
     const sessions = yield* setup(id)
     const { db } = yield* Database.Service
@@ -348,6 +526,7 @@ it.live.skipIf(process.platform !== "linux")("real runner publishes Gemini text 
     const state = ExecutionHost.state(db, Harness.sessionID, stateKey)
     const active = yield* usePeer(mode)
     peer = active
+    yield* useInstructions(active)
     // Register after the fixture so exceptional test cleanup joins the runner before removing its files.
     yield* Effect.addFinalizer(() => sessions.interrupt(Harness.sessionID).pipe(Effect.asVoid))
     const published = yield* Stream.toPull(events.subscribe(SessionEvent.Text.Delta).pipe(
@@ -359,6 +538,7 @@ it.live.skipIf(process.platform !== "linux")("real runner publishes Gemini text 
       // The Core has published the partial response while the peer still holds its terminal.
       const partial = yield* published.pipe(Effect.timeout("10 seconds"))
       expect(partial.map((event) => event.data.delta)).toEqual(["fixture answer"])
+      expect((yield* Effect.promise(active.profiles)).every((entry) => existsSync(entry.file))).toBe(true)
       expect(gone(yield* Effect.promise(active.pid))).toBe(false)
       expect((yield* sessions.active).has(Harness.sessionID)).toBe(true)
       const handed = yield* state.get
@@ -369,6 +549,8 @@ it.live.skipIf(process.platform !== "linux")("real runner publishes Gemini text 
     }
     const failed = yield* Fiber.join(running)
     expect(Exit.isFailure(failed)).toBe(true)
+    expect((yield* Effect.promise(active.profiles)).every((entry) => !existsSync(entry.file))).toBe(true)
+    expect(observations.instructionReceipts).toBe(0)
     expect((yield* SessionInput.find(db, input.id))?.promotedSeq).toEqual(expect.any(Number))
     const pending = yield* state.get
     expect(pending).toMatchObject({ sessionId: "fixture-process-conversation", pendingDelivery: expect.any(String) })
@@ -411,4 +593,3 @@ it.live("the actual unqualified Gemini descriptor keeps the input pending in the
   expect(yield* ExecutionHost.state(db, Harness.sessionID, GeminiHost.STATE_KEY).get).toBeUndefined()
   expect(counters).toEqual({ turns: 0, native: 0, resolves: 0 })
 }), 30_000)
-

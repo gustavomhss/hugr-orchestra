@@ -153,7 +153,7 @@ const setup = (mode: string) => Effect.gen(function* () {
   return { sessions, active }
 })
 
-it.live.skipIf(process.platform !== "linux")("GLM isolated profile preserves canonical context across fresh processes and removes instructions after each turn", () => Effect.gen(function* () {
+it.live.skipIf(process.platform !== "linux")("GLM isolated profile preserves canonical context and removes both owned sources after each turn", () => Effect.gen(function* () {
   expectSpawn(import.meta.path)
   const { sessions, active } = yield* setup("normal")
   instructionProfile = active.instructionProfile
@@ -204,6 +204,7 @@ it.live.skipIf(process.platform !== "linux")("GLM isolated profile preserves can
   expect(profiles[2]!.text.split("CANONICAL_DELTA:version-a->version-b")).toHaveLength(2)
   expect(profiles[2]!.text).toContain("CANONICAL_SEAT:updated")
   expect(profiles.every((entry) => entry.cwd === active.directory && !existsSync(entry.file))).toBe(true)
+  expect(profiles.every((entry) => !existsSync(path.join(entry.home, ".zcode", "cli", "config.json")))).toBe(true)
   expect(existsSync(active.instructionProfile.credentialsFile)).toBe(false)
   expect(existsSync(active.instructionProfile.builtinProviderConfig)).toBe(false)
   expect(existsSync(active.instructionProfile.personalProviderConfig)).toBe(false)
@@ -226,7 +227,7 @@ it.live.skipIf(process.platform !== "linux")("GLM isolated profile preserves can
   yield* Effect.forEach(descriptors(requests), closed)
 }), 60_000)
 
-;(["relative", "oversize", "occupied"] as const).forEach((failure) => {
+;(["relative", "oversize", "occupied", "config-occupied"] as const).forEach((failure) => {
   it.live.skipIf(process.platform !== "linux")(`GLM ${failure} instruction profile fails before handoff and preserves input for corrected setup`, () => Effect.gen(function* () {
     expectSpawn(import.meta.path)
     const { sessions, active } = yield* setup("normal")
@@ -241,9 +242,11 @@ it.live.skipIf(process.platform !== "linux")("GLM isolated profile preserves can
     if (failure === "oversize") yield* agents.transform((draft) => draft.update(seat, (agent) => {
       agent.system = "é".repeat(ZCodeInstructionProfile.MAX_INSTRUCTION_BYTES / 2 + 1)
     }))
-    if (failure === "occupied") yield* Effect.promise(async () => {
-      await mkdir(path.dirname(configured.file), { recursive: true })
-      await writeFile(configured.file, "EXISTING_OWNER_INSTRUCTIONS")
+    const collision = failure === "occupied" ? { file: configured.file, text: "EXISTING_OWNER_INSTRUCTIONS" }
+      : failure === "config-occupied" ? { file: configured.configFile, text: "EXISTING_OWNER_CONFIGURATION" } : undefined
+    if (collision) yield* Effect.promise(async () => {
+      await mkdir(path.dirname(collision.file), { recursive: true })
+      await writeFile(collision.file, collision.text)
     })
     const first = yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "Retain this input before instruction setup" }), resume: false })
     expect(Exit.isFailure(yield* sessions.resume(Harness.sessionID).pipe(Effect.exit))).toBe(true)
@@ -253,10 +256,12 @@ it.live.skipIf(process.platform !== "linux")("GLM isolated profile preserves can
     expect(yield* Effect.promise(active.profiles)).toEqual([])
     expect(existsSync(active.env.FIXTURE_PID_FILE)).toBe(false)
     expect(yield* SessionInput.find(db, first.id)).toMatchObject({ id: first.id })
-    if (failure === "occupied") {
-      expect(yield* Effect.promise(() => readFile(configured.file, "utf8"))).toBe("EXISTING_OWNER_INSTRUCTIONS")
-      yield* Effect.promise(() => unlink(configured.file))
-    } else expect(existsSync(configured.file)).toBe(false)
+    if (collision) {
+      expect(yield* Effect.promise(() => readFile(collision.file, "utf8"))).toBe(collision.text)
+      yield* Effect.promise(() => unlink(collision.file))
+    }
+    expect(existsSync(configured.file)).toBe(false)
+    expect(existsSync(configured.configFile)).toBe(false)
 
     instructionProfile = active.instructionProfile
     yield* agents.transform((draft) => draft.update(seat, (agent) => { agent.system = "CORRECTED_PROFILE_INSTRUCTIONS" }))
@@ -266,6 +271,7 @@ it.live.skipIf(process.platform !== "linux")("GLM isolated profile preserves can
     expect(profiles).toHaveLength(1)
     expect(profiles[0]!.text).toContain("CORRECTED_PROFILE_INSTRUCTIONS")
     expect(existsSync(configured.file)).toBe(false)
+    expect(existsSync(configured.configFile)).toBe(false)
     expect(counters.spawns).toBe(1)
     expect((yield* Effect.promise(active.pids)).every(processGone)).toBe(true)
     const requests = yield* Effect.promise(active.requests)
@@ -303,6 +309,53 @@ it.live.skipIf(process.platform !== "linux")("GLM bound instruction profile refu
   yield* Effect.forEach(descriptors(requests), closed)
 }), 60_000)
 
+it.live.skipIf(process.platform !== "linux")("GLM v1 isolated conversation refuses native-policy migration before files or handoff", () => Effect.gen(function* () {
+  expectSpawn(import.meta.path)
+  const { sessions, active } = yield* setup("normal")
+  instructionProfile = active.instructionProfile
+  yield* Effect.promise(() => active.expectProfile(true))
+  const { db } = yield* Database.Service
+  const state = ExecutionHost.state(db, Harness.sessionID, stateKey)
+  yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "Establish the existing native conversation" }), resume: false })
+  yield* sessions.resume(Harness.sessionID)
+  const saved = yield* state.get
+  const requests = yield* Effect.promise(active.requests)
+  const profiles = yield* Effect.promise(active.profiles)
+  const configured = ZCodeInstructionProfile.snap(active.instructionProfile, active.env, Harness.sessionID, sessionId,
+    { workspacePath: active.directory, workspaceKey: active.directory })
+  // Persist the historical v1 recipe, which did not bind native configuration bytes.
+  const paths = {
+    root: path.resolve(active.instructionProfile.root),
+    storageRoot: path.resolve(active.instructionProfile.storageRoot),
+    sessionDatabase: path.resolve(active.instructionProfile.sessionDatabase),
+    credentialsFile: path.resolve(active.instructionProfile.credentialsFile),
+    builtinProviderConfig: path.resolve(active.instructionProfile.builtinProviderConfig),
+    personalProviderConfig: path.resolve(active.instructionProfile.personalProviderConfig),
+  }
+  const scope = [Harness.sessionID, sessionId, active.directory, active.directory]
+  const legacy = { ...(saved as Record<string, unknown>), instructionProfile: createHash("sha256")
+    .update(JSON.stringify({ version: 1, configuration: "isolated", paths, scope })).digest("hex") }
+  expect(configured.identity).not.toBe(legacy.instructionProfile)
+  expect(configured.home).toBe(path.join(paths.root, createHash("sha256").update(JSON.stringify(scope)).digest("hex")))
+  yield* state.update(() => legacy)
+  yield* Effect.promise(() => Promise.all([
+    writeFile(configured.file, "PRIOR_OWNER_INSTRUCTIONS"),
+    writeFile(configured.configFile, "PRIOR_OWNER_CONFIGURATION"),
+  ]))
+  const pending = yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "Preserve the old native policy binding" }), resume: false })
+  expect(Exit.isFailure(yield* sessions.resume(Harness.sessionID).pipe(Effect.exit))).toBe(true)
+  expect(transportErrors).toEqual(["ZCode qualification: instruction profile changed for the native conversation"])
+  expect(yield* state.get).toEqual(legacy)
+  expect(yield* Effect.promise(active.requests)).toEqual(requests)
+  expect(yield* Effect.promise(active.profiles)).toEqual(profiles)
+  expect(yield* Effect.promise(() => readFile(configured.file, "utf8"))).toBe("PRIOR_OWNER_INSTRUCTIONS")
+  expect(yield* Effect.promise(() => readFile(configured.configFile, "utf8"))).toBe("PRIOR_OWNER_CONFIGURATION")
+  expect(yield* SessionInput.find(db, pending.id)).toMatchObject({ id: pending.id })
+  expect(counters.spawns).toBe(1)
+  expect((yield* Effect.promise(active.pids)).every(processGone)).toBe(true)
+  yield* Effect.forEach(descriptors(requests), closed)
+}), 60_000)
+
 it.live.skipIf(process.platform !== "linux")("GLM legacy conversation refuses adding an instruction profile before handoff", () => Effect.gen(function* () {
   expectSpawn(import.meta.path)
   const { sessions, active } = yield* setup("normal")
@@ -326,7 +379,7 @@ it.live.skipIf(process.platform !== "linux")("GLM legacy conversation refuses ad
   yield* Effect.forEach(descriptors(requests), closed)
 }), 60_000)
 
-it.live.skipIf(process.platform !== "linux")("GLM cancellation removes isolated instructions after process cleanup and retains the exact pending identity", () => Effect.gen(function* () {
+it.live.skipIf(process.platform !== "linux")("GLM cancellation removes both owned profile sources after process cleanup and retains pending identity", () => Effect.gen(function* () {
   expectSpawn(import.meta.path)
   const { sessions, active } = yield* setup("cancel")
   instructionProfile = active.instructionProfile
@@ -342,6 +395,10 @@ it.live.skipIf(process.platform !== "linux")("GLM cancellation removes isolated 
   const profiles = yield* Effect.promise(active.profiles)
   expect(profiles).toHaveLength(1)
   expect(existsSync(profiles[0]!.file)).toBe(true)
+  const configFile = path.join(profiles[0]!.home, ".zcode", "cli", "config.json")
+  expect(JSON.parse(yield* Effect.promise(() => readFile(configFile, "utf8")))).toEqual({
+    plugins: { enabled: false }, hooks: { enabled: false, events: {} }, features: { mcp: false },
+  })
   expect(yield* state.get).toMatchObject({
     instructionProfile: expect.stringMatching(/^[a-f0-9]{64}$/),
     pendingDelivery: { instructionHash: createHash("sha256").update(profiles[0]!.text).digest("hex") },
@@ -349,6 +406,7 @@ it.live.skipIf(process.platform !== "linux")("GLM cancellation removes isolated 
   yield* sessions.interrupt(Harness.sessionID)
   expect(Exit.isFailure(yield* Fiber.join(running))).toBe(true)
   expect(existsSync(profiles[0]!.file)).toBe(false)
+  expect(existsSync(configFile)).toBe(false)
   expect((yield* Effect.promise(active.pids)).every(processGone)).toBe(true)
   expect(counters.toolFinalizers).toBe(1)
   const pending = yield* state.get
