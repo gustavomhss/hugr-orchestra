@@ -14,7 +14,7 @@ import { SystemContext } from "@orchestra/core/system-context"
 import { Harness } from "@orchestra/core/test/session-runner-harness"
 import { expectSpawn } from "@orchestra/core/test/fixture/omni-expect"
 import { LLMClient, LLMError, LLMEvent, TransportReason, type LLMClientShape } from "@orchestra/llm"
-import { Effect, Exit, Layer, Stream } from "effect"
+import { Effect, Exit, Fiber, Layer, Stream } from "effect"
 import { GeminiHost } from "../src/host"
 import { GeminiTurn } from "../src/turn"
 import { fixture, gone } from "./fixture/process"
@@ -23,7 +23,18 @@ const providerID = ProviderV2.ID.make("fixture-google")
 const account = { observe: Effect.succeed(ExecutionHost.UNKNOWN_ACCOUNT), login: "unsupported" } as const
 const privateHost = GeminiHost.make(account, providerID)
 const profile = ["stream", "cancel", "session-identity", "context-delivery", "resume"] as const
-const processes = AppNodeBuilder.build(AppProcess.node)
+const observations = { spawns: 0, onEvent: undefined as ((event: LLMEvent) => void) | undefined }
+// Count calls to the real process service; every spawn still uses AppProcess/Omni.
+const processes = Layer.effect(AppProcess.Service, Effect.gen(function* () {
+  const actual = yield* AppProcess.Service
+  return AppProcess.Service.of({
+    ...actual,
+    spawn: (command) => Effect.suspend(() => {
+      observations.spawns++
+      return actual.spawn(command)
+    }),
+  })
+})).pipe(Layer.provide(AppNodeBuilder.build(AppProcess.node)))
 const id = "fixture-gemini-runner"
 const stateKey = "fixtureGeminiRunner"
 const seat = AgentV2.ID.make("fixture-gemini-seat")
@@ -45,7 +56,7 @@ const witness: ExecutionHost.Interface = {
     const events: LLMEvent[] = []
     const exit = yield* GeminiTurn.run(turn, {
       executable: active.executable, cwd: active.directory, env: active.env,
-    }, (event) => events.push(event)).pipe(Effect.provide(processes), Effect.exit)
+    }, (event) => { events.push(event); observations.onEvent?.(event) }).pipe(Effect.provide(processes), Effect.exit)
     if (Exit.isFailure(exit)) return Stream.fail(new LLMError({
       module: "GeminiRunnerFixture", method: "stream", reason: new TransportReason({ message: "Fixture delivery failed" }),
     }))
@@ -74,6 +85,8 @@ const it = Harness.make({
 
 const setup = (engine: string) => Effect.gen(function* () {
   counters.turns = counters.native = counters.resolves = 0
+  observations.spawns = 0
+  observations.onEvent = undefined
   peer = undefined
   yield* Harness.setup
   const agents = yield* AgentV2.Service
@@ -134,6 +147,64 @@ it.live.skipIf(process.platform !== "linux")("real runner persists Gemini fixtur
   expect(counters).toEqual({ turns: 2, native: 0, resolves: 0 })
   expect(yield* ExecutionHost.state(db, Harness.sessionID, GeminiHost.STATE_KEY).get).toBeUndefined()
 }), 60_000)
+
+;(["exit", "cancel"] as const).forEach((mode) => {
+  it.live.skipIf(process.platform !== "linux")(`real runner preserves uncertain Gemini delivery after peer ${mode} without respawning or replay`, () => Effect.gen(function* () {
+    expectSpawn(import.meta.path)
+    const sessions = yield* setup(id)
+    const { db } = yield* Database.Service
+    const state = ExecutionHost.state(db, Harness.sessionID, stateKey)
+    const active = yield* usePeer(mode)
+    peer = active
+    // Register after the fixture so exceptional test cleanup joins the runner before removing its files.
+    yield* Effect.addFinalizer(() => sessions.interrupt(Harness.sessionID).pipe(Effect.asVoid))
+    const entered = Promise.withResolvers<void>()
+    observations.onEvent = (event) => { if (LLMEvent.is.textDelta(event)) entered.resolve() }
+    const input = yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "Uncertain runner prompt" }), resume: false })
+    const running = yield* sessions.resume(Harness.sessionID).pipe(Effect.exit, Effect.forkChild)
+    if (mode === "cancel") {
+      // The finite-event witness has received text, but has no terminal response to publish.
+      yield* Effect.promise(() => entered.promise).pipe(Effect.timeout("10 seconds"))
+      expect(gone(yield* Effect.promise(active.pid))).toBe(false)
+      expect((yield* sessions.active).has(Harness.sessionID)).toBe(true)
+      const handed = yield* state.get
+      expect(handed).toMatchObject({ sessionId: "fixture-process-conversation", pendingDelivery: expect.any(String) })
+      yield* sessions.interrupt(Harness.sessionID)
+      expect((yield* sessions.active).has(Harness.sessionID)).toBe(false)
+      expect(yield* state.get).toEqual(handed)
+    }
+    const failed = yield* Fiber.join(running)
+    expect(Exit.isFailure(failed)).toBe(true)
+    expect((yield* SessionInput.find(db, input.id))?.promotedSeq).toEqual(expect.any(Number))
+    const pending = yield* state.get
+    expect(pending).toMatchObject({ sessionId: "fixture-process-conversation", pendingDelivery: expect.any(String) })
+    expect(pending).not.toHaveProperty("delivery")
+    expect(pending).not.toHaveProperty("delivered")
+    const pid = yield* Effect.promise(active.pid)
+    expect(gone(pid)).toBe(true)
+    const requests = yield* Effect.promise(active.requests)
+    expect(requests.map((request) => request.method)).toEqual(["initialize", "session/new", "session/prompt"])
+    const prompt = JSON.parse(requests[2].params.prompt[0].text)
+    expect(prompt.history.filter((message: { type: string }) => message.type === "user").map((message: { id: string }) => message.id)).toEqual([input.id])
+    expect(observations.spawns).toBe(1)
+
+    const next = yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "Retain the next runner prompt" }), resume: false })
+    const refused = yield* sessions.resume(Harness.sessionID).pipe(Effect.exit)
+    expect(Exit.isFailure(refused)).toBe(true)
+    // Inbox promotion is not a vendor acknowledgment: the next input remains durable but is never sent.
+    expect(yield* SessionInput.find(db, next.id)).toMatchObject({ id: next.id, prompt: { text: "Retain the next runner prompt" } })
+    expect(yield* state.get).toEqual(pending)
+    expect(yield* Effect.promise(active.requests)).toEqual(requests)
+    expect(yield* Effect.promise(active.pid)).toBe(pid)
+    expect(observations.spawns).toBe(1)
+    const messages = yield* sessions.messages({ sessionID: Harness.sessionID })
+    expect(messages.flatMap((message) => message.type === "assistant" ? message.content : [])
+      .filter((part) => part.type === "text")).toEqual([])
+    expect(messages.some((message) => message.type === "assistant" && message.finish === "stop")).toBe(false)
+    expect(counters).toEqual({ turns: 2, native: 0, resolves: 0 })
+    expect(yield* ExecutionHost.state(db, Harness.sessionID, GeminiHost.STATE_KEY).get).toBeUndefined()
+  }), 60_000)
+})
 
 it.live("the actual unqualified Gemini descriptor keeps the input pending in the real runner", () => Effect.gen(function* () {
   const sessions = yield* setup(GeminiHost.ID)
