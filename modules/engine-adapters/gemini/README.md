@@ -2,7 +2,7 @@
 
 ## Purpose and ownership
 
-Gemini CLI harness integration for Plugin Mode. This module owns the Gemini-specific ACP entrypoints, fixed CLI command and qualification fixtures. The shared engine-common package owns the ACP transport and scoped subprocess bridge. It does not register an execution host, install a vendor IDE, or authenticate accounts.
+Gemini CLI harness integration for Plugin Mode. This module owns the Gemini-specific ACP entrypoints, fixed CLI command and qualification fixtures. The shared engine-common package owns the ACP transport and scoped subprocess bridge. It does not register a production execution host, install a vendor IDE, or authenticate accounts.
 
 ## Public entry points and consumers
 
@@ -67,6 +67,10 @@ Internal `src/turn.ts` uses the existing Core HostedDelivery cursor and context 
 ## Account qualification observations
 
 Internal `src/account.ts` uses only the documented fixed `--version` and `usage --json` CLI queries through AppProcess/Omni, using a trusted absolute executable, service-owned directory and caller-supplied environment. The [CLI quota reference](https://antigravity.google/docs/cli/commands/usage/) documents the standalone quota query starting at 1.5.22, and says it is unavailable for Gemini API-key sign-in. A successful structured response is recorded only as response evidence: the stable JSON schema, exact auth method, actual account entitlement and qualified binary identity are not proven. No raw quota data, diagnostics, environment contents or credentials are returned. A failed probe remains unknown; no credential store inspection, login initiation, API fallback or model prompt occurs. The [ACP reference](https://antigravity.google/docs/ide/extensions/acp/) documents personal Google and enterprise OAuth methods as distinct from API-key and cloud-platform modes; the adapter must qualify its selected official account route before registering.
+
+## Private account composition
+
+Internal `GeminiAccount.make` captures the trusted executable, service directory and environment once in the owner's scope, projects only the existing safe account observation and returns unknown after that scope closes. Internal `GeminiHost.make` receives this same account port and an explicit provider identity from composition, without making another owner per Location. The factory remains unqualified: model admission refuses execution, no execution capabilities are enabled, and direct stream use fails. Neither factory is a package export or production registration. The official [ACP login guide](https://antigravity.google/docs/cli/acp/) documents interactive CLI sign-in or `agy acp --login`, but a machine-readable start/completion contract for Orchestra's current sign-in actions has not been established. The private port therefore reports login unsupported rather than guessing a URL, code or completion receipt.
 
 ## Native CLI without an account (2026-12-11)
 

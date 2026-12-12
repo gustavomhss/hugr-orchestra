@@ -1,6 +1,6 @@
 export * as GeminiAccount from "./account"
 
-import { type AppProcess } from "@orchestra/core/process"
+import { AppProcess } from "@orchestra/core/process"
 import { CliObservation } from "@orchestra/engine-common/cli-observation"
 import { ExecutionHost } from "@orchestra/core/session/runner"
 import { Effect } from "effect"
@@ -51,4 +51,26 @@ function structured(raw: string) {
   } catch {
     return false
   }
+}
+
+/**
+ * Private qualification account service. Capture the trusted invocation once at the global
+ * service scope; Location hosts share this port. A completed quota query is not sign-in proof.
+ * The documented interactive CLI login has not established a machine-readable receipt for
+ * the existing AccountPort sign-in actions, so expose no action until that mapping is qualified.
+ */
+export function make(options: Options) {
+  return Effect.gen(function* () {
+    const processes = yield* AppProcess.Service
+    const fixed: Options = { executable: options.executable, cwd: options.cwd, env: { ...options.env } }
+    let closed = false
+    yield* Effect.addFinalizer(() => Effect.sync(() => { closed = true }))
+    return {
+      observe: Effect.suspend(() => closed ? Effect.succeed(unknown) : observe(fixed)).pipe(
+        Effect.provideService(AppProcess.Service, processes),
+        Effect.map((result) => result.account),
+      ),
+      login: "unsupported",
+    } satisfies ExecutionHost.AccountPort
+  })
 }
