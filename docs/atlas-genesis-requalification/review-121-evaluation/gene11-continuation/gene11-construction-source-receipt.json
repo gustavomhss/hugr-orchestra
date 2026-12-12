@@ -1,0 +1,47 @@
+[
+  {
+    "path": "modules/atlas/packages/adapter-io/src/compose.ts",
+    "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+    "bytes": 44622,
+    "sha256": "67f656ca04776648f53cfed6cbeb8e153aa52fa0105592efc19d9b8bab51e81a",
+    "matches_installed_runtime": true,
+    "fetched_via": "GitHub MCP raw file",
+    "product_code_executed": false
+  },
+  {
+    "path": "modules/atlas/packages/adapter-io/src/read-access.ts",
+    "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+    "bytes": 13823,
+    "sha256": "d02628dc0f7217cbb20da1d0c0b6e86bea9a90284f550702b0e987cfde011daa",
+    "matches_installed_runtime": true,
+    "fetched_via": "GitHub MCP raw file",
+    "product_code_executed": false
+  },
+  {
+    "path": "modules/atlas/packages/adapter-io/src/claim-receipt.ts",
+    "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+    "bytes": 9300,
+    "sha256": "6510288225449b58e599641f6501d46b03a96cd68eff1c9761ffce6ab8a02992",
+    "matches_installed_runtime": true,
+    "fetched_via": "GitHub MCP raw file",
+    "product_code_executed": false
+  },
+  {
+    "path": "modules/atlas/packages/adapter-io/src/awareness-store.ts",
+    "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+    "bytes": 9185,
+    "sha256": "efbccbe213f3656252459e441b9417966ccb4da01a6438650f7fb829847f9127",
+    "matches_installed_runtime": true,
+    "fetched_via": "GitHub MCP raw file",
+    "product_code_executed": false
+  },
+  {
+    "path": "modules/atlas/packages/adapter-io/src/store.ts",
+    "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+    "bytes": 22352,
+    "sha256": "bd4bd82db6fef939920af834f643da53f8049bbd59066d7fe27315db602efd80",
+    "matches_installed_runtime": true,
+    "fetched_via": "GitHub MCP raw file",
+    "product_code_executed": false
+  }
+]

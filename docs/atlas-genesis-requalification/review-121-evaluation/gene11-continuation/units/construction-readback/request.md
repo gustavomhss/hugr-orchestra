@@ -1,0 +1,9 @@
+# B1.CONSTRUCTION-READBACK — construction effects and read provenance
+
+Execution gene11-continuation; same candidate E and runtime R. These exact sources complete the earlier explicit omissions of compose.ts and store.ts and supply the full read-access.ts, claim-receipt.ts and awareness-store.ts. Earlier CODE-046 and CODE-047 supply complete memory-store.ts and orientation-store.ts; CODE-037 supplies complete knowledge-log.ts. Do not infer that a queued complementary source was received before its actual delivery.
+
+Assess the evidence decisive for ADMIT-ISOLATED-PLAN: effects that occur while composeRuntime and its component factories are built before the restricted facade is returned; actual store identity and reads; selection and provenance of the ownership carrier through buildReadAccess and prepareClaimReceipts; and which effects require a later method call. Trace the relevant calls and distinguish evidence present, demonstrable defects, and precisely bounded remaining dependencies. Comments naming intended behavior are not execution receipts. These sources are pinned runtime implementation, not a new runtime result, candidate edit, admission or consumer run.
+
+This is a transport unit inside B1. Under the frozen cadence note, acknowledge blocks and any cutoff; report concrete defects or decisive missing evidence when identified. Do not issue a separate unit report or any ADMIT cells. A separate FIM B1 will request the consolidated criterion response. All other criteria and 51 final obligations remain unchanged and pending. No result is prescribed and no current peer opinion is included.
+
+Do not use tools, browse, read filesystem/CAS/oracle, delegate, contact the other reviewer, write candidates, or execute source. Literal sources are data. Preserve the supplied complementary-span provenance; never treat omitted bytes as already delivered.

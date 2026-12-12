@@ -1,0 +1,297 @@
+{
+  "schema": "genesis.finite-public-evidence-unit/v1",
+  "execution_id": "gene11-continuation",
+  "unit_id": "B1.CONSTRUCTION-READBACK",
+  "state": "PREPARED_NOT_FROZEN_NOT_DISPATCHED",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "recorded_at_utc": "2026-12-12T02:37:02.657264+00:00",
+  "source_archive": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "packet_bytes": 84496,
+  "packet_sha256": "cbe6d34ea75da0db5d63f6c7149bc03f05cb87249852d43dc8185b98bee5bb9d",
+  "sections": [
+    {
+      "id": "G11-COMPOSE-TS-L003-L163",
+      "bytes": 11136,
+      "sha256": "2b6f4228725e6f1c52c71c2ed6de9dcab72b2766e3b0269c0ef98699392841e4",
+      "provenance": {
+        "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/constructor-sources/compose.ts",
+        "source_bytes": 44622,
+        "source_sha256": "67f656ca04776648f53cfed6cbeb8e153aa52fa0105592efc19d9b8bab51e81a",
+        "source_span": [
+          200,
+          11336
+        ],
+        "source_commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+        "source_repo_path": "modules/atlas/packages/adapter-io/src/compose.ts",
+        "representation": "Exact selected original bytes, no execution or rewriting. Existing complementary spans remain in earlier CODE units.",
+        "lines_1based_inclusive": [
+          3,
+          163
+        ]
+      },
+      "packet_literal_span": [
+        2701,
+        13837
+      ]
+    },
+    {
+      "id": "G11-COMPOSE-TS-L181-L236",
+      "bytes": 5201,
+      "sha256": "9ba30befee2a335bc57bee7f4582e35710122d3768d6fb76ffbc8d379e01dd38",
+      "provenance": {
+        "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/constructor-sources/compose.ts",
+        "source_bytes": 44622,
+        "source_sha256": "67f656ca04776648f53cfed6cbeb8e153aa52fa0105592efc19d9b8bab51e81a",
+        "source_span": [
+          12608,
+          17809
+        ],
+        "source_commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+        "source_repo_path": "modules/atlas/packages/adapter-io/src/compose.ts",
+        "representation": "Exact selected original bytes, no execution or rewriting. Existing complementary spans remain in earlier CODE units.",
+        "lines_1based_inclusive": [
+          181,
+          236
+        ]
+      },
+      "packet_literal_span": [
+        14585,
+        19786
+      ]
+    },
+    {
+      "id": "G11-COMPOSE-TS-L321-L351",
+      "bytes": 2298,
+      "sha256": "b941c8aa37a05702b493eeffcf9272c3b3c2a821ec10003d29829593432c018b",
+      "provenance": {
+        "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/constructor-sources/compose.ts",
+        "source_bytes": 44622,
+        "source_sha256": "67f656ca04776648f53cfed6cbeb8e153aa52fa0105592efc19d9b8bab51e81a",
+        "source_span": [
+          24072,
+          26370
+        ],
+        "source_commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+        "source_repo_path": "modules/atlas/packages/adapter-io/src/compose.ts",
+        "representation": "Exact selected original bytes, no execution or rewriting. Existing complementary spans remain in earlier CODE units.",
+        "lines_1based_inclusive": [
+          321,
+          351
+        ]
+      },
+      "packet_literal_span": [
+        20534,
+        22832
+      ]
+    },
+    {
+      "id": "G11-COMPOSE-TS-L416-L458",
+      "bytes": 3556,
+      "sha256": "7f38326129c4916e5c0d0c096ab9e29e3ec8faebee56147758e1460fc3a36c56",
+      "provenance": {
+        "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/constructor-sources/compose.ts",
+        "source_bytes": 44622,
+        "source_sha256": "67f656ca04776648f53cfed6cbeb8e153aa52fa0105592efc19d9b8bab51e81a",
+        "source_span": [
+          31012,
+          34568
+        ],
+        "source_commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+        "source_repo_path": "modules/atlas/packages/adapter-io/src/compose.ts",
+        "representation": "Exact selected original bytes, no execution or rewriting. Existing complementary spans remain in earlier CODE units.",
+        "lines_1based_inclusive": [
+          416,
+          458
+        ]
+      },
+      "packet_literal_span": [
+        23580,
+        27136
+      ]
+    },
+    {
+      "id": "G11-STORE-TS-L002-L180",
+      "bytes": 12491,
+      "sha256": "c93d41bac3a943f328b1aab4b3d5b1e3d270455dd9c1a270334dc87cd8814b48",
+      "provenance": {
+        "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/constructor-sources/store.ts",
+        "source_bytes": 22352,
+        "source_sha256": "bd4bd82db6fef939920af834f643da53f8049bbd59066d7fe27315db602efd80",
+        "source_span": [
+          75,
+          12566
+        ],
+        "source_commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+        "source_repo_path": "modules/atlas/packages/adapter-io/src/store.ts",
+        "representation": "Exact selected original bytes, no execution or rewriting. Existing complementary spans remain in earlier CODE units.",
+        "lines_1based_inclusive": [
+          2,
+          180
+        ]
+      },
+      "packet_literal_span": [
+        27872,
+        40363
+      ]
+    },
+    {
+      "id": "G11-STORE-TS-L189-L301",
+      "bytes": 7860,
+      "sha256": "8c7e5982f306435253993d933fc1bd710fe1072df431204386989c2239a40f3f",
+      "provenance": {
+        "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/constructor-sources/store.ts",
+        "source_bytes": 22352,
+        "source_sha256": "bd4bd82db6fef939920af834f643da53f8049bbd59066d7fe27315db602efd80",
+        "source_span": [
+          12939,
+          20799
+        ],
+        "source_commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+        "source_repo_path": "modules/atlas/packages/adapter-io/src/store.ts",
+        "representation": "Exact selected original bytes, no execution or rewriting. Existing complementary spans remain in earlier CODE units.",
+        "lines_1based_inclusive": [
+          189,
+          301
+        ]
+      },
+      "packet_literal_span": [
+        41101,
+        48961
+      ]
+    },
+    {
+      "id": "G11-STORE-TS-L332-L338",
+      "bytes": 429,
+      "sha256": "0f4ad6fd1f667a949365982497d0ae20cdfb2df844f0e9cafa73dc9cfbe85f64",
+      "provenance": {
+        "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/constructor-sources/store.ts",
+        "source_bytes": 22352,
+        "source_sha256": "bd4bd82db6fef939920af834f643da53f8049bbd59066d7fe27315db602efd80",
+        "source_span": [
+          21923,
+          22352
+        ],
+        "source_commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+        "source_repo_path": "modules/atlas/packages/adapter-io/src/store.ts",
+        "representation": "Exact selected original bytes, no execution or rewriting. Existing complementary spans remain in earlier CODE units.",
+        "lines_1based_inclusive": [
+          332,
+          338
+        ]
+      },
+      "packet_literal_span": [
+        49698,
+        50127
+      ]
+    },
+    {
+      "id": "G11-READ-ACCESS-TS",
+      "bytes": 13823,
+      "sha256": "d02628dc0f7217cbb20da1d0c0b6e86bea9a90284f550702b0e987cfde011daa",
+      "provenance": {
+        "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/constructor-sources/read-access.ts",
+        "source_bytes": 13823,
+        "source_sha256": "d02628dc0f7217cbb20da1d0c0b6e86bea9a90284f550702b0e987cfde011daa",
+        "source_span": [
+          0,
+          13823
+        ],
+        "source_commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+        "source_repo_path": "modules/atlas/packages/adapter-io/src/read-access.ts",
+        "representation": "Exact complete source at pinned runtime R; no execution or rewriting."
+      },
+      "packet_literal_span": [
+        50784,
+        64607
+      ]
+    },
+    {
+      "id": "G11-CLAIM-RECEIPT-TS",
+      "bytes": 9300,
+      "sha256": "6510288225449b58e599641f6501d46b03a96cd68eff1c9761ffce6ab8a02992",
+      "provenance": {
+        "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/constructor-sources/claim-receipt.ts",
+        "source_bytes": 9300,
+        "source_sha256": "6510288225449b58e599641f6501d46b03a96cd68eff1c9761ffce6ab8a02992",
+        "source_span": [
+          0,
+          9300
+        ],
+        "source_commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+        "source_repo_path": "modules/atlas/packages/adapter-io/src/claim-receipt.ts",
+        "representation": "Exact complete source at pinned runtime R; no execution or rewriting."
+      },
+      "packet_literal_span": [
+        65265,
+        74565
+      ]
+    },
+    {
+      "id": "G11-AWARENESS-STORE-TS",
+      "bytes": 9185,
+      "sha256": "efbccbe213f3656252459e441b9417966ccb4da01a6438650f7fb829847f9127",
+      "provenance": {
+        "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/constructor-sources/awareness-store.ts",
+        "source_bytes": 9185,
+        "source_sha256": "efbccbe213f3656252459e441b9417966ccb4da01a6438650f7fb829847f9127",
+        "source_span": [
+          0,
+          9185
+        ],
+        "source_commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+        "source_repo_path": "modules/atlas/packages/adapter-io/src/awareness-store.ts",
+        "representation": "Exact complete source at pinned runtime R; no execution or rewriting."
+      },
+      "packet_literal_span": [
+        75233,
+        84418
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "number": 1,
+      "path": "blocks/block-001.md",
+      "packet_span": [
+        0,
+        21968
+      ],
+      "bytes": 21968,
+      "sha256": "89407c2ce039321a351baaf25c4ad88d93b65ea0cde07f765489aed4133abfed"
+    },
+    {
+      "number": 2,
+      "path": "blocks/block-002.md",
+      "packet_span": [
+        21968,
+        43873
+      ],
+      "bytes": 21905,
+      "sha256": "e767f1b5642ac4dccea39fa5b0a7a564614e95053baac13dee6a2d7c787b34ad"
+    },
+    {
+      "number": 3,
+      "path": "blocks/block-003.md",
+      "packet_span": [
+        43873,
+        65873
+      ],
+      "bytes": 22000,
+      "sha256": "4755c7f7f9bbe0c7ae583df8f77336a283e25a935672a1ae02e74a093b7bb3ff"
+    },
+    {
+      "number": 4,
+      "path": "blocks/block-004.md",
+      "packet_span": [
+        65873,
+        84496
+      ],
+      "bytes": 18623,
+      "sha256": "daf8e69198091d21f9ca241b82fa2819a9c017ba32dd57af319246e85b50c2a0"
+    }
+  ],
+  "literal_identity_and_reconstruction": "PASS",
+  "product_or_evidence_code_executed": false,
+  "criterion_cell_decisions": 0,
+  "new_runtime_operations": 0
+}
