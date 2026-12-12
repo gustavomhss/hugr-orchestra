@@ -24,7 +24,7 @@ The connection returns the exact native session ID, to be persisted by its futur
 
 ## Commands
 
-- `bun run test:ci engine-gemini test/session.test.ts test/process.test.ts --os linux` from repository root.
+- `bun run test:ci engine-gemini --os linux` from repository root.
 - `bun typecheck` in this directory.
 
 ## Contracts and verification limits
@@ -63,6 +63,8 @@ The [CLI permissions reference](https://antigravity.google/docs/permissions/#cli
 ## Durable text qualification seam
 
 Internal `src/turn.ts` uses the existing Core HostedDelivery cursor and context hash. It sends a structured text envelope over the ACP user channel (not a privileged system instruction channel). The actual managed peer confirms first delivery, exact resume, incremental context and refusal/interrupt/exit behavior. A host metadata marker records a pending native delivery before prompt dispatch; only a valid terminal receipt followed by scoped cleanup retires it. Unresolved delivery is blocked, not automatically replayed. This seam is not exported as a product adapter and has no recovery override, native compaction, tool bridge, or credential path.
+
+The runner fixture in `test/runner.test.ts` also exercises this seam through the actual Core `SessionRunner` and an isolated in-memory SQLite database. It covers two successful turns with exact conversation continuity, an uncertain subprocess exit and interruption through the Session service. After an uncertain handoff, the pending delivery marker survives and another runner attempt cannot spawn a peer, send the input again or retire the receipt. Inbox promotion remains distinct from provider acknowledgment. The finite-event synthetic host is test-only; these checks do not qualify production streaming, an authenticated vendor runtime or native tool authorization.
 
 ## Account qualification observations
 
