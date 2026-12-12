@@ -1,0 +1,358 @@
+{
+  "schema": "genesis.finite-public-evidence-unit/v1",
+  "execution_id": "gene11-continuation",
+  "unit_id": "B1.ADMISSION-READER",
+  "state": "PREPARED_NOT_FROZEN_NOT_DISPATCHED",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "recorded_at_utc": "2026-12-12T01:42:58.565839+00:00",
+  "packet_bytes": 70462,
+  "packet_sha256": "c0cb6fb37fda7aef5515d941270e82ba7aacd679acca0974d26b9db3a03769d1",
+  "sections": [
+    {
+      "id": "AR-E-PREPARE",
+      "bytes": 1015,
+      "sha256": "d9f110397617d009ad9f89928df0f8fcc3189fc5399c484496791ada3d8a9b4b",
+      "packet_literal_span": [
+        2769,
+        3784
+      ],
+      "provenance": {
+        "id": "AR-E-PREPARE",
+        "title": "Uma preparação E real — recibo integral",
+        "source": "review121-evaluation/prepare-receipt.json",
+        "source_span": [
+          0,
+          1015
+        ],
+        "literal_sha256": "d9f110397617d009ad9f89928df0f8fcc3189fc5399c484496791ada3d8a9b4b",
+        "block": "blocks/block-15.md",
+        "source_full_bytes": 1015,
+        "source_full_sha256": "d9f110397617d009ad9f89928df0f8fcc3189fc5399c484496791ada3d8a9b4b",
+        "original_frozen_source_archive": "d91404cfda86e28f2233a0673517f737591b2af0"
+      }
+    },
+    {
+      "id": "AR-STORE",
+      "bytes": 601,
+      "sha256": "93e7409c52ac2b20c8461d3d5d546591df6f6147fc66ee3a38828d45d28eac1c",
+      "packet_literal_span": [
+        4434,
+        5035
+      ],
+      "provenance": {
+        "id": "AR-STORE",
+        "title": "evaluation-store.json — estado/recibo público integral",
+        "source": "review121-evaluation/evaluation-store.json",
+        "source_span": [
+          0,
+          601
+        ],
+        "literal_sha256": "93e7409c52ac2b20c8461d3d5d546591df6f6147fc66ee3a38828d45d28eac1c",
+        "block": "blocks/block-15.md",
+        "source_full_bytes": 601,
+        "source_full_sha256": "93e7409c52ac2b20c8461d3d5d546591df6f6147fc66ee3a38828d45d28eac1c",
+        "original_frozen_source_archive": "d91404cfda86e28f2233a0673517f737591b2af0"
+      }
+    },
+    {
+      "id": "AR-POLICY",
+      "bytes": 577,
+      "sha256": "e05c999c75297cae7bc484c62bdf131a1a6b3463fe7c7efcea3074a01ff6b3f0",
+      "packet_literal_span": [
+        5682,
+        6259
+      ],
+      "provenance": {
+        "id": "AR-POLICY",
+        "title": "operator-policy.json — estado/recibo público integral",
+        "source": "review121-evaluation/operator-policy.json",
+        "source_span": [
+          0,
+          577
+        ],
+        "literal_sha256": "e05c999c75297cae7bc484c62bdf131a1a6b3463fe7c7efcea3074a01ff6b3f0",
+        "block": "blocks/block-15.md",
+        "source_full_bytes": 577,
+        "source_full_sha256": "e05c999c75297cae7bc484c62bdf131a1a6b3463fe7c7efcea3074a01ff6b3f0",
+        "original_frozen_source_archive": "d91404cfda86e28f2233a0673517f737591b2af0"
+      }
+    },
+    {
+      "id": "AR-SCOPE-POLICY",
+      "bytes": 134,
+      "sha256": "77401c5fd0da4f469985f0b65f8cab702ed0e774287bdd143409b0d72764db96",
+      "packet_literal_span": [
+        6919,
+        7053
+      ],
+      "provenance": {
+        "id": "AR-SCOPE-POLICY",
+        "title": "scope-policy.json — estado/recibo público integral",
+        "source": "review121-evaluation/scope-policy.json",
+        "source_span": [
+          0,
+          134
+        ],
+        "literal_sha256": "77401c5fd0da4f469985f0b65f8cab702ed0e774287bdd143409b0d72764db96",
+        "block": "blocks/block-15.md",
+        "source_full_bytes": 134,
+        "source_full_sha256": "77401c5fd0da4f469985f0b65f8cab702ed0e774287bdd143409b0d72764db96",
+        "original_frozen_source_archive": "d91404cfda86e28f2233a0673517f737591b2af0"
+      }
+    },
+    {
+      "id": "AR-SETUP",
+      "bytes": 659,
+      "sha256": "668eb917f17be0eb0ce8efec7d449abc11705020d36fd7a351a44a0a9472bb9c",
+      "packet_literal_span": [
+        7716,
+        8375
+      ],
+      "provenance": {
+        "id": "AR-SETUP",
+        "title": "operator-setup-result.json — estado/recibo público integral",
+        "source": "review121-evaluation/operator-setup-result.json",
+        "source_span": [
+          0,
+          659
+        ],
+        "literal_sha256": "668eb917f17be0eb0ce8efec7d449abc11705020d36fd7a351a44a0a9472bb9c",
+        "block": "blocks/block-15.md",
+        "source_full_bytes": 659,
+        "source_full_sha256": "668eb917f17be0eb0ce8efec7d449abc11705020d36fd7a351a44a0a9472bb9c",
+        "original_frozen_source_archive": "d91404cfda86e28f2233a0673517f737591b2af0"
+      }
+    },
+    {
+      "id": "AR-INIT",
+      "bytes": 720,
+      "sha256": "e606531538e26fe7706c0eee5421eaaa52b16adca28b9c9786b4cefc674e6035",
+      "packet_literal_span": [
+        9022,
+        9742
+      ],
+      "provenance": {
+        "id": "AR-INIT",
+        "title": "init-store-receipt.json — estado/recibo público integral",
+        "source": "review121-evaluation/init-store-receipt.json",
+        "source_span": [
+          0,
+          720
+        ],
+        "literal_sha256": "e606531538e26fe7706c0eee5421eaaa52b16adca28b9c9786b4cefc674e6035",
+        "block": "blocks/block-15.md",
+        "source_full_bytes": 720,
+        "source_full_sha256": "e606531538e26fe7706c0eee5421eaaa52b16adca28b9c9786b4cefc674e6035",
+        "original_frozen_source_archive": "d91404cfda86e28f2233a0673517f737591b2af0"
+      }
+    },
+    {
+      "id": "AR-IMPL-01",
+      "bytes": 3558,
+      "sha256": "3f7477b37400c1ffeea550ca0d48b328b16dedcea4deb015ad190128ff63b94c",
+      "packet_literal_span": [
+        10487,
+        14045
+      ],
+      "provenance": {
+        "id": "AR-IMPL-01",
+        "title": "Implementação R — modules/atlas/scripts/genesis-evaluation.ts",
+        "source": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/scripts/genesis-evaluation.ts",
+        "source_span": [
+          0,
+          3558
+        ],
+        "literal_sha256": "3f7477b37400c1ffeea550ca0d48b328b16dedcea4deb015ad190128ff63b94c",
+        "block": "blocks/block-16.md",
+        "source_full_bytes": 3558,
+        "source_full_sha256": "3f7477b37400c1ffeea550ca0d48b328b16dedcea4deb015ad190128ff63b94c",
+        "original_frozen_source_archive": "d91404cfda86e28f2233a0673517f737591b2af0"
+      }
+    },
+    {
+      "id": "AR-IMPL-02",
+      "bytes": 18114,
+      "sha256": "f7b9eb3f3163788d11b4f9eace24a361e7e3e7e37f2f6daab816c81d558ed1b0",
+      "packet_literal_span": [
+        14828,
+        32942
+      ],
+      "provenance": {
+        "id": "AR-IMPL-02",
+        "title": "Implementação R — modules/atlas/packages/adapter-io/src/genesis-evaluation.ts",
+        "source": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/genesis-evaluation.ts",
+        "source_span": [
+          0,
+          18114
+        ],
+        "literal_sha256": "f7b9eb3f3163788d11b4f9eace24a361e7e3e7e37f2f6daab816c81d558ed1b0",
+        "block": "blocks/block-17.md",
+        "source_full_bytes": 18114,
+        "source_full_sha256": "f7b9eb3f3163788d11b4f9eace24a361e7e3e7e37f2f6daab816c81d558ed1b0",
+        "original_frozen_source_archive": "d91404cfda86e28f2233a0673517f737591b2af0"
+      }
+    },
+    {
+      "id": "AR-IMPL-03",
+      "bytes": 3849,
+      "sha256": "44cd65c861254fb0b349767c69df9a7b9a013b10d0184f1149aa132953b1c9ac",
+      "packet_literal_span": [
+        33738,
+        37587
+      ],
+      "provenance": {
+        "id": "AR-IMPL-03",
+        "title": "Implementação R — modules/atlas/packages/adapter-io/src/genesis-evaluation-binding.ts",
+        "source": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/genesis-evaluation-binding.ts",
+        "source_span": [
+          0,
+          3849
+        ],
+        "literal_sha256": "44cd65c861254fb0b349767c69df9a7b9a013b10d0184f1149aa132953b1c9ac",
+        "block": "blocks/block-17.md",
+        "source_full_bytes": 3849,
+        "source_full_sha256": "44cd65c861254fb0b349767c69df9a7b9a013b10d0184f1149aa132953b1c9ac",
+        "original_frozen_source_archive": "d91404cfda86e28f2233a0673517f737591b2af0"
+      }
+    },
+    {
+      "id": "AR-IMPL-04",
+      "bytes": 12532,
+      "sha256": "cb59a6c0befa1563d1aa90f858028d2d1bb7f2c7506951c3b4263ec2ca36ffdb",
+      "packet_literal_span": [
+        38388,
+        50920
+      ],
+      "provenance": {
+        "id": "AR-IMPL-04",
+        "title": "Implementação R — modules/atlas/packages/adapter-io/src/ownership-evaluation-policy.ts",
+        "source": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/ownership-evaluation-policy.ts",
+        "source_span": [
+          0,
+          12532
+        ],
+        "literal_sha256": "cb59a6c0befa1563d1aa90f858028d2d1bb7f2c7506951c3b4263ec2ca36ffdb",
+        "block": "blocks/block-18.md",
+        "source_full_bytes": 12532,
+        "source_full_sha256": "cb59a6c0befa1563d1aa90f858028d2d1bb7f2c7506951c3b4263ec2ca36ffdb",
+        "original_frozen_source_archive": "d91404cfda86e28f2233a0673517f737591b2af0"
+      }
+    },
+    {
+      "id": "AR-IMPL-05",
+      "bytes": 2548,
+      "sha256": "83183525ba94a45128e777dbe6542151beb70a9db27c03b871dd787eeafb2d83",
+      "packet_literal_span": [
+        51708,
+        54256
+      ],
+      "provenance": {
+        "id": "AR-IMPL-05",
+        "title": "Implementação R — modules/atlas/packages/adapter-io/src/evaluation-read-budget.ts",
+        "source": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/adapter-io/src/evaluation-read-budget.ts",
+        "source_span": [
+          0,
+          2548
+        ],
+        "literal_sha256": "83183525ba94a45128e777dbe6542151beb70a9db27c03b871dd787eeafb2d83",
+        "block": "blocks/block-18.md",
+        "source_full_bytes": 2548,
+        "source_full_sha256": "83183525ba94a45128e777dbe6542151beb70a9db27c03b871dd787eeafb2d83",
+        "original_frozen_source_archive": "d91404cfda86e28f2233a0673517f737591b2af0"
+      }
+    },
+    {
+      "id": "AR-IMPL-06",
+      "bytes": 1742,
+      "sha256": "de9c2580da14f7c8f289a987b751f6513ae6c2fe60ab77a314eab3e0048ac567",
+      "packet_literal_span": [
+        55038,
+        56780
+      ],
+      "provenance": {
+        "id": "AR-IMPL-06",
+        "title": "Implementação R — modules/atlas/packages/knowledge/src/ownership/evaluation.ts",
+        "source": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/knowledge/src/ownership/evaluation.ts",
+        "source_span": [
+          0,
+          1742
+        ],
+        "literal_sha256": "de9c2580da14f7c8f289a987b751f6513ae6c2fe60ab77a314eab3e0048ac567",
+        "block": "blocks/block-18.md",
+        "source_full_bytes": 1742,
+        "source_full_sha256": "de9c2580da14f7c8f289a987b751f6513ae6c2fe60ab77a314eab3e0048ac567",
+        "original_frozen_source_archive": "d91404cfda86e28f2233a0673517f737591b2af0"
+      }
+    },
+    {
+      "id": "G11-READER-FULL",
+      "bytes": 12979,
+      "sha256": "3489e4b680a53b32bc03456d7bdaea2334a72141ba772189aed561abd5fd3404",
+      "packet_literal_span": [
+        57413,
+        70392
+      ],
+      "provenance": {
+        "source": "evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/implementation/modules/atlas/packages/knowledge/src/ownership/read.ts",
+        "repo_path": "modules/atlas/packages/knowledge/src/ownership/read.ts",
+        "runtime_R": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+        "selected_lines_1based_inclusive": [
+          1,
+          221
+        ],
+        "source_span": [
+          0,
+          12979
+        ],
+        "omitted_lines": [],
+        "original_frozen_source_archive": "d91404cfda86e28f2233a0673517f737591b2af0"
+      }
+    }
+  ],
+  "blocks": [
+    {
+      "number": 1,
+      "path": "blocks/block-001.md",
+      "packet_span": [
+        0,
+        21975
+      ],
+      "bytes": 21975,
+      "sha256": "003d8fb444510b085ecde7150e7c1614ffd4866ba45d72be32b18b7d80c26b97"
+    },
+    {
+      "number": 2,
+      "path": "blocks/block-002.md",
+      "packet_span": [
+        21975,
+        43893
+      ],
+      "bytes": 21918,
+      "sha256": "bcf9a4f8cf9f8845ff4a4e25a6240b20852c3e2a7180a9c35196a5bb401c1612"
+    },
+    {
+      "number": 3,
+      "path": "blocks/block-003.md",
+      "packet_span": [
+        43893,
+        65884
+      ],
+      "bytes": 21991,
+      "sha256": "98adf6938f31f33eec8881eb953be443ef14eb2cb1d74b2bd1f8f63d83a3f431"
+    },
+    {
+      "number": 4,
+      "path": "blocks/block-004.md",
+      "packet_span": [
+        65884,
+        70462
+      ],
+      "bytes": 4578,
+      "sha256": "a37e03d858fd1808cbac1fe0d506966a1df28eb60b37edcb23a9b50a726cf635"
+    }
+  ],
+  "literal_identity_and_reconstruction": "PASS",
+  "product_or_evidence_code_executed": false,
+  "criterion_cell_decisions": 0,
+  "new_runtime_operations": 0
+}
