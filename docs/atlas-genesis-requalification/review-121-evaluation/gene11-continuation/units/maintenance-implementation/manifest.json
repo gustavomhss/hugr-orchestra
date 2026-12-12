@@ -1,0 +1,118 @@
+{
+  "schema": "genesis.finite-public-evidence-unit/v1",
+  "execution_id": "gene11-continuation",
+  "unit_id": "B1.MAINTENANCE-IMPLEMENTATION",
+  "state": "PREPARED_NOT_FROZEN_NOT_DISPATCHED",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "recorded_at_utc": "2026-12-12T02:05:07.190366+00:00",
+  "source_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "packet_bytes": 56461,
+  "packet_sha256": "35533a0eb2ca779ed853cf1a2165ff80acecf610af7e2be177abdab647e5e2dd",
+  "sections": [
+    {
+      "id": "G11-MAINT-01",
+      "bytes": 23553,
+      "sha256": "1e511bd090ab303f0ee9cb8c69c1d6289a5a5c5cabbe5cd96c56833ad6a52a9e",
+      "packet_literal_span": [
+        2777,
+        26330
+      ],
+      "provenance": {
+        "path": "modules/atlas/packages/adapter-io/src/evaluation-rebuild.ts",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/packages/adapter-io/src/evaluation-rebuild.ts",
+        "repository_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+        "bytes": 23553,
+        "sha256": "1e511bd090ab303f0ee9cb8c69c1d6289a5a5c5cabbe5cd96c56833ad6a52a9e",
+        "verified_fetch_local_text_equal": true,
+        "local_source": "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed/modules/atlas/packages/adapter-io/src/evaluation-rebuild.ts",
+        "representation": "Complete original source bytes with zero omissions; GitHub fetch content equals local text. Not execution evidence.",
+        "source_span": [
+          0,
+          23553
+        ]
+      }
+    },
+    {
+      "id": "G11-MAINT-02",
+      "bytes": 21225,
+      "sha256": "4f38223d0d513b38fdd489aa7fea5a3cc818b1cc37a180973167f732f2494a18",
+      "packet_literal_span": [
+        27104,
+        48329
+      ],
+      "provenance": {
+        "path": "modules/atlas/packages/adapter-io/src/ownership-rebuild.ts",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/packages/adapter-io/src/ownership-rebuild.ts",
+        "repository_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+        "bytes": 21225,
+        "sha256": "4f38223d0d513b38fdd489aa7fea5a3cc818b1cc37a180973167f732f2494a18",
+        "verified_fetch_local_text_equal": true,
+        "local_source": "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed/modules/atlas/packages/adapter-io/src/ownership-rebuild.ts",
+        "representation": "Complete original source bytes with zero omissions; GitHub fetch content equals local text. Not execution evidence.",
+        "source_span": [
+          0,
+          21225
+        ]
+      }
+    },
+    {
+      "id": "G11-MAINT-03",
+      "bytes": 7283,
+      "sha256": "de852f5091ed1c2f9589211a9fc1ad55c8fa8c04a40cebb9cfd2ad1980faf0d8",
+      "packet_literal_span": [
+        49110,
+        56393
+      ],
+      "provenance": {
+        "path": "modules/atlas/packages/knowledge/src/ownership/update-plan.ts",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/packages/knowledge/src/ownership/update-plan.ts",
+        "repository_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+        "bytes": 7283,
+        "sha256": "de852f5091ed1c2f9589211a9fc1ad55c8fa8c04a40cebb9cfd2ad1980faf0d8",
+        "verified_fetch_local_text_equal": true,
+        "local_source": "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed/modules/atlas/packages/knowledge/src/ownership/update-plan.ts",
+        "representation": "Complete original source bytes with zero omissions; GitHub fetch content equals local text. Not execution evidence.",
+        "source_span": [
+          0,
+          7283
+        ]
+      }
+    }
+  ],
+  "blocks": [
+    {
+      "number": 1,
+      "path": "blocks/block-001.md",
+      "packet_span": [
+        0,
+        21963
+      ],
+      "bytes": 21963,
+      "sha256": "ae7fe7adb47aa1863a7ce0e9ab4a3db814f51c4353b03777d97232f8846343ec"
+    },
+    {
+      "number": 2,
+      "path": "blocks/block-002.md",
+      "packet_span": [
+        21963,
+        43912
+      ],
+      "bytes": 21949,
+      "sha256": "07e96cf8149bde17e7817e2509f1c883d52586f52a5e118fd159d16840cc11f6"
+    },
+    {
+      "number": 3,
+      "path": "blocks/block-003.md",
+      "packet_span": [
+        43912,
+        56461
+      ],
+      "bytes": 12549,
+      "sha256": "4d251fb791f8a4fdb22b01a31d28dacf76a31c63b90f81d19268c53c3cbba0a6"
+    }
+  ],
+  "literal_identity_and_reconstruction": "PASS",
+  "product_or_evidence_code_executed": false,
+  "criterion_cell_decisions": 0,
+  "new_runtime_operations": 0
+}
