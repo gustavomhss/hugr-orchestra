@@ -9,7 +9,8 @@ Shared ACP transport for Plugin Mode: connection negotiation, exact session resu
 - `./acp-session`: one native conversation over caller-owned byte streams; the adapter chooses exact model/thought-level values and receives native notifications.
 - `./acp-process`: ACP setup and use over an internal protocol-neutral NDJSON subprocess bridge, with a resolved executable, fixed trusted arguments and caller-owned environment. The bridge enforces a 4 MiB per-line byte budget in each direction, independent of the SDK, and fails the owning scope when the budget or input pipe fails.
 - `./acp-output`: text/reasoning qualification projection to canonical LLM events; unsupported content or native tool observations fail qualification. No inferred usage or tool settlement.
-- `./ndjson-process`: protocol-neutral bounded subprocess bridge used by ACP and the GLM/ZCode capability probe. Does not implement either vendor's envelope or grant reverse requests.
+- `./ndjson-process`: protocol-neutral bounded subprocess bridge used by ACP and the private GLM/ZCode turn and capability probe. Does not implement either vendor's envelope or grant reverse requests.
+- `./hosted-mcp`: turn-scoped HTTP MCP serving for the private Gemini and GLM adapters. Lists materialized tools and delegates execution/settlement exclusively to Core `Turn.execute`. Admission starts after durable handoff; receipt seals new calls and joins admitted work before the native peer closes. Cleanup revokes access and joins Core work, MCP handlers, HTTP responses and sockets. Vendor observations never authorize or duplicate tool execution.
 - `./hosted-text`: shared text-only qualification envelope using Core HostedDelivery, including incremental context and strict attachment refusal. The native adapter still owns receipt validation, state transaction and process lifetime. It is not a privileged system channel.
 - `./cli-observation`: shared bounded non-inference subprocess probe for adapter-owned documented CLI commands, used by Gemini account observations and ZCode installation discovery. No credential inspection, raw diagnostic publication or model execution.
 - `./browser-authorization`: one bounded, ephemeral browser-only attempt per owning account service scope; exact attempt identity, joined cancellation, terminal receipt and expiration. The adapter owns the official process and URL validation. A completion receipt is not an account observation or entitlement.
@@ -17,7 +18,7 @@ Shared ACP transport for Plugin Mode: connection negotiation, exact session resu
 
 ## Dependencies and boundaries
 
-Pinned ACP SDK 0.21.0, Effect and Core's AppProcess. Client permission requests are refused, and filesystem/terminal capabilities are not offered. This does not establish confinement of vendor-native tools.
+Pinned ACP SDK 0.21.0, the existing MCP SDK 1.32.0, Effect and Core's AppProcess. Client permission requests are refused, and filesystem/terminal capabilities are not offered. This does not establish confinement of vendor-native tools.
 
 ## Persistence, identity and lifetime
 
@@ -44,3 +45,4 @@ Scripted peers demonstrate transport behavior, not live subscription entitlement
 - Legacy and compatibility: none
 - Enforced by `bun run check:boundaries`; exceptions in `script/boundary-ledger.json`.
 <!-- module-contract:end -->
+

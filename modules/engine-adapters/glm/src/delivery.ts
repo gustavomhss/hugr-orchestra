@@ -98,23 +98,14 @@ function qualify(plan: Plan, transcript: Transcript, prompt: string) {
 }
 
 /**
- * Private transcript-qualification seam for the existing runner metadata port. The fixture owner supplies
- * one finite transcript; this function neither opens a real ZCode session nor sends any RPC. Persist a
- * pending handoff before invoking the fixture, refuse every unresolved attempt, and retire the shared
- * delivery cursor only after matching ACK, exact native user row, full output and independent terminal evidence.
- * No automatic release/replay, second recovery journal, context authority or native tool grants.
+ * Prepare one durable handoff for the private fixture and process consumers. Shared HostedDelivery
+ * remains the only context/cursor authority. An uncertain handoff stays pending and cannot replay.
  */
-export function run<E, R>(
-  turn: Turn,
-  options: Options,
-  exchangeFixture: (plan: Plan) => Effect.Effect<Transcript, E, R>,
-  emit: (event: LLMEvent) => void,
-) {
+export function prepare(turn: Turn, options: Options) {
   return Effect.gen(function* () {
     const input = yield* Effect.try({
       try: () => {
         if (turn.model === undefined) invalid("exact requested model is missing")
-        // Keep one invocation identity across asynchronous metadata reads, writes and handoff.
         return {
           sessionId: options.sessionId, clientId: options.clientId, commandId: options.commandId,
           issuedAt: options.issuedAt,
@@ -154,30 +145,48 @@ export function run<E, R>(
         pendingDelivery: pending,
       }
     })
-    const result = yield* Effect.suspend(() => exchangeFixture(plan)).pipe(
-      Effect.flatMap((transcript) => Effect.try({ try: () => qualify(plan, transcript, prompt), catch: (cause) => cause })),
+    return {
+      plan, prompt, sessionId: input.sessionId,
+      complete: (result: { readonly inputId: string; readonly turnId: string }) => turn.state.update((current) => {
+        const latest = record(current)
+        if (latest.sessionId !== input.sessionId || latest.clientId !== input.clientId ||
+            latest.workspacePath !== input.workspace.workspacePath || latest.workspaceKey !== input.workspace.workspaceKey ||
+            JSON.stringify(latest.pendingDelivery) !== JSON.stringify(pending))
+          return invalid("terminal evidence does not match pending delivery")
+        const next: State = {
+          ...delivery.acknowledgeTurn(latest), lastCommandId: pending.commandId,
+          lastInputId: result.inputId, lastTurnId: result.turnId,
+        }
+        delete next.pendingDelivery
+        return next
+      }),
+    }
+  })
+}
+
+/** Finite synthetic transcript qualification; it does not open a native session or send RPC. */
+export function run<E, R>(
+  turn: Turn,
+  options: Options,
+  exchangeFixture: (plan: Plan) => Effect.Effect<Transcript, E, R>,
+  emit: (event: LLMEvent) => void,
+) {
+  return Effect.gen(function* () {
+    const prepared = yield* prepare(turn, options)
+    const result = yield* Effect.suspend(() => exchangeFixture(prepared.plan)).pipe(
+      Effect.flatMap((transcript) => Effect.try({
+        try: () => qualify(prepared.plan, transcript, prepared.prompt), catch: (cause) => cause,
+      })),
       Effect.catchCause((cause) => {
         if (Cause.hasInterrupts(cause)) return Effect.failCause(cause)
         emit(LLMEvent.providerError({ message: "ZCode delivery qualification failed", retryable: false }))
         return Effect.failCause(cause)
       }),
     )
-    // Keep the terminal event behind the durable write. The existing runner owns actual Session publication.
-    yield* turn.state.update((current) => {
-      const latest = record(current)
-      if (latest.sessionId !== input.sessionId || latest.clientId !== input.clientId ||
-          latest.workspacePath !== input.workspace.workspacePath || latest.workspaceKey !== input.workspace.workspaceKey ||
-          JSON.stringify(latest.pendingDelivery) !== JSON.stringify(pending))
-        return invalid("terminal evidence does not match pending delivery")
-      const next: State = {
-        ...delivery.acknowledgeTurn(latest), lastCommandId: pending.commandId,
-        lastInputId: result.inputId, lastTurnId: result.turnId,
-      }
-      delete next.pendingDelivery
-      return next
-    })
+    yield* prepared.complete(result)
     for (const event of result.events) emit(event)
     emit(result.terminal)
-    return input.sessionId
+    return prepared.sessionId
   })
 }
+

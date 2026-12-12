@@ -11,6 +11,7 @@
     "./acp-output": "./src/acp-output.ts",
     "./ndjson-process": "./src/ndjson-process.ts",
     "./hosted-text": "./src/hosted-text.ts",
+    "./hosted-mcp": "./src/hosted-mcp.ts",
     "./cli-observation": "./src/cli-observation.ts",
     "./browser-authorization": "./src/browser-authorization.ts"
   },
@@ -20,6 +21,7 @@
   },
   "dependencies": {
     "@agentclientprotocol/sdk": "0.21.0",
+    "@modelcontextprotocol/sdk": "1.32.0",
     "@orchestra/core": "workspace:*",
     "@orchestra/llm": "workspace:*",
     "effect": "catalog:"
@@ -31,3 +33,4 @@
     "typescript": "catalog:"
   }
 }
+

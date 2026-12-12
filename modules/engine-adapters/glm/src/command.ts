@@ -4,12 +4,20 @@ import path from "node:path"
 import { ZCodeCommandEvidence } from "./command-evidence"
 import { ZCodeSelection } from "./model-selection"
 
-/** Internal, pure wire qualification. No transport, credential source, or tool dispatch. */
+/** Adapter-owned encoders for the pinned command and runtime MCP configuration. */
 interface Common {
   readonly commandId: string
   readonly clientId: string
   readonly issuedAt: number
   readonly workspace: { readonly workspacePath: string; readonly workspaceKey: string }
+}
+
+/** The official protocol keeps HTTP headers as entries, not a runtime header record. */
+export type McpServer = {
+  readonly name: string
+  readonly type: "http"
+  readonly url: string
+  readonly headers: readonly { readonly name: string; readonly value: string }[]
 }
 
 function identity(value: string) {
@@ -28,12 +36,42 @@ function envelope(input: Common) {
   }
 }
 
-/** Create a draft identity only. No firstInput or implicit model execution. */
-export function createDraft(input: Common & { readonly sessionId: string }) {
+/** Copy the caller-owned HTTP endpoint before any asynchronous native setup. */
+export function mcpServers(input: readonly McpServer[]): McpServer[] {
+  if (!Array.isArray(input) || input.length > 16) throw new Error("Invalid ZCode MCP configuration")
+  const names = new Set<string>()
+  return input.map((server) => {
+    if (!identity(server.name) || names.has(server.name) || server.type !== "http" ||
+        typeof server.url !== "string" || server.url.length > 2048 ||
+        !Array.isArray(server.headers) || server.headers.length > 32)
+      throw new Error("Invalid ZCode MCP configuration")
+    names.add(server.name)
+    const url = new URL(server.url)
+    if ((url.protocol !== "http:" && url.protocol !== "https:") || url.username || url.password || url.hash)
+      throw new Error("Invalid ZCode MCP endpoint")
+    const headers = new Set<string>()
+    return {
+      name: server.name, type: "http", url: server.url,
+      headers: server.headers.map((header) => {
+        if (!/^[A-Za-z0-9-]+$/.test(header.name) || headers.has(header.name.toLowerCase()) ||
+            typeof header.value !== "string" || header.value.length > 8192 || /[\r\n\x00]/.test(header.value))
+          throw new Error("Invalid ZCode MCP header")
+        headers.add(header.name.toLowerCase())
+        return { name: header.name, value: header.value }
+      }),
+    }
+  })
+}
+
+/** Create a draft identity only. MCP is startup configuration; no firstInput or implicit model execution. */
+export function createDraft(input: Common & { readonly sessionId: string; readonly mcpServers?: readonly McpServer[] }) {
   if (!identity(input.sessionId)) throw new Error("Invalid ZCode draft identity")
   return {
     ...envelope(input), sessionId: null, type: "createSession" as const,
-    payload: { sessionId: input.sessionId, workspaceId: input.workspace.workspaceKey },
+    payload: {
+      sessionId: input.sessionId, workspaceId: input.workspace.workspaceKey,
+      ...(input.mcpServers === undefined ? {} : { mcpServers: mcpServers(input.mcpServers) }),
+    },
   }
 }
 
@@ -65,3 +103,4 @@ export function acknowledge(command: ReturnType<typeof createDraft> | ReturnType
   }
   return observed
 }
+
