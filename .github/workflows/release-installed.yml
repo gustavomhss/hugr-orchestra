@@ -1,0 +1,191 @@
+name: release-installed
+on:
+  workflow_dispatch:
+    inputs:
+      version: { description: Frozen stable version, type: string, required: true }
+      cli_run: { description: Successful release-cli run, type: string, required: true }
+      desktop_run: { description: Successful release-desktop run, type: string, required: true }
+      live_provider:
+        description: Authorize one OpenRouter free-model task from the packaged Linux CLI
+        type: boolean
+        default: false
+
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: release-installed-${{ github.sha }}
+  cancel-in-progress: false
+defaults:
+  run:
+    shell: bash
+env:
+  ORCHESTRA_RELEASE_SOURCE: ${{ github.sha }}
+  ORCHESTRA_RELEASE_VERSION: ${{ inputs.version }}
+  ORCHESTRA_RELEASE_RUN: ${{ inputs.desktop_run }}
+  CLI_RUN: ${{ inputs.cli_run }}
+
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      tree: ${{ steps.verify.outputs.tree }}
+      attempt: ${{ steps.verify.outputs.desktop_attempt }}
+      cli_attempt: ${{ steps.verify.outputs.cli_attempt }}
+    steps:
+      - name: Require the reviewed release commit and original successful producers
+        id: verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$ORCHESTRA_RELEASE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$GITHUB_REF" == "refs/heads/release-$ORCHESTRA_RELEASE_VERSION" ]]
+          api="repos/$GITHUB_REPOSITORY"
+          test "$(gh api "$api/git/ref/heads/$GITHUB_REF_NAME" --jq .object.sha)" = "$GITHUB_SHA"
+          gh api "$api/compare/$GITHUB_SHA...dev" | jq -e '.status == "identical" or .status == "ahead"' >/dev/null
+          tree=$(gh api "$api/git/commits/$GITHUB_SHA" --jq .tree.sha)
+          [[ "$tree" =~ ^[0-9a-f]{40}$ ]]
+          echo "tree=$tree" >> "$GITHUB_OUTPUT"
+          for producer in cli desktop; do
+            id=$CLI_RUN
+            if [[ "$producer" == desktop ]]; then id=$ORCHESTRA_RELEASE_RUN; fi
+            [[ "$id" =~ ^[1-9][0-9]*$ ]]
+            attempt=$(gh api "$api/actions/runs/$id" | jq -er \
+              --arg repo "$GITHUB_REPOSITORY" --arg branch "$GITHUB_REF_NAME" --arg sha "$GITHUB_SHA" \
+              --arg path ".github/workflows/release-$producer.yml" '
+              select(.head_repository.full_name == $repo and .head_branch == $branch and .head_sha == $sha and
+                .path == $path and .event == "workflow_dispatch" and .status == "completed" and .conclusion == "success")
+              | .run_attempt')
+            [[ "$attempt" =~ ^[1-9][0-9]*$ ]]
+            echo "${producer}_attempt=$attempt" >> "$GITHUB_OUTPUT"
+          done
+          gh api "$api/actions/runs/$ORCHESTRA_RELEASE_RUN/jobs?per_page=100" | jq -e '
+            [.jobs[] | select(.conclusion == "success") | select(any(.steps[];
+              .name == "Verify the macOS signature, Gatekeeper assessment and notarization" and .conclusion == "success"))
+              | .name] | sort == ["build (mac-arm64)", "build (mac-x64)"]' >/dev/null
+
+  desktop:
+    needs: candidate
+    runs-on: ${{ matrix.host }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { host: macos-15, os: mac, arch: arm64 }
+          - { host: macos-15-intel, os: mac, arch: x64 }
+          - { host: windows-2022, os: win, arch: x64 }
+          - { host: windows-11-arm, os: win, arch: arm64 }
+    env:
+      ORCHESTRA_RELEASE_TREE: ${{ needs.candidate.outputs.tree }}
+      ORCHESTRA_RELEASE_ATTEMPT: ${{ needs.candidate.outputs.attempt }}
+      ORCHESTRA_RELEASE_ARCH: ${{ matrix.arch }}
+    steps:
+      - name: Preserve source bytes on Windows
+        if: runner.os == 'Windows'
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+        with:
+          node-version: "24.15.0"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.desktop_run }}
+          name: desktop-${{ matrix.os }}-${{ matrix.arch }}
+          path: ${{ runner.temp }}/installer
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.desktop_run }}
+          name: release-desktop-feed
+          path: ${{ runner.temp }}/feed
+      - name: Allocate isolated paths
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync, mkdirSync } from "node:fs"
+          import { resolve } from "node:path"
+          const temp = process.env.RUNNER_TEMP
+          const paths = {
+            ORCHESTRA_DELIVERY_EVIDENCE: resolve(temp, "evidence"),
+            ORCHESTRA_DELIVERY_PROFILE: resolve(temp, "profile"),
+            ORCHESTRA_RELEASE_PACKAGE_DIR: resolve(temp, "installer"),
+            ORCHESTRA_RELEASE_FEED_DIR: resolve(temp, "feed"),
+            ATLAS_DELIVERY_NATIVE_OBSERVER: resolve(temp, "observer"),
+            DRIVER: resolve("apps/desktop/test/atlas-delivery", `installed-release-${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}.node.mjs`),
+          }
+          mkdirSync(paths.ORCHESTRA_DELIVERY_EVIDENCE)
+          for (const [name, path] of Object.entries(paths)) appendFileSync(process.env.GITHUB_ENV, name + "=" + path + "\n")
+          NODE
+      - name: Compile native window observer
+        if: runner.os == 'macOS'
+        run: xcrun clang -O2 -framework AppKit apps/desktop/test/atlas-delivery/launch.macos.m -o "$ATLAS_DELIVERY_NATIVE_OBSERVER"
+      - name: Install the verified native artifact
+        run: bun apps/desktop/test/installed-release/prepare.ts
+      - name: Observe the production renderer and onboarding
+        working-directory: apps/desktop
+        run: |
+          bun test/atlas-delivery/build-installed-driver.ts "$DRIVER"
+          node "$DRIVER"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: installed-${{ matrix.os }}-${{ matrix.arch }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/evidence/
+          if-no-files-found: error
+          retention-days: 30
+
+  provider:
+    needs: candidate
+    if: inputs.live_provider && github.run_attempt == '1'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version-file: package.json
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.cli_run }}
+          name: release-archive-linux-x64-baseline
+          path: ${{ runner.temp }}/archive
+      - name: Install the original Linux CLI and record the archive digest
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/consumer" "$RUNNER_TEMP/evidence"
+          cd "$RUNNER_TEMP/archive"
+          archive="orchestra-$ORCHESTRA_RELEASE_VERSION-linux-x64-baseline.tar.gz"
+          sha256sum "$archive" > "$RUNNER_TEMP/evidence/SHA256SUMS"
+          echo "CLI_ARCHIVE_SHA256=$(cut -d ' ' -f1 "$RUNNER_TEMP/evidence/SHA256SUMS")" >> "$GITHUB_ENV"
+          tar -xzf "$archive" -C "$RUNNER_TEMP/consumer"
+          cd "$RUNNER_TEMP/consumer"
+          sha256sum --check --quiet checksums.sha256
+          jq -e --arg version "$ORCHESTRA_RELEASE_VERSION" '.version == $version and .target == "linux-x64-baseline"' distribution.json
+          jq -r '.files[] | select(.executable == true) | .path' distribution.json |
+            while IFS= read -r file; do
+              [[ "$file" =~ ^bin/[a-zA-Z0-9_./-]+$ && "$file" != *..* ]]
+              chmod +x "$file"
+            done
+      - name: Run one bounded live task
+        env:
+          CLI_ATTEMPT: ${{ needs.candidate.outputs.cli_attempt }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          ORCHESTRA_LIVE_PROVIDER_AUTHORIZED: "1"
+        run: |
+          bun --no-env-file apps/cli/test/release-live-provider.ts "$RUNNER_TEMP/consumer/bin/orchestra" \
+            "$ORCHESTRA_RELEASE_VERSION" "$RUNNER_TEMP/evidence/provider.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: live-provider-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/evidence/
+          if-no-files-found: error
+          retention-days: 30
