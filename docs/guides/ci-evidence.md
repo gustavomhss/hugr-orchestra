@@ -10,6 +10,8 @@ The installed-tree identity hashes tracked workspace manifests, Bun locks/config
 
 Both an empty `install-flags` and explicit `--frozen-lockfile` retain installed-tree cache eligibility. Extra installation flags keep the package download cache but do not reuse an installed tree made with different installation options. `allow-lockfile-update: true` is an explicit opt-out reserved for dependency-update jobs and disables installed-tree caching; ordinary validation and release jobs leave it false. `node-version` selects the Node toolchain and its resolved version participates in the identity.
 
+For a full manual release qualification, the Windows Omni producer seeds a frozen dependency tree before the unit jobs start. Windows test jobs on that branch can reuse it with an exact installation identity. The test-only key keeps those dependencies separate from the build, signing and publishing workflows. The cache contains no test results.
+
 These checks establish input and dependency graph coherence. They do not claim bit-identical signed binaries or independence from every native compiler and system library supplied by the runner.
 
 ## E2E quality and reuse
