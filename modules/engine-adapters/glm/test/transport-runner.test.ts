@@ -1,5 +1,8 @@
 import { expect } from "bun:test"
 import { existsSync } from "node:fs"
+import { mkdir, readFile, unlink, writeFile } from "node:fs/promises"
+import { createHash } from "node:crypto"
+import path from "node:path"
 import { AgentV2 } from "@orchestra/core/agent"
 import { Database } from "@orchestra/core/database/database"
 import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
@@ -12,7 +15,7 @@ import { Prompt } from "@orchestra/core/session/prompt"
 import { ExecutionHost } from "@orchestra/core/session/runner"
 import { SessionRunnerModel } from "@orchestra/core/session/runner/model"
 import { SkillGuidance } from "@orchestra/core/skill/guidance"
-import { SystemContext } from "@orchestra/core/system-context"
+import { SystemContext, SystemContextRegistry } from "@orchestra/core/system-context"
 import { ToolRegistry } from "@orchestra/core/tool/registry"
 import { Tool } from "@orchestra/core/tool/tool"
 import { Harness } from "@orchestra/core/test/session-runner-harness"
@@ -20,6 +23,7 @@ import { expectSpawn } from "@orchestra/core/test/fixture/omni-expect"
 import { LLMClient, LLMError, TransportReason, type LLMClientShape } from "@orchestra/llm"
 import { Deferred, Effect, Exit, Fiber, Layer, Schema, Stream } from "effect"
 import { ZCodeHost } from "../src/host"
+import { ZCodeInstructionProfile } from "../src/instruction-profile"
 import { ZCodeTurn } from "../src/turn"
 import { native, options, ref, sessionId, uuid } from "./fixture/delivery"
 import { processGone, transportFixture, type RecordedRequest } from "./fixture/transport"
@@ -34,6 +38,7 @@ const executions: string[] = []
 const governed = ExecutionHost.governedPlaybookGate()
 let peer: Awaited<ReturnType<typeof transportFixture>> | undefined
 let barrier: { entered: Deferred.Deferred<void>; release: Deferred.Deferred<void> } | undefined
+let instructionProfile: ZCodeInstructionProfile.Options | undefined
 
 const processes = Layer.effect(AppProcess.Service, Effect.gen(function* () {
   const actual = yield* AppProcess.Service
@@ -67,6 +72,7 @@ const witness: ExecutionHost.Interface = {
       ...options(counters.turns, stored === undefined),
       workspace: { workspacePath: active.directory, workspaceKey: invocation.invalidWorkspaceKey ? "unsupported-local-identity" : active.directory },
       executable: active.executable, cwd: active.directory, env: active.env,
+      ...(instructionProfile ? { instructionProfile } : {}),
     }
     return (invocation.textOnly ? ZCodeTurn.stream(turn, requested) : ZCodeTurn.streamWithTools(turn, requested, governed)).pipe(
       Stream.provide(processes),
@@ -117,6 +123,7 @@ const setup = (mode: string) => Effect.gen(function* () {
   invocation.expectedTools = invocation.terminal ? [] : ["echo"]
   executions.length = 0
   barrier = undefined
+  instructionProfile = undefined
   peer = undefined
   yield* Harness.setup
   const agents = yield* AgentV2.Service
@@ -124,6 +131,7 @@ const setup = (mode: string) => Effect.gen(function* () {
     agent.engine = id
     agent.mode = "all"
     agent.permissions = []
+    delete agent.system
     delete agent.steps
     if (mode === "terminal") agent.steps = 1
   }))
@@ -139,6 +147,217 @@ const setup = (mode: string) => Effect.gen(function* () {
   yield* Effect.addFinalizer(() => sessions.interrupt(Harness.sessionID).pipe(Effect.asVoid))
   return { sessions, active }
 })
+
+it.live.skipIf(process.platform !== "linux")("GLM isolated profile preserves canonical context across fresh processes and removes instructions after each turn", () => Effect.gen(function* () {
+  expectSpawn(import.meta.path)
+  const { sessions, active } = yield* setup("normal")
+  instructionProfile = active.instructionProfile
+  yield* Effect.promise(() => active.expectProfile(true))
+  const { db } = yield* Database.Service
+  const state = ExecutionHost.state(db, Harness.sessionID, stateKey)
+  const agents = yield* AgentV2.Service
+  const registry = yield* SystemContextRegistry.Service
+  const context = { value: "version-a" }
+  const key = SystemContext.Key.make("fixture/instruction-profile")
+  yield* registry.register({ key, load: Effect.succeed(SystemContext.make({
+    key, codec: Schema.String, load: Effect.sync(() => context.value),
+    baseline: (value) => `CANONICAL_BASELINE:${value}`,
+    update: (previous, value) => `CANONICAL_DELTA:${previous}->${value}`,
+  })) })
+  yield* agents.transform((draft) => draft.update(seat, (agent) => { agent.system = "CANONICAL_SEAT:first" }))
+
+  const first = yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "First isolated instructions" }), resume: false })
+  yield* sessions.resume(Harness.sessionID)
+  const initial = (yield* Effect.promise(active.profiles))[0]!
+  expect(initial.text).toContain("CANONICAL_SEAT:first")
+  expect(initial.text).toContain("CANONICAL_BASELINE:version-a")
+  expect(initial.text).not.toContain("CANONICAL_DELTA:")
+  expect(existsSync(initial.file)).toBe(false)
+  const saved = yield* state.get
+  expect(saved).toMatchObject({ instructionProfile: expect.stringMatching(/^[a-f0-9]{64}$/) })
+  expect(saved).not.toHaveProperty("pendingDelivery")
+
+  context.value = "version-b"
+  yield* agents.transform((draft) => draft.update(seat, (agent) => { agent.system = "CANONICAL_SEAT:updated" }))
+  const second = yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "Update isolated instructions" }), resume: false })
+  yield* sessions.resume(Harness.sessionID)
+  const refreshed = (yield* Effect.promise(active.profiles))[1]!
+  expect(refreshed.file).toBe(initial.file)
+  expect(refreshed.text).toContain("CANONICAL_SEAT:updated")
+  expect(refreshed.text).not.toContain("CANONICAL_SEAT:first")
+  expect(refreshed.text).toContain("CANONICAL_BASELINE:version-a")
+  expect(refreshed.text).toContain("CANONICAL_DELTA:version-a->version-b")
+  expect(existsSync(refreshed.file)).toBe(false)
+
+  // The next process must also receive an already-acknowledged delta, not an empty incremental fragment.
+  const third = yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "Keep the same context on resume" }), resume: false })
+  yield* sessions.resume(Harness.sessionID)
+  const profiles = yield* Effect.promise(active.profiles)
+  expect(profiles).toHaveLength(3)
+  expect(profiles.map((entry) => entry.home)).toEqual([initial.home, initial.home, initial.home])
+  expect(profiles[2]!.text).toContain("CANONICAL_BASELINE:version-a")
+  expect(profiles[2]!.text.split("CANONICAL_DELTA:version-a->version-b")).toHaveLength(2)
+  expect(profiles[2]!.text).toContain("CANONICAL_SEAT:updated")
+  expect(profiles.every((entry) => entry.cwd === active.directory && !existsSync(entry.file))).toBe(true)
+  expect(existsSync(active.instructionProfile.credentialsFile)).toBe(false)
+  expect(existsSync(active.instructionProfile.builtinProviderConfig)).toBe(false)
+  expect(existsSync(active.instructionProfile.personalProviderConfig)).toBe(false)
+  const requests = yield* Effect.promise(active.requests)
+  const commands = submitted(requests)
+  expect(commands.map((entry) => entry.sessionId)).toEqual([sessionId, sessionId, sessionId])
+  expect(commands.map((entry) => JSON.parse(entry.payload.text).history.filter((item: { type: string }) => item.type === "user")
+    .map((item: { id: string }) => item.id))).toEqual([[first.id], [second.id], [third.id]])
+  for (const command of commands) {
+    const envelope = JSON.parse(command.payload.text)
+    expect(envelope.format).toBe("orchestra-text-qualification-v1")
+    expect(envelope).not.toHaveProperty("seatInstructions")
+    expect(envelope).not.toHaveProperty("context")
+    expect(command.payload.text).not.toContain("CANONICAL_")
+  }
+  expect((yield* state.get) as { instructionProfile: string }).toMatchObject({ instructionProfile: (saved as { instructionProfile: string }).instructionProfile })
+  expect(yield* state.get).not.toHaveProperty("pendingDelivery")
+  expect(counters.spawns).toBe(3)
+  expect((yield* Effect.promise(active.pids)).every(processGone)).toBe(true)
+  yield* Effect.forEach(descriptors(requests), closed)
+}), 60_000)
+
+;(["relative", "oversize", "occupied"] as const).forEach((failure) => {
+  it.live.skipIf(process.platform !== "linux")(`GLM ${failure} instruction profile fails before handoff and preserves input for corrected setup`, () => Effect.gen(function* () {
+    expectSpawn(import.meta.path)
+    const { sessions, active } = yield* setup("normal")
+    instructionProfile = active.instructionProfile
+    yield* Effect.promise(() => active.expectProfile(true))
+    const configured = ZCodeInstructionProfile.snap(active.instructionProfile, active.env, Harness.sessionID, sessionId,
+      { workspacePath: active.directory, workspaceKey: active.directory })
+    const { db } = yield* Database.Service
+    const state = ExecutionHost.state(db, Harness.sessionID, stateKey)
+    const agents = yield* AgentV2.Service
+    if (failure === "relative") instructionProfile = { ...active.instructionProfile, root: "relative-profile" }
+    if (failure === "oversize") yield* agents.transform((draft) => draft.update(seat, (agent) => {
+      agent.system = "é".repeat(ZCodeInstructionProfile.MAX_INSTRUCTION_BYTES / 2 + 1)
+    }))
+    if (failure === "occupied") yield* Effect.promise(async () => {
+      await mkdir(path.dirname(configured.file), { recursive: true })
+      await writeFile(configured.file, "EXISTING_OWNER_INSTRUCTIONS")
+    })
+    const first = yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "Retain this input before instruction setup" }), resume: false })
+    expect(Exit.isFailure(yield* sessions.resume(Harness.sessionID).pipe(Effect.exit))).toBe(true)
+    expect(counters.turns).toBe(1)
+    expect(counters.spawns).toBe(0)
+    expect(yield* state.get).toBeUndefined()
+    expect(yield* Effect.promise(active.profiles)).toEqual([])
+    expect(existsSync(active.env.FIXTURE_PID_FILE)).toBe(false)
+    expect(yield* SessionInput.find(db, first.id)).toMatchObject({ id: first.id })
+    if (failure === "occupied") {
+      expect(yield* Effect.promise(() => readFile(configured.file, "utf8"))).toBe("EXISTING_OWNER_INSTRUCTIONS")
+      yield* Effect.promise(() => unlink(configured.file))
+    } else expect(existsSync(configured.file)).toBe(false)
+
+    instructionProfile = active.instructionProfile
+    yield* agents.transform((draft) => draft.update(seat, (agent) => { agent.system = "CORRECTED_PROFILE_INSTRUCTIONS" }))
+    const second = yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "Use the corrected instruction setup" }), resume: false })
+    yield* sessions.resume(Harness.sessionID)
+    const profiles = yield* Effect.promise(active.profiles)
+    expect(profiles).toHaveLength(1)
+    expect(profiles[0]!.text).toContain("CORRECTED_PROFILE_INSTRUCTIONS")
+    expect(existsSync(configured.file)).toBe(false)
+    expect(counters.spawns).toBe(1)
+    expect((yield* Effect.promise(active.pids)).every(processGone)).toBe(true)
+    const requests = yield* Effect.promise(active.requests)
+    expect(submitted(requests).map((entry) => JSON.parse(entry.payload.text).history.filter((item: { type: string }) => item.type === "user")
+      .map((item: { id: string }) => item.id))).toEqual([[first.id, second.id]])
+    expect(yield* state.get).not.toHaveProperty("pendingDelivery")
+    yield* Effect.forEach(descriptors(requests), closed)
+  }), 60_000)
+})
+
+it.live.skipIf(process.platform !== "linux")("GLM bound instruction profile refuses removal and path changes before another process or metadata write", () => Effect.gen(function* () {
+  expectSpawn(import.meta.path)
+  const { sessions, active } = yield* setup("normal")
+  instructionProfile = active.instructionProfile
+  yield* Effect.promise(() => active.expectProfile(true))
+  const { db } = yield* Database.Service
+  const state = ExecutionHost.state(db, Harness.sessionID, stateKey)
+  yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "Bind the isolated profile" }), resume: false })
+  yield* sessions.resume(Harness.sessionID)
+  const saved = yield* state.get
+  const requests = yield* Effect.promise(active.requests)
+  const profiles = yield* Effect.promise(active.profiles)
+  for (const replacement of [undefined, { ...active.instructionProfile, root: path.join(active.directory, "another-profile-root") },
+    { ...active.instructionProfile, credentialsFile: path.join(active.directory, "another-credential-source") }]) {
+    instructionProfile = replacement
+    yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "Do not change the bound instruction profile" }), resume: false })
+    expect(Exit.isFailure(yield* sessions.resume(Harness.sessionID).pipe(Effect.exit))).toBe(true)
+    expect(yield* state.get).toEqual(saved)
+    expect(yield* Effect.promise(active.requests)).toEqual(requests)
+    expect(yield* Effect.promise(active.profiles)).toEqual(profiles)
+    expect(counters.spawns).toBe(1)
+  }
+  expect(profiles.every((entry) => !existsSync(entry.file))).toBe(true)
+  expect((yield* Effect.promise(active.pids)).every(processGone)).toBe(true)
+  yield* Effect.forEach(descriptors(requests), closed)
+}), 60_000)
+
+it.live.skipIf(process.platform !== "linux")("GLM legacy conversation refuses adding an instruction profile before handoff", () => Effect.gen(function* () {
+  expectSpawn(import.meta.path)
+  const { sessions, active } = yield* setup("normal")
+  const { db } = yield* Database.Service
+  const state = ExecutionHost.state(db, Harness.sessionID, stateKey)
+  yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "Keep the existing user-channel route" }), resume: false })
+  yield* sessions.resume(Harness.sessionID)
+  const saved = yield* state.get
+  expect(saved).not.toHaveProperty("instructionProfile")
+  const requests = yield* Effect.promise(active.requests)
+  expect(JSON.parse(submitted(requests)[0]!.payload.text)).toHaveProperty("seatInstructions")
+  instructionProfile = active.instructionProfile
+  yield* Effect.promise(() => active.expectProfile(true))
+  yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "Do not change context ownership on resume" }), resume: false })
+  expect(Exit.isFailure(yield* sessions.resume(Harness.sessionID).pipe(Effect.exit))).toBe(true)
+  expect(yield* state.get).toEqual(saved)
+  expect(yield* Effect.promise(active.requests)).toEqual(requests)
+  expect(yield* Effect.promise(active.profiles)).toEqual([])
+  expect(counters.spawns).toBe(1)
+  expect((yield* Effect.promise(active.pids)).every(processGone)).toBe(true)
+  yield* Effect.forEach(descriptors(requests), closed)
+}), 60_000)
+
+it.live.skipIf(process.platform !== "linux")("GLM cancellation removes isolated instructions after process cleanup and retains the exact pending identity", () => Effect.gen(function* () {
+  expectSpawn(import.meta.path)
+  const { sessions, active } = yield* setup("cancel")
+  instructionProfile = active.instructionProfile
+  yield* Effect.promise(() => active.expectProfile(true))
+  const { db } = yield* Database.Service
+  const state = ExecutionHost.state(db, Harness.sessionID, stateKey)
+  const entered = yield* Deferred.make<void>()
+  const release = yield* Deferred.make<void>()
+  barrier = { entered, release }
+  yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "Interrupt the isolated profile turn" }), resume: false })
+  const running = yield* sessions.resume(Harness.sessionID).pipe(Effect.exit, Effect.forkChild)
+  yield* Deferred.await(entered).pipe(Effect.timeout("10 seconds"))
+  const profiles = yield* Effect.promise(active.profiles)
+  expect(profiles).toHaveLength(1)
+  expect(existsSync(profiles[0]!.file)).toBe(true)
+  expect(yield* state.get).toMatchObject({
+    instructionProfile: expect.stringMatching(/^[a-f0-9]{64}$/),
+    pendingDelivery: { instructionHash: createHash("sha256").update(profiles[0]!.text).digest("hex") },
+  })
+  yield* sessions.interrupt(Harness.sessionID)
+  expect(Exit.isFailure(yield* Fiber.join(running))).toBe(true)
+  expect(existsSync(profiles[0]!.file)).toBe(false)
+  expect((yield* Effect.promise(active.pids)).every(processGone)).toBe(true)
+  expect(counters.toolFinalizers).toBe(1)
+  const pending = yield* state.get
+  expect(pending).toHaveProperty("pendingDelivery.instructionProfile")
+  expect(pending).not.toHaveProperty("delivery")
+  const requests = yield* Effect.promise(active.requests)
+  yield* Effect.forEach(descriptors(requests), closed)
+  yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "Preserve the unresolved isolated turn" }), resume: false })
+  expect(Exit.isFailure(yield* sessions.resume(Harness.sessionID).pipe(Effect.exit))).toBe(true)
+  expect(yield* state.get).toEqual(pending)
+  expect(yield* Effect.promise(active.requests)).toEqual(requests)
+  expect(yield* Effect.promise(active.profiles)).toEqual(profiles)
+  expect(counters.spawns).toBe(1)
+}), 60_000)
 
 type Descriptor = { readonly type: string; readonly name: string; readonly url: string; readonly headers: { name: string; value: string }[] }
 function descriptors(requests: readonly RecordedRequest[]) {

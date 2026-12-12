@@ -8,11 +8,15 @@ import { LLMEvent } from "@orchestra/llm"
 import { Cause, Effect, Queue, Stream } from "effect"
 import { ZCodeCommand } from "./command"
 import { ZCodeDelivery } from "./delivery"
+import { ZCodeInstructionProfile } from "./instruction-profile"
 import { ZCodeProcess } from "./process"
 import { ZCodeTextProjection } from "./text-projection"
 
 type Turn = Parameters<typeof ZCodeDelivery.prepare>[0]
-type Options = ZCodeDelivery.Options & ZCodeProcess.Options
+type Options = ZCodeDelivery.Options & ZCodeProcess.Options & {
+  /** Explicit private profile; never inferred from the caller's global native configuration. */
+  readonly instructionProfile?: ZCodeInstructionProfile.Options
+}
 const OUTPUT_EVENTS = 128
 const OUTPUT_BYTES = 4 * 1024 * 1024
 
@@ -41,7 +45,8 @@ function streamed(
   return Stream.suspend(() => {
     // Snapshot invocation before the first asynchronous metadata read; delivery captures model/command identity.
     const invocation = { executable: options.executable, cwd: options.cwd, env: { ...options.env } }
-    const requested = { ...options, workspace: { ...options.workspace } }
+    const requested = { ...options, workspace: { ...options.workspace },
+      instructionProfile: options.instructionProfile ? { ...options.instructionProfile } : undefined }
     let pendingBytes = 0
     let overflow: Error | undefined
     const terminalBytes = Buffer.byteLength(JSON.stringify(LLMEvent.stepFinish({ index: 0, reason: "stop" })), "utf8")
@@ -74,20 +79,35 @@ function streamed(
           },
           catch: (error) => error,
         })
-        const delivery = yield* ZCodeDelivery.prepare(turn, requested, "legacy-session")
-        const result = yield* Effect.scoped(Effect.gen(function* () {
+        const profile = yield* Effect.try({
+          try: () => {
+            if (!requested.instructionProfile) return undefined
+            const session = "session" in turn ? turn.session : undefined
+            if (!session || typeof session !== "object" || !("id" in session) || typeof session.id !== "string")
+              throw new Error("An isolated instruction profile requires its Core Session identity")
+            return ZCodeInstructionProfile.snap(requested.instructionProfile, invocation.env,
+              session.id, requested.sessionId, requested.workspace)
+          },
+          catch: (error) => error,
+        })
+        const settled = yield* Effect.scoped(Effect.gen(function* () {
+          const delivery = yield* ZCodeDelivery.prepare(turn, requested, "legacy-session", profile ? {
+            identity: profile.identity,
+            open: (instructions) => ZCodeInstructionProfile.open(profile, instructions),
+          } : undefined)
           const mcp = tools ? yield* HostedMcp.open(tools.turn, { governed: tools.governed }) : undefined
-          return yield* ZCodeProcess.run(invocation, delivery.plan, {
+          const result = yield* ZCodeProcess.run(profile ? { ...invocation, env: profile.env } : invocation, delivery.plan, {
             mcpServers: mcp ? [mcp.descriptor] : [],
             toolNames,
             beforePrompt: () => mcp ? Effect.runPromise(mcp.activate) : Promise.resolve(),
             beforeClose: () => mcp ? Effect.runPromise(mcp.receipt) : Promise.resolve(),
             emit,
           })
+          return { delivery, result }
         }))
-        // Both owned scopes have joined before the cursor or terminal event can retire this handoff.
-        yield* delivery.complete(result)
-        emit(result.terminal)
+        // Process, HTTP and any instruction-file scope join before durable retirement.
+        yield* settled.delivery.complete(settled.result)
+        emit(settled.result.terminal)
       }).pipe(
         Effect.matchCauseEffect({
           onFailure: (cause) => Queue.failCause(queue,

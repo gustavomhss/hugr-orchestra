@@ -1,6 +1,7 @@
 // Local scripted ZCode peer. It invokes only the fixture's offered MCP tool, never a model or vendor CLI.
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs"
 import { createInterface } from "node:readline"
+import path from "node:path"
 import { Client } from "@modelcontextprotocol/sdk/client/index.js"
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js"
 import { CallToolResultSchema } from "@modelcontextprotocol/sdk/types.js"
@@ -26,6 +27,29 @@ const offered: string[] = JSON.parse(readFileSync(process.env.FIXTURE_TOOLS!, "u
 const subscriptionId = `fixture-subscription-${process.pid}`
 const logEpoch = "fixture-epoch"
 appendFileSync(process.env.FIXTURE_PID_FILE!, String(process.pid) + "\n")
+if (readFileSync(process.env.FIXTURE_PROFILE_MODE!, "utf8") === "enabled") {
+  // Inspect only the generated instruction source and declared paths, never account/config contents.
+  const expected = JSON.parse(readFileSync(process.env.FIXTURE_PROFILE_EXPECTED!, "utf8"))
+  const home = process.env.HOME
+  if (!home || !path.isAbsolute(home) || process.env.USERPROFILE !== home ||
+      path.dirname(home) !== expected.root || process.cwd() !== path.dirname(expected.root))
+    throw new Error("The profile must isolate instruction HOME while retaining the fixture workspace")
+  const expectedEnvironment = {
+    ZCODE_STORAGE_DIR: expected.storageRoot,
+    ZCODE_SESSION_DB_PATH: expected.sessionDatabase,
+    ZCODE_CREDENTIALS_FILE: expected.credentialsFile,
+    ZCODE_BUILTIN_PROVIDER_CONFIG_FILE: expected.builtinProviderConfig,
+    ZCODE_PERSONAL_PROVIDER_CONFIG_FILE: expected.personalProviderConfig,
+  }
+  const environment = Object.fromEntries(Object.keys(expectedEnvironment).map((key) => [key, process.env[key]]))
+  if (Object.entries(expectedEnvironment).some(([key, value]) => environment[key] !== value) ||
+      process.env.ZCODE_SESSION_DB !== undefined || process.env.ZCODE_DATA_BASE_DIR !== undefined)
+    throw new Error("The profile must retain the explicitly bound native paths")
+  const file = path.join(home, ".zcode", "AGENTS.md")
+  const text = readFileSync(file, "utf8")
+  appendFileSync(process.env.FIXTURE_PROFILE_WITNESS!, JSON.stringify({ pid: process.pid, home, file, text,
+    cwd: process.cwd(), environment }) + "\n")
+}
 const write = (value: unknown) => process.stdout.write(JSON.stringify(value) + "\n")
 const reply = (id: number | string, result: unknown) => write({ id, result })
 let saved: Saved | undefined

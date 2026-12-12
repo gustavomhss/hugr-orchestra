@@ -32,7 +32,7 @@ function record(value: unknown): State {
   if (typeof value !== "object" || value === null || Array.isArray(value)) return invalid("invalid host metadata")
   return value as State
 }
-function read(value: unknown, options: Omit<Options, "selection">) {
+function read(value: unknown, options: Omit<Options, "selection">, instructionProfile?: string) {
   const state = record(value)
   if (state.pendingDelivery !== undefined) return invalid("native outcome unresolved; refusing to replay")
   const sessionId = state.sessionId
@@ -40,8 +40,11 @@ function read(value: unknown, options: Omit<Options, "selection">) {
     if (sessionId !== options.sessionId || state.clientId !== options.clientId ||
         state.workspacePath !== options.workspace.workspacePath || state.workspaceKey !== options.workspace.workspaceKey)
       return invalid("native conversation identity or workspace mismatch")
+    if (state.instructionProfile !== instructionProfile)
+      return invalid("instruction profile changed for the native conversation")
   } else if (state.delivery !== undefined || state.delivered !== undefined || state.contextHash !== undefined ||
-      state.clientId !== undefined || state.workspacePath !== undefined || state.workspaceKey !== undefined) {
+      state.clientId !== undefined || state.workspacePath !== undefined || state.workspaceKey !== undefined ||
+      state.instructionProfile !== undefined) {
     return invalid("delivery metadata has no conversation identity")
   }
   if ((sessionId === undefined) !== (options.draftCommandId !== undefined))
@@ -101,11 +104,21 @@ function qualify(plan: Plan, transcript: Transcript, prompt: string) {
  * Prepare one durable handoff for the private fixture and process consumers. Shared HostedDelivery
  * remains the only context/cursor authority. An uncertain handoff stays pending and cannot replay.
  */
-export function prepare(turn: Turn, options: Options, creation: "v4-command" | "legacy-session" = "v4-command") {
+export function prepare<R = never>(
+  turn: Turn,
+  options: Options,
+  creation: "v4-command" | "legacy-session" = "v4-command",
+  instructionProfile?: {
+    readonly identity: string
+    readonly open: (instructions: string) => Effect.Effect<void, unknown, R>
+  },
+) {
   return Effect.gen(function* () {
+    const profile = instructionProfile ? { ...instructionProfile } : undefined
     const input = yield* Effect.try({
       try: () => {
         if (turn.model === undefined) invalid("exact requested model is missing")
+        if (profile && !/^[a-f0-9]{64}$/.test(profile.identity)) invalid("invalid instruction profile identity")
         return {
           sessionId: options.sessionId, clientId: options.clientId, commandId: options.commandId,
           issuedAt: options.issuedAt,
@@ -121,8 +134,8 @@ export function prepare(turn: Turn, options: Options, creation: "v4-command" | "
     const stored = yield* turn.state.get
     const prepared = yield* Effect.try({
       try: () => {
-        const state = read(stored, input)
-        const { prompt, delivery } = HostedText.prepare(turn, state, "ZCode")
+        const state = read(stored, input, profile?.identity)
+        const { prompt, delivery, instructions } = HostedText.prepare(turn, state, "ZCode", profile ? { separateInstructions: true } : undefined)
         const text = ZCodeCommand.text({ ...input, text: prompt })
         const draft = input.draftCommandId === undefined ? undefined
           : ZCodeCommand.createDraft({ ...input, commandId: input.draftCommandId })
@@ -134,18 +147,25 @@ export function prepare(turn: Turn, options: Options, creation: "v4-command" | "
               : { method: "session/resume" } }
             : draft ? { draftCommandId: draft.commandId } : {}),
           promptHash: createHash("sha256").update(prompt).digest("hex"), modelSelection: input.modelSelection,
+          ...(profile ? {
+            instructionProfile: profile.identity,
+            instructionHash: createHash("sha256").update(instructions ?? "").digest("hex"),
+          } : {}),
         }
-        return { state, prompt, delivery, plan: { ...(draft ? { draft } : {}), text }, pending }
+        return { state, prompt, delivery, instructions, plan: { ...(draft ? { draft } : {}), text }, pending }
       },
       catch: (cause) => cause,
     })
     const { state, prompt, delivery, plan, pending } = prepared
+    // File preparation cannot acknowledge input. Known IO/budget failures occur before an uncertain handoff exists.
+    if (profile) yield* profile.open(prepared.instructions ?? "")
     yield* turn.state.update((current) => {
-      const latest = read(current, input)
+      const latest = read(current, input, profile?.identity)
       if (JSON.stringify(latest) !== JSON.stringify(state)) return invalid("metadata changed before handoff")
       return {
         ...latest, sessionId: input.sessionId, clientId: input.clientId,
         workspacePath: input.workspace.workspacePath, workspaceKey: input.workspace.workspaceKey,
+        ...(profile ? { instructionProfile: profile.identity } : {}),
         pendingDelivery: pending,
       }
     })
@@ -155,6 +175,7 @@ export function prepare(turn: Turn, options: Options, creation: "v4-command" | "
         const latest = record(current)
         if (latest.sessionId !== input.sessionId || latest.clientId !== input.clientId ||
             latest.workspacePath !== input.workspace.workspacePath || latest.workspaceKey !== input.workspace.workspaceKey ||
+            latest.instructionProfile !== profile?.identity ||
             JSON.stringify(latest.pendingDelivery) !== JSON.stringify(pending))
           return invalid("terminal evidence does not match pending delivery")
         const next: State = {
