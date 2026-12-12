@@ -1,5 +1,5 @@
 // A standalone, deliberately credential-free JSON-RPC peer. It only answers the qualification protocol.
-import { appendFileSync, writeFileSync } from "node:fs"
+import { appendFileSync, existsSync, writeFileSync } from "node:fs"
 import { createInterface } from "node:readline"
 import { PROTOCOL_VERSION, type SessionConfigOption } from "@agentclientprotocol/sdk"
 
@@ -62,6 +62,18 @@ for await (const line of lines) {
         break
       }
       update(request.params.sessionId, "fixture answer")
+      if (mode === "hold" || mode === "full-events" || mode === "flood-events" || mode === "flood-bytes") {
+        // The test controls this fixture-only barrier; no extra protocol request releases it.
+        while (!existsSync(process.env.FIXTURE_RELEASE!))
+          await new Promise<void>((resolve) => setTimeout(resolve, 5))
+        if (mode === "hold") update(request.params.sessionId, " continued")
+        // 127 deltas plus textEnd fill the normal queue; the acknowledged terminal needs its reserved slot.
+        if (mode === "full-events" || mode === "flood-events")
+          for (let index = 0; index < (mode === "full-events" ? 127 : 256); index++) update(request.params.sessionId, " extra")
+        if (mode === "flood-bytes")
+          // Each UTF-8 frame fits the transport's limit; two pending chunks exceed the stream budget.
+          for (let index = 0; index < 2; index++) update(request.params.sessionId, "é".repeat(1536 * 1024))
+      }
       if (mode === "refusal") {
         reply(request.id, { stopReason: "refusal" })
         break

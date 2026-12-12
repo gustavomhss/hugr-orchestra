@@ -2,11 +2,12 @@ export * as GeminiTurn from "./turn"
 
 import { randomUUID } from "node:crypto"
 import type { ModelV2 } from "@orchestra/core/model"
+import type { AppProcess } from "@orchestra/core/process"
 import type { ExecutionHost } from "@orchestra/core/session/runner"
 import { HostedText } from "@orchestra/engine-common/hosted-text"
 import { AcpOutput } from "@orchestra/engine-common/acp-output"
 import { LLMEvent } from "@orchestra/llm"
-import { Cause, Effect } from "effect"
+import { Cause, Effect, Queue, Stream } from "effect"
 import { GeminiProcess } from "./process"
 
 type Turn = HostedText.Turn & Pick<ExecutionHost.Turn, "model">
@@ -18,6 +19,8 @@ type Options = Omit<GeminiProcess.Options, "resumeID" | "onUpdate" | "mcpServers
   }
 }
 type State = Record<string, unknown>
+const OUTPUT_EVENTS = 128
+const OUTPUT_BYTES = 4 * 1024 * 1024
 const record = (value: unknown): State => {
   if (value === undefined) return {}
   if (typeof value !== "object" || value === null || Array.isArray(value))
@@ -44,11 +47,12 @@ function ready(value: unknown) {
  * acceptance, not a replacement runner recovery journal. It has no automatic release or retry operation.
  */
 export function run(turn: Turn, options: Options, emit: (event: LLMEvent) => void) {
-  // Snapshot requested selection before any state read or other asynchronous boundary.
-  const selected = selection(turn.model, options.mapping)
-  const invocation = { executable: options.executable, cwd: options.cwd, env: { ...options.env } }
+  return execute(turn, capture(turn, options), emit)
+}
+
+function execute(turn: Turn, captured: ReturnType<typeof capture>, emit: (event: LLMEvent) => void) {
   return Effect.gen(function* () {
-    if (!selected) return yield* Effect.fail(new Error("Exact Gemini model selection is unavailable"))
+    if (!captured.selected) return yield* Effect.fail(new Error("Exact Gemini model selection is unavailable"))
     const stored = yield* turn.state.get
     const { state, sessionId } = yield* Effect.try({ try: () => ready(stored), catch: (cause) => cause })
     const { prompt, delivery } = yield* Effect.try({
@@ -67,8 +71,8 @@ export function run(turn: Turn, options: Options, emit: (event: LLMEvent) => voi
     // A normal scoped return alone is not a receipt: require a valid terminal output, then persist acceptance.
     const accepted = yield* GeminiProcess.withSession({
       // Only the captured mapping supplies selectors; residual caller fields cannot override it.
-      ...invocation,
-      ...selected,
+      ...captured.invocation,
+      ...captured.selected,
       resumeID: sessionId,
       mcpServers: [],
       onUpdate: (notification) => {
@@ -114,6 +118,58 @@ export function run(turn: Turn, options: Options, emit: (event: LLMEvent) => voi
     emit(terminal)
     return accepted
   })
+}
+
+/** Private incremental fixture bridge. A synchronous ACP producer cannot await a slow consumer:
+ * bound the pending queue and fail the owned turn on overflow, without silently dropping events or replaying.
+ */
+export function stream(turn: Turn, options: Options) {
+  const captured = capture(turn, options)
+  return Stream.suspend(() => {
+    let pendingBytes = 0
+    let overflow: Error | undefined
+    // run emits one of these fixed terminals only after its durable receipt. Reserve both its slot
+    // and bytes so that a full normal-event buffer cannot reject that already-committed terminal.
+    const terminalBytes = Math.max(...(["stop", "length"] as const).map((reason) =>
+      Buffer.byteLength(JSON.stringify(LLMEvent.stepFinish({ index: 0, reason })), "utf8"),
+    ))
+    return Stream.callback<{ event: LLMEvent; bytes: number }, unknown, AppProcess.Service>((queue) =>
+      execute(turn, captured, (event) => {
+        if (overflow) throw overflow
+        const bytes = Buffer.byteLength(JSON.stringify(event), "utf8")
+        if (!LLMEvent.is.stepFinish(event)) {
+          const limit = Queue.sizeUnsafe(queue) >= OUTPUT_EVENTS ? "event"
+            : pendingBytes + bytes > OUTPUT_BYTES - terminalBytes ? "byte" : undefined
+          if (limit) {
+            overflow = new Error(`Gemini stream output exceeded the ${limit} budget`)
+            throw overflow
+          }
+        }
+        if (!Queue.offerUnsafe(queue, { event, bytes })) throw new Error("Gemini stream consumer is closed")
+        pendingBytes += bytes
+      }).pipe(
+        // run has already joined its managed process before either terminal reaches the consumer.
+        // Keep the first overflow diagnostic even if run's error projection also meets the full queue.
+        Effect.matchCauseEffect({
+          onFailure: (cause) => Queue.failCause(queue,
+            overflow && !Cause.hasInterrupts(cause) ? Cause.fail(overflow) : cause),
+          onSuccess: () => Queue.end(queue),
+        }),
+        Effect.asVoid,
+      ),
+    { bufferSize: OUTPUT_EVENTS + 1 }).pipe(Stream.map(({ event, bytes }) => {
+      pendingBytes -= bytes
+      return event
+    }))
+  })
+}
+
+function capture(turn: Turn, options: Options) {
+  // Both entrypoints snapshot caller-owned selection and invocation before subscription or state waits.
+  return {
+    selected: selection(turn.model, options.mapping),
+    invocation: { executable: options.executable, cwd: options.cwd, env: { ...options.env } },
+  }
 }
 
 function selection(ref: Turn["model"], mapping: Options["mapping"]) {
