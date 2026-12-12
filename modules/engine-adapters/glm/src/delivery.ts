@@ -1,6 +1,7 @@
 export * as ZCodeDelivery from "./delivery"
 
 import { createHash } from "node:crypto"
+import type { ExecutionHost } from "@orchestra/core/session/runner"
 import { HostedText } from "@orchestra/engine-common/hosted-text"
 import { LLMEvent } from "@orchestra/llm"
 import { Cause, Effect } from "effect"
@@ -9,6 +10,7 @@ import { ZCodeCommandEvidence } from "./command-evidence"
 import { ZCodeTextProjection } from "./text-projection"
 import { ZCodeSelection } from "./model-selection"
 
+type Turn = HostedText.Turn & Pick<ExecutionHost.Turn, "model">
 type Draft = ReturnType<typeof ZCodeCommand.createDraft>
 type Text = ReturnType<typeof ZCodeCommand.text>
 type Plan = { readonly draft?: Draft; readonly text: Text }
@@ -50,7 +52,7 @@ function read(value: unknown, options: Options) {
 }
 
 export type Options = Omit<Parameters<typeof ZCodeCommand.text>[0], "text" | "modelSelection"> & {
-  readonly selection: ZCodeSelection.Request
+  readonly selection: Omit<ZCodeSelection.Request, "ref">
   /** Reserved by the caller before fixture handoff; never invent a replacement session on resume. */
   readonly draftCommandId?: string
 }
@@ -103,18 +105,27 @@ function qualify(plan: Plan, transcript: Transcript, prompt: string) {
  * No automatic release/replay, second recovery journal, context authority or native tool grants.
  */
 export function run<E, R>(
-  turn: HostedText.Turn,
+  turn: Turn,
   options: Options,
   exchangeFixture: (plan: Plan) => Effect.Effect<Transcript, E, R>,
   emit: (event: LLMEvent) => void,
 ) {
   return Effect.gen(function* () {
+    const modelSelection = yield* Effect.try({
+      try: () => {
+        if (turn.model === undefined) invalid("exact requested model is missing")
+        // Capture the requested model and native mapping before any asynchronous state read.
+        return ZCodeSelection.resolve({
+          ref: turn.model, mapping: options.selection.mapping, available: options.selection.available,
+        })
+      },
+      catch: (cause) => cause,
+    })
     const stored = yield* turn.state.get
     const prepared = yield* Effect.try({
       try: () => {
         const state = read(stored, options)
         const { prompt, delivery } = HostedText.prepare(turn, state, "ZCode")
-        const modelSelection = ZCodeSelection.resolve(options.selection)
         const text = ZCodeCommand.text({ ...options, text: prompt, modelSelection })
         const draft = options.draftCommandId === undefined ? undefined
           : ZCodeCommand.createDraft({ ...options, commandId: options.draftCommandId })
