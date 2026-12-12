@@ -133,7 +133,6 @@ function protocol(transport: NdjsonProcess.Transport, plan: Plan, callbacks: Cal
   return {
     close,
     async run(signal: AbortSignal): Promise<Receipt> {
-      let complete = false
       const abort = () => { void close(true).catch(() => undefined) }
       signal.addEventListener("abort", abort, { once: true })
       const write = async (message: unknown) => {
@@ -191,6 +190,19 @@ function protocol(transport: NdjsonProcess.Transport, plan: Plan, callbacks: Cal
           if (!projection || (projection.status().initial && !submitted))
             throw new ProtocolError("ZCode conversation activity preceded prompt admission")
           for (const event of projection.apply(message.params)) callbacks.emit(event)
+          return
+        }
+        if (message.method === "computer-use/operation-event") {
+          // The vendor emits these lifecycle observations for ordinary text turns too. They
+          // do not authorize a tool or replace the V4 terminal and independent command receipt.
+          const event = message.params
+          if (!submitted || !record(event) || event.sessionId !== plan.text.sessionId ||
+              Object.keys(event).some((key) => !["kind", "eventId", "sequenceNumber", "sessionId", "timestamp", "turnId"].includes(key)) ||
+              (event.kind !== "turn-started" && event.kind !== "turn-completed" && event.kind !== "turn-failed") ||
+              !identity(event.eventId) || !identity(event.turnId) ||
+              typeof event.sequenceNumber !== "number" || !Number.isSafeInteger(event.sequenceNumber) || event.sequenceNumber < 0 ||
+              typeof event.timestamp !== "number" || !Number.isSafeInteger(event.timestamp) || event.timestamp < 0)
+            throw new ProtocolError("Unsupported ZCode turn lifecycle observation")
           return
         }
         if (observations.has(message.method)) {
@@ -271,12 +283,12 @@ function protocol(transport: NdjsonProcess.Transport, plan: Plan, callbacks: Cal
         const terminal = projection.settle(evidence)
         await callbacks.beforeClose()
         signal.throwIfAborted()
-        complete = true
         return { inputId: direct.input.inputId, turnId: status.turnId, terminal }
       } finally {
         signal.removeEventListener("abort", abort)
-        // Normal EOF must not poison NdjsonProcess's input-failure race with an intentional writer abort.
-        await close(!complete)
+        // Ordinary protocol failures close stdin normally so NdjsonProcess cannot mask their
+        // original error with an intentional input-pipe failure. Only cancellation aborts.
+        await close(signal.aborted)
       }
     },
   }

@@ -33,6 +33,7 @@ const stateKey = "fixtureZCodeTransport"
 const seat = AgentV2.ID.make("fixture-zcode-transport-seat")
 const profile = ["stream", "cancel", "session-identity", "context-delivery", "resume", "model-selection", "reasoning-selection", "orchestra-tools"] as const
 const counters = { turns: 0, native: 0, resolves: 0, spawns: 0, toolFinalizers: 0 }
+const transportErrors: string[] = []
 const invocation = { invalidWorkspaceKey: false, textOnly: false, terminal: false, expectedTools: ["echo"] }
 const executions: string[] = []
 const governed = ExecutionHost.governedPlaybookGate()
@@ -76,9 +77,12 @@ const witness: ExecutionHost.Interface = {
     }
     return (invocation.textOnly ? ZCodeTurn.stream(turn, requested) : ZCodeTurn.streamWithTools(turn, requested, governed)).pipe(
       Stream.provide(processes),
-      Stream.mapError(() => new LLMError({
-        module: "ZCodeTransportFixture", method: "stream", reason: new TransportReason({ message: "Fixture transport failed" }),
-      })),
+      Stream.mapError((error) => {
+        transportErrors.push(error instanceof Error ? error.message : String(error))
+        return new LLMError({
+          module: "ZCodeTransportFixture", method: "stream", reason: new TransportReason({ message: "Fixture transport failed" }),
+        })
+      }),
     )
   })),
 }
@@ -117,6 +121,7 @@ const it = Harness.make({
 
 const setup = (mode: string) => Effect.gen(function* () {
   counters.turns = counters.native = counters.resolves = counters.spawns = counters.toolFinalizers = 0
+  transportErrors.length = 0
   invocation.invalidWorkspaceKey = false
   invocation.textOnly = mode === "text-only"
   invocation.terminal = mode === "terminal"
@@ -522,6 +527,8 @@ it.live.skipIf(process.platform !== "linux")("GLM resume refreshes the explicit 
     const state = ExecutionHost.state(db, Harness.sessionID, stateKey)
     yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "Complete with text only" }), resume: false })
     yield* sessions.resume(Harness.sessionID)
+    // Text-only peers include ordinary legacy turn-started/completed notices around the V4 evidence.
+    expect(transportErrors).toEqual([])
     const requests = yield* Effect.promise(active.requests)
     expect(requests.map(({ request }) => request.method)).toEqual([
       "runtime/capabilities", "session/create", "v4/conversation/subscribe", "v4/command", "v4/commands/query",
@@ -544,13 +551,14 @@ it.live.skipIf(process.platform !== "linux")("GLM resume refreshes the explicit 
   }), 60_000)
 })
 
-it.live.skipIf(process.platform !== "linux")("GLM refused bootstrap holds its legacy request without sending or replaying text", () => Effect.gen(function* () {
+it.live.skipIf(process.platform !== "linux")("GLM refused bootstrap preserves its protocol error and holds input without replay", () => Effect.gen(function* () {
   expectSpawn(import.meta.path)
   const { sessions, active } = yield* setup("bootstrap-refused")
   const { db } = yield* Database.Service
   const state = ExecutionHost.state(db, Harness.sessionID, stateKey)
   yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "Require the exact bootstrap identity" }), resume: false })
   expect(Exit.isFailure(yield* sessions.resume(Harness.sessionID).pipe(Effect.exit))).toBe(true)
+  expect(transportErrors).toEqual(["ZCode did not prepare the exact native conversation"])
   const requests = yield* Effect.promise(active.requests)
   expect(requests.map(({ request }) => request.method)).toEqual(["runtime/capabilities", "session/create"])
   expect(submitted(requests)).toEqual([])
