@@ -1,6 +1,6 @@
 # Universal Plugin Mode — execution plan
 
-Status: the universal v1 contract is frozen. The common/Core/Claude foundation, private adapter fixtures and documented Linux source scopes are qualified through final source tree `813560fb4b5a800fc2f637b2f37d390e3d449fe3`, as described in the [current qualification report](qualification-wp08.md). All configured App E2E bins, App/E2E typing and final source Godfile checks are accepted. On 2026-12-11, the owner approved the [foundation delivery](#foundation-delivery-approved-on-2026-12-11) independently of live WP06/WP07 qualification, including the already-qualified WP08 material and private vendor implementations/fixtures. Full-epic acceptance remains blocked on the mandatory live follow-up; only Claude is production-registered. The final integrated head and its required checks are recorded in [PR #1976](https://github.com/gustavomhss/hugr-orchestra/pull/1976). The historical design sequence and red/green evidence remain below; the [conformance ledger](conformance-wp02.md) preserves their original scope.
+Status: the universal v1 contract is frozen. The Common/Core/Claude foundation was delivered in [PR #1976](https://github.com/gustavomhss/hugr-orchestra/pull/1976), merge `cd2f12e432f30f2e8f7e07ac4e66ece719291259`. Private Gemini/Core/MCP and GLM process/MCP/tool-registration follow-ups are delivered in PRs #1994–#1996; see the [current continuation checkpoint](#11-current-continuation-checkpoint-2026-12-12) and [receipt addendum](qualification-wp08.md#private-adapter-continuation-2026-12-12). Only Claude is production-registered. Live WP06/WP07 and full-epic acceptance remain pending under the unchanged A–E requirements, tracked in [issue #1979](https://github.com/gustavomhss/hugr-orchestra/issues/1979). The foundation's frozen source qualification and historical red/green evidence retain their original scopes below and in the [conformance ledger](conformance-wp02.md).
 
 ## 1. Frozen baseline
 
@@ -170,7 +170,7 @@ WP00 closes the baseline and responsibility inventory; it is not product qualifi
 
 ## 9. Current integration checkpoint (2026-12-11)
 
-The preceding design, inventory and stop-condition sections are historical. The frozen contract is unchanged and only Claude is production-registered. The [WP08 qualification report](qualification-wp08.md) is the authoritative current receipt summary; the [conformance ledger](conformance-wp02.md) retains the historical failures and corrections.
+The preceding design, inventory and stop-condition sections and this 2026-12-11 checkpoint preserve the foundation's original qualification scope. The frozen contract is unchanged and only Claude is production-registered. The [WP08 qualification report](qualification-wp08.md) retains those receipts; its [continuation addendum](qualification-wp08.md#private-adapter-continuation-2026-12-12) and [section 11](#11-current-continuation-checkpoint-2026-12-12) record the later private deliveries. The [conformance ledger](conformance-wp02.md) retains historical failures and corrections.
 
 Source lineage is explicit: broad predecessor scopes use `e0a9d73d717d227d52c0e5f29c5e5ed6d34c3a78`; the 13-path corrective tree is `0a274046918160ba1d2d167023713ca77cdbb9b7`. The documentation-only successor `9ac5b8018831b0c9f8b324631a27033c5a45de8c` changes three existing Maestro playbooks and the maintenance cache paragraph while preserving runtime/test/Turbo bytes; its guide-coverage receipt passed as recorded below. These tree and snapshot identities do not claim that all earlier suites ran again on a final integrated commit.
 
@@ -222,3 +222,33 @@ No authorized subscription account is available for either vendor in this qualif
 Gemini uses the documented standalone ACP and quota observations already described in the adapter README; do not interpret a structured quota response alone as entitlement. GLM uses the pinned official standalone ZCode protocol and browser login; doctor is installation evidence, and a browser completion is not an independent signed-in or entitlement observation. If the installed vendor version cannot provide an authoritative evidence path, preserve its blocked state and record the specific missing capability rather than inventing an endpoint or weakening the contract.
 
 Do not change Core to accommodate the reference fixture. Keep the same registry and existing authorities. A credential-free simulated negative control is valuable but not sufficient for actual subscription or native enforcement qualification. Only enable an adapter after the complete corresponding acceptance decision and exact evidence are recorded.
+
+## 11. Current continuation checkpoint (2026-12-12)
+
+The foundation is merged. The following private implementation work is also merged to `dev`; its scoped results are recorded in the [qualification addendum](qualification-wp08.md#private-adapter-continuation-2026-12-12).
+
+| Delivery | Implemented behavior | Acceptance scope |
+| --- | --- | --- |
+| [#1994 — Gemini Core/MCP](https://github.com/gustavomhss/hugr-orchestra/pull/1994) | Turn-scoped HTTP MCP uses the actual Core runner; Core settlement precedes joined transport cleanup and durable acknowledgment. | Private integration against scripted ACP peers. |
+| [#1995 — GLM process/Core/MCP](https://github.com/gustavomhss/hugr-orchestra/pull/1995) | Fresh managed process per turn, exact legacy cold resume before V4 subscription, independent command reconciliation, joined cleanup and durable uncertain-outcome hold. | Private integration against scripted native-protocol peers. |
+| [#1996 — GLM tool registration](https://github.com/gustavomhss/hugr-orchestra/pull/1996) | Supported legacy create/resume receives the current exact Orchestra MCP allowlist; text-only and terminal turns pass `[]`. Bootstrap identity is checked before prompting. | Adapter/configuration behavior plus pinned upstream source review; not installed-vendor enforcement. |
+
+These deliveries do not reopen the accepted foundation or qualify a live provider. Private account composition, durable delivery, Core execution and the managed process/MCP bridge are implemented. Public registration remains unchanged.
+
+### Remaining admission work
+
+The existing [A–E checklist](#10-live-provider-admission-checklist-unqualified-until-proven) and [contract](contract.md) remain the acceptance authority; this summary adds no gate.
+
+- **Native effects:** GLM's main-session registration restriction does not independently qualify native hooks, plugin startup or additional MCP connections. Gemini's exact-version tool/profile enforcement remains unresolved. Account availability alone does not establish these semantics.
+- **Canonical context:** declare and qualify the official instruction/context extension channel, its ownership and its behavior when the same native conversation is resumed with updated Orchestra context. The contract does not require `role=system` universally; a supported meta-user/context channel is not disqualified by its role alone. Ordinary user text, a profile selector, or the existence of an internal `userInstructions` field does not by itself establish that behavior.
+- **Live identity and lifecycle:** on each selected official subscription route, complete the existing executable/entitlement, actual model/variant attribution, text execution, continuity and active-turn cleanup receipts. No authorized Gemini or GLM subscription account is available in this campaign.
+
+This context obligation applies before the next provider turn; it does not require optional mid-turn steering or a separate instruction-only acknowledgment. The existing native input-admission evidence and durable delivery rules remain authoritative.
+
+The [Gemini CLI v0.73.0 README](https://github.com/google-gemini/gemini-cli/blob/v0.73.0/README.md) directs free individual/Google AI Pro/Ultra access to Antigravity. Its organizational Code Assist and paid API/Vertex routes do not replace the approved personal-subscription route.
+
+### Continuation condition
+
+[Issue #1979](https://github.com/gustavomhss/hugr-orchestra/issues/1979) records the current vendor-specific decisions and exact evidence. Resume implementation when a supported mechanism or authoritative observation resolves one of the remaining semantics; resume authenticated qualification when the corresponding authorized official environment is available. A qualifying context channel may use the vendor's supported role and representation while preserving native prompt ownership and existing durable delivery.
+
+Do not repeat the completed installation/capability probes, broad foundation qualification or selector-only/duplicate fixtures to restate the same blocked decision. The current implementation deliveries are complete within their recorded scopes. Full-epic completion remains open until each provider's original admission obligations are satisfied.
