@@ -1,0 +1,58 @@
+{
+  "schema": "genesis.exact-public-source-readback-part/v1",
+  "source_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "recorded_at_utc": "2026-12-12T04:23:47.172126+00:00",
+  "files": [
+    {
+      "repo_path": "modules/atlas/packages/memory/src/awareness.ts",
+      "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/packages/memory/src/awareness.ts",
+      "readback_via": "GitHub MCP fetch_file, full file, encoding=base64, ref fixed to R",
+      "github_git_blob_sha1": "1cb0e699913a3fc219a7b423a78b0074e6cc6a06",
+      "computed_git_blob_sha1": "1cb0e699913a3fc219a7b423a78b0074e6cc6a06",
+      "bytes": 13499,
+      "lines": 299,
+      "sha256": "b0a58bf1d576c80c00970849c1a523bec5bff121c5931cc7411a640a75c331bc",
+      "saved_full_source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/bounded-source-readback/sources/modules/atlas/packages/memory/src/awareness.ts",
+      "installed_path": "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed/modules/atlas/packages/memory/src/awareness.ts",
+      "installed_bytes": 13499,
+      "installed_sha256": "b0a58bf1d576c80c00970849c1a523bec5bff121c5931cc7411a640a75c331bc",
+      "installed_git_blob_sha1": "1cb0e699913a3fc219a7b423a78b0074e6cc6a06",
+      "installed_equals_github_exact_bytes": true
+    },
+    {
+      "repo_path": "modules/atlas/packages/knowledge/src/lifecycle/hits.ts",
+      "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/packages/knowledge/src/lifecycle/hits.ts",
+      "readback_via": "GitHub MCP fetch_file, full file, encoding=base64, ref fixed to R",
+      "github_git_blob_sha1": "6a24770af3d3f16df02d4a70ba73d73f84e800fc",
+      "computed_git_blob_sha1": "6a24770af3d3f16df02d4a70ba73d73f84e800fc",
+      "bytes": 12724,
+      "lines": 210,
+      "sha256": "216844e90a1bb940eee9a9fbfa2c0cad649406fe341561451727aa1352fa268f",
+      "saved_full_source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/bounded-source-readback/sources/modules/atlas/packages/knowledge/src/lifecycle/hits.ts",
+      "installed_path": "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed/modules/atlas/packages/knowledge/src/lifecycle/hits.ts",
+      "installed_bytes": 12724,
+      "installed_sha256": "216844e90a1bb940eee9a9fbfa2c0cad649406fe341561451727aa1352fa268f",
+      "installed_git_blob_sha1": "6a24770af3d3f16df02d4a70ba73d73f84e800fc",
+      "installed_equals_github_exact_bytes": true
+    },
+    {
+      "repo_path": "modules/atlas/packages/adapter-io/src/hits-log.ts",
+      "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/packages/adapter-io/src/hits-log.ts",
+      "readback_via": "GitHub MCP fetch_file, full file, encoding=base64, ref fixed to R",
+      "github_git_blob_sha1": "4a66132f338db7d076d797f3e80af565091ea38d",
+      "computed_git_blob_sha1": "4a66132f338db7d076d797f3e80af565091ea38d",
+      "bytes": 12942,
+      "lines": 255,
+      "sha256": "78216d9c414aec4c1a366d99d45bca4a587b35b35f4bf4e79c2ba23b2df5f014",
+      "saved_full_source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/bounded-source-readback/sources/modules/atlas/packages/adapter-io/src/hits-log.ts",
+      "installed_path": "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed/modules/atlas/packages/adapter-io/src/hits-log.ts",
+      "installed_bytes": 12942,
+      "installed_sha256": "78216d9c414aec4c1a366d99d45bca4a587b35b35f4bf4e79c2ba23b2df5f014",
+      "installed_git_blob_sha1": "4a66132f338db7d076d797f3e80af565091ea38d",
+      "installed_equals_github_exact_bytes": true
+    }
+  ]
+}

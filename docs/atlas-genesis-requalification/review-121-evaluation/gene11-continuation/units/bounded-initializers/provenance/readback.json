@@ -1,0 +1,844 @@
+{
+  "schema": "genesis.bounded-unit-source-provenance/v1",
+  "unit_id": "B1.BOUNDED-INITIALIZERS",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "source_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "files": [
+    {
+      "repo_path": "modules/atlas/packages/adapter-io/src/scanner.ts",
+      "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/packages/adapter-io/src/scanner.ts",
+      "readback_via": "GitHub MCP fetch_file, full file, encoding=base64, ref fixed to R",
+      "github_git_blob_sha1": "02fb7a3206dea948bf171bd649a0119bf8482fbe",
+      "computed_git_blob_sha1": "02fb7a3206dea948bf171bd649a0119bf8482fbe",
+      "bytes": 12646,
+      "lines": 223,
+      "sha256": "c161fe298609f1e17b0a9fc06ad79b7fe491d695978ed8ec38ea56fe8d9c82b1",
+      "saved_full_source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/bounded-source-readback/sources/modules/atlas/packages/adapter-io/src/scanner.ts",
+      "installed_path": "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed/modules/atlas/packages/adapter-io/src/scanner.ts",
+      "installed_bytes": 12646,
+      "installed_sha256": "c161fe298609f1e17b0a9fc06ad79b7fe491d695978ed8ec38ea56fe8d9c82b1",
+      "installed_git_blob_sha1": "02fb7a3206dea948bf171bd649a0119bf8482fbe",
+      "installed_equals_github_exact_bytes": true,
+      "source_id": "BI01",
+      "included": [
+        {
+          "id": "BI01-L031-L035",
+          "source_id": "BI01",
+          "lines_1based_inclusive": [
+            31,
+            35
+          ],
+          "source_span": [
+            2525,
+            2777
+          ],
+          "bytes": 252,
+          "sha256": "4c54614f23aa1fdcf31e4839919ddf415d253d672015afeb1f1daa8782df6e8e"
+        },
+        {
+          "id": "BI01-L046-L052",
+          "source_id": "BI01",
+          "lines_1based_inclusive": [
+            46,
+            52
+          ],
+          "source_span": [
+            3564,
+            3796
+          ],
+          "bytes": 232,
+          "sha256": "6bfcb14d8f7900246340f836353cb79a26a13cf8b2b8c9ba60cc9e93d6f1b53e"
+        },
+        {
+          "id": "BI01-L081-L102",
+          "source_id": "BI01",
+          "lines_1based_inclusive": [
+            81,
+            102
+          ],
+          "source_span": [
+            6128,
+            6787
+          ],
+          "bytes": 659,
+          "sha256": "93c997526c89bff1d076bdc313cae129343d976411154ab26af298685d028d76"
+        },
+        {
+          "id": "BI01-L107-L115",
+          "source_id": "BI01",
+          "lines_1based_inclusive": [
+            107,
+            115
+          ],
+          "source_span": [
+            7108,
+            7379
+          ],
+          "bytes": 271,
+          "sha256": "ad653e124368a7c87ab35ed05c9e97c89aef5fc05d2b1e0f627e7da1d87c700e"
+        },
+        {
+          "id": "BI01-L124-L146",
+          "source_id": "BI01",
+          "lines_1based_inclusive": [
+            124,
+            146
+          ],
+          "source_span": [
+            8151,
+            9148
+          ],
+          "bytes": 997,
+          "sha256": "fa413ab3be6052001cc5bb5b70d44702ffa86d99d27dfe99185d6b4ab0fde2d4"
+        },
+        {
+          "id": "BI01-L202-L223",
+          "source_id": "BI01",
+          "lines_1based_inclusive": [
+            202,
+            223
+          ],
+          "source_span": [
+            11944,
+            12646
+          ],
+          "bytes": 702,
+          "sha256": "9697b68153ac90d1f34506ad1a35e0f5d5010eedef6bdea64402226cc31c2bd4"
+        }
+      ],
+      "omitted": [
+        {
+          "lines_1based_inclusive": [
+            1,
+            30
+          ],
+          "source_span": [
+            0,
+            2525
+          ],
+          "bytes": 2525,
+          "sha256": "8dc52c7865ff70ad444ff0edf36b71bc28608e5dd7b78a209c0d0ea44d658b9a",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            36,
+            45
+          ],
+          "source_span": [
+            2777,
+            3564
+          ],
+          "bytes": 787,
+          "sha256": "15d04e0f1ba27dd0d4bfdccece16f0906538b1256a1c3f8cd7b19a558029d2af",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            53,
+            80
+          ],
+          "source_span": [
+            3796,
+            6128
+          ],
+          "bytes": 2332,
+          "sha256": "416d0235df53d8274ce609be9e06220df15f0574d22fccf61c244de0f4b98c93",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            103,
+            106
+          ],
+          "source_span": [
+            6787,
+            7108
+          ],
+          "bytes": 321,
+          "sha256": "1547835029da738150953cb974cb1d3f335b434514b39a8ecbb1906a4abeeeee",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            116,
+            123
+          ],
+          "source_span": [
+            7379,
+            8151
+          ],
+          "bytes": 772,
+          "sha256": "1e04477afb0d70f596ef8c087be0c5e54d6a97909895c3b5a9b5c26549e971a7",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            147,
+            201
+          ],
+          "source_span": [
+            9148,
+            11944
+          ],
+          "bytes": 2796,
+          "sha256": "1b1c1f3147a7c1e4809413960f306bd92f6e09fef16c92288682d78b1c959a63",
+          "literal_in_packet": false
+        }
+      ],
+      "selection_and_omission_note": "Complete makeScannerAdapter, detectAvailableScanner, isOnPath and execBounded bodies plus exact scanner table/timeout/imports. runScanner, scanner-exit parsing and scan-time temporary-directory work are omitted because they are later-method dependencies, not expanded here."
+    },
+    {
+      "repo_path": "modules/atlas/packages/adapter-io/src/memory-read.ts",
+      "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/packages/adapter-io/src/memory-read.ts",
+      "readback_via": "GitHub MCP fetch_file, full file, encoding=base64, ref fixed to R",
+      "github_git_blob_sha1": "67ca1d91873a6b7b232a7816e77c0473cdec7577",
+      "computed_git_blob_sha1": "67ca1d91873a6b7b232a7816e77c0473cdec7577",
+      "bytes": 12770,
+      "lines": 239,
+      "sha256": "58b4b65868f524189ec597c76c8fb5114d0c88503fee062ebc6ee632788f9091",
+      "saved_full_source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/bounded-source-readback/sources/modules/atlas/packages/adapter-io/src/memory-read.ts",
+      "installed_path": "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed/modules/atlas/packages/adapter-io/src/memory-read.ts",
+      "installed_bytes": 12770,
+      "installed_sha256": "58b4b65868f524189ec597c76c8fb5114d0c88503fee062ebc6ee632788f9091",
+      "installed_git_blob_sha1": "67ca1d91873a6b7b232a7816e77c0473cdec7577",
+      "installed_equals_github_exact_bytes": true,
+      "source_id": "BI02",
+      "included": [
+        {
+          "id": "BI02-L047-L072",
+          "source_id": "BI02",
+          "lines_1based_inclusive": [
+            47,
+            72
+          ],
+          "source_span": [
+            4334,
+            4929
+          ],
+          "bytes": 595,
+          "sha256": "420873526e7f05ba63ed301ee0cedeee441d651a0c36d2fe7bd510b36be7c95d"
+        },
+        {
+          "id": "BI02-L186-L239",
+          "source_id": "BI02",
+          "lines_1based_inclusive": [
+            186,
+            239
+          ],
+          "source_span": [
+            10605,
+            12770
+          ],
+          "bytes": 2165,
+          "sha256": "7eec4ec5ee2816a2cb606da7a8750f7ccb51158266575717545d6ac26f9bd06e"
+        }
+      ],
+      "omitted": [
+        {
+          "lines_1based_inclusive": [
+            1,
+            46
+          ],
+          "source_span": [
+            0,
+            4334
+          ],
+          "bytes": 4334,
+          "sha256": "2b36e57171492e4782d44b12fbcf2233786caf64a5db6059ddb6adcb6200bd1f",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            73,
+            185
+          ],
+          "source_span": [
+            4929,
+            10605
+          ],
+          "bytes": 5676,
+          "sha256": "d302ecd375c71eda604ff2736910f7d16a27cd429e7f5633f48002260af1081f",
+          "literal_in_packet": false
+        }
+      ],
+      "selection_and_omission_note": "Complete createMemoryRead factory and its imports/dependency shape. Nested returned method bodies remain literal to preserve the factory body; ranking, recall, fold and respawn implementations called only by those later methods are not expanded."
+    },
+    {
+      "repo_path": "modules/atlas/packages/adapter-io/src/durable-log.ts",
+      "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/packages/adapter-io/src/durable-log.ts",
+      "readback_via": "GitHub MCP fetch_file, full file, encoding=base64, ref fixed to R",
+      "github_git_blob_sha1": "3f9a3bbfc381692d8b9bdae51d8a6564e050fdae",
+      "computed_git_blob_sha1": "3f9a3bbfc381692d8b9bdae51d8a6564e050fdae",
+      "bytes": 12078,
+      "lines": 201,
+      "sha256": "8eddcd47971e4d5e717f03d2753edd45f0feba9400dd922e51e737162b7f34b5",
+      "saved_full_source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/bounded-source-readback/sources/modules/atlas/packages/adapter-io/src/durable-log.ts",
+      "installed_path": "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed/modules/atlas/packages/adapter-io/src/durable-log.ts",
+      "installed_bytes": 12078,
+      "installed_sha256": "8eddcd47971e4d5e717f03d2753edd45f0feba9400dd922e51e737162b7f34b5",
+      "installed_git_blob_sha1": "3f9a3bbfc381692d8b9bdae51d8a6564e050fdae",
+      "installed_equals_github_exact_bytes": true,
+      "source_id": "BI03",
+      "included": [
+        {
+          "id": "BI03-L047-L050",
+          "source_id": "BI03",
+          "lines_1based_inclusive": [
+            47,
+            50
+          ],
+          "source_span": [
+            4284,
+            4525
+          ],
+          "bytes": 241,
+          "sha256": "9918a9eca81bf288db8f922e3d8bc82ecdf6b5d00e4b21c1603bfd31ba300a43"
+        },
+        {
+          "id": "BI03-L122-L167",
+          "source_id": "BI03",
+          "lines_1based_inclusive": [
+            122,
+            167
+          ],
+          "source_span": [
+            8248,
+            10568
+          ],
+          "bytes": 2320,
+          "sha256": "f147db4ef8508e6a49bde44892f06d99dbceeba0ce107991fc9e23993995b58e"
+        }
+      ],
+      "omitted": [
+        {
+          "lines_1based_inclusive": [
+            1,
+            46
+          ],
+          "source_span": [
+            0,
+            4284
+          ],
+          "bytes": 4284,
+          "sha256": "4ae3c8bca9482286c90d1e2086523fcf274caa17af7517ec30e78963d26f1952",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            51,
+            121
+          ],
+          "source_span": [
+            4525,
+            8248
+          ],
+          "bytes": 3723,
+          "sha256": "d60a8bdbbcec45bcee1ae18d94e97643f7af4e77a9ac41d5c52a2a13d390c672",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            168,
+            201
+          ],
+          "source_span": [
+            10568,
+            12078
+          ],
+          "bytes": 1510,
+          "sha256": "76a1636ba754d4a09d4e12ae1e5584fb918ca020232afaabbbf280ab8ead5d1d",
+          "literal_in_packet": false
+        }
+      ],
+      "selection_and_omission_note": "Complete createDurableLog body, including its nested read/append definitions and return. parseLine, readDurableLogs, jsonlFiles, kernel folding and content-key implementations are not expanded; they are dependencies of later methods."
+    },
+    {
+      "repo_path": "modules/atlas/packages/adapter-io/src/orientation-store.ts",
+      "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/packages/adapter-io/src/orientation-store.ts",
+      "readback_via": "GitHub MCP fetch_file, full file, encoding=base64, ref fixed to R",
+      "github_git_blob_sha1": "ae33c751faeeb75a6125934572ab715e0b3aac22",
+      "computed_git_blob_sha1": "ae33c751faeeb75a6125934572ab715e0b3aac22",
+      "bytes": 5533,
+      "lines": 81,
+      "sha256": "79db473cec8ab773790063f997e39de26bee6704b4516c053c6ac21fba331611",
+      "saved_full_source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/bounded-source-readback/sources/modules/atlas/packages/adapter-io/src/orientation-store.ts",
+      "installed_path": "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed/modules/atlas/packages/adapter-io/src/orientation-store.ts",
+      "installed_bytes": 5533,
+      "installed_sha256": "79db473cec8ab773790063f997e39de26bee6704b4516c053c6ac21fba331611",
+      "installed_git_blob_sha1": "ae33c751faeeb75a6125934572ab715e0b3aac22",
+      "installed_equals_github_exact_bytes": true,
+      "source_id": "BI04",
+      "included": [
+        {
+          "id": "BI04-L028-L038",
+          "source_id": "BI04",
+          "lines_1based_inclusive": [
+            28,
+            38
+          ],
+          "source_span": [
+            2764,
+            3459
+          ],
+          "bytes": 695,
+          "sha256": "4da3b2540f8a284090c399a987259288d87f711b304063c738a554ad4cbf83c4"
+        },
+        {
+          "id": "BI04-L060-L081",
+          "source_id": "BI04",
+          "lines_1based_inclusive": [
+            60,
+            81
+          ],
+          "source_span": [
+            4365,
+            5533
+          ],
+          "bytes": 1168,
+          "sha256": "c726d712e506ae70a5635e47feb4f15569851f326679b35a9666ccdadc509094"
+        }
+      ],
+      "omitted": [
+        {
+          "lines_1based_inclusive": [
+            1,
+            27
+          ],
+          "source_span": [
+            0,
+            2764
+          ],
+          "bytes": 2764,
+          "sha256": "a73764b08ff55fcaeee859b8c0b102e8f343451bcc1c1f71a715a952f5b50cf0",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            39,
+            59
+          ],
+          "source_span": [
+            3459,
+            4365
+          ],
+          "bytes": 906,
+          "sha256": "6bee4c8c265a28c6eb208f2156976e44c55bf39dbd499655f151107170d7275b",
+          "literal_in_packet": false
+        }
+      ],
+      "selection_and_omission_note": "The real createDurableOrientation call to createDurableLog, its path binding, complete factory body and imports. This does not retransmit the full prior Orientation source unit or implementations called by its later read/append/orientation methods."
+    },
+    {
+      "repo_path": "modules/atlas/packages/adapter-io/src/layout.ts",
+      "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/packages/adapter-io/src/layout.ts",
+      "readback_via": "GitHub MCP fetch_file, full file, encoding=base64, ref fixed to R",
+      "github_git_blob_sha1": "39c5b2a24ccdfe051846dc75c50496eebe1e8839",
+      "computed_git_blob_sha1": "39c5b2a24ccdfe051846dc75c50496eebe1e8839",
+      "bytes": 4753,
+      "lines": 77,
+      "sha256": "686c591c2a19c391d35cea5857dc773dfa57c4cc3ce6509f3a02f2ec9fa99d72",
+      "saved_full_source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/bounded-source-readback/sources/modules/atlas/packages/adapter-io/src/layout.ts",
+      "installed_path": "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed/modules/atlas/packages/adapter-io/src/layout.ts",
+      "installed_bytes": 4753,
+      "installed_sha256": "686c591c2a19c391d35cea5857dc773dfa57c4cc3ce6509f3a02f2ec9fa99d72",
+      "installed_git_blob_sha1": "39c5b2a24ccdfe051846dc75c50496eebe1e8839",
+      "installed_equals_github_exact_bytes": true,
+      "source_id": "BI05",
+      "included": [
+        {
+          "id": "BI05-L024-L036",
+          "source_id": "BI05",
+          "lines_1based_inclusive": [
+            24,
+            36
+          ],
+          "source_span": [
+            1762,
+            2364
+          ],
+          "bytes": 602,
+          "sha256": "74a21322db2d6b9cffe50846eebfe1d424863cc884d608b3ccc6a44b8dd96b6f"
+        }
+      ],
+      "omitted": [
+        {
+          "lines_1based_inclusive": [
+            1,
+            23
+          ],
+          "source_span": [
+            0,
+            1762
+          ],
+          "bytes": 1762,
+          "sha256": "047f63db70357cacd7f4c2b232fdfb70ef4ffba00087e33826bb9d6eebf0cfce",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            37,
+            77
+          ],
+          "source_span": [
+            2364,
+            4753
+          ],
+          "bytes": 2389,
+          "sha256": "cff938911f133805486514031d148831114b73205fb93ea76e3f6bc7e55b1255",
+          "literal_in_packet": false
+        }
+      ],
+      "selection_and_omission_note": "Exact atlasDir/projectLogPath helpers used to form the Orientation constructor argument, with the neighboring legacyLogPath declaration retained in this contiguous range. Other layout methods are omitted."
+    },
+    {
+      "repo_path": "modules/atlas/packages/memory/src/awareness.ts",
+      "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/packages/memory/src/awareness.ts",
+      "readback_via": "GitHub MCP fetch_file, full file, encoding=base64, ref fixed to R",
+      "github_git_blob_sha1": "1cb0e699913a3fc219a7b423a78b0074e6cc6a06",
+      "computed_git_blob_sha1": "1cb0e699913a3fc219a7b423a78b0074e6cc6a06",
+      "bytes": 13499,
+      "lines": 299,
+      "sha256": "b0a58bf1d576c80c00970849c1a523bec5bff121c5931cc7411a640a75c331bc",
+      "saved_full_source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/bounded-source-readback/sources/modules/atlas/packages/memory/src/awareness.ts",
+      "installed_path": "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed/modules/atlas/packages/memory/src/awareness.ts",
+      "installed_bytes": 13499,
+      "installed_sha256": "b0a58bf1d576c80c00970849c1a523bec5bff121c5931cc7411a640a75c331bc",
+      "installed_git_blob_sha1": "1cb0e699913a3fc219a7b423a78b0074e6cc6a06",
+      "installed_equals_github_exact_bytes": true,
+      "source_id": "BI06",
+      "included": [
+        {
+          "id": "BI06-L011-L022",
+          "source_id": "BI06",
+          "lines_1based_inclusive": [
+            11,
+            22
+          ],
+          "source_span": [
+            808,
+            1112
+          ],
+          "bytes": 304,
+          "sha256": "f7736b82e400a7d689402d8db196aa7ac5e89a2c96921b4706b3af73ddc77a79"
+        },
+        {
+          "id": "BI06-L027-L028",
+          "source_id": "BI06",
+          "lines_1based_inclusive": [
+            27,
+            28
+          ],
+          "source_span": [
+            1455,
+            1650
+          ],
+          "bytes": 195,
+          "sha256": "07ffa716c7be207caffb84a11a8acdff23723f1be023d772443b586a818ea663"
+        },
+        {
+          "id": "BI06-L244-L281",
+          "source_id": "BI06",
+          "lines_1based_inclusive": [
+            244,
+            281
+          ],
+          "source_span": [
+            11175,
+            12668
+          ],
+          "bytes": 1493,
+          "sha256": "cb0c9083d4772b444d22e5a34cd22bb48c7dfe77acc87b462bf88afd8e6d8a4c"
+        }
+      ],
+      "omitted": [
+        {
+          "lines_1based_inclusive": [
+            1,
+            10
+          ],
+          "source_span": [
+            0,
+            808
+          ],
+          "bytes": 808,
+          "sha256": "cc1aec3828fefba1f37687b1340362ca4c1fe8e65abd5c317642608c63b29479",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            23,
+            26
+          ],
+          "source_span": [
+            1112,
+            1455
+          ],
+          "bytes": 343,
+          "sha256": "040193ec383e28022d8d98c618bf1af45b5f9f426bbb39034243b5e65ce2bf96",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            29,
+            243
+          ],
+          "source_span": [
+            1650,
+            11175
+          ],
+          "bytes": 9525,
+          "sha256": "abaa857cd231caaae54517755fd248c225fd9dc4c8954bdcf7dd599153894d69",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            282,
+            299
+          ],
+          "source_span": [
+            12668,
+            13499
+          ],
+          "bytes": 831,
+          "sha256": "f013a0057975d2ac22461038707a18c1f60b3fa413ca505ea750480c02a5d86e",
+          "literal_in_packet": false
+        }
+      ],
+      "selection_and_omission_note": "Complete makeAwarenessMemo body and imports/FacetName/ordering declarations. Its nested function definitions remain literal; facetsOf, sourceKey, rollFacet, guardCap, hashing and future assembly implementations outside the body are not expanded."
+    },
+    {
+      "repo_path": "modules/atlas/packages/knowledge/src/lifecycle/hits.ts",
+      "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/packages/knowledge/src/lifecycle/hits.ts",
+      "readback_via": "GitHub MCP fetch_file, full file, encoding=base64, ref fixed to R",
+      "github_git_blob_sha1": "6a24770af3d3f16df02d4a70ba73d73f84e800fc",
+      "computed_git_blob_sha1": "6a24770af3d3f16df02d4a70ba73d73f84e800fc",
+      "bytes": 12724,
+      "lines": 210,
+      "sha256": "216844e90a1bb940eee9a9fbfa2c0cad649406fe341561451727aa1352fa268f",
+      "saved_full_source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/bounded-source-readback/sources/modules/atlas/packages/knowledge/src/lifecycle/hits.ts",
+      "installed_path": "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed/modules/atlas/packages/knowledge/src/lifecycle/hits.ts",
+      "installed_bytes": 12724,
+      "installed_sha256": "216844e90a1bb940eee9a9fbfa2c0cad649406fe341561451727aa1352fa268f",
+      "installed_git_blob_sha1": "6a24770af3d3f16df02d4a70ba73d73f84e800fc",
+      "installed_equals_github_exact_bytes": true,
+      "source_id": "BI07",
+      "included": [
+        {
+          "id": "BI07-L037-L037",
+          "source_id": "BI07",
+          "lines_1based_inclusive": [
+            37,
+            37
+          ],
+          "source_span": [
+            3147,
+            3195
+          ],
+          "bytes": 48,
+          "sha256": "2b9c403424f4a58ed55f73878a3bc3cf5aacef2ba70d947eabfd50b7bc079c3d"
+        },
+        {
+          "id": "BI07-L083-L083",
+          "source_id": "BI07",
+          "lines_1based_inclusive": [
+            83,
+            83
+          ],
+          "source_span": [
+            5902,
+            5933
+          ],
+          "bytes": 31,
+          "sha256": "f06656316e32b3b5823503e1a25f4bcf0c82f4a19c8eaf35e0a60fd546531076"
+        },
+        {
+          "id": "BI07-L099-L111",
+          "source_id": "BI07",
+          "lines_1based_inclusive": [
+            99,
+            111
+          ],
+          "source_span": [
+            6822,
+            7430
+          ],
+          "bytes": 608,
+          "sha256": "5b31e108b98d97328def928239674ebb441fdd40553f29cf0f86469c4adefc5e"
+        },
+        {
+          "id": "BI07-L151-L210",
+          "source_id": "BI07",
+          "lines_1based_inclusive": [
+            151,
+            210
+          ],
+          "source_span": [
+            9966,
+            12724
+          ],
+          "bytes": 2758,
+          "sha256": "96efcfc0644c418007097e37f423930b820f4d40e014ac5122cf383f911604ee"
+        }
+      ],
+      "omitted": [
+        {
+          "lines_1based_inclusive": [
+            1,
+            36
+          ],
+          "source_span": [
+            0,
+            3147
+          ],
+          "bytes": 3147,
+          "sha256": "45c6c9f71dd5c14516a456355c0e48dd872056bc56d06637f8f51abcfba06c16",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            38,
+            82
+          ],
+          "source_span": [
+            3195,
+            5902
+          ],
+          "bytes": 2707,
+          "sha256": "a3d3e397f6e1e3e7282a9ab3cccbe7a894343c45ef8a255afbd4b1f51e9386d1",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            84,
+            98
+          ],
+          "source_span": [
+            5933,
+            6822
+          ],
+          "bytes": 889,
+          "sha256": "161f2eea4ca64cd91d456677182f96057278e816f739a7859f59b4bb5390ce92",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            112,
+            150
+          ],
+          "source_span": [
+            7430,
+            9966
+          ],
+          "bytes": 2536,
+          "sha256": "9c237c632b3cafc76874746ec7c25b1d9ffe5bd29264ed1acaa586d3f9a15176",
+          "literal_in_packet": false
+        }
+      ],
+      "selection_and_omission_note": "Complete bindHits factory, injected dependency shape and referenced threshold. Its local returned closures are kept as part of the factory body; implementations of externally injected archive/calibrate/servedSet callbacks are not supplied."
+    },
+    {
+      "repo_path": "modules/atlas/packages/adapter-io/src/hits-log.ts",
+      "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/packages/adapter-io/src/hits-log.ts",
+      "readback_via": "GitHub MCP fetch_file, full file, encoding=base64, ref fixed to R",
+      "github_git_blob_sha1": "4a66132f338db7d076d797f3e80af565091ea38d",
+      "computed_git_blob_sha1": "4a66132f338db7d076d797f3e80af565091ea38d",
+      "bytes": 12942,
+      "lines": 255,
+      "sha256": "78216d9c414aec4c1a366d99d45bca4a587b35b35f4bf4e79c2ba23b2df5f014",
+      "saved_full_source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/bounded-source-readback/sources/modules/atlas/packages/adapter-io/src/hits-log.ts",
+      "installed_path": "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed/modules/atlas/packages/adapter-io/src/hits-log.ts",
+      "installed_bytes": 12942,
+      "installed_sha256": "78216d9c414aec4c1a366d99d45bca4a587b35b35f4bf4e79c2ba23b2df5f014",
+      "installed_git_blob_sha1": "4a66132f338db7d076d797f3e80af565091ea38d",
+      "installed_equals_github_exact_bytes": true,
+      "source_id": "BI08",
+      "included": [
+        {
+          "id": "BI08-L041-L042",
+          "source_id": "BI08",
+          "lines_1based_inclusive": [
+            41,
+            42
+          ],
+          "source_span": [
+            3692,
+            3835
+          ],
+          "bytes": 143,
+          "sha256": "ce716bfd2d2b2fd3d1b62f553538e92c8bf6e4ac40afb5ee0234b1b500f040b3"
+        },
+        {
+          "id": "BI08-L140-L142",
+          "source_id": "BI08",
+          "lines_1based_inclusive": [
+            140,
+            142
+          ],
+          "source_span": [
+            8219,
+            8515
+          ],
+          "bytes": 296,
+          "sha256": "9a9ff9c5aa58f5b231870a7d4b108518684b39f08f4ce70f2c12948e208161cd"
+        }
+      ],
+      "omitted": [
+        {
+          "lines_1based_inclusive": [
+            1,
+            40
+          ],
+          "source_span": [
+            0,
+            3692
+          ],
+          "bytes": 3692,
+          "sha256": "9e8908b1827e76e9af40d4e0a1f70399fb18cfd9d8da9b981183bc3d71cdfe11",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            43,
+            139
+          ],
+          "source_span": [
+            3835,
+            8219
+          ],
+          "bytes": 4384,
+          "sha256": "4077e92c7aea9bc26bf806ffa4db613af644ebae90e3161794c5d7b674b5ef9a",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            143,
+            255
+          ],
+          "source_span": [
+            8515,
+            12942
+          ],
+          "bytes": 4427,
+          "sha256": "c88632daa78be62eaa2ab7de022e4ce624e11d6f5ca97d11d357cea5fbfea3ef",
+          "literal_in_packet": false
+        }
+      ],
+      "selection_and_omission_note": "Exact bindHits import and immediate construction call within durableHits. The remainder of durableHits and all later log refresh/append/decay methods are explicitly omitted from this new unit; their prior delivery cannot be inferred from this excerpt."
+    }
+  ],
+  "all_full_sources_equal_installed": true,
+  "full_file_count": 8,
+  "product_source_executed_or_imported": false,
+  "oracle_or_cas_access": false,
+  "omitted_bytes_are_not_delivered": true,
+  "host_payload_attestation": false
+}

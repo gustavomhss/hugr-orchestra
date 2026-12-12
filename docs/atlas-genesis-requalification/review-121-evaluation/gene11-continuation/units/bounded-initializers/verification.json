@@ -1,0 +1,16 @@
+{
+  "schema": "genesis.bounded-source-packaging-verification/v1",
+  "unit_id": "B1.BOUNDED-INITIALIZERS",
+  "packet_bytes": 30516,
+  "packet_sha256": "35d6cce065e23f5576b1a6ded2aa19e3c9428584964a8a6e04fa35e3e0d08f57",
+  "source_files": 8,
+  "literal_sections": 22,
+  "transport_blocks": 2,
+  "all_selected_sections_equal_original_source_slices": true,
+  "all_blocks_reconstruct_exact_packet": true,
+  "full_source_installed_vs_github_identity": "PASS",
+  "included_and_omitted_ranges_partition_full_sources": true,
+  "no_product_import_or_execution": true,
+  "no_runtime_or_cas_operation": true,
+  "no_semantic_judgment": true
+}

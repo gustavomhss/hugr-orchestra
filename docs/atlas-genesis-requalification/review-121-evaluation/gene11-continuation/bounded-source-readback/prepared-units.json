@@ -1,0 +1,24 @@
+[
+  {
+    "unit_id": "B1.BOUNDED-PERSISTENCE",
+    "directory": "/workspace/scratch/da364b89d40c/gene11-continuation/units/bounded-persistence",
+    "packet_bytes": 59578,
+    "packet_sha256": "e0bf13ddb8302dbc53e7651e6122565c105937975119e475ed5bdaafaaf7b664",
+    "literal_bytes": 42957,
+    "sections": 36,
+    "blocks": 3,
+    "manifest_sha256": "82c455a823dfd8f8ed6f1f374cf83ff5659a45cf0756cd1ab566e35f1accd7e8",
+    "readback_sha256": "0d634ddd2c2c88138de22c1e8cb9d517a8b2052aafcfb0d24cf2f1b63b091a97"
+  },
+  {
+    "unit_id": "B1.BOUNDED-INITIALIZERS",
+    "directory": "/workspace/scratch/da364b89d40c/gene11-continuation/units/bounded-initializers",
+    "packet_bytes": 30516,
+    "packet_sha256": "35d6cce065e23f5576b1a6ded2aa19e3c9428584964a8a6e04fa35e3e0d08f57",
+    "literal_bytes": 16775,
+    "sections": 22,
+    "blocks": 2,
+    "manifest_sha256": "6f0cd0cb3d595e5371d28291782dc8ae1afce590e57015bdd3193c8310b6ecf2",
+    "readback_sha256": "c06142ce1f3ba13205496befc71f10023b3d3ae681d11ae0d5edd93e6236eee8"
+  }
+]

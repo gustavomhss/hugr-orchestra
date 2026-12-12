@@ -1,0 +1,58 @@
+{
+  "schema": "genesis.exact-public-source-readback-part/v1",
+  "source_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "recorded_at_utc": "2026-12-12T04:23:46.755909+00:00",
+  "files": [
+    {
+      "repo_path": "modules/atlas/packages/adapter-io/src/sidecar.ts",
+      "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/packages/adapter-io/src/sidecar.ts",
+      "readback_via": "GitHub MCP fetch_file, full file, encoding=base64, ref fixed to R",
+      "github_git_blob_sha1": "4c3d9cee1186abdff317e2ac0e55b8bfd03fdbaf",
+      "computed_git_blob_sha1": "4c3d9cee1186abdff317e2ac0e55b8bfd03fdbaf",
+      "bytes": 29351,
+      "lines": 416,
+      "sha256": "6cd61930f7030a2859b82a778166fa11ea5d651abf2f39611d5651155e982cf7",
+      "saved_full_source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/bounded-source-readback/sources/modules/atlas/packages/adapter-io/src/sidecar.ts",
+      "installed_path": "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed/modules/atlas/packages/adapter-io/src/sidecar.ts",
+      "installed_bytes": 29351,
+      "installed_sha256": "6cd61930f7030a2859b82a778166fa11ea5d651abf2f39611d5651155e982cf7",
+      "installed_git_blob_sha1": "4c3d9cee1186abdff317e2ac0e55b8bfd03fdbaf",
+      "installed_equals_github_exact_bytes": true
+    },
+    {
+      "repo_path": "modules/atlas/packages/adapter-io/src/sidecar-commit.ts",
+      "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/packages/adapter-io/src/sidecar-commit.ts",
+      "readback_via": "GitHub MCP fetch_file, full file, encoding=base64, ref fixed to R",
+      "github_git_blob_sha1": "37049c8ebd8dba2c8b387ef4f459f66bf446fe64",
+      "computed_git_blob_sha1": "37049c8ebd8dba2c8b387ef4f459f66bf446fe64",
+      "bytes": 29968,
+      "lines": 416,
+      "sha256": "89042790cf9b6065af58205887a565f1aa1208e977831ee1745d04118c815d9b",
+      "saved_full_source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/bounded-source-readback/sources/modules/atlas/packages/adapter-io/src/sidecar-commit.ts",
+      "installed_path": "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed/modules/atlas/packages/adapter-io/src/sidecar-commit.ts",
+      "installed_bytes": 29968,
+      "installed_sha256": "89042790cf9b6065af58205887a565f1aa1208e977831ee1745d04118c815d9b",
+      "installed_git_blob_sha1": "37049c8ebd8dba2c8b387ef4f459f66bf446fe64",
+      "installed_equals_github_exact_bytes": true
+    },
+    {
+      "repo_path": "modules/atlas/packages/adapter-io/src/sidecar-abstained.ts",
+      "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/packages/adapter-io/src/sidecar-abstained.ts",
+      "readback_via": "GitHub MCP fetch_file, full file, encoding=base64, ref fixed to R",
+      "github_git_blob_sha1": "84a97d7d94b294e877c4afa9625c069f61e5f413",
+      "computed_git_blob_sha1": "84a97d7d94b294e877c4afa9625c069f61e5f413",
+      "bytes": 2589,
+      "lines": 37,
+      "sha256": "d1f3e4d9f5cfaf186b9e6e2edfb5148eee83682bba587bd9f67d35398f727bf5",
+      "saved_full_source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/bounded-source-readback/sources/modules/atlas/packages/adapter-io/src/sidecar-abstained.ts",
+      "installed_path": "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed/modules/atlas/packages/adapter-io/src/sidecar-abstained.ts",
+      "installed_bytes": 2589,
+      "installed_sha256": "d1f3e4d9f5cfaf186b9e6e2edfb5148eee83682bba587bd9f67d35398f727bf5",
+      "installed_git_blob_sha1": "84a97d7d94b294e877c4afa9625c069f61e5f413",
+      "installed_equals_github_exact_bytes": true
+    }
+  ]
+}

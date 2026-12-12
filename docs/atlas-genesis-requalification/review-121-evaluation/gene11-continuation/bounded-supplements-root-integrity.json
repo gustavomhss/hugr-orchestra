@@ -1,0 +1,32 @@
+{
+  "schema": "genesis.root-bounded-supplements-integrity/v1",
+  "recorded_at_utc": "2026-12-12T04:28:31.388878+00:00",
+  "method": "Static comparison of exact byte ranges and stored GitHub readback metadata. No execution or import of product sources. Not a semantic vote.",
+  "units": [
+    {
+      "unit_id": "B1.BOUNDED-PERSISTENCE",
+      "files": 7,
+      "sections": 36,
+      "packet_bytes": 59578,
+      "packet_sha256": "e0bf13ddb8302dbc53e7651e6122565c105937975119e475ed5bdaafaaf7b664",
+      "source_spans_match_packet": true,
+      "local_source_equals_installed_R": true,
+      "source_blobs_match_reported_GitHub_blobs": true
+    },
+    {
+      "unit_id": "B1.BOUNDED-INITIALIZERS",
+      "files": 8,
+      "sections": 22,
+      "packet_bytes": 30516,
+      "packet_sha256": "35d6cce065e23f5576b1a6ded2aa19e3c9428584964a8a6e04fa35e3e0d08f57",
+      "source_spans_match_packet": true,
+      "local_source_equals_installed_R": true,
+      "source_blobs_match_reported_GitHub_blobs": true
+    }
+  ],
+  "scope": "58 selected source literals across 15 files. No independent new GitHub fetch repeated by root; external fetches performed by source custodian and preserved.",
+  "candidate_changed": false,
+  "allowlist_changed": false,
+  "product_or_tests_executed": false,
+  "oracle_or_CAS_read": false
+}

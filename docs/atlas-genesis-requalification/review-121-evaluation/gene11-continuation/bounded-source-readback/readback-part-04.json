@@ -1,0 +1,58 @@
+{
+  "schema": "genesis.exact-public-source-readback-part/v1",
+  "source_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "recorded_at_utc": "2026-12-12T04:23:47.079156+00:00",
+  "files": [
+    {
+      "repo_path": "modules/atlas/packages/adapter-io/src/durable-log.ts",
+      "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/packages/adapter-io/src/durable-log.ts",
+      "readback_via": "GitHub MCP fetch_file, full file, encoding=base64, ref fixed to R",
+      "github_git_blob_sha1": "3f9a3bbfc381692d8b9bdae51d8a6564e050fdae",
+      "computed_git_blob_sha1": "3f9a3bbfc381692d8b9bdae51d8a6564e050fdae",
+      "bytes": 12078,
+      "lines": 201,
+      "sha256": "8eddcd47971e4d5e717f03d2753edd45f0feba9400dd922e51e737162b7f34b5",
+      "saved_full_source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/bounded-source-readback/sources/modules/atlas/packages/adapter-io/src/durable-log.ts",
+      "installed_path": "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed/modules/atlas/packages/adapter-io/src/durable-log.ts",
+      "installed_bytes": 12078,
+      "installed_sha256": "8eddcd47971e4d5e717f03d2753edd45f0feba9400dd922e51e737162b7f34b5",
+      "installed_git_blob_sha1": "3f9a3bbfc381692d8b9bdae51d8a6564e050fdae",
+      "installed_equals_github_exact_bytes": true
+    },
+    {
+      "repo_path": "modules/atlas/packages/adapter-io/src/orientation-store.ts",
+      "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/packages/adapter-io/src/orientation-store.ts",
+      "readback_via": "GitHub MCP fetch_file, full file, encoding=base64, ref fixed to R",
+      "github_git_blob_sha1": "ae33c751faeeb75a6125934572ab715e0b3aac22",
+      "computed_git_blob_sha1": "ae33c751faeeb75a6125934572ab715e0b3aac22",
+      "bytes": 5533,
+      "lines": 81,
+      "sha256": "79db473cec8ab773790063f997e39de26bee6704b4516c053c6ac21fba331611",
+      "saved_full_source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/bounded-source-readback/sources/modules/atlas/packages/adapter-io/src/orientation-store.ts",
+      "installed_path": "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed/modules/atlas/packages/adapter-io/src/orientation-store.ts",
+      "installed_bytes": 5533,
+      "installed_sha256": "79db473cec8ab773790063f997e39de26bee6704b4516c053c6ac21fba331611",
+      "installed_git_blob_sha1": "ae33c751faeeb75a6125934572ab715e0b3aac22",
+      "installed_equals_github_exact_bytes": true
+    },
+    {
+      "repo_path": "modules/atlas/packages/adapter-io/src/layout.ts",
+      "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/packages/adapter-io/src/layout.ts",
+      "readback_via": "GitHub MCP fetch_file, full file, encoding=base64, ref fixed to R",
+      "github_git_blob_sha1": "39c5b2a24ccdfe051846dc75c50496eebe1e8839",
+      "computed_git_blob_sha1": "39c5b2a24ccdfe051846dc75c50496eebe1e8839",
+      "bytes": 4753,
+      "lines": 77,
+      "sha256": "686c591c2a19c391d35cea5857dc773dfa57c4cc3ce6509f3a02f2ec9fa99d72",
+      "saved_full_source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/bounded-source-readback/sources/modules/atlas/packages/adapter-io/src/layout.ts",
+      "installed_path": "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed/modules/atlas/packages/adapter-io/src/layout.ts",
+      "installed_bytes": 4753,
+      "installed_sha256": "686c591c2a19c391d35cea5857dc773dfa57c4cc3ce6509f3a02f2ec9fa99d72",
+      "installed_git_blob_sha1": "39c5b2a24ccdfe051846dc75c50496eebe1e8839",
+      "installed_equals_github_exact_bytes": true
+    }
+  ]
+}

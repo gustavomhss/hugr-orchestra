@@ -1,0 +1,23 @@
+{
+  "schema": "genesis.finite-public-evidence-unit/v1",
+  "execution_id": "gene11-continuation",
+  "unit_id": "B2.SOURCE-C-FIVE-INPUTS",
+  "state": "PREPARED_NOT_FROZEN_NOT_DISPATCHED",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "source_archive": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "packet_bytes": 13048,
+  "packet_sha256": "06785f83e4faad292cd6c70fc39e0c73c170756a3aed693f1f7328e560012a82",
+  "sections": [
+    {
+      "id": "G11-SOURCE-C-FIVE-INPUTS",
+      "bytes": 12240,
+      "sha256": "62dd655efafce1f8c913abfb9372ad42f3888d661b8a535afcd9f8e5a1898bed",
+      "packet_literal_span": [
+        734,
+        12974
+      ]
+    }
+  ],
+  "direct_read_allowlist_changed": false,
+  "reviewer_decision_created": false
+}

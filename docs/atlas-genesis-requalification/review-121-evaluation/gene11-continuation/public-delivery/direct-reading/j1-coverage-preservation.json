@@ -1,0 +1,15 @@
+{
+  "reviewer": "/root/gene11_admit_j1",
+  "recorded_at_utc": "2026-12-12T04:26:02.571368+00:00",
+  "original_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/direct-reading/j1-coverage-original.md",
+  "bytes": 31076,
+  "sha256": "0447c36fc5497fd7eeaff8173f8e126627f99a5f9db692f9e6225103ce83ae50",
+  "source": "Actual complete author FINAL_ANSWER visible in collaboration.list_agents at the exact reviewer path and again in the full tree listing",
+  "preservation": "Verbatim visible author text, with one file-terminal newline added; no summary or reconstructed judgment",
+  "terminal_newline_added": true,
+  "semantic_vote_created": false,
+  "response_forwarded_to_peer": false,
+  "host_payload_attestation": false,
+  "supplement_r3_ack_in_this_response": false,
+  "other_reviewer_trace_note": "Exact /root/gene11_admit_j2 query returned agents: []; full tree listing also omitted it. Parent informed. No replacement or reconstructed J2 text."
+}

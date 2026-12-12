@@ -1,0 +1,31 @@
+{
+  "unit": "B4.R3-ORIGINAL-OPINIONS",
+  "freeze": "f107946e146fb3bcdec40bed1262b4683eeebd57",
+  "message": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/r3-original-opinions/message.txt",
+  "recorded_at_utc": "2026-12-12T04:19:18.040290+00:00",
+  "recording_scope": "Retrospective record of observed tool outcomes, not host timestamps or exported payload bytes",
+  "calls": [
+    {
+      "sequence": 1,
+      "operation": "collaboration.send_message",
+      "target": "/root/gene11_admit_j1",
+      "result": "Returned without error; receiver was last observed running",
+      "author_ack": "PENDING"
+    }
+  ],
+  "j2_dispatched": false,
+  "FIM_sent": false,
+  "host_payload_attestation": false,
+  "attempts_after_first": [
+    {
+      "sequence": 2,
+      "operation": "collaboration.send_message",
+      "target": "/root/gene11_admit_j2",
+      "result": "aborted before dispatch",
+      "dispatched": false
+    }
+  ],
+  "later_recorded_at_utc": "2026-12-12T04:23:54.579176+00:00",
+  "state": "J1_TOOL_SEND_RETURNED_WITHOUT_ERROR_AUTHOR_ACK_PENDING_J2_ABORTED_BEFORE_DISPATCH",
+  "limits": "The J1 coverage receipt visible after sending does not acknowledge the supplement. Successful send_message alone is not author receipt or incorporation. No followup_task or FIM has been sent."
+}

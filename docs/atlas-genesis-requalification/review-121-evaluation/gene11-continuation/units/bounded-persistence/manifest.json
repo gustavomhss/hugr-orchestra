@@ -1,0 +1,727 @@
+{
+  "schema": "genesis.finite-public-evidence-unit/v1",
+  "execution_id": "gene11-continuation",
+  "unit_id": "B1.BOUNDED-PERSISTENCE",
+  "state": "PREPARED_NOT_FROZEN_NOT_DISPATCHED",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "recorded_at_utc": "2026-12-12T04:27:14.720970+00:00",
+  "source_archive": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "packet_bytes": 59578,
+  "packet_sha256": "e0bf13ddb8302dbc53e7651e6122565c105937975119e475ed5bdaafaaf7b664",
+  "source_files": 7,
+  "literal_bytes": 42957,
+  "request": {
+    "path": "request.md",
+    "bytes": 1962,
+    "sha256": "8cf091bb5dc1931b65f13745a5667c4deae435fd8429e90d4dfdd8a2754a0215"
+  },
+  "provenance": {
+    "path": "provenance/readback.json",
+    "bytes": 36997,
+    "sha256": "0d634ddd2c2c88138de22c1e8cb9d517a8b2052aafcfb0d24cf2f1b63b091a97"
+  },
+  "sections": [
+    {
+      "id": "BP01-L059-L066",
+      "source_id": "BP01",
+      "lines_1based_inclusive": [
+        59,
+        66
+      ],
+      "source_span": [
+        5173,
+        5632
+      ],
+      "bytes": 459,
+      "sha256": "abf4ed7620c7b8989482d9465eaf9b72f00cb4c2efcbc09aa508bcbae2b761b0",
+      "packet_literal_span": [
+        7713,
+        8172
+      ]
+    },
+    {
+      "id": "BP01-L070-L070",
+      "source_id": "BP01",
+      "lines_1based_inclusive": [
+        70,
+        70
+      ],
+      "source_span": [
+        5848,
+        5899
+      ],
+      "bytes": 51,
+      "sha256": "d6c637e8b275314a4f1534e9155f4f4bc3988e01bc0400959396bc48a981f702",
+      "packet_literal_span": [
+        8420,
+        8471
+      ]
+    },
+    {
+      "id": "BP01-L118-L122",
+      "source_id": "BP01",
+      "lines_1based_inclusive": [
+        118,
+        122
+      ],
+      "source_span": [
+        9506,
+        9633
+      ],
+      "bytes": 127,
+      "sha256": "1cdcec7df17d91faab29c8ab5ba5d817a41577382a548a9794684625e1710cd7",
+      "packet_literal_span": [
+        8722,
+        8849
+      ]
+    },
+    {
+      "id": "BP01-L134-L152",
+      "source_id": "BP01",
+      "lines_1based_inclusive": [
+        134,
+        152
+      ],
+      "source_span": [
+        10639,
+        11633
+      ],
+      "bytes": 994,
+      "sha256": "d8c4457d1993d765abd37aef842dc8949df97fabc25a562008b9b5547353803c",
+      "packet_literal_span": [
+        9102,
+        10096
+      ]
+    },
+    {
+      "id": "BP01-L158-L159",
+      "source_id": "BP01",
+      "lines_1based_inclusive": [
+        158,
+        159
+      ],
+      "source_span": [
+        12039,
+        12244
+      ],
+      "bytes": 205,
+      "sha256": "4a32b812dd31a9c9b7bf04e8738bdda473835ac0083436fce5e386b615a5a0c9",
+      "packet_literal_span": [
+        10349,
+        10554
+      ]
+    },
+    {
+      "id": "BP01-L168-L171",
+      "source_id": "BP01",
+      "lines_1based_inclusive": [
+        168,
+        171
+      ],
+      "source_span": [
+        13002,
+        13070
+      ],
+      "bytes": 68,
+      "sha256": "7efdf7200a1e71437d7c695f61c454f19297632ff4dd9528c7d572a408bf42b5",
+      "packet_literal_span": [
+        10806,
+        10874
+      ]
+    },
+    {
+      "id": "BP01-L185-L199",
+      "source_id": "BP01",
+      "lines_1based_inclusive": [
+        185,
+        199
+      ],
+      "source_span": [
+        14204,
+        14662
+      ],
+      "bytes": 458,
+      "sha256": "08d0b9bed04b99ecbdb72671ef042f2e2159717ae23d538d4a0d9e0ae221b65c",
+      "packet_literal_span": [
+        11127,
+        11585
+      ]
+    },
+    {
+      "id": "BP01-L211-L213",
+      "source_id": "BP01",
+      "lines_1based_inclusive": [
+        211,
+        213
+      ],
+      "source_span": [
+        15605,
+        15731
+      ],
+      "bytes": 126,
+      "sha256": "8bafae43877faf9908c5c186faf3a198aee2dffa581730fe091b483c2fd8cb2c",
+      "packet_literal_span": [
+        11838,
+        11964
+      ]
+    },
+    {
+      "id": "BP01-L252-L259",
+      "source_id": "BP01",
+      "lines_1based_inclusive": [
+        252,
+        259
+      ],
+      "source_span": [
+        19100,
+        19649
+      ],
+      "bytes": 549,
+      "sha256": "10c051501d3572f28a81567cf90fa531465fe69a106313878ca4962ad26444cb",
+      "packet_literal_span": [
+        12217,
+        12766
+      ]
+    },
+    {
+      "id": "BP01-L276-L316",
+      "source_id": "BP01",
+      "lines_1based_inclusive": [
+        276,
+        316
+      ],
+      "source_span": [
+        20689,
+        23064
+      ],
+      "bytes": 2375,
+      "sha256": "35886d6688aed7bc24e9a4f7ca723ad38f918d784098b420e675f25545c9fde3",
+      "packet_literal_span": [
+        13020,
+        15395
+      ]
+    },
+    {
+      "id": "BP01-L362-L416",
+      "source_id": "BP01",
+      "lines_1based_inclusive": [
+        362,
+        416
+      ],
+      "source_span": [
+        26115,
+        29351
+      ],
+      "bytes": 3236,
+      "sha256": "5726d79ced8f5dc4a02949f773b73e90f504b398ec7114a0f79b7e0af6dcb183",
+      "packet_literal_span": [
+        15649,
+        18885
+      ]
+    },
+    {
+      "id": "BP02-L019-L027",
+      "source_id": "BP02",
+      "lines_1based_inclusive": [
+        19,
+        27
+      ],
+      "source_span": [
+        1487,
+        2124
+      ],
+      "bytes": 637,
+      "sha256": "c0128034de79396d63eb70a8dfe72dc97a38db422a7db7a90147039e479ddb9b",
+      "packet_literal_span": [
+        19134,
+        19771
+      ]
+    },
+    {
+      "id": "BP02-L035-L035",
+      "source_id": "BP02",
+      "lines_1based_inclusive": [
+        35,
+        35
+      ],
+      "source_span": [
+        2741,
+        2765
+      ],
+      "bytes": 24,
+      "sha256": "adff7286abdc90fd570785b8b638f605fcb3f471ba35f91bcc85ea95d7ac7f4e",
+      "packet_literal_span": [
+        20019,
+        20043
+      ]
+    },
+    {
+      "id": "BP02-L046-L046",
+      "source_id": "BP02",
+      "lines_1based_inclusive": [
+        46,
+        46
+      ],
+      "source_span": [
+        3607,
+        3638
+      ],
+      "bytes": 31,
+      "sha256": "25398379288308f6ebff9c3267ba62b041debf3eee3bae13f6ff4aa7d5e59f8c",
+      "packet_literal_span": [
+        20291,
+        20322
+      ]
+    },
+    {
+      "id": "BP02-L051-L051",
+      "source_id": "BP02",
+      "lines_1based_inclusive": [
+        51,
+        51
+      ],
+      "source_span": [
+        3927,
+        3946
+      ],
+      "bytes": 19,
+      "sha256": "541706d414dbb6691f18eb6539e48512390b10ba8d5c5c7bf57380714dc41b2f",
+      "packet_literal_span": [
+        20570,
+        20589
+      ]
+    },
+    {
+      "id": "BP02-L078-L078",
+      "source_id": "BP02",
+      "lines_1based_inclusive": [
+        78,
+        78
+      ],
+      "source_span": [
+        6030,
+        6088
+      ],
+      "bytes": 58,
+      "sha256": "6ae9b3b8d08bd849b77daf2a6099ddb0a496ac6f592b13dfa505eeabd40a65d2",
+      "packet_literal_span": [
+        20837,
+        20895
+      ]
+    },
+    {
+      "id": "BP02-L088-L243",
+      "source_id": "BP02",
+      "lines_1based_inclusive": [
+        88,
+        243
+      ],
+      "source_span": [
+        6838,
+        16428
+      ],
+      "bytes": 9590,
+      "sha256": "f82f7ee943a0cbce95e4a35695163ea8046c9410b75fc9704a6069c13e934730",
+      "packet_literal_span": [
+        21147,
+        30737
+      ]
+    },
+    {
+      "id": "BP02-L249-L264",
+      "source_id": "BP02",
+      "lines_1based_inclusive": [
+        249,
+        264
+      ],
+      "source_span": [
+        16822,
+        17780
+      ],
+      "bytes": 958,
+      "sha256": "8044474783908d66f3dddb17c2c8228f32079ac8f389f214b319c90ff89160c2",
+      "packet_literal_span": [
+        30990,
+        31948
+      ]
+    },
+    {
+      "id": "BP02-L273-L275",
+      "source_id": "BP02",
+      "lines_1based_inclusive": [
+        273,
+        275
+      ],
+      "source_span": [
+        18194,
+        18355
+      ],
+      "bytes": 161,
+      "sha256": "5ccd128e2a3b4c546c180da9d21cc08a3f1c31b8eac28d6bc3d5a5279886a95a",
+      "packet_literal_span": [
+        32201,
+        32362
+      ]
+    },
+    {
+      "id": "BP02-L281-L390",
+      "source_id": "BP02",
+      "lines_1based_inclusive": [
+        281,
+        390
+      ],
+      "source_span": [
+        18743,
+        28248
+      ],
+      "bytes": 9505,
+      "sha256": "328a9ba848a79708cf8799c34f091f370b0d6b24a1e49b6b30faa970c65a191d",
+      "packet_literal_span": [
+        32616,
+        42121
+      ]
+    },
+    {
+      "id": "BP02-L397-L416",
+      "source_id": "BP02",
+      "lines_1based_inclusive": [
+        397,
+        416
+      ],
+      "source_span": [
+        28735,
+        29968
+      ],
+      "bytes": 1233,
+      "sha256": "9e0f17b7ce6ae427c7f764f54af66621e44597b722bc594a9a325165bfc90cc4",
+      "packet_literal_span": [
+        42375,
+        43608
+      ]
+    },
+    {
+      "id": "BP03-L009-L037",
+      "source_id": "BP03",
+      "lines_1based_inclusive": [
+        9,
+        37
+      ],
+      "source_span": [
+        685,
+        2589
+      ],
+      "bytes": 1904,
+      "sha256": "6763846964bcf6cec996ea08bd91449a13d355647103ff6936009cd0f5c731f2",
+      "packet_literal_span": [
+        43856,
+        45760
+      ]
+    },
+    {
+      "id": "BP04-L094-L106",
+      "source_id": "BP04",
+      "lines_1based_inclusive": [
+        94,
+        106
+      ],
+      "source_span": [
+        8022,
+        9029
+      ],
+      "bytes": 1007,
+      "sha256": "28b0d67f641392976bffcef23854f871bafd20c67c3ac527b196d85c502e29cf",
+      "packet_literal_span": [
+        46011,
+        47018
+      ]
+    },
+    {
+      "id": "BP04-L116-L119",
+      "source_id": "BP04",
+      "lines_1based_inclusive": [
+        116,
+        119
+      ],
+      "source_span": [
+        9469,
+        9672
+      ],
+      "bytes": 203,
+      "sha256": "320d6f398b17567c2e7101b8270f55cabb4d1e75cb290946dd0d67c2d52e5c4f",
+      "packet_literal_span": [
+        47269,
+        47472
+      ]
+    },
+    {
+      "id": "BP04-L123-L142",
+      "source_id": "BP04",
+      "lines_1based_inclusive": [
+        123,
+        142
+      ],
+      "source_span": [
+        9874,
+        11718
+      ],
+      "bytes": 1844,
+      "sha256": "55a30ab34c4797a86b3e201927dfcc3dda47c7bb483dffa2b0f42bdd6fc22f4c",
+      "packet_literal_span": [
+        47725,
+        49569
+      ]
+    },
+    {
+      "id": "BP04-L152-L169",
+      "source_id": "BP04",
+      "lines_1based_inclusive": [
+        152,
+        169
+      ],
+      "source_span": [
+        12179,
+        13328
+      ],
+      "bytes": 1149,
+      "sha256": "7e11c20fabd5da3db320e62dee1da19e7643e7a48c805f7430ae5083a7e157cf",
+      "packet_literal_span": [
+        49823,
+        50972
+      ]
+    },
+    {
+      "id": "BP04-L210-L226",
+      "source_id": "BP04",
+      "lines_1based_inclusive": [
+        210,
+        226
+      ],
+      "source_span": [
+        15986,
+        16690
+      ],
+      "bytes": 704,
+      "sha256": "03eea81ba18ce361460e6061080a99796f7e4a9fab6e0e56eaa4f1184a85ac1d",
+      "packet_literal_span": [
+        51225,
+        51929
+      ]
+    },
+    {
+      "id": "BP05-L054-L054",
+      "source_id": "BP05",
+      "lines_1based_inclusive": [
+        54,
+        54
+      ],
+      "source_span": [
+        4665,
+        4734
+      ],
+      "bytes": 69,
+      "sha256": "43cd6f95247fa230a102ddf7e7fda5ad94dcc59219af972e82dc10dfc9285fa9",
+      "packet_literal_span": [
+        52177,
+        52246
+      ]
+    },
+    {
+      "id": "BP05-L068-L084",
+      "source_id": "BP05",
+      "lines_1based_inclusive": [
+        68,
+        84
+      ],
+      "source_span": [
+        5533,
+        6360
+      ],
+      "bytes": 827,
+      "sha256": "b9ba38407c8383fee9d92a7d9c2534c204d303d06efce75a50f4821c48c91734",
+      "packet_literal_span": [
+        52495,
+        53322
+      ]
+    },
+    {
+      "id": "BP06-L049-L059",
+      "source_id": "BP06",
+      "lines_1based_inclusive": [
+        49,
+        59
+      ],
+      "source_span": [
+        3474,
+        4074
+      ],
+      "bytes": 600,
+      "sha256": "a44f5bd50f649892bccbcabb2f5a0f70d2eac0ce7fe79f01e6954f1818a52349",
+      "packet_literal_span": [
+        53571,
+        54171
+      ]
+    },
+    {
+      "id": "BP06-L073-L074",
+      "source_id": "BP06",
+      "lines_1based_inclusive": [
+        73,
+        74
+      ],
+      "source_span": [
+        4916,
+        5010
+      ],
+      "bytes": 94,
+      "sha256": "e6dc178f829d68e06efda6b1a431968b7f5637ebce52ea291525cde95cc54353",
+      "packet_literal_span": [
+        54419,
+        54513
+      ]
+    },
+    {
+      "id": "BP06-L098-L112",
+      "source_id": "BP06",
+      "lines_1based_inclusive": [
+        98,
+        112
+      ],
+      "source_span": [
+        6667,
+        7212
+      ],
+      "bytes": 545,
+      "sha256": "b7f4013e322b035a017365bdebc41e7d8a2dd6c7de77fb9467d9e31973c11dbe",
+      "packet_literal_span": [
+        54763,
+        55308
+      ]
+    },
+    {
+      "id": "BP06-L302-L327",
+      "source_id": "BP06",
+      "lines_1based_inclusive": [
+        302,
+        327
+      ],
+      "source_span": [
+        20799,
+        21858
+      ],
+      "bytes": 1059,
+      "sha256": "3dc53610961efb66469d1def538b4bde0e3d4cc794bd3c2e37cef14e0bf528e0",
+      "packet_literal_span": [
+        55562,
+        56621
+      ]
+    },
+    {
+      "id": "BP06-L334-L338",
+      "source_id": "BP06",
+      "lines_1based_inclusive": [
+        334,
+        338
+      ],
+      "source_span": [
+        22032,
+        22352
+      ],
+      "bytes": 320,
+      "sha256": "811b407bacea5e552a8dc82431ba7abefc627386a816c0dee93db9ef3e050e3f",
+      "packet_literal_span": [
+        56874,
+        57194
+      ]
+    },
+    {
+      "id": "BP07-L039-L040",
+      "source_id": "BP07",
+      "lines_1based_inclusive": [
+        39,
+        40
+      ],
+      "source_span": [
+        3418,
+        3531
+      ],
+      "bytes": 113,
+      "sha256": "faeded840358a58e57dc8ad986221d98864ece418ddb96506d0fc8196a06be54",
+      "packet_literal_span": [
+        57443,
+        57556
+      ]
+    },
+    {
+      "id": "BP07-L043-L064",
+      "source_id": "BP07",
+      "lines_1based_inclusive": [
+        43,
+        64
+      ],
+      "source_span": [
+        3633,
+        5288
+      ],
+      "bytes": 1655,
+      "sha256": "babf90e831c2c154321bf99ae8d1fa99b6c30be796f0106ca394abd45c475898",
+      "packet_literal_span": [
+        57806,
+        59461
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "number": 1,
+      "path": "blocks/block-001.md",
+      "packet_span": [
+        0,
+        21954
+      ],
+      "bytes": 21954,
+      "sha256": "221085af87d56c520a84f16944eba6b85e53086756442ec1166b4b4ae9ccb37b"
+    },
+    {
+      "number": 2,
+      "path": "blocks/block-002.md",
+      "packet_span": [
+        21954,
+        43913
+      ],
+      "bytes": 21959,
+      "sha256": "90eb99d139720b50060e5b6c319fa5af62c6c02a3a4f41943e1d43f6b00fcfb2"
+    },
+    {
+      "number": 3,
+      "path": "blocks/block-003.md",
+      "packet_span": [
+        43913,
+        59578
+      ],
+      "bytes": 15665,
+      "sha256": "1a1c21f4afe205571844e19e6cc70f9f698a84e82b39ca080f0b247e2d5653bf"
+    }
+  ],
+  "limitations": [
+    "The selected commitLoop contains the branch where decision.next is absent, the unreadable/untrusted/identity handling, the CAS put ordering, the unchanged-head branch, retries and exhaustion. This is source delivery, not a verdict about those branches.",
+    "The publish body is included in full, including its file-write, link, mirror, cleanup, prune and directory-sync paths. Source comments describing measurements are retained literal comments, not new measurements.",
+    "Injected ctx.trusted, ctx.headSha, ctx.put and decide are named seams. Their implementation or actual runtime behavior is not established by this unit; no callback was invoked.",
+    "Only the selected byte ranges are in the packet. Full-file retrieval for identity comparison does not mean that omitted bytes were transmitted or reviewed.",
+    "No disk-store/carrier/CAS contents, private oracle, current peer opinion, runtime call, CI run, product test or new ADMIT decision is included."
+  ],
+  "literal_identity_and_reconstruction": "PASS",
+  "all_full_sources_equal_installed": true,
+  "product_or_evidence_code_executed": false,
+  "packaging_only_python_executed": true,
+  "criterion_cell_decisions": 0,
+  "new_runtime_operations": 0,
+  "source_runtime_carrier_modifications": 0,
+  "oracle_or_cas_access": false,
+  "judge_contacts": 0,
+  "freeze_commit": null,
+  "dispatch_ref": null,
+  "final_obligations": {
+    "count": 51,
+    "status": "PENDING_FINAL_EVIDENCE"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "unit": "B4.R3-ORIGINAL-OPINIONS",
+  "execution_id": "gene11-continuation",
+  "freeze": "f107946e146fb3bcdec40bed1262b4683eeebd57",
+  "tree": "25784763234fa1fd2f0182e46386daa1da525e4d",
+  "recorded_at_utc": "2026-12-12T04:15:17.389427+00:00",
+  "message_path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/r3-original-opinions/message.txt",
+  "bytes": 81468,
+  "sha256": "d87008922b2153482720c2e6f0372f2ae66d176fdc3cc5689956eb9f2e3fade8",
+  "recipients": [
+    "/root/gene11_admit_j1",
+    "/root/gene11_admit_j2"
+  ],
+  "state": "PREPARED_NOT_YET_DISPATCHED",
+  "packet_span": [
+    843,
+    81434
+  ],
+  "allowlist_changed": false,
+  "FIM_sent": false,
+  "host_payload_attestation": false
+}

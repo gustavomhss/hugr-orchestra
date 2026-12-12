@@ -1,0 +1,1173 @@
+{
+  "schema": "genesis.bounded-unit-source-provenance/v1",
+  "unit_id": "B1.BOUNDED-PERSISTENCE",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "source_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "files": [
+    {
+      "repo_path": "modules/atlas/packages/adapter-io/src/sidecar.ts",
+      "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/packages/adapter-io/src/sidecar.ts",
+      "readback_via": "GitHub MCP fetch_file, full file, encoding=base64, ref fixed to R",
+      "github_git_blob_sha1": "4c3d9cee1186abdff317e2ac0e55b8bfd03fdbaf",
+      "computed_git_blob_sha1": "4c3d9cee1186abdff317e2ac0e55b8bfd03fdbaf",
+      "bytes": 29351,
+      "lines": 416,
+      "sha256": "6cd61930f7030a2859b82a778166fa11ea5d651abf2f39611d5651155e982cf7",
+      "saved_full_source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/bounded-source-readback/sources/modules/atlas/packages/adapter-io/src/sidecar.ts",
+      "installed_path": "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed/modules/atlas/packages/adapter-io/src/sidecar.ts",
+      "installed_bytes": 29351,
+      "installed_sha256": "6cd61930f7030a2859b82a778166fa11ea5d651abf2f39611d5651155e982cf7",
+      "installed_git_blob_sha1": "4c3d9cee1186abdff317e2ac0e55b8bfd03fdbaf",
+      "installed_equals_github_exact_bytes": true,
+      "source_id": "BP01",
+      "included": [
+        {
+          "id": "BP01-L059-L066",
+          "source_id": "BP01",
+          "lines_1based_inclusive": [
+            59,
+            66
+          ],
+          "source_span": [
+            5173,
+            5632
+          ],
+          "bytes": 459,
+          "sha256": "abf4ed7620c7b8989482d9465eaf9b72f00cb4c2efcbc09aa508bcbae2b761b0"
+        },
+        {
+          "id": "BP01-L070-L070",
+          "source_id": "BP01",
+          "lines_1based_inclusive": [
+            70,
+            70
+          ],
+          "source_span": [
+            5848,
+            5899
+          ],
+          "bytes": 51,
+          "sha256": "d6c637e8b275314a4f1534e9155f4f4bc3988e01bc0400959396bc48a981f702"
+        },
+        {
+          "id": "BP01-L118-L122",
+          "source_id": "BP01",
+          "lines_1based_inclusive": [
+            118,
+            122
+          ],
+          "source_span": [
+            9506,
+            9633
+          ],
+          "bytes": 127,
+          "sha256": "1cdcec7df17d91faab29c8ab5ba5d817a41577382a548a9794684625e1710cd7"
+        },
+        {
+          "id": "BP01-L134-L152",
+          "source_id": "BP01",
+          "lines_1based_inclusive": [
+            134,
+            152
+          ],
+          "source_span": [
+            10639,
+            11633
+          ],
+          "bytes": 994,
+          "sha256": "d8c4457d1993d765abd37aef842dc8949df97fabc25a562008b9b5547353803c"
+        },
+        {
+          "id": "BP01-L158-L159",
+          "source_id": "BP01",
+          "lines_1based_inclusive": [
+            158,
+            159
+          ],
+          "source_span": [
+            12039,
+            12244
+          ],
+          "bytes": 205,
+          "sha256": "4a32b812dd31a9c9b7bf04e8738bdda473835ac0083436fce5e386b615a5a0c9"
+        },
+        {
+          "id": "BP01-L168-L171",
+          "source_id": "BP01",
+          "lines_1based_inclusive": [
+            168,
+            171
+          ],
+          "source_span": [
+            13002,
+            13070
+          ],
+          "bytes": 68,
+          "sha256": "7efdf7200a1e71437d7c695f61c454f19297632ff4dd9528c7d572a408bf42b5"
+        },
+        {
+          "id": "BP01-L185-L199",
+          "source_id": "BP01",
+          "lines_1based_inclusive": [
+            185,
+            199
+          ],
+          "source_span": [
+            14204,
+            14662
+          ],
+          "bytes": 458,
+          "sha256": "08d0b9bed04b99ecbdb72671ef042f2e2159717ae23d538d4a0d9e0ae221b65c"
+        },
+        {
+          "id": "BP01-L211-L213",
+          "source_id": "BP01",
+          "lines_1based_inclusive": [
+            211,
+            213
+          ],
+          "source_span": [
+            15605,
+            15731
+          ],
+          "bytes": 126,
+          "sha256": "8bafae43877faf9908c5c186faf3a198aee2dffa581730fe091b483c2fd8cb2c"
+        },
+        {
+          "id": "BP01-L252-L259",
+          "source_id": "BP01",
+          "lines_1based_inclusive": [
+            252,
+            259
+          ],
+          "source_span": [
+            19100,
+            19649
+          ],
+          "bytes": 549,
+          "sha256": "10c051501d3572f28a81567cf90fa531465fe69a106313878ca4962ad26444cb"
+        },
+        {
+          "id": "BP01-L276-L316",
+          "source_id": "BP01",
+          "lines_1based_inclusive": [
+            276,
+            316
+          ],
+          "source_span": [
+            20689,
+            23064
+          ],
+          "bytes": 2375,
+          "sha256": "35886d6688aed7bc24e9a4f7ca723ad38f918d784098b420e675f25545c9fde3"
+        },
+        {
+          "id": "BP01-L362-L416",
+          "source_id": "BP01",
+          "lines_1based_inclusive": [
+            362,
+            416
+          ],
+          "source_span": [
+            26115,
+            29351
+          ],
+          "bytes": 3236,
+          "sha256": "5726d79ced8f5dc4a02949f773b73e90f504b398ec7114a0f79b7e0af6dcb183"
+        }
+      ],
+      "omitted": [
+        {
+          "lines_1based_inclusive": [
+            1,
+            58
+          ],
+          "source_span": [
+            0,
+            5173
+          ],
+          "bytes": 5173,
+          "sha256": "da15de1af3eb171b670fd074adfeaa2895ba8785485d322cabe98bab25a9cf99",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            67,
+            69
+          ],
+          "source_span": [
+            5632,
+            5848
+          ],
+          "bytes": 216,
+          "sha256": "f830024be0986d7c44d5c692c640314728b344c29e1bc5a13da213285c49321a",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            71,
+            117
+          ],
+          "source_span": [
+            5899,
+            9506
+          ],
+          "bytes": 3607,
+          "sha256": "8f41c6e1468368e682bf5b09c22145aedf8b0fae2e9ecbc7b412de9c29322239",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            123,
+            133
+          ],
+          "source_span": [
+            9633,
+            10639
+          ],
+          "bytes": 1006,
+          "sha256": "2ba16622e069cc20b33a980759bf26e859e31ef1705bff8286f11c21fab3768d",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            153,
+            157
+          ],
+          "source_span": [
+            11633,
+            12039
+          ],
+          "bytes": 406,
+          "sha256": "687aa22eca125e0deee1bde4eec791bc59a0cde35ab4b5906df748ffc79e616f",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            160,
+            167
+          ],
+          "source_span": [
+            12244,
+            13002
+          ],
+          "bytes": 758,
+          "sha256": "7b6784cc0c05c50aeee56078a4e6ba428583a283c27b3f9e263dc55f01bfa36b",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            172,
+            184
+          ],
+          "source_span": [
+            13070,
+            14204
+          ],
+          "bytes": 1134,
+          "sha256": "aa4e9c1c6d3855ca8abbcba275fb6c08045bea72867cf174410ac2a8b040d550",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            200,
+            210
+          ],
+          "source_span": [
+            14662,
+            15605
+          ],
+          "bytes": 943,
+          "sha256": "e36e18e87718510d3019ace8a0cd39cc2546213d6e610a7857577899e326a869",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            214,
+            251
+          ],
+          "source_span": [
+            15731,
+            19100
+          ],
+          "bytes": 3369,
+          "sha256": "66166f3f8f8ea9a74cc58cd76ac6df9ba8911ddcb69a65d42d1853baf46fa2b0",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            260,
+            275
+          ],
+          "source_span": [
+            19649,
+            20689
+          ],
+          "bytes": 1040,
+          "sha256": "23f269ec29874ebfe09b5dc4604da6db819b047a249560e9f25a3c0ea985634d",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            317,
+            361
+          ],
+          "source_span": [
+            23064,
+            26115
+          ],
+          "bytes": 3051,
+          "sha256": "bb67029836728243a3b3dbea5d83eaf955031b343a9ae50aebdd02fabf7e5dce",
+          "literal_in_packet": false
+        }
+      ],
+      "selection_and_omission_note": "Imports, sidecar-family discriminator, decision/context types, filename helpers, complete generation listing, complete row/file readers and complete readSidecarSet/withIdentity bodies. The historical preamble, WireProjection and SidecarRead type bodies and explanatory material outside these ranges are not delivered."
+    },
+    {
+      "repo_path": "modules/atlas/packages/adapter-io/src/sidecar-commit.ts",
+      "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/packages/adapter-io/src/sidecar-commit.ts",
+      "readback_via": "GitHub MCP fetch_file, full file, encoding=base64, ref fixed to R",
+      "github_git_blob_sha1": "37049c8ebd8dba2c8b387ef4f459f66bf446fe64",
+      "computed_git_blob_sha1": "37049c8ebd8dba2c8b387ef4f459f66bf446fe64",
+      "bytes": 29968,
+      "lines": 416,
+      "sha256": "89042790cf9b6065af58205887a565f1aa1208e977831ee1745d04118c815d9b",
+      "saved_full_source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/bounded-source-readback/sources/modules/atlas/packages/adapter-io/src/sidecar-commit.ts",
+      "installed_path": "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed/modules/atlas/packages/adapter-io/src/sidecar-commit.ts",
+      "installed_bytes": 29968,
+      "installed_sha256": "89042790cf9b6065af58205887a565f1aa1208e977831ee1745d04118c815d9b",
+      "installed_git_blob_sha1": "37049c8ebd8dba2c8b387ef4f459f66bf446fe64",
+      "installed_equals_github_exact_bytes": true,
+      "source_id": "BP02",
+      "included": [
+        {
+          "id": "BP02-L019-L027",
+          "source_id": "BP02",
+          "lines_1based_inclusive": [
+            19,
+            27
+          ],
+          "source_span": [
+            1487,
+            2124
+          ],
+          "bytes": 637,
+          "sha256": "c0128034de79396d63eb70a8dfe72dc97a38db422a7db7a90147039e479ddb9b"
+        },
+        {
+          "id": "BP02-L035-L035",
+          "source_id": "BP02",
+          "lines_1based_inclusive": [
+            35,
+            35
+          ],
+          "source_span": [
+            2741,
+            2765
+          ],
+          "bytes": 24,
+          "sha256": "adff7286abdc90fd570785b8b638f605fcb3f471ba35f91bcc85ea95d7ac7f4e"
+        },
+        {
+          "id": "BP02-L046-L046",
+          "source_id": "BP02",
+          "lines_1based_inclusive": [
+            46,
+            46
+          ],
+          "source_span": [
+            3607,
+            3638
+          ],
+          "bytes": 31,
+          "sha256": "25398379288308f6ebff9c3267ba62b041debf3eee3bae13f6ff4aa7d5e59f8c"
+        },
+        {
+          "id": "BP02-L051-L051",
+          "source_id": "BP02",
+          "lines_1based_inclusive": [
+            51,
+            51
+          ],
+          "source_span": [
+            3927,
+            3946
+          ],
+          "bytes": 19,
+          "sha256": "541706d414dbb6691f18eb6539e48512390b10ba8d5c5c7bf57380714dc41b2f"
+        },
+        {
+          "id": "BP02-L078-L078",
+          "source_id": "BP02",
+          "lines_1based_inclusive": [
+            78,
+            78
+          ],
+          "source_span": [
+            6030,
+            6088
+          ],
+          "bytes": 58,
+          "sha256": "6ae9b3b8d08bd849b77daf2a6099ddb0a496ac6f592b13dfa505eeabd40a65d2"
+        },
+        {
+          "id": "BP02-L088-L243",
+          "source_id": "BP02",
+          "lines_1based_inclusive": [
+            88,
+            243
+          ],
+          "source_span": [
+            6838,
+            16428
+          ],
+          "bytes": 9590,
+          "sha256": "f82f7ee943a0cbce95e4a35695163ea8046c9410b75fc9704a6069c13e934730"
+        },
+        {
+          "id": "BP02-L249-L264",
+          "source_id": "BP02",
+          "lines_1based_inclusive": [
+            249,
+            264
+          ],
+          "source_span": [
+            16822,
+            17780
+          ],
+          "bytes": 958,
+          "sha256": "8044474783908d66f3dddb17c2c8228f32079ac8f389f214b319c90ff89160c2"
+        },
+        {
+          "id": "BP02-L273-L275",
+          "source_id": "BP02",
+          "lines_1based_inclusive": [
+            273,
+            275
+          ],
+          "source_span": [
+            18194,
+            18355
+          ],
+          "bytes": 161,
+          "sha256": "5ccd128e2a3b4c546c180da9d21cc08a3f1c31b8eac28d6bc3d5a5279886a95a"
+        },
+        {
+          "id": "BP02-L281-L390",
+          "source_id": "BP02",
+          "lines_1based_inclusive": [
+            281,
+            390
+          ],
+          "source_span": [
+            18743,
+            28248
+          ],
+          "bytes": 9505,
+          "sha256": "328a9ba848a79708cf8799c34f091f370b0d6b24a1e49b6b30faa970c65a191d"
+        },
+        {
+          "id": "BP02-L397-L416",
+          "source_id": "BP02",
+          "lines_1based_inclusive": [
+            397,
+            416
+          ],
+          "source_span": [
+            28735,
+            29968
+          ],
+          "bytes": 1233,
+          "sha256": "9e0f17b7ce6ae427c7f764f54af66621e44597b722bc594a9a325165bfc90cc4"
+        }
+      ],
+      "omitted": [
+        {
+          "lines_1based_inclusive": [
+            1,
+            18
+          ],
+          "source_span": [
+            0,
+            1487
+          ],
+          "bytes": 1487,
+          "sha256": "80d825ceb56b661cae539e38974cde116c75aa035f9c3abb63ac6f9ab43497a1",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            28,
+            34
+          ],
+          "source_span": [
+            2124,
+            2741
+          ],
+          "bytes": 617,
+          "sha256": "62f53ff9e541e331ed095ae794ea5b14c181b229df1ecdffa6219334d307de1f",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            36,
+            45
+          ],
+          "source_span": [
+            2765,
+            3607
+          ],
+          "bytes": 842,
+          "sha256": "103f098ec9a440d11616dc5666f8d2c8c85ffcd0a73821521619d415112f101a",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            47,
+            50
+          ],
+          "source_span": [
+            3638,
+            3927
+          ],
+          "bytes": 289,
+          "sha256": "92a2eebd569103b4c5ca628d9ae892fc10da542cc4ea2007d872e8f55280cab1",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            52,
+            77
+          ],
+          "source_span": [
+            3946,
+            6030
+          ],
+          "bytes": 2084,
+          "sha256": "9c0673f53e3629c927a6f463af7839ee14c272525b55a4c8a52dca2575fea4b6",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            79,
+            87
+          ],
+          "source_span": [
+            6088,
+            6838
+          ],
+          "bytes": 750,
+          "sha256": "d2e3afabe97b75f703da2895431fd78f1bd1c7d01b160d9cb821c1e3f775593d",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            244,
+            248
+          ],
+          "source_span": [
+            16428,
+            16822
+          ],
+          "bytes": 394,
+          "sha256": "49f90ddf4c3549530176b5533d0cbcd68a2a3a004ad6c1e9f500cf2814bc311e",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            265,
+            272
+          ],
+          "source_span": [
+            17780,
+            18194
+          ],
+          "bytes": 414,
+          "sha256": "447e24fca490f8ac25815cbba21ca758f13bff3321cfd41b5e02696f01450826",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            276,
+            280
+          ],
+          "source_span": [
+            18355,
+            18743
+          ],
+          "bytes": 388,
+          "sha256": "d1aace927b9a5ff881d13dc8f0ba4b2de11ab0da329e754f0d4b7404729c6d41",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            391,
+            396
+          ],
+          "source_span": [
+            28248,
+            28735
+          ],
+          "bytes": 487,
+          "sha256": "dca853b2a47590f041ec20cd39c1fcb19b80b1e0ee6ea838aadf914f3e28b6f4",
+          "literal_in_packet": false
+        }
+      ],
+      "selection_and_omission_note": "Every executable declaration used by commitSidecar/persistSidecar in this file is selected: constants, publish, error class, shared loop and both entry points. Comments inside selected bodies remain verbatim; surrounding historical commentary is omitted."
+    },
+    {
+      "repo_path": "modules/atlas/packages/adapter-io/src/sidecar-abstained.ts",
+      "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/packages/adapter-io/src/sidecar-abstained.ts",
+      "readback_via": "GitHub MCP fetch_file, full file, encoding=base64, ref fixed to R",
+      "github_git_blob_sha1": "84a97d7d94b294e877c4afa9625c069f61e5f413",
+      "computed_git_blob_sha1": "84a97d7d94b294e877c4afa9625c069f61e5f413",
+      "bytes": 2589,
+      "lines": 37,
+      "sha256": "d1f3e4d9f5cfaf186b9e6e2edfb5148eee83682bba587bd9f67d35398f727bf5",
+      "saved_full_source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/bounded-source-readback/sources/modules/atlas/packages/adapter-io/src/sidecar-abstained.ts",
+      "installed_path": "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed/modules/atlas/packages/adapter-io/src/sidecar-abstained.ts",
+      "installed_bytes": 2589,
+      "installed_sha256": "d1f3e4d9f5cfaf186b9e6e2edfb5148eee83682bba587bd9f67d35398f727bf5",
+      "installed_git_blob_sha1": "84a97d7d94b294e877c4afa9625c069f61e5f413",
+      "installed_equals_github_exact_bytes": true,
+      "source_id": "BP03",
+      "included": [
+        {
+          "id": "BP03-L009-L037",
+          "source_id": "BP03",
+          "lines_1based_inclusive": [
+            9,
+            37
+          ],
+          "source_span": [
+            685,
+            2589
+          ],
+          "bytes": 1904,
+          "sha256": "6763846964bcf6cec996ea08bd91449a13d355647103ff6936009cd0f5c731f2"
+        }
+      ],
+      "omitted": [
+        {
+          "lines_1based_inclusive": [
+            1,
+            8
+          ],
+          "source_span": [
+            0,
+            685
+          ],
+          "bytes": 685,
+          "sha256": "9b7de86b6eac182666299ba2b37c493c6272ff5a76378e508bc6ff1aa2c3919e",
+          "literal_in_packet": false
+        }
+      ],
+      "selection_and_omission_note": "Imports/types and complete direct abstention serialization/validation helpers. Only the file preamble is omitted."
+    },
+    {
+      "repo_path": "modules/atlas/packages/adapter-io/src/identity-schema.ts",
+      "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/packages/adapter-io/src/identity-schema.ts",
+      "readback_via": "GitHub MCP fetch_file, full file, encoding=base64, ref fixed to R",
+      "github_git_blob_sha1": "71eccebbef85bb71b177ef6b64ee57d8c947851a",
+      "computed_git_blob_sha1": "71eccebbef85bb71b177ef6b64ee57d8c947851a",
+      "bytes": 16690,
+      "lines": 226,
+      "sha256": "c77038abd277de006cd44219588339a69365595fa3f147a259448af040387131",
+      "saved_full_source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/bounded-source-readback/sources/modules/atlas/packages/adapter-io/src/identity-schema.ts",
+      "installed_path": "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed/modules/atlas/packages/adapter-io/src/identity-schema.ts",
+      "installed_bytes": 16690,
+      "installed_sha256": "c77038abd277de006cd44219588339a69365595fa3f147a259448af040387131",
+      "installed_git_blob_sha1": "71eccebbef85bb71b177ef6b64ee57d8c947851a",
+      "installed_equals_github_exact_bytes": true,
+      "source_id": "BP04",
+      "included": [
+        {
+          "id": "BP04-L094-L106",
+          "source_id": "BP04",
+          "lines_1based_inclusive": [
+            94,
+            106
+          ],
+          "source_span": [
+            8022,
+            9029
+          ],
+          "bytes": 1007,
+          "sha256": "28b0d67f641392976bffcef23854f871bafd20c67c3ac527b196d85c502e29cf"
+        },
+        {
+          "id": "BP04-L116-L119",
+          "source_id": "BP04",
+          "lines_1based_inclusive": [
+            116,
+            119
+          ],
+          "source_span": [
+            9469,
+            9672
+          ],
+          "bytes": 203,
+          "sha256": "320d6f398b17567c2e7101b8270f55cabb4d1e75cb290946dd0d67c2d52e5c4f"
+        },
+        {
+          "id": "BP04-L123-L142",
+          "source_id": "BP04",
+          "lines_1based_inclusive": [
+            123,
+            142
+          ],
+          "source_span": [
+            9874,
+            11718
+          ],
+          "bytes": 1844,
+          "sha256": "55a30ab34c4797a86b3e201927dfcc3dda47c7bb483dffa2b0f42bdd6fc22f4c"
+        },
+        {
+          "id": "BP04-L152-L169",
+          "source_id": "BP04",
+          "lines_1based_inclusive": [
+            152,
+            169
+          ],
+          "source_span": [
+            12179,
+            13328
+          ],
+          "bytes": 1149,
+          "sha256": "7e11c20fabd5da3db320e62dee1da19e7643e7a48c805f7430ae5083a7e157cf"
+        },
+        {
+          "id": "BP04-L210-L226",
+          "source_id": "BP04",
+          "lines_1based_inclusive": [
+            210,
+            226
+          ],
+          "source_span": [
+            15986,
+            16690
+          ],
+          "bytes": 704,
+          "sha256": "03eea81ba18ce361460e6061080a99796f7e4a9fab6e0e56eaa4f1184a85ac1d"
+        }
+      ],
+      "omitted": [
+        {
+          "lines_1based_inclusive": [
+            1,
+            93
+          ],
+          "source_span": [
+            0,
+            8022
+          ],
+          "bytes": 8022,
+          "sha256": "83490a4735e3169e12d344ece12c246f44e636e9a080e8be3e8860a859db2538",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            107,
+            115
+          ],
+          "source_span": [
+            9029,
+            9469
+          ],
+          "bytes": 440,
+          "sha256": "49f743342096795ee3d1fb884b6976fe22e647003c38c0e0ed65d825ed25fd16",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            120,
+            122
+          ],
+          "source_span": [
+            9672,
+            9874
+          ],
+          "bytes": 202,
+          "sha256": "ec649936bce8ce8d2024c29c5478cecaf827bf4a6cdd0e3dade83de567b916fc",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            143,
+            151
+          ],
+          "source_span": [
+            11718,
+            12179
+          ],
+          "bytes": 461,
+          "sha256": "389ddb3df9fea58dc3c92d804df1431d1dff4055c324a1284990a91a03579211",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            170,
+            209
+          ],
+          "source_span": [
+            13328,
+            15986
+          ],
+          "bytes": 2658,
+          "sha256": "6c5b0b1113ed0d318b2133484665d62c8c5fe253ddc1d710455351b840ad35fa",
+          "literal_in_packet": false
+        }
+      ],
+      "selection_and_omission_note": "Identity constant, classifier, write-refusal error and the exact text helpers/constants called by that error. The independent identitySchemaRefusal wrapper at 190-192 and explanatory material outside the selected ranges are omitted."
+    },
+    {
+      "repo_path": "modules/atlas/packages/adapter-io/src/freshness-watermark.ts",
+      "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/packages/adapter-io/src/freshness-watermark.ts",
+      "readback_via": "GitHub MCP fetch_file, full file, encoding=base64, ref fixed to R",
+      "github_git_blob_sha1": "b92c48ef58ac8ab3fdd34fd28c61d85e8db9eb04",
+      "computed_git_blob_sha1": "b92c48ef58ac8ab3fdd34fd28c61d85e8db9eb04",
+      "bytes": 7726,
+      "lines": 109,
+      "sha256": "d9d8ed29918b09cbc631422bbe8f69b5bbcc6e39cc4b6e8ed4bd61c4504a0184",
+      "saved_full_source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/bounded-source-readback/sources/modules/atlas/packages/adapter-io/src/freshness-watermark.ts",
+      "installed_path": "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed/modules/atlas/packages/adapter-io/src/freshness-watermark.ts",
+      "installed_bytes": 7726,
+      "installed_sha256": "d9d8ed29918b09cbc631422bbe8f69b5bbcc6e39cc4b6e8ed4bd61c4504a0184",
+      "installed_git_blob_sha1": "b92c48ef58ac8ab3fdd34fd28c61d85e8db9eb04",
+      "installed_equals_github_exact_bytes": true,
+      "source_id": "BP05",
+      "included": [
+        {
+          "id": "BP05-L054-L054",
+          "source_id": "BP05",
+          "lines_1based_inclusive": [
+            54,
+            54
+          ],
+          "source_span": [
+            4665,
+            4734
+          ],
+          "bytes": 69,
+          "sha256": "43cd6f95247fa230a102ddf7e7fda5ad94dcc59219af972e82dc10dfc9285fa9"
+        },
+        {
+          "id": "BP05-L068-L084",
+          "source_id": "BP05",
+          "lines_1based_inclusive": [
+            68,
+            84
+          ],
+          "source_span": [
+            5533,
+            6360
+          ],
+          "bytes": 827,
+          "sha256": "b9ba38407c8383fee9d92a7d9c2534c204d303d06efce75a50f4821c48c91734"
+        }
+      ],
+      "omitted": [
+        {
+          "lines_1based_inclusive": [
+            1,
+            53
+          ],
+          "source_span": [
+            0,
+            4665
+          ],
+          "bytes": 4665,
+          "sha256": "f9d292d01bf7edd1fdd175e52cbbb8b33ec12fbb778b59b0c6f7e89407686d0f",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            55,
+            67
+          ],
+          "source_span": [
+            4734,
+            5533
+          ],
+          "bytes": 799,
+          "sha256": "2cd181a406a8c12204e947da0d97b2691e897b81e411edf9c0646851c7bc99a7",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            85,
+            109
+          ],
+          "source_span": [
+            6360,
+            7726
+          ],
+          "bytes": 1366,
+          "sha256": "0446f7cba6d736c10f971265b1a975895b1a05c9a916cbf7d2cfa7e56cffcc49",
+          "literal_in_packet": false
+        }
+      ],
+      "selection_and_omission_note": "Complete stampGeneration helper used by publish. The independent rowBehindHead read helper and surrounding narrative are omitted."
+    },
+    {
+      "repo_path": "modules/atlas/packages/adapter-io/src/store.ts",
+      "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/packages/adapter-io/src/store.ts",
+      "readback_via": "GitHub MCP fetch_file, full file, encoding=base64, ref fixed to R",
+      "github_git_blob_sha1": "2679bc965f9a7e1724177b25e76fcddfa8509a10",
+      "computed_git_blob_sha1": "2679bc965f9a7e1724177b25e76fcddfa8509a10",
+      "bytes": 22352,
+      "lines": 338,
+      "sha256": "bd4bd82db6fef939920af834f643da53f8049bbd59066d7fe27315db602efd80",
+      "saved_full_source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/bounded-source-readback/sources/modules/atlas/packages/adapter-io/src/store.ts",
+      "installed_path": "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed/modules/atlas/packages/adapter-io/src/store.ts",
+      "installed_bytes": 22352,
+      "installed_sha256": "bd4bd82db6fef939920af834f643da53f8049bbd59066d7fe27315db602efd80",
+      "installed_git_blob_sha1": "2679bc965f9a7e1724177b25e76fcddfa8509a10",
+      "installed_equals_github_exact_bytes": true,
+      "source_id": "BP06",
+      "included": [
+        {
+          "id": "BP06-L049-L059",
+          "source_id": "BP06",
+          "lines_1based_inclusive": [
+            49,
+            59
+          ],
+          "source_span": [
+            3474,
+            4074
+          ],
+          "bytes": 600,
+          "sha256": "a44f5bd50f649892bccbcabb2f5a0f70d2eac0ce7fe79f01e6954f1818a52349"
+        },
+        {
+          "id": "BP06-L073-L074",
+          "source_id": "BP06",
+          "lines_1based_inclusive": [
+            73,
+            74
+          ],
+          "source_span": [
+            4916,
+            5010
+          ],
+          "bytes": 94,
+          "sha256": "e6dc178f829d68e06efda6b1a431968b7f5637ebce52ea291525cde95cc54353"
+        },
+        {
+          "id": "BP06-L098-L112",
+          "source_id": "BP06",
+          "lines_1based_inclusive": [
+            98,
+            112
+          ],
+          "source_span": [
+            6667,
+            7212
+          ],
+          "bytes": 545,
+          "sha256": "b7f4013e322b035a017365bdebc41e7d8a2dd6c7de77fb9467d9e31973c11dbe"
+        },
+        {
+          "id": "BP06-L302-L327",
+          "source_id": "BP06",
+          "lines_1based_inclusive": [
+            302,
+            327
+          ],
+          "source_span": [
+            20799,
+            21858
+          ],
+          "bytes": 1059,
+          "sha256": "3dc53610961efb66469d1def538b4bde0e3d4cc794bd3c2e37cef14e0bf528e0"
+        },
+        {
+          "id": "BP06-L334-L338",
+          "source_id": "BP06",
+          "lines_1based_inclusive": [
+            334,
+            338
+          ],
+          "source_span": [
+            22032,
+            22352
+          ],
+          "bytes": 320,
+          "sha256": "811b407bacea5e552a8dc82431ba7abefc627386a816c0dee93db9ef3e050e3f"
+        }
+      ],
+      "omitted": [
+        {
+          "lines_1based_inclusive": [
+            1,
+            48
+          ],
+          "source_span": [
+            0,
+            3474
+          ],
+          "bytes": 3474,
+          "sha256": "0a46b74fc70519ed7dec2144a2915fd6e8096cf6dfcd309fb62d8e58e8096db2",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            60,
+            72
+          ],
+          "source_span": [
+            4074,
+            4916
+          ],
+          "bytes": 842,
+          "sha256": "c4eb326df76b186022f0737c92418777a06e9db2f770fd1f41df9346886e9100",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            75,
+            97
+          ],
+          "source_span": [
+            5010,
+            6667
+          ],
+          "bytes": 1657,
+          "sha256": "efc1254cfb931324154b93bb247713884ea6da515c389692c703a1db029f01f4",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            113,
+            301
+          ],
+          "source_span": [
+            7212,
+            20799
+          ],
+          "bytes": 13587,
+          "sha256": "14ba89d46e78e25865562b01c2ed77365de473567f73257ca31b831a6688cfc0",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            328,
+            333
+          ],
+          "source_span": [
+            21858,
+            22032
+          ],
+          "bytes": 174,
+          "sha256": "d6a95cdaaf2b43a4db25a7720281ccf6f0d7a300712852ac16f0fe30ea5b0eef",
+          "literal_in_packet": false
+        }
+      ],
+      "selection_and_omission_note": "Direct sidecar-family bindings, context/path helpers, commitProjection/commitStaging/persistProjection/loadProjection methods and rehydrateProjection. The rest of createDiskStore, including CAS put/get and its construction/registration, is outside this unit; earlier source delivery must be assessed independently."
+    },
+    {
+      "repo_path": "modules/atlas/packages/knowledge/src/write/upsert.ts",
+      "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/packages/knowledge/src/write/upsert.ts",
+      "readback_via": "GitHub MCP fetch_file, full file, encoding=base64, ref fixed to R",
+      "github_git_blob_sha1": "42113a5355976fa726ab79d65d5485d6e5ebffa7",
+      "computed_git_blob_sha1": "42113a5355976fa726ab79d65d5485d6e5ebffa7",
+      "bytes": 30947,
+      "lines": 429,
+      "sha256": "2519ffc19c23d46dc4772fbd81c048d39e535d9c18a9ab86d9b5209358410fef",
+      "saved_full_source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/bounded-source-readback/sources/modules/atlas/packages/knowledge/src/write/upsert.ts",
+      "installed_path": "/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed/modules/atlas/packages/knowledge/src/write/upsert.ts",
+      "installed_bytes": 30947,
+      "installed_sha256": "2519ffc19c23d46dc4772fbd81c048d39e535d9c18a9ab86d9b5209358410fef",
+      "installed_git_blob_sha1": "42113a5355976fa726ab79d65d5485d6e5ebffa7",
+      "installed_equals_github_exact_bytes": true,
+      "source_id": "BP07",
+      "included": [
+        {
+          "id": "BP07-L039-L040",
+          "source_id": "BP07",
+          "lines_1based_inclusive": [
+            39,
+            40
+          ],
+          "source_span": [
+            3418,
+            3531
+          ],
+          "bytes": 113,
+          "sha256": "faeded840358a58e57dc8ad986221d98864ece418ddb96506d0fc8196a06be54"
+        },
+        {
+          "id": "BP07-L043-L064",
+          "source_id": "BP07",
+          "lines_1based_inclusive": [
+            43,
+            64
+          ],
+          "source_span": [
+            3633,
+            5288
+          ],
+          "bytes": 1655,
+          "sha256": "babf90e831c2c154321bf99ae8d1fa99b6c30be796f0106ca394abd45c475898"
+        }
+      ],
+      "omitted": [
+        {
+          "lines_1based_inclusive": [
+            1,
+            38
+          ],
+          "source_span": [
+            0,
+            3418
+          ],
+          "bytes": 3418,
+          "sha256": "6c87c3d88661d50c54f9374c9d9993b2fcdd8ed027b8286dd56a6e90f9c0339a",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            41,
+            42
+          ],
+          "source_span": [
+            3531,
+            3633
+          ],
+          "bytes": 102,
+          "sha256": "ecbfb1946959aeffb22e99ef92a11f542b01811db575339900a8da50b0e5ac0b",
+          "literal_in_packet": false
+        },
+        {
+          "lines_1based_inclusive": [
+            65,
+            429
+          ],
+          "source_span": [
+            5288,
+            30947
+          ],
+          "bytes": 25659,
+          "sha256": "0e205417bade00a9b3698858670971b129fe07e41e0ae9b8181b001b3d95eae9",
+          "literal_in_packet": false
+        }
+      ],
+      "selection_and_omission_note": "StoreProjection and complete emptyStore helper directly used by commitLoop. The upsert reducer, routing, authorization helpers and their import graph are outside this unit."
+    }
+  ],
+  "all_full_sources_equal_installed": true,
+  "full_file_count": 7,
+  "product_source_executed_or_imported": false,
+  "oracle_or_cas_access": false,
+  "omitted_bytes_are_not_delivered": true,
+  "host_payload_attestation": false
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "genesis.bounded-source-packaging-verification/v1",
+  "unit_id": "B1.BOUNDED-PERSISTENCE",
+  "packet_bytes": 59578,
+  "packet_sha256": "e0bf13ddb8302dbc53e7651e6122565c105937975119e475ed5bdaafaaf7b664",
+  "source_files": 7,
+  "literal_sections": 36,
+  "transport_blocks": 3,
+  "all_selected_sections_equal_original_source_slices": true,
+  "all_blocks_reconstruct_exact_packet": true,
+  "full_source_installed_vs_github_identity": "PASS",
+  "included_and_omitted_ranges_partition_full_sources": true,
+  "no_product_import_or_execution": true,
+  "no_runtime_or_cas_operation": true,
+  "no_semantic_judgment": true
+}

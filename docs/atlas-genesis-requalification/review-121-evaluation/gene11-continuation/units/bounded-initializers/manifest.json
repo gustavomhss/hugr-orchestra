@@ -1,0 +1,465 @@
+{
+  "schema": "genesis.finite-public-evidence-unit/v1",
+  "execution_id": "gene11-continuation",
+  "unit_id": "B1.BOUNDED-INITIALIZERS",
+  "state": "PREPARED_NOT_FROZEN_NOT_DISPATCHED",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "recorded_at_utc": "2026-12-12T04:27:14.725805+00:00",
+  "source_archive": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "packet_bytes": 30516,
+  "packet_sha256": "35d6cce065e23f5576b1a6ded2aa19e3c9428584964a8a6e04fa35e3e0d08f57",
+  "source_files": 8,
+  "literal_bytes": 16775,
+  "request": {
+    "path": "request.md",
+    "bytes": 2012,
+    "sha256": "ff01d260203e09ec76538e7d175bc3ea7e493c658738121d113c651c0abad685"
+  },
+  "provenance": {
+    "path": "provenance/readback.json",
+    "bytes": 29718,
+    "sha256": "c06142ce1f3ba13205496befc71f10023b3d3ae681d11ae0d5edd93e6236eee8"
+  },
+  "sections": [
+    {
+      "id": "BI01-L031-L035",
+      "source_id": "BI01",
+      "lines_1based_inclusive": [
+        31,
+        35
+      ],
+      "source_span": [
+        2525,
+        2777
+      ],
+      "bytes": 252,
+      "sha256": "4c54614f23aa1fdcf31e4839919ddf415d253d672015afeb1f1daa8782df6e8e",
+      "packet_literal_span": [
+        8366,
+        8618
+      ]
+    },
+    {
+      "id": "BI01-L046-L052",
+      "source_id": "BI01",
+      "lines_1based_inclusive": [
+        46,
+        52
+      ],
+      "source_span": [
+        3564,
+        3796
+      ],
+      "bytes": 232,
+      "sha256": "6bfcb14d8f7900246340f836353cb79a26a13cf8b2b8c9ba60cc9e93d6f1b53e",
+      "packet_literal_span": [
+        8867,
+        9099
+      ]
+    },
+    {
+      "id": "BI01-L081-L102",
+      "source_id": "BI01",
+      "lines_1based_inclusive": [
+        81,
+        102
+      ],
+      "source_span": [
+        6128,
+        6787
+      ],
+      "bytes": 659,
+      "sha256": "93c997526c89bff1d076bdc313cae129343d976411154ab26af298685d028d76",
+      "packet_literal_span": [
+        9349,
+        10008
+      ]
+    },
+    {
+      "id": "BI01-L107-L115",
+      "source_id": "BI01",
+      "lines_1based_inclusive": [
+        107,
+        115
+      ],
+      "source_span": [
+        7108,
+        7379
+      ],
+      "bytes": 271,
+      "sha256": "ad653e124368a7c87ab35ed05c9e97c89aef5fc05d2b1e0f627e7da1d87c700e",
+      "packet_literal_span": [
+        10259,
+        10530
+      ]
+    },
+    {
+      "id": "BI01-L124-L146",
+      "source_id": "BI01",
+      "lines_1based_inclusive": [
+        124,
+        146
+      ],
+      "source_span": [
+        8151,
+        9148
+      ],
+      "bytes": 997,
+      "sha256": "fa413ab3be6052001cc5bb5b70d44702ffa86d99d27dfe99185d6b4ab0fde2d4",
+      "packet_literal_span": [
+        10781,
+        11778
+      ]
+    },
+    {
+      "id": "BI01-L202-L223",
+      "source_id": "BI01",
+      "lines_1based_inclusive": [
+        202,
+        223
+      ],
+      "source_span": [
+        11944,
+        12646
+      ],
+      "bytes": 702,
+      "sha256": "9697b68153ac90d1f34506ad1a35e0f5d5010eedef6bdea64402226cc31c2bd4",
+      "packet_literal_span": [
+        12031,
+        12733
+      ]
+    },
+    {
+      "id": "BI02-L047-L072",
+      "source_id": "BI02",
+      "lines_1based_inclusive": [
+        47,
+        72
+      ],
+      "source_span": [
+        4334,
+        4929
+      ],
+      "bytes": 595,
+      "sha256": "420873526e7f05ba63ed301ee0cedeee441d651a0c36d2fe7bd510b36be7c95d",
+      "packet_literal_span": [
+        12982,
+        13577
+      ]
+    },
+    {
+      "id": "BI02-L186-L239",
+      "source_id": "BI02",
+      "lines_1based_inclusive": [
+        186,
+        239
+      ],
+      "source_span": [
+        10605,
+        12770
+      ],
+      "bytes": 2165,
+      "sha256": "7eec4ec5ee2816a2cb606da7a8750f7ccb51158266575717545d6ac26f9bd06e",
+      "packet_literal_span": [
+        13831,
+        15996
+      ]
+    },
+    {
+      "id": "BI03-L047-L050",
+      "source_id": "BI03",
+      "lines_1based_inclusive": [
+        47,
+        50
+      ],
+      "source_span": [
+        4284,
+        4525
+      ],
+      "bytes": 241,
+      "sha256": "9918a9eca81bf288db8f922e3d8bc82ecdf6b5d00e4b21c1603bfd31ba300a43",
+      "packet_literal_span": [
+        16245,
+        16486
+      ]
+    },
+    {
+      "id": "BI03-L122-L167",
+      "source_id": "BI03",
+      "lines_1based_inclusive": [
+        122,
+        167
+      ],
+      "source_span": [
+        8248,
+        10568
+      ],
+      "bytes": 2320,
+      "sha256": "f147db4ef8508e6a49bde44892f06d99dbceeba0ce107991fc9e23993995b58e",
+      "packet_literal_span": [
+        16739,
+        19059
+      ]
+    },
+    {
+      "id": "BI04-L028-L038",
+      "source_id": "BI04",
+      "lines_1based_inclusive": [
+        28,
+        38
+      ],
+      "source_span": [
+        2764,
+        3459
+      ],
+      "bytes": 695,
+      "sha256": "4da3b2540f8a284090c399a987259288d87f711b304063c738a554ad4cbf83c4",
+      "packet_literal_span": [
+        19308,
+        20003
+      ]
+    },
+    {
+      "id": "BI04-L060-L081",
+      "source_id": "BI04",
+      "lines_1based_inclusive": [
+        60,
+        81
+      ],
+      "source_span": [
+        4365,
+        5533
+      ],
+      "bytes": 1168,
+      "sha256": "c726d712e506ae70a5635e47feb4f15569851f326679b35a9666ccdadc509094",
+      "packet_literal_span": [
+        20253,
+        21421
+      ]
+    },
+    {
+      "id": "BI05-L024-L036",
+      "source_id": "BI05",
+      "lines_1based_inclusive": [
+        24,
+        36
+      ],
+      "source_span": [
+        1762,
+        2364
+      ],
+      "bytes": 602,
+      "sha256": "74a21322db2d6b9cffe50846eebfe1d424863cc884d608b3ccc6a44b8dd96b6f",
+      "packet_literal_span": [
+        21670,
+        22272
+      ]
+    },
+    {
+      "id": "BI06-L011-L022",
+      "source_id": "BI06",
+      "lines_1based_inclusive": [
+        11,
+        22
+      ],
+      "source_span": [
+        808,
+        1112
+      ],
+      "bytes": 304,
+      "sha256": "f7736b82e400a7d689402d8db196aa7ac5e89a2c96921b4706b3af73ddc77a79",
+      "packet_literal_span": [
+        22520,
+        22824
+      ]
+    },
+    {
+      "id": "BI06-L027-L028",
+      "source_id": "BI06",
+      "lines_1based_inclusive": [
+        27,
+        28
+      ],
+      "source_span": [
+        1455,
+        1650
+      ],
+      "bytes": 195,
+      "sha256": "07ffa716c7be207caffb84a11a8acdff23723f1be023d772443b586a818ea663",
+      "packet_literal_span": [
+        23073,
+        23268
+      ]
+    },
+    {
+      "id": "BI06-L244-L281",
+      "source_id": "BI06",
+      "lines_1based_inclusive": [
+        244,
+        281
+      ],
+      "source_span": [
+        11175,
+        12668
+      ],
+      "bytes": 1493,
+      "sha256": "cb0c9083d4772b444d22e5a34cd22bb48c7dfe77acc87b462bf88afd8e6d8a4c",
+      "packet_literal_span": [
+        23522,
+        25015
+      ]
+    },
+    {
+      "id": "BI07-L037-L037",
+      "source_id": "BI07",
+      "lines_1based_inclusive": [
+        37,
+        37
+      ],
+      "source_span": [
+        3147,
+        3195
+      ],
+      "bytes": 48,
+      "sha256": "2b9c403424f4a58ed55f73878a3bc3cf5aacef2ba70d947eabfd50b7bc079c3d",
+      "packet_literal_span": [
+        25263,
+        25311
+      ]
+    },
+    {
+      "id": "BI07-L083-L083",
+      "source_id": "BI07",
+      "lines_1based_inclusive": [
+        83,
+        83
+      ],
+      "source_span": [
+        5902,
+        5933
+      ],
+      "bytes": 31,
+      "sha256": "f06656316e32b3b5823503e1a25f4bcf0c82f4a19c8eaf35e0a60fd546531076",
+      "packet_literal_span": [
+        25559,
+        25590
+      ]
+    },
+    {
+      "id": "BI07-L099-L111",
+      "source_id": "BI07",
+      "lines_1based_inclusive": [
+        99,
+        111
+      ],
+      "source_span": [
+        6822,
+        7430
+      ],
+      "bytes": 608,
+      "sha256": "5b31e108b98d97328def928239674ebb441fdd40553f29cf0f86469c4adefc5e",
+      "packet_literal_span": [
+        25840,
+        26448
+      ]
+    },
+    {
+      "id": "BI07-L151-L210",
+      "source_id": "BI07",
+      "lines_1based_inclusive": [
+        151,
+        210
+      ],
+      "source_span": [
+        9966,
+        12724
+      ],
+      "bytes": 2758,
+      "sha256": "96efcfc0644c418007097e37f423930b820f4d40e014ac5122cf383f911604ee",
+      "packet_literal_span": [
+        26701,
+        29459
+      ]
+    },
+    {
+      "id": "BI08-L041-L042",
+      "source_id": "BI08",
+      "lines_1based_inclusive": [
+        41,
+        42
+      ],
+      "source_span": [
+        3692,
+        3835
+      ],
+      "bytes": 143,
+      "sha256": "ce716bfd2d2b2fd3d1b62f553538e92c8bf6e4ac40afb5ee0234b1b500f040b3",
+      "packet_literal_span": [
+        29708,
+        29851
+      ]
+    },
+    {
+      "id": "BI08-L140-L142",
+      "source_id": "BI08",
+      "lines_1based_inclusive": [
+        140,
+        142
+      ],
+      "source_span": [
+        8219,
+        8515
+      ],
+      "bytes": 296,
+      "sha256": "9a9ff9c5aa58f5b231870a7d4b108518684b39f08f4ce70f2c12948e208161cd",
+      "packet_literal_span": [
+        30102,
+        30398
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "number": 1,
+      "path": "blocks/block-001.md",
+      "packet_span": [
+        0,
+        21955
+      ],
+      "bytes": 21955,
+      "sha256": "83d7d690934240efbd0eb71858d8b17558dda6e49660a99c961710508da02b1e"
+    },
+    {
+      "number": 2,
+      "path": "blocks/block-002.md",
+      "packet_span": [
+        21955,
+        30516
+      ],
+      "bytes": 8561,
+      "sha256": "7786b47a89b45535bc53f44013f545dd6aeedb6b310fe938efea6ba81333746d"
+    }
+  ],
+  "limitations": [
+    "Factories are supplied as exact source data. Nested function or returned method definitions are kept where they belong to the selected complete factory body; their transitive future-call implementations are not enumerated.",
+    "The scanner selection chain includes the execFileSync call and the complete execBounded helper. No scanner binary, version probe, timeout branch, child process or scan was executed in preparation.",
+    "The durableHits excerpt is a callsite, not its complete factory. The complete bindHits body is supplied separately; omissions are explicit and are not evidence that omitted code has no effects.",
+    "Module-import evaluation, package export resolution, getters/proxies on injected dependencies and native-library internals are not established by these finite excerpts.",
+    "No source/runtime/carrier modification, private oracle/CAS read, current peer opinion, product test, runtime result, criterion vote or delivery acknowledgment was created."
+  ],
+  "literal_identity_and_reconstruction": "PASS",
+  "all_full_sources_equal_installed": true,
+  "product_or_evidence_code_executed": false,
+  "packaging_only_python_executed": true,
+  "criterion_cell_decisions": 0,
+  "new_runtime_operations": 0,
+  "source_runtime_carrier_modifications": 0,
+  "oracle_or_cas_access": false,
+  "judge_contacts": 0,
+  "freeze_commit": null,
+  "dispatch_ref": null,
+  "final_obligations": {
+    "count": 51,
+    "status": "PENDING_FINAL_EVIDENCE"
+  }
+}
