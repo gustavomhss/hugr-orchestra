@@ -1,0 +1,253 @@
+{
+  "schema": "genesis.finite-public-evidence-unit/v1",
+  "execution_id": "gene11-continuation",
+  "unit_id": "B1.HISTORICAL-RUNTIME-RECEIPTS",
+  "state": "PREPARED_NOT_FROZEN_NOT_DISPATCHED",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "recorded_at_utc": "2026-12-12T01:57:30.130317+00:00",
+  "source_archive": "d91404cfda86e28f2233a0673517f737591b2af0",
+  "packet_bytes": 70196,
+  "packet_sha256": "162cea6f3c8a833019fa76bece1ec361966f77357abfb2a84c14de9dc74fc36b",
+  "sections": [
+    {
+      "id": "HISTORY-01",
+      "bytes": 16429,
+      "sha256": "2d9ff47154baeaf2c29199d671f2851ebaa66444177efd7746081cfc140b6e2a",
+      "packet_literal_span": [
+        2507,
+        18936
+      ],
+      "provenance": {
+        "id": "HISTORY-01",
+        "path": "review121-evaluation/supplement-01/historical-runtime-evidence/prior-evidence-reuse.json",
+        "byte_length": 16429,
+        "sha256": "2d9ff47154baeaf2c29199d671f2851ebaa66444177efd7746081cfc140b6e2a",
+        "representation": "Existing public history or literal extraction/check source; original historical scopes and omissions preserved"
+      }
+    },
+    {
+      "id": "HISTORY-02",
+      "bytes": 10597,
+      "sha256": "48de442eaaab24a6eb6edd3d624b1b9c2998fbe781a6d5931c7a6df16abcd685",
+      "packet_literal_span": [
+        19471,
+        30068
+      ],
+      "provenance": {
+        "id": "HISTORY-02",
+        "path": "review121-evaluation/supplement-01/historical-runtime-evidence/native-runtime-evidence-reuse.json",
+        "byte_length": 10597,
+        "sha256": "48de442eaaab24a6eb6edd3d624b1b9c2998fbe781a6d5931c7a6df16abcd685",
+        "representation": "Existing public history or literal extraction/check source; original historical scopes and omissions preserved"
+      }
+    },
+    {
+      "id": "HISTORY-03",
+      "bytes": 5881,
+      "sha256": "7ff6034d22fa3329ac91eea941d0f91d7b2f9d5ef53925a4758e9810330e3eb8",
+      "packet_literal_span": [
+        30593,
+        36474
+      ],
+      "provenance": {
+        "id": "HISTORY-03",
+        "path": "review121-evaluation/supplement-01/historical-runtime-evidence/noble-control-excerpt.json",
+        "byte_length": 5881,
+        "sha256": "7ff6034d22fa3329ac91eea941d0f91d7b2f9d5ef53925a4758e9810330e3eb8",
+        "representation": "Existing public history or literal extraction/check source; original historical scopes and omissions preserved"
+      }
+    },
+    {
+      "id": "HISTORY-04",
+      "bytes": 4257,
+      "sha256": "813c755f8160dd68e76bae2a168b875182d39b93d351c573a0c411c1cf05a955",
+      "packet_literal_span": [
+        37001,
+        41258
+      ],
+      "provenance": {
+        "id": "HISTORY-04",
+        "path": "review121-evaluation/supplement-01/historical-runtime-evidence/prepare-summary-excerpt.json",
+        "byte_length": 4257,
+        "sha256": "813c755f8160dd68e76bae2a168b875182d39b93d351c573a0c411c1cf05a955",
+        "representation": "Existing public history or literal extraction/check source; original historical scopes and omissions preserved"
+      }
+    },
+    {
+      "id": "HISTORY-05",
+      "bytes": 12698,
+      "sha256": "1807194d8c89d8ee332cd1f3ef08b1d1b6cc0edf06ca42087677a8658b2cc2f7",
+      "packet_literal_span": [
+        41782,
+        54480
+      ],
+      "provenance": {
+        "id": "HISTORY-05",
+        "path": "review121-evaluation/supplement-01/historical-runtime-evidence/pilot-log-excerpts.json",
+        "byte_length": 12698,
+        "sha256": "1807194d8c89d8ee332cd1f3ef08b1d1b6cc0edf06ca42087677a8658b2cc2f7",
+        "representation": "Existing public history or literal extraction/check source; original historical scopes and omissions preserved"
+      }
+    },
+    {
+      "id": "HISTORY-06",
+      "bytes": 794,
+      "sha256": "c289e11c3e99499e0599cdf87ec92ed70e04ff62485ff7ebaccb7367d80557c5",
+      "packet_literal_span": [
+        55000,
+        55794
+      ],
+      "provenance": {
+        "id": "HISTORY-06",
+        "path": "review121-evaluation/supplement-01/historical-runtime-evidence/pilot-log-identity.json",
+        "byte_length": 794,
+        "sha256": "c289e11c3e99499e0599cdf87ec92ed70e04ff62485ff7ebaccb7367d80557c5",
+        "representation": "Existing public history or literal extraction/check source; original historical scopes and omissions preserved"
+      }
+    },
+    {
+      "id": "HISTORY-07",
+      "bytes": 5407,
+      "sha256": "6f0d6dc938f3b3d1afccdf1e716aa289a37b14ecea600225acf8e234a51b04a6",
+      "packet_literal_span": [
+        56318,
+        61725
+      ],
+      "provenance": {
+        "id": "HISTORY-07",
+        "path": "review121-evaluation/supplement-01/historical-runtime-evidence/test-source-identity.json",
+        "byte_length": 5407,
+        "sha256": "6f0d6dc938f3b3d1afccdf1e716aa289a37b14ecea600225acf8e234a51b04a6",
+        "representation": "Existing public history or literal extraction/check source; original historical scopes and omissions preserved"
+      }
+    },
+    {
+      "id": "HISTORY-08",
+      "bytes": 1043,
+      "sha256": "c826a99b738c60d94d57fafe4331a17477dca4fe6b35294adb1cb9f4aa08d58e",
+      "packet_literal_span": [
+        62248,
+        63291
+      ],
+      "provenance": {
+        "id": "HISTORY-08",
+        "path": "review121-evaluation/supplement-01/historical-runtime-evidence/cli-source-identity.json",
+        "byte_length": 1043,
+        "sha256": "c826a99b738c60d94d57fafe4331a17477dca4fe6b35294adb1cb9f4aa08d58e",
+        "representation": "Existing public history or literal extraction/check source; original historical scopes and omissions preserved"
+      }
+    },
+    {
+      "id": "AR-RUNTIME-RESULT",
+      "bytes": 3648,
+      "sha256": "eac8c1e25be9ed3d46cc9d8a0c2c32d31455d37f776e49de2cb45bda26848d81",
+      "packet_literal_span": [
+        63864,
+        67512
+      ],
+      "provenance": {
+        "id": "AR-RUNTIME-RESULT",
+        "title": "Runtime R — result.json integral",
+        "source": "review121-r3/runtime-proof/result.json",
+        "source_span": [
+          0,
+          3648
+        ],
+        "literal_sha256": "eac8c1e25be9ed3d46cc9d8a0c2c32d31455d37f776e49de2cb45bda26848d81",
+        "block": "blocks/block-15.md",
+        "full_source_bytes": 3648,
+        "full_source_sha256": "eac8c1e25be9ed3d46cc9d8a0c2c32d31455d37f776e49de2cb45bda26848d81"
+      }
+    },
+    {
+      "id": "AR-RUNTIME-METADATA",
+      "bytes": 868,
+      "sha256": "8974114b37db6cf7bd118585d87d7321d44ad55d18c2eb1d600633304f3e4b57",
+      "packet_literal_span": [
+        68115,
+        68983
+      ],
+      "provenance": {
+        "id": "AR-RUNTIME-METADATA",
+        "title": "Runtime R — runtime-metadata.json integral",
+        "source": "review121-r3/runtime-proof/runtime-metadata.json",
+        "source_span": [
+          0,
+          868
+        ],
+        "literal_sha256": "8974114b37db6cf7bd118585d87d7321d44ad55d18c2eb1d600633304f3e4b57",
+        "block": "blocks/block-15.md",
+        "full_source_bytes": 868,
+        "full_source_sha256": "8974114b37db6cf7bd118585d87d7321d44ad55d18c2eb1d600633304f3e4b57"
+      }
+    },
+    {
+      "id": "AR-RUNTIME-RELOCATION",
+      "bytes": 503,
+      "sha256": "605d251646b7152bb20a14067df6a13374fa46311f4d710597551406451fed22",
+      "packet_literal_span": [
+        69606,
+        70109
+      ],
+      "provenance": {
+        "id": "AR-RUNTIME-RELOCATION",
+        "title": "Runtime R — relocation-observation.json integral",
+        "source": "review121-r3/runtime-proof/relocation-observation.json",
+        "source_span": [
+          0,
+          503
+        ],
+        "literal_sha256": "605d251646b7152bb20a14067df6a13374fa46311f4d710597551406451fed22",
+        "block": "blocks/block-15.md",
+        "full_source_bytes": 503,
+        "full_source_sha256": "605d251646b7152bb20a14067df6a13374fa46311f4d710597551406451fed22"
+      }
+    }
+  ],
+  "blocks": [
+    {
+      "number": 1,
+      "path": "blocks/block-001.md",
+      "packet_span": [
+        0,
+        21982
+      ],
+      "bytes": 21982,
+      "sha256": "72f0310b294152608bc4952fd1be403d9300e21a28a3decc9bd4445dfecaa6ac"
+    },
+    {
+      "number": 2,
+      "path": "blocks/block-002.md",
+      "packet_span": [
+        21982,
+        43249
+      ],
+      "bytes": 21267,
+      "sha256": "4eda4bd9edf28ab41c9ee93d4f2f7d69ac44a2d2c1e67860050875ff84cdd1ef"
+    },
+    {
+      "number": 3,
+      "path": "blocks/block-003.md",
+      "packet_span": [
+        43249,
+        65225
+      ],
+      "bytes": 21976,
+      "sha256": "f78bfc030417fae6e116dfdb2d933b7007229070c0b0e964e61f1fdfe00196fa"
+    },
+    {
+      "number": 4,
+      "path": "blocks/block-004.md",
+      "packet_span": [
+        65225,
+        70196
+      ],
+      "bytes": 4971,
+      "sha256": "22b17431ce93fe9fdbe5fea081a01d6a44d8f229bc9a4938fac3568143c5250f"
+    }
+  ],
+  "literal_identity_and_reconstruction": "PASS",
+  "product_or_evidence_code_executed": false,
+  "criterion_cell_decisions": 0,
+  "new_runtime_operations": 0
+}
