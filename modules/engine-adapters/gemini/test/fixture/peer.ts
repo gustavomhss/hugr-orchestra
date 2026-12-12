@@ -1,12 +1,18 @@
 // A standalone, deliberately credential-free JSON-RPC peer. It only answers the qualification protocol.
-import { appendFileSync, existsSync, writeFileSync } from "node:fs"
+import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs"
+import path from "node:path"
 import { createInterface } from "node:readline"
 import { PROTOCOL_VERSION, type SessionConfigOption } from "@agentclientprotocol/sdk"
 import { Client } from "@modelcontextprotocol/sdk/client/index.js"
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js"
 import { CallToolResultSchema } from "@modelcontextprotocol/sdk/types.js"
 
-if (process.argv.slice(2).join(" ") !== "acp") throw new Error("Expected the fixed ACP command")
+const args = process.argv.slice(2)
+const instructionDirectory = args.length === 3 && args[0] === "acp" && args[1] === "--add-dir" && path.isAbsolute(args[2]!)
+  ? args[2] : undefined
+if (args.join(" ") !== "acp" && instructionDirectory === undefined) throw new Error("Expected the fixed ACP command")
+if (instructionDirectory && !existsSync(path.join(instructionDirectory, "AGENTS.md")))
+  throw new Error("The instruction source must exist before the managed peer starts")
 const mode = process.env.FIXTURE_MODE
 const usesMcp = mode === "mcp" || mode === "mcp-terminal"
 let model = mode === "select" || mode === "missing-model" || mode === "ignore-model" ? "fixture-flash" : "fixture-pro"
@@ -25,6 +31,7 @@ const configOptions = (): SessionConfigOption[] => [
   },
 ]
 writeFileSync(process.env.FIXTURE_PID_FILE!, String(process.pid))
+if (process.env.FIXTURE_PIDS) appendFileSync(process.env.FIXTURE_PIDS, `${process.pid}\n`)
 const reply = (id: number, result: unknown) => process.stdout.write(JSON.stringify({ jsonrpc: "2.0", id, result }) + "\n")
 const update = (sessionId: string, text: string) => process.stdout.write(JSON.stringify({
   jsonrpc: "2.0",
@@ -63,6 +70,15 @@ for await (const line of lines) {
       reply(request.id, { configOptions: configOptions() })
       break
     case "session/prompt":
+      if (instructionDirectory) {
+        // Record the actual file supplied by Orchestra at dispatch. This deliberate fixture read
+        // verifies composition only; it is not a vendor discovery, request, or instruction receipt.
+        const file = path.join(instructionDirectory, "AGENTS.md")
+        appendFileSync(process.env.FIXTURE_PROFILES!, JSON.stringify({
+          pid: process.pid, sessionId: request.params.sessionId, directory: instructionDirectory, file,
+          text: readFileSync(file, "utf8"), cwd: process.cwd(), args,
+        }) + "\n")
+      }
       if (mode === "exit") process.exit(17)
       if (mode === "foreign-stall") {
         update("foreign-conversation", "must not publish")
