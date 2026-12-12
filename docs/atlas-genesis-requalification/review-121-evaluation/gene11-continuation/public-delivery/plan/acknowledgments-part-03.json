@@ -1,0 +1,16 @@
+[
+  {
+    "part": 3,
+    "reviewer": "/root/gene11_admit_j1",
+    "text": "AR-PLAN.3, parte 3/6, recebida com `END_LITERAL AR-PLAN.3` e `END_PLAN_MESSAGE_3` visíveis. Sem corte aparente da mensagem. Ainda sem FIM B1 e sem decisão ADMIT.",
+    "source": "collaboration.list_agents completed status, direct observation by public custodian",
+    "host_payload_attestation": false
+  },
+  {
+    "part": 3,
+    "reviewer": "/root/gene11_admit_j2",
+    "text": "AR-PLAN.3 (parte 3/6) recebida; `END_LITERAL AR-PLAN.3` visível. Nenhum corte adicional visível.",
+    "source": "collaboration.list_agents completed status, direct observation by public custodian",
+    "host_payload_attestation": false
+  }
+]

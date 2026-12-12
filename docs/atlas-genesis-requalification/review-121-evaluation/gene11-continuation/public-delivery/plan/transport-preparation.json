@@ -1,0 +1,72 @@
+{
+  "execution_id": "gene11-continuation",
+  "unit": "B1.PLAN",
+  "freeze_commit": "94df8b10347562e0c2953d829066b1e90adefb31",
+  "source_bytes": 107581,
+  "source_sha256": "fcc98d4800e4bc513f4cc31bef26eebb9dc1a8aab4ed00928d9656707250a143",
+  "six_literal_ranges_match_original": true,
+  "rows": [
+    {
+      "part": 1,
+      "id": "AR-PLAN.1",
+      "local_message_file": "part-01-message.txt",
+      "local_message_bytes": 22633,
+      "local_message_sha256": "1b93c8d7ca903c73ba19d3c1118f00d8a63d3b118c1da9de559546928ffc223b",
+      "part_file": "part-01.md",
+      "part_file_sha256": "edb93c3b56de1f92f356bfaaf072288fde0fc9a2456df0865d9e95c8f2fd9bb6",
+      "host_payload_attestation": false
+    },
+    {
+      "part": 2,
+      "id": "AR-PLAN.2",
+      "local_message_file": "part-02-message.txt",
+      "local_message_bytes": 17899,
+      "local_message_sha256": "068314fe4987ffc5a9166be93034cf535efa780b0ffbd6ed8090ec8d767caecd",
+      "part_file": "part-02.md",
+      "part_file_sha256": "fe3079e996806bf37f9660fb8c3131c7ff280c7a3e3b37b848a27101c77d0966",
+      "host_payload_attestation": false
+    },
+    {
+      "part": 3,
+      "id": "AR-PLAN.3",
+      "local_message_file": "part-03-message.txt",
+      "local_message_bytes": 21254,
+      "local_message_sha256": "00540e4523d2aa70db96384ad5f91e381843561843c8581a6f82b9d9ac302f25",
+      "part_file": "part-03.md",
+      "part_file_sha256": "391e7da01d84b0a2ffe8271e175cb1255922a281c8ec63ff385c67dbb670bf66",
+      "host_payload_attestation": false
+    },
+    {
+      "part": 4,
+      "id": "AR-PLAN.4",
+      "local_message_file": "part-04-message.txt",
+      "local_message_bytes": 19758,
+      "local_message_sha256": "f418d291847d0b7ecc6455f44b778f312056c3ae48dfc7069ea0a65404fb5b92",
+      "part_file": "part-04.md",
+      "part_file_sha256": "4a6ef9b83dbb63cc05a959c92fe0a2e9943138b90352b20605ae408f1b817b16",
+      "host_payload_attestation": false
+    },
+    {
+      "part": 5,
+      "id": "AR-PLAN.5",
+      "local_message_file": "part-05-message.txt",
+      "local_message_bytes": 17868,
+      "local_message_sha256": "e1d16f3b0eaa1adfeec3fe1e7ac2b2eec1f5bd3810fc7415690605b7681ad402",
+      "part_file": "part-05.md",
+      "part_file_sha256": "4ffbaebb622a91fc37c25d0e16068e6ae45695b2ceb8e6dec0ec39a9ac8b0c75",
+      "host_payload_attestation": false
+    },
+    {
+      "part": 6,
+      "id": "AR-PLAN.6",
+      "local_message_file": "part-06-message.txt",
+      "local_message_bytes": 15063,
+      "local_message_sha256": "2ba54d636678260795d0bec7c1a54b0534896e835e0608e635b8400ed3892ad6",
+      "part_file": "part-06.md",
+      "part_file_sha256": "961732aed92ef29e45f7ea3eef9fe117714f9b1811fef95e7c86e778bce54edd",
+      "host_payload_attestation": false
+    }
+  ],
+  "state": "LOCAL_REPRESENTATION_READY_NOT_YET_SENT",
+  "host_payload_attestation": false
+}

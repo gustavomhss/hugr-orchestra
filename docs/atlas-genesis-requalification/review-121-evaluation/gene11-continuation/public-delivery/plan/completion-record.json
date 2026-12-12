@@ -1,0 +1,34 @@
+{
+  "unit": "B1.PLAN",
+  "freeze": "94df8b10347562e0c2953d829066b1e90adefb31",
+  "recorded_at_utc": "2026-12-12T02:05:27.753418+00:00",
+  "state": "ALL_SIX_PARTS_DELIVERED_AND_ACKNOWLEDGED",
+  "reviewers": [
+    "/root/gene11_admit_j1",
+    "/root/gene11_admit_j2"
+  ],
+  "parts_per_reviewer": 6,
+  "followup_tool_results": "Returned without error on each actual delivery. No host payload attestation available.",
+  "ack_records": [
+    "acknowledgments-part-01.json",
+    "acknowledgments-part-02.json",
+    "acknowledgments-part-03.json",
+    "acknowledgments-part-04-original.json",
+    "acknowledgments-part-05.json",
+    "acknowledgments-part-06.json"
+  ],
+  "transcription_events": [
+    {
+      "part": 4,
+      "reviewer": "/root/gene11_admit_j2",
+      "error_record": "part-04-j2-transcription-error.json",
+      "original": "part-04-message-j2-original-transcribed.txt",
+      "explicit_correction": "part-04-j2-correction-message.txt",
+      "author_ack": "part-04-j2-correction-ack.json",
+      "resolved_by_explicit_correction": true
+    }
+  ],
+  "hash_limits": "Local message representations and author end-marker acknowledgments; not host payload hashes or byte-level read attestations.",
+  "FIM_B1_sent": false,
+  "criterion_cell_decisions": 0
+}

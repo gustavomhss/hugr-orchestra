@@ -1,3 +1,17 @@
+# Gene11 — plano e contrato entregues; implementação em revisão
+
+Os dois revisores atuais receberam e reconheceram as seis partes do plano integral e o contrato concreto de admissão. As confirmações, os envelopes e uma correção explícita de transcrição estão preservados em `gene11-continuation/public-delivery/plan/` e `actual-contract/`; não se alega atestado de bytes do host. O núcleo de admissão/leitura está com três de quatro blocos reconhecidos por ambos neste snapshot, ainda sem FIM. A primeira unidade produziu apenas duas revisões de subescopo, com zero células ADMIT.
+
+Foi resolvida uma falta concreta de material: os testes de manutenção já estavam no suplemento, mas três implementações chamadas por eles não estavam. `evaluation-rebuild.ts`, `ownership-rebuild.ts` e `ownership/update-plan.ts` foram recuperados exatamente em R, comparados às fontes instaladas e congelados em `d013d8e7a982753e3ea4b09b145dda9c8e7c1c59`, sem mudança de produto. As fontes nativas completas, históricos e inventário público dos 14 casos também estão congelados para a continuidade de B1.
+
+As provas completas de transformação estão preparadas em dez unidades B2 no commit `a44314d56489f240223333688a731ad5da79c690`. A conferência mecânica preservou todos os bytes, os nove corpos e a reconstrução integral das seis partes de EV01-RESULTS. Isso é preparação, não leitura pelos juízes nem decisão. A entrega B2 espera o fechamento real do isolamento e a resolução de eventual bloqueio.
+
+O guard Linux passou no checkout exato `a44314d56489f240223333688a731ad5da79c690`: [run 48917525982](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48917525982), job 150448150701, 78 regras, 714 caminhos, zero gates, quatro avisos e zero erros. O recibo é `gene11-continuation/ci/a44314/receipt.json`; os avisos preservam fontes históricas e não receberam bypass. Commits posteriores não herdam uma afirmação de teste do tip.
+
+O candidato, runtime, generation e obrigações continuam iguais. Células finais decididas: 0; admissões: 0; consumidores: 0. Todas as 51 obrigações finais permanecem `PENDING_FINAL_EVIDENCE`. Sem PR, merge ou ativação de produção. O estado detalhado está em `review-121-evaluation/gene11-continuation/execution-state.json`. Os estados anteriores abaixo são históricos e permanecem integrais.
+
+---
+
 # Gene11 — primeira unidade revisada; entrega das fontes em andamento
 
 A nova dupla concluiu B1.01 após receber os mesmos três blocos e o FIM separado. Os textos autorais integrais estão preservados em `review-121-evaluation/gene11-continuation/public-delivery/unit-01/`: J1 e J2 responderam `SUBSCOPE_REVIEW`, com zero células ADMIT decididas. Os dois distinguem contrato normativo, identificadores declarados e evidência efetivamente recebida; seus pedidos de fontes continuam abertos. Nenhuma resposta foi encaminhada ao outro juiz.

@@ -1,0 +1,8 @@
+CORREÇÃO EXPLÍCITA DE TRANSCRIÇÃO — AR-PLAN.4
+Execução: gene11-continuation. Esta correção diz respeito somente à primeira ocorrência da sentença abaixo em AR-PLAN.4, no campo limits de s1.api.server-edge, array original_package_known_limits.
+Na minha mensagem anterior, transcrevi por erro “that obrigação set.” em lugar de “that obligation set.”. Preserve a mensagem original e esta correção; não considere o erro uma mudança do plano. O arquivo congelado não foi alterado.
+A sentença original completa é o intervalo UTF-8 [59860,60034) do plano integral. BEGIN_CORRECTED_SOURCE e END_CORRECTED_SOURCE delimitam apenas os bytes da sentença, sem incluir os delimitadores.
+BEGIN_CORRECTED_SOURCE
+The original 50-ID contract, opaque reserved oracle reference and native 51-ID obligation set are unchanged; these documentary decisions do not discharge that obligation set.
+END_CORRECTED_SOURCE
+Todas as demais partes da entrega continuam inalteradas. Esta correção não é FIM B1, não prescreve julgamento e não atesta bytes do host. Sem ferramentas. Confirme que recebeu a correção explícita e identifique o trecho textual corrigido, sem emitir decisão ADMIT.

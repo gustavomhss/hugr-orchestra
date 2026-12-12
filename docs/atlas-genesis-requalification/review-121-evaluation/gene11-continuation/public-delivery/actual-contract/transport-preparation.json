@@ -1,0 +1,11 @@
+{
+  "freeze": "6e2e2ff19cc2bf583fff52a2cf6bf8b62863260d",
+  "packet_bytes": 3732,
+  "packet_sha256": "6883ae508791a068385f7f85dfa2c29512c63c94309cbc80ffd8636d2e0b6bca",
+  "original_raw_sha256_match": true,
+  "literal_raw_match": true,
+  "message_bytes": 4015,
+  "message_sha256": "2aab153d2259285b4f14155d2c0f041341acb82a2cf8feb3b10ce5c10b18a226",
+  "host_payload_attestation": false,
+  "state": "PREPARED_NOT_YET_SENT"
+}

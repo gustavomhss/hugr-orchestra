@@ -1,0 +1,16 @@
+{
+  "unit": "B1.CONTRACT",
+  "freeze": "6e2e2ff19cc2bf583fff52a2cf6bf8b62863260d",
+  "state": "DELIVERED_AND_ACKNOWLEDGED_BOTH",
+  "recorded_at_utc": "2026-12-12T02:06:07.482045+00:00",
+  "source": "collaboration.list_agents actual author completed text",
+  "acks": {
+    "/root/gene11_admit_j1": "B1.CONTRACT recebido com `END_LITERAL G11-ACTUAL-CONTRACT`, `END_LITERAL G11-ACTUAL-CONTRACT-CAPTURE-RECEIPT` e `END_CONTRACT_MESSAGE` visíveis. Sem corte aparente da mensagem. Ainda sem FIM B1 e sem decisão ADMIT.",
+    "/root/gene11_admit_j2": "B1.CONTRACT recebido, com `END_LITERAL G11-ACTUAL-CONTRACT`, `END_LITERAL G11-ACTUAL-CONTRACT-CAPTURE-RECEIPT` e `END_CONTRACT_MESSAGE` visíveis. Nenhum corte adicional visível."
+  },
+  "tool_status": "Each actual followup_task returned without error",
+  "message_representation": "message.txt",
+  "host_payload_attestation": false,
+  "criterion_cell_decisions": 0,
+  "FIM_B1_sent": false
+}

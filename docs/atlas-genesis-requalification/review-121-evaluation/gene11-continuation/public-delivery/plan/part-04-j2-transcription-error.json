@@ -1,0 +1,18 @@
+{
+  "unit": "B1.PLAN",
+  "part": 4,
+  "reviewer": "/root/gene11_admit_j2",
+  "detected_error": "First occurrence of literal sentence incorrectly transcribed with obrigação instead of obligation.",
+  "original_transcription_representation": "part-04-message-j2-original-transcribed.txt",
+  "intended_frozen_representation": "part-04-message.txt",
+  "correction_message": "part-04-j2-correction-message.txt",
+  "original_source_span": [
+    59860,
+    60034
+  ],
+  "correct_source_sha256": "f166fbd132ae46ec13afd37deef96c6f92f0f531a8986e572f337fbc57b26bf9",
+  "original_preserved": true,
+  "frozen_files_changed": false,
+  "correction_ack_pending": true,
+  "host_payload_attestation": false
+}

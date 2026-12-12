@@ -1,0 +1,9 @@
+{
+  "source": "collaboration.list_agents actual completed author text",
+  "unit": "B1.PLAN",
+  "part": 6,
+  "acks": {
+    "/root/gene11_admit_j1": "AR-PLAN.6, parte 6/6, recebida com `END_LITERAL AR-PLAN.6` e `END_PLAN_MESSAGE_6` visíveis. Sem corte aparente da mensagem. Ainda sem FIM B1 e sem decisão ADMIT.",
+    "/root/gene11_admit_j2": "AR-PLAN.6 (parte 6/6) recebida; `END_LITERAL AR-PLAN.6` visível. Nenhum corte adicional visível."
+  }
+}

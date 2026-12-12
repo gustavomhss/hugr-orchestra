@@ -1,0 +1,7 @@
+{
+  "reviewer": "/root/gene11_admit_j2",
+  "source": "collaboration.list_agents completed status, direct observation",
+  "text": "Correção explícita recebida, incluindo `END_CORRECTED_SOURCE`. Em `AR-PLAN.4`, no campo `limits` de `s1.api.server-edge`, array `original_package_known_limits`, a primeira ocorrência de “that obrigação set.” foi corrigida para “that obligation set.”.\n\nPreservo a transcrição original e a correção como registros distintos, sem emitir decisão ADMIT.",
+  "correction_acknowledged": true,
+  "host_payload_attestation": false
+}
