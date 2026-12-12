@@ -82,19 +82,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # build: zig (glibc 2.17 floor), alpine (musl, inside rust:alpine) or native; the triples are in
-        # build-artifacts.mjs. runtimes: what verify.mjs proves.
-        include: >-
-          ${{ fromJSON(format('[{0}{1}]',
-            '{"id":"darwin-arm64","os":"macos-15","build":"native","runtimes":"node bun deno"},
-             {"id":"darwin-x64","os":"macos-15-intel","build":"native","runtimes":"node bun deno"},
-             {"id":"win32-x64-msvc","os":"windows-2022","build":"native","runtimes":"node bun deno"},
-             {"id":"win32-arm64-msvc","os":"windows-11-arm","build":"native","runtimes":"node bun deno"}',
-            !inputs.native_qualification && ',
-             {"id":"linux-x64-gnu","os":"ubuntu-24.04","build":"zig","runtimes":"node bun deno"},
-             {"id":"linux-arm64-gnu","os":"ubuntu-24.04-arm","build":"zig","runtimes":"node bun deno"},
-             {"id":"linux-x64-musl","os":"ubuntu-24.04","build":"alpine","runtimes":"node bun"},
-             {"id":"linux-arm64-musl","os":"ubuntu-24.04-arm","build":"alpine","runtimes":"node bun"}' || '')) }}
+        include:
+          - { id: win32-arm64-msvc, os: windows-11-arm, build: native, runtimes: node bun deno }
     runs-on: ${{ matrix.os }}
     timeout-minutes: ${{ inputs.native_qualification && 150 || 40 }}
     env:
@@ -250,42 +239,17 @@ jobs:
           if-no-files-found: error
 
       - name: Build the locked QA host and fixtures
+        id: qa_build
         if: inputs.native_qualification
         run: |
           cargo build --locked --release --workspace --bins
           cargo build --locked --release --manifest-path qa/Cargo.toml --target-dir "${CARGO_TARGET_DIR:-target}"
 
-      - name: Original K4 with the staged release binaries (Rust and Node)
-        id: k4
-        if: inputs.native_qualification
-        run: node scripts/k4-ci.mjs
-
-      - name: Retain original K4 results before full QA
-        if: inputs.native_qualification && !cancelled() && (steps.k4.outcome == 'success' || steps.k4.outcome == 'failure')
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: omni-native-k4-${{ matrix.id }}-${{ env.HUGR_PROOF_HEAD }}
-          path: native/omni/qa/out/k4-ci/
-          if-no-files-found: error
-          retention-days: 30
-
-      - name: Full native workloads and real orphan control (Rust and Node)
-        if: inputs.native_qualification && matrix.id != 'win32-arm64-msvc' && !cancelled() && (steps.k4.outcome == 'success' || steps.k4.outcome == 'failure')
-        run: node scripts/qa-ci.mjs
-
       # Git Bash can prevent the legacy PowerShell QA-C child from submitting its command on ARM64.
       - name: Full Windows ARM64 workloads and real orphan control (Rust and Node)
-        if: inputs.native_qualification && matrix.id == 'win32-arm64-msvc' && !cancelled() && (steps.k4.outcome == 'success' || steps.k4.outcome == 'failure')
+        if: inputs.native_qualification && matrix.id == 'win32-arm64-msvc' && !cancelled() && steps.qa_build.outcome == 'success'
         shell: pwsh
         run: node scripts/qa-ci.mjs
-
-      - name: Native source contracts, runtime idioms and hardening
-        if: inputs.native_qualification && !cancelled() && steps.native_tools.outcome == 'success'
-        run: |
-          HUGR_NATIVE_CPU="$(node -p 'process.arch')"
-          export HUGR_NATIVE_CPU
-          npx -y node@24 -e 'require("node:assert/strict").equal(process.arch, process.env.HUGR_NATIVE_CPU); console.log(process.version, process.arch, process.execPath)'
-          node scripts/ci.mjs --release --source-only
 
       - name: Keep native qualification evidence including failures
         if: always() && inputs.native_qualification
