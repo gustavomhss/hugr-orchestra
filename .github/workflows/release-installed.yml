@@ -63,7 +63,8 @@ jobs:
               select(.head_repository.full_name == $repo and .head_branch == $branch and .head_sha == $sha and
                 .path == $path and .event == "workflow_dispatch" and .status == "completed" and .conclusion == "success")
               | .run_attempt')
-            [[ "$attempt" =~ ^[1-9][0-9]*$ ]]
+            # A partial rerun can leave artifacts from different attempts under the same run ID.
+            test "$attempt" = 1
             echo "${producer}_attempt=$attempt" >> "$GITHUB_OUTPUT"
           done
           gh api "$api/actions/runs/$ORCHESTRA_RELEASE_RUN/jobs?per_page=100" | jq -e '

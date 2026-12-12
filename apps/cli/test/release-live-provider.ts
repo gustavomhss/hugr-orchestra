@@ -33,7 +33,7 @@ async function prove(binary: string, version: string, evidence: Record<string, u
       header.getUint8(5) !== 1 || header.getUint16(18, true) !== 62)
     throw new Outcome("linux-x64-release-binary-required")
   const sha256 = new Bun.CryptoHasher("sha256")
-  for await (const chunk of executable.stream()) sha256.update(chunk)
+  await executable.stream().pipeTo(new WritableStream({ write(chunk) { sha256.update(chunk) } }))
   evidence.binarySha256 = sha256.digest("hex")
 
   const home = await mkdtemp(join(await realpath(tmpdir()), "orchestra-live-provider-"))

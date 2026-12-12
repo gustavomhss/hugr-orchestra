@@ -17,7 +17,7 @@ function record(value: unknown): Record<string, unknown> {
 async function prove(binary: string, version: string, evidence: Record<string, unknown>) {
   if (basename(binary) !== "orchestra" || !(await lstat(binary)).isFile()) throw new ProofFailure("release-binary-required")
   const sha256 = new Bun.CryptoHasher("sha256")
-  for await (const bytes of Bun.file(binary).stream()) sha256.update(bytes)
+  await Bun.file(binary).stream().pipeTo(new WritableStream({ write(chunk) { sha256.update(chunk) } }))
   evidence.binarySha256 = sha256.digest("hex")
 
   const home = await mkdtemp(join(await realpath(tmpdir()), "orchestra-live-mcp-"))
