@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { AgentSideConnection, PROTOCOL_VERSION, ndJsonStream, type Agent, type SessionConfigOption, type SessionNotification } from "@agentclientprotocol/sdk"
+import { AgentSideConnection, PROTOCOL_VERSION, ndJsonStream, type Agent, type McpServer, type SessionConfigOption, type SessionNotification } from "@agentclientprotocol/sdk"
 import { GeminiSession } from "../src/session"
 import { AcpOutput } from "@orchestra/engine-common/acp-output"
 
@@ -14,6 +14,8 @@ function fixture(options: {
   thought?: boolean
   unsupported?: boolean
   cancel?: "cancelled" | "end_turn"
+  http?: boolean
+  sse?: boolean
 } = {}) {
   const toAgent = new TransformStream<Uint8Array, Uint8Array>()
   const toClient = new TransformStream<Uint8Array, Uint8Array>()
@@ -44,7 +46,10 @@ function fixture(options: {
         requests.push({ method: "initialize", params })
         return {
           protocolVersion: options.version ?? PROTOCOL_VERSION,
-          agentCapabilities: options.resume === false ? {} : { sessionCapabilities: { resume: {} } },
+          agentCapabilities: {
+            ...(options.resume === false ? {} : { sessionCapabilities: { resume: {} } }),
+            mcpCapabilities: { http: options.http, sse: options.sse },
+          },
           authMethods: [],
         }
       },
@@ -110,7 +115,7 @@ function fixture(options: {
     }),
     ndJsonStream(toClient.writable, toAgent.readable),
   )
-  const open = (resumeID?: string, selection: { model?: string; thoughtLevel?: string } = {},
+  const open = (resumeID?: string, selection: { model?: string; thoughtLevel?: string; mcpServers?: McpServer[] } = {},
     observe?: (update: SessionNotification) => void) =>
     GeminiSession.open({
       input: toClient.readable,
@@ -148,6 +153,32 @@ describe("Gemini ACP qualification transport", () => {
     const f = fixture({ resume: false })
     await expect(f.open("recorded-id")).rejects.toThrow("does not advertise session resume")
     expect(f.requests.map((request) => request.method)).toEqual(["initialize"])
+  })
+
+  test("refuses unadvertised MCP transports before creating or resuming a conversation", async () => {
+    for (const type of ["http", "sse"] as const) {
+      for (const resumeID of [undefined, "recorded-id"]) {
+        const f = fixture()
+        await expect(f.open(resumeID, { mcpServers: [{ type, name: "orchestra", url: "http://127.0.0.1:1234/mcp", headers: [] }] }))
+          .rejects.toThrow(`does not advertise MCP ${type} transport`)
+        expect(f.requests.map((request) => request.method)).toEqual(["initialize"])
+      }
+    }
+  })
+
+  test("passes the exact HTTP MCP descriptor on new and resumed conversations only when supported", async () => {
+    const descriptor: McpServer = {
+      type: "http", name: "orchestra", url: "http://127.0.0.1:1234/mcp",
+      headers: [{ name: "Authorization", value: "Bearer fixture-only" }],
+    }
+    for (const resumeID of [undefined, "recorded-id"]) {
+      const f = fixture({ http: true })
+      await f.open(resumeID, { mcpServers: [descriptor] })
+      expect(f.requests[1]).toEqual({
+        method: resumeID ? "resume" : "new",
+        params: { cwd: "/fixture/project", mcpServers: [descriptor], ...(resumeID ? { sessionId: resumeID } : {}) },
+      })
+    }
   })
 
   test("rejects incompatible protocol versions before session setup", async () => {
@@ -273,3 +304,4 @@ test("an unsupported ACP chunk invalidates both the projection and the actual tr
   await expect(session.prompt("retry")).rejects.toThrow("unavailable")
   expect(f.requests.filter((request) => request.method === "prompt")).toHaveLength(1)
 })
+

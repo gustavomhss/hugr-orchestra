@@ -1,4 +1,5 @@
 import { expect } from "bun:test"
+import { existsSync } from "node:fs"
 import { AgentV2 } from "@orchestra/core/agent"
 import { Database } from "@orchestra/core/database/database"
 import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
@@ -12,10 +13,12 @@ import { ExecutionHost } from "@orchestra/core/session/runner"
 import { SessionRunnerModel } from "@orchestra/core/session/runner/model"
 import { SkillGuidance } from "@orchestra/core/skill/guidance"
 import { SystemContext } from "@orchestra/core/system-context"
+import { ToolRegistry } from "@orchestra/core/tool/registry"
+import { Tool } from "@orchestra/core/tool/tool"
 import { Harness } from "@orchestra/core/test/session-runner-harness"
 import { expectSpawn } from "@orchestra/core/test/fixture/omni-expect"
 import { LLMClient, LLMError, TransportReason, type LLMClientShape } from "@orchestra/llm"
-import { Effect, Exit, Fiber, Layer, Stream } from "effect"
+import { Deferred, Effect, Exit, Fiber, Layer, Schema, Stream } from "effect"
 import { GeminiHost } from "../src/host"
 import { GeminiTurn } from "../src/turn"
 import { fixture, gone } from "./fixture/process"
@@ -42,6 +45,8 @@ const stateKey = "fixtureGeminiRunner"
 const seat = AgentV2.ID.make("fixture-gemini-seat")
 let peer: Awaited<ReturnType<typeof fixture>> | undefined
 const counters = { turns: 0, native: 0, resolves: 0 }
+const toolExecutions: string[] = []
+let toolBarrier: { entered: Deferred.Deferred<void>; release: Deferred.Deferred<void> } | undefined
 
 // A fixture-only, incremental witness of the existing runner port. The peer is the
 // local ACP fixture, not a vendor executable or real subscription. The production
@@ -71,6 +76,30 @@ const witness: ExecutionHost.Interface = {
   })),
 }
 
+const mcpID = "fixture-gemini-mcp-runner"
+const mcpStateKey = "fixtureGeminiMcpRunner"
+const mcpProfile = [...profile, "orchestra-tools"] as const
+const mcpGoverned = ExecutionHost.governedPlaybookGate()
+const mcpWitness: ExecutionHost.Interface = {
+  ...witness, id: mcpID, stateKey: mcpStateKey,
+  capabilities: { documented: mcpProfile, qualified: mcpProfile },
+  stream: (turn) => Stream.unwrap(Effect.gen(function* () {
+    counters.turns++
+    expect(turn.tools.map((tool) => tool.name)).toEqual(["echo"])
+    expect(turn.model).toEqual(ref)
+    const active = peer
+    if (!active) return yield* Effect.die("Fixture peer not selected")
+    return GeminiTurn.streamWithTools(turn, {
+      executable: active.executable, cwd: active.directory, env: active.env, mapping,
+    }, mcpGoverned).pipe(
+      Stream.provide(processes),
+      Stream.mapError(() => new LLMError({
+        module: "GeminiRunnerMcpFixture", method: "stream", reason: new TransportReason({ message: "Fixture MCP delivery failed" }),
+      })),
+    )
+  })),
+}
+
 const it = Harness.make({
   replacements: [[Database.node, Database.layerFromPath(":memory:")]],
   client: Layer.succeed(LLMClient.Service, LLMClient.Service.of({
@@ -84,15 +113,33 @@ const it = Harness.make({
   models: SessionRunnerModel.layerWith(() => Effect.sync(() => { counters.resolves++ }).pipe(
     Effect.andThen(Effect.die("Unexpected native model resolution")),
   )),
-  echo: Layer.empty,
+  echo: Layer.effectDiscard(ToolRegistry.Service.use((registry) => registry.register({
+    echo: Tool.make({
+      description: "Echo text",
+      input: Schema.Struct({ text: Schema.String }),
+      output: Schema.Struct({ text: Schema.String }),
+      toModelOutput: ({ output }) => [{ type: "text", text: output.text }],
+      execute: ({ text }) => Effect.gen(function* () {
+        toolExecutions.push(text)
+        const barrier = toolBarrier
+        if (barrier) {
+          yield* Deferred.succeed(barrier.entered, undefined)
+          yield* Deferred.await(barrier.release)
+        }
+        return { text }
+      }),
+    }),
+  }))),
   systemContext: Harness.systemContextLayer,
   skillGuidance: Layer.succeed(SkillGuidance.Service, { load: () => Effect.succeed(SystemContext.empty) }),
-  hosts: Layer.succeed(ExecutionHost.Service, ExecutionHost.of([privateHost, witness])),
+  hosts: Layer.succeed(ExecutionHost.Service, ExecutionHost.of([privateHost, witness, mcpWitness])),
 })
 
 const setup = (engine: string) => Effect.gen(function* () {
   counters.turns = counters.native = counters.resolves = 0
   observations.spawns = 0
+  toolExecutions.length = 0
+  toolBarrier = undefined
   peer = undefined
   yield* Harness.setup
   const agents = yield* AgentV2.Service
@@ -111,6 +158,95 @@ const usePeer = (mode: string) => Effect.acquireRelease(
   Effect.promise(() => fixture(mode)),
   (owned) => Effect.promise(() => owned[Symbol.asyncDispose]()),
 )
+
+it.live.skipIf(process.platform !== "linux")("real runner settles the ACP peer's MCP call once and returns its Core result", () => Effect.gen(function* () {
+  expectSpawn(import.meta.path)
+  const sessions = yield* setup(mcpID)
+  const { db } = yield* Database.Service
+  const events = yield* EventV2.Service
+  const active = yield* usePeer("mcp")
+  peer = active
+  const input = yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "Use the scoped Core echo tool" }), resume: false })
+  yield* sessions.resume(Harness.sessionID)
+
+  expect(toolExecutions).toEqual(["fixture mcp echo"])
+  const messages = yield* sessions.messages({ sessionID: Harness.sessionID })
+  const contents = messages.flatMap((message) => message.type === "assistant" ? message.content : [])
+  const tools = contents.filter((part) => part.type === "tool")
+  expect(tools).toHaveLength(1)
+  expect(tools[0]).toMatchObject({
+    name: "echo", state: { status: "completed" },
+    provider: { executed: true, metadata: { orchestra: { executor: "orchestra" } } },
+  })
+  expect(tools[0]?.id).not.toBe("fixture-acp-observation")
+  const through = yield* EventV2.latestSequence(db, Harness.sessionID)
+  const persisted = yield* events.durable({ aggregateID: Harness.sessionID }).pipe(
+    Stream.takeUntil((event) => event.durable?.seq === through), Stream.runCollect,
+  )
+  const settlements = persisted.filter((event) => event.type === SessionEvent.Tool.Called.type || event.type === SessionEvent.Tool.Success.type || event.type === SessionEvent.Tool.Failed.type)
+  expect(settlements.map((event) => event.type)).toEqual([SessionEvent.Tool.Called.type, SessionEvent.Tool.Success.type])
+  expect(settlements.map((event) => event.data)).toEqual([
+    expect.objectContaining({ callID: tools[0]?.id, tool: "echo", input: { text: "fixture mcp echo" } }),
+    expect.objectContaining({ callID: tools[0]?.id, structured: { text: "fixture mcp echo" } }),
+  ])
+  expect(contents.filter((part) => part.type === "text").map((part) => part.text)).toEqual(["MCP reply: fixture mcp echo"])
+  expect(messages.filter((message) => message.type === "assistant" && message.finish === "stop")).toHaveLength(1)
+  expect((yield* SessionInput.find(db, input.id))?.promotedSeq).toEqual(expect.any(Number))
+  const state = yield* ExecutionHost.state(db, Harness.sessionID, mcpStateKey).get
+  expect(state).toMatchObject({ sessionId: "fixture-process-conversation", delivery: { version: 1, through: expect.any(Number), exceptions: [] } })
+  expect(state).not.toHaveProperty("pendingDelivery")
+  const requests = yield* Effect.promise(active.requests)
+  expect(requests.map((request) => request.method)).toEqual(["initialize", "session/new", "session/prompt"])
+  expect(requests[1].params.mcpServers).toHaveLength(1)
+  expect(requests[1].params.mcpServers[0]).toMatchObject({ type: "http", name: "orchestra" })
+  expect(gone(yield* Effect.promise(active.pid))).toBe(true)
+  expect(observations.spawns).toBe(1)
+  expect(counters).toEqual({ turns: 1, native: 0, resolves: 0 })
+  expect(yield* ExecutionHost.state(db, Harness.sessionID, GeminiHost.STATE_KEY).get).toBeUndefined()
+}), 60_000)
+
+it.live.skipIf(process.platform !== "linux")("real runner waits for an admitted MCP settlement before acknowledging the ACP terminal", () => Effect.gen(function* () {
+  expectSpawn(import.meta.path)
+  const sessions = yield* setup(mcpID)
+  const { db } = yield* Database.Service
+  const state = ExecutionHost.state(db, Harness.sessionID, mcpStateKey)
+  const active = yield* usePeer("mcp-terminal")
+  peer = active
+  yield* Effect.addFinalizer(() => sessions.interrupt(Harness.sessionID).pipe(Effect.asVoid))
+  const entered = yield* Deferred.make<void>()
+  const release = yield* Deferred.make<void>()
+  toolBarrier = { entered, release }
+  const input = yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "Settle the admitted tool before acknowledging" }), resume: false })
+  const running = yield* sessions.resume(Harness.sessionID).pipe(Effect.exit, Effect.forkChild)
+  yield* Deferred.await(entered).pipe(Effect.timeout("10 seconds"))
+  yield* Effect.promise(active.release)
+  yield* Effect.gen(function* () {
+    while (!existsSync(`${active.env.FIXTURE_RELEASE}.sealed`)) yield* Effect.sleep("5 millis")
+  }).pipe(Effect.timeout("10 seconds"))
+
+  // The peer has observed the sealed MCP endpoint, so the ACP terminal was consumed while Core is retained.
+  const pending = yield* state.get
+  expect(structuredClone(pending)).toMatchObject({ sessionId: "fixture-process-conversation", pendingDelivery: expect.any(String) })
+  expect(pending).not.toHaveProperty("delivery")
+  expect((yield* sessions.messages({ sessionID: Harness.sessionID })).some((message) => message.type === "assistant" && message.finish === "stop")).toBe(false)
+  expect((yield* sessions.active).has(Harness.sessionID)).toBe(true)
+  expect(toolExecutions).toEqual(["fixture mcp echo"])
+
+  yield* Deferred.succeed(release, undefined)
+  expect(Exit.isSuccess(yield* Fiber.join(running))).toBe(true)
+  const messages = yield* sessions.messages({ sessionID: Harness.sessionID })
+  const tools = messages.flatMap((message) => message.type === "assistant" ? message.content : []).filter((part) => part.type === "tool")
+  expect(tools).toHaveLength(1)
+  expect(tools[0]).toMatchObject({ name: "echo", state: { status: "completed" } })
+  expect(messages.filter((message) => message.type === "assistant" && message.finish === "stop")).toHaveLength(1)
+  expect(yield* state.get).toMatchObject({ sessionId: "fixture-process-conversation", delivery: { version: 1, through: expect.any(Number), exceptions: [] } })
+  expect(yield* state.get).not.toHaveProperty("pendingDelivery")
+  expect((yield* SessionInput.find(db, input.id))?.promotedSeq).toEqual(expect.any(Number))
+  expect(toolExecutions).toEqual(["fixture mcp echo"])
+  expect(gone(yield* Effect.promise(active.pid))).toBe(true)
+  expect(observations.spawns).toBe(1)
+  expect(counters).toEqual({ turns: 1, native: 0, resolves: 0 })
+}), 60_000)
 
 it.live.skipIf(process.platform !== "linux")("real runner persists Gemini fixture delivery and resumes the same conversation without replay", () => Effect.gen(function* () {
   expectSpawn(import.meta.path)
@@ -275,3 +411,4 @@ it.live("the actual unqualified Gemini descriptor keeps the input pending in the
   expect(yield* ExecutionHost.state(db, Harness.sessionID, GeminiHost.STATE_KEY).get).toBeUndefined()
   expect(counters).toEqual({ turns: 0, native: 0, resolves: 0 })
 }), 30_000)
+
