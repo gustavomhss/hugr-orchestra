@@ -1,0 +1,24 @@
+{
+  "schema": "genesis.block2-restoration-result/v1",
+  "completed_at_utc": "2026-12-12T19:55:31.794735+00:00",
+  "state": "EXACT_PREVIOUSLY_ADMITTED_CANDIDATE_RESTORED",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+  "ownership_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+  "prepared_sha256": "0f142e3c2bafdce7fd061b95565010c8944bbe9372466fa1401cd260c23dba85",
+  "native_operations": [
+    "prepare-01",
+    "init-store-01",
+    "admit-restore-01"
+  ],
+  "native_admission_restorations": 1,
+  "new_semantic_reviews": 0,
+  "block1_reopened": false,
+  "product_tests": "NOT_RUN",
+  "consumer_cases_executed": 0,
+  "limits": [
+    "New local store device/inode is native-initialized, not copied from the lost store.",
+    "Same nominal /root actor and ratifier; not credential authentication or human attestation.",
+    "Restoration is an isolated governed operation and does not activate production."
+  ]
+}

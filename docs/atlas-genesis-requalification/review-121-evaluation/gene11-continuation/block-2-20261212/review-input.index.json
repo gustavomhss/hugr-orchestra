@@ -1,0 +1,116 @@
+{
+  "schema": "genesis.block2.archive-file-index/v1",
+  "bundle": "review-input.tar.gz",
+  "purpose": "All 15 original frozen review packets copied byte-for-byte, including the already-selected oracle excerpts.",
+  "archive_bytes": 81852,
+  "archive_sha256": "b1e543524034ddfd49b818f5f04be8793428865fb50a3e6743035b51b10e9d79",
+  "file_count": 15,
+  "uncompressed_file_bytes": 332175,
+  "deterministic_metadata": {
+    "path_order": "lexicographic POSIX",
+    "tar_format": "PAX",
+    "file_mode": "0644",
+    "uid": 0,
+    "gid": 0,
+    "uname": "",
+    "gname": "",
+    "tar_mtime": 0,
+    "gzip_mtime": 0,
+    "gzip_filename": "",
+    "gzip_level": 9
+  },
+  "archive_roundtrip_exact": true,
+  "packing_repeatability_verified": true,
+  "files": [
+    {
+      "path": "judging/packets/00-reader-evidence.md",
+      "bytes": 113578,
+      "sha256": "11542223ef81ab1b31d00e17af0139d322ebc07bce32814dd0fcf873268c4440",
+      "source_local_path": "/workspace/scratch/0aad3fcda615/genesis-block2/judging/packets/00-reader-evidence.md"
+    },
+    {
+      "path": "judging/packets/S1-04-A1.md",
+      "bytes": 18347,
+      "sha256": "3021b4f06f4131fcbb75ff61755d74ec3917a96ff8cb8fc7e8ed70ba1124a9dc",
+      "source_local_path": "/workspace/scratch/0aad3fcda615/genesis-block2/judging/packets/S1-04-A1.md"
+    },
+    {
+      "path": "judging/packets/S1-04-D01.md",
+      "bytes": 9570,
+      "sha256": "440824b02ca711a57675a2ca1a79f6141396f34902820f17db4c3be4b2147854",
+      "source_local_path": "/workspace/scratch/0aad3fcda615/genesis-block2/judging/packets/S1-04-D01.md"
+    },
+    {
+      "path": "judging/packets/S1-04-D02.md",
+      "bytes": 13740,
+      "sha256": "653fa1e0335c66ee3ece56193f25b8ee4e8a16166ffa59d3e9a943a463db26d9",
+      "source_local_path": "/workspace/scratch/0aad3fcda615/genesis-block2/judging/packets/S1-04-D02.md"
+    },
+    {
+      "path": "judging/packets/S1-04-D03.md",
+      "bytes": 10781,
+      "sha256": "dc41615a9dec32ac48b024e12a1ee90a9ec7a59f8a04ad39da7cd97685818baf",
+      "source_local_path": "/workspace/scratch/0aad3fcda615/genesis-block2/judging/packets/S1-04-D03.md"
+    },
+    {
+      "path": "judging/packets/S1-04-D04.md",
+      "bytes": 8688,
+      "sha256": "c88869ff501c5ef78992ae1834e524a47eeb934506eaa3243516aadab6160b20",
+      "source_local_path": "/workspace/scratch/0aad3fcda615/genesis-block2/judging/packets/S1-04-D04.md"
+    },
+    {
+      "path": "judging/packets/S1-04-D05.md",
+      "bytes": 10577,
+      "sha256": "fc731d5179428e733fa05f602137bc721b42ea73773cc38e73edb340f99165a5",
+      "source_local_path": "/workspace/scratch/0aad3fcda615/genesis-block2/judging/packets/S1-04-D05.md"
+    },
+    {
+      "path": "judging/packets/S1-04-D06.md",
+      "bytes": 9608,
+      "sha256": "915468a887f5ca841cfdae690e892ac82a92e7131b6f593a2bce96f286557a4e",
+      "source_local_path": "/workspace/scratch/0aad3fcda615/genesis-block2/judging/packets/S1-04-D06.md"
+    },
+    {
+      "path": "judging/packets/S1-04-D07.md",
+      "bytes": 13549,
+      "sha256": "3012f8f254b75361db830bce2ef6870b887af9b8606539a02251a4dbc5a47f18",
+      "source_local_path": "/workspace/scratch/0aad3fcda615/genesis-block2/judging/packets/S1-04-D07.md"
+    },
+    {
+      "path": "judging/packets/S1-04-D08.md",
+      "bytes": 7863,
+      "sha256": "628f6f463a4516b02203edcce02caf34f40367181e9af3e0df1cf1f0f2ce0332",
+      "source_local_path": "/workspace/scratch/0aad3fcda615/genesis-block2/judging/packets/S1-04-D08.md"
+    },
+    {
+      "path": "judging/packets/S1-04-D09.md",
+      "bytes": 15324,
+      "sha256": "f01f07a7b3a152ed531a934e78f4d9673c0d732709f6f83f9413dbd90b5f389d",
+      "source_local_path": "/workspace/scratch/0aad3fcda615/genesis-block2/judging/packets/S1-04-D09.md"
+    },
+    {
+      "path": "judging/packets/S1-04-F1.md",
+      "bytes": 16630,
+      "sha256": "79db1ca9777b45ce13b1ca33243758c8214603c03c79c888b82564217b66b95f",
+      "source_local_path": "/workspace/scratch/0aad3fcda615/genesis-block2/judging/packets/S1-04-F1.md"
+    },
+    {
+      "path": "judging/packets/S1-04-P1.md",
+      "bytes": 29587,
+      "sha256": "9e0615434926c3d3b3b7c8012779f2a2c71473e5008287f70ecc31e61d31e3a1",
+      "source_local_path": "/workspace/scratch/0aad3fcda615/genesis-block2/judging/packets/S1-04-P1.md"
+    },
+    {
+      "path": "judging/packets/S1-04-V1.md",
+      "bytes": 18899,
+      "sha256": "68e02995633ee53c4a679c70717492edeb8f46818aeb774da01fd50a9543ce1e",
+      "source_local_path": "/workspace/scratch/0aad3fcda615/genesis-block2/judging/packets/S1-04-V1.md"
+    },
+    {
+      "path": "judging/packets/S1-O3.md",
+      "bytes": 35434,
+      "sha256": "5e9a166ef349e5722c063839e64c246b348692c55c571e333c49361fa7e3d834",
+      "source_local_path": "/workspace/scratch/0aad3fcda615/genesis-block2/judging/packets/S1-O3.md"
+    }
+  ]
+}

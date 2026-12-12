@@ -1,0 +1,22 @@
+{
+  "schema": "genesis.block2-transport-adapter/v1",
+  "recorded_at_utc": "2026-12-12T20:02:46.455139+00:00",
+  "purpose": "Deliver complete already-executed native Atlas responses mechanically without copying large provenance strings through model messages",
+  "original_instructions_sha256": "3e090fd826204457beb8b5651b366af7b4470ab44a6bdff0751baed4b6e187d2",
+  "variant_sha256": "401afb3ff50077a335a94e54e28ee72c6d2f41d440f3ca36f8b227aa67ec5ef9",
+  "applies_prospectively_from": "S1-04-D03",
+  "instruction_delta": {
+    "old": "Use `collaboration.send_message` to `/root` to request the real Atlas operations, and `collaboration.wait_agent` when waiting for a reply. These are your only permitted tools. Do not invoke filesystem, web, shell, product, or other tools. `/root` is the operator of a recorded bridge: it executes your chosen request against the real reader and returns the complete response, or the actual refusal, with its receipt. This is instruction-bounded access in a shared workspace; it is not an assertion of an operating-system sandbox.",
+    "new": "Use `collaboration.send_message` to `/root` to request the real Atlas operations, and `collaboration.wait_agent` when waiting for a reply. `/root` operates the recorded bridge and executes only the query you chose. For each completed call, root will give you the exact paths of its original stdout and receipt. You may use `functions.exec` with `tools.exec_command` ONLY to read those two explicitly delivered files, including bounded sequential byte reads when needed to avoid output truncation. Read both files completely before interpreting the response. These delivery reads do not invoke Atlas again. Do not inspect any other path, directory, source, oracle, environment, repository, network or other tool; do not execute product code or modify files. A later Atlas query must again be chosen by you and sent to `/root`. The original stdout is the complete actual response or refusal; the receipt records the real query, identities and budget. This is instruction-bounded access in a shared workspace, not an operating-system sandbox claim."
+  },
+  "frozen_plan_modified": false,
+  "native_runtime_or_policy_rules_modified": false,
+  "case_questions_modes_budgets_oracles_modified": false,
+  "source_or_oracle_access_granted": false,
+  "same_native_query_bridge": "query-atlas.py",
+  "transport_read_allowlist": "Only the stdout.json and receipt.json paths of the exact query the consumer requested, explicitly delivered by root",
+  "new_native_read_from_delivery": false,
+  "isolation": "Instruction-bounded; tools were already available in the shared workspace; no technical sandbox claimed",
+  "authorization_basis": "User authorized continuing the block. Root chose this delivery implementation; no claim of a separate explicit user approval or reuse of the old 47-file reviewer authorization.",
+  "existing_cases": "D01 and D02 retain their original literal-message transport; all deliveries and differences are recorded."
+}

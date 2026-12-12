@@ -1,0 +1,102 @@
+{
+  "schema": "genesis.block2-execution-state/v1",
+  "execution_id": "genesis-block2-20261212",
+  "base_archive_commit": "f9fb680c45fd9abe873deff11ea349e9bca55dfb",
+  "branch": "genesis-requalification",
+  "authorization": "User: entao pode seguir; continue the recovered finite block 2 and applicable remaining work. No production activation or historical rewrite.",
+  "current_phase": "FOURTEEN_CONSUMERS_COMPLETE_PAIRED_REVIEW_PENDING",
+  "restoration_result": "restoration-result.json",
+  "candidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "frozen_case_ids": [
+    "S1-04-D01",
+    "S1-04-D02",
+    "S1-04-D03",
+    "S1-04-D04",
+    "S1-04-D05",
+    "S1-04-D06",
+    "S1-04-D07",
+    "S1-04-D08",
+    "S1-04-D09",
+    "S1-04-P1",
+    "S1-04-V1",
+    "S1-O3",
+    "S1-04-F1",
+    "S1-04-A1"
+  ],
+  "consumers_dispatched": [
+    "S1-04-D01",
+    "S1-04-D02",
+    "S1-04-D03",
+    "S1-04-D04",
+    "S1-04-D05",
+    "S1-04-D06",
+    "S1-04-D07",
+    "S1-04-D08",
+    "S1-04-D09",
+    "S1-04-P1",
+    "S1-04-V1",
+    "S1-O3",
+    "S1-04-F1",
+    "S1-04-A1"
+  ],
+  "literal_transport": "/root/block2_transport",
+  "completed_cases": [
+    "S1-04-D01",
+    "S1-04-D02",
+    "S1-04-D03",
+    "S1-04-D04",
+    "S1-04-D05",
+    "S1-04-D06",
+    "S1-04-D07",
+    "S1-04-D08",
+    "S1-04-D09",
+    "S1-04-P1",
+    "S1-04-V1",
+    "S1-O3",
+    "S1-04-F1",
+    "S1-04-A1"
+  ],
+  "new_product_tests_run": false,
+  "judgments": "LITERAL_PACKET_DELIVERY_IN_PROGRESS",
+  "reserved_oracle": {
+    "source_sha256": "d6966c3eb500b6c2061cef8ced0cb57de3ab253bc1744ee83cf1489f3ad63023",
+    "frozen_before_this_execution": true,
+    "root_inspection": "All fourteen frozen selected outcomes inspected by root for independent review; never supplied to consumers",
+    "provided_to_consumers": false
+  },
+  "temporary_scheduling": {
+    "historical_pauses": "D01, D02, D03 and O3 retained original handles; pauses only awaited delivery, never new independent runs."
+  },
+  "limits": [
+    "Instruction-bounded consumer isolation in shared filesystem, not OS sandbox",
+    "Tool-visible native responses and model outputs preserved; no provider host-byte attestation",
+    "No new semantic decisions for already closed block 1"
+  ],
+  "post_answer_archiving": {
+    "scope": "After each final answer was already frozen, selected same-handle consumers received a separate task permitting only transcription of their own prior final to their own result file and hash/size verification. No other paths or new Atlas queries. Not a retrospective consumer access grant.",
+    "cases": [
+      "S1-04-D09",
+      "S1-04-V1",
+      "S1-04-P1",
+      "S1-04-F1",
+      "S1-O3",
+      "S1-04-A1"
+    ]
+  },
+  "native_operation_counts": {
+    "index": 6,
+    "read": 34,
+    "returned_body_bytes": 234419,
+    "integrity_errors": 0
+  },
+  "review_packet_manifest_sha256": "cbf29246434dc1c148c8115b9cedd50ff161c61f9c5196c31eb2d7462842d967",
+  "judge_handles": {
+    "J1": "/root/block2_j1",
+    "J2": "/root/block2_j2"
+  },
+  "delivery_handles": {
+    "J1": "/root/block2_delivery_j1",
+    "J2": "/root/block2_delivery_j2"
+  },
+  "updated_at_utc": "2026-12-12T20:41:56.531250+00:00"
+}

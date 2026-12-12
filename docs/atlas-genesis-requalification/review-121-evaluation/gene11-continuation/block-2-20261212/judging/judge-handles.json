@@ -1,0 +1,17 @@
+{
+  "schema": "genesis.block2-judge-handles/v1",
+  "execution_id": "genesis-block2-20261212",
+  "J1": "/root/block2_j1",
+  "J2": "/root/block2_j2",
+  "fork_turns": "none",
+  "model_override": null,
+  "scope": "Both assess all fourteen cases and applicable original criteria independently",
+  "tools": "PROHIBITED",
+  "initialization_only": true,
+  "initial_acknowledgements": {
+    "J1": "Acknowledged. I am initialized as J1 and awaiting the complete frozen packet and Root’s explicit resume signal.",
+    "J2": "Acknowledged. I am the persistent independent J2 for genesis-block2-20261212 and am awaiting the complete frozen packet and Root’s explicit delivery-complete signal before evaluating."
+  },
+  "packet_manifest_sha256": "cbf29246434dc1c148c8115b9cedd50ff161c61f9c5196c31eb2d7462842d967",
+  "verdicts": "NOT_YET_REQUESTED"
+}

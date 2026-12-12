@@ -1,0 +1,318 @@
+{
+  "schema": "genesis.block2.staged-archive-index/v1",
+  "state": [
+    "CONSUMER_EXECUTION_COMPLETE",
+    "PAIRED_REVIEW_PENDING"
+  ],
+  "execution_id": "genesis-block2-20261212",
+  "repository_prefix": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212",
+  "excludes_self": true,
+  "file_count_excluding_self": 40,
+  "total_bytes_excluding_self": 1821269,
+  "review_packet_manifest_sha256": "cbf29246434dc1c148c8115b9cedd50ff161c61f9c5196c31eb2d7462842d967",
+  "source_bytes_stable_during_assembly": true,
+  "raw_bundle": {
+    "bundle": "raw-evidence.tar.gz",
+    "archive_bytes": 1266744,
+    "archive_sha256": "e86d21d381e22f1121b8c155013bca45e33ef38425b5ed1cdcd4874987af2f63",
+    "file_count": 334,
+    "uncompressed_file_bytes": 6716426
+  },
+  "review_bundle": {
+    "bundle": "review-input.tar.gz",
+    "archive_bytes": 81852,
+    "archive_sha256": "b1e543524034ddfd49b818f5f04be8793428865fb50a3e6743035b51b10e9d79",
+    "file_count": 15,
+    "uncompressed_file_bytes": 332175
+  },
+  "unresolved_mechanical_archive_risks": [],
+  "limits": [
+    "No semantic verdict",
+    "No host-byte attestation",
+    "Instruction-bounded isolation",
+    "Historical paths may not remain available",
+    "No GitHub write performed"
+  ],
+  "files": [
+    {
+      "repository_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/README.md",
+      "bytes": 8619,
+      "sha256": "357a093ba956b837c7c1b1d1a7c1675db50ab388f375aa3841ab5e15f42169fa",
+      "encoding": "utf-8",
+      "origin": "archive assembly"
+    },
+    {
+      "repository_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/consumer-instructions-file-transport.md",
+      "bytes": 3770,
+      "sha256": "401afb3ff50077a335a94e54e28ee72c6d2f41d440f3ca36f8b227aa67ec5ef9",
+      "encoding": "utf-8",
+      "origin": "/workspace/scratch/0aad3fcda615/genesis-block2/consumer-instructions-file-transport.md"
+    },
+    {
+      "repository_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/execution-state.json",
+      "bytes": 3182,
+      "sha256": "7aec47721d034b472a0a6ac490583667c4b075be207035fcf176c3868bdc6c82",
+      "encoding": "utf-8",
+      "origin": "/workspace/scratch/0aad3fcda615/genesis-block2/execution-state.json"
+    },
+    {
+      "repository_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/historical/block1-execution-state.json",
+      "bytes": 10579,
+      "sha256": "9802a5da4be6dcfee9ae48bc25d0a32d9a9a893dcedbf9b846686eb10ee8e527",
+      "encoding": "utf-8",
+      "origin": "/workspace/scratch/da364b89d40c/block-2-recovery/frozen/block1-execution-state.json"
+    },
+    {
+      "repository_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/historical/consumer-dispatch-preparation.json",
+      "bytes": 5505,
+      "sha256": "9aa5ccb4a5eaa29fc99178cac13a4c522d2c071a9cc98406178f918c73cf8746",
+      "encoding": "utf-8",
+      "origin": "/workspace/scratch/da364b89d40c/block-2-recovery/frozen/consumer-dispatch-preparation.json"
+    },
+    {
+      "repository_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/historical/consumer-instructions.md",
+      "bytes": 3254,
+      "sha256": "3e090fd826204457beb8b5651b366af7b4470ab44a6bdff0751baed4b6e187d2",
+      "encoding": "utf-8",
+      "origin": "/workspace/scratch/da364b89d40c/block-2-recovery/frozen/consumer-instructions.md"
+    },
+    {
+      "repository_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/historical/evaluation-plan.json",
+      "bytes": 107581,
+      "sha256": "fcc98d4800e4bc513f4cc31bef26eebb9dc1a8aab4ed00928d9656707250a143",
+      "encoding": "utf-8",
+      "origin": "/workspace/scratch/da364b89d40c/block-2-recovery/frozen/evaluation-plan.json"
+    },
+    {
+      "repository_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/judging/contract.md",
+      "bytes": 5220,
+      "sha256": "40feee49ebc44f72596abc53b05a0b7714112088df7844db9d6e72f4f35cecd1",
+      "encoding": "utf-8",
+      "origin": "/workspace/scratch/0aad3fcda615/genesis-block2/judging/contract.md"
+    },
+    {
+      "repository_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/judging/judge-handles.json",
+      "bytes": 840,
+      "sha256": "713c632c432882463bfd412dca1dd62bfecf99fc4b850e2e8bbe43ebde4363c5",
+      "encoding": "utf-8",
+      "origin": "/workspace/scratch/0aad3fcda615/genesis-block2/judging/judge-handles.json"
+    },
+    {
+      "repository_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/judging/packet-manifest.json",
+      "bytes": 3247,
+      "sha256": "cbf29246434dc1c148c8115b9cedd50ff161c61f9c5196c31eb2d7462842d967",
+      "encoding": "utf-8",
+      "origin": "/workspace/scratch/0aad3fcda615/genesis-block2/judging/packet-manifest.json"
+    },
+    {
+      "repository_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/observed-progress.json",
+      "bytes": 70336,
+      "sha256": "2b51895407b7efa5ff42ba432de6fc2968c0eddddf6aae7ffb2b6dffef90b10b",
+      "encoding": "utf-8",
+      "origin": "/workspace/scratch/0aad3fcda615/genesis-block2/observed-progress.json"
+    },
+    {
+      "repository_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/raw-evidence.index.json",
+      "bytes": 99013,
+      "sha256": "56e7bc741ec4d24651d0f31da5bbcf38bda88f8268139f74e00a135cf9920c97",
+      "encoding": "utf-8",
+      "origin": "mechanical bundle file index"
+    },
+    {
+      "repository_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/raw-evidence.tar.gz",
+      "bytes": 1266744,
+      "sha256": "e86d21d381e22f1121b8c155013bca45e33ef38425b5ed1cdcd4874987af2f63",
+      "encoding": "base64",
+      "origin": "deterministic byte-preserving bundle"
+    },
+    {
+      "repository_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/restoration-result.json",
+      "bytes": 1066,
+      "sha256": "875fc961ae7e2a26b389e83b9e9ff07c00570cbe8b4906062a1d934f537dfd43",
+      "encoding": "utf-8",
+      "origin": "/workspace/scratch/0aad3fcda615/genesis-block2/restoration-result.json"
+    },
+    {
+      "repository_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/results/S1-04-A1/answer-original.md",
+      "bytes": 5756,
+      "sha256": "ee946e1565a95468a2fad731d62151ca09a0f03b763abaad829789c48fa9ba3c",
+      "encoding": "utf-8",
+      "origin": "/workspace/scratch/0aad3fcda615/genesis-block2/results/S1-04-A1/answer-original.md"
+    },
+    {
+      "repository_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/results/S1-04-D01/answer-original.md",
+      "bytes": 4837,
+      "sha256": "dea2a0b89d01e092e7043b7aa68ada7907e0a1c0d05e7720c71a82d7e407716c",
+      "encoding": "utf-8",
+      "origin": "/workspace/scratch/0aad3fcda615/genesis-block2/results/S1-04-D01/answer-original.md"
+    },
+    {
+      "repository_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/results/S1-04-D02/answer-original.md",
+      "bytes": 8993,
+      "sha256": "52c1cf1e507a869084b6ecc064a01871a0105b671925faa3a46df87615272e85",
+      "encoding": "utf-8",
+      "origin": "/workspace/scratch/0aad3fcda615/genesis-block2/results/S1-04-D02/answer-original.md"
+    },
+    {
+      "repository_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/results/S1-04-D03/answer-original.md",
+      "bytes": 4265,
+      "sha256": "6e31959966df87b213abca9f437c25ee73336e1c894681debf1032a0dad5e83b",
+      "encoding": "utf-8",
+      "origin": "/workspace/scratch/0aad3fcda615/genesis-block2/results/S1-04-D03/answer-original.md"
+    },
+    {
+      "repository_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/results/S1-04-D03/process-receipt.md",
+      "bytes": 1674,
+      "sha256": "2f6ac235dace830cab32be279d0d75d414f2980cbd53df7c48564d37cb2c7dcf",
+      "encoding": "utf-8",
+      "origin": "/workspace/scratch/0aad3fcda615/genesis-block2/results/S1-04-D03/process-receipt.md"
+    },
+    {
+      "repository_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/results/S1-04-D04/answer-original.md",
+      "bytes": 4915,
+      "sha256": "cf435e743f29472d4eb953b38880c5277dad3018e8437158e318cbe7d950622d",
+      "encoding": "utf-8",
+      "origin": "/workspace/scratch/0aad3fcda615/genesis-block2/results/S1-04-D04/answer-original.md"
+    },
+    {
+      "repository_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/results/S1-04-D04/process-receipt.md",
+      "bytes": 934,
+      "sha256": "52228eda67ea820ca596f45ed55e20a673c3ec581fb54a81c5b16d08a1666755",
+      "encoding": "utf-8",
+      "origin": "/workspace/scratch/0aad3fcda615/genesis-block2/results/S1-04-D04/process-receipt.md"
+    },
+    {
+      "repository_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/results/S1-04-D05/answer-original.md",
+      "bytes": 5853,
+      "sha256": "7ddc760470c1b1ca0168fd56983c99222f71aecbef96f5283bada980a1dfe64e",
+      "encoding": "utf-8",
+      "origin": "/workspace/scratch/0aad3fcda615/genesis-block2/results/S1-04-D05/answer-original.md"
+    },
+    {
+      "repository_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/results/S1-04-D06/answer-original.md",
+      "bytes": 6819,
+      "sha256": "8df17f87bd414468870cfdfcd102bba3e3e72c6f8ccf328112fd01aa8f012719",
+      "encoding": "utf-8",
+      "origin": "/workspace/scratch/0aad3fcda615/genesis-block2/results/S1-04-D06/answer-original.md"
+    },
+    {
+      "repository_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/results/S1-04-D07/answer-original.md",
+      "bytes": 6987,
+      "sha256": "6d37c774faa53617d524dbcb8281575f928f398bf010c69a515ab5a2673beeb0",
+      "encoding": "utf-8",
+      "origin": "/workspace/scratch/0aad3fcda615/genesis-block2/results/S1-04-D07/answer-original.md"
+    },
+    {
+      "repository_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/results/S1-04-D08/answer-original.md",
+      "bytes": 5069,
+      "sha256": "8dcbe8af54cd789c3aed3c159334a6f4aecc6a7d8930b8cb10731c17b256c1f7",
+      "encoding": "utf-8",
+      "origin": "/workspace/scratch/0aad3fcda615/genesis-block2/results/S1-04-D08/answer-original.md"
+    },
+    {
+      "repository_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/results/S1-04-D09/answer-original.md",
+      "bytes": 12528,
+      "sha256": "b10b7232e8fb816935079b8cfcc3ff509009e89da878792954e14ceb64f97ebd",
+      "encoding": "utf-8",
+      "origin": "/workspace/scratch/0aad3fcda615/genesis-block2/results/S1-04-D09/answer-original.md"
+    },
+    {
+      "repository_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/results/S1-04-F1/answer-original.md",
+      "bytes": 5604,
+      "sha256": "a8168ca24c965187ac1ee26cfda1497f194e72c4b03181b45918ce956c64b32a",
+      "encoding": "utf-8",
+      "origin": "/workspace/scratch/0aad3fcda615/genesis-block2/results/S1-04-F1/answer-original.md"
+    },
+    {
+      "repository_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/results/S1-04-P1/answer-original.md",
+      "bytes": 14774,
+      "sha256": "4408a5ef3714857e6f8fc08b715708f5be84c238a8db3b7538974ac750d0454d",
+      "encoding": "utf-8",
+      "origin": "/workspace/scratch/0aad3fcda615/genesis-block2/results/S1-04-P1/answer-original.md"
+    },
+    {
+      "repository_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/results/S1-04-V1/answer-original.md",
+      "bytes": 8171,
+      "sha256": "22e9e07edab9a6c53c162a7db4b548ae41a9a0606e4349450b404b920afb3d0e",
+      "encoding": "utf-8",
+      "origin": "/workspace/scratch/0aad3fcda615/genesis-block2/results/S1-04-V1/answer-original.md"
+    },
+    {
+      "repository_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/results/S1-O3/answer-original.md",
+      "bytes": 18409,
+      "sha256": "2f20cd19104238299cfa494510c3b7be48b434af5c0215da141893004590c886",
+      "encoding": "utf-8",
+      "origin": "/workspace/scratch/0aad3fcda615/genesis-block2/results/S1-O3/answer-original.md"
+    },
+    {
+      "repository_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/review-input.index.json",
+      "bytes": 4802,
+      "sha256": "22196ffd9539be1ee30a686439954a1858e979209c4f42eb02c682ff93f90c78",
+      "encoding": "utf-8",
+      "origin": "mechanical bundle file index"
+    },
+    {
+      "repository_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/review-input.tar.gz",
+      "bytes": 81852,
+      "sha256": "b1e543524034ddfd49b818f5f04be8793428865fb50a3e6743035b51b10e9d79",
+      "encoding": "base64",
+      "origin": "deterministic byte-preserving bundle"
+    },
+    {
+      "repository_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/scripts/build_review_packets.py",
+      "bytes": 5317,
+      "sha256": "34523a872d9eb97865bdfd5ccb91fcfac26f3e458e8be4181a936e90d098f981",
+      "encoding": "utf-8",
+      "origin": "/workspace/scratch/0aad3fcda615/genesis-block2/build_review_packets.py"
+    },
+    {
+      "repository_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/scripts/configure_consumer.py",
+      "bytes": 3064,
+      "sha256": "8f562afd29e3655a43c40b7aa2d81fd08c23c0b76da25749b9a2b32cfb1e4ad4",
+      "encoding": "utf-8",
+      "origin": "/workspace/scratch/0aad3fcda615/genesis-block2/configure_consumer.py"
+    },
+    {
+      "repository_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/scripts/query-atlas.py",
+      "bytes": 7004,
+      "sha256": "f60ef84a8d6a7c864a130df516b3749bdd3f8de19db28aff0260dddd2d82e533",
+      "encoding": "utf-8",
+      "origin": "/workspace/scratch/da364b89d40c/block-2-recovery/frozen/query-atlas.py"
+    },
+    {
+      "repository_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/scripts/run_native_operation.py",
+      "bytes": 3671,
+      "sha256": "b7c62c76f6920541d6f35944b0fe0d0b9785a8534b3a500b2dae0baf24d8c1d2",
+      "encoding": "utf-8",
+      "origin": "/workspace/scratch/0aad3fcda615/genesis-block2/run_native_operation.py"
+    },
+    {
+      "repository_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/scripts/serve_request.py",
+      "bytes": 2280,
+      "sha256": "49862b5b9ae70c56b189bc02ab430070d27227998509346f545e2527eb56bb95",
+      "encoding": "utf-8",
+      "origin": "/workspace/scratch/0aad3fcda615/genesis-block2/serve_request.py"
+    },
+    {
+      "repository_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/scripts/summarize_progress.py",
+      "bytes": 4024,
+      "sha256": "a24add63b00f039e8a45ca8fa3650acaf1e31311463e8bbbec3a0225d9fd7605",
+      "encoding": "utf-8",
+      "origin": "/workspace/scratch/0aad3fcda615/genesis-block2/summarize_progress.py"
+    },
+    {
+      "repository_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/status.md",
+      "bytes": 1700,
+      "sha256": "115e0887da8caf08271994cfafc830b399ee6cae36e246d35e70f4afcc31955d",
+      "encoding": "utf-8",
+      "origin": "archive assembly"
+    },
+    {
+      "repository_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/transport-adapter.json",
+      "bytes": 3011,
+      "sha256": "c3157912894dcff0f5aef9f8642ad31c1430408214a8f782be3098037cf929a6",
+      "encoding": "utf-8",
+      "origin": "/workspace/scratch/0aad3fcda615/genesis-block2/transport-adapter.json"
+    }
+  ]
+}

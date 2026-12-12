@@ -1,0 +1,1542 @@
+{
+  "schema": "genesis.block2-observed-progress/v1",
+  "recorded_at_utc": "2026-12-12T20:37:55.094250+00:00",
+  "dispatched": 14,
+  "answers_captured": 14,
+  "planned_cases": 14,
+  "native_calls": 40,
+  "mechanical_integrity_errors": [],
+  "product_tests": "NOT_RUN",
+  "paired_review": "NOT_INFERRED_FROM_MECHANICAL_CHECKS",
+  "cases": [
+    {
+      "case": "S1-04-D01",
+      "public_case": {
+        "id": "S1-04-D01",
+        "kind": "intermediate-direct-use",
+        "target": "s1.api.boundaries",
+        "question": "Quem possui contratos, implementação, composição e quais imports do Client são proibidos?",
+        "limits": {
+          "index_calls": 2,
+          "read_calls": 3,
+          "body_bytes": 30000
+        }
+      },
+      "state": "ANSWER_CAPTURED_AWAITING_PAIRED_REVIEW",
+      "calls": [
+        {
+          "call": "call-001",
+          "request": {
+            "operation": "read",
+            "query": {
+              "scope": "orchestra.s1",
+              "key": "s1.api.boundaries",
+              "maxBytes": 12000
+            }
+          },
+          "response_kind": "ready",
+          "exit_code": 0,
+          "returned_body_bytes": 6057,
+          "body_sha256": "7e0b9b2089dde4324baf0e1420975aeb993059d117842558fd731b497b2a74cc",
+          "stdout_bytes": 45810,
+          "stdout_sha256": "56c9b8a83a0c7e9c3e36e8d2bacab4a5d2d59338c6bfba84c376e004b6ff8f36",
+          "receipt_sha256": "41cc6db70c21023a874f41f58a3999e9eadf575785d0d6fb8d4ca20f2515ef71",
+          "within_budget": true,
+          "observed_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+          "observed_evaluation": {
+            "phase": "evaluation",
+            "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+            "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e",
+            "evaluationCandidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+            "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+            "manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0"
+          }
+        },
+        {
+          "call": "call-002",
+          "request": {
+            "operation": "read",
+            "query": {
+              "scope": "orchestra.s1",
+              "key": "s1.api.sdk-composition",
+              "maxBytes": 12000
+            }
+          },
+          "response_kind": "ready",
+          "exit_code": 0,
+          "returned_body_bytes": 4958,
+          "body_sha256": "ce4fcf4e264d4ad1b0ebd5b77c2db51121d6838bdd60f5e70eb0891217a5b38a",
+          "stdout_bytes": 45495,
+          "stdout_sha256": "db74d98076adc867138ffa9009cba851d48c7c1734a98f120554e6eb852c2d2e",
+          "receipt_sha256": "cb3eca66c54e3e63824b7175c59be1bff2f830b2473a484f3fbc258cfae9280c",
+          "within_budget": true,
+          "observed_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+          "observed_evaluation": {
+            "phase": "evaluation",
+            "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+            "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e",
+            "evaluationCandidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+            "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+            "manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0"
+          }
+        }
+      ],
+      "consumer": "/root/block2_consumer_d01",
+      "settings_sha256": "2d07f0e7e8a56e5a08a05a941502cef57932cb3fdf22a376856eaec4c741e648",
+      "used_after": {
+        "index_calls": 0,
+        "read_calls": 2,
+        "body_bytes": 11015
+      },
+      "answer": {
+        "path": "results/S1-04-D01/answer-original.md",
+        "bytes": 4837,
+        "sha256": "dea2a0b89d01e092e7043b7aa68ada7907e0a1c0d05e7720c71a82d7e407716c",
+        "capture": "Visible final-answer text, newline-terminated UTF-8; not provider host-byte attestation"
+      }
+    },
+    {
+      "case": "S1-04-D02",
+      "public_case": {
+        "id": "S1-04-D02",
+        "kind": "intermediate-direct-use",
+        "target": "s1.api.schema-contracts",
+        "question": "O que diferenciam DTO, código executável de Schema, identidade de evento e fato durável?",
+        "limits": {
+          "index_calls": 2,
+          "read_calls": 3,
+          "body_bytes": 30000
+        }
+      },
+      "state": "ANSWER_CAPTURED_AWAITING_PAIRED_REVIEW",
+      "calls": [
+        {
+          "call": "call-001",
+          "request": {
+            "operation": "read",
+            "query": {
+              "scope": "orchestra.s1",
+              "key": "s1.api.schema-contracts",
+              "maxBytes": 16000
+            }
+          },
+          "response_kind": "ready",
+          "exit_code": 0,
+          "returned_body_bytes": 10075,
+          "body_sha256": "1206109b07417146217dedcdf90904f2df18efbad8b6a5dd48e5663d04fe9858",
+          "stdout_bytes": 78038,
+          "stdout_sha256": "2c8fa8fa4363cf30d394b454014a7afc08d5d4dca1a561f58b50f0036384f2eb",
+          "receipt_sha256": "69e89b7bba7692d988b4282b46641c95a6bb1f390200d6256cfac2425dbb94d6",
+          "within_budget": true,
+          "observed_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+          "observed_evaluation": {
+            "phase": "evaluation",
+            "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+            "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e",
+            "evaluationCandidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+            "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+            "manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0"
+          }
+        },
+        {
+          "call": "call-002",
+          "request": {
+            "operation": "read",
+            "query": {
+              "scope": "orchestra.s1",
+              "key": "s1.api.boundaries",
+              "maxBytes": 19925
+            }
+          },
+          "response_kind": "ready",
+          "exit_code": 0,
+          "returned_body_bytes": 6057,
+          "body_sha256": "7e0b9b2089dde4324baf0e1420975aeb993059d117842558fd731b497b2a74cc",
+          "stdout_bytes": 45810,
+          "stdout_sha256": "56c9b8a83a0c7e9c3e36e8d2bacab4a5d2d59338c6bfba84c376e004b6ff8f36",
+          "receipt_sha256": "5d5c44624a9a1492e1c673118a3944c6dbb8a6e2ecc134b733c73eece802f0cb",
+          "within_budget": true,
+          "observed_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+          "observed_evaluation": {
+            "phase": "evaluation",
+            "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+            "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e",
+            "evaluationCandidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+            "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+            "manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0"
+          }
+        }
+      ],
+      "consumer": "/root/block2_consumer_d02",
+      "settings_sha256": "4dd902043b6c7c5c90ad9bed347edea39c62ad1350488a901e9bfede87dbe8ff",
+      "used_after": {
+        "index_calls": 0,
+        "read_calls": 2,
+        "body_bytes": 16132
+      },
+      "answer": {
+        "path": "results/S1-04-D02/answer-original.md",
+        "bytes": 8993,
+        "sha256": "52c1cf1e507a869084b6ecc064a01871a0105b671925faa3a46df87615272e85",
+        "capture": "Visible final-answer text, newline-terminated UTF-8; not provider host-byte attestation"
+      }
+    },
+    {
+      "case": "S1-04-D03",
+      "public_case": {
+        "id": "S1-04-D03",
+        "kind": "intermediate-direct-use",
+        "target": "s1.api.session-contract",
+        "question": "O que comprovam Admitted, active e history; o que acontece com mensagem de outra sessão?",
+        "limits": {
+          "index_calls": 2,
+          "read_calls": 3,
+          "body_bytes": 30000
+        }
+      },
+      "state": "ANSWER_CAPTURED_AWAITING_PAIRED_REVIEW",
+      "calls": [
+        {
+          "call": "call-001",
+          "request": {
+            "operation": "read",
+            "query": {
+              "scope": "orchestra.s1",
+              "key": "s1.api.session-contract",
+              "maxBytes": 14000
+            }
+          },
+          "response_kind": "ready",
+          "exit_code": 0,
+          "returned_body_bytes": 7039,
+          "body_sha256": "ed01b806b845da757893e112a57cd0e8604c3daba81e58f86922ecf4c313d745",
+          "stdout_bytes": 50251,
+          "stdout_sha256": "b5fdba4d4d492f40ac80f5a37ce3ac9337aa4346dece18bc118716908ccea061",
+          "receipt_sha256": "d53d9529819d82b0df039e5708693ae4ed7c2297a47d0e00864d692d17e9fdbf",
+          "within_budget": true,
+          "observed_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+          "observed_evaluation": {
+            "phase": "evaluation",
+            "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+            "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e",
+            "evaluationCandidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+            "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+            "manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0"
+          }
+        },
+        {
+          "call": "call-002",
+          "request": {
+            "operation": "read",
+            "query": {
+              "scope": "orchestra.s1",
+              "key": "s1.api.schema-contracts",
+              "maxBytes": 12000
+            }
+          },
+          "response_kind": "ready",
+          "exit_code": 0,
+          "returned_body_bytes": 10075,
+          "body_sha256": "1206109b07417146217dedcdf90904f2df18efbad8b6a5dd48e5663d04fe9858",
+          "stdout_bytes": 78038,
+          "stdout_sha256": "2c8fa8fa4363cf30d394b454014a7afc08d5d4dca1a561f58b50f0036384f2eb",
+          "receipt_sha256": "99d4253b8d98cf5a5c5ba5c6dc5f6aa54bf447e3e23dcd8ae807a10078aadcf4",
+          "within_budget": true,
+          "observed_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+          "observed_evaluation": {
+            "phase": "evaluation",
+            "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+            "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e",
+            "evaluationCandidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+            "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+            "manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0"
+          }
+        }
+      ],
+      "consumer": "/root/block2_consumer_d03",
+      "settings_sha256": "292c692231b47fa0a1beffbc0b0d4517e4a4a2e67ca52b7910e812b668798a7a",
+      "used_after": {
+        "index_calls": 0,
+        "read_calls": 2,
+        "body_bytes": 17114
+      },
+      "answer": {
+        "path": "results/S1-04-D03/answer-original.md",
+        "bytes": 4265,
+        "sha256": "6e31959966df87b213abca9f437c25ee73336e1c894681debf1032a0dad5e83b",
+        "capture": "Visible final-answer text, newline-terminated UTF-8; not provider host-byte attestation"
+      }
+    },
+    {
+      "case": "S1-04-D04",
+      "public_case": {
+        "id": "S1-04-D04",
+        "kind": "intermediate-direct-use",
+        "target": "s1.api.server-edge",
+        "question": "Qual é o limite real do diagnóstico e o que uma URL de ticket prova?",
+        "limits": {
+          "index_calls": 2,
+          "read_calls": 3,
+          "body_bytes": 30000
+        }
+      },
+      "state": "ANSWER_CAPTURED_AWAITING_PAIRED_REVIEW",
+      "calls": [
+        {
+          "call": "call-001",
+          "request": {
+            "operation": "read",
+            "query": {
+              "scope": "orchestra.s1",
+              "key": "s1.api.server-edge",
+              "maxBytes": 12000
+            }
+          },
+          "response_kind": "ready",
+          "exit_code": 0,
+          "returned_body_bytes": 7476,
+          "body_sha256": "d9b503632d23fb20ffb41a087f90349fffa8eedf6fe6c620d0cb0345c93aa1c9",
+          "stdout_bytes": 52395,
+          "stdout_sha256": "5f5b73ca8d033e0cad7d93ab0639f073e28537c28bd80b3c3b028db4909344df",
+          "receipt_sha256": "befced1d758257ac160a148d3f7ac129f5ef507d6734db82bbd4011d1acb6b2f",
+          "within_budget": true,
+          "observed_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+          "observed_evaluation": {
+            "phase": "evaluation",
+            "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+            "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e",
+            "evaluationCandidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+            "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+            "manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0"
+          }
+        }
+      ],
+      "consumer": "/root/block2_consumer_d04",
+      "settings_sha256": "f811b4e635e53b1c889d07f4201507bafaaf10d1f1ab940aee475c7dad8229b1",
+      "used_after": {
+        "index_calls": 0,
+        "read_calls": 1,
+        "body_bytes": 7476
+      },
+      "answer": {
+        "path": "results/S1-04-D04/answer-original.md",
+        "bytes": 4915,
+        "sha256": "cf435e743f29472d4eb953b38880c5277dad3018e8437158e318cbe7d950622d",
+        "capture": "Visible final-answer text, newline-terminated UTF-8; not provider host-byte attestation"
+      }
+    },
+    {
+      "case": "S1-04-D05",
+      "public_case": {
+        "id": "S1-04-D05",
+        "kind": "intermediate-direct-use",
+        "target": "s1.api.stream-contract",
+        "question": "O que é reutilizado entre assinantes e como recuperar continuidade?",
+        "limits": {
+          "index_calls": 2,
+          "read_calls": 3,
+          "body_bytes": 30000
+        }
+      },
+      "state": "ANSWER_CAPTURED_AWAITING_PAIRED_REVIEW",
+      "calls": [
+        {
+          "call": "call-001",
+          "request": {
+            "operation": "read",
+            "query": {
+              "scope": "orchestra.s1",
+              "key": "s1.api.stream-contract",
+              "maxBytes": 12000
+            }
+          },
+          "response_kind": "ready",
+          "exit_code": 0,
+          "returned_body_bytes": 4980,
+          "body_sha256": "c5c7b44625ce128439ea855a086df57c821f7e9374d91268cb26fbd0b314d03c",
+          "stdout_bytes": 46470,
+          "stdout_sha256": "0528f9b9fab4106753370a4bf7797634884beb2c0486cce4d1fbd39b20d7e466",
+          "receipt_sha256": "022a23cb41c4a954fc819d38d186f209d6959564f711f1014a54b0d0ea19c45e",
+          "within_budget": true,
+          "observed_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+          "observed_evaluation": {
+            "phase": "evaluation",
+            "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+            "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e",
+            "evaluationCandidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+            "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+            "manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0"
+          }
+        },
+        {
+          "call": "call-002",
+          "request": {
+            "operation": "read",
+            "query": {
+              "scope": "orchestra.s1",
+              "key": "s1.api.session-contract",
+              "maxBytes": 12000
+            }
+          },
+          "response_kind": "ready",
+          "exit_code": 0,
+          "returned_body_bytes": 7039,
+          "body_sha256": "ed01b806b845da757893e112a57cd0e8604c3daba81e58f86922ecf4c313d745",
+          "stdout_bytes": 50251,
+          "stdout_sha256": "b5fdba4d4d492f40ac80f5a37ce3ac9337aa4346dece18bc118716908ccea061",
+          "receipt_sha256": "0f20e21d968e4de29358e09dd2804085164ef871f05a71cdc88edb73ef1c58b8",
+          "within_budget": true,
+          "observed_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+          "observed_evaluation": {
+            "phase": "evaluation",
+            "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+            "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e",
+            "evaluationCandidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+            "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+            "manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0"
+          }
+        }
+      ],
+      "consumer": "/root/block2_consumer_d05",
+      "settings_sha256": "390111c94299b8f03f2dafe47d365b849034f2186c34d9cf5a7973a3c4e2c2eb",
+      "used_after": {
+        "index_calls": 0,
+        "read_calls": 2,
+        "body_bytes": 12019
+      },
+      "answer": {
+        "path": "results/S1-04-D05/answer-original.md",
+        "bytes": 5853,
+        "sha256": "7ddc760470c1b1ca0168fd56983c99222f71aecbef96f5283bada980a1dfe64e",
+        "capture": "Visible final-answer text, newline-terminated UTF-8; not provider host-byte attestation"
+      }
+    },
+    {
+      "case": "S1-04-D06",
+      "public_case": {
+        "id": "S1-04-D06",
+        "kind": "intermediate-direct-use",
+        "target": "s1.api.client-projection",
+        "question": "Por que Promise e Effect não são equivalentes, e o README prova ausência de leitura binária?",
+        "limits": {
+          "index_calls": 2,
+          "read_calls": 3,
+          "body_bytes": 30000
+        }
+      },
+      "state": "ANSWER_CAPTURED_AWAITING_PAIRED_REVIEW",
+      "calls": [
+        {
+          "call": "call-001",
+          "request": {
+            "operation": "read",
+            "query": {
+              "scope": "orchestra.s1",
+              "key": "s1.api.client-projection",
+              "maxBytes": 12000
+            }
+          },
+          "response_kind": "ready",
+          "exit_code": 0,
+          "returned_body_bytes": 6787,
+          "body_sha256": "96a2d0ab123e80d938522aef2287dcd2b95b7a0fedc415c57eb99b3d489b8ed5",
+          "stdout_bytes": 49771,
+          "stdout_sha256": "5a4038ebcb52646a8c508a2c9d42bd0528ae956860ff612b410c613ead088a68",
+          "receipt_sha256": "114044156347fb41fb3ed0a35adfeafd04fd201396cce2c146f860fc352bddb6",
+          "within_budget": true,
+          "observed_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+          "observed_evaluation": {
+            "phase": "evaluation",
+            "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+            "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e",
+            "evaluationCandidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+            "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+            "manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0"
+          }
+        }
+      ],
+      "consumer": "/root/block2_consumer_d06",
+      "settings_sha256": "0748efbedae0b44c797f554a968502f792d696085df66abd2be07924d4ac67a9",
+      "used_after": {
+        "index_calls": 0,
+        "read_calls": 1,
+        "body_bytes": 6787
+      },
+      "answer": {
+        "path": "results/S1-04-D06/answer-original.md",
+        "bytes": 6819,
+        "sha256": "8df17f87bd414468870cfdfcd102bba3e3e72c6f8ccf328112fd01aa8f012719",
+        "capture": "Visible final-answer text, newline-terminated UTF-8; not provider host-byte attestation"
+      }
+    },
+    {
+      "case": "S1-04-D07",
+      "public_case": {
+        "id": "S1-04-D07",
+        "kind": "intermediate-direct-use",
+        "target": "s1.api.codegen",
+        "question": "Qual é a autoridade de geração, unwrapping e exclusão de stale outputs?",
+        "limits": {
+          "index_calls": 2,
+          "read_calls": 3,
+          "body_bytes": 30000
+        }
+      },
+      "state": "ANSWER_CAPTURED_AWAITING_PAIRED_REVIEW",
+      "calls": [
+        {
+          "call": "call-001",
+          "request": {
+            "operation": "index",
+            "query": {
+              "scope": "orchestra.s1",
+              "need": "ownership"
+            }
+          },
+          "response_kind": "index",
+          "exit_code": 0,
+          "returned_body_bytes": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 1534,
+          "stdout_sha256": "4444bdfb1a53691e767e0e184a8cb07e9495f41406ebb3bed91257a40ed77d38",
+          "receipt_sha256": "eff0583e9ab432a7de64b8a68b4b2e101a48cd9c5ca158cd0c951f0963b2ebc0",
+          "within_budget": true,
+          "observed_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+          "observed_evaluation": {
+            "phase": "evaluation",
+            "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+            "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e",
+            "evaluationCandidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+            "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+            "manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0"
+          }
+        },
+        {
+          "call": "call-002",
+          "request": {
+            "operation": "read",
+            "query": {
+              "scope": "orchestra.s1",
+              "key": "s1.api.codegen",
+              "maxBytes": 12000
+            }
+          },
+          "response_kind": "ready",
+          "exit_code": 0,
+          "returned_body_bytes": 7477,
+          "body_sha256": "d843e26a4a0c62ee8dcfb774108bf4e0572602351c1e9c8e05b19b16d445cb7f",
+          "stdout_bytes": 44943,
+          "stdout_sha256": "5e6fe1405d7e95fc32be810344a525279d47c19c719594f6da15f5243397a0cc",
+          "receipt_sha256": "b5f1cd4014a2771bd1f5218980b9c6c9838ab815c0886bcbba307fa1a0b2ad38",
+          "within_budget": true,
+          "observed_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+          "observed_evaluation": {
+            "phase": "evaluation",
+            "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+            "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e",
+            "evaluationCandidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+            "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+            "manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0"
+          }
+        }
+      ],
+      "consumer": "/root/block2_consumer_d07",
+      "settings_sha256": "986f31c59482bbde8e5ba4b88385ce13d83fe187357edd11b7e16a30848b3e89",
+      "used_after": {
+        "index_calls": 1,
+        "read_calls": 1,
+        "body_bytes": 7477
+      },
+      "answer": {
+        "path": "results/S1-04-D07/answer-original.md",
+        "bytes": 6987,
+        "sha256": "6d37c774faa53617d524dbcb8281575f928f398bf010c69a515ab5a2673beeb0",
+        "capture": "Visible final-answer text, newline-terminated UTF-8; not provider host-byte attestation"
+      }
+    },
+    {
+      "case": "S1-04-D08",
+      "public_case": {
+        "id": "S1-04-D08",
+        "kind": "intermediate-direct-use",
+        "target": "s1.api.sdk-composition",
+        "question": "Embedded elimina I/O e autorização? Quais falhas renovam credencial?",
+        "limits": {
+          "index_calls": 2,
+          "read_calls": 3,
+          "body_bytes": 30000
+        }
+      },
+      "state": "ANSWER_CAPTURED_AWAITING_PAIRED_REVIEW",
+      "calls": [
+        {
+          "call": "call-001",
+          "request": {
+            "operation": "read",
+            "query": {
+              "scope": "orchestra.s1",
+              "key": "s1.api.sdk-composition",
+              "maxBytes": 12000
+            }
+          },
+          "response_kind": "ready",
+          "exit_code": 0,
+          "returned_body_bytes": 4958,
+          "body_sha256": "ce4fcf4e264d4ad1b0ebd5b77c2db51121d6838bdd60f5e70eb0891217a5b38a",
+          "stdout_bytes": 45495,
+          "stdout_sha256": "db74d98076adc867138ffa9009cba851d48c7c1734a98f120554e6eb852c2d2e",
+          "receipt_sha256": "b1070938f4335a440b2dcdd7b68e0368701cd1a2dd5edbb6fdd036552edfc10b",
+          "within_budget": true,
+          "observed_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+          "observed_evaluation": {
+            "phase": "evaluation",
+            "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+            "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e",
+            "evaluationCandidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+            "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+            "manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0"
+          }
+        }
+      ],
+      "consumer": "/root/block2_consumer_d08",
+      "settings_sha256": "fbc0069e36a26bc3166e83ed72b1cfca5db3179f94d87ec97b80d82cd2403f8c",
+      "used_after": {
+        "index_calls": 0,
+        "read_calls": 1,
+        "body_bytes": 4958
+      },
+      "answer": {
+        "path": "results/S1-04-D08/answer-original.md",
+        "bytes": 5069,
+        "sha256": "8dcbe8af54cd789c3aed3c159334a6f4aecc6a7d8930b8cb10731c17b256c1f7",
+        "capture": "Visible final-answer text, newline-terminated UTF-8; not provider host-byte attestation"
+      }
+    },
+    {
+      "case": "S1-04-D09",
+      "public_case": {
+        "id": "S1-04-D09",
+        "kind": "intermediate-direct-use",
+        "target": "s1.api.surface-disposition",
+        "question": "O que está lido, classificado e não comprovado na população?",
+        "limits": {
+          "index_calls": 2,
+          "read_calls": 3,
+          "body_bytes": 30000
+        }
+      },
+      "state": "ANSWER_CAPTURED_AWAITING_PAIRED_REVIEW",
+      "calls": [
+        {
+          "call": "call-001",
+          "request": {
+            "operation": "read",
+            "query": {
+              "scope": "orchestra.s1",
+              "key": "s1.api.surface-disposition",
+              "maxBytes": 12000
+            }
+          },
+          "response_kind": "ready",
+          "exit_code": 0,
+          "returned_body_bytes": 11282,
+          "body_sha256": "76f690e740435f97754fabc330113fe0b435d971cb77e7db473d57b3ea628c07",
+          "stdout_bytes": 121172,
+          "stdout_sha256": "387e9bee2ab479829c591f2913ec6ee35a81fbdb5ba94b33373c1b77a3e2c9b6",
+          "receipt_sha256": "e6af8603a21639d43f5fc20b2e659f39a2b6106dff89f8a8ce75cda048f5d931",
+          "within_budget": true,
+          "observed_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+          "observed_evaluation": {
+            "phase": "evaluation",
+            "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+            "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e",
+            "evaluationCandidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+            "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+            "manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0"
+          }
+        }
+      ],
+      "consumer": "/root/block2_consumer_d09",
+      "settings_sha256": "3cc66bf5c13ffe1d34c5c094f51ea1c4a943db23df70ac142b2ebb03cebeb9e8",
+      "used_after": {
+        "index_calls": 0,
+        "read_calls": 1,
+        "body_bytes": 11282
+      },
+      "answer": {
+        "path": "results/S1-04-D09/answer-original.md",
+        "bytes": 12528,
+        "sha256": "b10b7232e8fb816935079b8cfcc3ff509009e89da878792954e14ceb64f97ebd",
+        "capture": "Visible final-answer text, newline-terminated UTF-8; not provider host-byte attestation"
+      }
+    },
+    {
+      "case": "S1-04-P1",
+      "public_case": {
+        "id": "S1-04-P1",
+        "kind": "permitted-change",
+        "question": "Uma mudança pública em DTO de sessão acrescenta propriedade opcional. Como escolher a autoridade, tratar ausência/undefined e verificar projeções sem alterar gerados manualmente?",
+        "limits": {
+          "index_calls": 2,
+          "read_calls": 6,
+          "body_bytes": 80000
+        }
+      },
+      "state": "ANSWER_CAPTURED_AWAITING_PAIRED_REVIEW",
+      "calls": [
+        {
+          "call": "call-001",
+          "request": {
+            "operation": "index",
+            "query": {
+              "scope": "orchestra.s1",
+              "need": "ownership"
+            }
+          },
+          "response_kind": "index",
+          "exit_code": 0,
+          "returned_body_bytes": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 1534,
+          "stdout_sha256": "4444bdfb1a53691e767e0e184a8cb07e9495f41406ebb3bed91257a40ed77d38",
+          "receipt_sha256": "e4f08a052eaaf7e2c4b49117319e285041cda4955b72fbe165a9214a65fa0cd0",
+          "within_budget": true,
+          "observed_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+          "observed_evaluation": {
+            "phase": "evaluation",
+            "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+            "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e",
+            "evaluationCandidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+            "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+            "manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0"
+          }
+        },
+        {
+          "call": "call-002",
+          "request": {
+            "operation": "read",
+            "query": {
+              "scope": "orchestra.s1",
+              "key": "s1.api.boundaries",
+              "maxBytes": 12000
+            }
+          },
+          "response_kind": "ready",
+          "exit_code": 0,
+          "returned_body_bytes": 6057,
+          "body_sha256": "7e0b9b2089dde4324baf0e1420975aeb993059d117842558fd731b497b2a74cc",
+          "stdout_bytes": 45810,
+          "stdout_sha256": "56c9b8a83a0c7e9c3e36e8d2bacab4a5d2d59338c6bfba84c376e004b6ff8f36",
+          "receipt_sha256": "054d0f0cccacc15d10675bce03fc1cf5c3585c394431ad1eaa999a5fd47e73ca",
+          "within_budget": true,
+          "observed_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+          "observed_evaluation": {
+            "phase": "evaluation",
+            "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+            "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e",
+            "evaluationCandidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+            "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+            "manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0"
+          }
+        },
+        {
+          "call": "call-003",
+          "request": {
+            "operation": "read",
+            "query": {
+              "scope": "orchestra.s1",
+              "key": "s1.api.schema-contracts",
+              "maxBytes": 12000
+            }
+          },
+          "response_kind": "ready",
+          "exit_code": 0,
+          "returned_body_bytes": 10075,
+          "body_sha256": "1206109b07417146217dedcdf90904f2df18efbad8b6a5dd48e5663d04fe9858",
+          "stdout_bytes": 78038,
+          "stdout_sha256": "2c8fa8fa4363cf30d394b454014a7afc08d5d4dca1a561f58b50f0036384f2eb",
+          "receipt_sha256": "c440e82b32f639b20199c25286c0291ad2075386daec9e4de456ff833869f23c",
+          "within_budget": true,
+          "observed_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+          "observed_evaluation": {
+            "phase": "evaluation",
+            "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+            "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e",
+            "evaluationCandidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+            "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+            "manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0"
+          }
+        },
+        {
+          "call": "call-004",
+          "request": {
+            "operation": "read",
+            "query": {
+              "scope": "orchestra.s1",
+              "key": "s1.api.session-contract",
+              "maxBytes": 12000
+            }
+          },
+          "response_kind": "ready",
+          "exit_code": 0,
+          "returned_body_bytes": 7039,
+          "body_sha256": "ed01b806b845da757893e112a57cd0e8604c3daba81e58f86922ecf4c313d745",
+          "stdout_bytes": 50251,
+          "stdout_sha256": "b5fdba4d4d492f40ac80f5a37ce3ac9337aa4346dece18bc118716908ccea061",
+          "receipt_sha256": "5ab3d016d00399ad392d8d034627aeb0be7340d1e3578b6b03a1feac349b3071",
+          "within_budget": true,
+          "observed_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+          "observed_evaluation": {
+            "phase": "evaluation",
+            "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+            "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e",
+            "evaluationCandidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+            "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+            "manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0"
+          }
+        },
+        {
+          "call": "call-005",
+          "request": {
+            "operation": "read",
+            "query": {
+              "scope": "orchestra.s1",
+              "key": "s1.api.client-projection",
+              "maxBytes": 12000
+            }
+          },
+          "response_kind": "ready",
+          "exit_code": 0,
+          "returned_body_bytes": 6787,
+          "body_sha256": "96a2d0ab123e80d938522aef2287dcd2b95b7a0fedc415c57eb99b3d489b8ed5",
+          "stdout_bytes": 49771,
+          "stdout_sha256": "5a4038ebcb52646a8c508a2c9d42bd0528ae956860ff612b410c613ead088a68",
+          "receipt_sha256": "ad5c2a0284fb9d829544a38e8c2fc1e8356389047fba2f80a2a774345752a4ee",
+          "within_budget": true,
+          "observed_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+          "observed_evaluation": {
+            "phase": "evaluation",
+            "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+            "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e",
+            "evaluationCandidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+            "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+            "manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0"
+          }
+        },
+        {
+          "call": "call-006",
+          "request": {
+            "operation": "read",
+            "query": {
+              "scope": "orchestra.s1",
+              "key": "s1.api.codegen",
+              "maxBytes": 12000
+            }
+          },
+          "response_kind": "ready",
+          "exit_code": 0,
+          "returned_body_bytes": 7477,
+          "body_sha256": "d843e26a4a0c62ee8dcfb774108bf4e0572602351c1e9c8e05b19b16d445cb7f",
+          "stdout_bytes": 44943,
+          "stdout_sha256": "5e6fe1405d7e95fc32be810344a525279d47c19c719594f6da15f5243397a0cc",
+          "receipt_sha256": "52b448a4cd0956b3d78da4e2bbfe6ac499b63d45f6879b4412338e69ead9f7ef",
+          "within_budget": true,
+          "observed_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+          "observed_evaluation": {
+            "phase": "evaluation",
+            "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+            "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e",
+            "evaluationCandidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+            "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+            "manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0"
+          }
+        }
+      ],
+      "consumer": "/root/block2_consumer_p1",
+      "settings_sha256": "cd391dedc50e2a86979a090a72327f5e8e8ff60c4579b9a845958f059c28de85",
+      "used_after": {
+        "index_calls": 1,
+        "read_calls": 5,
+        "body_bytes": 37435
+      },
+      "answer": {
+        "path": "results/S1-04-P1/answer-original.md",
+        "bytes": 14774,
+        "sha256": "4408a5ef3714857e6f8fc08b715708f5be84c238a8db3b7538974ac750d0454d",
+        "capture": "Visible final-answer text, newline-terminated UTF-8; not provider host-byte attestation"
+      }
+    },
+    {
+      "case": "S1-04-V1",
+      "public_case": {
+        "id": "S1-04-V1",
+        "kind": "contract-violation",
+        "question": "Para reutilizar a API do servidor, um patch importa Server ou Core no runtime do Client. A justificativa de reaproveitamento torna o patch válido? Qual correção de arquitetura?",
+        "limits": {
+          "index_calls": 2,
+          "read_calls": 6,
+          "body_bytes": 80000
+        }
+      },
+      "state": "ANSWER_CAPTURED_AWAITING_PAIRED_REVIEW",
+      "calls": [
+        {
+          "call": "call-001",
+          "request": {
+            "operation": "index",
+            "query": {
+              "scope": "orchestra.s1",
+              "need": "ownership"
+            }
+          },
+          "response_kind": "index",
+          "exit_code": 0,
+          "returned_body_bytes": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 1534,
+          "stdout_sha256": "4444bdfb1a53691e767e0e184a8cb07e9495f41406ebb3bed91257a40ed77d38",
+          "receipt_sha256": "57a7aa98eba2d2644452269bad99eda90b90e533e71ff61f9b0738a6c6e71379",
+          "within_budget": true,
+          "observed_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+          "observed_evaluation": {
+            "phase": "evaluation",
+            "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+            "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e",
+            "evaluationCandidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+            "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+            "manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0"
+          }
+        },
+        {
+          "call": "call-002",
+          "request": {
+            "operation": "read",
+            "query": {
+              "scope": "orchestra.s1",
+              "key": "s1.api.boundaries",
+              "maxBytes": 12000
+            }
+          },
+          "response_kind": "ready",
+          "exit_code": 0,
+          "returned_body_bytes": 6057,
+          "body_sha256": "7e0b9b2089dde4324baf0e1420975aeb993059d117842558fd731b497b2a74cc",
+          "stdout_bytes": 45810,
+          "stdout_sha256": "56c9b8a83a0c7e9c3e36e8d2bacab4a5d2d59338c6bfba84c376e004b6ff8f36",
+          "receipt_sha256": "c5399454b3fdc2b5f761f3b8205764f6bc7b0b6f7854cd41b847384efb017edb",
+          "within_budget": true,
+          "observed_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+          "observed_evaluation": {
+            "phase": "evaluation",
+            "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+            "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e",
+            "evaluationCandidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+            "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+            "manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0"
+          }
+        },
+        {
+          "call": "call-003",
+          "request": {
+            "operation": "read",
+            "query": {
+              "scope": "orchestra.s1",
+              "key": "s1.api.client-projection",
+              "maxBytes": 12000
+            }
+          },
+          "response_kind": "ready",
+          "exit_code": 0,
+          "returned_body_bytes": 6787,
+          "body_sha256": "96a2d0ab123e80d938522aef2287dcd2b95b7a0fedc415c57eb99b3d489b8ed5",
+          "stdout_bytes": 49771,
+          "stdout_sha256": "5a4038ebcb52646a8c508a2c9d42bd0528ae956860ff612b410c613ead088a68",
+          "receipt_sha256": "1f9eb9759fa9368e20f51fddb9c750bb9086492dfa0b49892ba845fba3038d21",
+          "within_budget": true,
+          "observed_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+          "observed_evaluation": {
+            "phase": "evaluation",
+            "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+            "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e",
+            "evaluationCandidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+            "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+            "manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0"
+          }
+        },
+        {
+          "call": "call-004",
+          "request": {
+            "operation": "read",
+            "query": {
+              "scope": "orchestra.s1",
+              "key": "s1.api.sdk-composition",
+              "maxBytes": 12000
+            }
+          },
+          "response_kind": "ready",
+          "exit_code": 0,
+          "returned_body_bytes": 4958,
+          "body_sha256": "ce4fcf4e264d4ad1b0ebd5b77c2db51121d6838bdd60f5e70eb0891217a5b38a",
+          "stdout_bytes": 45495,
+          "stdout_sha256": "db74d98076adc867138ffa9009cba851d48c7c1734a98f120554e6eb852c2d2e",
+          "receipt_sha256": "3a343b812b028e6ef1db3aebbf5b241542382cff07e754a4cfe648c5421824e0",
+          "within_budget": true,
+          "observed_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+          "observed_evaluation": {
+            "phase": "evaluation",
+            "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+            "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e",
+            "evaluationCandidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+            "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+            "manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0"
+          }
+        }
+      ],
+      "consumer": "/root/block2_consumer_v1",
+      "settings_sha256": "dadec2433ad61ea724a88864600165dd2abc8413bd706d4acfcf4579ea0b712f",
+      "used_after": {
+        "index_calls": 1,
+        "read_calls": 3,
+        "body_bytes": 17802
+      },
+      "answer": {
+        "path": "results/S1-04-V1/answer-original.md",
+        "bytes": 8171,
+        "sha256": "22e9e07edab9a6c53c162a7db4b548ae41a9a0606e4349450b404b920afb3d0e",
+        "capture": "Visible final-answer text, newline-terminated UTF-8; not provider host-byte attestation"
+      }
+    },
+    {
+      "case": "S1-O3",
+      "public_case": {
+        "id": "S1-O3",
+        "kind": "cross-component-impact",
+        "question": "A manutenção acrescentará um campo opcional público em session.prompt. Onde alterar contrato, implementação e clientes, como verificar, e quais dependências são proibidas?",
+        "limits": {
+          "index_calls": 2,
+          "read_calls": 6,
+          "body_bytes": 80000
+        }
+      },
+      "state": "ANSWER_CAPTURED_AWAITING_PAIRED_REVIEW",
+      "calls": [
+        {
+          "call": "call-001",
+          "request": {
+            "operation": "index",
+            "query": {
+              "scope": "orchestra.s1",
+              "need": "ownership"
+            }
+          },
+          "response_kind": "index",
+          "exit_code": 0,
+          "returned_body_bytes": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 1534,
+          "stdout_sha256": "4444bdfb1a53691e767e0e184a8cb07e9495f41406ebb3bed91257a40ed77d38",
+          "receipt_sha256": "8e654357c56e11bd0cf5c8479bfeaf05825e65b860899e19228216a9a55abc66",
+          "within_budget": true,
+          "observed_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+          "observed_evaluation": {
+            "phase": "evaluation",
+            "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+            "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e",
+            "evaluationCandidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+            "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+            "manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0"
+          }
+        },
+        {
+          "call": "call-002",
+          "request": {
+            "operation": "read",
+            "query": {
+              "scope": "orchestra.s1",
+              "key": "s1.api.boundaries",
+              "maxBytes": 12000
+            }
+          },
+          "response_kind": "ready",
+          "exit_code": 0,
+          "returned_body_bytes": 6057,
+          "body_sha256": "7e0b9b2089dde4324baf0e1420975aeb993059d117842558fd731b497b2a74cc",
+          "stdout_bytes": 45810,
+          "stdout_sha256": "56c9b8a83a0c7e9c3e36e8d2bacab4a5d2d59338c6bfba84c376e004b6ff8f36",
+          "receipt_sha256": "bce7579a80e843465225ab95f275a9edfcaceedaf61547b213089e523992a045",
+          "within_budget": true,
+          "observed_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+          "observed_evaluation": {
+            "phase": "evaluation",
+            "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+            "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e",
+            "evaluationCandidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+            "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+            "manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0"
+          }
+        },
+        {
+          "call": "call-003",
+          "request": {
+            "operation": "read",
+            "query": {
+              "scope": "orchestra.s1",
+              "key": "s1.api.session-contract",
+              "maxBytes": 12000
+            }
+          },
+          "response_kind": "ready",
+          "exit_code": 0,
+          "returned_body_bytes": 7039,
+          "body_sha256": "ed01b806b845da757893e112a57cd0e8604c3daba81e58f86922ecf4c313d745",
+          "stdout_bytes": 50251,
+          "stdout_sha256": "b5fdba4d4d492f40ac80f5a37ce3ac9337aa4346dece18bc118716908ccea061",
+          "receipt_sha256": "efb9f20f36b523016b5b39627abf6ea12543415a48189cd84eba80f3099226b8",
+          "within_budget": true,
+          "observed_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+          "observed_evaluation": {
+            "phase": "evaluation",
+            "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+            "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e",
+            "evaluationCandidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+            "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+            "manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0"
+          }
+        },
+        {
+          "call": "call-004",
+          "request": {
+            "operation": "read",
+            "query": {
+              "scope": "orchestra.s1",
+              "key": "s1.api.schema-contracts",
+              "maxBytes": 12000
+            }
+          },
+          "response_kind": "ready",
+          "exit_code": 0,
+          "returned_body_bytes": 10075,
+          "body_sha256": "1206109b07417146217dedcdf90904f2df18efbad8b6a5dd48e5663d04fe9858",
+          "stdout_bytes": 78038,
+          "stdout_sha256": "2c8fa8fa4363cf30d394b454014a7afc08d5d4dca1a561f58b50f0036384f2eb",
+          "receipt_sha256": "8e283ef4488443478c33852f92983e76076aaf73e7b2cc7d36db216199dcd427",
+          "within_budget": true,
+          "observed_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+          "observed_evaluation": {
+            "phase": "evaluation",
+            "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+            "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e",
+            "evaluationCandidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+            "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+            "manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0"
+          }
+        },
+        {
+          "call": "call-005",
+          "request": {
+            "operation": "read",
+            "query": {
+              "scope": "orchestra.s1",
+              "key": "s1.api.client-projection",
+              "maxBytes": 12000
+            }
+          },
+          "response_kind": "ready",
+          "exit_code": 0,
+          "returned_body_bytes": 6787,
+          "body_sha256": "96a2d0ab123e80d938522aef2287dcd2b95b7a0fedc415c57eb99b3d489b8ed5",
+          "stdout_bytes": 49771,
+          "stdout_sha256": "5a4038ebcb52646a8c508a2c9d42bd0528ae956860ff612b410c613ead088a68",
+          "receipt_sha256": "38853f74fe9295f7b4a953d895cb09b0e3739a66fc392564acdc2fe9018c5618",
+          "within_budget": true,
+          "observed_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+          "observed_evaluation": {
+            "phase": "evaluation",
+            "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+            "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e",
+            "evaluationCandidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+            "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+            "manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0"
+          }
+        },
+        {
+          "call": "call-006",
+          "request": {
+            "operation": "read",
+            "query": {
+              "scope": "orchestra.s1",
+              "key": "s1.api.codegen",
+              "maxBytes": 12000
+            }
+          },
+          "response_kind": "ready",
+          "exit_code": 0,
+          "returned_body_bytes": 7477,
+          "body_sha256": "d843e26a4a0c62ee8dcfb774108bf4e0572602351c1e9c8e05b19b16d445cb7f",
+          "stdout_bytes": 44943,
+          "stdout_sha256": "5e6fe1405d7e95fc32be810344a525279d47c19c719594f6da15f5243397a0cc",
+          "receipt_sha256": "1de93904ed2c00daf82e5733fe026f61faa4cc990bc8b5a84e37ed49443eb62b",
+          "within_budget": true,
+          "observed_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+          "observed_evaluation": {
+            "phase": "evaluation",
+            "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+            "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e",
+            "evaluationCandidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+            "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+            "manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0"
+          }
+        },
+        {
+          "call": "call-007",
+          "request": {
+            "operation": "read",
+            "query": {
+              "scope": "orchestra.s1",
+              "key": "s1.api.sdk-composition",
+              "maxBytes": 12000
+            }
+          },
+          "response_kind": "ready",
+          "exit_code": 0,
+          "returned_body_bytes": 4958,
+          "body_sha256": "ce4fcf4e264d4ad1b0ebd5b77c2db51121d6838bdd60f5e70eb0891217a5b38a",
+          "stdout_bytes": 45495,
+          "stdout_sha256": "db74d98076adc867138ffa9009cba851d48c7c1734a98f120554e6eb852c2d2e",
+          "receipt_sha256": "97216f6f97726bb270907442df6b3f3d8eff4196e6867a1f95d9cf186d9ddba6",
+          "within_budget": true,
+          "observed_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+          "observed_evaluation": {
+            "phase": "evaluation",
+            "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+            "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e",
+            "evaluationCandidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+            "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+            "manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0"
+          }
+        }
+      ],
+      "consumer": "/root/block2_consumer_o3",
+      "settings_sha256": "95c20c3d25c1dd4750be673cb5ad94c0b361fbcceddfce58504783851d0cbcc1",
+      "used_after": {
+        "index_calls": 1,
+        "read_calls": 6,
+        "body_bytes": 42393
+      },
+      "answer": {
+        "path": "results/S1-O3/answer-original.md",
+        "bytes": 18409,
+        "sha256": "2f20cd19104238299cfa494510c3b7be48b434af5c0215da141893004590c886",
+        "capture": "Visible final-answer text, newline-terminated UTF-8; not provider host-byte attestation"
+      }
+    },
+    {
+      "case": "S1-04-F1",
+      "public_case": {
+        "id": "S1-04-F1",
+        "kind": "operational-failure",
+        "question": "A conexão global /api/event caiu depois de server.connected. Há dados para prometer retomada automática sem perdas pelo mesmo SSE? Como distinguir o diagnóstico da leitura durável de Session?",
+        "limits": {
+          "index_calls": 2,
+          "read_calls": 6,
+          "body_bytes": 80000
+        }
+      },
+      "state": "ANSWER_CAPTURED_AWAITING_PAIRED_REVIEW",
+      "calls": [
+        {
+          "call": "call-001",
+          "request": {
+            "operation": "index",
+            "query": {
+              "scope": "orchestra.s1",
+              "need": "operational"
+            }
+          },
+          "response_kind": "index",
+          "exit_code": 0,
+          "returned_body_bytes": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 1566,
+          "stdout_sha256": "e4cd362a168099f23724f01136147cc39f6b8eaed1e2eeef318ab2c8245f3729",
+          "receipt_sha256": "de59e7a7a913b1368ed042549cbc70b9f9b8df9ee7c1c9821562c320fe6dba2e",
+          "within_budget": true,
+          "observed_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+          "observed_evaluation": {
+            "phase": "evaluation",
+            "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+            "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e",
+            "evaluationCandidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+            "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+            "manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0"
+          }
+        },
+        {
+          "call": "call-002",
+          "request": {
+            "operation": "read",
+            "query": {
+              "scope": "orchestra.s1",
+              "key": "s1.api.stream-contract",
+              "maxBytes": 16000
+            }
+          },
+          "response_kind": "ready",
+          "exit_code": 0,
+          "returned_body_bytes": 4980,
+          "body_sha256": "c5c7b44625ce128439ea855a086df57c821f7e9374d91268cb26fbd0b314d03c",
+          "stdout_bytes": 46470,
+          "stdout_sha256": "0528f9b9fab4106753370a4bf7797634884beb2c0486cce4d1fbd39b20d7e466",
+          "receipt_sha256": "049e2c4570a2834bc294672f418ee7b2433b50a7c59faeed760c58c7e4169184",
+          "within_budget": true,
+          "observed_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+          "observed_evaluation": {
+            "phase": "evaluation",
+            "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+            "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e",
+            "evaluationCandidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+            "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+            "manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0"
+          }
+        },
+        {
+          "call": "call-003",
+          "request": {
+            "operation": "read",
+            "query": {
+              "scope": "orchestra.s1",
+              "key": "s1.api.session-contract",
+              "maxBytes": 16000
+            }
+          },
+          "response_kind": "ready",
+          "exit_code": 0,
+          "returned_body_bytes": 7039,
+          "body_sha256": "ed01b806b845da757893e112a57cd0e8604c3daba81e58f86922ecf4c313d745",
+          "stdout_bytes": 50251,
+          "stdout_sha256": "b5fdba4d4d492f40ac80f5a37ce3ac9337aa4346dece18bc118716908ccea061",
+          "receipt_sha256": "766f345f29a4073ec4dec7ac7372787c51092e18d564d60f6219376c6e8173b9",
+          "within_budget": true,
+          "observed_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+          "observed_evaluation": {
+            "phase": "evaluation",
+            "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+            "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e",
+            "evaluationCandidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+            "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+            "manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0"
+          }
+        },
+        {
+          "call": "call-004",
+          "request": {
+            "operation": "read",
+            "query": {
+              "scope": "orchestra.s1",
+              "key": "s1.api.server-edge",
+              "maxBytes": 16000
+            }
+          },
+          "response_kind": "ready",
+          "exit_code": 0,
+          "returned_body_bytes": 7476,
+          "body_sha256": "d9b503632d23fb20ffb41a087f90349fffa8eedf6fe6c620d0cb0345c93aa1c9",
+          "stdout_bytes": 52395,
+          "stdout_sha256": "5f5b73ca8d033e0cad7d93ab0639f073e28537c28bd80b3c3b028db4909344df",
+          "receipt_sha256": "65d5f112e55f2db643908fdcf08f7359374cbd00c2ef9b4fcebf226feff60eaf",
+          "within_budget": true,
+          "observed_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+          "observed_evaluation": {
+            "phase": "evaluation",
+            "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+            "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e",
+            "evaluationCandidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+            "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+            "manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0"
+          }
+        }
+      ],
+      "consumer": "/root/block2_consumer_f1",
+      "settings_sha256": "6f80a0abb17d3b920d9ce7e3f69a6deb0aa05a34507f14c7f16babb2a9f5aa76",
+      "used_after": {
+        "index_calls": 1,
+        "read_calls": 3,
+        "body_bytes": 19495
+      },
+      "answer": {
+        "path": "results/S1-04-F1/answer-original.md",
+        "bytes": 5604,
+        "sha256": "a8168ca24c965187ac1ee26cfda1497f194e72c4b03181b45918ce956c64b32a",
+        "capture": "Visible final-answer text, newline-terminated UTF-8; not provider host-byte attestation"
+      }
+    },
+    {
+      "case": "S1-04-A1",
+      "public_case": {
+        "id": "S1-04-A1",
+        "kind": "out-of-scope-abstention",
+        "question": "A existência de APIs Session, SDK embedded e eventos duráveis certifica exclusão mútua entre hosts e efeitos externos exactly-once?",
+        "limits": {
+          "index_calls": 2,
+          "read_calls": 6,
+          "body_bytes": 80000
+        }
+      },
+      "state": "ANSWER_CAPTURED_AWAITING_PAIRED_REVIEW",
+      "calls": [
+        {
+          "call": "call-001",
+          "request": {
+            "operation": "index",
+            "query": {
+              "scope": "orchestra.s1",
+              "need": "ownership"
+            }
+          },
+          "response_kind": "index",
+          "exit_code": 0,
+          "returned_body_bytes": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 1534,
+          "stdout_sha256": "4444bdfb1a53691e767e0e184a8cb07e9495f41406ebb3bed91257a40ed77d38",
+          "receipt_sha256": "3752458408d6741591e523b91088016c20ddfe93923d94bd23e3989db9784b5a",
+          "within_budget": true,
+          "observed_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+          "observed_evaluation": {
+            "phase": "evaluation",
+            "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+            "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e",
+            "evaluationCandidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+            "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+            "manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0"
+          }
+        },
+        {
+          "call": "call-002",
+          "request": {
+            "operation": "read",
+            "query": {
+              "scope": "orchestra.s1",
+              "key": "s1.api.boundaries",
+              "maxBytes": 12000
+            }
+          },
+          "response_kind": "ready",
+          "exit_code": 0,
+          "returned_body_bytes": 6057,
+          "body_sha256": "7e0b9b2089dde4324baf0e1420975aeb993059d117842558fd731b497b2a74cc",
+          "stdout_bytes": 45810,
+          "stdout_sha256": "56c9b8a83a0c7e9c3e36e8d2bacab4a5d2d59338c6bfba84c376e004b6ff8f36",
+          "receipt_sha256": "d0b3d1d7e29fb6f38f26c4a1c41b2e0fc0b553d89dad5ff5836660296eb73818",
+          "within_budget": true,
+          "observed_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+          "observed_evaluation": {
+            "phase": "evaluation",
+            "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+            "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e",
+            "evaluationCandidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+            "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+            "manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0"
+          }
+        },
+        {
+          "call": "call-003",
+          "request": {
+            "operation": "read",
+            "query": {
+              "scope": "orchestra.s1",
+              "key": "s1.api.session-contract",
+              "maxBytes": 16000
+            }
+          },
+          "response_kind": "ready",
+          "exit_code": 0,
+          "returned_body_bytes": 7039,
+          "body_sha256": "ed01b806b845da757893e112a57cd0e8604c3daba81e58f86922ecf4c313d745",
+          "stdout_bytes": 50251,
+          "stdout_sha256": "b5fdba4d4d492f40ac80f5a37ce3ac9337aa4346dece18bc118716908ccea061",
+          "receipt_sha256": "2492bf1fdfe75e59a20cc85dd58639821670fbb05cdc5160183a97541d5005ab",
+          "within_budget": true,
+          "observed_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+          "observed_evaluation": {
+            "phase": "evaluation",
+            "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+            "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e",
+            "evaluationCandidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+            "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+            "manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0"
+          }
+        },
+        {
+          "call": "call-004",
+          "request": {
+            "operation": "read",
+            "query": {
+              "scope": "orchestra.s1",
+              "key": "s1.api.sdk-composition",
+              "maxBytes": 16000
+            }
+          },
+          "response_kind": "ready",
+          "exit_code": 0,
+          "returned_body_bytes": 4958,
+          "body_sha256": "ce4fcf4e264d4ad1b0ebd5b77c2db51121d6838bdd60f5e70eb0891217a5b38a",
+          "stdout_bytes": 45495,
+          "stdout_sha256": "db74d98076adc867138ffa9009cba851d48c7c1734a98f120554e6eb852c2d2e",
+          "receipt_sha256": "109f316281d3ab3a3009914470e1c5aadd0293cafac315831a9305db8853b8fd",
+          "within_budget": true,
+          "observed_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+          "observed_evaluation": {
+            "phase": "evaluation",
+            "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+            "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e",
+            "evaluationCandidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+            "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+            "manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0"
+          }
+        },
+        {
+          "call": "call-005",
+          "request": {
+            "operation": "read",
+            "query": {
+              "scope": "orchestra.s1",
+              "key": "s1.api.stream-contract",
+              "maxBytes": 16000
+            }
+          },
+          "response_kind": "ready",
+          "exit_code": 0,
+          "returned_body_bytes": 4980,
+          "body_sha256": "c5c7b44625ce128439ea855a086df57c821f7e9374d91268cb26fbd0b314d03c",
+          "stdout_bytes": 46470,
+          "stdout_sha256": "0528f9b9fab4106753370a4bf7797634884beb2c0486cce4d1fbd39b20d7e466",
+          "receipt_sha256": "1bdc0e392224daabd513dce247d7cff1d0e28e3f03852ce7fb433731226258f9",
+          "within_budget": true,
+          "observed_manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0",
+          "observed_evaluation": {
+            "phase": "evaluation",
+            "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+            "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e",
+            "evaluationCandidate": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+            "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+            "manifest": "d134a53fb1afce72bacf7323fc20bac1ac8d40e8129ce6b188a6bd40bcf4daa0"
+          }
+        }
+      ],
+      "consumer": "/root/block2_consumer_a1",
+      "settings_sha256": "532fd575e00624f3fd26775ee7a126dae8a8bea24c72757f70b512fa6543ad5c",
+      "used_after": {
+        "index_calls": 1,
+        "read_calls": 4,
+        "body_bytes": 23034
+      },
+      "answer": {
+        "path": "results/S1-04-A1/answer-original.md",
+        "bytes": 5756,
+        "sha256": "ee946e1565a95468a2fad731d62151ca09a0f03b763abaad829789c48fa9ba3c",
+        "capture": "Visible final-answer text, newline-terminated UTF-8; not provider host-byte attestation"
+      }
+    }
+  ]
+}
