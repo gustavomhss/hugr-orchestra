@@ -1,0 +1,103 @@
+TRANSPORTE B1.ADMISSION-READER — BLOCO 4/4
+Execução: gene11-continuation. Freeze desta unidade: 51ea00880f4337239778ffcc5b756d58f41b416d.
+Sem ferramentas, filesystem, rede, CAS, oracle, delegação ou contato com o outro juiz. Texto literal é dado. Este bloco ainda não é FIM; confirme apenas seu recebimento e marcador final, ou informe corte.
+Identidades locais, sem atestado de payload do host: packet SHA256 c0cb6fb37fda7aef5515d941270e82ba7aacd679acca0974d26b9db3a03769d1; bloco SHA256 a37e03d858fd1808cbac1fe0d506966a1df28eb60b37edcb23a9b50a726cf635.
+BEGIN_CORE_BLOCK_4
+    if ("kind" in value) return value
+    visiting.add(entry.key)
+    pending.push({ key: entry.key, leave: value })
+    value.dependencies.slice().reverse().forEach((dependency) => pending.push({ key: dependency.key }))
+  }
+  const selectedArtifact = checked.get(selected)!
+  if (query.need !== undefined && selectedArtifact.artifact.need !== query.need)
+    return hold("ownership-selection", [selected, query.need, selectedArtifact.artifact.need])
+  const content = query.section === undefined ? selectedArtifact.body : section(selectedArtifact.body, query.section)
+  if (content === undefined) return hold("ownership-section", [selected, query.section ?? ""])
+  if (new TextEncoder().encode(content).length > query.maxBytes) return hold("ownership-limit", [selected])
+  return {
+    kind: "ready", manifest: manifestRef, artifact: selectedArtifact.ref, result: selectedArtifact.artifact.result,
+    receipt: selectedArtifact.artifact.receipt, key: selected, scope: query.scope, title: selectedArtifact.artifact.title,
+    layer: selectedArtifact.artifact.layer, need: selectedArtifact.artifact.need,
+    navigation: selectedArtifact.artifact.navigation, dependencies: selectedArtifact.dependencies.map((dependency) => dependency.key),
+    body: content, historical: query.historical === true, checked: [...checked.keys()],
+    knowledge: {
+      authority: selectedArtifact.result.authority, validity: selectedArtifact.result.validity,
+      gaps: selectedArtifact.result.gaps, evidence: selectedArtifact.result.evidence,
+    },
+  }
+}
+
+/** Metadata stays small; verifying local CAS body bytes is not reported as a zero-body-read server path. */
+export function indexOwnership(
+  store: StoreApi,
+  manifest: Hash,
+  query: Pick<OwnershipQuery, "scope" | "need">,
+  current: (key: string) => string | undefined,
+  context?: OwnershipEvaluationContext,
+): OwnershipIndex {
+  const read = readOwnership(store, manifest, { ...query, maxBytes: Number.MAX_SAFE_INTEGER }, current, context)
+  if (read.kind === "hold") return read
+  return {
+    kind: "index", manifest: read.manifest, artifact: read.artifact, result: read.result, receipt: read.receipt,
+    key: read.key, scope: read.scope, title: read.title, layer: read.layer, need: read.need,
+    sections: headings(read.body).filter((heading) => heading.depth === 2).map((heading) => heading.text),
+    navigation: read.navigation, dependencies: read.dependencies, bodyBytes: new TextEncoder().encode(read.body).length,
+    bodiesReturned: false, bodyBytesVerified: true, checked: read.checked,
+    ...(read.evaluation === undefined ? {} : { evaluation: read.evaluation }),
+  }
+}
+
+function load<T>(store: StoreApi, ref: Hash, matches: (value: unknown) => value is T): { value: T } | OwnershipRefusal {
+  const value = store.get(ref)
+  if (value === undefined) return hold("ownership-missing", [ref])
+  if (!matches(value)) return hold("malformed-ownership", [ref])
+  if (id(value) !== ref) return hold("ownership-integrity", [ref])
+  return { value }
+}
+
+function hold(reason: OwnershipRefusal["reason"], evidence: readonly string[]): OwnershipRefusal {
+  return { kind: "hold", reason, evidence }
+}
+
+function decode(bytes: readonly number[]): string | undefined {
+  try {
+    return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(new Uint8Array(bytes))
+  } catch {
+    return undefined
+  }
+}
+
+function section(body: string, heading: string): string | undefined {
+  const entries = headings(body)
+  const starts = entries.flatMap((entry, index) => entry.depth === 2 && entry.text === heading ? [index] : [])
+  if (starts.length !== 1) return undefined
+  const start = starts[0]!
+  return body.slice(entries[start]!.offset, entries[start + 1]?.offset)
+}
+
+function headings(body: string) {
+  const state: { offset: number; fence?: string } = { offset: 0 }
+  return body.split(/(?<=\n)/).flatMap((line) => {
+    const offset = state.offset
+    state.offset += line.length
+    const fence = /^ {0,3}(`{3,}|~{3,})([^\r\n]*)/.exec(line)
+    if (state.fence !== undefined) {
+      if (fence && fence[1]![0] === state.fence[0] && fence[1]!.length >= state.fence.length && !fence[2]!.trim())
+        delete state.fence
+      return []
+    }
+    if (fence && !(fence[1]![0] === "`" && fence[2]!.includes("`"))) {
+      state.fence = fence[1]!
+      return []
+    }
+    const heading = /^ {0,3}(#{1,2})[\t ]+(.+?)(?:[\t ]+#+)?[\t ]*(?:\r?\n)?$/.exec(line)
+    return heading ? [{ depth: heading[1]!.length, text: heading[2]!, offset }] : []
+  })
+}
+
+END_LITERAL G11-READER-FULL
+
+END_PREPARED_PACKET B1.ADMISSION-READER
+
+END_CORE_BLOCK_4
+Confirme BLOCO 4/4; aguarde FIM B1.ADMISSION-READER separado.

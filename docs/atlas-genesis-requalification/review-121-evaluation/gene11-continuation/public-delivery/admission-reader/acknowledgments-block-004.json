@@ -1,0 +1,9 @@
+{
+  "unit": "B1.ADMISSION-READER",
+  "block": 4,
+  "source": "collaboration.list_agents actual completed author text",
+  "acks": {
+    "/root/gene11_admit_j1": "BLOCO 4/4 de B1.ADMISSION-READER recebido, incluindo `END_LITERAL G11-READER-FULL` e `END_CORE_BLOCK_4`, sem corte aparente do bloco. Aguardando o `FIM B1.ADMISSION-READER` separado, sem análise ou decisão ADMIT.",
+    "/root/gene11_admit_j2": "B1.ADMISSION-READER, BLOCO 4/4 recebido; `END_LITERAL G11-READER-FULL` e `END_CORE_BLOCK_4` visíveis. Nenhum corte adicional visível. Aguardo o `FIM B1.ADMISSION-READER` separado."
+  }
+}

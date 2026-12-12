@@ -1,0 +1,9 @@
+{
+  "unit": "B1.ADMISSION-READER",
+  "block": 3,
+  "source": "collaboration.list_agents actual completed author text",
+  "acks": {
+    "/root/gene11_admit_j1": "BLOCO 3/4 de B1.ADMISSION-READER recebido, incluindo `END_CORE_BLOCK_3`, sem corte aparente do bloco. `G11-READER-FULL` permanece aberto após `const value = inspect(entry.key)`. Aguardando o BLOCO 4/4 e o FIM separado, sem análise ou decisão ADMIT.",
+    "/root/gene11_admit_j2": "B1.ADMISSION-READER, BLOCO 3/4 recebido; `END_CORE_BLOCK_3` visível. A seção `G11-READER-FULL` permanece aberta após `const value = inspect(entry.key)`. Nenhum corte adicional visível."
+  }
+}

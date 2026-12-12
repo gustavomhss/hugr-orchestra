@@ -1,0 +1,7 @@
+FIM B1.ADMISSION-READER
+
+Execução gene11-continuation; mesmo candidato E 5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04. Os quatro blocos desta unidade foram entregues. Este FIM encerra apenas o subescopo B1.ADMISSION-READER, conforme o pedido congelado em 51ea00880f4337239778ffcc5b756d58f41b416d.
+
+Sem ferramentas, rede, filesystem, CAS, oracle, execução, delegação ou contato com o outro juiz. Relate em prosa concisa apenas observações decisivas, limites ou lacunas deste subescopo, com âncoras literais. Se houver defeito necessário, indique comportamento esperado, observado na evidência e correção necessária; não execute nem invente reprodução. Use somente o contexto efetivamente recebido. Não presuma que os próximos grupos já chegaram.
+
+Não é FIM B1 nem FIM global; nenhuma célula ADMIT ou obrigação final deve ser decidida por esta unidade. O texto é autoral de seu próprio subescopo, sem herança de voto.

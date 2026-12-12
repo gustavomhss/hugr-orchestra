@@ -1,0 +1,43 @@
+{
+  "unit": "B1.ADMISSION-READER",
+  "freeze": "51ea00880f4337239778ffcc5b756d58f41b416d",
+  "state": "FOUR_BLOCKS_ACKNOWLEDGED_BOTH_FIM_SENT_AWAITING_AUTHOR_RESPONSES",
+  "recorded_at_utc": "2026-12-12T02:14:43.911017+00:00",
+  "messages": [
+    {
+      "path": "block-001-message.txt",
+      "bytes": 22638,
+      "sha256": "0430ec9425dc0ba3402fc21e5195d30e7b33c12ac02a904a3310ac9966464d1f"
+    },
+    {
+      "path": "block-002-message.txt",
+      "bytes": 22581,
+      "sha256": "d843ae2307d81a32aaf4ce0cf65c3244cd022a6b603be6d37e589e5f0b27bd95"
+    },
+    {
+      "path": "block-003-message.txt",
+      "bytes": 22654,
+      "sha256": "b7568f498f6fad5305bbea87e7f0e0b5e3025a9257723ffc3dc0422f89a1ee8b"
+    },
+    {
+      "path": "block-004-message.txt",
+      "bytes": 5241,
+      "sha256": "540f54ce185b15382c7a2a7652007f0e12e9b0d83fb7d7fb147560ae350c7494"
+    }
+  ],
+  "ack_records": [
+    "acknowledgments-block-001.json",
+    "acknowledgments-block-002.json",
+    "acknowledgments-block-003.json",
+    "acknowledgments-block-004.json"
+  ],
+  "fim_message": "fim-message.txt",
+  "fim_sent_to": [
+    "/root/gene11_admit_j1",
+    "/root/gene11_admit_j2"
+  ],
+  "followup_results": "All 8 block deliveries and 2 FIM deliveries returned without error",
+  "host_payload_attestation": false,
+  "FIM_B1_sent": false,
+  "criterion_cell_decisions": 0
+}

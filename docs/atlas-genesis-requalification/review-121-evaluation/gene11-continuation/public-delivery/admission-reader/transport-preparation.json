@@ -1,0 +1,45 @@
+{
+  "execution_id": "gene11-continuation",
+  "unit": "B1.ADMISSION-READER",
+  "freeze_commit": "51ea00880f4337239778ffcc5b756d58f41b416d",
+  "packet_bytes": 70462,
+  "packet_sha256": "c0cb6fb37fda7aef5515d941270e82ba7aacd679acca0974d26b9db3a03769d1",
+  "all_13_literals_match_original_sources": true,
+  "blocks_reconstruct_packet": true,
+  "rows": [
+    {
+      "block": 1,
+      "local_message_file": "block-001-message.txt",
+      "local_message_bytes": 22638,
+      "local_message_sha256": "0430ec9425dc0ba3402fc21e5195d30e7b33c12ac02a904a3310ac9966464d1f",
+      "frozen_block_sha256": "003d8fb444510b085ecde7150e7c1614ffd4866ba45d72be32b18b7d80c26b97",
+      "host_payload_attestation": false
+    },
+    {
+      "block": 2,
+      "local_message_file": "block-002-message.txt",
+      "local_message_bytes": 22581,
+      "local_message_sha256": "d843ae2307d81a32aaf4ce0cf65c3244cd022a6b603be6d37e589e5f0b27bd95",
+      "frozen_block_sha256": "bcf9a4f8cf9f8845ff4a4e25a6240b20852c3e2a7180a9c35196a5bb401c1612",
+      "host_payload_attestation": false
+    },
+    {
+      "block": 3,
+      "local_message_file": "block-003-message.txt",
+      "local_message_bytes": 22654,
+      "local_message_sha256": "b7568f498f6fad5305bbea87e7f0e0b5e3025a9257723ffc3dc0422f89a1ee8b",
+      "frozen_block_sha256": "98adf6938f31f33eec8881eb953be443ef14eb2cb1d74b2bd1f8f63d83a3f431",
+      "host_payload_attestation": false
+    },
+    {
+      "block": 4,
+      "local_message_file": "block-004-message.txt",
+      "local_message_bytes": 5241,
+      "local_message_sha256": "540f54ce185b15382c7a2a7652007f0e12e9b0d83fb7d7fb147560ae350c7494",
+      "frozen_block_sha256": "a37e03d858fd1808cbac1fe0d506966a1df28eb60b37edcb23a9b50a726cf635",
+      "host_payload_attestation": false
+    }
+  ],
+  "state": "LOCAL_REPRESENTATION_READY_NOT_YET_SENT",
+  "host_payload_attestation": false
+}

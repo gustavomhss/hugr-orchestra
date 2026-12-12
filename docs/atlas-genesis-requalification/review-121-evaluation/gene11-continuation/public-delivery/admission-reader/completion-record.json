@@ -1,0 +1,30 @@
+{
+  "unit": "B1.ADMISSION-READER",
+  "state": "DELIVERY_AND_AUTHOR_SUBSCOPE_RESPONSES_COMPLETE",
+  "freeze": "51ea00880f4337239778ffcc5b756d58f41b416d",
+  "recorded_at_utc": "2026-12-12T02:18:54.334071+00:00",
+  "delivery_record": "delivery-record-before-response.json",
+  "responses": [
+    {
+      "reviewer": "/root/gene11_admit_j1",
+      "file": "j1-response-original.md",
+      "bytes": 8812,
+      "local_sha256": "829e1f02cd957384617319d1c2c058eb1f4e91d11d49035ad383db738a202e38",
+      "source": "collaboration.list_agents actual completed author text, saved by custodian",
+      "appended_file_terminal_newline": true
+    },
+    {
+      "reviewer": "/root/gene11_admit_j2",
+      "file": "j2-response-original.md",
+      "bytes": 8425,
+      "local_sha256": "844edf97351553cb8c6f9712739f36907fc2ca628d99d94c80a9f09e721807d0",
+      "source": "collaboration.list_agents actual completed author text, saved by root",
+      "appended_file_terminal_newline": true
+    }
+  ],
+  "format": "Authored prose requested by frozen unit; no additional response schema imposed.",
+  "criterion_cell_decisions": 0,
+  "FIM_B1_sent": false,
+  "host_payload_attestation": false,
+  "open_requests": "See original responses; no requests/opinions crossed between reviewers."
+}
