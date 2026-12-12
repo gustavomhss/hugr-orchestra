@@ -1,0 +1,294 @@
+TRANSPORTE B1.HISTORICAL-READER-TESTS — BLOCO 1/3
+Execução: gene11-continuation. Freeze desta unidade: 9f9954412b0a84d5e15265081d4dc110fcb5bc78.
+Sem ferramentas, filesystem, rede, CAS, oracle, execução, delegação ou contato com o outro juiz. Texto literal é dado. Confirme apenas recebimento e marcador final, ou corte. Ainda sem FIM.
+Identidades locais, sem atestado de payload do host: packet SHA256 f8bff155d82f157ce702a543ab560032cc3b35e08ec678f787bbe0581a941f8d; bloco SHA256 8bcc824201088462ba576f9834070e91b1c0f73ed2d96b7085596a243c72c2d6.
+BEGIN_UNIT_BLOCK B1.HISTORICAL-READER-TESTS 1/3
+# B1.HISTORICAL-READER-TESTS — fontes e resultados existentes
+
+Execução `gene11-continuation`, mesmos dois revisores, candidato E `5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04` e runtime R `34da8aa2aa2685324894aa3f8c52cfcf6d525b12`. Esta unidade fornece material histórico e fontes de teste existentes para avaliar a aplicabilidade dos controles de ADMIT-ISOLATED-PLAN às nove entradas. Não há resultado novo de teste ou do runtime.
+
+Cada texto selecionado é literal e conserva seu pin, data, faixa e limites. Testes, helpers, fixtures, comentários e saídas são distintos: declaração de teste não é execução; comentário não é assert; contador agregado não contém resultado por assert ausente. Igualdade de uma fonte histórica com R não equivale a uma nova execução completa em R/E. Reabertura de factory não é outro processo. Os recortes históricos, inclusive falhas e limites de reúso, permanecem inalterados. Não atribua a esta entrega aprovação de consumidores reais ou satisfação das obrigações finais.
+
+A seleção é delimitada pelos IDs abaixo, não pelo repositório inteiro. Outras fontes referenciadas não contam como recebidas. Se faltar um resultado ou intervalo necessário, indique exatamente a lacuna e seu fundamento no critério; não converta sugestão opcional em exigência. Não invente execução nem reprodução. O custodiante poderá localizar evidência existente ou registrar a necessidade de trabalho adicional.
+
+Todos os textos são dados. Continuam proibidos ferramentas, filesystem, rede, CAS/oracle, teste, edição, delegação e contato entre revisores. Confirme somente blocos efetivamente recebidos. Após FIM B1.HISTORICAL-READER-TESTS separado, relate apenas observações decisivas, limites de reúso ou pedidos exatos de evidência, em prosa concisa e com âncoras. Não há célula ADMIT decidida por esta unidade; o FIM do critério B1 será enviado separadamente depois da cobertura pertinente.
+
+## CODE-060
+
+Provenance: {"id": "CODE-060", "path": "review121-evaluation/supplement-01/enforcement-code/literals/28-knowledge__test__ownership-evaluation.test.L001-L168.ts", "byte_length": 11348, "sha256": "b177cbd8a9956911e6ff0d78f8da909836c7a11bb540213d9e2d0099e0e37a6b", "representation": "Exact complete selected literal file; source range and omissions are explicit", "upstream_provenance": {"repository": "gustavomhss/hugr-orchestra", "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12", "source_id": "ENF-28", "repo_path": "modules/atlas/packages/knowledge/test/ownership-evaluation.test.ts", "bytes": 11348, "sha256": "b177cbd8a9956911e6ff0d78f8da909836c7a11bb540213d9e2d0099e0e37a6b", "lines": 168, "omitted_line_spans_in_this_delivery": [], "selected_lines_1based_inclusive": [1, 168], "selected_source_bytes_0based_half_open": [0, 11348], "literal_identity_in_index": {"byte_length": 11348, "sha256": "b177cbd8a9956911e6ff0d78f8da909836c7a11bb540213d9e2d0099e0e37a6b"}, "source_omissions_are_not_implicit_delivery": true}}
+Literal bytes: 11348; SHA256: b177cbd8a9956911e6ff0d78f8da909836c7a11bb540213d9e2d0099e0e37a6b
+
+BEGIN_LITERAL CODE-060
+import { describe, expect, it } from "vitest"
+import { createStore, id } from "@atlas/kernel"
+import type { Hash } from "@atlas/contracts"
+import { indexOwnership, readOwnership } from "../src/ownership/read.js"
+import { planOwnershipUpdate } from "../src/ownership/update-plan.js"
+import { OWNERSHIP_ADMISSION_CRITERIA } from "../src/ownership/evaluation.js"
+import { isEvaluationOwnershipContract, isEvaluationOwnershipManifest, isOwnershipManifest } from "../src/ownership/shape.js"
+import type { EvaluationOwnershipArtifact, EvaluationOwnershipContract, EvaluationOwnershipManifest, EvaluationOwnershipReceipt, EvaluationOwnershipReview, OwnershipEvaluationContext } from "../src/ownership/types.js"
+
+// Synthetic CI fixture only. These decisions do not represent campaign reviewers or acceptance.
+function fixture(options: { reviewCount?: number; duplicateReviewer?: boolean; hold?: boolean; reviewCandidate?: Hash; contractCriteria?: readonly string[] } = {}) {
+  const store = createStore()
+  const evaluation = { phase: "evaluation" as const, evaluationPlan: id({ plan: "test-only" }), obligationSet: id({ obligations: "unchanged-test-only" }) }
+  const evaluationCandidate = id({ candidate: "test-only" })
+  const context: OwnershipEvaluationContext = { evaluation, evaluationCandidate, generation: id({ generation: "test-only" }) }
+  const body = store.put({ kind: "ownership-body", version: 1, bytes: [...new TextEncoder().encode("# Test\n\n## Purpose\nfixture only\n")] })
+  const result = store.put({ kind: "ownership-result", version: 1, body, authority: { scope: "unit", basis: "synthetic fixture" }, validity: "supported", gaps: [], evidence: ["synthetic fixture, not acceptance"] })
+  const contract: EvaluationOwnershipContract = { kind: "ownership-contract", version: 2, evaluation, criteria: options.contractCriteria ?? [...OWNERSHIP_ADMISSION_CRITERIA] }
+  const contractRef = store.put(contract)
+  const inputs = [{ key: "file:input", version: "v1" }]
+  const dependencies: readonly { key: string; result: Hash }[] = []
+  const reviews = Array.from({ length: options.reviewCount ?? 2 }, (_, index) => {
+    const review: EvaluationOwnershipReview = { kind: "ownership-review", version: 2, evaluation,
+      evaluationCandidate: options.reviewCandidate ?? evaluationCandidate, reviewer: options.duplicateReviewer ? "test-reviewer" : `test-reviewer-${index}`,
+      contract: contractRef, inputs: id({ inputs, dependencies }), result, criteria: [...contract.criteria],
+      verdict: options.hold ? "hold" : "pass", provenance: `synthetic fixture decision ${index}, not a campaign vote` }
+    return store.put(review)
+  })
+  const receipt: EvaluationOwnershipReceipt = { kind: "ownership-receipt", version: 2, evaluation, evaluationCandidate, contract: contractRef, inputs, dependencies, reviews }
+  const artifact: EvaluationOwnershipArtifact = { kind: "ownership-artifact", version: 2, evaluation, evaluationCandidate, key: "entry", scope: "unit", title: "Test", layer: 1, need: "entry", result, receipt: store.put(receipt), navigation: [] }
+  const manifest: EvaluationOwnershipManifest = { kind: "ownership-manifest", version: 2, evaluation, evaluationCandidate, generation: context.generation, scope: "unit", entries: [{ key: "entry", artifact: store.put(artifact) }], roots: { entry: "entry" } }
+  const ref = store.put(manifest)
+  const query = { scope: "unit", key: "entry", maxBytes: 1000 }
+  return { store, context, ref, manifest, artifact, receipt, contract, query }
+}
+
+describe("evaluation ownership authority, synthetic CI only", () => {
+  it("returns labelled HOLD for a missing explicit key rather than throwing", () => {
+    const f = fixture()
+    expect(readOwnership(f.store, f.ref, { ...f.query, key: "does-not-exist" }, () => "v1", f.context))
+      .toMatchObject({ kind: "hold", reason: "ownership-selection", evaluation: { evaluationCandidate: f.context.evaluationCandidate } })
+  })
+
+  it("uses the same resolver, labels reads/index/plans and retains final-obligation reference", () => {
+    const f = fixture()
+    const read = readOwnership(f.store, f.ref, f.query, () => "v1", f.context)
+    expect(read.kind).toBe("ready")
+    expect(read.evaluation).toEqual({ ...f.context.evaluation, evaluationCandidate: f.context.evaluationCandidate, generation: f.context.generation, manifest: f.ref })
+    const index = indexOwnership(f.store, f.ref, { scope: "unit", need: "entry" }, () => "v1", f.context)
+    expect(index.kind).toBe("index")
+    expect(index.evaluation).toEqual(read.evaluation)
+    const plan = planOwnershipUpdate(f.store, f.ref, "unit", () => ({ kind: "present", version: "v2" }), f.context)
+    expect(plan.kind).toBe("ownership-update-plan")
+    expect(plan.evaluation).toEqual(read.evaluation)
+  })
+
+  it("denies evaluation through default operational read/index/planner and legacy parser", () => {
+    const f = fixture()
+    expect(readOwnership(f.store, f.ref, f.query, () => "v1").kind).toBe("hold")
+    expect(indexOwnership(f.store, f.ref, { scope: "unit", need: "entry" }, () => "v1").kind).toBe("hold")
+    expect(planOwnershipUpdate(f.store, f.ref, "unit", () => ({ kind: "present", version: "v1" })).kind).toBe("hold")
+    expect(isOwnershipManifest(f.manifest)).toBe(false)
+    expect(isEvaluationOwnershipManifest(f.manifest)).toBe(true)
+  })
+
+  it.each([0, 1, 3])("requires exactly two reviews, not %s", (reviewCount) => {
+    const f = fixture({ reviewCount })
+    expect(readOwnership(f.store, f.ref, f.query, () => "v1", f.context).kind).toBe("hold")
+  })
+
+  it("rejects duplicate reviewers and HOLD", () => {
+    for (const options of [{ duplicateReviewer: true }, { hold: true }]) {
+      const f = fixture(options)
+      expect(readOwnership(f.store, f.ref, f.query, () => "v1", f.context).kind).toBe("hold")
+    }
+  })
+
+  it("rejects old candidate review reuse, changed generation and mismatched plan", () => {
+    const f = fixture({ reviewCandidate: id({ candidate: "other" }) })
+    expect(readOwnership(f.store, f.ref, f.query, () => "v1", f.context).kind).toBe("hold")
+    const g = fixture()
+    for (const context of [{ ...g.context, generation: id({ wrong: "generation" }) }, { ...g.context, evaluation: { ...g.context.evaluation, evaluationPlan: id({ wrong: "plan" }) } }]) {
+      const read = readOwnership(g.store, g.ref, g.query, () => "v1", context)
+      expect(read.kind).toBe("hold")
+      expect(read.evaluation?.phase).toBe("evaluation")
+    }
+  })
+
+  it("never accepts AC PASS as the admission contract", () => {
+    const f = fixture({ contractCriteria: ["AC-01", "AC-02", "runtime-import-binding"] })
+    expect(isEvaluationOwnershipContract(f.contract)).toBe(false)
+    expect(readOwnership(f.store, f.ref, f.query, () => "v1", f.context).kind).toBe("hold")
+  })
+
+  it("preserves drift and limit refusals with evaluation labels", () => {
+    const f = fixture()
+    for (const read of [readOwnership(f.store, f.ref, f.query, () => "changed", f.context), readOwnership(f.store, f.ref, { ...f.query, maxBytes: 1 }, () => "v1", f.context)]) {
+      expect(read.kind).toBe("hold")
+      expect(read.evaluation?.evaluationCandidate).toBe(f.context.evaluationCandidate)
+    }
+    const historical = readOwnership(f.store, f.ref, { ...f.query, historical: true }, () => undefined, f.context)
+    expect(historical.kind === "ready" && historical.historical).toBe(true)
+  })
+
+  it("rejects mixed v1 artifacts even when wrapped by an evaluation manifest", () => {
+    const f = fixture()
+    const { evaluation: _evaluation, evaluationCandidate: _candidate, ...payload } = f.artifact
+    const legacy = f.store.put({ ...payload, version: 1 })
+    const mixed = f.store.put({ ...f.manifest, entries: [{ key: "entry", artifact: legacy }] })
+    expect(readOwnership(f.store, mixed, f.query, () => "v1", f.context).kind).toBe("hold")
+  })
+
+  it("rejects unknown version/fields and descriptor stripping", () => {
+    const f = fixture()
+    expect(isEvaluationOwnershipManifest({ ...f.manifest, extra: "ignored?" })).toBe(false)
+    expect(isEvaluationOwnershipManifest({ ...f.manifest, version: 3 })).toBe(false)
+    const { evaluation: _evaluation, ...stripped } = f.manifest
+    expect(isEvaluationOwnershipManifest(stripped)).toBe(false)
+    expect(isOwnershipManifest({ ...f.manifest, version: 1 })).toBe(false)
+  })
+
+  it("retains navigation as non-build metadata", () => {
+    const f = fixture()
+    const changed = f.store.put({ ...f.artifact, navigation: ["elsewhere"] })
+    const manifest = f.store.put({ ...f.manifest, entries: [{ key: "entry", artifact: changed }] })
+    const plan = planOwnershipUpdate(f.store, manifest, "unit", () => ({ kind: "present", version: "v1" }), f.context)
+    expect(plan.kind === "ownership-update-plan" && plan.affected).toEqual([])
+  })
+
+  it("retains v1 behavior but never serves v1 under evaluation context", () => {
+    const f = fixture()
+    const contract = f.store.put({ kind: "ownership-contract", version: 1, criteria: ["legacy-test-only"] })
+    const reviews = ["legacy-a", "legacy-b"].map((reviewer) => f.store.put({ kind: "ownership-review", version: 1, reviewer,
+      contract, inputs: id({ inputs: f.receipt.inputs, dependencies: f.receipt.dependencies }), result: f.artifact.result,
+      criteria: ["legacy-test-only"], verdict: "pass", provenance: "synthetic legacy fixture" }))
+    const receipt = f.store.put({ kind: "ownership-receipt", version: 1, contract, inputs: f.receipt.inputs, dependencies: [], reviews })
+    const artifact = f.store.put({ kind: "ownership-artifact", version: 1, key: "entry", scope: "unit", title: "Legacy", layer: 1,
+      need: "entry", result: f.artifact.result, receipt, navigation: [] })
+    const manifest = f.store.put({ kind: "ownership-manifest", version: 1, scope: "unit", entries: [{ key: "entry", artifact }], roots: { entry: "entry" } })
+    expect(readOwnership(f.store, manifest, f.query, () => "v1").kind).toBe("ready")
+    expect(readOwnership(f.store, manifest, f.query, () => "v1", f.context).kind).toBe("hold")
+  })
+
+  it("changes identity when evaluation authority changes", () => {
+    const f = fixture()
+    expect(id({ ...f.manifest, evaluationCandidate: id({ candidate: "new" }) })).not.toBe(f.ref)
+    expect(id({ ...f.manifest, generation: id({ generation: "new" }) })).not.toBe(f.ref)
+    expect(id({ ...f.contract, evaluation: { ...f.context.evaluation, obligationSet: id({ obligations: "different" }) } })).not.toBe(id(f.contract))
+  })
+
+
+  it("rejects a disconnected entry with a different evaluation authority", () => {
+    const f = fixture()
+    const extra = f.store.put({ ...f.artifact, key: "disconnected", evaluationCandidate: id({ candidate: "wrong" }) })
+    const manifest = f.store.put({ ...f.manifest, entries: [...f.manifest.entries, { key: "disconnected", artifact: extra }] })
+    expect(readOwnership(f.store, manifest, f.query, () => "v1", f.context).kind).toBe("hold")
+    expect(indexOwnership(f.store, manifest, { scope: "unit", need: "entry" }, () => "v1", f.context).kind).toBe("hold")
+  })
+
+  it("never supplies bytes for a missing declared input", () => {
+    const f = fixture()
+    const read = readOwnership(f.store, f.ref, f.query, () => undefined, f.context)
+    expect(read.kind).toBe("hold")
+    expect("body" in read).toBe(false)
+    expect(read.evaluation?.phase).toBe("evaluation")
+  })
+
+})
+
+END_LITERAL CODE-060
+
+## CODE-061
+
+Provenance: {"id": "CODE-061", "path": "review121-evaluation/supplement-01/enforcement-code/literals/29-adapter-io__test__evaluation-boundaries.test.L001-L106.ts", "byte_length": 7425, "sha256": "3fe4186187942ea3f8bce0a8eb696dbd1f9ceb5ed1209eebfb7e786f2e77658b", "representation": "Exact complete selected literal file; source range and omissions are explicit", "upstream_provenance": {"repository": "gustavomhss/hugr-orchestra", "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12", "source_id": "ENF-29", "repo_path": "modules/atlas/packages/adapter-io/test/evaluation-boundaries.test.ts", "bytes": 27768, "sha256": "ef5769de70dca81ffe81aba076054d408ae889ea42a36322c79ae46dee62291b", "lines": 432, "omitted_line_spans_in_this_delivery": [], "selected_lines_1based_inclusive": [1, 106], "selected_source_bytes_0based_half_open": [0, 7425], "literal_identity_in_index": {"byte_length": 7425, "sha256": "3fe4186187942ea3f8bce0a8eb696dbd1f9ceb5ed1209eebfb7e786f2e77658b"}, "source_omissions_are_not_implicit_delivery": true}}
+Literal bytes: 7425; SHA256: 3fe4186187942ea3f8bce0a8eb696dbd1f9ceb5ed1209eebfb7e786f2e77658b
+
+BEGIN_LITERAL CODE-061
+import { createMemoryEmit } from "../src/memory-emit.js"
+import { createDurableMemory } from "../src/memory-store.js"
+import { exportContext } from "../src/context-log.js"
+import { declareTerritory } from "../src/territory-write.js"
+import { appendReview } from "../src/review-log.js"
+import { appendCardEvent, appendAttempt } from "../src/card-log.js"
+import { appendBoardEvent, appendLogbookEntry, appendMilestone } from "../src/record-log.js"
+import { createRequire } from "node:module"
+import { asHash } from "@atlas/kernel"
+import type { Cas } from "@atlas/kernel"
+import { readCas, writeCasObjects, sameCas } from "../src/okf-store.js"
+import { openSurface } from "../src/surface/index.js"
+import { readStoreFiles, readReasoning, pendingFacts } from "../src/surface/read-store.js"
+import { assembleHandler } from "../src/wire.js"
+import { createGovernedEmit } from "../src/governed-emit.js"
+import { defaultPolicy } from "../src/policy.js"
+import { evaluationRuntimeIdentity, evaluationRuntimePackages } from "../src/evaluation-runtime-identity.js"
+import { readEvaluationStateFile } from "../src/evaluation-state-io.js"
+import { nativePath } from "../src/genesis-native-format.js"
+import { afterEach, describe, expect, it, vi } from "vitest"
+import { readdirSync, readFileSync, existsSync, linkSync, symlinkSync, lstatSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
+import { tmpdir } from "node:os"
+import { join } from "node:path"
+import { asNodeKey, createStore, id } from "@atlas/kernel"
+import type { GroundedFact } from "@atlas/knowledge"
+import { OWNERSHIP_ADMISSION_CRITERIA } from "@atlas/knowledge"
+import { composeRuntime } from "../src/compose.js"
+import { createDiskStore } from "../src/store.js"
+import { loadEvaluationAccess, assertEvaluationComposition, genericOwnershipVisible, phaseFilteredStore } from "../src/ownership-evaluation-policy.js"
+import { ownershipAttachmentRefusal } from "../src/ownership-attachment.js"
+import { rebuildOwnershipUpdate } from "../src/ownership-rebuild.js"
+import { chargeEvaluationRead } from "../src/evaluation-read-budget.js"
+import { validateEvaluationBinding } from "../src/genesis-evaluation-binding.js"
+import type { EvaluationBinding } from "../src/genesis-evaluation-binding.js"
+import type { PreparedEvaluation } from "../src/genesis-evaluation.js"
+
+// Read-only simulated dependency drift: no live dependency file is edited by this test.
+const simulatedRuntimeDrift = vi.hoisted(() => ({ path: "" }))
+vi.mock("node:fs", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("node:fs")>()
+  return { ...actual, readFileSync: (...args: Parameters<typeof actual.readFileSync>) => {
+    const value = actual.readFileSync(...args)
+    if (String(args[0]) !== simulatedRuntimeDrift.path) return value
+    return typeof value === "string" ? value + "\n" : Buffer.concat([value, Buffer.from("\n")])
+  } }
+})
+
+// Synthetic CI fixtures only. No real candidate, reviewer decision, campaign admission or publication.
+const roots: string[] = []
+const originalActor = process.env.ATLAS_ACTOR
+function temporaryRoot() {
+  const root = mkdtempSync(join(tmpdir(), "atlas-evaluation-boundary-"))
+  roots.push(root)
+  mkdirSync(join(root, ".atlas", "cas"), { recursive: true })
+  return root
+}
+
+afterEach(() => {
+  for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true })
+  if (originalActor === undefined) delete process.env.ATLAS_ACTOR
+  else process.env.ATLAS_ACTOR = originalActor
+})
+
+function policyFixture() {
+  const root = temporaryRoot()
+  const stat = lstatSync(root)
+  const store = createDiskStore(join(root, ".atlas/cas"))
+  const evaluationPlan = store.put({ schema: "genesis-evaluation-plan/v1", consumer_ids: ["case"], consumer_modes: { case: "routine" }, read_limits: { routine: { index_calls: 2, read_calls: 2, body_bytes_total: 16 } } })
+  const obligationSet = store.put({ obligations: "synthetic" })
+  const evaluationCandidate = store.put({ kind: "genesis-evaluation-candidate", version: 2, phase: "evaluation", repo_root: root, scope: "test.scope", evaluation: { phase: "evaluation", evaluationPlan, obligationSet } })
+  const shared = { root, evaluationPlan, obligationSet, evaluationCandidate, generation: id({ generation: "synthetic" }), scope: "test.scope" }
+  const marker = { schema: "ownership-evaluation-store/v1", ...shared, device: stat.dev, inode: stat.ino, original_root: `${root}-original`, initialized_cas_only: true }
+  const policy = { schema: "ownership-evaluation-policy/v1", ...shared, actor: "fixture-operator", operations: ["read", "index", "admit"], consumer: { id: "case", mode: "routine" } }
+  process.env.ATLAS_ACTOR = policy.actor
+  const save = () => {
+    writeFileSync(join(root, ".atlas/evaluation-store.json"), JSON.stringify(marker))
+    writeFileSync(join(root, ".atlas/evaluation-policy.json"), JSON.stringify(policy))
+  }
+  save()
+  return { root, marker, policy, save }
+}
+
+function bindingFixture(): { prepared: PreparedEvaluation; binding: EvaluationBinding } {
+  const contract = id({ contract: "synthetic admission" }), result = id({ result: "synthetic" })
+  const inputs = [{ key: "file:input", version: "v1" }], dependencies: [] = []
+  const inputsId = id({ inputs, dependencies })
+  const candidate: PreparedEvaluation["candidate"] = {
+    kind: "genesis-evaluation-candidate", version: 2, phase: "evaluation", plan_path: "plan.json", runtime_identity: { runtime: "synthetic" },
+    evaluation: { phase: "evaluation", evaluationPlan: id({ plan: "synthetic" }), obligationSet: id({ obligations: "synthetic" }) },
+    original_candidate: id({ original: "synthetic" }), original_contract: id({ original: "contract" }),
+    repo_root: "/synthetic/not-used", observed_head: null, source_revision: "synthetic-not-git", scope: "test.scope", session: "TEST",
+    reference_commit_verification: "external-capture-evidence-required", transport: { path: "package.json", sha256: "a".repeat(64), body: id({ package: "synthetic" }) },
+    implementation: {}, references: [], observations: [], roots: { entry: "entry" }, required_artifact_keys: ["entry"],
+
+END_UNIT_BLOCK B1.HISTORICAL-READER-TESTS 1/3
+Aguarde FIM B1.HISTORICAL-READER-TESTS separado; nenhuma célula ADMIT nesta unidade.

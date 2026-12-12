@@ -1,0 +1,66 @@
+{
+  "unit": "B1.MAINTENANCE-IMPLEMENTATION",
+  "freeze": "1b4ee507ac1d4c3ca21969bffa235d1f6bdd26de",
+  "state": "BOTH_ALL_BLOCKS_ACKNOWLEDGED_CRITERION_OPEN",
+  "recorded_at_utc": "2026-12-12T03:12:03.696736+00:00",
+  "common_messages": [
+    {
+      "path": "block-001-message.txt",
+      "bytes": 22692,
+      "sha256": "a9e7ceeab17299354e6e94653ea735f12c4942a4edf53747c0e7ec252c9f02bd"
+    },
+    {
+      "path": "block-002-message.txt",
+      "bytes": 22642,
+      "sha256": "bec8e48d5518af4df368efe1cae70fe5bcbf89f0fec05992b55dd6fb7b84c344"
+    },
+    {
+      "path": "block-003-message.txt",
+      "bytes": 13298,
+      "sha256": "cbb8d62ef6cae3f08f4b45165283233572eca735fd14a57d8b89205ae05d3634"
+    }
+  ],
+  "acknowledgments": {
+    "j1": [
+      {
+        "path": "j1-ack-block-001.md",
+        "bytes": 286,
+        "local_sha256": "a0ea24be38f25b9482c35d226a9b6316b610d7ed9ec51ca741fc3d133df043b5"
+      },
+      {
+        "path": "j1-ack-block-002.md",
+        "bytes": 311,
+        "local_sha256": "77dfc505e797ddd93a2c923f99600b63386cc29543075506987016b37ac7ca58"
+      },
+      {
+        "path": "j1-ack-block-003.md",
+        "bytes": 342,
+        "local_sha256": "fa5d1d63d42c7535e0d6f9202547a8c57928c19d4ee623801dff400cc4e53341"
+      }
+    ],
+    "j2": [
+      {
+        "path": "j2-ack-block-001.md",
+        "bytes": 234,
+        "local_sha256": "fab216a4742d0c7d46170cd8828fb71251ac9f26dec96ad98d8b0270c5aae64a"
+      },
+      {
+        "path": "j2-ack-block-002.md",
+        "bytes": 250,
+        "local_sha256": "124913dfd7fe7eab09ed18303f69e0a021fd68b28cb7fbfd6503c94efd8333a8"
+      },
+      {
+        "path": "j2-ack-block-003.md",
+        "bytes": 175,
+        "local_sha256": "ea1d4373b314268990ec2f0821a9491547f782e61628bb91281680706c6d2783"
+      }
+    ]
+  },
+  "ack_origin": "Actual collaboration.list_agents author completions saved by custodian before next followup",
+  "cadence_note_freeze": "1017de48912c07cd0e1bafaafe64496bba7b7028",
+  "unit_fim_sent": false,
+  "unit_report_deferred_until_FIM_B1": true,
+  "FIM_B1_sent": false,
+  "host_payload_attestation": false,
+  "final_cells": 0
+}

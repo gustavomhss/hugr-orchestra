@@ -1,0 +1,42 @@
+{
+  "unit": "B1.HISTORICAL-LIFECYCLE-TESTS",
+  "freeze": "9f9954412b0a84d5e15265081d4dc110fcb5bc78",
+  "state": "PREPARED_NOT_YET_SENT",
+  "recorded_at_utc": "2026-12-12T02:14:26.518439+00:00",
+  "packet_bytes": 60607,
+  "packet_sha256": "f2627051bd21a11a65f83703c2d6e5480ce9501fe05033bbe0459758d97c3c15",
+  "source_literals_match": true,
+  "blocks_reconstruct_packet": true,
+  "sections": [
+    "CODE-064",
+    "CODE-065",
+    "CODE-066",
+    "CODE-067",
+    "CODE-068",
+    "CODE-069"
+  ],
+  "messages": [
+    {
+      "path": "block-001-message.txt",
+      "bytes": 22723,
+      "sha256": "1db530bf01e0e6d83b1c912663d2c636980d88d79f2204501d0b8543234f78ee"
+    },
+    {
+      "path": "block-002-message.txt",
+      "bytes": 22399,
+      "sha256": "57fc0d54236c2eb20eb75435cfdc14294dd9b9151e68d0f60e0b66ae6c332387"
+    },
+    {
+      "path": "block-003-message.txt",
+      "bytes": 17732,
+      "sha256": "f1044e2e9c734755551e4e896ee6449be979a269d7c2419f9ba4215297766ca4"
+    }
+  ],
+  "fim": {
+    "path": "fim-message.txt",
+    "sha256": "e9aeeb744316b01597dd8e1b0d6ec510d19e157569c20034bf98d49cd660690e"
+  },
+  "host_payload_attestation": false,
+  "product_code_executed": false,
+  "final_cells": 0
+}

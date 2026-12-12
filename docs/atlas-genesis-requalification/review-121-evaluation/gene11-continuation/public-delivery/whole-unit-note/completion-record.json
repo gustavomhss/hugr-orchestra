@@ -1,0 +1,30 @@
+{
+  "state": "BOTH_ACKNOWLEDGED",
+  "source_freeze": "386a8e80f5c0dc0cb08887ecf8e89b5e474eae8d",
+  "recorded_at_utc": "2026-12-12T03:33:09.975261+00:00",
+  "actual_message": {
+    "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/whole-unit-note/message.txt",
+    "bytes": 1945,
+    "local_sha256": "232115ee1c54fa4946b2bf8b3f26e67dddbe278f643aeff7e4461b82967fe932"
+  },
+  "recipients": [
+    "/root/gene11_admit_j1",
+    "/root/gene11_admit_j2"
+  ],
+  "acks": [
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/whole-unit-note/j1-ack-original.md",
+      "bytes": 469,
+      "local_sha256": "82748f28ab8288749a44946a601794aeea7f2393276d6f5c1b602c19130afdbd"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/whole-unit-note/j2-ack-original.md",
+      "bytes": 257,
+      "local_sha256": "8b69a38ce2e1935fca88007b0574a400ec7bb1a528ac8033fe97904d24e2df05"
+    }
+  ],
+  "ack_origin": "Actual collaboration.list_agents author completions preserved before followup",
+  "host_payload_attestation": false,
+  "FIM_B1_sent": false,
+  "final_cells": 0
+}

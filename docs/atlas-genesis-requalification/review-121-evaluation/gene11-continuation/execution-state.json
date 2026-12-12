@@ -1,10 +1,10 @@
 {
   "schema": "genesis-continuation-state/v1",
-  "recorded_at_utc": "2026-12-12T03:07:17.501334+00:00",
+  "recorded_at_utc": "2026-12-12T03:36:00.657906+00:00",
   "execution_id": "gene11-continuation",
   "repository": "gustavomhss/hugr-orchestra",
   "branch": "genesis-requalification",
-  "previous_head": "ee41610c3e412a2edc7fd702776a1a6aae707e80",
+  "previous_head": "f78383a40112a69ded632084269033dff13af1fe",
   "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
   "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
   "C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
@@ -149,23 +149,21 @@
     "criterion_cell_decisions": 0
   },
   "B1_remaining_transport_units": [
-    "maintenance-implementation",
-    "historical-reader-tests",
-    "historical-lifecycle-tests",
     "historical-runtime-receipts",
     "public-inventory",
     "decision-provenance",
     "construction-readback"
   ],
   "B1_in_progress": {
-    "transport_state": "RESUMED_AFTER_PROGRESS_ACCOUNTING",
-    "replay_export_ui": "COMPLETE_BOTH_ACKNOWLEDGED",
-    "other_writers": "COMPLETE_BOTH_ACKNOWLEDGED",
-    "next_unit": "maintenance-implementation",
+    "transport_state": "REMAINING_B1_WHOLE_UNITS_IN_DELIVERY",
+    "completed_since_other_writers": [
+      "maintenance-implementation",
+      "historical-reader-tests",
+      "historical-lifecycle-tests"
+    ],
+    "next_unit": "historical-runtime-receipts",
     "FIM_B1_sent": false,
-    "criterion_cell_decisions": 0,
-    "current_unit": "maintenance-implementation",
-    "resumed_by": "same public custodian and same reviewer pair"
+    "criterion_cell_decisions": 0
   },
   "construction_readback": {
     "freeze": "ba19263bd53e91116585212b0329e28f292084ed",
@@ -201,5 +199,21 @@
     "global_effort_percent": null,
     "source_note": "progress-accounting.md",
     "reuse_rule": "Review changed claims and affected dependency scope; preserve supported historical content and applicable evidence."
-  }
+  },
+  "user_requested_block": "Block 1: complete isolated admission of the current nine entries; do not run the 14 consumers in this step.",
+  "whole_unit_transport": {
+    "freeze": "386a8e80f5c0dc0cb08887ecf8e89b5e474eae8d",
+    "units_prepared": 24,
+    "replaces_prepared_old_blocks": 83,
+    "maximum_message_bytes": 85378,
+    "literal_sources_unchanged": true,
+    "new_acks_required": true
+  },
+  "closings_prepared": {
+    "freeze": "f78383a40112a69ded632084269033dff13af1fe",
+    "B1": "public-delivery/closing/b1-fim-message.txt",
+    "global": "public-delivery/closing/global-fim-message.txt",
+    "state": "NOT_SENT"
+  },
+  "admission_operation_plan": "block-1-admission-plan.json"
 }

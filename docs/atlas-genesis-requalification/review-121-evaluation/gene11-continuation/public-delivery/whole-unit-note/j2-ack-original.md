@@ -1,0 +1,1 @@
+Nota de transporte por unidade integral recebida. Registrado o formato `BEGIN_WHOLE_UNIT` / `END_WHOLE_UNIT` a partir de B1.HISTORICAL-RUNTIME-RECEIPTS, com FIM B1 e FIM global separados e sem relatórios por pequena unidade. Nenhum corte visível na nota.

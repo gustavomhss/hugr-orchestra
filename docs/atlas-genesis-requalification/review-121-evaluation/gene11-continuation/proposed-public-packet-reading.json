@@ -1,0 +1,308 @@
+{
+  "schema": "genesis.proposed-public-packet-reading/v1",
+  "authorization": "PENDING_USER_DECISION_NOT_EFFECTIVE",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "reviewers": [
+    "/root/gene11_admit_j1",
+    "/root/gene11_admit_j2"
+  ],
+  "original_rule": {
+    "repository_commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+    "path": ".orchestra/skills/execute-genesis/references/judging.md",
+    "restriction": "Judges do not use tools; root supplies necessary content."
+  },
+  "proposed_exception": "Prospective read-only inspection of the explicitly listed, already frozen public review packets by the same two reviewers. No edit, product execution, test execution, network, delegation, private oracle, CAS body or peer opinion access.",
+  "unchanged": [
+    "Exact candidate and source/runtime identities",
+    "All nine entries and all four mandatory admission criteria",
+    "Same independent pair and existing opinions retained",
+    "Two actual complete final decisions required before admission",
+    "All final campaign obligations retain their own evidence requirements"
+  ],
+  "process_evidence": "Preserve actual tool read paths and outputs; do not claim OS isolation or retroactively relabel earlier no-tool reviews.",
+  "current_permission": "No reviewer tool access granted by this proposal. Continue existing literal delivery until explicit user approval.",
+  "allowed_files": [
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/actual-contract/packet.md",
+      "relative_path": "units/actual-contract/packet.md",
+      "bytes": 3732,
+      "sha256": "6883ae508791a068385f7f85dfa2c29512c63c94309cbc80ffd8636d2e0b6bca"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/admission-reader/packet.md",
+      "relative_path": "units/admission-reader/packet.md",
+      "bytes": 70462,
+      "sha256": "c0cb6fb37fda7aef5515d941270e82ba7aacd679acca0974d26b9db3a03769d1"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/composed-ports/packet.md",
+      "relative_path": "units/composed-ports/packet.md",
+      "bytes": 74683,
+      "sha256": "27bb980b19e2ab8659a317f8210f971e49c551736854b9f744a85080d4f9b90a"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/construction-readback/packet.md",
+      "relative_path": "units/construction-readback/packet.md",
+      "bytes": 84496,
+      "sha256": "cbe6d34ea75da0db5d63f6c7149bc03f05cb87249852d43dc8185b98bee5bb9d"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/decision-provenance/packet.md",
+      "relative_path": "units/decision-provenance/packet.md",
+      "bytes": 59129,
+      "sha256": "f00b72eab982e4492953a17e8625f1640503091069675fb3ecd8be45846a38e4"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/governed-writes/packet.md",
+      "relative_path": "units/governed-writes/packet.md",
+      "bytes": 64107,
+      "sha256": "098f96f98a8610fdf078dd5e0fcbbb609b48c104f225f9fad726bb087c090edd"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/historical-lifecycle-tests/packet.md",
+      "relative_path": "units/historical-lifecycle-tests/packet.md",
+      "bytes": 60607,
+      "sha256": "f2627051bd21a11a65f83703c2d6e5480ce9501fe05033bbe0459758d97c3c15"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/historical-reader-tests/packet.md",
+      "relative_path": "units/historical-reader-tests/packet.md",
+      "bytes": 45909,
+      "sha256": "f8bff155d82f157ce702a543ab560032cc3b35e08ec678f787bbe0581a941f8d"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/historical-runtime-receipts/packet.md",
+      "relative_path": "units/historical-runtime-receipts/packet.md",
+      "bytes": 70196,
+      "sha256": "162cea6f3c8a833019fa76bece1ec361966f77357abfb2a84c14de9dc74fc36b"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/maintenance-implementation/packet.md",
+      "relative_path": "units/maintenance-implementation/packet.md",
+      "bytes": 56385,
+      "sha256": "700946cb92c7fe25878aef9f6695a2f6eda78801cebd783d6939a240ab27feac"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/native-preparation/packet.md",
+      "relative_path": "units/native-preparation/packet.md",
+      "bytes": 52663,
+      "sha256": "8cc71082b1dd54cfb70b79a2d8f3cb8922ea9e973faaab0bea840ac774d41a5c"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/other-writers/packet.md",
+      "relative_path": "units/other-writers/packet.md",
+      "bytes": 58780,
+      "sha256": "140786fb3784d2ee374575e63c4f3b316ef2254e07f1476e4ad0533043380445"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/public-inventory/packet.md",
+      "relative_path": "units/public-inventory/packet.md",
+      "bytes": 44086,
+      "sha256": "5f10a668e539215470dca1d1c4c52b5c7f90287f0dcaa3671c5c10c70e578a80"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/replay-export-ui/packet.md",
+      "relative_path": "units/replay-export-ui/packet.md",
+      "bytes": 57106,
+      "sha256": "bb68656cc2346ad9272b93a3a97a169993d0bece76daa73fd1b1095f6487e6f0"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/semantic-history/packet.md",
+      "relative_path": "units/semantic-history/packet.md",
+      "bytes": 75112,
+      "sha256": "659857e2ae4c3006b098994a4f83d69bdcff9091ed67781a5b0c3e75d1bb02f9"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/shape-state/packet.md",
+      "relative_path": "units/shape-state/packet.md",
+      "bytes": 28915,
+      "sha256": "7f52fa57e4d6b5f45bc3db79fe937cb2fe9dda733e7d397594d96ec835a1e6a4"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/source-bindings-01/packet.md",
+      "relative_path": "units/source-bindings-01/packet.md",
+      "bytes": 67453,
+      "sha256": "8b78a0cb680b940a9d4772f8ef7f9dd5f8f76cc581de9385ed2739057d50f784"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/source-bindings-02/packet.md",
+      "relative_path": "units/source-bindings-02/packet.md",
+      "bytes": 67463,
+      "sha256": "e85ebf68d582eceb6d785af8e2d06d3233138fc668636e8c6284a47b1c72c87f"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/source-bindings-03/packet.md",
+      "relative_path": "units/source-bindings-03/packet.md",
+      "bytes": 67465,
+      "sha256": "2806e7c629d930ddfdcfc12f0f9c2fcd6f39f056c7d33316b52ae20b46049e61"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/source-bindings-04/packet.md",
+      "relative_path": "units/source-bindings-04/packet.md",
+      "bytes": 67465,
+      "sha256": "eb072e3dbb54693df14a90cf027b3547b50274ed9aeb160f4af8e81e27b5ac0b"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/source-bindings-05/packet.md",
+      "relative_path": "units/source-bindings-05/packet.md",
+      "bytes": 13467,
+      "sha256": "14bfc4b6b8e2a87aac39b10a607505481e60972556711c71f9df7876a9b8101d"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/source-capture-01/packet.md",
+      "relative_path": "units/source-capture-01/packet.md",
+      "bytes": 67577,
+      "sha256": "bec0b64250b9ee70f2abaa08ea953bf3057fecebfed09eb5542496285d9d7b9d"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/source-capture-02/packet.md",
+      "relative_path": "units/source-capture-02/packet.md",
+      "bytes": 67587,
+      "sha256": "78886a2a4a814c6d248bf96b0ff72148041d7c5447b6fe9238a729b19c5452e3"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/source-capture-03/packet.md",
+      "relative_path": "units/source-capture-03/packet.md",
+      "bytes": 53477,
+      "sha256": "ed48dce757b40dacd464fe348e69f93e08c370c1eea7ea669477915d444f4f97"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/source-capture-method/packet.md",
+      "relative_path": "units/source-capture-method/packet.md",
+      "bytes": 24316,
+      "sha256": "af993691fa2cb0389ededea14c4e8f3bca5cfcf6210a23277945c7edbb6514e0"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/transform-assembly-source/packet.md",
+      "relative_path": "units/transform-assembly-source/packet.md",
+      "bytes": 37655,
+      "sha256": "dcef2ad27f76bb934b574e9649429203d519e4f204d5b28b1a25903f3ddc4b65"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/transform-bodies/packet.md",
+      "relative_path": "units/transform-bodies/packet.md",
+      "bytes": 74978,
+      "sha256": "f13ea88d166044067d5ab169e3db37e967b7e0f256ee863d2d1962a5cc3ef19c"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/transform-method/packet.md",
+      "relative_path": "units/transform-method/packet.md",
+      "bytes": 28333,
+      "sha256": "00bd9a786b078111bd681d0dc5e5a1ab15f1868a646bc40011045e0edf9b68f9"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/transform-representation/packet.md",
+      "relative_path": "units/transform-representation/packet.md",
+      "bytes": 74481,
+      "sha256": "cf337456aceded3e3b37f1be49ae5a124d1a6d16920dde3876e4e40cc983e3f2"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/transform-results-01/packet.md",
+      "relative_path": "units/transform-results-01/packet.md",
+      "bytes": 67699,
+      "sha256": "182d6f534909679ec69e39463d899431e5fe03eb2dd51b1be98203af8d6f57d6"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/transform-results-02/packet.md",
+      "relative_path": "units/transform-results-02/packet.md",
+      "bytes": 67709,
+      "sha256": "7f79893d24f9be7e456cb8004abb22ed5568ff5033752ff8c9b0ada743c46223"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/transform-results-03/packet.md",
+      "relative_path": "units/transform-results-03/packet.md",
+      "bytes": 67711,
+      "sha256": "9d4cdc29850c806fa02d4130e0f19d93efcaec2d48f2be1ef26c1297e5f0572c"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/transform-results-04/packet.md",
+      "relative_path": "units/transform-results-04/packet.md",
+      "bytes": 67711,
+      "sha256": "7ec3a7df9b8e424d249f1c78f0ac41c8e2ccb23404115abf5cf3a5124bbb37eb"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/transform-results-05/packet.md",
+      "relative_path": "units/transform-results-05/packet.md",
+      "bytes": 67711,
+      "sha256": "62937f7afaeebe89d54441c45bc3a7ccc0a41e2f6e03f632ffc4dfcb058d66b3"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/transform-results-06/packet.md",
+      "relative_path": "units/transform-results-06/packet.md",
+      "bytes": 61163,
+      "sha256": "8f35ebd1d9dfd5a72e9375c956683836ee43a85a31b954cf3bf5ec2e88c0808f"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/plan/part-01.md",
+      "relative_path": "units/plan/part-01.md",
+      "bytes": 20255,
+      "sha256": "edb93c3b56de1f92f356bfaaf072288fde0fc9a2456df0865d9e95c8f2fd9bb6"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/plan/part-02.md",
+      "relative_path": "units/plan/part-02.md",
+      "bytes": 17336,
+      "sha256": "fe3079e996806bf37f9660fb8c3131c7ff280c7a3e3b37b848a27101c77d0966"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/plan/part-03.md",
+      "relative_path": "units/plan/part-03.md",
+      "bytes": 20691,
+      "sha256": "391e7da01d84b0a2ffe8271e175cb1255922a281c8ec63ff385c67dbb670bf66"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/plan/part-04.md",
+      "relative_path": "units/plan/part-04.md",
+      "bytes": 19195,
+      "sha256": "4a6ef9b83dbb63cc05a959c92fe0a2e9943138b90352b20605ae408f1b817b16"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/plan/part-05.md",
+      "relative_path": "units/plan/part-05.md",
+      "bytes": 17305,
+      "sha256": "4ffbaebb622a91fc37c25d0e16068e6ae45695b2ceb8e6dec0ec39a9ac8b0c75"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/plan/part-06.md",
+      "relative_path": "units/plan/part-06.md",
+      "bytes": 14500,
+      "sha256": "961732aed92ef29e45f7ea3eef9fe117714f9b1811fef95e7c86e778bce54edd"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/unit-01-packet.md",
+      "relative_path": "unit-01-packet.md",
+      "bytes": 52406,
+      "sha256": "ee91a4e47487e5b96db43761481aaf3abb6330c182af9cfaa4a66f7a34b0d734"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/response-schema.json",
+      "relative_path": "response-schema.json",
+      "bytes": 13862,
+      "sha256": "91abaf96d01089ffa242f6b1fc645434080ddf258df0e9ec37dd9985c41a4a13"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/batch-01-response-schema.json",
+      "relative_path": "batch-01-response-schema.json",
+      "bytes": 28099,
+      "sha256": "b62a7101da3d53d410fc5d9c580d3f4cc497a8c87e7d81b754edfc2bcbe86725"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/request.md",
+      "relative_path": "request.md",
+      "bytes": 4926,
+      "sha256": "a1a7a49c9045368a2dcc279478a43820d241a4af5296949f07b2df3a171b0c5c"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/criterion-closing-cadence.md",
+      "relative_path": "criterion-closing-cadence.md",
+      "bytes": 2092,
+      "sha256": "3ad501d46b1c962052074bf034f69773f7886cfebaef7b7a4f98e5be15c4ed14"
+    },
+    {
+      "path": "/workspace/scratch/da364b89d40c/gene11-continuation/whole-unit-transport.md",
+      "relative_path": "whole-unit-transport.md",
+      "bytes": 1945,
+      "sha256": "232115ee1c54fa4946b2bf8b3f26e67dddbe278f643aeff7e4461b82967fe932"
+    }
+  ]
+}

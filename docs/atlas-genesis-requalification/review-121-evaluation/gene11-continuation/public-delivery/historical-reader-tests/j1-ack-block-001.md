@@ -1,0 +1,1 @@
+BLOCO 1/3 de B1.HISTORICAL-READER-TESTS recebido, incluindo `END_UNIT_BLOCK B1.HISTORICAL-READER-TESTS 1/3`, sem corte aparente. `CODE-060` encerrou seu literal; `CODE-061` permanece aberto em `bindingFixture`, na construção de `candidate`, após `required_artifact_keys`. Aguardando os demais blocos, sem decisão ADMIT.

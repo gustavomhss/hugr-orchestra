@@ -1,0 +1,1 @@
+B1.HISTORICAL-READER-TESTS, BLOCO 2/3 recebido; `END_UNIT_BLOCK B1.HISTORICAL-READER-TESTS 2/3` visível. A seção `CODE-063` permanece aberta após os comentários sobre integração das portas de memória e orientação. Nenhum corte adicional visível.

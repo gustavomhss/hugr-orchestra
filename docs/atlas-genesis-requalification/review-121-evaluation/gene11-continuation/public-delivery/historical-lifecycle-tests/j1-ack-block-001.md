@@ -1,0 +1,1 @@
+BLOCO 1/3 de B1.HISTORICAL-LIFECYCLE-TESTS recebido, incluindo `END_UNIT_BLOCK B1.HISTORICAL-LIFECYCLE-TESTS 1/3`, sem corte aparente. `CODE-064` encerrou seu literal; `CODE-065` permanece aberto após a atribuição de `admittedPayload`. Aguardando os demais blocos, sem decisão ADMIT.

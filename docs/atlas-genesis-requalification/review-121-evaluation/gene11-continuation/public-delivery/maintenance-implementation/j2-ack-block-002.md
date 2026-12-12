@@ -1,0 +1,1 @@
+B1.MAINTENANCE-IMPLEMENTATION, BLOCO 2/3 recebido; `END_UNIT_BLOCK B1.MAINTENANCE-IMPLEMENTATION 2/3` visível. A seção `G11-MAINT-02` permanece aberta após `const partialRef = request.store.put(partialManifest)`. Nenhum corte adicional visível.

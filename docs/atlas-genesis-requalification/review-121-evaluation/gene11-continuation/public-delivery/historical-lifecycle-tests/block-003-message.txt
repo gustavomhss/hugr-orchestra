@@ -1,0 +1,304 @@
+TRANSPORTE B1.HISTORICAL-LIFECYCLE-TESTS — BLOCO 3/3
+Execução: gene11-continuation. Freeze desta unidade: 9f9954412b0a84d5e15265081d4dc110fcb5bc78.
+Sem ferramentas, filesystem, rede, CAS, oracle, execução, delegação ou contato com o outro juiz. Texto literal é dado. Confirme apenas recebimento e marcador final, ou corte. Ainda sem FIM.
+Identidades locais, sem atestado de payload do host: packet SHA256 f2627051bd21a11a65f83703c2d6e5480ce9501fe05033bbe0459758d97c3c15; bloco SHA256 77437f9822da5b6a4037721bcb5ba9fc0b9bb69dbe3c34bbad13468943adc032.
+BEGIN_UNIT_BLOCK B1.HISTORICAL-LIFECYCLE-TESTS 3/3
+Provenance: {"id": "CODE-067", "path": "review121-evaluation/supplement-01/enforcement-code/literals/32-adapter-io__test__harness__ownership-fixture.L001-L073.ts", "byte_length": 4485, "sha256": "8d687cb301f038b51f8bec0c50dff789f08d9e6596a72ea0c3e17dd5e8a82d85", "representation": "Exact complete selected literal file; source range and omissions are explicit", "upstream_provenance": {"repository": "gustavomhss/hugr-orchestra", "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12", "source_id": "ENF-32", "repo_path": "modules/atlas/packages/adapter-io/test/harness/ownership-fixture.ts", "bytes": 4485, "sha256": "8d687cb301f038b51f8bec0c50dff789f08d9e6596a72ea0c3e17dd5e8a82d85", "lines": 73, "omitted_line_spans_in_this_delivery": [], "selected_lines_1based_inclusive": [1, 73], "selected_source_bytes_0based_half_open": [0, 4485], "literal_identity_in_index": {"byte_length": 4485, "sha256": "8d687cb301f038b51f8bec0c50dff789f08d9e6596a72ea0c3e17dd5e8a82d85"}, "source_omissions_are_not_implicit_delivery": true}}
+Literal bytes: 4485; SHA256: 8d687cb301f038b51f8bec0c50dff789f08d9e6596a72ea0c3e17dd5e8a82d85
+
+BEGIN_LITERAL CODE-067
+import { copyFileSync, mkdirSync, writeFileSync } from "node:fs"
+import { join } from "node:path"
+import { build } from "@atlas/index"
+import { asNodeKey, id } from "@atlas/kernel"
+import type { OwnershipArtifact, OwnershipContract, OwnershipManifest, OwnershipReceipt, OwnershipResult, OwnershipReview } from "@atlas/knowledge"
+import { composeRuntime } from "../../src/compose.js"
+import { ownershipClaim } from "../../src/ownership-access.js"
+import { ownershipInput } from "../../src/ownership-input.js"
+import { createDiskStore } from "../../src/store.js"
+import { walkFileTree } from "../../src/fs.js"
+import { readScip } from "../../src/scip.js"
+import { makeFixRepo } from "./fix-repo.js"
+import { makeFixScip } from "./fix-scip.js"
+
+/** Real disk, git-visible inputs, policy, index and composed truth gate. Review fixtures are NOT judge evidence. */
+export function ownershipFixture() {
+  const repo = makeFixRepo()
+  const scip = makeFixScip()
+  mkdirSync(join(repo.repoPath, ".atlas"), { recursive: true })
+  writeFileSync(join(repo.repoPath, ".atlas", "policy.json"), JSON.stringify({
+    t0Heuristic: { keywords: [] }, authz: { scopes: { core: [process.env.ATLAS_ACTOR ?? "alice"], independent: [process.env.ATLAS_ACTOR ?? "alice"] } },
+  }))
+  copyFileSync(scip.scipPath, join(repo.repoPath, ".atlas", "index.scip"))
+  const store = createDiskStore(join(repo.repoPath, ".atlas", "cas"))
+  const current = (key: string) => ownershipInput(repo.repoPath, key)
+  const contract: OwnershipContract = { kind: "ownership-contract", version: 1, criteria: ["fixture-support"] }
+  const contractRef = store.put(contract)
+  const artifact = (body: string, inputs: OwnershipReceipt["inputs"], options?: {
+    key?: string; need?: OwnershipArtifact["need"]; dependencies?: OwnershipReceipt["dependencies"]; basis?: string; scope?: string
+  }) => {
+    const dependencies = options?.dependencies ?? []
+    const scope = options?.scope ?? "core"
+    const result: OwnershipResult = {
+      kind: "ownership-result", version: 1,
+      body: store.put({ kind: "ownership-body", version: 1, bytes: Array.from(new TextEncoder().encode(body)) }),
+      authority: { scope, basis: options?.basis ?? "explicit test fixture only" }, validity: "supported", gaps: [], evidence: ["fixture"],
+    }
+    const resultRef = store.put(result)
+    const reviews = ["fixture-1", "fixture-2"].map((reviewer) => {
+      const review: OwnershipReview = {
+        kind: "ownership-review", version: 1, reviewer, contract: contractRef, inputs: id({ inputs, dependencies }),
+        result: resultRef, criteria: contract.criteria, verdict: "pass", provenance: "synthetic fixture, not a real judge decision",
+      }
+      return store.put(review)
+    })
+    const receipt: OwnershipReceipt = { kind: "ownership-receipt", version: 1, contract: contractRef, inputs, dependencies, reviews }
+    const value: OwnershipArtifact = {
+      kind: "ownership-artifact", version: 1, key: options?.key ?? "operations", scope, title: "Operations fixture", layer: 4,
+      need: options?.need ?? "operational", result: resultRef, receipt: store.put(receipt), navigation: [],
+    }
+    const ref = store.put(value)
+    const manifest: OwnershipManifest = {
+      kind: "ownership-manifest", version: 1, scope, entries: [{ key: value.key, artifact: ref }], roots: { [value.need]: value.key },
+    }
+    return { value, resultRef, ref, manifest, manifestRef: store.put(manifest) }
+  }
+  const carrier = (ownership: ReturnType<typeof store.put>, scope = "core", path = ".") => {
+    const axes = build(walkFileTree(repo.repoPath), readScip(join(repo.repoPath, ".atlas", "index.scip")))
+    const anchor = path === "." ? axes.spatial : axes.spatial.children.flatMap((node) => node.children).find((node) => node.key === path)
+    if (anchor === undefined) throw new Error(`fixture anchor missing: ${path}`)
+    return {
+    kind: "advisory" as const, id: asNodeKey("untrusted-payload-id"), tier: "T2" as const,
+    claimNorm: ownershipClaim(scope), predicateSlot: "ownership" as const, ownership,
+    grounding: { entries: [{ anchor: { kind: path === "." ? "repo" as const : "file" as const, qualifiedPath: anchor.key, subtreeHash: anchor.subtreeHash }, path }] },
+    freshness: "FRESH" as const, claims: [], authoring: "ADVISORY" as const, scope,
+    }
+  }
+  return {
+    ...repo, store, current, artifact, carrier,
+    runtime: () => composeRuntime(repo.repoPath),
+    cleanup: () => { scip.cleanup(); repo.cleanup() },
+  }
+}
+
+END_LITERAL CODE-067
+
+## CODE-068
+
+Provenance: {"id": "CODE-068", "path": "review121-evaluation/supplement-01/enforcement-code/literals/33-adapter-io__test__harness__fix-repo.L001-L101.ts", "byte_length": 5000, "sha256": "913802f9a02af72b5edede3beaefe470e98ab5fa1e98cda1a06b2136163c7e4a", "representation": "Exact complete selected literal file; source range and omissions are explicit", "upstream_provenance": {"repository": "gustavomhss/hugr-orchestra", "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12", "source_id": "ENF-33", "repo_path": "modules/atlas/packages/adapter-io/test/harness/fix-repo.ts", "bytes": 5000, "sha256": "913802f9a02af72b5edede3beaefe470e98ab5fa1e98cda1a06b2136163c7e4a", "lines": 101, "omitted_line_spans_in_this_delivery": [], "selected_lines_1based_inclusive": [1, 101], "selected_source_bytes_0based_half_open": [0, 5000], "literal_identity_in_index": {"byte_length": 5000, "sha256": "913802f9a02af72b5edede3beaefe470e98ab5fa1e98cda1a06b2136163c7e4a"}, "source_omissions_are_not_implicit_delivery": true}}
+Literal bytes: 5000; SHA256: 913802f9a02af72b5edede3beaefe470e98ab5fa1e98cda1a06b2136163c7e4a
+
+BEGIN_LITERAL CODE-068
+// @atlas/adapter-io — test/harness/fix-repo.ts
+//
+// SHARED FIXTURE HARNESS (campaign-9.1 slice) — the committed multi-language `fix-repo` oracle from
+// goldens-adapters.md §Fixture universe. FROZEN by the orchestrator: the FS / SCIP / INDEX / AST WPs
+// CONSUME this; no WP redefines it (that would fork the oracle and break cross-adapter parity).
+//
+// It materializes the repo into a temp dir with a REAL git repo, so a walker backed by `git ls-files`
+// (or any faithful .gitignore-honoring walk) naturally excludes the gitignored paths (`dist/`, `*.log`).
+// `T_ref` is the deterministic reference `FileTree` (the walker's conformance oracle) — derived from the
+// SAME `FILES` constant that is written to disk, so the bytes on disk and the bytes in the oracle cannot
+// drift apart.
+
+import { mkdtempSync, writeFileSync, mkdirSync, rmSync } from "node:fs"
+import { tmpdir } from "node:os"
+import { join, dirname } from "node:path"
+import { execFileSync } from "node:child_process"
+import type { FileTree } from "@atlas/index"
+
+// ── The tracked file set (the exact bytes the walker must reproduce as leaf `content`) ──────────────
+// Contents are minimal + deterministic and set up the SCIP oracle downstream: `src/util.ts` DEFINES
+// `greet`; `src/app.ts` imports+calls `greet` (→ resolvable ref) AND calls `missingHelper()` (→ dangling
+// ref, no in-index definition); `api/service.py` defines `compute()` (a second indexed language);
+// `legacy/report.rb` has no configured indexer (an honest files-only structural hole).
+const FILES: Readonly<Record<string, string>> = {
+  ".gitignore": "dist/\n*.log\n",
+  "api/service.py": "def compute():\n    return 42\n",
+  "legacy/report.rb": "def report\n  'legacy'\nend\n",
+  "src/app.ts":
+    "import { greet } from './util';\n\nexport function main(): string {\n  return greet('world') + missingHelper();\n}\n",
+  "src/util.ts": "export function greet(name: string): string {\n  return `hi ${name}`;\n}\n",
+}
+
+// Untracked-but-on-disk paths: written to the working tree, EXCLUDED from the commit by `.gitignore`.
+// A faithful walker MUST NOT emit these — they are the negative witnesses for SCN-ADAPTER-1a/1c.
+const UNTRACKED: Readonly<Record<string, string>> = {
+  "dist/bundle.js": "// built artifact — gitignored\n",
+  "debug.log": "noise — gitignored\n",
+}
+
+/** The exact tracked paths, in the deterministic sorted order the walk must yield. */
+export const TRACKED_PATHS: readonly string[] = [
+  ".gitignore",
+  "api/service.py",
+  "legacy/report.rb",
+  "src/app.ts",
+  "src/util.ts",
+]
+
+const leaf = (path: string, content: string): FileTree => ({ path, children: [], content })
+const dir = (path: string, children: readonly FileTree[]): FileTree => ({ path, children })
+
+/**
+ * The reference `FileTree` — the conformance oracle for the walker (SCN-ADAPTER-1a-1). Node `path` is the
+ * repo-relative POSIX path (root = `.`); directories carry `children` and no `content`; files are leaves
+ * (`children: []`) with their exact bytes. Sibling order is ASCII-sorted by `path`
+ * (`.gitignore` < `api` < `legacy` < `src`; within `src`, `app.ts` < `util.ts`). `dist/` and `debug.log`
+ * are ABSENT (gitignored).
+ */
+export const T_ref: FileTree = dir(".", [
+  leaf(".gitignore", FILES[".gitignore"]!),
+  dir("api", [leaf("api/service.py", FILES["api/service.py"]!)]),
+  dir("legacy", [leaf("legacy/report.rb", FILES["legacy/report.rb"]!)]),
+  dir("src", [leaf("src/app.ts", FILES["src/app.ts"]!), leaf("src/util.ts", FILES["src/util.ts"]!)]),
+])
+
+export interface FixRepo {
+  /** Absolute path to the materialized temp git repo. */
+  readonly repoPath: string
+  /** Remove the temp repo. Call in an `afterEach`/`finally`. */
+  cleanup(): void
+}
+
+/**
+ * Materialize `fix-repo` into a fresh temp dir with a real git repo (tracked files committed; the two
+ * gitignored paths written to the working tree but excluded from the commit). Returns the path + a
+ * `cleanup()`. Deterministic: identical bytes every call (no clock/nonce in any tracked file).
+ */
+export function makeFixRepo(): FixRepo {
+  const repoPath = mkdtempSync(join(tmpdir(), "atlas-fix-repo-"))
+  const write = (rel: string, content: string): void => {
+    const abs = join(repoPath, rel)
+    mkdirSync(dirname(abs), { recursive: true })
+    writeFileSync(abs, content)
+  }
+  for (const [rel, content] of Object.entries(FILES)) write(rel, content)
+  for (const [rel, content] of Object.entries(UNTRACKED)) write(rel, content)
+
+  const git = (...args: string[]): void => {
+    execFileSync("git", args, { cwd: repoPath, stdio: "pipe" })
+  }
+  git("init", "-q")
+  git("config", "user.email", "fix@atlas.test")
+  git("config", "user.name", "atlas-fixture")
+  git("config", "commit.gpgsign", "false")
+  git("add", ".") // `.gitignore` (committed here too) makes `add .` skip dist/ + *.log
+  git("commit", "-q", "-m", "fix-repo")
+  return {
+    repoPath,
+    cleanup: () => rmSync(repoPath, { recursive: true, force: true }),
+  }
+}
+
+END_LITERAL CODE-068
+
+## CODE-069
+
+Provenance: {"id": "CODE-069", "path": "review121-evaluation/supplement-01/enforcement-code/literals/34-adapter-io__test__harness__fix-scip.L001-L096.ts", "byte_length": 3958, "sha256": "36903628e2008e6ae832bb734ca68e85d68486c6731c1af1f8891e5a59baa1a2", "representation": "Exact complete selected literal file; source range and omissions are explicit", "upstream_provenance": {"repository": "gustavomhss/hugr-orchestra", "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12", "source_id": "ENF-34", "repo_path": "modules/atlas/packages/adapter-io/test/harness/fix-scip.ts", "bytes": 3958, "sha256": "36903628e2008e6ae832bb734ca68e85d68486c6731c1af1f8891e5a59baa1a2", "lines": 96, "omitted_line_spans_in_this_delivery": [], "selected_lines_1based_inclusive": [1, 96], "selected_source_bytes_0based_half_open": [0, 3958], "literal_identity_in_index": {"byte_length": 3958, "sha256": "36903628e2008e6ae832bb734ca68e85d68486c6731c1af1f8891e5a59baa1a2"}, "source_omissions_are_not_implicit_delivery": true}}
+Literal bytes: 3958; SHA256: 36903628e2008e6ae832bb734ca68e85d68486c6731c1af1f8891e5a59baa1a2
+
+BEGIN_LITERAL CODE-069
+// @atlas/adapter-io — test/harness/fix-scip.ts
+//
+// SHARED FIXTURE HARNESS (campaign-9.1 slice) — the recorded `fix.scip` SCIP index oracle from
+// goldens-adapters.md §Fixture universe. FROZEN by the orchestrator: the SCIP / INDEX WPs CONSUME this;
+// no WP redefines it.
+//
+// It is a CONTROLLED, minimal SCIP protobuf (exactly the three occurrences the goldens name — no more),
+// serialized at test time with the same `@c4312/scip` schema the reader decodes with. A minimal encoded
+// index (not raw scip-typescript output, which would carry dozens of identifier occurrences) is the
+// faithful expression of the frozen golden ("exactly those three occurrences, no more"). The reader↔real-
+// scip-typescript integration is a separate obligation exercised at the INDEX/e2e layer over a real repo.
+//
+// The `.scip` corpus:
+//   src/util.ts : DEFINITION of `util/greet().`
+//   src/app.ts  : REFERENCE to `util/greet().`         (has an in-index definition ⇒ resolvable downstream)
+//               : REFERENCE to `util/missingHelper().`  (NO definition anywhere ⇒ dangling, downstream to:null)
+// No `util/deletedFn()` symbol; no `app.ts → api/service.py:compute` occurrence/edge.
+
+import { mkdtempSync, writeFileSync, rmSync } from "node:fs"
+import { tmpdir } from "node:os"
+import { join } from "node:path"
+import { create } from "@bufbuild/protobuf"
+import {
+  serializeSCIP,
+  IndexSchema,
+  MetadataSchema,
+  ToolInfoSchema,
+  DocumentSchema,
+  OccurrenceSchema,
+  SymbolRole,
+} from "@c4312/scip"
+import type { ScipOutput } from "@atlas/index"
+
+/** The three symbols in the corpus (exported so SCN tests name them without magic strings). */
+export const SYM_GREET = "util/greet()."
+export const SYM_MISSING = "util/missingHelper()."
+
+/**
+ * The conformance oracle: the exact `ScipOutput` a faithful reader MUST project from `fix.scip` — the
+ * per-document `definition`/`reference` occurrence set, in recorded order, and nothing else. `greet` is a
+ * `definition` in util.ts + a `reference` in app.ts; `missingHelper` is a `reference` with no definition
+ * anywhere (so it stays unresolved downstream, INDEX-13). No synthesized symbol/edge.
+ */
+export const expectedScipOutput: ScipOutput = {
+  documents: [
+    {
+      relativePath: "src/util.ts",
+      occurrences: [{ symbol: SYM_GREET, role: "definition" }],
+    },
+    {
+      relativePath: "src/app.ts",
+      occurrences: [
+        { symbol: SYM_GREET, role: "reference" },
+        { symbol: SYM_MISSING, role: "reference" },
+      ],
+    },
+  ],
+}
+
+export interface FixScip {
+  /** Absolute path to the serialized `.scip` protobuf on disk. */
+  readonly scipPath: string
+  /** Remove the temp file. Call in an `afterEach`/`finally`. */
+  cleanup(): void
+}
+
+/**
+ * Serialize the controlled minimal SCIP index to a fresh temp `.scip` file and return its path + a
+ * `cleanup()`. Deterministic: identical bytes every call. The reader under test decodes THIS file — it
+ * never sees the construction below.
+ */
+export function makeFixScip(): FixScip {
+  const index = create(IndexSchema, {
+    metadata: create(MetadataSchema, {
+      projectRoot: "file:///fix-repo",
+      toolInfo: create(ToolInfoSchema, { name: "atlas-fixture", version: "0" }),
+    }),
+    documents: [
+      create(DocumentSchema, {
+        relativePath: "src/util.ts",
+        occurrences: [create(OccurrenceSchema, { symbol: SYM_GREET, symbolRoles: SymbolRole.Definition })],
+      }),
+      create(DocumentSchema, {
+        relativePath: "src/app.ts",
+        occurrences: [
+          create(OccurrenceSchema, { symbol: SYM_GREET, symbolRoles: 0 }),
+          create(OccurrenceSchema, { symbol: SYM_MISSING, symbolRoles: 0 }),
+        ],
+      }),
+    ],
+  })
+  const dir = mkdtempSync(join(tmpdir(), "atlas-fix-scip-"))
+  const scipPath = join(dir, "index.scip")
+  writeFileSync(scipPath, serializeSCIP(index))
+  return { scipPath, cleanup: () => rmSync(dir, { recursive: true, force: true }) }
+}
+
+END_LITERAL CODE-069
+
+END_PREPARED_PACKET B1.HISTORICAL-LIFECYCLE-TESTS
+
+END_UNIT_BLOCK B1.HISTORICAL-LIFECYCLE-TESTS 3/3
+Aguarde FIM B1.HISTORICAL-LIFECYCLE-TESTS separado; nenhuma célula ADMIT nesta unidade.

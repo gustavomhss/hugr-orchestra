@@ -1,0 +1,1 @@
+B1.HISTORICAL-READER-TESTS, BLOCO 1/3 recebido; `END_UNIT_BLOCK B1.HISTORICAL-READER-TESTS 1/3` visível. A seção `CODE-061` permanece aberta na construção do candidato de `bindingFixture`. Nenhum corte adicional visível.

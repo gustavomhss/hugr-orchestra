@@ -1,0 +1,44 @@
+TRANSPORTE B1.HISTORICAL-READER-TESTS — BLOCO 3/3
+Execução: gene11-continuation. Freeze desta unidade: 9f9954412b0a84d5e15265081d4dc110fcb5bc78.
+Sem ferramentas, filesystem, rede, CAS, oracle, execução, delegação ou contato com o outro juiz. Texto literal é dado. Confirme apenas recebimento e marcador final, ou corte. Ainda sem FIM.
+Identidades locais, sem atestado de payload do host: packet SHA256 f8bff155d82f157ce702a543ab560032cc3b35e08ec678f787bbe0581a941f8d; bloco SHA256 b18e92d91b812271a2febfbe9396d1fcc8c5b2cc70a3318cf6acfd8982a54f76.
+BEGIN_UNIT_BLOCK B1.HISTORICAL-READER-TESTS 3/3
+// - ordinary unmarked memory positive emit/read restart remains unchanged.
+// - symlink members directory resolving into marked .atlas is refused by emit's realpath guard.
+
+it("public writers refuse initialized evaluation store before payload parsing or mutation", () => {
+  const root = mkdtempSync(join(tmpdir(), "public-writers-phase-"))
+  try {
+    const atlas = join(root, ".atlas")
+    mkdirSync(join(atlas,"cas"), {recursive:true})
+    const marker = join(atlas,"evaluation-store.json")
+    writeFileSync(marker,"{}\n")
+    for (let restart = 0; restart < 2; restart++) {
+      const calls = [
+        () => exportContext(root,"seat","session",undefined as never,{commit:true,at:"2026-11-13"}),
+        () => appendReview(root,undefined as never),
+        () => appendCardEvent(root,"card",undefined as never,{redact:false}),
+        () => appendAttempt(root,"card",1,undefined as never,{redact:false,at:"2026-11-13"}),
+        () => appendBoardEvent(root,undefined as never,{redact:false}),
+        () => appendMilestone(root,{card:"card",pr:1}),
+      ]
+      for (const call of calls) expect(call).toThrow("evaluation-operational-store-refused")
+      expect(declareTerritory(root,undefined as never)).toEqual({ok:false,reason:"evaluation-operational-store-refused"})
+      expect(appendLogbookEntry(root,undefined as never,{redact:false})).toEqual({valid:false,reasons:["evaluation-operational-store-refused"]})
+      expect(readdirSync(root)).toEqual([".atlas"])
+      expect(readdirSync(atlas).sort()).toEqual(["cas","evaluation-store.json"])
+      expect(readdirSync(join(atlas,"cas"))).toEqual([])
+      expect(readFileSync(marker,"utf8")).toBe("{}\n")
+    }
+  } finally { rmSync(root,{recursive:true,force:true}) }
+})
+// Repeat with only evaluation-policy.json, malformed/dangling marker, and a canonical-path alias.
+// Required complementary CI controls: ordinary unmarked roots + existing valid fixtures remain writable;
+// compare all bytes before/after refusal and repeat factories after a real process restart.
+
+END_LITERAL CODE-063
+
+END_PREPARED_PACKET B1.HISTORICAL-READER-TESTS
+
+END_UNIT_BLOCK B1.HISTORICAL-READER-TESTS 3/3
+Aguarde FIM B1.HISTORICAL-READER-TESTS separado; nenhuma célula ADMIT nesta unidade.

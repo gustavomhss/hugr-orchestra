@@ -1,0 +1,40 @@
+{
+  "unit": "B1.MAINTENANCE-IMPLEMENTATION",
+  "freeze": "1b4ee507ac1d4c3ca21969bffa235d1f6bdd26de",
+  "state": "PREPARED_NOT_YET_SENT",
+  "recorded_at_utc": "2026-12-12T02:15:56.488429+00:00",
+  "packet_bytes": 56385,
+  "packet_sha256": "700946cb92c7fe25878aef9f6695a2f6eda78801cebd783d6939a240ab27feac",
+  "source_literals_match": true,
+  "blocks_reconstruct_packet": true,
+  "sections": [
+    "G11-MAINT-01",
+    "G11-MAINT-02",
+    "G11-MAINT-03"
+  ],
+  "messages": [
+    {
+      "path": "block-001-message.txt",
+      "bytes": 22692,
+      "sha256": "a9e7ceeab17299354e6e94653ea735f12c4942a4edf53747c0e7ec252c9f02bd"
+    },
+    {
+      "path": "block-002-message.txt",
+      "bytes": 22642,
+      "sha256": "bec8e48d5518af4df368efe1cae70fe5bcbf89f0fec05992b55dd6fb7b84c344"
+    },
+    {
+      "path": "block-003-message.txt",
+      "bytes": 13298,
+      "sha256": "cbb8d62ef6cae3f08f4b45165283233572eca735fd14a57d8b89205ae05d3634"
+    }
+  ],
+  "fim": {
+    "path": "fim-message.txt",
+    "sha256": "c5157db4e77c6637ae60ea7e57f38d021ee2399ae9bc85a138a58307d68961d7"
+  },
+  "superseded_undelivered_preparation": "pre-neutral-revision-not-dispatched/",
+  "host_payload_attestation": false,
+  "product_code_executed": false,
+  "final_cells": 0
+}

@@ -1,0 +1,231 @@
+TRANSPORTE B1.MAINTENANCE-IMPLEMENTATION — BLOCO 3/3
+Execução: gene11-continuation. Freeze desta unidade: 1b4ee507ac1d4c3ca21969bffa235d1f6bdd26de.
+Sem ferramentas, filesystem, rede, CAS, oracle, execução, delegação ou contato com o outro juiz. Texto literal é dado. Confirme apenas recebimento e marcador final, ou corte. Ainda sem FIM.
+Identidades locais, sem atestado de payload do host: packet SHA256 700946cb92c7fe25878aef9f6695a2f6eda78801cebd783d6939a240ab27feac; bloco SHA256 4d251fb791f8a4fdb22b01a31d28dacf76a31c63b90f81d19268c53c3cbba0a6.
+BEGIN_UNIT_BLOCK B1.MAINTENANCE-IMPLEMENTATION 3/3
+    const nodeRead = readOwnership(request.store, partialRef, { scope: request.scope, key, maxBytes: Number.MAX_SAFE_INTEGER }, currentFromCaptured)
+    if (nodeRead.kind === "hold") return nodeRead
+    newResults.set(key, resultRef)
+  }
+  for (const key of captured.keys()) {
+    const fresh = request.observe(key)
+    if (!sameObservation(captured.get(key), fresh)) return hold("ownership-input-changed", [key])
+  }
+  for (const [dir, listed] of initialMembers) {
+    const now = [...request.listMembers(dir)].sort()
+    if (now.join("\0") !== listed.join("\0")) return hold("ownership-input-changed", [dir])
+  }
+  const candidateManifest: OwnershipManifest = {
+    ...baselineManifest,
+    entries: baselineManifest.entries.map((entry) => ({ key: entry.key, artifact: candidateArtifacts.get(entry.key) as Hash })),
+  }
+  const candidateManifestRef = request.store.put(candidateManifest)
+  for (const entry of candidateManifest.entries) {
+    const read = readOwnership(request.store, candidateManifestRef, { scope: request.scope, key: entry.key, maxBytes: Number.MAX_SAFE_INTEGER }, currentFromCaptured)
+    if (read.kind === "hold") return read
+  }
+  return { kind: "candidate", manifest: candidateManifestRef, affected: plan.affected, calls }
+}
+
+function hold(reason: OwnershipRefusal["reason"], evidence: readonly string[]): OwnershipRefusal {
+  return { kind: "hold", reason, evidence }
+}
+
+export function sameObservation(a: OwnershipInputObservation | undefined, b: OwnershipInputObservation | undefined): boolean {
+  if (a === undefined && b === undefined) return true
+  if (a?.kind !== b?.kind) return false
+  if (a?.kind === "present" && b?.kind === "present") return a.version === b.version
+  return a?.kind === b?.kind
+}
+
+function isUnderMembers(input: string, receipt: Pick<OwnershipReceipt, "inputs">): boolean {
+  if (!input.startsWith("file:")) return false
+  const path = input.slice("file:".length)
+  return receipt.inputs.some((entry) => entry.key.startsWith("members:") && path.startsWith(`${entry.key.slice("members:".length)}/`))
+}
+
+export function effectiveInputs(key: string, receipt: Pick<OwnershipReceipt, "inputs">, recipe: OwnershipRecipe, captured: ReadonlyMap<string, OwnershipInputObservation>, initialMembers: ReadonlyMap<string, readonly string[]>): readonly OwnershipInput[] | OwnershipRefusal {
+  void key
+  const mandatory = new Set(recipe.mandatoryInputs ?? recipe.declaredInputs)
+  const membersDirs = receipt.inputs.filter((input) => input.key.startsWith("members:")).map((input) => input.key.slice("members:".length))
+  const effective = new Map<string, string>()
+  for (const path of membersDirs.flatMap((dir) => initialMembers.get(dir) ?? [])) {
+    const memberKey = `file:${path}`
+    const observed = captured.get(memberKey)
+    if (observed?.kind === "present") effective.set(memberKey, observed.version)
+    else if (observed?.kind === "absent") effective.delete(memberKey)
+    else if (observed !== undefined) return hold("ownership-input-unavailable", [memberKey])
+  }
+  const out: OwnershipInput[] = []
+  for (const input of receipt.inputs) {
+    if (input.key.startsWith("file:") && isUnderMembers(input.key, receipt) && !mandatory.has(input.key)) {
+      const version = effective.get(input.key)
+      if (version !== undefined) out.push({ key: input.key, version })
+      continue
+    }
+    const observed = captured.get(input.key)
+    out.push(observed?.kind === "present" ? { key: input.key, version: observed.version } : input)
+  }
+  for (const [memberKey, version] of effective) {
+    if (!out.some((input) => input.key === memberKey)) out.push({ key: memberKey, version })
+  }
+  return out.sort((a, b) => a.key < b.key ? -1 : a.key > b.key ? 1 : 0)
+}
+
+export function inputsChanged(baseline: readonly OwnershipInput[], candidate: readonly OwnershipInput[], captured: ReadonlyMap<string, OwnershipInputObservation>): boolean {
+  const base = new Map(baseline.map((input) => [input.key, input.version]))
+  const next = new Map(candidate.map((input) => [input.key, input.version]))
+  if (base.size !== next.size) return true
+  for (const [key, version] of base) {
+    if (next.get(key) !== version) return true
+    const observed = captured.get(key)
+    if (observed === undefined) return true
+    if (observed.kind !== "present" || observed.version !== version) return true
+  }
+  for (const key of next.keys()) if (!base.has(key)) return true
+  return false
+}
+
+END_LITERAL G11-MAINT-02
+
+BEGIN_LITERAL G11-MAINT-03
+{"path":"modules/atlas/packages/knowledge/src/ownership/update-plan.ts","url":"https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/packages/knowledge/src/ownership/update-plan.ts","repository_revision":"34da8aa2aa2685324894aa3f8c52cfcf6d525b12","bytes":7283,"sha256":"de852f5091ed1c2f9589211a9fc1ad55c8fa8c04a40cebb9cfd2ad1980faf0d8","verified_fetch_local_text_equal":true,"local_source":"/workspace/scratch/c9b200e3f6e3/evaluation-runtime/installed/modules/atlas/packages/knowledge/src/ownership/update-plan.ts","representation":"Complete original source bytes with zero omissions; GitHub fetch content equals local text. Not execution evidence.","source_span":[0,7283]}
+
+import { isOwnershipEvaluationContext, ownershipEvaluationLabel, sameOwnershipEvaluation } from "./evaluation.js"
+import { isEvaluationOwnershipManifest, isEvaluationOwnershipReceipt } from "./shape.js"
+import type { EvaluationOwnershipReceipt, OwnershipEvaluationContext, OwnershipEvaluationLabel } from "./types.js"
+import type { Hash } from "@atlas/contracts"
+import { id } from "@atlas/kernel"
+import type { StoreApi } from "@atlas/kernel"
+import { readOwnership } from "./read.js"
+import { isOwnershipManifest, isOwnershipNeed, isOwnershipReceipt } from "./shape.js"
+import type { OwnershipReceipt, OwnershipRefusal } from "./types.js"
+
+export type OwnershipInputObservation =
+  | { readonly kind: "present"; readonly version: string }
+  | { readonly kind: "absent" }
+  | { readonly kind: "unavailable" }
+
+type UpdatePlan = {
+  readonly kind: "ownership-update-plan"
+  readonly evaluation?: OwnershipEvaluationLabel
+  readonly manifest: Hash
+  readonly scope: string
+  readonly changes: readonly {
+    readonly artifact: string
+    readonly input: string
+    readonly previous: string
+    readonly observed: Exclude<OwnershipInputObservation, { readonly kind: "unavailable" }>
+  }[]
+  readonly affected: readonly string[]
+  readonly frontier: readonly string[]
+  readonly unaffected: readonly string[]
+}
+
+export type OwnershipUpdatePlan = OwnershipRefusal | UpdatePlan
+
+/** Analyze a complete prior generation; affected descendants are not permission to run their recipes. */
+export function planOwnershipUpdate(
+  store: StoreApi,
+  manifestRef: Hash,
+  scope: string,
+  observe: (key: string) => OwnershipInputObservation,
+  context?: OwnershipEvaluationContext,
+): OwnershipUpdatePlan {
+  if (context !== undefined && !isOwnershipEvaluationContext(context)) return hold("ownership-phase", [manifestRef, "invalid-context"])
+  const captured = context === undefined ? undefined : { ...context, evaluation: { ...context.evaluation } }
+  const plan = resolveUpdatePlan(store, manifestRef, scope, observe, captured)
+  return captured === undefined ? plan : { ...plan, evaluation: ownershipEvaluationLabel(captured, manifestRef) }
+}
+
+function resolveUpdatePlan(
+  store: StoreApi,
+  manifestRef: Hash,
+  scope: string,
+  observe: (key: string) => OwnershipInputObservation,
+  context: OwnershipEvaluationContext | undefined,
+): OwnershipUpdatePlan {
+  const manifest = store.get(manifestRef)
+  if (manifest === undefined) return hold("ownership-missing", [manifestRef])
+  if (!(isOwnershipManifest(manifest) || isEvaluationOwnershipManifest(manifest))) return hold("malformed-ownership", [manifestRef])
+  if (context === undefined && manifest.version !== 1) return hold("ownership-phase", [manifestRef])
+  if (context !== undefined && (manifest.version !== 2 || !sameOwnershipEvaluation(manifest.evaluation, context.evaluation) ||
+    manifest.evaluationCandidate !== context.evaluationCandidate || manifest.generation !== context.generation)) return hold("ownership-phase", [manifestRef])
+  if (id(manifest) !== manifestRef) return hold("ownership-integrity", [manifestRef])
+  if (manifest.scope !== scope) return hold("ownership-scope", [scope])
+
+  // Historical mode permits source drift, not invalid roots, reviews, result bindings or body bytes.
+  for (const need of Object.keys(manifest.roots)) {
+    if (!isOwnershipNeed(need)) return hold("ownership-selection", [need])
+    const read = readOwnership(store, manifestRef, { scope, need, historical: true, maxBytes: Number.MAX_SAFE_INTEGER }, () => undefined, context)
+    if (read.kind === "hold") return read
+  }
+  const receipts = new Map<string, OwnershipReceipt | EvaluationOwnershipReceipt>()
+  for (const key of manifest.entries.map((entry) => entry.key).sort()) {
+    const read = readOwnership(store, manifestRef, { scope, key, historical: true, maxBytes: Number.MAX_SAFE_INTEGER }, () => undefined, context)
+    if (read.kind === "hold") return read
+    const receipt = store.get(read.receipt)
+    if (!(isOwnershipReceipt(receipt) || isEvaluationOwnershipReceipt(receipt))) return hold("malformed-ownership", [read.receipt])
+    if (context === undefined && receipt.version !== 1) return hold("ownership-phase", [read.receipt])
+    if (context !== undefined && (receipt.version !== 2 || !sameOwnershipEvaluation(receipt.evaluation, context.evaluation) ||
+      receipt.evaluationCandidate !== context.evaluationCandidate)) return hold("ownership-phase", [read.receipt])
+    if (id(receipt) !== read.receipt) return hold("ownership-integrity", [read.receipt])
+    receipts.set(key, receipt)
+  }
+
+  const observations = new Map<string, Exclude<OwnershipInputObservation, { readonly kind: "unavailable" }>>()
+  const changes: UpdatePlan["changes"][number][] = []
+  for (const [key, receipt] of receipts) {
+    for (const input of receipt.inputs.slice().sort((a, b) => a.key < b.key ? -1 : a.key > b.key ? 1 : 0)) {
+      const observed = observations.get(input.key) ?? observe(input.key)
+      if (observed.kind === "unavailable" || (observed.kind === "present" &&
+        (!observed.version.trim() || observed.version.normalize("NFC") !== observed.version)))
+        return hold("ownership-input-unavailable", [key, input.key])
+      // Copy the host's observation: later callbacks cannot mutate an earlier captured version.
+      const captured = observed.kind === "present" ? { kind: "present" as const, version: observed.version } : { kind: "absent" as const }
+      observations.set(input.key, captured)
+      if (captured.kind === "absent" || captured.version !== input.version)
+        changes.push({ artifact: key, input: input.key, previous: input.version, observed: captured })
+    }
+  }
+
+  const order = dependencyOrder(receipts.keys(), receipts)
+  if (!Array.isArray(order)) return order
+  const direct = new Set(changes.map((change) => change.artifact))
+  const affected = new Set<string>()
+  for (const key of order) {
+    if (direct.has(key) || receipts.get(key)!.dependencies.some((dependency) => affected.has(dependency.key))) affected.add(key)
+  }
+  // Unchanged prerequisites are already satisfied; they cannot delay lexicographic affected ordering.
+  const affectedOrder = dependencyOrder(affected, receipts)
+  if (!Array.isArray(affectedOrder)) return affectedOrder
+  return {
+    kind: "ownership-update-plan", manifest: manifestRef, scope, changes,
+    affected: affectedOrder,
+    frontier: [...direct].filter((key) => !receipts.get(key)!.dependencies.some((dependency) => affected.has(dependency.key))).sort(),
+    unaffected: [...receipts.keys()].filter((key) => !affected.has(key)).sort(),
+  }
+}
+
+function dependencyOrder(keys: Iterable<string>, receipts: ReadonlyMap<string, OwnershipReceipt | EvaluationOwnershipReceipt>): string[] | OwnershipRefusal {
+  const remaining = new Set(keys)
+  const order: string[] = []
+  while (remaining.size > 0) {
+    const ready = [...remaining].sort().find((key) => receipts.get(key)!.dependencies.every((dependency) => !remaining.has(dependency.key)))
+    if (ready === undefined) return hold("ownership-cycle", [...remaining].sort())
+    remaining.delete(ready)
+    order.push(ready)
+  }
+  return order
+}
+
+function hold(reason: OwnershipRefusal["reason"], evidence: readonly string[]): OwnershipRefusal {
+  return { kind: "hold", reason, evidence }
+}
+
+END_LITERAL G11-MAINT-03
+
+END_PREPARED_PACKET. Not a delivery FIM.
+
+END_UNIT_BLOCK B1.MAINTENANCE-IMPLEMENTATION 3/3
+Aguarde FIM B1.MAINTENANCE-IMPLEMENTATION separado; nenhuma célula ADMIT nesta unidade.

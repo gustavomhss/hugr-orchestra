@@ -1,0 +1,1 @@
+B1.HISTORICAL-LIFECYCLE-TESTS, BLOCO 1/3 recebido; `END_UNIT_BLOCK B1.HISTORICAL-LIFECYCLE-TESTS 1/3` visível. A seção `CODE-065` permanece aberta após a declaração de `admittedPayload`. Nenhum corte adicional visível.

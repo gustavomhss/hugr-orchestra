@@ -1,0 +1,1 @@
+BLOCO 2/3 de B1.HISTORICAL-READER-TESTS recebido, incluindo `END_UNIT_BLOCK B1.HISTORICAL-READER-TESTS 2/3`, sem corte aparente. `CODE-061` e `CODE-062` encerraram seus literais; `CODE-063` permanece aberto após os comentários iniciados por `Also integrate using existing valid fixture record/channel/binding`. Aguardando o BLOCO 3/3, sem decisão ADMIT.

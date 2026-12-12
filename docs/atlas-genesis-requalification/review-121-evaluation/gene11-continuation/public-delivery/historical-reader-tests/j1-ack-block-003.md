@@ -1,0 +1,1 @@
+BLOCO 3/3 de B1.HISTORICAL-READER-TESTS recebido, incluindo `END_LITERAL CODE-063` e `END_UNIT_BLOCK B1.HISTORICAL-READER-TESTS 3/3`, sem corte aparente. Os literais `CODE-060` a `CODE-063` estão encerrados. Conforme a cadência atualizada, aguardo o fechamento consolidado em `FIM B1`, sem decisão ADMIT.

@@ -1,0 +1,40 @@
+{
+  "unit": "B1.HISTORICAL-READER-TESTS",
+  "freeze": "9f9954412b0a84d5e15265081d4dc110fcb5bc78",
+  "state": "PREPARED_NOT_YET_SENT",
+  "recorded_at_utc": "2026-12-12T02:14:26.515744+00:00",
+  "packet_bytes": 45909,
+  "packet_sha256": "f8bff155d82f157ce702a543ab560032cc3b35e08ec678f787bbe0581a941f8d",
+  "source_literals_match": true,
+  "blocks_reconstruct_packet": true,
+  "sections": [
+    "CODE-060",
+    "CODE-061",
+    "CODE-062",
+    "CODE-063"
+  ],
+  "messages": [
+    {
+      "path": "block-001-message.txt",
+      "bytes": 22552,
+      "sha256": "c280fdc479e36abd2da4cb69dadfa8760f5fe3192349f36590a9881a0c9e2d33"
+    },
+    {
+      "path": "block-002-message.txt",
+      "bytes": 22728,
+      "sha256": "5c9cc5ddf054e9247a0cf881ee1b96bcd7c416fe4144520ca2d86fd0e4de65a7"
+    },
+    {
+      "path": "block-003-message.txt",
+      "bytes": 2840,
+      "sha256": "780477269fdd9917b32ed3ce9e41592b2e1b426c5d4c4a3705d51ca214ef6ef7"
+    }
+  ],
+  "fim": {
+    "path": "fim-message.txt",
+    "sha256": "751ff4c2253cb726f7f42321f94129e51c6e8342f48cc499e312ee19891524c9"
+  },
+  "host_payload_attestation": false,
+  "product_code_executed": false,
+  "final_cells": 0
+}
