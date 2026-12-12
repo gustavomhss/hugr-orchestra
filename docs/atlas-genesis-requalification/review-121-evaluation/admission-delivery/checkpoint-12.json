@@ -1,0 +1,343 @@
+{
+  "schema": "s1-admit-transport-checkpoint/v1",
+  "state": "TRANSMISSION_IN_PROGRESS_NO_FIM",
+  "recorded_at_utc": "2026-12-11T23:21:54.142170+00:00",
+  "custodian": "/root/gene10_custodian",
+  "freeze": {
+    "commit": "985bce374003f93ce075f33bab5041df65602ead",
+    "tree": "a6b3144a2bfdb90e60550719a42327531fd1d71f",
+    "parent": "409694f7eea0ba21686d1fe39425e461b6bb74d5",
+    "packet_git_blob": "5dc25b6f1175611dd20b5c62263bf2715bf33176",
+    "packet_sha256": "e47e04b560b39af769165021c2af96b8fcbfc59e6f7de9f9784a0f64cdbef168",
+    "remote_readback_reported_by": "/root"
+  },
+  "judges": {
+    "j1": {
+      "handle": "/root/gene10_custodian/review121_j1",
+      "envelope_acknowledged": true,
+      "blocks_submitted_successfully": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "blocks_acknowledged_read": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "next_block": 13,
+      "fim_sent": false,
+      "no_tools_instruction": true,
+      "recipient_acknowledgments_original_text": {
+        "1": "Recebido e lido o **bloco 01/20**, sem corte aparente.\n\nConteúdo efetivamente recebido: **AR-REQUEST** e as três fontes integrais delimitadas — **AR-CRITERIA** `[0,1560)`, **AR-PROTOCOL** `[0,7386)` e **AR-OBLIGATIONS** `[0,2004)`. Os estados de preparação internos permanecem atribuídos ao momento da montagem; o envelope registra a abertura da transmissão real.\n\nRecepção acumulada: **1/20 blocos**. Não usei ferramentas e aguardarei os demais blocos e o **FIM explícito** antes de emitir decisão.",
+        "2": "Recebido e lido o **bloco 02/20**, sem corte aparente.\n\nRecebi a **projeção AR-BINDINGS**, com os campos declarados do candidato e os nove bindings, incluindo identidades de contrato, resultado e inputs, metadados, navegação, dependências e referências semânticas. **Não contabilizo como recebidos os preimages omitidos**: listas completas de inputs, observations, references e runtime identity.\n\nRecepção acumulada: **2/20 blocos**. Sem ferramentas; aguardo a continuação e o FIM antes de julgar.",
+        "3-5": "Confirmo que **recebi e li os blocos 03, 04 e 05**, sem corte aparente:\n\n| Bloco | Conteúdo efetivamente lido |\n|---|---|\n| **03/20** | **AR-PLAN.1**, intervalo declarado `[0,19975)`, parte 1/6 |\n| **04/20** | **AR-PLAN.2**, intervalo declarado `[19975,37027)`, parte 2/6 |\n| **05/20** | **AR-PLAN.3**, intervalo declarado `[37027,57434)`, parte 3/6 |\n\nOs términos dentro do JSON correspondem às divisões declaradas entre partes; não os confundo com leitura do restante do plano.\n\nRecepção acumulada: **5/20 blocos**, incluindo **3/6 partes do plano**. Ainda não recebi os blocos 06–20, o suplemento factual separado ou o FIM explícito. Não usei ferramentas nem emiti voto ou análise semântica intermediária.",
+        "6": "Confirmo que **recebi e li integralmente o bloco 06/20**, **AR-PLAN.4**, intervalo declarado `[57434,76345)`, até `END_LITERAL AR-PLAN.4`, sem corte aparente.\n\nPreservo a recepção anterior dos blocos 01–05. Total efetivamente recebido e lido: **6/20 blocos**, incluindo **4/6 partes do plano**.\n\nNão usei ferramentas nem emiti julgamento ou análise semântica intermediária. Aguardo os blocos 07–20, o suplemento separado e o FIM explícito.",
+        "7-8": "Confirmo que **recebi e li os blocos 07/20 e 08/20**, sem corte aparente:\n\n| Bloco | Conteúdo efetivamente lido |\n|---|---|\n| **07/20** | **AR-PLAN.5**, intervalo declarado `[76345,93366)`, até `END_LITERAL AR-PLAN.5` |\n| **08/20** | **AR-PLAN.6**, intervalo declarado `[93366,107581)`, até seu delimitador final; e **AR-BODY-01**, corpo integral de `s1.api.boundaries`, `[0,6057)` |\n\nCom as partes anteriores, recebi e li as **6/6 partes contíguas do plano**, cobrindo o intervalo declarado `[0,107581)`.\n\nRecepção acumulada: **8/20 blocos** e **1/9 corpos integrais**. Sem ferramentas, voto ou análise semântica intermediária. Aguardo os blocos 09–20, o suplemento factual separado e o FIM explícito.",
+        "9-10": "Confirmo que **recebi e li integralmente os blocos 09/20 e 10/20**, sem corte aparente, incluindo todos os delimitadores finais:\n\n| Bloco | Corpos efetivamente lidos |\n|---|---|\n| **09/20** | **AR-BODY-02 — Client**, `[0,6787)`; **AR-BODY-03 — Codegen**, `[0,7477)` |\n| **10/20** | **AR-BODY-04 — Schema**, `[0,10075)`; **AR-BODY-05 — SDK**, `[0,4958)`; **AR-BODY-06 — Server**, `[0,7476)` |\n\nRecepção acumulada: **10/20 blocos**, **6/6 partes do plano** e **6/9 corpos integrais**.\n\nNão usei ferramentas nem emiti voto ou análise semântica intermediária. Aguardo os blocos 11–20, o suplemento factual e o FIM explícito.",
+        "11": "Confirmo que **recebi e li integralmente o bloco 11/20**, até os respectivos delimitadores finais, sem corte aparente:\n\n- **AR-BODY-07 — Session:** intervalo declarado `[0,7039)`.\n- **AR-BODY-08 — Stream:** intervalo declarado `[0,4980)`.\n- **AR-BODY-09 — Surface:** intervalo declarado `[0,11282)`.\n\nRecebi e li também a **errata explícita de transporte de AR-BODY-08**. Preservo no recibo tanto a entrega original, com o `5` adicional no historical source pin, quanto a correção delimitada para `1cde2ff7a71bcf7aecb5d030917b577165135d38`. A errata não altera os demais trechos.\n\nRecepção acumulada: **11/20 blocos**, **6/6 partes do plano** e **9/9 corpos integrais recebidos, com essa errata registrada**.\n\nNão usei ferramentas nem emiti voto ou análise semântica intermediária. Aguardo os blocos 12–20, o suplemento factual e o FIM explícito.",
+        "12": "Confirmo que **recebi e li o bloco 12/20**, sem corte aparente: a projeção **AR-SEMANTIC-MAP** e os quatro trechos literais, cada um até seu delimitador final:\n\n| Trecho | Intervalo declarado lido |\n|---|---|\n| **S118-R2-J1-E1** | `[0,2873)` |\n| **S118-R2-J1-E2** | `[2874,10819)` |\n| **S118-R2-J1-E3** | `[12714,13168)` |\n| **S118-R2-J1-E4** | `[19467,22354)` |\n\nA projeção não equivale à leitura integral de `evidence-notes.json`, e esses excertos não equivalem ao parecer original completo. A lista dos quinze trechos previstos **não conta como entrega dos onze restantes**.\n\nRecepção acumulada: **12/20 blocos** e **4/15 trechos de pareceres herdados**. Sem ferramentas, voto ou análise semântica intermediária. Aguardo os blocos 13–20, o suplemento factual e o FIM explícito."
+      },
+      "blocks_queued_without_activation": []
+    },
+    "j2": {
+      "handle": "/root/gene10_custodian/review121_j2",
+      "envelope_acknowledged": true,
+      "blocks_submitted_successfully": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "blocks_acknowledged_read": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "next_block": 13,
+      "fim_sent": false,
+      "no_tools_instruction": true,
+      "recipient_acknowledgments_original_text": {
+        "1": "Recebido e lido o **bloco 01/20 de S1-121-E-ADMIT**, sem corte aparente, incluindo **AR-REQUEST**, **AR-CRITERIA**, **AR-PROTOCOL** e **AR-OBLIGATIONS**, até `END_LITERAL AR-OBLIGATIONS`.\n\nRegistro os quatro critérios ADMIT e as 51 obrigações preservadas como conteúdo efetivamente recebido. As indicações `PREPARED_NOT_DISPATCHED` pertencem ao estado de montagem reproduzido; não substituem o envelope desta entrega.\n\nRecepção acumulada: **01/20 blocos**. Nenhuma ferramenta usada. Aguardo os demais blocos e o **FIM explícito**, sem emitir decisão antecipada.",
+        "2": "Recebido e lido o **bloco 02/20**, contendo **AR-BINDINGS** com a projeção do candidato e os nove bindings, **sem corte aparente**.\n\nRecebi os campos apresentados de identidade, artefatos, navegação, dependências, contratos, resultados, `inputs_id` e referências de evidência semântica. **Não considero recebidos os arrays completos de inputs, as 731 observations, as 16 references ou os 1172 registros de runtime identity explicitamente omitidos**, nem o preimage integral de `prepared.json`.\n\nRecepção acumulada: **02/20 blocos**. Nenhuma ferramenta usada; aguardo a continuação e o FIM, sem decisão antecipada.",
+        "3-5": "Confirmo a recepção e leitura efetivas dos três blocos enfileirados:\n\n| Bloco | Conteúdo recebido | Intervalo declarado |\n|---|---|---|\n| **03/20** | `AR-PLAN.1`, até `END_LITERAL AR-PLAN.1` | `[0,19975)` |\n| **04/20** | `AR-PLAN.2`, até `END_LITERAL AR-PLAN.2` | `[19975,37027)` |\n| **05/20** | `AR-PLAN.3`, até `END_LITERAL AR-PLAN.3` | `[37027,57434)` |\n\n**Não observei corte aparente nesses blocos.** O JSON continua entre as partes delimitadas; ainda não considero recebido o plano integral.\n\nRecepção acumulada: **05/20 blocos**. Ainda não recebi os blocos **06–20**, o suplemento factual separado ou o FIM explícito. Nenhuma ferramenta usada; nenhum voto ou análise semântica intermediária emitido.",
+        "6": "Confirmo a recepção e leitura do **bloco 06/20 — AR-PLAN.4**, intervalo declarado **`[57434,76345)`**, até `END_LITERAL AR-PLAN.4`, **sem corte aparente**.\n\nRecebi e li também a **errata explícita de transporte**. Preservo o registro da entrega original com a duplicação adjacente de `GO-A7` e a correção posterior, limitada à lista embutida `applicable_documentary_criteria` de Session. Não trato a errata como alteração do arquivo congelado, do candidato ou de qualquer outro trecho. Ela não substituiu a leitura do restante do bloco.\n\nRecepção acumulada: **06/20 blocos**, mais essa errata. Ainda aguardo **07–20**, o suplemento separado e o FIM. Nenhuma ferramenta usada; nenhum voto ou análise semântica intermediária emitido.",
+        "7-8": "Confirmo a recepção e leitura efetivas de:\n\n| Bloco | Conteúdo recebido | Intervalo declarado |\n|---|---|---|\n| **07/20** | `AR-PLAN.5`, até seu marcador final | `[76345,93366)` |\n| **08/20** | `AR-PLAN.6`, até seu marcador final | `[93366,107581)` |\n| **08/20** | `AR-BODY-01` integral — `s1.api.boundaries` | `[0,6057)` |\n\n**Não observei corte aparente.** As seis partes do plano estão recebidas e lidas; preservo a entrega original do bloco 06 e sua errata delimitada, sem apagar o incidente de transcrição. Não recalculei identidades.\n\nRecepção acumulada: **08/20 blocos**. Ainda aguardo **09–20**, o suplemento factual separado e o FIM. Nenhuma ferramenta usada; nenhum voto ou análise semântica intermediária emitido.",
+        "9-10": "Confirmo a recepção e leitura efetivas dos **blocos 09/20 e 10/20**, até seus respectivos marcadores `END_LITERAL`, **sem corte ou ausência aparente**:\n\n- **Bloco 09:** `AR-BODY-02` — Client, integral; `AR-BODY-03` — Codegen, integral.\n- **Bloco 10:** `AR-BODY-04` — Schema, integral; `AR-BODY-05` — SDK, integral; `AR-BODY-06` — Server, integral.\n\nRecepção acumulada: **10/20 blocos** e **6/9 corpos**. Preservo os registros anteriores, inclusive a errata delimitada do bloco 06.\n\nAinda aguardo **11–20**, o suplemento factual separado e o FIM explícito. Nenhuma ferramenta usada; nenhum voto ou análise semântica intermediária emitido.",
+        "11": "Confirmo a recepção e leitura do **bloco 11/20**, com os três corpos completos entre seus respectivos delimitadores:\n\n- `BEGIN_LITERAL AR-BODY-07` → `END_LITERAL AR-BODY-07` — **Session**.\n- `BEGIN_LITERAL AR-BODY-08` → `END_LITERAL AR-BODY-08` — **Stream**.\n- `BEGIN_LITERAL AR-BODY-09` → `END_LITERAL AR-BODY-09` — **Surface**.\n\n**Não observei corte ou ausência aparente.** Recepção acumulada: **11/20 blocos**; os **9/9 corpos** foram recebidos e lidos nesta etapa.\n\nPreservo os registros anteriores e a errata do bloco 06. Aguardo **12–20**, o suplemento factual separado e o FIM. Nenhuma ferramenta usada; nenhum voto ou análise semântica intermediária emitido.",
+        "12": "Confirmo a recepção e leitura do **bloco 12/20**, **sem corte aparente**:\n\n- **AR-SEMANTIC-MAP**, recebido como projeção, sem considerar lido o preimage integral.\n- **S118-R2-J1-E1**, **E2**, **E3** e **E4**, cada um entre seus respectivos marcadores `BEGIN_LITERAL` e `END_LITERAL`.\n\nRecebi e li também a **errata limitada ao array `delivered_excerpt_ids`**. Preservo a entrega original e a correção posterior, que acrescenta `S118-R2-J2-E4` e corrige o identificador para `S119-R1-J1-E1`. A lista corrigida não conta como recepção dos onze trechos ainda não entregues.\n\nRecepção acumulada: **12/20 blocos** e **4/15 trechos históricos previstos**. Preservo também a errata do bloco 06. Aguardo **13–20**, o suplemento factual e o FIM. Nenhuma ferramenta, voto ou análise semântica intermediária."
+      },
+      "blocks_queued_without_activation": []
+    }
+  },
+  "failed_attempts": [
+    {
+      "judge": "j1",
+      "block": 2,
+      "tool": "followup_task",
+      "result": "aborted before dispatch",
+      "later_successful_retry": true
+    },
+    {
+      "judge": "j1",
+      "block": 3,
+      "tool": "followup_task",
+      "result": "aborted before dispatch",
+      "later_successful_retry": true,
+      "retry_tool": "send_message"
+    },
+    {
+      "judge": "j1",
+      "block": 5,
+      "tool": "send_message",
+      "result": "aborted before dispatch",
+      "later_successful_retry": true
+    },
+    {
+      "judge": "j2",
+      "operation": "activate reception checkpoint03-05",
+      "tool": "followup_task",
+      "result": "collab tool failed: agent thread limit reached",
+      "later_successful_retry": true
+    },
+    {
+      "judge": "j2",
+      "operation": "activate reception checkpoint07-08",
+      "tool": "followup_task",
+      "result": "collab tool failed: agent thread limit reached",
+      "later_successful_retry": true
+    }
+  ],
+  "fim_sent": false,
+  "native_runtime_admit_or_consumers_executed": false,
+  "host_message_payload_hashes_available": false,
+  "source_hash_scope": "Identities below describe frozen source files, not exported hashes of actual host messages. Recipient acknowledgments are attributed self-reports, not cryptographic reading evidence.",
+  "source_block_identities": [
+    {
+      "order": 1,
+      "path": "blocks/block-01.md",
+      "byte_length": 18347,
+      "sha256": "ad4b5a7091cb11b348b0a0a39355e4f69cf0fd3a666e568a71d98b686afd285f",
+      "sections": [
+        "AR-REQUEST",
+        "AR-CRITERIA",
+        "AR-PROTOCOL",
+        "AR-OBLIGATIONS"
+      ]
+    },
+    {
+      "order": 2,
+      "path": "blocks/block-02.md",
+      "byte_length": 12556,
+      "sha256": "1ca718819593ac101d525fd4157fd821453606ab8eaf3aa6e0573c21d0a8585d",
+      "sections": [
+        "AR-BINDINGS"
+      ]
+    },
+    {
+      "order": 3,
+      "path": "blocks/block-03.md",
+      "byte_length": 20422,
+      "sha256": "d28027aab4c86292106489b0f905652974551855ab6c8b76e55146aaf86222a3",
+      "sections": [
+        "AR-PLAN.1"
+      ]
+    },
+    {
+      "order": 4,
+      "path": "blocks/block-04.md",
+      "byte_length": 17503,
+      "sha256": "e90fa2feab47b10567cec7230709b60cec8f4117e673fa38b4a3ad033f73d0d5",
+      "sections": [
+        "AR-PLAN.2"
+      ]
+    },
+    {
+      "order": 5,
+      "path": "blocks/block-05.md",
+      "byte_length": 20858,
+      "sha256": "2acf40c534a2ddd1c9094e507c706d8da13059df6d02d3e75105953e8acc7e41",
+      "sections": [
+        "AR-PLAN.3"
+      ]
+    },
+    {
+      "order": 6,
+      "path": "blocks/block-06.md",
+      "byte_length": 19362,
+      "sha256": "9687d1c4b238489c15927a05755ed1d94e8722ae2558af5bd24a6d2cc7954d29",
+      "sections": [
+        "AR-PLAN.4"
+      ]
+    },
+    {
+      "order": 7,
+      "path": "blocks/block-07.md",
+      "byte_length": 17472,
+      "sha256": "c11daada989129734eca0df97c22dc8686179f68ad460bc947f800627a597f9d",
+      "sections": [
+        "AR-PLAN.5"
+      ]
+    },
+    {
+      "order": 8,
+      "path": "blocks/block-08.md",
+      "byte_length": 21017,
+      "sha256": "671a694d3832cc031175753e4048e655a43eb99767075d91064f5a203e41938f",
+      "sections": [
+        "AR-PLAN.6",
+        "AR-BODY-01"
+      ]
+    },
+    {
+      "order": 9,
+      "path": "blocks/block-09.md",
+      "byte_length": 14983,
+      "sha256": "47f3ac13cba3d3c059240491d4a1ab61eee8b8dc482b80f17763307c1f8446f7",
+      "sections": [
+        "AR-BODY-02",
+        "AR-BODY-03"
+      ]
+    },
+    {
+      "order": 10,
+      "path": "blocks/block-10.md",
+      "byte_length": 23539,
+      "sha256": "af0c4c63b59601d9a6f6edcde0fb74ca6f8b4c3f36e2f181baecd214fe60619d",
+      "sections": [
+        "AR-BODY-04",
+        "AR-BODY-05",
+        "AR-BODY-06"
+      ]
+    },
+    {
+      "order": 11,
+      "path": "blocks/block-11.md",
+      "byte_length": 24347,
+      "sha256": "9ccb4d24e44298eaf1a6052a5229cbd59041df75f893dfe18e39a01b38e945af",
+      "sections": [
+        "AR-BODY-07",
+        "AR-BODY-08",
+        "AR-BODY-09"
+      ]
+    },
+    {
+      "order": 12,
+      "path": "blocks/block-12.md",
+      "byte_length": 22401,
+      "sha256": "d1c06ca028c87a5098d35abbae4b6da3c64b791dca4a9fd95841a7e7c87977a6",
+      "sections": [
+        "AR-SEMANTIC-MAP",
+        "S118-R2-J1-E1",
+        "S118-R2-J1-E2",
+        "S118-R2-J1-E3",
+        "S118-R2-J1-E4"
+      ]
+    }
+  ],
+  "new_votes": false,
+  "latest_guard_update": "Guard success applies only to corrected d7100f44; later supplement archive0ecfe266 does not inherit that guard result. Supplement frozen/readback confirmed by root, not yet delivered.",
+  "updated_at_utc": "2026-12-11T23:41:10.627900+00:00",
+  "transport_mode_note": "Blocks01–02 used followup_task and were acknowledged. From block03, send_message queues literal content without activating idle judges; later reception-only checkpoints activate reading and preserve actual self-reported acknowledgments. Queued transmission is not counted as acknowledged reading. No FIM or decision has been requested yet.",
+  "prior_public_checkpoint": "review121-evaluation/admission-delivery/checkpoint-08.json",
+  "guard_supplement_freeze": {
+    "commit": "0ecfe266b3956328a8dbdc62d27f6d4d46f10360",
+    "tree": "8abbc12bb3e8508213572049cae042f5e5e2e9b3",
+    "parent": "d7100f44a098a9bf550cc157118376df1b65e8f2",
+    "path": "docs/atlas-genesis-requalification/review-121-evaluation/ci/guard-supplement.md",
+    "byte_length": 2309,
+    "sha256": "b527038a7feaf163cbda1bd371acfc356dda80e8fb84bc8fbba79a5c2c35b3eb",
+    "git_blob_sha": "e157a4b164942924cca41f13a1153f5190f6e70f",
+    "readback_reported_by": "/root",
+    "authorized_position": "after block20 and before FIM",
+    "delivered": false
+  },
+  "transport_errata": [
+    {
+      "judge": "j2",
+      "block": 6,
+      "original_delivery_preserved": true,
+      "error": "Adjacent duplicate GO-A7 in embedded applicable_documentary_criteria for Session during message transcription",
+      "correction": "Exact 21-ID embedded list retransmitted explicitly; source packet and candidate unchanged",
+      "recipient_acknowledged_original_and_correction": true,
+      "host_payload_hash_available": false,
+      "tool_return_note": "Original block06 send returned output exceeded available model context; recipient subsequently acknowledged full reception without apparent cut.",
+      "source_exact_literal_field": "\\\"applicable_documentary_criteria\\\":[\\\"GO-A1\\\",\\\"GO-A2\\\",\\\"GO-A3\\\",\\\"GO-A4\\\",\\\"GO-A5\\\",\\\"GO-A6\\\",\\\"GO-A7\\\",\\\"QS-1\\\",\\\"QS-2\\\",\\\"QS-3\\\",\\\"QS-4\\\",\\\"QS-5\\\",\\\"QS-6\\\",\\\"CC-1\\\",\\\"CC-2\\\",\\\"CC-3\\\",\\\"CC-7\\\",\\\"GO-I1\\\",\\\"GO-I2\\\",\\\"GO-I7\\\",\\\"GO-I8\\\"]"
+    },
+    {
+      "judge": "j1",
+      "block": 11,
+      "section": "AR-BODY-08",
+      "original_delivery_preserved": true,
+      "error": "Extra numeral5 in transcribed historical source pin in opening paragraph",
+      "incorrect_transcription": "1cde2ff7a71bcf7aecb55d030917b577165135d38",
+      "source_exact_value": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "correction": "Exact complete opening paragraph retransmitted explicitly before any vote; source body and packet unchanged",
+      "recipient_acknowledged_original_and_correction": true,
+      "host_payload_hash_available": false,
+      "source_exact_replacement_paragraph": "Key: `s1.api.stream-contract`. Historical source pin: `1cde2ff7a71bcf7aecb5d030917b577165135d38`. Current comparison baseline: `96f273df8a5896e6aef0343b60d5a424ba5e2f66`. Bounded static successor draft; independent semantic admission and runtime qualification remain pending."
+    },
+    {
+      "judge": "j2",
+      "block": 12,
+      "section": "AR-SEMANTIC-MAP",
+      "field": "delivered_excerpt_ids",
+      "original_delivery_preserved": true,
+      "error": "Message omitted S118-R2-J2-E4 and mistyped S119-R1-J1-E1 as S118-R1-J1-E1",
+      "source_exact_literal_field": "\"delivered_excerpt_ids\":[\"S118-R2-J1-E1\",\"S118-R2-J1-E2\",\"S118-R2-J1-E3\",\"S118-R2-J1-E4\",\"S118-R2-J2-E1\",\"S118-R2-J2-E2\",\"S118-R2-J2-E3\",\"S118-R2-J2-E4\",\"S119-R1-J1-E1\",\"S119-R1-J1-E2\",\"S119-R1-J1-E3\",\"S119-R1-J1-E4\",\"S119-R1-J2-E1\",\"S119-R1-J2-E2\",\"S119-R1-J2-E3\"]",
+      "correction": "Full exact 15-item array retransmitted explicitly before any vote; metadata correction only; frozen source and candidate unchanged",
+      "recipient_acknowledged_original_and_correction": true,
+      "host_payload_hash_available": false
+    }
+  ],
+  "frozen_local_packet_identity_rechecked": {
+    "byte_length": 392818,
+    "sha256": "e47e04b560b39af769165021c2af96b8fcbfc59e6f7de9f9784a0f64cdbef168",
+    "unchanged": true,
+    "scope": "Frozen file only; not a checksum of actual messages"
+  },
+  "continuation": {
+    "next_block_for_both": 13,
+    "blocks13_to20_attempted": false,
+    "guard_supplement_delivered": false,
+    "fim_sent": false,
+    "same_judges_required": true,
+    "judge_activity_now": "Reception checkpoints completed; available for next queued literal blocks",
+    "no_new_votes_or_semantic_intermediate_results": true
+  }
+}

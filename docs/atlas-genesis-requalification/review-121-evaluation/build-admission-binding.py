@@ -15,6 +15,15 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"Duplicate authored JSON key: {key}")
+        result[key] = value
+    return result
+
+
 def authored_json(data):
     text = data.decode("utf-8").strip()
     if text.startswith("```"):
@@ -22,10 +31,12 @@ def authored_json(data):
         if match is None:
             raise ValueError("Response is not a single complete authored JSON block")
         text = match.group(1)
-    return json.loads(text)
+    return json.loads(text, object_pairs_hook=unique_object)
 
 
 def main():
+    if not __debug__:
+        raise RuntimeError("Decision mapping requires Python without optimization")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prepared", type=Path, required=True)
     parser.add_argument("--request", type=Path, required=True)

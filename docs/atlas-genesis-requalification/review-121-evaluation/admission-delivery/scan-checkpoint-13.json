@@ -1,0 +1,30 @@
+{
+  "schema": "custodian-public-disclosure-scan/v1",
+  "recorded_at_utc": "2026-12-11T23:44:43.713251+00:00",
+  "custodian": "/root/gene10_custodian",
+  "purpose": "Disclosure and file identity only; not an admission or semantic decision",
+  "allowlist": [
+    {
+      "path": "review121-evaluation/admission-delivery/checkpoint-13.json",
+      "byte_length": 24254,
+      "sha256": "bc353ddc69117e8b1c9d016b2f9bbf9cecf25cc3468871f77bbdba8410c37253",
+      "git_blob_sha": "dcc1b58cb00554b2f4af1f0619ceedd1fccf1598"
+    }
+  ],
+  "screening": {
+    "known_reserved_answer_or_error_string_hits": 0,
+    "whole_private_carrier_hits": 0,
+    "credential_pattern_hits": 0
+  },
+  "method": "Explicit one-file allowlist. Known complete reserved expected/critical-error strings checked in raw UTF-8 and decoded JSON string values; complete private original/index/packet carriers and recognized credential patterns checked. No runtime/carrier access.",
+  "limitations": [
+    "Bounded known-pattern screen, not a universal secret guarantee.",
+    "Checkpoint hash covers the saved receipt, not actual host-message payload bytes.",
+    "Recipient acknowledgments are attributed reading reports, not cryptographic proof of reading.",
+    "All recorded transport errata and failed attempts remain preserved; no retroactive byte-perfect claim."
+  ],
+  "released_public": true,
+  "previous_checkpoints_unchanged": true,
+  "new_votes": false,
+  "runtime_admission_or_consumers_executed": false
+}

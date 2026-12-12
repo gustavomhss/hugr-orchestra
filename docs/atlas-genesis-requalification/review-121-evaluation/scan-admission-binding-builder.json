@@ -1,0 +1,31 @@
+{
+  "schema": "custodian-public-disclosure-scan/v1",
+  "recorded_at_utc": "2026-12-12T00:05:51.013788+00:00",
+  "custodian": "/root/gene10_custodian",
+  "purpose": "Disclosure and identity of the explicit updated public mechanical builder only; code not executed or semantically approved",
+  "allowlist": [
+    {
+      "path": "review121-evaluation/build-admission-binding.py",
+      "byte_length": 6762,
+      "sha256": "c1f981999afb5a6bdcdd84ad99477966b807653f524afa7e504ea0a8c2420a62",
+      "git_blob_sha": "19830c723d61fc15b0a690d594ed802a256630bb",
+      "screening": {
+        "known_reserved_answer_or_error_string_hits": 0,
+        "whole_private_carrier_hits": 0,
+        "credential_pattern_hits": 0
+      }
+    }
+  ],
+  "method": "Explicit public allowlist only. Raw UTF-8, decoded JSON strings and embedded serialized JSON strings screened for known complete reserved expected/critical-error strings; full private original/index/packet preimages and recognized credential patterns screened. No referenced file is opened by decoding strings. No runtime/carrier access.",
+  "limitations": [
+    "Bounded known-pattern disclosure check, not a universal secrecy guarantee.",
+    "File hashes identify local saved representations, not actual host-message payloads.",
+    "No semantic decision, admission, binding, consumer result or product test is issued by this scan."
+  ],
+  "released_public": true,
+  "runtime_carrier_mutation": false,
+  "native_runtime_admission_or_consumers_executed": false,
+  "root_supplied_sha256_verified": "c1f981999afb5a6bdcdd84ad99477966b807653f524afa7e504ea0a8c2420a62",
+  "builder_executed": false,
+  "judges_received_this_revision": false
+}

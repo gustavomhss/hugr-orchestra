@@ -1,0 +1,43 @@
+{
+  "schema": "custodian-public-disclosure-scan/v1",
+  "recorded_at_utc": "2026-12-12T00:05:50.919475+00:00",
+  "custodian": "/root/gene10_custodian",
+  "purpose": "Disclosure and identities of the final local request representation and custody register only; no new semantic decision",
+  "allowlist": [
+    {
+      "path": "review121-evaluation/admission-delivery/request-preserved.md",
+      "byte_length": 460716,
+      "sha256": "84730afa6956c8553c85b5ab4b21859e73552acdca93558050ac72ffec2c8453",
+      "git_blob_sha": "a66b9e8fe5d47bba3ca62aa8138c17cf7ca34d79",
+      "screening": {
+        "known_reserved_answer_or_error_string_hits": 0,
+        "whole_private_carrier_hits": 0,
+        "credential_pattern_hits": 0
+      }
+    },
+    {
+      "path": "review121-evaluation/admission-delivery/transport-final.json",
+      "byte_length": 39338,
+      "sha256": "26e62105f3ee1d43c5a04fbdd3296720c698044a11b6896c8d07b6459d984ec8",
+      "git_blob_sha": "47b8164d065916145529291682dbdd8d27adb951",
+      "screening": {
+        "known_reserved_answer_or_error_string_hits": 0,
+        "whole_private_carrier_hits": 0,
+        "credential_pattern_hits": 0
+      }
+    }
+  ],
+  "method": "Explicit public allowlist only. Raw UTF-8, decoded JSON strings and embedded serialized JSON strings screened for known complete reserved expected/critical-error strings; full private original/index/packet preimages and recognized credential patterns screened. No referenced file is opened by decoding strings. No runtime/carrier access.",
+  "limitations": [
+    "Bounded known-pattern disclosure check, not a universal secrecy guarantee.",
+    "File hashes identify local saved representations, not actual host-message payloads.",
+    "No semantic decision, admission, binding, consumer result or product test is issued by this scan."
+  ],
+  "released_public": true,
+  "runtime_carrier_mutation": false,
+  "native_runtime_admission_or_consumers_executed": false,
+  "canonical_packet_unchanged": true,
+  "prior_checkpoints_unchanged": true,
+  "common_base_confirmed_by_both_attributed_reading_reports": true,
+  "host_payload_hashes_available": false
+}
