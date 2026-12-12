@@ -103,6 +103,11 @@ export async function open(options: Options) {
   if (initialized.protocolVersion !== PROTOCOL_VERSION) throw new Error(`Unsupported ${label} protocol version`)
   const capabilities = initialized.agentCapabilities
   const setup = { cwd: options.cwd, mcpServers: [...(options.mcpServers ?? [])] }
+  // ACP requires stdio support; HTTP and SSE are optional and must be advertised before session setup.
+  for (const server of setup.mcpServers) {
+    if ("type" in server && capabilities?.mcpCapabilities?.[server.type] !== true)
+      throw new Error(`${label} does not advertise MCP ${server.type} transport`)
+  }
   let config: ReadonlyArray<SessionConfigOption>
   if (sessionID !== undefined) {
     if (!capabilities?.sessionCapabilities?.resume) throw new Error(`${label} does not advertise session resume`)
@@ -206,3 +211,4 @@ function verifySelection(config: ReadonlyArray<SessionConfigOption>, options: Op
       throw new Error(`${label} did not confirm the requested ${category}`)
   }
 }
+

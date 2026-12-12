@@ -260,6 +260,7 @@
       "version": "0.0.0",
       "dependencies": {
         "@agentclientprotocol/sdk": "0.21.0",
+        "@modelcontextprotocol/sdk": "1.32.0",
         "@orchestra/core": "workspace:*",
         "@orchestra/engine-common": "workspace:*",
         "@orchestra/llm": "workspace:*",
