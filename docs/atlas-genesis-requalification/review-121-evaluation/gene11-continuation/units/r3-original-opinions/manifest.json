@@ -1,0 +1,122 @@
+{
+  "schema": "genesis.finite-public-evidence-unit/v1",
+  "execution_id": "gene11-continuation",
+  "unit_id": "B4.R3-ORIGINAL-OPINIONS",
+  "state": "PREPARED_NOT_FROZEN_NOT_DISPATCHED",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "recorded_at_utc": "2026-12-12T04:11:30.799505+00:00",
+  "source_archive": "7e882155e5819324968766488eb729fdb2879c6a",
+  "packet_bytes": 80591,
+  "packet_sha256": "1e1bfa420b4188312e6614825a86eec44598bc51c116a777a8a25c0028a0a485",
+  "sections": [
+    {
+      "id": "G11-R3-J1-OPINION-ORIGINAL",
+      "bytes": 36640,
+      "sha256": "90508373a92347ddbd07f6d9f0745e4de062adebd32bad53af9eca1cbc687bd7",
+      "provenance": {
+        "source_path": "/workspace/scratch/c9b200e3f6e3/review121-r3/j1/opinion-original.md",
+        "source_bytes": 36640,
+        "source_sha256": "90508373a92347ddbd07f6d9f0745e4de062adebd32bad53af9eca1cbc687bd7",
+        "source_span": [
+          0,
+          36640
+        ],
+        "representation": "Complete literal bytes; zero source omissions.",
+        "source_commit": "7e882155e5819324968766488eb729fdb2879c6a",
+        "source_url": "https://github.com/gustavomhss/hugr-orchestra/blob/7e882155e5819324968766488eb729fdb2879c6a/docs/atlas-genesis-requalification/review-121-r3/j1/opinion-original.md",
+        "git_blob_sha": "46fa9d1b482779d38ac6cbc8155e3130c3613851",
+        "historical_author": "/root/gene10_custodian/review121_j1",
+        "metadata_pointer": "/judges/0/original_opinion"
+      },
+      "packet_literal_span": [
+        2590,
+        39230
+      ]
+    },
+    {
+      "id": "G11-R3-J2-OPINION-ORIGINAL",
+      "bytes": 30722,
+      "sha256": "d407c27e535dbca0f9f21a9154201d59b9de757c4e5ac8ece66c33fb0e3a7075",
+      "provenance": {
+        "source_path": "/workspace/scratch/c9b200e3f6e3/review121-r3/j2/opinion-original.md",
+        "source_bytes": 30722,
+        "source_sha256": "d407c27e535dbca0f9f21a9154201d59b9de757c4e5ac8ece66c33fb0e3a7075",
+        "source_span": [
+          0,
+          30722
+        ],
+        "representation": "Complete literal bytes; zero source omissions.",
+        "source_commit": "7e882155e5819324968766488eb729fdb2879c6a",
+        "source_url": "https://github.com/gustavomhss/hugr-orchestra/blob/7e882155e5819324968766488eb729fdb2879c6a/docs/atlas-genesis-requalification/review-121-r3/j2/opinion-original.md",
+        "git_blob_sha": "b05388067ea4f495dbb41725f0da4074419e98da",
+        "historical_author": "/root/gene10_custodian/review121_j2",
+        "metadata_pointer": "/judges/1/original_opinion"
+      },
+      "packet_literal_span": [
+        40133,
+        70855
+      ]
+    },
+    {
+      "id": "G11-R3-J2-SUPPLEMENT-ADDENDUM-ORIGINAL",
+      "bytes": 3311,
+      "sha256": "b149f81ed0d58cb88ed2887a6c08ad99c42bd76d56418faced9919df3089c09d",
+      "provenance": {
+        "source_path": "/workspace/scratch/c9b200e3f6e3/review121-r3/j2/supplement-addendum-original.md",
+        "source_bytes": 3311,
+        "source_sha256": "b149f81ed0d58cb88ed2887a6c08ad99c42bd76d56418faced9919df3089c09d",
+        "source_span": [
+          0,
+          3311
+        ],
+        "representation": "Complete literal bytes; zero source omissions.",
+        "source_commit": "7e882155e5819324968766488eb729fdb2879c6a",
+        "source_url": "https://github.com/gustavomhss/hugr-orchestra/blob/7e882155e5819324968766488eb729fdb2879c6a/docs/atlas-genesis-requalification/review-121-r3/j2/supplement-addendum-original.md",
+        "git_blob_sha": "434405610f66e6dbb59a0036585a85ee30577b15",
+        "historical_author": "/root/gene10_custodian/review121_j2",
+        "metadata_pointer": "/judges/1/supplement_addendum"
+      },
+      "packet_literal_span": [
+        71806,
+        75117
+      ]
+    },
+    {
+      "id": "G11-R3-ORIGINAL-OPINIONS-READBACK",
+      "bytes": 4795,
+      "sha256": "fc08d8a11be14d0d97cd011972e819473bf99918d7a0740a33572abf0aaed7cd",
+      "provenance": {
+        "source_path": "/workspace/scratch/da364b89d40c/gene11-continuation/units/r3-original-opinions/source-readback.json",
+        "source_bytes": 4795,
+        "source_sha256": "fc08d8a11be14d0d97cd011972e819473bf99918d7a0740a33572abf0aaed7cd",
+        "source_span": [
+          0,
+          4795
+        ],
+        "representation": "Complete newly recorded public source-identity receipt; no semantic decision."
+      },
+      "packet_literal_span": [
+        75704,
+        80499
+      ]
+    }
+  ],
+  "historical_originals": 3,
+  "historical_original_bytes": 70673,
+  "literal_identity_and_reconstruction": "PASS",
+  "scope": "Original public R3 documentary opinions and final J2 addendum; current pair judgments are not included or inferred.",
+  "omissions": [
+    {
+      "source_path": "/workspace/scratch/c9b200e3f6e3/review121-r3/result.json",
+      "bytes": 58589,
+      "sha256": "ad29c968721c80930addfb80231d7d1fe15335211739bd54924f968f64141a6f",
+      "disposition": "Metadata checked against remote; consolidated projection not retransmitted. Exact three author texts are included complete."
+    }
+  ],
+  "allowlisted_files_changed": false,
+  "product_or_evidence_code_executed": false,
+  "criterion_cell_decisions": 0,
+  "new_runtime_operations": 0,
+  "packet_dispatched": false,
+  "source_readback": "source-readback.json"
+}

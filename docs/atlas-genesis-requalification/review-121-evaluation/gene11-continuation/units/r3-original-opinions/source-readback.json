@@ -1,0 +1,87 @@
+{
+  "recorded_at_utc": "2026-12-12T04:11:30.799505+00:00",
+  "source_commit": "7e882155e5819324968766488eb729fdb2879c6a",
+  "scope": "Public historical R3 original author texts and public result metadata only. Mechanical identity checks; no new semantic judgment.",
+  "files": [
+    {
+      "local_source_path": "/workspace/scratch/c9b200e3f6e3/review121-r3/result.json",
+      "remote_url": "https://github.com/gustavomhss/hugr-orchestra/blob/7e882155e5819324968766488eb729fdb2879c6a/docs/atlas-genesis-requalification/review-121-r3/result.json",
+      "ref": "7e882155e5819324968766488eb729fdb2879c6a",
+      "bytes": 58589,
+      "sha256": "ad29c968721c80930addfb80231d7d1fe15335211739bd54924f968f64141a6f",
+      "github_blob_sha": "781fda50c829ea7a26199ece12e71e18863381cb",
+      "computed_git_blob_sha": "781fda50c829ea7a26199ece12e71e18863381cb",
+      "remote_bytes_equal_local": true,
+      "capture_tool": "GitHub fetch_file with explicit ref and base64 encoding"
+    },
+    {
+      "local_source_path": "/workspace/scratch/c9b200e3f6e3/review121-r3/j1/opinion-original.md",
+      "remote_url": "https://github.com/gustavomhss/hugr-orchestra/blob/7e882155e5819324968766488eb729fdb2879c6a/docs/atlas-genesis-requalification/review-121-r3/j1/opinion-original.md",
+      "ref": "7e882155e5819324968766488eb729fdb2879c6a",
+      "bytes": 36640,
+      "sha256": "90508373a92347ddbd07f6d9f0745e4de062adebd32bad53af9eca1cbc687bd7",
+      "github_blob_sha": "46fa9d1b482779d38ac6cbc8155e3130c3613851",
+      "computed_git_blob_sha": "46fa9d1b482779d38ac6cbc8155e3130c3613851",
+      "remote_bytes_equal_local": true,
+      "capture_tool": "GitHub fetch_file with explicit ref and base64 encoding"
+    },
+    {
+      "local_source_path": "/workspace/scratch/c9b200e3f6e3/review121-r3/j2/opinion-original.md",
+      "remote_url": "https://github.com/gustavomhss/hugr-orchestra/blob/7e882155e5819324968766488eb729fdb2879c6a/docs/atlas-genesis-requalification/review-121-r3/j2/opinion-original.md",
+      "ref": "7e882155e5819324968766488eb729fdb2879c6a",
+      "bytes": 30722,
+      "sha256": "d407c27e535dbca0f9f21a9154201d59b9de757c4e5ac8ece66c33fb0e3a7075",
+      "github_blob_sha": "b05388067ea4f495dbb41725f0da4074419e98da",
+      "computed_git_blob_sha": "b05388067ea4f495dbb41725f0da4074419e98da",
+      "remote_bytes_equal_local": true,
+      "capture_tool": "GitHub fetch_file with explicit ref and base64 encoding"
+    },
+    {
+      "local_source_path": "/workspace/scratch/c9b200e3f6e3/review121-r3/j2/supplement-addendum-original.md",
+      "remote_url": "https://github.com/gustavomhss/hugr-orchestra/blob/7e882155e5819324968766488eb729fdb2879c6a/docs/atlas-genesis-requalification/review-121-r3/j2/supplement-addendum-original.md",
+      "ref": "7e882155e5819324968766488eb729fdb2879c6a",
+      "bytes": 3311,
+      "sha256": "b149f81ed0d58cb88ed2887a6c08ad99c42bd76d56418faced9919df3089c09d",
+      "github_blob_sha": "434405610f66e6dbb59a0036585a85ee30577b15",
+      "computed_git_blob_sha": "434405610f66e6dbb59a0036585a85ee30577b15",
+      "remote_bytes_equal_local": true,
+      "capture_tool": "GitHub fetch_file with explicit ref and base64 encoding"
+    }
+  ],
+  "declared_round_id": "S1-121-R3",
+  "declared_comparison_baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "declared_original_freeze": "6a18b9c6efbc077898f4f7ede565c2a397a9ba85",
+  "declared_historical_judges": [
+    "/root/gene10_custodian/review121_j1",
+    "/root/gene10_custodian/review121_j2"
+  ],
+  "declared_subject_identities": [
+    {
+      "key": "s1.api.schema-contracts",
+      "byte_length": 10075,
+      "sha256": "1206109b07417146217dedcdf90904f2df18efbad8b6a5dd48e5663d04fe9858"
+    },
+    {
+      "key": "s1.api.session-contract",
+      "byte_length": 7039,
+      "sha256": "ed01b806b845da757893e112a57cd0e8604c3daba81e58f86922ecf4c313d745"
+    },
+    {
+      "key": "s1.api.surface-disposition",
+      "byte_length": 11282,
+      "sha256": "76f690e740435f97754fabc330113fe0b435d971cb77e7db473d57b3ea628c07"
+    }
+  ],
+  "original_opinion_identity_declarations_match_result_metadata": true,
+  "j2_addendum_path_obtained_from": "/judges/1/supplement_addendum/path in public result.json",
+  "j2_addendum_included_complete": true,
+  "identity_checks_do_not_inherit_historical_votes": true,
+  "result_metadata_file_in_packet": false,
+  "result_metadata_omission": "The 58,589-byte result.json contains the consolidated projection; it was fetched and compared for custody, but the packet supplies the three original authored texts in full instead of repeating that projection.",
+  "product_or_tests_executed": false,
+  "private_oracle_accessed": false,
+  "current_pair_opinions_used": false,
+  "allowlist_changed": false,
+  "packet_dispatched": false,
+  "host_payload_attestation": false
+}

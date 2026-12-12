@@ -1,0 +1,16 @@
+{
+  "recorded_at_utc": "2026-12-12T04:05:07.267656+00:00",
+  "operation": "collaboration.send_message",
+  "recipients": [
+    "/root/gene11_admit_j1",
+    "/root/gene11_admit_j2"
+  ],
+  "actual_message": {
+    "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/direct-reading/progress-request-message.txt",
+    "bytes": 395,
+    "sha256": "a063724a0c5121a59759c53386d32b8fa939667323bbbe9dd258b8c8f9e18825"
+  },
+  "tool_returns": "Both returned without error",
+  "purpose": "Read progress only, no change to criteria or authorization and no FIM",
+  "host_payload_attestation": false
+}

@@ -1,0 +1,1 @@
+Atualização de acompanhamento, sem mudança de escopo: quando chegar à próxima fronteira natural de leitura, informe brevemente ao root quais critérios já têm suporte examinado e se há algum impedimento técnico para continuar. Prossiga a revisão autorizada; esta mensagem não pede voto, não encerra critério e não substitui o recibo final de cobertura. Não consulte o outro juiz.
