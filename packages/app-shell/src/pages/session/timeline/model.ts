@@ -52,13 +52,16 @@ export function createTimelineModel(input: {
   )
   const projection = createMemo(() => {
     const id = input.sessionID()
-    return id ? serverSync().session.data.message[id] : undefined
+    if (!id) return { ready: true, messages: [] }
+    const session = serverSync().session
+    const loading = session.history.loading(id)
+    const current = session.data.message[id]
+    // History reconciles the store array in place. Snapshot membership when a page settles so
+    // the row index sees appended messages while existing turns keep their object identities.
+    return { ready: isTimelineReady(current, loading), messages: current?.slice() ?? [] }
   })
-  const messages = createMemo(() => projection() ?? [])
-  const ready = createMemo(() => {
-    const id = input.sessionID()
-    return !id || isTimelineReady(projection(), serverSync().session.history.loading(id))
-  })
+  const messages = createMemo(() => projection().messages, [] as Message[], { equals: same })
+  const ready = createMemo(() => projection().ready)
   const userMessages = createMemo(() => selectUserMessages(messages()), emptyUserMessages, { equals: same })
   const visibleUserMessages = createMemo(
     () => {

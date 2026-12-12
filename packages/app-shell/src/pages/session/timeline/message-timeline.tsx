@@ -164,7 +164,7 @@ export function MessageTimeline(props: MessageTimelineProps) {
     if (!id) return []
     const visible = new Set(props.userMessages.map((message) => message.id))
     const boundary = props.messages.find((message) => message.role === "user" && !visible.has(message.id))?.id
-    const messages = withoutShellProjections(serverSync().session.data.session_message[id] ?? [])
+    const messages = withoutShellProjections(serverSync().session.data.session_message[id]?.slice() ?? [])
     if (!boundary) return messages
     const index = messages.findIndex((message) => message.id === boundary)
     return index < 0 ? messages : messages.slice(0, index)
