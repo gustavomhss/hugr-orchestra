@@ -186,15 +186,16 @@ test("Gemini MCP owner closure joins the active effect and cannot leave a callab
     const { client } = yield* connect(owner.descriptor)
     yield* owner.activate
     const pending = client.callTool({ name: "echo", arguments: { text: "wait" } })
-      .then(() => "completed", () => "closed")
+      .then((result) => result.isError === true ? "refused" : "completed", () => "closed")
     yield* Effect.promise(() => entered.promise).pipe(Effect.timeout("5 seconds"))
     yield* owner.close
     expect(finalized).toBe(true)
-    yield* Effect.promise(() => pending).pipe(Effect.timeout("5 seconds"))
     yield* owner.close
     const reachable = yield* Effect.promise(() => fetch(owner.descriptor.url, { signal: AbortSignal.timeout(2_000) })
       .then(() => true, () => false))
     expect(reachable).toBe(false)
+    yield* Effect.promise(() => client.close())
+    expect(["refused", "closed"]).toContain(yield* Effect.promise(() => pending).pipe(Effect.timeout("5 seconds")))
   }))
 }, 15_000)
 

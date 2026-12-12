@@ -120,6 +120,8 @@ export function open(turn: Turn, options: { readonly governed: ReturnType<typeof
               return new Response("Forbidden", { status: 403 })
             if (new URL(request.url).pathname !== "/mcp") return new Response("Not found", { status: 404 })
             if (phase === "closed") return new Response("Closed", { status: 503 })
+            // This turn answers POST requests; it does not offer the optional server-initiated SSE channel.
+            if (request.method === "GET") return new Response(null, { status: 405, headers: { Allow: "POST, DELETE" } })
             return transport.handleRequest(request)
           },
           error: () => new Response("MCP transport failed", { status: 500 }),
