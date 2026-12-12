@@ -1,0 +1,113 @@
+{
+  "schema": "genesis-plan-literal-delivery-preparation/v1",
+  "execution_id": "gene11-continuation",
+  "recorded_at_utc": "2026-12-12T01:37:45.984467+00:00",
+  "state": "PREPARED_NOT_FROZEN_NOT_DISPATCHED",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "source_archive": "d91404cfda86e28f2233a0673517f737591b2af0",
+  "source_original_section_map_sha256": "212e34e240a15c126da36f1f478a5eecf441dbb484650d0f3097206a8eece51f",
+  "whole_source_bytes": 107581,
+  "whole_source_sha256": "fcc98d4800e4bc513f4cc31bef26eebb9dc1a8aab4ed00928d9656707250a143",
+  "parts": [
+    {
+      "id": "AR-PLAN.1",
+      "path": "part-01.md",
+      "source_span": [
+        0,
+        19975
+      ],
+      "literal_sha256": "b8e38397b1460b5198e96a39859d8827d53cb5ca7ebaf5ef96c27662bfc08f1f",
+      "literal_packet_span": [
+        257,
+        20232
+      ],
+      "bytes": 20255,
+      "sha256": "edb93c3b56de1f92f356bfaaf072288fde0fc9a2456df0865d9e95c8f2fd9bb6",
+      "git_blob_sha": "b018bdb700f1bb24f09f3f2fa20d2d28d334dcaf"
+    },
+    {
+      "id": "AR-PLAN.2",
+      "path": "part-02.md",
+      "source_span": [
+        19975,
+        37027
+      ],
+      "literal_sha256": "35ec076ae51a2e7fcc8068d05532ca2580ad80679ef9c8f1e99e5ee86546ec45",
+      "literal_packet_span": [
+        261,
+        17313
+      ],
+      "bytes": 17336,
+      "sha256": "fe3079e996806bf37f9660fb8c3131c7ff280c7a3e3b37b848a27101c77d0966",
+      "git_blob_sha": "0ae9ea154ba273418ad5237cf4a83245029702ea"
+    },
+    {
+      "id": "AR-PLAN.3",
+      "path": "part-03.md",
+      "source_span": [
+        37027,
+        57434
+      ],
+      "literal_sha256": "ed33053a04371d7f01b597b206e590b9d8713ccac67d2218d66cb750e3feec07",
+      "literal_packet_span": [
+        261,
+        20668
+      ],
+      "bytes": 20691,
+      "sha256": "391e7da01d84b0a2ffe8271e175cb1255922a281c8ec63ff385c67dbb670bf66",
+      "git_blob_sha": "2e2dc0e5b9916800338d710cae8ce7de9aac608f"
+    },
+    {
+      "id": "AR-PLAN.4",
+      "path": "part-04.md",
+      "source_span": [
+        57434,
+        76345
+      ],
+      "literal_sha256": "a26a6c4cfa4f94cd49cd73928a61c23ca023bad021f0b456358ea009cdda2632",
+      "literal_packet_span": [
+        261,
+        19172
+      ],
+      "bytes": 19195,
+      "sha256": "4a6ef9b83dbb63cc05a959c92fe0a2e9943138b90352b20605ae408f1b817b16",
+      "git_blob_sha": "a1c02e5efdce07da1c0f91f5d87f0af709c9cabe"
+    },
+    {
+      "id": "AR-PLAN.5",
+      "path": "part-05.md",
+      "source_span": [
+        76345,
+        93366
+      ],
+      "literal_sha256": "fdfc5be2264a38c7e224080e2af3cef03c8245dbc855676f725150faa6f8e9e4",
+      "literal_packet_span": [
+        261,
+        17282
+      ],
+      "bytes": 17305,
+      "sha256": "4ffbaebb622a91fc37c25d0e16068e6ae45695b2ceb8e6dec0ec39a9ac8b0c75",
+      "git_blob_sha": "ef89178c41b452828a9ba6960ce6cd18e74db985"
+    },
+    {
+      "id": "AR-PLAN.6",
+      "path": "part-06.md",
+      "source_span": [
+        93366,
+        107581
+      ],
+      "literal_sha256": "1a3492568984ab591bae6c7b382c49deeec009667970313e9b0d363516d55405",
+      "literal_packet_span": [
+        262,
+        14477
+      ],
+      "bytes": 14500,
+      "sha256": "961732aed92ef29e45f7ea3eef9fe117714f9b1811fef95e7c86e778bce54edd",
+      "git_blob_sha": "17a00f2f933bcdf4b9a9a821f27d71ae29be8364"
+    }
+  ],
+  "ordered_literal_reconstruction": "EXACT_MATCH",
+  "judge_decisions": 0,
+  "runtime_operations": 0,
+  "host_message_claim": "NONE"
+}
