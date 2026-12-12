@@ -1,0 +1,9 @@
+FIM B1 — DECISÃO DO CRITÉRIO DE ISOLAMENTO
+
+Este é o fechamento separado de B1-ISOLATED-PLAN na execução gene11-continuation, após o recibo de leitura efetiva. O candidato permanece 5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04.
+
+Produza sua própria resposta de nove células para ADMIT-ISOLATED-PLAN, ou REQUEST_EVIDENCE, usando o schema original permitido em /workspace/scratch/da364b89d40c/gene11-continuation/batch-01-response-schema.json. Se precisar consultá-lo novamente, a autorização do usuário para leitura direta permanece válida nos mesmos arquivos. As demais restrições de ferramentas e fontes continuam iguais.
+
+Use somente o que efetivamente leu ou recebeu e ainda pode fundamentar. Os pedidos anteriores só se resolvem por sua avaliação da evidência, não pela declaração do operador. Preserve limites e atribuições históricos. Declare a leitura direta prospectivamente autorizada; não a rotule como revisão integralmente sem ferramentas. Nenhuma conclusão é prescrita.
+
+Responda em um único objeto JSON completo, sem texto externo. Esta é a decisão parcial do critério B1, não a resposta final de 36 células nem uma operação de admissão. Não consulte a opinião do outro juiz.

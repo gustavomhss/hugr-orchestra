@@ -1,0 +1,19 @@
+{
+  "schema": "genesis.prospective-direct-reading-closings/v1",
+  "authorization_commit": "2c0511822414b5c149b158db1840b5409d6b1532",
+  "state": "PREPARED_NOT_SENT",
+  "supersedes_undispatched_no_tool_closing_envelopes_only": true,
+  "schemas_and_criteria_unchanged": true,
+  "messages": [
+    {
+      "file": "b1-fim-direct-reading-message.txt",
+      "bytes": 1252,
+      "sha256": "8645c6bd350082041b9d88620ecf3ddc34ce869387450bcb09edbc5b94cd9a5c"
+    },
+    {
+      "file": "global-fim-direct-reading-message.txt",
+      "bytes": 1449,
+      "sha256": "c08e8d12c2c9741882361d148956a5fbbc7e089d0a3ed292881891777cd5085b"
+    }
+  ]
+}

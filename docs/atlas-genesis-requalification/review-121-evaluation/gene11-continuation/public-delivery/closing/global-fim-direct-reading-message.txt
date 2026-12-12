@@ -1,0 +1,9 @@
+FIM GLOBAL — DECISÃO FINAL DE ADMISSÃO ISOLADA
+
+Este é o fechamento global separado da execução gene11-continuation, após a leitura efetiva dos quatro critérios. O candidato permanece 5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04.
+
+Produza sua própria resposta final integral de 36 células, quatro critérios para cada uma das nove entradas, ou REQUEST_EVIDENCE se faltar material decisivo. Use o schema original permitido em /workspace/scratch/da364b89d40c/gene11-continuation/response-schema.json. A autorização do usuário para leitura direta permanece válida exclusivamente para os mesmos arquivos; as demais restrições continuam iguais.
+
+Os pareceres históricos são evidência atribuída e limitada. Não converta um resultado antigo ou o simples recebimento de um arquivo em uma decisão atual. Preserve os pedidos anteriores e fundamente sua resolução. Declare a leitura direta prospectivamente autorizada; não a rotule como revisão integralmente sem ferramentas. Solicite qualquer evidência material que esteja ausente, sem presumir sua disponibilidade. Não consulte a opinião do outro juiz.
+
+Responda em um único objeto JSON completo, sem texto externo. Nenhuma conclusão é prescrita e nenhuma célula será preenchida por terceiros. A decisão trata somente da admissão deste lote para avaliação isolada. Consumidores e as 51 obrigações finais mantêm seu próprio estado e suas provas.

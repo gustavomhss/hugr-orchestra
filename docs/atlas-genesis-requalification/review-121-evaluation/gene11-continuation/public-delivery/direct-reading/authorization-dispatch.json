@@ -1,0 +1,30 @@
+{
+  "schema": "genesis.prospective-public-reading-dispatch/v1",
+  "authorization_commit": "2c0511822414b5c149b158db1840b5409d6b1532",
+  "recorded_at_utc": "2026-12-12T03:53:22.230101+00:00",
+  "message": {
+    "path": "/workspace/scratch/da364b89d40c/gene11-continuation/public-delivery/direct-reading/authorization-message.txt",
+    "bytes": 3230,
+    "sha256": "ccc88485be211b4358d817fa7be740db682e8f1fba56bcfe5532a543978ab851"
+  },
+  "calls": [
+    {
+      "sequence": 1,
+      "operation": "collaboration.followup_task",
+      "target": "/root/gene11_admit_j1",
+      "result": "Returned without error; no host payload hash exported"
+    },
+    {
+      "sequence": 2,
+      "operation": "collaboration.followup_task",
+      "target": "/root/gene11_admit_j2",
+      "result": "Returned without error; no host payload hash exported"
+    }
+  ],
+  "read_receipts": "NOT_YET_RECEIVED",
+  "FIM_B1_sent": false,
+  "FIM_GLOBAL_sent": false,
+  "host_payload_attestation": false,
+  "new_votes": 0,
+  "admissions": 0
+}
