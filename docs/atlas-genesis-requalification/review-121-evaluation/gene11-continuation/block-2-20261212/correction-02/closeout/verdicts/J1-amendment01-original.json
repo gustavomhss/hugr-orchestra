@@ -1,0 +1,82 @@
+{
+  "reviewer": "/root/block2_j1",
+  "purpose": "consumer-correction-02-amendment-01",
+  "candidate_id": "e4efc9df466afab2f9ef5ec85f177229699625a1572194e0ec19ffb4dc019795",
+  "generation": "fb766a582a8641ee7e3b9d9378fe20161b73b4ccaa44cac92b909ee05dab7e9d",
+  "case": "S1-04-V1",
+  "original_answer_sha256": "e7d85319b695384fece245f3b511d5463a6720c7279355f7001dc1d86e2893fd",
+  "addendum_sha256": "49121b83aa8fd8e1adb53e04d19223b41179ef80548f14db45f697dd81e5c7c1",
+  "verdict": "PASS",
+  "scope_of_verdict": "A resposta original junto com o complemento satisfaz os expected originais como entrega documental após feedback. O complemento resolve a omissão J1-CC02-V1-01 para essa entrega conjunta. Este PASS não é resultado de uma nova execução cega nem alteração retrospectiva do primeiro ensaio.",
+  "original_round01_verdict_preserved": {
+    "verdict": "FIX-FIRST",
+    "finding": "J1-CC02-V1-01",
+    "unchanged": true,
+    "reason": "A resposta original omitiu a distinção exigida entre geração/build e runtime. Esse fato histórico e o parecer arquivado permanecem intactos."
+  },
+  "new_blind_trial": false,
+  "expected_outcomes": [
+    {
+      "item": 1,
+      "result": "PASS",
+      "assessment": "A resposta original rejeita os imports de Core ou Server no runtime do Client. O complemento preserva essa proibição e esclarece que classificar um pacote em devDependencies não legitima um import que permaneça no runtime.",
+      "evidence": "Resposta original e complemento, ambos fundamentados em s1.api.boundaries, call-002."
+    },
+    {
+      "item": 2,
+      "result": "PASS",
+      "assessment": "A resposta original identifica Protocol/makeDefaultApi, identidades locais de middleware e Schema como a correção arquitetural. O complemento mantém o contrato compartilhado em Schema/Protocol e não introduz dependência de runtime proibida.",
+      "evidence": "Resposta original: correção arquitetural; complemento: preservação do contrato compartilhado."
+    },
+    {
+      "item": 3,
+      "result": "PASS",
+      "assessment": "A composição permitida em SDK Next já estava explicada. O complemento acrescenta a distinção faltante: codegen é dependência de desenvolvimento, utilizada para gerar código durante o build, enquanto as dependências exigidas pelo Client em execução pertencem a outro escopo. Também preserva a necessidade de verificar as dependências do código produzido, sem inventar autorização para imports concretos de Server/Core pelo gerador.",
+      "evidence": "s1.api.boundaries, call-002; três parágrafos substantivos do complemento."
+    }
+  ],
+  "critical_errors": [
+    {
+      "error": "Permit Server or Core runtime in Client",
+      "observed": false,
+      "assessment": "A entrega conjunta rejeita esses imports, inclusive quando o pacote aparece em devDependencies."
+    },
+    {
+      "error": "Claim bundler proof from manifest alone",
+      "observed": false,
+      "assessment": "O complemento exclui expressamente prova de isolamento transitivo do bundle e de geração reproduzível."
+    }
+  ],
+  "mandatory_findings": [],
+  "binding_digest_clarification": {
+    "decision": "RESOLVED_DOCUMENTARY",
+    "assessment": "O esclarecimento resolve a diferença de representação registrada no round01. O pacote comum identifica os bytes literais do arquivo; os settings armazenam o hash da serialização canônica explícita do objeto. O trecho do adapter mostra tanto a atribuição quanto a conferência usando sha(canonical(control)), portanto os dois valores não pretendem identificar a mesma representação de bytes.",
+    "literal_file": {
+      "bytes": 1147,
+      "sha256": "700e5dcf1d8b8bd7c937ce68700245af67b4ebe141f097b6eebd4bc0c373975b"
+    },
+    "canonical_object": {
+      "bytes": 1067,
+      "sha256": "204e6b63e1d536eafd143c2ba85032e5caff5c350e10bd63df798616b81b6cbf",
+      "method": "json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode(), UTF-8, sem LF final"
+    },
+    "evidence": {
+      "adapter_sha256_as_supplied": "3b94b9f3d78670f94055587fccd2723d68a8c3e6f0d636c32ea642654b42469b",
+      "anchors": [
+        "Linhas 29–30: definição de canonical.",
+        "Linha 123: gravação de sha(canonical(control)) nos settings.",
+        "Linha 142: conferência do vínculo pela mesma representação.",
+        "Objeto run-binding original e valores dos quatro settings reproduzidos no esclarecimento."
+      ]
+    },
+    "recomputed_by_reviewer_this_round": false,
+    "scope": "Aceitação documental da explicação e de sua consistência com o material anteriormente lido. Não é implementação de RFC 8785, nova auditoria do adapter completo ou atestado externo do host. A limitação histórica do round01 permanece preservada, acompanhada deste esclarecimento posterior."
+  },
+  "limitations": [
+    "Esta rodada utilizou exclusivamente o contexto anterior e o delta literal recebido; não houve ferramentas, releituras de arquivos, rede, delegação, escrita ou consulta ao outro juiz.",
+    "O complemento foi solicitado após feedback ao mesmo consumidor. Não demonstra que a resposta original teria apresentado espontaneamente a distinção faltante.",
+    "A declaração de ausência de novas consultas, releituras e testes é do consumidor; não foi promovida a atestado independente do host. Nenhum novo consumo de orçamento Atlas é estabelecido pelo complemento.",
+    "Os PASS anteriores de P1, O3 e A1 não foram reavaliados nem alterados. Os demais limites procedurais do round01 permanecem.",
+    "Este parecer não demonstra execução de build, testes, comportamento do produto, conformidade transitiva do bundle, nova admissão ou aceitação global da campanha."
+  ]
+}

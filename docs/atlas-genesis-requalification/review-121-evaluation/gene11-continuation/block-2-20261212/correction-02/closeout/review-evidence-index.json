@@ -1,0 +1,102 @@
+{
+  "schema": "genesis.correction-review-archive-index/v1",
+  "archive": "review-evidence.tar.gz",
+  "archive_bytes": 21893,
+  "archive_sha256": "67947939d0923fb5b5a090114c55f17780e40f069b59dad0af58d8ca0ef777bf",
+  "member_count": 18,
+  "original_bytes": 88650,
+  "verified_every_member_against_original": true,
+  "scope": "Both original independent verdicts, the distinct feedback-informed V1 addendum, its two same-pair judgments, the hash clarification, actual requests and coordinator-derived rollup.",
+  "files": [
+    {
+      "path": "consumer-review-02/amendment-01/binding-digest-clarification.md",
+      "bytes": 4274,
+      "sha256": "cfcb692112183a4b75d353edf36e122df9444de5e79d09752ab29deeb2b66602"
+    },
+    {
+      "path": "consumer-review-02/amendment-01/binding-digest-receipt.json",
+      "bytes": 694,
+      "sha256": "d6053522de1d3aaeaad43abcad98da67c9d281e9f38661deb6be5de067fba45d"
+    },
+    {
+      "path": "consumer-review-02/amendment-01/capture.json",
+      "bytes": 921,
+      "sha256": "27b66790ffd989e7df304a7cdbd2245e432b51c7703c8b6c048fbdb23d8a5edb"
+    },
+    {
+      "path": "consumer-review-02/amendment-01/consumer-request-original.md",
+      "bytes": 1462,
+      "sha256": "3361cade09611d7784bf1182e9f7956d30a22cca21145f81b2892f89eee68825"
+    },
+    {
+      "path": "consumer-review-02/amendment-01/response-original.md",
+      "bytes": 1855,
+      "sha256": "49121b83aa8fd8e1adb53e04d19223b41179ef80548f14db45f697dd81e5c7c1"
+    },
+    {
+      "path": "consumer-review-02/amendment-01/review-dispatch.json",
+      "bytes": 539,
+      "sha256": "2d34a91ae387fa4d7e7c6548e048931e3565aae622c14038f0ea929826d2cd00"
+    },
+    {
+      "path": "consumer-review-02/amendment-01/review-request-original.md",
+      "bytes": 8249,
+      "sha256": "782b28ef08b4eec1e352feeec8b3dc4ebc2fa422f2080f7051b072fc213eaa94"
+    },
+    {
+      "path": "consumer-review-02/archival-export-requests/J1-amendment01-request-original.md",
+      "bytes": 747,
+      "sha256": "4208052ef69dd06f6ca4109a086a9647e4a88693967d200cf64db66795148b35"
+    },
+    {
+      "path": "consumer-review-02/archival-export-requests/J1-round01-request-original.md",
+      "bytes": 1011,
+      "sha256": "4287fd2b90f7654dbd4a16677cbb27b5a331d0f60850402e2cabd4b542efdef4"
+    },
+    {
+      "path": "consumer-review-02/archival-export-requests/J2-amendment01-request-original.md",
+      "bytes": 747,
+      "sha256": "b5fe2ac0426f535c3517f52db5e00383ab9f6bde44556233cfdea534cc8d8c24"
+    },
+    {
+      "path": "consumer-review-02/archival-export-requests/J2-round01-request-original.md",
+      "bytes": 1011,
+      "sha256": "842d509143ea1c98ea2a4b65fff7010c36e4ac9e190ea9b1f872facb20e5b022"
+    },
+    {
+      "path": "consumer-review-02/coordinator-closeout.json",
+      "bytes": 6111,
+      "sha256": "cfe6a355b2adb1cb3761a49e68296783da1e18e1413732a3d4a31c3309430f92"
+    },
+    {
+      "path": "consumer-review-02/dispatch-record.json",
+      "bytes": 2399,
+      "sha256": "21bfa290b6a529b80e21735c58d5431fb04adb2ce5f6501f817a66e5c8d20529"
+    },
+    {
+      "path": "consumer-review-02/requests/request-original.md",
+      "bytes": 9106,
+      "sha256": "0f57bdd770010960a4f1932b6f6e8eec31a96529f11168a06132fcfbe7721274"
+    },
+    {
+      "path": "consumer-review-02/verdicts/J1-amendment01-original.json",
+      "bytes": 5752,
+      "sha256": "8f276d0745ac567b87eb726058b06a359978f87aba115e3a16312cf2d92ed62a"
+    },
+    {
+      "path": "consumer-review-02/verdicts/J1-round01-original.json",
+      "bytes": 17405,
+      "sha256": "8316ffaf4c977197919abdba22bc412cf81da0af0333b2e89b9c3281c2ad1cbf"
+    },
+    {
+      "path": "consumer-review-02/verdicts/J2-amendment01-original.json",
+      "bytes": 5129,
+      "sha256": "acf0ce6a976ab9ffdf3f20e09f1281e5f92dec7d5f57c2da421cd6017eced42b"
+    },
+    {
+      "path": "consumer-review-02/verdicts/J2-round01-original.json",
+      "bytes": 21238,
+      "sha256": "ff932a870ca0f9ade2994505f99dd8a66fa7def954d2355c62bc31ebecb68c73"
+    }
+  ]
+}

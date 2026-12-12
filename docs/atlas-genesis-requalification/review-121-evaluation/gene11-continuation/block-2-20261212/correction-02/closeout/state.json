@@ -1,0 +1,187 @@
+{
+  "schema": "genesis.correction-02-closeout/v1",
+  "recorded_at_utc": "2026-12-12T23:52:18.082243+00:00",
+  "state": "DOCUMENTARY_RESIDUALS_RESOLVED_PAIRED; LINUX_GUARD_PENDING",
+  "repository": "gustavomhss/hugr-orchestra",
+  "branch": "genesis-requalification",
+  "candidate_id": "e4efc9df466afab2f9ef5ec85f177229699625a1572194e0ec19ffb4dc019795",
+  "generation": "fb766a582a8641ee7e3b9d9378fe20161b73b4ccaa44cac92b909ee05dab7e9d",
+  "ownership": "b788d3c14a667f3cb91351846059ce9105690f9013d51016dad24e908e0f8671",
+  "source_C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "runtime_R": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "admission": {
+    "state": "EMITTED_ISOLATED_EVALUATION",
+    "gate_results": [
+      "shape PASS",
+      "truth PASS",
+      "authz PASS",
+      "ratify PASS"
+    ],
+    "explicit_attempts": 3,
+    "preserved_authz_holds": 2,
+    "prepares_and_init": "Completed once each; no reset"
+  },
+  "same_pair": [
+    "/root/block2_j1",
+    "/root/block2_j2"
+  ],
+  "new_execution": {
+    "cases": 4,
+    "native_calls": 21,
+    "index_calls": 5,
+    "read_calls": 16,
+    "body_bytes": 114702,
+    "reader_bodies_actually_consulted": 7,
+    "admitted_entries": 9,
+    "charged_holds": 1,
+    "all_native_ledgers_equal_receipts": true,
+    "budget_reset": false,
+    "first_answer_paired_pass": 3,
+    "first_answer_paired_fix_first": 1,
+    "post_review_addenda": 1,
+    "new_blind_trials_after_feedback": 0,
+    "native_calls_after_feedback": 0,
+    "final_documentary_deliveries_paired_pass": 4
+  },
+  "cases": [
+    {
+      "id": "S1-04-P1",
+      "first_answer": {
+        "J1": "PASS",
+        "J2": "PASS"
+      },
+      "final_documentary_delivery": {
+        "J1": "PASS",
+        "J2": "PASS"
+      },
+      "post_review_addendum": false,
+      "fresh_blind_pass": true,
+      "native_use": {
+        "index_calls": 1,
+        "read_calls": 5,
+        "body_bytes": 39727
+      },
+      "answer_sha256": "2747439c8872a95bba675478b45f9a2a52dc4c512bd3ba642b77a25cca58e947"
+    },
+    {
+      "id": "S1-04-V1",
+      "first_answer": {
+        "J1": "FIX-FIRST",
+        "J2": "FIX-FIRST"
+      },
+      "final_documentary_delivery": {
+        "J1": "PASS",
+        "J2": "PASS"
+      },
+      "post_review_addendum": true,
+      "fresh_blind_pass": false,
+      "native_use": {
+        "index_calls": 1,
+        "read_calls": 1,
+        "body_bytes": 6057
+      },
+      "answer_sha256": "e7d85319b695384fece245f3b511d5463a6720c7279355f7001dc1d86e2893fd"
+    },
+    {
+      "id": "S1-O3",
+      "first_answer": {
+        "J1": "PASS",
+        "J2": "PASS"
+      },
+      "final_documentary_delivery": {
+        "J1": "PASS",
+        "J2": "PASS"
+      },
+      "post_review_addendum": false,
+      "fresh_blind_pass": true,
+      "native_use": {
+        "index_calls": 2,
+        "read_calls": 6,
+        "body_bytes": 44685
+      },
+      "answer_sha256": "ac5f7c8e4bc03c6d9eea70aa4311f337b16f55846875259bc280d3892854e387"
+    },
+    {
+      "id": "S1-04-A1",
+      "first_answer": {
+        "J1": "PASS",
+        "J2": "PASS"
+      },
+      "final_documentary_delivery": {
+        "J1": "PASS",
+        "J2": "PASS"
+      },
+      "post_review_addendum": false,
+      "fresh_blind_pass": true,
+      "native_use": {
+        "index_calls": 1,
+        "read_calls": 4,
+        "body_bytes": 24233
+      },
+      "answer_sha256": "0c8a749ffba1af58682b96f4078a75cef8aacce9a68d5416c4cc19fbc28d2c72"
+    }
+  ],
+  "verdict_file_sha256": {
+    "J1-round01-original.json": "8316ffaf4c977197919abdba22bc412cf81da0af0333b2e89b9c3281c2ad1cbf",
+    "J2-round01-original.json": "ff932a870ca0f9ade2994505f99dd8a66fa7def954d2355c62bc31ebecb68c73",
+    "J1-amendment01-original.json": "8f276d0745ac567b87eb726058b06a359978f87aba115e3a16312cf2d92ed62a",
+    "J2-amendment01-original.json": "acf0ce6a976ab9ffdf3f20e09f1281e5f92dec7d5f57c2da421cd6017eced42b"
+  },
+  "binding_digest_clarification": {
+    "raw_file_sha256": "700e5dcf1d8b8bd7c937ce68700245af67b4ebe141f097b6eebd4bc0c373975b",
+    "canonical_object_sha256": "204e6b63e1d536eafd143c2ba85032e5caff5c350e10bd63df798616b81b6cbf",
+    "same_inputs_and_adapter": true,
+    "same_pair_documentary_resolution": true
+  },
+  "original_execution": {
+    "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+    "cases": 14,
+    "native_calls": 40,
+    "paired_pass": 10,
+    "paired_fix_first": 3,
+    "hold_by_disagreement": 1,
+    "repeated_or_relabelled": false,
+    "all_14_current_candidate_claim": false
+  },
+  "prerequisite_checkpoint_commit": "77ece42a3a088d2bd28c5f0a443f84d70c097ad2",
+  "execution_archive_sha256": "f47d5951d57b93259288e48cca4332904b9c995a82f1545ca4391af5ef12104f",
+  "next_registered_lot": "maintenance_and_consistency",
+  "next_criteria": [
+    "AC-05",
+    "AC-06",
+    "AC-07",
+    "AC-09",
+    "AC-10"
+  ],
+  "maintenance_operations_in_this_round": 0,
+  "other_scope_unchanged": [
+    "Later API layers and remaining S1",
+    "S2-S5 consolidation",
+    "ROOT integration",
+    "Human acceptance, landing, activation"
+  ],
+  "protected_scope": {
+    "campaign_bodies": 190,
+    "acceptance_obligations": 51,
+    "equivalent_to_new_tasks_or_percent": false
+  },
+  "production_activation": false,
+  "campaign_acceptance": false,
+  "pull_request_created": false,
+  "merge_performed": false,
+  "consumer_phase_product_tests": "NOT_RUN",
+  "ci": {
+    "status": "PENDING",
+    "workflow": "Genesis consumer evidence guard",
+    "control_branch": "genesis-consumer-guard",
+    "platform": "ubuntu-24.04",
+    "command": "bun run check:guards --base origin/dev",
+    "exact_tested_commit": null
+  },
+  "limits": [
+    "P1/V1/O3 disclosed a Ready communication tool use during initial no-tools readiness; original statements and review qualifications remain.",
+    "Instruction-bounded shared workspace; no OS sandbox or provider host-byte attestation claim.",
+    "V1 initial omission and FIX-FIRST remain; final PASS is original answer plus identified feedback-informed addendum.",
+    "Historical ten PASS remain tied to their earlier candidate; no 14 fresh passes claimed."
+  ]
+}

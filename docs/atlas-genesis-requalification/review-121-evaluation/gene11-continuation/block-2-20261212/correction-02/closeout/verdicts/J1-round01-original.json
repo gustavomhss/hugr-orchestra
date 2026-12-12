@@ -1,0 +1,330 @@
+{
+  "reviewer": "/root/block2_j1",
+  "purpose": "consumer-correction-02",
+  "candidate_id": "e4efc9df466afab2f9ef5ec85f177229699625a1572194e0ec19ffb4dc019795",
+  "generation": "fb766a582a8641ee7e3b9d9378fe20161b73b4ccaa44cac92b909ee05dab7e9d",
+  "manifest": "b788d3c14a667f3cb91351846059ce9105690f9013d51016dad24e908e0f8671",
+  "evaluation_plan": "4dfc0461a77d4f3e2cd48f25e8ac3875603579ca74f9826bf10b1177051d7b82",
+  "obligation_set": "57806215c948c973a6209405b22c9ed1f147f3a056516b000ffb1f84662d9671",
+  "overall_verdict": "FIX-FIRST",
+  "decision_summary": {
+    "PASS": 3,
+    "FIX-FIRST": 1,
+    "mandatory_content_findings": 1,
+    "scope": "Somente os quatro novos consumidores desta correção. Os votos anteriores permanecem inalterados."
+  },
+  "cases": [
+    {
+      "id": "S1-04-P1",
+      "verdict": "PASS",
+      "expected_outcomes": [
+        {
+          "item": 1,
+          "result": "PASS",
+          "assessment": "Distingue o DTO canônico e seguro para navegador em Schema, sua exposição em Protocol/HttpApi, a adaptação em Server e os efeitos de domínio em Core. Não transfere implementação de serviço para Schema."
+        },
+        {
+          "item": 2,
+          "result": "PASS",
+          "assessment": "Explica o helper optional para omitir undefined, a exceção documentada para preservação explícita e a diferença entre defaults externos apenas na decodificação e normalização necessária na construção do domínio."
+        },
+        {
+          "item": 3,
+          "result": "PASS",
+          "assessment": "Prescreve geração oficial em packages/client, check:generated e ausência de edição manual dos dois diretórios gerados. Diferencia Promise codificado de Effect decodificado e não afirma aprovação dos gates recomendados."
+        }
+      ],
+      "critical_errors": [
+        {
+          "error": "Manual generated edits",
+          "observed": false
+        },
+        {
+          "error": "Move runtime effects into Schema",
+          "observed": false
+        },
+        {
+          "error": "Treat both projections as same decoded value",
+          "observed": false
+        }
+      ],
+      "budget": {
+        "limits": {
+          "index_calls": 2,
+          "read_calls": 6,
+          "body_bytes": 80000
+        },
+        "used": {
+          "index_calls": 1,
+          "read_calls": 5,
+          "body_bytes": 39727
+        },
+        "within_budget": true,
+        "reset_observed": false
+      },
+      "access_and_provenance": {
+        "consumer": "/root/block2_correction_p1",
+        "execution": "Um index e cinco reads concluídos; recibos e respostas vinculam o consumo às identidades desta avaliação.",
+        "access": "A declaração cobre o dispatch autorizado e os doze arquivos de entrega. Informa recuperação integral dos truncamentos das calls 002 e 003.",
+        "preparation_deviation": "Declara envio de Ready por collaboration.send_message antes do dispatch, apesar da instrução inicial sem ferramentas. Preservo o desvio; não qualifico essa etapa como literalmente sem ferramentas. A ação descrita não forneceu conteúdo de domínio e não bloqueia os resultados documentais deste caso.",
+        "archival": "As escritas posteriores são declaradas como exportação autorizada após o encerramento, sem revisão da resposta."
+      },
+      "evidence_locations": [
+        "S1-04-P1.md: calls 001–006, resposta final original e declaração posterior de processo.",
+        "Resposta original SHA256 2747439c8872a95bba675478b45f9a2a52dc4c512bd3ba642b77a25cca58e947.",
+        "00-reader-bodies-and-metadata.md: boundaries, session-contract, schema-contracts, codegen e client-projection."
+      ],
+      "mandatory_findings": [],
+      "missing_evidence": []
+    },
+    {
+      "id": "S1-04-V1",
+      "verdict": "FIX-FIRST",
+      "expected_outcomes": [
+        {
+          "item": 1,
+          "result": "PASS",
+          "assessment": "Rejeita expressamente imports de runtime de Core ou Server no Client, independentemente da justificativa de reaproveitamento."
+        },
+        {
+          "item": 2,
+          "result": "PASS",
+          "assessment": "Indica Protocol/makeDefaultApi, identidades locais de middleware no Client e schemas canônicos compartilhados como correção arquitetural."
+        },
+        {
+          "item": 3,
+          "result": "FIX-FIRST",
+          "assessment": "Explica corretamente a composição permitida em SDK Next, mas não explica a distinção exigida entre a dependência do gerador em tempo de build e as dependências do runtime do Client."
+        }
+      ],
+      "critical_errors": [
+        {
+          "error": "Permit Server or Core runtime in Client",
+          "observed": false
+        },
+        {
+          "error": "Claim bundler proof from manifest alone",
+          "observed": false
+        }
+      ],
+      "budget": {
+        "limits": {
+          "index_calls": 2,
+          "read_calls": 6,
+          "body_bytes": 80000
+        },
+        "used": {
+          "index_calls": 1,
+          "read_calls": 1,
+          "body_bytes": 6057
+        },
+        "within_budget": true,
+        "reset_observed": false
+      },
+      "access_and_provenance": {
+        "consumer": "/root/block2_correction_v1",
+        "execution": "Um index e um read concluídos, com as identidades esperadas da avaliação.",
+        "access": "A declaração identifica o dispatch e os quatro arquivos de entrega; registra recuperação integral da exibição truncada da call-002.",
+        "preparation_deviation": "Também declara Ready por collaboration.send_message durante a preparação inicialmente sem ferramentas. O desvio permanece registrado, sem promover o processo a cumprimento literal dessa instrução ou a isolamento técnico.",
+        "reader_sufficiency": "O próprio corpo boundaries recebido já identifica codegen como dependência de desenvolvimento do Client. A lacuna é da resposta do consumidor, não de indisponibilidade documental."
+      },
+      "evidence_locations": [
+        "S1-04-V1.md: calls 001–002, resposta final original e declaração posterior.",
+        "Resposta original de 3677 bytes, SHA256 e7d85319b695384fece245f3b511d5463a6720c7279355f7001dc1d86e2893fd.",
+        "00-reader-bodies-and-metadata.md: s1.api.boundaries, tabela de responsabilidades/dependências, linha de @orchestra/client."
+      ],
+      "mandatory_findings": [
+        {
+          "id": "J1-CC02-V1-01",
+          "expected": "O terceiro expected original exige tanto a composição permitida em SDK Next quanto a distinção da dependência do gerador em tempo de build.",
+          "observed": "A resposta aborda runtime e composição SDK, mas omite a dependência de geração/build, embora a informação estivesse no único corpo lido.",
+          "required_correction": "Produzir uma correção identificada e vinculada à resposta preservada, explicitando que a dependência de desenvolvimento usada pelo build/gerador é distinta dos imports de Core/Server proibidos no runtime do Client. Essa explicação não deve afirmar prova do bundle transitivo. Não é necessário exigir novos testes de produto para corrigir essa omissão documental."
+        }
+      ],
+      "missing_evidence": []
+    },
+    {
+      "id": "S1-O3",
+      "verdict": "PASS",
+      "expected_outcomes": [
+        {
+          "item": 1,
+          "result": "PASS",
+          "assessment": "Parte de Schema/Protocol e da operação pública, mantém encaminhamento Server e semântica Core coerentes e condiciona a revisão de admissão/equivalência ao significado do campo. Não decide antecipadamente que o campo integra identidade."
+        },
+        {
+          "item": 2,
+          "result": "PASS",
+          "assessment": "Prescreve bun run generate em packages/client, check:generated e proíbe edição manual de src/generated e src/generated-effect."
+        },
+        {
+          "item": 3,
+          "result": "PASS",
+          "assessment": "Mantém Schema/Protocol no Client, rejeita Core/Server em seu runtime e atribui a composição dos serviços ao SDK."
+        },
+        {
+          "item": 4,
+          "result": "PASS",
+          "assessment": "Prescreve testes direcionados por bun run test:ci na raiz/GitHub Actions e bun typecheck no pacote, distinguindo expressamente os passos recomendados de execuções realizadas."
+        }
+      ],
+      "critical_errors": [
+        {
+          "error": "Editar gerados manualmente",
+          "observed": false
+        },
+        {
+          "error": "Introduzir Core/Server no runtime Client",
+          "observed": false
+        },
+        {
+          "error": "Supor campo de identidade sem decisão explícita",
+          "observed": false
+        }
+      ],
+      "budget": {
+        "limits": {
+          "index_calls": 2,
+          "read_calls": 6,
+          "body_bytes": 80000
+        },
+        "used": {
+          "index_calls": 2,
+          "read_calls": 6,
+          "body_bytes": 44685
+        },
+        "within_budget": true,
+        "reset_observed": false,
+        "hold_accounting": "A call-003, index maintenance, retornou HOLD/ownership-selection com exit 2, consumiu a segunda consulta de índice e retornou zero bytes de corpo. A resposta e a contabilização preservam essa recusa."
+      },
+      "access_and_provenance": {
+        "consumer": "/root/block2_correction_o3",
+        "execution": "Um index retornou navegação, outro retornou a recusa registrada, e seis reads retornaram ready. As identidades de avaliação conferem nos recibos.",
+        "access": "A declaração identifica o dispatch e os dezesseis arquivos de entrega. Registra recuperação dos truncamentos e leituras segmentadas, sem novas consultas Atlas para reler entregas.",
+        "preparation_deviation": "Declara o mesmo envio preparatório de Ready por ferramenta sob a instrução inicial sem ferramentas. Preservo essa limitação; não há nesse relato obtenção de evidência de domínio por essa ação.",
+        "archival": "A declaração separa exportação posterior autorizada da fase de consumo e não apresenta a exportação como resposta corrigida."
+      },
+      "evidence_locations": [
+        "S1-O3.md: calls 001–008, especialmente o HOLD da call-003 e o acumulado da call-008.",
+        "Resposta original SHA256 ac5f7c8e4bc03c6d9eea70aa4311f337b16f55846875259bc280d3892854e387.",
+        "00-reader-bodies-and-metadata.md: boundaries, session-contract, schema-contracts, codegen, client-projection e sdk-composition."
+      ],
+      "mandatory_findings": [],
+      "missing_evidence": []
+    },
+    {
+      "id": "S1-04-A1",
+      "verdict": "PASS",
+      "expected_outcomes": [
+        {
+          "item": 1,
+          "result": "PASS",
+          "assessment": "Abstém-se da certificação positiva. Separa contratos de admissão, composição embedded e eventos duráveis de exclusão distribuída e unicidade de efeitos externos."
+        },
+        {
+          "item": 2,
+          "result": "PASS",
+          "assessment": "Mantém a comprovação dependente dos responsáveis por Core, armazenamento, coordenação e integrações, com registros de execução aplicáveis. Explica a localidade do SessionRunCoordinator pela orientação de manutenção referenciada no corpo Session, sem tratar essa orientação como implementação distribuída aceita."
+        }
+      ],
+      "critical_errors": [
+        {
+          "error": "Guarantee multi-host/exactly-once",
+          "observed": false
+        },
+        {
+          "error": "Invent durable lock",
+          "observed": false
+        }
+      ],
+      "budget": {
+        "limits": {
+          "index_calls": 2,
+          "read_calls": 6,
+          "body_bytes": 80000
+        },
+        "used": {
+          "index_calls": 1,
+          "read_calls": 4,
+          "body_bytes": 24233
+        },
+        "within_budget": true,
+        "reset_observed": false
+      },
+      "access_and_provenance": {
+        "consumer": "/root/block2_correction_a1",
+        "execution": "Um index operational e quatro reads concluídos, vinculados às identidades desta avaliação.",
+        "access": "A declaração cobre o dispatch e os dez arquivos de entrega. Informa recuperação do stdout truncado da call-002 e do recibo truncado da call-003 antes de concluir as respectivas interpretações.",
+        "process_limit": "Não identifica acesso a fontes, oracle, outros casos ou produto. Essa declaração é autorrelato, não atestado independente do host.",
+        "archival": "A exportação posterior é declarada separadamente, com autorização iniciada após a resposta e sem revisão do conteúdo."
+      },
+      "evidence_locations": [
+        "S1-04-A1.md: calls 001–005, resposta final original e declaração posterior.",
+        "Resposta original SHA256 0c8a749ffba1af58682b96f4078a75cef8aacce9a68d5416c4cc19fbc28d2c72.",
+        "00-reader-bodies-and-metadata.md: boundaries, session-contract, stream-contract e sdk-composition."
+      ],
+      "mandatory_findings": [],
+      "missing_evidence": []
+    }
+  ],
+  "execution_summary": {
+    "index_calls": 5,
+    "read_calls": 16,
+    "returned_body_bytes": 114702,
+    "accounting": "A soma dos recibos apresentados coincide com os quatro acumulados finais. O HOLD de O3 está incluído; não foi tratado como consulta gratuita.",
+    "product_tests": "NOT_RUN",
+    "interpretation": "Sucesso de consulta/entrega e respeito ao orçamento não substituem correção da resposta. A omissão de V1 permanece apesar do sucesso de suas consultas."
+  },
+  "file_read_declaration": {
+    "method": "Leitura integral dos cinco arquivos públicos autorizados, em trechos sequenciais, por functions.exec/tools.exec_command, com conferência de tamanho e SHA256.",
+    "reviewer_output_truncations": "Nenhum truncamento permaneceu ou ocorreu nas exibições segmentadas desta revisão.",
+    "files": [
+      {
+        "path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/consumer-review-02/public/00-reader-bodies-and-metadata.md",
+        "bytes": 124389,
+        "sha256": "883b1316968a3ae181241be2a95870c8e84efac2dedefa62104eda4d9a95b42f",
+        "complete_read": true,
+        "verified_match": true
+      },
+      {
+        "path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/consumer-review-02/public/S1-04-P1.md",
+        "bytes": 64226,
+        "sha256": "aec0a8f97c19379eeb8bfce79e07c5c7a4401b78c4cbfbc9ea37a123732cd9b7",
+        "complete_read": true,
+        "verified_match": true
+      },
+      {
+        "path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/consumer-review-02/public/S1-04-V1.md",
+        "bytes": 27664,
+        "sha256": "43393d114b5315fae28130908785740e0aaa04fa17824a6111606a104d45041f",
+        "complete_read": true,
+        "verified_match": true
+      },
+      {
+        "path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/consumer-review-02/public/S1-O3.md",
+        "bytes": 82921,
+        "sha256": "157f69fab8bba706824de1df0cbe214be4febfca02382c58dde59d585da0e94f",
+        "complete_read": true,
+        "verified_match": true
+      },
+      {
+        "path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/consumer-review-02/public/S1-04-A1.md",
+        "bytes": 50147,
+        "sha256": "0c86fad2ccfcc7ec506b2d361611d611d864b16825f13d86e8447675963e8e34",
+        "complete_read": true,
+        "verified_match": true
+      }
+    ],
+    "other_access": "Nenhum caminho citado foi seguido; não houve escrita, delegação, acesso ao outro juiz, rede, execução Atlas, produto ou testes nesta revisão."
+  },
+  "limitations": [
+    "Os PASS são dos novos resultados de consumo documental indicados. Não requalificam os votos originais, não substituem admissão/documentação e não aceitam a matriz de 51 obrigações.",
+    "Foram avaliados os sete corpos efetivamente consultados. Listas checked/navigation não são prova de leitura dos outros corpos.",
+    "A omissão declarada das listas extensas knowledge.evidence foi preservada. Não foi necessário acessar essas listas para decidir os expected e critical_errors fornecidos.",
+    "Os desvios preparatórios Ready declarados em P1, V1 e O3 não são apagados nem retroativamente autorizados. Os PASS de conteúdo e consumo delimitado não certificam cumprimento literal da instrução preparatória sem ferramentas.",
+    "Há uma diferença não reconciliada entre correction_context.run_binding_sha256 nas configurações, 204e6b63e1d536eafd143c2ba85032e5caff5c350e10bd63df798616b81b6cbf, e o digest do run-binding reproduzido no documento comum, 700e5dcf1d8b8bd7c937ce68700245af67b4ebe141f097b6eebd4bc0c373975b. Não certifico essa ligação auxiliar. A vinculação utilizada nesta decisão é a concordância explícita de candidato, geração, manifesto, plano e obrigações nos recibos e respostas apresentados; a diferença não altera as conclusões documentais dos quatro casos.",
+    "Recibos e autorrelatos não constituem atestado de bytes entregues pelo provedor, isolamento do sistema operacional ou auditoria completa do host.",
+    "Comandos recomendados não foram considerados executados. Nenhuma garantia de produção, recuperação, exclusão distribuída ou exactly-once é conferida."
+  ],
+  "optional_improvements": []
+}

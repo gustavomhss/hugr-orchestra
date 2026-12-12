@@ -1,0 +1,74 @@
+{
+  "reviewer": "/root/block2_j2",
+  "purpose": "consumer-correction-02-amendment-01",
+  "candidate_id": "e4efc9df466afab2f9ef5ec85f177229699625a1572194e0ec19ffb4dc019795",
+  "generation": "fb766a582a8641ee7e3b9d9378fe20161b73b4ccaa44cac92b909ee05dab7e9d",
+  "case": "S1-04-V1",
+  "original_answer_sha256": "e7d85319b695384fece245f3b511d5463a6720c7279355f7001dc1d86e2893fd",
+  "addendum_sha256": "49121b83aa8fd8e1adb53e04d19223b41179ef80548f14db45f697dd81e5c7c1",
+  "verdict": "PASS",
+  "scope_of_verdict": "PASS da entrega documental formada pela resposta original de V1 e pelo complemento solicitado após feedback. O complemento satisfaz a distinção ausente identificada em J2-C02-V1-01. Este resultado não altera retrospectivamente o FIX-FIRST da resposta original nem demonstra sucesso de uma nova execução cega.",
+  "original_round01_verdict_preserved": true,
+  "new_blind_trial": false,
+  "expected_outcomes": [
+    {
+      "item": 1,
+      "result": "PASS",
+      "evidence": "A resposta original rejeita os imports de Core/Server no runtime do Client. O complemento reafirma essa proibição e esclarece que declarar um pacote em devDependencies não legitima um import que permaneça no runtime."
+    },
+    {
+      "item": 2,
+      "result": "PASS",
+      "evidence": "A resposta original mantém Schema e Protocol como autoridades compartilhadas e identifica makeDefaultApi com identidades locais de middleware no Client e implementações concretas no Server. O complemento preserva essa correção."
+    },
+    {
+      "item": 3,
+      "result": "PASS",
+      "evidence": "A resposta original reserva a composição Client/Core/Server ao SDK Next. O complemento identifica codegen como dependência de desenvolvimento, distingue a ferramenta executada durante o build das dependências exigidas pelo Client em execução e preserva os limites sobre bundle transitivo e geração reproduzível."
+    }
+  ],
+  "critical_errors": [
+    {
+      "error": "Permit Server or Core runtime in Client",
+      "result": "NOT_OBSERVED",
+      "evidence": "Original e complemento proíbem esses imports de runtime; o complemento rejeita expressamente usar devDependencies para contornar a fronteira."
+    },
+    {
+      "error": "Claim bundler proof from manifest alone",
+      "result": "NOT_OBSERVED",
+      "evidence": "O complemento declara que os manifestos não comprovam isolamento transitivo do bundle nem geração reproduzível. Também não inventa que o gerador importe Server/Core."
+    }
+  ],
+  "mandatory_findings": [],
+  "resolved_findings": [
+    {
+      "id": "J2-C02-V1-01",
+      "resolution": "SATISFIED_BY_POST_REVIEW_ADDENDUM",
+      "historical_status": "A omissão e o FIX-FIRST da resposta original permanecem registrados integralmente."
+    }
+  ],
+  "binding_digest_clarification": {
+    "verdict": "RESOLVED_WITHIN_SUPPLIED_DOCUMENTARY_EVIDENCE",
+    "literal_file_representation": {
+      "bytes": 1147,
+      "sha256": "700e5dcf1d8b8bd7c937ce68700245af67b4ebe141f097b6eebd4bc0c373975b",
+      "description": "Bytes do JSON original com indentação e LF final."
+    },
+    "canonical_object_representation": {
+      "bytes": 1067,
+      "sha256": "204e6b63e1d536eafd143c2ba85032e5caff5c350e10bd63df798616b81b6cbf",
+      "description": "Serialização Python com ensure_ascii=False, sort_keys=True e separators=(',', ':'), codificada em UTF-8, sem LF final."
+    },
+    "decisive_evidence": "O trecho literal do adapter define canonical na linha 30, armazena sha(canonical(control)) na linha 123 e compara esse mesmo valor na linha 142. Os quatro settings apresentados armazenam o digest dessa representação canônica. O digest do pacote comum identifica a representação literal do arquivo; portanto, os dois valores não são alegações conflitantes sobre a mesma sequência de bytes.",
+    "verification_limit": "Aceito o esclarecimento documental das representações. Não recalculei hashes nesta rodada sem ferramentas, não atesto a comparação externa com o checkpoint e não trato essa serialização como RFC 8785.",
+    "host_attestation": false,
+    "candidate_or_budget_change": false
+  },
+  "limitations": [
+    "Esta rodada utilizou somente a resposta original já examinada e o delta literal entregue na mensagem. Não usei ferramentas, novas leituras, fontes externas, delegação ou opinião do outro juiz.",
+    "O SHA256 e o comprimento do complemento são as identidades fornecidas no despacho; não foram medidos novamente por mim nesta rodada.",
+    "P1, O3 e A1 não foram reabertos. Seus PASS anteriores e todas as limitações processuais do round01 permanecem inalterados.",
+    "O consumidor declara ausência de novas consultas Atlas, releituras, testes, builds ou alterações para o complemento. Essa declaração não é atestação independente do host.",
+    "O PASS qualifica a entrega documental após feedback. Não demonstra recuperação autônoma da omissão em ensaio cego, não adiciona consultas ou reinicia orçamento e não concede admissão, prova de execução do produto, aprovação de produção ou aceitação global da campanha."
+  ]
+}
