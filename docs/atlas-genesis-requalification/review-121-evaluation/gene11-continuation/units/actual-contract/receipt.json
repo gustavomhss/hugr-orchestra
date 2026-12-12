@@ -1,0 +1,29 @@
+{
+  "schema": "genesis-public-contract-materialization/v1",
+  "execution_id": "gene11-continuation",
+  "recorded_at_utc": "2026-12-12T01:53:24.355984+00:00",
+  "object_kind": "ownership-contract",
+  "object_version": 2,
+  "contract_id": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+  "source": "Existing specific public contract object in the isolated evaluation CAS; no other CAS object was read for this capture.",
+  "source_path": "/workspace/scratch/c9b200e3f6e3/runtime-review121-evaluation/.atlas/cas/c4/c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+  "original_bytes": 350,
+  "original_sha256": "e26f04595dedf8312c96aaa7002f3a9fa33405acf6eb8ff2e5292c59cd3936eb",
+  "canonical_comparison_bytes": 350,
+  "canonical_comparison_sha256": "b72a8f5be2c07f565ab7cd8215c12992f98ee4e817af8cd552b959369f5f9ac8",
+  "identity_comparison": {
+    "algorithm": "BLAKE3 of sorted compact ASCII JSON for this exact 350-byte public value",
+    "result": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+    "expected": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+    "match": true,
+    "domain_limits": "This object contains only ASCII keys/strings and integer version 2, with no mutable side-index fields. This is an external integrity comparison, not a replacement general Atlas canonicalizer.",
+    "crypto_dependency_source_sha256": "8d1d9926dc17c86dc79d0500c1a283b0c59b1222d1ad704fd7416991f4a28bfc"
+  },
+  "project_code_executed": false,
+  "native_runtime_executed": false,
+  "private_oracle_read": false,
+  "cas_or_store_written": false,
+  "new_runtime_result_claimed": false,
+  "semantic_admission_vote": false,
+  "future_objects": "New reviews, receipts and manifest from the final decisions do not exist yet; this capture does not fabricate them."
+}
