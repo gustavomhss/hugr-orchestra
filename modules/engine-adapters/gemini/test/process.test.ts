@@ -1,17 +1,27 @@
 import { expect, test } from "bun:test"
 import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
 import { AppProcess } from "@orchestra/core/process"
+import { ModelV2 } from "@orchestra/core/model"
+import { ProviderV2 } from "@orchestra/core/provider"
 import { expectSpawn } from "@orchestra/core/test/fixture/omni-expect"
-import { Effect, Exit, Fiber } from "effect"
+import { Effect, Exit, Fiber, Layer } from "effect"
 import { GeminiProcess } from "../src/process"
 import { GeminiTurn } from "../src/turn"
 import { fixture, gone } from "./fixture/process"
+import { mapping, ref } from "./fixture/selection"
 import { SessionMessage } from "@orchestra/core/session/message"
 import type { ExecutionHost } from "@orchestra/core/session/runner"
 import { LLMEvent } from "@orchestra/llm"
 import { DateTime } from "effect"
 
-const processes = AppNodeBuilder.build(AppProcess.node)
+const spawns = { count: 0 }
+const processes = Layer.effect(AppProcess.Service, Effect.gen(function* () {
+  const actual = yield* AppProcess.Service
+  return AppProcess.Service.of({
+    ...actual,
+    spawn: (command) => Effect.suspend(() => { spawns.count++; return actual.spawn(command) }),
+  })
+})).pipe(Layer.provide(AppNodeBuilder.build(AppProcess.node)))
 
 const run = <A, E>(effect: Effect.Effect<A, E, AppProcess.Service>) =>
   Effect.runPromise(effect.pipe(Effect.provide(processes)))
@@ -74,6 +84,7 @@ test.skipIf(process.platform !== "linux")("unexpected subprocess exit rejects th
 
 function qualification() {
   const state: { value: unknown } = { value: undefined }
+  const writes: unknown[] = []
   const messages: ExecutionHost.Turn["history"][number][] = []
   const time = { created: DateTime.makeUnsafe(0) }
   const user = (id: string, text: string) => {
@@ -83,16 +94,17 @@ function qualification() {
     messages.push({ id: SessionMessage.ID.make(id), type: "system", text, time })
   }
   const turn = (context = ["Baseline"]): Parameters<typeof GeminiTurn.run>[0] => ({
+    model: ref,
     context, system: ["Seat instructions", ...context], history: [...messages],
     historyEntries: messages.map((message, seq) => ({ seq, message })),
     state: {
       get: Effect.sync(() => state.value),
-      update: (fn) => Effect.sync(() => { state.value = fn(state.value) }),
+      update: (fn) => Effect.sync(() => { state.value = fn(state.value); writes.push(state.value) }),
     },
     // No native-compaction capability has been negotiated or qualified.
     memory: { recall: Effect.die("Unexpected native memory recall"), archive: () => Effect.die("Unexpected native archive") },
   })
-  return { state, user, system, turn, messages }
+  return { state, writes, user, system, turn, messages }
 }
 
 test.skipIf(process.platform !== "linux")("qualification delivers durable context once and resumes the exact native identity", async () => {
@@ -102,7 +114,7 @@ test.skipIf(process.platform !== "linux")("qualification delivers durable contex
   await using first = await fixture("normal")
   const events: LLMEvent[] = []
   const execute = (peer: typeof first, context = ["Baseline"]) => run(GeminiTurn.run(f.turn(context), {
-    executable: peer.executable, cwd: peer.directory, env: peer.env,
+    executable: peer.executable, cwd: peer.directory, env: peer.env, mapping,
   }, (event) => events.push(event)))
   expect(await execute(first)).toBe("fixture-process-conversation")
   const firstRequests = await first.requests()
@@ -144,7 +156,7 @@ test.skipIf(process.platform !== "linux")("ambiguous exit preserves the pending 
   await using peer = await fixture("exit")
   const events: LLMEvent[] = []
   const execute = () => run(GeminiTurn.run(f.turn(), {
-    executable: peer.executable, cwd: peer.directory, env: peer.env,
+    executable: peer.executable, cwd: peer.directory, env: peer.env, mapping,
   }, (event) => events.push(event)).pipe(Effect.exit))
   expect(Exit.isFailure(await execute())).toBe(true)
   expect(f.state.value).toMatchObject({ sessionId: "fixture-process-conversation", pendingDelivery: expect.any(String) })
@@ -163,7 +175,7 @@ test.skipIf(process.platform !== "linux")("a refused terminal response never com
   f.user("msg_first", "First")
   await using peer = await fixture("refusal")
   const events: LLMEvent[] = []
-  const result = await run(GeminiTurn.run(f.turn(), { executable: peer.executable, cwd: peer.directory, env: peer.env },
+  const result = await run(GeminiTurn.run(f.turn(), { executable: peer.executable, cwd: peer.directory, env: peer.env, mapping },
     (event) => events.push(event)).pipe(Effect.exit))
   expect(Exit.isFailure(result)).toBe(true)
   expect(f.state.value).toHaveProperty("pendingDelivery")
@@ -181,7 +193,7 @@ test.skipIf(process.platform !== "linux")("interruption closes the owned process
   const entered = Promise.withResolvers<void>()
   const events: LLMEvent[] = []
   await run(Effect.gen(function* () {
-    const fiber = yield* GeminiTurn.run(f.turn(), { executable: peer.executable, cwd: peer.directory, env: peer.env },
+    const fiber = yield* GeminiTurn.run(f.turn(), { executable: peer.executable, cwd: peer.directory, env: peer.env, mapping },
       (event) => { events.push(event); if (LLMEvent.is.textDelta(event)) entered.resolve() }).pipe(Effect.forkChild)
     yield* Effect.promise(() => entered.promise)
     yield* Fiber.interrupt(fiber)
@@ -192,7 +204,7 @@ test.skipIf(process.platform !== "linux")("interruption closes the owned process
   expect(gone(await peer.pid())).toBe(true)
   const requests = await peer.requests()
   expect(Exit.isFailure(await run(GeminiTurn.run(f.turn(), {
-    executable: peer.executable, cwd: peer.directory, env: peer.env,
+    executable: peer.executable, cwd: peer.directory, env: peer.env, mapping,
   }, () => {}).pipe(Effect.exit)))).toBe(true)
   expect(await peer.requests()).toEqual(requests)
 })
@@ -205,7 +217,7 @@ test.skipIf(process.platform !== "linux")("a stalled foreign update invalidates 
   await using peer = await fixture("foreign-stall")
   const events: LLMEvent[] = []
   const execute = () => run(GeminiTurn.run(f.turn(), {
-    executable: peer.executable, cwd: peer.directory, env: peer.env,
+    executable: peer.executable, cwd: peer.directory, env: peer.env, mapping,
   }, (event) => events.push(event)).pipe(Effect.timeout("10 seconds"), Effect.exit))
   expect(Exit.isFailure(await execute())).toBe(true)
   expect(f.state.value).toHaveProperty("pendingDelivery")
@@ -217,4 +229,101 @@ test.skipIf(process.platform !== "linux")("a stalled foreign update invalidates 
   const requests = await peer.requests()
   expect(Exit.isFailure(await execute())).toBe(true)
   expect(await peer.requests()).toEqual(requests)
+})
+
+;[
+  { name: "a missing canonical model", model: undefined, mapping },
+  { name: "a different provider", model: { ...ref, providerID: ProviderV2.ID.make("foreign-provider") }, mapping },
+  { name: "a different model", model: { ...ref, id: ModelV2.ID.make("foreign-model") }, mapping },
+  { name: "a different variant", model: { ...ref, variant: ModelV2.VariantID.make("foreign-variant") }, mapping },
+  { name: "an omitted canonical variant", model: ModelV2.Ref.make({ providerID: ref.providerID, id: ref.id }), mapping },
+  { name: "an untranslated explicit variant", model: ref, mapping: { canonical: ref, native: { model: "fixture-pro" } } },
+  { name: "an empty native model", model: ref, mapping: { ...mapping, native: { ...mapping.native, model: "" } } },
+  { name: "a malformed native thinking level", model: ref, mapping: { ...mapping, native: { ...mapping.native, thoughtLevel: " high" } } },
+].forEach((selected) => {
+  test.skipIf(process.platform !== "linux")(`Gemini selection refuses ${selected.name} before spawn or metadata changes`, async () => {
+    const f = qualification()
+    f.user("msg_selection", "Do not dispatch an incompatible selection")
+    await using peer = await fixture("normal")
+    const events: LLMEvent[] = []
+    const before = spawns.count
+    const outcome = await run(GeminiTurn.run({ ...f.turn(), model: selected.model }, {
+      executable: peer.executable, cwd: peer.directory, env: peer.env, mapping: selected.mapping,
+    }, (event) => events.push(event)).pipe(Effect.exit))
+    expect(Exit.isFailure(outcome)).toBe(true)
+    expect(spawns.count).toBe(before)
+    expect(await Bun.file(peer.env.FIXTURE_PID_FILE).exists()).toBe(false)
+    expect(f.writes).toEqual([])
+    expect(f.state.value).toBeUndefined()
+    expect(events).toEqual([])
+  })
+})
+
+;["missing-model", "ignore-model", "missing-thought", "ignore-thought"].forEach((mode) => {
+  test.skipIf(process.platform !== "linux")(`Gemini selection stops before prompting when the ACP peer reports ${mode}`, async () => {
+    expectSpawn(import.meta.path)
+    const f = qualification()
+    f.user("msg_selection", "Do not accept an unavailable native selector")
+    await using peer = await fixture(mode)
+    const events: LLMEvent[] = []
+    const outcome = await run(GeminiTurn.run(f.turn(), {
+      executable: peer.executable, cwd: peer.directory, env: peer.env, mapping,
+    }, (event) => events.push(event)).pipe(Effect.exit))
+    expect(Exit.isFailure(outcome)).toBe(true)
+    expect((await peer.requests()).map((request) => request.method)).toEqual([
+      "initialize", "session/new", ...(mode.startsWith("ignore") ? ["session/set_config_option"] : []),
+    ])
+    expect(f.writes).toEqual([])
+    expect(f.state.value).toBeUndefined()
+    expect(events.filter(LLMEvent.is.stepFinish)).toEqual([])
+    expect(events.filter(LLMEvent.is.providerError)).toHaveLength(1)
+    expect(gone(await peer.pid())).toBe(true)
+  })
+})
+
+test.skipIf(process.platform !== "linux")("Gemini snapshots the runner model translation before state reads and ignores residual selectors", async () => {
+  expectSpawn(import.meta.path)
+  const f = qualification()
+  f.user("msg_selection", "Use the captured requested selection")
+  await using peer = await fixture("select")
+  const mutable = { canonical: { ...ref }, native: { ...mapping.native } }
+  const options = { executable: peer.executable, cwd: peer.directory, env: peer.env, mapping: mutable,
+    model: "legacy-model", thoughtLevel: "legacy-thinking" }
+  const events: LLMEvent[] = []
+  const execution = GeminiTurn.run({ ...f.turn(), model: mutable.canonical }, options, (event) => events.push(event))
+  mutable.canonical.id = ModelV2.ID.make("changed-after-capture")
+  mutable.canonical.variant = ModelV2.VariantID.make("changed-after-capture")
+  mutable.native.model = "changed-after-capture"
+  mutable.native.thoughtLevel = "changed-after-capture"
+  expect(await run(execution)).toBe("fixture-process-conversation")
+  const requests = await peer.requests()
+  expect(requests.map((request) => request.method)).toEqual([
+    "initialize", "session/new", "session/set_config_option", "session/set_config_option", "session/prompt",
+  ])
+  expect(requests.slice(2, 4).map((request) => request.params)).toEqual([
+    { sessionId: "fixture-process-conversation", configId: "model-selector", value: "fixture-pro" },
+    { sessionId: "fixture-process-conversation", configId: "thinking-selector", value: "high" },
+  ])
+  expect(f.state.value).toHaveProperty("delivery")
+  expect(f.state.value).not.toHaveProperty("pendingDelivery")
+  expect(events.filter(LLMEvent.is.stepFinish)).toHaveLength(1)
+  expect(gone(await peer.pid())).toBe(true)
+})
+
+test.skipIf(process.platform !== "linux")("a Gemini mapping without a thought selector cannot inherit a residual caller option", async () => {
+  expectSpawn(import.meta.path)
+  const f = qualification()
+  f.user("msg_selection", "Use only the explicit native model")
+  await using peer = await fixture("normal")
+  const canonical = ModelV2.Ref.make({ providerID: ref.providerID, id: ref.id })
+  const options = { executable: peer.executable, cwd: peer.directory, env: peer.env,
+    mapping: { canonical, native: { model: "fixture-pro" } }, model: "legacy-model", thoughtLevel: "legacy-thinking" }
+  const events: LLMEvent[] = []
+  expect(await run(GeminiTurn.run({ ...f.turn(), model: canonical }, options, (event) => events.push(event))))
+    .toBe("fixture-process-conversation")
+  expect((await peer.requests()).map((request) => request.method)).toEqual(["initialize", "session/new", "session/prompt"])
+  expect(f.state.value).toHaveProperty("delivery")
+  expect(f.state.value).not.toHaveProperty("pendingDelivery")
+  expect(events.filter(LLMEvent.is.stepFinish)).toHaveLength(1)
+  expect(gone(await peer.pid())).toBe(true)
 })

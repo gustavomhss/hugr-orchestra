@@ -1,10 +1,12 @@
 import { expect, test } from "bun:test"
+import { ModelV2 } from "@orchestra/core/model"
+import { ProviderV2 } from "@orchestra/core/provider"
 import { SessionMessage } from "@orchestra/core/session/message"
 import type { ExecutionHost } from "@orchestra/core/session/runner"
 import { LLMEvent } from "@orchestra/llm"
 import { DateTime, Effect, Exit, Fiber } from "effect"
 import { ZCodeDelivery } from "../src/delivery"
-import { uuid, sessionId, workspace, native, options, transcript, type Plan } from "./fixture/delivery"
+import { uuid, sessionId, workspace, ref, native, options, transcript, type Plan } from "./fixture/delivery"
 
 const sessionFixture = () => {
   const state: { value: unknown } = { value: undefined }
@@ -15,7 +17,7 @@ const sessionFixture = () => {
   })
   const system = (id: string, text: string) => messages.push({ id: SessionMessage.ID.make(id), type: "system", text, time })
   const turn = (context = ["Baseline"]): Parameters<typeof ZCodeDelivery.run>[0] => ({
-    context, system: ["Seat instructions", ...context], history: [...messages],
+    model: ref, context, system: ["Seat instructions", ...context], history: [...messages],
     historyEntries: messages.map((message, seq) => ({ seq, message })),
     state: {
       get: Effect.sync(() => state.value),
@@ -128,4 +130,88 @@ test("unadvertised model or variant fails before a pending delivery or fixture e
     () => Effect.die("Unexpected native exchange"), () => { throw new Error("Unexpected output") }).pipe(Effect.exit))
   expect(Exit.isFailure(rejected)).toBe(true)
   expect(f.state.value).toBeUndefined()
+})
+
+for (const [label, model] of [
+  ["missing model", undefined],
+  ["different provider", ModelV2.Ref.make({ ...ref, providerID: ProviderV2.ID.make("other-canonical") })],
+  ["different model", ModelV2.Ref.make({ ...ref, id: ModelV2.ID.make("other-model") })],
+  ["different variant", ModelV2.Ref.make({ ...ref, variant: ModelV2.VariantID.make("other-variant") })],
+  ["missing variant", ModelV2.Ref.make({ providerID: ref.providerID, id: ref.id })],
+] as const) {
+  test("the requested GLM model is checked before state changes or handoff: " + label, async () => {
+    const f = sessionFixture()
+    f.user("msg_first", "First")
+    const stored = { preserved: "fixture metadata" }
+    f.state.value = stored
+    const turn = f.turn()
+    const calls = { updates: 0, exchanges: 0 }
+    const events: LLMEvent[] = []
+    const result = await Effect.runPromise(ZCodeDelivery.run({
+      ...turn, model,
+      state: {
+        ...turn.state,
+        update: (change) => Effect.suspend(() => { calls.updates++; return turn.state.update(change) }),
+      },
+    }, options(1, true), (plan) => Effect.sync(() => {
+      calls.exchanges++
+      return transcript(plan)
+    }), (event) => events.push(event)).pipe(Effect.exit))
+    expect(Exit.isFailure(result)).toBe(true)
+    expect(calls).toEqual({ updates: 0, exchanges: 0 })
+    expect(f.state.value).toEqual(stored)
+    expect(events).toEqual([])
+  })
+}
+
+test("a residual caller selection ref cannot replace the GLM model requested by the turn", async () => {
+  const f = sessionFixture()
+  f.user("msg_first", "First")
+  const configured = options(1, true)
+  // A structurally assignable caller object may still carry a former ref field at runtime.
+  const residual = { ...configured, selection: {
+    ...configured.selection, ref: ModelV2.Ref.make({ ...ref, id: ModelV2.ID.make("other-model") }),
+  } }
+  let exchanges = 0
+  const result = await Effect.runPromise(ZCodeDelivery.run(f.turn(), residual, (plan) => Effect.sync(() => {
+    exchanges++
+    expect(plan.text.payload.modelSelection).toEqual(native)
+    return transcript(plan)
+  }), () => {}))
+  expect(result).toBe(sessionId)
+  expect(exchanges).toBe(1)
+  expect(f.state.value).toMatchObject({ sessionId, lastCommandId: uuid(1), delivery: { through: 0, exceptions: [] } })
+  expect(f.state.value).not.toHaveProperty("pendingDelivery")
+})
+
+test("GLM captures the validated selection before awaiting host metadata", async () => {
+  const f = sessionFixture()
+  f.user("msg_first", "First")
+  const turn = f.turn()
+  const requested = { ...ref }
+  const mapped = { ...native, options: { ...native.options } }
+  const configured = options(1, true)
+  const result = await Effect.runPromise(ZCodeDelivery.run({
+    ...turn, model: requested,
+    state: {
+      ...turn.state,
+      get: Effect.promise(async () => {
+        await Promise.resolve()
+        requested.id = ModelV2.ID.make("changed-after-validation")
+        mapped.modelId = "changed-after-validation"
+        mapped.options.reasoningLevel = "changed-after-validation"
+        return f.state.value
+      }),
+    },
+  }, {
+    ...configured,
+    selection: { ...configured.selection, mapping: { ...configured.selection.mapping, native: mapped } },
+  }, (plan) => Effect.sync(() => {
+    expect(plan.text.payload.modelSelection).toEqual(native)
+    expect(f.state.value).toMatchObject({ pendingDelivery: { modelSelection: native } })
+    return transcript(plan)
+  }), () => {}))
+  expect(result).toBe(sessionId)
+  expect(f.state.value).toMatchObject({ sessionId, lastCommandId: uuid(1), delivery: { through: 0, exceptions: [] } })
+  expect(f.state.value).not.toHaveProperty("pendingDelivery")
 })

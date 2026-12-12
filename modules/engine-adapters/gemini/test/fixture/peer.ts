@@ -1,10 +1,25 @@
 // A standalone, deliberately credential-free JSON-RPC peer. It only answers the qualification protocol.
 import { appendFileSync, writeFileSync } from "node:fs"
 import { createInterface } from "node:readline"
-import { PROTOCOL_VERSION } from "@agentclientprotocol/sdk"
+import { PROTOCOL_VERSION, type SessionConfigOption } from "@agentclientprotocol/sdk"
 
 if (process.argv.slice(2).join(" ") !== "acp") throw new Error("Expected the fixed ACP command")
 const mode = process.env.FIXTURE_MODE
+let model = mode === "select" || mode === "missing-model" || mode === "ignore-model" ? "fixture-flash" : "fixture-pro"
+let thoughtLevel = mode === "select" || mode === "missing-model" || mode === "ignore-model" || mode === "missing-thought" || mode === "ignore-thought" ? "low" : "high"
+const configOptions = (): SessionConfigOption[] => [
+  {
+    id: "model-selector", category: "model", name: "Model", type: "select", currentValue: model,
+    options: [{ value: "fixture-flash", name: "Flash" }, ...(mode === "missing-model" ? [] : [{ value: "fixture-pro", name: "Pro" }])],
+  },
+  {
+    id: "thinking-selector", category: "thought_level", name: "Thinking", type: "select", currentValue: thoughtLevel,
+    options: [{ group: "levels", name: "Levels", options: [
+      { value: "low", name: "Low" },
+      ...(model === "fixture-pro" && mode !== "missing-thought" ? [{ value: "high", name: "High" }] : []),
+    ] }],
+  },
+]
 writeFileSync(process.env.FIXTURE_PID_FILE!, String(process.pid))
 const reply = (id: number, result: unknown) => process.stdout.write(JSON.stringify({ jsonrpc: "2.0", id, result }) + "\n")
 const update = (sessionId: string, text: string) => process.stdout.write(JSON.stringify({
@@ -30,10 +45,15 @@ for await (const line of lines) {
       })
       break
     case "session/new":
-      reply(request.id, { sessionId: "fixture-process-conversation" })
+      reply(request.id, { sessionId: "fixture-process-conversation", configOptions: configOptions() })
       break
     case "session/resume":
-      reply(request.id, {})
+      reply(request.id, { configOptions: configOptions() })
+      break
+    case "session/set_config_option":
+      if (request.params.configId === "model-selector" && mode !== "ignore-model") model = request.params.value
+      if (request.params.configId === "thinking-selector" && mode !== "ignore-thought") thoughtLevel = request.params.value
+      reply(request.id, { configOptions: configOptions() })
       break
     case "session/prompt":
       if (mode === "exit") process.exit(17)
