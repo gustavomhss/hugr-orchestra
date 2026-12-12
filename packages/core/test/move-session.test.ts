@@ -3,7 +3,7 @@ import { $ } from "bun"
 import fs from "fs/promises"
 import path from "path"
 import { eq } from "drizzle-orm"
-import { Effect } from "effect"
+import { Deferred, Effect, Fiber, Schema } from "effect"
 import { MoveSession } from "@orchestra/core/control-plane/move-session"
 import { Database } from "@orchestra/core/database/database"
 import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
@@ -16,6 +16,8 @@ import { AppProcess } from "@orchestra/core/process"
 import { AbsolutePath } from "@orchestra/core/schema"
 import { SessionV2 } from "@orchestra/core/session"
 import { SessionEvent } from "@orchestra/core/session/event"
+import { SessionExecution } from "@orchestra/core/session/execution"
+import { SessionExecutionLocal } from "@orchestra/core/session/execution/local"
 import { SessionProjector } from "@orchestra/core/session/projector"
 import { SessionTable } from "@orchestra/core/session/sql"
 import { SessionStore } from "@orchestra/core/session/store"
@@ -36,6 +38,7 @@ const it = testEffect(
       SessionStore.node,
       AppProcess.node,
     ]),
+    [[SessionExecution.node, SessionExecutionLocal.node]],
   ),
 )
 
@@ -98,9 +101,39 @@ describe("MoveSession", () => {
         .run()
         .pipe(Effect.orDie)
 
-      yield* MoveSession.Service.use((service) =>
-        service.moveSession({ sessionID, destination: { directory: moved }, moveChanges: true }),
-      )
+      const moves = yield* MoveSession.Service
+      const execution = yield* SessionExecution.Service
+      const entered = yield* Deferred.make<void>()
+      const release = yield* Deferred.make<void>()
+      const owner = yield* execution.exclusive(sessionID,
+        Deferred.succeed(entered, undefined).pipe(Effect.andThen(Deferred.await(release))),
+      ).pipe(Effect.forkChild)
+      yield* Deferred.await(entered)
+      const move = moves.moveSession({ sessionID, destination: { directory: moved }, moveChanges: true })
+      const busy = yield* move.pipe(Effect.result)
+      yield* Deferred.succeed(release, undefined)
+      yield* Fiber.join(owner)
+      expect(busy).toMatchObject({ _tag: "Failure", failure: { _tag: "Session.BusyError", sessionID } })
+      expect((yield* SessionStore.Service.use((store) => store.get(sessionID)))?.location.directory).toBe(source)
+      expect(yield* Effect.promise(() => fs.readFile(path.join(moved, "tracked.txt"), "utf8"))).toBe("initial\n")
+      const events = yield* EventV2.Service
+      const projecting = yield* Deferred.make<void>()
+      const commit = yield* Deferred.make<void>()
+      const notified = yield* Deferred.make<void>()
+      yield* events.project(SessionEvent.Moved, (event) => event.data.sessionID === sessionID
+        ? Deferred.succeed(projecting, undefined).pipe(Effect.andThen(Deferred.await(commit)))
+        : Effect.void)
+      const unsubscribe = yield* events.listen((event) =>
+        Schema.is(SessionEvent.Moved)(event) && event.data.sessionID === sessionID
+          ? Deferred.succeed(notified, undefined).pipe(Effect.asVoid)
+          : Effect.void)
+      yield* Effect.addFinalizer(() => unsubscribe)
+      const moving = yield* move.pipe(Effect.forkChild)
+      yield* Deferred.await(projecting)
+      const cancelling = yield* Fiber.interrupt(moving).pipe(Effect.forkChild({ startImmediately: true }))
+      yield* Deferred.succeed(commit, undefined)
+      yield* Fiber.join(cancelling)
+      yield* Deferred.await(notified)
 
       expect(yield* Effect.promise(() => fs.readFile(path.join(moved, "tracked.txt"), "utf8"))).toBe("changed\n")
       expect(yield* Effect.promise(() => fs.readFile(path.join(moved, "untracked.txt"), "utf8"))).toBe("new\n")

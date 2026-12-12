@@ -453,9 +453,6 @@ const sameModel = (left: ModelV2.Ref | undefined, right: ModelV2.Ref | undefined
   left?.id === right?.id &&
   left?.variant === right?.variant
 
-const samePlacement = (session: SessionSchema.Info, location: Location.Info) =>
-  session.location.directory === location.directory && session.location.workspaceID === location.workspaceID
-
 const requireParent = Effect.fn("TaskTool.requireParent")(function* (
   store: SessionStore.Interface,
   location: Location.Interface,
@@ -465,7 +462,7 @@ const requireParent = Effect.fn("TaskTool.requireParent")(function* (
 ) {
   const parent = yield* store.get(context.sessionID)
   if (!parent) return yield* new ToolFailure({ message: `Task parent not found: ${context.sessionID}` })
-  if (!samePlacement(parent, location))
+  if (!SessionStore.matchesLocation(parent, location))
     return yield* new ToolFailure({ message: `Task parent placement mismatch: ${parent.id}` })
   const recorded = yield* store.message(context.assistantMessageID)
   if (
@@ -585,7 +582,7 @@ function requireChild(
   agent: AgentV2.ID,
   model: ModelV2.Ref,
 ) {
-  if (child.parentID !== context.sessionID || child.agent !== agent || !samePlacement(child, location))
+  if (child.parentID !== context.sessionID || child.agent !== agent || !SessionStore.matchesLocation(child, location))
     return new ToolFailure({
       message: `Task child parent, agent, or placement mismatch: ${child.id} runs in ${child.location.directory}; resume it with that directory`,
     })

@@ -1,4 +1,5 @@
 import { describe, expect } from "bun:test"
+import { $ } from "bun"
 import path from "path"
 import { createHash, randomUUID } from "crypto"
 import { mkdirSync, readFileSync } from "fs"
@@ -45,6 +46,7 @@ import { ToolRegistry } from "../src/tool/registry"
 import { ToolOutputStore } from "../src/tool-output-store"
 import { ToolSafety } from "../src/tool-safety"
 import { ToolSafetyProfile } from "../src/tool-safety-profile"
+import { expectSpawn } from "./fixture/omni-expect"
 import { tmpdir } from "./fixture/tmpdir"
 import { testEffect } from "./lib/effect"
 import { PermissionFixture } from "./permission-fixture"
@@ -236,6 +238,27 @@ const create = (dirs: Dirs, sessionID?: SessionSchema.ID) =>
   )
 
 describe("Relay hooks on V2 Session events", () => {
+  it.live("a changed project identity stops prompt hooks before admission or wake", () =>
+    Effect.gen(function* () {
+      expectSpawn(import.meta.path)
+      const dirs = yield* fixture
+      yield* sessions(dirs, ({ wakes }) => Effect.gen(function* () {
+        yield* install(dirs, hook("Record prompt", "prompt.before", [step("act", RelayHook.NodeType.block, { message: "Wait." })]))
+        const session = yield* create(dirs)
+        yield* Effect.promise(() => $`git init --quiet`.cwd(dirs.work).quiet())
+        yield* Effect.promise(() => $`git -c core.fsmonitor=false -c commit.gpgsign=false -c user.name=Test -c user.email=test@example.test commit --quiet --allow-empty --no-verify -m init`.cwd(dirs.work).quiet())
+        const id = SessionMessage.ID.create()
+        const failure = yield* SessionV2.Service.use((service) =>
+          service.prompt({ sessionID: session.id, id, prompt: { text: "review" } }),
+        ).pipe(Effect.flip)
+        expect(failure).toMatchObject({ _tag: "Session.PromptBlockedError", reason: "relay-hook-location-acquisition" })
+        expect(yield* decisions(session.id)).toEqual([])
+        expect(yield* Database.Service.use(({ db }) => SessionInput.find(db, id))).toBeUndefined()
+        expect(wakes).toEqual([])
+      }))
+    }), 30_000,
+  )
+
   it.live(
     "prompt: a Block refuses the prompt before admission; nothing is admitted or woken; the receipt verifies",
     () =>

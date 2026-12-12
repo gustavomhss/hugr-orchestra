@@ -6,6 +6,32 @@ import { testEffect } from "./lib/effect"
 const it = testEffect(Layer.empty)
 
 describe("SessionRunCoordinator", () => {
+  for (const cancel of [false, true]) it.effect(cancel
+    ? "a cancelled resume during an exclusive operation leaves no forced drain"
+    : "an explicit resume during an exclusive operation still runs after it settles", () =>
+    Effect.scoped(Effect.gen(function* () {
+      const entered = yield* Deferred.make<void>()
+      const release = yield* Deferred.make<void>()
+      const forces: boolean[] = []
+      const coordinator = yield* SessionRunCoordinator.make<string, never>({
+        drain: (_key, force) => Effect.sync(() => { forces.push(force) }),
+      })
+      const owner = yield* coordinator.exclusive("session",
+        Deferred.succeed(entered, undefined).pipe(Effect.andThen(Deferred.await(release))),
+      ).pipe(Effect.forkChild)
+      yield* Deferred.await(entered)
+      const resume = yield* coordinator.run("session", { interruptOnCancel: true })
+        .pipe(Effect.forkChild({ startImmediately: true }))
+      if (cancel) yield* Fiber.interrupt(resume)
+      expect(forces).toEqual([])
+      yield* Deferred.succeed(release, undefined)
+      yield* Fiber.join(owner)
+      yield* Fiber.await(resume)
+      expect(forces).toEqual(cancel ? [] : [true])
+      expect(yield* coordinator.active).toEqual(new Set())
+    })),
+  )
+
   it.effect("coalesces wakes held by a successful exclusive operation into one non-forced drain", () =>
     Effect.scoped(
       Effect.gen(function* () {

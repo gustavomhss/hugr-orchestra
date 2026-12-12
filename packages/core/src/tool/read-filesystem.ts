@@ -6,6 +6,7 @@ import { pathToFileURL } from "url"
 import { Context, Effect, Layer, Option, Schema } from "effect"
 import { FileSystem } from "../filesystem"
 import { FSUtil } from "../fs-util"
+import { LocationMutation } from "../location-mutation"
 import { makeLocationNode } from "../effect/app-node"
 import { AbsolutePath, PositiveInt, RelativePath } from "../schema"
 import { OutputInspector } from "../output-inspector"
@@ -101,7 +102,7 @@ export class PathKindError extends Schema.TaggedErrorClass<PathKindError>()("Rea
   }
 }
 
-export type InspectError = FSUtil.Error | PathKindError
+export type InspectError = FSUtil.Error | PathKindError | ReadEvidence.RevisionError
 export type ReadError =
   | FSUtil.Error
   | BinaryFileError
@@ -142,8 +143,10 @@ export interface OutputLimits {
   readonly maxBytes: number
 }
 
+export type AuthorizedSource = Pick<LocationMutation.Target, "resource" | "identity">
+
 export interface Interface {
-  readonly inspect: (path: AbsolutePath) => Effect.Effect<"file" | "directory", InspectError>
+  readonly inspect: (path: AbsolutePath, source?: AuthorizedSource) => Effect.Effect<"file" | "directory", InspectError>
   readonly read: (
     path: AbsolutePath,
     resource: string,
@@ -151,8 +154,10 @@ export interface Interface {
     limits?: OutputLimits,
     representation?: "text-lines" | "line-chunks" | "utf8",
     expected?: string,
+    source?: AuthorizedSource,
   ) => Effect.Effect<FileSystem.Content | TextPage, ReadError>
-  readonly list: (path: AbsolutePath, page?: PageInput) => Effect.Effect<ListPage, FSUtil.Error>
+  readonly list: (path: AbsolutePath, page?: PageInput, source?: AuthorizedSource) =>
+    Effect.Effect<ListPage, FSUtil.Error | ReadEvidence.RevisionError>
 }
 
 export class Service extends Context.Service<Service, Interface>()("@orchestra/ReadToolFileSystem") {}
@@ -223,8 +228,36 @@ const decodeUtf8 = (resource: string, decoder: TextDecoder, bytes?: Uint8Array) 
 const decodeChunk = (resource: string, decoder: TextDecoder, bytes: Uint8Array) =>
   bytes.includes(0) ? Effect.fail(new BinaryFileError({ resource })) : decodeUtf8(resource, decoder, bytes)
 
-export const inspect = Effect.fn("ReadTool.inspect")(function* (fs: FSUtil.Interface, input: string) {
-  const info = yield* fs.stat(input)
+export const assertSource = Effect.fn("ReadTool.assertSource")(function* (
+  fs: FSUtil.Interface, canonical: string, source: AuthorizedSource,
+) {
+  if ((yield* fs.realPath(canonical)) !== canonical)
+    return yield* new ReadEvidence.RevisionError({ resource: source.resource, reason: "source" })
+  const info = yield* fs.stat(canonical)
+  if (source.identity === null || (source.identity && !LocationMutation.sameIdentity(source.identity, info)) ||
+    (yield* fs.realPath(canonical)) !== canonical)
+    return yield* new ReadEvidence.RevisionError({ resource: source.resource, reason: "source" })
+  return info
+})
+
+export const openFile = Effect.fn("ReadTool.openFile")(function* (
+  fs: FSUtil.Interface, canonical: string, source: AuthorizedSource,
+) {
+  const before = yield* assertSource(fs, canonical, source)
+  if (before.type !== "File") return yield* new PathKindError({ resource: source.resource, expected: "a file" })
+  const file = yield* fs.open(canonical, { flag: "r" })
+  const info = yield* file.stat
+  if (!LocationMutation.sameIdentity(before, info))
+    return yield* new ReadEvidence.RevisionError({ resource: source.resource, reason: "source" })
+  // Bind the open descriptor and the physical name before consuming any bytes.
+  yield* assertSource(fs, canonical, { ...source, identity: info })
+  return { file, info }
+})
+
+export const inspect = Effect.fn("ReadTool.inspect")(function* (
+  fs: FSUtil.Interface, input: string, source?: AuthorizedSource,
+) {
+  const info = source ? yield* assertSource(fs, input, source) : yield* fs.stat(input)
   const type = info.type === "File" ? "file" : info.type === "Directory" ? "directory" : undefined
   if (!type) return yield* Effect.fail(new PathKindError({ resource: input, expected: "a file or directory" }))
   return type
@@ -238,13 +271,12 @@ export const read = Effect.fn("ReadTool.read")(function* (
   limits: OutputLimits = { maxLines: MAX_READ_LINES, maxBytes: MAX_READ_BYTES },
   representation?: "text-lines" | "line-chunks" | "utf8",
   expected?: string,
+  source?: AuthorizedSource,
 ) {
-  const real = yield* fs.realPath(input)
+  const real = source ? input : yield* fs.realPath(input)
   return yield* Effect.scoped(
     Effect.gen(function* () {
-      const file = yield* fs.open(real, { flag: "r" })
-      const info = yield* file.stat
-      if (info.type !== "File") return yield* Effect.fail(new PathKindError({ resource, expected: "a file" }))
+      const { file, info } = yield* openFile(fs, real, source ?? { resource })
       // Hash and render one bounded acquisition. A second read of the path could observe another revision.
       const captured = info.size <= MAX_TRACKED_BYTES
         ? yield* Effect.gen(function* () {
@@ -473,7 +505,7 @@ export const read = Effect.fn("ReadTool.read")(function* (
         truncated: next !== undefined,
         ...(next === undefined ? {} : { next }),
       }), { representation: chunked ? "line-chunks" : "text-lines", ...rendered, more: next !== undefined })
-    }),
+    }).pipe(Effect.tap(() => source ? assertSource(fs, real, source) : Effect.void)),
   )
 })
 
@@ -553,28 +585,46 @@ function freezeAcquisition(input: ReadEvidence.Acquisition): ReadEvidence.Acquis
   })
 }
 
-export const list = Effect.fn("ReadTool.list")(function* (fs: FSUtil.Interface, input: string, page: PageInput = {}) {
-  const real = yield* fs.realPath(input)
-  const items = yield* fs.readDirectoryEntries(real)
+export const list = Effect.fn("ReadTool.list")(function* (
+  fs: FSUtil.Interface, input: string, page: PageInput = {}, source?: AuthorizedSource,
+) {
+  const real = source ? input : yield* fs.realPath(input)
+  const pinned = source && { resource: source.resource, identity: yield* assertSource(fs, real, source) }
   const offset = page.offset ?? 1
   const limit = Math.min(page.limit ?? PAGE_LINES, PAGE_LINES)
-  const entries = yield* Effect.forEach(
-    items,
-    (item) =>
-      Effect.gen(function* () {
-        const absolute = path.join(real, item.name)
-        const target = yield* fs.realPath(absolute).pipe(Effect.catch(() => Effect.void))
-        if (!target || !FSUtil.contains(real, target)) return
-        const info = yield* fs.stat(target).pipe(Effect.catch(() => Effect.void))
-        const type = info?.type === "Directory" ? "directory" : info?.type === "File" ? "file" : undefined
-        if (!type) return
-        return FileSystem.Entry.make({
-          path: RelativePath.make(item.name + (type === "directory" ? path.sep : "")),
-          type,
-        })
-      }),
-    { concurrency: 16 },
-  )
+  const entries = yield* Effect.scoped(Effect.gen(function* () {
+    const directory = pinned && process.platform === "linux" ? yield* fs.open(real, { flag: "r" }) : undefined
+    const descriptor = directory ? `/proc/self/fd/${directory.fd}` : undefined
+    const anchor = descriptor ? yield* fs.stat(descriptor).pipe(Effect.catch(() => Effect.void)) : undefined
+    if (pinned && directory) {
+      const opened = yield* directory.stat
+      if (opened.type !== "Directory" || !LocationMutation.sameIdentity(opened, pinned.identity) ||
+        (anchor && !LocationMutation.sameIdentity(anchor, opened)))
+        return yield* new ReadEvidence.RevisionError({ resource: pinned.resource, reason: "source" })
+    }
+    // With procfs, enumerate and resolve children relative to the still-open directory.
+    const base = anchor && descriptor ? descriptor : real
+    const items = yield* fs.readDirectoryEntries(base)
+    if (pinned) yield* assertSource(fs, real, pinned)
+    const result = yield* Effect.forEach(
+      items,
+      (item) =>
+        Effect.gen(function* () {
+          const target = yield* fs.realPath(path.join(base, item.name)).pipe(Effect.catch(() => Effect.void))
+          if (!target || !FSUtil.contains(real, target)) return
+          const info = yield* fs.stat(target).pipe(Effect.catch(() => Effect.void))
+          const type = info?.type === "Directory" ? "directory" : info?.type === "File" ? "file" : undefined
+          if (!type) return
+          return FileSystem.Entry.make({
+            path: RelativePath.make(item.name + (type === "directory" ? path.sep : "")),
+            type,
+          })
+        }),
+      { concurrency: 16 },
+    )
+    if (pinned) yield* assertSource(fs, real, pinned)
+    return result
+  }))
   const visible = entries
     .filter((item): item is FileSystem.Entry => item !== undefined)
     .sort((a, b) => (a.type === b.type ? a.path.localeCompare(b.path) : a.type === "directory" ? -1 : 1))
@@ -583,7 +633,7 @@ export const list = Effect.fn("ReadTool.list")(function* (fs: FSUtil.Interface, 
   const result = new ListPage({ entries: selected, truncated, ...(truncated ? { next: offset + selected.length } : {}) })
   let start = 0
   observations.set(result, Object.freeze({ acquisition: freezeAcquisition({
-    source: { canonical: real, resource: input, kind: "directory" },
+    source: { canonical: real, resource: source?.resource ?? input, kind: "directory" },
     revision: {
       kind: "sha256",
       digest: createHash("sha256").update(JSON.stringify(visible.map((entry) => ({ path: entry.path, type: entry.type })))).digest("hex"),
@@ -610,9 +660,10 @@ const layer = Layer.effect(
   Effect.gen(function* () {
     const fs = yield* FSUtil.Service
     return Service.of({
-      inspect: (path) => inspect(fs, path),
-      read: (path, resource, page, limits, representation, expected) => read(fs, path, resource, page, limits, representation, expected),
-      list: (path, page) => list(fs, path, page),
+      inspect: (path, source) => inspect(fs, path, source),
+      read: (path, resource, page, limits, representation, expected, source) =>
+        read(fs, path, resource, page, limits, representation, expected, source),
+      list: (path, page, source) => list(fs, path, page, source),
     })
   }),
 )

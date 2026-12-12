@@ -1,0 +1,106 @@
+import fs from "node:fs/promises"
+import path from "node:path"
+import { describe, expect } from "bun:test"
+import { Effect, Layer, Schema } from "effect"
+import { call, nativeText, receipt, RetainedPage, withTools } from "./fixture/read-tool"
+import { testEffect } from "./lib/effect"
+import { settleTool } from "./lib/tool"
+
+const it = testEffect(Layer.empty)
+
+describe("read source authorization and acquisition", () => {
+  it.live("requires a fresh read for a file created while consent is pending", () =>
+    withTools(({ root, registry, controls }) => Effect.gen(function* () {
+      const fixture = "new.txt"
+      controls.duringPermission = (request) => request.action === "read" && request.resources.includes(fixture)
+        ? Effect.promise(() => fs.writeFile(path.join(root, fixture), "newly created fixture"))
+        : Effect.void
+      const changed = yield* settleTool(registry, call({ path: fixture }, "source-created-during-consent"))
+      expect(changed.result.type).toBe("error")
+      expect(String(changed.result.value)).toContain("The source identity or kind changed")
+      expect(changed.output?.structured).toBeUndefined()
+
+      controls.duringPermission = undefined
+      const stable = yield* settleTool(registry, call({ path: fixture }, "source-created-stable"))
+      expect(nativeText(stable)).toContain("newly created fixture")
+    })),
+  )
+
+  it.live("binds ordinary, structural, directory and format reads to the source approved for this invocation", () =>
+    withTools(({ root, registry, controls }) => Effect.gen(function* () {
+      for (const fixture of [
+        { path: "plain.txt", content: "original text", select: undefined },
+        { path: "structured.json", content: '{"value":"original text"}', select: { pointer: "/value" } },
+        { path: "table.csv", content: "value\noriginal text\n", select: { rows: { from: 1 } } },
+        { path: "directory", content: undefined, select: undefined },
+      ]) {
+        const file = path.join(root, fixture.path)
+        const replacement = file + ".replacement"
+        yield* Effect.promise(async () => {
+          if (fixture.content !== undefined) {
+            await fs.writeFile(file, fixture.content)
+            await fs.writeFile(replacement, fixture.content)
+            return
+          }
+          await fs.mkdir(file)
+          await fs.mkdir(replacement)
+          await fs.writeFile(path.join(file, "original.txt"), "original text")
+          await fs.writeFile(path.join(replacement, "replacement.txt"), "replacement text")
+        })
+        const input = { path: fixture.path, ...(fixture.select ? { select: fixture.select } : {}) }
+        const stable = yield* settleTool(registry, call(input, "stable-" + fixture.path))
+        expect(stable.result.type).not.toBe("error")
+        controls.duringPermission = (request) => request.action === "read" && request.resources.includes(fixture.path)
+          ? Effect.promise(async () => {
+              await fs.rename(file, file + ".previous")
+              await fs.rename(replacement, file)
+            })
+          : Effect.void
+        const changed = yield* settleTool(registry, call(input, "changed-" + fixture.path))
+        expect(changed.result.type).toBe("error")
+        expect(String(changed.result.value)).toContain("The source identity or kind changed")
+        controls.duringPermission = undefined
+      }
+    })),
+  )
+
+  it.live("authorizes a stable directory alias by its physical target", () =>
+    withTools(({ root, registry, requests }) => Effect.gen(function* () {
+      const physical = path.join(root, "physical")
+      yield* Effect.promise(async () => {
+        await fs.mkdir(physical)
+        await fs.writeFile(path.join(physical, "fixture.txt"), "canonical fixture")
+        await fs.symlink(physical, path.join(root, "alias"), process.platform === "win32" ? "junction" : "dir")
+      })
+      const result = yield* settleTool(registry, call({ path: "alias/fixture.txt" }, "directory-alias"))
+      expect(nativeText(result)).toContain("canonical fixture")
+      expect(requests.at(-1)).toMatchObject({ action: "read", resources: ["physical/fixture.txt"] })
+    })),
+  )
+
+  it.live("rechecks retained recovery across consent while preserving the acquired bytes", () =>
+    withTools(({ root, registry, controls }) => Effect.gen(function* () {
+      const source = path.join(root, "retained.csv")
+      yield* Effect.promise(() => fs.writeFile(source, "value\n" + "original row\n".repeat(80)))
+      const first = yield* settleTool(registry, call({ path: "retained.csv", select: { rows: { from: 1, to: 80 } } }, "retain-consent"))
+      const replay = receipt(first).replay
+      if (!replay) throw new Error("Expected retained rendering")
+      controls.duringPermission = (request) => request.action === "read"
+        ? Effect.promise(async () => {
+            await fs.rename(source, source + ".previous")
+            await fs.writeFile(source, "value\nreplacement row\n")
+          })
+        : Effect.void
+      const changed = yield* settleTool(registry, call({ ref: replay.ref }, "retained-source-changed"))
+      expect(changed.result.type).toBe("error")
+      expect(String(changed.result.value)).toContain("The source identity or kind changed")
+      expect(changed.output?.structured).toBeUndefined()
+      controls.duringPermission = undefined
+
+      const recovered = yield* settleTool(registry, call({ ref: replay.ref }, "retained-source-stable"))
+      const fragment = Schema.decodeUnknownSync(RetainedPage)(recovered.output?.structured)
+      expect(fragment.content).toContain("original row")
+      expect(fragment.content).not.toContain("replacement row")
+    }), { shrinkAtBound: { callID: "retain-consent", limits: { maxLines: 2, maxBytes: 768 } } }),
+  )
+})

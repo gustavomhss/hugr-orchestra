@@ -3,7 +3,7 @@ export * as ReadSharing from "./read-sharing"
 import { Effect } from "effect"
 import type { Location } from "../location"
 import type { SessionSchema } from "../session/schema"
-import type { SessionStore } from "../session/store"
+import { SessionStore } from "../session/store"
 import { ReadReferences } from "./read-references"
 
 export const MAX_HANDOFF_REFERENCES = 32
@@ -15,7 +15,7 @@ export const mentionsReference = (text: string) => referenceID.test(text)
 export const transfer = Effect.fn("ReadSharing.transfer")(function* (input: {
   references: ReadReferences.Interface
   sessions: Pick<SessionStore.Interface, "get">
-  location: Pick<Location.Interface, "directory" | "workspaceID">
+  location: Pick<Location.Interface, "directory" | "workspaceID" | "project">
   from: SessionSchema.ID
   to: SessionSchema.ID
   text: string
@@ -30,9 +30,8 @@ export const transfer = Effect.fn("ReadSharing.transfer")(function* (input: {
   const source = yield* input.sessions.get(input.from)
   const target = yield* input.sessions.get(input.to)
   if (!source || !target || (target.parentID !== source.id && source.parentID !== target.id) ||
-    source.projectID !== target.projectID || source.time.archived || target.time.archived ||
-    source.location.directory !== input.location.directory || target.location.directory !== input.location.directory ||
-    source.location.workspaceID !== input.location.workspaceID || target.location.workspaceID !== input.location.workspaceID)
+    source.time.archived || target.time.archived ||
+    !SessionStore.matchesLocation(source, input.location) || !SessionStore.matchesLocation(target, input.location))
     return { shared: [], unavailable: mentioned, contextPresence: "unverified" as const }
 
   const result = yield* Effect.forEach(mentioned.slice(0, MAX_HANDOFF_REFERENCES), (ref) =>

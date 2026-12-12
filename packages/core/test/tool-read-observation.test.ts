@@ -236,11 +236,11 @@ function withTools<A, E, R>(
       const real = yield* ReadToolFileSystem.Service
       return ReadToolFileSystem.Service.of({
         ...real,
-        read: (input, resource, page) => real.read(input, resource, page).pipe(
+        read: (...args) => real.read(...args).pipe(
           Effect.tap(() => Effect.suspend(() => {
             const next = controls.replaceAfterRead
             controls.replaceAfterRead = undefined
-            return next === undefined ? Effect.void : Effect.promise(() => fs.writeFile(input, next))
+            return next === undefined ? Effect.void : Effect.promise(() => fs.writeFile(args[0], next))
           })),
         ),
       })

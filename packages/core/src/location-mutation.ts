@@ -2,7 +2,7 @@ export * as LocationMutation from "./location-mutation"
 
 import { makeLocationNode } from "./effect/app-node"
 import path from "path"
-import { Context, Effect, Layer, Schema } from "effect"
+import { Context, Effect, FileSystem, Layer, Option, Schema } from "effect"
 import { FSUtil } from "./fs-util"
 import { Location } from "./location"
 
@@ -47,6 +47,21 @@ export interface Target {
   /** Permission resource: Location-relative for internal paths, canonical for external paths. */
   readonly resource: string
   readonly externalDirectory?: ExternalDirectoryAuthorization
+  /** Null when resolution found a physical path whose final entry is missing. */
+  readonly identity?: Identity | null
+}
+
+export type Identity = Pick<FileSystem.File.Info, "type" | "dev" | "ino" | "birthtime">
+
+export function sameIdentity(left: Identity, right: Identity) {
+  if (left.type !== right.type || left.dev !== right.dev) return false
+  const birth = Option.getOrUndefined(left.birthtime)?.getTime()
+  const otherBirth = Option.getOrUndefined(right.birthtime)?.getTime()
+  const ino = Option.getOrUndefined(left.ino)
+  const otherIno = Option.getOrUndefined(right.ino)
+  if (ino || otherIno) return ino === otherIno && birth === otherBirth
+  // Some Windows filesystems omit the inode.
+  return birth !== undefined && birth > 0 && birth === otherBirth
 }
 
 export interface Interface {
@@ -62,15 +77,7 @@ export class Service extends Context.Service<Service, Interface>()("@orchestra/v
 
 interface ResolvedPath {
   readonly canonical: string
-  readonly type?:
-    | "File"
-    | "Directory"
-    | "SymbolicLink"
-    | "BlockDevice"
-    | "CharacterDevice"
-    | "FIFO"
-    | "Socket"
-    | "Unknown"
+  readonly identity?: Identity
   readonly directory: string
 }
 
@@ -112,7 +119,7 @@ const layer = Layer.effect(
         const info = yield* fs.stat(existing)
         return {
           canonical: existing,
-          type: info.type,
+          identity: info,
           directory: info.type === "Directory" ? existing : path.dirname(existing),
         } satisfies ResolvedPath
       }
@@ -155,11 +162,12 @@ const layer = Layer.effect(
       const external = !lexicallyInternal
       const resource = external ? slash(resolved.canonical) : slash(path.relative(root, resolved.canonical) || ".")
       const externalDirectory =
-        input.kind === "directory" && resolved.type === "Directory" ? resolved.canonical : resolved.directory
+        input.kind === "directory" && resolved.identity?.type === "Directory" ? resolved.canonical : resolved.directory
       const externalResource = slash(path.join(externalDirectory, "*"))
       return {
         canonical: resolved.canonical,
         resource,
+        identity: resolved.identity ?? null,
         externalDirectory: external
           ? {
               action: "external_directory",

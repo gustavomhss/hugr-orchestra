@@ -14,3 +14,9 @@ The last accepted review remains available in the session, including uncertainty
 If loading the recovery status fails, use **Refresh status**. If submitting a review fails, the server may already have received it; refresh its status before deciding whether to submit again. Submissions are never retried automatically. Changing sessions, replacing the server connection or reconnecting invalidates pending reads and drafts so an old response cannot resolve a different interruption.
 
 History recovery is independent. Its notice can remain visible while the session reloads messages after a connection gap, including the record of an accepted review.
+
+## When the working directory changes
+
+If a Session is busy, wait for the current operation to finish before moving it. When a move includes file changes, Orchestra checks that the source and destination still belong to the recorded project. The source keeps its changes.
+
+If Orchestra reports that a Session’s recorded location is unavailable, check that the original project is still open at that path. Restore the expected checkout or choose a valid location in that project before resuming. A different project at the same path can require a new Session.

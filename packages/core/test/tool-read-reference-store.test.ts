@@ -161,6 +161,35 @@ describe("prepared read references", () => {
     })),
   )
 
+  it.live("validates the original owner of a shared artifact across recipient-owned continuations", () =>
+    withReferences(({ refs }) => Effect.gen(function* () {
+      const current = ReadReferences.invocation(owner)
+      const artifact = yield* inside(current, refs.retain(owner, "shared content"))
+      const ref = yield* inside(current, refs.prepare(owner, retained(artifact)))
+      yield* refs.finish(current, true)
+      const recipient = "ses_recipient"
+      const handoff = ReadReferences.invocation({ ...owner, callID: "handoff" })
+      yield* inside(handoff, refs.share(ref, owner.sessionID, recipient))
+      yield* refs.finish(handoff, true)
+      const replay = ReadReferences.invocation({ sessionID: recipient, callID: "replay" })
+      const owners: string[] = []
+      const validate = (sessionID: string) => Effect.sync(() => { owners.push(sessionID); return true })
+      expect(failure(yield* inside(replay, refs.resolve(ref, recipient)).pipe(Effect.exit)).reason).toBe("unavailable")
+      yield* inside(replay, refs.resolve(ref, recipient, validate))
+      expect(failure(yield* inside(replay, refs.load(artifact)).pipe(Effect.exit)).reason).toBe("unavailable")
+      expect(yield* inside(replay, refs.load(artifact, (sessionID, load) => {
+        expect(sessionID).toBe(owner.sessionID)
+        return load
+      }))).toBe("shared content")
+      const next = yield* inside(replay, refs.prepare(replay, { ...retained(artifact), position: 1 }))
+      yield* refs.finish(replay, true)
+      yield* refs.resolve(next, recipient, validate)
+      expect(owners).toEqual([owner.sessionID, owner.sessionID])
+      expect(failure(yield* refs.resolve(next, recipient, () => Effect.succeed(false)).pipe(Effect.exit)).reason).toBe("unavailable")
+      yield* refs.resolve(ref, owner.sessionID, () => Effect.die("ordinary owner needs no handoff validation"))
+    })),
+  )
+
   it.live("evicts the oldest active reference when the bounded index fills", () =>
     withReferences(({ refs }) => Effect.gen(function* () {
       const first = yield* publish(refs, continuation())

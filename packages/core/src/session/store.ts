@@ -3,11 +3,15 @@ export * as SessionStore from "./store"
 export { SessionScope } from "./scope"
 
 import { asc, eq, sql } from "drizzle-orm"
-import { Context, Effect, Layer, Schema, Semaphore } from "effect"
+import { Context, Effect, Layer, Option, Schema, Semaphore } from "effect"
 import { ProviderMetadata } from "@orchestra/schema/llm"
 import type { Permission } from "@orchestra/schema/permission"
 import { Database } from "../database/database"
 import { makeGlobalNode } from "../effect/app-node"
+import { Location } from "../location"
+import type { LocationServiceMap } from "../location-service-map"
+import type { LocationServices } from "../location-services"
+import type { ProjectV2 } from "../project"
 import { SessionHistory } from "./history"
 import { MessageDecodeError } from "./error"
 import { SessionMessage } from "./message"
@@ -49,6 +53,85 @@ export interface Interface {
 }
 
 export class Service extends Context.Service<Service, Interface>()("@orchestra/v2/SessionStore") {}
+
+type Placement = Pick<SessionSchema.Info, "projectID" | "location">
+
+export function samePlacement(left: Placement, right: Placement) {
+  return left.projectID === right.projectID &&
+    left.location.directory === right.location.directory &&
+    left.location.workspaceID === right.location.workspaceID
+}
+
+export function matchesLocation(session: Placement, location: Location.Info) {
+  return samePlacement(session, { projectID: location.project.id, location })
+}
+
+export class LocationMismatchError extends Schema.TaggedErrorClass<LocationMismatchError>()(
+  "SessionStore.LocationMismatchError",
+  { sessionID: SessionSchema.ID },
+) {
+  override get message() {
+    return "The Session's recorded placement is unavailable"
+  }
+}
+
+const placementUses = new WeakMap<Interface, Map<SessionSchema.ID, number>>()
+
+/** Location users may overlap; a move must own the placement until its durable commit. */
+export function withPlacement<A, E>(
+  store: Interface,
+  sessionID: SessionSchema.ID,
+  mode: "read" | "move",
+  effect: Effect.Effect<A, E>,
+) {
+  return Effect.acquireUseRelease(
+    Effect.sync(() => {
+      const active = placementUses.get(store) ?? new Map<SessionSchema.ID, number>()
+      const count = active.get(sessionID) ?? 0
+      if (count < 0 || (mode === "move" && count > 0)) return undefined
+      active.set(sessionID, mode === "move" ? -1 : count + 1)
+      placementUses.set(store, active)
+      return active
+    }),
+    (active) => active ? effect.pipe(Effect.asSome) : Effect.succeedNone,
+    (active) => Effect.sync(() => {
+      const count = active?.get(sessionID) ?? 0
+      if (count > 1) active?.set(sessionID, count - 1)
+      if (count === 1 || count === -1) active?.delete(sessionID)
+    }),
+  )
+}
+
+export function provideLocation<A, E>(
+  services: {
+    readonly store: Interface
+    readonly projects: ProjectV2.Interface
+    readonly locations: Context.Service.Shape<typeof LocationServiceMap.Service>
+  },
+  session: SessionSchema.Info,
+  effect: Effect.Effect<A, E, LocationServices>,
+) {
+  const mismatch = new LocationMismatchError({ sessionID: session.id })
+  return withPlacement(services.store, session.id, "read", Effect.scoped(Effect.gen(function* () {
+    const current = yield* services.store.get(session.id)
+    if (!current || !samePlacement(current, session)) return yield* mismatch
+    const project = yield* services.projects.resolve(current.location.directory)
+    if (project.id !== current.projectID) return yield* mismatch
+    const context = yield* services.locations.contextEffect(current.location)
+    const location = Context.get(context, Location.Service)
+    if (matchesLocation(current, location)) return yield* effect.pipe(Effect.provide(context))
+    // A cached Location can predate a new project identity at this directory.
+    if (location.directory !== current.location.directory || location.workspaceID !== current.location.workspaceID)
+      return yield* mismatch
+    yield* services.locations.invalidate(current.location)
+    const refreshed = yield* services.locations.contextEffect(current.location)
+    if (!matchesLocation(current, Context.get(refreshed, Location.Service))) return yield* mismatch
+    return yield* effect.pipe(Effect.provide(refreshed))
+  }))).pipe(Effect.flatMap(Option.match({
+    onNone: () => Effect.fail(mismatch),
+    onSome: Effect.succeed,
+  })))
+}
 
 export interface UnsettledHiddenTool {
   readonly assistantMessageID: SessionMessage.ID

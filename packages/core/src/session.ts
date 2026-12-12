@@ -17,7 +17,6 @@ import { SessionSchema } from "./session/schema"
 import { AbsolutePath, RelativePath } from "./schema"
 import { AgentV2 } from "./agent"
 import path from "path"
-import { existsSync } from "fs"
 import { SessionRunner } from "./session/runner/index"
 import { SessionStore } from "./session/store"
 import { makeRead } from "./session/read"
@@ -25,7 +24,7 @@ import { resolvePrompt } from "./session/resolve-prompt"
 import { SessionExecution } from "./session/execution"
 import { makeGlobalNode } from "./effect/app-node"
 import { LocationServiceMap } from "./location-service-map"
-import { MessageDecodeError } from "./session/error"
+import { MessageDecodeError, PromptBlockedError } from "./session/error"
 import { SessionEvent } from "./session/event"
 import { SessionInput } from "./session/input"
 import { ListInput } from "./session/list-input"
@@ -34,8 +33,8 @@ import { File } from "./file"
 import { SessionRevert } from "./session/revert"
 import { Revert } from "@orchestra/schema/revert"
 import { Global } from "./global"
-import type { ToolSafety } from "./tool-safety"
 import { SessionArchive } from "./session/archive"
+import { SessionHooks } from "./session/hooks"
 import { SessionLifecycle } from "./session/lifecycle"
 import { SessionSubagentModels } from "./session/subagent-models"
 import type { Permission } from "@orchestra/schema/permission"
@@ -101,17 +100,11 @@ export class MoveError extends Schema.TaggedErrorClass<MoveError>()("Session.Mov
   directory: Schema.String,
 }) {}
 
-export { ContextSnapshotDecodeError, MessageDecodeError } from "./session/error"
+export { ContextSnapshotDecodeError, MessageDecodeError, PromptBlockedError } from "./session/error"
 
 export class PromptConflictError extends Schema.TaggedErrorClass<PromptConflictError>()("Session.PromptConflictError", {
   sessionID: SessionSchema.ID,
   messageID: SessionMessage.ID,
-}) {}
-/** An installed `prompt` hook refused the prompt before admission; `detail` is what the person reads. */
-export class PromptBlockedError extends Schema.TaggedErrorClass<PromptBlockedError>()("Session.PromptBlockedError", {
-  sessionID: SessionSchema.ID,
-  reason: Schema.String,
-  detail: Schema.String,
 }) {}
 export const MessageNotFoundError = SessionRevert.MessageNotFoundError
 export type MessageNotFoundError = SessionRevert.MessageNotFoundError
@@ -224,7 +217,7 @@ export interface Interface {
   /** Waits until the Session has no active execution. */
   readonly wait: (id: SessionSchema.ID) => Effect.Effect<void, NotFoundError>
   readonly active: Effect.Effect<ReadonlySet<SessionSchema.ID>>
-  readonly resume: (sessionID: SessionSchema.ID) => Effect.Effect<void, NotFoundError | SessionRunner.RunError>
+  readonly resume: (sessionID: SessionSchema.ID) => Effect.Effect<void, NotFoundError | RunFailedError | SessionRunner.RunError>
   readonly interrupt: (sessionID: SessionSchema.ID) => Effect.Effect<void>
   /** File changes made by the assistant turns that answer the user message `messageID`. */
   readonly diff: (input: {
@@ -259,53 +252,12 @@ const layer = Layer.effect(
     const closing = new Map<SessionSchema.ID, object>()
     const store = yield* SessionStore.Service
     const locations = yield* LocationServiceMap.Service
+    const placement = { store, projects, locations }
     const global = yield* Global.Service
     const encodeMessage = Schema.encodeSync(SessionMessage.Message)
     const reads = makeRead({ db, events, store, get: (id) => result.get(id) })
 
-    // Installed hooks on a Session event, through its Location's tool registry: the profile loader and ToolSafety its
-    // tool calls use. Only a project with a hooks.json opens its Location for them.
-    const hook = Effect.fnUntraced(function* (
-      session: SessionSchema.Info,
-      event: Pick<ToolSafety.SessionEvent, "operation" | "text" | "messageID">,
-    ) {
-      const { RelayHookInstall } = yield* Effect.promise(() => import("./relay-hook-install"))
-      if (!existsSync(RelayHookInstall.file(global.data, session.projectID))) return []
-      const { ToolRegistry } = yield* Effect.promise(() => import("./tool/registry"))
-      return yield* ToolRegistry.Service.use((registry) =>
-        registry.session({ ...event, sessionID: session.id, ...(session.agent ? { agent: session.agent } : {}) }),
-      ).pipe(Effect.provide(locations.get(session.location)))
-    })
-
-    // Before admission and interruptible, since an Ask waits for a person: a refused prompt is never admitted. A message
-    // ID that already names a durable prompt is left to admission, which reconciles an exact retry or refuses a
-    // conflict, without asking again. It reads the Session first, as admission did.
-    const promptHooks = Effect.fnUntraced(function* (input: {
-      readonly id: SessionMessage.ID
-      readonly sessionID: SessionSchema.ID
-      readonly prompt: PromptInput.Prompt
-    }) {
-      const session = yield* result.get(input.sessionID)
-      if ((yield* SessionInput.find(db, input.id)) || (yield* store.message(input.id))) return []
-      return yield* hook(session, { operation: "prompt", text: input.prompt.text, messageID: input.id }).pipe(
-        Effect.catch((error) => {
-          const err = error as { _tag?: string; reason?: string; message?: string }
-          return Effect.fail(
-            new PromptBlockedError({
-              sessionID: session.id,
-              reason:
-                err._tag === "ToolSafety.Denied"
-                  ? (err.reason ?? "relay-hook-location-acquisition")
-                  : "relay-hook-location-acquisition",
-              detail:
-                err._tag === "ToolSafety.Denied"
-                  ? (err.message ?? "Prompt hooks could not be evaluated.")
-                  : "Prompt hooks could not be evaluated.",
-            }),
-          )
-        }),
-      )
-    })
+    const hooks = SessionHooks.make({ ...placement, data: global.data, db, get: (id) => result.get(id) })
 
     // Session execution places the Session and hands over its Location's runner.
     const runner = <A, E>(session: SessionSchema.Info, use: (runner: SessionRunner.Interface) => Effect.Effect<A, E>) =>
@@ -370,11 +322,15 @@ const layer = Layer.effect(
       path: SessionTable.path,
     }).from(SessionTable).where(eq(SessionTable.id, sessionID)).get().pipe(Effect.orDie)
 
-    const result = Service.of({
-      create: Effect.fn("V2Session.create")(function* (input, options) {
+    const create = Effect.fn("V2Session.create")(function* (
+      input: CreateInput,
+      options?: CreateOptions,
+      forkSource?: SessionSchema.ID,
+    ) {
         const beforeCommit = options?.beforeCommit
         const inheritParentPlacement = options?.inheritParentPlacement === true
         const sessionID = input.id ?? SessionSchema.ID.create()
+        const placementID = forkSource ?? (inheritParentPlacement ? input.parentID : undefined)
         const admitted = yield* topology.withPermit(
           Effect.gen(function* () {
             if (closing.has(sessionID)) return yield* new NotFoundError({ sessionID })
@@ -385,13 +341,14 @@ const layer = Layer.effect(
               if (closing.has(parentID)) return yield* new NotFoundError({ sessionID: parentID })
               yield* result.get(parentID)
             }
-            if (!inheritParentPlacement) return { type: "resolved" } as const
-            if (!parentID) return yield* new NotFoundError({ sessionID })
-            const placement = yield* readPlacement(parentID)
+            if (inheritParentPlacement && !parentID) return yield* new NotFoundError({ sessionID })
+            if (!placementID) return { type: "resolved" } as const
+            if (closing.has(placementID)) return yield* new NotFoundError({ sessionID: placementID })
+            const placement = yield* readPlacement(placementID)
             if (!placement || placement.directory !== input.location.directory ||
               (placement.workspaceID ?? undefined) !== input.location.workspaceID)
-              return yield* new NotFoundError({ sessionID: parentID })
-            return { type: "inherited", parentID, placement } as const
+              return yield* new NotFoundError({ sessionID: placementID })
+            return { type: "inherited", placementID, placement } as const
           }),
         )
         if (admitted.type === "existing") return admitted.session
@@ -400,7 +357,7 @@ const layer = Layer.effect(
           project: yield* projects.resolve(input.location.directory),
         }
         if (target.type === "resolved") yield* ProjectV2.record(db, events, target.project)
-        const parentID = target.type === "inherited" ? target.parentID : input.parentID
+        const parentID = input.parentID
         const location = target.type === "inherited" ? Location.Ref.make({
           directory: AbsolutePath.make(target.placement.directory),
           ...(target.placement.workspaceID === null ? {} : { workspaceID: target.placement.workspaceID }),
@@ -414,13 +371,14 @@ const layer = Layer.effect(
                 if (parentID) {
                   if (closing.has(parentID)) return yield* new NotFoundError({ sessionID: parentID })
                   yield* result.get(parentID)
-                  if (target.type === "inherited") {
-                    const current = yield* readPlacement(parentID)
-                    const captured = target.placement
-                    if (!current || current.projectID !== captured.projectID || current.directory !== captured.directory ||
-                      current.workspaceID !== captured.workspaceID || current.path !== captured.path)
-                      return yield* new NotFoundError({ sessionID: parentID })
-                  }
+                }
+                if (target.type === "inherited") {
+                  const current = yield* readPlacement(target.placementID)
+                  const captured = target.placement
+                  if (closing.has(target.placementID) || !current || current.projectID !== captured.projectID ||
+                    current.directory !== captured.directory || current.workspaceID !== captured.workspaceID ||
+                    current.path !== captured.path)
+                    return yield* new NotFoundError({ sessionID: target.placementID })
                 }
                 return yield* events
                   .publish(
@@ -469,17 +427,21 @@ const layer = Layer.effect(
                     }),
                   )
           }),
-          (transaction) => parentID
-            ? SessionLifecycle.withParent(parentID, topology.withPermit(transaction))
-            : topology.withPermit(transaction),
+          (transaction) => {
+            const related = parentID ?? placementID
+            return related ? SessionLifecycle.withParent(related, topology.withPermit(transaction)) : topology.withPermit(transaction)
+          },
         )
         if (projected.type === "existing") return projected.session
         // TODO: Restore recorded sessions onto replacement synchronized workspaces in a future API slice.
         const created = yield* result.get(sessionID).pipe(Effect.orDie)
         // `session-start` hooks run once a new Session is stored; their outcome never undoes it.
-        yield* hook(created, { operation: "session-start" }).pipe(Effect.exit)
+        yield* hooks.run(created, { operation: "session-start" }).pipe(Effect.exit)
         return created
-      }),
+    })
+
+    const result: Interface = Service.of({
+      create: (input, options) => create(input, options),
       get: Effect.fn("V2Session.get")(function* (sessionID) {
         const session = yield* store.get(sessionID)
         if (!session) return yield* new NotFoundError({ sessionID })
@@ -542,7 +504,8 @@ const layer = Layer.effect(
         Effect.uninterruptibleMask((restore) =>
           Effect.gen(function* () {
             const messageID = input.id ?? SessionMessage.ID.create()
-            const notes = yield* restore(promptHooks({ ...input, id: messageID }))
+            const approval = yield* restore(hooks.prompt({ ...input, id: messageID }))
+            const notes = approval?.notes ?? []
             const prompt = resolvePrompt(input.prompt)
             const delivery = input.delivery ?? "steer"
             const expected = { sessionID: input.sessionID, messageID, prompt, delivery }
@@ -567,6 +530,13 @@ const layer = Layer.effect(
               // Reconcile an exact retry before touching staged history.
               if ((yield* SessionInput.find(db, messageID)) || (yield* store.message(messageID))) return yield* admit
               const session = yield* result.get(input.sessionID)
+              if (approval && !SessionStore.samePlacement(approval.session, session)) {
+                return yield* new PromptBlockedError({
+                  sessionID: session.id,
+                  reason: "relay-hook-placement-changed",
+                  detail: "The Session moved while evaluating prompt hooks.",
+                })
+              }
               if (session.revert) {
                 if (!ownership.exclusive) return yield* new BusyError({ sessionID: input.sessionID })
                 yield* SessionRevert.commit(session).pipe(Effect.provideService(EventV2.Service, events))
@@ -601,7 +571,7 @@ const layer = Layer.effect(
         if (target < 0) return yield* new MessageNotFoundError({ sessionID: source.id, messageID: input.messageID! })
         const reverted = source.revert ? rows.findIndex((row) => row.id === source.revert?.messageID) : -1
         const kept = rows.slice(0, reverted < 0 ? target : Math.min(target, reverted))
-        const forked = yield* result.create({ location: source.location, agent: source.agent, model: source.model })
+        const forked = yield* create({ location: source.location, agent: source.agent, model: source.model }, undefined, source.id)
         yield* SessionLifecycle.rename(db, events, { sessionID: forked.id, title: forkedTitle(source.title) })
         // As the legacy import does: copied rows take negative sequences below every event the fork will project.
         yield* db
@@ -639,26 +609,27 @@ const layer = Layer.effect(
         return yield* result.get(forked.id)
       }),
       move: Effect.fn("V2Session.move")(function* (input) {
-        const session = yield* result.get(input.sessionID)
-        const project = yield* projects.resolve(input.location.directory)
-        if (project.id !== session.projectID)
-          return yield* new MoveError({ sessionID: session.id, directory: input.location.directory })
-        const subdirectory = path.relative(project.directory, input.location.directory).replaceAll("\\", "/")
-        yield* exclusive(
-          session,
+        const sessionID = input.sessionID
+        const location = input.location
+        const destination = { subdirectory: RelativePath.make("") }
+        yield* events.transact(Effect.gen(function* () {
+          yield* events.publish(SessionEvent.Moved, {
+            sessionID, timestamp: yield* DateTime.now, location, subdirectory: destination.subdirectory,
+          }, { location })
+        }), (transaction) => Effect.uninterruptible(exclusive({ id: sessionID }, SessionStore.withPlacement(store, sessionID, "move",
           Effect.gen(function* () {
-            yield* events.publish(
-              SessionEvent.Moved,
-              {
-                sessionID: session.id,
-                timestamp: yield* DateTime.now,
-                location: input.location,
-                ...(subdirectory ? { subdirectory: RelativePath.make(subdirectory) } : {}),
-              },
-              { location: input.location },
-            )
+            if (closing.has(sessionID)) return yield* new NotFoundError({ sessionID })
+            const session = yield* result.get(sessionID)
+            const project = yield* projects.resolve(location.directory)
+            if (project.id !== session.projectID)
+              return yield* new MoveError({ sessionID, directory: location.directory })
+            destination.subdirectory = RelativePath.make(path.relative(project.directory, location.directory).replaceAll("\\", "/"))
+            yield* transaction
           }),
-        )
+        ).pipe(Effect.flatMap(Option.match({
+          onNone: () => Effect.fail(new BusyError({ sessionID })),
+          onSome: Effect.succeed,
+        }))))))
       }),
       shell: Effect.fn("V2Session.shell")(function* (input) {
         const session = yield* result.get(input.sessionID)
@@ -666,14 +637,23 @@ const layer = Layer.effect(
         yield* exclusive(
           session,
           runner(session, (runner) => runner.shell({ sessionID: session.id, command: input.command, callID: input.id })),
-        ).pipe(Effect.catchCause((cause) => (Cause.hasInterruptsOnly(cause) ? Effect.void : Effect.failCause(cause))))
+        ).pipe(
+          Effect.catchTags({
+            "SessionExecution.MissingSessionError": () => new NotFoundError({ sessionID: session.id }),
+            "SessionStore.LocationMismatchError": () => new BusyError({ sessionID: session.id }),
+          }),
+          Effect.catchCause((cause) => (Cause.hasInterruptsOnly(cause) ? Effect.void : Effect.failCause(cause))),
+        )
       }),
       skill: Effect.fn("V2Session.skill")(function* (input) {
         const session = yield* result.get(input.sessionID)
         const found = yield* exclusive(
           session,
           runner(session, (runner) => runner.skill({ sessionID: session.id, skill: input.skill })),
-        )
+        ).pipe(Effect.catchTags({
+          "SessionExecution.MissingSessionError": () => new NotFoundError({ sessionID: session.id }),
+          "SessionStore.LocationMismatchError": () => new BusyError({ sessionID: session.id }),
+        }))
         if (!found) return yield* new SkillNotFoundError({ sessionID: session.id, skill: input.skill })
         if (input.resume !== false) yield* resumeDetached(session.id)
       }),
@@ -759,35 +739,44 @@ const layer = Layer.effect(
         )
         yield* execution
           .resume(sessionID)
-          .pipe(Effect.catchTag("SessionExecution.MissingSessionError", () => new NotFoundError({ sessionID })))
+          .pipe(Effect.catchTags({
+            "SessionExecution.MissingSessionError": () => new NotFoundError({ sessionID }),
+            "SessionStore.LocationMismatchError": (error) => new RunFailedError({ sessionID, message: error.message }),
+          }))
       }),
       interrupt: Effect.fn("V2Session.interrupt")((sessionID) =>
         Effect.uninterruptible(execution.interrupt(sessionID)),
       ),
       diff: Effect.fn("V2Session.diff")(function* (input) {
         const session = yield* result.get(input.sessionID)
-        return yield* SessionRevert.diff(input).pipe(
+        return yield* SessionStore.provideLocation(placement, session, SessionRevert.diff(input).pipe(
           Effect.provideService(Database.Service, database),
-          Effect.provide(locations.get(session.location)),
+        )).pipe(
+          Effect.catchTag("SessionStore.LocationMismatchError", (error) =>
+            new Snapshot.Error({ operation: "diff", message: error.message })),
           Effect.mapError((error) => error as NotFoundError | MessageNotFoundError | Snapshot.Error),
         )
       }),
       revert: {
         stage: Effect.fn("V2Session.revert.stage")(function* (input) {
           return yield* exclusiveRevert(input.sessionID, (session) =>
-            SessionRevert.stage({ session, messageID: input.messageID, files: input.files }).pipe(
+            SessionStore.provideLocation(placement, session, SessionRevert.stage({ session, messageID: input.messageID, files: input.files }).pipe(
               Effect.provideService(Database.Service, database),
               Effect.provideService(EventV2.Service, events),
-              Effect.provide(locations.get(session.location)),
+            )).pipe(
+              Effect.catchTag("SessionStore.LocationMismatchError", (error) =>
+                new Snapshot.Error({ operation: "restore", message: error.message })),
               Effect.mapError((error) => error as NotFoundError | MessageNotFoundError | Snapshot.Error),
             ),
           )
         }),
         clear: Effect.fn("V2Session.revert.clear")(function* (sessionID) {
           return yield* exclusiveRevert(sessionID, (session) =>
-            (session.revert ? SessionRevert.clear(session).pipe(
+            (session.revert ? SessionStore.provideLocation(placement, session, SessionRevert.clear(session).pipe(
               Effect.provideService(EventV2.Service, events),
-              Effect.provide(locations.get(session.location)),
+            )).pipe(
+              Effect.catchTag("SessionStore.LocationMismatchError", (error) =>
+                new Snapshot.Error({ operation: "restore", message: error.message })),
               Effect.mapError((error) => error as NotFoundError | Snapshot.Error),
             ) : Effect.void),
           )
