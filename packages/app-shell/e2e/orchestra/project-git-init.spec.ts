@@ -25,9 +25,12 @@ async function openMockedApp(page: Page, root: unknown[], session?: { id: string
     if (url.port !== serverPort) return
     requests.push({ method: request.method(), path: url.pathname, directory: url.searchParams.get("location[directory]") })
   })
+  const current = session ? { ...project, id: "global", vcs: undefined } : project
   await mockOrchestraServer(page, {
     directory,
-    project: session ? { ...project, id: "global", vcs: undefined } : project,
+    project: current,
+    // The mock closes its event stream after the greeting. Keep the session on one subscription.
+    ...(session ? { eventRetry: 60_000 } : {}),
     provider: { all: [], connected: [], default: {} },
     sessions: session ? [{ ...session, directory, projectID: "global", time: project.time }] : [],
     pageMessages: () => ({ items: [] }),
@@ -41,7 +44,7 @@ async function openMockedApp(page: Page, root: unknown[], session?: { id: string
   })
   if (session) {
     await page.route((url) => url.port === serverPort && url.pathname === "/api/vcs", (route) => route.fulfill({
-      json: { location: { directory, project: { id: "global", directory } }, data: {} },
+      json: { location: { directory, project: { id: current.id, directory } }, data: current.vcs ? { branch: "main" } : {} },
       headers: { "access-control-allow-origin": "*" },
     }))
     await page.addInitScript(({ server, session }) => {
@@ -52,13 +55,16 @@ async function openMockedApp(page: Page, root: unknown[], session?: { id: string
   // mock so it runs first for this one URL.
   await page.route(
     (url) => url.port === serverPort && url.pathname === "/api/project/git",
-    (route) =>
-      route.fulfill({
+    (route) => {
+      // Project and Location reads after init must agree with its response. The old Session retains its ID.
+      if (session && route.request().method() === "POST") Object.assign(current, project)
+      return route.fulfill({
         status: 200,
         contentType: "application/json",
         headers: { "access-control-allow-origin": "*" },
         body: JSON.stringify({ location: { directory, project: { id: project.id, directory } }, data: project }),
-      }),
+      })
+    },
   )
   await page.addInitScript((worktree) => {
     localStorage.setItem("language.v1", JSON.stringify({ locale: "en" }))

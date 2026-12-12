@@ -11,6 +11,7 @@ import { formatServerError } from "@/utils/server-errors"
 import { showToast } from "@/utils/toast"
 import { useDialog } from "@orchestra/ui/context/dialog"
 import { useMutation } from "@tanstack/solid-query"
+import { batch } from "solid-js"
 
 export function useSessionGitInitialization(sessionID: () => string | undefined) {
   const dialog = useDialog()
@@ -36,13 +37,16 @@ export function useSessionGitInitialization(sessionID: () => string | undefined)
     },
     onSuccess: (project, target) => {
       const list = target.catalog.data.project
-      target.state.set("project", project.id)
-      const index = list.findIndex((item) => item.id === project.id)
-      if (index >= 0) target.catalog.set("project", list.toSpliced(index, 1, { ...list[index], ...project }))
-      if (index === -1) {
-        const position = list.findIndex((item) => item.id > project.id)
-        target.catalog.set("project", list.toSpliced(position === -1 ? list.length : position, 0, project))
-      }
+      // Publish the catalog and the directory selection together so the existing tab never loses its project.
+      batch(() => {
+        target.state.set("project", project.id)
+        const index = list.findIndex((item) => item.id === project.id)
+        if (index >= 0) target.catalog.set("project", list.toSpliced(index, 1, { ...list[index], ...project }))
+        if (index === -1) {
+          const position = list.findIndex((item) => item.id > project.id)
+          target.catalog.set("project", list.toSpliced(position === -1 ? list.length : position, 0, project))
+        }
+      })
       if (!target.sessionID) return
       showToast({
         variant: "success",
@@ -69,10 +73,10 @@ export function useSessionGitInitialization(sessionID: () => string | undefined)
   return {
     pending: () => git.isPending,
     open() {
-      if (git.isPending || dialog.active) return
+      if (git.isPending || dialog.open) return
       const target = selection()
       if (!target.sessionID) return git.mutate(target)
-      void dialog.show(() => (
+      void dialog.showOwned(() => (
         <DialogConfirmChoice
           title={language.t("session.review.noVcs.createGit.title")}
           description={language.t("session.review.noVcs.createGit.confirm", { directory: target.directory })}

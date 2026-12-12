@@ -6,7 +6,52 @@ import { createServerSession } from "./server-session"
 import { resyncAfterReconnect } from "./server-resync"
 import { session, v2User, v2Assistant, textPart, page, deferredPage, ids, messageClient, create, type SessionApi } from "./server-session-test.fixture"
 
+const info = (id: string) => ({
+  ...session(id),
+  location: { directory: "/repo" },
+  cost: 0,
+  tokens: { input: 0, output: 0, reasoning: 0, cache: { read: 0, write: 0 } },
+})
+
 describe("server session", () => {
+  test("preserves a pagination request during refresh when another session opens", async () => {
+    const refresh = deferredPage()
+    const older = deferredPage()
+    const client = messageClient(
+      page([v2User("message-2", 2)], "old-cursor"),
+      refresh.promise,
+      page([v2User("other-message")]),
+      older.promise,
+    )
+    const store = createServerSession(
+      { ...client.sessionApi, get: async (input) => info(input.sessionID) },
+      client.messageApi,
+      { todo: async () => [] },
+    )
+    await store.sync("ses_child")
+    const refreshing = store.sync("ses_child", { force: true })
+    await client.requested(2)
+    expect(store.history.loading("ses_child")).toBe(true)
+    const pagination = Promise.all([store.history.loadMore("ses_child", 7), store.history.loadMore("ses_child", 7)])
+    try {
+      await store.sync("ses_other")
+      expect(client.requests).toHaveLength(3)
+      refresh.resolve(page([v2User("message-2", 2)], "new-cursor"))
+      await refreshing
+      await client.requested(4)
+      expect(client.requests[3]).toEqual({ sessionID: "ses_child", limit: 7, cursor: "new-cursor" })
+      older.resolve(page([v2User("message-1")]))
+      await pagination
+      expect(ids(store)).toEqual(["message-1", "message-2"])
+      expect(store.data.message.ses_other?.map((message) => message.id)).toEqual(["other-message"])
+      expect(client.requests).toHaveLength(4)
+    } finally {
+      refresh.resolve(page())
+      older.resolve(page())
+      await Promise.allSettled([refreshing, pagination])
+    }
+  })
+
   test("reconnect force reads a new history snapshot after a pre-gap read settles", async () => {
     const old = deferredPage()
     const fresh = page([v2User("message-1"), v2Assistant("message-2", 2, "completed during gap")])
@@ -52,8 +97,6 @@ describe("server session", () => {
       const started = Promise.withResolvers<void>()
       const secondStarted = Promise.withResolvers<void>()
       const metadata = Promise.withResolvers<Awaited<ReturnType<SessionApi["get"]>>>()
-      const info = (id: string) => ({ ...session(id), location: { directory: "/repo" }, cost: 0,
-        tokens: { input: 0, output: 0, reasoning: 0, cache: { read: 0, write: 0 } } })
       const problem = new Error(`${failure} read failed`)
       const state = { reads: 0, active: 0, maximum: 0, gets: 0 }
       const base = messageClient()

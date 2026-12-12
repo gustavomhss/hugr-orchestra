@@ -722,7 +722,8 @@ export function createServerSession(
       async loadMore(sessionID: string, count = historyMessagePageSize) {
         if (lifetime.disposed) return
         touch(sessionID)
-        if (meta.loading[sessionID] || meta.complete[sessionID] || !meta.cursor[sessionID]) return
+        // Keep an explicit pagination request made while a refresh is loading; the cursor is checked again after it settles.
+        if (meta.complete[sessionID] || !meta.cursor[sessionID]) return
         const active = recovery.generation(sessionID)
         await ServerSessionRequests.runInflight(inflightPagination, sessionID, async () => {
           // The initial page may already be visible while its sync still waits for session metadata.
