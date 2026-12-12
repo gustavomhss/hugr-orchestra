@@ -8,10 +8,8 @@ import {
 } from "./session/session-route-frame"
 import type { FilePart } from "@/v2-types"
 import type { UserMessage } from "@/v2-wire"
-import type { Project } from "@/v2-types"
 import { getFilename } from "@orchestra/core/util/path"
 import { useDialog } from "@orchestra/ui/context/dialog"
-import { useMutation } from "@tanstack/solid-query"
 import {
   batch,
   ErrorBoundary,
@@ -96,6 +94,7 @@ import { createReviewPanelV2State } from "@/pages/session/v2/review-panel-v2-sta
 import { TerminalPanelV2 } from "@/pages/session/terminal-panel-v2"
 import { useComposerCommands } from "@/pages/session/use-composer-commands"
 import { useSessionCommands } from "@/pages/session/use-session-commands"
+import { useSessionGitInitialization } from "@/pages/session/use-session-git-initialization"
 import { useSessionHashScroll } from "@/pages/session/use-session-hash-scroll"
 import { diffs as list } from "@/utils/diffs"
 import { formatServerError } from "@/utils/server-errors"
@@ -572,47 +571,7 @@ export default function Page() {
     scrollToMessage(msgs[targetIndex], "auto")
   }
 
-  function upsert(next: Project) {
-    const list = serverSync().data.project
-    sync().set("project", next.id)
-    const idx = list.findIndex((item) => item.id === next.id)
-    if (idx >= 0) {
-      serverSync().set(
-        "project",
-        list.map((item, i) => (i === idx ? { ...item, ...next } : item)),
-      )
-      return
-    }
-    const at = list.findIndex((item) => item.id > next.id)
-    if (at >= 0) {
-      serverSync().set("project", [...list.slice(0, at), next, ...list.slice(at)])
-      return
-    }
-    serverSync().set("project", [...list, next])
-  }
-
-  const gitMutation = useMutation(() => ({
-    mutationFn: async () =>
-      serverSDK()
-        .orchestra.projects.initGit({ location: { directory: sdk().directory } })
-        .then((result) => ({ data: result.data && { ...result.data, sandboxes: [...result.data.sandboxes] } })),
-    onSuccess: (x) => {
-      if (!x.data) return
-      upsert(x.data)
-    },
-    onError: (err) => {
-      showToast({
-        variant: "error",
-        title: language.t("common.requestFailed"),
-        description: formatServerError(err, language.t),
-      })
-    },
-  }))
-
-  function initGit() {
-    if (gitMutation.isPending) return
-    gitMutation.mutate()
-  }
+  const gitInitialization = useSessionGitInitialization(() => params.id)
 
   let inputRef: HTMLDivElement | undefined
   const [promptDock, setPromptDock] = createSignal<HTMLDivElement>()
@@ -984,8 +943,8 @@ export default function Page() {
           {language.t("session.review.noVcs.createGit.description")}
         </div>
       </div>
-      <Button size="large" disabled={gitMutation.isPending} onClick={initGit}>
-        {gitMutation.isPending
+      <Button size="large" disabled={gitInitialization.pending()} onClick={gitInitialization.open}>
+        {gitInitialization.pending()
           ? language.t("session.review.noVcs.createGit.actionLoading")
           : language.t("session.review.noVcs.createGit.action")}
       </Button>
@@ -1024,7 +983,7 @@ export default function Page() {
       return <div class="px-6 py-4 text-text-weak">{language.t("session.review.loadingChanges")}</div>
     }
     if (reviewMode() === "turn" && nogit()) {
-      return <SessionReviewEmptyNoGitV2 pending={gitMutation.isPending} onInitGit={initGit} />
+      return <SessionReviewEmptyNoGitV2 pending={gitInitialization.pending()} onInitGit={gitInitialization.open} />
     }
     return <SessionReviewEmptyChangesV2 />
   }
