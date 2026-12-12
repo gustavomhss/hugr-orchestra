@@ -141,7 +141,7 @@ if (key === process.env.BUNDLE_FAIL) {
 }
 if (cmd === "deno") console.log(process.env.BUNDLE_VERSION ?? "deno 2.9.7 (stable, release, fake)")
 if (cmd === "cargo") { console.log(process.env.BUNDLE_CARGO_OUTPUT); console.error("boundary stderr cargo") }
-if (cmd === "unzip" || cmd === "chmod") {
+if (cmd === "unzip" || cmd === "7z" || cmd === "chmod") {
   console.log("ORCHESTRATION-ONLY stdout " + cmd)
   console.error("boundary stderr " + cmd)
 }
@@ -150,7 +150,7 @@ if (cmd === "bun" && (argv[0] === "test" || key === "download")) {
   console.error("boundary stderr " + key)
 }
 `)
-    await Promise.all(["bun", "cargo", "unzip", "chmod", "deno"].map(async (cmd) => {
+    await Promise.all(["bun", "cargo", "unzip", "7z", "chmod", "deno"].map(async (cmd) => {
       const file = cmd === "deno" ? deno : path.join(box.dir, "fake-bin", cmd)
       await Bun.write(file, `#!/usr/bin/env bash\n"$BUNDLE_REAL_BUN" "$BUNDLE_BOUNDARY_CHILD" ${cmd} "$@" || exit $?\n` + (cmd === "bun" ?
         'if [[ "$1" == "../../packages/core/test/distribution-bundle-gates.ts" || ( "$1" == "script/distribution-deno.ts" && "${2:-}" == "--verify-version" ) ]]; then exec "$BUNDLE_REAL_BUN" "$@"; fi\n' : ""))

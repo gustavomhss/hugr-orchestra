@@ -10,6 +10,7 @@ import { boundaries, boundaryFixture, check, command, requireExit } from "./fixt
 import { nativeJobTest, requireNativeJobReceipts } from "./distribution-bundle-gates"
 
 const it = testEffect(LayerNode.compile(AppProcess.node))
+const extractor = process.platform === "win32" ? "7z" : "unzip"
 const cargoOutput = `ORCHESTRATION-ONLY: synthetic cargo; never native qualification
 running 1 test
 test ${nativeJobTest} ... native Job lifetime control: stop passed
@@ -29,8 +30,11 @@ function expected(box: Box, name: string) {
   const directory = box.env.DISTRIBUTION_DENO_DIRECTORY
   const executable = box.env.ORCHESTRA_DISTRIBUTION_DENO
   if (name === "Install native Deno") return [["bun", "script/distribution-deno.ts", "--admit"], ["bun", "script/distribution-deno.ts"]]
-  if (name === "Extract native Deno") return [["unzip", "-q", `${directory}/deno.zip`, "-d", directory],
-    ...(process.platform === "win32" ? [] : [["chmod", "+x", executable]]), ["deno", "--version"],
+  if (name === "Extract native Deno") return [
+    ...(extractor === "7z"
+      ? [["7z", "x", "-y", `-o${directory}`, `${directory}/deno.zip`]]
+      : [["unzip", "-q", `${directory}/deno.zip`, "-d", directory], ["chmod", "+x", executable]]),
+    ["deno", "--version"],
     ["bun", "script/distribution-deno.ts", "--verify-version", "distribution-logs/deno-version.log"]]
   if (name === "Prove native Windows Job handle closure") return [["cargo", "test", "--release", "-p", "omni-supervisor", "windows::tests", "--", "--nocapture", "--test-threads=1"],
     ["bun", "../../packages/core/test/distribution-bundle-gates.ts", "../../distribution-logs/windows-native-job.log"]]
@@ -49,7 +53,7 @@ const observe = (box: Box, step: typeof boundaries[number], text = step.run, fai
   check(JSON.stringify(trace.map((entry) => [entry.cmd, ...entry.argv])) === JSON.stringify(failed ? wanted.slice(0, failIndex + 1) : wanted), `BUNDLE_BOUNDARY_ARGV_ORDER: ${step.name}`)
   check(trace.every((entry) => entry.cwd === realpathSync(path.join(box.dir, step.cwd))), `BUNDLE_BOUNDARY_CWD: ${step.name}`)
   if (step.name.includes("ABI")) check(trace.every((entry) => entry.githubActions === "false" && entry.control === "declared"), `BUNDLE_BOUNDARY_ENV: ${step.name}`)
-  const log = step.name === "Install native Deno" ? "deno-download" : step.name === "Extract native Deno" ? failed === "unzip" || failed === "chmod" ? "deno-extract" : "deno-version"
+  const log = step.name === "Install native Deno" ? "deno-download" : step.name === "Extract native Deno" ? failed === extractor || failed === "chmod" ? "deno-extract" : "deno-version"
     : step.name === "Prove native POSIX ABI" ? "native-posix-abi" : step.name.includes("Windows") ? "windows-native-job" : step.name.includes("Desktop") ? "desktop-abi" : step.name.includes("Schema") ? "schema-elf-abi" : step.name.includes("parser") ? "parser-abi" : "source-abi"
   if (failed === "--admit") {
     check(!(yield* Effect.promise(() => Bun.file(path.join(box.dir, "distribution-logs/deno-download.log")).exists())), "BUNDLE_DENO_DOWNLOAD_BEFORE_ADMISSION")
@@ -60,12 +64,12 @@ const observe = (box: Box, step: typeof boundaries[number], text = step.run, fai
   if (failed || step.name.includes("ABI") || step.name !== "Extract native Deno") check(retained.includes("boundary stderr"), `BUNDLE_BOUNDARY_STDERR: ${step.name}`)
   if (step.name === "Extract native Deno" && !failed) {
     const extracted = yield* Effect.promise(() => Bun.file(path.join(box.dir, "distribution-logs/deno-extract.log")).text())
-    check(extracted.includes("ORCHESTRATION-ONLY stdout unzip") && extracted.includes("boundary stderr unzip"), "BUNDLE_DENO_EXTRACTION_LOG")
+    check(extracted.includes(`ORCHESTRATION-ONLY stdout ${extractor}`) && extracted.includes(`boundary stderr ${extractor}`), "BUNDLE_DENO_EXTRACTION_LOG")
   }
 })
 
 boundaries.forEach((step) => {
-  const failure = step.name === "Install native Deno" ? "download" : step.name === "Extract native Deno" ? "unzip" : step.name.includes("Windows") ? "cargo" : "bun"
+  const failure = step.name === "Install native Deno" ? "download" : step.name === "Extract native Deno" ? extractor : step.name.includes("Windows") ? "cargo" : "bun"
   for (const failed of [undefined, failure]) it.live(`ORCHESTRATION-ONLY emitted ${step.name}: argv/cwd/order/log/exit ${failed ?? "success"}`, () => Effect.gen(function* () {
     expectSpawn(import.meta.path)
     yield* observe(yield* boundaryFixture(), step, step.run, failed)
@@ -74,7 +78,7 @@ boundaries.forEach((step) => {
     expectSpawn(import.meta.path)
     const box = yield* boundaryFixture()
     const text = defect === "comment-only" ? step.run.split("\n").map((line) => `# ${line}`).join("\n")
-      : defect === "omitted command" ? step.run.split("\n").filter((line) => !line.includes(step.name === "Extract native Deno" ? "unzip -q" : step.name.includes("Windows") ? "cargo test" : "bun ")).join("\n")
+      : defect === "omitted command" ? step.run.split("\n").filter((line) => !line.includes(step.name === "Extract native Deno" ? '"${extract[@]}"' : step.name.includes("Windows") ? "cargo test" : "bun ")).join("\n")
       : step.run + "\nexit 0"
     // The defect runs in Bash; observer's named assertion must fail, not a source substring check.
     const mutated = defect === "swallowed failure" ? text.replace("set -euo pipefail", "set +e\nset +o pipefail") : text

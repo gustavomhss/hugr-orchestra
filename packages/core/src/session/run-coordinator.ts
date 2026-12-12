@@ -46,6 +46,8 @@ type Entry<E> = {
   readonly done: Deferred.Deferred<void, E>
   readonly discardPending: boolean
   owner?: Fiber.Fiber<void, never>
+  exclusive: boolean
+  pendingResumes: number
   pendingWake: boolean
   stopping: boolean
 }
@@ -59,9 +61,11 @@ export const make = <Key, E>(options: {
 
     const drain = (key: Key, force: boolean) => Effect.suspend(() => options.drain(key, force))
 
-    const makeEntry = (discardPending = false): Entry<E> => ({
+    const makeEntry = (exclusive = false, discardPending = false): Entry<E> => ({
       done: Deferred.makeUnsafe<void, E>(),
       discardPending,
+      exclusive,
+      pendingResumes: 0,
       pendingWake: false,
       stopping: false,
     })
@@ -82,9 +86,12 @@ export const make = <Key, E>(options: {
     }
 
     const settle = (key: Key, entry: Entry<E>, exit: Exit.Exit<void, E>) => {
-      if (Exit.isSuccess(exit) && !entry.stopping && entry.pendingWake) {
+      if (Exit.isSuccess(exit) && !entry.stopping && (entry.pendingWake || entry.pendingResumes > 0)) {
+        const force = !entry.pendingWake
+        entry.exclusive = false
+        entry.pendingResumes = 0
         entry.pendingWake = false
-        start(key, entry, drain(key, false), true)
+        start(key, entry, drain(key, force), true)
         return
       }
 
@@ -102,7 +109,15 @@ export const make = <Key, E>(options: {
         const entry = active.get(key)
         if (entry !== undefined) {
           if (entry.stopping) return restore(Deferred.await(entry.done).pipe(Effect.andThen(run(key, runOptions))))
-          return restore(Deferred.await(entry.done))
+          // Joining an ordinary exclusive operation must still run the Session once the operation releases it.
+          const waiting = restore(Deferred.await(entry.done))
+          if (!entry.exclusive || entry.discardPending) return waiting
+          entry.pendingResumes++
+          return runOptions?.interruptOnCancel
+            ? waiting.pipe(Effect.onInterrupt(() => Effect.sync(() => {
+                if (entry.exclusive) entry.pendingResumes--
+              })))
+            : waiting
         }
 
         const next = makeEntry()
@@ -141,7 +156,7 @@ export const make = <Key, E>(options: {
             Effect.andThen(exclusive(key, effect, exclusiveOptions)),
           )
         }
-        const next = makeEntry(exclusiveOptions?.discardPending ?? false)
+        const next = makeEntry(true, exclusiveOptions?.discardPending)
         active.set(key, next)
         const result = Deferred.makeUnsafe<A, E2>()
         // The caller hears the effect's own outcome; the entry only settles ownership, so it never fails.

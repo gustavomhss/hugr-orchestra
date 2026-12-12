@@ -1269,7 +1269,7 @@
       "test-browser/lean-profile-view.test.ts": 2.90624,
       "test-browser/lean-settings-live.test.ts": 2.86098,
       "test-browser/lean-tool-preservation.test.ts": 6.06724,
-      "test-browser/lean-types.test.ts": 73.47285,
+      "test-browser/lean-types.test.ts": 182.86395,
       "test-browser/live-recovery.test.ts": 17.98293,
       "test-browser/llm-behaviors-store.test.ts": 0.51445,
       "test-browser/mcp-fresh-editor.test.ts": 0.39827,

@@ -11,6 +11,7 @@ import { ToolSafety } from "../tool-safety"
 import { ReadEvidence } from "./read-evidence"
 import type { ReadFormatGit } from "./read-format-git"
 import { ReadFormatSelect } from "./read-format-select"
+import { ReadToolFileSystem } from "./read-filesystem"
 
 export const MAX_SOURCE_BYTES = 4 * 1024 * 1024
 export type Select = ReadFormatSelect.Input | { readonly outline: true }
@@ -51,10 +52,9 @@ export interface Result extends Content {
     readonly complete: true
   }
 }
-export interface Request {
+export interface Request extends ReadToolFileSystem.AuthorizedSource {
   readonly path: string
   readonly canonical?: string
-  readonly resource: string
   readonly select?: Select
   readonly expected?: string
   readonly gitPlacement?: ReadFormatGit.Placement
@@ -62,15 +62,16 @@ export interface Request {
 export type Error = FSUtil.Error | FormatError | ReadEvidence.RevisionError | ToolSafety.Denied
 export interface Interface {
   readonly read: (request: Request) => Effect.Effect<Result, Error>
-  readonly gitPlacement: (repository: string) => Effect.Effect<ReadFormatGit.Placement, FSUtil.Error | FormatError>
+  readonly gitPlacement: (repository: string, source?: ReadToolFileSystem.AuthorizedSource) =>
+    Effect.Effect<ReadFormatGit.Placement, FSUtil.Error | FormatError | ReadEvidence.RevisionError>
 }
 export class Service extends Context.Service<Service, Interface>()("@orchestra/ReadFormats") {}
 
 export const gitPlacement = Effect.fn("ReadFormats.gitPlacement")(function* (
-  fs: FSUtil.Interface, repository: string,
+  fs: FSUtil.Interface, repository: string, source?: ReadToolFileSystem.AuthorizedSource,
 ) {
   const { ReadFormatGit } = yield* Effect.promise(() => import("./read-format-git"))
-  return yield* ReadFormatGit.discover(fs, repository)
+  return yield* ReadFormatGit.discover(fs, repository, source)
 })
 
 /** No permissions are inferred here. The read leaf authorizes the source and every Git child path first. */
@@ -89,7 +90,7 @@ export const read = Effect.fn("ReadFormats.read")(function* (
     const result = yield* ReadFormatGit.read(fs, git, placement, selected.git)
     return yield* finish(input, canonical, "directory", result.bytes, result.content, placement.linked ? placement.commonDir : undefined)
   }
-  const bytes = yield* capture(fs, canonical)
+  const bytes = yield* capture(fs, canonical, input)
   // Verify the same acquisition before parsers can mask a rotation, truncation or replacement with a format error.
   const digest = createHash("sha256").update(bytes).digest("hex")
   if (input.expected !== undefined && input.expected !== digest)
@@ -109,13 +110,15 @@ export const read = Effect.fn("ReadFormats.read")(function* (
   return yield* finish(input, canonical, "file", bytes, content)
 })
 
-const capture = Effect.fn("ReadFormats.capture")(function* (fs: FSUtil.Interface, path: string) {
+const capture = Effect.fn("ReadFormats.capture")(function* (
+  fs: FSUtil.Interface, path: string, source: ReadToolFileSystem.AuthorizedSource,
+) {
   return yield* Effect.scoped(Effect.gen(function* () {
-    const file = yield* fs.open(path, { flag: "r" })
-    const stat = yield* file.stat
-    if (stat.type !== "File")
-      return yield* new FormatError({ reason: "unsupported", detail: "Format extraction requires a file." })
-    if (stat.size > MAX_SOURCE_BYTES)
+    const { file, info } = yield* ReadToolFileSystem.openFile(fs, path, source).pipe(
+      Effect.catchTag("ReadTool.PathKindError", () =>
+        Effect.fail(new FormatError({ reason: "unsupported", detail: "Format extraction requires a file." }))),
+    )
+    if (info.size > MAX_SOURCE_BYTES)
       return yield* new FormatError({ reason: "limit", detail: "Format extraction is limited to 4 MiB sources. Narrow or split the source first." })
     const chunks: Uint8Array[] = []
     let size = 0
@@ -127,6 +130,7 @@ const capture = Effect.fn("ReadFormats.capture")(function* (fs: FSUtil.Interface
         return yield* new FormatError({ reason: "limit", detail: "The source grew beyond the 4 MiB extraction limit; no partial result was returned." })
       chunks.push(chunk.value)
     }
+    yield* ReadToolFileSystem.assertSource(fs, path, { ...source, identity: info })
     return Buffer.concat(chunks, size)
   }))
 })
@@ -230,6 +234,6 @@ const log = Effect.fn("ReadFormats.log")(function* (bytes: Uint8Array, tail: num
 const layer = Layer.effect(Service, Effect.gen(function* () {
   const fs = yield* FSUtil.Service
   const git = yield* GitCli.Service
-  return Service.of({ read: (input) => read(fs, git, input), gitPlacement: (repository) => gitPlacement(fs, repository) })
+  return Service.of({ read: (input) => read(fs, git, input), gitPlacement: (repository, source) => gitPlacement(fs, repository, source) })
 }))
 export const node = makeLocationNode({ service: Service, layer, deps: [FSUtil.node, GitCli.node] })

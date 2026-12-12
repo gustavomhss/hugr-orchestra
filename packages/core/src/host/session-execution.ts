@@ -1,5 +1,4 @@
 import { Cause, Effect, Layer } from "effect"
-import { LocationServiceMap } from "../location-service-map"
 import { makeGlobalNode } from "../effect/app-node"
 import { SessionRunCoordinator } from "../session/run-coordinator"
 import { SessionRunner } from "../session/runner"
@@ -17,10 +16,10 @@ const layer = Layer.effect(
     yield* SessionExecutionFence.Service
     const database = yield* Database.Service
     const store = yield* SessionStore.Service
-    const locations = yield* LocationServiceMap.Service
+    const placement = yield* SessionStore.PlacementService
     const coordinator = yield* SessionRunCoordinator.make<
       SessionSchema.ID,
-      SessionRunner.RunError | SessionExecution.MissingSessionError
+      SessionRunner.RunError | SessionExecution.PlacementError
     >({
       drain: Effect.fnUntraced(function* (sessionID: SessionSchema.ID, force) {
         const session = yield* store.get(sessionID)
@@ -33,9 +32,10 @@ const layer = Layer.effect(
           if (force) return yield* new SessionRunner.BusyError({ sessionID })
           return
         }
-        return yield* SessionRunner.Service.use((runner) => runner.run({ sessionID, force })).pipe(
-          Effect.provide(locations.get(session.location)),
-          Effect.mapError((error) => error as SessionRunner.RunError),
+        return yield* placement.provideLocation(
+          session, SessionRunner.Service.use((runner) => runner.run({ sessionID, force })),
+        ).pipe(
+          Effect.mapError((error) => error as SessionRunner.RunError | SessionStore.LocationMismatchError),
           Effect.tapCause((cause) =>
             Cause.hasInterruptsOnly(cause)
               ? Effect.void
@@ -56,12 +56,11 @@ const layer = Layer.effect(
       withRunner: <A, E>(sessionID: SessionSchema.ID, use: (runner: SessionRunner.Interface) => Effect.Effect<A, E>) =>
         Effect.gen(function* () {
           const session = yield* store.get(sessionID)
-          if (!session) return yield* Effect.die(`Session not found: ${sessionID}`)
-          return yield* SessionRunner.Service.use(use).pipe(
-            Effect.provide(locations.get(session.location)),
-            Effect.mapError((error) => error as E),
+          if (!session) return yield* new SessionExecution.MissingSessionError({ sessionID })
+          return yield* placement.provideLocation(session, SessionRunner.Service.use(use)).pipe(
+            Effect.mapError((error) => error as E | SessionStore.LocationMismatchError),
           )
-        }) as Effect.Effect<A, E, never>,
+        }),
     })
   }),
 )
@@ -69,7 +68,7 @@ const layer = Layer.effect(
 export const node = makeGlobalNode({
   service: SessionExecution.Service,
   layer,
-  deps: [SessionStore.node, LocationServiceMap.node, Database.node, SessionExecutionFence.node],
+  deps: [SessionStore.node, SessionStore.placementNode, Database.node, SessionExecutionFence.node],
 })
 
 export * as SessionExecutionLocal from "./session-execution"

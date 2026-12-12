@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test"
 import { adopt, authoringSettlement, fitRelayCanvas, setupRelay } from "./relay.fixture"
 import { expandAdvanced } from "./compact-navigation.fixture"
+import { expectAppVisible } from "../utils/waits"
 
 test.use({ viewport: { width: 1440, height: 900 }, serviceWorkers: "block", locale: "en-US" })
 test.setTimeout(120_000)
@@ -181,6 +182,7 @@ for (const kind of ["workflow", "hook"]) {
     const title = kind === "workflow" ? "Workflows" : "Hooks"
     const heading = page.locator(`[data-mx-page="orchestra-${chapter}"] h1`)
     await page.goto(`/orchestra/${chapter}`, { waitUntil: "domcontentloaded" })
+    await expectAppVisible(page.locator('[data-component="orchestra-sidebar"]'))
     await expect(heading).toHaveText(title)
     await page.getByRole("button", { name: `New ${kind}`, exact: true }).click()
     const dialog = page.getByRole("dialog", { name: `New ${kind}`, exact: true })

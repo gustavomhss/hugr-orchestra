@@ -17,16 +17,25 @@ const doctor = {
 }
 async function fixture(output: string, exit = 0) {
   const cwd = await mkdtemp(path.join(tmpdir(), "zcode-doctor-"))
-  const executable = path.join(cwd, "fixture-zcode")
+  const executable = path.join(cwd, process.platform === "win32" ? "fixture-zcode.exe" : "fixture-zcode")
   const log = path.join(cwd, "calls")
-  await writeFile(executable, [
-    "#!/bin/sh",
-    'printf "%s\\n" "$*" >> "$FIXTURE_LOG"',
-    '[ "$*" = "doctor --json" ] || exit 97',
-    'printf "%s\\n" "$FIXTURE_OUTPUT"',
-    'exit "$FIXTURE_EXIT"',
-  ].join("\n") + "\n")
-  await chmod(executable, 0o700)
+  if (process.platform === "win32") {
+    const built = await Bun.build({
+      entrypoints: [path.join(import.meta.dir, "fixture", "account.ts")],
+      target: "bun",
+      compile: { outfile: executable, autoloadDotenv: false, autoloadBunfig: false, autoloadPackageJson: false, autoloadTsconfig: false },
+    })
+    expect(built.success, built.logs.join("\n")).toBe(true)
+  } else {
+    await writeFile(executable, [
+      "#!/bin/sh",
+      'printf "%s\\n" "$*" >> "$FIXTURE_LOG"',
+      '[ "$*" = "doctor --json" ] || exit 97',
+      'printf "%s\\n" "$FIXTURE_OUTPUT"',
+      'exit "$FIXTURE_EXIT"',
+    ].join("\n") + "\n")
+    await chmod(executable, 0o700)
+  }
   const options = { executable, cwd, env: { FIXTURE_LOG: log, FIXTURE_OUTPUT: output, FIXTURE_EXIT: String(exit) } }
   return {
     options, calls: async () => (await readFile(log, "utf8")).trim().split("\n"),
@@ -34,7 +43,7 @@ async function fixture(output: string, exit = 0) {
   }
 }
 
-test.skipIf(process.platform !== "linux")("official ZCode doctor observes installation without exposing paths or asserting sign-in", async () => {
+test.skipIf(process.platform !== "linux" && process.platform !== "win32")("official ZCode doctor observes installation without exposing paths or asserting sign-in", async () => {
   expectSpawn(import.meta.path)
   await using f = await fixture(JSON.stringify(doctor))
   const result = await run(f.options)
