@@ -283,7 +283,7 @@ it.live.skipIf(process.platform !== "linux")("GLM resume refreshes the explicit 
   const pids = yield* Effect.promise(active.pids)
   expect(pids).toHaveLength(2)
   expect(pids.every(processGone)).toBe(true)
-  const contents = (yield* sessions.messages({ sessionID: Harness.sessionID })).flatMap((message) => message.type === "assistant" ? message.content : [])
+  const contents = (yield* sessions.messages({ sessionID: Harness.sessionID, order: "asc" })).flatMap((message) => message.type === "assistant" ? message.content : [])
   expect(contents.filter((part) => part.type === "tool")).toHaveLength(1)
   expect(contents.filter((part) => part.type === "text").map((part) => part.text)).toEqual([
     "MCP reply: fixture mcp echo", "Fixture text without tools",
