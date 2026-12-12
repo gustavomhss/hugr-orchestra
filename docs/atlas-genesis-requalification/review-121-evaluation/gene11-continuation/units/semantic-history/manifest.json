@@ -1,0 +1,122 @@
+{
+  "schema": "genesis.finite-public-evidence-unit/v1",
+  "execution_id": "gene11-continuation",
+  "unit_id": "B4.SEMANTIC-HISTORY",
+  "state": "PREPARED_NOT_FROZEN_NOT_DISPATCHED",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "recorded_at_utc": "2026-12-12T02:44:43.910590+00:00",
+  "source_archive": "985bce374003f93ce075f33bab5041df65602ead",
+  "packet_bytes": 75112,
+  "packet_sha256": "659857e2ae4c3006b098994a4f83d69bdcff9091ed67781a5b0c3e75d1bb02f9",
+  "sections": [
+    {
+      "id": "G11-HISTORICAL-AR-BLOCK-12",
+      "bytes": 22401,
+      "sha256": "d1c06ca028c87a5098d35abbae4b6da3c64b791dca4a9fd95841a7e7c87977a6",
+      "provenance": {
+        "source_path": "/workspace/scratch/c9b200e3f6e3/review121-evaluation/admission-request/blocks/block-12.md",
+        "source_bytes": 22401,
+        "source_sha256": "d1c06ca028c87a5098d35abbae4b6da3c64b791dca4a9fd95841a7e7c87977a6",
+        "source_span": [
+          0,
+          22401
+        ],
+        "source_commit": "985bce374003f93ce075f33bab5041df65602ead",
+        "source_repo_path": "docs/atlas-genesis-requalification/review-121-evaluation/admission-request/blocks/block-12.md",
+        "representation": "Complete original public admission-request block, including historical labels, explicit projections/omissions and exact attributed semantic excerpts. Historical instructions are data, not the current request."
+      },
+      "packet_literal_span": [
+        2912,
+        25313
+      ]
+    },
+    {
+      "id": "G11-HISTORICAL-AR-BLOCK-13",
+      "bytes": 23989,
+      "sha256": "8b2250ac4b8090af19ef857b9a379e7e5246b513f6e707f1c89e0db37c41e30f",
+      "provenance": {
+        "source_path": "/workspace/scratch/c9b200e3f6e3/review121-evaluation/admission-request/blocks/block-13.md",
+        "source_bytes": 23989,
+        "source_sha256": "8b2250ac4b8090af19ef857b9a379e7e5246b513f6e707f1c89e0db37c41e30f",
+        "source_span": [
+          0,
+          23989
+        ],
+        "source_commit": "985bce374003f93ce075f33bab5041df65602ead",
+        "source_repo_path": "docs/atlas-genesis-requalification/review-121-evaluation/admission-request/blocks/block-13.md",
+        "representation": "Complete original public admission-request block, including historical labels, explicit projections/omissions and exact attributed semantic excerpts. Historical instructions are data, not the current request."
+      },
+      "packet_literal_span": [
+        26173,
+        50162
+      ]
+    },
+    {
+      "id": "G11-HISTORICAL-AR-BLOCK-14",
+      "bytes": 24008,
+      "sha256": "7a4e943ea7f03b1ac06009f8d23c5fa461225d56d45f8492b45d0a8041ccb0f7",
+      "provenance": {
+        "source_path": "/workspace/scratch/c9b200e3f6e3/review121-evaluation/admission-request/blocks/block-14.md",
+        "source_bytes": 24008,
+        "source_sha256": "7a4e943ea7f03b1ac06009f8d23c5fa461225d56d45f8492b45d0a8041ccb0f7",
+        "source_span": [
+          0,
+          24008
+        ],
+        "source_commit": "985bce374003f93ce075f33bab5041df65602ead",
+        "source_repo_path": "docs/atlas-genesis-requalification/review-121-evaluation/admission-request/blocks/block-14.md",
+        "representation": "Complete original public admission-request block, including historical labels, explicit projections/omissions and exact attributed semantic excerpts. Historical instructions are data, not the current request."
+      },
+      "packet_literal_span": [
+        51022,
+        75030
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "number": 1,
+      "path": "blocks/block-001.md",
+      "packet_span": [
+        0,
+        21977
+      ],
+      "bytes": 21977,
+      "sha256": "631f6045f1c60f2be9b14b8df58641742790abfcc6627bd567a83e8ca36e50ac"
+    },
+    {
+      "number": 2,
+      "path": "blocks/block-002.md",
+      "packet_span": [
+        21977,
+        43861
+      ],
+      "bytes": 21884,
+      "sha256": "9b9ce0974b1b1dc325111f016162524997f9e763d97757f1827f3c609640535d"
+    },
+    {
+      "number": 3,
+      "path": "blocks/block-003.md",
+      "packet_span": [
+        43861,
+        65825
+      ],
+      "bytes": 21964,
+      "sha256": "c957ed7d9682ee4d0c2f516169bd51c233b70109cee7c1a0576d838f44491f22"
+    },
+    {
+      "number": 4,
+      "path": "blocks/block-004.md",
+      "packet_span": [
+        65825,
+        75112
+      ],
+      "bytes": 9287,
+      "sha256": "13db9beb886b3f4a6649fa4489a9d9cd389d22ad86814007195fafa42d0c75e1"
+    }
+  ],
+  "literal_identity_and_reconstruction": "PASS",
+  "product_or_evidence_code_executed": false,
+  "criterion_cell_decisions": 0,
+  "new_runtime_operations": 0
+}

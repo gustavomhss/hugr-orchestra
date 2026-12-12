@@ -1,0 +1,122 @@
+{
+  "literal_excerpt_checks": [
+    {
+      "id": "S118-R2-J1-E1",
+      "bytes": 2873,
+      "sha256": "f8b944ab79be5f7a3af2aa9d4a03e9c9c2ec29edaa46d12f17931f61d3f5bba1",
+      "present_exactly_in_original_public_blocks": true
+    },
+    {
+      "id": "S118-R2-J1-E2",
+      "bytes": 7945,
+      "sha256": "d8dd7820fead553f234530f25f427b37b72a1396c2e84192c92732cbb1b56c82",
+      "present_exactly_in_original_public_blocks": true
+    },
+    {
+      "id": "S118-R2-J1-E3",
+      "bytes": 454,
+      "sha256": "b163c1d0e1eac58ded99c72896a5dc2ba1904547b9b1907b7bab847cd5b04344",
+      "present_exactly_in_original_public_blocks": true
+    },
+    {
+      "id": "S118-R2-J1-E4",
+      "bytes": 2887,
+      "sha256": "01784889957766f540593cf87ba0b0dd9b60365aff3767e179ebe814adfa449d",
+      "present_exactly_in_original_public_blocks": true
+    },
+    {
+      "id": "S118-R2-J2-E1",
+      "bytes": 2436,
+      "sha256": "768b773be9ff052f566e7f4eaeca1c654bfc8cf747ee5fd81760fdff9cd97158",
+      "present_exactly_in_original_public_blocks": true
+    },
+    {
+      "id": "S118-R2-J2-E2",
+      "bytes": 3815,
+      "sha256": "79387d74554aa312578acd6229e9c365cbc91c1bc62a90c9d5578e2fb658a17a",
+      "present_exactly_in_original_public_blocks": true
+    },
+    {
+      "id": "S118-R2-J2-E3",
+      "bytes": 407,
+      "sha256": "49e24ee5dd146062959d457626beda072641f8010bd75e70e3cfab0899ddfa92",
+      "present_exactly_in_original_public_blocks": true
+    },
+    {
+      "id": "S118-R2-J2-E4",
+      "bytes": 2387,
+      "sha256": "e9c5d761365aee40f9e8e67f0b389834bc444b5b290bf51592ace69a7cf387d5",
+      "present_exactly_in_original_public_blocks": true
+    },
+    {
+      "id": "S119-R1-J1-E1",
+      "bytes": 2880,
+      "sha256": "5652533dc80d31926c4aa94aaafd0aca2c341c5b4169d044c75d96fbd8d10327",
+      "present_exactly_in_original_public_blocks": true
+    },
+    {
+      "id": "S119-R1-J1-E2",
+      "bytes": 8424,
+      "sha256": "5e9088826dc98f913fd9070bd000b5662857f4261e1fe07e9148e4b781e3da58",
+      "present_exactly_in_original_public_blocks": true
+    },
+    {
+      "id": "S119-R1-J1-E3",
+      "bytes": 438,
+      "sha256": "a53903112430eb7c17bf99fbeb531ebbf9c2ac415ce5e53dd5f3fb8b2c913b49",
+      "present_exactly_in_original_public_blocks": true
+    },
+    {
+      "id": "S119-R1-J1-E4",
+      "bytes": 3818,
+      "sha256": "6b0e362c0425ed366f743f36d8bd0f9f17c257b7010c270b0a03b2f60eb3788f",
+      "present_exactly_in_original_public_blocks": true
+    },
+    {
+      "id": "S119-R1-J2-E1",
+      "bytes": 2453,
+      "sha256": "7fadec2f7ed97c89b9419e8e55faffcd0a6bc27cefc12d093c1b7625cf974f5e",
+      "present_exactly_in_original_public_blocks": true
+    },
+    {
+      "id": "S119-R1-J2-E2",
+      "bytes": 5217,
+      "sha256": "062a4e45b0eedac866d212d44b5546d664640c0bd1d567f81cbe4a9d396c84c9",
+      "present_exactly_in_original_public_blocks": true
+    },
+    {
+      "id": "S119-R1-J2-E3",
+      "bytes": 2910,
+      "sha256": "14bca2cb586092ca3f010dcc72f9bff9b3fe1658919a7c9f75210ccd640d0d59",
+      "present_exactly_in_original_public_blocks": true
+    }
+  ],
+  "source_blocks_preserved_in_full": true,
+  "new_current_judgments": 0,
+  "runtime_operations": 0,
+  "reserved_oracle_read": false,
+  "original_projections_reused_with_original_limits": true,
+  "source_readback_checks": [
+    {
+      "block": 12,
+      "source_commit": "985bce374003f93ce075f33bab5041df65602ead",
+      "bytes": 22401,
+      "sha256": "d1c06ca028c87a5098d35abbae4b6da3c64b791dca4a9fd95841a7e7c87977a6",
+      "Github_readback_exact_match": true
+    },
+    {
+      "block": 13,
+      "source_commit": "985bce374003f93ce075f33bab5041df65602ead",
+      "bytes": 23989,
+      "sha256": "8b2250ac4b8090af19ef857b9a379e7e5246b513f6e707f1c89e0db37c41e30f",
+      "Github_readback_exact_match": true
+    },
+    {
+      "block": 14,
+      "source_commit": "985bce374003f93ce075f33bab5041df65602ead",
+      "bytes": 24008,
+      "sha256": "7a4e943ea7f03b1ac06009f8d23c5fa461225d56d45f8492b45d0a8041ccb0f7",
+      "Github_readback_exact_match": true
+    }
+  ]
+}

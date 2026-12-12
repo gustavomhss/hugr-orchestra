@@ -1,0 +1,105 @@
+{
+  "schema": "genesis.finite-public-evidence-unit/v1",
+  "execution_id": "gene11-continuation",
+  "unit_id": "B3.SOURCE-CAPTURE-METHOD",
+  "state": "PREPARED_NOT_FROZEN_NOT_DISPATCHED",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "recorded_at_utc": "2026-12-12T02:43:19.293529+00:00",
+  "source_archive": "d91404cfda86e28f2233a0673517f737591b2af0",
+  "packet_bytes": 24316,
+  "packet_sha256": "af993691fa2cb0389ededea14c4e8f3bca5cfcf6210a23277945c7edbb6514e0",
+  "sections": [
+    {
+      "id": "SOURCE-PROVENANCE-01",
+      "bytes": 5551,
+      "sha256": "3ac2658542495036e9d8847d1280232f30a6a96ecbbe8988a3da48c908a7f82e",
+      "provenance": {
+        "source_path": "/workspace/scratch/c9b200e3f6e3/review121-evaluation/supplement-01/source-provenance/README.md",
+        "source_bytes": 5551,
+        "source_sha256": "3ac2658542495036e9d8847d1280232f30a6a96ecbbe8988a3da48c908a7f82e",
+        "source_span": [
+          0,
+          5551
+        ],
+        "source_commit": "d91404cfda86e28f2233a0673517f737591b2af0",
+        "source_repo_path": "docs/atlas-genesis-requalification/review121-evaluation/supplement-01/source-provenance/README.md",
+        "representation": "Complete selected public provenance component; reversible recipes and omissions are literal, external-capture-evidence-required preserved",
+        "selected_source_id": "SOURCE-PROVENANCE-01"
+      },
+      "packet_literal_span": [
+        2343,
+        7894
+      ]
+    },
+    {
+      "id": "SOURCE-PROVENANCE-03",
+      "bytes": 13178,
+      "sha256": "1016084f0c5e8f63190e781e2dbd74f25d32dbf2f98a50b9b88b51bf69b56f96",
+      "provenance": {
+        "source_path": "/workspace/scratch/c9b200e3f6e3/review121-evaluation/supplement-01/source-provenance/verify-projection.py",
+        "source_bytes": 13178,
+        "source_sha256": "1016084f0c5e8f63190e781e2dbd74f25d32dbf2f98a50b9b88b51bf69b56f96",
+        "source_span": [
+          0,
+          13178
+        ],
+        "source_commit": "d91404cfda86e28f2233a0673517f737591b2af0",
+        "source_repo_path": "docs/atlas-genesis-requalification/review121-evaluation/supplement-01/source-provenance/verify-projection.py",
+        "representation": "Complete selected public provenance component; reversible recipes and omissions are literal, external-capture-evidence-required preserved",
+        "selected_source_id": "SOURCE-PROVENANCE-03"
+      },
+      "packet_literal_span": [
+        8740,
+        21918
+      ]
+    },
+    {
+      "id": "SOURCE-PROVENANCE-04",
+      "bytes": 1485,
+      "sha256": "fc769d93466242ac1cb44f4db6e71d0f883f52db47de48d73b82d30f74dc5ae9",
+      "provenance": {
+        "source_path": "/workspace/scratch/c9b200e3f6e3/review121-evaluation/supplement-01/source-provenance/verification.json",
+        "source_bytes": 1485,
+        "source_sha256": "fc769d93466242ac1cb44f4db6e71d0f883f52db47de48d73b82d30f74dc5ae9",
+        "source_span": [
+          0,
+          1485
+        ],
+        "source_commit": "d91404cfda86e28f2233a0673517f737591b2af0",
+        "source_repo_path": "docs/atlas-genesis-requalification/review121-evaluation/supplement-01/source-provenance/verification.json",
+        "representation": "Complete selected public provenance component; reversible recipes and omissions are literal, external-capture-evidence-required preserved",
+        "selected_source_id": "SOURCE-PROVENANCE-04"
+      },
+      "packet_literal_span": [
+        22755,
+        24240
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "number": 1,
+      "path": "blocks/block-001.md",
+      "packet_span": [
+        0,
+        21988
+      ],
+      "bytes": 21988,
+      "sha256": "e11c44d52875428ba59d47f47623b6f2bad69510976b7983de7124e42338522a"
+    },
+    {
+      "number": 2,
+      "path": "blocks/block-002.md",
+      "packet_span": [
+        21988,
+        24316
+      ],
+      "bytes": 2328,
+      "sha256": "7e16686fb41a0116a26eb2e264b1405c67885d3cf48bdb4613ff87fe555fd58c"
+    }
+  ],
+  "literal_identity_and_reconstruction": "PASS",
+  "product_or_evidence_code_executed": false,
+  "criterion_cell_decisions": 0,
+  "new_runtime_operations": 0
+}

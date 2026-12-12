@@ -1,0 +1,57 @@
+{
+  "kind": "byte-selection-only",
+  "checks": [
+    {
+      "source": "EV02-BINDINGS",
+      "bytes": 271002,
+      "sha256": "e0bf73f10c547dd47b685be57dae4bd270f1ebf0a2d95fc85a7ededfe02949bc",
+      "spans": [
+        [
+          0,
+          65000
+        ],
+        [
+          65000,
+          130000
+        ],
+        [
+          130000,
+          195000
+        ],
+        [
+          195000,
+          260000
+        ],
+        [
+          260000,
+          271002
+        ]
+      ],
+      "exact_reconstruction": true
+    },
+    {
+      "source": "SOURCE-PROVENANCE-02",
+      "bytes": 180888,
+      "sha256": "117f1be7c0233d5aaa8fec132e01f7224054f509149567c83739bba2d1af3559",
+      "spans": [
+        [
+          0,
+          65000
+        ],
+        [
+          65000,
+          130000
+        ],
+        [
+          130000,
+          180888
+        ]
+      ],
+      "exact_reconstruction": true
+    }
+  ],
+  "original_source_hashes_checked": true,
+  "product_or_evidence_code_executed": false,
+  "runtime_operations": 0,
+  "decisions": 0
+}

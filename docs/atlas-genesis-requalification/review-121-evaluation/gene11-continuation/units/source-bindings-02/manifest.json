@@ -1,0 +1,81 @@
+{
+  "schema": "genesis.finite-public-evidence-unit/v1",
+  "execution_id": "gene11-continuation",
+  "unit_id": "B3.SOURCE-BINDINGS-02",
+  "state": "PREPARED_NOT_FROZEN_NOT_DISPATCHED",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "recorded_at_utc": "2026-12-12T02:43:19.298290+00:00",
+  "source_archive": "d91404cfda86e28f2233a0673517f737591b2af0",
+  "packet_bytes": 67463,
+  "packet_sha256": "e85ebf68d582eceb6d785af8e2d06d3233138fc668636e8c6284a47b1c72c87f",
+  "sections": [
+    {
+      "id": "EV02-BINDINGS.PART-02",
+      "bytes": 65000,
+      "sha256": "cbf1a0548686cdb2c4139f06fc6d591116519549e26e88bacc47894a368e8398",
+      "provenance": {
+        "source_path": "/workspace/scratch/c9b200e3f6e3/review121-evaluation/supplement-01/ev01-02/ev02-bindings.json",
+        "source_bytes": 271002,
+        "source_sha256": "e0bf73f10c547dd47b685be57dae4bd270f1ebf0a2d95fc85a7ededfe02949bc",
+        "source_span": [
+          65000,
+          130000
+        ],
+        "source_commit": "d91404cfda86e28f2233a0673517f737591b2af0",
+        "source_repo_path": "docs/atlas-genesis-requalification/review121-evaluation/supplement-01/ev01-02/ev02-bindings.json",
+        "representation": "Complete lossless shared table and ordered maps; explicit omissions retained",
+        "selected_source_id": "EV02-BINDINGS"
+      },
+      "packet_literal_span": [
+        2386,
+        67386
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "number": 1,
+      "path": "blocks/block-001.md",
+      "packet_span": [
+        0,
+        21995
+      ],
+      "bytes": 21995,
+      "sha256": "399d1b6e2f5d65da718aacbb15781509a1fa5179eeffcfee74c4d5d3c7989ac5"
+    },
+    {
+      "number": 2,
+      "path": "blocks/block-002.md",
+      "packet_span": [
+        21995,
+        43961
+      ],
+      "bytes": 21966,
+      "sha256": "ec18cd63bde4a37b4e6da179465c908f2d06ec519303022d00a48223c83613ac"
+    },
+    {
+      "number": 3,
+      "path": "blocks/block-003.md",
+      "packet_span": [
+        43961,
+        65878
+      ],
+      "bytes": 21917,
+      "sha256": "5d3fd488b9c013ba4ab3cbb94efb3a8e2a9f541b796334e2a8a18b938a3025df"
+    },
+    {
+      "number": 4,
+      "path": "blocks/block-004.md",
+      "packet_span": [
+        65878,
+        67463
+      ],
+      "bytes": 1585,
+      "sha256": "b4073b91774d5947d54d3222fa9dc8674b1a3efddb0a5a444530adb685333636"
+    }
+  ],
+  "literal_identity_and_reconstruction": "PASS",
+  "product_or_evidence_code_executed": false,
+  "criterion_cell_decisions": 0,
+  "new_runtime_operations": 0
+}
