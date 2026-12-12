@@ -1,9 +1,11 @@
 export * as GeminiMcp from "./mcp"
 
 import { createHash, randomBytes, randomUUID } from "node:crypto"
+import { createServer, type ServerResponse } from "node:http"
+import type { Socket } from "node:net"
 import type { McpServer } from "@agentclientprotocol/sdk"
 import { Server } from "@modelcontextprotocol/sdk/server/index.js"
-import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js"
+import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js"
 import { CallToolRequestSchema, ListToolsRequestSchema, type CallToolResult } from "@modelcontextprotocol/sdk/types.js"
 import { ExecutionHost } from "@orchestra/core/session/runner"
 import type { ToolContent } from "@orchestra/llm"
@@ -30,12 +32,16 @@ export function open(turn: Turn, options: { readonly governed: ReturnType<typeof
     const owner = new AbortController()
     const seen = new Set<string>()
     const active = new Map<string, Promise<CallToolResult>>()
+    const requests = new Set<Promise<void>>()
+    const responses = new Set<ServerResponse>()
+    const sockets = new Set<Socket>()
     let phase: Phase = "setup"
     let failure: Error | undefined
-    let listener: Bun.Server<undefined> | undefined
+    let listener: ReturnType<typeof createServer> | undefined
+    let authority = ""
     let closing: Promise<void> | undefined
     const server = new Server({ name: "orchestra", version: "0.0.0" }, { capabilities: { tools: {} } })
-    const transport = new WebStandardStreamableHTTPServerTransport({
+    const transport = new StreamableHTTPServerTransport({
       sessionIdGenerator: randomUUID,
       maxRequestBodySize: BODY_BYTES,
     })
@@ -48,7 +54,19 @@ export function open(turn: Turn, options: { readonly governed: ReturnType<typeof
       try {
         await server.close()
       } finally {
-        await listener?.stop(true)
+        const current = listener
+        const stopped = current?.listening
+          ? new Promise<void>((resolve, reject) => current.close((error) => error ? reject(error) : resolve()))
+          : Promise.resolve()
+        // Stop admission before destroying connections; do not wait for an unanswered POST to finish itself.
+        responses.forEach((response) => response.destroy())
+        sockets.forEach((socket) => socket.destroy())
+        try {
+          await stopped
+        } finally {
+          // The SDK's HTTP adapter owns its response pump. Join it after its response/socket has closed.
+          while (requests.size > 0) await Promise.allSettled(requests)
+        }
       }
     })()).pipe(Effect.uninterruptible)
     yield* Effect.addFinalizer(() => close)
@@ -106,36 +124,53 @@ export function open(turn: Turn, options: { readonly governed: ReturnType<typeof
       try: () => server.connect(transport),
       catch: () => new Error("Could not initialize the Orchestra MCP transport."),
     })
-    const bound = yield* Effect.try({
-      try: () => {
-        const value = Bun.serve({
-          hostname: "127.0.0.1",
-          port: 0,
-          development: false,
-          idleTimeout: 0,
-          maxRequestBodySize: BODY_BYTES,
-          fetch(request, local) {
-            if (request.headers.get("authorization") !== bearer) return new Response("Unauthorized", { status: 401 })
-            if (request.headers.get("origin") || request.headers.get("host") !== `127.0.0.1:${local.port}`)
-              return new Response("Forbidden", { status: 403 })
-            if (new URL(request.url).pathname !== "/mcp") return new Response("Not found", { status: 404 })
-            if (phase === "closed") return new Response("Closed", { status: 503 })
+    yield* Effect.tryPromise({
+      try: () => new Promise<void>((resolve, reject) => {
+        const value = createServer((request, response) => {
+          responses.add(response)
+          response.once("close", () => responses.delete(response))
+          const reply = (status: number, message: string) => {
+            response.writeHead(status)
+            response.end(message)
+          }
+          const pending = Promise.resolve().then(async () => {
+            if (request.headers.authorization !== bearer) return reply(401, "Unauthorized")
+            if (request.headers.origin || request.headers.host !== authority) return reply(403, "Forbidden")
+            if (new URL(request.url ?? "/", `http://${authority}`).pathname !== "/mcp") return reply(404, "Not found")
+            if (phase === "closed") return reply(503, "Closed")
             // This turn answers POST requests; it does not offer the optional server-initiated SSE channel.
-            if (request.method === "GET") return new Response(null, { status: 405, headers: { Allow: "POST, DELETE" } })
-            return transport.handleRequest(request)
-          },
-          error: () => new Response("MCP transport failed", { status: 500 }),
+            if (request.method === "GET") {
+              response.setHeader("Allow", "POST, DELETE")
+              return reply(405, "Method not allowed")
+            }
+            await transport.handleRequest(request, response)
+          }).catch(() => {
+            response.destroy()
+          }).finally(() => requests.delete(pending))
+          requests.add(pending)
         })
         listener = value
-        return value
-      },
+        value.setTimeout(0)
+        value.on("connection", (socket) => {
+          sockets.add(socket)
+          socket.once("close", () => sockets.delete(socket))
+          if (phase === "closed") socket.destroy()
+        })
+        value.on("error", reject)
+        value.listen(0, "127.0.0.1", () => {
+          const address = value.address()
+          if (!address || typeof address === "string") return reject(new Error("The Orchestra MCP endpoint has no bound port."))
+          authority = `127.0.0.1:${address.port}`
+          resolve()
+        })
+      }),
       catch: () => new Error("Could not start the local Orchestra MCP endpoint."),
-    })
-    if (!bound.port) return yield* Effect.fail(new Error("The Orchestra MCP endpoint has no bound port."))
+      // Own the entire bind interval: interruption must not close a not-yet-listening server and then leak its bind.
+    }).pipe(Effect.uninterruptible)
     const descriptor: Extract<McpServer, { type: "http" }> = {
       type: "http",
       name: "orchestra",
-      url: `http://127.0.0.1:${bound.port}/mcp`,
+      url: `http://${authority}/mcp`,
       headers: [{ name: "Authorization", value: bearer }],
     }
     return {
