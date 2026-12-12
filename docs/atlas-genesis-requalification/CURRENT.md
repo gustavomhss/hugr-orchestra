@@ -1,3 +1,23 @@
+# CURRENT — entrega da revisão de admissão concluída; decisões pendentes
+
+A dupla existente confirmou a leitura dos 20 blocos, seis partes do plano, nove corpos, 15 excertos históricos, suplemento factual do guard e suas correções explícitas de transporte. O encerramento efetivo foi enviado a ambos. A análise independente está em andamento; este registro não é um voto.
+
+- Candidato exato: `5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04`; generation `0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f`.
+- Pedido canônico imutável: freeze `985bce374003f93ce075f33bab5041df65602ead`. Suplemento factual: `0ecfe266b3956328a8dbdc62d27f6d4d46f10360`.
+- Entrega: `review-121-evaluation/admission-delivery/checkpoint-20.json` e `transport-final.json`. A representação `request-preserved.md` tem 460716 bytes, SHA256 `84730afa6956c8553c85b5ab4b21859e73552acdca93558050ac72ffec2c8453`.
+- A representação preserva o texto canônico, textos locais salvos antes do envio, recibos atribuídos, incidentes, correções e limites editoriais. Não existe exportação integral dos payloads das mensagens do host; os hashes locais não são apresentados como hashes desses payloads. Os dois campos históricos desatualizados do checkpoint20 são explicitamente interpretados no registro final; o checkpoint original permanece intacto.
+- Dupla: `/root/gene10_custodian/review121_j1` e `/root/gene10_custodian/review121_j2`. Novas decisões ADMIT: pendentes. Não há terceiro voto nem compartilhamento de um parecer novo com o par.
+- O builder mecânico foi corrigido para rejeitar chaves JSON duplicadas e execução Python otimizada, revisado estaticamente e liberado pelo custodiante. Não foi executado.
+- Guard canônico: sucesso somente em `d7100f44a098a9bf550cc157118376df1b65e8f2`, run 48896795149; 78 regras, 0 gates, 3 avisos e 0 erros. Os arquivos arquivados depois desse commit não herdam automaticamente esse resultado.
+- Admissões reais: 0. Consumidores despachados: 0. Consultas dos consumidores: 0. As 51 obrigações finais continuam `PENDING_FINAL_EVIDENCE`.
+- Próximo passo: preservar os dois resultados originais. Pedidos de evidência ou HOLD serão tratados sem fabricar aprovação. Somente dois PASS reais para os quatro critérios e nove entradas permitem montar o binding e executar a admissão isolada.
+- A cobertura documental suportada permanece 9/69. Os dez documentos de Runtime estão arquivados como preparação de evidências em `412758e24576f4393069cf5fcdf617cbd574781f`; nenhum novo julgamento é inferido dessa preparação.
+- Escopo preservado: sem PR, merge ou ativação em produção. O HOLD processual de R2 e os limites prospectivos de R3 permanecem registrados.
+
+O histórico anterior é preservado integralmente abaixo, com seus estados e datas de checkpoint.
+
+---
+
 ## Current continuation: guard resolved, admission delivery active
 
 The canonical guard passed on `d7100f44a098a9bf550cc157118376df1b65e8f2`: [run 48896795149](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48896795149), 78 rules, 523 changed paths, zero gates, three advisory warnings, zero errors. The earlier failure remains in `review-121-evaluation/ci/attempt-1/receipt.json`; the successful result is in `review-121-evaluation/ci/attempt-2/receipt.json`. This is the result for that tested tree; later evidence archive commits do not inherit a blanket guard pass.

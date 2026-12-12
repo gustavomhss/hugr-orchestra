@@ -1,0 +1,39 @@
+{
+  "schema": "custodian-public-disclosure-scan/v1",
+  "recorded_at_utc": "2026-12-12T00:23:14.819315+00:00",
+  "custodian": "/root/gene10_custodian",
+  "purpose": "Disclosure and exact identity of explicit factual CURRENT checkpoint only; no semantic vote or runtime action",
+  "allowlist": [
+    {
+      "path": "staging/CURRENT-admission-transport.md",
+      "byte_length": 174427,
+      "sha256": "060dae3d1ee8357810fa7f33b6e54355bb79dac36afd5f6dbbe8ea6a2b6f0406",
+      "git_blob_sha": "a26c8886cb31b845a50d5e72bd703e30d68a8c6e",
+      "screening": {
+        "known_reserved_answer_or_error_string_hits": 0,
+        "whole_private_carrier_hits": 0,
+        "credential_pattern_hits": 0
+      }
+    }
+  ],
+  "method": "Explicit public allowlist only. Raw UTF-8, decoded JSON strings and embedded serialized JSON strings screened for known complete reserved expected/critical-error strings; full private original/index/packet preimages and recognized credential patterns screened. No referenced file is opened by decoding strings. No runtime/carrier access.",
+  "limitations": [
+    "Bounded known-pattern disclosure check, not a universal secrecy guarantee.",
+    "File hashes identify local saved representations, not actual host-message payloads.",
+    "No semantic decision, admission, binding, consumer result or product test is issued by this scan."
+  ],
+  "released_public": true,
+  "runtime_carrier_mutation": false,
+  "native_runtime_admission_or_consumers_executed": false,
+  "manifest": {
+    "path": "staging/admission-transport-current-manifest.json",
+    "byte_length": 589,
+    "sha256": "818bb8bcb196254213e5d20cf50a5c5c36b2cb48391a98db190f79c29605564c",
+    "git_blob_sha": "c98101c1601a918d25a1e13a884e6cca4375f32a"
+  },
+  "previous_suffix_exact": true,
+  "previous_suffix_bytes": 171574,
+  "previous_suffix_sha256": "f0c9b53762ae83d10f18e2b12abbee594f6645c2c45d9ab254eb72a1b54637d7",
+  "new_header_bytes": 2853,
+  "judges_or_request_not_modified": true
+}
