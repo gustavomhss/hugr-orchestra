@@ -1,5 +1,5 @@
 import type { UserActions } from "@orchestra/session-ui/message-part"
-import type { SnapshotFileDiff, UserMessage } from "@/v2-wire"
+import type { Message, SnapshotFileDiff, UserMessage } from "@/v2-wire"
 import type { JSX } from "solid-js"
 import type { ExecutionEvidenceInput } from "../orchestra-evidence"
 
@@ -19,6 +19,7 @@ export type MessageTimelineProps = {
   shouldAnchorBottom: () => boolean
   centered: boolean
   setContentRef: (el: HTMLDivElement) => void
+  messages: Message[]
   userMessages: UserMessage[]
   turnDiffs: (userMessageID: string) => SnapshotFileDiff[] | undefined
   anchor: (id: string) => string

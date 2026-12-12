@@ -127,7 +127,11 @@ runs:
     - name: Validate the lockfile on an installed-tree hit
       if: steps.modules-cache.outputs.cache-hit == 'true'
       shell: bash
-      run: bun install --frozen-lockfile --ignore-scripts
+      # Match the cold install layout. Switching linkers here reinstalls the full Windows workspace after a cache hit.
+      run: |
+        layout=()
+        if [ "$RUNNER_OS" = "Windows" ]; then layout=(--linker hoisted); fi
+        bun install --frozen-lockfile --ignore-scripts "${layout[@]}"
 
     - name: Install setuptools for distutils compatibility
       run: python3 -m pip install setuptools || pip install setuptools || true

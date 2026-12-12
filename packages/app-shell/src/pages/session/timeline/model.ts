@@ -22,34 +22,42 @@ export function createTimelineModel(input: {
 
   const [resource, { refetch }] = createResource(
     () => input.sessionID(),
-    (id) => {
+    (id, request) => {
       clearRefresh()
       if (!id) return
+      const session = serverSync().session
+      if (request.refetching) return sync().session.sync(id, { force: true })
+      if (
+        session.data.message[id] === undefined ||
+        !session.get(id) ||
+        !session.history.loaded(id) ||
+        session.resyncState(id)
+      ) {
+        return sync().session.sync(id)
+      }
 
-      const cached = untrack(() => sync().data.message[id] !== undefined)
-      const stale = cached && !serverSync().session.fresh(id, sessionFreshness)
-
+      // A warm tab already has a settled transcript. Avoid suspending its route transition on a no-op Promise.
+      if (session.fresh(id, sessionFreshness)) return
       refreshFrame = requestAnimationFrame(() => {
         refreshFrame = undefined
         refreshTimer = window.setTimeout(() => {
           refreshTimer = undefined
-          if (input.sessionID() !== id) return
+          if (input.sessionID() !== id || serverSync().session !== session) return
           untrack(() => {
-            if (stale) void sync().session.sync(id, { force: true })
+            if (!session.fresh(id, sessionFreshness)) void sync().session.sync(id, { force: true })
           })
         }, 0)
       })
-
-      return sync().session.sync(id)
     },
   )
-  const messages = createMemo(() => {
+  const projection = createMemo(() => {
     const id = input.sessionID()
-    return id ? (sync().data.message[id] ?? []) : []
+    return id ? serverSync().session.data.message[id] : undefined
   })
+  const messages = createMemo(() => projection() ?? [])
   const ready = createMemo(() => {
     const id = input.sessionID()
-    return !id || isTimelineReady(sync().data.message[id], serverSync().session.history.loading(id))
+    return !id || isTimelineReady(projection(), serverSync().session.history.loading(id))
   })
   const userMessages = createMemo(() => selectUserMessages(messages()), emptyUserMessages, { equals: same })
   const visibleUserMessages = createMemo(

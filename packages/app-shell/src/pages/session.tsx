@@ -1691,6 +1691,7 @@ export default function Page() {
                       const root = scroller
                       if (root) scheduleScrollState(root)
                     }}
+                    messages={messages()}
                     userMessages={visibleUserMessages()}
                     turnDiffs={timeline.turnDiffs}
                     setHistoryAnchor={(handlers) => {

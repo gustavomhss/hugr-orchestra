@@ -47,6 +47,7 @@ import { useSessionKey } from "@/pages/session/session-layout"
 import { useSessionArchive } from "@/pages/session/session-archive"
 import { sessionRecoveryLanguage } from "@/i18n/session-recovery"
 import { useServerSDK } from "@/context/server-sdk"
+import { useServerSync } from "@/context/server-sync"
 import { useSettings } from "@/context/settings"
 import { legacySessionHref, requireServerKey, sessionHref } from "@/utils/session-route"
 import { useSDK } from "@/context/sdk"
@@ -127,6 +128,7 @@ export function MessageTimeline(props: MessageTimelineProps) {
 
   const navigate = useNavigate()
   const serverSDK = useServerSDK()
+  const serverSync = useServerSync()
   const sdk = useSDK()
   const sync = useSync()
   const settings = useSettings()
@@ -154,15 +156,16 @@ export function MessageTimeline(props: MessageTimelineProps) {
   const sessionStatus = createMemo(() => {
     const id = sessionID()
     if (!id) return idle
-    return sync().data.session_status[id] ?? idle
+    return serverSync().session.data.session_status[id] ?? idle
   })
-  const sessionMessages = createMemo(() => (sessionID() ? (sync().data.message[sessionID()!] ?? []) : []))
+  // Keep the row index and the visible turns on the same transcript when a tab returns after a project change.
+  const sessionMessages = () => props.messages
   const projectedMessages = createMemo(() => {
     const id = sessionID()
     if (!id) return []
     const visible = new Set(props.userMessages.map((message) => message.id))
     const boundary = sessionMessages().find((message) => message.role === "user" && !visible.has(message.id))?.id
-    const messages = withoutShellProjections(sync().data.session_message[id] ?? [])
+    const messages = withoutShellProjections(serverSync().session.data.session_message[id] ?? [])
     if (!boundary) return messages
     const index = messages.findIndex((message) => message.id === boundary)
     return index < 0 ? messages : messages.slice(0, index)
@@ -183,10 +186,10 @@ export function MessageTimeline(props: MessageTimelineProps) {
   const parentMessages = createMemo(() => {
     const id = parentID()
     if (!id) return emptyMessages
-    return sync().data.message[id] ?? emptyMessages
+    return serverSync().session.data.message[id] ?? emptyMessages
   })
   const parentTitle = createMemo(() => sessionTitle(parent()?.title) ?? language.t("command.session.new"))
-  const getMsgParts = (msgId: string) => sync().data.part[msgId] ?? emptyParts
+  const getMsgParts = (msgId: string) => serverSync().session.data.part[msgId] ?? emptyParts
   const getMsgPart = (messageID: string, partID: string) => getMsgParts(messageID).find((part) => part.id === partID)
   const childTaskDescription = createMemo(() => {
     const id = sessionID()
@@ -586,7 +589,7 @@ export function MessageTimeline(props: MessageTimelineProps) {
       () => [parentID(), childTaskDescription()] as const,
       ([id, description]) => {
         if (!id || description) return
-        if (sync().data.message[id] !== undefined) return
+        if (serverSync().session.data.message[id] !== undefined) return
         void sync().session.sync(id)
       },
       { defer: true },
