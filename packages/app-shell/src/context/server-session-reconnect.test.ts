@@ -14,6 +14,46 @@ const info = (id: string) => ({
 })
 
 describe("server session", () => {
+  test("a reconnect rereads an empty Session with a valid history limit", async () => {
+    const client = messageClient(page(), page([v2User("message-during-gap")]))
+    const store = create(client)
+    store.pin("ses_child")
+    await store.sync("ses_child")
+    expect(ids(store)).toEqual([])
+
+    await resyncAfterReconnect(store, {})
+
+    expect(client.requests).toHaveLength(2)
+    expect(client.requests).toEqual([
+      { sessionID: "ses_child", limit: 20, order: "desc" },
+      { sessionID: "ses_child", limit: 20, order: "desc" },
+    ])
+    expect(ids(store)).toEqual(["message-during-gap"])
+  })
+
+  test("a reconnect refreshes the retained history in pages of at most 200", async () => {
+    const messages = Array.from({ length: 201 }, (_, index) => v2User(`message-${String(index).padStart(3, "0")}`, index + 1))
+    const client = messageClient(
+      page(messages.slice(-20), "older"),
+      page(messages.slice(0, -20)),
+      page(messages.slice(1), "last"),
+      page(messages.slice(0, 1)),
+    )
+    const store = create(client)
+    store.pin("ses_child")
+    await store.sync("ses_child")
+    await store.history.loadMore("ses_child")
+    expect(ids(store)).toHaveLength(201)
+
+    await resyncAfterReconnect(store, {})
+
+    expect(client.requests.slice(2)).toEqual([
+      { sessionID: "ses_child", limit: 200, order: "desc" },
+      { sessionID: "ses_child", limit: 1, cursor: "last" },
+    ])
+    expect(ids(store)).toEqual(messages.map((message) => message.id))
+  })
+
   test("preserves a pagination request during refresh when another session opens", async () => {
     const refresh = deferredPage()
     const older = deferredPage()
