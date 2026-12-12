@@ -1,0 +1,111 @@
+{
+  "schema": "genesis.finite-public-evidence-unit/v1",
+  "execution_id": "gene11-continuation",
+  "unit_id": "B2.TRANSFORM-REPRESENTATION",
+  "state": "PREPARED_NOT_FROZEN_NOT_DISPATCHED",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "recorded_at_utc": "2026-12-12T02:08:16.460439+00:00",
+  "source_archive": "d91404cfda86e28f2233a0673517f737591b2af0",
+  "packet_bytes": 74481,
+  "packet_sha256": "cf337456aceded3e3b37f1be49ae5a124d1a6d16920dde3876e4e40cc983e3f2",
+  "sections": [
+    {
+      "id": "EV01-BODY-BINDINGS",
+      "bytes": 27411,
+      "sha256": "854de75ec7b93d84d1c2aefab7b740b4c437e1796b0781113201cc324eec7bc1",
+      "provenance": {
+        "source_path": "/workspace/scratch/c9b200e3f6e3/review121-evaluation/supplement-01/ev01-02/ev01-result-body-bindings.json",
+        "source_bytes": 27411,
+        "source_sha256": "854de75ec7b93d84d1c2aefab7b740b4c437e1796b0781113201cc324eec7bc1",
+        "source_span": [
+          0,
+          27411
+        ],
+        "frozen_source_descriptor": {
+          "id": "EV01-BODY-BINDINGS",
+          "path": "review121-evaluation/supplement-01/ev01-02/ev01-result-body-bindings.json",
+          "byte_length": 27411,
+          "sha256": "854de75ec7b93d84d1c2aefab7b740b4c437e1796b0781113201cc324eec7bc1",
+          "representation": "Complete public nine-result and nine-body identity relation; body text not repeated"
+        },
+        "representation": "Complete source bytes; zero source omissions."
+      },
+      "packet_literal_span": [
+        2485,
+        29896
+      ]
+    },
+    {
+      "id": "EV01-REPRESENTATION",
+      "bytes": 43624,
+      "sha256": "f553f5ca465199b68d9ae3c35510f0d7cdc8be7523921a0b500116cbf9eb0a9c",
+      "provenance": {
+        "source_path": "/workspace/scratch/c9b200e3f6e3/review121-evaluation/supplement-01/ev01-02/ev01-representation-and-assembly.json",
+        "source_bytes": 43624,
+        "source_sha256": "f553f5ca465199b68d9ae3c35510f0d7cdc8be7523921a0b500116cbf9eb0a9c",
+        "source_span": [
+          0,
+          43624
+        ],
+        "frozen_source_descriptor": {
+          "id": "EV01-REPRESENTATION",
+          "path": "review121-evaluation/supplement-01/ev01-02/ev01-representation-and-assembly.json",
+          "byte_length": 43624,
+          "sha256": "f553f5ca465199b68d9ae3c35510f0d7cdc8be7523921a0b500116cbf9eb0a9c",
+          "representation": "Exact selectors and ten complete before/after auxiliary omissions, with six/three assembly relations"
+        },
+        "representation": "Complete source bytes; zero source omissions."
+      },
+      "packet_literal_span": [
+        30782,
+        74406
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "number": 1,
+      "path": "blocks/block-001.md",
+      "packet_span": [
+        0,
+        21992
+      ],
+      "bytes": 21992,
+      "sha256": "262b6904c7bb82b95955dbde4ffc800e5df33228d12f265618e7641b59282f41"
+    },
+    {
+      "number": 2,
+      "path": "blocks/block-002.md",
+      "packet_span": [
+        21992,
+        43976
+      ],
+      "bytes": 21984,
+      "sha256": "3e293bf32a53d38203dc70b3505954c91ea2af2d0903fc3e3bc65e9479b0583b"
+    },
+    {
+      "number": 3,
+      "path": "blocks/block-003.md",
+      "packet_span": [
+        43976,
+        65897
+      ],
+      "bytes": 21921,
+      "sha256": "243b9b368a9ea9e7b9193563588eb4d7b51824b8528e36c268875c2ae14a4b84"
+    },
+    {
+      "number": 4,
+      "path": "blocks/block-004.md",
+      "packet_span": [
+        65897,
+        74481
+      ],
+      "bytes": 8584,
+      "sha256": "ba70a2648b0b600981698cea4514989427fc1e4caea58b4c0bbca461409550d1"
+    }
+  ],
+  "literal_identity_and_reconstruction": "PASS",
+  "product_or_evidence_code_executed": false,
+  "criterion_cell_decisions": 0,
+  "new_runtime_operations": 0
+}

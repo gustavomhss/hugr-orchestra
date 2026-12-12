@@ -1,0 +1,85 @@
+{
+  "schema": "genesis.finite-public-evidence-unit/v1",
+  "execution_id": "gene11-continuation",
+  "unit_id": "B2.TRANSFORM-RESULTS-04",
+  "state": "PREPARED_NOT_FROZEN_NOT_DISPATCHED",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "recorded_at_utc": "2026-12-12T02:08:16.464491+00:00",
+  "source_archive": "d91404cfda86e28f2233a0673517f737591b2af0",
+  "packet_bytes": 67711,
+  "packet_sha256": "7ec3a7df9b8e424d249f1c78f0ac41c8e2ccb23404115abf5cf3a5124bbb37eb",
+  "sections": [
+    {
+      "id": "EV01-RESULTS.P04",
+      "bytes": 65000,
+      "sha256": "cb8ab9f6885cdf8b1251a7a5531c6f142e637d319183c7242ed54ec707701c4a",
+      "provenance": {
+        "source_path": "/workspace/scratch/c9b200e3f6e3/review121-evaluation/supplement-01/ev01-02/exact-value-reuse/projection.json",
+        "source_bytes": 383452,
+        "source_sha256": "46b321f23971a50331e32bbbe635964cbdde8f9e5888a70af6abdaf49051769c",
+        "source_span": [
+          195000,
+          260000
+        ],
+        "frozen_source_descriptor": {
+          "id": "EV01-RESULTS",
+          "path": "review121-evaluation/supplement-01/ev01-02/exact-value-reuse/projection.json",
+          "byte_length": 383452,
+          "sha256": "46b321f23971a50331e32bbbe635964cbdde8f9e5888a70af6abdaf49051769c",
+          "representation": "All nine result values losslessly reconstructible using literals and exact prior AR-PLAN selectors"
+        },
+        "representation": "Exact contiguous source bytes part 4/6; not a standalone JSON document. All parts together recover the complete original source with zero omissions."
+      },
+      "packet_literal_span": [
+        2639,
+        67639
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "number": 1,
+      "path": "blocks/block-001.md",
+      "packet_span": [
+        0,
+        22000
+      ],
+      "bytes": 22000,
+      "sha256": "1b5a0d364191d1b2f599e2be27edc485b7d7d6c578dc089cc205deb2a14d7385"
+    },
+    {
+      "number": 2,
+      "path": "blocks/block-002.md",
+      "packet_span": [
+        22000,
+        44000
+      ],
+      "bytes": 22000,
+      "sha256": "44e4302883b662a869a1a4caac1e5271d6c2e393c65235caf4581be2837eb352"
+    },
+    {
+      "number": 3,
+      "path": "blocks/block-003.md",
+      "packet_span": [
+        44000,
+        66000
+      ],
+      "bytes": 22000,
+      "sha256": "f81bfef26f19b19db582c82ab8eb4b38e692f324d8cca86829cef7f0b48b1599"
+    },
+    {
+      "number": 4,
+      "path": "blocks/block-004.md",
+      "packet_span": [
+        66000,
+        67711
+      ],
+      "bytes": 1711,
+      "sha256": "ac5a4ff210009d5bc5e8b0578b34dce100a4839c33eb2a6c9190af8ba3537d8a"
+    }
+  ],
+  "literal_identity_and_reconstruction": "PASS",
+  "product_or_evidence_code_executed": false,
+  "criterion_cell_decisions": 0,
+  "new_runtime_operations": 0
+}

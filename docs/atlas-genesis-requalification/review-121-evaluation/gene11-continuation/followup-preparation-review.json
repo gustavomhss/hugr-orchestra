@@ -1,0 +1,102 @@
+{
+  "schema": "genesis.public-packet-root-preparation-review/v1",
+  "recorded_at_utc": "2026-12-12T02:09:05.420882+00:00",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "units": [
+    {
+      "directory": "public-inventory",
+      "id": "B1.PUBLIC-INVENTORY",
+      "packet_bytes": 44086,
+      "packet_sha256": "5f10a668e539215470dca1d1c4c52b5c7f90287f0dcaa3671c5c10c70e578a80",
+      "sections": 2,
+      "blocks": 3
+    },
+    {
+      "directory": "transform-method",
+      "id": "B2.TRANSFORM-METHOD",
+      "packet_bytes": 28333,
+      "packet_sha256": "00bd9a786b078111bd681d0dc5e5a1ab15f1868a646bc40011045e0edf9b68f9",
+      "sections": 7,
+      "blocks": 2
+    },
+    {
+      "directory": "transform-representation",
+      "id": "B2.TRANSFORM-REPRESENTATION",
+      "packet_bytes": 74481,
+      "packet_sha256": "cf337456aceded3e3b37f1be49ae5a124d1a6d16920dde3876e4e40cc983e3f2",
+      "sections": 2,
+      "blocks": 4
+    },
+    {
+      "directory": "transform-results-01",
+      "id": "B2.TRANSFORM-RESULTS-01",
+      "packet_bytes": 67699,
+      "packet_sha256": "182d6f534909679ec69e39463d899431e5fe03eb2dd51b1be98203af8d6f57d6",
+      "sections": 1,
+      "blocks": 4
+    },
+    {
+      "directory": "transform-results-02",
+      "id": "B2.TRANSFORM-RESULTS-02",
+      "packet_bytes": 67709,
+      "packet_sha256": "7f79893d24f9be7e456cb8004abb22ed5568ff5033752ff8c9b0ada743c46223",
+      "sections": 1,
+      "blocks": 4
+    },
+    {
+      "directory": "transform-results-03",
+      "id": "B2.TRANSFORM-RESULTS-03",
+      "packet_bytes": 67711,
+      "packet_sha256": "9d4cdc29850c806fa02d4130e0f19d93efcaec2d48f2be1ef26c1297e5f0572c",
+      "sections": 1,
+      "blocks": 4
+    },
+    {
+      "directory": "transform-results-04",
+      "id": "B2.TRANSFORM-RESULTS-04",
+      "packet_bytes": 67711,
+      "packet_sha256": "7ec3a7df9b8e424d249f1c78f0ac41c8e2ccb23404115abf5cf3a5124bbb37eb",
+      "sections": 1,
+      "blocks": 4
+    },
+    {
+      "directory": "transform-results-05",
+      "id": "B2.TRANSFORM-RESULTS-05",
+      "packet_bytes": 67711,
+      "packet_sha256": "62937f7afaeebe89d54441c45bc3a7ccc0a41e2f6e03f632ffc4dfcb058d66b3",
+      "sections": 1,
+      "blocks": 4
+    },
+    {
+      "directory": "transform-results-06",
+      "id": "B2.TRANSFORM-RESULTS-06",
+      "packet_bytes": 61163,
+      "packet_sha256": "8f35ebd1d9dfd5a72e9375c956683836ee43a85a31b954cf3bf5ec2e88c0808f",
+      "sections": 1,
+      "blocks": 3
+    },
+    {
+      "directory": "transform-assembly-source",
+      "id": "B2.TRANSFORM-ASSEMBLY-SOURCE",
+      "packet_bytes": 37655,
+      "packet_sha256": "dcef2ad27f76bb934b574e9649429203d519e4f204d5b28b1a25903f3ddc4b65",
+      "sections": 2,
+      "blocks": 2
+    },
+    {
+      "directory": "transform-bodies",
+      "id": "B2.TRANSFORM-BODIES",
+      "packet_bytes": 74978,
+      "packet_sha256": "f13ea88d166044067d5ab169e3db37e967b7e0f256ee863d2d1962a5cc3ef19c",
+      "sections": 9,
+      "blocks": 4
+    }
+  ],
+  "source_literal_identity": "PASS",
+  "blocks_reconstruct_packets": "PASS",
+  "ev01_six_parts_reconstruct_complete_original_bytes": "PASS",
+  "review_type": "Mechanical packaging review only; no criterion decision, execution, admission or source-code test.",
+  "new_judge_votes": 0,
+  "new_runtime_operations": 0,
+  "private_oracle_bodies_read": false
+}

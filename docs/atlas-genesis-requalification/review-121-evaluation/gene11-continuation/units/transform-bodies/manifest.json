@@ -1,0 +1,329 @@
+{
+  "schema": "genesis.finite-public-evidence-unit/v1",
+  "execution_id": "gene11-continuation",
+  "unit_id": "B2.TRANSFORM-BODIES",
+  "state": "PREPARED_NOT_FROZEN_NOT_DISPATCHED",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "recorded_at_utc": "2026-12-12T02:08:16.467738+00:00",
+  "source_archive": "d91404cfda86e28f2233a0673517f737591b2af0",
+  "packet_bytes": 74978,
+  "packet_sha256": "f13ea88d166044067d5ab169e3db37e967b7e0f256ee863d2d1962a5cc3ef19c",
+  "sections": [
+    {
+      "id": "AR-BODY-01",
+      "bytes": 6057,
+      "sha256": "7e0b9b2089dde4324baf0e1420975aeb993059d117842558fd731b497b2a74cc",
+      "provenance": {
+        "source_path": "/workspace/scratch/c9b200e3f6e3/review121-evaluation/bodies/s1.api.boundaries.md",
+        "source_bytes": 6057,
+        "source_sha256": "7e0b9b2089dde4324baf0e1420975aeb993059d117842558fd731b497b2a74cc",
+        "source_span": [
+          0,
+          6057
+        ],
+        "frozen_source_descriptor": {
+          "id": "AR-BODY-01",
+          "title": "s1.api.boundaries — corpo integral sem cortes",
+          "source": "review121-evaluation/bodies/s1.api.boundaries.md",
+          "source_span": [
+            0,
+            6057
+          ],
+          "literal_sha256": "7e0b9b2089dde4324baf0e1420975aeb993059d117842558fd731b497b2a74cc",
+          "block": "blocks/block-08.md"
+        },
+        "representation": "Complete original body bytes, zero cuts and no added line numbers."
+      },
+      "packet_literal_span": [
+        2385,
+        8442
+      ]
+    },
+    {
+      "id": "AR-BODY-02",
+      "bytes": 6787,
+      "sha256": "96a2d0ab123e80d938522aef2287dcd2b95b7a0fedc415c57eb99b3d489b8ed5",
+      "provenance": {
+        "source_path": "/workspace/scratch/c9b200e3f6e3/review121-evaluation/bodies/s1.api.client-projection.md",
+        "source_bytes": 6787,
+        "source_sha256": "96a2d0ab123e80d938522aef2287dcd2b95b7a0fedc415c57eb99b3d489b8ed5",
+        "source_span": [
+          0,
+          6787
+        ],
+        "frozen_source_descriptor": {
+          "id": "AR-BODY-02",
+          "title": "s1.api.client-projection — corpo integral sem cortes",
+          "source": "review121-evaluation/bodies/s1.api.client-projection.md",
+          "source_span": [
+            0,
+            6787
+          ],
+          "literal_sha256": "96a2d0ab123e80d938522aef2287dcd2b95b7a0fedc415c57eb99b3d489b8ed5",
+          "block": "blocks/block-09.md"
+        },
+        "representation": "Complete original body bytes, zero cuts and no added line numbers."
+      },
+      "packet_literal_span": [
+        9248,
+        16035
+      ]
+    },
+    {
+      "id": "AR-BODY-03",
+      "bytes": 7477,
+      "sha256": "d843e26a4a0c62ee8dcfb774108bf4e0572602351c1e9c8e05b19b16d445cb7f",
+      "provenance": {
+        "source_path": "/workspace/scratch/c9b200e3f6e3/review121-evaluation/bodies/s1.api.codegen.md",
+        "source_bytes": 7477,
+        "source_sha256": "d843e26a4a0c62ee8dcfb774108bf4e0572602351c1e9c8e05b19b16d445cb7f",
+        "source_span": [
+          0,
+          7477
+        ],
+        "frozen_source_descriptor": {
+          "id": "AR-BODY-03",
+          "title": "s1.api.codegen — corpo integral sem cortes",
+          "source": "review121-evaluation/bodies/s1.api.codegen.md",
+          "source_span": [
+            0,
+            7477
+          ],
+          "literal_sha256": "d843e26a4a0c62ee8dcfb774108bf4e0572602351c1e9c8e05b19b16d445cb7f",
+          "block": "blocks/block-09.md"
+        },
+        "representation": "Complete original body bytes, zero cuts and no added line numbers."
+      },
+      "packet_literal_span": [
+        16811,
+        24288
+      ]
+    },
+    {
+      "id": "AR-BODY-04",
+      "bytes": 10075,
+      "sha256": "1206109b07417146217dedcdf90904f2df18efbad8b6a5dd48e5663d04fe9858",
+      "provenance": {
+        "source_path": "/workspace/scratch/c9b200e3f6e3/review121-evaluation/bodies/s1.api.schema-contracts.md",
+        "source_bytes": 10075,
+        "source_sha256": "1206109b07417146217dedcdf90904f2df18efbad8b6a5dd48e5663d04fe9858",
+        "source_span": [
+          0,
+          10075
+        ],
+        "frozen_source_descriptor": {
+          "id": "AR-BODY-04",
+          "title": "s1.api.schema-contracts — corpo integral sem cortes",
+          "source": "review121-evaluation/bodies/s1.api.schema-contracts.md",
+          "source_span": [
+            0,
+            10075
+          ],
+          "literal_sha256": "1206109b07417146217dedcdf90904f2df18efbad8b6a5dd48e5663d04fe9858",
+          "block": "blocks/block-10.md"
+        },
+        "representation": "Complete original body bytes, zero cuts and no added line numbers."
+      },
+      "packet_literal_span": [
+        25095,
+        35170
+      ]
+    },
+    {
+      "id": "AR-BODY-05",
+      "bytes": 4958,
+      "sha256": "ce4fcf4e264d4ad1b0ebd5b77c2db51121d6838bdd60f5e70eb0891217a5b38a",
+      "provenance": {
+        "source_path": "/workspace/scratch/c9b200e3f6e3/review121-evaluation/bodies/s1.api.sdk-composition.md",
+        "source_bytes": 4958,
+        "source_sha256": "ce4fcf4e264d4ad1b0ebd5b77c2db51121d6838bdd60f5e70eb0891217a5b38a",
+        "source_span": [
+          0,
+          4958
+        ],
+        "frozen_source_descriptor": {
+          "id": "AR-BODY-05",
+          "title": "s1.api.sdk-composition — corpo integral sem cortes",
+          "source": "review121-evaluation/bodies/s1.api.sdk-composition.md",
+          "source_span": [
+            0,
+            4958
+          ],
+          "literal_sha256": "ce4fcf4e264d4ad1b0ebd5b77c2db51121d6838bdd60f5e70eb0891217a5b38a",
+          "block": "blocks/block-10.md"
+        },
+        "representation": "Complete original body bytes, zero cuts and no added line numbers."
+      },
+      "packet_literal_span": [
+        35970,
+        40928
+      ]
+    },
+    {
+      "id": "AR-BODY-06",
+      "bytes": 7476,
+      "sha256": "d9b503632d23fb20ffb41a087f90349fffa8eedf6fe6c620d0cb0345c93aa1c9",
+      "provenance": {
+        "source_path": "/workspace/scratch/c9b200e3f6e3/review121-evaluation/bodies/s1.api.server-edge.md",
+        "source_bytes": 7476,
+        "source_sha256": "d9b503632d23fb20ffb41a087f90349fffa8eedf6fe6c620d0cb0345c93aa1c9",
+        "source_span": [
+          0,
+          7476
+        ],
+        "frozen_source_descriptor": {
+          "id": "AR-BODY-06",
+          "title": "s1.api.server-edge — corpo integral sem cortes",
+          "source": "review121-evaluation/bodies/s1.api.server-edge.md",
+          "source_span": [
+            0,
+            7476
+          ],
+          "literal_sha256": "d9b503632d23fb20ffb41a087f90349fffa8eedf6fe6c620d0cb0345c93aa1c9",
+          "block": "blocks/block-10.md"
+        },
+        "representation": "Complete original body bytes, zero cuts and no added line numbers."
+      },
+      "packet_literal_span": [
+        41716,
+        49192
+      ]
+    },
+    {
+      "id": "AR-BODY-07",
+      "bytes": 7039,
+      "sha256": "ed01b806b845da757893e112a57cd0e8604c3daba81e58f86922ecf4c313d745",
+      "provenance": {
+        "source_path": "/workspace/scratch/c9b200e3f6e3/review121-evaluation/bodies/s1.api.session-contract.md",
+        "source_bytes": 7039,
+        "source_sha256": "ed01b806b845da757893e112a57cd0e8604c3daba81e58f86922ecf4c313d745",
+        "source_span": [
+          0,
+          7039
+        ],
+        "frozen_source_descriptor": {
+          "id": "AR-BODY-07",
+          "title": "s1.api.session-contract — corpo integral sem cortes",
+          "source": "review121-evaluation/bodies/s1.api.session-contract.md",
+          "source_span": [
+            0,
+            7039
+          ],
+          "literal_sha256": "ed01b806b845da757893e112a57cd0e8604c3daba81e58f86922ecf4c313d745",
+          "block": "blocks/block-11.md"
+        },
+        "representation": "Complete original body bytes, zero cuts and no added line numbers."
+      },
+      "packet_literal_span": [
+        49995,
+        57034
+      ]
+    },
+    {
+      "id": "AR-BODY-08",
+      "bytes": 4980,
+      "sha256": "c5c7b44625ce128439ea855a086df57c821f7e9374d91268cb26fbd0b314d03c",
+      "provenance": {
+        "source_path": "/workspace/scratch/c9b200e3f6e3/review121-evaluation/bodies/s1.api.stream-contract.md",
+        "source_bytes": 4980,
+        "source_sha256": "c5c7b44625ce128439ea855a086df57c821f7e9374d91268cb26fbd0b314d03c",
+        "source_span": [
+          0,
+          4980
+        ],
+        "frozen_source_descriptor": {
+          "id": "AR-BODY-08",
+          "title": "s1.api.stream-contract — corpo integral sem cortes",
+          "source": "review121-evaluation/bodies/s1.api.stream-contract.md",
+          "source_span": [
+            0,
+            4980
+          ],
+          "literal_sha256": "c5c7b44625ce128439ea855a086df57c821f7e9374d91268cb26fbd0b314d03c",
+          "block": "blocks/block-11.md"
+        },
+        "representation": "Complete original body bytes, zero cuts and no added line numbers."
+      },
+      "packet_literal_span": [
+        57834,
+        62814
+      ]
+    },
+    {
+      "id": "AR-BODY-09",
+      "bytes": 11282,
+      "sha256": "76f690e740435f97754fabc330113fe0b435d971cb77e7db473d57b3ea628c07",
+      "provenance": {
+        "source_path": "/workspace/scratch/c9b200e3f6e3/review121-evaluation/bodies/s1.api.surface-disposition.md",
+        "source_bytes": 11282,
+        "source_sha256": "76f690e740435f97754fabc330113fe0b435d971cb77e7db473d57b3ea628c07",
+        "source_span": [
+          0,
+          11282
+        ],
+        "frozen_source_descriptor": {
+          "id": "AR-BODY-09",
+          "title": "s1.api.surface-disposition — corpo integral sem cortes",
+          "source": "review121-evaluation/bodies/s1.api.surface-disposition.md",
+          "source_span": [
+            0,
+            11282
+          ],
+          "literal_sha256": "76f690e740435f97754fabc330113fe0b435d971cb77e7db473d57b3ea628c07",
+          "block": "blocks/block-11.md"
+        },
+        "representation": "Complete original body bytes, zero cuts and no added line numbers."
+      },
+      "packet_literal_span": [
+        63630,
+        74912
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "number": 1,
+      "path": "blocks/block-001.md",
+      "packet_span": [
+        0,
+        21256
+      ],
+      "bytes": 21256,
+      "sha256": "6d62091df25feb67fa874a6457849493eaa26484d96d359711ce9695a8e404b3"
+    },
+    {
+      "number": 2,
+      "path": "blocks/block-002.md",
+      "packet_span": [
+        21256,
+        42791
+      ],
+      "bytes": 21535,
+      "sha256": "771aba5aa3d324eaf148f18710f47ebcaf10265fb084d61d36198607c53e8463"
+    },
+    {
+      "number": 3,
+      "path": "blocks/block-003.md",
+      "packet_span": [
+        42791,
+        64528
+      ],
+      "bytes": 21737,
+      "sha256": "dab38afb88acf4cede5dcc6d4c0a212058f0d75e8466b5c234a7dfa3ccc14856"
+    },
+    {
+      "number": 4,
+      "path": "blocks/block-004.md",
+      "packet_span": [
+        64528,
+        74978
+      ],
+      "bytes": 10450,
+      "sha256": "f7bd1fcbbc7882e342e02a1111ba2c8fb2ec489d17b48653b8e40388719b33a0"
+    }
+  ],
+  "literal_identity_and_reconstruction": "PASS",
+  "product_or_evidence_code_executed": false,
+  "criterion_cell_decisions": 0,
+  "new_runtime_operations": 0
+}

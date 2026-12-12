@@ -1,0 +1,91 @@
+{
+  "schema": "genesis.finite-public-evidence-unit/v1",
+  "execution_id": "gene11-continuation",
+  "unit_id": "B2.TRANSFORM-ASSEMBLY-SOURCE",
+  "state": "PREPARED_NOT_FROZEN_NOT_DISPATCHED",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "recorded_at_utc": "2026-12-12T02:08:16.466783+00:00",
+  "source_archive": "d91404cfda86e28f2233a0673517f737591b2af0",
+  "packet_bytes": 37655,
+  "packet_sha256": "dcef2ad27f76bb934b574e9649429203d519e4f204d5b28b1a25903f3ddc4b65",
+  "sections": [
+    {
+      "id": "EV01-02-MATERIALIZER",
+      "bytes": 26149,
+      "sha256": "0061f14e32e6297d1d03b5fe92b52ca381000bc5d07b90c2af62e518a90ee5d8",
+      "provenance": {
+        "source_path": "/workspace/scratch/c9b200e3f6e3/review121-evaluation/supplement-01/ev01-02/materialize-ev01-02.py",
+        "source_bytes": 26149,
+        "source_sha256": "0061f14e32e6297d1d03b5fe92b52ca381000bc5d07b90c2af62e518a90ee5d8",
+        "source_span": [
+          0,
+          26149
+        ],
+        "frozen_source_descriptor": {
+          "id": "EV01-02-MATERIALIZER",
+          "path": "review121-evaluation/supplement-01/ev01-02/materialize-ev01-02.py",
+          "byte_length": 26149,
+          "sha256": "0061f14e32e6297d1d03b5fe92b52ca381000bc5d07b90c2af62e518a90ee5d8",
+          "representation": "Complete original public extraction/reconstruction procedure; not executed by this assembly"
+        },
+        "representation": "Complete source bytes; zero source omissions."
+      },
+      "packet_literal_span": [
+        2449,
+        28598
+      ]
+    },
+    {
+      "id": "EV01-02-PROJECTION-CHECKS",
+      "bytes": 8133,
+      "sha256": "976ac6d679caa7fcb488f596641b05849abb336c0e3e76cf3ab74d4dbd5d0a75",
+      "provenance": {
+        "source_path": "/workspace/scratch/c9b200e3f6e3/review121-evaluation/supplement-01/ev01-02/projection-checks.json",
+        "source_bytes": 8133,
+        "source_sha256": "976ac6d679caa7fcb488f596641b05849abb336c0e3e76cf3ab74d4dbd5d0a75",
+        "source_span": [
+          0,
+          8133
+        ],
+        "frozen_source_descriptor": {
+          "id": "EV01-02-PROJECTION-CHECKS",
+          "path": "review121-evaluation/supplement-01/ev01-02/projection-checks.json",
+          "byte_length": 8133,
+          "sha256": "976ac6d679caa7fcb488f596641b05849abb336c0e3e76cf3ab74d4dbd5d0a75",
+          "representation": "Existing mechanical extraction/reconstruction checks; no product result"
+        },
+        "representation": "Complete source bytes; zero source omissions."
+      },
+      "packet_literal_span": [
+        29441,
+        37574
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "number": 1,
+      "path": "blocks/block-001.md",
+      "packet_span": [
+        0,
+        21932
+      ],
+      "bytes": 21932,
+      "sha256": "ac80fa25fdcb47bb86b7361274fe5a325df02106d8e59fada5cfaca7525c3e38"
+    },
+    {
+      "number": 2,
+      "path": "blocks/block-002.md",
+      "packet_span": [
+        21932,
+        37655
+      ],
+      "bytes": 15723,
+      "sha256": "4e2d0865f3dba2c2e84170c61b60fc75cddaff822ea5e7dd67f1e2aee4219102"
+    }
+  ],
+  "literal_identity_and_reconstruction": "PASS",
+  "product_or_evidence_code_executed": false,
+  "criterion_cell_decisions": 0,
+  "new_runtime_operations": 0
+}

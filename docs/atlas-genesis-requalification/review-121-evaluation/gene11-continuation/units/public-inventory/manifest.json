@@ -1,0 +1,94 @@
+{
+  "schema": "genesis.finite-public-evidence-unit/v1",
+  "execution_id": "gene11-continuation",
+  "unit_id": "B1.PUBLIC-INVENTORY",
+  "state": "PREPARED_NOT_FROZEN_NOT_DISPATCHED",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "recorded_at_utc": "2026-12-12T02:08:16.457307+00:00",
+  "source_archive": "d91404cfda86e28f2233a0673517f737591b2af0",
+  "packet_bytes": 44086,
+  "packet_sha256": "5f10a668e539215470dca1d1c4c52b5c7f90287f0dcaa3671c5c10c70e578a80",
+  "sections": [
+    {
+      "id": "CODE-INDEX",
+      "bytes": 7453,
+      "sha256": "ee8a2ac50026d0d12a71ffcde4ade6765d05f0eed03370d08be91d524681352a",
+      "provenance": {
+        "source_path": "/workspace/scratch/c9b200e3f6e3/review121-evaluation/supplement-01/code-delivery/delivery-index.md",
+        "source_bytes": 7453,
+        "source_sha256": "ee8a2ac50026d0d12a71ffcde4ade6765d05f0eed03370d08be91d524681352a",
+        "source_span": [
+          0,
+          7453
+        ],
+        "frozen_source_descriptor": {
+          "id": "CODE-INDEX",
+          "path": "review121-evaluation/supplement-01/code-delivery/delivery-index.md",
+          "byte_length": 7453,
+          "sha256": "ee8a2ac50026d0d12a71ffcde4ade6765d05f0eed03370d08be91d524681352a",
+          "representation": "Complete compact map, scope and omissions; operator JSON is separate control metadata"
+        },
+        "representation": "Complete source bytes; zero source omissions."
+      },
+      "packet_literal_span": [
+        2631,
+        10084
+      ]
+    },
+    {
+      "id": "G11-PUBLIC-CONSUMER-CASES",
+      "bytes": 33282,
+      "sha256": "bcfeb4097dfaf6a02e8babc61b8f2dfb47055d7af2ac2620afc4e9517b471c16",
+      "provenance": {
+        "source_path": "/workspace/scratch/c9b200e3f6e3/evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/public/consumer-public-cases.json",
+        "source_bytes": 33282,
+        "source_sha256": "bcfeb4097dfaf6a02e8babc61b8f2dfb47055d7af2ac2620afc4e9517b471c16",
+        "source_span": [
+          0,
+          33282
+        ],
+        "representation": "Complete existing public projection; original reserved fields remain omitted. Do not access the original oracle named in its provenance."
+      },
+      "packet_literal_span": [
+        10723,
+        44005
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "number": 1,
+      "path": "blocks/block-001.md",
+      "packet_span": [
+        0,
+        21996
+      ],
+      "bytes": 21996,
+      "sha256": "7727873c932d1e3230d4ebb1770952cf420f5129705242b9140fa2982f47dceb"
+    },
+    {
+      "number": 2,
+      "path": "blocks/block-002.md",
+      "packet_span": [
+        21996,
+        43963
+      ],
+      "bytes": 21967,
+      "sha256": "df5738ea67702082fcd957a6949f929622fc3cc9c5e9f139e3a226f0c68e1e16"
+    },
+    {
+      "number": 3,
+      "path": "blocks/block-003.md",
+      "packet_span": [
+        43963,
+        44086
+      ],
+      "bytes": 123,
+      "sha256": "de61be0e1711dbe3e27d4763d3ca7134ccdc1e9b4a1541abf6759e2266d8bbc1"
+    }
+  ],
+  "literal_identity_and_reconstruction": "PASS",
+  "product_or_evidence_code_executed": false,
+  "criterion_cell_decisions": 0,
+  "new_runtime_operations": 0
+}

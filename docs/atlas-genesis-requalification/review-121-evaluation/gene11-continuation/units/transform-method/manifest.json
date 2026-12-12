@@ -1,0 +1,221 @@
+{
+  "schema": "genesis.finite-public-evidence-unit/v1",
+  "execution_id": "gene11-continuation",
+  "unit_id": "B2.TRANSFORM-METHOD",
+  "state": "PREPARED_NOT_FROZEN_NOT_DISPATCHED",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "recorded_at_utc": "2026-12-12T02:08:16.459260+00:00",
+  "source_archive": "d91404cfda86e28f2233a0673517f737591b2af0",
+  "packet_bytes": 28333,
+  "packet_sha256": "00bd9a786b078111bd681d0dc5e5a1ab15f1868a646bc40011045e0edf9b68f9",
+  "sections": [
+    {
+      "id": "EV01-DISCLOSURE",
+      "bytes": 2113,
+      "sha256": "298bfeb44c1b834f6d952809c9f9770c2362306fc7eee8c34de1fcfb576e2212",
+      "provenance": {
+        "source_path": "/workspace/scratch/c9b200e3f6e3/review121-evaluation/supplement-01/ev01-02/exact-value-reuse/README.md",
+        "source_bytes": 2113,
+        "source_sha256": "298bfeb44c1b834f6d952809c9f9770c2362306fc7eee8c34de1fcfb576e2212",
+        "source_span": [
+          0,
+          2113
+        ],
+        "frozen_source_descriptor": {
+          "id": "EV01-DISCLOSURE",
+          "path": "review121-evaluation/supplement-01/ev01-02/exact-value-reuse/README.md",
+          "byte_length": 2113,
+          "sha256": "298bfeb44c1b834f6d952809c9f9770c2362306fc7eee8c34de1fcfb576e2212",
+          "representation": "Whole-value reuse disclosure"
+        },
+        "representation": "Complete source bytes; zero source omissions."
+      },
+      "packet_literal_span": [
+        2390,
+        4503
+      ]
+    },
+    {
+      "id": "EV01-REUSE-VERIFIER",
+      "bytes": 3455,
+      "sha256": "f162d6248eb6b20cead49d32f1648a5b47030bc420aa58ff4ee6c7cef962a522",
+      "provenance": {
+        "source_path": "/workspace/scratch/c9b200e3f6e3/review121-evaluation/supplement-01/ev01-02/exact-value-reuse/verify-reuse.py",
+        "source_bytes": 3455,
+        "source_sha256": "f162d6248eb6b20cead49d32f1648a5b47030bc420aa58ff4ee6c7cef962a522",
+        "source_span": [
+          0,
+          3455
+        ],
+        "frozen_source_descriptor": {
+          "id": "EV01-REUSE-VERIFIER",
+          "path": "review121-evaluation/supplement-01/ev01-02/exact-value-reuse/verify-reuse.py",
+          "byte_length": 3455,
+          "sha256": "f162d6248eb6b20cead49d32f1648a5b47030bc420aa58ff4ee6c7cef962a522",
+          "representation": "Complete public mechanical verifier source; supplied as data, not executed by this assembly"
+        },
+        "representation": "Complete source bytes; zero source omissions."
+      },
+      "packet_literal_span": [
+        5365,
+        8820
+      ]
+    },
+    {
+      "id": "EV01-REUSE-CHECK",
+      "bytes": 448,
+      "sha256": "560fb4a7d62c7c1ff92faef0218852445b70f7ccd727e6e51fa6e30aaa60dab3",
+      "provenance": {
+        "source_path": "/workspace/scratch/c9b200e3f6e3/review121-evaluation/supplement-01/ev01-02/exact-value-reuse/verification.json",
+        "source_bytes": 448,
+        "source_sha256": "560fb4a7d62c7c1ff92faef0218852445b70f7ccd727e6e51fa6e30aaa60dab3",
+        "source_span": [
+          0,
+          448
+        ],
+        "frozen_source_descriptor": {
+          "id": "EV01-REUSE-CHECK",
+          "path": "review121-evaluation/supplement-01/ev01-02/exact-value-reuse/verification.json",
+          "byte_length": 448,
+          "sha256": "560fb4a7d62c7c1ff92faef0218852445b70f7ccd727e6e51fa6e30aaa60dab3",
+          "representation": "Existing mechanical whole-result equality receipt"
+        },
+        "representation": "Complete source bytes; zero source omissions."
+      },
+      "packet_literal_span": [
+        9635,
+        10083
+      ]
+    },
+    {
+      "id": "EV01-VERIFIER",
+      "bytes": 5592,
+      "sha256": "71e59b94836b04a598591f5be19b6dc5f1a7c93ea880c2864f04db0dbeb2e369",
+      "provenance": {
+        "source_path": "/workspace/scratch/c9b200e3f6e3/review121-evaluation/supplement-01/ev01-02/verify-evaluation.py",
+        "source_bytes": 5592,
+        "source_sha256": "71e59b94836b04a598591f5be19b6dc5f1a7c93ea880c2864f04db0dbeb2e369",
+        "source_span": [
+          0,
+          5592
+        ],
+        "frozen_source_descriptor": {
+          "id": "EV01-VERIFIER",
+          "path": "review121-evaluation/supplement-01/ev01-02/verify-evaluation.py",
+          "byte_length": 5592,
+          "sha256": "71e59b94836b04a598591f5be19b6dc5f1a7c93ea880c2864f04db0dbeb2e369",
+          "representation": "Complete original verifier source, unchanged and not rerun"
+        },
+        "representation": "Complete source bytes; zero source omissions."
+      },
+      "packet_literal_span": [
+        10869,
+        16461
+      ]
+    },
+    {
+      "id": "EV01-FIRST-FAILURE",
+      "bytes": 921,
+      "sha256": "629a703f009ec03a2921986d29d06bb52729885cdb3d47d82c915d69e6b3471b",
+      "provenance": {
+        "source_path": "/workspace/scratch/c9b200e3f6e3/review121-evaluation/supplement-01/ev01-02/verification-attempt-1.json",
+        "source_bytes": 921,
+        "source_sha256": "629a703f009ec03a2921986d29d06bb52729885cdb3d47d82c915d69e6b3471b",
+        "source_span": [
+          0,
+          921
+        ],
+        "frozen_source_descriptor": {
+          "id": "EV01-FIRST-FAILURE",
+          "path": "review121-evaluation/supplement-01/ev01-02/verification-attempt-1.json",
+          "byte_length": 921,
+          "sha256": "629a703f009ec03a2921986d29d06bb52729885cdb3d47d82c915d69e6b3471b",
+          "representation": "Complete first failure receipt, preserved"
+        },
+        "representation": "Complete source bytes; zero source omissions."
+      },
+      "packet_literal_span": [
+        17252,
+        18173
+      ]
+    },
+    {
+      "id": "EV01-FIRST-FAILURE-CODE",
+      "bytes": 870,
+      "sha256": "8c55ddf2c0778360f771a28618cda1e1a64d7a4c3252abc415281e6647949fa3",
+      "provenance": {
+        "source_path": "/workspace/scratch/c9b200e3f6e3/review121-evaluation/supplement-01/ev01-02/first-failure-source-excerpt.py",
+        "source_bytes": 870,
+        "source_sha256": "8c55ddf2c0778360f771a28618cda1e1a64d7a4c3252abc415281e6647949fa3",
+        "source_span": [
+          0,
+          870
+        ],
+        "frozen_source_descriptor": {
+          "id": "EV01-FIRST-FAILURE-CODE",
+          "path": "review121-evaluation/supplement-01/ev01-02/first-failure-source-excerpt.py",
+          "byte_length": 870,
+          "sha256": "8c55ddf2c0778360f771a28618cda1e1a64d7a4c3252abc415281e6647949fa3",
+          "representation": "Exact original comparison source excerpt; upstream offsets in EV01-REPRESENTATION"
+        },
+        "representation": "Complete source bytes; zero source omissions."
+      },
+      "packet_literal_span": [
+        19032,
+        19902
+      ]
+    },
+    {
+      "id": "EV01-ASSEMBLY",
+      "bytes": 7577,
+      "sha256": "140a78ec77989f46a0ed6c89a59f7e80fc3d02c5a769dcbec3bd8aaf86b4d4ce",
+      "provenance": {
+        "source_path": "/workspace/scratch/c9b200e3f6e3/review121-evaluation/supplement-01/ev01-02/assembly.json",
+        "source_bytes": 7577,
+        "source_sha256": "140a78ec77989f46a0ed6c89a59f7e80fc3d02c5a769dcbec3bd8aaf86b4d4ce",
+        "source_span": [
+          0,
+          7577
+        ],
+        "frozen_source_descriptor": {
+          "id": "EV01-ASSEMBLY",
+          "path": "review121-evaluation/supplement-01/ev01-02/assembly.json",
+          "byte_length": 7577,
+          "sha256": "140a78ec77989f46a0ed6c89a59f7e80fc3d02c5a769dcbec3bd8aaf86b4d4ce",
+          "representation": "Complete original assembly record; historical statuses unchanged"
+        },
+        "representation": "Complete source bytes; zero source omissions."
+      },
+      "packet_literal_span": [
+        20687,
+        28264
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "number": 1,
+      "path": "blocks/block-001.md",
+      "packet_span": [
+        0,
+        21988
+      ],
+      "bytes": 21988,
+      "sha256": "a2e66e966ef81ae6cd3334bc6d036c624f5ceca119e8539c261d2121f8251eaa"
+    },
+    {
+      "number": 2,
+      "path": "blocks/block-002.md",
+      "packet_span": [
+        21988,
+        28333
+      ],
+      "bytes": 6345,
+      "sha256": "fa06ed4b03f1f1cd3636380910bd1874f462a600ee8d6ba685541bcfb85c7323"
+    }
+  ],
+  "literal_identity_and_reconstruction": "PASS",
+  "product_or_evidence_code_executed": false,
+  "criterion_cell_decisions": 0,
+  "new_runtime_operations": 0
+}
