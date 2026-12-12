@@ -351,6 +351,7 @@ export const SessionHandler = HttpApiBuilder.group(Api, "server.session", (handl
               .pipe(
                 Effect.catchTags({
                   "Session.NotFoundError": operationErrors["Session.NotFoundError"],
+                  "Session.BusyError": operationErrors["Session.BusyError"],
                   "MoveSession.DestinationProjectMismatchError": () =>
                     Effect.fail(
                       new InvalidRequestError({

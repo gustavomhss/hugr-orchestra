@@ -1,10 +1,11 @@
 import { expect } from "bun:test"
 import fs from "fs/promises"
 import path from "path"
-import { Effect } from "effect"
+import { Effect, Layer } from "effect"
 import { ChildProcess } from "effect/unstable/process"
 import { eq } from "drizzle-orm"
 import { Database } from "@orchestra/core/database/database"
+import { makeLocationNode } from "@orchestra/core/effect/app-node"
 import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
 import { LayerNode } from "@orchestra/core/effect/layer-node"
 import { EventV2 } from "@orchestra/core/event"
@@ -16,7 +17,9 @@ import { AbsolutePath, RelativePath } from "@orchestra/core/schema"
 import { SessionV2 } from "@orchestra/core/session"
 import { SessionEvent } from "@orchestra/core/session/event"
 import { SessionExecution } from "@orchestra/core/session/execution"
+import { SessionExecutionLocal } from "@orchestra/core/session/execution/local"
 import { SessionProjector } from "@orchestra/core/session/projector"
+import { SessionRunner } from "@orchestra/core/session/runner"
 import { SessionTable } from "@orchestra/core/session/sql"
 import { SessionStore } from "@orchestra/core/session/store"
 import { WorkspaceV2 } from "@orchestra/core/workspace"
@@ -126,8 +129,65 @@ for (const overlay of ["shallow", "graft"] as const) {
     expect(event.data).toMatchObject({ sessionID: child.id, parentID: parent.id,
       projectID: parent.projectID, subdirectory: parent.subpath, location: { directory: parent.location.directory } })
     expect(event.data).not.toHaveProperty("inheritParentPlacement")
+
+    yield* sessions.synthetic({ sessionID: parent.id, text: "original project context", resume: false })
+    const fork = yield* sessions.fork({ sessionID: parent.id })
+    expect(fork.parentID).toBeUndefined()
+    expect(SessionStore.samePlacement(fork, parent)).toBe(true)
+    expect(yield* sessions.messages({ sessionID: fork.id })).toMatchObject([
+      { type: "synthetic", sessionID: fork.id, text: "original project context" },
+    ])
   }), 60_000)
 }
+
+// Build the execution graph outside the recording-only Session layer so it cannot reuse its no-op runner.
+const executionTest = testEffect(AppNodeBuilder.build(AppProcess.node))
+
+executionTest.live("resumes and background wakes bind the recorded project and use the committed move destination", () =>
+  Effect.gen(function* () {
+    const f = yield* fixture()
+    const { node } = yield* Effect.promise(() => import("../src/session/runner/llm"))
+    const runs: Array<{ sessionID: SessionV2.ID; location: Location.Info; force: boolean }> = []
+    const runner = Layer.effect(SessionRunner.Service, Location.Service.use((location) => Effect.succeed(
+      SessionRunner.Service.of({
+        run: (input) => Effect.sync(() => { runs.push({ ...input, location }) }),
+        compact: () => Effect.succeed(false),
+        generate: () => Effect.succeed(""),
+        shell: () => Effect.void,
+        skill: () => Effect.succeed(false),
+      }),
+    )))
+    yield* Effect.gen(function* () {
+      const sessions = yield* SessionV2.Service
+      const execution = yield* SessionExecution.Service
+      const original = yield* sessions.create({ location: f.location })
+      yield* sessions.resume(original.id)
+      expect(runs).toMatchObject([{ sessionID: original.id, location: f.location, force: true }])
+      expect(SessionStore.matchesLocation(original, runs[0]!.location)).toBe(true)
+
+      yield* Effect.promise(() => fs.writeFile(path.join(f.directory, ".git", "shallow"), f.second + "\n"))
+      expect(yield* sessions.resume(original.id).pipe(Effect.result)).toMatchObject({
+        _tag: "Failure", failure: { _tag: "Session.RunFailedError", sessionID: original.id },
+      })
+      yield* execution.wake(original.id)
+      yield* sessions.wait(original.id)
+      expect(runs).toHaveLength(1)
+
+      const fresh = yield* sessions.create({ location: f.location })
+      yield* sessions.resume(fresh.id)
+      expect(fresh.projectID).toBe(ProjectV2.ID.make(f.second))
+      expect(SessionStore.matchesLocation(fresh, runs[1]!.location)).toBe(true)
+      yield* sessions.move({ sessionID: fresh.id, location: f.other })
+      yield* execution.wake(fresh.id)
+      yield* sessions.wait(fresh.id)
+      expect(SessionStore.matchesLocation(yield* sessions.get(fresh.id), runs[2]!.location)).toBe(true)
+      expect(runs[2]).toMatchObject({ sessionID: fresh.id, location: f.other, force: false })
+    }).pipe(Effect.provide(AppNodeBuilder.build(LayerNode.group([SessionV2.node, SessionExecution.node]), [
+      [SessionExecution.node, SessionExecutionLocal.node],
+      [node, makeLocationNode({ service: SessionRunner.Service, layer: runner, deps: [Location.node] })],
+    ])))
+  }), 60_000,
+)
 
 it.live("parent-placement opt-in refuses a root request before creating a row or event", () => Effect.gen(function* () {
   const f = yield* fixture()

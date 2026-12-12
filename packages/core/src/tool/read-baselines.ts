@@ -59,8 +59,9 @@ export const capture = Effect.fn("ReadBaselines.capture")(function* (input: {
 
 export const resolve = Effect.fn("ReadBaselines.resolve")(function* (
   references: ReadReferences.Interface, id: string, sessionID: string,
+  validateOwner?: (sessionID: string) => Effect.Effect<boolean>,
 ) {
-  return yield* references.resolveBaseline(id, sessionID).pipe(
+  return yield* references.resolveBaseline(id, sessionID, validateOwner).pipe(
     Effect.mapError((error) => new BaselineError({ reason: error.reason })),
   )
 })

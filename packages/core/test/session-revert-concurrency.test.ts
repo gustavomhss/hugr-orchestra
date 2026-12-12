@@ -136,7 +136,7 @@ it.live("cancelling the caller keeps its owned revert alive and the Session busy
         expect(activeBeforeRelease.has(created.id)).toBe(true)
         expect(retry).toMatchObject({ _tag: "Session.BusyError", sessionID: created.id })
         expect(readsBeforeRelease).toBe(0)
-        expect(held.progress.afterGate).toBe(1)
+        expect(held.progress.afterGate).toBe(2)
         expect((yield* sessions.get(created.id)).revert).toMatchObject({ messageID: boundary, diff: "" })
         expect(yield* f.coordinator.active).toEqual(new Set())
       }).pipe(Effect.ensuring(Deferred.succeed(held.release, undefined)))

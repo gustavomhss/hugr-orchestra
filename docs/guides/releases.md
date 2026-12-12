@@ -21,6 +21,18 @@ Freeze the reviewed source on `release-X.Y.Z`. Start `release-cli` first; its `m
 
 A rebuild on the same reviewed source/version can set `release-cli.models_run` to the original producer run. This requires its retained original artifact and validates its manifest; it does not fetch a replacement catalog. A changed source, version, lock or Bun version requires a new candidate identity. Run the distribution qualification and full test workflow on the exact candidate branch and SHA. Keep their successful run IDs and original artifacts. Validate the downloaded application and CLI in an isolated profile, and record the actual checks with the cut.
 
+## Installed application and live services
+
+After merging the reviewed commit into `dev`, dispatch `release-installed` on the frozen `release-X.Y.Z` branch. Supply the version and the successful `cli_run` and `desktop_run` IDs from that branch. The workflow checks the source, producer identities and macOS signing steps before installing the original packages in disposable runner profiles. It builds only the observation driver.
+
+Review each `installed-*` artifact. Match `install.json` and `installed-journey/journey.json` to the expected source, installer digest, executable, platform and architecture. Require a passed journey covering first launch, the local server, the renderer policy header, folder selection and normal exit. An inaccessible native dialog leaves the journey incomplete. For the unsigned Windows distribution record the observed Authenticode status separately from functional results. On Windows, verify the permissions recorded for the fresh fallback directory, lock directory and file. This uses a disposable configured path and leaves automatic keychain failover untested. Keep the signed macOS update rehearsal as a separate check.
+
+Enable `live_provider` for one synthetic task on the free OpenRouter route using the original Linux x64 archive. The job uses the repository's `OPENROUTER_API_KEY` only for that task. Check the archive digest and require a `PASS` in `provider.json` on the first attempt. A skipped job, unavailable provider or missing key leaves live acceptance open. This covers the named model and CLI route only. Retain the run links and scope alongside the release receipt.
+
+Enable `live_mcp` to check the public OpenAI documentation MCP catalog from the same Linux CLI archive in a separate temporary project. Review `live-mcp.json` independently of the provider task. No provider credential is passed to this step. A successful catalog check covers tool discovery on that endpoint only.
+
+## Promotion
+
 Approve `VALIDATION.json` only after the producer has generated the final desktop feeds. Record the approved catalog's 64-character SHA256 in `modelsSnapshotSha256`; promotion verifies it against both producers' retained bytes and manifests. Each feed URL must point to an installer in the matching immutable `desktop-vX.Y.Z` release. The receipt records the original archives, tarballs, installers and final metadata by path, size and SHA256, with source/version/run identities and runtime validation. Changing a feed after approval invalidates the receipt.
 
 `blockMapSize` can describe a blockmap embedded in an installer and does not require an adjacent `.blockmap` file. Sidecar files that are present remain part of the approved receipt and immutable assets. Metadata checks do not replace the original runtime validation of the installer.

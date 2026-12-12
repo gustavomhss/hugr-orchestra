@@ -1,5 +1,6 @@
 import { expect } from "bun:test"
 import path from "path"
+import { createServer } from "node:http"
 import { createHash } from "crypto"
 import { mkdir, mkdtemp, readdir, readFile, realpath, rm, stat, writeFile } from "fs/promises"
 import { tmpdir } from "os"
@@ -114,6 +115,57 @@ it.live("a raw download is the executable itself", () =>
     expect(new Uint8Array(yield* Effect.promise(() => readFile(path.join(target, "buf"))))).toEqual(f.raw)
     if (process.platform !== "win32") expect(yield* mode(path.join(target, "buf"))).toBe(0o755)
     expect(yield* PinnedArtifact.installed(target)).toBe(true)
+  }), 30_000,
+)
+
+it.live("only a connection loss retries the pinned download, once", () =>
+  Effect.gen(function* () {
+    const f = yield* fixture
+    const requests: string[] = []
+    const server = yield* Effect.acquireRelease(
+      Effect.promise(async () => {
+        const instance = createServer((request, response) => {
+          requests.push(request.url ?? "")
+          if (requests.length === 1) {
+            response.writeHead(200, { "Content-Length": f.raw.byteLength, Connection: "close" })
+            response.write(f.raw.subarray(0, 1), () => response.destroy())
+            return
+          }
+          if (request.url === "/offline") {
+            request.once("end", () => request.socket.destroy())
+            request.resume()
+            return
+          }
+          if (request.url === "/unavailable") response.statusCode = 503
+          response.setHeader("Connection", "close")
+          response.end(f.raw)
+        })
+        await new Promise<void>((resolve, reject) => {
+          instance.once("error", reject)
+          instance.listen(0, "127.0.0.1", resolve)
+        })
+        return instance
+      }),
+      (instance) => Effect.sync(() => {
+        instance.close()
+        instance.closeAllConnections()
+      }),
+    )
+    const address = server.address()
+    if (!address || typeof address === "string") throw new Error("missing fixture port")
+    const raw = (name: string): PinnedArtifact.Artifact => ({
+      url: `http://127.0.0.1:${address.port}/${name}`,
+      integrity: f.sri(f.raw),
+      format: "raw",
+      entries: [{ from: name, to: "tool", executable: true }],
+    })
+    const target = path.join(f.installs, "refused")
+    yield* PinnedArtifact.install(path.join(f.installs, "recovered"), [raw("interrupted")])
+    expect(yield* refused(target, [raw("offline")])).toBe("download:network")
+    expect(yield* refused(target, [raw("unavailable")])).toBe("download:503")
+    expect(yield* refused(target, [{ ...raw("tampered"), integrity: f.sri(f.genuine) }])).toBe("integrity-mismatch")
+    expect(requests).toEqual(["/interrupted", "/interrupted", "/offline", "/offline", "/unavailable", "/tampered"])
+    expect(yield* f.leftovers()).toEqual(["recovered"])
   }), 30_000,
 )
 

@@ -2,12 +2,15 @@ export * as ReadTool from "./read"
 
 import { ToolFailure } from "@orchestra/llm"
 import path from "node:path"
-import { Effect, Layer, Schema } from "effect"
+import { Effect, Layer, Option, Schema } from "effect"
 import { makeLocationNode } from "../effect/app-node"
 import { FileSystem } from "../filesystem"
 import { Image } from "../image"
+import { Location } from "../location"
 import { LocationMutation } from "../location-mutation"
 import { PermissionV2 } from "../permission"
+import { SessionSchema } from "../session/schema"
+import { SessionStore } from "../session/store"
 import { ToolOutputStore } from "../tool-output-store"
 import { AbsolutePath } from "../schema"
 import { FileReads } from "./file-reads"
@@ -72,11 +75,13 @@ const layer = Layer.effectDiscard(
   Effect.gen(function* () {
     const tools = yield* Tools.Service
     const reader = yield* ReadToolFileSystem.Service
+    const location = yield* Location.Service
     const mutation = yield* LocationMutation.Service
     const image = yield* Image.Service
     const permission = yield* PermissionV2.Service
     const reads = yield* FileReads.Service
     const references = yield* ReadReferences.Service
+    const sessions = yield* SessionStore.Service
     const outputs = yield* ToolOutputStore.Service
     const symbols = yield* ReadSymbols.Service
     const formats = yield* ReadFormats.Service
@@ -109,13 +114,25 @@ const layer = Layer.effectDiscard(
                 message: 'Use path with optional offset/limit or one select, or copy a supplied ref alone. Do not combine select with offset.',
               }))
             const owner = { sessionID: context.sessionID, callID: context.toolCallID }
+            const validateOwner = (sessionID: string) => Effect.gen(function* () {
+              const recipient = yield* sessions.get(context.sessionID)
+              const contentOwner = yield* sessions.get(SessionSchema.ID.make(sessionID))
+              return !!recipient && !!contentOwner && !recipient.time.archived && !contentOwner.time.archived &&
+                SessionStore.matchesLocation(recipient, location) && SessionStore.matchesLocation(contentOwner, location)
+            })
+            const withOwner = (sessionID: string, load: Effect.Effect<string, ReadReferences.ReferenceError>) =>
+              SessionStore.withPlacement(sessions, SessionSchema.ID.make(sessionID), "read", Effect.gen(function* () {
+                if (!(yield* validateOwner(sessionID))) return yield* new ReadReferences.ReferenceError({ reason: "unavailable" })
+                return yield* load
+              })).pipe(Effect.flatMap((result) => Option.isSome(result)
+                ? Effect.succeed(result.value) : Effect.fail(new ReadReferences.ReferenceError({ reason: "unavailable" }))))
             const prepared = input.ref === undefined ? undefined
-              : yield* references.resolve(input.ref, context.sessionID)
+              : yield* references.resolve(input.ref, context.sessionID, validateOwner)
             const operation = prepared?.operation
             if (operation?.kind === "baseline")
               return yield* new ReadReferences.ReferenceError({ reason: "invalid-operation" })
             const baseline = input.select && "since" in input.select
-              ? yield* ReadBaselines.resolve(references, input.select.since, context.sessionID) : undefined
+              ? yield* ReadBaselines.resolve(references, input.select.since, context.sessionID, validateOwner) : undefined
             const requestedPath = operation?.source.resource ?? input.path!
             const source = {
               type: "tool" as const,
@@ -123,6 +140,22 @@ const layer = Layer.effectDiscard(
               callID: context.toolCallID,
             }
             const target = yield* mutation.resolve({ path: requestedPath, kind: "directory" })
+            if (operation && (target.canonical !== operation.source.canonical || target.resource !== operation.source.resource))
+              return yield* new ReadEvidence.RevisionError({ resource: operation.source.resource, reason: "source" })
+            if (baseline && (target.canonical !== baseline.operation.source.canonical ||
+              target.resource !== baseline.operation.source.resource))
+              return yield* new ReadBaselines.BaselineError({ reason: "belongs to another source" })
+            const revalidate = (requested: string, approved: LocationMutation.Target) => Effect.gen(function* () {
+              const changed = new ReadEvidence.RevisionError({ resource: approved.resource, reason: "source" })
+              const resolved = yield* mutation.resolve({ path: requested, kind: "directory" }).pipe(
+                Effect.catchTag("LocationMutation.PathError", () => Effect.fail(changed)),
+              )
+              if (resolved.canonical !== approved.canonical || resolved.resource !== approved.resource ||
+                resolved.externalDirectory?.directory !== approved.externalDirectory?.directory ||
+                (!approved.identity ? resolved.identity !== approved.identity
+                  : !resolved.identity || !LocationMutation.sameIdentity(approved.identity, resolved.identity)))
+                return yield* changed
+            })
             if (target.externalDirectory) {
               // A retained rendering keeps the external permission boundary of the acquired source.
               const directory = operation?.kind === "retained"
@@ -147,11 +180,6 @@ const layer = Layer.effectDiscard(
               agent: context.agent,
               source,
             })
-            if (operation && (target.canonical !== operation.source.canonical || target.resource !== operation.source.resource))
-              return yield* new ReadEvidence.RevisionError({ resource: operation.source.resource, reason: "source" })
-            if (baseline && (target.canonical !== baseline.operation.source.canonical ||
-              target.resource !== baseline.operation.source.resource))
-              return yield* new ReadBaselines.BaselineError({ reason: "belongs to another source" })
             const requestedSelect = operation?.requested.select ?? input.select
             if (requestedSelect && "git" in requestedSelect) {
               const { ReadFormatGit } = yield* Effect.promise(() => import("./read-format-git"))
@@ -187,17 +215,21 @@ const layer = Layer.effectDiscard(
               }
               yield* permission.assert({ action: name, resources: [storage.resource], save: ["*"],
                 sessionID: context.sessionID, agent: context.agent, source })
+              yield* revalidate(directory, storage)
             })
+            yield* revalidate(requestedPath, target)
             if (operation?.kind === "retained") {
               if (operation.source.gitCommonDir) yield* authorizeGitStorage(operation.source.gitCommonDir)
-              const retained = yield* references.load(operation.artifact)
+              if (operation.source.gitCommonDir) yield* revalidate(requestedPath, target)
+              const retained = yield* references.load(operation.artifact, withOwner)
+              yield* revalidate(requestedPath, target)
               const acquisition = yield* Effect.try({
                 try: () => ReadEvidence.restore(operation.evidence, retained),
                 catch: () => new ReadReferences.ReferenceError({ reason: "invalid-operation" }),
               })
               // A shared outer replay does not grant nested baseline capabilities to its recipient.
               const retainedBaseline = acquisition.baseline
-                ? yield* references.resolveBaseline(acquisition.baseline.id, owner.sessionID).pipe(
+                ? yield* references.resolveBaseline(acquisition.baseline.id, owner.sessionID, validateOwner).pipe(
                     Effect.as(acquisition.baseline),
                     Effect.catchTag("ReadTool.ReferenceError", () => Effect.succeed(undefined)),
                   )
@@ -236,19 +268,17 @@ const layer = Layer.effectDiscard(
               return presentation
             }
             const absolute = AbsolutePath.make(target.canonical)
-            const type = yield* reader.inspect(absolute)
+            const type = yield* reader.inspect(absolute, target)
             if (operation && type !== operation.source.kind)
               return yield* new ReadEvidence.RevisionError({ resource: target.resource, reason: "source" })
             if (baseline) {
               if (type !== "file") return yield* new ReadBaselines.BaselineError({ reason: "requires the original file" })
-              const before = yield* references.load(baseline.operation.artifact).pipe(
+              const before = yield* references.load(baseline.operation.artifact, withOwner).pipe(
                 Effect.mapError((error) => new ReadBaselines.BaselineError({ reason: error.reason })))
-              const content = yield* reader.read(absolute, target.resource, {}, maximum, "utf8")
+              const content = yield* reader.read(absolute, target.resource, {}, maximum, "utf8", undefined, target)
               const observed = ReadToolFileSystem.observation(content)
               if (!("encoding" in content) || content.encoding !== "utf8" || !observed?.acquisition)
                 return yield* new ReadToolFileSystem.BinaryFileError({ resource: target.resource })
-              if (observed.acquisition.source.canonical !== target.canonical)
-                return yield* new ReadEvidence.RevisionError({ resource: target.resource, reason: "source" })
               const changed = yield* ReadChanges.render({
                 id: baseline.ref, baseline: baseline.operation, before, symbols,
                 acquisition: { ...observed.acquisition, source: { ...observed.acquisition.source, resource: target.resource } },
@@ -275,13 +305,17 @@ const layer = Layer.effectDiscard(
                 return yield* new ToolFailure({ message: "Offset counts text lines or directory entries. Use explicit rows, cells or pages for this format." })
               const select = operation?.kind === "format" ? operation.select
                 : input.select && (ReadFormatSelect.isSelection(input.select) || "outline" in input.select) ? input.select : undefined
-              const gitPlacement = select && "git" in select ? yield* formats.gitPlacement(target.canonical) : undefined
+              const gitPlacement = select && "git" in select ? yield* formats.gitPlacement(target.canonical, target) : undefined
               const gitCommonDir = gitPlacement?.linked ? gitPlacement.commonDir : undefined
               if (operation && operation.source.gitCommonDir !== gitCommonDir)
                 return yield* new ReadEvidence.RevisionError({ resource: target.resource, reason: "source" })
-              if (gitCommonDir) yield* authorizeGitStorage(gitCommonDir)
+              if (gitCommonDir) {
+                yield* authorizeGitStorage(gitCommonDir)
+                yield* revalidate(requestedPath, target)
+              }
               const result = yield* formats.read({
-                path: target.canonical, canonical: target.canonical, resource: target.resource, select, gitPlacement,
+                path: target.canonical, canonical: target.canonical, resource: target.resource,
+                identity: target.identity, select, gitPlacement,
                 expected: operation?.kind === "format" ? operation.expected : undefined,
               })
               if (result.source.canonical !== target.canonical || result.source.kind !== type)
@@ -306,12 +340,10 @@ const layer = Layer.effectDiscard(
               operation?.kind === "span" || operation?.kind === "outline") {
               if (type !== "file")
                 return yield* new ToolFailure({ message: "Structural selection requires a file. Use path alone to list a directory." })
-              const content = yield* reader.read(absolute, target.resource, {}, maximum, "utf8", operation?.revision.digest)
+              const content = yield* reader.read(absolute, target.resource, {}, maximum, "utf8", operation?.revision.digest, target)
               const observed = ReadToolFileSystem.observation(content)
               if (!("encoding" in content) || content.encoding !== "utf8" || !observed?.acquisition)
                 return yield* new ReadToolFileSystem.BinaryFileError({ resource: target.resource })
-              if (observed.acquisition.source.canonical !== target.canonical)
-                return yield* new ReadEvidence.RevisionError({ resource: target.resource, reason: "source" })
               const selected = yield* ReadStructure.render({
                 path: target.resource,
                 acquisition: {
@@ -354,16 +386,15 @@ const layer = Layer.effectDiscard(
             if (operation && type === "file" && representation !== "text-lines" && representation !== "line-chunks")
               return yield* new ReadReferences.ReferenceError({ reason: "invalid-operation" })
             const content = type === "directory"
-              ? yield* reader.list(absolute, page)
+              ? yield* reader.list(absolute, page, target)
               : yield* reader.read(absolute, target.resource, page, maximum,
-                representation === "text-lines" || representation === "line-chunks" ? representation : undefined, operation?.revision.digest)
+                representation === "text-lines" || representation === "line-chunks" ? representation : undefined,
+                operation?.revision.digest, target)
             const observed = ReadToolFileSystem.observation(content)
             const acquisition = observed?.acquisition ? {
               ...observed.acquisition,
               source: { ...observed.acquisition.source, resource: target.resource },
             } : undefined
-            if (acquisition && acquisition.source.canonical !== target.canonical)
-              return yield* new ReadEvidence.RevisionError({ resource: target.resource, reason: "source" })
             if (operation) {
               if (!acquisition || acquisition.revision.kind !== "sha256")
                 return yield* new ReadEvidence.RevisionError({ resource: target.resource, reason: "unverified" })
@@ -521,5 +552,6 @@ export const node = makeLocationNode({
   deps: [
     ToolRegistry.node, ReadToolFileSystem.node, LocationMutation.node, Image.node,
     PermissionV2.node, FileReads.node, ReadReferences.node, ToolOutputStore.node, ReadSymbols.node, ReadFormats.node,
+    Location.node, SessionStore.node,
   ],
 })

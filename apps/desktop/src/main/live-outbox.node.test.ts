@@ -1,5 +1,5 @@
 import assert from "node:assert/strict"
-import { createHash } from "node:crypto"
+import { bytes, digest, receiptBytes, seed } from "./live-outbox-seed.fixture.ts"
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
@@ -14,10 +14,6 @@ const LIMIT = 64 * 1024 * 1024
 const SEGMENT = 256 * 1024
 const uuid = (index: number) => `00000000-0000-4000-8000-${index.toString(16).padStart(12, "0")}`
 const segment = (index: number, text = "retained café e\u0301") => ({ id: uuid(index), track: "me" as const, text, startMs: 0, endMs: 100 })
-const bytes = (value: unknown) => Buffer.byteLength(JSON.stringify(value), "utf8")
-const digest = (value: MeetingSegment) => createHash("sha256").update(JSON.stringify(value), "utf8").digest("hex")
-const receiptBytes = (recordID: string, item: MeetingSegment) => bytes({ recordID, segmentID: item.id, sha256: digest(item) })
-
 function refused(operation: () => unknown, reason?: OutboxErrorReason) {
   assert.throws(operation, (error: unknown) => {
     assert.ok(error instanceof OutboxError)
@@ -60,20 +56,6 @@ function fixture(t: TestContext) {
   }
   const confirmed = (): RemoteClosed => ({ target: record.target, meetingID: record.meeting.id, sessionID: record.meeting.sessionID, timeStarted: record.meeting.timeStarted, timeEnded: record.meeting.timeStarted + 1000 })
   return { root, filename, store, sql, open, input, record, usage, confirmed }
-}
-
-// The exact frozen SQL ports permit boundary setup in one real transaction, not 100000 fsynced public appends.
-function seed(sql: DatabaseSync, recordID: string, items: ReadonlyArray<MeetingSegment>, acknowledged = false) {
-  const receipt = sql.prepare("INSERT INTO outbox_receipt(id,record_id,sha256,body_bytes) VALUES(?,?,?,?)")
-  const pending = sql.prepare("INSERT INTO outbox_segment(record_id,id,body,body_bytes) VALUES(?,?,?,?)")
-  sql.exec("BEGIN IMMEDIATE")
-  try {
-    items.forEach((item) => {
-      receipt.run(item.id, recordID, digest(item), receiptBytes(recordID, item))
-      if (!acknowledged) pending.run(recordID, item.id, JSON.stringify(item), bytes(item))
-    })
-    sql.exec("COMMIT")
-  } catch (error) { sql.exec("ROLLBACK"); throw error }
 }
 
 function padded(index: number, size: number) {

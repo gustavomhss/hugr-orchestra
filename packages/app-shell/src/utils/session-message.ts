@@ -16,7 +16,9 @@ export function compareMessages(a: Pick<Message, "id" | "time">, b: Pick<Message
   return left < right ? -1 : left > right ? 1 : 0
 }
 
-export const messageKey = (message: Pick<Message, "id" | "time">) => message.time.created + message.id
+// Keep binary searches and timeline sorting chronological across timestamps of different digit lengths.
+export const messageKey = (message: Pick<Message, "id" | "time">) =>
+  String(message.time.created).padStart(16, "0") + message.id
 
 function record(value: unknown): value is Record<string, unknown> {
   return !!value && typeof value === "object" && !Array.isArray(value)

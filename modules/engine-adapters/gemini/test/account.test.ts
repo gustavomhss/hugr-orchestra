@@ -16,19 +16,28 @@ const run = (options: GeminiAccount.Options) => Effect.runPromise(GeminiAccount.
 
 async function fixture(version: string, usage: string, exit = 0) {
   const cwd = await mkdtemp(path.join(tmpdir(), "gemini-account-"))
-  const executable = path.join(cwd, "fixture-agy")
+  const executable = path.join(cwd, process.platform === "win32" ? "fixture-agy.exe" : "fixture-agy")
   const log = path.join(cwd, "calls")
   // No real account, environment key, vendor network or prompt. Only the two documented fixed queries.
-  await writeFile(executable, [
-    "#!/bin/sh",
-    'printf "%s\\n" "$*" >> "$FIXTURE_LOG"',
-    'case "$*" in',
-    '  --version) printf "%s\\n" "$FIXTURE_VERSION" ;;',
-    '  "usage --json") printf "%s\\n" "$FIXTURE_USAGE"; exit "$FIXTURE_EXIT" ;;',
-    '  *) exit 97 ;;',
-    'esac',
-  ].join("\n") + "\n")
-  await chmod(executable, 0o700)
+  if (process.platform === "win32") {
+    const built = await Bun.build({
+      entrypoints: [path.join(import.meta.dir, "fixture", "account.ts")],
+      target: "bun",
+      compile: { outfile: executable, autoloadDotenv: false, autoloadBunfig: false, autoloadPackageJson: false, autoloadTsconfig: false },
+    })
+    expect(built.success, built.logs.join("\n")).toBe(true)
+  } else {
+    await writeFile(executable, [
+      "#!/bin/sh",
+      'printf "%s\\n" "$*" >> "$FIXTURE_LOG"',
+      'case "$*" in',
+      '  --version) printf "%s\\n" "$FIXTURE_VERSION" ;;',
+      '  "usage --json") printf "%s\\n" "$FIXTURE_USAGE"; exit "$FIXTURE_EXIT" ;;',
+      '  *) exit 97 ;;',
+      'esac',
+    ].join("\n") + "\n")
+    await chmod(executable, 0o700)
+  }
   const options = { executable, cwd, env: { FIXTURE_LOG: log, FIXTURE_VERSION: version, FIXTURE_USAGE: usage, FIXTURE_EXIT: String(exit) } }
   return {
     options,
@@ -37,7 +46,7 @@ async function fixture(version: string, usage: string, exit = 0) {
   }
 }
 
-test.skipIf(process.platform !== "linux")("version and quota query are bounded observations, not authentication or subscription assertions", async () => {
+test.skipIf(process.platform !== "linux" && process.platform !== "win32")("version and quota query are bounded observations, not authentication or subscription assertions", async () => {
   expectSpawn(import.meta.path)
   await using f = await fixture("Antigravity CLI 1.5.22", '{"quota":[{"fixture":"not-public","remaining":42}]}')
   const result = await run(f.options)

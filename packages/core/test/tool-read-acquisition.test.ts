@@ -18,6 +18,39 @@ const fixture = Effect.gen(function* () {
 })
 
 describe("ReadToolFileSystem acquisition", () => {
+  it.effect("binds the acquired descriptor to the approved identity before reading bytes", () =>
+    Effect.gen(function* () {
+      const { fs, files, directory } = yield* fixture
+      const approved = path.join(directory, "approved.txt")
+      const other = path.join(directory, "other.txt")
+      yield* files.writeFileString(approved, "approved fixture")
+      yield* files.writeFileString(other, "different fixture")
+      const canonical = yield* files.realPath(approved)
+      const scope = { resource: "approved.txt", identity: yield* files.stat(canonical) }
+
+      const stable = yield* ReadToolFileSystem.read(fs, canonical, scope.resource, {}, undefined, undefined, undefined, scope)
+      expect(stable.content).toBe("approved fixture")
+
+      let reads = 0
+      const mismatched = FSUtil.Service.of({
+        ...fs,
+        open: (_file, options) => fs.open(other, options).pipe(Effect.map((opened) => {
+          const readAlloc = opened.readAlloc.bind(opened)
+          return Object.assign(opened, {
+            readAlloc: (size: Parameters<typeof opened.readAlloc>[0]) => Effect.sync(() => { reads++ }).pipe(
+              Effect.andThen(readAlloc(size)),
+            ),
+          })
+        })),
+      })
+      const refused = yield* ReadToolFileSystem.read(mismatched, canonical, scope.resource, {}, undefined, undefined, undefined, scope)
+        .pipe(Effect.flip)
+      expect(refused).toBeInstanceOf(ReadEvidence.RevisionError)
+      expect(refused).toMatchObject({ reason: "source", resource: scope.resource })
+      expect(reads).toBe(0)
+    }),
+  )
+
   it.effect("checks the expected acquisition before offset, binary and encoding errors", () =>
     Effect.gen(function* () {
       const { fs, files, directory } = yield* fixture

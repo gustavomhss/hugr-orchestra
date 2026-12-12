@@ -1,7 +1,7 @@
 import path from "node:path"
 import fs from "node:fs/promises"
 import { describe, expect } from "bun:test"
-import { DateTime, Effect, Exit, Layer, Schema } from "effect"
+import { DateTime, Deferred, Effect, Exit, Fiber, Layer, Option, Schema } from "effect"
 import { adjust } from "effect/testing/TestClock"
 import { Config } from "@orchestra/core/config"
 import { ConfigToolOutput } from "@orchestra/core/config/tool-output"
@@ -14,6 +14,7 @@ import { PermissionV2 } from "@orchestra/core/permission"
 import { Project } from "@orchestra/core/project"
 import { AbsolutePath } from "@orchestra/core/schema"
 import { SessionSchema } from "@orchestra/core/session/schema"
+import { SessionStore } from "@orchestra/core/session/store"
 import { ToolOutputStore } from "@orchestra/core/tool-output-store"
 import { FileReads } from "../src/tool/file-reads"
 import { ReadReferences } from "../src/tool/read-references"
@@ -141,6 +142,74 @@ describe("explicit read evidence handoffs", () => {
     })),
   )
 
+  it.live("rechecks both placements after a handoff, including recipient-owned replay continuations and baselines", () =>
+    withTools((f) => Effect.gen(function* () {
+      yield* Effect.promise(() => Bun.write(path.join(f.root, "source.txt"), "original row 😀 0123456789\n".repeat(80)))
+      const first = yield* settleTool(f.registry, call({ path: "source.txt" }, "first"))
+      const initial = Schema.decodeUnknownSync(Navigation)(first.output?.structured).read
+      const replay = initial.replay!.ref
+      const baseline = initial.baseline!.id
+      expect((yield* handoff(f, parent, child, replay + " " + baseline)).shared).toEqual([replay, baseline])
+      const firstPage = yield* settleTool(f.registry, call({ ref: replay }, "shared-first", child))
+      expect(firstPage.result.type).toBe("text")
+      const next = Schema.decodeUnknownSync(Navigation)(firstPage.output?.structured).read.next!.ref
+      const originalParent = f.sessions.get(parent)!
+      const originalChild = f.sessions.get(child)!
+      const loads = f.controls.loads
+
+      f.sessions.set(parent, { ...originalParent, location: { directory: AbsolutePath.make(f.root + "-moved") } })
+      expect((yield* settleTool(f.registry, call({ ref: next }, "owner-moved", child))).result.type).toBe("error")
+      expect((yield* settleTool(f.registry, call({ path: "source.txt", select: { since: baseline } }, "baseline-owner-moved", child))).result.type).toBe("error")
+      expect(f.controls.loads).toBe(loads)
+      f.sessions.set(parent, originalParent)
+      f.sessions.set(child, { ...originalChild, projectID: Project.ID.make("another-project") })
+      expect((yield* settleTool(f.registry, call({ ref: replay }, "recipient-moved", child))).result.type).toBe("error")
+      expect(f.controls.loads).toBe(loads)
+      f.sessions.set(child, originalChild)
+      expect((yield* settleTool(f.registry, call({ ref: next }, "restored", child))).result.type).toBe("text")
+      expect((yield* settleTool(f.registry, call({ path: "source.txt", select: { since: baseline } }, "baseline-restored", child))).result.type).toBe("text")
+    })),
+  )
+
+  it.live("rechecks the shared owner after pending permission and holds its placement while loading", () =>
+    withTools((f) => Effect.gen(function* () {
+      yield* Effect.promise(() => Bun.write(path.join(f.root, "source.txt"), "original row 😀 0123456789\n".repeat(80)))
+      const first = yield* settleTool(f.registry, call({ path: "source.txt" }, "first"))
+      const initial = Schema.decodeUnknownSync(Navigation)(first.output?.structured).read
+      const replay = initial.replay!.ref
+      const baseline = initial.baseline!.id
+      yield* handoff(f, parent, child, replay + " " + baseline)
+      const originalParent = f.sessions.get(parent)!
+      for (const input of [{ ref: replay }, { path: "source.txt", select: { since: baseline } }]) {
+        const entered = yield* Deferred.make<void>()
+        const release = yield* Deferred.make<void>()
+        f.controls.holdPermission = { entered, release }
+        const loads = f.controls.loads
+        const pending = yield* settleTool(f.registry, call(input, "pending-permission", child)).pipe(
+          Effect.forkChild({ startImmediately: true }),
+        )
+        yield* Deferred.await(entered)
+        f.sessions.set(parent, { ...originalParent, location: { directory: AbsolutePath.make(f.root + "-moved") } })
+        yield* Deferred.succeed(release, undefined)
+        expect((yield* Fiber.join(pending)).result.type).toBe("error")
+        expect(f.controls.loads).toBe(loads)
+        f.sessions.set(parent, originalParent)
+        f.controls.holdPermission = undefined
+      }
+      const entered = yield* Deferred.make<void>()
+      const release = yield* Deferred.make<void>()
+      f.controls.holdLoad = { entered, release }
+      const pending = yield* settleTool(f.registry, call({ ref: replay }, "held-load", child)).pipe(
+        Effect.forkChild({ startImmediately: true }),
+      )
+      yield* Deferred.await(entered)
+      expect(Option.isNone(yield* SessionStore.withPlacement(f.store, parent, "move", Effect.void))).toBe(true)
+      yield* Deferred.succeed(release, undefined)
+      expect((yield* Fiber.join(pending)).result.type).toBe("text")
+      expect(Option.isSome(yield* SessionStore.withPlacement(f.store, parent, "move", Effect.void))).toBe(true)
+    })),
+  )
+
   it.live("refuses unrelated sessions and another workspace even when a token is known", () =>
     withTools((f) => Effect.gen(function* () {
       yield* Effect.promise(() => Bun.write(path.join(f.root, "pages.txt"), "one\ntwo"))
@@ -154,7 +223,11 @@ describe("explicit read evidence handoffs", () => {
         directory: f.root, workspaceID: "wrk_read_other",
       }) })
       expect((yield* handoff(f, parent, child, ref)).shared).toEqual([])
+      f.sessions.set(child, { ...f.sessions.get(child)!, location: { directory: AbsolutePath.make(f.root) },
+        projectID: Project.ID.make("another-project") })
+      expect((yield* handoff(f, parent, child, ref)).shared).toEqual([])
       f.sessions.set(child, { ...f.sessions.get(child)!, location: { directory: AbsolutePath.make(f.root) }, parentID: parent,
+        projectID: Project.ID.global,
         time: { ...f.sessions.get(child)!.time, archived: DateTime.makeUnsafe(1) },
       })
       expect((yield* handoff(f, parent, child, ref)).shared).toEqual([])
@@ -218,11 +291,19 @@ describe("explicit read evidence handoffs", () => {
   )
 })
 
-type Controls = { limits: { maxLines: number; maxBytes: number }; loads: number; denied?: string; deniedExternal?: string }
+type Controls = {
+  limits: { maxLines: number; maxBytes: number }
+  loads: number
+  denied?: string
+  deniedExternal?: string
+  holdPermission?: { entered: Deferred.Deferred<void>; release: Deferred.Deferred<void> }
+  holdLoad?: { entered: Deferred.Deferred<void>; release: Deferred.Deferred<void> }
+}
 type Fixture = {
   root: string
   registry: ToolRegistry.Interface
   refs: ReadReferences.Interface
+  store: SessionStore.Interface
   requests: PermissionV2.AssertInput[]
   controls: Controls
   sessions: Map<SessionSchema.ID, SessionSchema.Info>
@@ -233,7 +314,7 @@ function handoff(f: Fixture, from: SessionSchema.ID, to: SessionSchema.ID, text:
     const current = ReadReferences.invocation({ sessionID: parent, callID: "handoff" })
     const result = yield* ReadSharing.transfer({
       references: f.refs, sessions: { get: (id) => Effect.succeed(f.sessions.get(id)) },
-      location: { directory: AbsolutePath.make(f.root) }, from, to, text,
+      location: location({ directory: AbsolutePath.make(f.root) }), from, to, text,
     }).pipe(Effect.provideService(ReadReferences.CurrentInvocation, current))
     yield* f.refs.finish(current, true)
     return result
@@ -265,6 +346,10 @@ function withTools<A, E, R>(body: (fixture: Fixture) => Effect.Effect<A, E, R>) 
         evaluate: () => Effect.die("unused"), authorize: () => Effect.die("unused"), askExplicit: () => Effect.die("unused"),
         assert: (input) => Effect.gen(function* () {
           requests.push(input)
+          if (input.action === "read" && input.sessionID === child && controls.holdPermission) {
+            yield* Deferred.succeed(controls.holdPermission.entered, undefined)
+            yield* Deferred.await(controls.holdPermission.release)
+          }
           if ((input.action === "read" && input.sessionID === controls.denied) ||
             (input.action === "external_directory" && input.resources[0] === controls.deniedExternal))
             return yield* new PermissionV2.BlockedError({ rules: [{ action: input.action, resource: "*", effect: "deny" }] })
@@ -281,17 +366,28 @@ function withTools<A, E, R>(body: (fixture: Fixture) => Effect.Effect<A, E, R>) 
           if (input.toolCallID === "first") controls.limits = { maxLines: 8, maxBytes: 1_024 }
           return yield* real.bound(input)
         }),
-        load: (handle) => Effect.gen(function* () { controls.loads++; return yield* real.load(handle) }),
+        load: (handle) => Effect.gen(function* () {
+          controls.loads++
+          if (controls.holdLoad) {
+            yield* Deferred.succeed(controls.holdLoad.entered, undefined)
+            yield* Deferred.await(controls.holdLoad.release)
+          }
+          return yield* real.load(handle)
+        }),
       })
     })).pipe(Layer.provide(AppNodeBuilder.build(ToolOutputStore.node, replacements)))
+    const sessionStore = Layer.effect(SessionStore.Service, Effect.gen(function* () {
+      const real = yield* SessionStore.Service
+      return SessionStore.Service.of({ ...real, get: (id) => Effect.succeed(sessions.get(id)) })
+    })).pipe(Layer.provide(AppNodeBuilder.build(SessionStore.node, replacements)))
     return Effect.gen(function* () {
       return yield* body({
-        root: tmp.path, registry: yield* ToolRegistry.Service, refs: yield* ReadReferences.Service,
+        root: tmp.path, registry: yield* ToolRegistry.Service, refs: yield* ReadReferences.Service, store: yield* SessionStore.Service,
         controls, requests, sessions,
       })
     }).pipe(Effect.provide(AppNodeBuilder.build(LayerNode.group([
       ToolRegistry.node, ToolRegistry.toolsNode, ReadReferences.node, ToolOutputStore.node,
-      FileReads.node, LocationMutation.node, ReadTool.node,
-    ]), [...replacements, [ToolOutputStore.node, outputs]])))
+      FileReads.node, LocationMutation.node, ReadTool.node, SessionStore.node,
+    ]), [...replacements, [ToolOutputStore.node, outputs], [SessionStore.node, sessionStore]])))
   }, (tmp) => Effect.promise(() => tmp[Symbol.asyncDispose]()))
 }

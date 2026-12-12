@@ -148,10 +148,13 @@ export interface Interface {
   /** Stage a host-only handoff for this invocation. ReadSharing validates the Session relationship first. */
   readonly share: (ref: string, fromSessionID: string, toSessionID: string) => Effect.Effect<void, ReferenceError>
   /** Metadata only. Reauthorize the original source before loading content or executing the operation. */
-  readonly resolve: (ref: string, sessionID: string) => Effect.Effect<Resolved, ReferenceError>
-  readonly resolveBaseline: (id: string, sessionID: string) => Effect.Effect<Resolved & { operation: BaselineOperation }, ReferenceError>
+  readonly resolve: (ref: string, sessionID: string, validateOwner?: (sessionID: string) => Effect.Effect<boolean>) => Effect.Effect<Resolved, ReferenceError>
+  readonly resolveBaseline: (id: string, sessionID: string, validateOwner?: (sessionID: string) => Effect.Effect<boolean>) => Effect.Effect<Resolved & { operation: BaselineOperation }, ReferenceError>
   /** Called after source authorization; validates the immutable artifact during bounded acquisition. */
-  readonly load: (artifact: ToolOutputStore.RetainedArtifact) => Effect.Effect<string, ReferenceError>
+  readonly load: (
+    artifact: ToolOutputStore.RetainedArtifact,
+    withOwner?: (sessionID: string, load: Effect.Effect<string, ReferenceError>) => Effect.Effect<string, ReferenceError>,
+  ) => Effect.Effect<string, ReferenceError>
   readonly finish: (current: Invocation, succeeded: boolean) => Effect.Effect<void>
   readonly cleanup: () => Effect.Effect<void>
 }
@@ -364,7 +367,9 @@ const layer = Layer.effect(
       return ref
     })
 
-    const resolveEntry = Effect.fn("ReadReferences.resolveEntry")(function* (ref: string, sessionID: string, baseline: boolean) {
+    const resolveEntry = Effect.fn("ReadReferences.resolveEntry")(function* (
+      ref: string, sessionID: string, baseline: boolean, validateOwner?: (sessionID: string) => Effect.Effect<boolean>,
+    ) {
       if (!(baseline ? /^readbase_[a-f0-9]{32}$/ : /^readref_[a-f0-9]{32}$/).test(ref)) return yield* new ReferenceError({ reason: "malformed" })
       const entry = references.get(ref)
       const current = yield* CurrentInvocation
@@ -381,6 +386,11 @@ const layer = Layer.effect(
           Effect.timeoutOrElse({ duration: remaining, orElse: () => new ReferenceError({ reason: "unavailable" }) }),
         )
       }
+      const contentOwner = entry.artifact ? artifacts.get(entry.artifact)?.sessionID : entry.owner.sessionID
+      // Metadata-only inspection has no invocation and cannot pin/load an artifact. Actual shared use must validate placement.
+      if (!contentOwner || (contentOwner !== sessionID &&
+        ((current && !validateOwner) || (validateOwner && !(yield* validateOwner(contentOwner))))))
+        return yield* new ReferenceError({ reason: "unavailable" })
       const now = yield* Clock.currentTimeMillis
       if (current?.closed || references.get(ref) !== entry)
         return yield* new ReferenceError({ reason: "unavailable" })
@@ -394,7 +404,6 @@ const layer = Layer.effect(
           pinArtifact(current, artifact)
         }
       }
-      const contentOwner = entry.artifact ? artifacts.get(entry.artifact)?.sessionID : entry.owner.sessionID
       return Object.freeze({
         ref, operation: entry.operation, expiresAt: entry.expiresAt,
         ...(contentOwner !== sessionID ? { shared: true as const } : {}),
@@ -423,20 +432,29 @@ const layer = Layer.effect(
       pending(current).grants.add(grant)
     })
 
-    const resolve = (ref: string, sessionID: string) => resolveEntry(ref, sessionID, false)
-    const resolveBaseline = Effect.fn("ReadReferences.resolveBaseline")(function* (id: string, sessionID: string) {
-      const resolved = yield* resolveEntry(id, sessionID, true)
+    const resolve = (ref: string, sessionID: string, validateOwner?: (sessionID: string) => Effect.Effect<boolean>) =>
+      resolveEntry(ref, sessionID, false, validateOwner)
+    const resolveBaseline = Effect.fn("ReadReferences.resolveBaseline")(function* (
+      id: string, sessionID: string, validateOwner?: (sessionID: string) => Effect.Effect<boolean>,
+    ) {
+      const resolved = yield* resolveEntry(id, sessionID, true, validateOwner)
       if (resolved.operation.kind !== "baseline") return yield* new ReferenceError({ reason: "invalid-operation" })
       return { ...resolved, operation: resolved.operation }
     })
 
-    const load = Effect.fn("ReadReferences.load")(function* (handle: ToolOutputStore.RetainedArtifact) {
+    const load = Effect.fn("ReadReferences.load")(function* (
+      handle: ToolOutputStore.RetainedArtifact,
+      withOwner?: (sessionID: string, load: Effect.Effect<string, ReferenceError>) => Effect.Effect<string, ReferenceError>,
+    ) {
       const current = yield* requireInvocation()
       const artifact = artifactOf(handle)
       if (!artifact || !canUseArtifact(current, artifact))
         return yield* new ReferenceError({ reason: "artifact" })
       pinArtifact(current, artifact)
-      return yield* store.load(handle).pipe(Effect.mapError(() => new ReferenceError({ reason: "artifact" })))
+      const read = store.load(handle).pipe(Effect.mapError(() => new ReferenceError({ reason: "artifact" })))
+      if (artifact.sessionID === current.sessionID) return yield* read
+      if (!withOwner) return yield* new ReferenceError({ reason: "unavailable" })
+      return yield* withOwner(artifact.sessionID, read)
     })
 
     const finish = (current: Invocation, succeeded: boolean) => Effect.uninterruptible(Effect.gen(function* () {
