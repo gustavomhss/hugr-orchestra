@@ -1,5 +1,6 @@
 import { base64Encode } from "@orchestra/core/util/encode"
 import { expect, test, type Locator } from "@playwright/test"
+import { createPersistentEventStream } from "../performance/timeline/persistent-event-stream"
 import { expectSessionTitle } from "../utils/waits"
 import {
   build,
@@ -319,33 +320,48 @@ test("route disposal closes governance when the session leaves for Home", async 
   page.on("request", (request) => {
     if (request.isNavigationRequest() && request.frame() === page.mainFrame()) documents.push(request.url())
   })
-  await page.goto(`/server/${base64Encode(server)}/session/${sessionID}`)
-  await expectSessionTitle(page, title)
-  await expandAdvanced(page)
-  await page
-    .locator('[data-component="orchestra-sidebar"]')
-    .getByRole("button", { name: "Maestro", exact: true })
-    .click()
-  const dialog = page.getByRole("region", { name: "Maestro", exact: true })
-  await openView(dialog, "Decision history")
-  await dialog.locator('[data-kind="presentation"]').getByText("Record details", { exact: true }).click()
-  await expect(dialog.locator('[data-kind="presentation"]')).toContainText("apr_1")
+  // An EOF from the short mock makes the SDK repeatedly bootstrap the session while the route is mounting.
+  const events = await createPersistentEventStream()
+  try {
+    await page.route(
+      (url) => url.origin === server && url.pathname === "/api/event",
+      (route) => route.continue({ url: `${events.origin}/api/event${new URL(route.request().url()).search}` }),
+    )
+    await page.goto(`/server/${base64Encode(server)}/session/${sessionID}`)
+    await expectSessionTitle(page, title)
+    await expandAdvanced(page)
+    await page
+      .locator('[data-component="orchestra-sidebar"]')
+      .getByRole("button", { name: "Maestro", exact: true })
+      .click()
+    const dialog = page.getByRole("region", { name: "Maestro", exact: true })
+    await openView(dialog, "Decision history")
+    await dialog.locator('[data-kind="presentation"]').getByText("Record details", { exact: true }).click()
+    await expect(dialog.locator('[data-kind="presentation"]')).toContainText("apr_1")
 
-  // The application navigation remains available from the workspace.
-  await page.locator('[data-component="orchestra-sidebar"]').getByRole("button", { name: "Home", exact: true }).click()
-  await expect(page).toHaveURL(/\/$/)
-  await expect(dialog).toHaveCount(0)
-  await expect(page.locator('[data-component="dialog-overlay"]')).toHaveCount(0)
-  await expect(
-    page.locator('[data-component="orchestra-sidebar"]').getByRole("button", { name: "Home", exact: true }),
-  ).toHaveAttribute("aria-current", "page")
-  expect(documents).toHaveLength(1)
-  await expandAdvanced(page)
-  await page
-    .locator('[data-component="orchestra-sidebar"]')
-    .getByRole("button", { name: "Maestro", exact: true })
-    .click()
-  await expect(dialog).toContainText("Open a conversation to inspect its work, plans and recorded decisions.")
+    // The application navigation remains available from the workspace.
+    await page.locator('[data-component="orchestra-sidebar"]').getByRole("button", { name: "Home", exact: true }).click()
+    await expect(page).toHaveURL(/\/$/)
+    await expect(dialog).toHaveCount(0)
+    await expect(page.locator('[data-component="dialog-overlay"]')).toHaveCount(0)
+    await expect(
+      page.locator('[data-component="orchestra-sidebar"]').getByRole("button", { name: "Home", exact: true }),
+    ).toHaveAttribute("aria-current", "page")
+    expect(documents).toHaveLength(1)
+    await expandAdvanced(page)
+    await page
+      .locator('[data-component="orchestra-sidebar"]')
+      .getByRole("button", { name: "Maestro", exact: true })
+      .click()
+    await expect(dialog).toContainText("Open a conversation to inspect its work, plans and recorded decisions.")
+    events.assertSingleConnection()
+  } finally {
+    try {
+      await page.close()
+    } finally {
+      await events.close()
+    }
+  }
 })
 
 test("cross-server remount closes old governance even when the session ID is reused", async ({ page }) => {
