@@ -1,0 +1,74 @@
+{
+  "schema": "genesis.public-evidence-delivery-completion/v1",
+  "recorded_at_utc": "2026-12-12T01:48:12.972825+00:00",
+  "execution_id": "gene11-continuation",
+  "unit": "B1.01-CONTRACT-IDENTITIES",
+  "freeze_commit": "4bec78bc567e4b1afff04c7a41ebf60f16b7e448",
+  "status": "THREE_BLOCKS_ACKNOWLEDGED_BY_BOTH_SEPARATE_FIM_SENT_BOTH_AUTHOR_RESPONSES_PRESERVED",
+  "messages": [
+    {
+      "file": "block-001-message.txt",
+      "bytes": 22741,
+      "sha256": "9bfe19b72560e3344c4671ecffb20bd16873e6b708b383519d2a8a262afbfe6d",
+      "identity_scope": "Local representation of message content used for manual tool transport; not a host payload hash."
+    },
+    {
+      "file": "block-002-message.txt",
+      "bytes": 22944,
+      "sha256": "16800b7f812f216f5b8bfbc3b6486bfa111321f9eec10e4d35ffdec783b9ff1e",
+      "identity_scope": "Local representation of message content used for manual tool transport; not a host payload hash."
+    },
+    {
+      "file": "block-003-message.txt",
+      "bytes": 9555,
+      "sha256": "e77ed2b0373e243362dbe9c0da48f33f2c5469aecdb5d9785a90cf6754c70199",
+      "identity_scope": "Local representation of message content used for manual tool transport; not a host payload hash."
+    },
+    {
+      "file": "fim-message.txt",
+      "bytes": 841,
+      "sha256": "95428783cced411997de50bc22e33acc8c9a008e9e94ce292b64821e3ae73a1f",
+      "identity_scope": "Local representation of message content used for manual tool transport; not a host payload hash."
+    }
+  ],
+  "block_acknowledgments": "acknowledgments-complete.json",
+  "block_calls": "send-events.json",
+  "separate_fim_calls": "fim-events.json",
+  "responses": [
+    {
+      "reviewer": "/root/gene11_admit_j1",
+      "original_file": "j1-response-original.md",
+      "original_bytes": 21921,
+      "original_sha256": "daefdcfc0fb48df61ed9e733f94bbb739b0e7255ea8ccaa8da7e5a9f54cbc015",
+      "original_preserved_without_rewrite": true,
+      "author_response_source": "Original final response received and written verbatim by /root; independently visible through collaboration.list_agents completed status.",
+      "schema_valid": true,
+      "response_mode": "SUBSCOPE_REVIEW",
+      "observations": 11,
+      "evidence_requests": 9,
+      "criterion_cell_decisions": 0
+    },
+    {
+      "reviewer": "/root/gene11_admit_j2",
+      "original_file": "j2-response-original.md",
+      "original_bytes": 21021,
+      "original_sha256": "01015af58bc8d7a2947c8b6350ca99eb408428b0a7a96b4397f4a7882bed78ca",
+      "original_preserved_without_rewrite": true,
+      "author_response_source": "Original final response received and written verbatim by /root; independently visible through collaboration.list_agents completed status.",
+      "schema_valid": true,
+      "response_mode": "SUBSCOPE_REVIEW",
+      "observations": 10,
+      "evidence_requests": 7,
+      "criterion_cell_decisions": 0
+    }
+  ],
+  "no_current_peer_response_forwarded": true,
+  "no_detected_transcription_error": true,
+  "host_payload_or_byte_read_attestation": false,
+  "literal_source_hashes_are_not_host_receipts": true,
+  "new_criterion_cells": 0,
+  "runtime_admissions": 0,
+  "consumers": 0,
+  "final_obligations": "ALL_51_PENDING_FINAL_EVIDENCE",
+  "validation_scope": "JSON/schema and response identities only; no semantic decision or product/runtime execution."
+}

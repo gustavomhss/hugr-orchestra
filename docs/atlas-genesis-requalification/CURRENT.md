@@ -1,3 +1,17 @@
+# Gene11 — primeira unidade revisada; entrega das fontes em andamento
+
+A nova dupla concluiu B1.01 após receber os mesmos três blocos e o FIM separado. Os textos autorais integrais estão preservados em `review-121-evaluation/gene11-continuation/public-delivery/unit-01/`: J1 e J2 responderam `SUBSCOPE_REVIEW`, com zero células ADMIT decididas. Os dois distinguem contrato normativo, identificadores declarados e evidência efetivamente recebida; seus pedidos de fontes continuam abertos. Nenhuma resposta foi encaminhada ao outro juiz.
+
+O plano existente foi preservado integralmente em seis partes no commit `94df8b10347562e0c2953d829066b1e90adefb31`. O custodiante iniciou sua entrega; este snapshot não afirma conclusão do transporte. A unidade seguinte, estado/admissão/leitor, está congelada em `51ea00880f4337239778ffcc5b756d58f41b416d`, com 13 fontes literais e quatro blocos. Os demais grupos de portas estão preparados em unidades finitas, com intervalos e omissões explícitos, sem execução de produto.
+
+O guard Linux passou no checkout exato `4bec78bc567e4b1afff04c7a41ebf60f16b7e448`: run 48913902164, job 150435927964, 78 regras, 616 caminhos, zero gates, quatro avisos e zero erros. Os avisos e seus limites constam do recibo em `gene11-continuation/ci/4bec78/`. Esse resultado não se estende automaticamente aos commits posteriores.
+
+A revisão mantém o mesmo candidato E e os mesmos critérios. O próximo passo é concluir as entregas e obter decisões reais dos dois revisores para os quatro critérios e nove entradas. Ainda não há admissão, execução de consumidores ou satisfação das 51 obrigações finais. Sem PR, merge ou ativação de produção.
+
+O estado operacional detalhado está em `review-121-evaluation/gene11-continuation/execution-state.json`. O histórico abaixo permanece integral.
+
+---
+
 # Gene11 — evidências recuperadas; nova revisão independente preparada
 
 O suplemento pendente da sessão anterior foi congelado em `d91404cfda86e28f2233a0673517f737591b2af0`: 28 arquivos, 97 seções literais e 75 blocos. O packet e CURRENT foram relidos no GitHub e seus blobs correspondem às identidades locais conferidas. Os dois REQUEST_EVIDENCE anteriores permanecem preservados e nenhuma aprovação é inferida desse registro.

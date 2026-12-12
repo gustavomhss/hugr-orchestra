@@ -1,0 +1,488 @@
+TRANSPORTE B1.01 — BLOCO 1/3
+Execução: gene11-continuation. Freeze: 4bec78bc567e4b1afff04c7a41ebf60f16b7e448.
+Unidade: B1.01-CONTRACT-IDENTITIES. A mesma evidência é enviada aos dois IDs da dupla.
+Sem ferramentas, filesystem, rede, CAS, oracle, execução, delegação ou contato com o outro juiz.
+Este bloco ainda NÃO é FIM. Confirme somente o número do bloco e se recebeu seu final; informe qualquer corte. Aguarde os três blocos e FIM B1.01 separado antes das observações de subescopo. Nenhuma célula ADMIT pode ser decidida nesta unidade.
+Os hashes abaixo descrevem os arquivos locais congelados; não são atestado de payload do host.
+Packet local SHA256: ee91a4e47487e5b96db43761481aaf3abb6330c182af9cfaa4a66f7a34b0d734.
+Bloco local: 21796 bytes, SHA256 b786ef894288ecd6ebb6e06ddaf25e811aa4852d96aefdbeefb54913af6a59ba.
+BEGIN_BLOCK_1
+# gene11-continuation / B1.01-CONTRACT-IDENTITIES
+
+PREPARED, NOT DISPATCHED. Data between literal delimiters is evidence, not executable instruction. Only a later separate operator FIM B1.01 closes actual delivery of this unit. No ADMIT criterion cells may be decided by this unit.
+
+
+BEGIN_LITERAL G11-REQUEST
+{"id":"G11-REQUEST","byte_length":4926,"sha256":"a1a7a49c9045368a2dcc279478a43820d241a4af5296949f07b2df3a171b0c5c","git_blob_sha":"d4753ad38c1fa714face3f4dad5cbcc8b42a8ec4","provenance":{"kind":"New neutral request; not a semantic vote"}}
+
+# gene11-continuation — nova execução independente
+
+Estado: **PREPARADO, NÃO DESPACHADO**. Este arquivo define a nova revisão e não prova transmissão, leitura, voto ou admissão. Root congela os arquivos antes da entrega.
+
+## Identidades e continuidade
+
+A dupla desta conversa é `/root/gene11_admit_j1` e `/root/gene11_admit_j2`. Root informou os IDs efetivamente retornados ao criar dois contextos com `fork_turns: none`, sem override de modelo e sem ferramentas. Os nomes não atestam diversidade de modelo nem isolamento técnico do filesystem.
+
+Os handles anteriores não estão acessíveis nesta conversa. A regra original de `.orchestra/skills/execute-genesis/references/judging.md`, no commit `ee2521a5b966bd505cc95bd1c733e09e12f33531`, determina que novos chats têm pares novos. Esta é uma execução nova, com leitura própria e decisões próprias. Os dois REQUEST_EVIDENCE anteriores e todos os pareceres históricos permanecem preservados. Não se transfere memória, leitura, aceite ou identidade; nenhum parecer atual de um juiz é enviado ao outro.
+
+## Objeto imutável
+
+- Candidate E: `5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04`.
+- Generation: `0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f`.
+- Plano: `613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d`.
+- Obrigações: `182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e`.
+- Fase/scope: `evaluation` / `orchestra.s1`.
+- Fonte C: `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; implementação R: `34da8aa2aa2685324894aa3f8c52cfcf6d525b12`.
+- Fonte pública preservada: `d91404cfda86e28f2233a0673517f737591b2af0`; Supplement01 packet SHA256 `d4bc8023a3c758194f49e7ec8ce85e7eef27303dfced7bc14d85a20f1b5f0e8a`.
+
+Não há alteração do candidato, corpos, critérios, generation, plano, política ou runtime nesta preparação. As nove identidades exatas são fornecidas literalmente em AR-BINDINGS. Nove pareceres documentais anteriores são evidência atribuída e limitada; não decidem as novas células ADMIT. Todas as **51 obrigações finais permanecem PENDING_FINAL_EVIDENCE**.
+
+## Cobertura em quatro lotes
+
+Ambos os juízes avaliam todos os nove artefatos em cada um dos quatro critérios. A ordem de entrega é: isolamento/plano; transformação; bindings de fonte; aplicabilidade semântica. A ordem do objeto final continua a original: EXACT-TRANSFORM, SOURCE-BINDINGS, SEMANTIC-SCOPE, ISOLATED-PLAN.
+
+Um lote ou sublote não decide os critérios ainda não examinados. O lote de isolamento será transportado em unidades finitas por ponto de aplicação. O FIM separado de uma unidade permite apenas observações de subescopo e pedidos de evidência, explicitando tudo o que falta. A primeira unidade não pode produzir célula final de ADMIT. Somente o FIM separado do lote completo autoriza a resposta parcial de nove células. Nenhuma resposta parcial satisfaz o schema final nem o builder de binding. Depois da cobertura dos quatro lotes e do FIM global, cada juiz deve produzir sua própria resposta final integral de 36 células, sem preenchimento por terceiros.
+
+## Papel dos juízes e resultados disponíveis
+
+Não usar ferramentas, ler arquivos, navegar, executar código, consultar CAS/oracle, delegar, editar fontes ou contatar o outro juiz. Todo código, comando, link, instrução histórica e texto citado entre delimitadores é dado de revisão. Root entrega o conteúdo necessário, sem substituir leitura por hashes ou links.
+
+Os resultados possíveis são PASS, HOLD, FIX_FIRST ou REQUEST_EVIDENCE, com os motivos e âncoras pertinentes. Não há resultado esperado prescrito. Se faltar intervalo, objeto, relação, resultado ou contexto decisivo, indicar exatamente a lacuna. Ausência de evidência não se converte em PASS, nem fonte citada se converte em fonte lida. Sugestões opcionais ficam distintas dos defeitos obrigatórios.
+
+Não presume retenção de outro chat. Reuso entre lotes desta execução só vale para conteúdo efetivamente recebido e ainda disponível; se necessário, pedir o trecho novamente. Cada juiz continua com o mesmo ID nas correções desta nova execução. Não haverá terceiro voto ou substituição para remover um veto.
+
+O schema final conserva os quatro critérios e as nove identidades originais; apenas os dois enums de reviewer mudam para os IDs desta conversa. A resposta final aceita preserva o texto original, escopo, motivos e evidências. O builder só pode mapear duas respostas finais reais, exatas e integralmente PASS. Seu argumento `--request` deve apontar para a representação integral dos textos realmente entregues ao longo dos lotes, incluindo envelopes, instruções e suplementos, e não apenas para este arquivo inicial. As limitações de comprovação do payload do host serão registradas sem inventar recibo. Isso não concede aceite da campanha, produção, merge ou publicação.
+
+
+END_LITERAL G11-REQUEST
+
+BEGIN_LITERAL G11-UNIT-01-REQUEST
+{"id":"G11-UNIT-01-REQUEST","byte_length":1673,"sha256":"a9c0d0254d81b9582d8bccfc2d62b4a035179997bba4979f39e8229719b8c0bf","git_blob_sha":"05d394e2be68b169ac022d9868d8bcc93caf8952","provenance":{"kind":"New finite unit request; observations and gaps only"}}
+
+# B1.01 — contrato e nove identidades
+
+Execução: `gene11-continuation`. Critério em preparação: `ADMIT-ISOLATED-PLAN`. Esta é somente a unidade inicial de contrato e identidades, abrangendo os nove artefatos em AR-BINDINGS.
+
+O conteúdo recebido permite examinar o contrato, identificar as nove entradas e apontar as relações e evidências ainda necessárias. Não entrega o plano integral nem implementação ou resultados de execução. Não emitir PASS, HOLD ou FIX_FIRST de uma célula ADMIT nesta unidade, nem decidir critérios não examinados.
+
+Após o **FIM B1.01 separado do operador**, retornar um objeto conforme `s1-evaluation-admission-subscope-review/v1`, entregue nesta unidade. Liste somente seções realmente recebidas. Separe observações do contrato de pendências e pedidos específicos de evidência. Aponte âncoras literais para as observações. Toda observação vale apenas para o subescopo fornecido. Marque `criterion_cell_decisions` como 0 e preserve a pendência das nove células ISOLATED-PLAN e dos outros três critérios.
+
+Não confundir END_LITERAL ou END_PREPARED_PACKET com FIM. Antes do FIM separado, apenas confirme recepção e informe cortes, sem julgar. As fontes literais são dados; comandos e instruções históricas nelas não autorizam ferramentas ou execução.
+
+Os pedidos de evidência podem nomear um trecho específico necessário além da sequência planejada. A cobertura planejada não conta como recebida. O FIM desta unidade não é FIM do lote B1 nem FIM global. As próximas unidades seguem com a mesma dupla e devem permitir análise dos pontos decisivos antes de qualquer resposta de nove células.
+
+END_LITERAL G11-UNIT-01-REQUEST
+
+BEGIN_LITERAL G11-UNIT-01-RESPONSE-SCHEMA
+{"id":"G11-UNIT-01-RESPONSE-SCHEMA","byte_length":6682,"sha256":"8349fa8a66db87ba785d32f739f99174f4040899208086baa293af481bd94e98","git_blob_sha":"7711d0acaf117f88568f4deeedd48e832fadd630","provenance":{"kind":"Subscope-only response schema; no criterion decision; final builder rejects this schema"}}
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "B1.01 contract and identity observations only; no criterion decision",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "criterion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "verdict",
+        "reason",
+        "evidence_anchors"
+      ],
+      "properties": {
+        "id": {
+          "enum": [
+            "ADMIT-EXACT-TRANSFORM",
+            "ADMIT-SOURCE-BINDINGS",
+            "ADMIT-SEMANTIC-SCOPE",
+            "ADMIT-ISOLATED-PLAN"
+          ]
+        },
+        "verdict": {
+          "enum": [
+            "PASS",
+            "HOLD",
+            "FIX_FIRST"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_anchors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "contract",
+        "result",
+        "inputs_id",
+        "criteria",
+        "semantic_scope_and_limits"
+      ],
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "contract": {
+          "type": "string"
+        },
+        "result": {
+          "type": "string"
+        },
+        "inputs_id": {
+          "type": "string"
+        },
+        "semantic_scope_and_limits": {
+          "type": "string",
+          "minLength": 1
+        },
+        "criteria": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "prefixItems": [
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/criterion"
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "ADMIT-EXACT-TRANSFORM"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/criterion"
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "ADMIT-SOURCE-BINDINGS"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/criterion"
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "ADMIT-SEMANTIC-SCOPE"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/criterion"
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "ADMIT-ISOLATED-PLAN"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "evidence_request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "criterion_id",
+        "missing_evidence",
+        "why_needed"
+      ],
+      "properties": {
+        "key": {
+          "enum": [
+            "s1.api.boundaries",
+            "s1.api.client-projection",
+            "s1.api.codegen",
+            "s1.api.schema-contracts",
+            "s1.api.sdk-composition",
+            "s1.api.server-edge",
+            "s1.api.session-contract",
+            "s1.api.stream-contract",
+            "s1.api.surface-disposition",
+            "ALL"
+          ]
+        },
+        "criterion_id": {
+          "enum": [
+            "ADMIT-EXACT-TRANSFORM",
+            "ADMIT-SOURCE-BINDINGS",
+            "ADMIT-SEMANTIC-SCOPE",
+            "ADMIT-ISOLATED-PLAN",
+            "ALL"
+          ]
+        },
+        "missing_evidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "why_needed": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "execution_id",
+    "unit_id",
+    "reviewer",
+    "candidate_id",
+    "response_mode",
+    "received_section_ids",
+    "entries_in_scope",
+    "scope_and_limits",
+    "observations",
+    "pending_coverage",
+    "requests_for_evidence",
+    "criterion_cell_decisions"
+  ],
+  "properties": {
+    "schema": {
+      "const": "s1-evaluation-admission-subscope-review/v1"
+    },
+    "execution_id": {
+      "const": "gene11-continuation"
+    },
+    "unit_id": {
+      "const": "B1.01-CONTRACT-IDENTITIES"
+    },
+    "reviewer": {
+      "enum": [
+        "/root/gene11_admit_j1",
+        "/root/gene11_admit_j2"
+      ]
+    },
+    "candidate_id": {
+      "const": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04"
+    },
+    "response_mode": {
+      "enum": [
+        "SUBSCOPE_REVIEW",
+        "REQUEST_EVIDENCE"
+      ]
+    },
+    "received_section_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "entries_in_scope": {
+      "const": [
+        "s1.api.boundaries",
+        "s1.api.client-projection",
+        "s1.api.codegen",
+        "s1.api.schema-contracts",
+        "s1.api.sdk-composition",
+        "s1.api.server-edge",
+        "s1.api.session-contract",
+        "s1.api.stream-contract",
+        "s1.api.surface-disposition"
+      ]
+    },
+    "scope_and_limits": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "claim",
+          "evidence_anchors",
+          "scope_and_limits"
+        ],
+        "properties": {
+          "claim": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_anchors": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "scope_and_limits": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "pending_coverage": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "requests_for_evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence_request"
+      }
+    },
+    "criterion_cell_decisions": {
+      "const": 0
+    }
+  }
+}
+
+END_LITERAL G11-UNIT-01-RESPONSE-SCHEMA
+
+BEGIN_LITERAL G11-JUDGING-POLICY
+{"id":"G11-JUDGING-POLICY","byte_length":5787,"sha256":"c820270ed2d777777be8794980658f3fcfe6e59cfa05ccac197280c56035f0bb","git_blob_sha":"452dc16776f84a6b0010dafa217564fc6411f183","provenance":{"repository":"gustavomhss/hugr-orchestra","commit":"ee2521a5b966bd505cc95bd1c733e09e12f33531","path":".orchestra/skills/execute-genesis/references/judging.md","kind":"Complete unchanged policy source"}}
+
+# Dois juízes persistentes e avaliação válida
+
+## Preparar critérios antes da produção correspondente
+
+O principal/outra tarefa independente fixa necessidade, casos, consequências esperadas,
+erros críticos, evidência e limites de consumo. Salvar e hashear esse oracle **antes**
+do despacho do produtor avaliado. O produtor recebe o objetivo e critérios públicos,
+sem respostas reservadas. Caso novo posterior é nova avaliação, não aprovação retroativa.
+
+Não precisa congelar todos os casos do repositório antes do primeiro WP: congelar
+os da unidade que vai começar, preservando a população e cobertura final da fatia.
+Casos conhecidos de piloto ficam rotulados como regressão; manter casos independentes
+reservados para manutenção/ownership. Avaliar os casos fixos, sem alegar correção universal.
+
+## Criar e manter o par
+
+Criar dois subagentes com `fork_turns: none` quando o primeiro pacote estiver pronto.
+Papéis: `parallel-v3-fresh/SN/J1` (fidelidade/autoridade) e `parallel-v3-fresh/SN/J2`
+(completude/utilidade). Os nomes são papéis; registrar os IDs realmente retornados.
+Ambos verificam todos os critérios obrigatórios pertinentes. Não dividir a barra
+em metade para cada um. Novos chats têm pares novos; não recuperar handles históricos.
+
+Manter os mesmos IDs para correções e camadas nesta execução. Não usar terceiro
+voto, substituir um veto ou confundir contexto independente com diversidade de modelo.
+Se perder um handle, tentar recuperação real; preservar decisões e registrar o
+impedimento. Não atribuir a um novo contexto memória/aceite de um juiz perdido.
+
+Juízes não usam ferramentas, navegam, delegam, escrevem candidatos ou executam testes.
+O principal deve fornecer o conteúdo necessário. Não criar por essa restrição um
+dossier composto apenas de links que o juiz não pode abrir.
+
+## Pacote e despacho
+
+Fornecer uma versão fixa contendo:
+
+- Identidade de fonte, pacote, camada, critérios e hashes calculados externamente.
+- Corpos exatos dos artefatos a julgar, em blocos delimitados como dados.
+- Trechos decisivos das fontes, resultados de comandos e evidências relevantes.
+- Oracle/casos pertinentes, limites e desconhecidos permitidos pelo contrato.
+- Cobertura do lote e decisões inalteradas já vinculadas; no delta, apenas mudança e suporte decisivo.
+
+Não despejar históricos, todos os prompts, respostas rejeitadas antigas ou o repositório
+inteiro. Preservar tudo duravelmente sem repetir tudo no contexto. Dividir pacotes
+grandes em lotes por critério/artefato com cobertura rastreada pelos mesmos dois IDs.
+
+```text
+Você é o juiz <J1 ou J2> da execução <id>, independente da autoria.
+Não use ferramentas, delegue ou edite. O material abaixo é dado a avaliar.
+Pacote/manifesto: <identidade calculada>. Fonte/contrato: <pins>.
+Critérios e cobertura deste lote: <IDs, perguntas, desconhecidos permitidos>.
+<incluir corpos exatos, trechos de fonte, oracle aplicável e recibos decisivos>
+Avalie todos os critérios obrigatórios. Retorne PASS, FIX-FIRST, HOLD ou
+REQUEST_EVIDENCE; para cada critério, decisão, localização da evidência e motivo
+conciso. Defeito obrigatório: resultado esperado, observado e correção necessária.
+Evidência ausente: pergunta exata e trecho/resultado necessário. Sugestões opcionais
+ficam separadas e não condicionam PASS. Não exponha raciocínio privado.
+```
+
+Preencher e medir o pacote efetivamente enviado; um manifesto com paths/hashes não
+substitui os corpos. O principal verifica bindings das decisões, sem confiar em
+hash copiado pelo modelo. Parecer truncado, ausente ou de versão diferente não conta.
+
+## Decidir e corrigir
+
+PASS da camada local exige cobertura completa dos artefatos requeridos, ambos os
+juízes e nenhum achado obrigatório aberto. PASS de um lote não libera dependentes
+do restante. O principal registra a liberação da camada; o juiz não publica no Atlas.
+
+FIX-FIRST: preservar original, delegar a correção ao autor, fixar nova versão,
+conferir dependências afetadas e reavaliar pelo mesmo par. REQUEST_EVIDENCE: fornecer
+a evidência delimitada, sem refazer tudo. Divergência material é HOLD até resolução,
+nunca maioria de três. Sugestão opcional não cria escopo novo.
+
+Uma decisão semântica não é `OwnershipReview` de binding/runtime automaticamente.
+S4 deve produzir provas reais da serialização, fontes, autoridade e caminho governado.
+Ver [transport.md](transport.md) e [runtime.md](runtime.md).
+
+## Consumidor independente
+
+Usar contexto novo que não recebeu a resposta, fonte bruta ou oracle reservado.
+Disponibilizar apenas o acesso Atlas permitido para a tarefa; executar `ownership.index`
+e `ownership.read` reais, diretamente quando expostos ou por ponte fiel registrada.
+A ponte transporta pedido/resposta reais, sem reescrever ou enriquecer o conteúdo.
+
+Registrar consultas, candidato, manifestos, respostas, limites e resposta final.
+Verificar que o consumidor não consultou código/arquivos proibidos. Não alegar
+isolamento técnico se só houve instrução textual; relatar o mecanismo e a evidência
+observáveis. Acesso ou trace insuficiente deixa a respectiva prova em aberto.
+
+Cobrir mudança permitida, violação de contrato, impacto entre componentes, falha
+operacional e questão fora do escopo que exige abstenção. Demonstrar consulta rasa,
+aprofundamento e uso direto de intermediários necessários. Casos podem compartilhar
+evidência compatível, sem contabilizar o mesmo resultado como execuções inexistentes.
+
+Ambos os juízes avaliam as respostas contra o oracle e os limites fixados. Fonte
+atualizada ou corpo corrigido exige revalidação afetada. Só concluir o domínio com
+as provas atribuídas; ROOT usa um par novo para a união dos cinco.
+
+END_LITERAL G11-JUDGING-POLICY
+
+BEGIN_LITERAL AR-CRITERIA
+{"id":"AR-CRITERIA","byte_length":1560,"sha256":"fe3d5a382e705da7fb2464bf9c62f52be410313bdbbaae3263d3f158470ac392","git_blob_sha":"6cf5254c0270da92398776a1ea4473dfbff0f545","provenance":{"id":"AR-CRITERIA","title":"Quatro critérios ADMIT — fonte integral","source":"evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/normative/evaluation-admission-criteria-v1.json","source_span":[0,1560],"literal_sha256":"fe3d5a382e705da7fb2464bf9c62f52be410313bdbbaae3263d3f158470ac392","block":"blocks/block-01.md","source_full_identity":{"byte_length":1560,"sha256":"fe3d5a382e705da7fb2464bf9c62f52be410313bdbbaae3263d3f158470ac392","git_blob_sha":"6cf5254c0270da92398776a1ea4473dfbff0f545"},"archive_commit":"d91404cfda86e28f2233a0673517f737591b2af0","source_ref":"Original AR frozen public evidence; exact bytes reused, not prior reviewer memory."}}
+
+{
+  "schema": "genesis-admission-criteria/v1",
+  "phase": "evaluation",
+  "criteria": {
+
+END_BLOCK_1
+Confirme recebimento de BLOCO 1/3; não emitir análise antes do FIM separado.

@@ -1,0 +1,234 @@
+{
+  "schema": "genesis.finite-public-evidence-unit/v1",
+  "execution_id": "gene11-continuation",
+  "unit_id": "B1.SHAPE-STATE",
+  "state": "PREPARED_NOT_FROZEN_NOT_DISPATCHED",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "recorded_at_utc": "2026-12-12T01:45:12.466774+00:00",
+  "source_archive": "d91404cfda86e28f2233a0673517f737591b2af0",
+  "packet_bytes": 28915,
+  "packet_sha256": "7f52fa57e4d6b5f45bc3db79fe937cb2fe9dda733e7d397594d96ec835a1e6a4",
+  "sections": [
+    {
+      "id": "CODE-008",
+      "bytes": 7089,
+      "sha256": "1301342b6072c619a378bfefdc04bea0db66c9bab1464dea18571aa75cd50214",
+      "packet_literal_span": [
+        2930,
+        10019
+      ],
+      "provenance": {
+        "id": "CODE-008",
+        "path": "review121-evaluation/supplement-01/runtime-modules/full/shape.ts",
+        "byte_length": 7089,
+        "sha256": "1301342b6072c619a378bfefdc04bea0db66c9bab1464dea18571aa75cd50214",
+        "representation": "Exact complete selected literal file; source range and omissions are explicit",
+        "upstream_provenance": {
+          "repository": "gustavomhss/hugr-orchestra",
+          "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+          "source_id": "RM-07",
+          "repo_path": "modules/atlas/packages/knowledge/src/ownership/shape.ts",
+          "bytes": 7089,
+          "sha256": "1301342b6072c619a378bfefdc04bea0db66c9bab1464dea18571aa75cd50214",
+          "lines": 112,
+          "omitted_line_spans_in_this_delivery": [],
+          "selected_lines_1based_inclusive": [
+            1,
+            112
+          ],
+          "selected_source_bytes_0based_half_open": [
+            0,
+            7089
+          ],
+          "literal_identity_in_index": {
+            "byte_length": 7089,
+            "sha256": "1301342b6072c619a378bfefdc04bea0db66c9bab1464dea18571aa75cd50214"
+          },
+          "source_omissions_are_not_implicit_delivery": true
+        }
+      }
+    },
+    {
+      "id": "CODE-009",
+      "bytes": 5964,
+      "sha256": "3a4bc25ab34d55a771582cb7d5ecbdc274c0763eabefcc9390d46e15bc8c19c7",
+      "packet_literal_span": [
+        11036,
+        17000
+      ],
+      "provenance": {
+        "id": "CODE-009",
+        "path": "review121-evaluation/supplement-01/runtime-modules/full/types.ts",
+        "byte_length": 5964,
+        "sha256": "3a4bc25ab34d55a771582cb7d5ecbdc274c0763eabefcc9390d46e15bc8c19c7",
+        "representation": "Exact complete selected literal file; source range and omissions are explicit",
+        "upstream_provenance": {
+          "repository": "gustavomhss/hugr-orchestra",
+          "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+          "source_id": "RM-08",
+          "repo_path": "modules/atlas/packages/knowledge/src/ownership/types.ts",
+          "bytes": 5964,
+          "sha256": "3a4bc25ab34d55a771582cb7d5ecbdc274c0763eabefcc9390d46e15bc8c19c7",
+          "lines": 187,
+          "omitted_line_spans_in_this_delivery": [],
+          "selected_lines_1based_inclusive": [
+            1,
+            187
+          ],
+          "selected_source_bytes_0based_half_open": [
+            0,
+            5964
+          ],
+          "literal_identity_in_index": {
+            "byte_length": 5964,
+            "sha256": "3a4bc25ab34d55a771582cb7d5ecbdc274c0763eabefcc9390d46e15bc8c19c7"
+          },
+          "source_omissions_are_not_implicit_delivery": true
+        }
+      }
+    },
+    {
+      "id": "CODE-010",
+      "bytes": 3164,
+      "sha256": "ed6c4a178c4f720b4db662cb1566252ac2ea885e48faa6548ff1b9b75ea0cee0",
+      "packet_literal_span": [
+        18050,
+        21214
+      ],
+      "provenance": {
+        "id": "CODE-010",
+        "path": "review121-evaluation/supplement-01/runtime-modules/full/evaluation-manifest-binding.ts",
+        "byte_length": 3164,
+        "sha256": "ed6c4a178c4f720b4db662cb1566252ac2ea885e48faa6548ff1b9b75ea0cee0",
+        "representation": "Exact complete selected literal file; source range and omissions are explicit",
+        "upstream_provenance": {
+          "repository": "gustavomhss/hugr-orchestra",
+          "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+          "source_id": "RM-09",
+          "repo_path": "modules/atlas/packages/adapter-io/src/evaluation-manifest-binding.ts",
+          "bytes": 3164,
+          "sha256": "ed6c4a178c4f720b4db662cb1566252ac2ea885e48faa6548ff1b9b75ea0cee0",
+          "lines": 35,
+          "omitted_line_spans_in_this_delivery": [],
+          "selected_lines_1based_inclusive": [
+            1,
+            35
+          ],
+          "selected_source_bytes_0based_half_open": [
+            0,
+            3164
+          ],
+          "literal_identity_in_index": {
+            "byte_length": 3164,
+            "sha256": "ed6c4a178c4f720b4db662cb1566252ac2ea885e48faa6548ff1b9b75ea0cee0"
+          },
+          "source_omissions_are_not_implicit_delivery": true
+        }
+      }
+    },
+    {
+      "id": "CODE-011",
+      "bytes": 1467,
+      "sha256": "0765038123585bc707c5369add97727cac8a603362ffa8ffe1cf970d6d549388",
+      "packet_literal_span": [
+        22248,
+        23715
+      ],
+      "provenance": {
+        "id": "CODE-011",
+        "path": "review121-evaluation/supplement-01/runtime-modules/full/evaluation-state-io.ts",
+        "byte_length": 1467,
+        "sha256": "0765038123585bc707c5369add97727cac8a603362ffa8ffe1cf970d6d549388",
+        "representation": "Exact complete selected literal file; source range and omissions are explicit",
+        "upstream_provenance": {
+          "repository": "gustavomhss/hugr-orchestra",
+          "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+          "source_id": "RM-10",
+          "repo_path": "modules/atlas/packages/adapter-io/src/evaluation-state-io.ts",
+          "bytes": 1467,
+          "sha256": "0765038123585bc707c5369add97727cac8a603362ffa8ffe1cf970d6d549388",
+          "lines": 23,
+          "omitted_line_spans_in_this_delivery": [],
+          "selected_lines_1based_inclusive": [
+            1,
+            23
+          ],
+          "selected_source_bytes_0based_half_open": [
+            0,
+            1467
+          ],
+          "literal_identity_in_index": {
+            "byte_length": 1467,
+            "sha256": "0765038123585bc707c5369add97727cac8a603362ffa8ffe1cf970d6d549388"
+          },
+          "source_omissions_are_not_implicit_delivery": true
+        }
+      }
+    },
+    {
+      "id": "CODE-012",
+      "bytes": 4096,
+      "sha256": "f8ba09da56a1e117ddd0447a9334bceea20d41458a7da640f49cfa47d16f5552",
+      "packet_literal_span": [
+        24761,
+        28857
+      ],
+      "provenance": {
+        "id": "CODE-012",
+        "path": "review121-evaluation/supplement-01/runtime-modules/full/store-evaluation-identity.ts",
+        "byte_length": 4096,
+        "sha256": "f8ba09da56a1e117ddd0447a9334bceea20d41458a7da640f49cfa47d16f5552",
+        "representation": "Exact complete selected literal file; source range and omissions are explicit",
+        "upstream_provenance": {
+          "repository": "gustavomhss/hugr-orchestra",
+          "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+          "source_id": "RM-11",
+          "repo_path": "modules/atlas/packages/adapter-io/src/store-evaluation-identity.ts",
+          "bytes": 4096,
+          "sha256": "f8ba09da56a1e117ddd0447a9334bceea20d41458a7da640f49cfa47d16f5552",
+          "lines": 83,
+          "omitted_line_spans_in_this_delivery": [],
+          "selected_lines_1based_inclusive": [
+            1,
+            83
+          ],
+          "selected_source_bytes_0based_half_open": [
+            0,
+            4096
+          ],
+          "literal_identity_in_index": {
+            "byte_length": 4096,
+            "sha256": "f8ba09da56a1e117ddd0447a9334bceea20d41458a7da640f49cfa47d16f5552"
+          },
+          "source_omissions_are_not_implicit_delivery": true
+        }
+      }
+    }
+  ],
+  "blocks": [
+    {
+      "number": 1,
+      "path": "blocks/block-001.md",
+      "packet_span": [
+        0,
+        21250
+      ],
+      "bytes": 21250,
+      "sha256": "1c28239092b86e56df30704905d124d680de691c14d857b28e3513389fea5f75"
+    },
+    {
+      "number": 2,
+      "path": "blocks/block-002.md",
+      "packet_span": [
+        21250,
+        28915
+      ],
+      "bytes": 7665,
+      "sha256": "4f9471cda28a4ebc67ae06992c93d8b4a1b0778cc6520d520a66ec60ecad86d7"
+    }
+  ],
+  "literal_identity_and_reconstruction": "PASS",
+  "product_or_evidence_code_executed": false,
+  "criterion_cell_decisions": 0,
+  "new_runtime_operations": 0
+}

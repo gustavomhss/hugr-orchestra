@@ -1,0 +1,16 @@
+{
+  "recorded_at_utc": "2026-12-12T01:42:48.172098+00:00",
+  "recording_scope": "Retrospective local record of observed FIM calls, not host timestamps or payload hash.",
+  "message_file": "fim-message.txt",
+  "local_bytes": 841,
+  "local_sha256": "95428783cced411997de50bc22e33acc8c9a008e9e94ce292b64821e3ae73a1f",
+  "prerequisite": "All six block acknowledgments received via root relay before either FIM call.",
+  "operation": "collaboration.followup_task",
+  "targets": [
+    "/root/gene11_admit_j1",
+    "/root/gene11_admit_j2"
+  ],
+  "observed_tool_outcome": "Both calls returned without error; no host-exported payload receipt.",
+  "criterion_cells_requested": 0,
+  "host_payload_attestation": false
+}

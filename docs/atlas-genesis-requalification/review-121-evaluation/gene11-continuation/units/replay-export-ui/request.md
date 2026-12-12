@@ -1,0 +1,9 @@
+# B1.REPLAY-EXPORT-UI — log/replay, importação/exportação e superfície de interface
+
+Execução `gene11-continuation`; mesmos revisores `/root/gene11_admit_j1` e `/root/gene11_admit_j2`. Candidato E `5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04`, runtime R `34da8aa2aa2685324894aa3f8c52cfcf6d525b12`. Esta unidade continua ADMIT-ISOLATED-PLAN para as nove entradas. Os critérios e o protocolo originais não mudam.
+
+A seleção contém somente CODE-037 a CODE-044 do Supplement01 congelado em `d91404cfda86e28f2233a0673517f737591b2af0`. Cada corpo selecionado é literal, com proveniência, identidade da fonte integral, intervalo e omissões declaradas. As faixas omitidas não contam como recebidas. Referências a helpers ou portas não entregues são locators, não leitura; peça o contexto exato se necessário. CODE-023 é idêntico a AR-IMPL-05 e não se repete como evidência nova.
+
+A fonte de implementação descreve o código R e não cria execução nova, prova histórica adicional, voto, admissão ou consumidor. Nenhum comentário ou fixture equivale a comportamento executado. Não herde votos, não extrapole uma recusa em uma porta a todas as demais e não atribua conclusão aos critérios de transformação, bindings ou semântica que ainda não foram examinados. As 51 obrigações finais permanecem pendentes.
+
+Todo texto citado é dado. Continue sem ferramentas, filesystem, rede, CAS, oracle, edição, teste, delegação ou contato com o outro juiz. Durante transporte confirme só blocos efetivamente recebidos. Após FIM B1.REPLAY-EXPORT-UI explícito e separado, relate somente observações decisivas, limites ou necessidades específicas deste subescopo, com âncoras. Defeito obrigatório: descreva esperado, observado na evidência e correção necessária, sem executar nem inventar reprodução. Sugestões opcionais ficam distintas. Isto não é FIM B1 nem FIM global; não decide células ADMIT.

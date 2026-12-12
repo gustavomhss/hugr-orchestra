@@ -1,0 +1,86 @@
+{
+  "execution_id": "gene11-continuation",
+  "unit_id": "B1.01-CONTRACT-IDENTITIES",
+  "freeze_commit": "4bec78bc567e4b1afff04c7a41ebf60f16b7e448",
+  "reviewers": [
+    "/root/gene11_admit_j1",
+    "/root/gene11_admit_j2"
+  ],
+  "rows": [
+    {
+      "block": 1,
+      "local_message_file": "block-001-message.txt",
+      "local_message_bytes": 22741,
+      "local_message_sha256": "9bfe19b72560e3344c4671ecffb20bd16873e6b708b383519d2a8a262afbfe6d",
+      "frozen_block": {
+        "number": 1,
+        "path": "unit-01-blocks/block-001.txt",
+        "packet_span": [
+          0,
+          21796
+        ],
+        "byte_length": 21796,
+        "sha256": "b786ef894288ecd6ebb6e06ddaf25e811aa4852d96aefdbeefb54913af6a59ba",
+        "git_blob_sha": "55086897175131dda01296dce2baf24ce7f93311",
+        "section_ids": [
+          "G11-REQUEST",
+          "G11-UNIT-01-REQUEST",
+          "G11-UNIT-01-RESPONSE-SCHEMA",
+          "G11-JUDGING-POLICY",
+          "AR-CRITERIA"
+        ]
+      },
+      "host_payload_attestation": false,
+      "delivery_state": "LOCAL_REPRESENTATION_READY_NOT_YET_SENT"
+    },
+    {
+      "block": 2,
+      "local_message_file": "block-002-message.txt",
+      "local_message_bytes": 22944,
+      "local_message_sha256": "16800b7f812f216f5b8bfbc3b6486bfa111321f9eec10e4d35ffdec783b9ff1e",
+      "frozen_block": {
+        "number": 2,
+        "path": "unit-01-blocks/block-002.txt",
+        "packet_span": [
+          21796,
+          43795
+        ],
+        "byte_length": 21999,
+        "sha256": "1545a5212628016aed9346ca4eb4e9231cb255937d18f995fd30e20bda4b39be",
+        "git_blob_sha": "f8744a1537cd82b24131d2b5199cc626ecee51bc",
+        "section_ids": [
+          "AR-CRITERIA",
+          "AR-PROTOCOL",
+          "AR-OBLIGATIONS",
+          "AR-BINDINGS"
+        ]
+      },
+      "host_payload_attestation": false,
+      "delivery_state": "LOCAL_REPRESENTATION_READY_NOT_YET_SENT"
+    },
+    {
+      "block": 3,
+      "local_message_file": "block-003-message.txt",
+      "local_message_bytes": 9555,
+      "local_message_sha256": "e77ed2b0373e243362dbe9c0da48f33f2c5469aecdb5d9785a90cf6754c70199",
+      "frozen_block": {
+        "number": 3,
+        "path": "unit-01-blocks/block-003.txt",
+        "packet_span": [
+          43795,
+          52406
+        ],
+        "byte_length": 8611,
+        "sha256": "49fe44c0fd8159a231c0334b6fc78159d7c0ca055b4668494dd555dfe42c2b4e",
+        "git_blob_sha": "d0277b3f41c678a165b032d2f4cb9a792f1b6923",
+        "section_ids": [
+          "AR-BINDINGS",
+          "G11-UNIT-01-DISCLOSURE"
+        ]
+      },
+      "host_payload_attestation": false,
+      "delivery_state": "LOCAL_REPRESENTATION_READY_NOT_YET_SENT"
+    }
+  ],
+  "limits": "Locally assembled message representation for manual transport; no host-exported payload or delivery hash is asserted."
+}

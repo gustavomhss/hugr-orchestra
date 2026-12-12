@@ -1,0 +1,5 @@
+FIM B1.01
+Execução: gene11-continuation. Unidade: B1.01-CONTRACT-IDENTITIES.
+Os três blocos desta unidade foram entregues, e você confirmou seus marcadores finais. Este é o FIM separado que autoriza somente o seu objeto autoral de subescopo segundo s1-evaluation-admission-subscope-review/v1, já entregue.
+Sem ferramentas ou contato com o outro juiz. Liste somente as seções recebidas, observações com âncoras literais e limites, pendências e pedidos específicos de evidência. Preserve criterion_cell_decisions: 0. Não emitir células ADMIT, aceite, admissão ou declaração de execução. O plano, implementação, resultados e demais fontes não entregues permanecem pendentes.
+Este FIM encerra apenas B1.01; não encerra B1-ISOLATED-PLAN nem a revisão global. Retorne seu JSON integral próprio, sem raciocínio privado.

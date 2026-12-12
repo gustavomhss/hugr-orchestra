@@ -1,0 +1,73 @@
+{
+  "schema": "genesis-continuation-state/v1",
+  "recorded_at_utc": "2026-12-12T01:49:19.898738+00:00",
+  "execution_id": "gene11-continuation",
+  "repository": "gustavomhss/hugr-orchestra",
+  "branch": "genesis-requalification",
+  "previous_head": "51ea00880f4337239778ffcc5b756d58f41b416d",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+  "C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "R": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "source_archive": "d91404cfda86e28f2233a0673517f737591b2af0",
+  "new_reviewers": [
+    "/root/gene11_admit_j1",
+    "/root/gene11_admit_j2"
+  ],
+  "public_custodian": "/root/gene_current_state",
+  "previous_workspace": "/workspace/scratch/c9b200e3f6e3",
+  "current_workspace": "/workspace/scratch/da364b89d40c",
+  "B1_01": {
+    "state": "TRANSPORT_COMPLETE_TWO_AUTHORED_SUBSCOPE_REVIEWS_PRESERVED",
+    "record": "public-delivery/unit-01/completion-record.json",
+    "criterion_cell_decisions": 0,
+    "j1_requests": 9,
+    "j2_requests": 7
+  },
+  "B1_PLAN": {
+    "state": "TRANSPORT_STARTED_NO_COMPLETE_ACK_CLAIM",
+    "freeze": "94df8b10347562e0c2953d829066b1e90adefb31",
+    "source_bytes": 107581,
+    "source_sha256": "fcc98d4800e4bc513f4cc31bef26eebb9dc1a8aab4ed00928d9656707250a143"
+  },
+  "B1_ADMISSION_READER": {
+    "state": "FROZEN_NOT_YET_DISPATCHED",
+    "freeze": "51ea00880f4337239778ffcc5b756d58f41b416d",
+    "sections": 13,
+    "blocks": 4,
+    "packet_sha256": "c0cb6fb37fda7aef5515d941270e82ba7aacd679acca0974d26b9db3a03769d1"
+  },
+  "remaining_prepared_units": [
+    "shape-state",
+    "composed-ports",
+    "governed-writes",
+    "replay-export-ui",
+    "other-writers"
+  ],
+  "historical_support": "Decisive existing source/receipts selection pending; no new product tests requested.",
+  "B2_B3_B4": "Public source selection planned, not dispatched in this execution.",
+  "admit_cells_decided": 0,
+  "admissions": 0,
+  "consumers": 0,
+  "final_obligations": "ALL_51_PENDING_FINAL_EVIDENCE",
+  "guard": {
+    "tested_commit": "4bec78bc567e4b1afff04c7a41ebf60f16b7e448",
+    "run_id": 48913902164,
+    "job_id": 150435927964,
+    "conclusion": "success",
+    "rules": 78,
+    "paths": 616,
+    "gates": 0,
+    "warnings": 4,
+    "errors": 0,
+    "extends_to_later_commits": false
+  },
+  "restricted_paths_never_read_by_root": [
+    "/workspace/scratch/c9b200e3f6e3/private-review121",
+    "private R3 oracle",
+    "old gene9/_work/review118-private",
+    "private oracle CAS body"
+  ],
+  "permissions": "No PR, merge or production activation. Public evidence commits and isolated governed operations remain authorized; product tests only in Linux CI. Never replace a judge veto, fabricate votes or promote partial results.",
+  "next": "Continue the same new pair through actual source deliveries, preserve authored responses, address precise gaps; only final 4x9 PASS per judge can precede binding and isolated admission."
+}

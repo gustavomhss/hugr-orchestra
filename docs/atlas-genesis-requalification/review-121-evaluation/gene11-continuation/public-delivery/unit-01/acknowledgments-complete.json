@@ -1,0 +1,44 @@
+[
+  {
+    "block": 1,
+    "reviewer": "/root/gene11_admit_j1",
+    "text": "BLOCO 1/3 recebido, incluindo `END_BLOCK_1`, sem corte aparente do bloco. A seção `AR-CRITERIA` permanece aberta após `\"criteria\": {`. Aguardando os demais blocos e o `FIM B1.01` separado, sem análise.",
+    "receipt_route": "Author final response received by parent /root and relayed verbatim to public custodian /root/gene_current_state; not a host payload hash.",
+    "claim": "Visible end marker acknowledged; no byte-level attestation inferred."
+  },
+  {
+    "block": 1,
+    "reviewer": "/root/gene11_admit_j2",
+    "text": "BLOCO 1/3 recebido, incluindo `END_BLOCK_1`; nenhum corte adicional visível. A seção `AR-CRITERIA` permanece aberta após `\"criteria\": {`. Aguardo os demais blocos e o `FIM B1.01` separado, sem análise.",
+    "receipt_route": "Author final response received by parent /root and relayed verbatim to public custodian /root/gene_current_state; not a host payload hash.",
+    "claim": "Visible end marker acknowledged; no byte-level attestation inferred."
+  },
+  {
+    "block": 2,
+    "reviewer": "/root/gene11_admit_j1",
+    "text": "BLOCO 2/3 recebido, incluindo `END_BLOCK_2`, sem corte aparente do bloco. A seção `AR-BINDINGS` permanece aberta em `s1.api.sdk-composition`, na lista `artifact.navigation`, após `\"s1.api.boundaries\",`. Aguardando o BLOCO 3/3 e o `FIM B1.01` separado, sem análise.",
+    "receipt_route": "Author final response received by parent /root and relayed verbatim to public custodian /root/gene_current_state; not a host payload hash.",
+    "claim": "Visible end marker acknowledged; no byte-level attestation inferred."
+  },
+  {
+    "block": 2,
+    "reviewer": "/root/gene11_admit_j2",
+    "text": "BLOCO 2/3 recebido, incluindo `END_BLOCK_2`; nenhum corte adicional visível. A seção `AR-BINDINGS` permanece aberta na navegação de `s1.api.sdk-composition`, após `\"s1.api.boundaries\",`. Aguardo o BLOCO 3/3 e o `FIM B1.01` separado, sem análise.",
+    "receipt_route": "Author final response received by parent /root and relayed verbatim to public custodian /root/gene_current_state; not a host payload hash.",
+    "claim": "Visible end marker acknowledged; no byte-level attestation inferred."
+  },
+  {
+    "block": 3,
+    "reviewer": "/root/gene11_admit_j1",
+    "text": "BLOCO 3/3 recebido, incluindo `END_BLOCK_3`, sem corte aparente do bloco. Aguardando o `FIM B1.01` separado, sem análise ou decisão ADMIT.",
+    "receipt_route": "Author final response received by parent /root and relayed verbatim to public custodian /root/gene_current_state; not a host payload hash.",
+    "claim": "Visible end marker acknowledged; no byte-level attestation inferred."
+  },
+  {
+    "block": 3,
+    "reviewer": "/root/gene11_admit_j2",
+    "text": "BLOCO 3/3 recebido, incluindo `END_BLOCK_3`; nenhum corte adicional visível. Aguardo o `FIM B1.01` separado, sem análise nem decisões ADMIT.",
+    "receipt_route": "Author final response received by parent /root and relayed verbatim to public custodian /root/gene_current_state; not a host payload hash.",
+    "claim": "Visible end marker acknowledged; no byte-level attestation inferred."
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "block": 3,
+  "reviewer": "/root/gene11_admit_j2",
+  "text": "BLOCO 3/3 recebido, incluindo `END_BLOCK_3`; nenhum corte adicional visível. Aguardo o `FIM B1.01` separado, sem análise nem decisões ADMIT.",
+  "receipt_route": "Author final response received by parent /root and relayed verbatim to public custodian /root/gene_current_state; not a host payload hash.",
+  "claim": "Visible end marker acknowledged; no byte-level attestation inferred."
+}

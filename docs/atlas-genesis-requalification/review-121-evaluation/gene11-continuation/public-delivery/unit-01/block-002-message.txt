@@ -1,0 +1,388 @@
+TRANSPORTE B1.01 — BLOCO 2/3
+Execução: gene11-continuation. Freeze: 4bec78bc567e4b1afff04c7a41ebf60f16b7e448.
+Unidade: B1.01-CONTRACT-IDENTITIES. A mesma evidência é enviada aos dois IDs da dupla.
+Sem ferramentas, filesystem, rede, CAS, oracle, execução, delegação ou contato com o outro juiz.
+Este bloco ainda NÃO é FIM. Confirme somente o número do bloco e se recebeu seu final; informe qualquer corte. Aguarde os três blocos e FIM B1.01 separado antes das observações de subescopo. Nenhuma célula ADMIT pode ser decidida nesta unidade.
+Os hashes abaixo descrevem os arquivos locais congelados; não são atestado de payload do host.
+Packet local SHA256: ee91a4e47487e5b96db43761481aaf3abb6330c182af9cfaa4a66f7a34b0d734.
+Bloco local: 21999 bytes, SHA256 1545a5212628016aed9346ca4eb4e9231cb255937d18f995fd30e20bda4b39be.
+BEGIN_BLOCK_2
+    "ADMIT-EXACT-TRANSFORM": "Every required artifact is accounted for with exact body/result, metadata, navigation and build edges; no silent omission, truncation, fabricated input version or inherited approval.",
+    "ADMIT-SOURCE-BINDINGS": "Exact pinned package/source/protocol/implementation and current captured input membership/versions match candidate; unavailable input or changed recipe/authority/validity/gaps refuses.",
+    "ADMIT-SEMANTIC-SCOPE": "Each entry maps its actual independent semantic evidence, applicable obligations and limitations. Two new exact admission decisions cover the entry contract/input/result. Historical semantic approval is evidence only; no operational AC PASS is inferred.",
+    "ADMIT-ISOLATED-PLAN": "Persistent evaluation authority, finite plan, isolated state and verified policy constrain every supported reader/writer/replay/export path. Default operational selection refuses evaluation. No phase mutation or automatic promotion."
+  },
+  "applicability": {
+    "all_required_entries": [
+      "ADMIT-EXACT-TRANSFORM",
+      "ADMIT-SOURCE-BINDINGS",
+      "ADMIT-SEMANTIC-SCOPE",
+      "ADMIT-ISOLATED-PLAN"
+    ],
+    "per_entry_semantic_mapping": "Mandatory exact refs plus explicit limits; omissions are HOLD, not automatic N/A.",
+    "final_obligations": "Original AC01\u201310, 50-ID matrix, oracles and DoD unchanged and referenced immutably; admission PASS never fulfills them."
+  },
+  "state": "FROZEN_BEFORE_CODE"
+}
+
+END_LITERAL AR-CRITERIA
+
+BEGIN_LITERAL AR-PROTOCOL
+{"id":"AR-PROTOCOL","byte_length":7386,"sha256":"1ec5b3e0deb36a0b793621b75263f36fed4e4e94889ae56951de36c66e2c29e3","git_blob_sha":"974736437d308736eb508423bc22564d358bd3f3","provenance":{"id":"AR-PROTOCOL","title":"Protocolo de admissão — fonte integral","source":"evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/normative/evaluation-admission.md","source_span":[0,7386],"literal_sha256":"1ec5b3e0deb36a0b793621b75263f36fed4e4e94889ae56951de36c66e2c29e3","block":"blocks/block-01.md","source_full_identity":{"byte_length":7386,"sha256":"1ec5b3e0deb36a0b793621b75263f36fed4e4e94889ae56951de36c66e2c29e3","git_blob_sha":"974736437d308736eb508423bc22564d358bd3f3"},"archive_commit":"d91404cfda86e28f2233a0673517f737591b2af0","source_ref":"Original AR frozen public evidence; exact bytes reused, not prior reviewer memory."}}
+
+# Ownership evaluation admission protocol v1
+
+This protocol adds a finite isolated evaluation phase. It does not redefine the acceptance criteria, grant operational authority, or mark a campaign complete.
+
+## Immutable obligations and acyclic identity order
+
+1. Preserve the original source package, candidate, contract, criteria definitions, frozen oracles and semantic decisions. The obligation set references these exact objects and retains all final duties. Its status is PENDING_FINAL_EVIDENCE.
+2. Fix the evaluation plan: source materialization, finite consumer IDs and per-case modes/read limits, maintenance controls, semantic applicability and limitations per entry, isolated root and implementation pins. It contains no reserved answers.
+3. Compute the plan and obligation-set CAS identities. Compute each admission contract from these references and the four separately defined ADMIT criteria. Contracts never refer to the new candidate.
+4. Compute the complete candidate from actual inputs/results/dependencies, source observations, plan, contracts and executing runtime identity. No decision, receipt or manifest is in this preimage.
+5. Fix a generation independently of objects that will reference it. For initial admission it may be chosen after the candidate. For rebuild it must be fixed before the target plan, which includes it.
+6. Obtain two new distinct exact admission decisions for the complete candidate and every required entry. Decisions bind contract, input/dependency hash and result. They are not final AC verdicts.
+7. Persist reviews from those exact decisions, then receipts, artifacts and manifest. Each v2 authority envelope is evaluation-only and binds the plan/obligations; all except contracts additionally bind candidate. The manifest binds generation. No backward hash dependency is introduced.
+
+Changed source, membership, recipe, result authority, validity, gaps, applicability or implementation creates new identities and invalidates affected proofs. Equal prose does not imply equal result identity. Historical semantic evidence is never silently converted into a new admission decision.
+
+## Isolation and real readers
+
+Prepare is CAS-only. Initialization is explicit and refuses a pre-existing active/staged store, policy or descriptor. The evaluation source root cannot be the original root, an ancestor or its descendant. Mutable state cannot use symlinks or hardlink aliases. A marker records canonical root/device/inode, original root and CAS-only initialization. Policy is a separate strict versioned document, bound to exact plan/candidate/generation/scope, actor, operations and optional finite consumer case. The marker is not itself permission.
+
+Operational composition defaults to refusal on evaluation stores. The existing composed ownership reader and governed writer remain the only serving/admission path. The closed ownership predicate slot is retained, with a distinct evaluation-only claim bound to candidate identity. Manifest/contract/receipt/review v2 discriminants, not the spelling of a path or claim alone, enforce the phase.
+
+Selection and attachment verify exact candidate mapping and current inputs, with all required entries checked. Generic query, node and export doors cannot disclose ownership CAS objects as accepted facts. Direct node resolution is not a bypass around projection/phase checks. Replay cannot apply or stage evaluation carriers into ordinary authority. Explicit evaluation output retains phase/generation/candidate labels; unavailable, drifted or unapproved state returns HOLD.
+
+Consumer policy names a case and its frozen mode. A persistent per-candidate/generation/case ledger bounds index calls, read calls and delivered body bytes. Lock contention, stale partial budget files and exhaustion refuse rather than silently resetting. Consumer contexts receive questions and permitted reader access only, not source access, producer context or reserved answers. Mechanism tests do not establish that real consumer cases passed.
+
+## Maintenance without promotion
+
+Legacy v1 rebuild explicitly refuses v2. Evaluation rebuild has two stages: capture/plan/produce a complete private target, then receive two new exact target decisions and finalize a private v2 graph. Identical captured inputs/recipe return reuse with zero producer calls. A changed result requires fresh result-specific semantic evidence. Captured bytes and membership are checked before and after production; missing inputs/edges or stale reviews refuse.
+
+A target may be materialized in a fresh isolated root. Target admission is a distinct lineage-checked route, not an exemption from the original native prepare equality check. It requires actual current source/runtime checks, preserved obligation identity and exact new decisions. Existing active state is not overwritten by bootstrap; operational activation is not provided. Recovery of interrupted/contended state must remain explicit and cannot return stale data as current.
+
+## Final acceptance and evidence
+
+All original AC, criterion matrix, frozen cases and DoD remain mandatory at their proper local/global scopes. Admission is neither an AC PASS nor final acceptance. Final evidence must separately include actual consumers, maintenance controls and required CI, evaluated by the required independent reviewers. A future accepted-phase publication requires a new exact candidate and separately authorized operational policy, not changing an evaluation flag in place.
+
+Local actor strings and editable policy are not authenticated identity or protection against the same OS user rewriting code and all records. The implemented boundary is deterministic refusal through supported runtime doors, not an OS sandbox guarantee. CI fixtures and synthetic votes are test data only. Typecheck, generated-boundary verification, CI, candidate admission and campaign acceptance are separate results.
+
+## Runtime coverage and operational doors
+
+Runtime identity includes the adapter execution tree, package manifest, mandatory Atlas packages (contracts, genesis, grounding, index, kernel, knowledge, memory, persist, retrieval and tools), and their declared runtime dependency closure. Dependencies, present optional dependencies and peer dependencies are traversed package by package, not by scanning unrelated node_modules. An absent optional package is recorded explicitly; missing mandatory dependencies and conflicting resolved versions refuse. Resolved Atlas execution trees and complete external package files bind code and dynamically loaded assets, with node_modules traversed only through declarations. Engine versions are bound separately. This is coverage of the installed declared runtime, not a claim to authenticate the operating system or undeclared host executables.
+
+Evaluation composition exposes only the bounded ownership reader and the guarded admission/check path. Other operational methods and tools, including link, reconciliation, promotion, memory and relation producers, refuse before execution. Special emit families cannot branch around evaluation authorization. Direct public assembler selection applies the same phase boundary. Generic CAS export/import and the UI surface explicitly refuse evaluation state or copied evaluation graphs/carriers, rather than dropping part of a bundle and reporting success. Legacy v1 bulk transfer remains distinct.
+
+END_LITERAL AR-PROTOCOL
+
+BEGIN_LITERAL AR-OBLIGATIONS
+{"id":"AR-OBLIGATIONS","byte_length":2004,"sha256":"82aa6d7d1bf946efefc04c9fcf447b28e42dc7f60c1aa09316bc229f4a3a9614","git_blob_sha":"f52141fef356e5e6115d8bb9b3cdb205d2f8a24f","provenance":{"id":"AR-OBLIGATIONS","title":"51 obrigações preservadas — fonte integral","source":"evaluation-plan-work/r3-evaluation/payload/evaluation-plan-payload/obligations.json","source_span":[0,2004],"literal_sha256":"82aa6d7d1bf946efefc04c9fcf447b28e42dc7f60c1aa09316bc229f4a3a9614","block":"blocks/block-01.md","source_full_identity":{"byte_length":2004,"sha256":"82aa6d7d1bf946efefc04c9fcf447b28e42dc7f60c1aa09316bc229f4a3a9614","git_blob_sha":"f52141fef356e5e6115d8bb9b3cdb205d2f8a24f"},"archive_commit":"d91404cfda86e28f2233a0673517f737591b2af0","source_ref":"Original AR frozen public evidence; exact bytes reused, not prior reviewer memory."}}
+
+{
+  "schema": "genesis-obligation-set/v1",
+  "original_candidate": "c313ecbe9f1d09ac3a5ebb58ba9478243344bfe7481c0ee35b3056130a29df04",
+  "original_contract": "3503d5acc84be88be7ec60ed768745bb7d75c9121c62597d9c51788df0af6bc3",
+  "criteria": [
+    "GO-A1",
+    "GO-A2",
+    "GO-A3",
+    "GO-A4",
+    "GO-A5",
+    "GO-A6",
+    "GO-A7",
+    "GO-I1",
+    "GO-I2",
+    "GO-I3",
+    "GO-I4",
+    "GO-I5",
+    "GO-I6",
+    "GO-I7",
+    "GO-I8",
+    "AC-01",
+    "AC-02",
+    "AC-03",
+    "AC-04",
+    "AC-05",
+    "AC-06",
+    "AC-07",
+    "AC-08",
+    "AC-09",
+    "AC-10",
+    "CC-1",
+    "CC-2",
+    "CC-3",
+    "CC-4",
+    "CC-5",
+    "CC-6",
+    "CC-7",
+    "SC-1",
+    "SC-2",
+    "SC-3",
+    "SC-4",
+    "SC-5",
+    "QS-1",
+    "QS-2",
+    "QS-3",
+    "QS-4",
+    "QS-5",
+    "QS-6",
+    "DOD-1",
+    "DOD-2",
+    "DOD-3",
+    "DOD-4",
+    "DOD-5",
+    "DOD-6",
+    "DOD-7",
+    "runtime-import-binding"
+  ],
+  "normative_refs": [
+    {
+      "commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+      "path": ".orchestra/skills/execute-genesis/references/transport.md",
+      "sha256": "02dbf78b9eb76c894d07c9e498704d2260157b7b10d5e1d159a0fd1037e73e3c"
+    },
+    {
+      "payload_path": "evaluation-plan-payload/normative/evaluation-admission.md",
+      "sha256": "1ec5b3e0deb36a0b793621b75263f36fed4e4e94889ae56951de36c66e2c29e3"
+    },
+    {
+      "payload_path": "evaluation-plan-payload/normative/evaluation-admission-criteria-v1.json",
+      "sha256": "fe3d5a382e705da7fb2464bf9c62f52be410313bdbbaae3263d3f158470ac392"
+    },
+    {
+      "payload_path": "evaluation-plan-payload/public/consumer-public-cases.json",
+      "sha256": "bcfeb4097dfaf6a02e8babc61b8f2dfb47055d7af2ac2620afc4e9517b471c16"
+    }
+  ],
+  "oracle_refs": [
+    {
+      "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/oracle-index.json",
+      "sha256": "99a85fae87218a021642a66a26335c9ef1bedc86f5baeea28951e820de701618"
+    }
+  ],
+  "status": "PENDING_FINAL_EVIDENCE"
+}
+
+END_LITERAL AR-OBLIGATIONS
+
+BEGIN_LITERAL AR-BINDINGS
+{"id":"AR-BINDINGS","byte_length":15016,"sha256":"4819f61340ed0d8497ddb55a47373f60b52c79150d2801e335d70f9a890a328c","git_blob_sha":"18e4ced2d5d76fa89b43e488a7c3f4a7bcdd0496","provenance":{"path":"docs/atlas-genesis-requalification/review-121-evaluation/admission-request/binding-rows.json","commit":"d91404cfda86e28f2233a0673517f737591b2af0","kind":"Complete existing binding projection; omitted prepared arrays remain omitted"}}
+
+{
+  "schema": "s1-evaluation-admission-binding-projection/v1",
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
+  "evaluation": {
+    "phase": "evaluation",
+    "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+    "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e"
+  },
+  "candidate_fields": {
+    "kind": "genesis-evaluation-candidate",
+    "version": 2,
+    "repo_root": "/workspace/scratch/c9b200e3f6e3/runtime-review121-evaluation",
+    "observed_head": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "source_revision": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "scope": "orchestra.s1",
+    "session": "S1",
+    "reference_commit_verification": "external-capture-evidence-required",
+    "transport": {
+      "path": "genesis-api/native-package-review121-r3-documentary.json",
+      "sha256": "ae7d30da7c43107dfa9e058665396917aa55a4b6326a2e622878cfcf55f1edbd",
+      "body": "daa489e6d6b616a1b4dd49e0925c0fc021882bee0981fdbe07cbeb5d2dda3d2f"
+    },
+    "implementation": {
+      "adapter": "07c8103ef3809ff6d91e8678fa4193e397706a93f7705fc990aaa29d32d44a84",
+      "format": "fe68c090812df6c15fc2dab9d36ec79315e8198908bc7e8570859454da600e21",
+      "io": "04d04c1ad64d5f8f916d5416df650d23e13aba997ad19baf78e6ec32e9397983",
+      "binding": "ef424a0b5bdb9590f48b8b21b418de1aa033189578790c0bb93a92e1c1d38021",
+      "evaluation": "f7b9eb3f3163788d11b4f9eace24a361e7e3e7e37f2f6daab816c81d558ed1b0",
+      "evaluationBinding": "44cd65c861254fb0b349767c69df9a7b9a013b10d0184f1149aa132953b1c9ac",
+      "evaluationPolicy": "cb59a6c0befa1563d1aa90f858028d2d1bb7f2c7506951c3b4263ec2ca36ffdb"
+    },
+    "roots": {
+      "ownership": "s1.api.boundaries",
+      "component": "s1.api.client-projection",
+      "flow": "s1.api.session-contract",
+      "operational": "s1.api.server-edge",
+      "entry": "s1.api.surface-disposition"
+    },
+    "required_artifact_keys": [
+      "s1.api.boundaries",
+      "s1.api.client-projection",
+      "s1.api.codegen",
+      "s1.api.schema-contracts",
+      "s1.api.sdk-composition",
+      "s1.api.server-edge",
+      "s1.api.session-contract",
+      "s1.api.stream-contract",
+      "s1.api.surface-disposition"
+    ],
+    "phase": "evaluation",
+    "plan_path": "evaluation-plan-payload/plan.json",
+    "evaluation": {
+      "phase": "evaluation",
+      "evaluationPlan": "613657cc498650f2e6ec4b0561bc5f8731ed4808eddd4fab15da9858e5b5355d",
+      "obligationSet": "182f5882b8dba325470e3eb6d43b643899687c7e2965888b4c8ea5f6e0630f8e"
+    },
+    "original_candidate": "c313ecbe9f1d09ac3a5ebb58ba9478243344bfe7481c0ee35b3056130a29df04",
+    "original_contract": "3503d5acc84be88be7ec60ed768745bb7d75c9121c62597d9c51788df0af6bc3"
+  },
+  "entries": [
+    {
+      "key": "s1.api.boundaries",
+      "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+      "result": "d4dccaaa5054fe6fd867a98a938fa305e131d4f96ef771800adc2b08e4e07a78",
+      "inputs_id": "35656cc46ac604db622d35ae57970b256dc84a00dda5f0da4e9ccb937e831535",
+      "input_count": 88,
+      "body_sha256": "7e0b9b2089dde4324baf0e1420975aeb993059d117842558fd731b497b2a74cc",
+      "body_byte_length": 6057,
+      "artifact": {
+        "kind": "ownership-artifact",
+        "version": 1,
+        "key": "s1.api.boundaries",
+        "scope": "orchestra.s1",
+        "title": "Package authority and runtime boundaries",
+        "layer": 1,
+        "need": "ownership",
+        "navigation": [
+          "s1.api.schema-contracts",
+          "s1.api.session-contract",
+          "s1.api.server-edge",
+          "s1.api.stream-contract",
+          "s1.api.client-projection",
+          "s1.api.codegen",
+          "s1.api.sdk-composition",
+          "s1.api.surface-disposition"
+        ]
+      },
+      "dependencies": [],
+      "semanticEvidence": [
+        "f5a59885827674d09e8edf3204b9633d681b3b65fd7799d9f1a4391be76a2b36",
+        "f66df1754ef77851e7a650159bf6d72441143d759f14976246afa5426995232d"
+      ]
+    },
+    {
+      "key": "s1.api.client-projection",
+      "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+      "result": "22698c411e2f200afe3a20efe6ad8b06eda8d0389beae031437d77bc67572866",
+      "inputs_id": "f7626c9528744b4d1dd077f515c0efe6bdff783a9143b2e210f30952904f2675",
+      "input_count": 103,
+      "body_sha256": "96a2d0ab123e80d938522aef2287dcd2b95b7a0fedc415c57eb99b3d489b8ed5",
+      "body_byte_length": 6787,
+      "artifact": {
+        "kind": "ownership-artifact",
+        "version": 1,
+        "key": "s1.api.client-projection",
+        "scope": "orchestra.s1",
+        "title": "Client projections and raw transfer boundary",
+        "layer": 1,
+        "need": "component",
+        "navigation": [
+          "s1.api.boundaries",
+          "s1.api.schema-contracts",
+          "s1.api.session-contract",
+          "s1.api.server-edge",
+          "s1.api.stream-contract",
+          "s1.api.codegen",
+          "s1.api.sdk-composition",
+          "s1.api.surface-disposition"
+        ]
+      },
+      "dependencies": [],
+      "semanticEvidence": [
+        "f5a59885827674d09e8edf3204b9633d681b3b65fd7799d9f1a4391be76a2b36",
+        "f66df1754ef77851e7a650159bf6d72441143d759f14976246afa5426995232d"
+      ]
+    },
+    {
+      "key": "s1.api.codegen",
+      "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+      "result": "dd4be8f9d67921f641dad261c56235946511cabe119bb3df340b893088cb71ca",
+      "inputs_id": "c4886957bca6164b057cd113402b4526a34b7376b96ea89fbc7fe4e6c452bdf6",
+      "input_count": 80,
+      "body_sha256": "d843e26a4a0c62ee8dcfb774108bf4e0572602351c1e9c8e05b19b16d445cb7f",
+      "body_byte_length": 7477,
+      "artifact": {
+        "kind": "ownership-artifact",
+        "version": 1,
+        "key": "s1.api.codegen",
+        "scope": "orchestra.s1",
+        "title": "HTTP client generation authority",
+        "layer": 1,
+        "need": "maintenance",
+        "navigation": [
+          "s1.api.boundaries",
+          "s1.api.schema-contracts",
+          "s1.api.session-contract",
+          "s1.api.server-edge",
+          "s1.api.stream-contract",
+          "s1.api.client-projection",
+          "s1.api.sdk-composition",
+          "s1.api.surface-disposition"
+        ]
+      },
+      "dependencies": [],
+      "semanticEvidence": [
+        "f5a59885827674d09e8edf3204b9633d681b3b65fd7799d9f1a4391be76a2b36",
+        "f66df1754ef77851e7a650159bf6d72441143d759f14976246afa5426995232d"
+      ]
+    },
+    {
+      "key": "s1.api.schema-contracts",
+      "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+      "result": "364844d4dd48d4e6bbb0f7a4fd4184001c5c02884823b2a8c19fbac69e08de98",
+      "inputs_id": "758754392685cd0fff6501e2d0292cc79e7831a7844566946e6a8c2c97e39d25",
+      "input_count": 298,
+      "body_sha256": "1206109b07417146217dedcdf90904f2df18efbad8b6a5dd48e5663d04fe9858",
+      "body_byte_length": 10075,
+      "artifact": {
+        "kind": "ownership-artifact",
+        "version": 1,
+        "key": "s1.api.schema-contracts",
+        "scope": "orchestra.s1",
+        "title": "Shared DTO and event schema contracts",
+        "layer": 1,
+        "need": "component",
+        "navigation": [
+          "s1.api.boundaries",
+          "s1.api.session-contract",
+          "s1.api.server-edge",
+          "s1.api.stream-contract",
+          "s1.api.client-projection",
+          "s1.api.codegen",
+          "s1.api.sdk-composition",
+          "s1.api.surface-disposition"
+        ]
+      },
+      "dependencies": [],
+      "semanticEvidence": [
+        "5218ec5e9ca93158e5796b12944e6c5f22791286e0ddeae2897c1c5903ebea37",
+        "8abf539beb33016f0f61ddd693089f86e8016edf207083ef77fb113613051a9c",
+        "6194659c53e4cbfcb7291b8d29216738c5285f5f1777ff5479b75e3fecf45fb3",
+        "eb68ec3d3ae89e90fd15c084f1be7666872c3a0abaaa1e74c1940eb134b8aaef",
+        "2db7be15bd1f942dea790c5ddeacd7666b3b62062b89c48348fec748cad1813d"
+      ]
+    },
+    {
+      "key": "s1.api.sdk-composition",
+      "contract": "c4cbc460bb5f67058a7f308027070514357b88ddd19e7ef76ea21a4630608062",
+      "result": "d60b57ef6a6dc2905083f2b68d15c7bf7df21391313e5ef03e40ef42c33305f9",
+      "inputs_id": "84d057478f3e8c74ac536d9474013c17b19c48d4759774f780902417924fdc64",
+      "input_count": 62,
+      "body_sha256": "ce4fcf4e264d4ad1b0ebd5b77c2db51121d6838bdd60f5e70eb0891217a5b38a",
+      "body_byte_length": 4958,
+      "artifact": {
+        "kind": "ownership-artifact",
+        "version": 1,
+        "key": "s1.api.sdk-composition",
+        "scope": "orchestra.s1",
+        "title": "Embedded SDK and operator transport",
+        "layer": 1,
+        "need": "component",
+        "navigation": [
+          "s1.api.boundaries",
+
+END_BLOCK_2
+Confirme recebimento de BLOCO 2/3; não emitir análise antes do FIM separado.
