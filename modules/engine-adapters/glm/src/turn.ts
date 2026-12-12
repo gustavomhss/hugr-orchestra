@@ -6,6 +6,7 @@ import type { ExecutionHost } from "@orchestra/core/session/runner"
 import { HostedMcp } from "@orchestra/engine-common/hosted-mcp"
 import { LLMEvent } from "@orchestra/llm"
 import { Cause, Effect, Queue, Stream } from "effect"
+import { ZCodeCommand } from "./command"
 import { ZCodeDelivery } from "./delivery"
 import { ZCodeProcess } from "./process"
 import { ZCodeTextProjection } from "./text-projection"
@@ -67,14 +68,13 @@ function streamed(
                 !path.isAbsolute(requested.workspace.workspacePath) ||
                 requested.workspace.workspaceKey !== requested.workspace.workspacePath)
               throw new Error("ZCode private turns require absolute executable/cwd and a local workspace identity")
-            const names = tools?.turn.tools.map((tool) => ZCodeTextProjection.mcpToolName("orchestra", tool.name)) ?? []
-            if (names.length > 1024 || new Set(names).size !== names.length || names.some((name) => name.length > 512))
-              throw new Error("ZCode offered MCP tool identities are ambiguous or exceed their budget")
-            return names
+            const names = tools && tools.turn.terminal !== true
+              ? tools.turn.tools.map((tool) => ZCodeTextProjection.mcpToolName("orchestra", tool.name)) : []
+            return ZCodeCommand.toolAllowlist(names)
           },
           catch: (error) => error,
         })
-        const delivery = yield* ZCodeDelivery.prepare(turn, requested)
+        const delivery = yield* ZCodeDelivery.prepare(turn, requested, "legacy-session")
         const result = yield* Effect.scoped(Effect.gen(function* () {
           const mcp = tools ? yield* HostedMcp.open(tools.turn, { governed: tools.governed }) : undefined
           return yield* ZCodeProcess.run(invocation, delivery.plan, {

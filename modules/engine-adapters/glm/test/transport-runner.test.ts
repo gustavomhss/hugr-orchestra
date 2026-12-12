@@ -29,7 +29,7 @@ const stateKey = "fixtureZCodeTransport"
 const seat = AgentV2.ID.make("fixture-zcode-transport-seat")
 const profile = ["stream", "cancel", "session-identity", "context-delivery", "resume", "model-selection", "reasoning-selection", "orchestra-tools"] as const
 const counters = { turns: 0, native: 0, resolves: 0, spawns: 0, toolFinalizers: 0 }
-const invocation = { invalidWorkspaceKey: false }
+const invocation = { invalidWorkspaceKey: false, textOnly: false, terminal: false, expectedTools: ["echo"] }
 const executions: string[] = []
 const governed = ExecutionHost.governedPlaybookGate()
 let peer: Awaited<ReturnType<typeof transportFixture>> | undefined
@@ -57,16 +57,18 @@ const witness: ExecutionHost.Interface = {
   ),
   stream: (turn) => Stream.unwrap(Effect.gen(function* () {
     counters.turns++
-    expect(turn.tools.map((tool) => tool.name)).toEqual(["echo"])
+    expect(turn.tools.map((tool) => tool.name)).toEqual(invocation.expectedTools)
+    expect(turn.terminal === true).toBe(invocation.terminal)
     expect(turn.model).toEqual(ref)
     const active = peer
     if (!active) return yield* Effect.die("The GLM peer was not selected")
     const stored = yield* turn.state.get
-    return ZCodeTurn.streamWithTools(turn, {
+    const requested = {
       ...options(counters.turns, stored === undefined),
       workspace: { workspacePath: active.directory, workspaceKey: invocation.invalidWorkspaceKey ? "unsupported-local-identity" : active.directory },
       executable: active.executable, cwd: active.directory, env: active.env,
-    }, governed).pipe(
+    }
+    return (invocation.textOnly ? ZCodeTurn.stream(turn, requested) : ZCodeTurn.streamWithTools(turn, requested, governed)).pipe(
       Stream.provide(processes),
       Stream.mapError(() => new LLMError({
         module: "ZCodeTransportFixture", method: "stream", reason: new TransportReason({ message: "Fixture transport failed" }),
@@ -110,6 +112,9 @@ const it = Harness.make({
 const setup = (mode: string) => Effect.gen(function* () {
   counters.turns = counters.native = counters.resolves = counters.spawns = counters.toolFinalizers = 0
   invocation.invalidWorkspaceKey = false
+  invocation.textOnly = mode === "text-only"
+  invocation.terminal = mode === "terminal"
+  invocation.expectedTools = invocation.terminal ? [] : ["echo"]
   executions.length = 0
   barrier = undefined
   peer = undefined
@@ -118,6 +123,9 @@ const setup = (mode: string) => Effect.gen(function* () {
   yield* agents.transform((draft) => draft.update(seat, (agent) => {
     agent.engine = id
     agent.mode = "all"
+    agent.permissions = []
+    delete agent.steps
+    if (mode === "terminal") agent.steps = 1
   }))
   const sessions = yield* SessionV2.Service
   yield* sessions.switchAgent({ sessionID: Harness.sessionID, agent: seat })
@@ -135,9 +143,8 @@ const setup = (mode: string) => Effect.gen(function* () {
 type Descriptor = { readonly type: string; readonly name: string; readonly url: string; readonly headers: { name: string; value: string }[] }
 function descriptors(requests: readonly RecordedRequest[]) {
   return requests.flatMap(({ request }) => {
-    const params = request.params as { type?: string; payload?: { mcpServers?: Descriptor[] }; mcpServers?: Descriptor[] }
-    if (request.method === "session/resume") return params.mcpServers ?? []
-    return request.method === "v4/command" && params.type === "createSession" ? params.payload?.mcpServers ?? [] : []
+    const params = request.params as { mcpServers?: Descriptor[] }
+    return request.method === "session/create" || request.method === "session/resume" ? params.mcpServers ?? [] : []
   })
 }
 function submitted(requests: readonly RecordedRequest[]) {
@@ -188,6 +195,12 @@ it.live.skipIf(process.platform !== "linux")("GLM real runner resumes the exact 
   expect(yield* state.get).not.toHaveProperty("pendingDelivery")
   const firstRequests = yield* Effect.promise(active.requests)
   const firstMcp = descriptors(firstRequests)[0]!
+  expect(firstRequests.find(({ request }) => request.method === "session/create")?.request).toEqual({
+    id: uuid(1001), method: "session/create", params: {
+      sessionId, workspace: { workspacePath: active.directory, workspaceKey: active.directory },
+      mcpServers: [firstMcp], toolAllowlist: ["mcp__orchestra__echo"], persistence: "deferred",
+    },
+  })
   yield* closed(firstMcp)
 
   const second = yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "Resume GLM tool turn" }), resume: false })
@@ -198,15 +211,19 @@ it.live.skipIf(process.platform !== "linux")("GLM real runner resumes the exact 
   expect(new Set(pids).size).toBe(2)
   expect(pids.every(processGone)).toBe(true)
   const methods = (pid: number) => requests.filter((entry) => entry.pid === pid).map(({ request }) => request.method)
-  expect(methods(pids[0]!)).toEqual(["runtime/capabilities", "v4/command", "v4/conversation/subscribe", "v4/command", "v4/commands/query"])
+  expect(methods(pids[0]!)).toEqual(["runtime/capabilities", "session/create", "v4/conversation/subscribe", "v4/command", "v4/commands/query"])
   expect(methods(pids[1]!)).toEqual(["runtime/capabilities", "session/resume", "v4/conversation/subscribe", "v4/command", "v4/commands/query"])
-  const resumed = requests.find(({ request }) => request.method === "session/resume")!.request.params
-  expect(resumed.sessionId).toBe(sessionId)
+  const resumed = requests.find(({ request }) => request.method === "session/resume")!.request
+  expect(typeof resumed.id).toBe("number")
   const endpoints = descriptors(requests)
   expect(endpoints).toHaveLength(2)
   expect(endpoints[0]).toMatchObject({ type: "http", name: "orchestra" })
   expect(endpoints[1]).toMatchObject({ type: "http", name: "orchestra" })
   expect(endpoints[1]?.headers).not.toEqual(endpoints[0]?.headers)
+  expect(resumed.params).toEqual({
+    sessionId, workspace: { workspacePath: active.directory, workspaceKey: active.directory },
+    mcpServers: [endpoints[1]], toolAllowlist: ["mcp__orchestra__echo"],
+  })
   yield* closed(endpoints[1]!)
   const commands = submitted(requests)
   expect(commands.map((command) => command.sessionId)).toEqual([sessionId, sessionId])
@@ -237,6 +254,109 @@ it.live.skipIf(process.platform !== "linux")("GLM real runner resumes the exact 
   expect(yield* state.get).toMatchObject({ sessionId, lastCommandId: uuid(2), delivery: { exceptions: [] } })
   expect(yield* state.get).not.toHaveProperty("pendingDelivery")
   expect(yield* ExecutionHost.state(db, Harness.sessionID, ZCodeHost.STATE_KEY).get).toBeUndefined()
+}), 60_000)
+
+it.live.skipIf(process.platform !== "linux")("GLM resume refreshes the explicit allowlist after Core permissions remove a tool", () => Effect.gen(function* () {
+  expectSpawn(import.meta.path)
+  const { sessions, active } = yield* setup("normal")
+  const { db } = yield* Database.Service
+  const state = ExecutionHost.state(db, Harness.sessionID, stateKey)
+  yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "Use the current echo offer" }), resume: false })
+  yield* sessions.resume(Harness.sessionID)
+  const agents = yield* AgentV2.Service
+  yield* agents.transform((draft) => draft.update(seat, (agent) => {
+    agent.permissions = [{ action: "echo", resource: "*", effect: "deny" }]
+  }))
+  invocation.expectedTools = []
+  yield* Effect.promise(() => active.offer([]))
+  yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "Continue after echo is removed" }), resume: false })
+  yield* sessions.resume(Harness.sessionID)
+
+  const requests = yield* Effect.promise(active.requests)
+  const setupRequests = requests.filter(({ request }) => request.method === "session/create" || request.method === "session/resume")
+  expect(setupRequests.map(({ request }) => request.method)).toEqual(["session/create", "session/resume"])
+  expect(setupRequests.map(({ request }) => request.params.toolAllowlist)).toEqual([["mcp__orchestra__echo"], []])
+  const endpoints = descriptors(requests)
+  expect(endpoints).toHaveLength(2)
+  expect(endpoints[1]?.headers).not.toEqual(endpoints[0]?.headers)
+  yield* Effect.forEach(endpoints, closed)
+  const pids = yield* Effect.promise(active.pids)
+  expect(pids).toHaveLength(2)
+  expect(pids.every(processGone)).toBe(true)
+  const contents = (yield* sessions.messages({ sessionID: Harness.sessionID, order: "asc" })).flatMap((message) => message.type === "assistant" ? message.content : [])
+  expect(contents.filter((part) => part.type === "tool")).toHaveLength(1)
+  expect(contents.filter((part) => part.type === "text").map((part) => part.text)).toEqual([
+    "MCP reply: fixture mcp echo", "Fixture text without tools",
+  ])
+  expect(executions).toEqual(["fixture mcp echo"])
+  expect(counters).toEqual({ turns: 2, native: 0, resolves: 0, spawns: 2, toolFinalizers: 1 })
+  expect(yield* state.get).toMatchObject({ sessionId, lastCommandId: uuid(2), delivery: { exceptions: [] } })
+  expect(yield* state.get).not.toHaveProperty("pendingDelivery")
+}), 60_000)
+
+;(["terminal", "text-only"] as const).forEach((mode) => {
+  it.live.skipIf(process.platform !== "linux")(`GLM ${mode} turn uses an explicit empty tool allowlist`, () => Effect.gen(function* () {
+    expectSpawn(import.meta.path)
+    // terminal uses the actual Core step limit; text-only uses the private stream without MCP.
+    const { sessions, active } = yield* setup(mode)
+    const { db } = yield* Database.Service
+    const state = ExecutionHost.state(db, Harness.sessionID, stateKey)
+    yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "Complete with text only" }), resume: false })
+    yield* sessions.resume(Harness.sessionID)
+    const requests = yield* Effect.promise(active.requests)
+    expect(requests.map(({ request }) => request.method)).toEqual([
+      "runtime/capabilities", "session/create", "v4/conversation/subscribe", "v4/command", "v4/commands/query",
+    ])
+    const bootstrap = requests.find(({ request }) => request.method === "session/create")!.request
+    expect(bootstrap.id).toBe(uuid(1001))
+    expect(bootstrap.params.toolAllowlist).toEqual([])
+    const endpoints = descriptors(requests)
+    expect(endpoints).toHaveLength(mode === "text-only" ? 0 : 1)
+    if (mode === "text-only") expect(bootstrap.params.mcpServers).toEqual([])
+    yield* Effect.forEach(endpoints, closed)
+    const contents = (yield* sessions.messages({ sessionID: Harness.sessionID })).flatMap((message) => message.type === "assistant" ? message.content : [])
+    expect(contents.filter((part) => part.type === "tool")).toHaveLength(0)
+    expect(contents.filter((part) => part.type === "text").map((part) => part.text)).toEqual(["Fixture text without tools"])
+    expect(executions).toEqual([])
+    expect(counters).toEqual({ turns: 1, native: 0, resolves: 0, spawns: 1, toolFinalizers: 0 })
+    expect((yield* Effect.promise(active.pids)).every(processGone)).toBe(true)
+    expect(yield* state.get).toMatchObject({ sessionId, lastCommandId: uuid(1), delivery: { exceptions: [] } })
+    expect(yield* state.get).not.toHaveProperty("pendingDelivery")
+  }), 60_000)
+})
+
+it.live.skipIf(process.platform !== "linux")("GLM refused bootstrap holds its legacy request without sending or replaying text", () => Effect.gen(function* () {
+  expectSpawn(import.meta.path)
+  const { sessions, active } = yield* setup("bootstrap-refused")
+  const { db } = yield* Database.Service
+  const state = ExecutionHost.state(db, Harness.sessionID, stateKey)
+  yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "Require the exact bootstrap identity" }), resume: false })
+  expect(Exit.isFailure(yield* sessions.resume(Harness.sessionID).pipe(Effect.exit))).toBe(true)
+  const requests = yield* Effect.promise(active.requests)
+  expect(requests.map(({ request }) => request.method)).toEqual(["runtime/capabilities", "session/create"])
+  expect(submitted(requests)).toEqual([])
+  expect(requests[1]?.request.id).toBe(uuid(1001))
+  expect(requests[1]?.request.params.toolAllowlist).toEqual(["mcp__orchestra__echo"])
+  const pending = yield* state.get
+  expect(pending).toMatchObject({ sessionId, pendingDelivery: {
+    commandId: uuid(1), bootstrap: { method: "session/create", requestId: uuid(1001) },
+  } })
+  expect(pending).not.toHaveProperty("pendingDelivery.draftCommandId")
+  expect(pending).not.toHaveProperty("delivery")
+  expect(pending).not.toHaveProperty("lastCommandId")
+  expect((yield* Effect.promise(active.pids)).every(processGone)).toBe(true)
+  yield* closed(descriptors(requests)[0]!)
+  expect((yield* sessions.messages({ sessionID: Harness.sessionID })).some((message) => message.type === "assistant" && message.finish === "stop")).toBe(false)
+
+  yield* sessions.prompt({ sessionID: Harness.sessionID, prompt: Prompt.make({ text: "Preserve the unresolved bootstrap" }), resume: false })
+  expect(Exit.isFailure(yield* sessions.resume(Harness.sessionID).pipe(Effect.exit))).toBe(true)
+  expect(yield* state.get).toEqual(pending)
+  expect(yield* Effect.promise(active.requests)).toEqual(requests)
+  expect(counters.spawns).toBe(1)
+  expect(counters.toolFinalizers).toBe(0)
+  expect(counters.native).toBe(0)
+  expect(counters.resolves).toBe(0)
+  expect(executions).toEqual([])
 }), 60_000)
 
 it.live.skipIf(process.platform !== "linux")("GLM real runner publishes text before the peer releases its terminal", () => Effect.gen(function* () {
@@ -315,7 +435,10 @@ it.live.skipIf(process.platform !== "linux")("GLM terminal receipt waits for the
     const requests = yield* Effect.promise(active.requests)
     yield* closed(descriptors(requests)[0]!)
     const pending = yield* state.get
-    expect(pending).toMatchObject({ sessionId, pendingDelivery: { commandId: uuid(1), draftCommandId: uuid(1001) } })
+    expect(pending).toMatchObject({ sessionId, pendingDelivery: {
+      commandId: uuid(1), bootstrap: { method: "session/create", requestId: uuid(1001) },
+    } })
+    expect(pending).not.toHaveProperty("pendingDelivery.draftCommandId")
     expect(pending).not.toHaveProperty("delivery")
     expect((yield* sessions.messages({ sessionID: Harness.sessionID })).some((message) => message.type === "assistant" && message.finish === "stop")).toBe(false)
 

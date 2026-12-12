@@ -63,6 +63,14 @@ export function mcpServers(input: readonly McpServer[]): McpServer[] {
   })
 }
 
+/** Exact Orchestra MCP names only; an empty list must stay explicit at every runtime boundary. */
+export function toolAllowlist(input: readonly string[] = []): string[] {
+  if (!Array.isArray(input) || input.length > 1024 || new Set(input).size !== input.length ||
+      input.some((name) => !identity(name) || !/^mcp__orchestra__[a-zA-Z0-9_-]+$/.test(name)))
+    throw new Error("Invalid ZCode Orchestra MCP tool allowlist")
+  return [...input]
+}
+
 /** Create a draft identity only. MCP is startup configuration; no firstInput or implicit model execution. */
 export function createDraft(input: Common & { readonly sessionId: string; readonly mcpServers?: readonly McpServer[] }) {
   if (!identity(input.sessionId)) throw new Error("Invalid ZCode draft identity")

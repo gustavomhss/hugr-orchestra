@@ -11,7 +11,7 @@ type Command = {
   sessionId: string | null
   workspace: { workspacePath: string; workspaceKey: string }
   type: string
-  payload: { sessionId?: string; workspaceId?: string; mcpServers?: Mcp[]; text?: string; modelSelection?: unknown }
+  payload: { text?: string; modelSelection?: unknown }
 }
 type Mcp = { name: string; type: string; url: string; headers?: { name: string; value: string }[] }
 type Saved = { sessionId: string; workspace: Command["workspace"]; rows: Record<string, unknown>[]; seq: number; revision: number }
@@ -22,11 +22,12 @@ if (process.argv.slice(2).join(" ") !== "app-server") throw new Error("Expected 
 const mode = process.env.FIXTURE_MODE
 const savedPath = process.env.FIXTURE_NATIVE_STATE!
 const releasePath = process.env.FIXTURE_RELEASE!
+const offered: string[] = JSON.parse(readFileSync(process.env.FIXTURE_TOOLS!, "utf8"))
 const subscriptionId = `fixture-subscription-${process.pid}`
 const logEpoch = "fixture-epoch"
 appendFileSync(process.env.FIXTURE_PID_FILE!, String(process.pid) + "\n")
 const write = (value: unknown) => process.stdout.write(JSON.stringify(value) + "\n")
-const reply = (id: number, result: unknown) => write({ id, result })
+const reply = (id: number | string, result: unknown) => write({ id, result })
 let saved: Saved | undefined
 let mcp: Client | undefined
 let subscribed = false
@@ -50,6 +51,22 @@ for await (const line of lines) {
     reply(request.id, { sessionLifecycleWorkspace: true, sessionWorkspaceRouting: true, historyFirst: true })
     continue
   }
+  if (request.method === "session/create") {
+    if (saved || subscribed || existsSync(savedPath) || typeof request.id !== "string" || !request.id ||
+        typeof request.params.sessionId !== "string" || !request.params.sessionId ||
+        request.params.persistence !== "deferred" ||
+        request.params.workspace?.workspacePath !== request.params.workspace?.workspaceKey ||
+        typeof request.params.workspace?.workspacePath !== "string")
+      throw new Error("Invalid fixture session bootstrap")
+    saved = { sessionId: request.params.sessionId, workspace: request.params.workspace, rows: [], seq: 0, revision: 0 }
+    mcp = await connectMcp(request.params.mcpServers, request.params.toolAllowlist)
+    writeFileSync(savedPath, JSON.stringify(saved))
+    reply(request.id, { protocol: { name: "ZCode Protocol", version: 1 },
+      session: { sessionId: mode === "bootstrap-refused" ? "foreign-session" : saved.sessionId,
+        workspace: saved.workspace, sessionKind: "interactive" },
+    })
+    continue
+  }
   if (request.method === "session/resume") {
     if (saved || subscribed || !existsSync(savedPath)) throw new Error("Expected a cold exact resume")
     const restored: Saved = JSON.parse(readFileSync(savedPath, "utf8"))
@@ -57,14 +74,14 @@ for await (const line of lines) {
         JSON.stringify(request.params.workspace) !== JSON.stringify(restored.workspace))
       throw new Error("Resume identity changed")
     saved = restored
-    mcp = await connectMcp(request.params.mcpServers)
+    mcp = await connectMcp(request.params.mcpServers, request.params.toolAllowlist)
     reply(request.id, { protocol: { name: "ZCode Protocol", version: 1 },
-      session: { sessionId: saved.sessionId, workspace: saved.workspace },
+      session: { sessionId: saved.sessionId, workspace: saved.workspace, sessionKind: "interactive" },
     })
     continue
   }
   if (request.method === "v4/conversation/subscribe") {
-    if (!saved || !mcp || subscribed || request.params.topic !== `conversation/${saved.sessionId}` ||
+    if (!saved || subscribed || request.params.topic !== `conversation/${saved.sessionId}` ||
         request.params.clientMode !== "desktop-continuous" ||
         JSON.stringify(request.params.workspace) !== JSON.stringify(saved.workspace))
       throw new Error("Subscription must follow exact setup with fresh MCP")
@@ -79,18 +96,6 @@ for await (const line of lines) {
   }
   if (request.method === "v4/command") {
     const command = request.params as Command
-    if (command.type === "createSession") {
-      if (saved || existsSync(savedPath) || command.sessionId !== null || !command.payload.sessionId ||
-          command.workspace.workspacePath !== command.workspace.workspaceKey ||
-          command.payload.workspaceId !== command.workspace.workspacePath)
-        throw new Error("Invalid fixture draft")
-      saved = { sessionId: command.payload.sessionId, workspace: command.workspace, rows: [], seq: 0, revision: 0 }
-      mcp = await connectMcp(command.payload.mcpServers ?? [])
-      writeFileSync(savedPath, JSON.stringify(saved))
-      reply(request.id, { commandId: command.commandId, status: "accepted", revisionAtDecision: 0,
-        result: { type: "createSession", sessionId: saved.sessionId } })
-      continue
-    }
     if (command.type !== "sendText" || !saved || !subscribed || current || command.sessionId !== saved.sessionId ||
         typeof command.payload.text !== "string" || !command.payload.modelSelection)
       throw new Error("Invalid fixture text command")
@@ -161,7 +166,7 @@ function delta(changes: Change[]) {
 }
 
 async function turn(command: Command) {
-  if (!saved || !mcp) throw new Error("Missing fixture session")
+  if (!saved) throw new Error("Missing fixture session")
   const offset = Number(saved.rows.at(-1)?.rowId ?? 0)
   const startSeq = saved.seq
   const startRevision = saved.revision
@@ -171,7 +176,7 @@ async function turn(command: Command) {
     sourceCommandId: command.commandId, state, startedAt: 123 })
   const tool = (status: string) => ({ ...base(3), kind: "toolCall", toolCallId: `native-observation-${command.commandId}`,
     toolName: "mcp__orchestra__echo", status, inputText: '{"text":"fixture mcp echo"}', input: { text: "fixture mcp echo" } })
-  const text = (value: string, state: string) => ({ ...base(4), createdAtSeq: startSeq + (mode === "cancel" ? 5 : 6),
+  const text = (value: string, state: string) => ({ ...base(4), createdAtSeq: startSeq + (offered.length === 0 ? 4 : mode === "cancel" ? 5 : 6),
     kind: "assistantText", text: value, state })
   const control = (finished: boolean): Change => ({ op: "state.updated", patch: {
     revision: startRevision + (finished ? 2 : 1),
@@ -183,13 +188,25 @@ async function turn(command: Command) {
     },
     inputRouting: { mode: finished ? "startNow" : "enqueue" },
   } })
-  delta([
+  const started: Change[] = [
     { op: "row.appended", row: header("running") },
     { op: "row.appended", row: { ...base(2), kind: "userInput", origin: "realUser",
       sourceCommandId: command.commandId, text: command.payload.text, modelSelection: command.payload.modelSelection } },
     control(false),
-    { op: "row.appended", row: tool("running") },
-  ])
+  ]
+  if (offered.length) started.push({ op: "row.appended", row: tool("running") })
+  delta(started)
+  if (offered.length === 0) {
+    delta([
+      { op: "row.appended", row: text("Fixture text without tools", "complete") },
+      { op: "row.upserted", row: header("completedSuccess") },
+      control(true),
+    ])
+    completed = true
+    writeFileSync(savedPath, JSON.stringify(saved))
+    return
+  }
+  if (!mcp) throw new Error("Missing fixture MCP client")
   const called = mcp.callTool({ name: "echo", arguments: { text: "fixture mcp echo" } })
   if (mode === "early-terminal") {
     const retained = called.catch(() => undefined)
@@ -229,7 +246,10 @@ async function turn(command: Command) {
   writeFileSync(savedPath, JSON.stringify(saved))
 }
 
-async function connectMcp(servers: Mcp[]) {
+async function connectMcp(servers: Mcp[], toolAllowlist: unknown) {
+  if (!Array.isArray(servers) || JSON.stringify(toolAllowlist) !== JSON.stringify(offered.map((name) => `mcp__orchestra__${name}`)))
+    throw new Error("Bootstrap must carry exactly the current explicit tool allowlist")
+  if (servers.length === 0 && offered.length === 0) return undefined
   const server = servers[0]
   if (servers.length !== 1 || server?.type !== "http" || server.name !== "orchestra" || !server.url)
     throw new Error("Expected the fresh Orchestra MCP descriptor")
@@ -237,7 +257,7 @@ async function connectMcp(servers: Mcp[]) {
   await client.connect(new StreamableHTTPClientTransport(new URL(server.url), {
     requestInit: { headers: Object.fromEntries((server.headers ?? []).map((header) => [header.name, header.value])) },
   }))
-  if ((await client.listTools()).tools.map((tool) => tool.name).join(",") !== "echo")
-    throw new Error("The fixture expected exactly the offered Core echo tool")
+  if (JSON.stringify((await client.listTools()).tools.map((tool) => tool.name)) !== JSON.stringify(offered))
+    throw new Error("The MCP inventory must equal the current Core tool offer")
   return client
 }
