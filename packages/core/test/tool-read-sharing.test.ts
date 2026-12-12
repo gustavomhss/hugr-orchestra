@@ -387,7 +387,7 @@ function withTools<A, E, R>(body: (fixture: Fixture) => Effect.Effect<A, E, R>) 
       })
     }).pipe(Effect.provide(AppNodeBuilder.build(LayerNode.group([
       ToolRegistry.node, ToolRegistry.toolsNode, ReadReferences.node, ToolOutputStore.node,
-      FileReads.node, LocationMutation.node, ReadTool.node,
+      FileReads.node, LocationMutation.node, ReadTool.node, SessionStore.node,
     ]), [...replacements, [ToolOutputStore.node, outputs], [SessionStore.node, sessionStore]])))
   }, (tmp) => Effect.promise(() => tmp[Symbol.asyncDispose]()))
 }

@@ -5,6 +5,7 @@ import { Effect, Layer } from "effect"
 import { ChildProcess } from "effect/unstable/process"
 import { eq } from "drizzle-orm"
 import { Database } from "@orchestra/core/database/database"
+import { makeLocationNode } from "@orchestra/core/effect/app-node"
 import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
 import { LayerNode } from "@orchestra/core/effect/layer-node"
 import { EventV2 } from "@orchestra/core/event"
@@ -139,7 +140,10 @@ for (const overlay of ["shallow", "graft"] as const) {
   }), 60_000)
 }
 
-it.live("resumes and background wakes bind the recorded project and use the committed move destination", () =>
+// Build the execution graph outside the recording-only Session layer so it cannot reuse its no-op runner.
+const executionTest = testEffect(AppNodeBuilder.build(AppProcess.node))
+
+executionTest.live("resumes and background wakes bind the recorded project and use the committed move destination", () =>
   Effect.gen(function* () {
     const f = yield* fixture()
     const { node } = yield* Effect.promise(() => import("../src/session/runner/llm"))
@@ -179,7 +183,8 @@ it.live("resumes and background wakes bind the recorded project and use the comm
       expect(SessionStore.matchesLocation(yield* sessions.get(fresh.id), runs[2]!.location)).toBe(true)
       expect(runs[2]).toMatchObject({ sessionID: fresh.id, location: f.other, force: false })
     }).pipe(Effect.provide(AppNodeBuilder.build(LayerNode.group([SessionV2.node, SessionExecution.node]), [
-      [SessionExecution.node, SessionExecutionLocal.node], [node, runner],
+      [SessionExecution.node, SessionExecutionLocal.node],
+      [node, makeLocationNode({ service: SessionRunner.Service, layer: runner, deps: [Location.node] })],
     ])))
   }), 60_000,
 )

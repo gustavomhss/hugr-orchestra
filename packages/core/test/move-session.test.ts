@@ -9,6 +9,7 @@ import { Database } from "@orchestra/core/database/database"
 import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
 import { LayerNode } from "@orchestra/core/effect/layer-node"
 import { EventV2 } from "@orchestra/core/event"
+import { LocationServiceMap } from "@orchestra/core/location-service-map"
 import { Project } from "@orchestra/core/project"
 import { ProjectTable } from "@orchestra/core/project/sql"
 import { ProjectDirectories } from "@orchestra/core/project/directories"
@@ -30,6 +31,8 @@ const it = testEffect(
   AppNodeBuilder.build(
     LayerNode.group([
       MoveSession.node,
+      SessionExecution.node,
+      LocationServiceMap.node,
       Database.node,
       EventV2.node,
       ProjectDirectories.node,
