@@ -41,6 +41,8 @@ export const memoryDecisionsDir = (repoPath: string): string => join(atlasDir(re
 
 export const membersDir = (repoPath: string): string => join(atlasDir(repoPath), "members")
 
+export const memoryDecisionsDir = (repoPath: string): string => join(atlasDir(repoPath), "project", "memory-decisions")
+
 /** The file one memory record is appended to: its owner's seat, then its kind, then its subject. */
 export function memberMemoryPath(repoPath: string, record: MemoryRecord): string {
   const dir = join(membersDir(repoPath), segment(record.owner), "memory")
