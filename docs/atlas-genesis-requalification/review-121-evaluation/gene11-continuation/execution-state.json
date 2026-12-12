@@ -1,10 +1,10 @@
 {
   "schema": "genesis-continuation-state/v1",
-  "recorded_at_utc": "2026-12-12T02:49:34.740058+00:00",
+  "recorded_at_utc": "2026-12-12T03:07:17.501334+00:00",
   "execution_id": "gene11-continuation",
   "repository": "gustavomhss/hugr-orchestra",
   "branch": "genesis-requalification",
-  "previous_head": "1a0547e333ffdad63bfd35b5a4399b51c05a2171",
+  "previous_head": "ee41610c3e412a2edc7fd702776a1a6aae707e80",
   "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
   "generation": "0c9177938463ca14c2736685a4af4e0609c522990b54fe6152b8cc066a9b835f",
   "C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
@@ -41,9 +41,6 @@
     "record": "public-delivery/admission-reader/completion-record.json"
   },
   "remaining_prepared_units": [
-    "governed-writes",
-    "replay-export-ui",
-    "other-writers",
     "maintenance-implementation",
     "historical-reader-tests",
     "historical-lifecycle-tests",
@@ -152,9 +149,6 @@
     "criterion_cell_decisions": 0
   },
   "B1_remaining_transport_units": [
-    "governed-writes",
-    "replay-export-ui",
-    "other-writers",
     "maintenance-implementation",
     "historical-reader-tests",
     "historical-lifecycle-tests",
@@ -164,16 +158,14 @@
     "construction-readback"
   ],
   "B1_in_progress": {
-    "governed-writes": {
-      "state": "TRANSPORT_COMPLETE_ACKNOWLEDGED_BOTH_NO_INTERMEDIATE_FIM",
-      "record": "public-delivery/governed-writes/completion-record.json",
-      "criterion_cell_decisions": 0
-    },
-    "replay-export-ui": {
-      "j1_acks_saved": 3,
-      "j2_acks_saved": 0
-    },
-    "scope": "Point-in-time saved acknowledgement counts; not acceptance and not a claim about later dispatches."
+    "transport_state": "RESUMED_AFTER_PROGRESS_ACCOUNTING",
+    "replay_export_ui": "COMPLETE_BOTH_ACKNOWLEDGED",
+    "other_writers": "COMPLETE_BOTH_ACKNOWLEDGED",
+    "next_unit": "maintenance-implementation",
+    "FIM_B1_sent": false,
+    "criterion_cell_decisions": 0,
+    "current_unit": "maintenance-implementation",
+    "resumed_by": "same public custodian and same reviewer pair"
   },
   "construction_readback": {
     "freeze": "ba19263bd53e91116585212b0329e28f292084ed",
@@ -194,5 +186,20 @@
     "S1_bodies_in_scope": 69,
     "operational_qualification": false,
     "runtime_successor_documents_prepared": 10
+  },
+  "progress_accounting": {
+    "correction": "9/69 is current S1 documentary-pair count, not global work completion. Earlier more-than-30-percent remaining inference withdrawn.",
+    "S1_prepared": 69,
+    "S1_remaining_unprepared": 0,
+    "S2_prepared": 13,
+    "S3_prepared": 11,
+    "S4_prepared": 15,
+    "S1_S4_prepared_sum": 108,
+    "S1_current_documentary_pairs": 9,
+    "S2_scoped_tests_passed": 131,
+    "S4_scoped_tests_passed": 78,
+    "global_effort_percent": null,
+    "source_note": "progress-accounting.md",
+    "reuse_rule": "Review changed claims and affected dependency scope; preserve supported historical content and applicable evidence."
   }
 }

@@ -1,0 +1,51 @@
+{
+  "unit": "B1.OTHER-WRITERS",
+  "freeze": "ddc166ce7826a3ba33197142af53b84046dc4dc5",
+  "state": "PREPARED_NOT_YET_SENT",
+  "recorded_at_utc": "2026-12-12T02:14:01.558384+00:00",
+  "packet_bytes": 58780,
+  "packet_sha256": "140786fb3784d2ee374575e63c4f3b316ef2254e07f1476e4ad0533043380445",
+  "source_literals_match": true,
+  "blocks_reconstruct_packet": true,
+  "sections": [
+    "CODE-045",
+    "CODE-046",
+    "CODE-047",
+    "CODE-048",
+    "CODE-049",
+    "CODE-050",
+    "CODE-051",
+    "CODE-052",
+    "CODE-053",
+    "CODE-054",
+    "CODE-055",
+    "CODE-056",
+    "CODE-057",
+    "CODE-058",
+    "CODE-059"
+  ],
+  "messages": [
+    {
+      "path": "block-001-message.txt",
+      "bytes": 22667,
+      "sha256": "0c1a5888598eaeb4adc77c89801777c226279dd41146b565eca6d2749c069a46"
+    },
+    {
+      "path": "block-002-message.txt",
+      "bytes": 21786,
+      "sha256": "cc59550b226f8c11501f40087d1373e2e157f6f9f381cb63fe7058e4935096d1"
+    },
+    {
+      "path": "block-003-message.txt",
+      "bytes": 16418,
+      "sha256": "8911b0baa8bd5feebb8b74c9f2f20b9bb6a04de4f1ff97667930f780b2e0ada5"
+    }
+  ],
+  "fim": {
+    "path": "fim-message.txt",
+    "sha256": "b8f6069f089d9ed1f1ed57887fad69d60a03c108ce24229f467ba7e93d0e364b"
+  },
+  "host_payload_attestation": false,
+  "product_code_executed": false,
+  "final_cells": 0
+}

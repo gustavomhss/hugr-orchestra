@@ -1,0 +1,1 @@
+BLOCO 1/3 de B1.REPLAY-EXPORT-UI recebido, incluindo `END_UNIT_BLOCK B1.REPLAY-EXPORT-UI 1/3`, sem corte aparente. `CODE-037` e `CODE-038` encerraram seus literais; `CODE-039` permanece aberto em `buildOwnExport`, após `const committed = committedSnapshot(repoPath)`. Aguardando os demais blocos, sem decisão ADMIT.

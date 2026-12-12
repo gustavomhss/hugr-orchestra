@@ -1,3 +1,13 @@
+# Correção de contabilização — progresso acumulado preservado
+
+O 9/69 atual conta novos pareceres documentais favoráveis de S1, sem medir esforço global. A preparação S1 está em 69/69 desde o checkpoint 117; S2, S3 e S4 têm 13, 11 e 15 candidatos preparados, respectivamente. Os recibos primários confirmam 361 patches/2.787 referências/121 dependências de S1, 131 testes selecionados em S2 e 78 em S4 nos respectivos escopos. O acervo original de 190 corpos e as provas históricas permanecem preservados.
+
+A afirmação verbal de que restaria necessariamente mais de 30% não tem sustentação quantitativa e fica retirada. O quadro corrigido, com fontes e limites, está em `review-121-evaluation/gene11-continuation/progress-accounting.md`. Continuam pendentes as decisões e execuções aplicáveis; não são inferidas novas aprovações nem uma porcentagem alternativa. O handoff 117 orienta revisar as alterações e dependências afetadas, preservando o conteúdo histórico apoiado.
+
+O transporte foi pausado apenas para esta conferência depois de REPLAY-EXPORT-UI e OTHER-WRITERS completos para os dois juízes e retomado pelo mesmo custodiante e pela mesma dupla em maintenance-implementation. Não houve FIM B1, admissão ou consumidores novos. Nenhum teste de produto foi reexecutado nesta conferência. O histórico abaixo fica integral, inclusive os relatos cuja interpretação de progresso está corrigida aqui.
+
+---
+
 # Gene11 — evidências complementadas; validação prática ainda pendente
 
 A continuação preserva o candidato E, runtime R, plano e corpos. As entregas de admissão/leitura, shape/state, composição e preparação nativa estão concluídas para a dupla atual, com acks e pareceres de subescopo preservados. A entrega dos demais caminhos de isolamento continua. Nenhuma célula ADMIT foi decidida; admissões e consumidores permanecem zero; todas as 51 obrigações finais continuam PENDING_FINAL_EVIDENCE.

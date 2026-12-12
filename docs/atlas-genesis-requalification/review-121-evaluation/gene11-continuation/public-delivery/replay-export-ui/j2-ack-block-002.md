@@ -1,0 +1,1 @@
+B1.REPLAY-EXPORT-UI, BLOCO 2/3 recebido; `END_UNIT_BLOCK B1.REPLAY-EXPORT-UI 2/3` visível. A seção `CODE-043` permanece aberta após os imports iniciais de filesystem e path. Nenhum corte adicional visível.

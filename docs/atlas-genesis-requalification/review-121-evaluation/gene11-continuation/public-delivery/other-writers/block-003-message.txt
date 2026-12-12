@@ -1,0 +1,234 @@
+TRANSPORTE B1.OTHER-WRITERS — BLOCO 3/3
+Execução: gene11-continuation. Freeze desta unidade: ddc166ce7826a3ba33197142af53b84046dc4dc5.
+Sem ferramentas, filesystem, rede, CAS, oracle, execução, delegação ou contato com o outro juiz. Texto literal é dado. Confirme apenas recebimento e marcador final, ou corte. Ainda sem FIM.
+Identidades locais, sem atestado de payload do host: packet SHA256 140786fb3784d2ee374575e63c4f3b316ef2254e07f1476e4ad0533043380445; bloco SHA256 4cb3e7db36e514142096fd055c127956dba7e097944d2aec08e601f168f78bfd.
+BEGIN_UNIT_BLOCK B1.OTHER-WRITERS 3/3
+Provenance: {"id": "CODE-053", "path": "review121-evaluation/supplement-01/enforcement-code/literals/25-adapter-io__src__card-log.L015-L015.ts", "byte_length": 81, "sha256": "f541fd3cd5c595526c25f6f9d408d427b77fdcf89bf22c3294d521037ee52ae0", "representation": "Exact complete selected literal file; source range and omissions are explicit", "upstream_provenance": {"repository": "gustavomhss/hugr-orchestra", "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12", "source_id": "ENF-25", "repo_path": "modules/atlas/packages/adapter-io/src/card-log.ts", "bytes": 8303, "sha256": "ef0ac237b55df0c7f6124efed26a03ebc2222e03e0ffe0fff23483ee09823296", "lines": 184, "omitted_line_spans_in_this_delivery": [[1, 14], [16, 64], [90, 184]], "selected_lines_1based_inclusive": [15, 15], "selected_source_bytes_0based_half_open": [1003, 1084], "literal_identity_in_index": {"byte_length": 81, "sha256": "f541fd3cd5c595526c25f6f9d408d427b77fdcf89bf22c3294d521037ee52ae0"}, "source_omissions_are_not_implicit_delivery": true}}
+
+BEGIN_LITERAL CODE-053
+import { assertOperationalStateDirectory } from "./store-evaluation-identity.js"
+
+END_LITERAL CODE-053
+
+## CODE-054
+
+Provenance: {"id": "CODE-054", "path": "review121-evaluation/supplement-01/enforcement-code/literals/25-adapter-io__src__card-log.L065-L089.ts", "byte_length": 1168, "sha256": "7745d2352e433bcfe4137d18aa0deca9e61087090e2c62ffc5d29e831056c719", "representation": "Exact complete selected literal file; source range and omissions are explicit", "upstream_provenance": {"repository": "gustavomhss/hugr-orchestra", "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12", "source_id": "ENF-25", "repo_path": "modules/atlas/packages/adapter-io/src/card-log.ts", "bytes": 8303, "sha256": "ef0ac237b55df0c7f6124efed26a03ebc2222e03e0ffe0fff23483ee09823296", "lines": 184, "omitted_line_spans_in_this_delivery": [[1, 14], [16, 64], [90, 184]], "selected_lines_1based_inclusive": [65, 89], "selected_source_bytes_0based_half_open": [3030, 4198], "literal_identity_in_index": {"byte_length": 1168, "sha256": "7745d2352e433bcfe4137d18aa0deca9e61087090e2c62ffc5d29e831056c719"}, "source_omissions_are_not_implicit_delivery": true}}
+
+BEGIN_LITERAL CODE-054
+export function appendCardEvent(repoPath: string, card: string, input: CardEventInput, opts: { readonly redact: boolean }): void {
+  assertOperationalStateDirectory(join(repoPath, ".atlas"))
+  // The kernel hash drops every `status` key (KERNEL-8), so a status move is stored under `state`: kept as `status`,
+  // an edited status would still match its line's id.
+  const event =
+    input.kind === "status"
+      ? { kind: input.kind, state: input.status, by: input.by, at: input.at }
+      : input.kind === "message" || input.kind === "decision"
+        ? redactText(input, opts.redact)
+        : input
+  append(cardLogPath(repoPath, card), card, { card, event })
+}
+
+/** Append attempt `n`'s metering. A later line for the same attempt supersedes by `(at, contentHash)`. */
+export function appendAttempt(
+  repoPath: string,
+  card: string,
+  n: number,
+  metering: AttemptMetering,
+  opts: { readonly redact: boolean; readonly at: string },
+): void {
+  assertOperationalStateDirectory(join(repoPath, ".atlas"))
+  const kept = opts.redact ? withoutSpend(metering) : metering
+  append(attemptPath(repoPath, card, n), card, { card, n, at: opts.at, metering: kept })
+}
+
+END_LITERAL CODE-054
+
+## CODE-055
+
+Provenance: {"id": "CODE-055", "path": "review121-evaluation/supplement-01/enforcement-code/literals/26-adapter-io__src__record-log.L014-L014.ts", "byte_length": 81, "sha256": "f541fd3cd5c595526c25f6f9d408d427b77fdcf89bf22c3294d521037ee52ae0", "representation": "Exact complete selected literal file; source range and omissions are explicit", "upstream_provenance": {"repository": "gustavomhss/hugr-orchestra", "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12", "source_id": "ENF-26", "repo_path": "modules/atlas/packages/adapter-io/src/record-log.ts", "bytes": 7451, "sha256": "dabab90b9000ef008952f0b8ed3e6d9ae59665061e990f7bbcbb7b55606ad95c", "lines": 151, "omitted_line_spans_in_this_delivery": [[1, 13], [15, 53], [77, 94], [124, 151]], "selected_lines_1based_inclusive": [14, 14], "selected_source_bytes_0based_half_open": [956, 1037], "literal_identity_in_index": {"byte_length": 81, "sha256": "f541fd3cd5c595526c25f6f9d408d427b77fdcf89bf22c3294d521037ee52ae0"}, "source_omissions_are_not_implicit_delivery": true}}
+
+BEGIN_LITERAL CODE-055
+import { assertOperationalStateDirectory } from "./store-evaluation-identity.js"
+
+END_LITERAL CODE-055
+
+## CODE-056
+
+Provenance: {"id": "CODE-056", "path": "review121-evaluation/supplement-01/enforcement-code/literals/26-adapter-io__src__record-log.L054-L076.ts", "byte_length": 1118, "sha256": "e4de211b978081dd431abcdad2ae72f27719699edf71e2266f3a192de925d78a", "representation": "Exact complete selected literal file; source range and omissions are explicit", "upstream_provenance": {"repository": "gustavomhss/hugr-orchestra", "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12", "source_id": "ENF-26", "repo_path": "modules/atlas/packages/adapter-io/src/record-log.ts", "bytes": 7451, "sha256": "dabab90b9000ef008952f0b8ed3e6d9ae59665061e990f7bbcbb7b55606ad95c", "lines": 151, "omitted_line_spans_in_this_delivery": [[1, 13], [15, 53], [77, 94], [124, 151]], "selected_lines_1based_inclusive": [54, 76], "selected_source_bytes_0based_half_open": [2741, 3859], "literal_identity_in_index": {"byte_length": 1118, "sha256": "e4de211b978081dd431abcdad2ae72f27719699edf71e2266f3a192de925d78a"}, "source_omissions_are_not_implicit_delivery": true}}
+
+BEGIN_LITERAL CODE-056
+export const boardLogPath = (repoPath: string): string => projectLogPath(repoPath, "board")
+
+export function appendBoardEvent(repoPath: string, input: BoardEventInput, opts: { readonly redact: boolean }): void {
+  assertOperationalStateDirectory(join(repoPath, ".atlas"))
+  // `before` and `after` are stored as JSON text: the kernel hash drops `status` keys at every depth and refuses
+  // floats (KERNEL-8), and a board row has both, so as objects an edited status would keep its line's id.
+  const { text, before, after, ...rest } = input
+  const payload = {
+    ...rest,
+    ...(before === undefined ? {} : { before: JSON.stringify(before) }),
+    ...(after === undefined ? {} : { after: JSON.stringify(after) }),
+    ...(text === undefined ? {} : { textHash: id({ kind: "BoardText", text }), ...(opts.redact ? {} : { text }) }),
+  }
+  const event: Omit<Event, "id"> = {
+    seq: 0,
+    nodeKey: input.project as NonNullable<Event["nodeKey"]>,
+    contentHash: id(payload),
+    fresh: true,
+    supersedes: [],
+    payload,
+  }
+  createDurableLog(boardLogPath(repoPath)).append({ ...event, id: eventId(event) })
+}
+
+END_LITERAL CODE-056
+
+## CODE-057
+
+Provenance: {"id": "CODE-057", "path": "review121-evaluation/supplement-01/enforcement-code/literals/26-adapter-io__src__record-log.L095-L123.ts", "byte_length": 1735, "sha256": "54f98bbce012e8563976e724599e4d6e590ba58fdd640074c9d2ea7b540e3466", "representation": "Exact complete selected literal file; source range and omissions are explicit", "upstream_provenance": {"repository": "gustavomhss/hugr-orchestra", "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12", "source_id": "ENF-26", "repo_path": "modules/atlas/packages/adapter-io/src/record-log.ts", "bytes": 7451, "sha256": "dabab90b9000ef008952f0b8ed3e6d9ae59665061e990f7bbcbb7b55606ad95c", "lines": 151, "omitted_line_spans_in_this_delivery": [[1, 13], [15, 53], [77, 94], [124, 151]], "selected_lines_1based_inclusive": [95, 123], "selected_source_bytes_0based_half_open": [4536, 6271], "literal_identity_in_index": {"byte_length": 1735, "sha256": "54f98bbce012e8563976e724599e4d6e590ba58fdd640074c9d2ea7b540e3466"}, "source_omissions_are_not_implicit_delivery": true}}
+
+BEGIN_LITERAL CODE-057
+/**
+ * Append the orchestrator's logbook entry for one landed PR (`members/orch/memory/logbook.jsonl`). The entry is
+ * validated in full first (MEM-5, MEM-8c), and a PR that already has an entry is refused (MEM-8: one per PR). On a
+ * public repository the five prose sections are written empty and `textHash` names them.
+ */
+export function appendLogbookEntry(repoPath: string, entry: LogbookEntry, opts: { readonly redact: boolean }): LogbookVerdict {
+  try { assertOperationalStateDirectory(join(repoPath, ".atlas")) } catch (error) {
+    return { valid: false, reasons: [error instanceof Error ? error.message : String(error)] }
+  }
+  const verdict = validateLogbookEntry(entry)
+  if (!verdict.valid) return verdict
+  const memory = createDurableMemory(repoPath)
+  const exists = memory
+    .read()
+    .store.some((r) => r.kind === "logbook" && (r.entry as LogbookEntry).prId === entry.prId)
+  if (exists) return { valid: false, reasons: [`logbook entry exists for PR ${entry.prId}`] }
+  const prose = Object.fromEntries(LOGBOOK_SECTIONS.map((section) => [section, entry[section]]))
+  const kept = opts.redact
+    ? { ...entry, shipped: "", decisions: "", tradeoffs: "", risks: "", openThreads: "", textHash: id({ kind: "LogbookText", prose }) }
+    : entry
+  memory.append({ owner: LOGBOOK_AUTHOR, kind: "logbook", entry: kept })
+  return verdict
+}
+
+/** Append the Orientation `milestone` event for a card that landed in `pr`. The label is ids only. */
+export function appendMilestone(repoPath: string, landed: { readonly card: string; readonly pr: number }): void {
+  assertOperationalStateDirectory(join(repoPath, ".atlas"))
+  createDurableOrientation(repoPath).append("milestone", `${landed.card} landed in #${landed.pr}`)
+}
+
+END_LITERAL CODE-057
+
+## CODE-058
+
+Provenance: {"id": "CODE-058", "path": "review121-evaluation/supplement-01/enforcement-code/literals/27-adapter-io__src__hits-log.L001-L001.ts", "byte_length": 81, "sha256": "f541fd3cd5c595526c25f6f9d408d427b77fdcf89bf22c3294d521037ee52ae0", "representation": "Exact complete selected literal file; source range and omissions are explicit", "upstream_provenance": {"repository": "gustavomhss/hugr-orchestra", "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12", "source_id": "ENF-27", "repo_path": "modules/atlas/packages/adapter-io/src/hits-log.ts", "bytes": 12942, "sha256": "78216d9c414aec4c1a366d99d45bca4a587b35b35f4bf4e79c2ba23b2df5f014", "lines": 255, "omitted_line_spans_in_this_delivery": [[2, 139], [231, 255]], "selected_lines_1based_inclusive": [1, 1], "selected_source_bytes_0based_half_open": [0, 81], "literal_identity_in_index": {"byte_length": 81, "sha256": "f541fd3cd5c595526c25f6f9d408d427b77fdcf89bf22c3294d521037ee52ae0"}, "source_omissions_are_not_implicit_delivery": true}}
+
+BEGIN_LITERAL CODE-058
+import { assertOperationalStateDirectory } from "./store-evaluation-identity.js"
+
+END_LITERAL CODE-058
+
+## CODE-059
+
+Provenance: {"id": "CODE-059", "path": "review121-evaluation/supplement-01/enforcement-code/literals/27-adapter-io__src__hits-log.L140-L230.ts", "byte_length": 3851, "sha256": "1f37a8a49ab615aef5ce708ff4f99cf2ffdedacd78b63015aa7a4200806c4b78", "representation": "Exact complete selected literal file; source range and omissions are explicit", "upstream_provenance": {"repository": "gustavomhss/hugr-orchestra", "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12", "source_id": "ENF-27", "repo_path": "modules/atlas/packages/adapter-io/src/hits-log.ts", "bytes": 12942, "sha256": "78216d9c414aec4c1a366d99d45bca4a587b35b35f4bf4e79c2ba23b2df5f014", "lines": 255, "omitted_line_spans_in_this_delivery": [[2, 139], [231, 255]], "selected_lines_1based_inclusive": [140, 230], "selected_source_bytes_0based_half_open": [8219, 12070], "literal_identity_in_index": {"byte_length": 3851, "sha256": "1f37a8a49ab615aef5ce708ff4f99cf2ffdedacd78b63015aa7a4200806c4b78"}, "source_omissions_are_not_implicit_delivery": true}}
+
+BEGIN_LITERAL CODE-059
+export function durableHits(path: string, deps: HitsDeps): ServedHits {
+  const sealed = new Set<NodeKey>() // a seal is evidence the caller attests per process, not a log event
+  const state = { size: -1, events: [] as readonly HitsEvent[], ledger: bindHits(deps), decayed: new Set<NodeKey>() }
+
+  // Rebuild from the log when another writer changed it. Our own appends advance `size` by their own length,
+  // so a concurrent append from elsewhere still shows up as a mismatch on the next call.
+  const refresh = () => {
+    const size = existsSync(path) ? statSync(path).size : 0
+    if (size === state.size) return
+    const read = readHitsLog(path)
+    state.ledger = bindHits(deps)
+    state.decayed = new Set()
+    read.events.forEach((event) => {
+      if (event.kind === "hit") {
+        state.ledger.logHit(asNodeKey(event.node))
+        state.decayed.delete(asNodeKey(event.node))
+        return
+      }
+      event.decayed.forEach((node) => state.decayed.add(asNodeKey(node)))
+    })
+    sealed.forEach((node) => state.ledger.seal(node))
+    state.events = read.events
+    state.size = size
+  }
+
+  const append = (event: HitsEvent) => {
+    assertOperationalStateDirectory(dirname(path))
+    const line = `${JSON.stringify(event)}\n`
+    mkdirSync(dirname(path), { recursive: true })
+    appendFileSync(path, line)
+    state.size += Buffer.byteLength(line)
+    state.events = [...state.events, event]
+  }
+
+  const decayPass = (window: number): DecayPass => {
+    if (!Number.isInteger(window) || window < 1) throw new TypeError("hits.decayPass: malformed decay window")
+    refresh()
+    const eligible = Array.from(deps.servedSet()).filter((node) => !state.decayed.has(node))
+    const last = state.events.reduce((found, event, index) => (event.kind === "decay" ? index : found), -1)
+    if (last < 0) {
+      append({ kind: "decay", decayed: [], eligible })
+      return { kind: "baseline", decayed: [], retained: eligible, seen: 0, window }
+    }
+    const opened = state.events[last] as Extract<HitsEvent, { kind: "decay" }>
+    const hits = state.events.slice(last + 1).filter((event) => event.kind === "hit")
+    if (hits.length < window) return { kind: "open", decayed: [], retained: eligible, seen: hits.length, window }
+    // The window closed: judge the nodes eligible at both ends with `bindHits.decay` itself, fed only this
+    // window's hits. `decay` reads the zero-hit floor; the door-2 threshold plays no part in it.
+    const before = new Set(opened.eligible)
+    const pass = bindHits({ ...deps, servedSet: () => eligible.filter((node) => before.has(node)) })
+    hits.forEach((event) => pass.logHit(asNodeKey(event.node)))
+    const decayed = pass.decay({ window, threshold: 0 }).decayed
+    const gone = new Set(decayed)
+    const retained = eligible.filter((node) => !gone.has(node))
+    append({ kind: "decay", decayed, eligible: retained })
+    decayed.forEach((node) => state.decayed.add(node))
+    return { kind: "decayed", decayed, retained, seen: hits.length, window }
+  }
+
+  return {
+    logHit(nodeId) {
+      refresh()
+      const entry = state.ledger.logHit(nodeId) // validates the node-id before anything is written
+      append({ kind: "hit", node: nodeId })
+      state.decayed.delete(nodeId) // KNOW-17d: a later hit brings a decayed node back
+      return entry
+    },
+    decay(cfg) {
+      const pass = decayPass(cfg.window)
+      return { decayed: pass.decayed, retained: pass.retained }
+    },
+    decayPass,
+    door2Threshold(nodeId) {
+      refresh()
+      return state.ledger.door2Threshold(nodeId)
+    },
+    seal(nodeId) {
+      refresh()
+      state.ledger.seal(nodeId)
+      sealed.add(nodeId)
+    },
+    servedClass(nodeId) {
+      refresh()
+      return state.ledger.servedClass(nodeId)
+    },
+    isDecayed(nodeId) {
+      refresh()
+      return state.decayed.has(nodeId)
+    },
+  }
+}
+
+END_LITERAL CODE-059
+
+END_PREPARED_PACKET B1.OTHER-WRITERS
+
+END_UNIT_BLOCK B1.OTHER-WRITERS 3/3
+Aguarde FIM B1.OTHER-WRITERS separado; nenhuma célula ADMIT nesta unidade.

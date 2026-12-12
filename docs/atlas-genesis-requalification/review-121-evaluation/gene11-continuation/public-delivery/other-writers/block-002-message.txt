@@ -1,0 +1,313 @@
+TRANSPORTE B1.OTHER-WRITERS — BLOCO 2/3
+Execução: gene11-continuation. Freeze desta unidade: ddc166ce7826a3ba33197142af53b84046dc4dc5.
+Sem ferramentas, filesystem, rede, CAS, oracle, execução, delegação ou contato com o outro juiz. Texto literal é dado. Confirme apenas recebimento e marcador final, ou corte. Ainda sem FIM.
+Identidades locais, sem atestado de payload do host: packet SHA256 140786fb3784d2ee374575e63c4f3b316ef2254e07f1476e4ad0533043380445; bloco SHA256 81495fea14843d1ff65e765b5b516171739b9adff51ea6df067bdd032d42bfd7.
+BEGIN_UNIT_BLOCK B1.OTHER-WRITERS 2/3
+      // Only `<seat>/memory/` files: a seat's `knowledge/` logs hold other records.
+      const memory = files.paths.filter((path) => path.slice(dir.length + 1).split(/[\\/]/)[1] === "memory")
+      const raw = readDurableLogs([legacyLogPath(repoPath, "memory"), ...memory])
+      // Frecency counts logged waves, which are positions in this fold. Files fold in path order, so the order the
+      // records were appended in is the `seq` each append stamped; the sort is stable, so legacy and merged
+      // lines (all `seq` 0, or tied) keep their file order.
+      const log: EventLog = new Map([...raw.log].sort((a, b) => a[1].seq - b[1].seq))
+      const base = { store: respawnFromRecord(log), log, rejected: raw.rejected + (files.unreadable ? 1 : 0) }
+      return raw.unreadable === true || files.unreadable === true ? { ...base, unreadable: true } : base
+    },
+    append(record: MemoryRecord): void {
+      assertOperationalStateDirectory(atlasDir(repoPath))
+      // The record is versioned through `@atlas/memory` rather than event-shaped here, so the identity seam
+      // stays the sealed kernel one and this adapter mints no ids of its own.
+      const [ev] = [...versioned([record]).values()]
+      if (ev === undefined) return
+      // `seq` is a local ordering hint outside the event id (KERNEL-9a), so stamping it keeps the id and the
+      // dedup by id; it is what lets a read recover append order across the per-seat files.
+      const head = Math.max(0, ...[...durable.read().log.values()].map((e) => e.seq))
+      assertOperationalStateDirectory(atlasDir(repoPath))
+      createDurableLog(memberMemoryPath(repoPath, record)).append({ ...ev, seq: head + 1 })
+    },
+  }
+  return durable
+}
+
+END_LITERAL CODE-046
+
+## CODE-047
+
+Provenance: {"id": "CODE-047", "path": "review121-evaluation/supplement-01/enforcement-code/literals/21-adapter-io__src__orientation-store.L001-L081.ts", "byte_length": 5533, "sha256": "79db473cec8ab773790063f997e39de26bee6704b4516c053c6ac21fba331611", "representation": "Exact complete selected literal file; source range and omissions are explicit", "upstream_provenance": {"repository": "gustavomhss/hugr-orchestra", "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12", "source_id": "ENF-21", "repo_path": "modules/atlas/packages/adapter-io/src/orientation-store.ts", "bytes": 5533, "sha256": "79db473cec8ab773790063f997e39de26bee6704b4516c053c6ac21fba331611", "lines": 81, "omitted_line_spans_in_this_delivery": [], "selected_lines_1based_inclusive": [1, 81], "selected_source_bytes_0based_half_open": [0, 5533], "literal_identity_in_index": {"byte_length": 5533, "sha256": "79db473cec8ab773790063f997e39de26bee6704b4516c053c6ac21fba331611"}, "source_omissions_are_not_implicit_delivery": true}}
+
+BEGIN_LITERAL CODE-047
+// @atlas/adapter-io — src/orientation-store.ts  (the DURABLE Orientation event log — CAMPAIGN-11 W3)
+//
+// ── REFERENCE MODEL — NO PRODUCTION CALLERS ──────────────────────────────────────────────────────────
+// Nothing in `packages/*/src` calls `createDurableOrientation` yet; W7 composes the slab and W8 exposes it.
+// Declared in `harness/gates/reference-model-guard.mjs` rather than pre-wired — see `memory-store.ts` for
+// why a door wired early to clear that gate is the stub the gate exists to refuse.
+//
+// ── WHY THIS IS A SECOND LOG AND NOT A SECOND PARTITION OF THE FIRST ─────────────────────────────────────
+// The memory logs hold `MemoryRecord`s — owner-scoped, per-seat, injected only to their owner. Orientation
+// is the opposite kind of thing: MEM-6 says it is DERIVED and SHARED, byte-identical across every member,
+// and never a written memory, precisely so it cannot rot. Its events are milestone/state labels about the
+// RUN, owned by nobody. Putting them in the per-seat log would give them an owner they do not have and put
+// `injectFor`'s scoping predicate between a member and a slab that is supposed to be identical for
+// everyone. Two logs, one primitive.
+//
+// ── WHY IT TRAVELS ───────────────────────────────────────────────────────────────────────────────────────
+// MEM-6 requires the slab to be byte-identical across all members. Members work in different clones, so a
+// log that stayed local would fold to a different Orientation per machine — the invariant would be false by
+// construction. Tracking the file is what makes the guarantee reachable at all.
+//
+// ── WHAT THIS DELIBERATELY DOES NOT DO ───────────────────────────────────────────────────────────────────
+// It does not source `define`. `orient(define, log)` reads `goal` from a conventional field on an OPAQUE
+// artifact, and this repository has no ratified DEFINE artifact — `genesis/src/seed.ts` says so where it
+// renders `mission` as `UN-SEEDED` for the same reason. So `define` stays a caller-supplied parameter here
+// and `goal` reads as empty until one exists. Inventing a file convention for it would be authoring the
+// artifact rather than reading it, which is the inversion this campaign has already refused once.
+
+import { assertOperationalStateDirectory } from "./store-evaluation-identity.js"
+import type { Hash } from "@atlas/contracts"
+import type { Event, EventLog } from "@atlas/kernel"
+import { orient, orientEvent } from "@atlas/memory"
+import { id as objectId } from "@atlas/kernel"
+import type { Orientation, OrientChannel } from "@atlas/memory"
+import { createDurableLog, readDurableLogs } from "./durable-log.js"
+import { atlasDir, legacyLogPath, projectLogPath } from "./layout.js"
+
+/** The tracked log's path under a repo root. The legacy `.atlas/orientation.jsonl` is still read, first. */
+export const orientationLogPath = (repoPath: string): string => projectLogPath(repoPath, "orientation")
+
+/** What a read found — the folded event log and the lines it refused. */
+export interface OrientationRead {
+  readonly log: EventLog
+  /** Lines that did not parse, or whose stored `id` is not their content hash. Never silently discarded. */
+  readonly rejected: number
+}
+
+export interface DurableOrientation {
+  readonly path: string
+  /** Fold the tracked log. Total — a missing file is an empty log, not an error. */
+  read(): OrientationRead
+  /** Append one derived-channel event. Identity is the sealed kernel seam; lineage rides `supersedes`. */
+  append(channel: OrientChannel, label: string, supersedes?: readonly Hash[]): void
+  /**
+   * Assemble the slab from the durable log. `define` is opaque and caller-supplied for the reason in the
+   * header; with none, `goal` is empty and the fold still carries `last` / `current` / `state`.
+   */
+  orientation(define?: unknown): Orientation
+}
+
+export function createDurableOrientation(repoPath: string): DurableOrientation {
+  // `orientEvent` keys an event on its PAYLOAD hash (`id === contentHash === id(payload)`) and chains its
+  // supersedes-DAG on `contentHash`, so the memory log's whole-event `isContentKeyed` would reject every
+  // line this store writes. The predicate is therefore the payload one — and `durable-log.ts`'s `LineKeyed`
+  // doc states exactly what that narrower check does and does not catch, rather than letting the difference
+  // pass as if the two logs were equally defended.
+  const keyed = (ev: Event) => objectId(ev.payload) === ev.id
+  const log = createDurableLog(orientationLogPath(repoPath), keyed)
+  const read = (): OrientationRead => readDurableLogs([legacyLogPath(repoPath, "orientation"), log.path], keyed)
+
+  return {
+    path: log.path,
+    read,
+    append(channel: OrientChannel, label: string, supersedes: readonly Hash[] = []): void {
+      assertOperationalStateDirectory(atlasDir(repoPath))
+      log.append(orientEvent(channel, label, supersedes))
+    },
+    orientation(define?: unknown): Orientation {
+      return orient(define, read().log)
+    },
+  }
+}
+
+END_LITERAL CODE-047
+
+## CODE-048
+
+Provenance: {"id": "CODE-048", "path": "review121-evaluation/supplement-01/enforcement-code/literals/22-adapter-io__src__territory-write.L001-L076.ts", "byte_length": 4233, "sha256": "20692bffdc24946e5932cbf51282e5064da3169239a7c8c21b70ce9bc4a5b731", "representation": "Exact complete selected literal file; source range and omissions are explicit", "upstream_provenance": {"repository": "gustavomhss/hugr-orchestra", "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12", "source_id": "ENF-22", "repo_path": "modules/atlas/packages/adapter-io/src/territory-write.ts", "bytes": 4233, "sha256": "20692bffdc24946e5932cbf51282e5064da3169239a7c8c21b70ce9bc4a5b731", "lines": 76, "omitted_line_spans_in_this_delivery": [], "selected_lines_1based_inclusive": [1, 76], "selected_source_bytes_0based_half_open": [0, 4233], "literal_identity_in_index": {"byte_length": 4233, "sha256": "20692bffdc24946e5932cbf51282e5064da3169239a7c8c21b70ce9bc4a5b731"}, "source_omissions_are_not_implicit_delivery": true}}
+
+BEGIN_LITERAL CODE-048
+// @atlas/adapter-io — src/territory-write.ts  (R4 / D22: declare a territory in the committed catalog)
+//
+// `TERRITORY-CATALOG.json` sits at the repository root, beside `OWN-SNAPSHOT.json`, where Orchestra's Maestro reads
+// it (`maestro.atlas.directory`). Its `catalogVersion` is the content hash of `{projectId, territories}`, so a hand
+// edit makes every host read hold. This module is the one writer: it re-verifies the catalog on disk, adds or
+// replaces ONE territory by name (in place — declaration order is the overlap tie-break), and republishes through
+// `publishTerritoryCatalog`, the Atlas-owned definition, validation and versioning. Who may write is the CLI's
+// question (`atlas territory` requires a ratify token: a territory's tier is human-ratified).
+
+import { assertOperationalStateDirectory } from "./store-evaluation-identity.js"
+import { existsSync, readFileSync, writeFileSync } from "node:fs"
+import { join } from "node:path"
+import type { Territory, Tier } from "@atlas/contracts"
+import type { TerritoryCatalog } from "@atlas/index"
+import { publishTerritoryCatalog, territoryCatalog } from "@atlas/retrieval"
+
+export const TERRITORY_CATALOG_FILE = "TERRITORY-CATALOG.json"
+
+/** One territory to declare. `projectId` is required only for the first catalog, and must match an existing one. */
+export interface TerritoryDeclaration {
+  readonly name: string
+  readonly owner: string
+  readonly tier: Tier
+  readonly globs: readonly string[]
+  readonly projectId?: string
+}
+
+export type TerritoryWrite =
+  | { readonly ok: true; readonly path: string; readonly catalog: TerritoryCatalog; readonly replaced: boolean }
+  | { readonly ok: false; readonly reason: string }
+
+/** Add or replace one territory and rewrite the catalog. Writes nothing on any refusal. Total: never throws. */
+export function declareTerritory(repoPath: string, input: TerritoryDeclaration): TerritoryWrite {
+  try { assertOperationalStateDirectory(join(repoPath, ".atlas")) } catch (error) {
+    return { ok: false, reason: error instanceof Error ? error.message : String(error) }
+  }
+  const path = join(repoPath, TERRITORY_CATALOG_FILE)
+  const current = readCatalog(path)
+  if ("reason" in current) return { ok: false, reason: current.reason }
+  const existing = current.catalog
+  if (existing !== undefined && input.projectId !== undefined && input.projectId !== existing.projectId) {
+    return { ok: false, reason: `${TERRITORY_CATALOG_FILE} is the catalog of project '${existing.projectId}', not '${input.projectId}'` }
+  }
+  const projectId = existing?.projectId ?? input.projectId
+  if (projectId === undefined) {
+    return {
+      ok: false,
+      reason: `no ${TERRITORY_CATALOG_FILE} exists yet: --project <id> names the project the first catalog is for (the Orchestra project id)`,
+    }
+  }
+  const territory: Territory = { name: input.name, owner: input.owner, tier: input.tier, globs: [...input.globs] }
+  const prior = existing?.territories ?? []
+  const replaced = prior.some((t) => t.name === input.name)
+  const territories = replaced ? prior.map((t) => (t.name === input.name ? territory : t)) : [...prior, territory]
+  try {
+    const catalog = publishTerritoryCatalog(projectId, territories)
+    writeFileSync(path, `${JSON.stringify(catalog, null, 2)}\n`)
+    return { ok: true, path, catalog, replaced }
+  } catch (error) {
+    return { ok: false, reason: `the catalog was not written: ${error instanceof Error ? error.message : String(error)}` }
+  }
+}
+
+/** The verified catalog on disk, none when the file is absent, or why it cannot be built on. */
+function readCatalog(path: string): { readonly catalog?: TerritoryCatalog } | { readonly reason: string } {
+  if (!existsSync(path)) return {}
+  try {
+    const value: unknown = JSON.parse(readFileSync(path, "utf8"))
+    const projectId = typeof value === "object" && value !== null && "projectId" in value ? String(value.projectId) : ""
+    return { catalog: territoryCatalog(projectId, value) }
+  } catch (error) {
+    return {
+      reason: `${TERRITORY_CATALOG_FILE} exists and does not verify (${error instanceof Error ? error.message : String(error)}); its version is a hash of its content, so restore it from git before declaring`,
+    }
+  }
+}
+
+END_LITERAL CODE-048
+
+## CODE-049
+
+Provenance: {"id": "CODE-049", "path": "review121-evaluation/supplement-01/enforcement-code/literals/23-adapter-io__src__context-log.L019-L019.ts", "byte_length": 81, "sha256": "f541fd3cd5c595526c25f6f9d408d427b77fdcf89bf22c3294d521037ee52ae0", "representation": "Exact complete selected literal file; source range and omissions are explicit", "upstream_provenance": {"repository": "gustavomhss/hugr-orchestra", "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12", "source_id": "ENF-23", "repo_path": "modules/atlas/packages/adapter-io/src/context-log.ts", "bytes": 8945, "sha256": "c55654767293ec341a5124e286fc46c0156f448a990e5c10085a801aa1b32366", "lines": 204, "omitted_line_spans_in_this_delivery": [[1, 18], [20, 65], [119, 204]], "selected_lines_1based_inclusive": [19, 19], "selected_source_bytes_0based_half_open": [1148, 1229], "literal_identity_in_index": {"byte_length": 81, "sha256": "f541fd3cd5c595526c25f6f9d408d427b77fdcf89bf22c3294d521037ee52ae0"}, "source_omissions_are_not_implicit_delivery": true}}
+
+BEGIN_LITERAL CODE-049
+import { assertOperationalStateDirectory } from "./store-evaluation-identity.js"
+
+END_LITERAL CODE-049
+
+## CODE-050
+
+Provenance: {"id": "CODE-050", "path": "review121-evaluation/supplement-01/enforcement-code/literals/23-adapter-io__src__context-log.L066-L118.ts", "byte_length": 2041, "sha256": "4e48351b28a83e83b17033e1d50e3f87fa49e1eb2c13f70c13b39a11abf4ca7a", "representation": "Exact complete selected literal file; source range and omissions are explicit", "upstream_provenance": {"repository": "gustavomhss/hugr-orchestra", "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12", "source_id": "ENF-23", "repo_path": "modules/atlas/packages/adapter-io/src/context-log.ts", "bytes": 8945, "sha256": "c55654767293ec341a5124e286fc46c0156f448a990e5c10085a801aa1b32366", "lines": 204, "omitted_line_spans_in_this_delivery": [[1, 18], [20, 65], [119, 204]], "selected_lines_1based_inclusive": [66, 118], "selected_source_bytes_0based_half_open": [3269, 5310], "literal_identity_in_index": {"byte_length": 2041, "sha256": "4e48351b28a83e83b17033e1d50e3f87fa49e1eb2c13f70c13b39a11abf4ca7a"}, "source_omissions_are_not_implicit_delivery": true}}
+
+BEGIN_LITERAL CODE-050
+export function exportContext(
+  repoPath: string,
+  seat: string,
+  session: string,
+  archive: ContextArchive,
+  opts: { readonly commit: boolean; readonly at: string },
+): { readonly appended: number } {
+  assertOperationalStateDirectory(join(repoPath, ".atlas"))
+  const bad = archive.references.find((ref) => sha256(ref.markdown) !== ref.id)
+  if (bad !== undefined) throw new Error(`context chunk ${bad.id} does not match its hash`)
+  const path = contextLogPath(repoPath, seat, session)
+  const current = readContext(repoPath, seat, session)
+  const known = new Set(current.references.map((ref) => ref.id))
+  const masks = new Map(current.masks)
+  const next = new Map(archive.masks)
+  const events: ContextEvent[] = [
+    ...(current.seat === undefined ? [{ kind: "open" as const, seat, at: opts.at }] : []),
+    ...archive.references
+      .filter((ref) => !known.has(ref.id))
+      .map((ref) => ({
+        kind: "reference" as const,
+        reference: { id: ref.id, title: ref.title, first: ref.first, last: ref.last, bytes: ref.bytes },
+        at: opts.at,
+      })),
+    ...[...next]
+      .filter(([call, ref]) => masks.get(call) !== ref)
+      .map(([call, reference]) => ({ kind: "mask-add" as const, call, reference, at: opts.at })),
+    ...[...masks.keys()]
+      .filter((call) => !next.has(call))
+      .map((call) => ({ kind: "mask-remove" as const, call, at: opts.at })),
+  ]
+  const log = createDurableLog(path)
+  events.forEach((event) => {
+    const payload = { session, event }
+    const line: Omit<Event, "id"> = {
+      seq: 0,
+      nodeKey: session as NonNullable<Event["nodeKey"]>,
+      contentHash: id(payload),
+      fresh: true,
+      supersedes: [],
+      payload,
+    }
+    log.append({ ...line, id: eventId(line) })
+  })
+  if (opts.commit)
+    archive.references.forEach((ref) => {
+      const blob = blobPath(repoPath, ref.id)
+      if (existsSync(blob)) return
+      mkdirSync(dirname(blob), { recursive: true })
+      writeFileSync(blob, ref.markdown)
+    })
+  return { appended: events.length }
+}
+
+END_LITERAL CODE-050
+
+## CODE-051
+
+Provenance: {"id": "CODE-051", "path": "review121-evaluation/supplement-01/enforcement-code/literals/24-adapter-io__src__review-log.L018-L018.ts", "byte_length": 81, "sha256": "f541fd3cd5c595526c25f6f9d408d427b77fdcf89bf22c3294d521037ee52ae0", "representation": "Exact complete selected literal file; source range and omissions are explicit", "upstream_provenance": {"repository": "gustavomhss/hugr-orchestra", "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12", "source_id": "ENF-24", "repo_path": "modules/atlas/packages/adapter-io/src/review-log.ts", "bytes": 11923, "sha256": "bcbd609b32f8cad42472279c786dce99a1682c668967e76aae4ea85749f9d570", "lines": 231, "omitted_line_spans_in_this_delivery": [[1, 17], [19, 85], [101, 231]], "selected_lines_1based_inclusive": [18, 18], "selected_source_bytes_0based_half_open": [1403, 1484], "literal_identity_in_index": {"byte_length": 81, "sha256": "f541fd3cd5c595526c25f6f9d408d427b77fdcf89bf22c3294d521037ee52ae0"}, "source_omissions_are_not_implicit_delivery": true}}
+
+BEGIN_LITERAL CODE-051
+import { assertOperationalStateDirectory } from "./store-evaluation-identity.js"
+
+END_LITERAL CODE-051
+
+## CODE-052
+
+Provenance: {"id": "CODE-052", "path": "review121-evaluation/supplement-01/enforcement-code/literals/24-adapter-io__src__review-log.L086-L100.ts", "byte_length": 899, "sha256": "4fa5f88561eb010939986f9688f73036e4db9d92347f0312bc9ccc8433eb5ea0", "representation": "Exact complete selected literal file; source range and omissions are explicit", "upstream_provenance": {"repository": "gustavomhss/hugr-orchestra", "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12", "source_id": "ENF-24", "repo_path": "modules/atlas/packages/adapter-io/src/review-log.ts", "bytes": 11923, "sha256": "bcbd609b32f8cad42472279c786dce99a1682c668967e76aae4ea85749f9d570", "lines": 231, "omitted_line_spans_in_this_delivery": [[1, 17], [19, 85], [101, 231]], "selected_lines_1based_inclusive": [86, 100], "selected_source_bytes_0based_half_open": [4425, 5324], "literal_identity_in_index": {"byte_length": 899, "sha256": "4fa5f88561eb010939986f9688f73036e4db9d92347f0312bc9ccc8433eb5ea0"}, "source_omissions_are_not_implicit_delivery": true}}
+
+BEGIN_LITERAL CODE-052
+/**
+ * Append one review act and return it with its id. THROWS on an input that does not match its kind (an empty
+ * field, a tier other than T1/T0, an unknown verdict): callers validate first, so the throw is a defect path —
+ * writing a line this module's own reader would reject would be a silent black hole.
+ */
+export function appendReview(repoPath: string, input: ReviewInput): ReviewRecord {
+  assertOperationalStateDirectory(join(repoPath, ".atlas"))
+  const body = parseInput(input)
+  if (body === undefined) {
+    throw new Error(`review-log: refusing to append a malformed '${String((input as { kind?: unknown }).kind)}' record`)
+  }
+  const event: Omit<Event, "id"> = { seq: 0, contentHash: id(body), fresh: true, supersedes: [], payload: body }
+  createDurableLog(reviewLogPath(repoPath)).append({ ...event, id: eventId(event) })
+  return { ...body, id: String(event.contentHash) }
+}
+
+END_LITERAL CODE-052
+
+## CODE-053
+
+
+END_UNIT_BLOCK B1.OTHER-WRITERS 2/3
+Aguarde FIM B1.OTHER-WRITERS separado; nenhuma célula ADMIT nesta unidade.

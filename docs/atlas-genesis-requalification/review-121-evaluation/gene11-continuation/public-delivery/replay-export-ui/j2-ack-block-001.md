@@ -1,0 +1,1 @@
+B1.REPLAY-EXPORT-UI, BLOCO 1/3 recebido; `END_UNIT_BLOCK B1.REPLAY-EXPORT-UI 1/3` visível. A seção `CODE-039` permanece aberta em `buildOwnExport`, após `const committed = committedSnapshot(repoPath)`. Nenhum corte adicional visível.

@@ -1,0 +1,1 @@
+BLOCO 3/3 de B1.REPLAY-EXPORT-UI recebido, incluindo `END_LITERAL CODE-043`, `END_LITERAL CODE-044` e `END_UNIT_BLOCK B1.REPLAY-EXPORT-UI 3/3`, sem corte aparente. Os literais `CODE-037` a `CODE-044` estão encerrados nas faixas declaradas. Conforme a cadência atualizada, aguardo o fechamento consolidado em `FIM B1`, sem decisão ADMIT.

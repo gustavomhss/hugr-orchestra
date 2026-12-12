@@ -1,22 +1,26 @@
 # Estado da continuação de gene11
 
+## Leitura correta do progresso
+
+A contagem 9/69 é de novas revisões documentais favoráveis em S1. Os 69/69 candidatos S1 já estão escritos e mecanicamente conferidos. S2, S3 e S4 também têm preparação concluída para seus 13, 11 e 15 candidatos, respectivamente: 108 candidatos preparados entre essas quatro frentes. Há testes e evidências anteriores preservados. O quadro detalhado e suas fontes estão em [progress-accounting.md](progress-accounting.md).
+
+A estimativa de que restaria necessariamente mais de 30% foi retirada: esses contadores não medem esforço ou tempo restante. A preparação acumulada e a aceitação final são etapas diferentes, ambas visíveis no acompanhamento.
+
 ## Já realizado
 
-- Nove documentos de API têm pareceres documentais favoráveis preservados. Eles pertencem ao escopo S1 de 69 documentos; a revisão documental desses nove não conclui a campanha.
-- O runtime existente foi preparado em CI Linux, o candidato de avaliação foi materializado e o armazenamento isolado foi inicializado. Não houve admissão nem execução dos consumidores.
-- Foram reunidos os corpos, fontes e comprovantes existentes, mantendo a versão exata do candidato. A continuação conferiu o suplemento e completou fontes de construção, leitura e manutenção ausentes na seleção anterior.
-- A dupla atual recebeu plano completo, contrato, caminho de admissão/leitura, validadores, estado, composição e preparação nativa. Há observações autorais e pedidos de evidência preservados; ainda não há decisão de critério ADMIT.
-- O último guard executado passou no snapshot a44314d56489f240223333688a731ad5da79c690: 78 regras, zero bloqueios, quatro avisos, zero erros. Esse resultado não é estendido aos commits documentais posteriores.
-- As evidências de transformação, bindings de fonte e aplicabilidade semântica estão preparadas e congeladas para entrega. O transporte restante foi consolidado, sem relatório separado para cada pequena unidade.
+- Recuperação do acervo original de 190 corpos e roteamento incremental por fonte/alteração/dependência.
+- Preparação de todos os 69 candidatos S1, com 361 patches, 2.787 referências e 121 dependências reconciliados; nove corpos com novas revisões documentais favoráveis.
+- Preparação de 13 candidatos S2, 11 S3 e 15 S4 e conferência dos respectivos pacotes. S2 possui 131 testes selecionados aprovados; S4 possui 78, nos escopos e commits próprios.
+- Runtime existente preparado em CI Linux, candidato atual de nove entradas materializado e armazenamento isolado inicializado.
+- Fontes complementadas e evidências públicas congeladas para a revisão atual. Entregas B1 até OTHER-WRITERS concluídas para ambos os juízes, sem FIM B1 ou decisão de critério. Transporte retomado em maintenance-implementation após a conferência de progresso.
+- Último guard efetivamente executado: sucesso no snapshot a44314d56489f240223333688a731ad5da79c690, 78 regras, zero bloqueios, quatro avisos, zero erros. Não é um resultado para os commits posteriores.
 
 ## Ainda falta
 
-1. Concluir a avaliação dos quatro critérios para os nove documentos: transformação fiel, correspondência com as fontes, limites semânticos e isolamento. Cada um dos dois revisores precisa emitir seu próprio parecer final completo.
-2. Após duas aprovações finais suficientes, admitir esse candidato no ambiente isolado pela rota existente.
-3. Executar e avaliar os 14 casos previstos com consumidores independentes: nove casos diretos e cinco cenários. Até este checkpoint, executados: zero.
-4. Resolver eventuais falhas e comprovar as 51 obrigações finais, que permanecem PENDING_FINAL_EVIDENCE.
-5. Prosseguir com os demais documentos/lotes do escopo S1. Dez documentos de Runtime e outros materiais já têm preparação, mas isso ainda não constitui aprovação.
+1. Fechar as decisões dos quatro critérios de admissão atuais: transformação, correspondência com as fontes, escopo semântico e isolamento.
+2. Após duas decisões finais suficientes, admitir o candidato no ambiente isolado pela rota existente.
+3. Executar os 14 casos previstos com consumidores independentes e avaliar os resultados. Para este candidato, executados: zero.
+4. Resolver falhas/lacunas materiais e comprovar os 51 critérios finais ainda pendentes, reaproveitando toda evidência aplicável.
+5. Concluir a revisão incremental e as etapas operacionais das demais frentes usando os materiais que já estão preparados.
 
-A preparação avançou mais que a comprovação prática. O primeiro lote ainda está em validação; não há base para declarar a campanha perto da conclusão nem atribuir uma porcentagem global confiável.
-
-Os dados detalhados e a cobertura de transporte estão em execution-state.json. Sem PR, merge ou ativação de produção nesta campanha.
+O próximo marco de entrega é o primeiro lote admitido e exercitado nos casos previstos. Não há PR, merge ou ativação de produção autorizado nesta campanha.

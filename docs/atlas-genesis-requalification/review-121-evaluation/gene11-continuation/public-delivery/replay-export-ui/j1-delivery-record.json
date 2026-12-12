@@ -1,0 +1,47 @@
+{
+  "unit": "B1.REPLAY-EXPORT-UI",
+  "judge": "/root/gene11_admit_j1",
+  "state": "ALL_BLOCKS_ACKNOWLEDGED_CRITERION_OPEN",
+  "freeze": "ddc166ce7826a3ba33197142af53b84046dc4dc5",
+  "recorded_at_utc": "2026-12-12T02:45:03.954612+00:00",
+  "messages": [
+    {
+      "path": "block-001-message.txt",
+      "bytes": 22685,
+      "sha256": "01c709c3014c03890fa7b7ba1d6f559f8d7e782f08163f668bf836cbce3cba7c"
+    },
+    {
+      "path": "block-002-message.txt",
+      "bytes": 22670,
+      "sha256": "4fd2195076950937a2c54f5857182e244ef2f297be1fd24657c4ba3a277524a9"
+    },
+    {
+      "path": "block-003-message.txt",
+      "bytes": 13878,
+      "sha256": "5c974c745a515bce515b87cc3ad854ddb3b4909602f48c7f1fd1e30b682e6031"
+    }
+  ],
+  "acknowledgments": [
+    {
+      "path": "j1-ack-block-001.md",
+      "sha256": "cec69a29d0b9871d66de62af1d55ccce86dc2cf346a0b7560c012caf482a9ccf",
+      "origin": "Actual author response observed via collaboration.list_agents before next followup"
+    },
+    {
+      "path": "j1-ack-block-002.md",
+      "sha256": "71c00e447750c872f71995903b80265f751d623ad706587e5d3d960ca97aed35",
+      "origin": "Actual author response observed via collaboration.list_agents before next followup"
+    },
+    {
+      "path": "j1-ack-block-003.md",
+      "sha256": "479f1a559425c24aff266213338675e16a0ff8792828173457017b6b139a56b7",
+      "origin": "Actual author response observed via collaboration.list_agents before next followup"
+    }
+  ],
+  "cadence_note_freeze": "1017de48912c07cd0e1bafaafe64496bba7b7028",
+  "unit_fim_sent": false,
+  "unit_report_deferred_until_FIM_B1": true,
+  "host_payload_attestation": false,
+  "final_cells": 0,
+  "product_code_executed": false
+}

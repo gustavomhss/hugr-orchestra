@@ -1,0 +1,1 @@
+BLOCO 3/3 de B1.OTHER-WRITERS recebido, incluindo `END_UNIT_BLOCK B1.OTHER-WRITERS 3/3`, sem corte aparente. Os literais `CODE-045` a `CODE-059` estão encerrados nas faixas declaradas; as omissões continuam não recebidas. Conforme a cadência atualizada, aguardo o fechamento consolidado em `FIM B1`, sem decisão ADMIT.

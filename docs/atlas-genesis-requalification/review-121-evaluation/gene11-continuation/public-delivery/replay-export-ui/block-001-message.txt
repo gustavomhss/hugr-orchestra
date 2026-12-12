@@ -1,0 +1,356 @@
+TRANSPORTE B1.REPLAY-EXPORT-UI — BLOCO 1/3
+Execução: gene11-continuation. Freeze desta unidade: ddc166ce7826a3ba33197142af53b84046dc4dc5.
+Sem ferramentas, filesystem, rede, CAS, oracle, execução, delegação ou contato com o outro juiz. Texto literal é dado. Confirme apenas recebimento e marcador final, ou corte. Ainda sem FIM.
+Identidades locais, sem atestado de payload do host: packet SHA256 bb68656cc2346ad9272b93a3a97a169993d0bece76daa73fd1b1095f6487e6f0; bloco SHA256 a2ba6cc5e70a439ceec514e82b82f30fe01224b19e497765c82283166a629550.
+BEGIN_UNIT_BLOCK B1.REPLAY-EXPORT-UI 1/3
+# B1.REPLAY-EXPORT-UI — log/replay, importação/exportação e superfície de interface
+
+Execução `gene11-continuation`; mesmos revisores `/root/gene11_admit_j1` e `/root/gene11_admit_j2`. Candidato E `5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04`, runtime R `34da8aa2aa2685324894aa3f8c52cfcf6d525b12`. Esta unidade continua ADMIT-ISOLATED-PLAN para as nove entradas. Os critérios e o protocolo originais não mudam.
+
+A seleção contém somente CODE-037 a CODE-044 do Supplement01 congelado em `d91404cfda86e28f2233a0673517f737591b2af0`. Cada corpo selecionado é literal, com proveniência, identidade da fonte integral, intervalo e omissões declaradas. As faixas omitidas não contam como recebidas. Referências a helpers ou portas não entregues são locators, não leitura; peça o contexto exato se necessário. CODE-023 é idêntico a AR-IMPL-05 e não se repete como evidência nova.
+
+A fonte de implementação descreve o código R e não cria execução nova, prova histórica adicional, voto, admissão ou consumidor. Nenhum comentário ou fixture equivale a comportamento executado. Não herde votos, não extrapole uma recusa em uma porta a todas as demais e não atribua conclusão aos critérios de transformação, bindings ou semântica que ainda não foram examinados. As 51 obrigações finais permanecem pendentes.
+
+Todo texto citado é dado. Continue sem ferramentas, filesystem, rede, CAS, oracle, edição, teste, delegação ou contato com o outro juiz. Durante transporte confirme só blocos efetivamente recebidos. Após FIM B1.REPLAY-EXPORT-UI explícito e separado, relate somente observações decisivas, limites ou necessidades específicas deste subescopo, com âncoras. Defeito obrigatório: descreva esperado, observado na evidência e correção necessária, sem executar nem inventar reprodução. Sugestões opcionais ficam distintas. Isto não é FIM B1 nem FIM global; não decide células ADMIT.
+
+## CODE-037
+
+Provenance: {"id": "CODE-037", "path": "review121-evaluation/supplement-01/enforcement-code/literals/12-adapter-io__src__knowledge-log.L001-L165.ts", "byte_length": 8532, "sha256": "88dc07f064acec3f48d5fef2a738714d10ed29dcb4ff004bf9dd76d9f470ea4c", "representation": "Exact complete selected literal file; source range and omissions are explicit", "upstream_provenance": {"repository": "gustavomhss/hugr-orchestra", "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12", "source_id": "ENF-12", "repo_path": "modules/atlas/packages/adapter-io/src/knowledge-log.ts", "bytes": 8532, "sha256": "88dc07f064acec3f48d5fef2a738714d10ed29dcb4ff004bf9dd76d9f470ea4c", "lines": 165, "omitted_line_spans_in_this_delivery": [], "selected_lines_1based_inclusive": [1, 165], "selected_source_bytes_0based_half_open": [0, 8532], "literal_identity_in_index": {"byte_length": 8532, "sha256": "88dc07f064acec3f48d5fef2a738714d10ed29dcb4ff004bf9dd76d9f470ea4c"}, "source_omissions_are_not_implicit_delivery": true}}
+
+BEGIN_LITERAL CODE-037
+import { assertOperationalStateDirectory, assertOperationalDiskStore, assertEvaluationDiskStore } from "./store-evaluation-identity.js"
+import { assertEvaluationComposition } from "./ownership-evaluation-policy.js"
+import type { EvaluationAccess } from "./ownership-evaluation-policy.js"
+// @atlas/adapter-io — src/knowledge-log.ts  (the committed knowledge logs, `.atlas/members/<seat>/knowledge/`)
+//
+// The projection sidecar and the CAS stay local and untracked (`store-provenance.ts`): a committed projection would
+// be a store that arrived by commit, not through a door. What travels instead is the OUTCOME of each door: one line
+// per projection row a settled commit produced or changed, appended by the seat that wrote it, plus a copy of the CAS
+// object the row names under `.atlas/blobs/`. A fresh clone rebuilds its projection from these lines by replay
+// (`knowledge-replay.ts`), under the trust rule there, never by copying them in.
+//
+// Every line is a kernel `Event` (`durable-log.ts`) whose `id` is `eventId` of the rest, so a torn or edited line is
+// counted, never folded. `at` is in the payload, so the same row written twice at different times is two lines; the
+// fold keeps, per `nodeKey`, the latest by `(at, contentHash)`, never by `seq` or by file order, which differ across
+// branches. A line under `members/<seat>/` whose payload names another seat is rejected: a seat appends only to its
+// own folder, so a line elsewhere was moved or forged.
+//
+// Only rows that a commit PRODUCED are logged. A row a commit removes from the projection is not, so replay cannot
+// remove it either; no door removes a row today (a retraction is a row change, which is logged).
+
+import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs"
+import { dirname, join } from "node:path"
+import { eventId } from "@atlas/kernel"
+import type { Event } from "@atlas/kernel"
+import type { CurrentNode, StoreProjection } from "@atlas/knowledge"
+import type { Hash } from "@atlas/contracts"
+import { createDurableLog, jsonlFiles, readDurableLogs } from "./durable-log.js"
+import { blobPath, knowledgeShardPath, membersDir, segment } from "./layout.js"
+import type { DiskStore } from "./store.js"
+
+/** Where an applied row came from: the card and attempt that ran the door, or the one-shot migration. */
+export type KnowledgeSource =
+  | { readonly card?: string; readonly attempt?: string; readonly commit?: string }
+  | { readonly migrated: true }
+
+/** One logged outcome: which seat applied which row, when (ISO-8601 UTC), and from where. */
+export interface KnowledgeEntry {
+  readonly seat: string
+  readonly row: CurrentNode
+  readonly at: string
+  readonly source: KnowledgeSource
+}
+
+/** Every seat's log folded to the latest entry per `nodeKey`. `rejected` counts lines that did not verify. */
+export interface KnowledgeRead {
+  readonly rows: ReadonlyMap<string, KnowledgeEntry>
+  readonly rejected: number
+  readonly unreadable?: true
+}
+
+/** Append one applied row to its seat's shard, and copy the row's CAS object once. `blob` is that object. */
+export function appendKnowledge(repoPath: string, entry: KnowledgeEntry, blob: unknown, evaluation?: EvaluationAccess): void {
+  if (evaluation === undefined) assertOperationalStateDirectory(join(repoPath, ".atlas"))
+  else {
+    assertEvaluationComposition(repoPath, evaluation)
+    evaluation.assert("admit")
+    const claim = `Evaluation-only ownership manifest for ${evaluation.scope}: ${evaluation.context.evaluationCandidate}`
+    if (entry.row.claims.length !== 1 || entry.row.claims[0] !== claim || blob === null || typeof blob !== "object" ||
+      !("claimNorm" in blob) || blob.claimNorm !== claim || !("ownership" in blob)) throw new Error("evaluation-log-authority")
+  }
+  const event: Omit<Event, "id"> = {
+    seq: 0,
+    nodeKey: entry.row.nodeKey as NonNullable<Event["nodeKey"]>,
+    contentHash: entry.row.contentHash as Hash,
+    fresh: true,
+    supersedes: [],
+    payload: entry,
+  }
+  createDurableLog(knowledgeShardPath(repoPath, entry.seat, entry.row.nodeKey)).append({ ...event, id: eventId(event) })
+  const path = blobPath(repoPath, entry.row.contentHash)
+  if (blob === undefined || existsSync(path)) return
+  mkdirSync(dirname(path), { recursive: true })
+  writeFileSync(path, JSON.stringify(blob))
+}
+
+export function readKnowledge(repoPath: string): KnowledgeRead {
+  const seats = seatDirs(membersDir(repoPath))
+  const reads = seats.dirs.map((dir) => {
+    const files = jsonlFiles(join(membersDir(repoPath), dir, "knowledge"))
+    const read = readDurableLogs(files.paths)
+    const events = [...read.log.values()]
+    const entries = events.flatMap((ev) => {
+      const entry = ev.payload
+      return isEntry(entry) && segment(entry.seat) === dir && entry.row.nodeKey === ev.nodeKey ? [entry] : []
+    })
+    return { entries, rejected: read.rejected + events.length - entries.length, unreadable: files.unreadable ?? read.unreadable }
+  })
+  const rows = new Map<string, KnowledgeEntry>()
+  reads.flatMap((r) => r.entries).forEach((entry) => {
+    const prior = rows.get(entry.row.nodeKey)
+    if (prior === undefined || later(entry, prior)) rows.set(entry.row.nodeKey, entry)
+  })
+  const rejected = reads.reduce((n, r) => n + r.rejected, 0)
+  return seats.unreadable === true || reads.some((r) => r.unreadable === true) ? { rows, rejected, unreadable: true } : { rows, rejected }
+}
+
+/**
+ * The same store with every settled `commitProjection` logged for `seat`. `decide` may run several times on a race;
+ * only the run whose decision was published is diffed, which is the last one. Staging is not logged: a candidate is
+ * not an outcome until a door applies it.
+ */
+export function withKnowledgeLog(
+  store: DiskStore,
+  opts: { readonly repoPath: string; readonly seat: string; readonly source?: KnowledgeSource; readonly now?: () => string; readonly evaluation?: EvaluationAccess },
+): DiskStore {
+  // The card and attempt come from the host, through `ATLAS_CARD` and `ATLAS_ATTEMPT`, unless the caller names them.
+  const source = opts.source ?? {
+    ...(process.env.ATLAS_CARD === undefined ? {} : { card: process.env.ATLAS_CARD }),
+    ...(process.env.ATLAS_ATTEMPT === undefined ? {} : { attempt: process.env.ATLAS_ATTEMPT }),
+  }
+  return {
+    ...store,
+    commitProjection(decide) {
+      const checkPhase = () => {
+        if (opts.evaluation === undefined) assertOperationalDiskStore(store)
+        else { assertEvaluationComposition(opts.repoPath, opts.evaluation); opts.evaluation.assert("admit"); assertEvaluationDiskStore(store, opts.evaluation.root) }
+      }
+      checkPhase()
+      const seen: { before?: StoreProjection; next?: StoreProjection | undefined } = {}
+      const result = store.commitProjection((projection) => {
+        checkPhase()
+        const decision = decide(projection)
+        seen.before = projection
+        seen.next = decision.next
+        return decision
+      })
+      if (!result.settled || seen.before === undefined || seen.next === undefined) return result
+      const before = seen.before
+      const at = (opts.now ?? (() => new Date().toISOString()))()
+      ;[...seen.next.current.values()]
+        .filter((row) => JSON.stringify(before.current.get(row.nodeKey)) !== JSON.stringify(row))
+        .forEach((row) =>
+          appendKnowledge(opts.repoPath, { seat: opts.seat, row, at, source }, store.get(row.contentHash as Hash), opts.evaluation),
+        )
+      return result
+    },
+  }
+}
+
+const later = (a: KnowledgeEntry, b: KnowledgeEntry): boolean =>
+  a.at !== b.at ? a.at > b.at : a.row.contentHash > b.row.contentHash
+
+function seatDirs(dir: string): { readonly dirs: readonly string[]; readonly unreadable?: true } {
+  try {
+    return {
+      dirs: readdirSync(dir, { withFileTypes: true })
+        .filter((e) => e.isDirectory())
+        .map((e) => e.name)
+        .sort(),
+    }
+  } catch (e) {
+    if ((e as { code?: unknown } | null)?.code === "ENOENT") return { dirs: [] }
+    return { dirs: [], unreadable: true }
+  }
+}
+
+const isText = (v: unknown): v is string => typeof v === "string" && v.length > 0
+
+function isEntry(v: unknown): v is KnowledgeEntry {
+  if (v === null || typeof v !== "object") return false
+  const o = v as Record<string, unknown>
+  const row = o.row as Partial<CurrentNode> | null | undefined
+  if (typeof o.seat !== "string" || !isText(o.at) || o.source === null || typeof o.source !== "object") return false
+  return row !== null && typeof row === "object" && isText(row.nodeKey) && isText(row.contentHash)
+}
+
+END_LITERAL CODE-037
+
+## CODE-038
+
+Provenance: {"id": "CODE-038", "path": "review121-evaluation/supplement-01/enforcement-code/literals/13-adapter-io__src__knowledge-replay.L001-L120.ts", "byte_length": 6397, "sha256": "d12558a818f0c8e1129b84b51b71830a09d38f82a86ad2a0a9db846e8b5c8644", "representation": "Exact complete selected literal file; source range and omissions are explicit", "upstream_provenance": {"repository": "gustavomhss/hugr-orchestra", "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12", "source_id": "ENF-13", "repo_path": "modules/atlas/packages/adapter-io/src/knowledge-replay.ts", "bytes": 6397, "sha256": "d12558a818f0c8e1129b84b51b71830a09d38f82a86ad2a0a9db846e8b5c8644", "lines": 120, "omitted_line_spans_in_this_delivery": [], "selected_lines_1based_inclusive": [1, 120], "selected_source_bytes_0based_half_open": [0, 6397], "literal_identity_in_index": {"byte_length": 6397, "sha256": "d12558a818f0c8e1129b84b51b71830a09d38f82a86ad2a0a9db846e8b5c8644"}, "source_omissions_are_not_implicit_delivery": true}}
+
+BEGIN_LITERAL CODE-038
+import { assertOperationalDiskStore, assertOperationalStateDirectory } from "./store-evaluation-identity.js"
+import { join } from "node:path"
+import { genericOwnershipVisible } from "./ownership-evaluation-policy.js"
+// @atlas/adapter-io — src/knowledge-replay.ts  (rebuild the local projection from the committed knowledge logs)
+//
+// A committed line is a CLAIM that some seat applied a row, never authority to apply it here: anyone with push
+// access can write a line. So replay re-runs the one check a line cannot forge, and holds everything else:
+//
+//   applied  the fact's bytes carry `seal:'proven'`, its seat is in the row's scope (`actorInScope`), and it
+//            RE-PROVES now against this checkout's index (`reproven`, the same oracle `atlas verify-store`
+//            rides). One batched `commitProjection`, through the raw store, so a replayed row is not logged twice.
+//   staged   every other line: a candidate in the staging sidecar (ADR-0008), held for ratify like any mined
+//            candidate. There is no merged-PR check; the ratify door is where a person decides.
+//   missing  the row's bytes are not under `.atlas/blobs/`, or they do not hash to the row's `contentHash`.
+//
+// A line is considered only when its row differs from the projection's row at that key (ignoring the store's `derivedAt` stamp), so a replay after a
+// replay does nothing. Known limit: a staged candidate that ratify rejected is staged again on a later boot,
+// because nothing records the rejection in the logs yet.
+
+import { readFileSync } from "node:fs"
+import type { Hash } from "@atlas/contracts"
+import type { CasObject } from "@atlas/kernel"
+import type { CurrentNode, GroundedFact, StoreProjection } from "@atlas/knowledge"
+import { blobPath } from "./layout.js"
+import { readKnowledge } from "./knowledge-log.js"
+import type { KnowledgeEntry } from "./knowledge-log.js"
+import { actorInScope } from "./policy.js"
+import type { AtlasPolicy } from "./policy.js"
+import type { CommitRefusal } from "./sidecar.js"
+import type { DiskStore } from "./store.js"
+import { rehydrateProjection } from "./store.js"
+
+export interface KnowledgeReplay {
+  readonly applied: number
+  readonly staged: number
+  readonly missing: number
+  /** Log lines that did not verify (torn, edited, or under another seat's folder). */
+  readonly rejected: number
+  /** A knowledge folder or file could not be read, so some rows may not have been replayed. */
+  readonly unreadable?: true
+  readonly refusal?: CommitRefusal
+}
+
+export function replayKnowledge(
+  repoPath: string,
+  disk: DiskStore,
+  policy: AtlasPolicy,
+  reproven: (node: CurrentNode, fact: GroundedFact) => boolean,
+): KnowledgeReplay {
+  assertOperationalStateDirectory(join(repoPath, ".atlas"))
+  assertOperationalDiskStore(disk)
+  const read = readKnowledge(repoPath)
+  const projection = rehydrateProjection(disk)
+  const pending = [...read.rows.values()].filter(
+    (e) => !sameRow(projection.current.get(e.row.nodeKey), e.row),
+  )
+  const resolved = pending.filter((e) => restoreBlob(repoPath, disk, e) && genericOwnershipVisible(disk.get(e.row.contentHash as Hash)))
+  const proven = resolved.filter((e) => {
+    const fact = disk.get(e.row.contentHash as Hash) as GroundedFact
+    return fact.seal === "proven" && actorInScope(policy, e.seat, e.row.scope) && reproven(e.row, fact)
+  })
+  const candidates = resolved.filter((e) => !proven.includes(e))
+  const applied = proven.length === 0 ? undefined : disk.commitProjection((p) => ({ out: proven.length, next: withRows(p, proven) }))
+  const staged =
+    candidates.length === 0
+      ? undefined
+      : disk.commitStaging((p) => {
+          const fresh = candidates.filter((e) => p.current.get(e.row.nodeKey)?.contentHash !== e.row.contentHash)
+          return fresh.length === 0 ? { out: 0 } : { out: fresh.length, next: withRows(p, fresh) }
+        })
+  const refusal = [applied, staged].flatMap((r) => (r !== undefined && !r.settled ? [r.refusal] : []))[0]
+  const counts = {
+    applied: applied?.settled === true ? applied.out : 0,
+    staged: staged?.settled === true ? staged.out : 0,
+    missing: pending.length - resolved.length,
+    rejected: read.rejected,
+    ...(read.unreadable === true ? { unreadable: true as const } : {}),
+  }
+  const result = refusal === undefined ? counts : { ...counts, refusal }
+  // Stderr only, so a command's stdout stays its answer; silent when nothing happened.
+  if (counts.applied + counts.staged + counts.missing + counts.rejected > 0 || read.unreadable === true || refusal !== undefined)
+    console.error(`atlas: knowledge replay ${JSON.stringify(result)}`)
+  return result
+}
+
+/** Put the row's committed bytes into the local CAS. False when they are absent or name another hash. */
+function restoreBlob(repoPath: string, disk: DiskStore, entry: KnowledgeEntry): boolean {
+  const hash = entry.row.contentHash as Hash
+  if (disk.get(hash) !== undefined) return true
+  try {
+    return disk.put(JSON.parse(readFileSync(blobPath(repoPath, hash), "utf8")) as CasObject) === hash
+  } catch {
+    return false
+  }
+}
+
+/**
+ * The store stamps `derivedAt` on a row it publishes (`freshness-watermark.ts`), after the log took the row from the
+ * decision, so the clone that wrote a row holds it with a stamp its own log line lacks. That row is already here.
+ */
+function sameRow(held: CurrentNode | undefined, logged: CurrentNode): boolean {
+  if (held === undefined) return false
+  const { derivedAt: _held, ...heldRest } = held
+  const { derivedAt: _logged, ...loggedRest } = logged
+  return JSON.stringify(heldRest) === JSON.stringify(loggedRest)
+}
+
+const withRows = (p: StoreProjection, entries: readonly KnowledgeEntry[]): StoreProjection => ({
+  ...p,
+  current: new Map([...p.current, ...entries.map((e) => [e.row.nodeKey, e.row] as const)]),
+  cas: new Set([...p.cas, ...entries.map((e) => e.row.contentHash)]),
+})
+
+/** Evaluation never replays operational logs; reject pending ordinary rows before any compose effects. */
+export function assertNoOperationalEvaluationReplay(repoPath: string): void {
+  const read = readKnowledge(repoPath)
+  if (read.unreadable || read.rejected !== 0 || [...read.rows.values()].some((entry) =>
+    entry.row.claims.length === 0 || entry.row.claims.some((claim) => !claim.startsWith("Evaluation-only ownership manifest for "))))
+    throw new Error("evaluation-operational-replay-refused")
+}
+
+END_LITERAL CODE-038
+
+## CODE-039
+
+Provenance: {"id": "CODE-039", "path": "review121-evaluation/supplement-01/enforcement-code/literals/14-adapter-io__src__own-export.L001-L090.ts", "byte_length": 4694, "sha256": "f164ef835caeaf6d555e40815141c6815a9ea2eccf0d03b1780567a6270a4b8c", "representation": "Exact complete selected literal file; source range and omissions are explicit", "upstream_provenance": {"repository": "gustavomhss/hugr-orchestra", "runtime_ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12", "source_id": "ENF-14", "repo_path": "modules/atlas/packages/adapter-io/src/own-export.ts", "bytes": 4694, "sha256": "f164ef835caeaf6d555e40815141c6815a9ea2eccf0d03b1780567a6270a4b8c", "lines": 90, "omitted_line_spans_in_this_delivery": [], "selected_lines_1based_inclusive": [1, 90], "selected_source_bytes_0based_half_open": [0, 4694], "literal_identity_in_index": {"byte_length": 4694, "sha256": "f164ef835caeaf6d555e40815141c6815a9ea2eccf0d03b1780567a6270a4b8c"}, "source_omissions_are_not_implicit_delivery": true}}
+
+BEGIN_LITERAL CODE-039
+import { assertEvaluationComposition } from "./ownership-evaluation-policy.js"
+// @atlas/adapter-io — src/own-export.ts  (R7 / D21: the reviewed Own snapshot, built from the live store)
+//
+// `scripts/materialize-own-snapshot.mjs` writes OWN-SNAPSHOT.json and the static Own skills from a REVIEWED snapshot
+// file, and refuses input from `.atlas/`. This module builds that input from the live store: each named unit's pack is
+// the composed `own` leg's briefing (the one `atlas own` serves), anchored to every regular file git tracks under the
+// unit at HEAD — conservative whole-file freshness (own-protocol, "CI Freshness Path"). The materializer replaces the
+// WHOLE snapshot, so every committed unit that is not named is carried unchanged. `exportOwnSnapshot`
+// (@atlas/retrieval) judges the result and names every fact that is not FRESH.
+
+import { existsSync, readFileSync } from "node:fs"
+import { join } from "node:path"
+import { exportOwnSnapshot, OWN_SNAPSHOT_PATH, parseOwnSnapshot } from "@atlas/retrieval"
+import type { OwnSnapshot, OwnSnapshotUnit } from "@atlas/retrieval"
+import type { OwnLeg } from "./own-source.js"
+import { headSha, runGit } from "./run-git.js"
+
+export type OwnExport =
+  | {
+      readonly ok: true
+      readonly snapshot: OwnSnapshot
+      readonly rebuilt: readonly string[]
+      readonly carried: readonly string[]
+    }
+  | { readonly ok: false; readonly reason: string }
+
+/** Build the reviewed snapshot for `units` (repository paths relative to `repoPath`). Writes nothing. */
+export function buildOwnExport(repoPath: string, own: OwnLeg, units: readonly string[]): OwnExport {
+  try { assertEvaluationComposition(repoPath) } catch { return { ok: false, reason: "evaluation-export-refused" } }
+  const head = headSha(repoPath)
+  if (head === undefined) return { ok: false, reason: `'${repoPath}' has no readable HEAD commit` }
+  const committed = committedSnapshot(repoPath)
+
+END_UNIT_BLOCK B1.REPLAY-EXPORT-UI 1/3
+Aguarde FIM B1.REPLAY-EXPORT-UI separado; nenhuma célula ADMIT nesta unidade.

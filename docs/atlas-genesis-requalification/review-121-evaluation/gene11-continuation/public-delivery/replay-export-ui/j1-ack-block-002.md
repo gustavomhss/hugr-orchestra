@@ -1,0 +1,1 @@
+BLOCO 2/3 de B1.REPLAY-EXPORT-UI recebido, incluindo `END_UNIT_BLOCK B1.REPLAY-EXPORT-UI 2/3`, sem corte aparente. `CODE-039` a `CODE-042` encerraram seus literais; `CODE-043` permanece aberto após os imports iniciais de `node:fs` e `node:path`. Aguardando o BLOCO 3/3, sem decisão ADMIT.
