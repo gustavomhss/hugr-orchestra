@@ -1,0 +1,21 @@
+{
+  "schema": "genesis.user-authorized-public-packet-reading/v1",
+  "authorization": "GRANTED_BY_EXPLICIT_USER_REPLY",
+  "recorded_at_utc": "2026-12-12T03:51:10.532769+00:00",
+  "user_answer": "Autorizar leitura direta dos pacotes públicos",
+  "question_scope": "The same two reviewers may use tools only to read the 47 frozen public review files; same pair, candidate, criteria and recorded reads; no edits, product/test execution, reserved oracle or peer opinions.",
+  "proposal_commit": "8ce9667b0b6a0000fb59666e3d5a6ecfd1f39445",
+  "allowlist_path": "/workspace/scratch/da364b89d40c/gene11-continuation/proposed-public-packet-reading.json",
+  "allowlist_sha256": "29b0947e2c1ed947737b229d12a9b54f6a9dd8722803709cb319bc61b5272283",
+  "allowlisted_files": 47,
+  "prospective_only": true,
+  "same_reviewers": [
+    "/root/gene11_admit_j1",
+    "/root/gene11_admit_j2"
+  ],
+  "candidate_id": "5fae0212a2db6acd4382a7459abbb61a89cb82f0ec7dede74c456c67ead3df04",
+  "decisions_created": 0,
+  "admission_operations": 0,
+  "consumer_operations": 0,
+  "technical_isolation_claimed": false
+}
