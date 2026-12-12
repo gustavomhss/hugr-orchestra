@@ -1,0 +1,1302 @@
+{
+  "schema": "genesis.pre-admission-checkpoint/v1",
+  "status": "FROZEN_PRE_ADMISSION_CHECKPOINT",
+  "supplements_git_commit": "791cf7f528fb8fc5996e49d00f5f13d8ccac4aa7",
+  "archive": {
+    "filename": "checkpoint.tar.gz",
+    "bytes": 3079468,
+    "sha256": "4f63acc5eb368f8089beac4b283a3d9133ff5d60cdce2baa4e7e84ee87e29dfa",
+    "member_count": 195,
+    "member_bytes": 16126033,
+    "format": "tar PAX, regular files only; gzip",
+    "determinism": {
+      "member_order": "POSIX path lexical",
+      "mtime": 0,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0644",
+      "uname": "",
+      "gname": "",
+      "gzip_mtime": 0,
+      "gzip_filename": "",
+      "gzip_compresslevel": 9
+    }
+  },
+  "source_base": "/workspace/scratch/0aad3fcda615/genesis-block2",
+  "selected_directories": [
+    "repairs/proposal-02",
+    "repairs/preparation-01",
+    "repairs/candidate-inputs-02",
+    "repairs/production-02",
+    "repairs/semantic-review-01",
+    "repairs/successor-build",
+    "repairs/successor-finalized-02",
+    "repairs/successor-materialization-02",
+    "repairs/successor-native-02",
+    "repairs/successor-plan-inputs-02",
+    "repairs/successor-evaluation-02"
+  ],
+  "selected_files": [
+    "repairs/run_successor_operation.py",
+    "repairs/successor-scope.md",
+    "repairs/successor-generation-02.json",
+    "repairs/successor-operation-scope-02.json",
+    "repairs/consumer-execution-02/README.md",
+    "repairs/consumer-execution-02/assembly-record.json",
+    "repairs/consumer-execution-02/consumer-instructions-file-transport.md",
+    "repairs/consumer-execution-02/correction_reader.py",
+    "repairs/consumer-execution-02/public-cases.json",
+    "repairs/consumer-execution-02/query-atlas-original.py",
+    "repairs/consumer-execution-02/scaffold-pins.json"
+  ],
+  "evaluation_plan_copy": {
+    "source_directory": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-02-evaluation/evaluation-plan-correction-02",
+    "copy_directory": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/checkpoint-pre-admission-02/evaluation-plan-correction-02",
+    "archive_prefix": "repairs/evaluation-plan-correction-02/"
+  },
+  "excluded_scope": [
+    "full original carrier tree",
+    "full source carrier tree",
+    "full evaluation carrier tree",
+    ".atlas",
+    "symlinks",
+    "active repairs/admission-review-02",
+    "unselected workspace files"
+  ],
+  "encountered_exclusions": [],
+  "prepares": [
+    {
+      "receipt_path": "repairs/successor-native-02/receipt.json",
+      "entry": "native",
+      "operation": "prepare",
+      "exit_code": 0,
+      "candidate_id": "2590715b8cd8a0132fa201e22be7bcf8f8e8cc53ec943e6b92e8093a649a45fe",
+      "stdout_sha256": "1763b95ca0560453bbf167b735c35307e5e37dac32e446fbb9281549c3760a01",
+      "completed_at_utc": "2026-12-12T22:16:46.925856+00:00"
+    },
+    {
+      "receipt_path": "repairs/successor-evaluation-02/receipt.json",
+      "entry": "evaluation",
+      "operation": "prepare",
+      "exit_code": 0,
+      "candidate_id": "e4efc9df466afab2f9ef5ec85f177229699625a1572194e0ec19ffb4dc019795",
+      "stdout_sha256": "767d844d246b6bd45cd58973fc02c2606148fc76ed52e512905fee151c6010df",
+      "completed_at_utc": "2026-12-12T22:17:25.933948+00:00"
+    }
+  ],
+  "recorded_candidate_id": "e4efc9df466afab2f9ef5ec85f177229699625a1572194e0ec19ffb4dc019795",
+  "recorded_generation": "fb766a582a8641ee7e3b9d9378fe20161b73b4ccaa44cac92b909ee05dab7e9d",
+  "coordinator_declared_checkpoint_scope": {
+    "paired_documentary_delta": "PASS_ONLY_WITHIN_RECORDED_DOCUMENTARY_SCOPE",
+    "admission": "NOT_RUN",
+    "correction_consumers": "NOT_RUN",
+    "original_result_retained": {
+      "PASS": 10,
+      "FIX": 3,
+      "HOLD": 1
+    }
+  },
+  "verification": {
+    "source_bytes_equal_before_and_after_pack": true,
+    "every_member_bytes_sha256_length_verified": true,
+    "member_metadata_verified": true,
+    "deterministic_repack_byte_equal": true,
+    "seven_scaffold_files_match_frozen_assembly_record": true,
+    "prepare_logs_match_receipt_hashes_and_lengths": true,
+    "verdict_files_handling": "Opaque byte preservation; no opinions parsed or reassessed",
+    "host_delivery_byte_attestation": false,
+    "runtime_or_product_commands": 0,
+    "native_operations": 0,
+    "product_tests": 0,
+    "ci_runs": 0,
+    "network_or_git_writes": 0,
+    "source_mutations": 0,
+    "evaluation_plan_copy_byte_equal": true
+  },
+  "members": [
+    {
+      "path": "repairs/candidate-inputs-02/README.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-inputs-02/README.md",
+      "bytes": 390,
+      "sha256": "6f70cd7ed0a12721f255ab27b5c5e8ca5b938280445eaef4a1d677bf21bf2797"
+    },
+    {
+      "path": "repairs/candidate-inputs-02/assembly-file-hashes.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-inputs-02/assembly-file-hashes.json",
+      "bytes": 5880,
+      "sha256": "e7ecef50d8972b2926da9a7498660d5dc745f27ee07cd5e946886943b7838990"
+    },
+    {
+      "path": "repairs/candidate-inputs-02/authoring/assemble_inputs.py",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-inputs-02/authoring/assemble_inputs.py",
+      "bytes": 12271,
+      "sha256": "c13cafda12941462d2fc745793d8edc96a931acce96f96f14366273602409562"
+    },
+    {
+      "path": "repairs/candidate-inputs-02/authoring/bindings-and-hashes.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-inputs-02/authoring/bindings-and-hashes.json",
+      "bytes": 19035,
+      "sha256": "e59a619a33fc2bcacace2471a04e5107482db2663cdb268a19b47d2e19f8a186"
+    },
+    {
+      "path": "repairs/candidate-inputs-02/authoring/proposal-02/proposal-manifest.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-inputs-02/authoring/proposal-02/proposal-manifest.json",
+      "bytes": 8226,
+      "sha256": "b9575354c68bb932e03bf9b828546fbb2ce88b35994f2c79a385955b2ef46321"
+    },
+    {
+      "path": "repairs/candidate-inputs-02/authoring/proposal-02/proposal.patch",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-inputs-02/authoring/proposal-02/proposal.patch",
+      "bytes": 6355,
+      "sha256": "253a8296462a2df4013e30784f1abf5cc3de1c6ac6893c2445382b3bccd8e8fa"
+    },
+    {
+      "path": "repairs/candidate-inputs-02/authoring/proposal-02/source-excerpts.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-inputs-02/authoring/proposal-02/source-excerpts.md",
+      "bytes": 15664,
+      "sha256": "edf2f558253db084aa62358980028674307171df0402f090432b0adee508fa9a"
+    },
+    {
+      "path": "repairs/candidate-inputs-02/authoring/proposal-02/summary.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-inputs-02/authoring/proposal-02/summary.md",
+      "bytes": 1385,
+      "sha256": "1d1ff8187ea3ae7cb044a390727e5f2287eb48db4add8099aa8ac3f6c29f4d86"
+    },
+    {
+      "path": "repairs/candidate-inputs-02/authoring/proposal02-freeze.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-inputs-02/authoring/proposal02-freeze.json",
+      "bytes": 1456,
+      "sha256": "778adc34edd4204c9f1daa3b70629d409faed2c5185c8e9060ccbda8bbb4f88f"
+    },
+    {
+      "path": "repairs/candidate-inputs-02/baseline-controls/consumer-public-cases-original.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-inputs-02/baseline-controls/consumer-public-cases-original.json",
+      "bytes": 33282,
+      "sha256": "bcfeb4097dfaf6a02e8babc61b8f2dfb47055d7af2ac2620afc4e9517b471c16"
+    },
+    {
+      "path": "repairs/candidate-inputs-02/baseline-controls/evaluation-plan-original.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-inputs-02/baseline-controls/evaluation-plan-original.json",
+      "bytes": 107581,
+      "sha256": "fcc98d4800e4bc513f4cc31bef26eebb9dc1a8aab4ed00928d9656707250a143"
+    },
+    {
+      "path": "repairs/candidate-inputs-02/baseline-controls/input-materialization-original.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-inputs-02/baseline-controls/input-materialization-original.json",
+      "bytes": 1241998,
+      "sha256": "7b3091eb0af300d38e1501d2b70a20bbea1145953950f135bd1ea03b37f46a4f"
+    },
+    {
+      "path": "repairs/candidate-inputs-02/baseline-controls/native-package-original.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-inputs-02/baseline-controls/native-package-original.json",
+      "bytes": 819773,
+      "sha256": "ae7d30da7c43107dfa9e058665396917aa55a4b6326a2e622878cfcf55f1edbd"
+    },
+    {
+      "path": "repairs/candidate-inputs-02/baseline-controls/obligations-original.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-inputs-02/baseline-controls/obligations-original.json",
+      "bytes": 2004,
+      "sha256": "82aa6d7d1bf946efefc04c9fcf447b28e42dc7f60c1aa09316bc229f4a3a9614"
+    },
+    {
+      "path": "repairs/candidate-inputs-02/baseline-controls/restored-prepared-original.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-inputs-02/baseline-controls/restored-prepared-original.json",
+      "bytes": 708751,
+      "sha256": "0f142e3c2bafdce7fd061b95565010c8944bbe9372466fa1401cd260c23dba85"
+    },
+    {
+      "path": "repairs/candidate-inputs-02/candidate-input-manifest.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-inputs-02/candidate-input-manifest.json",
+      "bytes": 6034,
+      "sha256": "12da250754e3ff51095099683c96f9657be5824b4695b0a99f86010310994e7b"
+    },
+    {
+      "path": "repairs/candidate-inputs-02/candidate-intake/native-package-proposal02-blocked.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-inputs-02/candidate-intake/native-package-proposal02-blocked.json",
+      "bytes": 824975,
+      "sha256": "e65799140dcb18c4dc9233365bbb71c221430a9bf8269efcffad029d6342529b"
+    },
+    {
+      "path": "repairs/candidate-inputs-02/diffs/bodies.patch",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-inputs-02/diffs/bodies.patch",
+      "bytes": 6249,
+      "sha256": "56edaa918460b01a92ca5615304472579c1a46fbfa0d67112601baa125730780"
+    },
+    {
+      "path": "repairs/candidate-inputs-02/diffs/intake.patch",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-inputs-02/diffs/intake.patch",
+      "bytes": 50777,
+      "sha256": "004825c08f24604c5130e466bca4b4555136a474dd7a4bebeb9554bcb3a2bcab"
+    },
+    {
+      "path": "repairs/candidate-inputs-02/evaluation-plan-input-spec.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-inputs-02/evaluation-plan-input-spec.json",
+      "bytes": 1395,
+      "sha256": "2c3af90c9022a778d68aaf38f01c8f89faa0aeb00fcd91391ae313d7a156c969"
+    },
+    {
+      "path": "repairs/candidate-inputs-02/input-overlay/AGENTS.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-inputs-02/input-overlay/AGENTS.md",
+      "bytes": 16583,
+      "sha256": "f87f3c732f8aafec8d02501a5f11f050c07d33d350890fb12f69d8b288b830f9"
+    },
+    {
+      "path": "repairs/candidate-inputs-02/input-overlay/genesis-api/bodies/s1.api.boundaries.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-inputs-02/input-overlay/genesis-api/bodies/s1.api.boundaries.md",
+      "bytes": 6057,
+      "sha256": "7e0b9b2089dde4324baf0e1420975aeb993059d117842558fd731b497b2a74cc"
+    },
+    {
+      "path": "repairs/candidate-inputs-02/input-overlay/genesis-api/bodies/s1.api.client-projection.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-inputs-02/input-overlay/genesis-api/bodies/s1.api.client-projection.md",
+      "bytes": 6787,
+      "sha256": "96a2d0ab123e80d938522aef2287dcd2b95b7a0fedc415c57eb99b3d489b8ed5"
+    },
+    {
+      "path": "repairs/candidate-inputs-02/input-overlay/genesis-api/bodies/s1.api.codegen.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-inputs-02/input-overlay/genesis-api/bodies/s1.api.codegen.md",
+      "bytes": 7972,
+      "sha256": "88db9579af94374261366439d059533119ac9f03bcb122f1a1e0164f7a87f743"
+    },
+    {
+      "path": "repairs/candidate-inputs-02/input-overlay/genesis-api/bodies/s1.api.schema-contracts.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-inputs-02/input-overlay/genesis-api/bodies/s1.api.schema-contracts.md",
+      "bytes": 10673,
+      "sha256": "0f2037c99d38c5a73daf55531bbd3eb7cf22b8dee90c09791ca2852c64106aa6"
+    },
+    {
+      "path": "repairs/candidate-inputs-02/input-overlay/genesis-api/bodies/s1.api.sdk-composition.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-inputs-02/input-overlay/genesis-api/bodies/s1.api.sdk-composition.md",
+      "bytes": 4958,
+      "sha256": "ce4fcf4e264d4ad1b0ebd5b77c2db51121d6838bdd60f5e70eb0891217a5b38a"
+    },
+    {
+      "path": "repairs/candidate-inputs-02/input-overlay/genesis-api/bodies/s1.api.server-edge.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-inputs-02/input-overlay/genesis-api/bodies/s1.api.server-edge.md",
+      "bytes": 7476,
+      "sha256": "d9b503632d23fb20ffb41a087f90349fffa8eedf6fe6c620d0cb0345c93aa1c9"
+    },
+    {
+      "path": "repairs/candidate-inputs-02/input-overlay/genesis-api/bodies/s1.api.session-contract.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-inputs-02/input-overlay/genesis-api/bodies/s1.api.session-contract.md",
+      "bytes": 8238,
+      "sha256": "127e1ba75174aebab8e317fc68c0c381a0470211150c6774740f9bcf03e0e584"
+    },
+    {
+      "path": "repairs/candidate-inputs-02/input-overlay/genesis-api/bodies/s1.api.stream-contract.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-inputs-02/input-overlay/genesis-api/bodies/s1.api.stream-contract.md",
+      "bytes": 4980,
+      "sha256": "c5c7b44625ce128439ea855a086df57c821f7e9374d91268cb26fbd0b314d03c"
+    },
+    {
+      "path": "repairs/candidate-inputs-02/input-overlay/genesis-api/bodies/s1.api.surface-disposition.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-inputs-02/input-overlay/genesis-api/bodies/s1.api.surface-disposition.md",
+      "bytes": 11282,
+      "sha256": "76f690e740435f97754fabc330113fe0b435d971cb77e7db473d57b3ea628c07"
+    },
+    {
+      "path": "repairs/candidate-inputs-02/input-overlay/packages/core/src/session.ts",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-inputs-02/input-overlay/packages/core/src/session.ts",
+      "bytes": 39866,
+      "sha256": "70e33d35faa4ccff8946affc78df2e14b06896bf02331a31e3c5fee9b38302a3"
+    },
+    {
+      "path": "repairs/candidate-inputs-02/input-overlay/packages/schema/AGENTS.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-inputs-02/input-overlay/packages/schema/AGENTS.md",
+      "bytes": 6040,
+      "sha256": "515ca4cf2fbacb438bbb24c457e33103d212ab2398a9992617c99bae89398c18"
+    },
+    {
+      "path": "repairs/candidate-inputs-02/input-overlay/packages/schema/src/schema.ts",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-inputs-02/input-overlay/packages/schema/src/schema.ts",
+      "bytes": 1234,
+      "sha256": "a7cdac1ae9d21d9d71a3783a730ca29bc8fbe769d01479a19101a81eec2bb447"
+    },
+    {
+      "path": "repairs/consumer-execution-02/README.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/consumer-execution-02/README.md",
+      "bytes": 7434,
+      "sha256": "27848538dbb24508e6db5cd35b281f3f33adf02078a481bc93d0a5dad2edcfe4"
+    },
+    {
+      "path": "repairs/consumer-execution-02/assembly-record.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/consumer-execution-02/assembly-record.json",
+      "bytes": 2538,
+      "sha256": "05d1eb813479894a99912f676269aa3e9158fe6a28bb8fd04a9da322006bbe08"
+    },
+    {
+      "path": "repairs/consumer-execution-02/consumer-instructions-file-transport.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/consumer-execution-02/consumer-instructions-file-transport.md",
+      "bytes": 3770,
+      "sha256": "401afb3ff50077a335a94e54e28ee72c6d2f41d440f3ca36f8b227aa67ec5ef9"
+    },
+    {
+      "path": "repairs/consumer-execution-02/correction_reader.py",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/consumer-execution-02/correction_reader.py",
+      "bytes": 14201,
+      "sha256": "3b94b9f3d78670f94055587fccd2723d68a8c3e6f0d636c32ea642654b42469b"
+    },
+    {
+      "path": "repairs/consumer-execution-02/public-cases.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/consumer-execution-02/public-cases.json",
+      "bytes": 2288,
+      "sha256": "9c1247cc6367acebf024cdc91619c04e534e25a2dd0f6dde44a48b9101f2b0b4"
+    },
+    {
+      "path": "repairs/consumer-execution-02/query-atlas-original.py",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/consumer-execution-02/query-atlas-original.py",
+      "bytes": 7004,
+      "sha256": "f60ef84a8d6a7c864a130df516b3749bdd3f8de19db28aff0260dddd2d82e533"
+    },
+    {
+      "path": "repairs/consumer-execution-02/scaffold-pins.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/consumer-execution-02/scaffold-pins.json",
+      "bytes": 3145,
+      "sha256": "237f37dc9c64c2cedaf89b1f7a5aaf93b5b7bf1fe97141b424503d2d92726038"
+    },
+    {
+      "path": "repairs/evaluation-plan-correction-02/finalized-inputs-manifest-original.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-02-evaluation/evaluation-plan-correction-02/finalized-inputs-manifest-original.json",
+      "bytes": 12654,
+      "sha256": "0c254b090467add3b017ac0356710a89f30824b38a8ffa4ccd01a426d48b7bb3",
+      "checkpoint_copy_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/checkpoint-pre-admission-02/evaluation-plan-correction-02/finalized-inputs-manifest-original.json"
+    },
+    {
+      "path": "repairs/evaluation-plan-correction-02/materialization-original.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-02-evaluation/evaluation-plan-correction-02/materialization-original.json",
+      "bytes": 696518,
+      "sha256": "b19bdf6b4fa0ca7d423625efbcfcfdb188c2556dfad999566cb09826863397e9",
+      "checkpoint_copy_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/checkpoint-pre-admission-02/evaluation-plan-correction-02/materialization-original.json"
+    },
+    {
+      "path": "repairs/evaluation-plan-correction-02/native-prepare-receipt-original.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-02-evaluation/evaluation-plan-correction-02/native-prepare-receipt-original.json",
+      "bytes": 1744,
+      "sha256": "4d04bdeebd067c8f71c68bca6eae4cceecd67eb570af87b5f1515f0c68ebff04",
+      "checkpoint_copy_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/checkpoint-pre-admission-02/evaluation-plan-correction-02/native-prepare-receipt-original.json"
+    },
+    {
+      "path": "repairs/evaluation-plan-correction-02/native-prepare-stdout-original.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-02-evaluation/evaluation-plan-correction-02/native-prepare-stdout-original.json",
+      "bytes": 465792,
+      "sha256": "1763b95ca0560453bbf167b735c35307e5e37dac32e446fbb9281549c3760a01",
+      "checkpoint_copy_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/checkpoint-pre-admission-02/evaluation-plan-correction-02/native-prepare-stdout-original.json"
+    },
+    {
+      "path": "repairs/evaluation-plan-correction-02/native-prepared-original.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-02-evaluation/evaluation-plan-correction-02/native-prepared-original.json",
+      "bytes": 581836,
+      "sha256": "b0a22c41d1976f5d514b2551533e4e938e66fcac607a30c37bb066b1472cbaf4",
+      "checkpoint_copy_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/checkpoint-pre-admission-02/evaluation-plan-correction-02/native-prepared-original.json"
+    },
+    {
+      "path": "repairs/evaluation-plan-correction-02/obligations.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-02-evaluation/evaluation-plan-correction-02/obligations.json",
+      "bytes": 3103,
+      "sha256": "c95fdf8846617bd34b632fca3a9f0b1fe1f452d3dfe3b7bffceee15ae1607a1a",
+      "checkpoint_copy_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/checkpoint-pre-admission-02/evaluation-plan-correction-02/obligations.json"
+    },
+    {
+      "path": "repairs/evaluation-plan-correction-02/operator-scope-original.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-02-evaluation/evaluation-plan-correction-02/operator-scope-original.md",
+      "bytes": 4304,
+      "sha256": "a6665790a68dc4a20f736b52aefda5b392c89b6552a72c73e144650707fa8bc2",
+      "checkpoint_copy_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/checkpoint-pre-admission-02/evaluation-plan-correction-02/operator-scope-original.md"
+    },
+    {
+      "path": "repairs/evaluation-plan-correction-02/plan.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-02-evaluation/evaluation-plan-correction-02/plan.json",
+      "bytes": 70972,
+      "sha256": "b6706a100a61b2ab9326f2c424e00b62a7ba07c3bea504fdc139ad01443b7700",
+      "checkpoint_copy_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/checkpoint-pre-admission-02/evaluation-plan-correction-02/plan.json"
+    },
+    {
+      "path": "repairs/evaluation-plan-correction-02/predecessor-preservation.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-02-evaluation/evaluation-plan-correction-02/predecessor-preservation.json",
+      "bytes": 5389,
+      "sha256": "67a46ff912dcf979be2eb2ba341ce361409d5080cdf183c2a37b1f94de8babeb",
+      "checkpoint_copy_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/checkpoint-pre-admission-02/evaluation-plan-correction-02/predecessor-preservation.json"
+    },
+    {
+      "path": "repairs/evaluation-plan-correction-02/predecessors/evaluation-plan-original.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-02-evaluation/evaluation-plan-correction-02/predecessors/evaluation-plan-original.json",
+      "bytes": 107581,
+      "sha256": "fcc98d4800e4bc513f4cc31bef26eebb9dc1a8aab4ed00928d9656707250a143",
+      "checkpoint_copy_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/checkpoint-pre-admission-02/evaluation-plan-correction-02/predecessors/evaluation-plan-original.json"
+    },
+    {
+      "path": "repairs/evaluation-plan-correction-02/predecessors/evaluation-prepared-original.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-02-evaluation/evaluation-plan-correction-02/predecessors/evaluation-prepared-original.json",
+      "bytes": 708751,
+      "sha256": "0f142e3c2bafdce7fd061b95565010c8944bbe9372466fa1401cd260c23dba85",
+      "checkpoint_copy_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/checkpoint-pre-admission-02/evaluation-plan-correction-02/predecessors/evaluation-prepared-original.json"
+    },
+    {
+      "path": "repairs/evaluation-plan-correction-02/predecessors/native-prepared-original.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-02-evaluation/evaluation-plan-correction-02/predecessors/native-prepared-original.json",
+      "bytes": 568019,
+      "sha256": "8fabb219474d4b7398f9a04cd0f3bc2b98ec827afb504acad3ca448c701db9f6",
+      "checkpoint_copy_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/checkpoint-pre-admission-02/evaluation-plan-correction-02/predecessors/native-prepared-original.json"
+    },
+    {
+      "path": "repairs/evaluation-plan-correction-02/predecessors/obligations-original.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-02-evaluation/evaluation-plan-correction-02/predecessors/obligations-original.json",
+      "bytes": 2004,
+      "sha256": "82aa6d7d1bf946efefc04c9fcf447b28e42dc7f60c1aa09316bc229f4a3a9614",
+      "checkpoint_copy_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/checkpoint-pre-admission-02/evaluation-plan-correction-02/predecessors/obligations-original.json"
+    },
+    {
+      "path": "repairs/evaluation-plan-correction-02/selected-original-cases.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/candidate-02-evaluation/evaluation-plan-correction-02/selected-original-cases.json",
+      "bytes": 8394,
+      "sha256": "d0ccb8938b7fa05a93deb867d6aeb75269a79a86dd39c45dd2b56a57af7e3700",
+      "checkpoint_copy_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/checkpoint-pre-admission-02/evaluation-plan-correction-02/selected-original-cases.json"
+    },
+    {
+      "path": "repairs/preparation-01/assemble_inputs.py",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/preparation-01/assemble_inputs.py",
+      "bytes": 12271,
+      "sha256": "c13cafda12941462d2fc745793d8edc96a931acce96f96f14366273602409562"
+    },
+    {
+      "path": "repairs/preparation-01/assembly-plan.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/preparation-01/assembly-plan.md",
+      "bytes": 16718,
+      "sha256": "ecaaa21255e18887587d6a827cdc23330d36864d9f2ec28c67a2765f661806b8"
+    },
+    {
+      "path": "repairs/preparation-01/bindings-and-hashes.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/preparation-01/bindings-and-hashes.json",
+      "bytes": 19035,
+      "sha256": "e59a619a33fc2bcacace2471a04e5107482db2663cdb268a19b47d2e19f8a186"
+    },
+    {
+      "path": "repairs/preparation-01/normative-excerpts.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/preparation-01/normative-excerpts.md",
+      "bytes": 37410,
+      "sha256": "73f4f41fea9a3a76c214550c6332a9acbf4cef5fe09e4ed49dff74e343d6dd3e"
+    },
+    {
+      "path": "repairs/preparation-01/preparation-files.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/preparation-01/preparation-files.json",
+      "bytes": 1062,
+      "sha256": "aeb09db89dbf45b36ccd00ca52142e35f17c6aa2ea1db8df6c710fa647849982"
+    },
+    {
+      "path": "repairs/preparation-01/proposal02-freeze.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/preparation-01/proposal02-freeze.json",
+      "bytes": 1456,
+      "sha256": "778adc34edd4204c9f1daa3b70629d409faed2c5185c8e9060ccbda8bbb4f88f"
+    },
+    {
+      "path": "repairs/production-02/README.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/production-02/README.md",
+      "bytes": 3687,
+      "sha256": "0fa2c0d04713a298675c03e55bb9e76eebe989a4c4f91c6c1db83edb31db7ffb"
+    },
+    {
+      "path": "repairs/production-02/assemble-inputs-original.py",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/production-02/assemble-inputs-original.py",
+      "bytes": 12271,
+      "sha256": "c13cafda12941462d2fc745793d8edc96a931acce96f96f14366273602409562"
+    },
+    {
+      "path": "repairs/production-02/author-response-original.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/production-02/author-response-original.md",
+      "bytes": 4019,
+      "sha256": "23e8d237659d19036e871cfb5852270e986b3f3643ac23663e602a13a979ae76"
+    },
+    {
+      "path": "repairs/production-02/authoring-request-and-steering.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/production-02/authoring-request-and-steering.json",
+      "bytes": 6093,
+      "sha256": "b0e223415690d23ca8e00280d3071906956e7bc77efafeedf4e3e65fe1c6fecb"
+    },
+    {
+      "path": "repairs/production-02/authoring-request-original.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/production-02/authoring-request-original.md",
+      "bytes": 1888,
+      "sha256": "2195c7cf02179aa60914ec64d00a79fe3fb10e9593209bbae96595f3ae9e08a8"
+    },
+    {
+      "path": "repairs/production-02/bodies/s1.api.codegen.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/production-02/bodies/s1.api.codegen.md",
+      "bytes": 7972,
+      "sha256": "88db9579af94374261366439d059533119ac9f03bcb122f1a1e0164f7a87f743"
+    },
+    {
+      "path": "repairs/production-02/bodies/s1.api.schema-contracts.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/production-02/bodies/s1.api.schema-contracts.md",
+      "bytes": 10673,
+      "sha256": "0f2037c99d38c5a73daf55531bbd3eb7cf22b8dee90c09791ca2852c64106aa6"
+    },
+    {
+      "path": "repairs/production-02/bodies/s1.api.session-contract.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/production-02/bodies/s1.api.session-contract.md",
+      "bytes": 8238,
+      "sha256": "127e1ba75174aebab8e317fc68c0c381a0470211150c6774740f9bcf03e0e584"
+    },
+    {
+      "path": "repairs/production-02/production-freeze.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/production-02/production-freeze.json",
+      "bytes": 5638,
+      "sha256": "2778fdfe60c45d0547c5d351359741003ba7aa776c3d965686be9cf3deaa6065"
+    },
+    {
+      "path": "repairs/production-02/production-manifest.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/production-02/production-manifest.json",
+      "bytes": 10718,
+      "sha256": "ee795955c9ac100dbdd9fef14ac818a3fcd5b811c0194a4e778712ed9cad1765"
+    },
+    {
+      "path": "repairs/production-02/production-request-original.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/production-02/production-request-original.md",
+      "bytes": 1459,
+      "sha256": "bf8389530cc75091bfa769be5476ce358483319b50d62fff7277aa850007baee"
+    },
+    {
+      "path": "repairs/production-02/proposal-manifest.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/production-02/proposal-manifest.json",
+      "bytes": 8226,
+      "sha256": "b9575354c68bb932e03bf9b828546fbb2ce88b35994f2c79a385955b2ef46321"
+    },
+    {
+      "path": "repairs/production-02/proposal.patch",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/production-02/proposal.patch",
+      "bytes": 6355,
+      "sha256": "253a8296462a2df4013e30784f1abf5cc3de1c6ac6893c2445382b3bccd8e8fa"
+    },
+    {
+      "path": "repairs/production-02/proposal02-freeze-original.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/production-02/proposal02-freeze-original.json",
+      "bytes": 1456,
+      "sha256": "778adc34edd4204c9f1daa3b70629d409faed2c5185c8e9060ccbda8bbb4f88f"
+    },
+    {
+      "path": "repairs/production-02/recipe.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/production-02/recipe.json",
+      "bytes": 12352,
+      "sha256": "9ebc712a682f262b1a3c15607826670f39df110c61778798f3f0533a409575cf"
+    },
+    {
+      "path": "repairs/production-02/source-excerpts.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/production-02/source-excerpts.md",
+      "bytes": 15664,
+      "sha256": "edf2f558253db084aa62358980028674307171df0402f090432b0adee508fa9a"
+    },
+    {
+      "path": "repairs/production-02/summary.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/production-02/summary.md",
+      "bytes": 1385,
+      "sha256": "1d1ff8187ea3ae7cb044a390727e5f2287eb48db4add8099aa8ac3f6c29f4d86"
+    },
+    {
+      "path": "repairs/proposal-02/proposal-manifest.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/proposal-02/proposal-manifest.json",
+      "bytes": 8226,
+      "sha256": "b9575354c68bb932e03bf9b828546fbb2ce88b35994f2c79a385955b2ef46321"
+    },
+    {
+      "path": "repairs/proposal-02/proposal.patch",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/proposal-02/proposal.patch",
+      "bytes": 6355,
+      "sha256": "253a8296462a2df4013e30784f1abf5cc3de1c6ac6893c2445382b3bccd8e8fa"
+    },
+    {
+      "path": "repairs/proposal-02/proposed-bodies/s1.api.codegen.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/proposal-02/proposed-bodies/s1.api.codegen.md",
+      "bytes": 7972,
+      "sha256": "88db9579af94374261366439d059533119ac9f03bcb122f1a1e0164f7a87f743"
+    },
+    {
+      "path": "repairs/proposal-02/proposed-bodies/s1.api.schema-contracts.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/proposal-02/proposed-bodies/s1.api.schema-contracts.md",
+      "bytes": 10673,
+      "sha256": "0f2037c99d38c5a73daf55531bbd3eb7cf22b8dee90c09791ca2852c64106aa6"
+    },
+    {
+      "path": "repairs/proposal-02/proposed-bodies/s1.api.session-contract.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/proposal-02/proposed-bodies/s1.api.session-contract.md",
+      "bytes": 8238,
+      "sha256": "127e1ba75174aebab8e317fc68c0c381a0470211150c6774740f9bcf03e0e584"
+    },
+    {
+      "path": "repairs/proposal-02/source-excerpts.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/proposal-02/source-excerpts.md",
+      "bytes": 15664,
+      "sha256": "edf2f558253db084aa62358980028674307171df0402f090432b0adee508fa9a"
+    },
+    {
+      "path": "repairs/proposal-02/summary.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/proposal-02/summary.md",
+      "bytes": 1385,
+      "sha256": "1d1ff8187ea3ae7cb044a390727e5f2287eb48db4add8099aa8ac3f6c29f4d86"
+    },
+    {
+      "path": "repairs/run_successor_operation.py",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/run_successor_operation.py",
+      "bytes": 4392,
+      "sha256": "bc63a18294c81a99f3f0dd375f91c650295723a89b828b3fbe846a192cc96fc3"
+    },
+    {
+      "path": "repairs/semantic-review-01/coordinator-decision-index.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/coordinator-decision-index.json",
+      "bytes": 8700,
+      "sha256": "edb97876ce6ff3b66120906d99a98b4b9d5f3ea64de232d60599f256966b9b87"
+    },
+    {
+      "path": "repairs/semantic-review-01/coordinator-validation.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/coordinator-validation.json",
+      "bytes": 2341,
+      "sha256": "3ae3fa8b49a53f1f8924b8cb1bee9d222ed3667186f687fcb90ab3d983738ced"
+    },
+    {
+      "path": "repairs/semantic-review-01/delivery/j1/cursor.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/delivery/j1/cursor.json",
+      "bytes": 227,
+      "sha256": "11ad6f24cfa620429fd754d0bcbdb9799c7dc82bdee5d982e171eaf569713041"
+    },
+    {
+      "path": "repairs/semantic-review-01/delivery/j1/fim.message.txt",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/delivery/j1/fim.message.txt",
+      "bytes": 651,
+      "sha256": "58c4345488e6856fa930065ac3963684e207c41a461835c5510a3dec93633dec"
+    },
+    {
+      "path": "repairs/semantic-review-01/delivery/j1/fim.outgoing.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/delivery/j1/fim.outgoing.json",
+      "bytes": 706,
+      "sha256": "2e9706e91e6a4e6ce6483e4e767ff01ea823c4e3149c2bafe1834f8460a7ea44"
+    },
+    {
+      "path": "repairs/semantic-review-01/delivery/j1/fim.send-return.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/delivery/j1/fim.send-return.json",
+      "bytes": 484,
+      "sha256": "1ef41030a3a22a456be4c4c76f5d3410446ca272dc237efb6376a4db7b902717"
+    },
+    {
+      "path": "repairs/semantic-review-01/delivery/j1/final-verification.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/delivery/j1/final-verification.json",
+      "bytes": 869,
+      "sha256": "82c53da50898e33e089abd9ef0fb45c5013fe0b761c21796c6fc293356e95309"
+    },
+    {
+      "path": "repairs/semantic-review-01/delivery/j1/part-01.message.txt",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/delivery/j1/part-01.message.txt",
+      "bytes": 17430,
+      "sha256": "575fa460e0462cb3ce864a69f9c6e151076a4bcc48b4256aea2f7ad8bf22c602"
+    },
+    {
+      "path": "repairs/semantic-review-01/delivery/j1/part-01.outgoing.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/delivery/j1/part-01.outgoing.json",
+      "bytes": 17668,
+      "sha256": "c21e69e9767bf19d8f1266153cfca4dd2a6c1e4728f0036e839adf5c609c5c57"
+    },
+    {
+      "path": "repairs/semantic-review-01/delivery/j1/part-01.payload.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/delivery/j1/part-01.payload.md",
+      "bytes": 17141,
+      "sha256": "efe5caab022b88717f0d8ae38e948cf1da7673efa72c88f0ee4ba767a9d03c0d"
+    },
+    {
+      "path": "repairs/semantic-review-01/delivery/j1/part-01.send-return.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/delivery/j1/part-01.send-return.json",
+      "bytes": 488,
+      "sha256": "39e183f9d767c8ae4c726a123988533a7e59b5675dc8e0dc7c9b7fb623043557"
+    },
+    {
+      "path": "repairs/semantic-review-01/delivery/j1/part-02.message.txt",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/delivery/j1/part-02.message.txt",
+      "bytes": 17076,
+      "sha256": "e42c0e705cc16d058109e95b95f190868183d397a0a6825f203bc35331121bc2"
+    },
+    {
+      "path": "repairs/semantic-review-01/delivery/j1/part-02.outgoing.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/delivery/j1/part-02.outgoing.json",
+      "bytes": 17449,
+      "sha256": "c8a0db1b65f4d060b47c2ff197a86fd5e743697c3934feb4b20542e0215ba26a"
+    },
+    {
+      "path": "repairs/semantic-review-01/delivery/j1/part-02.payload.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/delivery/j1/part-02.payload.md",
+      "bytes": 16787,
+      "sha256": "b46d8c2a8d7f56e5cf04023c19ed3481cb8bc74d6f702ac7bb0e37968e72501b"
+    },
+    {
+      "path": "repairs/semantic-review-01/delivery/j1/part-02.send-return.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/delivery/j1/part-02.send-return.json",
+      "bytes": 488,
+      "sha256": "9d41a97e2e12b6ce375739a69b5dc66a0b2409f6494057bdeac623899b4f90e8"
+    },
+    {
+      "path": "repairs/semantic-review-01/delivery/j1/payload-stream.txt",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/delivery/j1/payload-stream.txt",
+      "bytes": 33928,
+      "sha256": "4e9e01a6b7d036dbf4db4bcc0982c66b681fb2bbccc71f4e4310537519641dc1"
+    },
+    {
+      "path": "repairs/semantic-review-01/delivery/j2/cursor.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/delivery/j2/cursor.json",
+      "bytes": 227,
+      "sha256": "bc557d97dbcaf1d22c1b17f36c42a1897f3f3e17fe1ec4f39ef6782b87ec60a0"
+    },
+    {
+      "path": "repairs/semantic-review-01/delivery/j2/fim.message.txt",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/delivery/j2/fim.message.txt",
+      "bytes": 651,
+      "sha256": "58c4345488e6856fa930065ac3963684e207c41a461835c5510a3dec93633dec"
+    },
+    {
+      "path": "repairs/semantic-review-01/delivery/j2/fim.outgoing.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/delivery/j2/fim.outgoing.json",
+      "bytes": 706,
+      "sha256": "c01e5546408c1aa0cdb74a3303cf3602d33080413b63a071e700452cb7ce4d91"
+    },
+    {
+      "path": "repairs/semantic-review-01/delivery/j2/fim.send-return.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/delivery/j2/fim.send-return.json",
+      "bytes": 484,
+      "sha256": "9bb667cc2c695e73a437e1ff6a938a6dc4d38cc5df3ba701ff07b24255d8f026"
+    },
+    {
+      "path": "repairs/semantic-review-01/delivery/j2/final-verification.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/delivery/j2/final-verification.json",
+      "bytes": 869,
+      "sha256": "d5b0ce3638201e4a8169ae98e1570baaff13dbc6c884126d3f1e4e064ad32467"
+    },
+    {
+      "path": "repairs/semantic-review-01/delivery/j2/part-01.message.txt",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/delivery/j2/part-01.message.txt",
+      "bytes": 17430,
+      "sha256": "575fa460e0462cb3ce864a69f9c6e151076a4bcc48b4256aea2f7ad8bf22c602"
+    },
+    {
+      "path": "repairs/semantic-review-01/delivery/j2/part-01.outgoing.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/delivery/j2/part-01.outgoing.json",
+      "bytes": 17668,
+      "sha256": "f328832bad4750953abeb0f0dcc31eb6cb4534f74b7acc18345e78634e0fcfb1"
+    },
+    {
+      "path": "repairs/semantic-review-01/delivery/j2/part-01.payload.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/delivery/j2/part-01.payload.md",
+      "bytes": 17141,
+      "sha256": "efe5caab022b88717f0d8ae38e948cf1da7673efa72c88f0ee4ba767a9d03c0d"
+    },
+    {
+      "path": "repairs/semantic-review-01/delivery/j2/part-01.send-return.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/delivery/j2/part-01.send-return.json",
+      "bytes": 488,
+      "sha256": "09ac8511a5416103041e6b5a68e66846ebe8dfa099165d25f2a5735780668d8c"
+    },
+    {
+      "path": "repairs/semantic-review-01/delivery/j2/part-02.message.txt",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/delivery/j2/part-02.message.txt",
+      "bytes": 17076,
+      "sha256": "e42c0e705cc16d058109e95b95f190868183d397a0a6825f203bc35331121bc2"
+    },
+    {
+      "path": "repairs/semantic-review-01/delivery/j2/part-02.outgoing.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/delivery/j2/part-02.outgoing.json",
+      "bytes": 17449,
+      "sha256": "a7d5cf3d180e97b4f37790212c2c91f816f46b12f3703a192d4071200693a427"
+    },
+    {
+      "path": "repairs/semantic-review-01/delivery/j2/part-02.payload.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/delivery/j2/part-02.payload.md",
+      "bytes": 16787,
+      "sha256": "b46d8c2a8d7f56e5cf04023c19ed3481cb8bc74d6f702ac7bb0e37968e72501b"
+    },
+    {
+      "path": "repairs/semantic-review-01/delivery/j2/part-02.send-return.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/delivery/j2/part-02.send-return.json",
+      "bytes": 488,
+      "sha256": "ffb60c6c8f6f8ba421226fbd4ef94919c30561445202b7b5dffac7d1eca75934"
+    },
+    {
+      "path": "repairs/semantic-review-01/delivery/j2/payload-stream.txt",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/delivery/j2/payload-stream.txt",
+      "bytes": 33928,
+      "sha256": "4e9e01a6b7d036dbf4db4bcc0982c66b681fb2bbccc71f4e4310537519641dc1"
+    },
+    {
+      "path": "repairs/semantic-review-01/delivery/manifest.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/delivery/manifest.json",
+      "bytes": 5174,
+      "sha256": "f9176ba04812db97aadf13245cf85d0520a0a352700d0eccb5b9034d9912bbe1"
+    },
+    {
+      "path": "repairs/semantic-review-01/delivery/preparation.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/delivery/preparation.json",
+      "bytes": 1133,
+      "sha256": "fc971c8cdbbcc1f991e9e5547075e8ef667ea7f0d49dbc0d5ebce074ae6b0524"
+    },
+    {
+      "path": "repairs/semantic-review-01/delivery/report.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/delivery/report.json",
+      "bytes": 3271,
+      "sha256": "ff4c6969be34495c7da4ec2588f35d4a1e776c13112ac9acf341aa6589e5bded"
+    },
+    {
+      "path": "repairs/semantic-review-01/delivery/source-stream.txt",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/delivery/source-stream.txt",
+      "bytes": 33928,
+      "sha256": "4e9e01a6b7d036dbf4db4bcc0982c66b681fb2bbccc71f4e4310537519641dc1"
+    },
+    {
+      "path": "repairs/semantic-review-01/manifest.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/manifest.json",
+      "bytes": 28679,
+      "sha256": "eac88139905365e77c9e4fa5e347c73817c8a6ec3cdcfb9b6e2538e0c6f4fa10"
+    },
+    {
+      "path": "repairs/semantic-review-01/mechanical-assembly-report.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/mechanical-assembly-report.json",
+      "bytes": 14265,
+      "sha256": "fc9bcbb6044e296daf76b3c23abe942e0e1df41139975d85ecf44a34a9eb70c9"
+    },
+    {
+      "path": "repairs/semantic-review-01/packet-01.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/packet-01.md",
+      "bytes": 17141,
+      "sha256": "efe5caab022b88717f0d8ae38e948cf1da7673efa72c88f0ee4ba767a9d03c0d"
+    },
+    {
+      "path": "repairs/semantic-review-01/packet-02.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/packet-02.md",
+      "bytes": 16787,
+      "sha256": "b46d8c2a8d7f56e5cf04023c19ed3481cb8bc74d6f702ac7bb0e37968e72501b"
+    },
+    {
+      "path": "repairs/semantic-review-01/requests/J1-request-representation.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/requests/J1-request-representation.md",
+      "bytes": 35968,
+      "sha256": "1c05e5e68b2a52208dcbaaab662b865541770f04902661bbba74285a3af7d1ca"
+    },
+    {
+      "path": "repairs/semantic-review-01/requests/J1-root-resume-capture.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/requests/J1-root-resume-capture.json",
+      "bytes": 1945,
+      "sha256": "739171b780e53f4fcd5f895a57cf3a98b79007c83739016f054f672cb8e34487"
+    },
+    {
+      "path": "repairs/semantic-review-01/requests/J2-request-representation.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/requests/J2-request-representation.md",
+      "bytes": 35968,
+      "sha256": "50cbf8142bdeac6a0e23e44c060d918e0d7d7826131d5f98d4e7bb8e00427d41"
+    },
+    {
+      "path": "repairs/semantic-review-01/requests/J2-root-resume-capture.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/requests/J2-root-resume-capture.json",
+      "bytes": 1945,
+      "sha256": "6869d46e7c2333c5a06d3fe5aa2bbc1743ff090f129ec9973552156d9dbaf912"
+    },
+    {
+      "path": "repairs/semantic-review-01/verdicts/J1-original.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/verdicts/J1-original.md",
+      "bytes": 7308,
+      "sha256": "d0d67d953f8784c1ba32133326a127d989f020694d38ba07723f7bf71899fbf9"
+    },
+    {
+      "path": "repairs/semantic-review-01/verdicts/J2-original.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/semantic-review-01/verdicts/J2-original.md",
+      "bytes": 6950,
+      "sha256": "894e0d2d8d71e4b19ec7b5ff1835c7356d84394ce7c18c405ba5dfe1ea997506"
+    },
+    {
+      "path": "repairs/successor-build/README.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-build/README.md",
+      "bytes": 11131,
+      "sha256": "a0bba066981c842c3eb609ccbae8c2be8b1d63650bf9bbe3bf6d2c09ff4ae4ee"
+    },
+    {
+      "path": "repairs/successor-build/build_evaluation_plan.py",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-build/build_evaluation_plan.py",
+      "bytes": 16628,
+      "sha256": "ec0da67b21a5897c618fefbc64d515e43461c98ec7e4112de2d0de3473bf9a4f"
+    },
+    {
+      "path": "repairs/successor-build/finalize_transport.py",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-build/finalize_transport.py",
+      "bytes": 16640,
+      "sha256": "adc9cadba20af72401c04b8131ce3adb2f60cbe67598789969e58b8a2b5b3ac3"
+    },
+    {
+      "path": "repairs/successor-build/materialize_carriers.py",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-build/materialize_carriers.py",
+      "bytes": 9207,
+      "sha256": "10f21c5780462d08ce4435caad9f6e7084f4a9eaa298b99a1c25fc4b8dd020a8"
+    },
+    {
+      "path": "repairs/successor-build/successor_files.py",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-build/successor_files.py",
+      "bytes": 11815,
+      "sha256": "110b04f9757521a1a4e5fb41791d2a16678cb9922f879719858a934018b96549"
+    },
+    {
+      "path": "repairs/successor-evaluation-02/prepared.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-evaluation-02/prepared.json",
+      "bytes": 723084,
+      "sha256": "21cf0d0ad852be836a03719be2ef9690c9951a033cedd86a5d51ff6de7be5662"
+    },
+    {
+      "path": "repairs/successor-evaluation-02/receipt.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-evaluation-02/receipt.json",
+      "bytes": 1756,
+      "sha256": "9984bceaa37bfc2bd62603cd6339f17beea8c1d690c87e5f84c1afc767a6e14b"
+    },
+    {
+      "path": "repairs/successor-evaluation-02/started.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-evaluation-02/started.json",
+      "bytes": 1333,
+      "sha256": "ea22c181d93bc50865edd80a560c66a85ac222e6e2fd9b5cb6424ae80a046517"
+    },
+    {
+      "path": "repairs/successor-evaluation-02/stderr-original.txt",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-evaluation-02/stderr-original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "repairs/successor-evaluation-02/stdout-original.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-evaluation-02/stdout-original.json",
+      "bytes": 596518,
+      "sha256": "767d844d246b6bd45cd58973fc02c2606148fc76ed52e512905fee151c6010df"
+    },
+    {
+      "path": "repairs/successor-finalized-02/finalized-inputs-manifest.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/finalized-inputs-manifest.json",
+      "bytes": 12654,
+      "sha256": "0c254b090467add3b017ac0356710a89f30824b38a8ffa4ccd01a426d48b7bb3"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/AGENTS.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/AGENTS.md",
+      "bytes": 16583,
+      "sha256": "f87f3c732f8aafec8d02501a5f11f050c07d33d350890fb12f69d8b288b830f9"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/genesis-api/bodies/correction-02/s1.api.codegen.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/genesis-api/bodies/correction-02/s1.api.codegen.md",
+      "bytes": 7972,
+      "sha256": "88db9579af94374261366439d059533119ac9f03bcb122f1a1e0164f7a87f743"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/genesis-api/bodies/correction-02/s1.api.schema-contracts.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/genesis-api/bodies/correction-02/s1.api.schema-contracts.md",
+      "bytes": 10673,
+      "sha256": "0f2037c99d38c5a73daf55531bbd3eb7cf22b8dee90c09791ca2852c64106aa6"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/genesis-api/bodies/correction-02/s1.api.session-contract.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/genesis-api/bodies/correction-02/s1.api.session-contract.md",
+      "bytes": 8238,
+      "sha256": "127e1ba75174aebab8e317fc68c0c381a0470211150c6774740f9bcf03e0e584"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/genesis-api/correction-02/intake-manifest.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/genesis-api/correction-02/intake-manifest.json",
+      "bytes": 6034,
+      "sha256": "12da250754e3ff51095099683c96f9657be5824b4695b0a99f86010310994e7b"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/genesis-api/correction-02/predecessors/consumer-public-cases-original.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/genesis-api/correction-02/predecessors/consumer-public-cases-original.json",
+      "bytes": 33282,
+      "sha256": "bcfeb4097dfaf6a02e8babc61b8f2dfb47055d7af2ac2620afc4e9517b471c16"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/genesis-api/correction-02/predecessors/evaluation-plan-original.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/genesis-api/correction-02/predecessors/evaluation-plan-original.json",
+      "bytes": 107581,
+      "sha256": "fcc98d4800e4bc513f4cc31bef26eebb9dc1a8aab4ed00928d9656707250a143"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/genesis-api/correction-02/predecessors/input-materialization-original.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/genesis-api/correction-02/predecessors/input-materialization-original.json",
+      "bytes": 1241998,
+      "sha256": "7b3091eb0af300d38e1501d2b70a20bbea1145953950f135bd1ea03b37f46a4f"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/genesis-api/correction-02/predecessors/native-package-original.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/genesis-api/correction-02/predecessors/native-package-original.json",
+      "bytes": 819773,
+      "sha256": "ae7d30da7c43107dfa9e058665396917aa55a4b6326a2e622878cfcf55f1edbd"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/genesis-api/correction-02/predecessors/native-package-proposal02-blocked.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/genesis-api/correction-02/predecessors/native-package-proposal02-blocked.json",
+      "bytes": 824975,
+      "sha256": "e65799140dcb18c4dc9233365bbb71c221430a9bf8269efcffad029d6342529b"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/genesis-api/correction-02/predecessors/obligations-original.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/genesis-api/correction-02/predecessors/obligations-original.json",
+      "bytes": 2004,
+      "sha256": "82aa6d7d1bf946efefc04c9fcf447b28e42dc7f60c1aa09316bc229f4a3a9614"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/genesis-api/correction-02/predecessors/restored-prepared-original.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/genesis-api/correction-02/predecessors/restored-prepared-original.json",
+      "bytes": 708751,
+      "sha256": "0f142e3c2bafdce7fd061b95565010c8944bbe9372466fa1401cd260c23dba85"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/genesis-api/correction-02/production-manifest-original.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/genesis-api/correction-02/production-manifest-original.json",
+      "bytes": 10718,
+      "sha256": "ee795955c9ac100dbdd9fef14ac818a3fcd5b811c0194a4e778712ed9cad1765"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/genesis-api/correction-02/proposal-manifest-original.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/genesis-api/correction-02/proposal-manifest-original.json",
+      "bytes": 8226,
+      "sha256": "b9575354c68bb932e03bf9b828546fbb2ce88b35994f2c79a385955b2ef46321"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/genesis-api/correction-02/proposal02-freeze-original.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/genesis-api/correction-02/proposal02-freeze-original.json",
+      "bytes": 1456,
+      "sha256": "778adc34edd4204c9f1daa3b70629d409faed2c5185c8e9060ccbda8bbb4f88f"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/genesis-api/correction-02/semantic/J1-request-representation.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/genesis-api/correction-02/semantic/J1-request-representation.md",
+      "bytes": 35968,
+      "sha256": "1c05e5e68b2a52208dcbaaab662b865541770f04902661bbba74285a3af7d1ca"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/genesis-api/correction-02/semantic/J1-response-original.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/genesis-api/correction-02/semantic/J1-response-original.md",
+      "bytes": 7308,
+      "sha256": "d0d67d953f8784c1ba32133326a127d989f020694d38ba07723f7bf71899fbf9"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/genesis-api/correction-02/semantic/J2-request-representation.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/genesis-api/correction-02/semantic/J2-request-representation.md",
+      "bytes": 35968,
+      "sha256": "50cbf8142bdeac6a0e23e44c060d918e0d7d7826131d5f98d4e7bb8e00427d41"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/genesis-api/correction-02/semantic/J2-response-original.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/genesis-api/correction-02/semantic/J2-response-original.md",
+      "bytes": 6950,
+      "sha256": "894e0d2d8d71e4b19ec7b5ff1835c7356d84394ce7c18c405ba5dfe1ea997506"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/genesis-api/correction-02/semantic/coordinator-validation.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/genesis-api/correction-02/semantic/coordinator-validation.json",
+      "bytes": 2341,
+      "sha256": "3ae3fa8b49a53f1f8924b8cb1bee9d222ed3667186f687fcb90ab3d983738ced"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/genesis-api/correction-02/semantic/index.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/genesis-api/correction-02/semantic/index.json",
+      "bytes": 8700,
+      "sha256": "edb97876ce6ff3b66120906d99a98b4b9d5f3ea64de232d60599f256966b9b87"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/genesis-api/correction-02/tools/finalize_transport.py",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/genesis-api/correction-02/tools/finalize_transport.py",
+      "bytes": 16640,
+      "sha256": "adc9cadba20af72401c04b8131ce3adb2f60cbe67598789969e58b8a2b5b3ac3"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/genesis-api/correction-02/tools/successor_files.py",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/genesis-api/correction-02/tools/successor_files.py",
+      "bytes": 11815,
+      "sha256": "110b04f9757521a1a4e5fb41791d2a16678cb9922f879719858a934018b96549"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/genesis-api/native-package-correction-02.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/genesis-api/native-package-correction-02.json",
+      "bytes": 811211,
+      "sha256": "ef8f23169f3916d818544617ff7a4a262998967b986d1164feacb62ef79c38ef"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/genesis-api/production-02/README.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/genesis-api/production-02/README.md",
+      "bytes": 3687,
+      "sha256": "0fa2c0d04713a298675c03e55bb9e76eebe989a4c4f91c6c1db83edb31db7ffb"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/genesis-api/production-02/assemble-inputs-original.py",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/genesis-api/production-02/assemble-inputs-original.py",
+      "bytes": 12271,
+      "sha256": "c13cafda12941462d2fc745793d8edc96a931acce96f96f14366273602409562"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/genesis-api/production-02/author-response-original.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/genesis-api/production-02/author-response-original.md",
+      "bytes": 4019,
+      "sha256": "23e8d237659d19036e871cfb5852270e986b3f3643ac23663e602a13a979ae76"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/genesis-api/production-02/authoring-request-and-steering.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/genesis-api/production-02/authoring-request-and-steering.json",
+      "bytes": 6093,
+      "sha256": "b0e223415690d23ca8e00280d3071906956e7bc77efafeedf4e3e65fe1c6fecb"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/genesis-api/production-02/authoring-request-original.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/genesis-api/production-02/authoring-request-original.md",
+      "bytes": 1888,
+      "sha256": "2195c7cf02179aa60914ec64d00a79fe3fb10e9593209bbae96595f3ae9e08a8"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/genesis-api/production-02/bodies/s1.api.codegen.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/genesis-api/production-02/bodies/s1.api.codegen.md",
+      "bytes": 7972,
+      "sha256": "88db9579af94374261366439d059533119ac9f03bcb122f1a1e0164f7a87f743"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/genesis-api/production-02/bodies/s1.api.schema-contracts.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/genesis-api/production-02/bodies/s1.api.schema-contracts.md",
+      "bytes": 10673,
+      "sha256": "0f2037c99d38c5a73daf55531bbd3eb7cf22b8dee90c09791ca2852c64106aa6"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/genesis-api/production-02/bodies/s1.api.session-contract.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/genesis-api/production-02/bodies/s1.api.session-contract.md",
+      "bytes": 8238,
+      "sha256": "127e1ba75174aebab8e317fc68c0c381a0470211150c6774740f9bcf03e0e584"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/genesis-api/production-02/production-freeze.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/genesis-api/production-02/production-freeze.json",
+      "bytes": 5638,
+      "sha256": "2778fdfe60c45d0547c5d351359741003ba7aa776c3d965686be9cf3deaa6065"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/genesis-api/production-02/production-manifest.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/genesis-api/production-02/production-manifest.json",
+      "bytes": 10718,
+      "sha256": "ee795955c9ac100dbdd9fef14ac818a3fcd5b811c0194a4e778712ed9cad1765"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/genesis-api/production-02/production-request-original.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/genesis-api/production-02/production-request-original.md",
+      "bytes": 1459,
+      "sha256": "bf8389530cc75091bfa769be5476ce358483319b50d62fff7277aa850007baee"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/genesis-api/production-02/proposal-manifest.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/genesis-api/production-02/proposal-manifest.json",
+      "bytes": 8226,
+      "sha256": "b9575354c68bb932e03bf9b828546fbb2ce88b35994f2c79a385955b2ef46321"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/genesis-api/production-02/proposal.patch",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/genesis-api/production-02/proposal.patch",
+      "bytes": 6355,
+      "sha256": "253a8296462a2df4013e30784f1abf5cc3de1c6ac6893c2445382b3bccd8e8fa"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/genesis-api/production-02/proposal02-freeze-original.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/genesis-api/production-02/proposal02-freeze-original.json",
+      "bytes": 1456,
+      "sha256": "778adc34edd4204c9f1daa3b70629d409faed2c5185c8e9060ccbda8bbb4f88f"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/genesis-api/production-02/recipe.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/genesis-api/production-02/recipe.json",
+      "bytes": 12352,
+      "sha256": "9ebc712a682f262b1a3c15607826670f39df110c61778798f3f0533a409575cf"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/genesis-api/production-02/source-excerpts.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/genesis-api/production-02/source-excerpts.md",
+      "bytes": 15664,
+      "sha256": "edf2f558253db084aa62358980028674307171df0402f090432b0adee508fa9a"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/genesis-api/production-02/summary.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/genesis-api/production-02/summary.md",
+      "bytes": 1385,
+      "sha256": "1d1ff8187ea3ae7cb044a390727e5f2287eb48db4add8099aa8ac3f6c29f4d86"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/packages/core/src/session.ts",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/packages/core/src/session.ts",
+      "bytes": 39866,
+      "sha256": "70e33d35faa4ccff8946affc78df2e14b06896bf02331a31e3c5fee9b38302a3"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/packages/schema/AGENTS.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/packages/schema/AGENTS.md",
+      "bytes": 6040,
+      "sha256": "515ca4cf2fbacb438bbb24c457e33103d212ab2398a9992617c99bae89398c18"
+    },
+    {
+      "path": "repairs/successor-finalized-02/input-overlay/packages/schema/src/schema.ts",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-finalized-02/input-overlay/packages/schema/src/schema.ts",
+      "bytes": 1234,
+      "sha256": "a7cdac1ae9d21d9d71a3783a730ca29bc8fbe769d01479a19101a81eec2bb447"
+    },
+    {
+      "path": "repairs/successor-generation-02.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-generation-02.json",
+      "bytes": 739,
+      "sha256": "709304ae767851c6790930c21916fda70ca8c06dc35cdd702e81e6f41f34cd44"
+    },
+    {
+      "path": "repairs/successor-materialization-02/materialization.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-materialization-02/materialization.json",
+      "bytes": 696518,
+      "sha256": "b19bdf6b4fa0ca7d423625efbcfcfdb188c2556dfad999566cb09826863397e9"
+    },
+    {
+      "path": "repairs/successor-materialization-02/started.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-materialization-02/started.json",
+      "bytes": 495,
+      "sha256": "4d944ebc6961dd6e03a1d2bcc60e8e2d2620f4d1cd671a97989015b2a82ed151"
+    },
+    {
+      "path": "repairs/successor-native-02/prepared.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-native-02/prepared.json",
+      "bytes": 581836,
+      "sha256": "b0a22c41d1976f5d514b2551533e4e938e66fcac607a30c37bb066b1472cbaf4"
+    },
+    {
+      "path": "repairs/successor-native-02/receipt.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-native-02/receipt.json",
+      "bytes": 1744,
+      "sha256": "4d04bdeebd067c8f71c68bca6eae4cceecd67eb570af87b5f1515f0c68ebff04"
+    },
+    {
+      "path": "repairs/successor-native-02/started.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-native-02/started.json",
+      "bytes": 1323,
+      "sha256": "718de660c67ed5cbb39996fe5058fe711034af27d901a4514e6b626c5030e7fb"
+    },
+    {
+      "path": "repairs/successor-native-02/stderr-original.txt",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-native-02/stderr-original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "repairs/successor-native-02/stdout-original.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-native-02/stdout-original.json",
+      "bytes": 465792,
+      "sha256": "1763b95ca0560453bbf167b735c35307e5e37dac32e446fbb9281549c3760a01"
+    },
+    {
+      "path": "repairs/successor-operation-scope-02.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-operation-scope-02.json",
+      "bytes": 1894,
+      "sha256": "de21a8d7ed8a7a265fd6c96b9c1f0d75a25bf12d065c80b691e6b693add72aa4"
+    },
+    {
+      "path": "repairs/successor-plan-inputs-02/plan-inputs.json",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-plan-inputs-02/plan-inputs.json",
+      "bytes": 3917,
+      "sha256": "136941f9277ed8fe9539d0616c8589c011c0c3298207a49b3c5d1ddd84f7559f"
+    },
+    {
+      "path": "repairs/successor-scope.md",
+      "source_path": "/workspace/scratch/0aad3fcda615/genesis-block2/repairs/successor-scope.md",
+      "bytes": 4304,
+      "sha256": "a6665790a68dc4a20f736b52aefda5b392c89b6552a72c73e144650707fa8bc2"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schema": "genesis.block2-correction-pre-admission/v1",
+  "state": "DOCUMENTARY_DELTA_APPROVED_AND_NATIVE_PREPARED",
+  "predecessor_checkpoint": "791cf7f528fb8fc5996e49d00f5f13d8ccac4aa7",
+  "predecessor_cases": {
+    "paired_pass": 10,
+    "paired_fix_first": 3,
+    "disagreement_hold": 1
+  },
+  "corrective_cases": [
+    "S1-04-P1",
+    "S1-04-V1",
+    "S1-O3",
+    "S1-04-A1"
+  ],
+  "source_C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "runtime_R": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "candidate_v1": "2590715b8cd8a0132fa201e22be7bcf8f8e8cc53ec943e6b92e8093a649a45fe",
+  "candidate_v2": "e4efc9df466afab2f9ef5ec85f177229699625a1572194e0ec19ffb4dc019795",
+  "generation": "fb766a582a8641ee7e3b9d9378fe20161b73b4ccaa44cac92b909ee05dab7e9d",
+  "evaluation": {
+    "phase": "evaluation",
+    "evaluationPlan": "4dfc0461a77d4f3e2cd48f25e8ac3875603579ca74f9826bf10b1177051d7b82",
+    "obligationSet": "57806215c948c973a6209405b22c9ed1f147f3a056516b000ffb1f84662d9671"
+  },
+  "body_changes": 3,
+  "unchanged_body_results": 6,
+  "documentary_review": {
+    "reviewers": [
+      "/root/block2_j1",
+      "/root/block2_j2"
+    ],
+    "decisions": [
+      "PASS",
+      "PASS"
+    ],
+    "scope": "Three exact proposal-02 body deltas and proposed Session input binding only; no empirical/final criterion fulfillment."
+  },
+  "native_operations": [
+    {
+      "entry": "native",
+      "operation": "prepare",
+      "exit_code": 0,
+      "duration_seconds": 9.51,
+      "stdout_sha256": "1763b95ca0560453bbf167b735c35307e5e37dac32e446fbb9281549c3760a01",
+      "stderr_bytes": 0,
+      "receipt_sha256": "4d04bdeebd067c8f71c68bca6eae4cceecd67eb570af87b5f1515f0c68ebff04"
+    },
+    {
+      "entry": "evaluation",
+      "operation": "prepare",
+      "exit_code": 0,
+      "duration_seconds": 11.409,
+      "stdout_sha256": "767d844d246b6bd45cd58973fc02c2606148fc76ed52e512905fee151c6010df",
+      "stderr_bytes": 0,
+      "receipt_sha256": "9984bceaa37bfc2bd62603cd6339f17beea8c1d690c87e5f84c1afc767a6e14b"
+    }
+  ],
+  "admission": "NOT_RUN",
+  "corrective_consumers": "NOT_RUN",
+  "campaign_acceptance": "PENDING_FINAL_EVIDENCE",
+  "production_activation": false
+}
