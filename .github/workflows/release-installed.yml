@@ -205,3 +205,91 @@ jobs:
           path: ${{ runner.temp }}/evidence/
           if-no-files-found: error
           retention-days: 30
+
+  signed-update:
+    needs: candidate
+    runs-on: macos-15
+    timeout-minutes: 30
+    env:
+      SIGNED_LEAN_RUN: ${{ inputs.desktop_run }}
+      SIGNED_LEAN_SHA: ${{ github.sha }}
+      SIGNED_LEAN_VERSION: ${{ inputs.version }}
+      SIGNED_LEAN_TARGET: arm64
+      SIGNED_LEAN_PRODUCER_ATTEMPT: ${{ needs.candidate.outputs.attempt }}
+      DESKTOP_PR_HEAD: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+        with:
+          node-version: "24.15.0"
+      - name: Verify and extract the original signed Desktop and feed archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          artifacts=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SIGNED_LEAN_RUN/artifacts?per_page=100")
+          while read -r name destination; do
+            item=$(jq -cer --arg name "$name" '
+              [.artifacts[] | select(.name == $name and .expired == false)]
+              | select(length == 1) | .[0]' <<< "$artifacts")
+            id=$(jq -er .id <<< "$item")
+            digest=$(jq -er .digest <<< "$item")
+            [[ "$id" =~ ^[1-9][0-9]*$ && "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+            archive="$RUNNER_TEMP/$name.zip"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" </dev/null > "$archive"
+            actual=$(shasum -a 256 "$archive" | awk '{print $1}')
+            [[ "sha256:$actual" == "$digest" ]]
+            echo "$name id=$id digest=$digest"
+            unzip -q "$archive" -d "$RUNNER_TEMP/$destination"
+          done <<'EOF'
+          desktop-mac-arm64 lean-signed-desktop
+          release-desktop-feed lean-signed-feed
+          EOF
+      - name: Retrieve the pinned signed-update observers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ref=ef9a12c966995eead0f4efa7b2338c143e3bb7c9
+          cd "$RUNNER_TEMP"
+          for script in prepare-signed-lean lean-release-upgrade; do
+            gh api -H "Accept: application/vnd.github.raw+json" \
+              "repos/$GITHUB_REPOSITORY/contents/apps/desktop/test/omni-smoke/$script.ts?ref=$ref" > "$script.ts"
+          done
+          shasum -a 256 --check <<'EOF'
+          be6cea98cea5b43d95b41c365df7e43464e5ce3c06e4b95921d9b8a53b727083  prepare-signed-lean.ts
+          45d6a0470e7146fce252086d1153f18f5ff8b0391e1ee4f51a913a345e60244f  lean-release-upgrade.ts
+          EOF
+      - name: Verify and install the original signed DMG on the runner
+        run: bun "$RUNNER_TEMP/prepare-signed-lean.ts"
+      - name: Run Lean on and off through the same signed Desktop
+        working-directory: apps/desktop
+        run: bun test/omni-smoke/lean-global.ts
+      - name: Download the published signed 0.3.9 baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download desktop-v0.3.9 --repo "$GITHUB_REPOSITORY" --pattern 'orchestra-desktop-mac-arm64.dmg' --dir "$RUNNER_TEMP/lean-upgrade-baseline"
+      - name: Rehearse the native macOS update with the original ZIP
+        env:
+          RELEASE_UPGRADE_VERSION: ${{ inputs.version }}
+          RELEASE_UPGRADE_BASELINE_DMG: ${{ runner.temp }}/lean-upgrade-baseline/orchestra-desktop-mac-arm64.dmg
+          RELEASE_UPGRADE_BASELINE_SHA256: 71865950ff0fcf36b867e9ac0fdc2e403ce872b2d8d87318a729399405f93a8d
+          RELEASE_UPGRADE_CANDIDATE_ZIP: ${{ runner.temp }}/lean-signed-desktop/orchestra-desktop-mac-arm64.zip
+          RELEASE_UPGRADE_FEED: ${{ runner.temp }}/lean-signed-feed/latest-mac.yml
+        run: |
+          cp "$RUNNER_TEMP/lean-release-upgrade.ts" apps/desktop/test/omni-smoke/
+          bun apps/desktop/test/omni-smoke/lean-release-upgrade.ts
+      - name: Preserve signed installer provenance, Lean and update receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: lean-native-signed-desktop-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            apps/desktop/.omni-desktop-evidence/build.json
+            apps/desktop/.omni-desktop-evidence/lean-global.json
+            apps/desktop/.omni-desktop-evidence/lean-release-upgrade.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30

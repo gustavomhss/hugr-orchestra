@@ -17,7 +17,11 @@ import {
   tab,
 } from "./chapter-agents.fixture"
 
-test.use({ viewport: { width: 1400, height: 900 }, serviceWorkers: "block" })
+test.use({
+  viewport: { width: 1400, height: 900 },
+  serviceWorkers: "block",
+  trace: { mode: "retain-on-first-failure", screenshots: false, sources: false },
+})
 test.setTimeout(120_000)
 
 // Eligibility is a read-only POST query; every other non-read request must still be absent.
@@ -383,6 +387,11 @@ test("an agent page seeds from the project file and keeps pattern rules it does 
     },
   ])
   expect(mock.writes[0]?.url).toContain(`${serverA}/api/agent/plan/file`)
+  for (const origin of [serverA, serverB]) {
+    const stream = mock.streams.get(origin)
+    if (!stream) throw new Error(`Missing event stream for ${origin}`)
+    stream.assertSingleConnection()
+  }
   expect(mock.disposed).toEqual([])
 })
 

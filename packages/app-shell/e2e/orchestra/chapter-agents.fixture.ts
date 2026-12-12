@@ -1,7 +1,8 @@
 import { expect, type Page, type Request } from "@playwright/test"
 import type { ProviderListResponse } from "@/v2-wire"
 
-import { mockOrchestraServer } from "../utils/mock-server"
+import { mockOrchestraServer, routeServers } from "../utils/mock-server"
+import { createPersistentEventStream } from "../performance/timeline/persistent-event-stream"
 import { agentProvider } from "./chapter-agents.models"
 
 export const serverA = "http://127.0.0.1:4096"
@@ -327,8 +328,9 @@ export async function setup(
     },
     { serverA, serverB, directory, otherDirectory, scheme: input.scheme ?? "dark" },
   )
+  const serverOrigins = [serverA, serverB]
   await mockOrchestraServer(page, {
-    eventRetry: 60_000,
+    serverOrigins,
     provider: input.models
       ? ({
           all: [agentProvider],
@@ -342,10 +344,24 @@ export async function setup(
     sessionStatus: input.sessionStatus,
     pageMessages: () => ({ items: [] }),
   })
-  await page.route("**/*", async (route) => {
+  // A finite SSE response causes both profiles to keep refreshing their entire bootstrap state.
+  const streams = new Map<string, Awaited<ReturnType<typeof createPersistentEventStream>>>()
+  for (const origin of serverOrigins) {
+    const events = await createPersistentEventStream()
+    page.once("close", () => {
+      void events.close().catch((error) => console.error("Agent event stream cleanup failed", error))
+    })
+    if (page.isClosed()) {
+      await events.close()
+      throw new Error("Page closed before agent event setup")
+    }
+    streams.set(origin, events)
+  }
+  await routeServers(page, serverOrigins, async (route) => {
     const request = route.request()
     const url = new URL(request.url())
-    if (url.origin !== serverA && url.origin !== serverB) return route.fallback()
+    const events = streams.get(url.origin)
+    if (!events) return route.fallback()
     requests.push({ url: url.toString(), method: request.method(), directory: requestDirectory(request) })
     const json = (body: unknown, status = 200) =>
       route.fulfill({
@@ -354,6 +370,8 @@ export async function setup(
         headers: { "access-control-allow-origin": "*" },
         body: JSON.stringify(body),
       })
+    if (["/global/event", "/event", "/api/event"].includes(url.pathname))
+      return route.continue({ url: `${events.origin}${url.pathname}${url.search}` })
     const selectedDirectory = requestDirectory(request) ?? directory
     if (url.pathname === "/api/project")
       return json(
@@ -460,8 +478,6 @@ export async function setup(
         home: "/repo",
       })
     if (url.origin === serverA) return route.fallback()
-    if (["/global/event", "/event", "/api/event"].includes(url.pathname))
-      return route.fulfill({ contentType: "text/event-stream", body: "retry: 60000\n\n: ok\n\n" })
     if (url.pathname === "/api/health") return json({ healthy: true, version: "2", pid: 1 })
     // The second server must satisfy the same V2 bootstrap contract as the shared mock.
     if (["/api/command", "/api/mcp", "/api/reference", "/api/permission/request", "/api/question/request", "/api/vcs/status", "/api/vcs/diff", "/api/pty/shells"].includes(url.pathname))
@@ -480,5 +496,5 @@ export async function setup(
     if (url.pathname === "/provider") return json({ all: [], connected: [], default: {} })
     return json({})
   })
-  return { requests, writes, disposed, answered }
+  return { requests, writes, disposed, answered, streams }
 }

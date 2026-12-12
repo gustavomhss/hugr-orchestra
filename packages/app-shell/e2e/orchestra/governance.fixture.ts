@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test"
-import { mockOrchestraServer } from "../utils/mock-server"
+import { mockOrchestraServer, routeServers } from "../utils/mock-server"
 
 export const server = `http://${process.env.PLAYWRIGHT_SERVER_HOST ?? "127.0.0.1"}:${process.env.PLAYWRIGHT_SERVER_PORT ?? "4096"}`
 export const directory = "/repo/governance"
@@ -246,7 +246,9 @@ export async function setupGovernance(
       selected: input.selected ?? false,
     },
   )
+  const serverOrigins = input.otherServer ? [server, input.otherServer] : [server]
   await mockOrchestraServer(page, {
+    serverOrigins,
     directory,
     eventRetry: 60_000,
     project: {
@@ -286,7 +288,7 @@ export async function setupGovernance(
     sessionStatus: input.sessionStatus,
   })
   // Registered after the shared mock so these answers take precedence for the server origin.
-  await page.route("**/*", async (route) => {
+  await routeServers(page, serverOrigins, async (route) => {
     const url = new URL(route.request().url())
     if (url.origin !== server && url.origin !== input.otherServer) return route.fallback()
     requests.push({ url: url.toString(), method: route.request().method() })
