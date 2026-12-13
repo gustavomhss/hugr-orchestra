@@ -120,7 +120,15 @@
     "storage_L1": "Actual paired documentary PASS, 126 local cells, 11 holds and 9 gaps retained; native binding/consumption pending.",
     "target_admission_boundary": "The current ten-entry target has native evaluation admission. The original runtime-import-binding and all 50 original normative IDs remain final obligations at their proper scopes; no blanket final release inferred.",
     "storage_L2": "Actual paired documentary PASS for Storage Evidence L2 R1; 21 local criteria, final CC-2 HOLD, 20 holds and 17 gaps preserved; native binding/consumption pending.",
-    "next_documentary_selection": "PENDING_PREPARED_DAG_CHECK"
+    "next_documentary_selection": {
+      "keys": [
+        "s1.runtime.codemode_openapi.l1",
+        "s1.runtime.codemode.l1",
+        "s1.runtime.plugin.l1"
+      ],
+      "source": "next-documentary-selection",
+      "status": "PREPARED_PRECEDENCE_ELIGIBLE_NOT_REVIEWED"
+    }
   },
   "workstreams": {
     "maintenance_current_unit": {
@@ -1183,8 +1191,8 @@
     {
       "id": "remaining-work",
       "path": "/workspace/scratch/1324cbe454b9/genesis-resume/remaining-work-map.json",
-      "bytes": 14488,
-      "sha256": "13d31b7158ca72f669958792dd0d319b0a9e0e5dac3176ec4ae5335662fb2ceb",
+      "bytes": 14682,
+      "sha256": "e1d30809d397f49bc365c633da731cd1916823824d9438304d21cd5cc1f572ef",
       "json_pointers": [
         "/current_documentary_pending",
         "/current_binding_pending",
@@ -1276,6 +1284,12 @@
       "path": "/workspace/scratch/1324cbe454b9/genesis-resume/reviews/storage-l2-prerequisites.json",
       "bytes": 808,
       "sha256": "5a9ff008231d3b5566e3a206898578d78b1c528449919859be39b251133e6ad4"
+    },
+    {
+      "id": "next-documentary-selection",
+      "path": "next-documentary-selection.json",
+      "bytes": 3708,
+      "sha256": "e528319f7df5cebbf47bac6b469c01018f41b93aba2f1d624d815aa8664f5ebc"
     }
   ],
   "reading_boundary": "Only frozen obligation/normative objects, public candidate metadata, coordinator release metadata and remaining-work inventory. No original current judge opinion, oracle payload or reserved answer was opened for this task.",
@@ -1287,7 +1301,12 @@
     "native_final_status_written": false
   },
   "final_integrated_guard": {
-    "status": "PENDING",
-    "scope": "Final guard must observe the integrated checkpoint; historical runtime and campaign guards retain their original scopes."
+    "status": "FIRST_RUN_FAILED_FIX_PREPARED_RERUN_PENDING",
+    "run_id": 49087082428,
+    "tested_commit": "09d76ed9b593ef4ebea6e4cc0e2f09b711ea4c45",
+    "qualification_ref": "guard-ci-49087082428/qualification.json",
+    "gate_findings": 4,
+    "correction_ref": "guard-helper-diagnostics-revision.json",
+    "scope": "Prospective cleanup diagnostics only; historical native execution and frozen bindings unchanged."
   }
 }

@@ -110,7 +110,11 @@
     "corrective": 21,
     "repeat": false
   },
-  "next_minimal_documentary_batch": [],
+  "next_minimal_documentary_batch": [
+    "s1.runtime.codemode_openapi.l1",
+    "s1.runtime.codemode.l1",
+    "s1.runtime.plugin.l1"
+  ],
   "S5_historical": {
     "source_ref": "b9a94e462fe89d312be6c0a60cb444e922ae9745",
     "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/s5-atlas-validation-20261129/binding-observations/status.json",
@@ -312,7 +316,7 @@
     "s1.runtime.llm_providers.l1",
     "s1.subslice05.llm-contracts.l2"
   ],
-  "next_documentary_selection": "Storage Evidence L2 R1 is documentarily accepted. Next selection remains pending confirmation against the existing prepared DAG; no new unit or prerequisite is created by this metadata update.",
+  "next_documentary_selection": "Prepared independent Codemode OpenAPI, Codemode and Plugin L1; exact trio precedes Extension Contracts L2. Candidate bodies and all holds remain pending own review; no automatic dependent acceptance.",
   "maintenance_stage": {
     "status": "PAIRED_MECHANICAL_RECONCILIATION_PASS",
     "scope": "M0-M7 and AC07/AC09 for current API+Domains unit in R2",
@@ -378,7 +382,8 @@
     "native_binding": "PENDING",
     "consumer_qualification": "PENDING",
     "CC2_final": "HOLD",
-    "next_selection": "PENDING_PREPARED_DAG_CHECK",
+    "next_selection": "PREPARED_INDEPENDENT_EXTENSION_TRIO_SELECTED",
     "global_acceptance": false
-  }
+  },
+  "next_documentary_selection_ref": "next-documentary-selection.json"
 }

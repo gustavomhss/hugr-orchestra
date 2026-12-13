@@ -1,0 +1,36 @@
+{
+  "schema": "genesis.repository-guard-receipt/v1",
+  "commit": "09d76ed9b593ef4ebea6e4cc0e2f09b711ea4c45",
+  "branch": "genesis-guard-1324",
+  "run_id": 49087082428,
+  "job_id": 150994951414,
+  "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/49087082428",
+  "conclusion": "failure",
+  "engine_source": "origin/dev",
+  "base_commit": "511abf36706f923e5488e6235edab549e1c805ea",
+  "rules": 78,
+  "changed_paths": 1512,
+  "gate_findings": 4,
+  "warning_findings": 50,
+  "errors": 0,
+  "waivers": [],
+  "gates": [
+    "GATE docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-admission/ci-admit-controls.py:391 [py-bare-except] Bare except or except ...: pass swallows every error, including KeyboardInterrupt. Catch the specific exception and handle it.",
+    "GATE docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-admission/ci-admit-controls.py:396 [py-bare-except] Bare except or except ...: pass swallows every error, including KeyboardInterrupt. Catch the specific exception and handle it.",
+    "GATE docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-next/ci/prepare-only.py:242 [py-bare-except] Bare except or except ...: pass swallows every error, including KeyboardInterrupt. Catch the specific exception and handle it.",
+    "GATE docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-next/ci/prepare-only.py:248 [py-bare-except] Bare except or except ...: pass swallows every error, including KeyboardInterrupt. Catch the specific exception and handle it."
+  ],
+  "warning_rule_counts": {
+    "binary-added": 32,
+    "large-file": 17,
+    "ts-double-cast": 1
+  },
+  "decoded_log": {
+    "path": "guard-ci-49087082428/job-log.txt",
+    "bytes": 225001,
+    "sha256": "ef7d445e270137f823a530d88f811e3d7c5ea69dcd7009920f2f444420a54db1",
+    "git_blob": "11925bbf4ba2356a6a617ecfa6c72ab8679e2be4",
+    "provenance": "GitHub MCP decoded job log, exact UTF-8 bytes preserved and Git blob verified"
+  },
+  "scope": "Repository guard only; does not change completed native execution or consumer results."
+}

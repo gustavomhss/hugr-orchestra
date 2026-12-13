@@ -239,13 +239,15 @@ def run(args):
                     receipt.update(status='COMPLETED', exit_code=exit_code)
                 except subprocess.TimeoutExpired:
                     try: os.killpg(process.pid, signal.SIGKILL)
-                    except ProcessLookupError: pass
+                    except ProcessLookupError:
+                        receipt.setdefault('cleanup_observations',[]).append({'phase':'timeout','signal':'SIGKILL','result':'PROCESS_GROUP_ALREADY_ABSENT'})
                     process.wait()
                     receipt.update(status='TIMEOUT_PROCESS_GROUP_KILLED', exit_code=process.returncode)
             except BaseException as error:
                 if process is not None and process.poll() is None:
                     try: os.killpg(process.pid, signal.SIGKILL)
-                    except ProcessLookupError: pass
+                    except ProcessLookupError:
+                        receipt.setdefault('cleanup_observations',[]).append({'phase':'execution-error','signal':'SIGKILL','result':'PROCESS_GROUP_ALREADY_ABSENT'})
                     process.wait()
                 receipt.update(status='EXECUTION_ERROR', exit_code=None, error=type(error).__name__)
                 raise

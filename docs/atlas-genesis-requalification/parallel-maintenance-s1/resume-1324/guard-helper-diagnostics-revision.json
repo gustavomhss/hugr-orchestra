@@ -1,0 +1,91 @@
+{
+  "schema": "genesis.helper-cleanup-diagnostics-revision/v1",
+  "recorded_utc": "2026-12-13T08:32:00.572639+00:00",
+  "coordinator": "/root",
+  "trigger": {
+    "path": "guard-ci-49087082428/qualification.json",
+    "bytes": 2106,
+    "sha256": "981c1f2e7232a8791bd3f33164e474a4b8257b8c17293408a8c027b8f13e2202"
+  },
+  "files": [
+    {
+      "repository_path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-admission/ci-admit-controls.py",
+      "before_commit": "09d76ed9b593ef4ebea6e4cc0e2f09b711ea4c45",
+      "before_git_blob": "ff8e01bd8a0fc95422398588be78fba23416f6e7",
+      "before": {
+        "bytes": 48217,
+        "sha256": "34ac19c0dc4afdfca03d8610ff9304f55fe9096b7522ac962a55491bcbd37681"
+      },
+      "after": {
+        "path": "membership-admission/ci-admit-controls.py",
+        "bytes": 48529,
+        "sha256": "ba2235d9e7b978db709fa7a97e2ebeb1e63cea301d4d8df64870e5050c21d8d5"
+      },
+      "changed_handlers": 2,
+      "only_AST_change": "Two pass handler bodies replaced by cleanup observation append; all other AST nodes equal",
+      "unified_diff": "--- before/membership-admission/ci-admit-controls.py\n+++ after/membership-admission/ci-admit-controls.py\n@@ -388,12 +388,14 @@\n                 try: receipt.update(status='COMPLETED',exit_code=process.wait(timeout=timeout))\n                 except subprocess.TimeoutExpired:\n                     try: os.killpg(process.pid,signal.SIGKILL)\n-                    except ProcessLookupError: pass\n+                    except ProcessLookupError:\n+                        receipt.setdefault('cleanup_observations',[]).append({'phase':'timeout','signal':'SIGKILL','result':'PROCESS_GROUP_ALREADY_ABSENT'})\n                     process.wait(); receipt.update(status='TIMEOUT_PROCESS_GROUP_KILLED',exit_code=process.returncode)\n             except BaseException as error:\n                 if process is not None and process.poll() is None:\n                     try: os.killpg(process.pid,signal.SIGKILL)\n-                    except ProcessLookupError: pass\n+                    except ProcessLookupError:\n+                        receipt.setdefault('cleanup_observations',[]).append({'phase':'execution-error','signal':'SIGKILL','result':'PROCESS_GROUP_ALREADY_ABSENT'})\n                     process.wait()\n                 receipt.update(status='INTERRUPTED_OR_EXECUTION_ERROR',exit_code=None,error=type(error).__name__); raise\n             finally:\n"
+    },
+    {
+      "repository_path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-next/ci/prepare-only.py",
+      "before_commit": "09d76ed9b593ef4ebea6e4cc0e2f09b711ea4c45",
+      "before_git_blob": "759135f3021b4f02c2ef66c9917b2e4847f5f3d6",
+      "before": {
+        "bytes": 40488,
+        "sha256": "b1cb524ea7f6711afa77a7cc92ad981eee13ad890fcb4f99f687326607ce9455"
+      },
+      "after": {
+        "path": "membership-next/ci/prepare-only.py",
+        "bytes": 40800,
+        "sha256": "1117b83edabe3ecd4dab4c02c56eef5ff35df0a064cd4ebf92b81fe26054fc1a"
+      },
+      "changed_handlers": 2,
+      "only_AST_change": "Two pass handler bodies replaced by cleanup observation append; all other AST nodes equal",
+      "unified_diff": "--- before/membership-next/ci/prepare-only.py\n+++ after/membership-next/ci/prepare-only.py\n@@ -239,13 +239,15 @@\n                     receipt.update(status='COMPLETED', exit_code=exit_code)\n                 except subprocess.TimeoutExpired:\n                     try: os.killpg(process.pid, signal.SIGKILL)\n-                    except ProcessLookupError: pass\n+                    except ProcessLookupError:\n+                        receipt.setdefault('cleanup_observations',[]).append({'phase':'timeout','signal':'SIGKILL','result':'PROCESS_GROUP_ALREADY_ABSENT'})\n                     process.wait()\n                     receipt.update(status='TIMEOUT_PROCESS_GROUP_KILLED', exit_code=process.returncode)\n             except BaseException as error:\n                 if process is not None and process.poll() is None:\n                     try: os.killpg(process.pid, signal.SIGKILL)\n-                    except ProcessLookupError: pass\n+                    except ProcessLookupError:\n+                        receipt.setdefault('cleanup_observations',[]).append({'phase':'execution-error','signal':'SIGKILL','result':'PROCESS_GROUP_ALREADY_ABSENT'})\n                     process.wait()\n                 receipt.update(status='EXECUTION_ERROR', exit_code=None, error=type(error).__name__)\n                 raise\n"
+    }
+  ],
+  "scope": "Prospective diagnostic revision of two CI orchestration helpers only. No product source or frozen config, review, ratification, candidate, packet, policy or artifact is rewritten.",
+  "native_execution_performed": false,
+  "consumer_replay_performed": false,
+  "syntax_verification": "Python AST parse only; no import or execution. AST comparison reverts only the two handler statements per helper to Pass and is otherwise equal.",
+  "historical_authority": "Historical native executions and approved executor hashes remain pinned to their original commits/artifacts. Future use of changed helper bytes requires the existing exact-hash and approval checks; old frozen configs are not migrated.",
+  "verification_pending": "Integrated repository guard on the new checkpoint.",
+  "historical_executions_verified": [
+    {
+      "run_id": 49067655665,
+      "control_commit": "75e7876de4a200244b5fdacf51a207aadac7fb32",
+      "config_original": "membership-preparation/public/config-original.json",
+      "bytes": 6283,
+      "sha256": "a07106f582f48ab8236fbd203d58ce29d3c7841de6d965143e16fd6470651fde",
+      "rewritten": false
+    },
+    {
+      "run_id": 49072942680,
+      "control_commit": "d6cabe8dec784dc81e4c56faee0cd2e81585840c",
+      "config_original": "admission-ci-49072942680/public/config-original.json",
+      "bytes": 11025,
+      "sha256": "f0b1e6d6de576ed5989a364eb427ed663967ba759a3dd4da1e0eda9e8ac1ef4a",
+      "rewritten": false
+    },
+    {
+      "run_id": 49075795746,
+      "control_commit": "9e9c702d2fc9569e263bda6dee3e3bda33343d50",
+      "config_original": "target-ci-49075795746/public/config-original.json",
+      "bytes": 10436,
+      "sha256": "7f8ccf542887859f626601aa1df84792e39a3b46bf194e933ef351a1968c3f36",
+      "rewritten": false
+    },
+    {
+      "run_id": 49082257085,
+      "control_commit": "862e50decf12fb786116cc70fdda4809863475f9",
+      "config_original": "d10-ci-49082257085/public/public/config-original.json",
+      "bytes": 12426,
+      "sha256": "3ff52f2882604be8a7831f1802c5909238475a2f9dd5f4df816c86bf1316aa8d",
+      "rewritten": false
+    }
+  ],
+  "prospective_config_boundary": "Preparation/admission require executor_sha256; target and D10 pin helper SHA34ac19c0... and 48217bytes before import, also bound by ratification. These old checks remain unchanged and refuse the new helper. Execution branches were not advanced.",
+  "independent_metadata_inspection": {
+    "agent": "/root/inspect_ci_stop",
+    "scope": "Read-only helper/context/hash-reference inspection; no product/test execution or approval substitute"
+  }
+}
