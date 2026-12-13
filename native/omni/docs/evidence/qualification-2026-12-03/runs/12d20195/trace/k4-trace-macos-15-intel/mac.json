@@ -1,0 +1,502 @@
+{
+  "schema": "omni-mac-probe-v1",
+  "diagnosticOnly": true,
+  "source": "a34b51784125e6631f81c08c7db7bd2f1c16b7e4",
+  "run": "49122470126",
+  "job": "observe",
+  "attempt": "1",
+  "started": "2026-12-13T14:37:14.328Z",
+  "node": "v22.23.5",
+  "kernel": "24.6.0",
+  "processors": [
+    "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz",
+    "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz",
+    "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz",
+    "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz"
+  ],
+  "status": "complete",
+  "profiles": [
+    {
+      "name": "original",
+      "git": "/usr/local/Cellar/git/2.55.0/bin/git",
+      "gitSha256": "8a96263130d389f336c402eda9c06357e2f1b829187c730d1b247bfd53874116",
+      "commits": {
+        "semver": "3e64fdbfce78bfbd2eb97bdbdc50ce4d62c9831b",
+        "commander": "bd4ae263f6966183f3c9e8b105fb5ae3c568c047"
+      },
+      "base": "/Users/runner/work/_temp",
+      "dev": 16777220,
+      "config": "inherited",
+      "commands": [
+        {
+          "program": "/usr/local/Cellar/git/2.55.0/bin/git",
+          "args": [
+            "status",
+            "--short"
+          ],
+          "cwd": "/Users/runner/work/_temp/agent-tzAitp/semver"
+        },
+        {
+          "program": "/usr/local/Cellar/git/2.55.0/bin/git",
+          "args": [
+            "log",
+            "-n",
+            "3",
+            "--oneline"
+          ],
+          "cwd": "/Users/runner/work/_temp/agent-tzAitp/semver"
+        },
+        {
+          "program": "/usr/local/Cellar/git/2.55.0/bin/git",
+          "args": [
+            "grep",
+            "-n",
+            "pub fn",
+            "--",
+            "src"
+          ],
+          "cwd": "/Users/runner/work/_temp/agent-tzAitp/semver"
+        },
+        {
+          "program": "/usr/local/Cellar/git/2.55.0/bin/git",
+          "args": [
+            "ls-files"
+          ],
+          "cwd": "/Users/runner/work/_temp/agent-tzAitp/commander"
+        },
+        {
+          "program": "/usr/local/Cellar/git/2.55.0/bin/git",
+          "args": [
+            "show",
+            "--stat",
+            "HEAD"
+          ],
+          "cwd": "/Users/runner/work/_temp/agent-tzAitp/commander"
+        },
+        {
+          "program": "/usr/local/Cellar/git/2.55.0/bin/git",
+          "args": [
+            "status",
+            "--short"
+          ],
+          "cwd": "/Users/runner/work/_temp/agent-tzAitp/semver"
+        },
+        {
+          "program": "/usr/local/Cellar/git/2.55.0/bin/git",
+          "args": [
+            "log",
+            "-n",
+            "3",
+            "--oneline"
+          ],
+          "cwd": "/Users/runner/work/_temp/agent-tzAitp/semver"
+        },
+        {
+          "program": "/usr/local/Cellar/git/2.55.0/bin/git",
+          "args": [
+            "grep",
+            "-n",
+            "pub fn",
+            "--",
+            "src"
+          ],
+          "cwd": "/Users/runner/work/_temp/agent-tzAitp/semver"
+        },
+        {
+          "program": "/usr/local/Cellar/git/2.55.0/bin/git",
+          "args": [
+            "ls-files"
+          ],
+          "cwd": "/Users/runner/work/_temp/agent-tzAitp/commander"
+        },
+        {
+          "program": "/usr/local/Cellar/git/2.55.0/bin/git",
+          "args": [
+            "show",
+            "--stat",
+            "HEAD"
+          ],
+          "cwd": "/Users/runner/work/_temp/agent-tzAitp/commander"
+        }
+      ],
+      "outputHashes": [
+        {
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "stdout": "6e1c661c9bdfe9d3a86424ca0768505a7cd178f8a907ff1bf9cf0397c61c30a4",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "stdout": "c0b51fc06a44f9f3a6c84567f9c1fbf7140b73efc15f8ba514ebead313d69f64",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "stdout": "a9114c7ed2495a2662203a65552d4ade526bea2ae2887e39bad01426604fe1b7",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "stdout": "3035cfa0f62605778a5e4a616771e50a0c22f4e429691bf2a276bfb01d73e1e6",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "stdout": "6e1c661c9bdfe9d3a86424ca0768505a7cd178f8a907ff1bf9cf0397c61c30a4",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "stdout": "c0b51fc06a44f9f3a6c84567f9c1fbf7140b73efc15f8ba514ebead313d69f64",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "stdout": "a9114c7ed2495a2662203a65552d4ade526bea2ae2887e39bad01426604fe1b7",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "stdout": "3035cfa0f62605778a5e4a616771e50a0c22f4e429691bf2a276bfb01d73e1e6",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "isolated",
+      "git": "/usr/local/Cellar/git/2.55.0/bin/git",
+      "gitSha256": "8a96263130d389f336c402eda9c06357e2f1b829187c730d1b247bfd53874116",
+      "commits": {
+        "semver": "3e64fdbfce78bfbd2eb97bdbdc50ce4d62c9831b",
+        "commander": "bd4ae263f6966183f3c9e8b105fb5ae3c568c047"
+      },
+      "base": "/Users/runner/work/_temp",
+      "dev": 16777220,
+      "config": "no system/global, grep.threads=1, index.threads=1",
+      "commands": [
+        {
+          "program": "/usr/local/Cellar/git/2.55.0/bin/git",
+          "args": [
+            "status",
+            "--short"
+          ],
+          "cwd": "/Users/runner/work/_temp/agent-TbLAGj/semver"
+        },
+        {
+          "program": "/usr/local/Cellar/git/2.55.0/bin/git",
+          "args": [
+            "log",
+            "-n",
+            "3",
+            "--oneline"
+          ],
+          "cwd": "/Users/runner/work/_temp/agent-TbLAGj/semver"
+        },
+        {
+          "program": "/usr/local/Cellar/git/2.55.0/bin/git",
+          "args": [
+            "grep",
+            "-n",
+            "pub fn",
+            "--",
+            "src"
+          ],
+          "cwd": "/Users/runner/work/_temp/agent-TbLAGj/semver"
+        },
+        {
+          "program": "/usr/local/Cellar/git/2.55.0/bin/git",
+          "args": [
+            "ls-files"
+          ],
+          "cwd": "/Users/runner/work/_temp/agent-TbLAGj/commander"
+        },
+        {
+          "program": "/usr/local/Cellar/git/2.55.0/bin/git",
+          "args": [
+            "show",
+            "--stat",
+            "HEAD"
+          ],
+          "cwd": "/Users/runner/work/_temp/agent-TbLAGj/commander"
+        },
+        {
+          "program": "/usr/local/Cellar/git/2.55.0/bin/git",
+          "args": [
+            "status",
+            "--short"
+          ],
+          "cwd": "/Users/runner/work/_temp/agent-TbLAGj/semver"
+        },
+        {
+          "program": "/usr/local/Cellar/git/2.55.0/bin/git",
+          "args": [
+            "log",
+            "-n",
+            "3",
+            "--oneline"
+          ],
+          "cwd": "/Users/runner/work/_temp/agent-TbLAGj/semver"
+        },
+        {
+          "program": "/usr/local/Cellar/git/2.55.0/bin/git",
+          "args": [
+            "grep",
+            "-n",
+            "pub fn",
+            "--",
+            "src"
+          ],
+          "cwd": "/Users/runner/work/_temp/agent-TbLAGj/semver"
+        },
+        {
+          "program": "/usr/local/Cellar/git/2.55.0/bin/git",
+          "args": [
+            "ls-files"
+          ],
+          "cwd": "/Users/runner/work/_temp/agent-TbLAGj/commander"
+        },
+        {
+          "program": "/usr/local/Cellar/git/2.55.0/bin/git",
+          "args": [
+            "show",
+            "--stat",
+            "HEAD"
+          ],
+          "cwd": "/Users/runner/work/_temp/agent-TbLAGj/commander"
+        }
+      ],
+      "outputHashes": [
+        {
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "stdout": "6e1c661c9bdfe9d3a86424ca0768505a7cd178f8a907ff1bf9cf0397c61c30a4",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "stdout": "c0b51fc06a44f9f3a6c84567f9c1fbf7140b73efc15f8ba514ebead313d69f64",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "stdout": "a9114c7ed2495a2662203a65552d4ade526bea2ae2887e39bad01426604fe1b7",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "stdout": "3035cfa0f62605778a5e4a616771e50a0c22f4e429691bf2a276bfb01d73e1e6",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "stdout": "6e1c661c9bdfe9d3a86424ca0768505a7cd178f8a907ff1bf9cf0397c61c30a4",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "stdout": "c0b51fc06a44f9f3a6c84567f9c1fbf7140b73efc15f8ba514ebead313d69f64",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "stdout": "a9114c7ed2495a2662203a65552d4ade526bea2ae2887e39bad01426604fe1b7",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "stdout": "3035cfa0f62605778a5e4a616771e50a0c22f4e429691bf2a276bfb01d73e1e6",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "ram",
+      "git": "/usr/local/Cellar/git/2.55.0/bin/git",
+      "gitSha256": "8a96263130d389f336c402eda9c06357e2f1b829187c730d1b247bfd53874116",
+      "commits": {
+        "semver": "3e64fdbfce78bfbd2eb97bdbdc50ce4d62c9831b",
+        "commander": "bd4ae263f6966183f3c9e8b105fb5ae3c568c047"
+      },
+      "base": "/Users/runner/work/_temp/k4.3uvCov",
+      "dev": 16777227,
+      "config": "no system/global, grep.threads=1, index.threads=1",
+      "commands": [
+        {
+          "program": "/usr/local/Cellar/git/2.55.0/bin/git",
+          "args": [
+            "status",
+            "--short"
+          ],
+          "cwd": "/Users/runner/work/_temp/k4.3uvCov/agent-OSM6gR/semver"
+        },
+        {
+          "program": "/usr/local/Cellar/git/2.55.0/bin/git",
+          "args": [
+            "log",
+            "-n",
+            "3",
+            "--oneline"
+          ],
+          "cwd": "/Users/runner/work/_temp/k4.3uvCov/agent-OSM6gR/semver"
+        },
+        {
+          "program": "/usr/local/Cellar/git/2.55.0/bin/git",
+          "args": [
+            "grep",
+            "-n",
+            "pub fn",
+            "--",
+            "src"
+          ],
+          "cwd": "/Users/runner/work/_temp/k4.3uvCov/agent-OSM6gR/semver"
+        },
+        {
+          "program": "/usr/local/Cellar/git/2.55.0/bin/git",
+          "args": [
+            "ls-files"
+          ],
+          "cwd": "/Users/runner/work/_temp/k4.3uvCov/agent-OSM6gR/commander"
+        },
+        {
+          "program": "/usr/local/Cellar/git/2.55.0/bin/git",
+          "args": [
+            "show",
+            "--stat",
+            "HEAD"
+          ],
+          "cwd": "/Users/runner/work/_temp/k4.3uvCov/agent-OSM6gR/commander"
+        },
+        {
+          "program": "/usr/local/Cellar/git/2.55.0/bin/git",
+          "args": [
+            "status",
+            "--short"
+          ],
+          "cwd": "/Users/runner/work/_temp/k4.3uvCov/agent-OSM6gR/semver"
+        },
+        {
+          "program": "/usr/local/Cellar/git/2.55.0/bin/git",
+          "args": [
+            "log",
+            "-n",
+            "3",
+            "--oneline"
+          ],
+          "cwd": "/Users/runner/work/_temp/k4.3uvCov/agent-OSM6gR/semver"
+        },
+        {
+          "program": "/usr/local/Cellar/git/2.55.0/bin/git",
+          "args": [
+            "grep",
+            "-n",
+            "pub fn",
+            "--",
+            "src"
+          ],
+          "cwd": "/Users/runner/work/_temp/k4.3uvCov/agent-OSM6gR/semver"
+        },
+        {
+          "program": "/usr/local/Cellar/git/2.55.0/bin/git",
+          "args": [
+            "ls-files"
+          ],
+          "cwd": "/Users/runner/work/_temp/k4.3uvCov/agent-OSM6gR/commander"
+        },
+        {
+          "program": "/usr/local/Cellar/git/2.55.0/bin/git",
+          "args": [
+            "show",
+            "--stat",
+            "HEAD"
+          ],
+          "cwd": "/Users/runner/work/_temp/k4.3uvCov/agent-OSM6gR/commander"
+        }
+      ],
+      "outputHashes": [
+        {
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "stdout": "6e1c661c9bdfe9d3a86424ca0768505a7cd178f8a907ff1bf9cf0397c61c30a4",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "stdout": "c0b51fc06a44f9f3a6c84567f9c1fbf7140b73efc15f8ba514ebead313d69f64",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "stdout": "a9114c7ed2495a2662203a65552d4ade526bea2ae2887e39bad01426604fe1b7",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "stdout": "3035cfa0f62605778a5e4a616771e50a0c22f4e429691bf2a276bfb01d73e1e6",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "stdout": "6e1c661c9bdfe9d3a86424ca0768505a7cd178f8a907ff1bf9cf0397c61c30a4",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "stdout": "c0b51fc06a44f9f3a6c84567f9c1fbf7140b73efc15f8ba514ebead313d69f64",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "stdout": "a9114c7ed2495a2662203a65552d4ade526bea2ae2887e39bad01426604fe1b7",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "stdout": "3035cfa0f62605778a5e4a616771e50a0c22f4e429691bf2a276bfb01d73e1e6",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  ],
+  "batchesPerModeAndProfile": 48,
+  "completed": 288,
+  "hostCounterUnits": {
+    "userCPUTime": "us",
+    "systemCPUTime": "us",
+    "voluntaryContextSwitches": "count",
+    "involuntaryContextSwitches": "count",
+    "cpuTicks": "aggregate logical CPU ms"
+  },
+  "orders": [
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      2,
+      1,
+      0
+    ],
+    [
+      1,
+      2,
+      0
+    ],
+    [
+      0,
+      2,
+      1
+    ],
+    [
+      2,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      2
+    ]
+  ],
+  "measureStart": "2026-12-13T14:37:19.574Z",
+  "finished": "2026-12-13T14:38:00.566Z",
+  "rawSha256": "dc6a40b2e8931977609dbfcb412630dbd307e61c98a25c5c5ffe453b74e87af3"
+}

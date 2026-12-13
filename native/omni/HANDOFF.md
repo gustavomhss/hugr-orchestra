@@ -1,5 +1,13 @@
 # HANDOFF — estado atual do hugr-omni (2026-12-03)
 
+## 13/12/2026 · Isolamento dos controles do K4 v2
+
+Os [três controles focais e a matriz de 20 controles](docs/evidence/qualification-2026-12-03/runs/12d20195/README.md)
+usaram VMs diferentes para compilação e medição. Os oito casos Linux e Mac Intel passaram
+na matriz. Resultado global de 18/20, com falhas no Mac ARM64 e no Windows x64.
+Calibração bloqueada. Não substituir casos por dados de outras execuções. Não iniciar a
+margem nem o oficial, integrar, criar tag ou publicar. Manter os limites e as amostras.
+
 ## 13/12/2026 · K4 v2
 
 [Protocolo aprovado e congelado](docs/k4-agent.md). A validação dos controles e a prova de

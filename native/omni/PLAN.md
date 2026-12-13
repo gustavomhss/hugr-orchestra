@@ -1,5 +1,13 @@
 # hugr-omni — Plano de execução
 
+## 13/12/2026 · Isolamento dos controles do K4 v2
+
+Os [três controles focais e a matriz de 20 controles](docs/evidence/qualification-2026-12-03/runs/12d20195/README.md)
+usaram VMs diferentes para compilação e medição. Os oito casos Linux e Mac Intel passaram
+na matriz. Resultado global de 18/20, com falhas no Mac ARM64 e no Windows x64.
+Calibração bloqueada. Não substituir casos por dados de outras execuções. Não iniciar a
+margem nem o oficial, integrar, criar tag ou publicar. Manter os limites e as amostras.
+
 > Status: **G0 assinado (B)** · contrato congelado (D5) · primeira onda (W00, W01, W03–W06) na `main` (PR #4) · segunda onda (W02, W07, W09, W10, W12, W12w) na `main` (GitLab, `c2e745b`): contrato 36/36 · 2026-10-02
 > Repo: `github.com/gustavomhss/hugr-omni` (público) · CI: GitHub Actions (`scripts/ci.mjs`) · Licença: MIT OR Apache-2.0
 > Lead/orquestrador: Claude (sessão principal). Execução: sub-agentes Claude. Revisão: Codex CLI.
