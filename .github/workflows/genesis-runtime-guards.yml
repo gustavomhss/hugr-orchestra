@@ -1,0 +1,30 @@
+name: Genesis successor runtime guards
+
+on:
+  push:
+    branches: [genesis-runtime-guards]
+
+permissions:
+  contents: read
+
+jobs:
+  guards:
+    name: Repository guards for exact successor runtime
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: 6bbb5dfb61d003b88ae5414a37605b442e95ece9
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+      - name: Run the base guard engine without waivers
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD origin/dev
+          mkdir -p "$RUNNER_TEMP/genesis-guards-base"
+          git archive origin/dev script/guards | tar -x -C "$RUNNER_TEMP/genesis-guards-base"
+          runner="$RUNNER_TEMP/genesis-guards-base/script/guards/run.ts"
+          GUARDRAIL_APPROVED="" bun run "$runner" --cwd "$PWD" --base origin/dev
