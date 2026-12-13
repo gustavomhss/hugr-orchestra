@@ -1,16 +1,12 @@
-import { existsSync, readdirSync } from "node:fs"
 import { getStore } from "./store"
 import { FIRST_LAUNCH_ONBOARDING_COMPLETE_KEY, OLD_LAYOUT_ELIGIBLE_KEY } from "./store-keys"
 import { write as writeLog } from "./logging"
-import { hasExistingAppState } from "./install-state"
 
-export function initializeOldLayoutEligibility(userDataPath: string) {
-  const entries = existsSync(userDataPath) ? readdirSync(userDataPath, { withFileTypes: true }) : []
+export function initializeOldLayoutEligibility(eligible: boolean) {
   const store = getStore()
   const current = store.get(OLD_LAYOUT_ELIGIBLE_KEY)
   if (typeof current === "boolean") return current
 
-  const eligible = hasExistingAppState(entries)
   store.set(OLD_LAYOUT_ELIGIBLE_KEY, eligible)
   return eligible
 }

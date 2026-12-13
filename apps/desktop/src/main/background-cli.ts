@@ -1,13 +1,13 @@
 import { execFile } from "node:child_process"
 import { existsSync } from "node:fs"
-import { dirname, join } from "node:path"
+import { join } from "node:path"
 import { homedir } from "node:os"
-import { fileURLToPath } from "node:url"
 import { Worker } from "node:worker_threads"
+import { mainOutputDirectory } from "./desktop-startup"
 import { nativeCliTarget } from "./cli-artifact-integrity"
 import type { CliDigestWorkerInput, CliDigestWorkerResult } from "./cli-digest-worker"
 
-const root = dirname(fileURLToPath(import.meta.url))
+const root = mainOutputDirectory(import.meta.url)
 const stateHome = process.env.XDG_STATE_HOME
 const desktopStateNames = ["ai.hugr.orchestra.dev", "ai.hugr.orchestra.beta", "ai.hugr.orchestra"]
 

@@ -617,7 +617,7 @@
       "dependencyRules": [
         {
           "from": ["src/main/owned-activity.ts"],
-          "forbid": [{"path": "src/main/owned-serve.ts", "mode": "all"}, {"path": "src/main/index.ts", "mode": "all"}, {"path": "src/renderer/", "mode": "all"}, {"path": "src/preload/", "mode": "all"}]
+          "forbid": [{"path": "src/main/owned-serve.ts", "mode": "all"}, {"path": "src/main/index.ts", "mode": "all"}, {"path": "src/main/desktop-main.ts", "mode": "all"}, {"path": "src/renderer/", "mode": "all"}, {"path": "src/preload/", "mode": "all"}]
         }
       ],
       "layer": "app",

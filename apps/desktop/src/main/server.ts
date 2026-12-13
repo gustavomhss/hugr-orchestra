@@ -2,29 +2,13 @@ import { existsSync } from "node:fs"
 import { access } from "node:fs/promises"
 import { homedir } from "node:os"
 import { dirname, join, resolve, sep } from "node:path"
-import { fileURLToPath } from "node:url"
 import { app } from "electron"
 import { credentialKeyEnv } from "./credential-key-env"
+import { mainOutputDirectory } from "./desktop-startup"
 import { MAC_SIGNED } from "./constants"
 import { getLogger } from "./logging"
 import { ripgrepEnv } from "./ripgrep-env"
 import { getUserShell, loadShellEnvAsync } from "./shell-env"
-import { getStore } from "./store"
-import { DEFAULT_SERVER_URL_KEY } from "./store-keys"
-
-export function getDefaultServerUrl(): string | null {
-  const value = getStore().get(DEFAULT_SERVER_URL_KEY)
-  return typeof value === "string" ? value : null
-}
-
-export function setDefaultServerUrl(url: string | null) {
-  if (url) {
-    getStore().set(DEFAULT_SERVER_URL_KEY, url)
-    return
-  }
-
-  getStore().delete(DEFAULT_SERVER_URL_KEY)
-}
 
 function desktopEnv(userDataPath: string) {
   return {
@@ -79,7 +63,7 @@ export function loadDesktopShellEnv(userDataPath: string) {
 
 /** The per-launch environment of the desktop-owned `orchestra serve`. */
 export async function sidecarLaunchEnv(userDataPath: string, shellReady?: Promise<unknown>) {
-  const outDir = dirname(fileURLToPath(import.meta.url))
+  const outDir = mainOutputDirectory(import.meta.url)
   const claudeExecutable = join(
     app.isPackaged ? process.resourcesPath : resolve(outDir, "../../resources"),
     "claude-code",
