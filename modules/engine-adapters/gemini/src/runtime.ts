@@ -6,43 +6,56 @@ import { Effect } from "effect"
 import { GeminiAccount } from "./account"
 import type { GeminiInstructionProfile } from "./instruction-profile"
 import type { GeminiTurn } from "./turn"
+import { NativeConfiguration } from "./native-configuration"
 
 export interface Options extends GeminiAccount.Options {
   /** Optional existing instruction-file candidate; this does not qualify native tool composition. */
   readonly instructionProfile?: GeminiInstructionProfile.Options
 }
 
-type Policy = "configured" | "home-unavailable" | "settings-unavailable" | "account-route-required" | "strict-required"
+export const SUPPORTED_VERSION = "1.5.29"
+type Policy = "configured" | "home-unavailable" | "settings-unavailable" | "account-route-required" | "strict-required" | "version-unsupported"
 const SETTINGS_BYTES = 64 * 1024
 
-/** Runtime preparation only. Product registration and the native permission policy stay unchanged. */
+/** One captured native account owner, with exact managed bindings derived for Core Sessions. */
 export function make(options: Options) {
   const fixed = { ...options, env: { ...options.env } }
-  const instructionProfile = options.instructionProfile ? { root: options.instructionProfile.root } : undefined
+  const instructionProfile = options.instructionProfile ? { ...options.instructionProfile } : undefined
   return Effect.gen(function* () {
     const account = yield* GeminiAccount.make(fixed)
     const inspect = Effect.gen(function* () {
       const observed = yield* account.inspect
       const policy = !account.invocation || observed.reason === "closed"
-        ? "not-checked" as const : yield* configuration(fixed.env)
+        ? "not-checked" as const : observed.version !== SUPPORTED_VERSION
+          ? "version-unsupported" as const : yield* configuration(fixed.env)
       return { ...observed, policy }
     })
-    const observer: GeminiAccount.SessionObserver = {
+    const observerFor = (owner: GeminiAccount.SessionObserver, managed: boolean): GeminiAccount.SessionObserver => ({
       begin: (binding) => Effect.gen(function* () {
         // Account invocation binding is checked first; a residual caller option cannot retarget
         // the observation. Re-read native route/strict settings immediately before every spawn.
-        const pending = yield* account.observer.begin(binding)
-        const policy = yield* configuration(fixed.env)
-        if (policy !== "configured") {
-          pending.close()
-          return yield* Effect.fail(new Error(`Gemini native configuration requires ${policy}`))
-        }
-        return pending
+        const pending = yield* owner.begin(binding)
+        return yield* Effect.gen(function* () {
+          const observed = yield* inspect
+          if (observed.policy !== "configured")
+            return yield* Effect.fail(new Error(`Gemini native configuration requires ${observed.policy}`))
+          if (managed) {
+            const configuration = yield* NativeConfiguration.check({
+              home: fixed.env.HOME ?? "", workspace: binding.cwd, additionalDirectories: binding.additionalDirectories,
+            })
+            if (configuration.status !== "ready") return yield* Effect.fail(new Error(configuration.message))
+          }
+          return pending
+        }).pipe(Effect.onExit((exit) => exit._tag === "Failure" ? Effect.sync(pending.close) : Effect.void))
       }),
-    }
+    })
+    const observer = observerFor(account.observer, false)
     return {
       account,
       inspect,
+      bind: (binding: { readonly cwd: string; readonly coreSessionID: string }) => account.bind(binding).pipe(
+        Effect.map((owned) => ({ ...owned.invocation, env: { ...owned.invocation.env }, observer: observerFor(owned.observer, true) })),
+      ),
       turnOptions: (mapping: Parameters<typeof GeminiTurn.run>[1]["mapping"]) => account.invocation ? {
         ...account.invocation,
         env: { ...account.invocation.env },

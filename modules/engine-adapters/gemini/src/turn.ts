@@ -6,17 +6,19 @@ import type { AppProcess } from "@orchestra/core/process"
 import type { ExecutionHost } from "@orchestra/core/session/runner"
 import { HostedText } from "@orchestra/engine-common/hosted-text"
 import { AcpOutput } from "@orchestra/engine-common/acp-output"
+import { AcpSession } from "@orchestra/engine-common/acp-session"
 import { LLMEvent } from "@orchestra/llm"
 import { Cause, Effect, Queue, Stream } from "effect"
 import { GeminiProcess } from "./process"
 import { GeminiMcp } from "./mcp"
 import { GeminiInstructionProfile } from "./instruction-profile"
+import { GeminiPermission } from "./permission"
 
 type Turn = HostedText.Turn & Pick<ExecutionHost.Turn, "model"> & {
   readonly session?: Pick<ExecutionHost.Turn["session"], "id">
 }
-type Options = Omit<GeminiProcess.Options, "resumeID" | "onUpdate" | "mcpServers" | "model" | "thoughtLevel" | "instructionProfile" | "coreSessionID"> & {
-  /** Private file-source composition only; native discovery and aggregate rules budgeting remain unqualified. */
+type Options = Omit<GeminiProcess.Options, "resumeID" | "onUpdate" | "onPermission" | "mode" | "mcpServers" | "model" | "thoughtLevel" | "instructionProfile" | "coreSessionID"> & {
+  /** The product selects its managed native profile; omission retains the private text-only seam. */
   readonly instructionProfile?: GeminiInstructionProfile.Options
   /** Trusted translation only; the runner's model is the requested identity. */
   readonly mapping: {
@@ -99,6 +101,10 @@ function execute(turn: Turn, captured: ReturnType<typeof capture>, emit: (event:
     const accepted = yield* Effect.scoped(Effect.gen(function* () {
       if (instructionProfile) yield* GeminiInstructionProfile.open(instructionProfile, instructions!)
       const mcp = tools ? yield* GeminiMcp.open(tools.turn, { governed: tools.governed }) : undefined
+      const managed = captured.instructionProfile?.mode === "managed"
+      const permission = managed ? GeminiPermission.make(tools && !tools.turn.terminal
+        ? tools.turn.tools.map((tool) => tool.name) : []) : undefined
+      let acceptingMcp = false
       let nativeSessionID: string | undefined
       return yield* GeminiProcess.withSession({
         // Only the captured mapping supplies selectors; residual caller fields cannot override it.
@@ -108,7 +114,12 @@ function execute(turn: Turn, captured: ReturnType<typeof capture>, emit: (event:
         coreSessionID: captured.coreSessionID,
         instructionProfile,
         resumeID: sessionId,
-        mcpServers: mcp ? [mcp.descriptor] : [],
+        mcpServers: mcp ? [{ ...mcp.descriptor,
+          ...(managed ? { _meta: { antigravity: { forceAllToolsEager: true } } } : {}),
+        }] : [],
+        mode: managed ? "default" : undefined,
+        onPermission: permission ? (request, raw) => acceptingMcp && request.sessionId === nativeSessionID
+          ? permission(request, raw) : AcpSession.refusePermission(request) : undefined,
         onUpdate: (notification) => {
           if (!output) throw new Error("Gemini update arrived before qualified prompt")
           if (mcp && notification.sessionId === nativeSessionID &&
@@ -136,7 +147,9 @@ function execute(turn: Turn, captured: ReturnType<typeof capture>, emit: (event:
         output = projection
         nativeSessionID = session.id
         if (mcp) yield* mcp.activate
+        acceptingMcp = mcp !== undefined
         const reply = yield* Effect.tryPromise({ try: () => session.prompt(prompt), catch: (cause) => cause })
+          .pipe(Effect.ensuring(Effect.sync(() => { acceptingMcp = false })))
         projection.finish(reply.stopReason)
         if (!finish) return yield* Effect.fail(new Error("Gemini prompt did not qualify for a delivery receipt"))
         // An invalid/cancelled ACP result exits directly into aborting cleanup. For a valid
@@ -169,15 +182,15 @@ function execute(turn: Turn, captured: ReturnType<typeof capture>, emit: (event:
   })
 }
 
-/** Private incremental fixture bridge. A synchronous ACP producer cannot await a slow consumer:
+/** Incremental bridge. A synchronous ACP producer cannot await a slow consumer:
  * bound the pending queue and fail the owned turn on overflow, without silently dropping events or replaying.
  */
 export function stream(turn: Turn, options: Options) {
   return streamed(turn, capture(turn, options))
 }
 
-/** Private MCP integration: the runner owns execution and persisted tool events. The native vendor
- * boundary and instruction channel remain unqualified, so this is not a registered product entrypoint.
+/** Core-owned MCP integration used by the managed product host. The runner owns execution and
+ * persisted tool events; the adapter admits only its exact active native MCP transport.
  */
 export function streamWithTools(
   turn: ExecutionHost.Turn,
@@ -235,7 +248,7 @@ function capture(turn: Turn, options: Options) {
     observer: options.observer,
     coreSessionID: turn.session?.id,
     canonical: turn.model ? { ...turn.model } : undefined,
-    instructionProfile: options.instructionProfile ? { root: options.instructionProfile.root } : undefined,
+    instructionProfile: options.instructionProfile ? { ...options.instructionProfile } : undefined,
   }
 }
 

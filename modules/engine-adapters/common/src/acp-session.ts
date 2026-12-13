@@ -11,10 +11,11 @@ import {
   type SessionNotification,
   type SessionConfigOption,
 } from "@agentclientprotocol/sdk"
+import { AcpPermissions } from "./acp-permissions"
 
 /**
- * Qualification transport for the vendor's documented ACP subprocess. The caller owns the byte streams
- * and their process lifetime. Do not register this as an ExecutionHost until native tool enforcement is proven.
+ * Transport for the vendor's documented ACP subprocess. The adapter owns native configuration and
+ * admission; this module owns one connection over caller-owned byte streams and process lifetime.
  */
 export interface Options {
   readonly input: ReadableStream<Uint8Array>
@@ -27,10 +28,15 @@ export interface Options {
   /** Exact values advertised by the vendor, never inferred from display names. */
   readonly model?: string
   readonly thoughtLevel?: string
+  /** Exact native mode, when required by the adapter's supported composition. */
+  readonly mode?: string
+  /** An explicitly qualified adapter policy may admit its owned Core MCP transport only.
+   * Raw extension fields are correlated before SDK normalization; omission always refuses. */
+  readonly onPermission?: (request: RequestPermissionRequest, raw: Readonly<Record<string, unknown>>) => RequestPermissionResponse
   readonly onUpdate: (notification: SessionNotification) => void
 }
 
-/** No client capability or permission grant is offered during transport qualification. */
+/** Default permission policy: no native tool grant. */
 export function refusePermission(request: RequestPermissionRequest): RequestPermissionResponse {
   const reject = request.options.find((option) => option.kind === "reject_once")
   return { outcome: reject ? { outcome: "selected", optionId: reject.optionId } : { outcome: "cancelled" } }
@@ -58,11 +64,24 @@ export async function open(options: Options) {
     active?.fail(new Error(`${label} ${message}`))
   }
   const deny = () => Promise.reject(RequestError.methodNotFound("Unsupported client capability"))
+  const wire = ndJsonStream(options.output, options.input)
+  const permissions = options.onPermission ? AcpPermissions.make() : undefined
   const connection = new ClientSideConnection(
     () => ({
       requestPermission: async (request) => {
+        let raw: Readonly<Record<string, unknown>> | undefined
+        try { raw = permissions?.take(request) } catch {
+          invalidate("permission correlation failed")
+          return { outcome: { outcome: "cancelled" } }
+        }
         if (opening || request.sessionId !== sessionID || !active || invalid)
           return { outcome: { outcome: "cancelled" } }
+        if (raw && options.onPermission) {
+          try { return options.onPermission(request, raw) } catch {
+            invalidate("permission decision failed")
+            return { outcome: { outcome: "cancelled" } }
+          }
+        }
         return refusePermission(request)
       },
       sessionUpdate: async (notification) => {
@@ -89,11 +108,11 @@ export async function open(options: Options) {
       killTerminal: deny,
       releaseTerminal: deny,
     }),
-    ndJsonStream(options.output, options.input),
+    { ...wire, readable: permissions ? permissions.observe(wire.readable) : wire.readable },
   )
   void connection.closed.then(
-    () => invalidate("connection closed"),
-    () => invalidate("connection failed"),
+    () => { permissions?.clear(); invalidate("connection closed") },
+    () => { permissions?.clear(); invalidate("connection failed") },
   )
   const initialized = await connection.initialize({
     protocolVersion: PROTOCOL_VERSION,
@@ -187,15 +206,16 @@ export async function open(options: Options) {
   }
 }
 
-function selections(options: Options): ReadonlyArray<readonly ["model" | "thought_level", string]> {
+function selections(options: Options): ReadonlyArray<readonly ["model" | "thought_level" | "mode", string]> {
   return [
     ...(options.model === undefined ? [] : [["model", options.model] as const]),
     ...(options.thoughtLevel === undefined ? [] : [["thought_level", options.thoughtLevel] as const]),
+    ...(options.mode === undefined ? [] : [["mode", options.mode] as const]),
   ]
 }
 
-function selector(config: ReadonlyArray<SessionConfigOption>, category: "model" | "thought_level", value: string, label: string) {
-  const matches = config.filter((option) => option.category === category)
+function selector(config: ReadonlyArray<SessionConfigOption>, category: "model" | "thought_level" | "mode", value: string, label: string) {
+  const matches = config.filter((option) => category === "mode" ? option.id === "mode" : option.category === category)
   const selected = matches[0]
   if (matches.length !== 1 || !selected || selected.type !== "select")
     throw new Error(`${label} has no unambiguous ${category} selector`)
@@ -211,4 +231,5 @@ function verifySelection(config: ReadonlyArray<SessionConfigOption>, options: Op
       throw new Error(`${label} did not confirm the requested ${category}`)
   }
 }
+
 

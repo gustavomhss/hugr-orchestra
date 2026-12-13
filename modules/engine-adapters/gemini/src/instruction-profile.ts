@@ -9,12 +9,27 @@ import { Effect } from "effect"
 /** Official rules limit, before native aggregate token budgeting. No truncation is permitted here. */
 export const MAX_INSTRUCTION_BYTES = 24_000
 
-export interface Options {
-  /** Caller-owned storage outside the canonical project; each Session gets an auxiliary workspace. */
+export type Options = {
+  /** Caller-owned storage outside the native cwd; each Session gets an auxiliary workspace. */
   readonly root: string
-}
+} & ({
+  /** Omitted mode preserves the existing AGENTS.md carrier and its v1 identity. */
+  readonly mode?: undefined
+} | {
+  readonly mode: "managed"
+  /** Canonical Core workspace, separate from the owned native working directory. */
+  readonly coreWorkspace: string
+})
 
-export type Profile = ReturnType<typeof snap>
+export interface Profile {
+  readonly identity: string
+  readonly directory: string
+  readonly file: string
+  /** Managed primary agent selected by the native --agent option. */
+  readonly agentName?: string
+  /** Explicitly bound rule, reread by the native agent before every turn. */
+  readonly ruleFile?: string
+}
 
 /** Snapshot only stable invocation identity. Caller environment and native account files are untouched. */
 export function snap(
@@ -26,7 +41,7 @@ export function snap(
     readonly canonical: ModelV2.Ref | undefined
     readonly native: { readonly model: string; readonly thoughtLevel?: string }
   },
-) {
+): Profile {
   const canonical = invocation.canonical
   if (!validIdentity(coreSessionID) || !canonical || !validIdentity(canonical.providerID) ||
       !validIdentity(canonical.id) || (canonical.variant !== undefined && !validIdentity(canonical.variant)) ||
@@ -41,6 +56,25 @@ export function snap(
     throw new Error("Gemini instruction profile root must be outside the canonical workspace")
   const scope = [coreSessionID, cwd]
   const directory = path.join(root, digest(scope))
+  if (options.mode === "managed") {
+    const coreWorkspace = absolute(options.coreWorkspace)
+    const agentName = `orchestra-core-${digest(scope).slice(0, 32)}`
+    const ruleFile = path.join(directory, "AGENTS.md")
+    return Object.freeze({
+      identity: digest({
+        version: 3, mode: "managed", root, scope, coreWorkspace, executable,
+        canonical: [canonical.providerID, canonical.id, canonical.variant],
+        native: [invocation.native.model, invocation.native.thoughtLevel],
+        source: managedSource(agentName, ruleFile),
+      }),
+      directory,
+      file: path.join(directory, ".agents", "agents", `${agentName}.md`),
+      agentName,
+      ruleFile,
+    })
+  }
+  if (options.mode !== undefined) throw new Error("Invalid Gemini instruction profile mode")
+  // Keep this serialized v1 preimage unchanged for existing private conversations.
   return Object.freeze({
     identity: digest({
       version: 1, root, scope, executable,
@@ -72,40 +106,67 @@ export function open(profile: Profile, text: string) {
         // their syntax rather than expanding files or silently changing canonical instruction meaning.
         if (/@\S/u.test(text))
           throw new Error("Gemini instruction files do not support @includes or @file references")
+        if (Boolean(profile.agentName) !== Boolean(profile.ruleFile))
+          throw new Error("Invalid Gemini managed instruction sources")
         return bytes
       },
       catch: (error) => error,
     })
-    const file = yield* Effect.acquireRelease(
+    yield* Effect.tryPromise({
+      try: async () => {
+        await fs.mkdir(profile.directory, { recursive: true, mode: 0o700 })
+        if (!(await fs.lstat(profile.directory)).isDirectory())
+          throw new Error("Invalid Gemini instruction profile directory")
+        if (profile.agentName) {
+          // Check each owned descendant before following it to the next level.
+          for (const directory of [path.join(profile.directory, ".agents"), path.dirname(profile.file)]) {
+            await fs.mkdir(directory, { recursive: true, mode: 0o700 })
+            if (!(await fs.lstat(directory)).isDirectory())
+              throw new Error("Invalid Gemini managed agent directory")
+          }
+        }
+      },
+      catch: () => new Error("Gemini instruction profile preparation failed"),
+    })
+    // Native resume retains the agent body. Its explicit rule is the refreshable system channel.
+    yield* openFile(profile.file, profile.agentName && profile.ruleFile
+      ? Buffer.from(managedSource(profile.agentName, profile.ruleFile), "utf8") : content)
+    if (profile.ruleFile) yield* openFile(profile.ruleFile, content)
+  })
+}
+
+function openFile(file: string, content: Buffer) {
+  return Effect.gen(function* () {
+    const owned = yield* Effect.acquireRelease(
       Effect.tryPromise({
-        try: async () => {
-          await fs.mkdir(profile.directory, { recursive: true, mode: 0o700 })
-          if (!(await fs.lstat(profile.directory)).isDirectory())
-            throw new Error("Invalid Gemini instruction profile directory")
-          return fs.open(profile.file, "wx", 0o600)
-        },
+        try: () => fs.open(file, "wx", 0o600),
         catch: (error) => new Error(hasCode(error, "EEXIST")
           ? "Gemini instruction file already exists"
           : "Gemini instruction profile preparation failed"),
       }),
-      (owned) => Effect.promise(() => Promise.all([owned.stat(), fs.lstat(profile.file)])
+      (opened) => Effect.promise(() => Promise.all([opened.stat(), fs.lstat(file)])
         .then(async ([created, current]) => {
           if (!current.isFile() || current.dev !== created.dev || current.ino !== created.ino)
             throw new Error("Gemini instruction file was replaced")
-          await fs.unlink(profile.file)
+          await fs.unlink(file)
         })
         .catch((error: unknown) => {
           if (!hasCode(error, "ENOENT")) throw new Error("Gemini instruction profile cleanup failed")
         })
-        .finally(() => owned.close().catch(() => {
+        .finally(() => opened.close().catch(() => {
           throw new Error("Gemini instruction profile close failed")
         }))),
     )
     yield* Effect.tryPromise({
-      try: () => file.writeFile(content),
+      try: () => owned.writeFile(content),
       catch: () => new Error("Gemini instruction profile write failed"),
     })
   })
+}
+
+/** CLI v1.1.15+ supports explicit rules without inheriting ambient customizations. */
+function managedSource(agentName: string, ruleFile: string) {
+  return `---\nname: ${agentName}\ndescription: Run the current Orchestra Core turn.\nmainAgent: true\nsubagent: false\ntools: []\ncommandExecutionPolicy: "off"\ninheritMcp: false\ninheritCustomizations: false\nexcludeDefaultComponents: false\nskills: []\nplugins: []\nrules:\n  - ${JSON.stringify(ruleFile)}\n---\n\n# System Prompt\n\nFollow the current Orchestra Core instructions supplied by the explicitly bound rule.\n`
 }
 
 function digest(value: unknown) {
@@ -127,3 +188,4 @@ function validIdentity(value: unknown): value is string {
 function hasCode(error: unknown, code: string) {
   return typeof error === "object" && error !== null && "code" in error && error.code === code
 }
+

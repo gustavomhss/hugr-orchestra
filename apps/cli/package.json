@@ -24,6 +24,7 @@
     "@orchestra/continuity": "workspace:*",
     "@orchestra/core": "workspace:*",
     "@orchestra/engine-claude-code": "workspace:*",
+    "@orchestra/engine-gemini": "workspace:*",
     "@orchestra/maestro": "workspace:*",
     "@orchestra/schema": "workspace:*",
     "@orchestra/server": "workspace:*",

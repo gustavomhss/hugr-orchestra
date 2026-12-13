@@ -1,6 +1,6 @@
 # Plugin Mode production delivery — 2026-12-12
 
-This record describes the source-built GLM delivery in [PR #2003](https://github.com/gustavomhss/hugr-orchestra/pull/2003), based on `dev` commit `3d5ef87cfc293f94957010c5efa807ffb3aea8a2`. The PR records the exact final head and landing checks. [Issue #1979](https://github.com/gustavomhss/hugr-orchestra/issues/1979) remains the finite tracker for Gemini and the disclosed live-service observations.
+This record describes the source-built GLM delivery in [PR #2003](https://github.com/gustavomhss/hugr-orchestra/pull/2003), merged as `eabad6fcac598a486a496b8f2fec50b8aca18f55`, and the subsequent [Gemini managed-native delivery](#gemini-managed-native-delivery). [Issue #1979](https://github.com/gustavomhss/hugr-orchestra/issues/1979) records the software delivery and the separately disclosed live-service observations.
 
 ## Delivery decision and evidence boundaries
 
@@ -10,7 +10,7 @@ This prospectively changes the delivery sequencing in the historical execution-p
 
 GLM is registered only with the source-bound standalone composition described below. Each user's actual native credentials and model registry are checked by ZCode at runtime. The service remains authoritative about whether a real request is accepted. Unknown, missing, ambiguous or incompatible observations do not become a completed turn; native request/command evidence and joined cleanup are still required.
 
-Gemini's installation and managed-Session account observation are implemented, but its host remains unregistered in this delivery until its native MCP composition can be qualified. A passing scripted-peer suite does not establish that boundary. Current Gemini observations and any successor are recorded in the PR and issue; its status must not be inferred from GLM's registration.
+The GLM delivery did not register Gemini. Its subsequent registration is based on the separate native managed-profile and MCP evidence below. A scripted-peer suite or GLM's registration alone does not establish that Gemini boundary.
 
 ## GLM source-bound production path
 
@@ -78,5 +78,56 @@ The [GLM user guide](../../guides/plugin-mode.md) gives the complete Linux sourc
 
 A user running real GLM work must have the supported native runtime and their own appropriate account. This delivery does not certify current subscription entitlement, remaining quota, external provider availability or the provider's internal model implementation. Those are live observations, not properties proved by a local fixture.
 
-Final merge is recorded in PR #2003 after the required exact-head checks. This document does not predict a merge SHA or close the complete Gemini/GLM campaign.
+PR #2003 landed after exact-head Guards [49048488724](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49048488724/job/150871589352) and Atlas Guard [49048488738](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49048488738/job/150871588780) passed on `c7705bbd94f411dfa11e1d312da6a408fd179355`. Guards reported 78 rules, 45 changed paths, zero gates/errors and one explained first-party workspace-dependency warning. The merge commit's parents and tree were independently checked on `dev`.
 
+## Gemini managed-native delivery
+
+The Gemini product composition registers `GeminiHost` in the same CLI host registry. It uses official standalone Antigravity CLI **1.5.29** over ACP; no vendor IDE is involved. The native executable owns account credentials, provider requests and conversation storage. Orchestra retains its existing Core Session, canonical context, tools, permissions, settlement and recovery. The [user guide](../../guides/gemini-plugin-mode.md) contains the exact Linux x64 archive, digest, native login and configuration steps.
+
+The product captures native HOME without copying credential files, disables native auto-update before version observation, compares executable identity across that observation and rechecks it before every handoff. Native account routing requires no explicit API provider, no ADC opt-in and strict native permissions. A global runtime owner derives the owned workspace for the exact Core Session. Unsupported hooks, indirect plugins/repository discovery and invalid configuration are refused immediately before the managed spawn without editing user settings.
+
+### Current context on an exact native resume
+
+The first dynamic-agent-body attempt [49048806721](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49048806721/job/150872603264), snapshot `b10015ae540d57f9ad542159c9299ae9422cd4e9`, remains failed. Turn A received the correct instructions and completed its owned Core echo. On cold resume, turn B still contained A's system instructions even though the managed agent file contained B. The fixture refused that mismatch; there was no B tool effect or fabricated success.
+
+The released composition uses a static primary agent and one explicit `rules:` entry pointing to a Session-owned rule file. Native default prompt components stay in place; `inheritCustomizations:false`, `inheritMcp:false`, empty tool/skill/plugin lists and `commandExecutionPolicy:"off"` keep the managed composition fixed. Explicit Core MCP configuration is supplied separately through ACP. The [official changelog](https://antigravity.google/docs/changelog/?tab=cli) introduced explicit agent rules in v1.1.15, and [customization discovery](https://antigravity.google/docs/customization-discovery/#when-changes-take-effect) documents rule refresh before each turn.
+
+Managed profile v3 binds the static agent, rule path, executable, native cwd, canonical Core workspace and exact model mapping. Only the rule's current instruction bytes vary per turn. Exclusive file acquisition and inode-aware cleanup cover both files. The earlier private v1 profile identity remains unchanged.
+
+The actual 1.5.29 proof [49049806193](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49049806193/job/150875874550), snapshot `6a179bd2ea2bb8cd26931f3f8aa182f7bcf57f19`, passed **119 assertions**, with **5 Omni spawns, zero delegated**. Two processes resumed the same native conversation. The actual model requests contained A alone during A and B alone during B; the static agent hash stayed identical. Each turn emitted exactly one matching one-time permission before the owned Core MCP echo, included the settled echo response in its next native model request and completed with ordinary text. Both processes and both owned files were gone before each observed completion. The pinned executable digest stayed unchanged throughout.
+
+The native proof uses the real process/profile/permission/MCP implementation and a controlled Core execution port, with literal localhost provider responses. It does not run the full Core runner, authenticate a real account or infer against an external provider. The product-host test separately covers the actual Core Harness, durable pending metadata, execution/settlement and cleanup before Core retirement. These complementary scopes are recorded separately rather than described as one real-service end-to-end test.
+
+### Tools, model selection and account setup
+
+The actual raw native MCP permission contains stable `name` and `args` extensions that ACP SDK 0.21.0 removes during normalization. Common now captures bounded raw envelopes before normalization and correlates them to the same native Session/call, normalized input and option IDs. A missing adapter policy still refuses every permission. The Gemini policy recognizes only the exact current `mcp_orchestra_<Core-tool-name>` during the active prompt and returns at most one `allow_once`. Titles, lazy dispatchers and native builtins do not grant access. The actual MCP request still reaches Core's existing authorization and `turn.execute`; permission observations never fabricate execution or settlement. Terminal turns expose no Core tools.
+
+The initial product policy accepts exact Google catalog/native model ID equality without variants, aliases or custom API options. The observed `gemini-3.8-flash` selector also exists as that exact ID in the canonical catalog. Native ACP must advertise and confirm the chosen model/mode before prompting. The existing hosted catalog path makes these choices available without resolving Google API credentials; explicit provider/model disabling remains effective.
+
+The picker permits an installed, qualified Gemini host to attempt its actual managed setup while the account observation is unknown or signed out. Its displayed account status stays truthful. Only successful setup or a typed native authentication-required refusal updates that observation. Polling does not create extra sessions. This Gemini-specific setup eligibility leaves Claude's and other hosts' existing account gates unchanged.
+
+### Scope and limits
+
+This is a version-bound supported software composition, not an OS sandbox or exhaustive adversarial qualification of every native tool. Native shell/filesystem/delegation features are not advertised. The unchanged historical A–E audit remains unperformed for real subscription services. The product has no API billing fallback.
+
+The current route accepts text and rejects unsupported attachments. Its explicit rule is limited to 24,000 UTF-8 bytes and refuses native `@` expansion syntax before handoff, preserving Core's exact assembled instructions rather than silently truncating or rewriting them. Real service availability, plan/quota entitlement and future native versions remain authoritative external observations.
+
+### Gemini software verification ledger
+
+| Check | Immutable source | Observed result |
+| --- | --- | --- |
+| Common ACP/raw permission suite | `2e583c1c6ed46db1c51f7e8963c84e9e3389506c` | [49047570536 / 150868575111](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49047570536/job/150868575111): 21 pass, 0 fail, 101 assertions, 13 Omni spawns. Subsequent Common edits change comments only. |
+| Complete Gemini package attempt | `de2a50dd227d8bd66af8eb4d583d859657ec4084` | [49049885371 / 150876137953](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49049885371/job/150876137953): 113 pass, 1 fail, 954 assertions, 59 Omni spawns. The sole failure was the new host test's process-counter expectation, described below. |
+| Corrected actual product-host/Core test | `0c06779c168eb06fc1b0b6ab77ca2bf7f19679ac` | [49050198315 / 150877185349](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49050198315/job/150877185349): 1 pass, 0 fail, 47 assertions, 2 Omni spawns. All Core/MCP, pending-delivery and joined-cleanup assertions retained. |
+| Plugin Mode selection | `b1621bcce9f13a747e511c7d2a851c2637e98497` | [49049889665 / 150876151649](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49049889665/job/150876151649): 19 pass, 0 fail, 96 assertions. Gemini setup eligibility and unchanged Claude/other-host account gates. |
+| Native managed context/MCP A/B | `6a179bd2ea2bb8cd26931f3f8aa182f7bcf57f19` | [49049806193 / 150875874550](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49049806193/job/150875874550): 1 pass, 0 fail, 119 assertions, 5 Omni spawns. Scope detailed above. |
+| Lock/README generation and Common typing | `e6acb014644b7a90df90d5163aee3ebf4b7eb026` | [49049846799 / 150876007485](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49049846799/job/150876007485): generated artifacts verified byte-for-byte; Common typecheck exits 0. The containing job remains failed for the separate fixture types/bootstrap issue below. |
+| Final installed Gemini, CLI and App-shell typechecks | `37f9e317c84cc8a29602b04b1e9de5eeda51c9c9` | [49050477353 / 150878112955](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49050477353/job/150878112955): all three package-native `bun run typecheck` commands exit 0 after the normal frozen install; 3 Omni spawns, zero delegated. |
+
+The complete package attempt is not relabeled green: its 113 passing cases are reused, and the one failed case was corrected and revalidated separately. Its counter wrapped `AppProcess.spawn`, which observes the single ACP process; the version probe uses `AppProcess.run`. The corrected `acpSpawns:1` assertion retains the independent command log requiring exactly the version probe and managed ACP invocation. No extra probe or production behavior was added to satisfy a counter.
+
+The first typecheck job found widened literals/branded IDs in new tests and an un-narrowed UI inventory. Those test types were corrected. Its CLI check also lacked the newly added dependency's workspace link because the bootstrap generated only a lockfile after installation. The final typing snapshot begins with the generated lock and final CLI manifest, allowing the normal frozen install to create that link. No product type or runtime code was weakened to remove these errors.
+
+Bun 1.3.14 generated the sole new 51-byte `@orchestra/engine-gemini` workspace edge. Final lock size is 500,320 bytes, SHA-256 `49d5e3adf856a70b7d372661f765c2a79baaddea5899487134d9eb5458914a5f`; third-party dependency versions are unchanged. The Common/Gemini module contract blocks came from `script/module-readme.ts` in that same CI job and were reproduced locally with exact whole-file hashes before subsequent narrative-only documentation edits.
+
+All recorded process-spawning verification used AppProcess/Omni on Linux and reported zero delegated spawns. The temporary CI helpers and requests are retained only on immutable evidence snapshots; they are excluded from the product change. Required final-head landing checks and the actual Gemini merge identity are recorded in the product PR and issue.

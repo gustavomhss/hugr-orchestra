@@ -69,7 +69,7 @@ export async function readHostInventory(providers: HostProviders, directory?: st
 }
 
 export type HostChoiceReason = "unregistered" | "unqualified" | "uninstalled" | "signedOut" | "unknown"
-export type HostChoice = { readonly id: string; readonly reason?: HostChoiceReason }
+export type HostChoice = { readonly id: string; readonly reason?: HostChoiceReason; readonly canAttemptSetup?: true }
 
 function reason(host: ModelExecution.HostStatus): HostChoiceReason | undefined {
   if (host.registration !== "registered") return "unregistered"
@@ -83,7 +83,14 @@ function reason(host: ModelExecution.HostStatus): HostChoiceReason | undefined {
 /** Never discard the configured identity, even when the server cannot offer it now. */
 export function hostChoices(inventory: HostInventory | undefined, selected: string, legacySignedIn?: boolean): HostChoice[] {
   const choices: HostChoice[] = inventory?.kind === "known"
-    ? inventory.hosts.filter((host) => host.registration === "registered").map((host) => ({ id: host.id, reason: reason(host) }))
+    ? inventory.hosts.filter((host) => host.registration === "registered").map((host) => ({
+        id: host.id, reason: reason(host),
+        // Gemini learns authentication only when the requested managed session opens. Keep
+        // that status visible while permitting first setup or retry after native CLI sign-in.
+        ...(host.id === "gemini" && host.qualification === "qualified" && host.account.installation === "installed" &&
+          (host.account.authentication === "unknown" || host.account.authentication === "signed-out")
+          ? { canAttemptSetup: true as const } : {}),
+      }))
     : inventory?.kind === "legacy"
       ? [{ id: "claude-code", reason: legacySignedIn === true ? undefined : legacySignedIn === false ? "signedOut" : "unknown" }]
       : []
@@ -93,7 +100,8 @@ export function hostChoices(inventory: HostInventory | undefined, selected: stri
 }
 
 export function mayChooseHost(inventory: HostInventory | undefined, engine: string, legacySignedIn?: boolean) {
-  return engine === "orchestra" || hostChoices(inventory, engine, legacySignedIn).some((choice) => choice.id === engine && choice.reason === undefined)
+  return engine === "orchestra" || hostChoices(inventory, engine, legacySignedIn)
+    .some((choice) => choice.id === engine && (choice.reason === undefined || choice.canAttemptSetup === true))
 }
 
 
@@ -205,3 +213,4 @@ export async function browserAttempt(providers: HostProviders, attempt: HostLogi
     return { error } as const
   }
 }
+

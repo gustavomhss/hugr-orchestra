@@ -25,12 +25,14 @@ export async function fixture(mode: string) {
       FIXTURE_PROFILES: path.join(directory, "profiles.jsonl"),
       FIXTURE_PIDS: path.join(directory, "pids"),
       FIXTURE_COMMANDS: path.join(directory, "commands.jsonl"),
+      FIXTURE_PERMISSIONS: path.join(directory, "permissions.jsonl"),
     },
     release: () => writeFile(path.join(directory, "release"), "release"),
     pid: async () => Number(await readFile(pidFile, "utf8")),
     pids: async () => (await readFile(path.join(directory, "pids"), "utf8")).trim().split("\n").map(Number),
     profiles: async () => (await readFile(path.join(directory, "profiles.jsonl"), "utf8")).trim().split("\n")
-      .map((line) => JSON.parse(line) as { pid: number; sessionId: string; directory: string; file: string; text: string; cwd: string; args: string[] }),
+      .map((line) => JSON.parse(line) as { pid: number; sessionId: string; directory: string; file: string; text: string; cwd: string; args: string[];
+        agentName?: string; nativeHome?: string; ruleFile?: string; ruleText?: string }),
     requests: async () => (await readFile(path.join(directory, "requests.jsonl"), "utf8")).trim().split("\n").map((line) => JSON.parse(line)),
     commands: async () => (await readFile(path.join(directory, "commands.jsonl"), "utf8")).trim().split("\n")
       .map((line) => JSON.parse(line) as string[]),

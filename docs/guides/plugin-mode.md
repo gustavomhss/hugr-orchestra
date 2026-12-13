@@ -1,6 +1,6 @@
 # Plugin Mode: GLM with ZCode
 
-The current Orchestra source candidate includes the `glm` host in the CLI product. It runs GLM through a pinned composition of the standalone ZCode CLI. ZCode owns the native conversation and model requests; Orchestra owns the Session, context, offered tools and their permissions. For Claude Code setup, see [the Claude guide](claude-mode.md).
+The Orchestra CLI product includes the `glm` host. It runs GLM through a pinned composition of the standalone ZCode CLI. ZCode owns the native conversation and model requests; Orchestra owns the Session, context, offered tools and their permissions. See the separate [Claude Code guide](claude-mode.md) or [Gemini guide](gemini-plugin-mode.md) for those harnesses.
 
 These instructions target a Linux source installation on the machine running Orchestra's server. They do not assume a published GLM runtime download. Use an Orchestra build containing [the GLM registration](../../apps/cli/src/host.ts).
 
@@ -94,4 +94,4 @@ A mapping is not an availability promise. The selected native account must curre
 
 The product uses a separate owned native workspace and a [standalone v3 profile](../../modules/engine-adapters/glm/src/instruction-profile.ts). Changing its account base, Core workspace or executable cannot silently rebind an existing native conversation. Core's offered tools keep their existing permission path.
 
-This candidate's development work does not require a user's account or credentials. Actual model turns require each user's supported native installation and account. The development record does not establish an authenticated real-service turn, live entitlement or the provider's internal model implementation.
+This integration's development work does not require a user's account or credentials. Actual model turns require each user's supported native installation and account. The development record does not establish an authenticated real-service turn, live entitlement or the provider's internal model implementation.
