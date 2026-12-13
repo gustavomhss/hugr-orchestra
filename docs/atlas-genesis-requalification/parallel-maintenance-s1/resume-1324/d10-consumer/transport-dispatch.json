@@ -1,0 +1,21 @@
+{
+  "schema": "genesis.d10-consumer-transport-dispatch/v1",
+  "coordinator": "/root",
+  "recorded_utc": "2026-12-13T07:29:43.196558+00:00",
+  "consumer": "/root/d10_consumer",
+  "transport_contract": {
+    "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/consumer-file-transport.md",
+    "bytes": 2416,
+    "sha256": "578f48fd6cca2bc524e22a44dcbd24f2a298219647b2c86b442ac887cbc8062d"
+  },
+  "delivery": "collaboration.followup_task on the existing fresh consumer handle, complete contract text before any D10 native output",
+  "actual_reconfirmed_request": {
+    "operation": "index",
+    "query": {
+      "scope": "orchestra.s1",
+      "need": "component"
+    }
+  },
+  "request_disposition": "Same initial query, one invocation only. Re-confirmation is not a new query or permission for replay.",
+  "native_queries_executed": 0
+}

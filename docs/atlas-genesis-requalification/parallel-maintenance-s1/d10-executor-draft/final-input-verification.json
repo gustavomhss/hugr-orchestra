@@ -1,0 +1,113 @@
+{
+  "schema": "genesis.final-d10-admission-inputs/v1",
+  "coordinator": "/root",
+  "recorded_utc": "2026-12-13T07:29:14.289387+00:00",
+  "candidate_id": "ea2bae7b52381668c42d1db0120418ba803891d711c51c44e11e088d077a2c44",
+  "generation": "a82d3b438e0123abe446ac99e164028c3be1fd1ef0f13b3ed93f796d9f8d2db1",
+  "public_manifest": {
+    "bytes": 7058,
+    "sha256": "8ae18ecb3dc036d281cd24d9e102198ec56318e9e9d477602da9f00dfb877db1"
+  },
+  "config": {
+    "bytes": 12426,
+    "sha256": "3ff52f2882604be8a7831f1802c5909238475a2f9dd5f4df816c86bf1316aa8d"
+  },
+  "executor": {
+    "bytes": 55775,
+    "sha256": "c910d95403ef1be6dba67945555852d38732ad235e18b7229f4d782fbb31a902"
+  },
+  "workflow": {
+    "bytes": 9145,
+    "sha256": "1f69b55f493fe81dafd8fdc94128fe22d85fadf159444cdfb4df743aed6b71f0"
+  },
+  "binding": {
+    "bytes": 17390,
+    "sha256": "d7b98ba68f2fa9f8e22f3e6bc2319856e988f0f37d48d191c6bab97a23e7d16d"
+  },
+  "ratification": {
+    "bytes": 7073,
+    "sha256": "99faabb144db73c4531371cc18bf0b48ca63cd9cbccbb1b18a8cd817938f8649"
+  },
+  "reviews": [
+    {
+      "reviewer": "/root/resume_j1",
+      "request": {
+        "bytes": 9223,
+        "sha256": "5cd45643a6d40afa444a03270e7ea1f62d6d63fa04a9a313beb26c8de7c21232"
+      },
+      "response": {
+        "bytes": 16308,
+        "sha256": "d42174eee2209af2cd45e1ff33b2f00170b54a3b39caa4fefc751195f87566ad"
+      },
+      "actual_cells": 40,
+      "preserved_cells": 30,
+      "reconsidered_cells": 10,
+      "findings": [],
+      "scope_statement": "Decisão independente de J1 para o suplemento prospectivo D10 do candidato baseline V2 exato, sob o pedido SHA-256 5cd45643a6d40afa444a03270e7ea1f62d6d63fa04a9a313beb26c8de7c21232 e manifesto SHA-256 8ae18ecb3dc036d281cd24d9e102198ec56318e9e9d477602da9f00dfb877db1. Confirmo expressamente as 30 células anteriores de ADMIT-EXACT-TRANSFORM, ADMIT-SOURCE-BINDINGS e ADMIT-SEMANTIC-SCOPE. As dez células ADMIT-ISOLATED-PLAN foram reconsideradas diante da ponte D10 e recebem PASS. O alcance limita-se à primeira execução S1-04-D10, geração a82d3b438e0123abe446ac99e164028c3be1fd1ef0f13b3ed93f796d9f8d2db1, modo deep, máximo de 2 index, 3 reads e 100000 bytes, pelo executor e workflow congelados identificados neste parecer. Exige decisões reais, binding e ratificação competentes antes da execução. Não houve init, admit ou query D10 nesta revisão. Esta resposta não cria binding ou ratificação, não aceita resposta de consumidor ainda inexistente, não autoriza repetição automática ou rehost e não produz novo aceite M0-M7, target, produção, CC-2 completo ou aceite final/global. As evidências, obrigações, holds e disposições históricas permanecem nos respectivos gates.",
+      "prior_response": {
+        "bytes": 16225,
+        "sha256": "9aae56d75516b9b8bd117aa4f380dd4fec1323a5b38f5afb07e6f64e48259618"
+      }
+    },
+    {
+      "reviewer": "/root/resume_j2",
+      "request": {
+        "bytes": 9223,
+        "sha256": "d0109f412e00d74f6125a198cb975f7b92aaf6a048b1322620501e88236c8256"
+      },
+      "response": {
+        "bytes": 17733,
+        "sha256": "fc8f1995195ac11354bb88c3578860a8b63c948fcc7acc6df2e7f3267acbbcb4"
+      },
+      "actual_cells": 40,
+      "preserved_cells": 30,
+      "reconsidered_cells": 10,
+      "findings": [
+        {
+          "id": "J2-MV2-E1",
+          "criterion": "ADMIT-ISOLATED-PLAN",
+          "status": "RESOLVED_BY_SUPPLEMENT_01",
+          "scope": "Todas as dez entradas no mesmo runtime R2 e plano.",
+          "disposition": "Preservo minha resolução anterior: composição efetiva até o handler, recusas das demais operações, guards anteriores aos writers, recusa de replay antes de staging e guard inicial de exportação. A ponte D10 não altera esse runtime nem concede capacidades operacionais adicionais.",
+          "preservation": "O REQUEST_EVIDENCE original permanece preservado. Suporte estático não é convertido em execução individual dos caminhos."
+        },
+        {
+          "id": "J2-D10-PRESERVATION",
+          "status": "EXPLICITLY_CONFIRMED",
+          "criteria": [
+            "ADMIT-EXACT-TRANSFORM",
+            "ADMIT-SOURCE-BINDINGS",
+            "ADMIT-SEMANTIC-SCOPE"
+          ],
+          "cells": 30,
+          "disposition": "Confirmo a aplicabilidade dos trinta PASS anteriores após comparar as dez tuplas exatas com o preparado nativo, o mapa público, minha resposta anterior e este pedido, além de reconferir os dez corpos e os vínculos de plano e runtime."
+        },
+        {
+          "id": "J2-D10-ISOLATED-PLAN",
+          "criterion": "ADMIT-ISOLATED-PLAN",
+          "status": "PASS",
+          "cells": 10,
+          "disposition": "A nova geração, as policies de admissão e leitura, a ponte adaptativa no mesmo host e ledger, os limites originais, o tratamento de HOLD e falhas, o transporte de duas peças e a preservação final satisfazem o critério prospectivo para a primeira execução D10.",
+          "execution_status": "NOT_RUN",
+          "outstanding_execution_preconditions": [
+            "Binding efetivo com as duas respostas reais completas",
+            "Ratificação exata de ROOT",
+            "Preenchimento apenas dos campos futuros e hashes autorizados nos templates",
+            "Entrega do complemento de transporte ao consumidor antes do primeiro resultado"
+          ]
+        }
+      ],
+      "scope_statement": "PASS independente exclusivamente para a admissão isolada prospectiva do baseline ea2bae7b52381668c42d1db0120418ba803891d711c51c44e11e088d077a2c44 na geração a82d3b438e0123abe446ac99e164028c3be1fd1ef0f13b3ed93f796d9f8d2db1, pela ponte congelada c910d95403ef1be6dba67945555852d38732ad235e18b7229f4d782fbb31a902 e workflow 1f69b55f493fe81dafd8fdc94128fe22d85fadf159444cdfb4df743aed6b71f0, para a primeira execução de S1-04-D10, modo deep, até 2 index, 3 reads e 100000 bytes. Não constitui segundo voto presumido, binding, ratificação, operação executada, aceite da resposta do consumidor, novos PASS M0-M7, admissão do target, reset de orçamento, replay, rehost, promoção operacional, publicação, cumprimento final das obrigações ou aceite global.",
+      "prior_response": {
+        "bytes": 14846,
+        "sha256": "38baa5c3ece60ccfaac758f818882d6b2d58c444780838d71cfc1640de33da46"
+      }
+    }
+  ],
+  "actual_review_cells": 80,
+  "unresolved_fields": 0,
+  "native_execution": "NOT_RUN",
+  "review_response_provenance": "Complete original independently received agent messages transcribed by ROOT as UTF-8 with final LF; not provider byte attestation",
+  "template_changes": "Only actual request/response/binding/ratification refs and allocated ROOT decision fields filled; removed input-only template_notice from issued ratification. Frozen executor, workflow, candidate, plan, policies and budgets unchanged.",
+  "consumer_transport": "Exact prospective complement delivered to same consumer before any native output; consumer re-confirmed its same initial index query, not an additional native call."
+}
