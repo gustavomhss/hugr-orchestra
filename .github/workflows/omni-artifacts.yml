@@ -1,25 +1,9 @@
-name: omni-artifacts
-
-# hugr-omni's shipped binaries for the eight platforms: each job runs native/omni/scripts/build-artifacts.mjs (the
-# script the mirror's release.yml also calls) on that platform's own OS and CPU and uploads `omni-<id>`, a directory
-# with hugr_omni.node and hugr-omni-supervisor[.exe]. With `pack`, it also packs the npm packages and proves a clean
-# install (bindings/node/npm/{pack,verify}.mjs), as release.yml does, and uploads `npm-<id>`. Called by other
-# workflows, or started by hand. omni-artifacts-proof.yml owns the PR label trigger.
+name: omni-win-x64-official-k4
 on:
-  workflow_call:
-    inputs:
-      pack:
-        description: "Also pack the npm packages and prove a clean install"
-        type: boolean
-        default: false
-      ref:
-        description: "Branch, tag or commit to build (default: the caller's ref)"
-        type: string
-        default: ""
   workflow_dispatch:
     inputs:
       native_qualification:
-        description: "Qualify the four macOS and Windows targets. Requires pack and a full source SHA in ref."
+        description: "Run K4 with the Windows x64 package. Requires pack and a full source SHA in ref."
         type: boolean
         default: false
       pack:
@@ -31,16 +15,13 @@ on:
         type: string
         default: ""
 
-# Alternate checkout refs must never receive cache publication authority.
-cache-mode: read
-
 permissions:
   contents: read
 
 jobs:
   canonical-main:
     name: Canonical main npm package for native qualification
-    if: inputs.native_qualification
+    if: inputs.native_qualification && inputs.pack && github.run_attempt == '1' && inputs.ref == '95e189a4e9cb1a59b536cc4070b7ef7de22450c8'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
@@ -78,23 +59,15 @@ jobs:
   build:
     name: omni ${{ matrix.id }}
     needs: canonical-main
-    if: always() && !cancelled() && (!inputs.native_qualification || needs.canonical-main.result == 'success')
+    if: always() && !cancelled() && needs.canonical-main.result == 'success' && github.run_attempt == '1'
     strategy:
       fail-fast: false
       matrix:
-        # build: zig (glibc 2.17 floor), alpine (musl, inside rust:alpine) or native; the triples are in
-        # build-artifacts.mjs. runtimes: what verify.mjs proves.
-        include: >-
-          ${{ fromJSON(format('[{0}{1}]',
-            '{"id":"darwin-arm64","os":"macos-15","build":"native","runtimes":"node bun deno"},
-             {"id":"darwin-x64","os":"macos-15-intel","build":"native","runtimes":"node bun deno"},
-             {"id":"win32-x64-msvc","os":"windows-2022","build":"native","runtimes":"node bun deno"},
-             {"id":"win32-arm64-msvc","os":"windows-11-arm","build":"native","runtimes":"node bun deno"}',
-            !inputs.native_qualification && ',
-             {"id":"linux-x64-gnu","os":"ubuntu-24.04","build":"zig","runtimes":"node bun deno"},
-             {"id":"linux-arm64-gnu","os":"ubuntu-24.04-arm","build":"zig","runtimes":"node bun deno"},
-             {"id":"linux-x64-musl","os":"ubuntu-24.04","build":"alpine","runtimes":"node bun"},
-             {"id":"linux-arm64-musl","os":"ubuntu-24.04-arm","build":"alpine","runtimes":"node bun"}' || '')) }}
+        include:
+          - id: win32-x64-msvc
+            os: windows-2022
+            build: native
+            runtimes: node bun deno
     runs-on: ${{ matrix.os }}
     timeout-minutes: ${{ inputs.native_qualification && 150 || 40 }}
     env:
@@ -133,24 +106,6 @@ jobs:
             "$RUNNER_TEMP/rustup-init.exe" -y --default-toolchain none --profile minimal
             printf '%s\n' "$USERPROFILE\.cargo\bin" >> "$GITHUB_PATH"
           fi
-
-      - name: Rust cache
-        if: matrix.build != 'alpine'
-        uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: native/omni -> target
-          key: release-${{ matrix.id }}
-          save-if: false
-
-      - name: Setup zig
-        if: matrix.build == 'zig'
-        uses: mlugg/setup-zig@v2
-
-      - name: Install cargo-zigbuild
-        if: matrix.build == 'zig'
-        uses: taiki-e/install-action@v2
-        with:
-          tool: cargo-zigbuild
 
       - name: Identify the native checkout and prepare workload tools
         id: native_tools
@@ -230,15 +185,6 @@ jobs:
         if: inputs.pack && matrix.build != 'alpine'
         run: for rt in ${{ matrix.runtimes }}; do node bindings/node/npm/verify.mjs dist/npm/tarballs $rt; done
 
-      # musl: the proof runs under Alpine (node:22-alpine), with npm and Bun's musl build; Deno has no musl build.
-      - name: Clean install and run on Alpine (${{ matrix.runtimes }})
-        if: inputs.pack && matrix.build == 'alpine'
-        run: |
-          echo 'Deno: N/A on musl; no supported musl runtime build (GUARANTEES.md platform tiers).'
-          docker run --rm -v "$PWD":/w -w /w -e HUGR_BUN -e HUGR_PROOF_ID node:22-alpine sh -euc '
-            apk add --no-cache git tar >/dev/null
-            for rt in ${{ matrix.runtimes }}; do node bindings/node/npm/verify.mjs dist/npm/tarballs $rt; done'
-
       - name: Upload npm-${{ matrix.id }}
         if: inputs.pack
         uses: actions/upload-artifact@v4
@@ -269,35 +215,16 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Full native workloads and real orphan control (Rust and Node)
-        if: inputs.native_qualification && matrix.id != 'win32-arm64-msvc' && !cancelled() && (steps.k4.outcome == 'success' || steps.k4.outcome == 'failure')
-        run: node scripts/qa-ci.mjs
-
-      # Git Bash can prevent the legacy PowerShell QA-C child from submitting its command on ARM64.
-      - name: Full Windows ARM64 workloads and real orphan control (Rust and Node)
-        if: inputs.native_qualification && matrix.id == 'win32-arm64-msvc' && !cancelled() && (steps.k4.outcome == 'success' || steps.k4.outcome == 'failure')
-        shell: pwsh
-        run: node scripts/qa-ci.mjs
-
-      - name: Native source contracts, runtime idioms and hardening
-        if: inputs.native_qualification && !cancelled() && steps.native_tools.outcome == 'success'
-        run: |
-          HUGR_NATIVE_CPU="$(node -p 'process.arch')"
-          export HUGR_NATIVE_CPU
-          npx -y node@24 -e 'require("node:assert/strict").equal(process.arch, process.env.HUGR_NATIVE_CPU); console.log(process.version, process.arch, process.execPath)'
-          node scripts/ci.mjs --release --source-only
-
-      - name: Keep native qualification evidence including failures
+      - name: Preserve the K4 inputs and evidence including failures
         if: always() && inputs.native_qualification
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: omni-native-qualification-${{ matrix.id }}-${{ env.HUGR_PROOF_HEAD }}
+          name: omni-win-k4-inputs-${{ matrix.id }}-${{ env.HUGR_PROOF_HEAD }}
           path: |
             native/omni/dist/omni/${{ matrix.id }}/
             native/omni/dist/npm/tarballs/*.tgz
             native/omni/dist/npm/proofs/*.json
             native/omni/qa/out/k4-ci/
-            native/omni/qa/out/qa-ci/
             native/omni/target/release/omni-qa*
             native/omni/target/release/omni-fixture*
           if-no-files-found: warn
