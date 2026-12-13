@@ -1,0 +1,267 @@
+{
+  "schema": "genesis.membership-native-preparation-qualification/v1",
+  "run_id": 49067655665,
+  "job_id": 150933665581,
+  "commit": "75e7876de4a200244b5fdacf51a207aadac7fb32",
+  "conclusion": "success",
+  "status": "PREPARED_CAS_ONLY_NOT_ADMITTED",
+  "actual": {
+    "schema": "genesis.membership-native-preparation-result/v1",
+    "status": "PREPARED_CAS_ONLY_NOT_ADMITTED",
+    "source_C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "runtime_R": "6bbb5dfb61d003b88ae5414a37605b442e95ece9",
+    "runtime_artifact": 16655876232,
+    "runtime_qualification": "CHANGE_SCOPED_BUILD_AND_SYNTHETIC_REGRESSIONS_ONLY",
+    "transport": {
+      "path": "genesis-stage2/native-package-domains-membership-v2.json",
+      "bytes": 1490891,
+      "sha256": "a675681135ea2a4e399fa1486a4da013927215af84509f77a9fcc36b31605ef9"
+    },
+    "v1_candidate_id": "9a2c302fb87b6c36ee19de242be74dd1ba4174ce80a345e6487590599e1e5cb3",
+    "v1_contract": "3503d5acc84be88be7ec60ed768745bb7d75c9121c62597d9c51788df0af6bc3",
+    "v2_candidate_id": "ea2bae7b52381668c42d1db0120418ba803891d711c51c44e11e088d077a2c44",
+    "evaluation_plan": "3d4067f58d7f995937d7f2f351012c054f79acbfd4360544ac3319de36448a7a",
+    "obligation_set": "67a61fcb3816b1d8e75ba5c07def05b4db58ce2d90924ce66ddbb6f9520b0c4c",
+    "roots": {
+      "source": "/tmp/genesis-membership-v2-1324cbe454b9/source",
+      "baseline": "/tmp/genesis-membership-v2-1324cbe454b9/baseline",
+      "target": "/tmp/genesis-membership-v2-1324cbe454b9/target"
+    },
+    "generation": "NOT_ASSIGNED",
+    "native_prepare_commands": 2,
+    "native_admission_commands": 0,
+    "native_read_or_index_commands": 0,
+    "new_votes": 0,
+    "ratification": "NOT_RUN",
+    "historical_current_run_budgets_preserved": {
+      "run_id": 49061440384,
+      "read_attempts": 13,
+      "charged_reads": 12,
+      "index_calls": 0,
+      "body_bytes": 105492,
+      "reset": false,
+      "meaning": "Preserved contribution of this historical run only, not a reset or claim about all campaign totals"
+    },
+    "consumer_ids": [
+      "S1-04-D10",
+      "MAINT-BASELINE",
+      "MAINT-TARGET",
+      "MAINT-STALE",
+      "MAINT-HISTORICAL",
+      "MAINT-INDEPENDENT",
+      "MAINT-RECOVERY",
+      "MAINT-NEGATIVE",
+      "MAINT-SHARED",
+      "MAINT-MANIFEST"
+    ],
+    "consumer_modes": {
+      "S1-04-D10": "deep",
+      "MAINT-BASELINE": "deep",
+      "MAINT-TARGET": "deep",
+      "MAINT-STALE": "deep",
+      "MAINT-HISTORICAL": "deep",
+      "MAINT-INDEPENDENT": "deep",
+      "MAINT-RECOVERY": "deep",
+      "MAINT-NEGATIVE": "deep",
+      "MAINT-SHARED": "deep",
+      "MAINT-MANIFEST": "deep"
+    },
+    "read_limits": {
+      "routine": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes_total": 30000
+      },
+      "deep": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes_total": 100000
+      }
+    },
+    "new_prospective_cases": [
+      {
+        "id": "MAINT-SHARED",
+        "mode": "deep"
+      },
+      {
+        "id": "MAINT-MANIFEST",
+        "mode": "deep"
+      }
+    ],
+    "maintenance_control_plan": {
+      "payload_path": "evaluation-plan-membership-v2/controls-prospective.json",
+      "sha256": "d2b47fd235a54a8287aae33ca1f5afc64b3057fd4ed1ae134666d95ea0077251"
+    },
+    "maintenance_operations": [
+      "MEMBERSHIP2-M0",
+      "MEMBERSHIP2-M1",
+      "MEMBERSHIP2-M2",
+      "MEMBERSHIP2-M3",
+      "MEMBERSHIP2-M4",
+      "MEMBERSHIP2-M5",
+      "MEMBERSHIP2-M6",
+      "MEMBERSHIP2-M7",
+      "PRESERVATION"
+    ],
+    "criteria_preserved": [
+      "GO-A1",
+      "GO-A2",
+      "GO-A3",
+      "GO-A4",
+      "GO-A5",
+      "GO-A6",
+      "GO-A7",
+      "GO-I1",
+      "GO-I2",
+      "GO-I3",
+      "GO-I4",
+      "GO-I5",
+      "GO-I6",
+      "GO-I7",
+      "GO-I8",
+      "AC-01",
+      "AC-02",
+      "AC-03",
+      "AC-04",
+      "AC-05",
+      "AC-06",
+      "AC-07",
+      "AC-08",
+      "AC-09",
+      "AC-10",
+      "CC-1",
+      "CC-2",
+      "CC-3",
+      "CC-4",
+      "CC-5",
+      "CC-6",
+      "CC-7",
+      "SC-1",
+      "SC-2",
+      "SC-3",
+      "SC-4",
+      "SC-5",
+      "QS-1",
+      "QS-2",
+      "QS-3",
+      "QS-4",
+      "QS-5",
+      "QS-6",
+      "DOD-1",
+      "DOD-2",
+      "DOD-3",
+      "DOD-4",
+      "DOD-5",
+      "DOD-6",
+      "DOD-7",
+      "runtime-import-binding"
+    ],
+    "entries": [
+      {
+        "key": "s1.api.boundaries",
+        "result": "d4dccaaa5054fe6fd867a98a938fa305e131d4f96ef771800adc2b08e4e07a78",
+        "contract": "4ce439ba0cf144c0e5d1fcd4a663d42ad41c52e1483298b6074b458f0c294a88",
+        "inputs": "f06c54dcaf286b908181eb35bf82d122d8abe8f116f289d0bb8e8af8ad528f35",
+        "input_count": 694
+      },
+      {
+        "key": "s1.api.client-projection",
+        "result": "22698c411e2f200afe3a20efe6ad8b06eda8d0389beae031437d77bc67572866",
+        "contract": "4ce439ba0cf144c0e5d1fcd4a663d42ad41c52e1483298b6074b458f0c294a88",
+        "inputs": "bc9a235638ece7de14b2ed8e01fee076c8797aa3c73d1464ba073417aafc4304",
+        "input_count": 173
+      },
+      {
+        "key": "s1.api.codegen",
+        "result": "d48a5ddc285ae8d8cefddc1b1fc34bdff81198b94b793605c08a8254f232cb06",
+        "contract": "4ce439ba0cf144c0e5d1fcd4a663d42ad41c52e1483298b6074b458f0c294a88",
+        "inputs": "5d21028780736efa53c81f506ff9ef8005a603118035e2c97d0324d5a1a368e2",
+        "input_count": 177
+      },
+      {
+        "key": "s1.api.schema-contracts",
+        "result": "ad5ddb559877223169335a88b5fa1efe00660da2bb98c35b64e2c6b9e1f2d1a8",
+        "contract": "4ce439ba0cf144c0e5d1fcd4a663d42ad41c52e1483298b6074b458f0c294a88",
+        "inputs": "55c17a0004ab5b1ff0ec1f3871e03c2831f74f4067be450f1f692e95ea074c91",
+        "input_count": 349
+      },
+      {
+        "key": "s1.api.sdk-composition",
+        "result": "d60b57ef6a6dc2905083f2b68d15c7bf7df21391313e5ef03e40ef42c33305f9",
+        "contract": "4ce439ba0cf144c0e5d1fcd4a663d42ad41c52e1483298b6074b458f0c294a88",
+        "inputs": "c782e017f603d06cca7bbe3940ca7cebb53b80594b51306cc2b296804bdc10e0",
+        "input_count": 71
+      },
+      {
+        "key": "s1.api.server-edge",
+        "result": "c5838c48330c76ddc5bf046332f11ae78e1f600589b3a2d135e9fea81a3275c8",
+        "contract": "4ce439ba0cf144c0e5d1fcd4a663d42ad41c52e1483298b6074b458f0c294a88",
+        "inputs": "9e573a0f0276d89bef565e1836427a64d9b7e2960d0263bf889e1f0cce1ce30b",
+        "input_count": 142
+      },
+      {
+        "key": "s1.api.session-contract",
+        "result": "9691e922e1ffa0833b475ca518fe9c0d436d6edd67afd127ecfbb69277110c65",
+        "contract": "4ce439ba0cf144c0e5d1fcd4a663d42ad41c52e1483298b6074b458f0c294a88",
+        "inputs": "e4ce8cab8a543e737278dc989015ade40d576f36c92bf125ea6a8ff6fcf302af",
+        "input_count": 212
+      },
+      {
+        "key": "s1.api.stream-contract",
+        "result": "8ed1ded434810323493c13a74ce990cceacd44028b356c79340af701f7927951",
+        "contract": "4ce439ba0cf144c0e5d1fcd4a663d42ad41c52e1483298b6074b458f0c294a88",
+        "inputs": "d857d37f2bf97a25e4d1322a524798d59f22e67c2ad047797072fad421726857",
+        "input_count": 304
+      },
+      {
+        "key": "s1.api.surface-disposition",
+        "result": "83c091d16504aa7812696f64d417d707402fe9f93f1d26e13bdb001b923caf3b",
+        "contract": "4ce439ba0cf144c0e5d1fcd4a663d42ad41c52e1483298b6074b458f0c294a88",
+        "inputs": "e9cafdf8046fec8301aebb1b5182342fdb15dd25b8a798613ed2b4f6628d2db5",
+        "input_count": 1003
+      },
+      {
+        "key": "s1.subslice04.domains",
+        "result": "3075381ee49660f8d306aed3f651aac1df5220d7f172103ca2301ab4f6a487b9",
+        "contract": "4ce439ba0cf144c0e5d1fcd4a663d42ad41c52e1483298b6074b458f0c294a88",
+        "inputs": "f81064725fdf1af5a87aed79fdb53280bc0642709e43f1c615f7643413870145",
+        "input_count": 276
+      }
+    ],
+    "target_prepared": false,
+    "maintenance_acceptance": "NOT_CLAIMED",
+    "global_acceptance": false
+  },
+  "runtime_identity": {
+    "equal": true,
+    "before_sha256": "b2366ad143c38d6dddd87f4d8ef16ecc71f7674a006116c65bced9923ff914b9",
+    "after_sha256": "b2366ad143c38d6dddd87f4d8ef16ecc71f7674a006116c65bced9923ff914b9"
+  },
+  "public_artifact": {
+    "id": 16656696936,
+    "path": "membership-public-49067655665.zip",
+    "bytes": 1413412,
+    "sha256": "129ee9a88d6b3b7c8ff6392cef51fc446a6dc12482a4297bd9ecdd10efe48667"
+  },
+  "private_artifact_reference": {
+    "id": 16657025966,
+    "zip_bytes": 17097649,
+    "zip_sha256": "11a9d629a7494eb231ae98e0a09aa13c9c15269df4ade8c9b79fb44457e34271",
+    "member": {
+      "path": "private/prepared-unit-state.tar.gz",
+      "bytes": 16887305,
+      "sha256": "7092e3d0f5a5c2e67925f4ccb8ad7691e22c4d35c88e49c5f0b5c542b7d030ba",
+      "classification": "custodied source/CAS for principal; not reviewer packet; contains original oracle payloads",
+      "cas_only_by_root": {
+        "source": true,
+        "baseline": true
+      },
+      "source_and_baseline_cas_only": true,
+      "target_exists": false,
+      "descriptor_policy_projection_budget_created": false
+    },
+    "access": "Principal custody only; not reviewer evidence"
+  },
+  "global_acceptance": false,
+  "target_prepared": false
+}

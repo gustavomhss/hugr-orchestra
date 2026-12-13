@@ -1,0 +1,10 @@
+{
+  "schema": "genesis.membership-generation-allocation/v1",
+  "allocated_by": "/root",
+  "baseline_generation": "2549b45313c89cb916a7dd64eb4888fe040e58ede4de877f6741ae253b529f3b",
+  "target_generation": "0e26bac9173d59ae55c4ff7a1ad922bffe1ba91640853210f7f514e0d0783427",
+  "first_admission_of_this_candidate_generation": true,
+  "reuse_prior_native_state": false,
+  "read_budget_reset_authorized": false,
+  "target_admission_authorized": false
+}

@@ -1,0 +1,218 @@
+{
+  "schema": "genesis.remaining-work-reconciliation/v1",
+  "source_commit": "97d7f501de3e98d62e56678092e20203ecca7230",
+  "source_file": "docs/atlas-genesis-requalification/s1-prepared-candidate-set-117.json",
+  "source_git_blob": "a50037cebeb3a3a5e9f242d90b901b92134ef220",
+  "auditor": "/root/find_g1",
+  "coordinator_verified_inventory_count": 69,
+  "admitted_historical_ten": [
+    "s1.api.boundaries",
+    "s1.api.client-projection",
+    "s1.api.codegen",
+    "s1.api.schema-contracts",
+    "s1.api.sdk-composition",
+    "s1.api.server-edge",
+    "s1.api.session-contract",
+    "s1.api.stream-contract",
+    "s1.api.surface-disposition",
+    "s1.subslice04.domains"
+  ],
+  "L4_state": "PAIRED_DOCUMENTARY_PASS_20_LOCAL_PASS_CC2_FINAL_HOLD",
+  "current_documentary_pending": 53,
+  "after_exact_L4_paired_acceptance": {
+    "count": 53,
+    "keys": [
+      "s1.core.automation",
+      "s1.core.boundaries",
+      "s1.core.capability",
+      "s1.core.configuration",
+      "s1.core.context",
+      "s1.core.economy",
+      "s1.core.extensions",
+      "s1.core.models",
+      "s1.core.project",
+      "s1.core.research",
+      "s1.core.runtime",
+      "s1.core.security",
+      "s1.core.tools",
+      "s1.runtime.codemode.l1",
+      "s1.runtime.codemode_openapi.l1",
+      "s1.runtime.effect_sqlite.l1",
+      "s1.runtime.guides_intent.l1",
+      "s1.runtime.http_recorder.l1",
+      "s1.runtime.llm_providers.l1",
+      "s1.runtime.llm_recording.l1",
+      "s1.runtime.llm_turns.l1",
+      "s1.runtime.maintenance_intent.l1",
+      "s1.runtime.plugin.l1",
+      "s1.subslice01.config-project-supplement",
+      "s1.subslice01.runtime-models-economy-completion",
+      "s1.subslice01.session-state-completion",
+      "s1.subslice03.support",
+      "s1.subslice02.tools-security-completion",
+      "s1.subslice02.extensions-completion",
+      "s1.subslice02.capability-completion",
+      "s1.subslice03.automation-flow",
+      "s1.subslice03.boundary-flow",
+      "s1.subslice03.research-flow",
+      "s1.subslice05.extension-contracts.l2",
+      "s1.subslice05.intent-authority.l2",
+      "s1.subslice05.llm-contracts.l2",
+      "s1.subslice05.storage-evidence.l2",
+      "s1.l2.runtime-ownership",
+      "s1.subslice01.session-lifecycle.l2",
+      "s1.subslice02.authority.l2",
+      "s1.subslice03.automation-impact",
+      "s1.subslice03.research-impact",
+      "s1.l3.session-provider-flow",
+      "s1.subslice02.integration.l3",
+      "s1.subslice03.automation-maintenance",
+      "s1.subslice03.research-maintenance",
+      "s1.subslice02.ownership.l4",
+      "s1.subslice05.integration.l3",
+      "s1.subslice03.entry",
+      "s1.subslice05.ownership.l4",
+      "s1.l3.ownership-impact-map",
+      "s1.l4.safe-change",
+      "s1.l4.ownership-entry"
+    ],
+    "independent": 30,
+    "dependent": 23
+  },
+  "classification": "All listed bodies already prepared; this is a bounded review/applicability queue, not 53 new authoring tasks.",
+  "current_binding_pending": [
+    "s1.core.session-admission",
+    "s1.core.session-execution",
+    "s1.core.persistence",
+    "s1.subslice04.local-contracts",
+    "s1.subslice04.integrated-impact",
+    "s1.subslice04.maintenance"
+  ],
+  "remaining_original_consumer_cases": [
+    "S1-O1",
+    "S1-O2",
+    "S1-04-M1",
+    "S1-04-M2",
+    "S1-04-D10",
+    "S1-04-D11",
+    "S1-04-D12",
+    "S1-04-D13"
+  ],
+  "preserve_closed_consumer_calls": {
+    "historical": 40,
+    "corrective": 21,
+    "repeat": false
+  },
+  "next_minimal_documentary_batch": [
+    "s1.runtime.llm_turns.l1",
+    "s1.runtime.llm_providers.l1",
+    "s1.subslice05.llm-contracts.l2"
+  ],
+  "S5_historical": {
+    "source_ref": "b9a94e462fe89d312be6c0a60cb444e922ae9745",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/s5-atlas-validation-20261129/binding-observations/status.json",
+    "git_blob": "2d413f1958b2b73d0b2f5bae9b27d2ed7360c780",
+    "state": "DELIVERY_COMPLETE",
+    "scope": "s5-isolated-20261129",
+    "candidate": "42079a1e656b90dc0882f0b603d8dcbb5c4da9ec4bf716ab3c4630eaffcdec9e",
+    "atlas": {
+      "prepare": "PASS_EXIT_0",
+      "reference_commit_capture": "MATCHED_904_GIT_BLOB_FILE_PAIRS_3_PINNED_REVISIONS",
+      "entries": 82,
+      "entries_with_dual_scoped_binding_approval": 82,
+      "global_runtime_import_binding": "PASS_EXACT_DUAL",
+      "publication": "PASS_GOVERNED_ISOLATED",
+      "readback": "PASS_82_EXACT_BODIES",
+      "consumer_qualification": "PASS_4_CASES_DUAL",
+      "maintenance": "PASS_NOOP_AND_SCOPED_CHANGE_IN_SEPARATE_CORPUS",
+      "negative_controls_observed": {
+        "ambiguous_read": {
+          "state": "REFUSED_AS_EXPECTED",
+          "receipt_sha256": "0e745f85f4b73bfa265022a2c9218d17545aa89cd766f6476653ba082f37a85f"
+        },
+        "unknown_need": {
+          "state": "REFUSED_AS_EXPECTED",
+          "receipt_sha256": "ad50668d02f02361b404eabdaaf8502b8dc871b3e7d752770727ce5b13e0ce97"
+        },
+        "missing_source": {
+          "state": "REFUSED_AS_EXPECTED",
+          "receipt_sha256": "68e6c4a5bd1e2f53b1a936e30a85613f9673479803ef319e1cd60cdb563869fc"
+        },
+        "stale_candidate": {
+          "state": "REFUSED_AS_EXPECTED",
+          "receipt_sha256": "e15c3b658742bbdb7e014a1e8986fe4b771a2091b2e5bf53cb3d87a489ba6923"
+        },
+        "absent_authority": {
+          "state": "REFUSED_AS_EXPECTED",
+          "receipt_sha256": "ac42c2a398ee3cc577f5756f3b624f3aa253d2ef3e5330ceabfb49433be5d277"
+        }
+      },
+      "published_manifest": "31dfbda4adf70be676c6274e02bc61134f6375361f12e3d8b46dc8a5d9dcee99"
+    },
+    "runtime": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+    "maintenance": {
+      "state": "PASS",
+      "result_sha256": "bfeb0237f0bfc35899f756bfdd6f90663e4232a4fc4e86a32c8f9ea7307d2ff8",
+      "baseline_manifest": "31dfbda4adf70be676c6274e02bc61134f6375361f12e3d8b46dc8a5d9dcee99",
+      "target_manifest": "18bc310a838d66059e7686f7da7395ee40fb7bc1ea2efafad50c6dabdcec16e8",
+      "target_candidate": "6cba824fd958fab2ff6b8272a638d8c930f279bb98338cc01064dbbb70b99026",
+      "affected": [
+        "s5.operational.l4-cli-omni-maintenance"
+      ],
+      "calls": [
+        "s5.operational.l4-cli-omni-maintenance"
+      ],
+      "unchanged_receipts": 81,
+      "actual_readbacks": 82,
+      "root_indices": 2,
+      "baseline_reopened": true,
+      "isolation": "separate disposable git corpus and Atlas CAS/projection",
+      "oracle_sha256": "080ffae534e993c71c8ba397289284fee127899e3fdaef6368a1120b0394952e"
+    },
+    "remaining": [],
+    "disposition": "Do not repeat this completed isolated scope. Evaluate current deltas/custody/applicability separately."
+  },
+  "higher_slice_audit": {
+    "S2": {
+      "prepared_bodies": 13,
+      "existing_tests": 131,
+      "browser_tests": 11,
+      "review_completion": "s2-l1-review-evidence-completion-59.json",
+      "next": "Three L1 documentary reviews; do not automatically repeat passing tests"
+    },
+    "S3": {
+      "prepared_bodies": 11,
+      "transport_run": 48342939193,
+      "artifact": 16302988661,
+      "next": "Current semantic review and binding; preserve historical receipts"
+    },
+    "S4": {
+      "prepared_bodies": 15,
+      "existing_tests": 78,
+      "test_run": 48223255006,
+      "next": "Current semantic review and binding; claim-specific holds stay scoped"
+    },
+    "S5_current": {
+      "preservable_bodies": 17,
+      "verified_receipts": 60,
+      "prepared_deltas": 124,
+      "delta_documents": 32,
+      "missing_receipt_refs": 18,
+      "affected_custody_bodies": 9,
+      "next": "Review bounded deltas and resolve custody/applicability; no full historical requalification"
+    }
+  },
+  "additional_documentary_accepted_six": [
+    "s1.core.session-admission",
+    "s1.core.session-execution",
+    "s1.core.persistence",
+    "s1.subslice04.local-contracts",
+    "s1.subslice04.integrated-impact",
+    "s1.subslice04.maintenance"
+  ],
+  "documentary_release_refs": [
+    "reviews/release.json",
+    "reviews/l3-release.json",
+    "reviews/l4-release.json"
+  ]
+}

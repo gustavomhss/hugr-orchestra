@@ -2,7 +2,7 @@
 
 ## Retomada de g1 — 13 de dezembro de 2026
 
-**A admissão nativa do candidato de dez artefatos passou. Core, LocalContracts e IntegratedImpact (L3) receberam as duas aprovações documentais da dupla desta retomada. A manutenção revelou duas incompatibilidades; o runtime sucessor passou nas regressões afetadas, e o candidato com cobertura completa de inputs ainda precisa de preparação e avaliação reais.**
+**Core, LocalContracts, IntegratedImpact (L3) e Maintenance (L4) receberam as duas aprovações documentais da dupla desta retomada. O runtime sucessor passou nas 96 regressões afetadas e no guard do checkout exato. O novo candidato com cobertura completa dos inputs foi preparado nativamente em CI e aguarda dois bindings próprios antes da admissão e dos controles reais. A admissão e as falhas do candidato anterior continuam preservadas.**
 
 O candidato é `34c4fad02cbe1ef7204581499572709c08979a81999cd71f58e54a659d0242a1`, generation `8dfb79557367ed1483742c1978156b989e8f463bf79f550212ef195173a885a5`, manifest `57417a6e2365cad187659c5eb5bb3611288db871d832b7a2db771ae7fe0ca4a0`. Fonte C `96f273df8a5896e6aef0343b60d5a424ba5e2f66` e runtime R `34da8aa2aa2685324894aa3f8c52cfcf6d525b12` continuam identificados separadamente do commit do transporte e dos controles.
 
@@ -18,11 +18,27 @@ O [release dos quatro corpos](parallel-maintenance-s1/resume-1324/reviews/releas
 ### Avanço seguinte preservado
 
 - **IntegratedImpact (L3):** corpo de 20.908 bytes, SHA-256 `a2b26dedb72045d63640535da24ad71438b44fd475079e902c6ddb1a7ca7756d`, aceito pelos dois revisores. O pedido original de J2 sobre `check:generated` permanece arquivado, seguido do suporte estático exato e dos dois complementos finais. Nenhuma execução de geração foi inferida. [Release de L3](parallel-maintenance-s1/resume-1324/reviews/l3-release.json).
-- **Maintenance (L4 documental):** produção liberada pelas sete dependências exatas aceitas; pacote e revisão independentes ainda em andamento.
-- **Runtime sucessor:** commit `6bbb5dfb61d003b88ae5414a37605b442e95ece9`, [run 49065186221](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49065186221), build e tipos passaram; 96 testes passaram, zero falhas/skips. Identidade do runtime igual antes/depois dos testes. Qualificação limitada aos arquivos e regressões afetados: não é prova de manutenção do candidato real.
+- **Maintenance (L4 documental):** corpo de 15.964 bytes, SHA-256 `05ea1ceb9843d7892c76255cb268728d5e042a18f5209b75a3796a9e01226537`, aceito pelos dois revisores após o mesmo suplemento público. Os pedidos originais de J2 sobre a API de consulta e os limites dos 22 casos permanecem preservados, seguidos do suporte e dos dois pareceres finais. São 20 critérios com PASS local e CC-2 com HOLD superior. [Release de L4](parallel-maintenance-s1/resume-1324/reviews/l4-release.json).
+- **Runtime sucessor:** commit `6bbb5dfb61d003b88ae5414a37605b442e95ece9`, [run 49065186221](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49065186221), build e tipos passaram; 96 testes passaram, zero falhas/skips. Identidade do runtime igual antes/depois dos testes. Guard do mesmo checkout exato também passou no run49065906357: 78 regras, 1.488 paths, zero gates, oito avisos, zero erros e nenhum waiver. Qualificação limitada aos arquivos, regressões e guard: não é prova de manutenção do candidato real.
 - **Correções do runtime:** diagnóstico precoce de membership sem bindings completos e leitura V2 da closure requerida, preservando admissão integral e validações compartilhadas globais. Não houve afrouxamento do rebuild ou alteração de critérios.
 - **Novo transporte prospectivo:** `a675681135ea2a4e399fa1486a4da013927215af84509f77a9fcc36b31605ef9`, 1.490.891 bytes. Acrescenta 1.595 bindings por entry, com os dez corpos e resultados preservados. A seleção Git exata de C confirmou 631 arquivos em 22 diretórios. Novo caso README prevê três receitas e nenhuma receita adicional de Domains se o resultado completo for igual. O caso anterior continua falho.
 - **Tentativas do runtime preservadas:** primeiro workflow não iniciou jobs; segunda tentativa teve 94 PASS e dois timeouts de cinco segundos. A terceira usou timeout explícito de harness, sem alterar asserts, produto, deadlines de consumidores ou budgets, e completou os 96 testes.
+
+### Preparação nativa do candidato sucessor
+
+O [run 49067655665](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49067655665), no commit `75e7876de4a200244b5fdacf51a207aadac7fb32`, completou V1 e V2 no runtime R2 `6bbb5dfb61d003b88ae5414a37605b442e95ece9`:
+
+| Objeto efetivamente produzido | Identidade |
+| --- | --- |
+| Candidato V1 | `9a2c302fb87b6c36ee19de242be74dd1ba4174ce80a345e6487590599e1e5cb3` |
+| Contrato V1 | `3503d5acc84be88be7ec60ed768745bb7d75c9121c62597d9c51788df0af6bc3` |
+| Candidato V2 | `ea2bae7b52381668c42d1db0120418ba803891d711c51c44e11e088d077a2c44` |
+| Plano de avaliação | `3d4067f58d7f995937d7f2f351012c054f79acbfd4360544ac3319de36448a7a` |
+| Conjunto de obrigações | `67a61fcb3816b1d8e75ba5c07def05b4db58ce2d90924ce66ddbb6f9520b0c4c` |
+
+As 51 obrigações, os dez corpos e resultados e os limites anteriores foram preservados. O plano vincula os casos prospectivos M0–M7, incluindo validação de escopo independente e recusa de autoridade compartilhada inválida. `MAINT-SHARED` e `MAINT-MANIFEST` são dois consumidores prospectivos explícitos; não redefinem os limites dos anteriores. Os dois comandos nativos de preparação não emitiram manifesto, política, descriptor, geração ou ledger. As raízes source e baseline contêm apenas CAS e o target ainda não existe. A identidade do runtime permaneceu igual antes/depois. [Recibo e identidades dos arquivos](parallel-maintenance-s1/resume-1324/membership-preparation/qualification.json).
+
+Este resultado é **PREPARED_CAS_ONLY_NOT_ADMITTED**: ainda exige 40 decisões de binding por revisor para o candidato exato, ratificação/admissão e os controles observados. Nenhum resultado operacional do candidato antigo foi reclassificado pelo CI verde da preparação.
 
 ### Resultado real da manutenção
 
@@ -43,9 +59,10 @@ Os recibos importados vinculam arquivos seletivos enquanto o rebuild exige a cob
 
 ### Próximo trabalho
 
-1. Terminar a produção e o julgamento documental de `s1.subslice04.maintenance` (L4); preservar separadamente os gates operacionais.
-2. Com o runtime sucessor qualificado, preparar V1/V2 novos em raízes isoladas CAS-only, vincular obrigações e plano aos IDs efetivamente retornados, obter dois novos bindings exatos e ratificar/admitir. Executar os casos prospectivos sem apagar os resultados e budgets anteriores.
-3. Completar a preparação/admissão/retomada do target, consumidores e controles restantes; depois concluir restante de S1, consolidação S2–S5 e integração. S5 continua sendo CLI, Omni, distribuição e infraestrutura.
+1. Obter os dois bindings exatos do V2 preparado, ratificar/admitir em uma geração explicitamente alocada e executar os controles prospectivos. Preservar os resultados, budgets e chamadas anteriores.
+2. Completar os gates de target, retomada durável e consumidores ainda abertos. Os seis corpos documentais novos (Core ×3, L2, L3 e L4) ainda exigem seus próprios bindings e consumo aplicável.
+3. Avançar a fila documental finita de S1: dos 69 corpos preparados, dez têm admissão histórica e seis adicionais têm aceite documental atual; restam 53 revisões/aplicabilidades, não 53 novos textos. O próximo conjunto mínimo é LLM Turns, LLM Providers e depois seus contratos L2.
+4. Reutilizar provas válidas de S2–S5 e resolver apenas as lacunas atuais. S2 já tem 131 testes (11 de browser), S4 tem 78 testes, e o escopo histórico S5 isolado de 29/11 terminou com 82/82 bindings/readbacks, quatro consumidores e manutenção aprovados. Não repetir essa qualificação S5 concluída; conferir deltas e custódia atuais separadamente. [Mapa finito com fontes e limites](parallel-maintenance-s1/resume-1324/remaining-work-map.json).
 
 O bloco 1 e a correção 02 do bloco 2 preservam seus alcances anteriores: dez PASS originais, três novos PASS corretivos e V1 com complemento aceito, sem alegar catorze PASS sob um único candidato novo. Os 190 corpos recuperados e 51 obrigações não são percentuais nem uma lista nova de trabalho.
 

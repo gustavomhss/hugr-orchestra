@@ -1,0 +1,29 @@
+{
+  "schema": "genesis.control-invoker-static-review/v1",
+  "reviewer": "/root/find_g1",
+  "coordinator_transcription": true,
+  "script": {
+    "path": "current-unit-controls-v2.ts",
+    "bytes": 30936,
+    "sha256": "4ce70fc1875d3680c46fbde4af15b7645d7719f5233c9ba833825703fa03b445"
+  },
+  "plan_sha256": "d2b47fd235a54a8287aae33ca1f5afc64b3057fd4ed1ae134666d95ea0077251",
+  "finding": "No concrete actionable error found by the technical agent in this bounded static review",
+  "checked": [
+    "Exact historical-to-v2 diff and file identities",
+    "Prepared candidate, actual admission emission, manifest/generation and bound control-plan identities",
+    "Three direct README readers and four affected entries",
+    "snapshot.captured includes every candidate observation in runtime6bbb",
+    "Seventeen prospective read attempts, one index and five preparations; generation-policy mismatch is refused before debit",
+    "MAINT-NEGATIVE has three debit-capable reads; independent consumer has two reads and one index",
+    "Recorded recipe invocations and exact lists reject duplicates",
+    "Temporary README, symlink, CAS, policy, projection and manifest faults restore in finally blocks",
+    "Same-candidate independent selection actually occurs while baseline README differs",
+    "Original M5 remains unmet and new cases remain separately attributed"
+  ],
+  "tests_or_product_executed": false,
+  "current_judge_opinions_read": false,
+  "reserved_oracles_read": false,
+  "native_binding_or_semantic_acceptance": false,
+  "remaining": "CI execution and both exact independent native admission decisions; this technical check is not a substitute."
+}

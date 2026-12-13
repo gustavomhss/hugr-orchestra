@@ -1,0 +1,19 @@
+{
+  "schema": "genesis.repository-guard-receipt/v1",
+  "workflow_commit": "5ba2a2e7311c981f99d4bb2f16f735e59e86ccca",
+  "checked_out_commit": "6bbb5dfb61d003b88ae5414a37605b442e95ece9",
+  "checkout_identity_verified_in_job_log": true,
+  "run_id": 49065906357,
+  "job_id": 150928046904,
+  "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/49065906357",
+  "conclusion": "success",
+  "base_commit": "9cd58c69e8b8f522cdb3ed581cd7a3e9dfa0407f",
+  "engine_source": "origin/dev",
+  "rules": 78,
+  "changed_paths": 1488,
+  "gate_findings": 0,
+  "warning_findings": 8,
+  "errors": 0,
+  "waivers": [],
+  "scope": "The workflow explicitly checked out the exact qualified runtime source commit. No later campaign checkpoint, native candidate admission, consumer or global acceptance is implied."
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "genesis.membership-preparation-state/v1",
+  "phase": "PREPARATION_COMPLETE_REVIEW_REQUIRED",
+  "started_utc": "2026-12-13T04:39:21.437981+00:00",
+  "run_id": "49067655665",
+  "run_attempt": "1",
+  "control_commit": "75e7876de4a200244b5fdacf51a207aadac7fb32",
+  "commands": [
+    {
+      "label": "control-head",
+      "receipt": "operations/01-control-head/receipt.json"
+    },
+    {
+      "label": "node-version",
+      "receipt": "operations/02-node-version/receipt.json"
+    },
+    {
+      "label": "bun-version",
+      "receipt": "operations/03-bun-version/receipt.json"
+    },
+    {
+      "label": "runtime-identity-before",
+      "receipt": "operations/04-runtime-identity-before/receipt.json"
+    },
+    {
+      "label": "source-head",
+      "receipt": "operations/05-source-head/receipt.json"
+    },
+    {
+      "label": "native-v1-prepare",
+      "receipt": "operations/06-native-v1-prepare/receipt.json"
+    },
+    {
+      "label": "baseline-head",
+      "receipt": "operations/07-baseline-head/receipt.json"
+    },
+    {
+      "label": "native-v2-prepare",
+      "receipt": "operations/08-native-v2-prepare/receipt.json"
+    },
+    {
+      "label": "runtime-identity-after",
+      "receipt": "operations/09-runtime-identity-after/receipt.json"
+    }
+  ],
+  "automatic_retry": false,
+  "native_admission": "NOT_RUN",
+  "native_consumption": "NOT_RUN",
+  "generation": "NOT_ASSIGNED",
+  "target_prepared": false,
+  "production_activation": false,
+  "global_acceptance": false,
+  "updated_utc": "2026-12-13T04:39:49.720298+00:00",
+  "unit_device": 64512,
+  "unit_inode": 5015323,
+  "finished_utc": "2026-12-13T04:39:55.019944+00:00",
+  "failures": [],
+  "preparation_complete": true
+}

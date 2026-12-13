@@ -1,0 +1,125 @@
+{
+  "schema": "genesis.s1-documentary-release/v1",
+  "execution": "1324cbe454b9",
+  "coordinator": "/root",
+  "reviewers": [
+    "/root/resume_j1",
+    "/root/resume_j2"
+  ],
+  "source_C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "protocol": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+  "unit": "s1.subslice04.maintenance",
+  "body": {
+    "path": "s1-next/l4/r1/body-maintenance-r1.md",
+    "bytes": 15964,
+    "sha256": "05ea1ceb9843d7892c76255cb268728d5e042a18f5209b75a3796a9e01226537"
+  },
+  "decision": "PAIRED_DOCUMENTARY_PASS",
+  "required_findings_open": [],
+  "criteria_local_pass": 20,
+  "criteria_final_hold": [
+    "CC-2"
+  ],
+  "initial_responses": [
+    {
+      "path": "reviews/l4-j1-original.md",
+      "bytes": 9637,
+      "sha256": "8193450bd619cfe4ffabb5ae226b39e4bc5ff178e2928c970e38222c8d826e91"
+    },
+    {
+      "path": "reviews/l4-j2-original.md",
+      "bytes": 9291,
+      "sha256": "5bd6565f7c18a85119f6a089a0871025ff613d32e04885f067b89e371d12fd40"
+    }
+  ],
+  "initial_j2_decision_preserved": "REQUEST_EVIDENCE: J2-L4-E1 and J2-L4-E2",
+  "supplement": {
+    "path": "s1-next/l4/supplement-01/evidence.md",
+    "bytes": 10682,
+    "sha256": "93d435bb6828fafe11ca12f5f1ab8194332852c9971565e7d85877f5372fa4a2"
+  },
+  "supplemental_responses": [
+    {
+      "path": "reviews/l4-j1-supplement-01.md",
+      "bytes": 2985,
+      "sha256": "131ab6f431d76702b590e9772cec271ddfd3e9836a973508a3f928c0cd09d854"
+    },
+    {
+      "path": "reviews/l4-j2-supplement-01.md",
+      "bytes": 7364,
+      "sha256": "4c20675175fe2a6a4e5825569060b3e1f7ea2eadbea9df6f2de5c1dc76a15b7f"
+    }
+  ],
+  "finding_disposition": {
+    "J2-L4-E1": "Closed by J2's actual supplemental response: exact public API signatures, selection guards and maxBytes behavior are statically supported. No observed runtime execution inferred.",
+    "J2-L4-E2": "Closed by J2's actual supplemental response: the 22 case IDs and fixed read limits match the public contract. No observed consumption or budget reset inferred."
+  },
+  "packet": {
+    "path": "s1-next/l4/r1/review-packet.md",
+    "bytes": 43892,
+    "sha256": "aa94fb2acfc0e53064bfb2777d538557033e42ed0d07625b9faf44ae7205003f"
+  },
+  "parts": [
+    {
+      "path": "s1-next/l4/r1/dispatch/messages/part-01.txt",
+      "bytes": 9762,
+      "sha256": "47e49005b902e14a5d19665031de36ee5b083cb3d9a18338767cc4197f57a66f"
+    },
+    {
+      "path": "s1-next/l4/r1/dispatch/messages/part-02.txt",
+      "bytes": 9846,
+      "sha256": "58abf65ba495ba4954c1062e7ea72f93fae89a6af5fe1b329e471faf109ae428"
+    },
+    {
+      "path": "s1-next/l4/r1/dispatch/messages/part-03.txt",
+      "bytes": 9605,
+      "sha256": "27832201dd80a3f87dbe4b15138ea4d5e33375ffb3100d2f783e3553a5a1955f"
+    },
+    {
+      "path": "s1-next/l4/r1/dispatch/messages/part-04.txt",
+      "bytes": 9901,
+      "sha256": "544320567542410a6df8152135b25087e9afe9badd3352ba813a297ced89d844"
+    },
+    {
+      "path": "s1-next/l4/r1/dispatch/messages/part-05.txt",
+      "bytes": 4778,
+      "sha256": "2678ebfd0cfd8cc0da38ed236e8f40dadc28c4cfb164ff9c7fbe614f7e629381"
+    }
+  ],
+  "transmission": {
+    "path": "s1-next/l4/transmission-receipt-r1.json",
+    "bytes": 11358,
+    "sha256": "ed36afd55cb21e7fe74ccf5cd0a9e6162b585bc285392badea609a368c85a8cc"
+  },
+  "supplement_transmission": {
+    "path": "s1-next/l4/supplement-01-transmission-receipt.json",
+    "bytes": 2858,
+    "sha256": "2eb146a8cb2f794ae2e066ed26b4fb8edd1649db0c3328ccef6e0d186d40aef6"
+  },
+  "read_mode": "Literal public packet and supplement delivered in messages. Reviewers did not open files or run tools for L4. Hash verification belongs to ROOT, not the judges.",
+  "response_preservation": "Actual collaboration responses transcribed with a terminal LF. Hashes identify preserved text bytes, not provider payload attestation. Original REQUEST_EVIDENCE and later closure both retained.",
+  "predecessors": {
+    "core_and_l2": {
+      "path": "reviews/release.json",
+      "bytes": 4417,
+      "sha256": "4e50f100d0fd642fd08f87442a0c83253393b7f740c9ee9dc4ec7a323888de47"
+    },
+    "l3": {
+      "path": "reviews/l3-release.json",
+      "bytes": 4124,
+      "sha256": "f91956485b2ca5fab780b11df4a62277f1cb21718178f50e6a5f99e323533855"
+    },
+    "seven_exact_dependencies": {
+      "path": "s1-next/l4/r1/predecessor-reconciliation.json",
+      "bytes": 19549,
+      "sha256": "74fc42190136e84191b29b58f6910d2152074f726c0381cdbdbde73f1bfa4abf"
+    }
+  },
+  "limits": [
+    "Documentary acceptance only",
+    "No native preparation, binding, admission or consumer result for this L4 body",
+    "Historical M0/M1 failures and the unmet original M5 remain recorded without reclassification",
+    "All operational and superior holds remain; CC-2 remains HOLD",
+    "No production activation, global acceptance, PR or merge"
+  ]
+}

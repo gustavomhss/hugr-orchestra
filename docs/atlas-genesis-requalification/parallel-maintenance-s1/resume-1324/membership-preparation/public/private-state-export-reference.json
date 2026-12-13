@@ -1,0 +1,13 @@
+{
+  "path": "private/prepared-unit-state.tar.gz",
+  "bytes": 16887305,
+  "sha256": "7092e3d0f5a5c2e67925f4ccb8ad7691e22c4d35c88e49c5f0b5c542b7d030ba",
+  "classification": "custodied source/CAS for principal; not reviewer packet; contains original oracle payloads",
+  "cas_only_by_root": {
+    "source": true,
+    "baseline": true
+  },
+  "source_and_baseline_cas_only": true,
+  "target_exists": false,
+  "descriptor_policy_projection_budget_created": false
+}
