@@ -1,0 +1,120 @@
+{
+  "schema": "genesis.merge-maintenance-delta/v1",
+  "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+  "patches": [
+    {
+      "key": "s2.l1.app-session",
+      "base": {
+        "commit": "995a9d3315889cf559d142bb8bfad8452aed2170",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-06/bodies/s2.l1.app-session.md",
+        "git_blob": "92cbcb9b00fdc01be7b2a9eb7be0ade83b2048cd"
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        1977
+      ],
+      "anchor": "## Navigation, settings and feature-family disposition",
+      "patch": "**Claim-level maintenance — #1977, current dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** Inbox remains installation-scoped storage; the selected project scopes Board projection and handoff, not the identity of all messages. Clearing source/query resets confirmation and restores search focus without changing kind/view. Compact-reader focus is guarded by the selected item and connected workspace; Back restores the original visible row or search. List reads abort on directory/revision cleanup, and source-account loading, unavailable, disconnected and failed states remain distinct. Mutations retain their own API/authority and preview does not establish a real effect. Meeting list search debounces 250 ms; source/query/person/refresh changes increment a request generation, cancel the old page and reset its cursor. Only a non-aborted current generation can append; prior item IDs are deduplicated and pending/unapplied queries are not shown as current results. List pagination failure is separate from the initial read. Cockpit restores focus by surviving row identity, clears disappeared pending keys and does not override later focus elsewhere. Board sheet cleanup restores its connected opener only when it still owns focus or body owns focus. These are UI lifecycle and accessibility changes, not changes to backend approval, session or external provider authority.\n\nPinned current sources: [packages/app-shell/src/orchestra/chapters/inbox/inbox.tsx](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/app-shell/src/orchestra/chapters/inbox/inbox.tsx); [packages/app-shell/src/orchestra/chapters/inbox/controls.tsx](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/app-shell/src/orchestra/chapters/inbox/controls.tsx); [packages/app-shell/src/orchestra/chapters/flight-engineer/meetings.tsx](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/app-shell/src/orchestra/chapters/flight-engineer/meetings.tsx); [packages/app-shell/src/pages/session/orchestra-cockpit-list.tsx](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/app-shell/src/pages/session/orchestra-cockpit-list.tsx); [packages/app-shell/src/orchestra/chapters/board/sheet.tsx](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/app-shell/src/orchestra/chapters/board/sheet.tsx). Original integrated evidence [48239404389](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48239404389) remains at its exact candidate; no new product test or semantic vote.\n\n",
+      "output": "bodies/s2.l1.app-session.md",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/orchestra/chapters/inbox/inbox.tsx",
+          "git_blob": "034afd747a6f7ada8f4a3c03615b301f84d4d130"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/orchestra/chapters/inbox/controls.tsx",
+          "git_blob": "d145f8ad867238be483b633e6063627534befb4e"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/orchestra/chapters/flight-engineer/meetings.tsx",
+          "git_blob": "1a7e8d40c5c5159fbdb27f94e466c09fd8da7cbe"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/pages/session/orchestra-cockpit-list.tsx",
+          "git_blob": "840eda5a2d32151825ebc5a15db1219edddc6ee5"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/orchestra/chapters/board/sheet.tsx",
+          "git_blob": "2407a9aab6d197c47df969d1af33f90f7516fca2"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s2.l1.design-tui",
+      "base": {
+        "commit": "995a9d3315889cf559d142bb8bfad8452aed2170",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-02/bodies/s2.l1.design-tui.md",
+        "git_blob": "adbc3aaf4492a44395b337a403197c6ca004847b"
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        1977
+      ],
+      "anchor": "## Generation, assets and source ownership",
+      "patch": "**Claim-level maintenance — #1977, current dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** Browser close controls honor the caller's key handler first and ignore prevented, disabled, composing, repeated, or descendant-origin activations. Enter/Space on the enabled focused close control triggers the existing click path once, and key/mouse propagation is contained. Attachment cards advertise button role and tab stop only when clickable with a handler; Enter/Space is accepted on the card itself, not a nested control or repeating key. Authored text direction, technical identifiers, keyboard containment, visible focus and empty/loading/error presentation are meaningful interaction contracts; canonical palettes and style changes are not new backend permissions or a TUI protocol change.\n\nPinned current sources: [packages/ui/src/v2/components/tabs-v2.tsx](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/ui/src/v2/components/tabs-v2.tsx); [packages/session-ui/src/v2/components/attachment-card-v2.tsx](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/session-ui/src/v2/components/attachment-card-v2.tsx). Original integrated evidence [48239404389](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48239404389) remains at its exact candidate; no new product test or semantic vote.\n\n",
+      "output": "bodies/s2.l1.design-tui.md",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/ui/src/v2/components/tabs-v2.tsx",
+          "git_blob": "a6b2bd763489a5e76b0302162344e502ba23e9c9"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/session-ui/src/v2/components/attachment-card-v2.tsx",
+          "git_blob": "cc2d5b0430d60b3ecc15287a908c6d7f5f28c0e4"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s3-l1-relay",
+      "base": {
+        "commit": "995a9d3315889cf559d142bb8bfad8452aed2170",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-05/bodies/s3-l1-relay.md",
+        "git_blob": "eacd081a7f1dcd5befd179c85fb86d443cef6d34"
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        1977
+      ],
+      "anchor": "## 7. Integrações externas e evidência preservada",
+      "patch": "**Claim-level maintenance — #1977, current dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** A apresentação de authoring possui uma fronteira de interação própria: o combobox filtra entradas, restringe a navegação a opções habilitadas e limita o índice quando o conjunto muda. Mantém a opção ativa visível ajustando apenas o scroll da lista; Escape limpa busca antes de fechar, Enter não aceita repetição, e fechar restaura foco ao opener ou canvas somente se o drawer ainda possui o foco. O menu de canvas seleciona controles habilitados e mantém navegação por teclado, com fallback ao menu. Selecionar uma opção de authoring não autoriza despacho nem altera por si o contrato de execução; persistência, publicação, aprovação humana e settlement continuam no host/Relay. Reaproveitar os 44 casos da lane Relay no CI de #1977 em seu alcance original.\n\nPinned current sources: [packages/app-shell/src/orchestra/relay/add-panel.tsx](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/app-shell/src/orchestra/relay/add-panel.tsx); [packages/app-shell/src/orchestra/relay/canvas-menu.tsx](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/app-shell/src/orchestra/relay/canvas-menu.tsx). Original integrated evidence [48239404389](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48239404389) remains at its exact candidate; no new product test or semantic vote.\n\n",
+      "output": "bodies/s3-l1-relay.md",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/orchestra/relay/add-panel.tsx",
+          "git_blob": "173f75e04c76b56606fb8d51d13b9d904f09889b"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/orchestra/relay/canvas-menu.tsx",
+          "git_blob": "4e039c487d8b4da69078f92ded91c9cb709dccbe"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    }
+  ],
+  "scope_routing": "scope-routing.json",
+  "source_pins": 9,
+  "prior_event_count": 52,
+  "current_event_count": 55,
+  "distinct_text_successors": 31,
+  "semantic_review": "NOT_ISSUED",
+  "native_binding": "NOT_RUN",
+  "publication": false,
+  "cursor_advanced": false
+}
