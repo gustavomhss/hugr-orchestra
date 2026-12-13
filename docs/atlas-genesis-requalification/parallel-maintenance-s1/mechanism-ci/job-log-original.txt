@@ -1,0 +1,355 @@
+﻿2026-12-13T01:02:51.1015201Z Current runner version: '2.338.2'
+2026-12-13T01:02:51.1040543Z ##[group]Runner Image Provisioner
+2026-12-13T01:02:51.1041389Z Hosted Compute Agent
+2026-12-13T01:02:51.1042012Z Version: 20261111.635
+2026-12-13T01:02:51.1042646Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-13T01:02:51.1043358Z Build Date: 2026-11-11T01:49:01Z
+2026-12-13T01:02:51.1044031Z Worker ID: {c00d47c5-55ef-44d0-9698-098ee5ece45f}
+2026-12-13T01:02:51.1044685Z Region: us-east-1
+2026-12-13T01:02:51.1045297Z Cloud: AWS
+2026-12-13T01:02:51.1045789Z ##[endgroup]
+2026-12-13T01:02:51.1047577Z ##[group]Operating System
+2026-12-13T01:02:51.1048207Z Ubuntu
+2026-12-13T01:02:51.1048673Z 24.04.5
+2026-12-13T01:02:51.1049185Z LTS
+2026-12-13T01:02:51.1049689Z ##[endgroup]
+2026-12-13T01:02:51.1050201Z ##[group]Runner Image
+2026-12-13T01:02:51.1050778Z Image: ubuntu-24.04
+2026-12-13T01:02:51.1051337Z Version: 20261129.29.1
+2026-12-13T01:02:51.1052596Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-13T01:02:51.1054125Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-13T01:02:51.1055086Z ##[endgroup]
+2026-12-13T01:02:51.1056486Z ##[group]GITHUB_TOKEN Permissions
+2026-12-13T01:02:51.1058716Z Actions: read
+2026-12-13T01:02:51.1059338Z Contents: read
+2026-12-13T01:02:51.1059893Z Metadata: read
+2026-12-13T01:02:51.1060399Z ##[endgroup]
+2026-12-13T01:02:51.1062653Z Secret source: Actions
+2026-12-13T01:02:51.1063522Z Cache mode: write
+2026-12-13T01:02:51.1064252Z Prepare workflow directory
+2026-12-13T01:02:51.1387332Z Prepare all required actions
+2026-12-13T01:02:51.1459750Z Getting action download info
+2026-12-13T01:02:51.4091250Z Download action repository 'actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5' (SHA:34e114876b0b11c390a56381ad16ebd13914f8d5)
+2026-12-13T01:02:53.2601435Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-13T01:02:53.4547160Z Download action repository 'actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+2026-12-13T01:02:53.5721836Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-13T01:02:54.0251459Z Complete job name: Missing V2 mechanisms on pinned runtime
+2026-12-13T01:02:54.1100495Z ##[group]Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+2026-12-13T01:02:54.1102920Z with:
+2026-12-13T01:02:54.1103891Z   fetch-depth: 1
+2026-12-13T01:02:54.1104966Z   repository: gustavomhss/hugr-orchestra
+2026-12-13T01:02:54.1114731Z   token: ***
+2026-12-13T01:02:54.1115828Z   ssh-strict: true
+2026-12-13T01:02:54.1117063Z   ssh-user: git
+2026-12-13T01:02:54.1118122Z   persist-credentials: true
+2026-12-13T01:02:54.1119340Z   clean: true
+2026-12-13T01:02:54.1120401Z   sparse-checkout-cone-mode: true
+2026-12-13T01:02:54.1121618Z   fetch-tags: false
+2026-12-13T01:02:54.1122697Z   show-progress: true
+2026-12-13T01:02:54.1123748Z   lfs: false
+2026-12-13T01:02:54.1124772Z   submodules: false
+2026-12-13T01:02:54.1125807Z   set-safe-directory: true
+2026-12-13T01:02:54.1127864Z ##[endgroup]
+2026-12-13T01:02:57.7209903Z Syncing repository: gustavomhss/hugr-orchestra
+2026-12-13T01:02:57.7211213Z ##[group]Getting Git version info
+2026-12-13T01:02:57.7211774Z Working directory is '/home/runner/work/hugr-orchestra/hugr-orchestra'
+2026-12-13T01:02:57.7212544Z [command]/usr/bin/git version
+2026-12-13T01:02:57.9807022Z git version 2.56.1
+2026-12-13T01:02:57.9820913Z ##[endgroup]
+2026-12-13T01:02:57.9832879Z Temporarily overriding HOME='/home/runner/work/_temp/5531418a-9fd1-42ae-8a5c-aaca8c05c8be' before making global git config changes
+2026-12-13T01:02:57.9833907Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T01:02:57.9837501Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hugr-orchestra/hugr-orchestra
+2026-12-13T01:02:58.0293090Z Deleting the contents of '/home/runner/work/hugr-orchestra/hugr-orchestra'
+2026-12-13T01:02:58.0295722Z ##[group]Initializing the repository
+2026-12-13T01:02:58.0300412Z [command]/usr/bin/git init /home/runner/work/hugr-orchestra/hugr-orchestra
+2026-12-13T01:02:58.1548753Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-13T01:02:58.1549758Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-13T01:02:58.1550394Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-13T01:02:58.1550962Z hint: call:
+2026-12-13T01:02:58.1551234Z hint:
+2026-12-13T01:02:58.1551629Z hint: 	git config --global init.defaultBranch <name>
+2026-12-13T01:02:58.1552087Z hint:
+2026-12-13T01:02:58.1552480Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-13T01:02:58.1553087Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-13T01:02:58.1553620Z hint:
+2026-12-13T01:02:58.1553937Z hint: 	git branch -m <name>
+2026-12-13T01:02:58.1554312Z hint:
+2026-12-13T01:02:58.1554735Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-13T01:02:58.1555508Z Initialized empty Git repository in /home/runner/work/hugr-orchestra/hugr-orchestra/.git/
+2026-12-13T01:02:58.1563990Z [command]/usr/bin/git remote add origin https://github.com/gustavomhss/hugr-orchestra
+2026-12-13T01:02:58.1609544Z ##[endgroup]
+2026-12-13T01:02:58.1610116Z ##[group]Disabling automatic garbage collection
+2026-12-13T01:02:58.1613785Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-13T01:02:58.1637397Z ##[endgroup]
+2026-12-13T01:02:58.1638015Z ##[group]Setting up auth
+2026-12-13T01:02:58.1642894Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T01:02:58.1672113Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T01:02:58.5543858Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T01:02:58.5569743Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T01:02:58.5722484Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T01:02:58.5746577Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T01:02:58.5897555Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-13T01:02:58.5924056Z ##[endgroup]
+2026-12-13T01:02:58.5924472Z ##[group]Fetching the repository
+2026-12-13T01:02:58.5933178Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +e5ca77a8c494f9c3fe18b5c2e9b32c80fe4ffadb:refs/remotes/origin/genesis-maintenance-ci
+2026-12-13T01:03:05.1981088Z From https://github.com/gustavomhss/hugr-orchestra
+2026-12-13T01:03:05.1981795Z  * [new ref]           e5ca77a8c494f9c3fe18b5c2e9b32c80fe4ffadb -> origin/genesis-maintenance-ci
+2026-12-13T01:03:05.1984734Z ##[endgroup]
+2026-12-13T01:03:05.1985376Z ##[group]Determining the checkout info
+2026-12-13T01:03:05.1987603Z ##[endgroup]
+2026-12-13T01:03:05.2002559Z [command]/usr/bin/git sparse-checkout disable
+2026-12-13T01:03:05.2065895Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-13T01:03:05.2088952Z ##[group]Checking out the ref
+2026-12-13T01:03:05.2092894Z [command]/usr/bin/git checkout --progress --force -B genesis-maintenance-ci refs/remotes/origin/genesis-maintenance-ci
+2026-12-13T01:03:06.2356166Z Updating files:  49% (11677/23610)
+2026-12-13T01:03:06.2444034Z Updating files:  50% (11805/23610)
+2026-12-13T01:03:06.2522485Z Updating files:  51% (12042/23610)
+2026-12-13T01:03:06.2639207Z Updating files:  52% (12278/23610)
+2026-12-13T01:03:06.2698353Z Updating files:  53% (12514/23610)
+2026-12-13T01:03:06.2817058Z Updating files:  54% (12750/23610)
+2026-12-13T01:03:06.2878417Z Updating files:  55% (12986/23610)
+2026-12-13T01:03:06.2933055Z Updating files:  56% (13222/23610)
+2026-12-13T01:03:06.2985685Z Updating files:  57% (13458/23610)
+2026-12-13T01:03:06.3041557Z Updating files:  58% (13694/23610)
+2026-12-13T01:03:06.3119067Z Updating files:  59% (13930/23610)
+2026-12-13T01:03:06.3174685Z Updating files:  60% (14166/23610)
+2026-12-13T01:03:06.3226693Z Updating files:  61% (14403/23610)
+2026-12-13T01:03:06.3286827Z Updating files:  62% (14639/23610)
+2026-12-13T01:03:06.3344346Z Updating files:  63% (14875/23610)
+2026-12-13T01:03:06.3386680Z Updating files:  64% (15111/23610)
+2026-12-13T01:03:06.3497843Z Updating files:  65% (15347/23610)
+2026-12-13T01:03:06.3628518Z Updating files:  66% (15583/23610)
+2026-12-13T01:03:06.4538657Z Updating files:  67% (15819/23610)
+2026-12-13T01:03:06.4646561Z Updating files:  68% (16055/23610)
+2026-12-13T01:03:06.4811660Z Updating files:  69% (16291/23610)
+2026-12-13T01:03:06.4949551Z Updating files:  70% (16527/23610)
+2026-12-13T01:03:06.5053768Z Updating files:  71% (16764/23610)
+2026-12-13T01:03:06.5142923Z Updating files:  72% (17000/23610)
+2026-12-13T01:03:06.5255072Z Updating files:  73% (17236/23610)
+2026-12-13T01:03:06.5321730Z Updating files:  74% (17472/23610)
+2026-12-13T01:03:06.5411737Z Updating files:  75% (17708/23610)
+2026-12-13T01:03:06.5514517Z Updating files:  76% (17944/23610)
+2026-12-13T01:03:06.5607593Z Updating files:  77% (18180/23610)
+2026-12-13T01:03:06.5671513Z Updating files:  78% (18416/23610)
+2026-12-13T01:03:06.5753032Z Updating files:  79% (18652/23610)
+2026-12-13T01:03:06.5844732Z Updating files:  80% (18888/23610)
+2026-12-13T01:03:06.5935673Z Updating files:  81% (19125/23610)
+2026-12-13T01:03:06.6050139Z Updating files:  82% (19361/23610)
+2026-12-13T01:03:06.6135195Z Updating files:  83% (19597/23610)
+2026-12-13T01:03:06.6233347Z Updating files:  84% (19833/23610)
+2026-12-13T01:03:06.6347708Z Updating files:  85% (20069/23610)
+2026-12-13T01:03:06.6431191Z Updating files:  86% (20305/23610)
+2026-12-13T01:03:06.6492515Z Updating files:  87% (20541/23610)
+2026-12-13T01:03:06.6573847Z Updating files:  88% (20777/23610)
+2026-12-13T01:03:06.6651852Z Updating files:  89% (21013/23610)
+2026-12-13T01:03:06.6727745Z Updating files:  90% (21249/23610)
+2026-12-13T01:03:06.6840630Z Updating files:  91% (21486/23610)
+2026-12-13T01:03:06.6886985Z Updating files:  92% (21722/23610)
+2026-12-13T01:03:06.6930818Z Updating files:  93% (21958/23610)
+2026-12-13T01:03:06.6973830Z Updating files:  94% (22194/23610)
+2026-12-13T01:03:06.7019715Z Updating files:  95% (22430/23610)
+2026-12-13T01:03:06.7105546Z Updating files:  96% (22666/23610)
+2026-12-13T01:03:06.7199095Z Updating files:  97% (22902/23610)
+2026-12-13T01:03:06.7271261Z Updating files:  98% (23138/23610)
+2026-12-13T01:03:06.7493402Z Updating files:  99% (23374/23610)
+2026-12-13T01:03:06.7493809Z Updating files: 100% (23610/23610)
+2026-12-13T01:03:06.7494198Z Updating files: 100% (23610/23610), done.
+2026-12-13T01:03:06.7700501Z Switched to a new branch 'genesis-maintenance-ci'
+2026-12-13T01:03:06.7708289Z branch 'genesis-maintenance-ci' set up to track 'origin/genesis-maintenance-ci'.
+2026-12-13T01:03:06.7751739Z ##[endgroup]
+2026-12-13T01:03:06.7794054Z [command]/usr/bin/git log -1 --format=%H
+2026-12-13T01:03:06.7816457Z e5ca77a8c494f9c3fe18b5c2e9b32c80fe4ffadb
+2026-12-13T01:03:06.8014824Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+2026-12-13T01:03:06.8015175Z with:
+2026-12-13T01:03:06.8015391Z   node-version: 24.22.3
+2026-12-13T01:03:06.8015629Z   always-auth: false
+2026-12-13T01:03:06.8015864Z   check-latest: false
+2026-12-13T01:03:06.8017933Z   token: ***
+2026-12-13T01:03:06.8018233Z ##[endgroup]
+2026-12-13T01:03:07.0931966Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+2026-12-13T01:03:07.0937051Z (node:2149) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-13T01:03:07.0937761Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-13T01:03:07.0938774Z ##[group]Environment details
+2026-12-13T01:03:12.0189504Z node: v24.22.3
+2026-12-13T01:03:12.0189833Z npm: 11.19.1
+2026-12-13T01:03:12.0190181Z yarn: 1.22.22
+2026-12-13T01:03:12.0190792Z ##[endgroup]
+2026-12-13T01:03:12.0332222Z ##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+2026-12-13T01:03:12.0332590Z with:
+2026-12-13T01:03:12.0332856Z   name: genesis-evaluation-runtime-linux-x64
+2026-12-13T01:03:12.0333155Z   run-id: 48890248054
+2026-12-13T01:03:12.0335083Z   github-token: ***
+2026-12-13T01:03:12.0335379Z   path: /home/runner/work/_temp/genesis-maintenance/runtime-archive
+2026-12-13T01:03:12.0335708Z   merge-multiple: false
+2026-12-13T01:03:12.0336160Z   repository: gustavomhss/hugr-orchestra
+2026-12-13T01:03:12.0336454Z ##[endgroup]
+2026-12-13T01:03:12.1509240Z Downloading single artifact
+2026-12-13T01:03:12.1573276Z (node:2182) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-13T01:03:12.1574061Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-13T01:03:12.2158535Z (node:2182) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-13T01:03:12.4719928Z Preparing to download the following artifacts:
+2026-12-13T01:03:12.4721242Z - genesis-evaluation-runtime-linux-x64 (ID: 16577141058, Size: 82332412, Expected Digest: sha256:e462cbb86efbcf1f2c58de0c85bc779cf765c8a6590f047d8a03202b5a581b77)
+2026-12-13T01:03:12.4746348Z Downloading artifact '16577141058' from 'gustavomhss/hugr-orchestra'
+2026-12-13T01:03:12.8030048Z Redirecting to blob download url: https://productionresultssa2.blob.core.windows.net/actions-results/4c2f8e7c-a175-870c-87a4-e3f5972ad030/workflow-job-run-dd47041c-45b0-5541-958e-0feb36fc126f/artifacts/a6cdfbdde5e237e0b14b8c84ad91ba248b39d21aefe0663efd67bc7b972d1a62.zip
+2026-12-13T01:03:12.8829726Z (node:2182) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-13T01:03:12.8830874Z Starting download of artifact to: /home/runner/work/_temp/genesis-maintenance/runtime-archive
+2026-12-13T01:03:13.4527185Z SHA256 digest of downloaded artifact is e462cbb86efbcf1f2c58de0c85bc779cf765c8a6590f047d8a03202b5a581b77
+2026-12-13T01:03:13.4528007Z Artifact download completed successfully.
+2026-12-13T01:03:13.4528435Z Total of 1 artifact(s) downloaded
+2026-12-13T01:03:13.4530741Z Download artifact has finished successfully
+2026-12-13T01:03:13.4670481Z ##[group]Run set -euo pipefail
+2026-12-13T01:03:13.4670943Z [36;1mset -euo pipefail[0m
+2026-12-13T01:03:13.4671264Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-13T01:03:13.4671614Z [36;1mtest -z "$(git status --porcelain=v1)"[0m
+2026-12-13T01:03:13.4671974Z [36;1mmkdir -p "$GENESIS_WORK/runtime" "$GENESIS_WORK/results"[0m
+2026-12-13T01:03:13.4672344Z [36;1mcd "$GENESIS_WORK/runtime-archive"[0m
+2026-12-13T01:03:13.4672639Z [36;1msha256sum -c checksums.sha256[0m
+2026-12-13T01:03:13.4672915Z [36;1mpython3 - <<'PYVERIFY'[0m
+2026-12-13T01:03:13.4673189Z [36;1mimport json, os, hashlib[0m
+2026-12-13T01:03:13.4673454Z [36;1mfrom pathlib import Path[0m
+2026-12-13T01:03:13.4673721Z [36;1mroot=Path(os.environ['GENESIS_WORK'])[0m
+2026-12-13T01:03:13.4674112Z [36;1mmeta=json.loads((root/'runtime-archive/runtime-metadata.json').read_text())[0m
+2026-12-13T01:03:13.4674677Z [36;1massert meta['source_revision']=='34da8aa2aa2685324894aa3f8c52cfcf6d525b12'[0m
+2026-12-13T01:03:13.4675173Z [36;1massert meta['bun_sha256']=='a8f9ebd1770ddc8e55dab7a68d4ec1ec1eebf374bb97cc65cf2c3cb373fc6791'[0m
+2026-12-13T01:03:13.4675731Z [36;1massert meta['bun_version']=='1.3.14'[0m
+2026-12-13T01:03:13.4676425Z [36;1m(root/'results/runtime-metadata-original.json').write_bytes((root/'runtime-archive/runtime-metadata.json').read_bytes())[0m
+2026-12-13T01:03:13.4677085Z [36;1mprint(json.dumps({'runtime_source':meta['source_revision'],'source_runtime_run':48890248054,'artifact_id':16577141058}))[0m
+2026-12-13T01:03:13.4677523Z [36;1mPYVERIFY[0m
+2026-12-13T01:03:13.4677871Z [36;1mtar -xzf genesis-evaluation-runtime.tar.gz -C "$GENESIS_WORK/runtime"[0m
+2026-12-13T01:03:13.4678249Z [36;1mchmod +x "$GENESIS_WORK/runtime/bin/bun"[0m
+2026-12-13T01:03:13.4678542Z [36;1mcd "$GENESIS_WORK/runtime/modules/atlas"[0m
+2026-12-13T01:03:13.4679441Z [36;1m"$GENESIS_WORK/runtime/bin/bun" -e 'import { evaluationRuntimeIdentity } from "./packages/adapter-io/src/evaluation-runtime-identity.ts"; await Bun.write(process.env.GENESIS_WORK + "/results/runtime-identity-before.json", JSON.stringify(evaluationRuntimeIdentity(), null, 2) + "\n")'[0m
+2026-12-13T01:03:13.4680291Z [36;1mpython3 - <<'PYIDENTITY'[0m
+2026-12-13T01:03:13.4680535Z [36;1mimport json, os[0m
+2026-12-13T01:03:13.4680827Z [36;1mfrom pathlib import Path[0m
+2026-12-13T01:03:13.4681097Z [36;1mroot=Path(os.environ['GENESIS_WORK'])[0m
+2026-12-13T01:03:13.4681493Z [36;1moriginal=json.loads((root/'runtime-archive/runtime-identity.json').read_text())[0m
+2026-12-13T01:03:13.4681954Z [36;1mobserved=json.loads((root/'results/runtime-identity-before.json').read_text())[0m
+2026-12-13T01:03:13.4682370Z [36;1massert original==observed, 'restored runtime identity differs'[0m
+2026-12-13T01:03:13.4682986Z [36;1mprint(json.dumps({'runtime_identity_equal':True,'entries':len(observed)}))[0m
+2026-12-13T01:03:13.4683379Z [36;1mPYIDENTITY[0m
+2026-12-13T01:03:14.3266435Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-13T01:03:14.3266835Z env:
+2026-12-13T01:03:14.3267114Z   GENESIS_WORK: /home/runner/work/_temp/genesis-maintenance
+2026-12-13T01:03:14.3267447Z ##[endgroup]
+2026-12-13T01:03:14.9281096Z genesis-evaluation-runtime.tar.gz: OK
+2026-12-13T01:03:14.9281510Z runtime-identity.json: OK
+2026-12-13T01:03:14.9281813Z runtime-metadata.json: OK
+2026-12-13T01:03:14.9478062Z {"runtime_source": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12", "source_runtime_run": 48890248054, "artifact_id": 16577141058}
+2026-12-13T01:03:16.5284887Z {"runtime_identity_equal": true, "entries": 1172}
+2026-12-13T01:03:16.5352648Z ##[group]Run set -euo pipefail
+2026-12-13T01:03:16.5353039Z [36;1mset -euo pipefail[0m
+2026-12-13T01:03:16.5353667Z [36;1mexport GENESIS_CONTROL_SOURCE="$GITHUB_WORKSPACE/docs/atlas-genesis-requalification/parallel-maintenance-s1/mechanism-ci/evaluation-v2-maintenance.test.ts"[0m
+2026-12-13T01:03:16.5354275Z [36;1mpython3 - <<'PYHASH'[0m
+2026-12-13T01:03:16.5354560Z [36;1mfrom pathlib import Path[0m
+2026-12-13T01:03:16.5354837Z [36;1mimport hashlib, json, os, shutil[0m
+2026-12-13T01:03:16.5355147Z [36;1msource=Path(os.environ['GENESIS_CONTROL_SOURCE'])[0m
+2026-12-13T01:03:16.5355606Z [36;1mexpected='71323b6efc3271286bfee9a5338937d897bb3e4b254eed2aaddd6e13da8a1684'[0m
+2026-12-13T01:03:16.5356252Z [36;1massert hashlib.sha256(source.read_bytes()).hexdigest()==expected[0m
+2026-12-13T01:03:16.5356800Z [36;1mtarget=Path(os.environ['GENESIS_WORK'])/'runtime/modules/atlas/packages/adapter-io/test/evaluation-v2-maintenance.test.ts'[0m
+2026-12-13T01:03:16.5357407Z [36;1massert not target.exists()[0m
+2026-12-13T01:03:16.5357675Z [36;1mshutil.copyfile(source,target)[0m
+2026-12-13T01:03:16.5358183Z [36;1mprint(json.dumps({'fixture_only':True,'test_sha256':expected,'campaign_admission':False,'campaign_consumers':False}))[0m
+2026-12-13T01:03:16.5358612Z [36;1mPYHASH[0m
+2026-12-13T01:03:16.5358857Z [36;1mcd "$GENESIS_WORK/runtime/modules/atlas"[0m
+2026-12-13T01:03:16.5359579Z [36;1mnode node_modules/vitest/vitest.mjs run packages/adapter-io/test/evaluation-v2-maintenance.test.ts --reporter=verbose --reporter=json --outputFile="$GENESIS_WORK/results/vitest.json" 2>&1 | tee "$GENESIS_WORK/results/vitest.log"[0m
+2026-12-13T01:03:16.5389463Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-13T01:03:16.5389792Z env:
+2026-12-13T01:03:16.5390121Z   GENESIS_WORK: /home/runner/work/_temp/genesis-maintenance
+2026-12-13T01:03:16.5390451Z ##[endgroup]
+2026-12-13T01:03:16.5644079Z {"fixture_only": true, "test_sha256": "71323b6efc3271286bfee9a5338937d897bb3e4b254eed2aaddd6e13da8a1684", "campaign_admission": false, "campaign_consumers": false}
+2026-12-13T01:03:16.8685759Z 
+2026-12-13T01:03:16.8689024Z [1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/runner/work/_temp/genesis-maintenance/runtime/modules/atlas[39m
+2026-12-13T01:03:16.8689818Z 
+2026-12-13T01:03:18.1732551Z  [32m✓[39m packages/adapter-io/test/evaluation-v2-maintenance.test.ts[2m > [22mV2 maintenance missing mechanisms — fixture-only Linux CI[2m > [22mG1 source edit executes A/B while independent C only navigates A[33m 649[2mms[22m[39m
+2026-12-13T01:03:18.4527254Z  [32m✓[39m packages/adapter-io/test/evaluation-v2-maintenance.test.ts[2m > [22mV2 maintenance missing mechanisms — fixture-only Linux CI[2m > [22mG2 equal-body authority change cannot stop at body equality[32m 278[2mms[22m[39m
+2026-12-13T01:03:18.6371448Z  [32m✓[39m packages/adapter-io/test/evaluation-v2-maintenance.test.ts[2m > [22mV2 maintenance missing mechanisms — fixture-only Linux CI[2m > [22mG2 equal-body gaps change cannot stop at body equality[32m 280[2mms[22m[39m
+2026-12-13T01:03:18.9889107Z  [32m✓[39m packages/adapter-io/test/evaluation-v2-maintenance.test.ts[2m > [22mV2 maintenance missing mechanisms — fixture-only Linux CI[2m > [22mG2 equal-body blocked change cannot stop at body equality[32m 184[2mms[22m[39m
+2026-12-13T01:03:19.2690540Z  [32m✓[39m packages/adapter-io/test/evaluation-v2-maintenance.test.ts[2m > [22mV2 maintenance missing mechanisms — fixture-only Linux CI[2m > [22mG2 receipt refresh with unchanged complete result calls A and stops B[33m 352[2mms[22m[39m
+2026-12-13T01:03:19.5498600Z  [32m✓[39m packages/adapter-io/test/evaluation-v2-maintenance.test.ts[2m > [22mV2 maintenance missing mechanisms — fixture-only Linux CI[2m > [22mG3 real FS/Git optional membership added rebuilds A/B without dropping inputs[32m 280[2mms[22m[39m
+2026-12-13T01:03:19.8179215Z  [32m✓[39m packages/adapter-io/test/evaluation-v2-maintenance.test.ts[2m > [22mV2 maintenance missing mechanisms — fixture-only Linux CI[2m > [22mG3 real FS/Git optional membership removed rebuilds A/B without dropping inputs[32m 281[2mms[22m[39m
+2026-12-13T01:03:20.0910531Z  [32m✓[39m packages/adapter-io/test/evaluation-v2-maintenance.test.ts[2m > [22mV2 maintenance missing mechanisms — fixture-only Linux CI[2m > [22mG3 intent edit explicitly affects and executes A/B[32m 268[2mms[22m[39m
+2026-12-13T01:03:20.2753766Z  [32m✓[39m packages/adapter-io/test/evaluation-v2-maintenance.test.ts[2m > [22mV2 maintenance missing mechanisms — fixture-only Linux CI[2m > [22mG3 recipe edit explicitly affects and executes A/B[32m 273[2mms[22m[39m
+2026-12-13T01:03:20.4639282Z  [32m✓[39m packages/adapter-io/test/evaluation-v2-maintenance.test.ts[2m > [22mV2 maintenance missing mechanisms — fixture-only Linux CI[2m > [22mG4 omitting the existing A edge from B.required holds before reuse[32m 185[2mms[22m[39m
+2026-12-13T01:03:20.4653447Z  [32m✓[39m packages/adapter-io/test/evaluation-v2-maintenance.test.ts[2m > [22mV2 maintenance missing mechanisms — fixture-only Linux CI[2m > [22mG4 omitting a real mandatory intent declaration holds before reuse[32m 188[2mms[22m[39m
+2026-12-13T01:03:20.4681485Z 
+2026-12-13T01:03:20.4694190Z [2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+2026-12-13T01:03:20.4695046Z [2m      Tests [22m [1m[32m11 passed[39m[22m[90m (11)[39m
+2026-12-13T01:03:20.4695621Z [2m   Start at [22m 01:03:16
+2026-12-13T01:03:20.4698085Z [2m   Duration [22m 3.57s[2m (transform 189ms, setup 0ms, import 251ms, tests 3.22s, environment 0ms)[22m
+2026-12-13T01:03:20.4698998Z 
+2026-12-13T01:03:20.4699640Z JSON report written to /home/runner/work/_temp/genesis-maintenance/results/vitest.json
+2026-12-13T01:03:20.4891985Z ##[group]Run set -euo pipefail
+2026-12-13T01:03:20.4892400Z [36;1mset -euo pipefail[0m
+2026-12-13T01:03:20.4892819Z [36;1mcd "$GENESIS_WORK/runtime/modules/atlas/packages/adapter-io"[0m
+2026-12-13T01:03:20.4893534Z [36;1m"$GENESIS_WORK/runtime/bin/bun" run typecheck 2>&1 | tee "$GENESIS_WORK/results/typecheck.log"[0m
+2026-12-13T01:03:20.4934956Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-13T01:03:20.4935414Z env:
+2026-12-13T01:03:20.4935821Z   GENESIS_WORK: /home/runner/work/_temp/genesis-maintenance
+2026-12-13T01:03:20.4936462Z ##[endgroup]
+2026-12-13T01:03:20.5023204Z $ tsc -b
+2026-12-13T01:03:22.1074925Z ##[group]Run set -euo pipefail
+2026-12-13T01:03:22.1075270Z [36;1mset -euo pipefail[0m
+2026-12-13T01:03:22.1075537Z [36;1mcd "$GENESIS_WORK/runtime/modules/atlas"[0m
+2026-12-13T01:03:22.1076654Z [36;1m"$GENESIS_WORK/runtime/bin/bun" -e 'import { evaluationRuntimeIdentity } from "./packages/adapter-io/src/evaluation-runtime-identity.ts"; await Bun.write(process.env.GENESIS_WORK + "/results/runtime-identity-after.json", JSON.stringify(evaluationRuntimeIdentity(), null, 2) + "\n")'[0m
+2026-12-13T01:03:22.1077516Z [36;1mpython3 - <<'PYFINAL'[0m
+2026-12-13T01:03:22.1077817Z [36;1mimport json, os, hashlib, platform, subprocess[0m
+2026-12-13T01:03:22.1078148Z [36;1mfrom pathlib import Path[0m
+2026-12-13T01:03:22.1078424Z [36;1mroot=Path(os.environ['GENESIS_WORK'])[0m
+2026-12-13T01:03:22.1078819Z [36;1mbefore=json.loads((root/'results/runtime-identity-before.json').read_text())[0m
+2026-12-13T01:03:22.1079352Z [36;1mafter=json.loads((root/'results/runtime-identity-after.json').read_text())[0m
+2026-12-13T01:03:22.1079790Z [36;1massert before==after, 'runtime execution tree changed during control run'[0m
+2026-12-13T01:03:22.1080200Z [36;1mresult=json.loads((root/'results/vitest.json').read_text())[0m
+2026-12-13T01:03:22.1080603Z [36;1massert result['success'] and result['numFailedTests']==0[0m
+2026-12-13T01:03:22.1082732Z [36;1mreceipt={'schema':'genesis.v2-maintenance-mechanism-ci/v1','control_commit':os.environ['GITHUB_SHA'],'run_id':os.environ['GITHUB_RUN_ID'],'run_attempt':os.environ['GITHUB_RUN_ATTEMPT'],'source_runtime_revision':'34da8aa2aa2685324894aa3f8c52cfcf6d525b12','source_runtime_run':48890248054,'artifact_id':16577141058,'test_sha256':'71323b6efc3271286bfee9a5338937d897bb3e4b254eed2aaddd6e13da8a1684','node_version':subprocess.check_output(['node','--version'],text=True).strip(),'platform':platform.system(),'tests_passed':result['numPassedTests'],'tests_failed':result['numFailedTests'],'tests_pending':result['numPendingTests'],'runtime_identity_unchanged':True,'fixture_only':True,'scope':'Missing V2 mechanism controls only; not actual campaign votes, current-unit admission, maintenance completion or global acceptance.'}[0m
+2026-12-13T01:03:22.1084823Z [36;1m(root/'results/receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')[0m
+2026-12-13T01:03:22.1085171Z [36;1mprint(json.dumps(receipt))[0m
+2026-12-13T01:03:22.1085409Z [36;1mPYFINAL[0m
+2026-12-13T01:03:22.1112640Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-13T01:03:22.1113027Z env:
+2026-12-13T01:03:22.1113302Z   GENESIS_WORK: /home/runner/work/_temp/genesis-maintenance
+2026-12-13T01:03:22.1113616Z ##[endgroup]
+2026-12-13T01:03:22.2363627Z {"schema": "genesis.v2-maintenance-mechanism-ci/v1", "control_commit": "e5ca77a8c494f9c3fe18b5c2e9b32c80fe4ffadb", "run_id": "49048943709", "run_attempt": "1", "source_runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12", "source_runtime_run": 48890248054, "artifact_id": 16577141058, "test_sha256": "71323b6efc3271286bfee9a5338937d897bb3e4b254eed2aaddd6e13da8a1684", "node_version": "v24.22.3", "platform": "Linux", "tests_passed": 11, "tests_failed": 0, "tests_pending": 0, "runtime_identity_unchanged": true, "fixture_only": true, "scope": "Missing V2 mechanism controls only; not actual campaign votes, current-unit admission, maintenance completion or global acceptance."}
+2026-12-13T01:03:22.2446587Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-13T01:03:22.2446968Z with:
+2026-12-13T01:03:22.2447232Z   name: genesis-v2-maintenance-controls
+2026-12-13T01:03:22.2447555Z   path: /home/runner/work/_temp/genesis-maintenance/results
+2026-12-13T01:03:22.2447856Z   if-no-files-found: error
+2026-12-13T01:03:22.2448138Z   retention-days: 14
+2026-12-13T01:03:22.2448372Z   compression-level: 6
+2026-12-13T01:03:22.2448640Z   overwrite: false
+2026-12-13T01:03:22.2448873Z   include-hidden-files: false
+2026-12-13T01:03:22.2449105Z ##[endgroup]
+2026-12-13T01:03:22.3697461Z (node:2418) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-13T01:03:22.3698669Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-13T01:03:22.3746947Z With the provided path, there will be 7 files uploaded
+2026-12-13T01:03:22.3752071Z Artifact name is valid!
+2026-12-13T01:03:22.3752784Z Root directory input is valid!
+2026-12-13T01:03:22.6891297Z Beginning upload of artifact content to blob storage
+2026-12-13T01:03:22.7182460Z (node:2418) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-13T01:03:22.7534553Z Uploaded bytes 95953
+2026-12-13T01:03:22.7708194Z Finished uploading artifact content to blob storage!
+2026-12-13T01:03:22.7708838Z SHA256 digest of uploaded artifact zip is 05e91cde8c6d978908fd974b110f932c030ffe2ba439352d94456de5c913419a
+2026-12-13T01:03:22.7709500Z Finalizing artifact upload
+2026-12-13T01:03:23.0675549Z Artifact genesis-v2-maintenance-controls.zip successfully finalized. Artifact ID 16648606988
+2026-12-13T01:03:23.0676821Z Artifact genesis-v2-maintenance-controls has been successfully uploaded! Final size is 95953 bytes. Artifact ID is 16648606988
+2026-12-13T01:03:23.0681767Z Artifact download URL: https://github.com/gustavomhss/hugr-orchestra/actions/runs/49048943709/artifacts/16648606988
+2026-12-13T01:03:23.0818404Z Post job cleanup.
+2026-12-13T01:03:23.1731589Z (node:2430) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-13T01:03:23.1732278Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-13T01:03:23.1841117Z Post job cleanup.
+2026-12-13T01:03:23.2540353Z [command]/usr/bin/git version
+2026-12-13T01:03:23.2570005Z git version 2.56.1
+2026-12-13T01:03:23.2595470Z Temporarily overriding HOME='/home/runner/work/_temp/a27e1203-ca5d-41be-b085-c0fd861236d6' before making global git config changes
+2026-12-13T01:03:23.2596900Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T01:03:23.2599617Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hugr-orchestra/hugr-orchestra
+2026-12-13T01:03:23.2628033Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T01:03:23.2650740Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T01:03:23.2849839Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T01:03:23.2869922Z http.https://github.com/.extraheader
+2026-12-13T01:03:23.2878192Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-13T01:03:23.2901521Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T01:03:23.3095843Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T01:03:23.3120008Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T01:03:23.3415279Z Cleaning up orphan processes
+2026-12-13T01:03:23.3689953Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5, actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

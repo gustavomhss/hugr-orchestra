@@ -1,0 +1,21 @@
+{
+  "schema": "genesis.current-maintenance-expected-inputs/v1",
+  "source_transport_sha256": "9c05b9b812f24ef91e2f64c2da1efdbc1652108afd6286ccbb10a30defde68de",
+  "omitted_input_key": "file:genesis-stage2/domains/request-original.md",
+  "declared_in_domains": true,
+  "membership_covered": false,
+  "changed_input_key": "file:packages/sdk-next/README.md",
+  "direct_readers": [
+    "s1.api.sdk-composition",
+    "s1.api.surface-disposition"
+  ],
+  "required_dependents": [
+    "s1.subslice04.domains"
+  ],
+  "expected_affected": [
+    "s1.api.sdk-composition",
+    "s1.api.surface-disposition",
+    "s1.subslice04.domains"
+  ],
+  "derivation": "Source transport declarations inspected before native preparation/current-control execution; not observed planner output."
+}

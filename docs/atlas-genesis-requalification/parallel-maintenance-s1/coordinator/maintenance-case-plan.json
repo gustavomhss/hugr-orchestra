@@ -1,0 +1,193 @@
+{
+  "schema": "genesis.current-unit-maintenance-plan/v1",
+  "state": "FROZEN_BEFORE_CURRENT_UNIT_OPERATIONS",
+  "authorization": "User authorized Stage 1 maintenance and Stage 2 remaining API/S1 in parallel: ok do it.",
+  "source_C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "runtime_R": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "unit": "Nine preserved API L1 entries plus s1.subslice04.domains after its two current documentary decisions.",
+  "original_api_oracle_sha256": "d6966c3eb500b6c2061cef8ced0cb57de3ab253bc1744ee83cf1489f3ad63023",
+  "source_root": "/tmp/genesis-current-unit-0aad3fcda615/source",
+  "evaluation_root": "/tmp/genesis-current-unit-0aad3fcda615/baseline",
+  "target_root": "/tmp/genesis-current-unit-0aad3fcda615/target",
+  "fixed_target_change": {
+    "path": "packages/sdk-next/README.md",
+    "operation": "Append exactly one LF byte in the isolated target only. Preserve original bytes and commit identity separately.",
+    "semantic_expectation": "The source-bounded existing SDK and surface statements remain unchanged; no new source claim or semantic vote is manufactured."
+  },
+  "controls": [
+    {
+      "id": "CURRENT-M0",
+      "operation": "Unchanged inputs and recipes through actual prepareEvaluationUpdate",
+      "expected_kind": "evaluation-reuse",
+      "affected": [],
+      "calls": [],
+      "baseline_unchanged": true
+    },
+    {
+      "id": "CURRENT-M1",
+      "operation": "Real SDK README LF edit; private target preparation through actual V2 API",
+      "expected_affected": [
+        "s1.api.sdk-composition",
+        "s1.api.surface-disposition",
+        "s1.subslice04.domains"
+      ],
+      "expected_recipe_calls": [
+        "s1.api.sdk-composition",
+        "s1.api.surface-disposition"
+      ],
+      "expected_changed_results": [],
+      "expected_semantic_evidence_requests": 0,
+      "expected_changed_inputs": [
+        "file:packages/sdk-next/README.md"
+      ],
+      "expected": "Domains is a real dependent; it stops because the complete predecessor result remains identical. Navigation-only neighbors remain untouched. New target plan/contracts/receipts may change; all ten complete results must remain equal."
+    },
+    {
+      "id": "CURRENT-M2",
+      "operation": "Remove existing SDK build edge from Domains recipe registry, leaving accepted receipt intact",
+      "expected_kind": "hold",
+      "expected_reason": "ownership-dependency-changed",
+      "expected_key": "s1.subslice04.domains",
+      "expected_recipe_calls": []
+    },
+    {
+      "id": "CURRENT-M3",
+      "operation": "Omit Domains producer-request input from both declared and mandatory registry inputs while its accepted receipt retains it; exact non-membership-covered key frozen from prepared candidate before dispatch",
+      "expected_kind": "hold",
+      "expected_reason": "ownership-input-unavailable",
+      "expected_evidence": "undeclared-input",
+      "expected_recipe_calls": []
+    },
+    {
+      "id": "CURRENT-M4",
+      "operation": "Make changed SDK input unavailable by a verified symlink only within disposable control copy",
+      "expected_kind": "hold",
+      "expected_recipe_calls": [],
+      "restore": true
+    },
+    {
+      "id": "CURRENT-M5",
+      "operation": "Observe current stale SDK/dependent refusal, independent session read and explicitly historical old read through the actual governed V2 door",
+      "expected": "Current affected closure HOLD; independent Session remains readable; historical response retains historical labeling, never current promotion."
+    },
+    {
+      "id": "CURRENT-M6",
+      "operation": "Stage exact private V2 target, preserve CAS/receipts across process boundary, obtain two new exact ADMIT decisions, initialize a separate target store and admit-target with complete ordinary and evaluation policies",
+      "expected": "No target serving authority before explicit admission; baseline/protected roots unchanged; admitted target is read through governed doors with finite case counters."
+    },
+    {
+      "id": "CURRENT-M7",
+      "operation": "Actual V2 bad-generation, missing required CAS object, wrong-scope, shared-projection corruption controls on isolated disposable copies; restore by retained exact checkpoint",
+      "expected": "Required invalid states HOLD; restored independently valid baseline/target readable; no old call budget reset and no mutation of the accepted original stores."
+    }
+  ],
+  "consumer_cases": [
+    {
+      "id": "S1-04-D10",
+      "kind": "independent-original-consumer",
+      "question": "No domínio Relay, o que declara o contrato e o que permanece sem prova?",
+      "mode": "deep",
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes_total": 100000
+      },
+      "target_not_disclosed_to_consumer": true
+    },
+    {
+      "id": "MAINT-BASELINE",
+      "kind": "coordinator-controlled-native-observation",
+      "mode": "deep",
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes_total": 100000
+      },
+      "not_independent_model_trial": true
+    },
+    {
+      "id": "MAINT-TARGET",
+      "kind": "coordinator-controlled-native-observation",
+      "mode": "deep",
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes_total": 100000
+      },
+      "not_independent_model_trial": true
+    },
+    {
+      "id": "MAINT-STALE",
+      "kind": "coordinator-controlled-native-observation",
+      "mode": "deep",
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes_total": 100000
+      },
+      "not_independent_model_trial": true
+    },
+    {
+      "id": "MAINT-HISTORICAL",
+      "kind": "coordinator-controlled-native-observation",
+      "mode": "deep",
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes_total": 100000
+      },
+      "not_independent_model_trial": true
+    },
+    {
+      "id": "MAINT-INDEPENDENT",
+      "kind": "coordinator-controlled-native-observation",
+      "mode": "deep",
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes_total": 100000
+      },
+      "not_independent_model_trial": true
+    },
+    {
+      "id": "MAINT-RECOVERY",
+      "kind": "coordinator-controlled-native-observation",
+      "mode": "deep",
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes_total": 100000
+      },
+      "not_independent_model_trial": true
+    },
+    {
+      "id": "MAINT-NEGATIVE",
+      "kind": "coordinator-controlled-native-observation",
+      "mode": "deep",
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes_total": 100000
+      },
+      "not_independent_model_trial": true
+    }
+  ],
+  "counting": "Every actual attempt and native call recorded. Existing 40 historical and 21 corrective calls stay immutable. New plans/generations have distinct finite counters; no replay, reset or reassignment of old receipts.",
+  "shared_mechanism_reuse": {
+    "run_id": 49048943709,
+    "commit": "e5ca77a8c494f9c3fe18b5c2e9b32c80fe4ffadb",
+    "tests_passed": 11,
+    "typecheck": "PASS",
+    "fixture_only": true,
+    "scope": "V2 propagation, membership, intent/recipe changes and omissions. Does not replace current candidate proof."
+  },
+  "preserved_obligations": "Original 50 normative criteria plus runtime-import-binding, original oracle, M1/M2 semantic cases, remaining API layers and S1 population all remain assigned; no criterion is waived.",
+  "production_activation": false,
+  "global_acceptance": false,
+  "product_tests": "Linux CI only",
+  "new_pair": {
+    "J1": "/root/genesis_parallel_j1",
+    "J2": "/root/genesis_parallel_j2"
+  }
+}
+

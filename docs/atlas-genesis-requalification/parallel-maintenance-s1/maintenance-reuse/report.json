@@ -1,0 +1,2192 @@
+{
+  "schema": "genesis.maintenance-evidence-reconciliation/v1",
+  "purpose": "Source-backed evidence reconciliation only. No judge decision, semantic acceptance, producer output, consumer answer, criterion verdict or completed-criteria claim.",
+  "scope": {
+    "criteria": [
+      "AC-05",
+      "AC-06",
+      "AC-07",
+      "AC-09",
+      "AC-10"
+    ],
+    "row_ids": "Analytical subcontrol locators, not new acceptance criteria.",
+    "stage": "Authorized Stage1 maintenance/consistency",
+    "source_C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "runtime_R": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+    "current_candidate": "e4efc9df466afab2f9ef5ec85f177229699625a1572194e0ec19ffb4dc019795",
+    "current_generation": "fb766a582a8641ee7e3b9d9378fe20161b73b4ccaa44cac92b909ee05dab7e9d",
+    "identity_provenance": "Latest corrected nine-entry identity supplied by root task; not independently reconstructed or admitted in this reconciliation.",
+    "manifest": "UNVERIFIED_NOT_SUPPLIED",
+    "current_unit_entries": 9,
+    "closed_native_calls": "Old 40 + new 21; not rerun/reset; task-supplied closed history."
+  },
+  "source_boundary": {
+    "read_local": [
+      "/workspace/scratch/0aad3fcda615/genesis-block2/remaining-analysis/closeout-map.json"
+    ],
+    "remote_access": "GitHub MCP read-only",
+    "excluded": "No private consumer oracle bodies or judge opinions inspected.",
+    "writes": "Only exclusive genesis-parallel/maintenance-reuse evidence output.",
+    "native_operations": 0,
+    "local_product_tests": 0,
+    "remote_ci_started": 0,
+    "remote_writes": 0,
+    "paid_calls": 0,
+    "subagents_spawned": 0
+  },
+  "execution_profiles": {
+    "H": {
+      "commit": "db9b4235022c4df32fe3bfd4faeea8adcd69abb7",
+      "run": 43343953480,
+      "job": 131618674434,
+      "primary_refs": [
+        "L2",
+        "J1",
+        "R17"
+      ],
+      "result": "Existing historical execution, 27 files / 278 tests; no current rerun",
+      "explicit_v2_files": {
+        "T1": 17,
+        "T2": 29,
+        "T3": 1,
+        "T4": 7
+      },
+      "additional_exact_tests_examined": {
+        "T5": 25,
+        "T6": 24,
+        "T7": 4,
+        "T8": 18,
+        "T9": 5,
+        "T10": 2,
+        "T11": 15,
+        "T12": 25
+      },
+      "log_sha256": "efc3d912bc0ed3cd3d089c290e091bcf28c6d870737e675fd00d4088f0587778",
+      "log_matches_R18": true,
+      "mutation_controls": {
+        "count": 22,
+        "probes": [
+          {
+            "probe": "update-affected-order",
+            "implementation": "packages/knowledge/src/ownership/update-plan.ts"
+          },
+          {
+            "probe": "update-input",
+            "implementation": "packages/knowledge/src/ownership/update-plan.ts"
+          },
+          {
+            "probe": "update-dependency",
+            "implementation": "packages/knowledge/src/ownership/update-plan.ts"
+          },
+          {
+            "probe": "update-frontier",
+            "implementation": "packages/knowledge/src/ownership/update-plan.ts"
+          },
+          {
+            "probe": "update-unavailable",
+            "implementation": "packages/knowledge/src/ownership/update-plan.ts"
+          },
+          {
+            "probe": "need-root",
+            "implementation": "packages/knowledge/src/ownership/read.ts"
+          },
+          {
+            "probe": "current-input",
+            "implementation": "packages/knowledge/src/ownership/read.ts"
+          },
+          {
+            "probe": "composed-ratify",
+            "implementation": "packages/knowledge/src/ratify/fastpath.ts"
+          },
+          {
+            "probe": "worker-ast",
+            "implementation": "packages/cli/src/mine-worker.ts"
+          },
+          {
+            "probe": "observer-error-as-absent",
+            "implementation": "packages/adapter-io/src/ownership-input.ts"
+          },
+          {
+            "probe": "observer-members-index-only",
+            "implementation": "packages/adapter-io/src/ownership-input.ts"
+          },
+          {
+            "probe": "observer-accept-partial-git",
+            "implementation": "packages/adapter-io/src/ownership-input.ts"
+          },
+          {
+            "probe": "rebuild-every-affected",
+            "implementation": "packages/adapter-io/src/ownership-rebuild.ts"
+          },
+          {
+            "probe": "rebuild-return-old-result",
+            "implementation": "packages/adapter-io/src/ownership-rebuild.ts"
+          },
+          {
+            "probe": "rebuild-body-only-stop",
+            "implementation": "packages/adapter-io/src/ownership-rebuild.ts"
+          },
+          {
+            "probe": "rebuild-ignore-direct-child-change",
+            "implementation": "packages/adapter-io/src/ownership-rebuild.ts"
+          },
+          {
+            "probe": "rebuild-omit-input",
+            "implementation": "packages/adapter-io/src/ownership-rebuild.ts"
+          },
+          {
+            "probe": "rebuild-omit-required-edge",
+            "implementation": "packages/adapter-io/src/ownership-rebuild.ts"
+          },
+          {
+            "probe": "rebuild-accept-stale-review",
+            "implementation": "packages/adapter-io/src/ownership-rebuild.ts"
+          },
+          {
+            "probe": "rebuild-skip-preflight",
+            "implementation": "packages/adapter-io/src/ownership-rebuild.ts"
+          },
+          {
+            "probe": "rebuild-skip-final-sweep",
+            "implementation": "packages/adapter-io/src/ownership-rebuild.ts"
+          },
+          {
+            "probe": "rebuild-read-live-path",
+            "implementation": "packages/adapter-io/src/ownership-rebuild.ts"
+          }
+        ],
+        "evidence_scope": "Logged script requires nonzero selected-test exit and named assertion failure for every mutant; successful step and all 22 report-written lines retrieved. Individual JSON failure files were not separately downloaded."
+      }
+    },
+    "runtime_build": {
+      "ref": "R18",
+      "run": 48890248054,
+      "job": 150354589778,
+      "revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "result": "Installed identity/source build/typecheck only; 1172 identity entries, relocation equals CI; no current maintenance execution."
+    },
+    "noble": {
+      "ref": "N1",
+      "run": 46157365177,
+      "runtime_commit": "9b0188b2be5ea69638dff8a44e3e931b4d6d8b10",
+      "scope": "Synthetic installed-dependency drift guard; real CJS and ESM @noble/hashes files changed without mathematical hash/output-source changes; direct and composed refusals plus restoration asserted. Not current nine-body identity."
+    },
+    "S4": {
+      "ref": "R19",
+      "product_revision": "8a5e61a8f522f65f26165bf310a16da079474ad2",
+      "run": 48223255006,
+      "job": 148028487202,
+      "tests": 78,
+      "scope": "Selected pinned regression assertions only; all five recorded equivalence/behavioral holds remain open. Scanner syntax is not behavior. No substitution for current maintenance evidence."
+    }
+  },
+  "runtime_compatibility": {
+    "id": "RC1",
+    "refs": [
+      "R17",
+      "R18",
+      "C1",
+      "HB1",
+      "P1"
+    ],
+    "comparison": {
+      "base": "db9b4235022c4df32fe3bfd4faeea8adcd69abb7",
+      "head": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "commits": 11,
+      "returned_files": 64,
+      "too_large": null
+    },
+    "findings": [
+      "R17 explicitly records no evaluation implementation or prior four test changes; dependency delta is separately qualified Noble declaration.",
+      "Direct GitHub fetch at both historical commit and R proves exact identical Git blobs for all eight additional named test files (T5–T12).",
+      "Returned comparison lists no edit to the examined shared ownership planner/reader/observer, V1 rebuild/publication/recovery implementations or named test files; runtime dependency manifests are changed and must retain N1/R18 qualification scope.",
+      "P1 imports shared planOwnershipUpdate/readOwnership and effectiveInputs/inputsChanged/sameObservation, but implements a separate V2 execution/finalization path.",
+      "T2 explicitly demonstrates that the legacy V1 rebuild refuses V2. Historical V1 integration executions cannot be relabelled as V2 current-unit executions."
+    ],
+    "limits": [
+      "Unchanged source plus historical CI supports mechanism reuse, not current semantic sufficiency or exact nine-body maintenance.",
+      "Different historical candidates, generation IDs, synthetic decisions and old approvals do not transfer.",
+      "Current result identity preservation is distinct from V2 target artifact/receipt wrapper identity; P1 intentionally refreshes evaluation contracts."
+    ]
+  },
+  "original_normative_criteria": [
+    {
+      "id": "AC-05",
+      "ref": "R01",
+      "text": "| AC-05 | **Reuse, mechanical:** identical inputs/recipe produce a cache hit with zero proposer calls; an independent edit preserves unrelated result identities and call counts. Equal prose with changed authority/validity/gaps MUST propagate; a receipt-only change refreshes bindings without new downstream interpretation. An unchanged validated consumer-visible result stops downstream rebuild. Build dependency edits invalidate dependents, unlike navigation-only links. |"
+    },
+    {
+      "id": "AC-06",
+      "ref": "R01",
+      "text": "| AC-06 | **Incremental correctness, mixed:** behavior edit, added/removed source, intent-doc change and recipe change produce the independently expected affected set. Rebuilds restore required knowledge; mutation controls omit an edge/input and must fail. Detecting staleness alone is insufficient. |"
+    },
+    {
+      "id": "AC-07",
+      "ref": "R01",
+      "text": "| AC-07 | **Publication/recovery, mechanical:** inject failure between generation and activation, interrupt/resume, and concurrent reads. A separate reader observes only a complete accepted manifest valid for current inputs/contracts or HOLD. A failed rebuild after source drift cannot fall back to stale knowledge as current. Resume reuses durable completions; rollback rejects incompatible source bindings; historical reads are labelled. |"
+    },
+    {
+      "id": "AC-09",
+      "ref": "R01",
+      "text": "| AC-09 | **Git/CI/host, mechanical:** changed declared input, new input under registered scope, missing artifact, broken index reference, incompatible dependency version and invalid generation are rejected at intended gates/readers. A local invalid unit holds its required closure while an independent valid scope remains readable; shared manifest corruption holds its dependent reads. Known-good/bad controls use actual entry points. Report workflow scope and branch-protection enforcement separately. |"
+    },
+    {
+      "id": "AC-10",
+      "ref": "R01",
+      "text": "| AC-10 | **Preservation/migration, mechanical + review:** baseline inventory of protected campaign objects remains exact; old producers cannot publish into the new accepted scope accidentally. Stage new outputs without consumer authority, activate explicitly, preserve old accepted state for rollback and keep unrelated scopes usable. Generated boundaries change only through their generators. |"
+    }
+  ],
+  "gap_inventory": [
+    {
+      "id": "G1",
+      "gap": "Current nine-body no-op reuse and independent-edit preservation",
+      "required_evidence": "Exact baseline/result identity map, input/recipe binding and per-entry calls; no duplicate baseline consumers."
+    },
+    {
+      "id": "G2",
+      "gap": "Current V2 conditional propagation and stop behavior",
+      "required_evidence": "Equal-body authority/gap/validity change, receipt-only refresh, unchanged validated result stop; distinguish complete result IDs from wrappers."
+    },
+    {
+      "id": "G3",
+      "gap": "Current V2 original affected-set/rebuild cases",
+      "required_evidence": "Behavior/addition/removal/intent/recipe cases against independently frozen expected sets, restored required reads and exact new decisions for changed target where required."
+    },
+    {
+      "id": "G4",
+      "gap": "V2 omission/refusal coverage beyond shared planner mutants",
+      "required_evidence": "Existing-edge and declared-input omission controls for the distinct V2 input contract; reuse old shared planner/probe evidence."
+    },
+    {
+      "id": "G5",
+      "gap": "Current evaluation-phase recovery/coherence",
+      "required_evidence": "Failure before activation, interrupt/resume durability, overlapping separate readers, drift failure/HOLD, incompatible rollback refusal, explicit historical labels."
+    },
+    {
+      "id": "G6",
+      "gap": "Current unit intended gates and reader isolation",
+      "required_evidence": "Bind the original AC09 bad states to intended doors and exact known-good baseline; isolate local closure failure from shared authority corruption. Existing compatible parser/reader tests need no blanket rerun."
+    },
+    {
+      "id": "G7",
+      "gap": "Real campaign preservation and explicit target activation",
+      "required_evidence": "Before/after protected inventory, retained accepted baseline, staged-only target then explicit governed admission, unaffected scope usability. Old fixture preservation is not real inventory."
+    },
+    {
+      "id": "G8",
+      "gap": "CI/generator applicability and enforcement disposition",
+      "required_evidence": "Scope current required gate evidence to actual changed files; generated-file unchanged/generator disposition; branch protection separately UNVERIFIED unless retrieved."
+    }
+  ],
+  "subcontrols": [
+    {
+      "row_id": "AC-05.1",
+      "criterion": "AC-05",
+      "requirement": "Identical inputs and recipe produce a cache hit with zero proposer calls.",
+      "normative": {
+        "ref": "R01",
+        "line": 142
+      },
+      "prior_controls": [
+        {
+          "ref": "T4",
+          "test": "exact reuse makes zero recipe calls and retains baseline manifest",
+          "lines": [
+            74,
+            79
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T5",
+          "test": "RB-01 unchanged generation reuses with zero calls",
+          "lines": [
+            190,
+            194
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        }
+      ],
+      "asserted_scope": "V2 one-entry synthetic fixture returns evaluation-reuse, identical manifest, calls=[]; V1 fixture also returns unchanged candidate.",
+      "reuse_class": "V2_MECHANISM",
+      "runtime_compatibility": "RC1",
+      "current_nine_body_maintenance_evidence": "UNVERIFIED",
+      "real_gap": "Record the exact nine-body unit's unchanged-input/recipe reuse result, original manifest and zero recipe/proposer dispatches. Reuse the existing read baseline.",
+      "gap_group": "G1"
+    },
+    {
+      "row_id": "AC-05.2",
+      "criterion": "AC-05",
+      "requirement": "An independent edit preserves unrelated result identities and call counts.",
+      "normative": {
+        "ref": "R01",
+        "line": 142
+      },
+      "prior_controls": [
+        {
+          "ref": "T5",
+          "test": "RB-06 intent edit rebuilds only its required closure",
+          "lines": [
+            260,
+            270
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T6",
+          "test": "UP-8 navigation never creates build edges",
+          "lines": [
+            115,
+            120
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        }
+      ],
+      "asserted_scope": "V1 edit runs a,m and preserves z/i artifact identities. Shared planner affects only independent when its input changes.",
+      "reuse_class": "SHARED_PLANNER_AND_V1_REBUILD",
+      "runtime_compatibility": "RC1",
+      "current_nine_body_maintenance_evidence": "UNVERIFIED",
+      "real_gap": "For the current V2 dependency graph, retain before/after unrelated result IDs and per-entry calls for the permitted independent edit. Do not demand unchanged V2 artifact/receipt wrappers.",
+      "gap_group": "G1"
+    },
+    {
+      "row_id": "AC-05.3",
+      "criterion": "AC-05",
+      "requirement": "Equal prose with changed authority propagates.",
+      "normative": {
+        "ref": "R01",
+        "line": 142
+      },
+      "prior_controls": [
+        {
+          "ref": "T5",
+          "test": "RB-12 full result identity controls propagation",
+          "lines": [
+            354,
+            363
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T10",
+          "test": "renewal preserves downstream identity, changed results hold…",
+          "lines": [
+            83,
+            85
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T8",
+          "test": "IFIT-5 includes changed authority, validity and gaps in the consumer-visible identity",
+          "lines": [
+            194,
+            199
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        }
+      ],
+      "asserted_scope": "V1 same-body authority change calls z,a,m; shared result hash changes; stale dependent publication refuses. P1 has its own result propagation loop.",
+      "reuse_class": "SHARED_IDENTITY_AND_V1_REBUILD",
+      "runtime_compatibility": "RC1",
+      "current_nine_body_maintenance_evidence": "UNVERIFIED",
+      "real_gap": "Obtain the V2 current-unit same-body/changed-authority propagation or required-closure refusal trace, with affected set and result/call identities.",
+      "gap_group": "G2"
+    },
+    {
+      "row_id": "AC-05.4",
+      "criterion": "AC-05",
+      "requirement": "Equal prose with changed validity or gaps propagates.",
+      "normative": {
+        "ref": "R01",
+        "line": 142
+      },
+      "prior_controls": [
+        {
+          "ref": "T8",
+          "test": "IFIT-5 includes changed authority, validity and gaps in the consumer-visible identity",
+          "lines": [
+            194,
+            199
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T5",
+          "test": "RB-13 rejected or unbound revalidation cannot renew a receipt",
+          "lines": [
+            365,
+            370
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        }
+      ],
+      "asserted_scope": "Identity assertions cover changed validity and gaps. V1 blocked result returns HOLD without manifest. No selected test executes V2 gap-change propagation; P1 returns HOLD for produced.validity=blocked.",
+      "reuse_class": "PARTIAL_MECHANISM",
+      "runtime_compatibility": "RC1",
+      "current_nine_body_maintenance_evidence": "UNVERIFIED",
+      "real_gap": "Record V2 changed-gap propagation and blocked-validity refusal for the affected closure. Identity inequality alone is insufficient proof of downstream behavior.",
+      "gap_group": "G2",
+      "source_observation": {
+        "ref": "P1",
+        "lines": [
+          177,
+          194
+        ]
+      }
+    },
+    {
+      "row_id": "AC-05.5",
+      "criterion": "AC-05",
+      "requirement": "Receipt-only changes refresh bindings without new downstream interpretation.",
+      "normative": {
+        "ref": "R01",
+        "line": 142
+      },
+      "prior_controls": [
+        {
+          "ref": "T5",
+          "test": "RB-08 equal result renews receipt and stops downstream calls",
+          "lines": [
+            283,
+            299
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T8",
+          "test": "IFIT-5 keeps downstream artifact identity when only a validated parent receipt changes",
+          "lines": [
+            86,
+            95
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T10",
+          "test": "renewal preserves downstream identity…",
+          "lines": [
+            64,
+            69
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        }
+      ],
+      "asserted_scope": "V1 changed input/same validated result changes parent receipt, preserves parent result and downstream artifacts, and calls only z. Shared reader accepts renewed bindings.",
+      "reuse_class": "SHARED_READER_AND_V1_REBUILD",
+      "runtime_compatibility": "RC1",
+      "current_nine_body_maintenance_evidence": "UNVERIFIED",
+      "real_gap": "Record current V2 refreshed input bindings with equal parent result and zero downstream recipe calls; a parent revalidation call may occur.",
+      "gap_group": "G2"
+    },
+    {
+      "row_id": "AC-05.6",
+      "criterion": "AC-05",
+      "requirement": "An unchanged validated consumer-visible result stops downstream rebuild.",
+      "normative": {
+        "ref": "R01",
+        "line": 142
+      },
+      "prior_controls": [
+        {
+          "ref": "T5",
+          "test": "RB-09 child renewal stops propagation at its unchanged result",
+          "lines": [
+            300,
+            310
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T5",
+          "test": "RB-10 parent equality cannot hide a direct child change",
+          "lines": [
+            312,
+            322
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        }
+      ],
+      "asserted_scope": "V1 changed z and equal validated a stops m; direct child input change still executes the child.",
+      "reuse_class": "V1_PATH_ONLY",
+      "runtime_compatibility": "RC1",
+      "current_nine_body_maintenance_evidence": "UNVERIFIED",
+      "real_gap": "For the V2 update, show result-based stopping without suppressing independently changed inputs. No selected T4 assertion exercises this multi-node branch.",
+      "gap_group": "G2"
+    },
+    {
+      "row_id": "AC-05.7",
+      "criterion": "AC-05",
+      "requirement": "Build dependency edits invalidate dependents; navigation-only links do not.",
+      "normative": {
+        "ref": "R01",
+        "line": 142
+      },
+      "prior_controls": [
+        {
+          "ref": "T6",
+          "test": "UP-2 source drift selects required dependents…",
+          "lines": [
+            64,
+            70
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T6",
+          "test": "UP-8 navigation never creates build edges…",
+          "lines": [
+            115,
+            120
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T1",
+          "test": "retains navigation as non-build metadata",
+          "lines": [
+            122,
+            128
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        }
+      ],
+      "asserted_scope": "Shared planner gives base→flow→skill closure; V2 navigation-only fixture has affected=[]. Existing update-dependency mutant must fail UP-2.",
+      "reuse_class": "SHARED_AND_V2_MECHANISM",
+      "runtime_compatibility": "RC1",
+      "current_nine_body_maintenance_evidence": "UNVERIFIED",
+      "real_gap": "Bind the current unit's declared build edges versus navigation to its expected affected set. No blanket rerun of the shared planner/navigation controls is needed.",
+      "gap_group": "G3"
+    },
+    {
+      "row_id": "AC-06.1",
+      "criterion": "AC-06",
+      "requirement": "Behavior edit produces the independently expected affected set.",
+      "normative": {
+        "ref": "R01",
+        "line": 143
+      },
+      "prior_controls": [
+        {
+          "ref": "T6",
+          "test": "UP-2 source drift selects required dependents…",
+          "lines": [
+            64,
+            70
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T5",
+          "test": "RB-02 source edit rebuilds the independently expected closure",
+          "lines": [
+            195,
+            206
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        }
+      ],
+      "asserted_scope": "Shared planner expects base,flow,skill. V1 rebuild expects z,a,m and reads exact updated fixture bodies.",
+      "reuse_class": "SHARED_PLANNER_AND_V1_REBUILD",
+      "runtime_compatibility": "RC1",
+      "current_nine_body_maintenance_evidence": "UNVERIFIED",
+      "real_gap": "Execute the original current-unit behavior-edit case against its independently frozen expected set and resulting supported reads. Current expected set is UNVERIFIED here, not inferred from the algorithm.",
+      "gap_group": "G3"
+    },
+    {
+      "row_id": "AC-06.2",
+      "criterion": "AC-06",
+      "requirement": "Added source produces the independently expected affected set.",
+      "normative": {
+        "ref": "R01",
+        "line": 143
+      },
+      "prior_controls": [
+        {
+          "ref": "T6",
+          "test": "UP-5 registered membership changes enter the affected set…",
+          "lines": [
+            89,
+            95
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T5",
+          "test": "RB-03 source addition is consumed and bound",
+          "lines": [
+            208,
+            220
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T11",
+          "test": "HO-06 members v2 describes Git-eligible live files",
+          "lines": [
+            139,
+            150
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        }
+      ],
+      "asserted_scope": "Shared membership planning changes the closure; V1 rebuilt receipt includes the added file and exact new body.",
+      "reuse_class": "SHARED_PLANNER_HELPERS_AND_V1_REBUILD",
+      "runtime_compatibility": "RC1",
+      "current_nine_body_maintenance_evidence": "UNVERIFIED",
+      "real_gap": "For the registered scope of the current V2 unit, show original added-input expected set, capture/binding of the added member and restored supported knowledge.",
+      "gap_group": "G3"
+    },
+    {
+      "row_id": "AC-06.3",
+      "criterion": "AC-06",
+      "requirement": "Removed source produces the independently expected affected set.",
+      "normative": {
+        "ref": "R01",
+        "line": 143
+      },
+      "prior_controls": [
+        {
+          "ref": "T6",
+          "test": "UP-6 explicitly absent source requires revalidation…",
+          "lines": [
+            98,
+            104
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T5",
+          "test": "RB-04 unstaged source removal completes a guarded rebuild",
+          "lines": [
+            222,
+            243
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T5",
+          "test": "RB-05 accepted removal remains stable and detects recreation",
+          "lines": [
+            244,
+            258
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T11",
+          "test": "HO-08 unstaged deletion and eligible recreation change members",
+          "lines": [
+            162,
+            179
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        }
+      ],
+      "asserted_scope": "Shared observer/planner distinguish absence; V1 removes eligible member bindings, rebuilds, then detects recreation.",
+      "reuse_class": "SHARED_PLANNER_HELPERS_AND_V1_REBUILD",
+      "runtime_compatibility": "RC1",
+      "current_nine_body_maintenance_evidence": "UNVERIFIED",
+      "real_gap": "Record the original current V2 removal case's expected set and completed guarded rebuild. Missing mandatory inputs must remain a refusal rather than an invented successful removal.",
+      "gap_group": "G3"
+    },
+    {
+      "row_id": "AC-06.4",
+      "criterion": "AC-06",
+      "requirement": "Intent-document change produces the independently expected affected set.",
+      "normative": {
+        "ref": "R01",
+        "line": 143
+      },
+      "prior_controls": [
+        {
+          "ref": "T6",
+          "test": "UP-3 intent changes invalidate flow and skill…",
+          "lines": [
+            73,
+            78
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T5",
+          "test": "RB-06 intent edit rebuilds only its required closure",
+          "lines": [
+            260,
+            270
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        }
+      ],
+      "asserted_scope": "Shared planner expects flow,skill; V1 runs a,m and preserves independent artifacts.",
+      "reuse_class": "SHARED_PLANNER_AND_V1_REBUILD",
+      "runtime_compatibility": "RC1",
+      "current_nine_body_maintenance_evidence": "UNVERIFIED",
+      "real_gap": "Use the current unit's original intent change and expected closure; retain rebuild result and unaffected result/call comparisons.",
+      "gap_group": "G3"
+    },
+    {
+      "row_id": "AC-06.5",
+      "criterion": "AC-06",
+      "requirement": "Recipe change produces the independently expected affected set.",
+      "normative": {
+        "ref": "R01",
+        "line": 143
+      },
+      "prior_controls": [
+        {
+          "ref": "T6",
+          "test": "UP-4 recipe changes invalidate their actual users…",
+          "lines": [
+            81,
+            86
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T5",
+          "test": "RB-07 recipe change executes the newly bound implementation",
+          "lines": [
+            272,
+            281
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T5",
+          "test": "RB-16 recipe or evaluation-contract mismatch cannot hit reuse",
+          "lines": [
+            437,
+            443
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        }
+      ],
+      "asserted_scope": "Shared planner selects actual recipe users. V1 executes the new bound recipe and rejects a false reuse version.",
+      "reuse_class": "SHARED_PLANNER_AND_V1_REBUILD",
+      "runtime_compatibility": "RC1",
+      "current_nine_body_maintenance_evidence": "UNVERIFIED",
+      "real_gap": "Record the current V2 recipe input/version, original expected closure, changed implementation execution and updated output bindings.",
+      "gap_group": "G3"
+    },
+    {
+      "row_id": "AC-06.6",
+      "criterion": "AC-06",
+      "requirement": "Rebuild restores required knowledge; detecting staleness alone is insufficient.",
+      "normative": {
+        "ref": "R01",
+        "line": 143
+      },
+      "prior_controls": [
+        {
+          "ref": "T5",
+          "test": "RB-02/RB-03/RB-04/RB-07",
+          "lines": [
+            195,
+            281
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T4",
+          "test": "produces new candidate before new exact reviews, then only a private phase-preserving manifest",
+          "lines": [
+            81,
+            93
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        }
+      ],
+      "asserted_scope": "V1 reads exact new fixture bodies; V2 one-node target after exact synthetic decisions reads new body while operational read remains HOLD.",
+      "reuse_class": "V2_ONE_NODE_AND_V1_MULTI_NODE",
+      "runtime_compatibility": "RC1",
+      "current_nine_body_maintenance_evidence": "UNVERIFIED",
+      "real_gap": "Close the current-unit maintenance chain through the required rebuilt artifacts and governed V2 target reads using the authorized exact decisions. Historical synthetic decisions do not transfer.",
+      "gap_group": "G3"
+    },
+    {
+      "row_id": "AC-06.7",
+      "criterion": "AC-06",
+      "requirement": "Mutation control omitting a required build edge must fail.",
+      "normative": {
+        "ref": "R01",
+        "line": 143
+      },
+      "prior_controls": [
+        {
+          "ref": "T5",
+          "test": "RB-15 an omitted required edge prevents successful rebuild",
+          "lines": [
+            422,
+            435
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T4",
+          "test": "rejects omitted recipe dependency and unavailable mandatory source",
+          "lines": [
+            101,
+            106
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        }
+      ],
+      "asserted_scope": "V1 tests truly omit a required edge in receipt/recipe; historical update-dependency and rebuild-omit-required-edge mutants are checked. T4 only injects [missing] into an empty required list, so it proves mismatch, not omission of an existing edge.",
+      "reuse_class": "SHARED_PLANNER_MUTANT_PLUS_V1_PATH",
+      "runtime_compatibility": "RC1",
+      "current_nine_body_maintenance_evidence": "UNVERIFIED",
+      "real_gap": "Retain the shared-planner mutant proof; supply a current V2 omission/refusal control for an existing required edge where the distinct V2 input-contract path needs coverage.",
+      "gap_group": "G4"
+    },
+    {
+      "row_id": "AC-06.8",
+      "criterion": "AC-06",
+      "requirement": "Mutation control omitting a required input must fail.",
+      "normative": {
+        "ref": "R01",
+        "line": 143
+      },
+      "prior_controls": [
+        {
+          "ref": "T5",
+          "test": "RB-14 an omitted declared input prevents successful rebuild",
+          "lines": [
+            401,
+            420
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T4",
+          "test": "rejects omitted recipe dependency and unavailable mandatory source",
+          "lines": [
+            101,
+            106
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        }
+      ],
+      "asserted_scope": "V1 thin receipt/member input controls hold without calls. Historical update-input/rebuild-omit-input mutants reject. T4 deletes a mandatory source, but does not execute an omitted declaration.",
+      "reuse_class": "SHARED_PLANNER_MUTANT_PLUS_V1_PATH",
+      "runtime_compatibility": "RC1",
+      "current_nine_body_maintenance_evidence": "UNVERIFIED",
+      "real_gap": "Retain the existing shared-planner mutant proof; show current V2 omitted-input/declaration refusal at the real preparation gate rather than only deleted-source HOLD.",
+      "gap_group": "G4"
+    },
+    {
+      "row_id": "AC-06.9",
+      "criterion": "AC-06",
+      "requirement": "Unavailable impact is HOLD, not an empty successful worklist.",
+      "normative": {
+        "ref": "R01",
+        "line": 124,
+        "related_acceptance_line": 143
+      },
+      "prior_controls": [
+        {
+          "ref": "T6",
+          "test": "UP-7 unavailable observations HOLD…",
+          "lines": [
+            107,
+            112
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T11",
+          "test": "HO-04 read errors never become absence",
+          "lines": [
+            94,
+            114
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T11",
+          "test": "HO-10 incomplete Git enumeration is unavailable",
+          "lines": [
+            191,
+            213
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        }
+      ],
+      "asserted_scope": "Shared planner and host observer fail closed; update-unavailable, observer-error-as-absent and observer-accept-partial-git mutants are recorded.",
+      "reuse_class": "SHARED_MECHANISM",
+      "runtime_compatibility": "RC1",
+      "current_nine_body_maintenance_evidence": "UNVERIFIED",
+      "real_gap": "No generic mechanism rerun is necessary. Current-unit maintenance records must preserve unavailable-versus-absent observations and refuse unavailable impact.",
+      "gap_group": "G6"
+    },
+    {
+      "row_id": "AC-07.1",
+      "criterion": "AC-07",
+      "requirement": "Failure between generation and activation cannot expose a partial generation.",
+      "normative": {
+        "ref": "R01",
+        "line": 144
+      },
+      "prior_controls": [
+        {
+          "ref": "T7",
+          "test": "NR1-01 interruption before activation leaves HOLD or valid old manifest",
+          "lines": [
+            201,
+            223
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T4",
+          "test": "produces new candidate before new exact reviews…",
+          "lines": [
+            81,
+            93
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        }
+      ],
+      "asserted_scope": "V1 throws at the real sidecar activation boundary and checks unchanged projection/old manifest. V2 finalization returns only a private candidate; it is not an activation trace.",
+      "reuse_class": "V1_RECOVERY_PLUS_V2_PRIVATE_STAGING",
+      "runtime_compatibility": "RC1",
+      "current_nine_body_maintenance_evidence": "UNVERIFIED",
+      "real_gap": "Obtain the current evaluation-phase failure-before-activation trace with a separate reader showing complete valid baseline or HOLD. Do not substitute operational V1 publication for V2 admission.",
+      "gap_group": "G5"
+    },
+    {
+      "row_id": "AC-07.2",
+      "criterion": "AC-07",
+      "requirement": "Interrupt/resume reuses durable completions.",
+      "normative": {
+        "ref": "R01",
+        "line": 144
+      },
+      "prior_controls": [
+        {
+          "ref": "T7",
+          "test": "NR1-01 interruption…resume reuses durable candidate/CAS",
+          "lines": [
+            201,
+            223
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T5",
+          "test": "RB-19 persisted candidate supports zero-call reuse after reopen",
+          "lines": [
+            479,
+            488
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T3",
+          "test": "prepares, admits…survives restart…",
+          "lines": [
+            108,
+            315
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        }
+      ],
+      "asserted_scope": "V1 reopens saved candidate/CAS with no duplicate generation calls. V2 composed test checks durable/restarted access boundaries, not interrupted current nine-body rebuild resume.",
+      "reuse_class": "V1_RECOVERY_AND_V2_RESTART_PARTIAL",
+      "runtime_compatibility": "RC1",
+      "current_nine_body_maintenance_evidence": "UNVERIFIED",
+      "real_gap": "Record current V2 interrupted preparation/admission resume identities and call counts, demonstrating durable work reuse without budget reset.",
+      "gap_group": "G5"
+    },
+    {
+      "row_id": "AC-07.3",
+      "criterion": "AC-07",
+      "requirement": "Concurrent separate readers see only a complete accepted manifest valid for current inputs/contracts or HOLD.",
+      "normative": {
+        "ref": "R01",
+        "line": 144
+      },
+      "prior_controls": [
+        {
+          "ref": "T7",
+          "test": "NR1-04 separate reader overlaps real sidecar activation…",
+          "lines": [
+            281,
+            327
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T1",
+          "test": "uses same resolver, labels reads/index/plans…",
+          "lines": [
+            44,
+            55
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        }
+      ],
+      "asserted_scope": "V1 worker read overlaps actual serialization/link/commit interval (explicit anti-vacuity assertion); all main samples match complete old/new manifests, independent reads remain ready. V2 has exact labels but no selected concurrent activation control.",
+      "reuse_class": "V1_CONCURRENCY_ONLY",
+      "runtime_compatibility": "RC1",
+      "current_nine_body_maintenance_evidence": "UNVERIFIED",
+      "real_gap": "Provide current V2 overlapping activation/read samples with exact candidate/generation/manifest and current-input validation. A post-restart read alone is not concurrency evidence.",
+      "gap_group": "G5"
+    },
+    {
+      "row_id": "AC-07.4",
+      "criterion": "AC-07",
+      "requirement": "Failed rebuild after source drift cannot serve stale knowledge as current.",
+      "normative": {
+        "ref": "R01",
+        "line": 144
+      },
+      "prior_controls": [
+        {
+          "ref": "T7",
+          "test": "NR1-02 failed activation after source drift serves HOLD…",
+          "lines": [
+            225,
+            252
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T8",
+          "test": "IFIT-4 holds changed required source…",
+          "lines": [
+            65,
+            69
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T4",
+          "test": "refuses input drift after target production before finalization",
+          "lines": [
+            108,
+            112
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        }
+      ],
+      "asserted_scope": "V1 failure after drift serves HOLD. Shared reader and V2 target finalization reject drift; no selected current-unit failed rebuild trace.",
+      "reuse_class": "SHARED_READER_AND_V2_REFUSAL",
+      "runtime_compatibility": "RC1",
+      "current_nine_body_maintenance_evidence": "UNVERIFIED",
+      "real_gap": "For the current V2 target, retain failed rebuild/finalization outcome plus subsequent current-read refusal and preserved baseline identity; do not count a successful stale historical read as current.",
+      "gap_group": "G5"
+    },
+    {
+      "row_id": "AC-07.5",
+      "criterion": "AC-07",
+      "requirement": "Rollback rejects incompatible source bindings.",
+      "normative": {
+        "ref": "R01",
+        "line": 144
+      },
+      "prior_controls": [
+        {
+          "ref": "T7",
+          "test": "NR1-02 failed activation…incompatible rollback refused…",
+          "lines": [
+            243,
+            250
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T1",
+          "test": "rejects old candidate review reuse, changed generation and mismatched plan",
+          "lines": [
+            78,
+            87
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T4",
+          "test": "rejects baseline candidate decisions and corrupt response evidence",
+          "lines": [
+            114,
+            118
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        }
+      ],
+      "asserted_scope": "V1 rollback rejects native-source-drift and wrong candidate binding; V2 rejects wrong candidate/generation/plan and prior decisions. No selected V2 rollback execution.",
+      "reuse_class": "V1_ROLLBACK_AND_V2_BINDING_PARTIAL",
+      "runtime_compatibility": "RC1",
+      "current_nine_body_maintenance_evidence": "UNVERIFIED",
+      "real_gap": "Record the current evaluation-phase incompatible rollback/refusal at its intended door, retaining old accepted objects. Do not assume prior acceptance makes source-incompatible knowledge current.",
+      "gap_group": "G5"
+    },
+    {
+      "row_id": "AC-07.6",
+      "criterion": "AC-07",
+      "requirement": "Historical reads are explicitly labelled.",
+      "normative": {
+        "ref": "R01",
+        "line": 144
+      },
+      "prior_controls": [
+        {
+          "ref": "T8",
+          "test": "IFIT-3 labels historical reads…",
+          "lines": [
+            163,
+            166
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T1",
+          "test": "preserves drift and limit refusals with evaluation labels",
+          "lines": [
+            95,
+            103
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T7",
+          "test": "NR1-02…historical reads stay explicit",
+          "lines": [
+            239,
+            250
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        }
+      ],
+      "asserted_scope": "Shared and explicit V2 reader assertions distinguish historical:true from current reads.",
+      "reuse_class": "SHARED_AND_V2_MECHANISM",
+      "runtime_compatibility": "RC1",
+      "current_nine_body_maintenance_evidence": "UNVERIFIED",
+      "real_gap": "Reuse these unchanged mechanisms. Attach a current-unit historical/current distinction only where needed to close the drift/recovery trace; do not rerun the closed consumer batch.",
+      "gap_group": "G5"
+    },
+    {
+      "row_id": "AC-09.1",
+      "criterion": "AC-09",
+      "requirement": "Changed declared input is rejected at intended gates/readers.",
+      "normative": {
+        "ref": "R01",
+        "line": 146
+      },
+      "prior_controls": [
+        {
+          "ref": "T8",
+          "test": "IFIT-4 holds changed required source…",
+          "lines": [
+            65,
+            69
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T3",
+          "test": "prepares, admits…refuses…source drift",
+          "lines": [
+            307,
+            315
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T4",
+          "test": "refuses input drift after target production before finalization",
+          "lines": [
+            108,
+            112
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        }
+      ],
+      "asserted_scope": "Shared reader, composed V2 reader and V2 finalizer reject changed input; actual generic composition is exercised.",
+      "reuse_class": "V2_AND_SHARED_MECHANISM",
+      "runtime_compatibility": "RC1",
+      "current_nine_body_maintenance_evidence": "UNVERIFIED",
+      "real_gap": "Bind the current candidate/source observations to the known-good read and source-drift bad control used by current maintenance; existing baseline read receipts may be reused.",
+      "gap_group": "G6"
+    },
+    {
+      "row_id": "AC-09.2",
+      "criterion": "AC-09",
+      "requirement": "New input under registered scope is rejected as stale until reconciled.",
+      "normative": {
+        "ref": "R01",
+        "line": 146
+      },
+      "prior_controls": [
+        {
+          "ref": "T6",
+          "test": "UP-5 registered membership changes…",
+          "lines": [
+            89,
+            95
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T5",
+          "test": "RB-03 source addition…",
+          "lines": [
+            208,
+            220
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T11",
+          "test": "HO-06/HO-08 membership enumeration",
+          "lines": [
+            139,
+            179
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        }
+      ],
+      "asserted_scope": "Shared observer/planner detect membership drift; V1 rebuild binds new member. The selected V2 tests do not introduce a new member.",
+      "reuse_class": "SHARED_MECHANISM_AND_V1_REBUILD",
+      "runtime_compatibility": "RC1",
+      "current_nine_body_maintenance_evidence": "UNVERIFIED",
+      "real_gap": "Record current V2 registered-scope addition refusal before rebuild and valid rebound read after the original addition case.",
+      "gap_group": "G6"
+    },
+    {
+      "row_id": "AC-09.3",
+      "criterion": "AC-09",
+      "requirement": "Missing artifact is rejected.",
+      "normative": {
+        "ref": "R01",
+        "line": 146
+      },
+      "prior_controls": [
+        {
+          "ref": "T8",
+          "test": "IFIT-1 refuses missing or wrong-kind CAS object",
+          "lines": [
+            169,
+            174
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T6",
+          "test": "UP-20 inventory validation includes artifacts outside selected closure",
+          "lines": [
+            225,
+            228
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T1",
+          "test": "returns labelled HOLD for missing explicit key",
+          "lines": [
+            38,
+            42
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        }
+      ],
+      "asserted_scope": "Shared reader/planner refuse missing CAS or artifact; V2 missing requested key returns labelled HOLD. Missing key is not identical to deleting a required CAS artifact.",
+      "reuse_class": "PARTIAL_SHARED_AND_V2_MECHANISM",
+      "runtime_compatibility": "RC1",
+      "current_nine_body_maintenance_evidence": "UNVERIFIED",
+      "real_gap": "Use the current V2 intended gate/reader to show the missing required artifact refusal, preserving original store; reuse the missing-key assertion only for selection scope.",
+      "gap_group": "G6"
+    },
+    {
+      "row_id": "AC-09.4",
+      "criterion": "AC-09",
+      "requirement": "Broken index reference is rejected.",
+      "normative": {
+        "ref": "R01",
+        "line": 146
+      },
+      "prior_controls": [
+        {
+          "ref": "T8",
+          "test": "RP-1 refuses need root bound to artifact declaring another need",
+          "lines": [
+            185,
+            191
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T9",
+          "test": "RP-1/3 publication refuses wrong-need root",
+          "lines": [
+            94,
+            105
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T1",
+          "test": "returns labelled HOLD for missing explicit key",
+          "lines": [
+            38,
+            42
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        }
+      ],
+      "asserted_scope": "Shared index/read and V1 publication reject wrong-need roots; need-root mutant is checked. V2 missing selection test is narrower than all broken index references.",
+      "reuse_class": "SHARED_INDEX_MECHANISM",
+      "runtime_compatibility": "RC1",
+      "current_nine_body_maintenance_evidence": "UNVERIFIED",
+      "real_gap": "Bind the actual current unit index/root references and its bad-reference rejection to the intended V2 entry point; no invented navigation-build dependency is needed.",
+      "gap_group": "G6"
+    },
+    {
+      "row_id": "AC-09.5",
+      "criterion": "AC-09",
+      "requirement": "Incompatible dependency version is rejected.",
+      "normative": {
+        "ref": "R01",
+        "line": 146
+      },
+      "prior_controls": [
+        {
+          "ref": "T8",
+          "test": "IFIT-5 holds changed parent result until dependent renewed",
+          "lines": [
+            97,
+            102
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T10",
+          "test": "changed results hold…",
+          "lines": [
+            71,
+            85
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "N1",
+          "test": "installed Noble hash dependency semantic-preserving drift",
+          "historical_execution": "run46157365177",
+          "lines": [
+            2411,
+            2452
+          ]
+        }
+      ],
+      "asserted_scope": "Shared reader/V1 publication reject incompatible result dependency. N1 separately asserts direct admission evaluation-candidate-drift and composed evaluation-runtime-drift after real dependency-file mutation; it uses a different synthetic candidate.",
+      "reuse_class": "SHARED_READER_AND_INSTALLED_DEPENDENCY_MECHANISM",
+      "runtime_compatibility": "RC1",
+      "current_nine_body_maintenance_evidence": "UNVERIFIED",
+      "real_gap": "Retain the Noble dependency qualification; current V2 dependency-result mismatch/control must bind the exact unit. Do not reuse the old synthetic candidate/admission identity.",
+      "gap_group": "G6"
+    },
+    {
+      "row_id": "AC-09.6",
+      "criterion": "AC-09",
+      "requirement": "Invalid generation is rejected.",
+      "normative": {
+        "ref": "R01",
+        "line": 146
+      },
+      "prior_controls": [
+        {
+          "ref": "T1",
+          "test": "rejects old candidate review reuse, changed generation and mismatched plan",
+          "lines": [
+            78,
+            87
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T1",
+          "test": "rejects disconnected entry with different evaluation authority",
+          "lines": [
+            152,
+            158
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T2",
+          "test": "rejects stale candidate, omitted entries, altered contract/input/result…",
+          "lines": [
+            279,
+            291
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        }
+      ],
+      "asserted_scope": "Explicit V2 authority and generation mismatch controls hold; exact two-review scope is checked.",
+      "reuse_class": "V2_MECHANISM",
+      "runtime_compatibility": "RC1",
+      "current_nine_body_maintenance_evidence": "UNVERIFIED",
+      "real_gap": "Reuse the unchanged authority mechanism. Current records must keep the supplied candidate/generation binding and a relevant invalid-generation refusal if required by the Stage1 current gate packet.",
+      "gap_group": "G6"
+    },
+    {
+      "row_id": "AC-09.7",
+      "criterion": "AC-09",
+      "requirement": "A local invalid unit holds its required closure while an independent valid scope remains readable.",
+      "normative": {
+        "ref": "R01",
+        "line": 146
+      },
+      "prior_controls": [
+        {
+          "ref": "T10",
+          "test": "invalid published scope does not block different valid scope in SAME disk projection",
+          "lines": [
+            19,
+            31
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T8",
+          "test": "IFIT-4 navigation/invalid unrelated scope does not block requested closure",
+          "lines": [
+            72,
+            77
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T6",
+          "test": "UP-22 failed plan does not revoke independent valid read",
+          "lines": [
+            237,
+            248
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        }
+      ],
+      "asserted_scope": "V1 actual runtime proves same-projection scope isolation; shared reader proves closure isolation. Selected V2 tests do not demonstrate this current-unit isolation case.",
+      "reuse_class": "SHARED_READER_AND_V1_COMPOSED_PATH",
+      "runtime_compatibility": "RC1",
+      "current_nine_body_maintenance_evidence": "UNVERIFIED",
+      "real_gap": "Record V2 affected-closure HOLD and independent valid scope READY at the actual entry points. Distinguish local invalidity from a shared evaluation authority/manifest fault.",
+      "gap_group": "G6"
+    },
+    {
+      "row_id": "AC-09.8",
+      "criterion": "AC-09",
+      "requirement": "Shared manifest corruption holds dependent reads.",
+      "normative": {
+        "ref": "R01",
+        "line": 146
+      },
+      "prior_controls": [
+        {
+          "ref": "T1",
+          "test": "rejects unknown version/fields and descriptor stripping",
+          "lines": [
+            113,
+            120
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T1",
+          "test": "rejects disconnected entry with different evaluation authority",
+          "lines": [
+            152,
+            158
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T8",
+          "test": "IFIT-1 refuses missing or wrong-kind CAS object",
+          "lines": [
+            169,
+            174
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        }
+      ],
+      "asserted_scope": "Explicit V2 shared-authority corruption causes both read and index HOLD; shared parser rejects malformed/missing manifest.",
+      "reuse_class": "V2_AND_SHARED_MECHANISM",
+      "runtime_compatibility": "RC1",
+      "current_nine_body_maintenance_evidence": "UNVERIFIED",
+      "real_gap": "Reuse exact parser/authority controls. Where current Stage1 gate evidence is needed, record shared-corruption refusal separately from local-scope isolation without changing frozen originals.",
+      "gap_group": "G6"
+    },
+    {
+      "row_id": "AC-09.9",
+      "criterion": "AC-09",
+      "requirement": "Known-good/bad controls use actual entry points.",
+      "normative": {
+        "ref": "R01",
+        "line": 146
+      },
+      "prior_controls": [
+        {
+          "ref": "T3",
+          "test": "isolated evaluation composed admission",
+          "lines": [
+            108,
+            315
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T9",
+          "test": "RP-3/4 composed check and actual emit…",
+          "lines": [
+            46,
+            65
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T10",
+          "test": "RP-5 real-entry incremental reconstruction",
+          "lines": [
+            19,
+            85
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T7",
+          "test": "NR1-01..04 native/sidecar recovery",
+          "lines": [
+            201,
+            327
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        }
+      ],
+      "asserted_scope": "Historical controls call real prepare/admit, composed read/index, governed check/emit or publish/sidecar APIs, using synthetic decisions and fixture repos.",
+      "reuse_class": "MIXED_REAL_ENTRY_MECHANISM",
+      "runtime_compatibility": "RC1",
+      "current_nine_body_maintenance_evidence": "UNVERIFIED",
+      "real_gap": "Use the current authorized evaluation doors for the remaining gap traces. Existing closed current-unit good reads and the historical compatible mechanism controls should not be rerun solely to increase counts.",
+      "gap_group": "G6"
+    },
+    {
+      "row_id": "AC-09.10",
+      "criterion": "AC-09",
+      "requirement": "Report workflow scope and branch-protection enforcement separately.",
+      "normative": {
+        "ref": "R01",
+        "line": 146
+      },
+      "prior_controls": [
+        {
+          "ref": "L2",
+          "lines": [
+            874,
+            902
+          ],
+          "test": "explicit 27-file command and historical job"
+        },
+        {
+          "ref": "J1",
+          "test": "steps 7–10 succeeded"
+        }
+      ],
+      "asserted_scope": "Historical workflow scoped 27 files/278 tests, 22 mutation probes, generated boundary and guard command. No branch-protection state was retrieved.",
+      "reuse_class": "WORKFLOW_SCOPE_KNOWN_BRANCH_PROTECTION_UNVERIFIED",
+      "runtime_compatibility": "Historical workflow scope only; no current combined-suite claim.",
+      "current_nine_body_maintenance_evidence": "UNVERIFIED",
+      "real_gap": "State workflow/run/checkout scope explicitly. Branch-protection enforcement remains UNVERIFIED unless a separate authoritative branch-rule receipt is supplied; a green job is not enforcement proof.",
+      "gap_group": "G8"
+    },
+    {
+      "row_id": "AC-10.1",
+      "criterion": "AC-10",
+      "requirement": "Protected campaign baseline inventory remains byte-exact.",
+      "normative": {
+        "ref": "R01",
+        "line": 147
+      },
+      "prior_controls": [
+        {
+          "ref": "T7",
+          "test": "NR1-02 protected fixture bytes and old CAS preserved",
+          "lines": [
+            231,
+            252
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        }
+      ],
+      "asserted_scope": "Historical V1 test checks six protected fixture files and old manifest CAS bytes, not this campaign's protected inventory.",
+      "reuse_class": "V1_FIXTURE_PRESERVATION_ONLY",
+      "runtime_compatibility": "RC1",
+      "current_nine_body_maintenance_evidence": "UNVERIFIED",
+      "real_gap": "Retain an exact before/after inventory for the real protected campaign objects and current frozen baseline/receipts during authorized maintenance. Fixture-file equality is not that inventory.",
+      "gap_group": "G7"
+    },
+    {
+      "row_id": "AC-10.2",
+      "criterion": "AC-10",
+      "requirement": "Old producers cannot accidentally publish into the new accepted scope.",
+      "normative": {
+        "ref": "R01",
+        "line": 147
+      },
+      "prior_controls": [
+        {
+          "ref": "T7",
+          "test": "NR1-03 stale transport, scope rebinding and old approval cannot replace new scope",
+          "lines": [
+            255,
+            278
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T2",
+          "test": "legacy rebuild explicitly refuses v2 instead of downgrading receipts",
+          "lines": [
+            257,
+            263
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T2",
+          "test": "public writers refuse initialized evaluation store before parsing or mutation",
+          "lines": [
+            404,
+            427
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T3",
+          "test": "operational replay refused across restarts",
+          "lines": [
+            170,
+            191
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        }
+      ],
+      "asserted_scope": "V1 rejects stale/rebound transport and approval. V2 refuses legacy rebuild, public operational writers and replay. This is exact scope/input/contract binding, not a chronological producer-version fence.",
+      "reuse_class": "V2_BOUNDARY_AND_V1_BINDING_MECHANISM",
+      "runtime_compatibility": "RC1",
+      "current_nine_body_maintenance_evidence": "UNVERIFIED",
+      "real_gap": "Reuse these unchanged mechanism controls. Retain exact current scope/candidate binding and protected store comparison for any current old-producer refusal required by maintenance; no in-place authority change.",
+      "gap_group": "G7"
+    },
+    {
+      "row_id": "AC-10.3",
+      "criterion": "AC-10",
+      "requirement": "Stage new outputs without consumer authority.",
+      "normative": {
+        "ref": "R01",
+        "line": 147
+      },
+      "prior_controls": [
+        {
+          "ref": "T4",
+          "test": "produces new candidate before new exact reviews…",
+          "lines": [
+            81,
+            93
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T3",
+          "test": "fresh-target host route with unchanged graph",
+          "lines": [
+            271,
+            304
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T5",
+          "test": "RB-20 preparation never activates or poisons another scope",
+          "lines": [
+            489,
+            507
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        }
+      ],
+      "asserted_scope": "V2 prepares target separately; finalize returns private-evaluation-candidate, operational read holds; actual target admission is a distinct call. V1 preparation does not activate.",
+      "reuse_class": "V2_AND_V1_STAGING_MECHANISM",
+      "runtime_compatibility": "RC1",
+      "current_nine_body_maintenance_evidence": "UNVERIFIED",
+      "real_gap": "For the current target, preserve pre-admission staging identities and absence of serving authority. Root's exact target decisions/admission provide later evidence; no automatic transfer from old votes.",
+      "gap_group": "G7",
+      "source_observation": {
+        "ref": "P1",
+        "lines": [
+          231,
+          277
+        ]
+      }
+    },
+    {
+      "row_id": "AC-10.4",
+      "criterion": "AC-10",
+      "requirement": "Activation is explicit.",
+      "normative": {
+        "ref": "R01",
+        "line": 147
+      },
+      "prior_controls": [
+        {
+          "ref": "T3",
+          "test": "fresh-target host route with unchanged graph",
+          "lines": [
+            271,
+            306
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T9",
+          "test": "RP-3/4 composed check and emit refuse without token…",
+          "lines": [
+            46,
+            65
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T7",
+          "test": "NR1-01 interrupted activation",
+          "lines": [
+            201,
+            223
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        }
+      ],
+      "asserted_scope": "V2 target requires initialize/policy/exact decision binding and admitEvaluationRebuildTarget; V1 requires governed activation.",
+      "reuse_class": "V2_ADMISSION_AND_V1_ACTIVATION_MECHANISM",
+      "runtime_compatibility": "RC1",
+      "current_nine_body_maintenance_evidence": "UNVERIFIED",
+      "real_gap": "Capture current target's explicit authorized V2 admission and exact generation/manifest; private finalization alone is not consumer activation.",
+      "gap_group": "G7"
+    },
+    {
+      "row_id": "AC-10.5",
+      "criterion": "AC-10",
+      "requirement": "Old accepted state is preserved for rollback.",
+      "normative": {
+        "ref": "R01",
+        "line": 147
+      },
+      "prior_controls": [
+        {
+          "ref": "T7",
+          "test": "NR1-01 first prepared bytes remain unchanged",
+          "lines": [
+            201,
+            223
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T7",
+          "test": "NR1-02 old files and manifest CAS remain exact",
+          "lines": [
+            231,
+            252
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T4",
+          "test": "binds separate target root without mutating baseline authority",
+          "lines": [
+            120,
+            130
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        }
+      ],
+      "asserted_scope": "V1 preserves old durable bytes; V2 separate-root preparation leaves original root unchanged and rejects nested target alias. No current campaign before/after inventory is in this source set.",
+      "reuse_class": "V2_SEPARATE_ROOT_AND_V1_PRESERVATION",
+      "runtime_compatibility": "RC1",
+      "current_nine_body_maintenance_evidence": "UNVERIFIED",
+      "real_gap": "Include current baseline candidate/generation/manifest and protected objects in before/after inventory. Preserve state without claiming incompatible rollback would be valid.",
+      "gap_group": "G7"
+    },
+    {
+      "row_id": "AC-10.6",
+      "criterion": "AC-10",
+      "requirement": "Unrelated scopes remain usable.",
+      "normative": {
+        "ref": "R01",
+        "line": 147
+      },
+      "prior_controls": [
+        {
+          "ref": "T7",
+          "test": "NR1-02/03/04 independent accepted scope remains ready",
+          "lines": [
+            230,
+            321
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T10",
+          "test": "independent valid scope in same disk projection",
+          "lines": [
+            19,
+            31
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        },
+        {
+          "ref": "T5",
+          "test": "RB-20 preparation never activates or poisons another scope",
+          "lines": [
+            489,
+            507
+          ],
+          "historical_execution": "run43343953480/job131618674434"
+        }
+      ],
+      "asserted_scope": "V1 actual reader/integration controls preserve independent scope usability before/after failure, refused replacement and concurrent activation. Current V2 route not covered by these traces.",
+      "reuse_class": "V1_COMPOSED_PATH_ONLY",
+      "runtime_compatibility": "RC1",
+      "current_nine_body_maintenance_evidence": "UNVERIFIED",
+      "real_gap": "Attach current authorized maintenance independent-scope read/result identity to the same protected-state trace, reusing existing good baseline evidence where exact.",
+      "gap_group": "G7"
+    },
+    {
+      "row_id": "AC-10.7",
+      "criterion": "AC-10",
+      "requirement": "Generated boundaries change only through their generators.",
+      "normative": {
+        "ref": "R01",
+        "line": 147
+      },
+      "prior_controls": [
+        {
+          "ref": "L2",
+          "test": "Generate Atlas boundary from checked sources; guard command",
+          "lines": [
+            1103,
+            1123
+          ]
+        },
+        {
+          "ref": "J1",
+          "test": "steps 9 and 10 success"
+        }
+      ],
+      "asserted_scope": "Historical job ran bun run generate and bun run check:guards --base origin/dev; 78 rules, 1446 changed paths, 0 gate/4 warning findings, 0 errors. R18 is installed runtime/build identity, not current generated-output provenance.",
+      "reuse_class": "HISTORICAL_GENERATOR_AND_GUARD_RECEIPT",
+      "runtime_compatibility": "RC1",
+      "current_nine_body_maintenance_evidence": "UNVERIFIED",
+      "real_gap": "If maintenance changes no generated boundaries, retain an exact unchanged-file/diff disposition. Any actual boundary change needs its generator receipt and scoped current guard evidence; do not claim the historical job is a current diff check.",
+      "gap_group": "G8"
+    }
+  ],
+  "unresolved_evidence": [
+    "All exact-current-nine-body maintenance rows remain UNVERIFIED in this bounded reconciliation; root may supply already preserved exact receipts or new authorized Stage1 controls.",
+    "No original current affected sets were invented or derived from implementation. No private oracle read.",
+    "No current branch-protection enforcement receipt retrieved.",
+    "No real protected campaign before/after inventory retrieved.",
+    "Archived evaluation-pilot.log path under R18 directory returned 404; actual GitHub job log was retrieved and its bytes match R18's expected SHA256.",
+    "R19 holds are not reassessed and do not create extra test requirements for this unit."
+  ],
+  "sources": [
+    {
+      "id": "R01",
+      "local_path": "sources/R01-genesis-ownership-plan.md",
+      "request": {
+        "id": "R01",
+        "path": "modules/atlas/docs/design/genesis-ownership-plan.md",
+        "ref": "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+      },
+      "git_blob": "b45a73f17c34341097a8c8725a1df6260cd273b5",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1cde2ff7a71bcf7aecb5d030917b577165135d38/modules/atlas/docs/design/genesis-ownership-plan.md",
+      "bytes": 28267,
+      "sha256": "6164db5c520fd86f12f36b0165bae8cd5b4091a62d7b80596b77774f9a26d697",
+      "verified_git_blob": "b45a73f17c34341097a8c8725a1df6260cd273b5"
+    },
+    {
+      "id": "R17",
+      "local_path": "sources/R17-prior-evidence-reuse.json",
+      "request": {
+        "id": "R17",
+        "path": "docs/atlas-genesis-requalification/review-121-r3/runtime-proof/prior-evidence-reuse.json",
+        "ref": "ee41610c3e412a2edc7fd702776a1a6aae707e80"
+      },
+      "git_blob": "0c69fcdd17e430f0ca09f1d6a2e631fa9c7654be",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/ee41610c3e412a2edc7fd702776a1a6aae707e80/docs/atlas-genesis-requalification/review-121-r3/runtime-proof/prior-evidence-reuse.json",
+      "bytes": 16429,
+      "sha256": "2d9ff47154baeaf2c29199d671f2851ebaa66444177efd7746081cfc140b6e2a",
+      "verified_git_blob": "0c69fcdd17e430f0ca09f1d6a2e631fa9c7654be"
+    },
+    {
+      "id": "R18",
+      "local_path": "sources/R18-result.json",
+      "request": {
+        "id": "R18",
+        "path": "docs/atlas-genesis-requalification/review-121-r3/runtime-proof/result.json",
+        "ref": "ee41610c3e412a2edc7fd702776a1a6aae707e80"
+      },
+      "git_blob": "88e9484b7e468d73dead53a0318923bc17a710de",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/ee41610c3e412a2edc7fd702776a1a6aae707e80/docs/atlas-genesis-requalification/review-121-r3/runtime-proof/result.json",
+      "bytes": 3648,
+      "sha256": "eac8c1e25be9ed3d46cc9d8a0c2c32d31455d37f776e49de2cb45bda26848d81",
+      "verified_git_blob": "88e9484b7e468d73dead53a0318923bc17a710de"
+    },
+    {
+      "id": "R19",
+      "local_path": "sources/R19-s4-hold-verification-receipt-09.json",
+      "request": {
+        "id": "R19",
+        "path": "docs/atlas-genesis-requalification/s4-hold-verification-receipt-09.json",
+        "ref": "ee41610c3e412a2edc7fd702776a1a6aae707e80"
+      },
+      "git_blob": "51de98056b724434f01526ed9a39b780b74f20c7",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/ee41610c3e412a2edc7fd702776a1a6aae707e80/docs/atlas-genesis-requalification/s4-hold-verification-receipt-09.json",
+      "bytes": 4620,
+      "sha256": "8326fe68bb4f6dfaa93fe8282c7b2069cded05e4eb04316bdc4b61104865f2f6",
+      "verified_git_blob": "51de98056b724434f01526ed9a39b780b74f20c7"
+    },
+    {
+      "id": "T1",
+      "local_path": "sources/T1-ownership-evaluation.test.ts",
+      "request": {
+        "id": "T1",
+        "path": "modules/atlas/packages/knowledge/test/ownership-evaluation.test.ts",
+        "ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12"
+      },
+      "git_blob": "2c0dcf9478fd0cab2990d245f934a3a8df40e1a6",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/packages/knowledge/test/ownership-evaluation.test.ts",
+      "bytes": 11348,
+      "sha256": "b177cbd8a9956911e6ff0d78f8da909836c7a11bb540213d9e2d0099e0e37a6b",
+      "verified_git_blob": "2c0dcf9478fd0cab2990d245f934a3a8df40e1a6"
+    },
+    {
+      "id": "T2",
+      "local_path": "sources/T2-evaluation-boundaries.test.ts",
+      "request": {
+        "id": "T2",
+        "path": "modules/atlas/packages/adapter-io/test/evaluation-boundaries.test.ts",
+        "ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12"
+      },
+      "git_blob": "36132aee55f5d09e679c6398507a3a6573e1df1a",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/packages/adapter-io/test/evaluation-boundaries.test.ts",
+      "bytes": 27768,
+      "sha256": "ef5769de70dca81ffe81aba076054d408ae889ea42a36322c79ae46dee62291b",
+      "verified_git_blob": "36132aee55f5d09e679c6398507a3a6573e1df1a"
+    },
+    {
+      "id": "T3",
+      "local_path": "sources/T3-genesis-evaluation.test.ts",
+      "request": {
+        "id": "T3",
+        "path": "modules/atlas/packages/adapter-io/test/genesis-evaluation.test.ts",
+        "ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12"
+      },
+      "git_blob": "46187d0fd1eae9377ddb43192bbbcc82794a9f5b",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/packages/adapter-io/test/genesis-evaluation.test.ts",
+      "bytes": 26852,
+      "sha256": "40c8ff865358b4b609ba01c2ec2af97380f972ae78592dc6a2101782b8043989",
+      "verified_git_blob": "46187d0fd1eae9377ddb43192bbbcc82794a9f5b"
+    },
+    {
+      "id": "T4",
+      "local_path": "sources/T4-evaluation-rebuild.test.ts",
+      "request": {
+        "id": "T4",
+        "path": "modules/atlas/packages/adapter-io/test/evaluation-rebuild.test.ts",
+        "ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12"
+      },
+      "git_blob": "82c4105c13d60f94615302c6975cb2bbd125ecc7",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/packages/adapter-io/test/evaluation-rebuild.test.ts",
+      "bytes": 11211,
+      "sha256": "0dfb9a23fb59a906077ca75c010bcf17ea58e39f7e9e93486fa91defff8b3516",
+      "verified_git_blob": "82c4105c13d60f94615302c6975cb2bbd125ecc7"
+    },
+    {
+      "id": "T5",
+      "local_path": "sources/T5-ownership-rebuild.test.ts",
+      "request": {
+        "id": "T5",
+        "path": "modules/atlas/packages/adapter-io/test/ownership-rebuild.test.ts",
+        "ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12"
+      },
+      "git_blob": "60de226af8470c07ac5b9c44d1e94e902ac808b8",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/packages/adapter-io/test/ownership-rebuild.test.ts",
+      "bytes": 40498,
+      "sha256": "e705e4061c9b0f245cb10ffafab30639399686bb18e1e5fe0e3ef9edef263cbd",
+      "verified_git_blob": "60de226af8470c07ac5b9c44d1e94e902ac808b8"
+    },
+    {
+      "id": "T6",
+      "local_path": "sources/T6-ownership-update-plan.test.ts",
+      "request": {
+        "id": "T6",
+        "path": "modules/atlas/packages/knowledge/test/ownership-update-plan.test.ts",
+        "ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12"
+      },
+      "git_blob": "37fddcca6f3a23141182f1452fe0a1e18bb40424",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/packages/knowledge/test/ownership-update-plan.test.ts",
+      "bytes": 18063,
+      "sha256": "8fce8f842be7d4c3641e9a9cb744579e9d52a25155e2d0448619ced5e969ff9b",
+      "verified_git_blob": "37fddcca6f3a23141182f1452fe0a1e18bb40424"
+    },
+    {
+      "id": "T7",
+      "local_path": "sources/T7-genesis-native-recovery.test.ts",
+      "request": {
+        "id": "T7",
+        "path": "modules/atlas/packages/adapter-io/test/genesis-native-recovery.test.ts",
+        "ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12"
+      },
+      "git_blob": "6afce21027c84af72c2e9e02bdda3142933c43a4",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/packages/adapter-io/test/genesis-native-recovery.test.ts",
+      "bytes": 23178,
+      "sha256": "8e33b9721ef0ea7b8979a696c9493c53d069483d727f64e327c4165341e7bcb4",
+      "verified_git_blob": "6afce21027c84af72c2e9e02bdda3142933c43a4"
+    },
+    {
+      "id": "T8",
+      "local_path": "sources/T8-ownership-read.test.ts",
+      "request": {
+        "id": "T8",
+        "path": "modules/atlas/packages/knowledge/test/ownership-read.test.ts",
+        "ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12"
+      },
+      "git_blob": "8ba316dda31752f8d093f4b8bff6759e4846d3d6",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/packages/knowledge/test/ownership-read.test.ts",
+      "bytes": 13883,
+      "sha256": "c893b0764dc4a44cc5a3a20c7930a76b0a371d355a19de946cb823ad688f6f03",
+      "verified_git_blob": "8ba316dda31752f8d093f4b8bff6759e4846d3d6"
+    },
+    {
+      "id": "T9",
+      "local_path": "sources/T9-ownership-publication.test.ts",
+      "request": {
+        "id": "T9",
+        "path": "modules/atlas/packages/adapter-io/test/ownership-publication.test.ts",
+        "ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12"
+      },
+      "git_blob": "2e9a1cdd29c7e96794b47f6b7f167e867520a8f0",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/packages/adapter-io/test/ownership-publication.test.ts",
+      "bytes": 6569,
+      "sha256": "6d850e5d169f81f81c3ca4842483ceb8dae23c62a00b78bd824ce9cdfd0d2363",
+      "verified_git_blob": "2e9a1cdd29c7e96794b47f6b7f167e867520a8f0"
+    },
+    {
+      "id": "T10",
+      "local_path": "sources/T10-ownership-update.test.ts",
+      "request": {
+        "id": "T10",
+        "path": "modules/atlas/packages/adapter-io/test/ownership-update.test.ts",
+        "ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12"
+      },
+      "git_blob": "13409745771a7c6e674c88ebae8de5b7e5e305a3",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/packages/adapter-io/test/ownership-update.test.ts",
+      "bytes": 6082,
+      "sha256": "2e04205a3fd17dbf85d8e15b4b77ed3180e6bd8d204df7fd672ba7562892993c",
+      "verified_git_blob": "13409745771a7c6e674c88ebae8de5b7e5e305a3"
+    },
+    {
+      "id": "T11",
+      "local_path": "sources/T11-ownership-observe.test.ts",
+      "request": {
+        "id": "T11",
+        "path": "modules/atlas/packages/adapter-io/test/ownership-observe.test.ts",
+        "ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12"
+      },
+      "git_blob": "6634d269bc38f0cf3740e6de19a8b0b0fea83b5c",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/packages/adapter-io/test/ownership-observe.test.ts",
+      "bytes": 14948,
+      "sha256": "25267cd4b5bf674c91ea487b8bfbc569b6eb83e677ac8d469d3aec54ff76aa05",
+      "verified_git_blob": "6634d269bc38f0cf3740e6de19a8b0b0fea83b5c"
+    },
+    {
+      "id": "T12",
+      "local_path": "sources/T12-genesis-native.test.ts",
+      "request": {
+        "id": "T12",
+        "path": "modules/atlas/packages/adapter-io/test/genesis-native.test.ts",
+        "ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12"
+      },
+      "git_blob": "fcb6b787dce85bb275d1b8772e7afd34718b0d5c",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/packages/adapter-io/test/genesis-native.test.ts",
+      "bytes": 17893,
+      "sha256": "cc156c5d4d174314ab4dd8a245c8ca823597837ce3fb160e1bf25afe16b15a29",
+      "verified_git_blob": "fcb6b787dce85bb275d1b8772e7afd34718b0d5c"
+    },
+    {
+      "id": "N1",
+      "local_path": "sources/N1-noble-control.json",
+      "request": {
+        "id": "N1",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/resume-20261128/runtime-qualification/evidence/run-46157365177/noble-control.json",
+        "ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12"
+      },
+      "git_blob": "fd8d1e17cf901ca649cb5727c3fc44210c18bbbc",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/resume-20261128/runtime-qualification/evidence/run-46157365177/noble-control.json",
+      "bytes": 395965,
+      "sha256": "13830c5fe4781010581c2ce3446f013ddbae190f3c62176d1845ffda64d91071",
+      "verified_git_blob": "fd8d1e17cf901ca649cb5727c3fc44210c18bbbc"
+    },
+    {
+      "id": "L2",
+      "local_path": "sources/L2-job-131618674434.log",
+      "request": {
+        "id": "L2",
+        "job_id": 131618674434,
+        "run_id": 43343953480
+      },
+      "git_blob": null,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/43343953480/job/131618674434",
+      "bytes": 125694,
+      "sha256": "efc3d912bc0ed3cd3d089c290e091bcf28c6d870737e675fd00d4088f0587778",
+      "verified_git_blob": null
+    },
+    {
+      "id": "P1",
+      "local_path": "sources/P1-evaluation-rebuild.ts",
+      "git_blob": "0b4cd068242e89c5780087ca1c5abe1e36581faf",
+      "verified_git_blob": "0b4cd068242e89c5780087ca1c5abe1e36581faf",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/34da8aa2aa2685324894aa3f8c52cfcf6d525b12/modules/atlas/packages/adapter-io/src/evaluation-rebuild.ts",
+      "bytes": 23553,
+      "sha256": "1e511bd090ab303f0ee9cb8c69c1d6289a5a5c5cabbe5cd96c56833ad6a52a9e"
+    },
+    {
+      "id": "C1",
+      "local_path": "sources/C1-runtime-compare.json",
+      "git_blob": null,
+      "verified_git_blob": null,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/compare/db9b4235022c4df32fe3bfd4faeea8adcd69abb7...34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "bytes": 19380,
+      "sha256": "9f01391aea017a3f14f1905abd173f2d0e35443f4dae9f16dc12082e9143b545"
+    },
+    {
+      "id": "J1",
+      "local_path": "sources/J1-historical-job-steps.json",
+      "git_blob": null,
+      "verified_git_blob": null,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/43343953480/job/131618674434",
+      "bytes": 2083,
+      "sha256": "a86429663fe9ee8f39283f903655f73257b92a100bbc3b4d2339321be5791cb3"
+    },
+    {
+      "id": "HB1",
+      "local_path": "sources/historical-blobs.json",
+      "git_blob": null,
+      "verified_git_blob": null,
+      "url": null,
+      "bytes": 5336,
+      "sha256": "1325f053ebe6044c3f62fc61aa3fdab6ca6d1c5de622d4838470c757053c3078"
+    }
+  ]
+}

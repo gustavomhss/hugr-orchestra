@@ -1,5 +1,15 @@
 # Genesis — estado atual da campanha
 
+## Manutenção e restante de S1 em paralelo — execução em andamento
+
+As duas frentes estão autorizadas e em execução. A [matriz de reúso](parallel-maintenance-s1/maintenance-reuse/report.md) separa provas anteriores compatíveis das lacunas da configuração atual. A manutenção recebeu controles adicionais no runtime R preservado: **11 testes passaram, zero falhas, zero skips, typecheck aprovado e identidade do runtime inalterada**, na [execução Linux 49048943709](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49048943709), commit `e5ca77a8c494f9c3fe18b5c2e9b32c80fe4ffadb`. O [recibo](parallel-maintenance-s1/mechanism-ci/receipt.json), o [log original](parallel-maintenance-s1/mechanism-ci/job-log-original.txt) e o [arquivo integral de resultados](parallel-maintenance-s1/mechanism-ci/artifact-original.zip) preservam o alcance dessa prova: controles de mecanismo com fixtures, sem aceite automático da manutenção real.
+
+Em S1, os 69 corpos preparados foram recuperados. O primeiro avanço é `s1.subslice04.domains`, montado com os nove artefatos de API anteriores preservados e três dependências de build explícitas. Seu corpo exato de 43.595 bytes e a evidência de deltas estão submetidos ao par atual; **nenhum parecer atual de Domains, admissão nova ou consumidor D10 é declarado concluído neste registro**.
+
+O [plano finito de manutenção](parallel-maintenance-s1/coordinator/maintenance-case-plan.json) conserva os casos e orçamentos anteriores. Seu controle M5 exige reconciliação antes de qualquer alegação de PASS: a fonte do protocolo de avaliação verifica todos os inputs do candidato e recusa deriva do conjunto inteiro; a premissa de leitura independente dentro do mesmo candidato alterado não está demonstrada. Os controles reais e a prova de contextos/materializações independentes permanecem pendentes, sem afrouxar o gate.
+
+As 40 chamadas históricas e 21 corretivas anteriores não foram repetidas nem tiveram orçamento resetado. Não há aceite global, ativação, PR ou merge. A execução continua nas duas frentes; o registro abaixo preserva o fechamento anterior.
+
 ## Correção 02 do bloco 2: pendências documentais resolvidas
 
 A mesma dupla encerrou a revisão das quatro pendências. **P1, O3 e A1 passaram na execução nova. V1 recebeu FIX-FIRST inicialmente e PASS para a resposta preservada mais um complemento solicitado após revisão.** O [relatório completo](review-121-evaluation/gene11-continuation/block-2-20261212/correction-02/closeout/README.md) e o [estado estruturado](review-121-evaluation/gene11-continuation/block-2-20261212/correction-02/closeout/state.json) distinguem esses resultados e preservam todos os pareceres.

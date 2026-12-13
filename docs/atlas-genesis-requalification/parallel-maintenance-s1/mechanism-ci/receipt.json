@@ -1,0 +1,18 @@
+{
+  "schema": "genesis.v2-maintenance-mechanism-ci/v1",
+  "control_commit": "e5ca77a8c494f9c3fe18b5c2e9b32c80fe4ffadb",
+  "run_id": "49048943709",
+  "run_attempt": "1",
+  "source_runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "source_runtime_run": 48890248054,
+  "artifact_id": 16577141058,
+  "test_sha256": "71323b6efc3271286bfee9a5338937d897bb3e4b254eed2aaddd6e13da8a1684",
+  "node_version": "v24.22.3",
+  "platform": "Linux",
+  "tests_passed": 11,
+  "tests_failed": 0,
+  "tests_pending": 0,
+  "runtime_identity_unchanged": true,
+  "fixture_only": true,
+  "scope": "Missing V2 mechanism controls only; not actual campaign votes, current-unit admission, maintenance completion or global acceptance."
+}
