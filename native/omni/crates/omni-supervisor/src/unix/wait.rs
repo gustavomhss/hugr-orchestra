@@ -62,6 +62,11 @@ impl Sup {
         let nfds = libc::nfds_t::try_from(fds.len()).unwrap_or(0);
         // SAFETY: `fds` is a live array of `nfds` pollfd entries; negative fds are ignored by poll.
         let n = unsafe { libc::poll(fds.as_mut_ptr(), nfds, timeout) };
+        // On Darwin the signal handler often interrupts poll just after writing its byte.
+        // A nonblocking drain and waitid(WNOWAIT) are safe even on an unrelated interrupt.
+        // Never treat EINTR as evidence of exit or consume revents from a failed poll.
+        #[cfg(target_os = "macos")]
+        let interrupted = n < 0 && super::sys::errno() == libc::EINTR;
         let hit = |i: usize| n > 0 && fds.get(i).is_some_and(|p| p.revents != 0);
         let base = if alive { 3 } else { 1 };
         Ready {
@@ -70,7 +75,10 @@ impl Sup {
                 .iter()
                 .map(|fd| if n < 0 { libc::POLLERR } else { fd.revents })
                 .collect(),
+            #[cfg(target_os = "linux")]
             sigchld: hit(0),
+            #[cfg(target_os = "macos")]
+            sigchld: hit(0) || interrupted,
             chan: alive && hit(1),
             host: alive && hit(2),
             execs: execs

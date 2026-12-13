@@ -182,6 +182,17 @@ impl Scanner {
 }
 
 impl Trees {
+    /// Let a passive exit share the next inventory with the Stop that often follows
+    /// Exited. A new Stop (including host death) always calls scan_now itself. Never
+    /// postpone a previous wake, restart an in-flight deadline or count a scan here.
+    pub(super) fn schedule_exits(&mut self, prior: Option<Instant>, urgent: bool) {
+        self.scan_now();
+        if !urgent && self.scanner.is_some() {
+            let limit = self.next_scan + SWEEP;
+            self.next_scan = prior.map_or(limit, |wake| wake.min(limit));
+        }
+    }
+
     pub(super) fn collecting(&self) -> bool {
         self.scanner.as_ref().is_some_and(|s| s.pending.is_some())
     }

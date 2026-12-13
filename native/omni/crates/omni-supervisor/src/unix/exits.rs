@@ -3,7 +3,7 @@
 
 use omni_proto::{Exit, Msg};
 
-use super::trees::{Exec, Tree};
+use super::trees::{Exec, Tree, Trees};
 
 /// Sends `Exited` once, for a root that exec'd and whose exit is recorded.
 pub(super) fn exited_msg(id: u64, t: &mut Tree, out: &mut Vec<Msg>) {
@@ -39,4 +39,36 @@ pub(super) fn wait_exit(pid: i32) -> std::io::Result<Option<Exit>> {
         libc::CLD_KILLED | libc::CLD_DUMPED => Some(Exit::Signal(status)),
         _ => None,
     })
+}
+
+impl Trees {
+    /// Records root exits (without reaping) and sends `Exited` for roots that exec'd.
+    pub(super) fn observe_exits(&mut self, out: &mut Vec<Msg>) {
+        // Capture the old wake before a newly exited root makes next_wake() return Some.
+        #[cfg(target_os = "macos")]
+        let prior = self.next_wake();
+        #[cfg(target_os = "macos")]
+        let mut urgent = false;
+        let mut changed = false;
+        for (&id, t) in &mut self.map {
+            if t.exit.is_none() && !t.gone {
+                // A failure leaves the exit unrecorded; the next SIGCHLD or sweep asks again.
+                if let Ok(Some(exit)) = wait_exit(t.pid) {
+                    t.exit = Some(exit);
+                    changed = true;
+                    #[cfg(target_os = "macos")]
+                    {
+                        urgent |= t.stop.is_some() || !t.known.is_empty() || !matches!(t.exec, Exec::Running);
+                    }
+                }
+            }
+            exited_msg(id, t, out);
+        }
+        if changed {
+            #[cfg(target_os = "linux")]
+            self.scan_now();
+            #[cfg(target_os = "macos")]
+            self.schedule_exits(prior, urgent);
+        }
+    }
 }

@@ -9,7 +9,6 @@ use std::time::{Duration, Instant};
 
 use omni_proto::{Ack, Exit, FailCode, Msg};
 
-use super::exits::{exited_msg, wait_exit};
 use super::fork::{self, Held};
 use super::sys::Reserve;
 
@@ -162,24 +161,6 @@ impl Trees {
                 });
                 None
             }
-        }
-    }
-
-    /// Records root exits (without reaping) and sends `Exited` for roots that exec'd.
-    pub(super) fn observe_exits(&mut self, out: &mut Vec<Msg>) {
-        let mut changed = false;
-        for (&id, t) in &mut self.map {
-            if t.exit.is_none() && !t.gone {
-                // A failure leaves the exit unrecorded; the next SIGCHLD or sweep asks again.
-                if let Ok(Some(exit)) = wait_exit(t.pid) {
-                    t.exit = Some(exit);
-                    changed = true;
-                }
-            }
-            exited_msg(id, t, out);
-        }
-        if changed {
-            self.scan_now();
         }
     }
 
