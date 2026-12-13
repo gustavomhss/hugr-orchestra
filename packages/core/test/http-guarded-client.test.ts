@@ -2,6 +2,7 @@ import { Effect, Fiber } from "effect"
 import { createServer } from "node:http"
 import net, { type Server } from "node:net"
 import { networkInterfaces } from "node:os"
+import path from "node:path"
 import tls from "node:tls"
 import { describe, expect, test } from "bun:test"
 import { HttpClientRequest } from "effect/unstable/http"
@@ -13,6 +14,14 @@ import {
 } from "../src/effect/http-guarded-client"
 
 const address = (value: string): Resolution => ({ address: value, family: 4 })
+
+test("Effect and the guarded client resolve the same pinned Undici release", async () => {
+  const platform = path.dirname(Bun.resolveSync("@effect/platform-node/package.json", import.meta.dir))
+  const direct = await Bun.file(Bun.resolveSync("undici-runtime/package.json", import.meta.dir)).json()
+  const adapter = await Bun.file(Bun.resolveSync("undici/package.json", platform)).json()
+  expect(direct.name).toBe("undici")
+  expect(adapter).toMatchObject({ name: direct.name, version: direct.version })
+})
 
 describe("selectApprovedAddress", () => {
   test("public origin dials a public address", () => {
