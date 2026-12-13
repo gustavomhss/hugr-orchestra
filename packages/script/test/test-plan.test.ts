@@ -348,6 +348,10 @@ describe("test shard planner", () => {
       ["test/lucy-pr-entry.test.ts", 6.2],
     ] as const) expect(weights.find((entry) => entry.name === file)?.weight).toBeGreaterThanOrEqual(seconds)
     const bins = plannedBins(timings, directory, "windows")
+    // The 125.3 s interrupted history interval in 151184050756 is a lower bound.
+    const variants = bins.find((bin) => bin.names.includes("test/lucy-audit-variants.test.ts"))
+    expect(variants?.names).toBeDefined()
+    expect(variants?.names).not.toContain("test/lucy-history-scopes.test.ts")
     expect(bins.length).toBeGreaterThan(8)
     expect(fitsWindowsTarget(timings, bins.slice(1))).toBe(true)
     const remaining = weights.filter((entry) => entry.name !== "test/v2-reservation-currency.test.ts")
