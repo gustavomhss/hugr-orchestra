@@ -1,0 +1,64 @@
+name: Genesis membership admission and bounded controls
+
+on:
+  push:
+    branches: [genesis-admission-1324]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: genesis-membership-v2-1324cbe454b9
+  cancel-in-progress: false
+
+jobs:
+  admission-and-controls:
+    name: Admit exact reviewed candidate and collect controls once
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      GENESIS_WORK: ${{ runner.temp }}/genesis-membership-admission-1324
+    steps:
+      - name: Checkout frozen control inputs
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Setup qualified Node version
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.22.3
+      - name: Restore new CAS-only candidate, admit and invoke controls once
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          unset ATLAS_RATIFY_TOKEN
+          python3 docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-admission/ci-admit-controls.py run \
+            --config docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-admission/config.json \
+            --config-sha-file docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-admission/config.sha256
+      - name: Preserve owned state after any result
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset ATLAS_RATIFY_TOKEN
+          python3 docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-admission/ci-admit-controls.py export
+      - name: Preserve public metadata and delimited receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-membership-admission-public-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/genesis-membership-admission-1324/results/public
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Preserve private native state and target preparation
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-membership-admission-private-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/genesis-membership-admission-1324/results/private
+          if-no-files-found: warn
+          retention-days: 14

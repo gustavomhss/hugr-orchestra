@@ -1,0 +1,119 @@
+{
+  "schema": "genesis.membership-admission-principal-ratification/v1",
+  "decision": "RATIFY_THIS_EXACT_ISOLATED_ADMISSION",
+  "ratifier": "/root",
+  "operation": "admit",
+  "execution_id": "genesis-membership-v2-1324cbe454b9-admission-01",
+  "source_C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "runtime_R": "6bbb5dfb61d003b88ae5414a37605b442e95ece9",
+  "candidate_id": "ea2bae7b52381668c42d1db0120418ba803891d711c51c44e11e088d077a2c44",
+  "generation": "2549b45313c89cb916a7dd64eb4888fe040e58ede4de877f6741ae253b529f3b",
+  "target_generation": "0e26bac9173d59ae55c4ff7a1ad922bffe1ba91640853210f7f514e0d0783427",
+  "evaluation_plan": "3d4067f58d7f995937d7f2f351012c054f79acbfd4360544ac3319de36448a7a",
+  "obligation_set": "67a61fcb3816b1d8e75ba5c07def05b4db58ce2d90924ce66ddbb6f9520b0c4c",
+  "scope": "orchestra.s1",
+  "governance_class": {
+    "kind": "advisory",
+    "tier": "T2",
+    "origin": "composed",
+    "predicate": false,
+    "contested": false,
+    "full_ratification_required": true,
+    "fast_path_requested": false
+  },
+  "exact_files": {
+    "prepared": {
+      "path": "baseline/evaluation-plan-membership-v2/evaluation-prepared.json",
+      "bytes": 1156894,
+      "sha256": "21ca8be521d68f63339ab94cfa86e620285913fb0e23b75abc29b1a7a06b5909"
+    },
+    "binding": {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-admission/evaluation-admission-membership-v2/binding.json",
+      "bytes": 17418,
+      "sha256": "5a686cf857120a47d65873295b868c15ee3418f90a58e0767871d2e8e8958701"
+    },
+    "ordinary_policy": {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-admission/ordinary-policy.json",
+      "bytes": 134,
+      "sha256": "77401c5fd0da4f469985f0b65f8cab702ed0e774287bdd143409b0d72764db96"
+    },
+    "evaluation_policy": {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-admission/evaluation-policy.json",
+      "bytes": 565,
+      "sha256": "613d2c5e8c0cb230a382b3a9f310ec470ea8f07fcbfbc42cc332b1174eaf2bca"
+    },
+    "control_script": {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-admission/current-unit-controls-v2.ts",
+      "bytes": 30936,
+      "sha256": "4ce70fc1875d3680c46fbde4af15b7645d7719f5233c9ba833825703fa03b445"
+    },
+    "case_plan": {
+      "path": "baseline/evaluation-plan-membership-v2/controls-prospective.json",
+      "bytes": 10876,
+      "sha256": "d2b47fd235a54a8287aae33ca1f5afc64b3057fd4ed1ae134666d95ea0077251"
+    },
+    "expected_inputs": {
+      "path": "baseline/evaluation-plan-membership-v2/maintenance-case-prospective.json",
+      "bytes": 5965,
+      "sha256": "bc8718ed62c474fd8d58dfcc0c6bef19aafb959321bce8aceceb87fd3c9be6ae"
+    },
+    "generation_allocation": {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-admission/generation-allocation.json",
+      "bytes": 447,
+      "sha256": "6cd7179de755aa143d64b6373b6868f16241e96ce0dc0d7841224858785557f6"
+    }
+  },
+  "generation_allocation": {
+    "schema": "genesis.membership-generation-allocation/v1",
+    "allocated_by": "/root",
+    "baseline_generation": "2549b45313c89cb916a7dd64eb4888fe040e58ede4de877f6741ae253b529f3b",
+    "target_generation": "0e26bac9173d59ae55c4ff7a1ad922bffe1ba91640853210f7f514e0d0783427",
+    "first_admission_of_this_candidate_generation": true,
+    "reuse_prior_native_state": false,
+    "read_budget_reset_authorized": false,
+    "target_admission_authorized": false
+  },
+  "binding_destination_path": "evaluation-admission-membership-v2/binding.json",
+  "review_evidence": [
+    {
+      "reviewer": "/root/resume_j1",
+      "decision_id": "sha256:9aae56d75516b9b8bd117aa4f380dd4fec1323a5b38f5afb07e6f64e48259618",
+      "request_ref": {
+        "payload_path": "evaluation-admission-membership-v2/J1-request.md",
+        "sha256": "a6d01756e1b6070c3696d9d3a35067d99e4390d5f97f3bd072cad133df653d21"
+      },
+      "response_ref": {
+        "payload_path": "evaluation-admission-membership-v2/J1-response.md",
+        "sha256": "9aae56d75516b9b8bd117aa4f380dd4fec1323a5b38f5afb07e6f64e48259618"
+      }
+    },
+    {
+      "reviewer": "/root/resume_j2",
+      "decision_id": "sha256:38baa5c3ece60ccfaac758f818882d6b2d58c444780838d71cfc1640de33da46",
+      "request_ref": {
+        "payload_path": "evaluation-admission-membership-v2/J2-request.md",
+        "sha256": "48bd5bce670ab6d97170c918446b5451c7d45705600d36b66e0449885690a416"
+      },
+      "response_ref": {
+        "payload_path": "evaluation-admission-membership-v2/J2-response.md",
+        "sha256": "38baa5c3ece60ccfaac758f818882d6b2d58c444780838d71cfc1640de33da46"
+      }
+    }
+  ],
+  "selected_review_cell_count": 80,
+  "read_budget_reset_authorized": false,
+  "target_admission_authorized": false,
+  "coordinator_basis": {
+    "author": "/root",
+    "authorization": "User directed continuation of the Genesis campaign and explicitly authorized the same pair to read the public candidate evidence.",
+    "decision_scope": "Only the first admission of this exact reviewed evaluation candidate and the frozen bounded controls; target admission requires its own subsequent gate.",
+    "actual_review_cells": 80,
+    "initial_requests_and_responses_preserved": true,
+    "effective_request_manifest_sha256": "65d3429d4bfb3440ecb883956eed6b11686d30c6636ce6a3e3f7db21141d2184",
+    "public_manifest_sha256": "3690559cc08b57404de12c8e76d813e77c8f91092c52221e78d42dc958ee7c22",
+    "supplement_manifest_sha256": "33182bedaa28e4d660d600a8d2b172d08800cd1d430be9904af4daba96a5a115",
+    "coordinator_does_not_substitute_for_independent_judgments": true,
+    "human_review_claimed": false,
+    "prior_failures_and_budget_ledgers_remain_authoritative": true
+  }
+}

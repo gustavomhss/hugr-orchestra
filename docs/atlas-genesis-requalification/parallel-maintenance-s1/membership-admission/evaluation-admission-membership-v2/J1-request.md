@@ -56,3 +56,23 @@ Persistent evaluation authority, finite plan, isolated state and verified policy
 Return your independent original response to the coordinator. Use the structure in `templates/J1-response-template.md` to identify your reviewer, purpose, exact candidate, all ten contracts/results/input identities, and your own verdict for each of the four criteria. Give concise findings and source pointers sufficient to explain your decision, including any unresolved question. Do not leave an unknown cell as PASS. A non-PASS finding remains visible and prevents native binding until independently resolved.
 
 No current response exists in this package. Do not inspect the peer's response or current Core/L2/L3/L4 opinions. Do not create a binding, ratification, or admission. The coordinator will preserve your literal response at `evaluation-admission-membership-v2/J1-response.md`; its actual byte hash will then be used for response_ref and decision_id. Read `BINDING-SCHEMA.md` for strict native fields and the distinction between an empty template and a real decision.
+
+
+---
+
+# Coordinator addendum: public source supplement 01
+
+This effective request preserves the original request above and adds exact public support for ADMIT-ISOLATED-PLAN. The candidate, source C, runtime R2, contracts, inputs, results, criteria, prospective generations, policies and controls are unchanged. No new product/test execution is asserted.
+
+The user's explicit permission for direct reading of public maintenance evidence bound to the evaluated candidate also applies to this supplement. In addition to the original public allowlist, read only the files listed in:
+
+- /workspace/scratch/1324cbe454b9/genesis-resume/membership-review-supplement-01/manifest.json
+- Supplement manifest SHA-256: 33182bedaa28e4d660d600a8d2b172d08800cd1d430be9904af4daba96a5a115.
+
+Begin with README.md, port-map.json and EXCERPTS.md in that supplement. It supplies the composition/handler chain for atlas-emit and other tools, the public alternate assembler, the ordering of policy guards before special writer families, and the replay/export guards. The 23 literal slices are traceable to complete R2 sources. Existing executed negative controls are distinguished from static source support; no individual own-export execution or blanket per-tool test coverage is claimed.
+
+ROOT verified every supplement file identity and replayed the 23 source-line slices byte for byte. Those integrity checks are not a semantic decision. Review the decisive material yourself. Use your earlier completed reads/comparisons; do not repeat the whole base packet unnecessarily.
+
+Reconcile only your own prior decision. Return your actual final original response with the full 40-cell structured JSON in the base template and concise findings/scope. A cell may remain HOLD, FIX-FIRST or REQUEST_EVIDENCE if the supplied evidence does not close it. Preserve the original response as historical; do not claim any peer decision. Do not create a binding or ratification.
+
+Restrictions remain: read/hash allowlisted public files only; no file mutation, product/tests, network, delegation, private oracles or current peer opinions. Only this request and its companion request-manifest are additionally readable outside the two source packages. ROOT will preserve the literal final response and use this effective request's actual byte hash for the native request_ref.

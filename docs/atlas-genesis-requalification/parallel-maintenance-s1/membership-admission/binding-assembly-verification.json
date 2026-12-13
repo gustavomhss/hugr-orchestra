@@ -1,0 +1,58 @@
+{
+  "schema": "genesis.actual-admission-binding-assembly/v1",
+  "coordinator": "/root",
+  "candidate_id": "ea2bae7b52381668c42d1db0120418ba803891d711c51c44e11e088d077a2c44",
+  "public_manifest_sha256": "3690559cc08b57404de12c8e76d813e77c8f91092c52221e78d42dc958ee7c22",
+  "supplement_manifest_sha256": "33182bedaa28e4d660d600a8d2b172d08800cd1d430be9904af4daba96a5a115",
+  "effective_request_manifest_sha256": "65d3429d4bfb3440ecb883956eed6b11686d30c6636ce6a3e3f7db21141d2184",
+  "source": "Actual independently received final responses; no template verdicts reused",
+  "selected_cells": 80,
+  "reviews": [
+    {
+      "reviewer": "/root/resume_j1",
+      "request": {
+        "payload_path": "evaluation-admission-membership-v2/J1-request.md",
+        "sha256": "a6d01756e1b6070c3696d9d3a35067d99e4390d5f97f3bd072cad133df653d21"
+      },
+      "response": {
+        "payload_path": "evaluation-admission-membership-v2/J1-response.md",
+        "sha256": "9aae56d75516b9b8bd117aa4f380dd4fec1323a5b38f5afb07e6f64e48259618"
+      },
+      "resolved_findings_preserved": [],
+      "actual_cells": 40
+    },
+    {
+      "reviewer": "/root/resume_j2",
+      "request": {
+        "payload_path": "evaluation-admission-membership-v2/J2-request.md",
+        "sha256": "48bd5bce670ab6d97170c918446b5451c7d45705600d36b66e0449885690a416"
+      },
+      "response": {
+        "payload_path": "evaluation-admission-membership-v2/J2-response.md",
+        "sha256": "38baa5c3ece60ccfaac758f818882d6b2d58c444780838d71cfc1640de33da46"
+      },
+      "resolved_findings_preserved": [
+        {
+          "id": "J2-MV2-E1",
+          "criterion": "ADMIT-ISOLATED-PLAN",
+          "status": "RESOLVED_BY_SUPPLEMENT_01",
+          "scope": "Todas as dez entradas, no runtime R2 e plano exatos.",
+          "disposition": "O suplemento fornece a composição efetiva até o handler, a substituição das demais operações por recusas, os guards de política e store antes dos writers especiais, a recusa de replay antes de staging e o guard inicial de exportação. As fontes e os controles sintéticos existentes estão vinculados ao R2 qualificado.",
+          "evidence": [
+            "EXCERPTS.md: composition-entry, composition-wire-authority, composition-facade-return",
+            "EXCERPTS.md: assembler-entry-guard, assembler-read-filter-and-emit-capability, assembler-emit-route, assembler-node-and-other-tool-refusal",
+            "EXCERPTS.md: handler-dispatch-and-refusal, emit-policy-before-special-families",
+            "EXCERPTS.md: replay-before-staging, replay-composition-preflight, store-operational-refusal, own-export-first-guard",
+            "existing-test-evidence.json; source-provenance.json; proof/vitest.json; proof/patch-manifest.json"
+          ],
+          "preservation": "O REQUEST_EVIDENCE original permanece preservado. Nenhum candidato, corpo, critério ou resultado histórico foi alterado por este fechamento."
+        }
+      ],
+      "actual_cells": 40
+    }
+  ],
+  "binding_sha256": "5a686cf857120a47d65873295b868c15ee3418f90a58e0767871d2e8e8958701",
+  "native_validation": "NOT_RUN",
+  "ratification": "NOT_RECORDED",
+  "admission": "NOT_RUN"
+}

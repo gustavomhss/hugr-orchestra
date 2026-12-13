@@ -2,9 +2,9 @@
 
 ## Retomada de g1 — 13 de dezembro de 2026
 
-**Core, LocalContracts, IntegratedImpact (L3) e Maintenance (L4) receberam as duas aprovações documentais da dupla desta retomada. O runtime sucessor passou nas 96 regressões afetadas e no guard do checkout exato. O novo candidato com cobertura completa dos inputs foi preparado nativamente em CI e aguarda dois bindings próprios antes da admissão e dos controles reais. A admissão e as falhas do candidato anterior continuam preservadas.**
+**Core, LocalContracts, IntegratedImpact (L3) e Maintenance (L4) receberam as duas aprovações documentais da dupla desta retomada. O runtime sucessor passou nas 96 regressões afetadas e no guard do checkout exato. O novo candidato com cobertura completa dos inputs foi preparado nativamente em CI e recebeu os dois pareceres finais de admissão: 40/40 células por revisor. O binding, a ratificação e os inputs do CI estão congelados para a primeira execução dos controles reais. A admissão e as falhas do candidato anterior continuam preservadas.**
 
-O candidato é `34c4fad02cbe1ef7204581499572709c08979a81999cd71f58e54a659d0242a1`, generation `8dfb79557367ed1483742c1978156b989e8f463bf79f550212ef195173a885a5`, manifest `57417a6e2365cad187659c5eb5bb3611288db871d832b7a2db771ae7fe0ca4a0`. Fonte C `96f273df8a5896e6aef0343b60d5a424ba5e2f66` e runtime R `34da8aa2aa2685324894aa3f8c52cfcf6d525b12` continuam identificados separadamente do commit do transporte e dos controles.
+O candidato da execução anterior é `34c4fad02cbe1ef7204581499572709c08979a81999cd71f58e54a659d0242a1`, generation `8dfb79557367ed1483742c1978156b989e8f463bf79f550212ef195173a885a5`, manifest `57417a6e2365cad187659c5eb5bb3611288db871d832b7a2db771ae7fe0ca4a0`. Fonte C `96f273df8a5896e6aef0343b60d5a424ba5e2f66` e runtime R `34da8aa2aa2685324894aa3f8c52cfcf6d525b12` continuam identificados separadamente do commit do transporte e dos controles.
 
 ### O que foi concluído nesta retomada
 
@@ -38,9 +38,9 @@ O [run 49067655665](https://github.com/gustavomhss/hugr-orchestra/actions/runs/4
 
 As 51 obrigações, os dez corpos e resultados e os limites anteriores foram preservados. O plano vincula os casos prospectivos M0–M7, incluindo validação de escopo independente e recusa de autoridade compartilhada inválida. `MAINT-SHARED` e `MAINT-MANIFEST` são dois consumidores prospectivos explícitos; não redefinem os limites dos anteriores. Os dois comandos nativos de preparação não emitiram manifesto, política, descriptor, geração ou ledger. As raízes source e baseline contêm apenas CAS e o target ainda não existe. A identidade do runtime permaneceu igual antes/depois. [Recibo e identidades dos arquivos](parallel-maintenance-s1/resume-1324/membership-preparation/qualification.json).
 
-Este resultado é **PREPARED_CAS_ONLY_NOT_ADMITTED**: ainda exige 40 decisões de binding por revisor para o candidato exato, ratificação/admissão e os controles observados. Nenhum resultado operacional do candidato antigo foi reclassificado pelo CI verde da preparação.
+Este resultado nativo permanece **PREPARED_CAS_ONLY_NOT_ADMITTED** até a admissão efetiva. A dupla `/root/resume_j1` e `/root/resume_j2` concluiu 40/40 células PASS por revisor após o suplemento público de isolamento, sem achado obrigatório aberto. O pedido de evidência original J2-MV2-E1 está preservado, seguido de sua resolução explícita. [Pareceres completos e recibo](parallel-maintenance-s1/membership-admission/final-review-receipt.json). O binding SHA-256 `5a686cf857120a47d65873295b868c15ee3418f90a58e0767871d2e8e8958701` foi montado das decisões efetivas; a [ratificação nominal](parallel-maintenance-s1/membership-admission/principal-ratification.json) limita-se à primeira admissão e aos controles congelados. O [config final](parallel-maintenance-s1/membership-admission/config.json) não contém campos pendentes. Nenhum resultado operacional do candidato anterior foi reclassificado por esses atos documentais.
 
-### Resultado real da manutenção
+### Resultado real da manutenção anterior
 
 | Controle | Resultado observado | Limite |
 | --- | --- | --- |
@@ -59,7 +59,7 @@ Os recibos importados vinculam arquivos seletivos enquanto o rebuild exige a cob
 
 ### Próximo trabalho
 
-1. Obter os dois bindings exatos do V2 preparado, ratificar/admitir em uma geração explicitamente alocada e executar os controles prospectivos. Preservar os resultados, budgets e chamadas anteriores.
+1. Executar a primeira admissão do V2 com o binding e a ratificação já registrados, na geração explicitamente alocada, e coletar os controles prospectivos uma vez. Preservar os resultados, budgets e chamadas anteriores.
 2. Completar os gates de target, retomada durável e consumidores ainda abertos. Os seis corpos documentais novos (Core ×3, L2, L3 e L4) ainda exigem seus próprios bindings e consumo aplicável.
 3. Avançar a fila documental finita de S1: dos 69 corpos preparados, dez têm admissão histórica e seis adicionais têm aceite documental atual; restam 53 revisões/aplicabilidades, não 53 novos textos. O próximo conjunto mínimo é LLM Turns, LLM Providers e depois seus contratos L2.
 4. Reutilizar provas válidas de S2–S5 e resolver apenas as lacunas atuais. S2 já tem 131 testes (11 de browser), S4 tem 78 testes, e o escopo histórico S5 isolado de 29/11 terminou com 82/82 bindings/readbacks, quatro consumidores e manutenção aprovados. Não repetir essa qualificação S5 concluída; conferir deltas e custódia atuais separadamente. [Mapa finito com fontes e limites](parallel-maintenance-s1/resume-1324/remaining-work-map.json).

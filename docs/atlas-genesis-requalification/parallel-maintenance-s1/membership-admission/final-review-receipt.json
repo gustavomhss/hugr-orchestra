@@ -1,0 +1,37 @@
+{
+  "schema": "genesis.actual-paired-admission-review-receipt/v1",
+  "coordinator": "/root",
+  "candidate_id": "ea2bae7b52381668c42d1db0120418ba803891d711c51c44e11e088d077a2c44",
+  "responses": [
+    {
+      "reviewer": "/root/resume_j1",
+      "path": "genesis-resume/membership-admission/evaluation-admission-membership-v2/J1-response.md",
+      "bytes": 16225,
+      "sha256": "9aae56d75516b9b8bd117aa4f380dd4fec1323a5b38f5afb07e6f64e48259618",
+      "cells": 40,
+      "verdict": "PASS",
+      "finding_dispositions": []
+    },
+    {
+      "reviewer": "/root/resume_j2",
+      "path": "genesis-resume/membership-admission/evaluation-admission-membership-v2/J2-response.md",
+      "bytes": 14846,
+      "sha256": "38baa5c3ece60ccfaac758f818882d6b2d58c444780838d71cfc1640de33da46",
+      "cells": 40,
+      "verdict": "PASS",
+      "finding_dispositions": [
+        {
+          "id": "J2-MV2-E1",
+          "status": "RESOLVED_BY_SUPPLEMENT_01"
+        }
+      ]
+    }
+  ],
+  "initial_responses_preserved": true,
+  "transcription": "Full actual collaboration responses transcribed by ROOT with terminal LF; not a provider byte attestation",
+  "source_C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "runtime_R": "6bbb5dfb61d003b88ae5414a37605b442e95ece9",
+  "effective_request_manifest_sha256": "65d3429d4bfb3440ecb883956eed6b11686d30c6636ce6a3e3f7db21141d2184",
+  "native_admission": "NOT_RUN",
+  "global_acceptance": false
+}

@@ -32,5 +32,36 @@
   "new_binding_created": false,
   "ratification": "NOT_RECORDED",
   "admission": "NOT_RUN",
-  "response_preservation": "Actual full collaboration responses transcribed with a terminal LF. Hashes identify preserved text bytes, not provider payload attestation."
+  "response_preservation": "Actual full collaboration responses transcribed with a terminal LF. Hashes identify preserved text bytes, not provider payload attestation.",
+  "final_status": "PAIRED_FINAL_ADMISSION_PASS",
+  "final_responses": [
+    {
+      "reviewer": "/root/resume_j1",
+      "path": "genesis-resume/membership-admission/evaluation-admission-membership-v2/J1-response.md",
+      "bytes": 16225,
+      "sha256": "9aae56d75516b9b8bd117aa4f380dd4fec1323a5b38f5afb07e6f64e48259618",
+      "cells": 40,
+      "verdict": "PASS",
+      "finding_dispositions": []
+    },
+    {
+      "reviewer": "/root/resume_j2",
+      "path": "genesis-resume/membership-admission/evaluation-admission-membership-v2/J2-response.md",
+      "bytes": 14846,
+      "sha256": "38baa5c3ece60ccfaac758f818882d6b2d58c444780838d71cfc1640de33da46",
+      "cells": 40,
+      "verdict": "PASS",
+      "finding_dispositions": [
+        {
+          "id": "J2-MV2-E1",
+          "status": "RESOLVED_BY_SUPPLEMENT_01"
+        }
+      ]
+    }
+  ],
+  "open_findings": [],
+  "resolved_findings": [
+    "J2-MV2-E1"
+  ],
+  "native_admission": "NOT_RUN"
 }

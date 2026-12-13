@@ -59,7 +59,17 @@ for number in (1, 2):
     response = json.loads(matches[0])
     require(response["reviewer"] == reviewer and response["purpose"] == "isolated-evaluation-admission" and response["candidate_id"] == candidate, "Wrong response identity")
     require(response["verdict"] == "PASS", "Actual review does not authorize admission: " + reviewer)
-    require(response.get("findings") == [], "Open or unclassified findings need reviewer resolution, not conversion")
+    findings = response.get("findings")
+    require(isinstance(findings, list), "Actual findings must remain explicit")
+    for finding in findings:
+        require(reviewer == "/root/resume_j2" and finding.get("id") == "J2-MV2-E1"
+                and finding.get("criterion") == "ADMIT-ISOLATED-PLAN"
+                and finding.get("status") == "RESOLVED_BY_SUPPLEMENT_01"
+                and finding.get("verdict", "PASS") == "PASS"
+                and bool(finding.get("disposition")) and bool(finding.get("evidence")),
+                "Open or unclassified findings need reviewer resolution, not conversion")
+        require(sha(OUTPUT / "J2-response-initial.md") == "2f1164d7ccd8126caa961499352c9522d101d34fe96ce4f8b2b55e702da7e5d3",
+                "Original unresolved finding must remain preserved")
     require(isinstance(response.get("scope_statement"), str) and bool(response["scope_statement"].strip()), "Missing actual scope statement")
     entries = response["entries"]
     require(len(entries) == 10 and len({row["key"] for row in entries}) == 10, "Incomplete or duplicated review entries")
@@ -84,6 +94,7 @@ for number in (1, 2):
                       "purpose": response["purpose"], "candidate_id": candidate, "verdict": response["verdict"],
                       "entries": native_entries, "request_ref": request_ref, "response_ref": response_ref})
     evidence.append({"reviewer": reviewer, "request": request_ref, "response": response_ref,
+                     "resolved_findings_preserved": findings,
                      "actual_cells": sum(len(row["criteria"]) for row in native_entries)})
     requests_to_copy.append((request_path, original_path))
 require(len({row["response"]["sha256"] for row in evidence}) == 2, "Distinct original responses required")

@@ -1,6 +1,6 @@
 # Membership successor: admission and control executor
 
-This directory contains authored control code and exact input metadata. The executor has not run locally or in CI. ROOT owns publication and execution after the two real exact decisions and principal ratification exist. The completed preparation and its frozen config remain unchanged.
+This directory contains the frozen one-shot CI executor and its concrete input metadata. The same two reviewers returned their final independent 40-cell PASS decisions. ROOT preserved the initial responses, recorded the exact binding and ratification, and froze config.json. This checkpoint authorizes the first Linux CI invocation; it does not assert its future result. The completed preparation and its frozen config remain unchanged.
 
 ## Exact prepared unit
 
@@ -21,7 +21,11 @@ The two generations are explicit coordinator allocations, not native candidate o
 
 The public preparation artifact is `16656696936`, SHA-256 `129ee9a88d6b3b7c8ff6392cef51fc446a6dc12482a4297bd9ecdd10efe48667`. The private preparation artifact is `16657025966`, SHA-256 `11a9d629a7494eb231ae98e0a09aa13c9c15269df4ade8c9b79fb44457e34271`. ZIP metadata confirms the exact members `prepared-unit-state.tar.gz` and `unit-state-inventory.json`. The state tar is 16,887,305 bytes with SHA-256 `7092e3d0f5a5c2e67925f4ccb8ad7691e22c4d35c88e49c5f0b5c542b7d030ba`. Its inventory covers 4,133 files and 89,608,709 regular bytes. Local inspection was limited to ZIP metadata, the inventory and the public preparation outputs; no oracle or CAS payload was examined.
 
-## Configuration and future evidence
+## Concrete activation record
+
+The actual final responses are recorded in final-review-receipt.json. J2-MV2-E1 is explicitly resolved by supplement 01; its original REQUEST_EVIDENCE response remains in the initial file. The binding selects the actual eighty PASS cells and points to the effective requests containing the unchanged original request plus the public supplement. The principal ratification covers only this baseline admission and the bounded controls. Target admission and budget resets remain outside this receipt. See final-input-verification.json for exact config, executor, binding and ratification hashes.
+
+## Configuration and preserved templates
 
 Repository prefix:
 

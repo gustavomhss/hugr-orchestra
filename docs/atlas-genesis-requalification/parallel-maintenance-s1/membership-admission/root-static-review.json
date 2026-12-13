@@ -28,5 +28,7 @@
   "cas_only_new_preparation_required": true,
   "target_admission_prohibited": true,
   "product_or_tests_run": false,
-  "remaining": "Actual paired decisions, final concrete configuration/ratification and single CI execution"
+  "remaining": "Single Linux CI execution; all exact decisions, binding, concrete config and principal ratification now recorded",
+  "final_inputs_ref": "final-input-verification.json",
+  "final_pair_ref": "final-review-receipt.json"
 }
