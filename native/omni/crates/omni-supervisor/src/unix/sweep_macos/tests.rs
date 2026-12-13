@@ -183,3 +183,60 @@ fn one_empty_scan_does_not_reap_and_a_live_member_resets_confirmation() -> Resul
     assert!(out.is_empty());
     Ok(())
 }
+
+#[test]
+fn passive_exit_keeps_the_first_wake_and_needs_a_real_inventory() -> Result<(), Box<dyn Error>> {
+    let (scanner, jobs, _notify) = harness()?;
+    let mut trees = Trees::new(false);
+    trees.scanner = Some(scanner);
+    let id = trees.insert(PID, None, 0, Exec::Running);
+    let prior = trees.next_wake();
+    assert!(prior.is_none());
+    trees.map.get_mut(&id).ok_or("missing tree")?.exit = Some(Exit::Code(0));
+    let start = Instant::now();
+    trees.schedule_exits(prior, false);
+    let wake = trees.next_wake().ok_or("missing wake")?;
+    assert!(wake >= start + SWEEP && wake <= Instant::now() + SWEEP);
+    trees.schedule_exits(Some(wake), false);
+    assert_eq!(trees.next_wake(), Some(wake));
+    let mut out = Vec::new();
+    trees.sweep(start, &mut out);
+    assert!(jobs.try_recv().is_err());
+    assert_eq!(trees.map[&id].empty_scans, 0);
+    trees.sweep(wake, &mut out);
+    let job = jobs.try_recv()?;
+    assert!(job.answer.try_send(Some(Inventory::default())).is_ok());
+    trees.sweep(wake, &mut out);
+    assert_eq!(trees.map[&id].empty_scans, 1);
+    assert!(!trees.map[&id].gone);
+    assert!(out.is_empty());
+    Ok(())
+}
+
+#[test]
+fn stop_and_host_death_preempt_the_passive_wake() -> Result<(), Box<dyn Error>> {
+    let (scanner, jobs, _notify) = harness()?;
+    let mut trees = Trees::new(false);
+    trees.scanner = Some(scanner);
+    let id = trees.insert(PID, None, 0, Exec::Running);
+    trees.map.get_mut(&id).ok_or("missing tree")?.exit = Some(Exit::Code(0));
+    trees.schedule_exits(None, false);
+    let at = Instant::now();
+    let mut out = Vec::new();
+    trees.stop(Some(7), id, 250, at, &mut out);
+    assert!(trees.next_scan <= Instant::now());
+    let deadline = at + Duration::from_millis(250);
+    trees.schedule_exits(Some(deadline), true);
+    assert!(trees.next_scan <= Instant::now());
+    assert_eq!(trees.last_deadline(), Some(deadline));
+    // The loop captured at before observing exits. An already due sweep must run this turn.
+    trees.schedule_exits(Some(at), true);
+    assert_eq!(trees.next_scan, at);
+    trees.host_death(at);
+    assert!(trees.scanner.is_none());
+    assert!(trees.next_scan <= Instant::now());
+    assert!(jobs.try_recv().is_err());
+    assert_eq!(trees.map[&id].empty_scans, 0);
+    assert!(out.is_empty());
+    Ok(())
+}
