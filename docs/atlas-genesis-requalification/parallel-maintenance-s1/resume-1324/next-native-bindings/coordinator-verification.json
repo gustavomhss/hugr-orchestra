@@ -1,0 +1,16 @@
+{
+  "schema": "genesis.next-native-planning-freeze/v1",
+  "recorded_utc": "2026-12-13T14:16:43.892818+00:00",
+  "planning_only": true,
+  "manifest_sha256": "21b2facf9ad6e6285d20bdcfd97a058ce3aadd02f67b1410823bcd602ed387b1",
+  "files_verified": 14,
+  "archive": {
+    "file": "next-native-planning-public.zip",
+    "bytes": 45643,
+    "sha256": "aeccc106caa531b4e5d0bbe708d2092b5e63bc69f7d00ac26b0062fa2f339955",
+    "members": 15
+  },
+  "native_operations": 0,
+  "product_tests": 0,
+  "private_oracle_or_state_read": false
+}

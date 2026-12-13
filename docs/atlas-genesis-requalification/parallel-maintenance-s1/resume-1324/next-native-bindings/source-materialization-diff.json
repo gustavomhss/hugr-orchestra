@@ -1,0 +1,286 @@
+{
+  "schema": "genesis.next-native-source-materialization-plan/v1",
+  "posture": "PUBLIC_METADATA_AND_PUBLIC_SOURCE_HASH_CHECK_ONLY",
+  "inventory_source": {
+    "archive": "membership-public.zip",
+    "member": "source-after-v1-inventory.json",
+    "sha256": "fda4139730ae56e4e5b2d1a0576d939250d62f7df171e0de33c746752e19c680",
+    "caveat": "Inventory is used for regular source materialization comparison, not as an inventory of private CAS."
+  },
+  "direct_core_paths": 21,
+  "already_present_exact": 4,
+  "missing_paths": 17,
+  "missing_total_bytes": 236255,
+  "existing_memberships": [
+    "docs/architecture/phase-plans/70-90-briefs",
+    "packages/client",
+    "packages/client/script",
+    "packages/client/src",
+    "packages/client/src/generated",
+    "packages/client/src/generated-effect",
+    "packages/client/test",
+    "packages/protocol",
+    "packages/protocol/src/groups",
+    "packages/protocol/src/middleware",
+    "packages/schema",
+    "packages/schema/src",
+    "packages/schema/test",
+    "packages/sdk-next",
+    "packages/sdk-next/src",
+    "packages/sdk-next/test",
+    "packages/server",
+    "packages/server/src/handlers",
+    "packages/server/src/middleware",
+    "tooling/httpapi-codegen",
+    "tooling/httpapi-codegen/src",
+    "tooling/httpapi-codegen/test"
+  ],
+  "entries": [
+    {
+      "path": "packages/core/src/session.ts",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "bytes": 39866,
+      "sha256": "70e33d35faa4ccff8946affc78df2e14b06896bf02331a31e3c5fee9b38302a3",
+      "git_blob_sha": "db49906e278d66d48c4384994898f8bb36b1769f",
+      "archive": "checkpoint-02.zip",
+      "member": "s1/core-next/source/current/packages/core/src/session.ts",
+      "present_in_original_public_source_inventory": true,
+      "existing_memberships_containing_path": []
+    },
+    {
+      "path": "packages/core/src/session/input.ts",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "bytes": 14744,
+      "sha256": "54020894518820e973f935215691bf2619f078c86e640cbef9afbc905b02c942",
+      "git_blob_sha": "b388aed6e9e88d07e820616f8ed50818534c83db",
+      "archive": "checkpoint-02.zip",
+      "member": "s1/core-next/source/current/packages/core/src/session/input.ts",
+      "present_in_original_public_source_inventory": false,
+      "existing_memberships_containing_path": []
+    },
+    {
+      "path": "packages/core/src/session/sql.ts",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "bytes": 7609,
+      "sha256": "96602c0835863cdf6fedb0003bd8e3deeb53968f4467874fb372be2333aa4662",
+      "git_blob_sha": "21869bee5cb20bade164c2ead9cec921f7beab28",
+      "archive": "checkpoint-02.zip",
+      "member": "s1/core-next/source/current/packages/core/src/session/sql.ts",
+      "present_in_original_public_source_inventory": false,
+      "existing_memberships_containing_path": []
+    },
+    {
+      "path": "packages/core/src/session/projector.ts",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "bytes": 19891,
+      "sha256": "6b11d5e5f0cac3f8db5b102da334e01029b23461774d9e58593baf893304147a",
+      "git_blob_sha": "83c0e5428cffd016de33fac8e7d684aace5b7a46",
+      "archive": "checkpoint-02.zip",
+      "member": "s1/core-next/source/current/packages/core/src/session/projector.ts",
+      "present_in_original_public_source_inventory": false,
+      "existing_memberships_containing_path": []
+    },
+    {
+      "path": "docs/specs/v2/session.md",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "bytes": 29619,
+      "sha256": "6397adc10452505993f7a2ed982837975b81a7d1514cc187198eb0228aeffce4",
+      "git_blob_sha": "056858fcf1275fc7f65b0d98849588f5e457a4d4",
+      "archive": "checkpoint-02.zip",
+      "member": "s1/core-next/source/current/docs/specs/v2/session.md",
+      "present_in_original_public_source_inventory": false,
+      "existing_memberships_containing_path": []
+    },
+    {
+      "path": "packages/core/src/session/message-updater.ts",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "bytes": 30017,
+      "sha256": "3dbef4dbe3c19dd9d0b0c1ff0b9648fb1a24f2dc9d7fddc901c52eb8a1c5984e",
+      "git_blob_sha": "e398d5e98fc5247ddd04dbf0474fe7ac6efe7540",
+      "archive": "checkpoint-02.zip",
+      "member": "s1/core-next/source/current/packages/core/src/session/message-updater.ts",
+      "present_in_original_public_source_inventory": false,
+      "existing_memberships_containing_path": []
+    },
+    {
+      "path": "packages/core/src/event.ts",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "bytes": 34335,
+      "sha256": "5d8931139e889c7410052fa163896abd6300d4cd1970f1832d4a103dcb250ecd",
+      "git_blob_sha": "f2a4537b8066f36fd2ed6fa6c5e7994af4e2b34f",
+      "archive": "checkpoint-02.zip",
+      "member": "s1/core-next/source/current/packages/core/src/event.ts",
+      "present_in_original_public_source_inventory": false,
+      "existing_memberships_containing_path": []
+    },
+    {
+      "path": "packages/core/src/database/database.ts",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "bytes": 3070,
+      "sha256": "04029c24085e14affccd67e5a92485bdf12a35a8e30bd4a4e1c81f2defded5e1",
+      "git_blob_sha": "8206433cc2402add027407ebaaf3995e181948cd",
+      "archive": "checkpoint-02.zip",
+      "member": "s1/core-next/source/current/packages/core/src/database/database.ts",
+      "present_in_original_public_source_inventory": false,
+      "existing_memberships_containing_path": []
+    },
+    {
+      "path": "packages/effect-drizzle-sqlite/src/effect-sqlite/session.ts",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "bytes": 10799,
+      "sha256": "4fa29583a6cbd148a5a8699dfd96d87944b2b04a559335c461a6e3635d7d9cf1",
+      "git_blob_sha": "e7b9d6b32cd835bdf54d70ba39e92a5839f26968",
+      "archive": "checkpoint-02.zip",
+      "member": "s1/core-next/source/current/packages/effect-drizzle-sqlite/src/effect-sqlite/session.ts",
+      "present_in_original_public_source_inventory": false,
+      "existing_memberships_containing_path": []
+    },
+    {
+      "path": "packages/effect-drizzle-sqlite/src/effect-sqlite/driver.ts",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "bytes": 3088,
+      "sha256": "3f58650cd257c28b80ce752684f0bd0b53c07a8b6990fd293f39c953d1dbded3",
+      "git_blob_sha": "f2ffc207d355b4227c39dbc831d7701786330256",
+      "archive": "checkpoint-02.zip",
+      "member": "s1/core-next/source/current/packages/effect-drizzle-sqlite/src/effect-sqlite/driver.ts",
+      "present_in_original_public_source_inventory": false,
+      "existing_memberships_containing_path": []
+    },
+    {
+      "path": "packages/core/src/session/execution.ts",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "bytes": 2930,
+      "sha256": "44c6ccbe8d33171a1690cf33517aad39897d9cae19ff18f3ab6120dfb64e4408",
+      "git_blob_sha": "3ed950f9413ae75e7d4cacb0323a983097d37575",
+      "archive": "checkpoint-02.zip",
+      "member": "s1/core-next/source/current/packages/core/src/session/execution.ts",
+      "present_in_original_public_source_inventory": false,
+      "existing_memberships_containing_path": []
+    },
+    {
+      "path": "packages/core/src/session/execution/local.ts",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "bytes": 75,
+      "sha256": "941fc48c29d0934c4f4350d45fe5e7c3657603bff559c3d61a8010b3747dd659",
+      "git_blob_sha": "6a4b4a2ac9e5a319ed7606347356af136c26fc7a",
+      "archive": "checkpoint-02.zip",
+      "member": "s1/core-next/source/current/packages/core/src/session/execution/local.ts",
+      "present_in_original_public_source_inventory": false,
+      "existing_memberships_containing_path": []
+    },
+    {
+      "path": "packages/core/src/session/run-coordinator.ts",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "bytes": 7056,
+      "sha256": "6b5bd85d12adf910d84df0fea9acd13ff2e513199c78bc47735d6dbbace633f1",
+      "git_blob_sha": "3cfc203b1aec833c94d115482aef48269da0782a",
+      "archive": "checkpoint-02.zip",
+      "member": "s1/core-next/source/current/packages/core/src/session/run-coordinator.ts",
+      "present_in_original_public_source_inventory": false,
+      "existing_memberships_containing_path": []
+    },
+    {
+      "path": "packages/core/src/session/runner/llm.ts",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "bytes": 40507,
+      "sha256": "b923606bf37ae500871103bd96cbb16accf546c1a2b2187a1b774c2d7eb25ba5",
+      "git_blob_sha": "d5977776acda5e85f370bdcbe98e036e3abde280",
+      "archive": "checkpoint-02.zip",
+      "member": "s1/core-next/source/current/packages/core/src/session/runner/llm.ts",
+      "present_in_original_public_source_inventory": false,
+      "existing_memberships_containing_path": []
+    },
+    {
+      "path": "packages/core/src/database/migration.ts",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "bytes": 7143,
+      "sha256": "397fc00d0f9e7af0151c11b05bda173db547f88be32fbb49d8ac5596f4045bd2",
+      "git_blob_sha": "efbf8fef54b5b3c84b8f8686379870d57a72bf52",
+      "archive": "checkpoint-02.zip",
+      "member": "s1/core-next/source/current/packages/core/src/database/migration.ts",
+      "present_in_original_public_source_inventory": false,
+      "existing_memberships_containing_path": []
+    },
+    {
+      "path": "packages/core/src/session/store.ts",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "bytes": 11518,
+      "sha256": "3aae03c5aeb1dbf2cc5dd41e110ce11071d5613b981254030fb7365f7cc7d8ff",
+      "git_blob_sha": "69793447f694d7ba2fdd3993e238670571985002",
+      "archive": "checkpoint-02.zip",
+      "member": "s1/core-next/source/current/packages/core/src/session/store.ts",
+      "present_in_original_public_source_inventory": true,
+      "existing_memberships_containing_path": []
+    },
+    {
+      "path": "packages/core/src/event/seal.ts",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "bytes": 14927,
+      "sha256": "64fa8568bb118d3b838961e46a5b679381f4966db203629c517075e781e9a9f2",
+      "git_blob_sha": "92fb956062247720c457eb443e0f271a04261a44",
+      "archive": "checkpoint-02.zip",
+      "member": "s1/core-next/source/current/packages/core/src/event/seal.ts",
+      "present_in_original_public_source_inventory": false,
+      "existing_memberships_containing_path": []
+    },
+    {
+      "path": "packages/core/src/database/README.md",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "bytes": 2734,
+      "sha256": "250335e41950c5c1e68c91b3c25a3a4335d386350a4998a7406694c87a7a1a25",
+      "git_blob_sha": "4f6a37762becacf000bc3730c9c91a4990adf9b5",
+      "archive": "checkpoint-02.zip",
+      "member": "s1/core-next/source/current/packages/core/src/database/README.md",
+      "present_in_original_public_source_inventory": false,
+      "existing_memberships_containing_path": []
+    },
+    {
+      "path": "packages/schema/src/durable-event-manifest.ts",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "bytes": 738,
+      "sha256": "2e7387c7039c94f398e504fd2e53449d40e7ef614e73eb2c774b8619848410a6",
+      "git_blob_sha": "5cae2642fa7997a9f845464c4073533bfe79390b",
+      "archive": "checkpoint-02.zip",
+      "member": "s1/core-next/source/current/packages/schema/src/durable-event-manifest.ts",
+      "present_in_original_public_source_inventory": true,
+      "existing_memberships_containing_path": [
+        "packages/schema",
+        "packages/schema/src"
+      ]
+    },
+    {
+      "path": "packages/schema/src/event.ts",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "bytes": 4331,
+      "sha256": "0542c9dedbd6f769cd95bb8624ff9449067b56b66c52d818bb7f11b78bcb75de",
+      "git_blob_sha": "21d0aceeaeb06247f4b2f2ceaeee53f81e1b9cf6",
+      "archive": "checkpoint-02.zip",
+      "member": "s1/core-next/source/current/packages/schema/src/event.ts",
+      "present_in_original_public_source_inventory": true,
+      "existing_memberships_containing_path": [
+        "packages/schema",
+        "packages/schema/src"
+      ]
+    },
+    {
+      "path": "packages/core/src/session/history.ts",
+      "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+      "bytes": 7711,
+      "sha256": "9c8a076723074d98eeb11e1e9b86f9ffbe7e6e067070d6bc9055c7b791c74f8a",
+      "git_blob_sha": "77eb78c156abe47110c93bbc5ac8720b672872fb",
+      "archive": "checkpoint-02.zip",
+      "member": "s1/core-next/source/current/packages/core/src/session/history.ts",
+      "present_in_original_public_source_inventory": false,
+      "existing_memberships_containing_path": []
+    }
+  ],
+  "higher_layers_direct_source": {
+    "path": "AGENTS.md",
+    "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "bytes": 16583,
+    "sha256": "f87f3c732f8aafec8d02501a5f11f050c07d33d350890fb12f69d8b288b830f9",
+    "git_blob_sha": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+    "present": true
+  },
+  "other_required_materialization": "Six exact bodies; approved public recipes/producer requests/responses; documentary releases and actual semantic evidence referenced by them; preserved gaps and historical/current mapping; new finite public case projection/plan/obligations and qualified implementation snapshots. This is a proposed transport, not a prepared candidate."
+}

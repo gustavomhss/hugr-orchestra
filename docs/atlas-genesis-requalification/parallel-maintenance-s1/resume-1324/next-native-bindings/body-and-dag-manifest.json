@@ -1,0 +1,525 @@
+{
+  "schema": "genesis.next-native-bindings-planning/v1",
+  "posture": "READ_ONLY_PLANNING_NOT_NATIVE_OUTPUT",
+  "repository_head_audited": "6516843f0e53c18f2eef169c2317c95e597aedb4",
+  "source_C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "runtime_R2": "6bbb5dfb61d003b88ae5414a37605b442e95ece9",
+  "existing_v1": "9a2c302fb87b6c36ee19de242be74dd1ba4174ce80a345e6487590599e1e5cb3",
+  "existing_v2": "ea2bae7b52381668c42d1db0120418ba803891d711c51c44e11e088d077a2c44",
+  "archives": {
+    "checkpoint-02.zip": {
+      "repository": "gustavomhss/hugr-orchestra",
+      "commit": "6516843f0e53c18f2eef169c2317c95e597aedb4",
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/checkpoint-02/parallel-domains-r2-pre-admission-evidence.zip",
+      "bytes": 2549560,
+      "sha256": "c506ab29be3f99b81a61fb78f9d3f6a9a2becf2d77b0389085aba02e94a81739"
+    },
+    "l3-reviewed-public.zip": {
+      "repository": "gustavomhss/hugr-orchestra",
+      "commit": "6516843f0e53c18f2eef169c2317c95e597aedb4",
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/l3-reviewed-public.zip",
+      "bytes": 135500,
+      "sha256": "84d019902734f7f4bdeca0dae03192a6084d3d691277ec94a50642907b23a990"
+    },
+    "l4-reviewed-public.zip": {
+      "repository": "gustavomhss/hugr-orchestra",
+      "commit": "6516843f0e53c18f2eef169c2317c95e597aedb4",
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/l4-reviewed-public.zip",
+      "bytes": 186232,
+      "sha256": "f6ade0f2541536c07a21b7ee39cbb25751b8bd19c4a0e1a617cf7297d0be323b"
+    }
+  },
+  "existing_entries_preserved": [
+    {
+      "key": "s1.api.boundaries",
+      "layer": 1,
+      "need": "ownership",
+      "result": "d4dccaaa5054fe6fd867a98a938fa305e131d4f96ef771800adc2b08e4e07a78",
+      "inputs_id": "f06c54dcaf286b908181eb35bf82d122d8abe8f116f289d0bb8e8af8ad528f35",
+      "input_count": 694,
+      "build_dependencies": [],
+      "navigation": [
+        "s1.api.schema-contracts",
+        "s1.api.session-contract",
+        "s1.api.server-edge",
+        "s1.api.stream-contract",
+        "s1.api.client-projection",
+        "s1.api.codegen",
+        "s1.api.sdk-composition",
+        "s1.api.surface-disposition"
+      ]
+    },
+    {
+      "key": "s1.api.client-projection",
+      "layer": 1,
+      "need": "component",
+      "result": "22698c411e2f200afe3a20efe6ad8b06eda8d0389beae031437d77bc67572866",
+      "inputs_id": "bc9a235638ece7de14b2ed8e01fee076c8797aa3c73d1464ba073417aafc4304",
+      "input_count": 173,
+      "build_dependencies": [],
+      "navigation": [
+        "s1.api.boundaries",
+        "s1.api.schema-contracts",
+        "s1.api.session-contract",
+        "s1.api.server-edge",
+        "s1.api.stream-contract",
+        "s1.api.codegen",
+        "s1.api.sdk-composition",
+        "s1.api.surface-disposition"
+      ]
+    },
+    {
+      "key": "s1.api.codegen",
+      "layer": 1,
+      "need": "maintenance",
+      "result": "d48a5ddc285ae8d8cefddc1b1fc34bdff81198b94b793605c08a8254f232cb06",
+      "inputs_id": "5d21028780736efa53c81f506ff9ef8005a603118035e2c97d0324d5a1a368e2",
+      "input_count": 177,
+      "build_dependencies": [],
+      "navigation": [
+        "s1.api.boundaries",
+        "s1.api.schema-contracts",
+        "s1.api.session-contract",
+        "s1.api.server-edge",
+        "s1.api.stream-contract",
+        "s1.api.client-projection",
+        "s1.api.sdk-composition",
+        "s1.api.surface-disposition"
+      ]
+    },
+    {
+      "key": "s1.api.schema-contracts",
+      "layer": 1,
+      "need": "component",
+      "result": "ad5ddb559877223169335a88b5fa1efe00660da2bb98c35b64e2c6b9e1f2d1a8",
+      "inputs_id": "55c17a0004ab5b1ff0ec1f3871e03c2831f74f4067be450f1f692e95ea074c91",
+      "input_count": 349,
+      "build_dependencies": [],
+      "navigation": [
+        "s1.api.boundaries",
+        "s1.api.session-contract",
+        "s1.api.server-edge",
+        "s1.api.stream-contract",
+        "s1.api.client-projection",
+        "s1.api.codegen",
+        "s1.api.sdk-composition",
+        "s1.api.surface-disposition"
+      ]
+    },
+    {
+      "key": "s1.api.sdk-composition",
+      "layer": 1,
+      "need": "component",
+      "result": "d60b57ef6a6dc2905083f2b68d15c7bf7df21391313e5ef03e40ef42c33305f9",
+      "inputs_id": "c782e017f603d06cca7bbe3940ca7cebb53b80594b51306cc2b296804bdc10e0",
+      "input_count": 71,
+      "build_dependencies": [],
+      "navigation": [
+        "s1.api.boundaries",
+        "s1.api.schema-contracts",
+        "s1.api.session-contract",
+        "s1.api.server-edge",
+        "s1.api.stream-contract",
+        "s1.api.client-projection",
+        "s1.api.codegen",
+        "s1.api.surface-disposition"
+      ]
+    },
+    {
+      "key": "s1.api.server-edge",
+      "layer": 1,
+      "need": "operational",
+      "result": "c5838c48330c76ddc5bf046332f11ae78e1f600589b3a2d135e9fea81a3275c8",
+      "inputs_id": "9e573a0f0276d89bef565e1836427a64d9b7e2960d0263bf889e1f0cce1ce30b",
+      "input_count": 142,
+      "build_dependencies": [],
+      "navigation": [
+        "s1.api.boundaries",
+        "s1.api.schema-contracts",
+        "s1.api.session-contract",
+        "s1.api.stream-contract",
+        "s1.api.client-projection",
+        "s1.api.codegen",
+        "s1.api.sdk-composition",
+        "s1.api.surface-disposition"
+      ]
+    },
+    {
+      "key": "s1.api.session-contract",
+      "layer": 1,
+      "need": "flow",
+      "result": "9691e922e1ffa0833b475ca518fe9c0d436d6edd67afd127ecfbb69277110c65",
+      "inputs_id": "e4ce8cab8a543e737278dc989015ade40d576f36c92bf125ea6a8ff6fcf302af",
+      "input_count": 212,
+      "build_dependencies": [],
+      "navigation": [
+        "s1.api.boundaries",
+        "s1.api.schema-contracts",
+        "s1.api.server-edge",
+        "s1.api.stream-contract",
+        "s1.api.client-projection",
+        "s1.api.codegen",
+        "s1.api.sdk-composition",
+        "s1.api.surface-disposition"
+      ]
+    },
+    {
+      "key": "s1.api.stream-contract",
+      "layer": 1,
+      "need": "flow",
+      "result": "8ed1ded434810323493c13a74ce990cceacd44028b356c79340af701f7927951",
+      "inputs_id": "d857d37f2bf97a25e4d1322a524798d59f22e67c2ad047797072fad421726857",
+      "input_count": 304,
+      "build_dependencies": [],
+      "navigation": [
+        "s1.api.boundaries",
+        "s1.api.schema-contracts",
+        "s1.api.session-contract",
+        "s1.api.server-edge",
+        "s1.api.client-projection",
+        "s1.api.codegen",
+        "s1.api.sdk-composition",
+        "s1.api.surface-disposition"
+      ]
+    },
+    {
+      "key": "s1.api.surface-disposition",
+      "layer": 1,
+      "need": "entry",
+      "result": "83c091d16504aa7812696f64d417d707402fe9f93f1d26e13bdb001b923caf3b",
+      "inputs_id": "e9cafdf8046fec8301aebb1b5182342fdb15dd25b8a798613ed2b4f6628d2db5",
+      "input_count": 1003,
+      "build_dependencies": [],
+      "navigation": [
+        "s1.api.boundaries",
+        "s1.api.schema-contracts",
+        "s1.api.session-contract",
+        "s1.api.server-edge",
+        "s1.api.stream-contract",
+        "s1.api.client-projection",
+        "s1.api.codegen",
+        "s1.api.sdk-composition"
+      ]
+    },
+    {
+      "key": "s1.subslice04.domains",
+      "layer": 1,
+      "need": "component",
+      "result": "3075381ee49660f8d306aed3f651aac1df5220d7f172103ca2301ab4f6a487b9",
+      "inputs_id": "f81064725fdf1af5a87aed79fdb53280bc0642709e43f1c615f7643413870145",
+      "input_count": 276,
+      "build_dependencies": [
+        "s1.api.server-edge",
+        "s1.api.stream-contract",
+        "s1.api.sdk-composition"
+      ],
+      "navigation": [
+        "s1.api.boundaries",
+        "s1.api.schema-contracts",
+        "s1.api.session-contract",
+        "s1.api.server-edge",
+        "s1.api.stream-contract",
+        "s1.api.client-projection",
+        "s1.api.codegen",
+        "s1.api.sdk-composition",
+        "s1.api.surface-disposition"
+      ]
+    }
+  ],
+  "new_documentary_entries": [
+    {
+      "key": "s1.core.session-admission",
+      "layer": 1,
+      "need": "component",
+      "body": {
+        "archive": "checkpoint-02.zip",
+        "member": "s1/core-next/prepared-bodies/s1.core.session-admission.md",
+        "bytes": 6010,
+        "sha256": "6105aa67108e80f7091ee71839ef6cb2f5dff024097f6deb8a2c0f04cb69cc6d",
+        "git_blob_sha": "8307f5b072a9a2a1474bf6cb10dca25e300fb19b"
+      },
+      "build_dependencies": [],
+      "navigation": [],
+      "documentary_release": {
+        "file": "release-core-l2.json",
+        "sha256": "4e50f100d0fd642fd08f87442a0c83253393b7f740c9ee9dc4ec7a323888de47"
+      },
+      "native_admission": "NOT_PREPARED_FOR_THIS_NEW_PACKAGE"
+    },
+    {
+      "key": "s1.core.session-execution",
+      "layer": 1,
+      "need": "flow",
+      "body": {
+        "archive": "checkpoint-02.zip",
+        "member": "s1/core-next/prepared-bodies/s1.core.session-execution.md",
+        "bytes": 5963,
+        "sha256": "7aa097d4de37d20d1361b9566ebddd0b3e1b124b5c539653c944e7b7dbf478c2",
+        "git_blob_sha": "8e25dc999be4a067f252993a8a0395527d22a9cd"
+      },
+      "build_dependencies": [],
+      "navigation": [],
+      "documentary_release": {
+        "file": "release-core-l2.json",
+        "sha256": "4e50f100d0fd642fd08f87442a0c83253393b7f740c9ee9dc4ec7a323888de47"
+      },
+      "native_admission": "NOT_PREPARED_FOR_THIS_NEW_PACKAGE"
+    },
+    {
+      "key": "s1.core.persistence",
+      "layer": 1,
+      "need": "evidence",
+      "body": {
+        "archive": "checkpoint-02.zip",
+        "member": "s1/core-next/prepared-bodies/s1.core.persistence.md",
+        "bytes": 7530,
+        "sha256": "d16d4ac4136a9b64a1d42a340954cdf772c97c39a533800ee73527a7b9ae9e8d",
+        "git_blob_sha": "cb0e3a19489f04b6b169527fd9c2323c389feefa"
+      },
+      "build_dependencies": [],
+      "navigation": [],
+      "documentary_release": {
+        "file": "release-core-l2.json",
+        "sha256": "4e50f100d0fd642fd08f87442a0c83253393b7f740c9ee9dc4ec7a323888de47"
+      },
+      "native_admission": "NOT_PREPARED_FOR_THIS_NEW_PACKAGE"
+    },
+    {
+      "key": "s1.subslice04.local-contracts",
+      "layer": 2,
+      "need": "component",
+      "body": {
+        "archive": "checkpoint-02.zip",
+        "member": "s1/l2-local-contracts/body-local-contracts-r1.md",
+        "bytes": 10476,
+        "sha256": "2a22bc098b7c35d32e65ac4201af06877be273c2a092e71635e1526fe489a618",
+        "git_blob_sha": "13112fbc1d12b4b9c958691e4ec1945e8ff12c63"
+      },
+      "build_dependencies": [
+        "s1.api.codegen",
+        "s1.api.boundaries",
+        "s1.api.client-projection",
+        "s1.api.server-edge",
+        "s1.api.stream-contract",
+        "s1.api.schema-contracts",
+        "s1.api.session-contract",
+        "s1.api.sdk-composition",
+        "s1.api.surface-disposition",
+        "s1.subslice04.domains"
+      ],
+      "navigation": [
+        "s1.api.codegen",
+        "s1.api.boundaries",
+        "s1.api.client-projection",
+        "s1.api.server-edge",
+        "s1.api.stream-contract",
+        "s1.api.schema-contracts",
+        "s1.api.session-contract",
+        "s1.api.sdk-composition",
+        "s1.api.surface-disposition",
+        "s1.subslice04.domains"
+      ],
+      "documentary_release": {
+        "file": "release-core-l2.json",
+        "sha256": "4e50f100d0fd642fd08f87442a0c83253393b7f740c9ee9dc4ec7a323888de47"
+      },
+      "native_admission": "NOT_PREPARED_FOR_THIS_NEW_PACKAGE"
+    },
+    {
+      "key": "s1.subslice04.integrated-impact",
+      "layer": 3,
+      "need": "flow",
+      "body": {
+        "archive": "l3-reviewed-public.zip",
+        "member": "s1-next/l3/body-integrated-impact-r1.md",
+        "bytes": 20908,
+        "sha256": "a2b26dedb72045d63640535da24ad71438b44fd475079e902c6ddb1a7ca7756d",
+        "git_blob_sha": "b836f521529b6a8fb529cb8ae85bdb69c80170de"
+      },
+      "build_dependencies": [
+        "s1.subslice04.local-contracts",
+        "s1.api.boundaries",
+        "s1.api.schema-contracts",
+        "s1.api.session-contract",
+        "s1.api.client-projection",
+        "s1.api.codegen",
+        "s1.core.session-admission",
+        "s1.core.session-execution",
+        "s1.core.persistence"
+      ],
+      "navigation": [
+        "s1.subslice04.local-contracts",
+        "s1.api.boundaries",
+        "s1.api.schema-contracts",
+        "s1.api.session-contract",
+        "s1.api.client-projection",
+        "s1.api.codegen",
+        "s1.api.stream-contract",
+        "s1.api.sdk-composition",
+        "s1.subslice04.domains",
+        "s1.core.session-admission",
+        "s1.core.session-execution",
+        "s1.core.persistence"
+      ],
+      "documentary_release": {
+        "file": "release-l3.json",
+        "sha256": "f91956485b2ca5fab780b11df4a62277f1cb21718178f50e6a5f99e323533855"
+      },
+      "native_admission": "NOT_PREPARED_FOR_THIS_NEW_PACKAGE"
+    },
+    {
+      "key": "s1.subslice04.maintenance",
+      "layer": 4,
+      "need": "maintenance",
+      "body": {
+        "archive": "l4-reviewed-public.zip",
+        "member": "s1-next/l4/r1/body-maintenance-r1.md",
+        "bytes": 15964,
+        "sha256": "05ea1ceb9843d7892c76255cb268728d5e042a18f5209b75a3796a9e01226537",
+        "git_blob_sha": "83c1ebdab60a5746cc3f0561400ea1c04f1ffd06"
+      },
+      "build_dependencies": [
+        "s1.subslice04.integrated-impact",
+        "s1.subslice04.local-contracts",
+        "s1.api.boundaries",
+        "s1.api.codegen",
+        "s1.core.session-admission",
+        "s1.core.session-execution",
+        "s1.core.persistence"
+      ],
+      "navigation": [
+        "s1.subslice04.local-contracts",
+        "s1.subslice04.integrated-impact",
+        "s1.api.boundaries",
+        "s1.api.codegen",
+        "s1.api.schema-contracts",
+        "s1.api.session-contract",
+        "s1.api.server-edge",
+        "s1.api.client-projection",
+        "s1.api.stream-contract",
+        "s1.subslice04.domains",
+        "s1.core.session-admission",
+        "s1.core.session-execution",
+        "s1.core.persistence"
+      ],
+      "documentary_release": {
+        "file": "release-l4.json",
+        "sha256": "f954bf88489fb258fcef2583423a6a0cb210ee89ce00e9bd9f763b9013d12858"
+      },
+      "native_admission": "NOT_PREPARED_FOR_THIS_NEW_PACKAGE"
+    }
+  ],
+  "cases": [
+    {
+      "id": "S1-04-D11",
+      "target": "s1.subslice04.local-contracts",
+      "question": "Onde buscar valores, transporte, implementação e projeção de um contrato?",
+      "mode_proposed": "routine",
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes_total": 30000
+      },
+      "build_closure_size": 11,
+      "build_closure": [
+        "s1.api.boundaries",
+        "s1.api.client-projection",
+        "s1.api.codegen",
+        "s1.api.schema-contracts",
+        "s1.api.sdk-composition",
+        "s1.api.server-edge",
+        "s1.api.session-contract",
+        "s1.api.stream-contract",
+        "s1.api.surface-disposition",
+        "s1.subslice04.domains",
+        "s1.subslice04.local-contracts"
+      ],
+      "consumption": "NOT_EXECUTED",
+      "source_pointer": "/cases/19"
+    },
+    {
+      "id": "S1-04-D12",
+      "target": "s1.subslice04.integrated-impact",
+      "question": "Como distinguir dependência de build e navegação ao mudar contrato ou receita?",
+      "mode_proposed": "routine",
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes_total": 30000
+      },
+      "build_closure_size": 15,
+      "build_closure": [
+        "s1.api.boundaries",
+        "s1.api.client-projection",
+        "s1.api.codegen",
+        "s1.api.schema-contracts",
+        "s1.api.sdk-composition",
+        "s1.api.server-edge",
+        "s1.api.session-contract",
+        "s1.api.stream-contract",
+        "s1.api.surface-disposition",
+        "s1.core.persistence",
+        "s1.core.session-admission",
+        "s1.core.session-execution",
+        "s1.subslice04.domains",
+        "s1.subslice04.integrated-impact",
+        "s1.subslice04.local-contracts"
+      ],
+      "consumption": "NOT_EXECUTED",
+      "source_pointer": "/cases/20"
+    },
+    {
+      "id": "S1-04-D13",
+      "target": "s1.subslice04.maintenance",
+      "question": "Qual sequência segura mantém conhecimento, geração e evidências coerentes?",
+      "mode_proposed": "routine",
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes_total": 30000
+      },
+      "build_closure_size": 16,
+      "build_closure": [
+        "s1.api.boundaries",
+        "s1.api.client-projection",
+        "s1.api.codegen",
+        "s1.api.schema-contracts",
+        "s1.api.sdk-composition",
+        "s1.api.server-edge",
+        "s1.api.session-contract",
+        "s1.api.stream-contract",
+        "s1.api.surface-disposition",
+        "s1.core.persistence",
+        "s1.core.session-admission",
+        "s1.core.session-execution",
+        "s1.subslice04.domains",
+        "s1.subslice04.integrated-impact",
+        "s1.subslice04.local-contracts",
+        "s1.subslice04.maintenance"
+      ],
+      "consumption": "NOT_EXECUTED",
+      "source_pointer": "/cases/21"
+    }
+  ],
+  "minimum_joint_entries": 16,
+  "prospective_topological_order": [
+    "s1.api.boundaries",
+    "s1.api.client-projection",
+    "s1.api.codegen",
+    "s1.api.schema-contracts",
+    "s1.api.sdk-composition",
+    "s1.api.server-edge",
+    "s1.api.session-contract",
+    "s1.api.stream-contract",
+    "s1.api.surface-disposition",
+    "s1.subslice04.domains",
+    "s1.core.session-admission",
+    "s1.core.session-execution",
+    "s1.core.persistence",
+    "s1.subslice04.local-contracts",
+    "s1.subslice04.integrated-impact",
+    "s1.subslice04.maintenance"
+  ],
+  "new_native_ids": "MUST_BE_RETURNED_BY_REAL_CI_PREPARATION",
+  "new_binding_decisions": "NOT_AUTHORED_NOT_ASSUMED"
+}
