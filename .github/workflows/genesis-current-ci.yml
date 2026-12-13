@@ -1,0 +1,68 @@
+name: Genesis current-unit maintenance
+
+on:
+  push:
+    branches: [genesis-current-ci]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: genesis-current-unit-0aad3fcda615
+  cancel-in-progress: false
+
+jobs:
+  current-unit:
+    name: Actual current unit on pinned Linux runtime
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      GENESIS_WORK: ${{ runner.temp }}/genesis-current
+      GENESIS_CONTROL_DIR: docs/atlas-genesis-requalification/parallel-maintenance-s1/current-unit-ci
+    steps:
+      - name: Checkout the frozen control commit
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Setup the qualified Node version
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.22.3
+      - name: Download the exact qualified runtime artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: '16577141058'
+          run-id: 48890248054
+          github-token: ${{ github.token }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/genesis-current/runtime-archive
+      - name: Restore, typecheck and execute the current unit once
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain=v1)"
+          test ! -e "$GENESIS_CONTROL_DIR/input.tar.gz"
+          cat -- "$GENESIS_CONTROL_DIR/input.tar.gz.part-001" \
+            "$GENESIS_CONTROL_DIR/input.tar.gz.part-002" > "$GENESIS_CONTROL_DIR/input.tar.gz"
+          mkdir -p "$GENESIS_WORK/results"
+          python3 "$GENESIS_CONTROL_DIR/ci-bootstrap.py" run \
+            --config "$GENESIS_CONTROL_DIR/ci-input.json" \
+            --config-sha-file "$GENESIS_CONTROL_DIR/ci-input.sha256"
+      - name: Preserve complete or interrupted state
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GENESIS_WORK/results"
+          python3 "$GENESIS_CONTROL_DIR/ci-bootstrap.py" export
+      - name: Upload results and private state even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-current-unit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/genesis-current/results
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,51 @@
+{
+  "schema": "genesis.current-unit-ci-input/v1",
+  "phase": "prepare-only",
+  "execution_id": "current-unit-0aad3fcda615-attempt-01",
+  "bootstrap_sha256": "a7e408cbc5bbc782a14381c09e28385bbd0f93fcddedad56837e698ef5bd6e1d",
+  "source_C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "runtime_R": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "actor": "/root",
+  "candidate_id": "34c4fad02cbe1ef7204581499572709c08979a81999cd71f58e54a659d0242a1",
+  "evaluation_plan": "1615c5dc81fd14861d1a0652e2ff6fb8c27f4f794cfa4f29e2968d2aab80d142",
+  "obligation_set": "b8f700e1f19875305f2061d1aba685924f1c826646f4a3c0e718b7281ad83294",
+  "generation": "8dfb79557367ed1483742c1978156b989e8f463bf79f550212ef195173a885a5",
+  "target_generation": "73ba81a2a5ddcd0e9c9b0b1b4cd971080838012441a8b1beb2ee0591074359bc",
+  "readme_original_sha256": "076ff76af2dd5dcd98595614613a1d566ee8609acf379d55056905548736e550",
+  "input_archive": {
+    "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/current-unit-ci/input.tar.gz",
+    "sha256": "6472ec608e7704bdb375a092fba87f5f2e859a5b6eaddf9817844dd61c547a3c",
+    "members": 5097,
+    "regular_bytes": 71505619
+  },
+  "control_script": {
+    "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/current-unit-ci/current-unit-controls.ts",
+    "sha256": "edb06bca5f246e6e680199519dc47e5a18306483252c760610989294557b9a33"
+  },
+  "files": {
+    "prepared": {
+      "path": "control/prepared.json",
+      "sha256": "ed08899ebc1712c177ecadabede90415c7743e4d643612f5d45b63cbc5feafec"
+    },
+    "binding": {
+      "path": "baseline/evaluation-admission-stage2/binding.json",
+      "sha256": "00fedd54dd165d31b0c559cf16cda5084be3d72e6c6f34d1ad01f0996eed5329"
+    },
+    "ordinary_policy": {
+      "path": "control/ordinary-policy.json",
+      "sha256": "77401c5fd0da4f469985f0b65f8cab702ed0e774287bdd143409b0d72764db96"
+    },
+    "evaluation_policy": {
+      "path": "control/evaluation-policy.json",
+      "sha256": "bdfeb96ce6ec6d04941ccbf6f5e2f81b86da0fb3827351150dfe12c185938add"
+    },
+    "case_plan": {
+      "path": "control/maintenance-case-plan.json",
+      "sha256": "85f520672c7bf59e25f9dea010d4a4bb0cbd141db20056a73206c10059747d32"
+    },
+    "expected_inputs": {
+      "path": "control/maintenance-expected-inputs.json",
+      "sha256": "69be4c6d7c518843f75b1c5b61a8bdc215e76500fde51ed1c7dc9935d9d3948f"
+    }
+  }
+}
