@@ -1,0 +1,166 @@
+name: K4 isolated host controls
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: omni-k4-isolated-hosts
+  cancel-in-progress: false
+defaults:
+  run:
+    shell: bash
+    working-directory: native/omni
+jobs:
+  build:
+    if: github.repository == 'gustavomhss/hugr-orchestra' && github.run_attempt == 1
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: linux-x64-gnu, runner: ubuntu-24.04, arch: x64, triple: x86_64-unknown-linux-gnu }
+          - { target: darwin-x64, runner: macos-15-intel, arch: x64, triple: x86_64-apple-darwin }
+          - { target: darwin-arm64, runner: macos-15, arch: arm64, triple: aarch64-apple-darwin }
+          - { target: win32-x64-msvc, runner: windows-2022, arch: x64, triple: x86_64-pc-windows-msvc }
+          - { target: win32-arm64-msvc, runner: windows-11-arm, arch: arm64, triple: aarch64-pc-windows-msvc }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    env:
+      TRIPLE: ${{ matrix.triple }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+          sparse-checkout: native/omni
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.23.5"
+          architecture: ${{ matrix.arch }}
+      - name: Check K4 controls on the Linux builder
+        if: runner.os == 'Linux'
+        run: |
+          node --test scripts/k4-readiness.test.mjs scripts/k4-agent-judge.test.mjs
+          python3 scripts/file-size-guard.py
+      - name: Native Rust on Windows when absent
+        if: runner.os == 'Windows'
+        run: |
+          if ! command -v rustup >/dev/null; then
+            curl -fsSL -o "$RUNNER_TEMP/rustup-init.exe" "https://static.rust-lang.org/rustup/dist/$TRIPLE/rustup-init.exe"
+            "$RUNNER_TEMP/rustup-init.exe" -y --default-toolchain none --profile minimal
+            printf '%s\n' "$USERPROFILE\.cargo\bin" >> "$GITHUB_PATH"
+          fi
+      - name: Compile and identify the runner outside the measurement VM
+        run: |
+          rustup set default-host "$TRIPLE"
+          rustup toolchain install --no-self-update
+          test "$(rustc -vV | sed -n 's/^host: //p')" = "$TRIPLE"
+          cargo build --release --locked --manifest-path qa/Cargo.toml --target-dir target
+          bin=omni-qa
+          if [[ "$RUNNER_OS" = Windows ]]; then bin=omni-qa.exe; fi
+          mkdir -p qa/out/builder
+          cp "target/release/$bin" qa/out/builder/
+          cd qa/out/builder
+          printf '%s\n' "$GITHUB_SHA" > head
+          if [[ "$RUNNER_OS" = macOS ]]; then shasum -a 256 "$bin" > SHA256SUMS; else sha256sum "$bin" > SHA256SUMS; fi
+          cat SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qa-${{ matrix.target }}-${{ github.sha }}
+          path: native/omni/qa/out/builder/
+          if-no-files-found: error
+          retention-days: 7
+  observe:
+    name: Isolated std controls (${{ matrix.target }})
+    if: github.run_attempt == 1
+    needs: build
+    timeout-minutes: 280
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: linux-x64-gnu, runner: ubuntu-24.04, arch: x64, triple: x86_64-unknown-linux-gnu }
+          - { target: darwin-x64, runner: macos-15-intel, arch: x64, triple: x86_64-apple-darwin }
+          - { target: darwin-arm64, runner: macos-15, arch: arm64, triple: aarch64-apple-darwin }
+          - { target: win32-x64-msvc, runner: windows-2022, arch: x64, triple: x86_64-pc-windows-msvc }
+          - { target: win32-arm64-msvc, runner: windows-11-arm, arch: arm64, triple: aarch64-pc-windows-msvc }
+    runs-on: ${{ matrix.runner }}
+    env:
+      HUGR_PROOF_ID: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /native/omni/docs/k4-agent.md
+            /native/omni/qa/src/main.rs
+            /native/omni/qa/src/k4_agent.rs
+            /native/omni/qa/src/fetch.rs
+            /native/omni/qa/node/k4-agent.mjs
+            /native/omni/qa/workloads/agent.json
+            /native/omni/scripts/k4-agent.mjs
+            /native/omni/scripts/k4-agent-inputs.mjs
+            /native/omni/scripts/k4-agent-judge.mjs
+            /native/omni/scripts/k4-isolation.mjs
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.23.5"
+          architecture: ${{ matrix.arch }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: qa-${{ matrix.target }}-${{ github.sha }}
+          path: native/omni/target/release
+      - name: Verify isolated host and locked inputs
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import { execFileSync } from "node:child_process";
+          import { sources } from "./scripts/k4-agent.mjs";
+          const tracked = execFileSync("git", ["ls-files", "-t", "--full-name", ":/"], { encoding: "utf8", maxBuffer: 16 * 1024 * 1024 });
+          const worktree = tracked.split("\n").filter((line) => line.startsWith("H ")).sort();
+          assert.deepEqual(worktree, sources.map((path) => "H native/omni/" + path).sort());
+          JS
+          cd target/release
+          test "$(cat head)" = "$GITHUB_SHA"
+          if [[ "$RUNNER_OS" = macOS ]]; then shasum -a 256 -c SHA256SUMS; else sha256sum -c SHA256SUMS; fi
+          if [[ "$RUNNER_OS" != Windows ]]; then chmod +x omni-qa; fi
+      - name: Run all four controls sequentially on one host, retaining failed observations
+        run: |
+          mkdir -p qa/out/isolation
+          result=0
+          for language in rust node; do
+            for mode in series parallel; do
+              node scripts/k4-agent.mjs "$language" "$mode" || result=1
+              mv qa/out/k4-control "qa/out/isolation/$language-$mode"
+            done
+          done
+          exit "$result"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: k4-isolated-${{ matrix.target }}
+          path: native/omni/qa/out/isolation/
+          retention-days: 30
+          if-no-files-found: error
+
+  review:
+    if: always() && !cancelled() && github.run_attempt == 1
+    needs: observe
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+          sparse-checkout: native/omni
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.23.5"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: k4-isolated-*
+          path: native/omni/qa/out/review
+      - name: Verify all 20 original controls and reject an incomplete matrix
+        run: |
+          node scripts/k4-readiness.mjs qa/out/review --controls-only
+          test "${{ needs.observe.result }}" = success

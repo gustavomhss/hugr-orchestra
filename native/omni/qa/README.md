@@ -74,8 +74,13 @@ Each arm uses nearest ranks 500 and 950. At each rank the entire batch must take
 within the larger of 1.25 times the reference and the reference plus 300 µs at that rank.
 Do not pool languages, modes, positions, targets or processors.
 
-1. Run `node scripts/k4-agent.mjs <rust|node> <series|parallel>` in an isolated Actions job per
-   cell on each of the five native targets. Keep every control including the delayed pair.
+1. Use the manual `omni-k4-controls.yml` workflow in the canonical repository. Each
+   target builds the Rust binary separately and transfers it with its hash to a fresh
+   measurement job. The host checks out only the ten files declared in the source
+   manifest. Run `node scripts/k4-agent.mjs <rust|node> <series|parallel>` sequentially
+   for all four cells on each of the five native targets. Keep every control including
+   the delayed pair. Load and CPU snapshots are observational. They never remove samples
+   or authorize a retry. A subset of the targets cannot admit the candidate.
 2. Extract the artifacts from the exact trusted control run in separate subdirectories and
    run `node scripts/k4-readiness.mjs <directory> --controls-only` before margin measurements.
 3. Run `node scripts/k4-ci.mjs --margin` once per scheduled CPU with release artifacts.
