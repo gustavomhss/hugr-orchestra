@@ -1,5 +1,6 @@
 //! Request admission, transmission and waiting.
 
+use std::borrow::Borrow;
 use std::io;
 use std::sync::atomic::Ordering;
 use std::sync::mpsc;
@@ -14,7 +15,13 @@ use crate::error::Error;
 impl Gen {
     /// A blocking round trip, bounded by `bound` from when the request is written or queued: past it the
     /// supervisor counts as stuck and the generation dies.
-    pub(in crate::client) fn call(&self, want: Want, id: u64, msg: impl FnOnce(u64) -> Msg, fds: Vec<Pipe>) -> Reply {
+    pub(in crate::client) fn call<M: Borrow<Msg>>(
+        &self,
+        want: Want,
+        id: u64,
+        msg: impl FnOnce(u64) -> M,
+        fds: Vec<Pipe>,
+    ) -> Reply {
         let (tx, rx) = mpsc::sync_channel(1);
         self.request(want, id, Class::Normal, Waiter::Sync(tx), msg, fds)?;
         match rx.recv_timeout(self.bound) {
@@ -54,24 +61,24 @@ impl Gen {
 
     /// Registers and writes (or queues) one request; never blocks. An error with the generation still
     /// alive means nothing was sent: every failure after registration ends the generation.
-    fn request(
+    fn request<M: Borrow<Msg>>(
         &self,
         want: Want,
         id: u64,
         class: Class,
         to: Waiter,
-        msg: impl FnOnce(u64) -> Msg,
+        msg: impl FnOnce(u64) -> M,
         fds: Vec<Pipe>,
     ) -> Result<(), Error> {
         self.home()?;
         let req = self.next.fetch_add(1, Ordering::Relaxed);
         let msg = msg(req);
-        let budget = match &msg {
+        let budget = match msg.borrow() {
             Msg::Stop { grace_ms, .. } => self.bound + Duration::from_millis(u64::from(*grace_ms)),
             _ => self.bound,
         };
         let mut bytes = Vec::new();
-        encode(&msg, &mut bytes).map_err(|e| Error::request_too_big(&e))?;
+        encode(msg.borrow(), &mut bytes).map_err(|e| Error::request_too_big(&e))?;
         let failed = {
             let mut st = lock(&self.st);
             if st.dead.is_some() {

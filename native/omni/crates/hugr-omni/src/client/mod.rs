@@ -43,7 +43,7 @@ use unix as sys;
 #[cfg(windows)]
 use windows as sys;
 #[cfg(windows)]
-pub(crate) use windows::inherited_environment;
+pub(crate) use windows::Snapshot;
 
 /// A host-side pipe or terminal end.
 #[cfg(unix)]
@@ -112,6 +112,10 @@ pub(crate) fn runtime() -> Result<&'static tokio::runtime::Runtime, Error> {
 /// A Unix PTY root is held before exec until `Tree::go`: the caller starts its reader on the terminal
 /// output first, then calls `go`, so `spawn_pty()` still reports exec failures synchronously.
 pub(crate) fn spawn(spec: Spec) -> Result<Spawned, Error> {
+    spawn_on(&supervisor(&spec)?, spec)
+}
+
+fn supervisor(spec: &Spec) -> Result<Arc<Gen>, Error> {
     let rt = runtime()?;
     let sup = if spec.member_isolation {
         if !matches!(spec.mode, crate::spawn::Mode::Pipe) {
@@ -140,7 +144,7 @@ pub(crate) fn spawn(spec: Spec) -> Result<Spawned, Error> {
             &std::io::Error::other("member freeze capability missing"),
         ));
     }
-    spawn_on(&sup, spec)
+    Ok(sup)
 }
 
 /// The supervisor binary to start from now on (a binding's `configure`, WP-H): it wins over

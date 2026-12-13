@@ -4,7 +4,7 @@
 
 mod environment;
 
-pub(crate) use environment::inherited_environment;
+pub(crate) use environment::Snapshot;
 
 use std::collections::VecDeque;
 use std::ffi::{OsStr, OsString};

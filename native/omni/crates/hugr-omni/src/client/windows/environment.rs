@@ -13,15 +13,42 @@ type Environment = Vec<(OsString, OsString)>;
 const MAX_CACHED_WORDS: usize = omni_proto::MAX_FRAME / size_of::<u16>();
 static LAST: Mutex<Option<Decoded>> = Mutex::new(None);
 
-/// A fresh snapshot of the process environment. A failed Win32 read leaves inheritance to the standard library.
-pub(crate) fn inherited_environment() -> Option<Environment> {
-    // SAFETY: Windows returns a newly owned copy of this process's environment, or null.
-    let block = Block(NonNull::new(unsafe { GetEnvironmentStringsW() })?);
-    let words = block.words();
-    let Ok(mut last) = LAST.try_lock() else {
-        return Some(decode(words));
-    };
-    Some(reuse(&mut last, words))
+/// The key travels with the launch until its owned strings can be returned after encoding.
+#[derive(Default)]
+pub(crate) struct Snapshot(Option<Vec<u16>>);
+
+impl Snapshot {
+    pub(crate) fn read(&mut self) -> Option<Environment> {
+        self.0 = None;
+        // SAFETY: Windows returns a newly owned copy of this process's environment, or null.
+        let block = Block(NonNull::new(unsafe { GetEnvironmentStringsW() })?);
+        let words = block.words();
+        let prior = LAST.try_lock().ok().and_then(|mut slot| slot.take());
+        Some(self.take(prior, words))
+    }
+
+    fn take(&mut self, prior: Option<Decoded>, words: &[u16]) -> Environment {
+        if let Some(previous) = prior.filter(|previous| previous.words == words) {
+            self.0 = Some(previous.words);
+            return previous.values;
+        }
+        self.0 = (words.len() <= MAX_CACHED_WORDS).then(|| words.to_vec());
+        decode(words)
+    }
+
+    /// Consume the spec built from this snapshot. Its environment must still be the exact
+    /// ordered values from read(), with no overrides or edits since program resolution.
+    pub(crate) fn spawn(self, spec: crate::spawn::Spec) -> Result<crate::client::Spawned, crate::error::Error> {
+        let Some(words) = self.0 else {
+            return crate::client::spawn(spec);
+        };
+        let sup = crate::client::supervisor(&spec)?;
+        crate::client::start::spawn_recycling(&sup, spec, |values| {
+            if let Ok(mut last) = LAST.try_lock() {
+                *last = Some(Decoded { words, values });
+            }
+        })
+    }
 }
 
 struct Block(NonNull<u16>);
@@ -56,18 +83,6 @@ struct Decoded {
     values: Environment,
 }
 
-fn reuse(last: &mut Option<Decoded>, words: &[u16]) -> Environment {
-    if let Some(previous) = last.as_ref().filter(|previous| previous.words == words) {
-        return previous.values.clone();
-    }
-    let values = decode(words);
-    *last = (words.len() <= MAX_CACHED_WORDS).then(|| Decoded {
-        words: words.to_vec(),
-        values: values.clone(),
-    });
-    values
-}
-
 fn decode(words: &[u16]) -> Environment {
     words
         .split(|&word| word == 0)
@@ -87,7 +102,32 @@ fn decode(words: &[u16]) -> Environment {
 mod tests {
     use std::os::windows::ffi::OsStrExt;
 
-    use super::{MAX_CACHED_WORDS, decode, reuse};
+    use super::{Decoded, Environment, MAX_CACHED_WORDS, Snapshot, decode};
+
+    fn reuse(cache: &mut Option<Decoded>, words: &[u16]) -> Environment {
+        let mut snapshot = Snapshot::default();
+        let values = snapshot.take(cache.take(), words);
+        *cache = snapshot.0.map(|words| Decoded {
+            words,
+            values: values.clone(),
+        });
+        values
+    }
+
+    #[test]
+    fn unchanged_snapshot_transfers_the_original_string_buffers() {
+        let words: Vec<_> = "A=VALUE\0\0".encode_utf16().collect();
+        let values = decode(&words);
+        let before = values[0].1.as_encoded_bytes().as_ptr();
+        let mut snapshot = Snapshot::default();
+        let prior = Decoded {
+            words: words.clone(),
+            values,
+        };
+        let taken = snapshot.take(Some(prior), &words);
+        assert_eq!(taken[0].1.as_encoded_bytes().as_ptr(), before);
+        assert_eq!(snapshot.0, Some(words));
+    }
 
     #[test]
     fn inherited_environment_observes_changes_and_preserves_windows_entries() {

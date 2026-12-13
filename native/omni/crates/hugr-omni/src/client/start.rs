@@ -113,6 +113,42 @@ impl Attempt {
 /// One `Spawn` round trip on `sup`: creates the pipes, hands the child's ends over, and returns the
 /// host's ends with the tree (rolled back if the host cannot take its terminal ends).
 pub(super) fn spawn_on(sup: &Arc<Gen>, spec: Spec) -> Result<Spawned, Error> {
+    spawn_with(sup, spec, std::convert::identity)
+}
+
+#[cfg(windows)]
+pub(super) fn spawn_recycling(
+    sup: &Arc<Gen>,
+    spec: Spec,
+    recycle: impl FnOnce(Vec<(OsString, OsString)>),
+) -> Result<Spawned, Error> {
+    let mut request = None;
+    let result = spawn_with(sup, spec, |msg| &*request.insert(msg));
+    if let Some(Msg::Spawn(sent)) = request {
+        let restored = sent
+            .env
+            .into_iter()
+            .map(|(key, value)| {
+                // SAFETY: both vectors came from into_encoded_bytes in spawn_with.
+                // The channel borrowed the message immutably. No bytes came from the supervisor.
+                unsafe {
+                    (
+                        OsString::from_encoded_bytes_unchecked(key),
+                        OsString::from_encoded_bytes_unchecked(value),
+                    )
+                }
+            })
+            .collect();
+        recycle(restored);
+    }
+    result
+}
+
+fn spawn_with<M: std::borrow::Borrow<Msg>>(
+    sup: &Arc<Gen>,
+    spec: Spec,
+    wrap: impl FnOnce(Msg) -> M,
+) -> Result<Spawned, Error> {
     sup.home()?;
     let pty = match spec.mode {
         Mode::Pty(size) => Some((size.cols, size.rows)),
@@ -133,7 +169,7 @@ pub(super) fn spawn_on(sup: &Arc<Gen>, spec: Spec) -> Result<Spawned, Error> {
     let program = spec.program;
     let frame = |req| {
         // Transfer the prepared OS strings as raw Unix bytes or Windows WTF-8.
-        Msg::Spawn(omni_proto::Spawn {
+        wrap(Msg::Spawn(omni_proto::Spawn {
             req,
             program: program.as_os_str().as_encoded_bytes().to_vec(),
             argv: spec.argv.into_iter().map(OsString::into_encoded_bytes).collect(),
@@ -149,7 +185,7 @@ pub(super) fn spawn_on(sup: &Arc<Gen>, spec: Spec) -> Result<Spawned, Error> {
             grace_ms: millis(spec.grace),
             handles,
             verbatim: spec.verbatim.map(OsString::into_encoded_bytes),
-        })
+        }))
     };
     let answer = sup
         .call(Want::Spawn { pty: pty.is_some() }, 0, frame, fds)

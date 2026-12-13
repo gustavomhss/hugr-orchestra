@@ -45,6 +45,37 @@ fn spawn_failures_keep_their_code_and_the_generation() {
     assert!(sup.alive(), "a refused spawn is not a supervisor failure");
 }
 
+#[cfg(windows)]
+#[test]
+fn recycled_spawn_preserves_wtf8_buffers_on_refusal() {
+    use std::ffi::OsString;
+    use std::os::windows::ffi::OsStringExt;
+
+    let (sup, mut peer) = pair(BOUND);
+    let caller = std::thread::spawn(move || {
+        let mut launch = spec(false);
+        launch.env = vec![("=C:".into(), OsString::from_wide(&[0xd800]))];
+        let before = launch.env[0].1.as_encoded_bytes().as_ptr();
+        let mut restored = None;
+        let result = crate::client::start::spawn_recycling(&sup, launch, |env| restored = Some(env));
+        assert_eq!(result.expect_err("refused").code(), ErrorCode::InvalidArgument);
+        let values = restored.expect("returned the outbound environment");
+        assert_eq!(values[0].1.as_encoded_bytes().as_ptr(), before);
+        assert_eq!(values[0].1, OsString::from_wide(&[0xd800]));
+    });
+    let Msg::Spawn(sent) = peer.recv() else {
+        panic!("expected Spawn");
+    };
+    assert_eq!(sent.env, [(b"=C:".to_vec(), vec![0xed, 0xa0, 0x80])]);
+    peer.send(&Msg::SpawnFailed {
+        req: sent.req,
+        code: FailCode::Invalid,
+        errno: 0,
+        msg: "refused".into(),
+    });
+    caller.join().unwrap();
+}
+
 /// R1/R2: a flood of concurrent requests from several threads and tasks, answered out of order; every
 /// waiter gets its own reply.
 #[test]

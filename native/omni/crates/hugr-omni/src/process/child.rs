@@ -281,15 +281,21 @@ impl Deref for PtyChild {
     }
 }
 
-fn prepare(req: &Request) -> Result<spawn::Spec, Error> {
+fn launch(req: &Request, opts: &Options) -> Result<(&'static tokio::runtime::Runtime, Duration, Spawned), Error> {
     #[cfg(windows)]
-    {
-        spawn::prepare_windows(req, client::inherited_environment)
-    }
+    let mut snapshot = client::Snapshot::default();
+    #[cfg(windows)]
+    let spec = spawn::prepare_windows(req, || snapshot.read())?;
     #[cfg(not(windows))]
-    {
-        spawn::prepare(req)
-    }
+    let spec = spawn::prepare(req)?;
+    deadline::refuse_if_cancelled(opts)?;
+    let rt = client::runtime()?;
+    let grace = spec.grace;
+    #[cfg(windows)]
+    let spawned = snapshot.spawn(spec)?;
+    #[cfg(not(windows))]
+    let spawned = client::spawn(spec)?;
+    Ok((rt, grace, spawned))
 }
 
 /// Starts a pipe child (`InvalidArgument` if `req.mode` is a terminal).
@@ -297,11 +303,7 @@ pub(crate) fn spawn_pipe(req: &Request, opts: &Options, collection_limit: Option
     if let Mode::Pty(_) = req.mode {
         return Err(Error::pty_needs_spawn_pty());
     }
-    let spec = prepare(req)?;
-    deadline::refuse_if_cancelled(opts)?;
-    let rt = client::runtime()?;
-    let grace = spec.grace;
-    let spawned = client::spawn(spec)?;
+    let (rt, grace, spawned) = launch(req, opts)?;
     let child = Child::start(rt.handle(), spawned, opts.text, grace, collection_limit)?;
     if opts.backpressure {
         child.inner.pumps.hold(); // before anyone can claim the output
@@ -313,11 +315,7 @@ pub(crate) fn spawn_pipe(req: &Request, opts: &Options, collection_limit: Option
 
 /// Starts a terminal child.
 pub(crate) fn spawn_pty(req: &Request, opts: &Options, collection_limit: Option<usize>) -> Result<PtyChild, Error> {
-    let spec = prepare(req)?;
-    deadline::refuse_if_cancelled(opts)?;
-    let rt = client::runtime()?;
-    let grace = spec.grace;
-    let spawned = client::spawn(spec)?;
+    let (rt, grace, spawned) = launch(req, opts)?;
     // `start` returns with the terminal's reader running (`io::Pumps::start`); only then may the held Unix root exec
     // (ADR-0005 R9), or a program that prints and exits at once can lose its output on macOS. An exec failure comes
     // back here; dropping `child` then ends the tree and lets the readers go.
