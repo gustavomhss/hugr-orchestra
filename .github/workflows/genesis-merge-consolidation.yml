@@ -1,0 +1,41 @@
+name: Genesis merge consolidation (read-only)
+on:
+  push:
+    branches: [genesis-merge-consolidation-20261213]
+    paths:
+      - '.github/workflows/genesis-merge-consolidation.yml'
+      - 'docs/atlas-genesis-requalification/merge-maintenance/20261213/consolidate-merges.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+      - name: Fetch the pinned target and S5 archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth 1 origin d373b3b5c59b17fafa49c4cc55e25a967c633052 b9a94e462fe89d312be6c0a60cb444e922ae9745
+      - name: Download original existing evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16691150707/zip" > "$RUNNER_TEMP/bridge.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16240166539/zip" > "$RUNNER_TEMP/prior.zip"
+          echo "38574e63452eea0bdb474853f3336a42b3561b5af6db5a36d63981294ba91d8b  $RUNNER_TEMP/bridge.zip" | sha256sum -c -
+          echo "f70f262980d38104fddc78bd369a1dc400130713dca44dc83efeef5cd6fd6f2e  $RUNNER_TEMP/prior.zip" | sha256sum -c -
+      - name: Verify successor chains and locate remaining exact source deltas
+        run: python3 docs/atlas-genesis-requalification/merge-maintenance/20261213/consolidate-merges.py "$RUNNER_TEMP/bridge.zip" "$RUNNER_TEMP/prior.zip" "$RUNNER_TEMP/genesis-consolidation"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: genesis-consolidation-${{ github.sha }}
+          path: ${{ runner.temp }}/genesis-consolidation/
+          if-no-files-found: error
+          retention-days: 30
