@@ -1,10 +1,10 @@
 # @orchestra/engine-glm
 
-## Current production candidate
+## Production integration
 
 The [CLI product composition](../../../apps/cli/src/host.ts) registers `glm` through `ZCodeHost`. The host has a global installed-runtime/account owner and executes through Orchestra's pinned composition of the standalone ZCode CLI. See [GLM installation and setup](../../../docs/guides/plugin-mode.md) for the complete source-build route, server environment, native sign-in and model selection.
 
-This describes the current source candidate. Validation and release decisions remain separate; the historical green receipts below do not certify these newer changes. No authenticated real-service turn or live subscription entitlement is claimed.
+This source integration was merged in [PR #2003](https://github.com/gustavomhss/hugr-orchestra/pull/2003). The [production delivery record](../../../docs/specs/plugin-mode/production-delivery.md) contains the applicable validation receipts and release scope. The archived receipts below retain their original scope. No authenticated real-service turn or live subscription entitlement is claimed.
 
 ### Installation, account and selection
 
@@ -45,7 +45,7 @@ Product turns require [native model-request attribution](src/request-attribution
 
 ## Historical qualification record
 
-The archived text below records the implementation stages through PR #2002. Statements that the adapter was private, unregistered or lacked a native account observation describe those stages, not the current production candidate. Their receipts keep their original, bounded meaning.
+The archived text below records the implementation stages through PR #2002. Statements that the adapter was private, unregistered or lacked a native account observation describe those stages, not the merged production integration. Their receipts keep their original, bounded meaning.
 
 <details>
 <summary>Pre-registration implementation notes and recorded evidence</summary>
