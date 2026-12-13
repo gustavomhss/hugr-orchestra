@@ -30,7 +30,7 @@ function fixture(t) {
 function sample(folder, phase, { language, mode }, extraNs = 0) {
   const name = [phase, language, mode].join("-");
   const rows = [];
-  const offset = parseInt(hash(basename(folder)).slice(0, 10), 16);
+  const offset = parseInt(hash(basename(folder) + "/" + name).slice(0, 8), 16);
   const count = phase === "control" ? 1031 : 1030;
   for (let pair = 0; pair < count; pair++) {
     for (const arm of pair % 2 ? ["std", "probe"] : ["probe", "std"]) {
@@ -120,4 +120,19 @@ test("a control summary cannot mask missing or tampered data", (t) => {
   assert.throws(check, /verdict differs/);
   writeFileSync(join(lane.folder, lane.data.runs[0].name + ".jsonl"), "{}\n");
   assert.throws(check, /raw hash mismatch/);
+});
+
+test("a copied sample set cannot count for both languages", (t) => {
+  const directory = fixture(t);
+  const first = control(directory, "darwin-x64", cells[0]);
+  const second = control(directory, "darwin-x64", cells[2]);
+  const rust = first.data.runs[0];
+  const node = second.data.runs[0];
+  const raw = readFileSync(join(first.folder, rust.name + ".jsonl"));
+  writeFileSync(join(second.folder, node.name + ".jsonl"), raw);
+  node.rawHash = rust.rawHash;
+  node.result = rust.result;
+  write(first);
+  write(second);
+  assert.throws(() => checkReadiness(directory, { controlsOnly: true }), /reused a raw sample set/);
 });
